@@ -1039,6 +1039,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F20: a power series model mapped along the embedding of a big isometric extension is a base change of the model.'
+    - name: Singularity.Model.shrinkFibre
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 1: the restriction of a series in n variables to the fibre variables, renumbered from 0 and shrunk to the polydisc of radius |pi|.'
+    - name: Singularity.Model.coeff_shrinkFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 1: the coefficient of the shrunk fibre restriction at I is pi^|I| times the coefficient at the corresponding fibre exponent.'
+    - name: Singularity.Model.PowerSeriesModel.FibreHullData
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 1: fibre hull data of a model for pi: an expansion with every field of a polydisc hull over the base field except homogeneity, a bound kappa < 1 on its nonconstant coefficients, and a unit polydisc automorphism fixing the origin that carries it to the shrunk fibre restriction of the virtual coordinates.'
+    - name: Singularity.Model.PowerSeriesModel.FibreHullData.isFibreHull_toHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 1: fibre hull data with the two homogeneity fields give a polydisc hull lying over the shrunk fibre restriction. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.exists_fibreHullData
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 1: for p > 1 and 0 < |pi| < 1 every power series model at level j has fibre hull data for pi. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
