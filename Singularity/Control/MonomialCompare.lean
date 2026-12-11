@@ -659,13 +659,12 @@ theorem exists_map_eq_of_mul_map_eq (hφ : ∀ a, φ (C_A.mono a) = ε a * C_B.m
         exact hF a (Finset.inr_mem_disjSum.mp hx)) hW (h b₀)
   rw [Finset.sum_filter, Finset.sum_disjSum] at key
   simp only [Sum.elim_inl, Sum.elim_inr] at key
-  rw [Finset.sum_eq_zero (s := F)
-    (f := fun a => if h a = h b₀ then -((ε a : B) * φ (c a)) else 0)
-    (fun a ha => by simp [hne a ha b₀ hb₀G]), add_zero] at key
   have hzX : z * ∑ b ∈ G with h b = h b₀, (ε b : B) * φ (d b) ∈ C_B.boundaryIdeal := by
     convert key using 1
-    rw [Finset.sum_filter, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun b _ => by split_ifs <;> simp
+    rw [Finset.sum_eq_zero (s := F) ?_, add_zero, Finset.sum_filter, Finset.mul_sum]
+    · exact Finset.sum_congr rfl fun b _ => by split_ifs <;> simp
+    · intro a ha
+      simp [hne a ha b₀ hb₀G]
   have hprime : C_B.boundaryIdeal.IsPrime :=
     Ideal.Quotient.isDomain_iff_prime.mp (isDomain_quotient_boundaryIdeal (C := C_B))
   rcases hprime.mem_or_mem hzX with h1 | h1
