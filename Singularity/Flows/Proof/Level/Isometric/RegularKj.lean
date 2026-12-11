@@ -19,6 +19,8 @@ variables, the sup norm of `∑_l h_l T(w_l)` is at least the sup norm of each `
 ## Main results
 
 * `Singularity.Model.LevelTower.RelativeCoreSum`: the residue core of the level in sum form.
+* `Singularity.Model.LevelTower.relativeCoreSum`: it holds, by `exists_sub_Kj_lt_one_of_sum` in
+  `PerfectCore.lean`.
 * `Singularity.Model.LevelTower.exists_frc`: the orthonormality over the fields
   `Kj^(p^M)(u)`, with a loss `ρ < 1`, for `M` large.
 * `Singularity.Model.LevelTower.TaylorData.unitNorm_le_sum_tayj`: the orthonormality step over
@@ -265,6 +267,11 @@ variable (L : LevelTower S hj W E)
 of a sum `∑_e u^e A_e^(p^N)` with `A_e ∈ KKj`, for every `N`, is within less than `1` of `Kj`. -/
 def RelativeCoreSum : Prop :=
   ∀ z ∈ L.KKj, ∀ δ < 1, (∀ N, ∃ A : (Fin j → Fin (p^N)) → E.Q, (∀ e, A e ∈ L.KKj) ∧ E.val (z - ∑ e, (∏ i, (L.uj i : E.Q)^(e i : ℕ)) * A e ^ p ^ N) ≤ δ) → ∃ c ∈ L.Kj, E.val (z - c) < 1
+
+/-- **The residue core of the level in sum form holds** (item F26-7d), by
+`Singularity.Model.LevelTower.exists_sub_Kj_lt_one_of_sum` in `PerfectCore.lean`. -/
+theorem relativeCoreSum [Fact p.Prime] : L.RelativeCoreSum :=
+  L.exists_sub_Kj_lt_one_of_sum
 
 /-- The field `KKj^(p^N)(u)` of the sums `∑_e u^e A_e^(p^N)` with `A_e ∈ KKj`, where `u` is the
 orthonormal `p`-basis of `Kj`. -/

@@ -33,6 +33,11 @@ outside `K'(η'(K))`.
   `q`, then `|f_i g_i' - f_i' g_i| ≤ δ |ψ(g)|^2` for all `i` and `i'` with entries below `q`.
 * `Singularity.Model.LevelTower.exists_sub_Kj_lt_one`: an element of `KKj` within one `δ < 1` of
   a `p^N`-th power of `KKj` for every `N` is within less than `1` of `Kj`.
+* `Singularity.Model.LevelTower.exists_sub_Kj_lt_one_of_approx`: the same with approximants
+  `ζ(A)/ζ(B)` for any `A` and `B` supported on exponents divisible by `p^N` (`IsPowSupported`).
+* `Singularity.Model.LevelTower.exists_sub_Kj_lt_one_of_sum` (item F26-7d): an element of `KKj`
+  within one `δ < 1` of a sum `∑_e uj^e A_e^(p^N)` with `A_e ∈ KKj`, for every `N`, is within less
+  than `1` of `Kj`. `RegularKj.lean` restates it as `Singularity.Model.LevelTower.relativeCoreSum`.
 * `Singularity.Model.LevelTower.exists_sub_K'_lt_one` (item F26-7a): an element of `E` within one
   `δ < 1` of a `p^N`-th power of `KK` for every `N` is within less than `1` of `K'`.
 * `Singularity.Model.LevelTower.residuePerfectCore` and
@@ -54,6 +59,11 @@ increase the sup norm and `|sl_0 B| ≥ |B|`, so the constant term `f_i g_i' - f
 absolute value at most `δ₀ |g|^2`. Choose `i₀` with `|g_i₀| > δ₀ |g|`. Then every coefficient of
 `f - c g` for `c = f_i₀ / g_i₀` is at most `δ₀ |g|^2 / |g_i₀|`, so `ζ(f)/ζ(g)` is within
 `δ₀ |g| / |g_i₀| < 1` of `c ∈ Kj`.
+
+The argument uses `A` and `B` only through their supports, so it also applies to any quotient
+`ζ(A)/ζ(B)` with `A` and `B` supported on multiples of `q`. A sum `∑_e uj^e A_e^q` is within `1/2`
+of such a quotient: approximate each `A_e` by `ζ(a_e)/ζ(b_e)`, and note that the quotients
+`ζ(A)/ζ(B)` of this kind are closed under sums and under multiplication by constants of `Kj`.
 
 Finally write the element `c` of `Kj` near `u` as `∑ c_i b_i` with `|c_i| ≤ |c| ≤ 1`. Then
 `c^(p^e) = ∑ c_i^(p^e) b_i^(p^e)` is within less than `1` of `∑ c_i^(p^e) d_i ∈ K'`, where `d_i ∈ K'`
@@ -166,6 +176,47 @@ theorem coeff_pow_eq_zero {p : ℕ} [ExpChar R p] (B : MvPowerSeries σ R) (N : 
     {m : σ →₀ ℕ} {s : σ} (h : ¬p ^ N ∣ m s) : coeff m (B ^ p ^ N) = 0 := by
   rw [← map_iterateFrobenius_expand p (expChar_ne_zero R p) B N, coeff_map,
     coeff_expand_of_not_dvd _ _ B h, map_zero]
+
+/-- A series is `q`-supported when its coefficient at `m` vanishes as soon as some entry of `m` is
+not divisible by `q`. -/
+def IsPowSupported (q : ℕ) (A : MvPowerSeries σ R) : Prop :=
+  ∀ (m : σ →₀ ℕ) (s : σ), ¬q ∣ m s → coeff m A = 0
+
+theorem isPowSupported_C (q : ℕ) (c : R) : IsPowSupported q (C c : MvPowerSeries σ R) :=
+  fun m s hs => by
+    classical
+    rw [coeff_C]
+    split_ifs with h
+    · subst h
+      exact absurd (dvd_zero q) hs
+    · rfl
+
+theorem isPowSupported_zero (q : ℕ) : IsPowSupported q (0 : MvPowerSeries σ R) :=
+  fun m _ _ => map_zero (coeff m)
+
+theorem isPowSupported_one (q : ℕ) : IsPowSupported q (1 : MvPowerSeries σ R) := by
+  rw [← map_one C]
+  exact isPowSupported_C q 1
+
+theorem IsPowSupported.add {q : ℕ} {A B : MvPowerSeries σ R} (hA : IsPowSupported q A)
+    (hB : IsPowSupported q B) : IsPowSupported q (A + B) := fun m s hs => by
+  rw [map_add, hA m s hs, hB m s hs, add_zero]
+
+theorem IsPowSupported.mul {q : ℕ} {A B : MvPowerSeries σ R} (hA : IsPowSupported q A)
+    (hB : IsPowSupported q B) : IsPowSupported q (A * B) := fun m s hs => by
+  classical
+  rw [coeff_mul]
+  refine Finset.sum_eq_zero fun x hx => ?_
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
+  by_cases h1 : q ∣ x.1 s
+  · have h2 : ¬q ∣ x.2 s := fun h2 => hs (by rw [← hx, Finsupp.add_apply]; exact dvd_add h1 h2)
+    rw [hB _ s h2, mul_zero]
+  · rw [hA _ s h1, zero_mul]
+
+/-- In exponential characteristic `p`, a `p^N`-th power is `p^N`-supported. -/
+theorem isPowSupported_pow {p : ℕ} [ExpChar R p] (B : MvPowerSeries σ R) (N : ℕ) :
+    IsPowSupported (p ^ N) (B ^ p ^ N) :=
+  fun _ _ hs => coeff_pow_eq_zero B N hs
 
 end Slice
 
@@ -442,6 +493,134 @@ theorem exists_sub_Kj_lt_one {z : E.Q} (hz : z ∈ L.KKj) {δ : ℝ≥0} (hδ : 
         (L.ζHom f / L.ζHom g - ((coeff i₀ f.1 / coeff i₀ g.1 : L.Kj) : E.Q)) := by ring
   rw [e]
   exact E.val.map_add_lt (hfg.trans hhalf) hcl
+
+/-- **The perfect core of `KKj` with general approximants.** An element `z` of `KKj` that, for
+every `N`, is within one `δ < 1` of a quotient `ζ(A)/ζ(B)` with `A` and `B` both `p^N`-supported
+is within less than `1` of an element of `Kj`. -/
+theorem exists_sub_Kj_lt_one_of_approx {z : E.Q} (hz : z ∈ L.KKj) {δ : ℝ≥0} (hδ : δ < 1)
+    (h : ∀ N : ℕ, ∃ A B : unitBoundedSubring (FibreIndex n j) (E.val.comap L.Kj.subtype),
+      IsPowSupported (p ^ N) A.1 ∧ IsPowSupported (p ^ N) B.1 ∧ L.ζHom B ≠ 0 ∧
+        E.val (z - L.ζHom A / L.ζHom B) ≤ δ) :
+    ∃ c ∈ L.Kj, E.val (z - c) < 1 := by
+  set δ₀ : ℝ≥0 := max δ (1 / 2) with hδ₀
+  have hhalf : (1 / 2 : ℝ≥0) < 1 := half_lt_self one_pos
+  have hδ₀1 : δ₀ < 1 := max_lt hδ hhalf
+  have h12 : (1 / 2 : ℝ≥0) ≤ δ₀ := le_max_right _ _
+  have hδδ₀ : δ ≤ δ₀ := le_max_left _ _
+  obtain ⟨f, g, hg, hfg⟩ := L.exists_div_ζHom hz (ε := 1 / 2) (half_pos one_pos)
+  obtain ⟨i₀, hi₀⟩ := exists_coeff_gt L.ζHom L.valuation_ζHom hg hδ₀1
+  have hcross : ∀ i', E.val.comap L.Kj.subtype (coeff i₀ f.1 * coeff i' g.1 -
+      coeff i' f.1 * coeff i₀ g.1) ≤ δ₀ * E.val (L.ζHom g) ^ 2 := by
+    intro i'
+    have hlt : ∀ s, (i₀ + i') s < p ^ (i₀ + i').degree := fun s =>
+      (Finsupp.le_degree s _).trans_lt (Nat.lt_pow_self hp.out.one_lt)
+    set N := (i₀ + i').degree
+    have hq : 0 < p ^ N := pow_pos hp.out.pos N
+    have hi : ∀ s, i₀ s < p ^ N := fun s =>
+      lt_of_le_of_lt (by rw [Finsupp.add_apply]; exact Nat.le_add_right _ _) (hlt s)
+    have hi' : ∀ s, i' s < p ^ N := fun s =>
+      lt_of_le_of_lt (by rw [Finsupp.add_apply]; exact Nat.le_add_left _ _) (hlt s)
+    obtain ⟨A, B, hA, hB, hB0, hzAB⟩ := h N
+    refine valuation_cross_le L.ζHom L.valuation_ζHom hq hi hi' f g A B hA hB hB0 ?_
+    have hd : E.val (L.ζHom f / L.ζHom g - L.ζHom A / L.ζHom B) ≤ δ₀ := by
+      have h1 : E.val (L.ζHom f / L.ζHom g - z) ≤ δ₀ := by
+        rw [Valuation.map_sub_swap]
+        exact hfg.le.trans h12
+      have e : L.ζHom f / L.ζHom g - L.ζHom A / L.ζHom B =
+          (L.ζHom f / L.ζHom g - z) + (z - L.ζHom A / L.ζHom B) := by ring
+      rw [e]
+      exact E.val.map_add_le h1 (hzAB.trans hδδ₀)
+    have e : L.ζHom f * L.ζHom B - L.ζHom A * L.ζHom g =
+        (L.ζHom f / L.ζHom g - L.ζHom A / L.ζHom B) * (L.ζHom g * L.ζHom B) := by
+      rw [div_sub_div _ _ hg hB0, div_mul_eq_mul_div, eq_div_iff (mul_ne_zero hg hB0)]
+      ring
+    rw [e, map_mul, map_mul]
+    calc E.val (L.ζHom f / L.ζHom g - L.ζHom A / L.ζHom B) *
+          (E.val (L.ζHom g) * E.val (L.ζHom B))
+        ≤ δ₀ * (E.val (L.ζHom g) * E.val (L.ζHom B)) :=
+          mul_le_mul_of_nonneg_right hd zero_le
+      _ = δ₀ * E.val (L.ζHom g) * E.val (L.ζHom B) := by ring
+  have hcl := valuation_div_sub_C_lt_one L.ζHom L.valuation_ζHom hg hi₀ hcross
+  rw [L.ζHom_C] at hcl
+  refine ⟨_, (coeff i₀ f.1 / coeff i₀ g.1 : L.Kj).2, ?_⟩
+  have e : z - ((coeff i₀ f.1 / coeff i₀ g.1 : L.Kj) : E.Q) =
+      (z - L.ζHom f / L.ζHom g) +
+        (L.ζHom f / L.ζHom g - ((coeff i₀ f.1 / coeff i₀ g.1 : L.Kj) : E.Q)) := by ring
+  rw [e]
+  exact E.val.map_add_lt (hfg.trans hhalf) hcl
+
+omit hp in
+/-- **Sums of `q`-th powers of quotients.** A finite sum `∑_e c_e (ζ(a_e)/ζ(b_e))^(p^N)` with
+constants `c_e` of `Kj` is a quotient `ζ(A)/ζ(B)` with `A` and `B` both `p^N`-supported. -/
+theorem exists_ζHom_div_eq_sum {ι : Type*} (s : Finset ι) (N : ℕ) (c : ι → L.Kj)
+    (a b : ι → unitBoundedSubring (FibreIndex n j) (E.val.comap L.Kj.subtype))
+    (hb : ∀ e, L.ζHom (b e) ≠ 0) :
+    ∃ A B : unitBoundedSubring (FibreIndex n j) (E.val.comap L.Kj.subtype),
+      IsPowSupported (p ^ N) A.1 ∧ IsPowSupported (p ^ N) B.1 ∧ L.ζHom B ≠ 0 ∧
+        L.ζHom A / L.ζHom B = ∑ e ∈ s, (c e : E.Q) * (L.ζHom (a e) / L.ζHom (b e)) ^ p ^ N := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    refine ⟨0, 1, isPowSupported_zero _, isPowSupported_one _, ?_, ?_⟩
+    · rw [map_one]
+      exact one_ne_zero
+    · rw [map_zero, zero_div, Finset.sum_empty]
+  | insert e s he ih =>
+    obtain ⟨A, B, hA, hB, hB0, hAB⟩ := ih
+    let ce : unitBoundedSubring (FibreIndex n j) (E.val.comap L.Kj.subtype) :=
+      ⟨C (c e), isUnitBounded_C _⟩
+    have hce : L.ζHom ce = c e := L.ζHom_C (c e)
+    have hbq : L.ζHom (b e) ^ p ^ N ≠ 0 := pow_ne_zero _ (hb e)
+    refine ⟨A * b e ^ p ^ N + ce * a e ^ p ^ N * B, B * b e ^ p ^ N, ?_, ?_, ?_, ?_⟩
+    · rw [AddMemClass.coe_add, MulMemClass.coe_mul, MulMemClass.coe_mul, MulMemClass.coe_mul,
+        SubmonoidClass.coe_pow, SubmonoidClass.coe_pow]
+      exact (hA.mul (isPowSupported_pow _ N)).add
+        (((isPowSupported_C _ _).mul (isPowSupported_pow _ N)).mul hB)
+    · rw [MulMemClass.coe_mul, SubmonoidClass.coe_pow]
+      exact hB.mul (isPowSupported_pow _ N)
+    · rw [map_mul, map_pow]
+      exact mul_ne_zero hB0 hbq
+    · rw [Finset.sum_insert he, ← hAB, map_add, map_mul, map_mul, map_mul, map_mul, map_pow,
+        map_pow, hce, div_pow]
+      field_simp
+      ring
+
+/-- **The relative core of `KKj` in sum form** (item F26-7d). An element `z` of `KKj` that, for
+every `N`, is within one `δ < 1` of a sum `∑_e uj^e A_e^(p^N)` over the exponents `e` with entries
+below `p^N`, with `A_e ∈ KKj`, is within less than `1` of an element of `Kj`. This is the body of
+`Singularity.Model.LevelTower.RelativeCoreSum`, which `RegularKj.lean` defines and proves from this
+theorem as `relativeCoreSum`. -/
+theorem exists_sub_Kj_lt_one_of_sum :
+    ∀ z ∈ L.KKj, ∀ δ : ℝ≥0, δ < 1 → (∀ N : ℕ, ∃ A : (Fin j → Fin (p ^ N)) → E.Q,
+      (∀ e, A e ∈ L.KKj) ∧
+        E.val (z - ∑ e, (∏ i, (L.uj i : E.Q) ^ (e i : ℕ)) * A e ^ p ^ N) ≤ δ) →
+      ∃ c ∈ L.Kj, E.val (z - c) < 1 := by
+  intro z hz δ hδ h
+  have hhalf : (1 / 2 : ℝ≥0) < 1 := half_lt_self one_pos
+  refine L.exists_sub_Kj_lt_one_of_approx hz (δ := max δ (1 / 2)) (max_lt hδ hhalf) fun N => ?_
+  obtain ⟨A, hA, hzA⟩ := h N
+  choose a b hb hab using fun e => L.exists_div_ζHom (hA e) (ε := 1 / 2) (half_pos one_pos)
+  obtain ⟨c, hc⟩ : ∃ c : (Fin j → Fin (p ^ N)) → L.Kj,
+      ∀ e, (c e : E.Q) = ∏ i, (L.uj i : E.Q) ^ (e i : ℕ) :=
+    ⟨fun e => ∏ i, L.uj i ^ (e i : ℕ), fun e => by push_cast; rfl⟩
+  obtain ⟨A', B', hA', hB', hB0, hAB⟩ := L.exists_ζHom_div_eq_sum Finset.univ N c a b hb
+  refine ⟨A', B', hA', hB', hB0, ?_⟩
+  have hu : ∀ i, E.val (L.uj i : E.Q) = 1 := fun i => L.isOrthonormalPBasis_uj.2 i
+  have hsum : E.val (∑ e, (∏ i, (L.uj i : E.Q) ^ (e i : ℕ)) * A e ^ p ^ N -
+      L.ζHom A' / L.ζHom B') ≤ 1 / 2 := by
+    rw [hAB, ← Finset.sum_sub_distrib]
+    refine E.val.map_sum_le fun e _ => ?_
+    rw [← hc e, ← mul_sub, map_mul, hc e, map_prod,
+      Finset.prod_eq_one fun i _ => by rw [map_pow, hu i, one_pow], one_mul,
+      ← sub_pow_expChar_pow, map_pow]
+    exact (pow_le_of_le_one zero_le ((hab e).le.trans hhalf.le)
+      (pow_ne_zero _ hp.out.ne_zero)).trans (hab e).le
+  have e : z - L.ζHom A' / L.ζHom B' =
+      (z - ∑ e, (∏ i, (L.uj i : E.Q) ^ (e i : ℕ)) * A e ^ p ^ N) +
+        (∑ e, (∏ i, (L.uj i : E.Q) ^ (e i : ℕ)) * A e ^ p ^ N - L.ζHom A' / L.ζHom B') := by
+    ring
+  rw [e]
+  exact E.val.map_add_le (hzA.trans (le_max_left _ _)) (hsum.trans (le_max_right _ _))
 
 /-- **The uniform perfect core of `KK` is near `K'`** (item F26-7a). In a level tower, an element
 `x` of `E` that is within one `δ < 1` of the `p^N`-th power of an element of `KK` of absolute value
