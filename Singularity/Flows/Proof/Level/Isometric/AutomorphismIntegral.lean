@@ -136,14 +136,17 @@ theorem taylorK_eq_subst_c (h : Y.S'.M) : Y.taylorK h = subst Y.c (Y.S'.Φ h) :=
   ext I
   exact Y.coeff_tayj_η' _ h rfl I
 
-/-- **The lift on the coordinate change `c`.** Substituting the lift into `φ(c)` is the
-substitution into `φ(c)` of integral series without constant terms. -/
-theorem exists_subst_lift_c (hS : StateFrame k p v t s) (hφ : ∀ x, E'.val (φ x) = E.val x)
+/-- **The automorphism of the model `S'`.** Integral series `ρ` without constant terms turn
+`φ(Φ'(h))` into `ψ(Φ'(h))`, and substituting the lift into `φ(c)` is substituting `ψ(c)` into `ρ`. -/
+theorem exists_subst_lift_rho (hS : StateFrame k p v t s) (hφ : ∀ x, E'.val (φ x) = E.val x)
     (hψ : ∀ x, E'.val (ψ x) = E.val x) (hφψ : ∀ h, φ (L.η' h) = ψ (L.η' h)) :
-    ∃ B : Fin n → MvPowerSeries (Fin n ⊕ Fin 0) E'.Q, (∀ l, constantCoeff (B l) = 0) ∧
-      (∀ l u, E'.val (coeff u (B l)) ≤ 1) ∧ ∀ f : MvPowerSeries (Fin n) E.Q,
+    ∃ ρ : Fin n → MvPowerSeries (Fin n) E'.Q, (∀ l, constantCoeff (ρ l) = 0) ∧
+      (∀ l u, E'.val (coeff u (ρ l)) ≤ 1) ∧
+      (∀ h, subst ρ (MvPowerSeries.map (φ : E.Q →+* E'.Q) (Y.S'.Φ h)) =
+        MvPowerSeries.map (ψ : E.Q →+* E'.Q) (Y.S'.Φ h)) ∧ ∀ f : MvPowerSeries (Fin n) E.Q,
         subst (Y.lift (φ : E.Q →+* E'.Q) ψ) (MvPowerSeries.map (φ : E.Q →+* E'.Q) (subst Y.c f)) =
-          subst B (MvPowerSeries.map (φ : E.Q →+* E'.Q) f) := by
+          subst (fun l => MvPowerSeries.map (ψ : E.Q →+* E'.Q) (Y.c l))
+            (subst ρ (MvPowerSeries.map (φ : E.Q →+* E'.Q) f)) := by
   have hδ := Y.det_linδ_ne_zero hS
   have hψ' : ∀ x, E'.val ((ψ : E.Q →+* E'.Q) x) = E.val x := hψ
   have hsτ := hasSubst_of_constantCoeff_zero (Y.constantCoeff_lift (φ : E.Q →+* E'.Q) ψ hδ)
@@ -163,11 +166,7 @@ theorem exists_subst_lift_c (hS : StateFrame k p v t s) (hφ : ∀ x, E'.val (φ
   have hsρ := hasSubst_of_constantCoeff_zero hρ0
   have hρΦ' : ∀ h, subst ρ (MvPowerSeries.map (φ : E.Q →+* E'.Q) (Y.S'.Φ h)) =
       MvPowerSeries.map (ψ : E.Q →+* E'.Q) (Y.S'.Φ h) := hρΦ
-  refine ⟨fun l => subst (fun l' => MvPowerSeries.map (ψ : E.Q →+* E'.Q) (Y.c l')) (ρ l),
-    fun l => constantCoeff_subst_eq_zero hsψc (hc0 ψ) (hρ0 l),
-    fun l u => LineFlows.coeff_subst_le E'.val (hc0 ψ)
-      (fun l' u' => by rw [coeff_map, hψ']; exact Y.valuation_coeff_c_le l' u') (hρ l) u,
-    fun f => ?_⟩
+  refine ⟨ρ, hρ0, hρ, hρΦ', fun f => ?_⟩
   have hAB := hΦ.subst_injective
     (A := fun l => subst (Y.lift (φ : E.Q →+* E'.Q) ψ) (MvPowerSeries.map (φ : E.Q →+* E'.Q) (Y.c l)))
     (fun l => constantCoeff_subst_eq_zero hsτ (Y.constantCoeff_lift (φ : E.Q →+* E'.Q) ψ hδ) (hc0 φ l))
@@ -175,8 +174,28 @@ theorem exists_subst_lift_c (hS : StateFrame k p v t s) (hφ : ∀ x, E'.val (φ
       rw [AlgHom.comp_apply, mapAlgHom_apply, ← subst_comp_subst_apply hsφc hsτ, ← map_subst hsc,
         ← Y.taylorK_eq_subst_c h, Y.subst_lift_taylorK (φ : E.Q →+* E'.Q) ψ hS hδ hφψ, Y.taylorK_eq_subst_c h,
         ← subst_comp_subst_apply hsρ hsψc, hρΦ', map_subst hsc]
-  rw [map_subst hsc, subst_comp_subst_apply hsφc hsτ]
+  rw [map_subst hsc, subst_comp_subst_apply hsφc hsτ, subst_comp_subst_apply hsρ hsψc]
   exact congrArg (fun A => subst A (MvPowerSeries.map (φ : E.Q →+* E'.Q) f)) hAB
+
+/-- **The lift on the coordinate change `c`.** Substituting the lift into `φ(c)` is the
+substitution into `φ(c)` of integral series without constant terms. -/
+theorem exists_subst_lift_c (hS : StateFrame k p v t s) (hφ : ∀ x, E'.val (φ x) = E.val x)
+    (hψ : ∀ x, E'.val (ψ x) = E.val x) (hφψ : ∀ h, φ (L.η' h) = ψ (L.η' h)) :
+    ∃ B : Fin n → MvPowerSeries (Fin n ⊕ Fin 0) E'.Q, (∀ l, constantCoeff (B l) = 0) ∧
+      (∀ l u, E'.val (coeff u (B l)) ≤ 1) ∧ ∀ f : MvPowerSeries (Fin n) E.Q,
+        subst (Y.lift (φ : E.Q →+* E'.Q) ψ) (MvPowerSeries.map (φ : E.Q →+* E'.Q) (subst Y.c f)) =
+          subst B (MvPowerSeries.map (φ : E.Q →+* E'.Q) f) := by
+  have hψ' : ∀ x, E'.val ((ψ : E.Q →+* E'.Q) x) = E.val x := hψ
+  have hc0 : ∀ l, constantCoeff (MvPowerSeries.map (ψ : E.Q →+* E'.Q) (Y.c l)) = 0 :=
+    fun l => by rw [constantCoeff_map, Y.constantCoeff_c, map_zero]
+  have hsψc := hasSubst_of_constantCoeff_zero hc0
+  obtain ⟨ρ, hρ0, hρ, -, hρc⟩ := Y.exists_subst_lift_rho φ ψ hS hφ hψ hφψ
+  refine ⟨fun l => subst (fun l' => MvPowerSeries.map (ψ : E.Q →+* E'.Q) (Y.c l')) (ρ l),
+    fun l => constantCoeff_subst_eq_zero hsψc hc0 (hρ0 l),
+    fun l u => LineFlows.coeff_subst_le E'.val hc0
+      (fun l' u' => by rw [coeff_map, hψ']; exact Y.valuation_coeff_c_le l' u') (hρ l) u,
+    fun f => ?_⟩
+  rw [hρc, subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hρ0) hsψc]
 
 /-- **The lift is integral.** The lift `τ = φ(δ)^(-1) ∘ ψ(δ)` has coefficients of absolute value at
 most `1`. -/
