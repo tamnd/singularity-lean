@@ -38,6 +38,7 @@ import Singularity.Charts.Proof.PolydiscAut
 import Singularity.Charts.Proof.RationalGauss
 import Singularity.Charts.Proof.TwistExtend
 import Singularity.Charts.Proof.FibredShift
+import Singularity.Charts.Proof.RadiusPositive
 
 /-!
 # The proof of Statement C
@@ -69,6 +70,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.LMField`: the field `K = K₀(T)` of a datum or of a configuration has local monomialization when the allowed automorphisms are isometric, since the torus flows make `T` a Gauss tuple over `K₀` and local monomialization ascends along Gauss extensions.
 * `Singularity.Charts.Proof.LogJacBound`: a regular local chart `σ` of a full field with local monomialization has a uniform bound `ε ∈ (0, 1]` with `ε ≤ |logJac(σ, C')|` for monomial charts `C'` that dominate `σ` and have any given finite set among their adapted monomials, since logarithmic Jacobian matrices compose.
 * `Singularity.Charts.Proof.TranslationPoint`: the coefficients of a coordinate translation along a coordinate of a regular local chart preserve the ring `R` of the chart (Hensel lifting), and each `b` with `|b| < 1` gives the `k`-algebra map `Q_b : R → Ω`, `Q_b(f) = Σ_e coeff_e α(f) b^e`, which moves `f` by at most `|b|`, moves the coordinates by at most `|b|` times their normalizers, and bounds each term when `b` is a Gauss element.
+* `Singularity.Charts.Proof.RadiusPositive`: the translations of data have positive radius (Question 21.3.1 for Statement C). The point `Q_b` of a coordinate translation at a Gauss element of radius `s < ε^2` lifts to the field with `|Q_b f - f| ε ≤ s |f|`, so the Gauss bound makes the translation norm-nonincreasing at `s`. So `Charts.TranslationsHavePositiveRadius` holds for every class of isometric flows.
 * `Singularity.Charts.Proof.CorankZeroTight`: tightness in corank `0`. In a configuration of corank `0` with polynomial models, each formal flow has radius equal to its cap or is tight at its radius, by the corank drop, so with the base integrality the corank `0` case holds outright.
 * `Singularity.Charts.Proof.PolynomialPush`: the moves keep polynomial models. A polynomial model transports along an embedding and extends to a Gauss extension, so the corank step can be stated for configurations with polynomial models through Hensel pushes, and with the corank `0` case it gives conclusions in every corank.
 * `Singularity.Charts.Proof.PolynomialReduction`: the reduction of Statement C to the corank step with polynomial models. The configuration of a datum has polynomial models, so positive radii and conclusions with polynomial models give Statement C, and over a perfect field positive radii and `Charts.PolynomialPushStepK₀` give its perfect form.
