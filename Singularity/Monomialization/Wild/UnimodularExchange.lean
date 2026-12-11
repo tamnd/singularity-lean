@@ -53,7 +53,7 @@ theorem exists_basis_shift {Λ : Type*} [AddCommGroup Λ] {ι : Type*} [Fintype 
     rw [map_add, map_smul, hs1, smul_zero, add_zero]
   have hsg : ∀ c, s (c - (t * s c) • Pi.single none 1) = s c := fun c => by
     rw [map_sub, map_smul, hs1, smul_zero, sub_zero]
-  let φ : (Option ι → ℤ) ≃ₗ[ℤ] (Option ι → ℤ) := LinearEquiv.ofLinear f g
+  let φ : (Option ι → ℤ) ≃ₗ[ℤ] (Option ι → ℤ) := LinearEquiv.ofLinearMap f g
     (LinearMap.ext fun c => by
       simp only [LinearMap.comp_apply, LinearMap.id_apply, hf, hg, hsg, sub_add_cancel])
     (LinearMap.ext fun c => by
@@ -61,9 +61,9 @@ theorem exists_basis_shift {Λ : Type*} [AddCommGroup Λ] {ι : Type*} [Fintype 
   let B' := Module.Basis.ofEquivFun (B.equivFun.trans φ)
   have hB' : ∀ a o, B'.repr a o = B.repr a o + (t * ∑ j, B.repr a (some j)) * (Pi.single none (1 : ℤ) : Option ι → ℤ) o := by
     intro a o
-    have hE : B'.equivFun = B.equivFun.trans φ := Module.Basis.ofEquivFun_equivFun _
+    have hE : B'.equivFun = B.equivFun.trans φ := Module.Basis.equivFun_ofEquivFun _
     rw [← Module.Basis.equivFun_apply, hE]
-    simp only [LinearEquiv.trans_apply, φ, LinearEquiv.ofLinear_apply, hf, hs, Pi.add_apply,
+    simp only [LinearEquiv.trans_apply, φ, LinearEquiv.coe_ofLinearMap, hf, hs, Pi.add_apply,
       Pi.smul_apply, smul_eq_mul, Module.Basis.equivFun_apply]
   refine ⟨B', fun a j => ?_, fun a => ?_⟩
   · rw [hB', Pi.single_eq_of_ne (Option.some_ne_none j), mul_zero, add_zero]
