@@ -81932,7 +81932,7 @@ status:
     - name: Singularity.Monomialization.exists_isResolvingChart_of_henselDescent_of_chart
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the descent of resolving charts along a Hensel root over a given monomial chart S of l with monomial denominators over A and B in R_S: if a monomial chart D of l(U)(Z) with monomial denominators over (k[S] + A + B)[U, Z] makes Psi, the coordinates of S, psi(U), U (when |U| < 1) and some beta in l(U) with |beta| < epsilon and g / beta in R_D monomials, and H(0) is a combination with coefficients in R_D of monomials of D of absolute value less than 1, then there are a resolving chart for (l, U, psi; A, Psi) and such a beta. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the descent of resolving charts along a Hensel root over a given monomial chart S of l with monomial denominators over A and B in R_S: if a monomial chart D of l(U)(Z) with monomial denominators over (k[S] + A + B)[U, Z] makes Psi, the coordinates of S, psi(U) and some beta in l(U) with |beta| < epsilon and g / beta in R_D monomials, makes U a monomial or U = v (1 + w) with monomials v, w and |w| < 1 when |U| < 1, and H(0) is a combination with coefficients in R_D of monomials of D of absolute value less than 1, then there are a resolving chart for (l, U, psi; A, Psi) and such a beta. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.ResolvingChartsExistMonomial
       kind: definition
       status: proved
@@ -81969,6 +81969,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: Lemma 13.2.1(a) across the exchange: a chart with monomial denominators over A double prime [U prime, Z] has monomial denominators over E when E lies in its ring and U prime, Z and the elements of A double prime have monomial multipliers in E. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.adjoinOne_adjoinOne_exchangedFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the field of the charts up and down: l(U)(theta_1) = l prime(zeta)(theta), for a regular local chart of l whose ring is the local ring of k[theta, x, y, W], with l prime the exchanged field and zeta the unit monomial at U - c_0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exists_eval_minpoly_comp_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the Hensel constant of the descent: with m the minimal polynomial of the residue section theta_1 over l, the constant term m(theta) of m(X + theta) is a sum of x_i r_i with r_i in R, since G_0(theta) = G_0(theta) - G(theta) lies in (x_1, ..., x_r) R and G_0 = m q with q(theta) a unit of R. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.isUnitHenselDatumRoot_comp_X_add_C
       kind: theorem
       status: proved
