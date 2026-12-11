@@ -1839,6 +1839,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part a: the field exists_approx of HenselApproximation holds for a level tower over a level model.'
+    - name: Singularity.Polydisc.exists_le_valuation_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b1: a polynomial in finitely many variables over a valued field attains its Gauss norm of radius |rho| at a point rho gamma, with gamma in a given infinite set of elements of absolute value at most 1 at pairwise distance 1.'
+    - name: Singularity.Polydisc.exists_valuation_eval_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b1: for series phi and psi with bounded coefficients and a polynomial mu of degree D with integral coefficients, if the series sum_i mu_i phi^i psi^(D-i) has coefficients at most N_0 and N_0 is less than the D-th power of the absolute value of a coefficient of psi, then mu has a value of absolute value less than 1, at a quotient of truncations of phi and psi.'
     - name: Singularity.Hull.BigIsometricExtension.trans
       kind: definition
       status: proved
