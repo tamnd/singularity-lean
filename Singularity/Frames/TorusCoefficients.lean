@@ -249,9 +249,8 @@ theorem torusAxis_prod (i : Fin r) (e : Fin r → ℕ) :
     torusAxis i (∏ j, (1 + MvPowerSeries.X j : MvPowerSeries (Fin r) L) ^ e j) = (1 + X) ^ e i := by
   rw [map_prod]
   refine (Finset.prod_eq_single i (fun j _ hj => ?_) (by simp)).trans ?_
-  · rw [map_pow, map_add, map_one, torusAxis_X, ite_eq_right_of_eq_false (eq_false hj), add_zero,
-      one_pow]
-  · rw [map_pow, map_add, map_one, torusAxis_X, ite_eq_left_of_eq_true (eq_self i)]
+  · simp [torusAxis_X, hj]
+  · simp [torusAxis_X]
 
 end Axis
 
