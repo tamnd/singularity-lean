@@ -173,12 +173,13 @@ variable {R : Type*} [CommRing R] [IsLocalRing R] {P : Ideal R} (C : LogChart R 
   (q : Fin n → C.monoid) (j : Fin n) (𝔮 : Ideal (chartAlg C q j)) [𝔮.IsPrime]
 
 open Classical in
-/-- **(DS.3c), the class zero split of the chart at a prime.** Let `Q = S_σ` with free
-coordinates `F`, let `t ∈ S_σ` of class `1` vanish on `F`, and let the exponents `q_i` be the
-sums `∑_{c ≠ 0} g_c` of class generators, as in (DS.1). Let `a ∈ Q` vanish on `F` and be interior
-off `F`: every `u ∈ σ` with `⟨a, u⟩ = 0` is supported on `F`. Then the monoid `Q'` of the chart of
-`(B_j)_𝔮` is `Q'' × ℕ^m` for a toric `Q''`, the free generators are `φ(z_k)` up to the lattice `L`
-of the face, with `z_k` of class `0`, and `φ(a)` comes from an interior element of `Q''`. -/
+/-- **(DS.3c), the class zero split of the chart at a prime.** Let `Q = S_σ` with free coordinates
+`F`, let `t ∈ S_σ` of class `1` vanish on `F`, and let the exponents `q_i` be the sums
+`∑_{c ≠ 0} g_c` of class generators, as in (DS.1). Let `a ∈ Q` vanish on `F` and be interior off
+`F`: every `u ∈ σ` with `⟨a, u⟩ = 0` is supported on `F`. Then the monoid `Q'` of the chart of
+`(B_j)_𝔮` is `Q'' × ℕ^m` for a toric `Q''`, embedded by a linear `ι` on the first factor, the free
+generators are `φ(z_k)` up to the lattice `L` of the face, with `z_k` of class `0`, and `φ(a)` comes
+from an interior element of `Q''`. -/
 theorem exists_chartAtMonoid_split {σ : PointedCone ℝ (Fin C.rank → ℝ)} (hσ : IsToricCone σ)
     (hQ : C.monoid = monoid σ) {F : Finset (Fin C.rank)} (hF : IsFreeFactor σ F) {e : ℕ}
     [NeZero e] (χ : (Fin C.rank → ℤ) →+ ZMod e) {t : Fin C.rank → ℤ} (ht : t ∈ monoid σ)
@@ -190,7 +191,8 @@ theorem exists_chartAtMonoid_split {σ : PointedCone ℝ (Fin C.rank → ℝ)} (
     {a : Fin C.rank → ℤ} (ha : a ∈ C.monoid) (haF : ∀ k ∈ F, a k = 0)
     (haσ : ∀ u ∈ σ, toReal a ⬝ᵥ u = 0 → ∀ k ∉ F, u k = 0) :
     ∃ (r m : ℕ) (Q : AddSubmonoid (Fin r → ℤ)) (E : Q × (Fin m →₀ ℕ) ≃+ chartAtMonoid C q j 𝔮)
-      (z : Fin m → Fin C.rank → ℤ), IsToricMonoid Q ∧ chartAtRank C q j 𝔮 = r + m ∧
+      (ι : (Fin r → ℤ) →+ (Fin (chartAtRank C q j 𝔮) → ℤ)) (z : Fin m → Fin C.rank → ℤ),
+      IsToricMonoid Q ∧ chartAtRank C q j 𝔮 = r + m ∧ (∀ b, (E (b, 0) : _ → ℤ) = ι b) ∧
       (∀ k, χ (z k) = 0) ∧
       (∀ k, chartAtSect C q j 𝔮 (E (0, Finsupp.single k 1)) - z k ∈ faceLattice C q j 𝔮) ∧
       ∃ (b : Fin r → ℤ) (hb : IsInteriorElement Q b),
@@ -259,10 +261,10 @@ theorem exists_chartAtMonoid_split {σ : PointedCone ℝ (Fin C.rank → ℝ)} (
     rw [← hP] at h
     rw [e1, hsum (fun l => c l • classCoord χ g l)]
     exact proj_mem_chartAtMonoid h
-  obtain ⟨r', Q'', E, hQ'', hd, hE1, -, hint⟩ := exists_freeSplit hℓw
+  obtain ⟨r', Q'', E, ι, hQ'', hd, hEι, hE1, -, hint⟩ := exists_freeSplit hℓw
     (isToricMonoid_chartAtMonoid C q j 𝔮)
     (fun l => (hw l).symm ▸ proj_mem_chartAtMonoid (hzP l)) hℓ hsub
-  refine ⟨r', A.card, Q'', E, fun k => classCoord χ g (κ k), hQ'', hd,
+  refine ⟨r', A.card, Q'', E, ι, fun k => classCoord χ g (κ k), hQ'', hd, hEι,
     fun k => map_classCoord hG hg _, fun k => ?_, ?_⟩
   · rw [hE1, hw]
     exact sect_proj_sub_mem C q j 𝔮 _

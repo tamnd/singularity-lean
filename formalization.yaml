@@ -101048,7 +101048,7 @@ status:
     - name: Singularity.exists_freeSplit
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: a toric monoid Q with elements w_l and linear forms l_l, l_k(w_l) the Kronecker delta, l_l nonnegative on Q and a - sum of l_l(a) w_l in Q for a in Q, is isomorphic to Q'' times N^m for a toric Q'' of rank d - m, by (b, n) to e(b, 0) + sum of n_l w_l with l(e(b, n)) = n; an element of Q in K that is interior relative to Q and K gives an interior element of Q''. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: a toric monoid Q with elements w_l and linear forms l_l, l_k(w_l) the Kronecker delta, l_l nonnegative on Q and a - sum of l_l(a) w_l in Q for a in Q, is isomorphic to Q'' times N^m for a toric Q'' of rank d - m, by (b, n) to iota(b) + sum of n_l w_l for a linear iota, with l(e(b, n)) = n; an element of Q in K that is interior relative to Q and K gives an interior element of Q''. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LogChart.splitMono
       kind: definition
       status: proved
@@ -101164,7 +101164,75 @@ status:
     - name: Singularity.LogBlowup.exists_chartAtMonoid_split
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the class zero split of the chart of a log blowup at a prime: for a log chart with monoid S_sigma, free coordinates F of sigma, t of class 1 vanishing on F, and exponents q_i the sums of class generators, the monoid Q'' of the chart of the log blowup chart B_j at a prime is Q'''' times N^m for a toric Q''''; the free generators are the images of class zero z_k up to the lattice of the face, and the image of a monomial a vanishing on F and interior off F comes from an interior element of Q''''. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the class zero split of the chart of a log blowup at a prime: for a log chart with monoid S_sigma, free coordinates F of sigma, t of class 1 vanishing on F, and exponents q_i the sums of class generators, the monoid Q'' of the chart of the log blowup chart B_j at a prime is Q'''' times N^m for a toric Q'''', embedded by a linear map on the first factor; the free generators are the images of class zero z_k up to the lattice of the face, and the image of a monomial a vanishing on F and interior off F comes from an interior element of Q''''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Toric.castAdd_ne_natAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: the coordinates castAdd i and natAdd l of Fin (r + c) are distinct. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Toric.orthantCoords
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: the last c coordinates r + 1, ..., r + c of Z^(r + c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Toric.mem_orthantCoords
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: k is one of the last c coordinates if and only if k = natAdd r l for some l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Toric.isFreeFactor_monoidDual_prodOrthant
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: the last c coordinates are free coordinates of the dual cone of Q times N^c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Toric.append_single_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: (e_i, 0) is the unit vector e_i of Z^(r + c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Toric.eq_zero_of_dotProduct_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: if a_0 is interior in a toric Q and u in the dual cone of Q times N^c is orthogonal to (a_0, 0), then u vanishes off the last c coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogBlowup.radical_map_eq_span_chartAtMono_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: if the radical of I is the radical of e^a for a in the chart monoid, then the radical of I (B_j)_q is the radical of e^phi(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogBlowup.faceLocMono_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: e^l e^q_2 = e^q_1 in (B_j)_q when l = q_1 - q_2 lies in P_j + L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.mem_unitDegrees_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: H_y is contained in H_{y''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.radical_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: for A isomorphic to D''_{y''} over D_y and the radical of P'' equal to the radical of I D''_{y''}, the radical of the preimage of P'' in A is the radical of I A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.radical_eq_of_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: for a ring isomorphism epsilon from A to B, if the radical of the preimage of J is the radical of (x), then the radical of J is the radical of (epsilon(x)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.deg_mem_unitDegrees
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: the weights of the lattice L of the face of the prime lie in H_{y''}, because e^l is a homogeneous unit of D''_{y''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundaryDeg_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: the boundary chart gives (a, 0) the weight deg a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundary_mono_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: the boundary chart has the monomial e^a at (a, 0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.radical_eq_blowupChart_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: if the radical of pi is the radical of e^a_0, then the radical of P'''' is the radical of e^x on the blowup chart, for x = phi(a_0, 0) and the radical of P'''' equal to the radical of pi D''_{y''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundary_deg_mem_unitDegrees
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: if x - z lies in L with z of class 0 and e in H_y, then deg x lies in H_{y''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.exists_classZero_split
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: with exponents q_i sums of class generators, a boundary monomial t of class 1 and e in H_y, D''_{y''} has a log chart for every P'''' with the radical of pi D''_{y''}, with homogeneous monomials, and homogeneous fractions z''_k of weights in H_{y''}, such that the monomial ideal of the blowup chart is the monomial ideal of the new chart plus (z''_1, ..., z''_m). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LogChart.sum_mem_boundaryIdeal_of_weight
       kind: theorem
       status: proved
