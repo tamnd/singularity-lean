@@ -81765,6 +81765,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the descent of resolving charts along a Hensel root, by the mechanism of Lemma 15.5.2 with Proposition 13.3.4(b): if l has LM, |U| <= 1, Z is the root of a unit Hensel datum H over a finitely generated B in l with |B| <= 1 and deg H = [l(U)(Z) : l(U)], and charts of l(U)(Z) with monomial denominators over A''[U, Z] make Psi'', psi(U), U (when |U| < 1) and some beta in l(U) with |beta| < epsilon and g / beta in the ring monomials, then there are a resolving chart for (l, U, psi; A, Psi) and such a beta; g / beta descends by faithful flatness. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_isResolvingChart_of_henselDescent_of_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the descent of resolving charts along a Hensel root over a given monomial chart S of l with monomial denominators over A and B in R_S: if a monomial chart D of l(U)(Z) with monomial denominators over (k[S] + A + B)[U, Z] makes Psi, the coordinates of S, psi(U), U (when |U| < 1) and some beta in l(U) with |beta| < epsilon and g / beta in R_D monomials, and H(0) is a combination with coefficients in R_D of monomials of D of absolute value less than 1, then there are a resolving chart for (l, U, psi; A, Psi) and such a beta. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.isUnitHenselDatumRoot_comp_X_add_C
       kind: theorem
       status: proved
