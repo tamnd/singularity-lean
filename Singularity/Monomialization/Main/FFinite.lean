@@ -32,6 +32,7 @@ Corollary 17.6.4 says that over a field `k` finitely generated over a perfect fi
 * `monomialization_of_finiteType_over_perfect`: Corollary 17.6.4, for the weaker form `RankOneMonomializationOver`.
 * `monomializationRatRank_of_isFunctionField_of_perfect`: Corollary 17.6.4 with Statements O, X and T in every transcendence degree, as the book states it.
 * `rankOneMonomializationFFiniteInDim_of_question`: the field `monomialization` of `PatchedKernelsInDim`, Statement M over every F-finite field, from Statements O, X and T over perfect fields and Question 25.2.4.
+* `monomializationRatRank_of_finiteType_over_perfect_of_statementT` and the three after it: item M1, the four results above from Statement T alone, with Statements O and X over perfect fields as hypotheses of the form of `statementO_of_perfect` and `statementX_of_perfect`.
 
 ## The choices
 
@@ -248,6 +249,45 @@ theorem rankOneMonomializationFFiniteInDim_of_question {p n : ℕ} [Fact p.Prime
     exact (monomializationRatRank_of_isFunctionField_of_perfect n F k hFk (hOX F)
       (hT F)).rankOneMonomializationOver
   · exact (hQ k hk fun F hF hFk => hfg ⟨F, hF, hFk⟩).rankOneMonomializationOver
+
+/-- **Item M1**, Corollary 17.6.4 from Statement T alone, in the form of the book. Let `F` be a perfect field of characteristic `p` and `k ⊇ F` a field finitely generated over `F` with `trdeg_F k = r`. Statements O and X over perfect fields of characteristic `p` are the hypotheses `hO` and `hX`, of the types of `statementO_of_perfect` and `statementX_of_perfect`. If `T_{n+r}` holds over `F`, then `M_n(k)` holds. -/
+theorem monomializationRatRank_of_finiteType_over_perfect_of_statementT {p n r : ℕ} [Fact p.Prime]
+    (hO : ∀ (k : Type u) [Field k] [PerfectField k] [CharP k p] (d : ℕ), StatementO k p d)
+    (hX : ∀ (k : Type u) [Field k] [PerfectField k] [CharP k p] (d : ℕ), StatementX k p d)
+    (F k : Type u) [Field F] [PerfectField F] [CharP F p] [Field k] [Algebra F k]
+    (hk : IsFunctionField F k) (hr : Algebra.trdeg F k = r) (hT : StatementT F (n + r)) :
+    RankOneMonomializationRatRankOver k n :=
+  monomializationRatRank_of_finiteType_over_perfect F k hk hr
+    (fun d _ _ => ⟨hO F d, hX F d⟩) hT
+
+/-- Item M1, Corollary 17.6.4 from Statement T alone, in the weaker form `RankOneMonomializationOver`, with the hypotheses of `monomializationRatRank_of_finiteType_over_perfect_of_statementT`. -/
+theorem monomialization_of_finiteType_over_perfect_of_statementT {p n r : ℕ} [Fact p.Prime]
+    (hO : ∀ (k : Type u) [Field k] [PerfectField k] [CharP k p] (d : ℕ), StatementO k p d)
+    (hX : ∀ (k : Type u) [Field k] [PerfectField k] [CharP k p] (d : ℕ), StatementX k p d)
+    (F k : Type u) [Field F] [PerfectField F] [CharP F p] [Field k] [Algebra F k]
+    (hk : IsFunctionField F k) (hr : Algebra.trdeg F k = r) (hT : StatementT F (n + r)) :
+    RankOneMonomializationOver k n :=
+  (monomializationRatRank_of_finiteType_over_perfect_of_statementT hO hX F k hk hr
+    hT).rankOneMonomializationOver
+
+/-- Item M1, Corollary 17.6.4 from Statement T alone, with the transcendence degree of `k` over `F` left free: Statement T over the perfect field `F` in every dimension gives `M_n(k)` in the form of the book for every field `k` finitely generated over `F`, with Statements O and X over perfect fields as the hypotheses `hO` and `hX`. -/
+theorem monomializationRatRank_of_isFunctionField_of_perfect_of_statementT {p : ℕ}
+    [Fact p.Prime]
+    (hO : ∀ (k : Type u) [Field k] [PerfectField k] [CharP k p] (d : ℕ), StatementO k p d)
+    (hX : ∀ (k : Type u) [Field k] [PerfectField k] [CharP k p] (d : ℕ), StatementX k p d)
+    (n : ℕ) (F k : Type u) [Field F] [PerfectField F] [CharP F p] [Field k] [Algebra F k]
+    (hk : IsFunctionField F k) (hT : ∀ m, StatementT F m) :
+    RankOneMonomializationRatRankOver k n :=
+  monomializationRatRank_of_isFunctionField_of_perfect n F k hk
+    (fun d _ => ⟨hO F d, hX F d⟩) hT
+
+/-- Item M1 for the field `monomialization` of `PatchedKernelsInDim`: Statement T over every perfect field of characteristic `p` and a positive answer to Question 25.2.4 give Statement M over every F-finite field of characteristic `p`, with Statements O and X over perfect fields as the hypotheses `hO` and `hX`. -/
+theorem rankOneMonomializationFFiniteInDim_of_question_of_statementT {p n : ℕ} [Fact p.Prime]
+    (hO : ∀ (k : Type u) [Field k] [PerfectField k] [CharP k p] (d : ℕ), StatementO k p d)
+    (hX : ∀ (k : Type u) [Field k] [PerfectField k] [CharP k p] (d : ℕ), StatementX k p d)
+    (hT : ∀ (F : Type u) [Field F] [PerfectField F] [CharP F p], ∀ m, StatementT F m)
+    (hQ : QuestionMonomializationFFinite.{u} p n) : RankOneMonomializationFFiniteInDim.{u} p n :=
+  rankOneMonomializationFFiniteInDim_of_question (fun F _ _ _ d _ => ⟨hO F d, hX F d⟩) hT hQ
 
 section AbsolutelyThick
 
