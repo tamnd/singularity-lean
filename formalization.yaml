@@ -102281,3 +102281,75 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-R-h). Volume 10, Section 21.3: the formal core of SC-R-h (Criterion R inside the henselization): if R is generated over A by alpha, phi and psi : R -> Omega are ring maps with |phi(a)| = |psi(a)| on A, and for every epsilon > 0 some a in A has |phi(a) - phi(alpha)| < epsilon and |psi(a) - psi(alpha)| < epsilon, then |phi| = |psi| on R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.castVars
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The first j coordinate series of n variables, for j at most n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.hasIntegralCoeffs_castVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The coordinate series castVars have integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.constantCoeff_castVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The coordinate series castVars have constant term 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.map_castVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. Mapping the coefficients of castVars by a ring map gives castVars. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.isOpenSurjective_castVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The first j coordinates map the open unit polydisc in n variables onto the open unit polydisc in j variables. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.castVars_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The coordinate series castVars are unit bounded with constant term 0, so they can be substituted into unit bounded series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.ξBase
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The evaluation of unit bounded series in j variables at the first j generic points of a level tower. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.isContractiveEval_ξHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The generic evaluation of a level tower is contractive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.isContractiveEval_ξBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The evaluation at the first j generic points of a level tower is contractive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.CoordinateChangeSurjective
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. Over every big extension, the first j components of the coordinate change c of Taylor data map the open unit polydisc onto the open unit polydisc. This is an open input whose truth is unknown (#1434 comments 7612876691, 7614324430): the fields of Taylor data allow a component of c all of whose coefficients have absolute value below 1. It is being checked against the example of #1434 comment 7614240019, and no other step uses it until then. The route through an integral right inverse (step F26-15) is dropped, since that step is false in general. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.tayj_comp_ξHomKKj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The Taylor map of Taylor data after the generic evaluation is the expansion of a series by its Hasse derivatives at the generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.base_eq_subst_translate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. Each base series of Taylor data is the translate of the quotient coordinates by the generic point, in the first j variables, after substitution of the coordinate change c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.hasIntegralCoeffs_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The base series of Taylor data have integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.constantCoeff_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The base series of Taylor data have constant term 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.isOpenSurjective_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. When the quotient coordinates form an Artin-Schreier tower, the base series of Taylor data map the open unit polydisc onto itself over every big extension where the first j components of c do. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.projectionSurjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. When the quotient coordinates form an Artin-Schreier tower and CoordinateChangeSurjective holds, Taylor data satisfy ProjectionSurjective: substitution of the base series keeps sup norms and the base series map the open unit polydisc onto itself over every big extension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.TaylorDataCoordinateChangeSurjective
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. CoordinateChangeSurjective holds for all Taylor data of level towers, the hypothesis of taylorDataProjectionSurjective. This is an open input whose truth is unknown (#1434 comments 7612876691, 7614324430): the fields of Taylor data allow a component of c all of whose coefficients have absolute value below 1. It is being checked against the example of #1434 comment 7614240019, and no other step uses it until then. The route through an integral right inverse (step F26-15) is dropped, since that step is false in general. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.taylorDataProjectionSurjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The step TaylorDataProjectionSurjective of the proof of Statement F holds under the open hypothesis TaylorDataCoordinateChangeSurjective. The step itself stays open: the hypothesis is an open input whose truth is unknown, being checked against the example of #1434 comment 7614240019 (#1434 comment 7614324430). The axioms are propext, Classical.choice and Quot.sound.'
