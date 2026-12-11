@@ -102033,6 +102033,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Lemma Fib). Volume 10, Section 21.3: for a tuple z = (z_0, ..., z_e) over an algebraically closed residue field and s with |s| < |z_0 - phi| for every phi algebraic over F(z_1, ..., z_e), |p(z_0 + s, z_1, ..., z_e)| = |p(z)| for every polynomial p with coefficients in F, so the shift of z_0 by s keeps the type of z over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isAlgebraic_of_ringHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item 16, the Gauss step and Lemma O). Volume 10, Section 21.3: an injective ring map between rings over Omega that commutes with the maps to Omega carries algebraic elements to algebraic elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval_le_ambientGaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item 16, the Gauss step and Lemma O). Volume 10, Section 21.3: the ultrametric bound for a polynomial P over Omega: if |b_i| is at most c_i, then |P(b)| is at most the Gauss norm of radii c of P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item 16, the Gauss step and Lemma O). Volume 10, Section 21.3: a Gauss tuple of radii c over M evaluates a polynomial over Omega with coefficients in M to its Gauss norm of radii c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_prod_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item 16, the Gauss step and Lemma O). Volume 10, Section 21.3: if phi is closer to omega than every r in a finite multiset s, then the product of the phi - r differs from the product of the omega - r by less than the absolute value of the latter. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_sub_lt_of_far
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item 16, the Gauss step and Lemma O). Volume 10, Section 21.3: if every element algebraic over F is farther from omega than phi, then |mu(phi) - mu(omega)| < |mu(omega)| for every non-zero polynomial mu over F, by splitting mu over Omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.polynomial_aeval_mem_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item 16, the Gauss step and Lemma O). Volume 10, Section 21.3: the value at z of a polynomial over F lies in every subfield M containing F and z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.eval_ne_zero_of_far
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item 16, the Gauss step and Lemma O). Volume 10, Section 21.3: the core of the Gauss step: if Y is a Gauss tuple over M, F is contained in M, omega lies in M and every element algebraic over F is farther from omega than phi, then a non-zero polynomial over Omega whose coefficients are values at Y of polynomials over F does not vanish at phi. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_mul_mem_range_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item 16, the Gauss step and Lemma O). Volume 10, Section 21.3: clearing denominators: every element of F(Y) times some non-zero value at Y of a polynomial over F is again such a value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_polynomial_of_isAlgebraic_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item 16, the Gauss step and Lemma O). Volume 10, Section 21.3: an element algebraic over F(Y) is a root of a non-zero polynomial over Omega whose coefficients are values at Y of polynomials over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isAlgebraic_absVal_sub_le_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item 16, the Gauss step and Lemma O). Volume 10, Section 21.3: the Gauss step: if F is contained in M, omega lies in M and Y is a Gauss tuple of radii c over M, then for every phi algebraic over F(Y) there is psi algebraic over F with |omega - psi| at most |omega - phi|. M need not be relatively algebraically closed in Omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isAlgebraic_absVal_sub_le_of_far
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item 16, the Gauss step and Lemma O). Volume 10, Section 21.3: Lemma O: if x is a tuple in M, a is a tuple in M algebraic over F with |x_(i+1) - a_i| at most c_i, and P is a Gauss tuple of radii c over M, then for every phi algebraic over F(x_(i+1) + P_i) there is psi algebraic over F with |x_0 - psi| at most |x_0 - phi|. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.TendsToZero.exists_hasValuedSum
       kind: theorem
       status: proved
