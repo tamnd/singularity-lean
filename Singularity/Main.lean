@@ -149,6 +149,7 @@ import Singularity.Frames.TorusLift
 import Singularity.Frames.TorusInvariance
 import Singularity.Frames.StableDescent
 import Singularity.Frames.CubeFlowSaturation
+import Singularity.Frames.CubeClosureFlows
 import Singularity.Frames.FramePatching
 import Singularity.Frames.RationalRank
 import Singularity.Frames.GradedPair
@@ -476,7 +477,6 @@ import Singularity.Frames.WallDegree
 import Singularity.Frames.WallDescent
 import Singularity.Frames.WallDimension
 import Singularity.Frames.WallQuotient
-import Singularity.Frames.WallTaylor
 import Singularity.Frames.CubeProductControl
 
 /-!

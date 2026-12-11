@@ -2143,30 +2143,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. Lemma A, the perfect core of K''^(p^N): if g in KK has |g| <= 1 and every coefficient of T(g) - g is at most delta < 1, then for every N there is z in K'' with |g - z^(p^N)| < 1. The proof uses the projection surjectivity of the base series and the box lemma for tay''.'
-    - name: Singularity.Polydisc.prod_add_pow_eq_sum_choose
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. Binomial expansion of a product of powers: for I with entries below q, prod_i (psi(e_i) + A_i)^(I_i) = sum_J psi(prod_i binom(I_i, J_i) e_i^(I_i - J_i)) prod_i A_i^(J_i), over the exponents J with entries below q.'
-    - name: Singularity.Polydisc.eq_sum_monomial_of_coeff_eq_zero
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. A power series whose coefficients vanish at every exponent with an entry at least q is the sum of its monomials with exponents below q.'
-    - name: Singularity.Model.LevelTower.TaylorData.unitNorm_le_of_box
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. Theorem P: if the base series keep sup norms and y_b in KK with |y_b| <= 1 are orthonormal over K'''', then for every big extension and polynomials c_b with exponents below p^N the sup norm of sum_b c_b(base) T(y_b) is at least the sup norm of each c_s. The proof expands c_b(base) as sum_J mu_(b,J) T(u^J y_b), uses the orthonormality of the u^J y_b over K''''^(p^N) with the perfect core of Lemma A, and inverts the unitriangular relation between mu_b and c_b with the box lemma.'
-    - name: Singularity.Model.LevelTower.TaylorData.unitNorm_le_of_polynomial
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. Theorem P in the tangent setting of the Taylor data: the conclusion of the orthonormality step over the base holds for polynomials c_b with exponents below p^N in each variable.'
-    - name: Singularity.Model.LevelTower.TaylorData.unitNorm_le_of_le_one
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. The orthonormality step over the base for at most one member: if the base series keep sup norms and map the open unit polydisc onto itself and y in KK with |y| <= 1 is orthonormal over K'''', then the sup norm of c(base) T(y) is at least that of c for every bounded series c, since T(y) has values of absolute value 1 on the open unit polydisc.'
-    - name: Singularity.Model.LevelTower.TaylorData.orthonormalPreserved_of_eq_zero
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. The orthonormality step over the base for j = 0: the tangent setting of the Taylor data satisfies OrthonormalPreserved, since every series in no variables is a polynomial with exponents below p^0 = 1.'
     - name: Singularity.Model.LevelTower.TaylorData
       kind: definition
       status: proved
@@ -8295,18 +8271,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(d) for a chart with affine model k[S]: an isometric automorphism g that fixes k and a, maps each s in S to s e with e in H(C, a), |e| = 1 and g(e) = e, and has g(z_j) / z_j in H(C, a), is stable at C.'
-    - name: Singularity.Charts.eval_mem_chartHensel
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC-S). Volume 10, Lemma 21.1.7(d), generator form, helper: a polynomial with coefficients in the ring R of a chart C takes values in H(C, a) at the points of H(C, a). The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.map_div_mem_chartHensel_of_adapted
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC-S). Volume 10, Lemma 21.1.7(d), generator form, adapted quotients: for an isometric automorphism g of Omega, sigma in H(C, a), b nonzero and polynomials P, Q over R with g(c) = b P(sigma) and g(b) = b Q(sigma), both g(c / b) and g(b) / b lie in H(C, a), since |Q(sigma)| = 1. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.isStableAt_of_generators
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC-S). Volume 10, Lemma 21.1.7(d), generator form: let g be an isometric automorphism of Omega that fixes k and a, and let the affine model of C be k[S, Theta]. If g and its inverse map S into H(C, a), each theta in Theta is a root of a monic P over k[S] with |P prime(theta)| = 1, g(theta) and its inverse image are each at distance less than 1 from H(C, a), and g(z_j) / z_j lies in H(C, a), then g is stable at C. Any corank, and no bound on the flow parameter. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.seriesCoeff_aeval_of_extension
       kind: theorem
       status: proved
@@ -98961,26 +98925,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): the extension of alpha to L(a) fixes each a_i. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.exists_exchangeBasis
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: for monomial coordinates z with independent positive orders, |u| < 1, N ord u = sum nu_i ord z_i with N >= 1 and gcd(N, nu) = 1, there are Laurent monomials zeta in z and u with independent positive orders such that every z_i and u is a power of varpi = u^N / z^nu times a monomial in zeta with exponents in N, the exponents of u are at least 1, and every zeta_j occurs in z_1 ... z_r (the weak positivity of step 9). It does not use that u is transcendental. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.IsMonomialChart.exists_isExchangeData
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the exchange data of Lemma V with residue coordinates w-natural = w, when the residue of varpi is separable over k(res w); the inseparable case, where w must contain varpi, waits for facts on p-bases. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.IsExchangeData
-      kind: definition
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the data of Lemma V: u transcendental and valuation-algebraic over L, |varpi| = 1, a residue polynomial h of varpi, the new monomial coordinates zeta as Laurent monomials in z and u with the weak positivity of step 9, and residue coordinates taken from w and varpi. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.exchangeChart
-      kind: definition
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the chart of Lemma V, with model A[zeta, varpi], monomial coordinates zeta, non-monomial coordinates (y, h(varpi)) and residue coordinates w-natural. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.IsResidueMinpoly
-      kind: definition
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: h is a monic lift to R[T] of the minimal polynomial of the residue of varpi, stated without residue fields. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isStableAt_gaussChart
       kind: theorem
       status: proved
@@ -101457,6 +101401,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 6, the monomiality step: the integral closure of a monomial ideal of a log chart is generated by monomials, whose radicals contain the boundary ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ofIdealTop_span_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 7, the ideal sheaf generated by a product of global sections is the product of the ideal sheaves generated by the factors. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsIntegralFlow.coeffsIn_integralClosurePow_span_lift_of_fixed
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 7, the flows of the chain: the rescaled lifted flow that fixes an element t preserves the integral closure of an ideal generated by elements mu with G T in the radical of mu, when membership in the closure is tested by multiplicative seminorms bounded by 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsIntegralFlow.coeffsIn_map_integralClosurePow_lift_of_fixed
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 7, the flows of the chain: for the boundary times a fixed element D, the rescaled lifted flow preserves the push-forward from an open set of the integral closure of an ideal sheaf whose stalks are generated by elements mu with D O_Z in the radical of mu, by the saturation argument. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.coeffsIn_span_lift_of_invariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 7, the axes of the torus: the lift of an axis preserves every ideal generated by elements mu with D O_Z in the radical of mu, for an invariant ideal D with principal nonzero stalks. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.coeffsIn_integralClosurePow_span_lift_of_invariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 7, the axes of the torus: the lift of an axis preserves the integral closure of such an ideal, when membership in the closure is tested by multiplicative seminorms bounded by 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.coeffsIn_map_integralClosurePow_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 7, the axes of the torus: the lift of an axis preserves the push-forward from an open set of the integral closure of an ideal sheaf whose stalks are generated by sections of an invariant invertible ideal, by the saturation argument. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isInvariant_cubeBoundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 7, the cube boundary is invariant, as the product of the boundary and the ideals of the coordinates, which are homogeneous. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coeffsIn_map_integralClosurePow_lift_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 7, the flows of a cube frame that come from the chain of the frame, rescaled by the boundary, preserve the push-forward of the integral closure of an ideal sheaf whose stalks are generated by sections of the cube boundary. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coeffsIn_map_integralClosurePow_lift_torus
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 7, the lifted axes of the torus of a cube frame preserve the push-forward of the integral closure of an ideal sheaf whose stalks are generated by sections of the cube boundary. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsSmall
       kind: definition
       status: proved
@@ -102473,26 +102453,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-1c of the plan for the proof of Statement F. Let u be an orthonormal p-basis of F and psi an isometric ring map from the bounded series over F to a spherically complete valued field E, with values in a closed subfield L in which the quotients of values of psi are dense. Then the images of the u_a and of the variables form an orthonormal p-basis of L. This is the closure of the field of fractions of the bounded series in an isometric embedding. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.isOrthonormalPBasis_of_forall_exp_eq_zero
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-1e3 of the plan for the proof of Statement F. A family of absolute value 1 whose monomials with exponents below p are all trivial is an orthonormal p-basis of a field in which every element is a p-th power. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.isOrthonormalPBasis_empty
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-1e3 of the plan for the proof of Statement F. The empty family is an orthonormal p-basis of a perfect valued field. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.isOrthonormalPBasis_of_expChar_one
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-1e3 of the plan for the proof of Statement F. In exponential characteristic 1, every family of absolute value 1 is an orthonormal 1-basis. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.IsOrthonormalPBasis.of_isImmediateSubfield'
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-1e3 of the plan for the proof of Statement F. An orthonormal p-basis of F stays an orthonormal p-basis of a spherically complete subfield immediate over F, for an exponential characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Model.exists_levelTowerBase
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-1e3 of the plan for the proof of Statement F. The base of a level tower: for a big isometric extension E of a perfect valued field P, quotient coordinates W in j variables and an isometric evaluation xi_1 of the bounded series in j variables that is the embedding on constants, there is a spherically complete subfield K'' of E, immediate over the field F generated by the values xi_1(g(W)), containing P, with the orthonormal p-basis u_i = xi_1(W_i), in which every nonzero element is approximated by quotients xi_1(g(W)) / xi_1(g''(W)). P has to be perfect; at the level tower it is algebraically closed. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.IsUnitBounded.unitNorm_mul
       kind: theorem
       status: proved
@@ -103165,26 +103125,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, third part, the full hull of a chart: the full hull of a chart is not contracted, since every hull variable X_m is lambda^(-1) (ex(t_(j+m)) - eta''(t_(j+m))). The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Model.exists_countableCover_const
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-3e of the plan for the proof of Statement F. The choice of the distance c of the countable covering: c at most 1/2, c q at most 1/2 and c K below D, for given q, K and D > 0. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Model.LevelTower.TaylorData.HullChart.valuation_pointHom_sub_le_mul
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-3e of the plan for the proof of Statement F. If the point z has |z_l| at most r and r is at most 1, the value ex(h)(z) of a hull series is within |eta''(h)| r of eta''(h). The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Model.LevelTower.TaylorData.HullChart.exists_hasValueAt_expand
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-3e of the plan for the proof of Statement F. For a state frame there is c > 0 such that every embedding phi of K into a big extension, within c |eta''(h)| of eta'' and equal to eta'' on the base field, is h to ex(h)(z) for a point z of the open unit polydisc. Proof by the primitive element of K over k(t) and the Krasner bound. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Model.LevelTower.TaylorData.HullChart.isCountablyCovering_fullHull
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-3e of the plan for the proof of Statement F. The full hull of a chart has countable covering, with the single embedding eta'' and the identity automorphism. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Model.LevelTower.TaylorData.exists_isCountablyCovering
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, item F26-3e of the plan for the proof of Statement F. There is a bound rho_0 > 0 on the radius of a chart such that the full hull of every chart within it has countable covering; rho_0 = 1 works. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.map_taylor
       kind: theorem
       status: proved
@@ -103669,103 +103609,3 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-1e2 of the plan for the proof of Statement F (node F26). If F <= L are subfields of a field E with a valuation v of rank at most one and L is immediate over F, then #L <= (#F + aleph0) ^ aleph0. Each x in L is reached at a countable stage by transfinite approximations s_alpha in L, with steps in F at successors and a fixed choice in an intersection of balls at limits, and the countable family of steps determines x. No spherical completeness is needed. This bounds the size of the spherically complete immediate field K'' of a level tower. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.prod_X_pow_mul_pow
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: the monomial X^d evaluated at X_i^q U_i is the monomial X^(q d) times the product of the U_i^(d_i). Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.eq_zero_of_subst_X_pow_mul_eq_zero
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: the substitution X_i to X_i^q U_i with q at least 1 and every U_i(0) a unit is injective on power series in finitely many variables. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.coeff_mem_span_coeff_subst
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: the coefficients of g lie in the ideal generated by the coefficients of g(X^q U) when q is at least 1 and every U_i(0) is a unit, by a triangular argument. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.coeff_subst_mem_span
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: the coefficients of a substitution of h lie in the ideal generated by the coefficients of h. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.constantCoeff_subst_of_finite
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: a substitution of series without constant terms in finitely many variables keeps the constant term. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.exists_one_add_X_pow_sub_one
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: in characteristic p, (1 + X_i)^e - 1 = X_i^q U_i with q a power of p and every U_i(0) a unit, for every e at least 1, with no condition that p does not divide e. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.map_units_zpow_eq
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: two ring maps that agree on a unit agree on its integer powers. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.monoUnitHom
-      kind: definition
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: the additive map from Z^r to the units of the power series ring sending a to the product of the (1 + X_(f i))^(a_i). Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.monoUnit_nsmul
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: the product of the (1 + X_(f i))^(n a_i) is the n-th power of the product of the (1 + X_(f i))^(a_i). Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.monoUnit_single
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: the product of the (1 + X_(f l))^(a_l) for the standard basis vector a at i is 1 + X_(f i). Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.units_map_monoUnit
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: a ring map g with g(1 + X_(f i)) = G(e_i) for an additive map G sends the product of the (1 + X_(f i))^(c_i) to G(c). Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.map_taylorCoeffIdeal_le_of_lattice
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: for a ring map phi of local rings with log charts, Taylor maps and lifts of p-bases, where the source has characteristic p and the lifting property, phi(e^a) is e^(A a) u^(j a) with B(A a) = e a, phi(y_l) is y_(iota l) u^(k_l), phi(b_m) is b_(iota'' m) and u is a lift b_mu outside the image of iota'', the image of Tc(J) generates an ideal contained in Tc(J R), for every e at least 1 and with no condition that p does not divide e. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.taylorCoeffIdeal_map_eq_of_lattice
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: in the situation of map_taylorCoeffIdeal_le_of_lattice with the target Noetherian, Tc(J R) = phi(Tc(J)) R, the other inclusion being Lemma 9.3.6. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.WallQuotient.HomChart.coe_zpow_eq_frac
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: the integer powers of the unit upsilon t^e of D_y are the fractions upsilon^j t^(j e). Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.WallQuotient.HomChart.latticeMul
-      kind: definition
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: the additive map c to phi^(-1)(e c) from the lattice of the chart of D_y to that of B_0. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.WallQuotient.HomChart.latticeMul_toMonoid
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: latticeMul sends the image of b in the monoid of the chart of D_y to e b. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.WallQuotient.HomChart.taylorCoeffIdeal_locMap_eq
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: (T2) of the paper proof of (A''): Tc_(D_y)(J D_y) = Tc_(B_0)(J) D_y for every ideal J of B_0, for the chart zeroChart of B_0 and the homogeneous chart of D_y, when B_0 has characteristic p and the lifting property and the lifts of a p-basis of D_y are the images of those of B_0 and the unit upsilon t^e. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.henselization_eq_of_le_henselizationField
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC-hens). Volume 10, Section 21.3 (map node SG0V10010K): two subfields of Omega, each contained in the henselization of the other, have the same henselization. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.FormalFlow.coe_eq_sum_map_coeff
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC-hens, H1). Volume 10, Section 21.3 (map node SG0V10010K): if alpha(f) is a polynomial of degree at most N and Q agrees with the realization at u on its coefficients, then f = sum_{e <= N} Q(coeff_e alpha(f)) (-u / (1 + gamma u))^e, by the law of the flow with constant gamma. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.FormalFlow.map_lawConst_eq
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC-hens). Volume 10, Section 21.3 (map node SG0V10010K): an embedding Q that agrees with the push Q_u on the local ring of a polynomial model fixes the law constant of the flow. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.FormalFlow.eq_sum_push_inverse
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC-hens, H1, with the single push variable u). Volume 10, Section 21.3 (map node SG0V10010K): for a polynomial model (t, theta, P) of a formal flow alpha with law constant gamma, a Gauss element u of radius c < 1 over L and an embedding Q that agrees with the push Q_u on the local ring of k[t, theta], each t_i equals sum_{e <= N} Q(coeff_e alpha(t_i)) (-u / (1 + gamma u))^e. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.FormalFlow.fieldRange_le_henselizationField
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC-hens, H2). Volume 10, Section 21.3 (map node SG0V10010K): for a polynomial model and an embedding Q that agrees with the push Q_u on the local ring of k[t, theta] and moves it by at most c < 1, Q(L) lies in the henselization of L(u): each Q(t_i) is a polynomial in u over L, and Q(theta) is a Hensel root near theta. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.FormalFlow.le_henselizationField_push
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC-hens, H2). Volume 10, Section 21.3 (map node SG0V10010K): under the hypotheses of eq_sum_push_inverse, L lies in the henselization of Q(L)(u): each t_i lies in Q(L)(u) by the inverse push, and theta is a Hensel root near Q(theta). The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.FormalFlow.henselization_push_eq
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC-hens, H2, with the single push variable u). Volume 10, Section 21.3 (map node SG0V10010K): under the hypotheses of eq_sum_push_inverse, L(u) and Q(L)(u) have the same henselization. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.FormalFlow.henselization_adjoin_push_eq
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC-hens, H2, with the single push variable u). Volume 10, Section 21.3 (map node SG0V10010K): under the hypotheses of eq_sum_push_inverse, L(a)(u) and Q(L)(a)(u) have the same henselization for every finite tuple a. The axioms are propext, Classical.choice and Quot.sound.'
