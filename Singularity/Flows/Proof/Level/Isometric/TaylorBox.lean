@@ -45,8 +45,8 @@ with `|G_m(0)| = M` and the largest total degree. Every other `e` with `c_(e,m) 
 total degree, so `|G_e(0)| < M`, and the coefficient at `m` has absolute value `M > δ`.
 
 The decomposition comes from iterating the `p`-basis: `x = ∑_α a_α^p τ^α` with `α` below `p`, and
-`a_α = ∑_f z_(α,f)^(p^N) τ^f` give `x = ∑_(α,f) z_(α,f)^(p^(N+1)) τ^(α + p f)`, and `(f, α) ↦ α + p f`
-is a bijection onto the exponents below `p^(N+1)`.
+`a_α = ∑_f z_(α,f)^(p^N) τ^f` give `x = ∑_(α,f) z_(α,f)^(p^(N+1)) τ^(α + p f)`, and the map
+`(f, α) ↦ α + p f` is a bijection onto the exponents below `p^(N+1)`.
 -/
 
 open MvPowerSeries NNReal
