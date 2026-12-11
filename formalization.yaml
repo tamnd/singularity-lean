@@ -99221,6 +99221,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, the control form of (C) in the plan for P2: for a map q of cube frames from X_T to X_S with T = S plus v, a stable s with s controlling a and b at w, and s O controlling the Rees ideal Xi = sum Xi_i O t^i at a point u of L_T over w on the slice |t|^N |b|^M = |a|^M, the ideal s controls the cleared substitution sum Xi_i^N a^(M i) b^(M (K - i)) at w. This is the inequality s controls r of clause 2 of P2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.controlsAt_mul_of_isGoodAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, item (M) of the plan for P2: on an integral normal Noetherian scheme of finite type over an F-finite field of characteristic p, for admissible I and K, if I K is good at w and I controls J at w, then I K controls J at w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.controlsAt_mul_of_isGoodAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, item (M) of the plan for P2 on a cube (X_S, pi_S) of a link frame over an F-finite field: if I K is good at w and I controls J at w, then I K controls J at w. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel
       kind: definition
       status: proved
