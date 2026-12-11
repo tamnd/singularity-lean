@@ -33,8 +33,10 @@ by the value: `|D^(I) g| ≤ |g|`.
 
 ## Main results
 
-* `Singularity.IsRingPBasis.ringHom_mvPowerSeries_ext`: ring maps `K → P[[X]]` with the same
-  constant terms that agree on a `p`-basis are equal.
+* `Singularity.ringHom_mvPowerSeries_ext_of_mem` and
+  `Singularity.IsRingPBasis.ringHom_mvPowerSeries_ext`: ring maps `K → P[[X]]` with the same
+  constant terms that agree on elements `x` with `K = K^p[x]`, for instance a `p`-basis, are
+  equal.
 * `Singularity.IsRingPBasis.eq_taylorMap`: the Taylor map is the only ring map with constant
   terms `f` and `x_i ↦ f(x_i) + X_i`.
 * `Singularity.IsRingPBasis.eq_subst_taylorMap`: a ring map with constant terms `f` and
@@ -64,9 +66,9 @@ section Unique
 variable {K P : Type*} [CommRing K] [CommRing P] {p : ℕ} [hp : Fact p.Prime] [CharP K p]
   [CharP P p] {ι σ : Type*} [Fintype ι] [DecidableEq ι] {x : ι → K}
 
-/-- Two ring maps `K → P[[X]]` with the same constant terms that agree on a `p`-basis of `K` are
-equal. -/
-theorem IsRingPBasis.ringHom_mvPowerSeries_ext (hx : IsRingPBasis p x)
+/-- Two ring maps `K → P[[X]]` with the same constant terms that agree on elements `x` with
+`K = K^p[x]`, for instance a `p`-basis of `K`, are equal. -/
+theorem ringHom_mvPowerSeries_ext_of_mem (hx : ∀ g, g ∈ frobeniusAdjoin p x)
     {α β : K →+* MvPowerSeries σ P} (h0 : ∀ g, constantCoeff (α g) = constantCoeff (β g))
     (h1 : ∀ i, α (x i) = β (x i)) : α = β := by
   have : CharP (MvPowerSeries σ P) p :=
@@ -82,7 +84,7 @@ theorem IsRingPBasis.ringHom_mvPowerSeries_ext (hx : IsRingPBasis p x)
       exact h0 g
     | succ n ih =>
       intro g
-      obtain ⟨c, hc⟩ := mem_frobeniusAdjoin.mp (hx.mem g)
+      obtain ⟨c, hc⟩ := mem_frobeniusAdjoin.mp (hx g)
       rw [hc, map_sum, map_sum, ← Finset.sum_sub_distrib]
       refine Ideal.sum_mem _ fun e _ => ?_
       rw [map_mul, map_mul, map_pow, map_pow, hmon, ← sub_mul, ← sub_pow_char]
@@ -90,6 +92,13 @@ theorem IsRingPBasis.ringHom_mvPowerSeries_ext (hx : IsRingPBasis p x)
       nlinarith [hp.out.two_le]
   exact RingHom.ext fun g => sub_eq_zero.mp (eq_zero_of_forall_mem_orderIdeal fun n =>
     orderIdeal_anti (Nat.le_succ n) (key n g))
+
+/-- Two ring maps `K → P[[X]]` with the same constant terms that agree on a `p`-basis of `K` are
+equal. -/
+theorem IsRingPBasis.ringHom_mvPowerSeries_ext (hx : IsRingPBasis p x)
+    {α β : K →+* MvPowerSeries σ P} (h0 : ∀ g, constantCoeff (α g) = constantCoeff (β g))
+    (h1 : ∀ i, α (x i) = β (x i)) : α = β :=
+  ringHom_mvPowerSeries_ext_of_mem hx.mem h0 h1
 
 end Unique
 
