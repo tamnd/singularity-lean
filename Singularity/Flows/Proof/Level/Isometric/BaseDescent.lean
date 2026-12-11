@@ -119,6 +119,19 @@ end TaylorData
 
 end LevelTower
 
+variable (k : Type u) [Field k] (p : ℕ)
+
+/-- **Automorphism lifts** (step F26-8 of item F26). When `W', β'` are quotient coordinates of the model `S'` of Taylor data over a level model, isometries fixing `η'(K)` lift to automorphisms of the tangent polydisc. The exponent `p` is prime, and the large field `P` is algebraically closed of characteristic `p`, hence perfect. -/
+theorem taylorDataAutomorphismLift : TaylorDataAutomorphismLift k p := by
+  intro K _ _ _ v n t s j hj P _ _ w η κ S W β hS E _ L Y hq
+  have hp : Fact p.Prime :=
+    ⟨(expChar_is_prime_or_one E.Q p).resolve_right (CharP.char_ne_one (R := K) p)⟩
+  have : CharP P p := charP_of_injective_ringHom (f := η.toRingHom) η.toRingHom.injective p
+  have : ExpChar P p := (expChar_prime_iff (R := P) hp.out).mpr inferInstance
+  have := hS.isLarge.isAlgClosed
+  have : PerfectRing P p := PerfectField.toPerfectRing p
+  exact Y.automorphismLift_of_isQuotientCoordinates hS.stateFrame hq
+
 end Model
 
 end Singularity

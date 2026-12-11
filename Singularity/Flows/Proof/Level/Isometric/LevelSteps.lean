@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Flows.Proof.Level.Isometric.AutomorphismIntegral
+import Singularity.Flows.Proof.Level.Isometric.BaseDescent
 import Singularity.Flows.Proof.Level.Isometric.PerfectCore
 import Singularity.Flows.Proof.Level.Isometric.SimpleRoot
 import Singularity.Flows.Proof.Level.Isometric.SmallBaseChange
@@ -16,7 +16,8 @@ This file belongs to item F26 of the plan for Statement F (issue #1434). It prov
 `Singularity.Model.ExistsIsometricLevel` of the descent from the steps still open
 (`Singularity.Model.IsometricLevelSteps`, stated in `Level/IsometricDefs.lean`) and
 `Singularity.Model.ExistsHullOfModel`. The proved steps are used directly and are no longer fields
-of the steps: `TaylorDataHenselApproximation` (`Singularity.Model.taylorDataHenselApproximation`),
+of the steps: `TaylorDataAutomorphismLift` (`Singularity.Model.taylorDataAutomorphismLift`),
+`TaylorDataHenselApproximation` (`Singularity.Model.taylorDataHenselApproximation`),
 `ExistsSmallBaseChange` (`Singularity.Model.existsSmallBaseChange`), `ExistsTaylorData`
 (`Singularity.Model.existsTaylorData`), `LevelTowerResiduePerfectCore`
 (`Singularity.Model.levelTowerResiduePerfectCore`) and `BaseFieldTranscendence`
@@ -40,9 +41,9 @@ variable {k : Type u} [Field k] {p : ℕ}
 
 /-- **Isometric level data from the steps** (item F26, part 0). The steps and the hulls of models
 give the input `Singularity.Model.ExistsIsometricLevel`. The proved steps
-`TaylorDataHenselApproximation`, `ExistsSmallBaseChange`, `ExistsTaylorData`,
-`LevelTowerResiduePerfectCore` and `BaseFieldTranscendence` are not fields of the steps: they are
-used directly as theorems.
+`TaylorDataAutomorphismLift`, `TaylorDataHenselApproximation`, `ExistsSmallBaseChange`,
+`ExistsTaylorData`, `LevelTowerResiduePerfectCore` and `BaseFieldTranscendence` are not fields of
+the steps: they are used directly as theorems.
 
 The model is first base changed to a big extension `E₀` in which `η(K)` is small; this model
 `S₀` is the model of the level data over its second large field. The full hull step gives a big
@@ -80,8 +81,8 @@ theorem existsIsometricLevel_of_steps (h : IsometricLevelSteps k p)
     W₀ β₀ hS₀ hD' E' L' Y'
   have hs := h.taylorDataProjectionSurjective K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
     hS₀ E' L' Y'
-  have ha := h.taylorDataAutomorphismLift K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀
-    E' L' Y' hQ'
+  have ha := taylorDataAutomorphismLift k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
+    hS₀ E' L' Y' hQ'
   have hg := taylorDataHenselApproximation k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
     hS₀ E' L'
   obtain ⟨Z, hC, hN⟩ := hfull E' (e₃.comp e₂) (fun x => by rw [AlgHom.comp_apply, he₃, he₂])

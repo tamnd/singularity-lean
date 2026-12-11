@@ -2118,11 +2118,11 @@ status:
     - name: Singularity.Model.IsometricLevelSteps
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the eight steps of the input ExistsIsometricLevel still taken as hypotheses: level towers, the state of Taylor data, projections, automorphism lifts, the hull of the model, the full hull, independent coordinates and orthonormality over the base. The base field transcendence, the small base change, the existence of Taylor data, Hensel approximation and the residue perfect core are proved and are not fields.'
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the seven steps of the input ExistsIsometricLevel still taken as hypotheses: level towers, the state of Taylor data, projections, the hull of the model, the full hull, independent coordinates and orthonormality over the base. The base field transcendence, the small base change, the existence of Taylor data, automorphism lifts, Hensel approximation and the residue perfect core are proved and are not fields.'
     - name: Singularity.Model.existsIsometricLevel_of_steps
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the input ExistsIsometricLevel of the descent follows from the eight steps of IsometricLevelSteps and ExistsHullOfModel, with the proved steps taken from theorems: Hensel approximation (taylorDataHenselApproximation, step F26-11), the small base change (existsSmallBaseChange), Taylor data (existsTaylorData, step F26-2), the residue perfect core (levelTowerResiduePerfectCore, step F26-7) and the base field transcendence (baseFieldTranscendence), applying the hull of the model to the Taylor model and moving to a larger level tower.'
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the input ExistsIsometricLevel of the descent follows from the seven steps of IsometricLevelSteps and ExistsHullOfModel, with the proved steps taken from theorems: automorphism lifts (taylorDataAutomorphismLift, step F26-8), Hensel approximation (taylorDataHenselApproximation, step F26-11), the small base change (existsSmallBaseChange), Taylor data (existsTaylorData, step F26-2), the residue perfect core (levelTowerResiduePerfectCore, step F26-7) and the base field transcendence (baseFieldTranscendence), applying the hull of the model to the Taylor model and moving to a larger level tower.'
     - name: Singularity.IsRingPBasis.ringHom_mvPowerSeries_ext
       kind: theorem
       status: proved
@@ -2619,6 +2619,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: over a state frame, when W'', beta'' are quotient coordinates of the model S'' of Taylor data, the Taylor data have automorphism lifts.'
+    - name: Singularity.Model.taylorDataAutomorphismLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part d: the step TaylorDataAutomorphismLift holds, so Taylor data over a level model whose W'', beta'' are quotient coordinates of S'' have automorphism lifts, which completes F26-8.'
     - name: Singularity.Model.LevelTower.TaylorData.det_coeff_taylor_η't_ne_zero
       kind: theorem
       status: proved
