@@ -97,7 +97,7 @@ theorem coeff_mul_pow_char (y : P⟦X⟧) (d : ℕ) : coeff (p * d) (y ^ p) = co
 omit [IsUltrametricDist P] in
 /-- If `F` is `p`-reduced, `y^p - π^(p-1) y = F` and `|y_m| r^m → 0`, then every term
 `|y_d| r^d` with `d ≥ 1` is less than `|π|`. -/
-theorem norm_coeff_mul_pow_lt_of_isPReduced (hr : 0 ≤ r) {π : P} (hπ : π ≠ 0) {F y : P⟦X⟧}
+theorem norm_coeff_mul_pow_lt_of_isPReduced {π : P} (hπ : π ≠ 0) {F y : P⟦X⟧}
     (hF : IsPReduced p F) (hy : y ^ p - C (π ^ (p - 1)) * y = F)
     (hyt : Tendsto (fun m => ‖coeff m y‖ * r ^ m) atTop (𝓝 0)) {d : ℕ} (hd : d ≠ 0) :
     ‖coeff d y‖ * r ^ d < ‖π‖ := by
@@ -158,7 +158,7 @@ theorem exists_pow_sub_C_mul_eq_iff_of_isPReduced [IsAlgClosed P] (hr : 0 ≤ r)
       have hFn : coeff n F = -(π ^ (p - 1) * coeff n y) := by
         rw [← hy, map_sub, coeff_C_mul, hpow, coeff_map,
           coeff_expand_of_not_dvd p hp.out.ne_zero y hdvd, map_zero, zero_sub]
-      have hyn := norm_coeff_mul_pow_lt_of_isPReduced hr hπ hF hy hyt hn
+      have hyn := norm_coeff_mul_pow_lt_of_isPReduced hπ hF hy hyt hn
       rw [hFn, norm_neg, norm_mul, norm_pow, mul_assoc, ← pow_sub_one_mul hp.out.ne_zero]
       exact mul_lt_mul_of_pos_left hyn (pow_pos (norm_pos_iff.2 hπ) _)
 
