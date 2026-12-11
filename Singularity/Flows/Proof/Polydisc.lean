@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Polydisc.AlgHomExt
 import Singularity.Flows.Proof.Polydisc.Eval
 import Singularity.Flows.Proof.Polydisc.Inverse
 import Singularity.Flows.Proof.Polydisc.Reduction
@@ -18,5 +19,7 @@ is in `Polydisc/Eval.lean` (item F6), the substitution of bounded series into bo
 `Polydisc/Subst.lean` (item F7), the formal inverse function theorem with the norm bound of the
 inverse is in `Polydisc/Inverse.lean` (item F8), and the reduction of restricted series of norm at
 most `1` to polynomials over the residue field, with the Tate algebra a domain, is in
-`Polydisc/Reduction.lean` (item F9).
+`Polydisc/Reduction.lean` (item F9). The uniqueness of algebra maps from a field into power series
+with given constant terms and given values on a separating transcendence basis is in
+`Polydisc/AlgHomExt.lean` (step F26-3c).
 -/
