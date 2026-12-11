@@ -120,6 +120,7 @@ theorem pos_of_dotProduct_eq {ℓ : Fin C_B.rank → ℤ} {μ : Fin C_A.rank →
 variable [IsNoetherianRing A] [IsNoetherianRing B] {p : ℕ} [Fact p.Prime] (hp : (p : A) = 0)
 include hp
 
+omit [IsNoetherianRing A] in
 /-- The leading part of `φ f` along `ℓ` is the image of the leading part of `f` along `μ = ℓ ∘ h`:
 if `f ∈ J_μ(t)` and `f ∉ J_μ(t + 1)`, then `φ f ∉ J_ℓ(t + 1)`, under the comparison condition. -/
 theorem map_notMem_formIdeal (hφ : ∀ a, φ (C_A.mono a) = ε a * C_B.mono (h a))
@@ -196,15 +197,15 @@ theorem isLeadingInjective_of_level_map_eq (hφ : ∀ a, φ (C_A.mono a) = ε a 
   let _ : Algebra (ZMod p) B := ZMod.algebra B p
   have hμpos := pos_of_dotProduct_eq hμ hℓ hh
   rintro s r hs ⟨a₀, ha₀s, ha₀⟩ hS
-  set t := μ ⬝ᵥ (a₀ : Fin C_A.rank → ℤ) with ht
+  obtain ⟨t, ht⟩ : ∃ t, μ ⬝ᵥ (a₀ : Fin C_A.rank → ℤ) = t := ⟨_, rfl⟩
   have hst : ∀ a ∈ s, μ ⬝ᵥ (a : Fin C_A.rank → ℤ) = t := fun a ha => by
-    rw [hμ a, hμ a₀, hs a ha a₀ ha₀s]
+    rw [hμ a, hs a ha a₀ ha₀s, ← hμ a₀, ht]
   have hfmem : ∑ a ∈ s, C_A.mono a * r a ∈ C_A.formIdeal μ t :=
     sum_mem fun a ha => Ideal.mul_mem_right _ _ (mono_mem_formIdeal (hst a ha).ge)
   have hfnot : ∑ a ∈ s, C_A.mono a * r a ∉ C_A.formIdeal μ (t + 1) := by
     intro H
     have := sum_mem_boundaryIdeal hμpos (ZMod p) s (fun a => a) r hst H a₀
-    rw [Finset.filter_eq', if_pos ha₀s, Finset.sum_singleton] at this
+    simp only [Finset.filter_eq', ha₀s, ↓reduceIte, Finset.sum_singleton] at this
     exact ha₀ this
   have hf0 : ∑ a ∈ s, C_A.mono a * r a ≠ 0 := fun h0 => hfnot (h0 ▸ zero_mem _)
   have hlevA := level_eq hμpos (ZMod p) hfmem hfnot
@@ -216,7 +217,7 @@ theorem isLeadingInjective_of_level_map_eq (hφ : ∀ a, φ (C_A.mono a) = ε a 
     ring
   have hmemB : φ (∑ a ∈ s, C_A.mono a * r a) ∈ C_B.formIdeal ℓ (t + 1) := by
     rw [e]
-    refine mul_mem_formIdeal (mono_mem_formIdeal (hμ a₀).ge)
+    refine mul_mem_formIdeal (mono_mem_formIdeal ((hμ a₀).symm.trans ht).ge)
       (boundaryIdeal_le_formIdeal hℓ hS)
   have hφ0 : φ (∑ a ∈ s, C_A.mono a * r a) ≠ 0 := fun h0 =>
     hf0 (hinj (h0.trans (map_zero φ).symm))
