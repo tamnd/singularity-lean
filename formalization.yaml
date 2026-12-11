@@ -843,6 +843,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 4: step 4 of the initial model holds: the matrices A_c have a limit B = A_c M_c with M_c unitary up to c.'
+    - name: Singularity.Model.substComp
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 5: the composite f(g) of two tuples of power series, the tuple of the f_i(g).'
+    - name: Singularity.Model.seriesLinearPart
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 5: the matrix of the linear terms of a tuple of power series.'
+    - name: Singularity.Model.HasLinearPart
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 5: each f_i minus the linear substitution of the row i of M has order at least 2.'
+    - name: Singularity.Model.isAlmostAutomorphism_of_tangent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 5: a tuple tangent to the identity whose coefficients of degree d are at most theta^(d - 1) is a theta-automorphism.'
+    - name: Singularity.Model.exists_normalizing
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 5: over a spherically complete field, tuples Q_i tangent to the identity with Q_j = V(Q_i) for suitable V have a tuple F tangent to the identity with the coefficients of degree d of each Q_i(F) at most theta_i^(d - 1).'
+    - name: Singularity.Model.existsLimitSubstitution_of_linearPart
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 5: step 4 of the initial model implies step 5: the limit linear part gives the limit substitution.'
     - name: Singularity.Model.transition
       kind: definition
       status: proved
