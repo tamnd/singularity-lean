@@ -2211,6 +2211,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-12: the step BaseFieldTranscendence holds: K has transcendence degree n - j over k(t_0, ..., t_(j-1)), n is the transcendence degree of K over k, and K is separable over the field generated over k(t_0, ..., t_(j-1)) by t_j, ..., t_(n-1).'
+    - name: Singularity.Model.exists_independent_of_reduction
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-10, the core: over any valued field, if series v_1, ..., v_r in m variables with integral coefficients give every variable X_l as an integral polynomial in the v_s up to coefficients of absolute value below 1, then some m of the v_s are independent on the unit polydisc: every coefficient of a polynomial G is at most the sup norm of G at them. The reductions of the v_s generate a domain over the residue field that contains every X_l, and a transcendence basis inside them has at least m members.'
+    - name: Singularity.Model.fullHullIndependentCoordinates
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-10: the step FullHullIndependentCoordinates holds: a full hull that is not contracted has independent coordinates, given by n - j of the combinations of the hull series that generate the hull variables.'
     - name: Singularity.Model.existsSmallBaseChange
       kind: theorem
       status: proved
