@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Level.Isometric.BaseChange
+import Singularity.Flows.Proof.Level.Isometric.Finite
 import Singularity.Flows.Proof.Level.Isometric.Immediate
 import Singularity.Flows.Proof.Level.Isometric.SupField
 import Singularity.Flows.Proof.Level.Isometric.TaylorMap
@@ -11,5 +12,5 @@ import Singularity.Flows.Proof.Level.Isometric.Transcendence
 /-!
 # Isometric level data
 
-The proofs of the steps of isometric level data stated in `Level/IsometricDefs.lean`: Taylor maps of subfields with values in power series over a big extension, their uniqueness, their coordinate changes and their coefficient bounds (`Isometric/TaylorMap.lean`), maximal immediate subfields of a spherically complete algebraically closed field, which are spherically complete and keep orthonormal `p`-bases (`Isometric/Immediate.lean`), sup norms of bounded series, which quotient coordinates keep, and orthonormal `p`-bases of the field of fractions of the bounded series and of its closures (`Isometric/SupField.lean`), the transcendence facts of the base field `k(t_0, ..., t_{j-1})` of a level (`Isometric/Transcendence.lean`), and fibre and quotient coordinates of base changes of a model to a big extension (`Isometric/BaseChange.lean`).
+The proofs of the steps of isometric level data stated in `Level/IsometricDefs.lean`: Taylor maps of subfields with values in power series over a big extension, their uniqueness, their coordinate changes and their coefficient bounds (`Isometric/TaylorMap.lean`), maximal immediate subfields of a spherically complete algebraically closed field, which are spherically complete and keep orthonormal `p`-bases (`Isometric/Immediate.lean`), sup norms of bounded series, which quotient coordinates keep, and orthonormal `p`-bases of the field of fractions of the bounded series and of its closures (`Isometric/SupField.lean`), the transcendence facts of the base field `k(t_0, ..., t_{j-1})` of a level (`Isometric/Transcendence.lean`), fibre and quotient coordinates of base changes of a model to a big extension (`Isometric/BaseChange.lean`), and the field of the base variables over the field of the quotient coordinates: a finite orthonormal basis, spherical completeness and the orthonormal `p`-basis of the base variables (`Isometric/Finite.lean`).
 -/
