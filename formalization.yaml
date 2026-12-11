@@ -103057,3 +103057,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: item SC-ext: an isometric k-isomorphism sigma : M -> M of intermediate fields of Omega = HahnSeries R kappa extends to exactly one isometric k-isomorphism of henselizationField M onto henselizationField M that agrees with sigma on M. It sends f to the limit of sigma(c) as c in M tends to f, and needs no algebraic closedness of kappa. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.IsMapModel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-4 of the plan for the proof of Statement F (part 2). A model over the composite of the generic embedding with an isometric embedding is an image model of the model of Taylor data when it expands the same subfield and its virtual coordinates are the images of those of the model.'
+    - name: Singularity.Model.LevelTower.TaylorData.map
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-4 of the plan for the proof of Statement F (part 2). Taylor data of a level tower in E give Taylor data of the image tower in E2 along an isometric k-embedding of E in E2 over P, with any image model of their model: the Taylor maps are conjugated by the isomorphisms of the fields with their images and every series is mapped.'
+    - name: Singularity.Model.existsSmoothModelHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-4 of the plan for the proof of Statement F (part 2). The step ExistsSmoothModelHull: the Taylor data are carried to the big extension of a base change of their model with hulls, which is an image model, so the carried data have these hulls. The axioms are propext, Classical.choice and Quot.sound.'
