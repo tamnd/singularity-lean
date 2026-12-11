@@ -950,7 +950,11 @@ status:
     - name: Singularity.Model.ExistsHullOfModel
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F20: over a large field, a model at level j with fibre coordinates has, after base change to a big isometric extension, a polydisc hull of its subfield over the base field in n - j variables lying over the restriction of the model to the fibre. Restated without the hull of K extending it, which need not hold for models on proper subfields.'
+      note: 'Milestone M4, issue #1434. Statement F, item F20: over a large field, a model at level j with fibre coordinates has, after base change to a big isometric extension, a polydisc hull of its subfield over the base field in n - j variables lying over the restriction of the model to the fibre. Restated without the hull of K extending it, which need not hold for models on proper subfields. Restated again: one hull for each radius |pi| < 1, over the fibre restriction shrunk to that radius, since a hull forces a uniform strict bound on the nonconstant coefficients that virtual coordinates do not give.'
+    - name: Singularity.Model.PowerSeriesModel.IsFibreHull
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: a polydisc hull lies over the restriction of the virtual coordinates of a model to the fibre over the origin, shrunk to the polydisc of radius |pi|.'
     - name: Singularity.Model.exists_hull_of_le
       kind: theorem
       status: proved

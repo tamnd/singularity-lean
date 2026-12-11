@@ -30,8 +30,8 @@ field `(P, w)`, with fibre coordinates and quotient coordinates `W` of the kind 
 * `TaylorData.ProjectionSurjective`, `TaylorData.AutomorphismLift` and
   `LevelTower.HenselApproximation`: the remaining fields of a tangent setting, which assemble
   with the data into `TaylorData.toTangentSetting`.
-* `TaylorData.SmoothModelHull`: a polydisc hull of the subfield of `S'`, over the fibre
-  restriction of its virtual coordinates.
+* `TaylorData.SmoothModelHull`: polydisc hulls of the subfield of `S'`, over the fibre
+  restriction of its virtual coordinates shrunk to each radius below `1`.
 * `TaylorData.FullHull`: a polydisc hull of `K` with the map from the tangent polydisc, with
   `FullHull.HasIndependentCoordinates` and `FullHull.IsCountablyCovering`.
 
@@ -46,8 +46,8 @@ field `(P, w)`, with fibre coordinates and quotient coordinates `W` of the kind 
   coordinates of the data, of the kind `κ`.
 * `TaylorDataProjectionSurjective`, `TaylorDataAutomorphismLift` and
   `TaylorDataHenselApproximation`: the remaining fields of the tangent setting.
-* `ExistsSmoothModelHull`: a hull of the base change of `S` given by
-  `Singularity.Model.ExistsHullOfModel` gives a hull of `S'`.
+* `ExistsSmoothModelHull`: hulls of the base change of `S` given by
+  `Singularity.Model.ExistsHullOfModel` give hulls of `S'`.
 * `ExistsCountableFullHull`: after a further extension, Taylor data have a full hull with countable
   hull parametrization.
 * `FullHullIndependentCoordinates`: full hulls have independent coordinates.
@@ -343,20 +343,22 @@ def toTangentSetting (hP : IsLargeValuedField k w) (hs : Y.ProjectionSurjective)
 
 variable (Y)
 
-/-- A polydisc hull of the subfield of the model `S'` of Taylor data over the base field in
-`n - j` variables, over the restriction of the virtual coordinates of `S'` to the fibre over the
-origin, which keeps the sup norms of combinations over `Kj` that are orthonormal in `E`. -/
+/-- Polydisc hulls of the subfield of the model `S'` of Taylor data over the base field in
+`n - j` variables, one for each `π` with `0 < |π| < 1`, over the restriction of the virtual
+coordinates of `S'` to the fibre over the origin shrunk to radius `|π|`
+(`Singularity.Model.PowerSeriesModel.IsFibreHull`), which keep the sup norms of combinations over
+`Kj` that are orthonormal in `E`. -/
 structure SmoothModelHull where
-  /-- The hull of the subfield of `S'`. -/
-  Hj : PolydiscHull E.val L.η' Y.S'.M (baseField k t j) (n - j)
-  isHullOver_Hj : ∃ (e : Fin (n - j) ≃ FibreIndex n j)
-    (Ψ : Y.S'.M →ₐ[k] MvPowerSeries (Fin (n - j)) E.Q), IsHullOver E.val Hj Ψ ∧
-      ∀ h I, coeff I (Ψ h) = coeff (Finsupp.mapDomain (fun l => (e l).1) I) (Y.S'.Φ h)
-  unitNorm_Hj : ∀ (r : ℕ) (h : Fin r → Y.S'.M) (A : Matrix (Fin r) (Fin r) L.Kj),
+  /-- The hulls of the subfield of `S'`. -/
+  Hj : ∀ π : E.Q, 0 < E.val π → E.val π < 1 →
+    PolydiscHull E.val L.η' Y.S'.M (baseField k t j) (n - j)
+  isFibreHull_Hj : ∀ π (hπ : 0 < E.val π) (hπ' : E.val π < 1), Y.S'.IsFibreHull π (Hj π hπ hπ')
+  unitNorm_Hj : ∀ π (hπ : 0 < E.val π) (hπ' : E.val π < 1) (r : ℕ) (h : Fin r → Y.S'.M)
+    (A : Matrix (Fin r) (Fin r) L.Kj),
     (∀ (y : Fin r → L.Kj) a, E.val (y a : E.Q) ≤
       E.val (∑ b, (y b : E.Q) * ∑ l, (A b l : E.Q) * L.η' (h l))) →
       ∀ (y : Fin r → E.Q) a, (E.val (y a) : ℝ) ≤
-        unitNorm E.val (∑ b, y b • ∑ l, (A b l : E.Q) • Hj.ex (h l))
+        unitNorm E.val (∑ b, y b • ∑ l, (A b l : E.Q) • (Hj π hπ hπ').ex (h l))
 
 /-- A polydisc hull of `K` over the base field in `n - j` variables, with a map from the tangent
 polydisc to the hull polydisc sending the Taylor series of `η'(h)` to the hull series of `h` and
@@ -514,21 +516,19 @@ def TaylorDataHenselApproximation : Prop :=
       L.HenselApproximation
 
 variable {k p} in
-/-- The model `S` has, over the big extension `E₁`, a base change with a hull over the base field
-lying over the fibre restriction of its virtual coordinates: the conclusion of
-`Singularity.Model.ExistsHullOfModel` at `E₁`. -/
+/-- The model `S` has, over the big extension `E₁`, a base change with hulls over the base field
+lying over the fibre restriction of its virtual coordinates shrunk to every radius `|π| < 1`: the
+conclusion of `Singularity.Model.ExistsHullOfModel` at `E₁`. -/
 def PowerSeriesModel.HasHullOver {K P : Type u} [Field K] [Field P] [Algebra k K] [Algebra k P]
     {w : Valuation P ℝ≥0} {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
     (S : PowerSeriesModel p w η t j) (E₁ : BigIsometricExtension k w) : Prop :=
-  ∃ (S₁ : PowerSeriesModel p E₁.val (E₁.i.comp η) t j)
-    (H : PolydiscHull E₁.val (E₁.i.comp η) S₁.M (baseField k t j) (n - j)),
-    S.IsBaseChange E₁ S₁ ∧ ∃ (e : Fin (n - j) ≃ FibreIndex n j)
-      (Ψ : S₁.M →ₐ[k] MvPowerSeries (Fin (n - j)) E₁.Q), IsHullOver E₁.val H Ψ ∧
-        ∀ h I, coeff I (Ψ h) = coeff (Finsupp.mapDomain (fun l => (e l).1) I) (S₁.Φ h)
+  ∃ S₁ : PowerSeriesModel p E₁.val (E₁.i.comp η) t j, S.IsBaseChange E₁ S₁ ∧
+    ∀ π : E₁.Q, 0 < E₁.val π → E₁.val π < 1 →
+      ∃ H : PolydiscHull E₁.val (E₁.i.comp η) S₁.M (baseField k t j) (n - j), S₁.IsFibreHull π H
 
 /-- **The hull of the model** (step of item F26). A hull of a base change of `S` to a big
-extension `E₁`, carried to a larger big extension `E`, gives a hull of the model `S'` of Taylor
-data in `E`. -/
+extension `E₁`, one for each radius, carried to a larger big extension `E`, give hulls of the
+model `S'` of Taylor data in `E`. -/
 def ExistsSmoothModelHull : Prop :=
   ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
     (t : Fin n → K) (s j : ℕ) (hj : j ≤ n) (P : Type u) [Field P] [Algebra k P]
@@ -683,7 +683,7 @@ def TaylorData.toLevelData (Y : L.TaylorData) (hP : IsLargeValuedField k w)
   valuation_coeff_tay'_le := Y.valuation_coeff_tay'_le
   taylor_eq_subst_base := Y.taylor_eq_subst_base
   Hj := V.Hj
-  isHullOver_Hj := V.isHullOver_Hj
+  isFibreHull_Hj := V.isFibreHull_Hj
   unitNorm_Hj := V.unitNorm_Hj
 
 end LevelTower
@@ -708,9 +708,7 @@ theorem existsIsometricLevel_of_steps (h : IsometricLevelSteps k p)
     rw [AlgHom.comp_apply, E₀.val_i, hη]
   have hS₀ : IsLevelModel k p v E₀.val (E₀.i.comp η) t s j hj κ S₀ W₀ β₀ :=
     ⟨hfr, hsj, E₀.isLarge, hη₀, hF₀, hQ₀⟩
-  obtain ⟨E₁, S₁, H, hS₁, hH₁⟩ :=
-    hH K v t s j hfr hsj E₀.Q E₀.val (E₀.i.comp η) E₀.isLarge hη₀ S₀ hF₀
-  have hhull : S₀.HasHullOver E₁ := ⟨S₁, H, hS₁, hH₁⟩
+  obtain ⟨E₁, hhull⟩ := hH K v t s j hfr hsj E₀.Q E₀.val (E₀.i.comp η) E₀.isLarge hη₀ S₀ hF₀
   obtain ⟨E₂, e₁, he₁, hc₁, hfull⟩ :=
     h.existsCountableFullHull K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ E₁
   obtain ⟨E, _, e₂, he₂, hc₂, ⟨L⟩⟩ :=
