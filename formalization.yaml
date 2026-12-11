@@ -83807,12 +83807,12 @@ status:
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.3.3(b) of the handbook, last claim: if rho is attained, pot(F, U, psi) = q m(psi, a, r) for these r. Assumes Omega algebraically closed and uses Theorem 15.3.5 (exists_frobeniusBarycentre).'
     - name: Singularity.Monomialization.StatementOIn
       kind: statement
-      status: open
-      note: 'Milestone M3, issue #1433. Volume 10, Statement 16.5.6 of the handbook, Statement O, the outside step, in transcendence degree d in one big field. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Statement 16.5.6 of the handbook, Statement O, the outside step, in transcendence degree d in one big field. This is a definition of a proposition. Proved for Omega algebraically closed and k of characteristic p, a prime, in every transcendence degree d, as statementOIn_of_isAlgClosed (item O7). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.StatementO
       kind: statement
-      status: open
-      note: 'Milestone M3, issue #1433. Volume 10, Statement 16.5.6 of the handbook, Statement O in transcendence degree d over k, in every big field of Proposition 14.1.1. Used as a hypothesis of Theorems 22.1.3 and 22.1.4. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Statement 16.5.6 of the handbook, Statement O in transcendence degree d over k, in every big field of Proposition 14.1.1. Used as a hypothesis of Theorems 22.1.3 and 22.1.4. This is a definition of a proposition. Proved over a perfect field k of characteristic p, a prime, in every transcendence degree d, as statementO_of_perfect (item O7), from statementOIn_of_isAlgClosed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.StatementXIn
       kind: statement
       status: open
@@ -87600,15 +87600,15 @@ status:
     - name: Singularity.Monomialization.monomializationRatRank_of_perfect_of_statementT
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item M1. Volume 10, Theorem 17.5.1 of the handbook for one n from Statement T_n alone: over a perfect field k of characteristic p, T_n gives M_n(k) in the form of the book, from monomializationRatRank_of_perfect. Statements O and X over perfect fields of characteristic p in every transcendence degree are the explicit hypotheses hO and hX, whose types are those of statementO_of_perfect (item O7) and statementX_of_perfect (item W12), so they go once those are proved.'
+      note: 'Milestone M3, issue #1433, item M1. Volume 10, Theorem 17.5.1 of the handbook for one n from Statement T_n alone: over a perfect field k of characteristic p, T_n gives M_n(k) in the form of the book, from monomializationRatRank_of_perfect. Statement O comes from statementO_of_perfect (item O7). Statement X over perfect fields of characteristic p in every transcendence degree is the explicit hypothesis hX, whose type is that of statementX_of_perfect (item W12), so it goes once that is proved.'
     - name: Singularity.Monomialization.monomialization_of_perfect_of_statementT
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item M1. Volume 10, Theorem 17.5.1 for one n from Statement T_n alone, in the weaker form RankOneMonomializationOver. Statements O and X over perfect fields of characteristic p in every transcendence degree are the explicit hypotheses hO and hX, whose types are those of statementO_of_perfect (item O7) and statementX_of_perfect (item W12), so they go once those are proved.'
+      note: 'Milestone M3, issue #1433, item M1. Volume 10, Theorem 17.5.1 for one n from Statement T_n alone, in the weaker form RankOneMonomializationOver. Statement O comes from statementO_of_perfect (item O7). Statement X over perfect fields of characteristic p in every transcendence degree is the explicit hypothesis hX, whose type is that of statementX_of_perfect (item W12), so it goes once that is proved.'
     - name: Singularity.Monomialization.localUniformization_of_perfect_of_statementT
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item M1. Volume 10, Corollary 17.5.2(a) for one n from Statement T_n alone: every rank one valuation ring of a function field K/k with trdeg_k K <= n that contains the perfect field k has local uniformization. Statements O and X over perfect fields of characteristic p in every transcendence degree are the explicit hypotheses hO and hX, whose types are those of statementO_of_perfect (item O7) and statementX_of_perfect (item W12), so they go once those are proved.'
+      note: 'Milestone M3, issue #1433, item M1. Volume 10, Corollary 17.5.2(a) for one n from Statement T_n alone: every rank one valuation ring of a function field K/k with trdeg_k K <= n that contains the perfect field k has local uniformization. Statement O comes from statementO_of_perfect (item O7). Statement X over perfect fields of characteristic p in every transcendence degree is the explicit hypothesis hX, whose type is that of statementX_of_perfect (item W12), so it goes once that is proved.'
     - name: Singularity.Monomialization.hasLocalUniformization_of_lmInDim
       kind: theorem
       status: proved
@@ -87704,39 +87704,39 @@ status:
     - name: Singularity.Monomialization.monomializationRatRank_of_finiteType_over_perfect_of_statementT
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item M1. Volume 10, Corollary 17.6.4 from Statement T alone: for a perfect field F of characteristic p and k finitely generated over F with trdeg_F k = r, T_(n+r) over F gives M_n(k) in the form of the book. Statements O and X over perfect fields of characteristic p in every transcendence degree are the explicit hypotheses hO and hX, whose types are those of statementO_of_perfect (item O7) and statementX_of_perfect (item W12), so they go once those are proved.'
+      note: 'Milestone M3, issue #1433, item M1. Volume 10, Corollary 17.6.4 from Statement T alone: for a perfect field F of characteristic p and k finitely generated over F with trdeg_F k = r, T_(n+r) over F gives M_n(k) in the form of the book. Statement O comes from statementO_of_perfect (item O7). Statement X over perfect fields of characteristic p in every transcendence degree is the explicit hypothesis hX, whose type is that of statementX_of_perfect (item W12), so it goes once that is proved.'
     - name: Singularity.Monomialization.monomialization_of_finiteType_over_perfect_of_statementT
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item M1. Volume 10, Corollary 17.6.4 from Statement T alone, in the weaker form RankOneMonomializationOver. Statements O and X over perfect fields of characteristic p in every transcendence degree are the explicit hypotheses hO and hX, whose types are those of statementO_of_perfect (item O7) and statementX_of_perfect (item W12), so they go once those are proved.'
+      note: 'Milestone M3, issue #1433, item M1. Volume 10, Corollary 17.6.4 from Statement T alone, in the weaker form RankOneMonomializationOver. Statement O comes from statementO_of_perfect (item O7). Statement X over perfect fields of characteristic p in every transcendence degree is the explicit hypothesis hX, whose type is that of statementX_of_perfect (item W12), so it goes once that is proved.'
     - name: Singularity.Monomialization.monomializationRatRank_of_isFunctionField_of_perfect_of_statementT
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item M1. Volume 10, Corollary 17.6.4 from Statement T alone with the transcendence degree of k over the perfect field F left free: Statement T over F in every dimension gives M_n(k) in the form of the book. Statements O and X over perfect fields of characteristic p in every transcendence degree are the explicit hypotheses hO and hX, whose types are those of statementO_of_perfect (item O7) and statementX_of_perfect (item W12), so they go once those are proved.'
+      note: 'Milestone M3, issue #1433, item M1. Volume 10, Corollary 17.6.4 from Statement T alone with the transcendence degree of k over the perfect field F left free: Statement T over F in every dimension gives M_n(k) in the form of the book. Statement O comes from statementO_of_perfect (item O7). Statement X over perfect fields of characteristic p in every transcendence degree is the explicit hypothesis hX, whose type is that of statementX_of_perfect (item W12), so it goes once that is proved.'
     - name: Singularity.Monomialization.rankOneMonomializationFFiniteInDim_of_question_of_statementT
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item M1. Volume 10, Remark 17.6.5 and Question 25.2.4 from Statement T alone: Statement T over every perfect field of characteristic p and Question 25.2.4 give RankOneMonomializationFFiniteInDim p n. Statements O and X over perfect fields of characteristic p in every transcendence degree are the explicit hypotheses hO and hX, whose types are those of statementO_of_perfect (item O7) and statementX_of_perfect (item W12), so they go once those are proved.'
+      note: 'Milestone M3, issue #1433, item M1. Volume 10, Remark 17.6.5 and Question 25.2.4 from Statement T alone: Statement T over every perfect field of characteristic p and Question 25.2.4 give RankOneMonomializationFFiniteInDim p n. Statement O comes from statementO_of_perfect (item O7). Statement X over perfect fields of characteristic p in every transcendence degree is the explicit hypothesis hX, whose type is that of statementX_of_perfect (item W12), so it goes once that is proved.'
     - name: Singularity.Monomialization.monomializationRatRank_of_perfect_of_statementF
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item M2. Volume 10, Statement M over a perfect field from Statement F: F_n(k) gives T_n by Question 25.2.2 (statementT_of_approximateAdditiveFlowOver, item T8), and item M1 gives M_n(k) in the form of the book. Statements O and X over perfect fields of characteristic p in every transcendence degree are the explicit hypotheses hO and hX, whose types are those of statementO_of_perfect (item O7) and statementX_of_perfect (item W12), so they go once those are proved. Statement F (issue #1434) is then the only hypothesis.'
+      note: 'Milestone M3, issue #1433, item M2. Volume 10, Statement M over a perfect field from Statement F: F_n(k) gives T_n by Question 25.2.2 (statementT_of_approximateAdditiveFlowOver, item T8), and item M1 gives M_n(k) in the form of the book. Statement O comes from statementO_of_perfect (item O7). Statement X over perfect fields of characteristic p in every transcendence degree is the explicit hypothesis hX, whose type is that of statementX_of_perfect (item W12), so it goes once that is proved. Statement F (issue #1434) is then the only hypothesis.'
     - name: Singularity.Monomialization.monomialization_of_perfect_of_statementF
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item M2. Volume 10, Statement M over a perfect field from Statement F, in the weaker form RankOneMonomializationOver. Statements O and X over perfect fields of characteristic p in every transcendence degree are the explicit hypotheses hO and hX, whose types are those of statementO_of_perfect (item O7) and statementX_of_perfect (item W12), so they go once those are proved.'
+      note: 'Milestone M3, issue #1433, item M2. Volume 10, Statement M over a perfect field from Statement F, in the weaker form RankOneMonomializationOver. Statement O comes from statementO_of_perfect (item O7). Statement X over perfect fields of characteristic p in every transcendence degree is the explicit hypothesis hX, whose type is that of statementX_of_perfect (item W12), so it goes once that is proved.'
     - name: Singularity.Monomialization.localUniformization_of_perfect_of_statementF
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item M2. Volume 10, Corollary 17.5.2(a) from Statement F_n(k): every rank one valuation ring of a function field K/k with trdeg_k K <= n that contains the perfect field k has local uniformization. Statements O and X over perfect fields of characteristic p in every transcendence degree are the explicit hypotheses hO and hX, whose types are those of statementO_of_perfect (item O7) and statementX_of_perfect (item W12), so they go once those are proved.'
+      note: 'Milestone M3, issue #1433, item M2. Volume 10, Corollary 17.5.2(a) from Statement F_n(k): every rank one valuation ring of a function field K/k with trdeg_k K <= n that contains the perfect field k has local uniformization. Statement O comes from statementO_of_perfect (item O7). Statement X over perfect fields of characteristic p in every transcendence degree is the explicit hypothesis hX, whose type is that of statementX_of_perfect (item W12), so it goes once that is proved.'
     - name: Singularity.Monomialization.monomializationRatRank_of_finiteType_over_perfect_of_statementF
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item M2. Volume 10, Corollary 17.6.4 from Statement F: for a perfect field F of characteristic p and k finitely generated over F with trdeg_F k = r, F_(n+r)(F) gives M_n(k) in the form of the book. Statements O and X over perfect fields of characteristic p in every transcendence degree are the explicit hypotheses hO and hX, whose types are those of statementO_of_perfect (item O7) and statementX_of_perfect (item W12), so they go once those are proved.'
+      note: 'Milestone M3, issue #1433, item M2. Volume 10, Corollary 17.6.4 from Statement F: for a perfect field F of characteristic p and k finitely generated over F with trdeg_F k = r, F_(n+r)(F) gives M_n(k) in the form of the book. Statement O comes from statementO_of_perfect (item O7). Statement X over perfect fields of characteristic p in every transcendence degree is the explicit hypothesis hX, whose type is that of statementX_of_perfect (item W12), so it goes once that is proved.'
     - name: Singularity.Monomialization.monomialization_of_finiteType_over_perfect_of_statementF
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item M2. Volume 10, Corollary 17.6.4 from Statement F, in the weaker form RankOneMonomializationOver. Statements O and X over perfect fields of characteristic p in every transcendence degree are the explicit hypotheses hO and hX, whose types are those of statementO_of_perfect (item O7) and statementX_of_perfect (item W12), so they go once those are proved.'
+      note: 'Milestone M3, issue #1433, item M2. Volume 10, Corollary 17.6.4 from Statement F, in the weaker form RankOneMonomializationOver. Statement O comes from statementO_of_perfect (item O7). Statement X over perfect fields of characteristic p in every transcendence degree is the explicit hypothesis hX, whose type is that of statementX_of_perfect (item W12), so it goes once that is proved.'
     - name: Singularity.Monomialization.Curve.valuation_aeval_eq
       kind: theorem
       status: proved
@@ -101376,4 +101376,4 @@ status:
     - name: Singularity.Monomialization.statementO_of_perfect
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item O7. Volume 10, Statement 16.5.6 of the handbook, Statement O over a perfect field k of characteristic p in every transcendence degree d, from statementOIn_of_isAlgClosed and Proposition 14.1.1(a). The proof does not use that k is perfect. This is the hypothesis hO of the forms of items M1 and M2. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433, item O7. Volume 10, Statement 16.5.6 of the handbook, Statement O over a perfect field k of characteristic p in every transcendence degree d, from statementOIn_of_isAlgClosed and Proposition 14.1.1(a). The proof does not use that k is perfect. It discharges Statement O in the forms of items M1 and M2. The axioms are propext, Classical.choice and Quot.sound.'
