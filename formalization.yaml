@@ -99645,3 +99645,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-9a of the plan for the proof of Statement F. An isometric embedding of fields keeps sup norms of series, and maps values to values (HasValueAt.map). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsEtaleResidueSection
+      kind: structure
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6h. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case: the etale generator (theta, G) of a chart, with G over k[z], G(theta) = 0, |G prime(theta)| = 1 and R the local ring of k[z, theta], and the residue section (theta_1, G_0), with G_0 monic over k[y, W], G - G_0 with coefficients in (x_1, ..., x_r) R, G_0(theta_1) = 0, |G_0 prime(theta_1)| = 1 and |theta - theta_1| < 1, in the form used by the assembly.'
+    - name: Singularity.Monomialization.exists_isEtaleResidueSection
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6h. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case: every regular local chart has an etale generator and a residue section in the form used by the assembly, from the residue section of the first claim after Statement 16.5.6. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
