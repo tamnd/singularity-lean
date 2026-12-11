@@ -97645,6 +97645,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-lift, part (a)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): (a3) two points of the ring of a regular local chart that are near the inclusion and agree on the coordinates are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_sub_le_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): a polynomial over k is 1-Lipschitz on the unit polydisc: |f(x) - f(y)| <= eta when |x_i - y_i| <= eta for all i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_det_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): the determinant is 1-Lipschitz on matrices with entries of absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_localRing_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): a point of a subalgebra A with |A| <= 1 and |Q a - a| <= eta < 1 extends to the local ring of A with the same bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_algHom_of_root
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): a zero x of G near a point pt, where every polynomial vanishing at pt is a multiple of G, gives a point of the local ring of k[pt] sending P(pt) to P(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_presentation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): Lemma 13.3.3(a) and (c): the ring of a regular local chart is the local ring of k[xi, theta], where theta is a root of G with |d_Y G| = 1 and every polynomial vanishing at (xi, theta) is a multiple of G. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.mem_range_map_iff
       kind: theorem
       status: proved
