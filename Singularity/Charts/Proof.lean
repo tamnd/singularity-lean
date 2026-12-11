@@ -42,6 +42,7 @@ import Singularity.Charts.Proof.RadiusPositive
 import Singularity.Charts.Proof.BallLifting
 import Singularity.Charts.Proof.TypeCriterionHensel
 import Singularity.Charts.Proof.FarDistance
+import Singularity.Charts.Proof.StableGenerators
 
 /-!
 # The proof of Statement C
@@ -88,4 +89,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.BallLifting`: ball lifting, an isometric automorphism of `Ω` that fixes `M^h` and moves a Gauss tuple over `M` to a Gauss tuple of the same radii over a larger `M'`, and the transport of a conclusion of a configuration along an isometric automorphism that fixes `K(a)^h`.
 * `Singularity.Charts.Proof.TypeCriterionHensel`: the formal core of Criterion R inside the henselization (item SC-R-h). If `R` is generated over `A` by `α` and two ring maps `φ, ψ : R → Ω` with `|φ| = |ψ|` on `A` admit elements `a ∈ A` close to `α` for both maps at once, then `|φ| = |ψ|` on `R`. It also proves SC-ext: an isometric `k`-isomorphism `σ : M ≃ M'` of intermediate fields of `Ω` extends to exactly one isometric `k`-isomorphism of their henselizations.
 * `Singularity.Charts.Proof.FarDistance`: the Gauss step and Lemma O. If `Y` is a Gauss tuple over a field `M ⊇ F` that contains `ω`, every `φ` algebraic over `F(Y)` is at least as far from `ω` as some `ψ` algebraic over `F`. So for a centre `a` in `M` algebraic over `F` with `|x_i - a_i| ≤ c_i` and a Gauss tuple `P` of radii `c` over `M`, the distance of `x_0` to the elements algebraic over `F(x_{≥1} + P)` is its distance to `F^alg`, attained if and only if it is attained over `F`.
+* `Singularity.Charts.Proof.StableGenerators`: Lemma 21.1.7(d) in generator form. An isometric automorphism that fixes `k` and `a` is stable at a chart with affine model `k[S ∪ Θ]` when it and its inverse map `S` into `H(C, a)`, each `θ ∈ Θ` is a Hensel root over `k[S]` whose images are near `H(C, a)`, and the ratios `g(z_j) / z_j` lie in `H(C, a)`; and adapted quotients `g(c / b) ∈ H(C, a)` when `g(c) = b P(σ)` and `g(b) = b Q(σ)` with `σ ∈ H(C, a)` and `P`, `Q` over `R` (item SC-S).
 -/

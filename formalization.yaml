@@ -8271,6 +8271,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(d) for a chart with affine model k[S]: an isometric automorphism g that fixes k and a, maps each s in S to s e with e in H(C, a), |e| = 1 and g(e) = e, and has g(z_j) / z_j in H(C, a), is stable at C.'
+    - name: Singularity.Charts.eval_mem_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-S). Volume 10, Lemma 21.1.7(d), generator form, helper: a polynomial with coefficients in the ring R of a chart C takes values in H(C, a) at the points of H(C, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_div_mem_chartHensel_of_adapted
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-S). Volume 10, Lemma 21.1.7(d), generator form, adapted quotients: for an isometric automorphism g of Omega, sigma in H(C, a), b nonzero and polynomials P, Q over R with g(c) = b P(sigma) and g(b) = b Q(sigma), both g(c / b) and g(b) / b lie in H(C, a), since |Q(sigma)| = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isStableAt_of_generators
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-S). Volume 10, Lemma 21.1.7(d), generator form: let g be an isometric automorphism of Omega that fixes k and a, and let the affine model of C be k[S, Theta]. If g and its inverse map S into H(C, a), each theta in Theta is a root of a monic P over k[S] with |P prime(theta)| = 1, g(theta) and its inverse image are each at distance less than 1 from H(C, a), and g(z_j) / z_j lies in H(C, a), then g is stable at C. Any corank, and no bound on the flow parameter. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.seriesCoeff_aeval_of_extension
       kind: theorem
       status: proved
