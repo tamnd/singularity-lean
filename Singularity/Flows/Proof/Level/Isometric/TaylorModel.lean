@@ -9,7 +9,7 @@ import Singularity.Flows.Proof.Level.Isometric.TaylorVirtual
 /-!
 # The model over the generic embedding
 
-This file is parts 5 and 6 of step F26-2 of item F26 of the plan for Statement F (issue #1434), the
+This file is parts 5 to 7 of step F26-2 of item F26 of the plan for Statement F (issue #1434), the
 step `Singularity.Model.ExistsTaylorData`. The Taylor data of the input
 `Singularity.Model.ExistsIsometricLevel` (paragraph *The inputs at one level.* of the subsection
 "The descent on levels" of Section 19.3) contain a model `S'` over the generic embedding `η'`,
@@ -33,6 +33,8 @@ the `Φ'(h)` is `Singularity.Model.LevelTower.isVirtualCoordinates_of_coeff` (st
   bounded series `β'_m = tay'(η'(t_m))`.
 * `Singularity.Model.LevelTower.baseKK_eq_subst`: the base series are the images of `W'` under the
   substitution of the coordinate change `c`.
+* `Singularity.Model.LevelTower.taylorData`: the Taylor data of a level tower.
+* `Singularity.Model.existsTaylorData`: the step `Singularity.Model.ExistsTaylorData`.
 
 ## Proof
 
@@ -50,6 +52,11 @@ they agree. Hence the base map `tayKj(η'(t_m))` of `S'` is `W'` substituted int
 `β'_m = tay'(η'(t_m))`, which is bounded on the closed unit polydisc. Applying the coordinate
 change `taylorKK = c ∘ tayj` to `tayKj(u_i) = W'_i + u_i` gives the base series as the images of
 `W'` under `c`.
+
+The Taylor data collect these with the Taylor maps of `KK`, `KKj` and `K'`, the expansion `Φ` of
+`K` and the coordinate changes of part 4. The exponent `p` is prime, being the characteristic of
+`K` and the exponential characteristic of the big extension, and `P` is algebraically closed of
+characteristic `p`, hence perfect.
 -/
 
 open MvPowerSeries NNReal
@@ -306,7 +313,57 @@ theorem baseKK_eq_subst (i : Fin j) : L.baseKK i = subst L.cKK (extendVars hj (L
   rw [baseKK_eq, sub_eq_iff_eq_add, h1, tayj_eq_extendVars, h2, extendVars_eq_rename,
     extendVars_eq_rename, map_add, rename_C, subst_add ha, subst_C]
 
+/-- **The Taylor data of a level tower**, from the Taylor maps of `KK`, `KKj` and `K'`, the
+expansion `Φ` of `K` over `η'`, the model `S'` over `η'` and its quotient coordinates `W'`, `β'`. -/
+def taylorData : L.TaylorData where
+  ε := L.εKK
+  isOrthonormalPBasis_ε := L.isOrthonormalPBasis_εKK
+  taylor := L.taylorKK
+  constantCoeff_taylor := L.constantCoeff_taylorKK
+  taylor_ε := L.taylorKK_εKK
+  valuation_coeff_taylor_le := L.valuation_coeff_taylorKK_le
+  Φ := L.ΦKK
+  constantCoeff_Φ := L.constantCoeff_ΦKK
+  valuation_coeff_Φ_le := L.valuation_coeff_ΦKK_le
+  taylor_map := L.taylorKK_η'
+  base := L.baseKK
+  base_eq := L.baseKK_eq
+  S' := L.modelM
+  M_eq := L.modelM_M
+  coeff_Φ := L.coeff_modelM_Φ
+  tayj := L.tayj
+  constantCoeff_tayj := L.constantCoeff_tayj
+  tayj_εj := L.tayj_εj
+  valuation_coeff_tayj_le := L.valuation_coeff_tayj_le
+  c := L.cKK
+  valuation_coeff_c_le := L.valuation_coeff_cKK_le
+  constantCoeff_c := L.constantCoeff_cKK
+  taylor_eq := L.taylorKK_eq_subst_cKK
+  W' := L.W'M
+  β' := L.β'M
+  baseMap_eq := L.baseMap_modelM
+  base_eq_subst := L.baseKK_eq_subst
+  tay' := L.tay'
+  constantCoeff_tay' := L.constantCoeff_tay'
+  tay'_u := L.tay'_u
+  valuation_coeff_tay'_le := L.valuation_coeff_tay'_le
+  taylor_eq_subst_base := L.taylorKK_eq_subst_baseKK
+
 end LevelTower
+
+variable (k p) in
+/-- **Taylor data** (step F26-2 of item F26). Every level tower has Taylor data. The exponent `p`
+is prime, since it is the characteristic of `K` and the exponential characteristic of the big
+extension, and the large field `P` is algebraically closed of characteristic `p`, hence perfect. -/
+theorem existsTaylorData : ExistsTaylorData k p := by
+  intro K _ _ _ v n t s j hj P _ _ w η κ S W β hS E _ L
+  have hp : Fact p.Prime :=
+    ⟨(expChar_is_prime_or_one E.Q p).resolve_right (CharP.char_ne_one (R := K) p)⟩
+  have : CharP P p := charP_of_injective_ringHom (f := η.toRingHom) η.toRingHom.injective p
+  have : ExpChar P p := (expChar_prime_iff (R := P) hp.out).mpr inferInstance
+  have := hS.isLarge.isAlgClosed
+  have : PerfectRing P p := PerfectField.toPerfectRing p
+  exact ⟨L.taylorData⟩
 
 end Model
 
