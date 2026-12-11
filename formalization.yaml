@@ -101993,3 +101993,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Question 21.3.1: positive radii of the translations of data for the generic flows near the identity on k, of the F-finite form of Statement C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.apply_eq_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). Volume 10, Section 21.3: an isometric automorphism of Omega that fixes a subfield M fixes its henselization M^h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isometric_gaussLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). Volume 10, Section 21.3: ball lifting. For Omega large, M below M2 with trdeg of M2 at most aleph0, and u a Gauss tuple of positive radii c over M, there is an isometric automorphism j of Omega that fixes M^h with j(u) Gauss of radii c over M2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.Conclusion.map
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). Volume 10, Section 21.3: the transport j S of a candidate conclusion along an automorphism j of Omega that fixes K, with variables j(u), the transferred chart, the conjugate flows and the conjugate extensions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.Conclusion.IsConclusion.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). Volume 10, Section 21.3: the transport of a conclusion of a configuration along an isometric automorphism that fixes K(a)^h, when the class G is stable under the conjugation, is again a conclusion. The axioms are propext, Classical.choice and Quot.sound.'
