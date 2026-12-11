@@ -770,7 +770,7 @@ status:
     - name: Singularity.Model.ExistsLimitSubstitution
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Step 5: over a spherically complete field onto all values, a family of substitutions D_c with D_d = D_c(T) for d at most c, T a c-automorphism, has a limit G = D_c(U_c) with U_c a c-automorphism for every c.'
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Step 5, lossy form: over a spherically complete field onto all values, a family of substitutions D_c with D_d = D_c(T) for d at most c, T a c-automorphism, has a limit G such that for every c there are e with 1 < e at most c and a c-automorphism U with G = D_e(U).'
     - name: Singularity.Model.IsCostBounded
       kind: definition
       status: proved

@@ -9,6 +9,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - New `Flows/Proof/Model/StateFrame`, item F19 of the proof of Statement F, part 1: step 1 of the initial model, a state frame from an initial-form p-basis with lifts of its residue part, extended to a p-basis that is a separating transcendence basis (`Model.existsInitialStateFrame`, `Model.isGradedPBasis_of_isInitialFormPBasis`, `Model.exists_isTranscendenceBasis_append`) (#3228)
 - New `Charts/Proof/DatumPolynomialModel`, item SC7c of the proof of Statement C: the configuration of a datum has polynomial models, hypothesis (H5'') (`Charts.Datum.hasPolynomialModels_toConfiguration`), from a polynomial model built from a regular local chart and the element `θ` of Lemma 13.3.3(c) (`Charts.IsRegularLocalChart.hasPolynomialModel_of_coord`); the predicate `Charts.FormalFlow.IsPolynomialModel` names the model `(t, θ, P)` of hypothesis (H5'') (`Charts.FormalFlow.hasPolynomialModel_iff`).
 
+### Changed
+
+- Statement F: step 5 of the initial model, ExistsLimitSubstitution, is restated in a lossy form, with G = D_c'(U) for some 1 < c' ≤ c and a c-automorphism U, since c-automorphisms are not closed under composition and the old route through decreasing sets fails; initialModel_of_steps is proved again from the new form (#PRNUM).
+
 ## 0.11.172 - 2026-12-11
 
 Statement P gains the Gauss points over a slice and the stability of the cleared substitution in slice gluing, the product and sum lemmas of control, and P(a4), the base change of control between cube frames. Statement F gains the input on top coordinates, the assembly of the initial model from its steps, a generic p-basis for additive group actions, the almost additivity of flows near arcs, sections of characters of a unipotent tower, and the two large field steps of the uniform stabilisation as named inputs. Statement M gains the exact reduced factorization, resolving charts from one affine model with their descent along a Hensel root, and the exchanged state. Statement C gains the group law of realized flows and the first part of the lift near a chart.
