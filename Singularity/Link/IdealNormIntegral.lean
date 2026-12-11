@@ -36,6 +36,8 @@ from `J ^ d` lying in its closure.
   integral over `I ^ d`.
 * `Singularity.BethPoint.seminorm_le_idealNorm_of_isIntegralOverIdeal`: Proposition 7.1.6(3), first
   part.
+* `Singularity.stalkIdeal_integralClosurePowSheaf`: the stalk of the integral closure of `J ^ d` is
+  the integral closure of the `d`-th power of the stalk.
 * `Singularity.BethPoint.idealNorm_integralClosurePowSheaf`: Proposition 7.1.6(3), second part.
 -/
 
@@ -131,6 +133,18 @@ theorem stalkIdeal_integralClosurePowSheaf_le (J : X.IdealSheafData) (d : ℕ) (
   rw [stalkIdeal_eq_map_germ (integralClosurePowSheaf J d) U hx, stalkIdeal_eq_map_germ J U hx,
     integralClosurePowSheaf_ideal]
   exact Ideal.map_le_iff_le_comap.mpr fun a ha => Algebra.map_mem_integralClosurePow _ ha
+
+/-- The stalk of the integral closure of `J ^ d` is the integral closure of the `d`-th power of the
+stalk of `J`, since the stalk is a localization of the ring of sections on an affine open set and the
+integral closure commutes with localization. -/
+theorem stalkIdeal_integralClosurePowSheaf (J : X.IdealSheafData) (d : ℕ) (x : X) :
+    stalkIdeal (integralClosurePowSheaf J d) x = Algebra.integralClosurePow (stalkIdeal J x) d := by
+  obtain ⟨U, hx⟩ := exists_affineOpens_mem x
+  let _ := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hx⟩
+  have := U.2.isLocalization_stalk ⟨x, hx⟩
+  rw [stalkIdeal_eq_map_germ (integralClosurePowSheaf J d) U hx, stalkIdeal_eq_map_germ J U hx,
+    integralClosurePowSheaf_ideal]
+  exact Algebra.map_integralClosurePow (U.2.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl _ _ d
 
 /-- The `d`-th power of the stalk of `J` lies in the stalk of the integral closure of `J ^ d`. -/
 theorem stalkIdeal_pow_le_integralClosurePowSheaf (J : X.IdealSheafData) (d : ℕ) (x : X) :

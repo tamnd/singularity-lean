@@ -119,6 +119,7 @@ import Singularity.Scheme.IdealComap
 import Singularity.Scheme.IdealSheafGlue
 import Singularity.Link.IdealNorm
 import Singularity.Link.IdealNormIntegral
+import Singularity.Link.GaussSeminorm
 import Singularity.Link.Seminorms
 import Singularity.Link.Compact
 import Singularity.Link.Separation
