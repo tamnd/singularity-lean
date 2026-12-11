@@ -22,11 +22,13 @@ For invariance, the torus stable affine open set `U_x × 𝔸^T` of `A_T` is the
 ## Main definitions
 
 * `BethPoint.comap f w`: the restriction of the point `w` of `Y^beth` along `f : Y ⟶ X`.
+* `BethPoint.restrictOpen w W hW`: the restriction of the point `w` of `X^beth` to an open set `W` containing its centre.
 * `LinkFrame.CubeFrame.restrictLink hq u`: the point `p_{ST}(u)` of the link of `A_S`.
 
 ## Main results
 
 * `BethPoint.liesOver_comap`: `w` lies over its restriction.
+* `BethPoint.liesOver_restrictOpen`: the restriction of `w` to an open set lies over `w` along the inclusion.
 * `pullbackIdealAt_comp`: the inverse image along `f ≫ g` is the inverse image along `g`, then along `f`.
 * `LinkFrame.CubeFrame.Restricts.stalkIdeal_boundary`: the boundary of `A_T` is the pullback of the boundary of `A_S`.
 * `LinkFrame.CubeFrame.Restricts.support_subset`: `J 𝒪_{X_T}` has its support in the boundary of `A_T` if `J` has its support in the boundary of `A_S`.
@@ -67,6 +69,36 @@ noncomputable def comap (f : Y ⟶ X) (w : BethPoint Y) : BethPoint X where
 /-- The point `w` lies over its restriction along `f`. -/
 theorem liesOver_comap (f : Y ⟶ X) (w : BethPoint Y) : w.LiesOver f (w.comap f) :=
   ⟨rfl, fun U hU s => congrArg w.seminorm (Scheme.Hom.germ_stalkMap_apply f U w.centre hU s).symm⟩
+
+/-- The restriction of a point `w` of `X^beth` to an open set `W` containing its centre: the same seminorm on the same local ring. -/
+noncomputable def restrictOpen (w : BethPoint X) (W : X.Opens) (hW : w.centre ∈ W) :
+    BethPoint W.toScheme where
+  centre := ⟨w.centre, hW⟩
+  seminorm :=
+    { toFun := fun g => w.seminorm ((W.stalkIso ⟨w.centre, hW⟩).hom.hom g)
+      map_zero' := by simp
+      add_le' := fun g h => by simpa only [map_add] using map_add_le_add w.seminorm _ _
+      neg' := fun g => by simp
+      map_one' := by simp
+      map_mul' := fun g h => by simp }
+  le_one _ := w.le_one _
+  lt_one g hg := w.lt_one _ ((mem_maximalIdeal _).2 fun hu => hg (by
+    have := hu.map (W.stalkIso ⟨w.centre, hW⟩).inv.hom
+    rwa [← CommRingCat.comp_apply, Iso.hom_inv_id, CommRingCat.id_apply] at this))
+
+set_option backward.isDefEq.respectTransparency.types false in
+/-- The restriction of `w` to an open set lies over `w` along the inclusion. -/
+theorem liesOver_restrictOpen (w : BethPoint X) (W : X.Opens) (hW : w.centre ∈ W) :
+    (w.restrictOpen W hW).LiesOver W.ι w := by
+  refine ⟨rfl, fun U hU s => ?_⟩
+  have h := Scheme.Hom.germ_stalkMap_apply W.ι U (w.restrictOpen W hW).centre hU s
+  have e : ∀ y, (W.stalkIso ⟨w.centre, hW⟩).hom.hom ((W.ι.stalkMap ⟨w.centre, hW⟩).hom y) = y :=
+    fun y => by
+      rw [← Scheme.Opens.stalkIso_inv]
+      exact Iso.inv_hom_id_apply _ _
+  change w.seminorm ((W.stalkIso ⟨w.centre, hW⟩).hom.hom _) = _
+  rw [← h]
+  exact congrArg w.seminorm (e _)
 
 /-- A bound `|y| ≤ c` at the restriction of `w` along `f : Y ⟶ X` gives `|κ y|_w ≤ c`, for a map `κ` of function fields that extends the map of local rings at the centre of `w`. -/
 theorem NormLE.comap [IsIntegral X] [IsIntegral Y] {f : Y ⟶ X} {w : BethPoint Y}
