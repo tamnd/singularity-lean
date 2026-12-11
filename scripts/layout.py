@@ -43,6 +43,9 @@ MAIN_MODULES |= MAIN_MODULES_CJS
 # The modules for the regularity of a log regular local ring off its boundary (a step of the proof of Appendix A.3.2 of Volume 10 in characteristic `p`).
 MAIN_MODULES_KATO = {"Singularity.Algebra.FFiniteGRing", "Singularity.Algebra.FFiniteRegularLocus", "Singularity.Algebra.FrobeniusCompletion", "Singularity.Algebra.FrobeniusFibreRegular", "Singularity.Algebra.FrobeniusLocalization", "Singularity.Algebra.FrobeniusRankCompletion", "Singularity.Algebra.KunzConverse", "Singularity.Algebra.KunzConverseGeneral", "Singularity.Algebra.KunzRegularRing", "Singularity.Algebra.MonoidAlgebraCompletionRegular", "Singularity.Algebra.DerivationCompletion", "Singularity.Algebra.GRingCharZeroFiniteType", "Singularity.Algebra.GRingCharZeroJacobian", "Singularity.Algebra.GRingCharZero"}
 MAIN_MODULES |= MAIN_MODULES_KATO
+# The theorem of Ax, Sen and Tate in a large field (`Singularity.Flows.Proof.Action.AxSenTateLarge`, item F38A of the plan for Statement F) for an algebraically closed field with an absolute value: henselian subfields and the almost trace (`Singularity.Valuation.T3AxSenTate`), the henselian property of a closed subfield of a complete field (`Singularity.Valuation.T3ClosurePDegree`), and the closure of a subfield (`Singularity.Valuation.T3PDegreeAtMostM`).
+MAIN_MODULES_AXSENTATE = {"Singularity.Valuation.T3AxSenTate", "Singularity.Valuation.T3ClosurePDegree", "Singularity.Valuation.T3PDegreeAtMostM"}
+MAIN_MODULES |= MAIN_MODULES_AXSENTATE
 MAIN_ROOT = "Singularity.Main"
 # Rule 6: the folder of the patching theorem, its statement file, and what they may import.
 PATCHING = "Patching"
