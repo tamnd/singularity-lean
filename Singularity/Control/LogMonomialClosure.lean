@@ -127,12 +127,12 @@ variable (C) in
 noncomputable def levelNorm (ℓ : Fin C.rank → ℤ) (g : R) : ℝ :=
   if g = 0 then 0 else (2⁻¹ : ℝ) ^ (C.level ℓ g).toNat
 
-theorem levelNorm_zero {ℓ : Fin C.rank → ℤ} : C.levelNorm ℓ 0 = 0 :=
-  if_pos rfl
+theorem levelNorm_zero {ℓ : Fin C.rank → ℤ} : C.levelNorm ℓ 0 = 0 := by
+  simp [levelNorm]
 
 theorem levelNorm_of_ne {ℓ : Fin C.rank → ℤ} {g : R} (hg : g ≠ 0) :
-    C.levelNorm ℓ g = (2⁻¹ : ℝ) ^ (C.level ℓ g).toNat :=
-  if_neg hg
+    C.levelNorm ℓ g = (2⁻¹ : ℝ) ^ (C.level ℓ g).toNat := by
+  simp [levelNorm, hg]
 
 theorem levelNorm_nonneg {ℓ : Fin C.rank → ℤ} {g : R} : 0 ≤ C.levelNorm ℓ g := by
   by_cases hg : g = 0
