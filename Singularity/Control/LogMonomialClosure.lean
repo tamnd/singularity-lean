@@ -85,8 +85,7 @@ theorem mono_mem_integralClosurePow_of_mem_newtonSet (A : Finset C.monoid) {b : 
       exact Ideal.pow_mem_pow (mono_mem_monoIdeal (Finset.mem_coe.mpr (A.equivFin.symm j).2)) _
     refine Algebra.mem_integralClosurePow_of_eq_zero d
       (fun j => if j = 0 then -(C.mono b ^ d) else 0) (fun j _ => ?_) ?_
-    · dsimp only
-      split_ifs with h0
+    · split_ifs with h0
       · subst h0
         rw [one_mul, Nat.sub_zero]
         exact Algebra.pow_le_integralClosurePow _ _ (neg_mem hpow)
@@ -291,6 +290,7 @@ theorem mem_formIdeal_of_levelSeminorm_le {y : R} {b : C.monoid}
   rw [levelSeminorm_of_ne 𝕜 hℓ hy, levelSeminorm_mono 𝕜 hℓ,
     pow_le_pow_iff_right_of_lt_one₀ (by norm_num) (by norm_num)] at h
   have hb := C.dotProduct_nonneg hℓ b
+  have hy0 : 0 ≤ C.level ℓ y := level_nonneg y
   exact formIdeal_anti (by omega) (level_spec hℓ 𝕜 hy).1
 
 /-- If the seminorm of `y ≠ 0` is at most the seminorm of `J(A)`, then `y ∈ J_λ(λ(a))` for the `a ∈ A` where `λ` is smallest. -/
