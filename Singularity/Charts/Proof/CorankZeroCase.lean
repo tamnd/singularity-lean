@@ -13,7 +13,7 @@ import Singularity.Valuation.HahnAlgClosed.Basic
 /-!
 # The corank zero case
 
-The proof of Statement C (Volume 10, Chapter 21) runs by strong induction on the corank of a configuration (`Charts.ConclusionsUpToCorank`). This file proves its base, corank `0` (item SC8d of the plan of #1435), for configurations whose allowed automorphisms are the isometric automorphisms fixing the ground field (`Charts.groundFixingFlows`) and whose formal flows have polynomial models (hypothesis (H5''), item SC7b). Two steps of Section 21.3 enter as the named hypotheses `Charts.RescaledBaseCase` and `Charts.CorankZeroTight`. The first is proved for every ground field in `Singularity.Charts.Proof.RescaledBaseCase` (`Charts.rescaledBaseCase`); the second is open.
+The proof of Statement C (Volume 10, Chapter 21) runs by strong induction on the corank of a configuration (`Charts.ConclusionsUpToCorank`). This file proves its base, corank `0` (item SC8d of the plan of #1435), for configurations whose allowed automorphisms are the isometric automorphisms fixing the ground field (`Charts.groundFixingFlows`) and whose formal flows have polynomial models (hypothesis (H5''), item SC7b). Two steps of Section 21.3 enter as the named hypotheses `Charts.RescaledBaseCase` and `Charts.CorankZeroTight`. The first is proved for every ground field in `Singularity.Charts.Proof.RescaledBaseCase` (`Charts.rescaledBaseCase`), the second in `Singularity.Charts.Proof.CorankZeroTight` (`Charts.corankZeroTight`), and `Charts.polynomialConclusionsUpToCorank_zero` there is the corank `0` case with no remaining hypothesis.
 
 **Polynomial models.** The base fails for arbitrary formal flows (#1435, comment 7602671171). On `K = k(x, y)` with `|x| < 1` and `y` a transcendental constant, the formal flow `f ↦ f(x, y + Σ_i x^(-⌊p^i/(p+1)⌋) X^(p^i))`, with law `s + t` and a cap strictly between `|x|^(1/(p+1))` and `1`, has radius `|x|^(1/(p+1))`, is not tight there, and its configuration has no conclusion. A coordinate translation has polynomial images on the chart coordinates, which this flow does not. So the base is stated for configurations with polynomial models (`Charts.FormalFlow.HasPolynomialModel`, `Charts.Configuration.HasPolynomialModels`): `K = k(t, θ)` with `θ` a unit-derivative root of a monic polynomial over `k[t]`, separable over `k(t)`, and each `α(t_i)` a polynomial in `X` over the local ring of `k[t, θ]`. The conclusion is `Charts.PolynomialConclusionsUpToCorank`, the restriction of `Charts.ConclusionsUpToCorank` to such configurations.
 
@@ -26,7 +26,7 @@ The proof of Statement C (Volume 10, Chapter 21) runs by strong induction on the
 * `Charts.IsAffineModelIn.of_localRing_eq`, `Charts.IsMonomialChart.withModel`: a chart keeps its properties when its model is replaced by an affine model with the same local ring.
 * `Charts.FormalFlow.IsPolynomialModel`, `Charts.FormalFlow.HasPolynomialModel`, `Charts.Configuration.HasPolynomialModels`: hypothesis (H5''), polynomial models of the formal flows.
 * `Charts.PolynomialConclusionsUpToCorank`, `Charts.ConclusionsUpToCorank.polynomial`: conclusions up to a corank for configurations with polynomial models.
-* `Charts.CorankZeroTight`: tightness of the formal flows in corank `0` (open).
+* `Charts.CorankZeroTight`: tightness of the formal flows in corank `0` (proved as `Charts.corankZeroTight`).
 * `Charts.RescaledBaseCase`: integrality of the rescaled coefficients of the chart generators in corank `0` (proved as `Charts.rescaledBaseCase`).
 * `Charts.conclusionsUpToCorank_zero`: under these two hypotheses, every configuration of corank `0` with ground-fixing flows and polynomial models has a conclusion.
 
@@ -142,7 +142,7 @@ theorem ConclusionsUpToCorank.polynomial {n : ℕ}
   fun κ _ _ _ h₀ h₁ X hX _ hc => h κ h₀ h₁ X hX hc
 
 variable (k) in
-/-- **Tightness in corank `0`** (Section 21.3, Part 2 of Volume 10, open). For every configuration of corank `0` whose formal flows have polynomial models, each formal flow `α_l` either has radius equal to its cap, or is tight at its radius. -/
+/-- **Tightness in corank `0`** (Section 21.3, Part 2 of Volume 10, proved as `Charts.corankZeroTight`). For every configuration of corank `0` whose formal flows have polynomial models, each formal flow `α_l` either has radius equal to its cap, or is tight at its radius. -/
 def CorankZeroTight (n : ℕ)
     (G : ∀ (κ : Type u) [Field κ] [Algebra k κ], (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) :
     Prop :=
