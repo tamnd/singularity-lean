@@ -915,6 +915,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 1: step 1 of the initial model holds: an initial-form p-basis with lifts of its residue part, extended to a p-basis, is a state frame with s at most rr(v) + trdeg of the residue field.'
+    - name: Singularity.Model.taylorChartHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 2: the Taylor map of a p-basis tau followed by eta on coefficients and by the rescaling X_i to eta(tau_i) X_i, as a ring map.'
+    - name: Singularity.Model.coeff_taylorChartHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 2: the coefficient of X^u in the Taylor chart of h is eta(tau)^u eta(D^(u) h).'
+    - name: Singularity.Model.constantCoeff_taylorChartHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 2: the Taylor chart has constant terms eta.'
+    - name: Singularity.Model.taylorChartHom_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 2: the Taylor chart sends tau_i to eta(tau_i)(1 + X_i).'
+    - name: Singularity.Model.taylorChart
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 2: the Taylor chart as a k-algebra map, for k perfect of characteristic p.'
+    - name: Singularity.Model.taylorChart_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 2: the Taylor chart as a k-algebra map agrees with the ring map.'
+    - name: Singularity.Model.isTaylorChart_taylorChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 2: for a p-basis with nonzero members and the Hasse bound with constant c, the Taylor chart is a c-chart over eta.'
+    - name: Singularity.Model.existsTaylorCharts
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 2: step 2 of the initial model holds: a near-orthogonal p-basis in an algebraically closed valued extension gives the Taylor chart with the Hasse bound.'
     - name: Singularity.Polydisc.HasValueAt
       kind: definition
       status: proved
