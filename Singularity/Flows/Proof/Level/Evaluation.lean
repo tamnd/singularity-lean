@@ -37,6 +37,8 @@ open unit polydisc in finitely many variables, because its terms tend to `0`.
   of the values.
 * `Singularity.Polydisc.HasValueAt.subst`: the value of `f(g)` at `z` is the value of `f` at the
   values of `g` at `z`, for integral `g` with constant terms `0`.
+* `Singularity.Polydisc.valueAt_comp`: the value of the composition `f ∘ δ` at `a` is the value of
+  `f` at `δ(a)`, for integral `δ` with constant terms in the open unit disc.
 * `Singularity.Polydisc.HasValueAt.map` and `Singularity.Polydisc.unitNorm_map`: values and sup
   norms commute with isometric embeddings.
 
@@ -47,7 +49,10 @@ of a nested family of balls of radius `ε`, and a common point is the sum. For t
 and each fibre sum differ from the finite sums over `{i | ε / 2 ≤ |g i|}` by at most `ε / 2`, by
 the strong triangle inequality. A product is the sum of the family `a_v z^v b_u z^u` grouped by
 `v` and by `v + u`. For a substitution, the family `a_v (g^v)_u z^u` tends to `0`, since
-`(g^v)_u = 0` unless `|v| ≤ |u|`, and it is grouped by `v` and by `u`.
+`(g^v)_u = 0` unless `|v| ≤ |u|`, and it is grouped by `v` and by `u`. For a composition the
+constant terms need not vanish, so the family is weighted instead: if `s < 1` bounds the constant
+terms of `δ` and `s^2` bounds the coordinates of `a`, then `|(δ^v)_u| s^|u| ≤ s^|v|`, and the
+family `f_v (δ^v)_u a^u` tends to `0`.
 -/
 
 open MvPowerSeries NNReal
@@ -430,6 +435,76 @@ theorem coeff_finsuppProd_eq_zero {g : σ → MvPowerSeries σ' P}
 
 end Order
 
+section Weighted
+
+variable {P σ σ' : Type*} [Field P] {w : Valuation P ℝ≥0}
+
+/-- The weighted coefficient bounds `|a_u| s^|u| ≤ A` multiply. -/
+theorem valuation_coeff_mul_pow_le {f g : MvPowerSeries σ P} {s A B : ℝ≥0}
+    (hf : ∀ u, w (coeff u f) * s ^ u.degree ≤ A) (hg : ∀ u, w (coeff u g) * s ^ u.degree ≤ B)
+    (u : σ →₀ ℕ) : w (coeff u (f * g)) * s ^ u.degree ≤ A * B := by
+  classical
+  rcases eq_or_ne (s ^ u.degree) 0 with hs | hs
+  · rw [hs, mul_zero]
+    exact zero_le
+  have hs' : 0 < s ^ u.degree := pos_iff_ne_zero.2 hs
+  rw [← le_div_iff₀ hs', coeff_mul]
+  refine w.map_sum_le fun x hx => ?_
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
+  rw [le_div_iff₀ hs', map_mul, ← hx, map_add, pow_add]
+  calc w (coeff x.1 f) * w (coeff x.2 g) * (s ^ x.1.degree * s ^ x.2.degree) =
+        (w (coeff x.1 f) * s ^ x.1.degree) * (w (coeff x.2 g) * s ^ x.2.degree) := by ring
+    _ ≤ A * B := mul_le_mul (hf _) (hg _) zero_le zero_le
+
+/-- The weighted coefficient bound of `1`. -/
+theorem valuation_coeff_one_mul_pow_le (s : ℝ≥0) (u : σ →₀ ℕ) :
+    w (coeff u (1 : MvPowerSeries σ P)) * s ^ u.degree ≤ 1 := by
+  classical
+  rw [coeff_one]
+  split_ifs with h
+  · simp [h]
+  · simp
+
+/-- The weighted coefficient bounds of a finite product. -/
+theorem valuation_coeff_prod_mul_pow_le {ι : Type*} (T : Finset ι) {f : ι → MvPowerSeries σ P}
+    {s : ℝ≥0} {A : ι → ℝ≥0} (hf : ∀ i ∈ T, ∀ u, w (coeff u (f i)) * s ^ u.degree ≤ A i)
+    (u : σ →₀ ℕ) : w (coeff u (∏ i ∈ T, f i)) * s ^ u.degree ≤ ∏ i ∈ T, A i := by
+  classical
+  induction T using Finset.induction_on generalizing u with
+  | empty => simpa using valuation_coeff_one_mul_pow_le (w := w) s u
+  | insert a T ha ih =>
+    rw [Finset.prod_insert ha, Finset.prod_insert ha]
+    exact valuation_coeff_mul_pow_le (hf a (Finset.mem_insert_self a T))
+      (ih fun i hi => hf i (Finset.mem_insert_of_mem hi)) u
+
+/-- The weighted coefficient bounds of a monomial `g^v` in a family `g` with `|g_{i,u}| s^|u| ≤ s`
+are `s^|v|`. -/
+theorem valuation_coeff_finsuppProd_mul_pow_le {g : σ → MvPowerSeries σ' P} {s : ℝ≥0}
+    (hg : ∀ i u, w (coeff u (g i)) * s ^ u.degree ≤ s) (v : σ →₀ ℕ) (u : σ' →₀ ℕ) :
+    w (coeff u (v.prod fun i e => g i ^ e)) * s ^ u.degree ≤ s ^ v.degree := by
+  classical
+  have := valuation_coeff_prod_mul_pow_le v.support (f := fun i => g i ^ v i)
+    (A := fun i => s ^ v i) (fun i _ u => by
+      simpa using valuation_coeff_prod_mul_pow_le (Finset.range (v i)) (f := fun _ => g i)
+        (A := fun _ => s) (fun _ _ => hg i) u) u
+  rwa [Finset.prod_pow_eq_pow_sum, ← Finsupp.degree_apply] at this
+
+/-- A family with integral coefficients and constant terms of absolute value at most `s ≤ 1` has
+the weighted coefficient bound `|g_{i,u}| s^|u| ≤ s`. -/
+theorem valuation_coeff_mul_pow_le_of_integral {g : MvPowerSeries σ P} {s : ℝ≥0} (hs : s ≤ 1)
+    (hg : HasIntegralCoeffs w g) (hg0 : w (constantCoeff g) ≤ s) (u : σ →₀ ℕ) :
+    w (coeff u g) * s ^ u.degree ≤ s := by
+  rcases eq_or_ne u 0 with rfl | hu
+  · simpa using hg0
+  · have hd : 1 ≤ u.degree := by
+      rw [Nat.one_le_iff_ne_zero]
+      exact fun h => hu ((Finsupp.degree_eq_zero_iff u).1 h)
+    calc w (coeff u g) * s ^ u.degree ≤ 1 * s ^ 1 :=
+          mul_le_mul (hg u) (pow_le_pow_of_le_one zero_le hs hd) zero_le zero_le_one
+      _ = s := by rw [one_mul, pow_one]
+
+end Weighted
+
 section Value
 
 variable {P σ σ' : Type*} [Field P] {w : Valuation P ℝ≥0}
@@ -648,6 +723,129 @@ theorem HasValueAt.subst [Fintype σ] [Fintype σ'] (hsc : IsSphericallyComplete
     rw [coeff_finsuppProd_eq_zero hg0 _ _ (hF v hvF), smul_zero]
 
 end Value
+
+section Comp
+
+variable {P : Type*} [Field P] {w : Valuation P ℝ≥0} {j : ℕ}
+
+/-- **Composition.** Let `δ` be a family of `j` series in `j` variables with integral coefficients
+and constant terms in the open unit disc, with values `b` at a point `a` of the open unit polydisc.
+The value of the composition `f ∘ δ` at `a` is the value of the bounded series `f` at `b`. -/
+theorem HasValueAt.comp (hsc : IsSphericallyComplete w) {δ : Fin j → MvPowerSeries (Fin j) P}
+    (hδ : ∀ m, HasIntegralCoeffs w (δ m)) (hδ0 : ∀ m, w (constantCoeff (δ m)) < 1)
+    {f : MvPowerSeries (Fin j) P} (hf : IsUnitBounded w f) {a : Fin j → P}
+    (ha : InOpenUnitPolydisc w a) {b : Fin j → P} (hb : ∀ m, HasValueAt w a (δ m) (b m)) {y : P}
+    (hy : HasValueAt w b f y) : HasValueAt w a (comp w δ f) y := by
+  classical
+  obtain ⟨C, hC⟩ := hf.exists_le
+  obtain ⟨r, hr, har⟩ := ha.exists_le
+  obtain ⟨c, hc, hδc⟩ : ∃ c : ℝ≥0, c < 1 ∧ ∀ m, w (constantCoeff (δ m)) ≤ c :=
+    InOpenUnitPolydisc.exists_le (w := w) (z := fun m => constantCoeff (δ m)) hδ0
+  -- the weight `s` with `0 < s < 1` and `r, c ≤ s^2`
+  set ρ : ℝ≥0 := max (max r c) (1 / 2)
+  have hρ : ρ < 1 := max_lt (max_lt hr hc) (by norm_num)
+  set s : ℝ≥0 := NNReal.sqrt ρ
+  have hs1 : s < 1 := by
+    rw [show (1 : ℝ≥0) = NNReal.sqrt 1 by simp]
+    exact NNReal.sqrt_lt_sqrt.2 hρ
+  have hs0 : 0 < s := NNReal.sqrt_pos.2 (lt_of_lt_of_le (by norm_num) (le_max_right _ _))
+  have hss : s ^ 2 = ρ := NNReal.sq_sqrt ρ
+  have hrs : ∀ m, w (a m) ≤ s ^ 2 := fun m =>
+    (har m).trans (hss ▸ le_max_of_le_left (le_max_left _ _))
+  have hcs : ∀ m, w (constantCoeff (δ m)) ≤ s := fun m =>
+    (hδc m).trans <| (le_max_right r c).trans <| (le_max_left _ (1 / 2)).trans <|
+      (hss ▸ le_rfl : ρ ≤ s ^ 2).trans (pow_le_of_le_one zero_le hs1.le two_ne_zero)
+  have hδs : ∀ m u, w (coeff u (δ m)) * s ^ u.degree ≤ s := fun m =>
+    valuation_coeff_mul_pow_le_of_integral hs1.le (hδ m) (hcs m)
+  have hmon : ∀ (v u : Fin j →₀ ℕ),
+      w (coeff u (v.prod fun i e => δ i ^ e)) * s ^ u.degree ≤ s ^ v.degree :=
+    valuation_coeff_finsuppProd_mul_pow_le hδs
+  have hpt : ∀ u, w (pointMonomial a u) ≤ s ^ u.degree * s ^ u.degree := fun u => by
+    rw [← mul_pow, ← sq]
+    refine (valuation_pointMonomial_le hrs u).trans ?_
+    rw [← pow_mul]
+  let h : (Fin j →₀ ℕ) × (Fin j →₀ ℕ) → P := fun x =>
+    coeff x.1 f * (coeff x.2 (x.1.prod fun i e => δ i ^ e) * pointMonomial a x.2)
+  have hh : TendsToZero w h := by
+    refine tendsToZero_of_le_pow (fun x => max x.1.degree x.2.degree) (fun N => ?_) hs1
+      (C := C) fun x => ?_
+    · exact ((Finsupp.finite_of_degree_le N).prod (Finsupp.finite_of_degree_le N)).subset
+        fun x hx => ⟨le_trans (le_max_left x.1.degree x.2.degree) hx,
+          le_trans (le_max_right x.1.degree x.2.degree) hx⟩
+    · show w (coeff x.1 f * (coeff x.2 (x.1.prod fun i e => δ i ^ e) *
+        pointMonomial a x.2)) ≤ _
+      rw [map_mul, map_mul]
+      calc w (coeff x.1 f) * (w (coeff x.2 (x.1.prod fun i e => δ i ^ e)) *
+            w (pointMonomial a x.2))
+          ≤ C * (w (coeff x.2 (x.1.prod fun i e => δ i ^ e)) *
+            (s ^ x.2.degree * s ^ x.2.degree)) :=
+            mul_le_mul (hC _) (mul_le_mul_of_nonneg_left (hpt _) zero_le) zero_le zero_le
+        _ = C * ((w (coeff x.2 (x.1.prod fun i e => δ i ^ e)) * s ^ x.2.degree) *
+            s ^ x.2.degree) := by ring
+        _ ≤ C * (s ^ x.1.degree * s ^ x.2.degree) :=
+            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (hmon _ _) zero_le) zero_le
+        _ ≤ C * s ^ max x.1.degree x.2.degree := by
+            refine mul_le_mul_of_nonneg_left ?_ zero_le
+            rw [← pow_add]
+            exact pow_le_pow_of_le_one zero_le hs1.le (max_le (Nat.le_add_right _ _)
+              (Nat.le_add_left _ _))
+  obtain ⟨Y, hY⟩ := hh.exists_hasValuedSum hsc
+  have h1 : HasValuedSum w (fun v => coeff v f * pointMonomial b v) Y :=
+    hY.prod_fst hh fun v =>
+      (hasValueAt_iff_hasValuedSum.1 (HasValueAt.finsuppProd hsc hδ ha hb v)).mul_left _
+  have hYe : Y = y := h1.unique hy
+  subst hYe
+  refine hasValueAt_iff_hasValuedSum.2 (hY.prod_snd hh fun u => ?_)
+  -- the coefficient of `X^u` in the composition is a sum
+  have hu : TendsToZero w fun v => coeff v f * coeff u (v.prod fun i e => δ i ^ e) := by
+    refine tendsToZero_of_le_pow (fun v => v.degree) Finsupp.finite_of_degree_le hs1
+      (C := C / s ^ u.degree) fun v => ?_
+    rw [map_mul, div_mul_eq_mul_div, le_div_iff₀ (pow_pos hs0 _), mul_assoc]
+    exact mul_le_mul (hC _) (hmon v u) zero_le zero_le
+  obtain ⟨z, hz⟩ := hu.exists_hasValuedSum hsc
+  have hcoeff : coeff u (Polydisc.comp w δ f) = z := by
+    change valuedSum w _ = z
+    exact hz.valuedSum_eq
+  rw [hcoeff]
+  exact (hz.mul_right (pointMonomial a u)).congr fun v => mul_assoc _ _ _
+
+/-- The values at a point of the open unit polydisc of a family with integral coefficients and
+constant terms in the open unit disc form a point of the open unit polydisc. -/
+theorem inOpenUnitPolydisc_valueAt {σ σ' : Type*} [Fintype σ'] (hsc : IsSphericallyComplete w)
+    {δ : σ → MvPowerSeries σ' P} (hδ : ∀ m, HasIntegralCoeffs w (δ m))
+    (hδ0 : ∀ m, w (constantCoeff (δ m)) < 1) {a : σ' → P} (ha : InOpenUnitPolydisc w a) :
+    InOpenUnitPolydisc w fun m => valueAt w a (δ m) := fun m => by
+  show w (valueAt w a (δ m)) < 1
+  obtain ⟨y, hy⟩ := exists_hasValueAt hsc (hδ m).isUnitBounded ha
+  obtain ⟨r, hr, har⟩ := ha.exists_le
+  rw [hy.valueAt_eq]
+  refine lt_of_le_of_lt ((hasValueAt_iff_hasValuedSum.1 hy).valuation_le
+    (C := max (w (constantCoeff (δ m))) r) fun u => ?_) (max_lt (hδ0 m) hr)
+  rcases eq_or_ne u 0 with rfl | hu
+  · simp [pointMonomial]
+  · rw [map_mul]
+    have hd : 1 ≤ u.degree :=
+      Nat.one_le_iff_ne_zero.2 fun h => hu ((Finsupp.degree_eq_zero_iff u).1 h)
+    calc w (coeff u (δ m)) * w (pointMonomial a u) ≤ 1 * r ^ 1 :=
+          mul_le_mul (hδ m u) ((valuation_pointMonomial_le har u).trans
+            (pow_le_pow_of_le_one zero_le hr.le hd)) zero_le zero_le_one
+      _ ≤ _ := by rw [one_mul, pow_one]; exact le_max_right _ _
+
+/-- **Value of a composition.** For a family `δ` with integral coefficients and constant terms in
+the open unit disc, a bounded series `f` and a point `a` of the open unit polydisc, the value of
+`f ∘ δ` at `a` is the value of `f` at the point `δ(a)`. -/
+theorem valueAt_comp (hsc : IsSphericallyComplete w) {δ : Fin j → MvPowerSeries (Fin j) P}
+    (hδ : ∀ m, HasIntegralCoeffs w (δ m)) (hδ0 : ∀ m, w (constantCoeff (δ m)) < 1)
+    {f : MvPowerSeries (Fin j) P} (hf : IsUnitBounded w f) {a : Fin j → P}
+    (ha : InOpenUnitPolydisc w a) :
+    valueAt w a (comp w δ f) = valueAt w (fun m => valueAt w a (δ m)) f := by
+  have hb : ∀ m, HasValueAt w a (δ m) (valueAt w a (δ m)) := fun m => by
+    obtain ⟨y, hy⟩ := exists_hasValueAt hsc (hδ m).isUnitBounded ha
+    rwa [hy.valueAt_eq]
+  obtain ⟨y, hy⟩ := exists_hasValueAt hsc hf (inOpenUnitPolydisc_valueAt hsc hδ hδ0 ha)
+  rw [hy.valueAt_eq, (HasValueAt.comp hsc hδ hδ0 hf ha hb hy).valueAt_eq]
+
+end Comp
 
 section Map
 

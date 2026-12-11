@@ -99953,3 +99953,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6h. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case: every regular local chart has an etale generator and a residue section in the form used by the assembly, from the residue section of the first claim after Statement 16.5.6. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.valuation_coeff_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Weighted coefficient bounds of the form |a_u| s^|u| <= A multiply.'
+    - name: Singularity.Polydisc.valuation_coeff_one_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The weighted coefficient bound of the series 1.'
+    - name: Singularity.Polydisc.valuation_coeff_prod_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The weighted coefficient bounds of a finite product of series.'
+    - name: Singularity.Polydisc.valuation_coeff_finsuppProd_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. If a family g has the weighted coefficient bound s, the monomial g^v has the weighted coefficient bound s^|v|.'
+    - name: Singularity.Polydisc.valuation_coeff_mul_pow_le_of_integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. A series with integral coefficients and constant term of absolute value at most s <= 1 has the weighted coefficient bound s.'
+    - name: Singularity.Polydisc.HasValueAt.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. For a family of series with integral coefficients and constant terms in the open unit disc with values b at a point a of the open unit polydisc, the value of the composition f o delta at a is the value of the bounded series f at b, over a spherically complete field. Unlike HasValueAt.subst, the constant terms need not vanish.'
+    - name: Singularity.Polydisc.inOpenUnitPolydisc_valueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The values at a point of the open unit polydisc of a family with integral coefficients and constant terms in the open unit disc form a point of the open unit polydisc.'
+    - name: Singularity.Polydisc.valueAt_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The value of a composition of series at a point of the open unit polydisc is the value of the outer series at the values of the inner family, over a spherically complete field.'
