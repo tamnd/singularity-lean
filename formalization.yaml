@@ -87012,7 +87012,7 @@ status:
     - name: Singularity.Monomialization.exists_isLiftedMonomial_coord
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item W12-in. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the factors and small elements: for a regular local chart S of L with x_i = w_0 + a_1 U'' and |w_0 - x_i| < |n_i|, where w_0, a_1 and the coordinates x_j for j != i lie in l'' and w_0, a_1 are nonzero, and a finite set P_0 of nonzero elements of l'', there are finite sets P containing a_1 and P_0 of nonzero elements of l'' and Q of lifted monomials over P of absolute value less than 1 such that every monomial coordinate z_j of S is a lifted monomial over P and Q. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M3, issue #1433, item W12-in. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the factors and small elements: for a regular local chart S of L with x_i = w_0 + a_1 U'' and |w_0 - x_i| < |n_i|, where w_0, a_1 and the coordinates x_j for j != i lie in l'' and a_1 is nonzero, and a finite set P_0 of nonzero elements of l'', there are finite sets P containing a_1 and P_0 of nonzero elements of l'' and Q of lifted monomials over P of absolute value less than 1 such that every monomial coordinate z_j of S is a lifted monomial over P and Q. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
