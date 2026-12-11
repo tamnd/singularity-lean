@@ -11,6 +11,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Changed
 
 - Statement F: the steps of isometric level data (`Model.IsometricLevelSteps`) no longer include Hensel approximation, which `Model.taylorDataHenselApproximation` proves, so Statement F has one open input fewer. The theorem `Model.existsIsometricLevel_of_steps` moves, with the same name and statement, to the new file `Flows/Proof/Level/Isometric/LevelSteps`, which uses the proof of that step.
+- Statement F: the steps of isometric level data (`Model.IsometricLevelSteps`) no longer include the base field transcendence, the small base change, the existence of Taylor data or the residue perfect core, which `Model.baseFieldTranscendence`, `Model.existsSmallBaseChange`, `Model.existsTaylorData` and `Model.levelTowerResiduePerfectCore` prove. `Model.existsIsometricLevel_of_steps` uses these theorems, so eight steps remain open.
 
 ## 0.11.176 - 2026-12-11
 
