@@ -102869,3 +102869,59 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F26-4 of the plan for the proof of Statement F (part 1). A level tower in a big extension E gives a level tower in a big extension E2 along an isometric k-embedding of E in E2 over P: the images of the fields, of the generic embedding, of the bases and of the evaluations.'
+    - name: Singularity.Charts.IsLimitImage
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: y in Omega is a limit of the ring map phi : M -> Omega at f in Omega: for every epsilon > 0 some c in M has |f - c| < epsilon and |y - phi(c)| < epsilon. For isometric phi it is the value at f of the continuous extension of phi.'
+    - name: Singularity.Charts.isLimitImage_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: phi(c) is a limit of phi at c, for c in M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isLimitImage_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: 0 is a limit of phi at 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLimitImage.eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: for an isometric phi : M -> Omega, a limit of phi at f is unique. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLimitImage.absVal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: for an isometric phi, a limit y of phi at f has |y| = |f|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isLimitImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: for an isometric phi : M -> Omega and f in the closure of M, phi has a limit at f. The proof takes c_n in M with |f - c_n| < 1/(n+1); then phi(c_n) is Cauchy and Omega is complete (exists_limit_absVal). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLimitImage.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: limits of phi add: if y is a limit at f and z one at g, then y + z is a limit at f + g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_mul_sub_mul_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: the estimate |ab - uv| < epsilon from |a|, |v| <= A, |b - v| < epsilon/A and |a - u| < epsilon/A, for the continuity of multiplication in Omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLimitImage.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: for an isometric phi, limits of phi multiply: if y is a limit at f and z one at g, then yz is a limit at fg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLimitImage.aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: for an isometric phi and a limit y of phi at f, p^phi(y) is a limit of phi at p(f), for every polynomial p over M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLimitImage.mem_limitClosure_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: for a ring map sigma : M -> M and a limit y of sigma at f, y lies in the closure of M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLimitImage.isSeparable_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: for an isometric sigma : M -> M, a limit y of sigma at a separable f is separable over M: y is a root of p^sigma for p the minimal polynomial of f, and p^sigma is separable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLimitImage.symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: for a k-isomorphism sigma : M -> M, if y is a limit of sigma at f then f is a limit of sigma^(-1) at y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.existsUnique_isometric_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-ext). Volume 10, Section 21.3: item SC-ext: an isometric k-isomorphism sigma : M -> M of intermediate fields of Omega = HahnSeries R kappa extends to exactly one isometric k-isomorphism of henselizationField M onto henselizationField M that agrees with sigma on M. It sends f to the limit of sigma(c) as c in M tends to f, and needs no algebraic closedness of kappa. The axioms are propext, Classical.choice and Quot.sound.'
