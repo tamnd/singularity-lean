@@ -101225,3 +101225,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6x. The unimodular exchange in the form IsUnimodularExchange used by the charts up and down of the outside case, with e > 0 and the kernel of a -> |(u, z)^a| equal to Z(e, -g). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.statementOIn_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O7. Volume 10, Statement 16.5.6 of the handbook, Statement O, in one big field: for Omega algebraically closed and k of characteristic p, StatementOIn k kappa p d for every d. The assembly of O1 to O6, O3b and O6x: LM gives a chart S in which Psi, a - c_0^q, c_0 and the coefficients of psi(Y + c_0) are adapted monomials, Lemma 16.5.2 and the unimodular exchange give the basis B with B none = (p^i, -g), exists_outsideNewState_basis gives the new state, its charts and the exact identity of order N, and U^q - a = x^b (zeta^(p^(j - i)) - epsilon) feeds exists_isResolvingChart_of_chartsUpDownOut. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.statementO_of_perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O7. Volume 10, Statement 16.5.6 of the handbook, Statement O over a perfect field k of characteristic p in every transcendence degree d, from statementOIn_of_isAlgClosed and Proposition 14.1.1(a). The proof does not use that k is perfect. This is the hypothesis hO of the forms of items M1 and M2. The axioms are propext, Classical.choice and Quot.sound.'
