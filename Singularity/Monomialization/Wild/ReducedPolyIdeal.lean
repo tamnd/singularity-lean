@@ -133,16 +133,20 @@ variable [IsAlgClosed (HahnSeries ℝ κ)] {l : IntermediateField k (HahnSeries 
   {C : Chart k κ} {u θ₁ : HahnSeries ℝ κ} {g : Fin C.r → ℤ} {e : ℕ} {m : Fin C.r}
   {φ : Polynomial l}
 
-/-- **The reduced polynomial of order `N`** (item O3b part 2). In the setting of
+/-- **The reduced polynomial of order `N`** (item O3b part 2), over the field `l'` of an exchange
+as in `exists_reducedPoly_of_comp_exact_of_exchange`. In the setting of
 `exists_reducedPoly_of_comp`, let the expansion of the first claim have its error in the ideal
 `(x_1, ..., x_r)^N` of a subalgebra `T` of elements of absolute value at most `1` containing the
 `x_i`. Then for every `N` and `ε > 0` there are `ψ'` and `L` with the conclusions of
 `exists_reducedPoly_of_comp` and the exact identity
 `φ(u) ζ^L = φ_{n_0} u^{n_0} (ψ'(ζ) + ζ^L ∑_{|ν| = N} (∑_n t_{n,ν} M_n) x^ν)`, with every
 `t_{n,ν} ∈ T` and every `M_n = u^{n - n_0} x^{β_n}` of absolute value at most `1`. -/
-theorem exists_reducedPoly_of_comp_ideal (hC : IsMonomialChart l C) (hu : u ≠ 0) (he : 0 < e)
-    (hker : ∀ b, absVal (adjMonomial C u b) = 1 ↔ ∃ t : ℤ, b = t • ((e : ℤ), -g))
-    (hAB : Int.gcdA (g m) e * g m + Int.gcdB (g m) e * e = 1) (hφ0 : φ ≠ 0)
+theorem exists_reducedPoly_of_comp_ideal_of_exchange (hC : IsMonomialChart l C) (hu : u ≠ 0)
+    (he : 0 < e) (hker : ∀ b, absVal (adjMonomial C u b) = 1 ↔ ∃ t : ℤ, b = t • ((e : ℤ), -g))
+    {l' : IntermediateField k (HahnSeries ℝ κ)} (hSl : ∀ x ∈ sectionRing C θ₁, x ∈ l')
+    (ex : ℤ × (Fin C.r → ℤ) → ℤ)
+    (hexl : ∀ b, adjMonomial C u b * adjMonomial C u ((e : ℤ), -g) ^ (-ex b) ∈ l')
+    (hex : ∀ j : ℤ, ex (j • ((e : ℤ), -g)) = j) (hφ0 : φ ≠ 0)
     (hφ : ∀ n ∈ φ.support, Charts.IsMonomial C (φ.coeff n : HahnSeries ℝ κ))
     (hφu : (φ.map (algebraMap l (HahnSeries ℝ κ))).eval u ≠ 0) (hθ₁ : absVal θ₁ ≤ 1)
     {T : Subalgebra k (HahnSeries ℝ κ)} (hT : ∀ y ∈ T, absVal y ≤ 1) (hzT : ∀ i, C.z i ∈ T)
@@ -152,7 +156,7 @@ theorem exists_reducedPoly_of_comp_ideal (hC : IsMonomialChart l C) (hu : u ≠ 
           f = MvPolynomial.eval C.z c +
             ∑ ν ∈ Nat.antidiagonalTuple C.r N, s ν * ∏ i, C.z i ^ ν i)
     (N : ℕ) {ε : ℝ≥0} (hε : 0 < ε) :
-    ∃ (ψ' : Polynomial (exchangedFieldOut C u g e m θ₁)) (L : ℕ), ψ' ≠ 0 ∧
+    ∃ (ψ' : Polynomial l') (L : ℕ), ψ' ≠ 0 ∧
       (∀ j, absVal (ψ'.coeff j : HahnSeries ℝ κ) ≤ 1) ∧
       (∀ j, residue (ψ'.coeff j : HahnSeries ℝ κ) =
         (X ^ L * residualPoly C φ u g e).coeff j) ∧
@@ -203,7 +207,7 @@ theorem exists_reducedPoly_of_comp_ideal (hC : IsMonomialChart l C) (hu : u ≠ 
       _ = ρ ^ ∑ i, ν i := Finset.prod_pow_eq_pow_sum _ _ _
       _ = ρ ^ max N K := by rw [Nat.mem_antidiagonalTuple.1 hν]
   obtain ⟨ψ', L, h0, h1, h2, h3, h4, f, c, M, -, hcQ, hM, hid⟩ :=
-    exists_reducedPoly_of_comp_exact hC hu he hker hAB hφ0 hφ hφu hθ₁
+    exists_reducedPoly_of_comp_exact_of_exchange hC hu he hker hSl ex hexl hex hφ0 hφ hφu hθ₁
       (fun f c => ∃ s : (Fin C.r → ℕ) → HahnSeries ℝ κ, (∀ ν, s ν ∈ T) ∧
         f - MvPolynomial.eval C.z c =
           ∑ ν ∈ Nat.antidiagonalTuple C.r N, s ν * ∏ i, C.z i ^ ν i) hexp' hε
@@ -215,6 +219,53 @@ theorem exists_reducedPoly_of_comp_ideal (hC : IsMonomialChart l C) (hu : u ≠ 
     rw [sum_comm]
     exact sum_congr rfl fun ν _ => sum_congr rfl fun n _ => by ring
   rw [hid, hs]
+
+/-- **The reduced polynomial of order `N`** (item O3b part 2) for the exchanged field of a Bezout
+pair, `exists_reducedPoly_of_comp_ideal_of_exchange` for `l' = exchangedFieldOut`. In the setting of
+`exists_reducedPoly_of_comp`, let the expansion of the first claim have its error in the ideal
+`(x_1, ..., x_r)^N` of a subalgebra `T` of elements of absolute value at most `1` containing the
+`x_i`. Then for every `N` and `ε > 0` there are `ψ'` and `L` with the conclusions of
+`exists_reducedPoly_of_comp` and the exact identity
+`φ(u) ζ^L = φ_{n_0} u^{n_0} (ψ'(ζ) + ζ^L ∑_{|ν| = N} (∑_n t_{n,ν} M_n) x^ν)`, with every
+`t_{n,ν} ∈ T` and every `M_n = u^{n - n_0} x^{β_n}` of absolute value at most `1`. -/
+theorem exists_reducedPoly_of_comp_ideal (hC : IsMonomialChart l C) (hu : u ≠ 0) (he : 0 < e)
+    (hker : ∀ b, absVal (adjMonomial C u b) = 1 ↔ ∃ t : ℤ, b = t • ((e : ℤ), -g))
+    (hAB : Int.gcdA (g m) e * g m + Int.gcdB (g m) e * e = 1) (hφ0 : φ ≠ 0)
+    (hφ : ∀ n ∈ φ.support, Charts.IsMonomial C (φ.coeff n : HahnSeries ℝ κ))
+    (hφu : (φ.map (algebraMap l (HahnSeries ℝ κ))).eval u ≠ 0) (hθ₁ : absVal θ₁ ≤ 1)
+    {T : Subalgebra k (HahnSeries ℝ κ)} (hT : ∀ y ∈ T, absVal y ≤ 1) (hzT : ∀ i, C.z i ∈ T)
+    (hexp : ∀ f ∈ C.ring, ∀ N : ℕ,
+      ∃ c : MvPolynomial (Fin C.r) (HahnSeries ℝ κ), (∀ α, c.coeff α ∈ sectionRing C θ₁) ∧
+        ∃ s : (Fin C.r → ℕ) → HahnSeries ℝ κ, (∀ ν, s ν ∈ T) ∧
+          f = MvPolynomial.eval C.z c +
+            ∑ ν ∈ Nat.antidiagonalTuple C.r N, s ν * ∏ i, C.z i ^ ν i)
+    (N : ℕ) {ε : ℝ≥0} (hε : 0 < ε) :
+    ∃ (ψ' : Polynomial (exchangedFieldOut C u g e m θ₁)) (L : ℕ), ψ' ≠ 0 ∧
+      (∀ j, absVal (ψ'.coeff j : HahnSeries ℝ κ) ≤ 1) ∧
+      (∀ j, residue (ψ'.coeff j : HahnSeries ℝ κ) =
+        (X ^ L * residualPoly C φ u g e).coeff j) ∧
+      (∃ E : HahnSeries ℝ κ, absVal E < ε ∧
+        (φ.map (algebraMap l (HahnSeries ℝ κ))).eval u * adjMonomial C u ((e : ℤ), -g) ^ L =
+          (φ.coeff (leastDominant φ u) : HahnSeries ℝ κ) * u ^ leastDominant φ u *
+            (ψ'.map (algebraMap _ (HahnSeries ℝ κ))).eval (adjMonomial C u ((e : ℤ), -g)) *
+              (1 + E)) ∧
+      Multiset.card ((ψ'.map (algebraMap _ (HahnSeries ℝ κ))).roots.filter
+          fun τ => absVal (τ - adjMonomial C u ((e : ℤ), -g)) < 1) =
+        (residualPoly C φ u g e).rootMultiplicity (residue (adjMonomial C u ((e : ℤ), -g))) ∧
+      ∃ (M : ℕ → HahnSeries ℝ κ) (t : ℕ → (Fin C.r → ℕ) → HahnSeries ℝ κ),
+        (∀ n ∈ φ.support, absVal (M n) ≤ 1 ∧
+          ∃ β : Fin C.r → ℤ, M n = adjMonomial C u ((n : ℤ) - leastDominant φ u, β)) ∧
+        (∀ n ν, t n ν ∈ T) ∧
+        (φ.map (algebraMap l (HahnSeries ℝ κ))).eval u * adjMonomial C u ((e : ℤ), -g) ^ L =
+          (φ.coeff (leastDominant φ u) : HahnSeries ℝ κ) * u ^ leastDominant φ u *
+            ((ψ'.map (algebraMap _ (HahnSeries ℝ κ))).eval (adjMonomial C u ((e : ℤ), -g)) +
+              adjMonomial C u ((e : ℤ), -g) ^ L *
+                ∑ ν ∈ Nat.antidiagonalTuple C.r N,
+                  (∑ n ∈ φ.support, t n ν * M n) * ∏ i, C.z i ^ ν i) :=
+  exists_reducedPoly_of_comp_ideal_of_exchange hC hu he hker
+    (fun _ => mem_exchangedFieldOut_of_mem_sectionRing) (fun b => exchangedExp g e m b.1 b.2)
+    (adjMonomial_mul_zpow_mem_exchangedFieldOut hC.z_ne_zero hu hAB) (exchangedExp_zsmul hAB)
+    hφ0 hφ hφu hθ₁ hT hzT hexp N hε
 
 end Reduced
 

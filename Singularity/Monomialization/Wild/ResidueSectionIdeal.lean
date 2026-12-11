@@ -130,6 +130,9 @@ theorem exists_residueSection_ideal [IsAlgClosed (HahnSeries ℝ κ)]
       absVal (G.derivative.eval θ) = 1 ∧
       C.ring = localRing (Algebra.adjoin k (insert θ (Set.range C.coord))) ∧
       (∀ n, G₀.coeff n ∈ Algebra.adjoin k (Set.range (Sum.elim C.y C.w))) ∧ G₀.Monic ∧
+      (∀ n, ∃ h : Fin C.r → HahnSeries ℝ κ,
+        (∀ i, h i ∈ Algebra.adjoin k (Set.range C.coord)) ∧
+          G.coeff n - G₀.coeff n = ∑ i, C.z i * h i) ∧
       G₀.eval θ₁ = 0 ∧ absVal (G₀.derivative.eval θ₁) = 1 ∧ absVal (θ - θ₁) < 1 ∧
       C.ring ≤ expansionRing C θ θ₁ ∧
       ∀ f ∈ C.ring, ∀ N : ℕ,
@@ -154,7 +157,7 @@ theorem exists_residueSection_ideal [IsAlgClosed (HahnSeries ℝ κ)]
   have hcoord : ∀ m, absVal (C.coord m) ≤ 1 := fun m =>
     absVal_le_one_of_mem_localRing hC.model.2.2.2 (IsRegularLocalChart.coord_mem hC m)
   have hθ : absVal θ ≤ 1 := absVal_le_one_of_mem_localRing hC.model.2.2.2 hθR
-  obtain ⟨G₀, θ₁, hG₀S, hG₀m, -, hG₀θ₁, hG₀', hθθ₁, hexp⟩ :=
+  obtain ⟨G₀, θ₁, hG₀S, hG₀m, hdiff, hG₀θ₁, hG₀', hθθ₁, hexp⟩ :=
     exists_specialization C hz hcoord hθ hGS hGm hGθ hG'
   have hθ₁ : absVal θ₁ ≤ 1 := by
     rw [show θ₁ = θ - (θ - θ₁) by ring]
@@ -162,7 +165,7 @@ theorem exists_residueSection_ideal [IsAlgClosed (HahnSeries ℝ κ)]
   have hle : C.ring ≤ expansionRing C θ θ₁ := by
     rw [hR]
     exact localRing_mono (Algebra.adjoin_mono (Set.subset_insert _ _))
-  exact ⟨θ, hθR, G, G₀, θ₁, hGS, hGm, hGθ, hG', hR, hG₀S, hG₀m, hG₀θ₁, hG₀', hθθ₁, hle,
+  exact ⟨θ, hθR, G, G₀, θ₁, hGS, hGm, hGθ, hG', hR, hG₀S, hG₀m, hdiff, hG₀θ₁, hG₀', hθθ₁, hle,
     fun f hf N => exists_expansion_antidiagonal C hz hcoord hθ hθ₁ hexp (hle hf) N⟩
 
 end Chart

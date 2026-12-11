@@ -82425,6 +82425,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: the exponent of zeta in zeta^j = u^(j e) x^(-j g) is j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exchangedExp_zsmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: the exponent of zeta in u^(je) x^(-jg) is j, as a function of b = (a, beta). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.adjMonomial_mul_zpow_mem_exchangedFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: u^a x^beta zeta^(-t) lies in the exchanged field for the Bezout exponent t of the exchange. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_exchangedFieldOut_of_mem_sectionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: the section ring, the local ring of k[y, W, theta_1], lies in the exchanged field. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.coeff_sum_monomial_toNat
       kind: theorem
       status: proved
@@ -82461,6 +82473,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O3b part 2. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: exists_reducedPoly_of_comp with a predicate Q carried by the expansions c_n of the coefficients f_n, and the exact identity phi(u) zeta^L = phi_(n_0) u^(n_0) (psi prime(zeta) + zeta^L sum_n (f_n - c_n(x)) M_n) with every M_n = u^(n - n_0) x^(beta_n) of absolute value at most 1. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_reducedPoly_of_comp_exact_of_exchange
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: the reduced polynomial with its exact identity over any field l prime of an exchange, given by an exponent t(b) of zeta for each monomial u^a x^beta with u^a x^beta zeta^(-t(b)) in l prime and t(j (e, -g)) = j, where l prime contains the section ring. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.exists_reducedPoly_of_comp
       kind: theorem
       status: proved
@@ -82677,6 +82693,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the field of the charts up and down for the unimodular exchange: l(U)(theta_1) = l prime(zeta)(theta), where S is a regular local chart of l whose ring is the local ring of k[theta, x, y, W]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_basisFieldOut_of_mem_sectionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the outside case for the unimodular exchange, the reduced polynomial, the second claim after Statement 16.5.6: the section ring lies in the exchanged field l prime = k(theta_1, w, y, W). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.adjMonomial_mul_zpow_mem_basisFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the outside case for the unimodular exchange, the reduced polynomial, the second claim after Statement 16.5.6: (u, x)^b zeta^(-A_0(b)) is a Laurent monomial in the w_j, so it lies in l prime, where A_0(b) is the coordinate of b along B none = (e, -g). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.basis_repr_zsmul_none
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the outside case for the unimodular exchange, the reduced polynomial, the second claim after Statement 16.5.6: the coordinate of j (e, -g) along B none is j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.linearIndependent_order_basisCoordOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O4. Volume 10, Section 16.5 of the handbook, the outside case for the unimodular exchange, the exchanged field, the third claim after Statement 16.5.6: if the kernel of omega is Z B none, the orders of w_1, ..., w_r are linearly independent over Z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isAlgebraic_of_mem_basisFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O4. Volume 10, Section 16.5 of the handbook, the outside case for the unimodular exchange, the exchanged field, the third claim after Statement 16.5.6: l prime is algebraic over k(w, y, W), since theta_1 is a root of the monic G_0 with coefficients in k[y, W]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.algebraicIndependent_basisCoordOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O4. Volume 10, Section 16.5 of the handbook, the outside case for the unimodular exchange, the exchanged field, the third claim after Statement 16.5.6: zeta, w_1, ..., w_r, y, W are algebraically independent over k when U is transcendental over l and c_0 is in l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.trdeg_basisFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O4. Volume 10, Section 16.5 of the handbook, the outside case for the unimodular exchange, the exchanged field, the third claim after Statement 16.5.6: trdeg_k l prime = trdeg_k l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.transcendental_basisFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O4. Volume 10, Section 16.5 of the handbook, the outside case for the unimodular exchange, the exchanged field, the third claim after Statement 16.5.6: zeta is transcendental over l prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isFunctionFieldIn_basisFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O4. Volume 10, Section 16.5 of the handbook, the outside case for the unimodular exchange, the exchanged field, the third claim after Statement 16.5.6: l prime is a function field in Omega. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.henselizationIn_adjoinOne_basisFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O4. Volume 10, Section 16.5 of the handbook, the outside case for the unimodular exchange, the exchanged field, the third claim after Statement 16.5.6: l(U)^h = l prime(zeta)^h, by Hensel''s lemma for G near theta_1 and for G_0 near theta. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.ratRank_basisFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O4. Volume 10, Section 16.5 of the handbook, the outside case for the unimodular exchange, the exchanged field, the third claim after Statement 16.5.6: rr(l prime) = rr(l). Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.residueTrdeg_basisFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O4. Volume 10, Section 16.5 of the handbook, the outside case for the unimodular exchange, the exchanged field, the third claim after Statement 16.5.6: rtd(l prime) = rtd(l). Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_reducedPoly_basisFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the outside case for the unimodular exchange, the reduced polynomial, the second claim after Statement 16.5.6, with the error in (x_1, ..., x_r)^N: a nonzero psi prime over l prime with coefficients of absolute value at most 1, p pot(l prime, zeta, psi prime) <= pot(l, U, psi), and psi(U) zeta^L = phi_(n_0) u^(n_0) (psi prime(zeta) + zeta^L sum over |nu| = N of (sum_n t_(n,nu) M_n) x^nu) with every t_(n,nu) in T. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_outsideNewState_basis
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O5. Volume 10, Section 16.5 of the handbook, the outside case for the unimodular exchange, good charts for the new state, the fourth claim after Statement 16.5.6: an etale generator theta with its residue section theta_1 such that l prime has transcendence degree d, l(U)^h = l prime(zeta)^h and (l prime, zeta - c prime) is a state with c prime = 0 or |zeta - c prime| < 1, and for every psi with monomial coefficients at c_0 and every N a reduced polynomial psi prime as in exists_reducedPoly_basisFieldOut with T the local ring of k[x, y, W, theta, theta_1], with RC(l prime, zeta - c prime, psi prime(Y + c prime)). Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.exists_isEtaleResidueSection_chartsUpDownOut
       kind: theorem
       status: proved
@@ -85785,6 +85857,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O3b part 2. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: when the expansions of the first claim have their error in the ideal (x_1, ..., x_r)^N of a subalgebra T of elements of absolute value at most 1, for every N there are psi prime and L with the conclusions of exists_reducedPoly_of_comp and phi(u) zeta^L = phi_(n_0) u^(n_0) (psi prime(zeta) + zeta^L sum over |nu| = N of (sum_n t_(n,nu) M_n) x^nu) with every t_(n,nu) in T. The polynomial psi prime depends on N. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_reducedPoly_of_comp_ideal_of_exchange
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: exists_reducedPoly_of_comp_ideal over any field l prime of an exchange, as in exists_reducedPoly_of_comp_exact_of_exchange. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.isMonomial_of_eq_mul_add_sum
       kind: theorem
       status: proved
