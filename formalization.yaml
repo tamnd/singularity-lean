@@ -102361,6 +102361,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-1c of the plan for the proof of Statement F. Let u be an orthonormal p-basis of F and psi an isometric ring map from the bounded series over F to a spherically complete valued field E, with values in a closed subfield L in which the quotients of values of psi are dense. Then the images of the u_a and of the variables form an orthonormal p-basis of L. This is the closure of the field of fractions of the bounded series in an isometric embedding. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitBounded.unitNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1e1 of the plan for the proof of Statement F. With finitely many variables, the sup norm on the closed unit polydisc is multiplicative on bounded series, by the Gauss lemma for bounded series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.unitNormVal
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1e1 of the plan for the proof of Statement F. With finitely many variables, the sup norm on the closed unit polydisc as a valuation of the ring of bounded series, which is therefore a domain. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.boundedFracVal
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1e1 of the plan for the proof of Statement F. The sup norm on the bounded series in finitely many variables, extended to a valuation of their fraction field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.cardinalMk_boundedFrac_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1e1 of the plan for the proof of Statement F. The fraction field of the bounded series over F in finitely many variables has at most #F ^ aleph0 elements, since there are countably many exponents. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.exists_isIsometricEval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1e1 of the plan for the proof of Statement F. Let (Q, v) be a large valued field over k of characteristic p, (F0, v0) a valued field over k and tau an isometric k-embedding of F0 into Q. If #F0 ^ aleph0 is less than the number of residues of Q, then for every finite set of variables there is an isometric ring map from the bounded series over F0 to Q that sends each constant c to tau c. It embeds the fraction field of the bounded series with the sup norm isometrically into Q over F0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.restrictCoeffs
       kind: def
       status: proved
