@@ -8,6 +8,7 @@ import Singularity.Frames.CubeLogRegular
 import Singularity.Frames.CubeNormalizedBlowup
 import Singularity.Frames.CubeRestrict
 import Singularity.Frames.FrameGauss
+import Singularity.Frames.FrameVis
 import Singularity.Frames.LocalBox
 import Singularity.Frames.NonValuativePatching
 import Singularity.Statements.FramePatching
@@ -31,6 +32,7 @@ Let `f : Y ⟶ X_S` be the normalized blowup along `I` with a point `w₁` over 
 * `Singularity.prod_eq_prod_mul_prod_sdiff`: a product over `T` is the product over `S` times the product over `T \ S`.
 * `Singularity.LinkFrame.CubeFrame.Restricts.stalkIdeal_cubeBoundary_sdiff`: the boundary `π_T` of `A_T` is the pullback of `π_S` times the coordinates `t_v`, `v ∈ T \ S`.
 * `Singularity.LinkFrame.cubeControlBaseChange`: control is preserved by the base change of cube frames.
+* `Singularity.LinkFrame.frameVis_res_of_isFFiniteField`: (V5) of Definition 10.1.2 for the patching system `G(A)` of Definition 11.3.1, with no open hypothesis.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits IsLocalRing
@@ -229,6 +231,15 @@ theorem cubeControlBaseChange [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k 
         seminormIdeal_map_eq v.le_one (fun _ => rfl) _
     _ ≤ seminormIdeal x.seminorm K := hle'
     _ = seminormIdeal v.seminorm (K.map φ) := (seminormIdeal_map_eq v.le_one (fun _ => rfl) _).symm
+
+/-- (V5) of Definition 10.1.2 for the patching system `G(A)` of Definition 11.3.1, for every link frame `A` over an F-finite field `k` of characteristic `p` and every choice of Gauss points `G`, with no open hypothesis: if a stable ideal `I` of `X_S` sees `f ∈ Φ_S` at `p_{ST}(z)`, then `I 𝒪_{X_T}` sees `p_{ST}^* f` at `z`. This is part (a) of Statement P of Volume 10 of the handbook: `frameVis_res` derives (V5) from the base change of control between cube frames `CubeControlBaseChange`, and `cubeControlBaseChange` proves that over an F-finite field. So the field `vis_res` of `LinkFrame.framePatchingSystemOf G hk (cubeControlBaseChange hk A)`, and so of `LinkFrame.frameSystemOf G hk (cubeControlBaseChange hk A)`, rests on no named hypothesis. -/
+theorem frameVis_res_of_isFFiniteField [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k p)
+    {A : LinkFrame.{u} k} (G : ∀ S, GaussPointOnLink p (A.cubeFrame S).cubeBoundary)
+    {S T : Finset Patching.Var} (h : S ⊆ T) (s : A.FrameModel S) {f : A.frameCube S → ℝ}
+    (hf : f ∈ A.frameLogFns S) :
+    A.frameProj h ⁻¹' frameVis G s f ⊆
+      frameVis G (A.frameRes h s) (fun z => f (A.frameProj h z)) :=
+  frameVis_res G (cubeControlBaseChange hk A) h s hf
 
 end LinkFrame
 
