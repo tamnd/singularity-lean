@@ -15,6 +15,7 @@ Then a resolving chart for `(F, T, ψ'; A', Ψ')` in which a given `w` is a mono
 
 ## Main results
 
+* `exists_data_resolvingChart_of_normalizedVar`: for every affine model `A` of `F` and finite `Ψ ⊆ F^×` there are an affine model `A'` containing `E` and a finite `Ψ' ⊆ F^×` such that every resolving chart for `(F, T, ψ'; A', Ψ')` is one for `(F, U, ψ; A, Ψ)`; the chart hypothesis is needed at this one pair only.
 * `resolvingChart_of_normalizedVar`: for every affine model `A` of `F` and finite `Ψ ⊆ F^×`, resolving charts for `(F, T, ψ')` over all affine models containing `E`, with `w` a monomial, give a resolving chart for `(F, U, ψ; A, Ψ)` with `w` a monomial, namely the same chart for one choice of `A'` and `Ψ'`.
 
 ## Proof
@@ -36,20 +37,19 @@ open Charts
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
-/-- **Resolving charts along the normalized variable**: let `F` have LM, `|U| ≤ 1`, and `b, c ∈ F` with `b ≠ 0`, `|b| = |U - c|`, and `c = 0` or `|U - c| < |U|`; let `T = (U - c)/b`, and `ψ, ψ' ∈ F[Y]` with `ψ'(T) = e ψ(U)` for a non-zero `e ∈ F`. Let `E` be a finite set of elements of `F` of absolute value at most `1`, and `w ∈ Ω`. Suppose that for every affine model `A'` of `F` containing `E` and every finite `Ψ' ⊆ F^×` there is a resolving chart for `(F, T, ψ'; A', Ψ')` in which `w` is a monomial. Then for every affine model `A` of `F` and every finite `Ψ ⊆ F^×` there is a resolving chart for `(F, U, ψ; A, Ψ)` in which `w` is a monomial. -/
-theorem resolvingChart_of_normalizedVar {F : IntermediateField k (HahnSeries ℝ κ)}
+/-- **Resolving charts along the normalized variable, pointwise**: let `F` have LM, `|U| ≤ 1`, and `b, c ∈ F` with `b ≠ 0`, `|b| = |U - c|`, and `c = 0` or `|U - c| < |U|`; let `T = (U - c)/b`, and `ψ, ψ' ∈ F[Y]` with `ψ'(T) = e ψ(U)` for a non-zero `e ∈ F`. Let `E` be a finite set of elements of `F` of absolute value at most `1`. Then for every affine model `A` of `F` and every finite `Ψ ⊆ F^×` there are an affine model `A'` of `F` containing `E` and a finite `Ψ' ⊆ F^×` such that every resolving chart for `(F, T, ψ'; A', Ψ')` is a resolving chart for `(F, U, ψ; A, Ψ)`. -/
+theorem exists_data_resolvingChart_of_normalizedVar {F : IntermediateField k (HahnSeries ℝ κ)}
     (hLM : HasLM F) {U b c : HahnSeries ℝ κ} (hb : b ∈ F) (hb0 : b ≠ 0) (hc : c ∈ F)
     (hU : absVal U ≤ 1) (hbU : absVal b = absVal (U - c))
     (hcU : c = 0 ∨ absVal (U - c) < absVal U) {ψ ψ' : Polynomial F} {e : HahnSeries ℝ κ}
     (he : e ∈ F) (he0 : e ≠ 0) (hψ : aeval (normalizedVar U c b) ψ' = e * aeval U ψ)
-    (E : Finset (HahnSeries ℝ κ)) (hE : ∀ x ∈ E, x ∈ F ∧ absVal x ≤ 1) {w : HahnSeries ℝ κ}
-    (hC : ∀ A' : Subalgebra k (HahnSeries ℝ κ), IsAffineModelIn F A' →
-      (E : Set (HahnSeries ℝ κ)) ⊆ A' →
-      ∀ Ψ' : Finset (HahnSeries ℝ κ), (∀ f ∈ Ψ', f ∈ F ∧ f ≠ 0) →
-        ∃ C : Chart k κ, IsResolvingChart F (normalizedVar U c b) ψ' A' Ψ' C ∧ IsMonomial C w)
+    (E : Finset (HahnSeries ℝ κ)) (hE : ∀ x ∈ E, x ∈ F ∧ absVal x ≤ 1)
     (A : Subalgebra k (HahnSeries ℝ κ)) (hA : IsAffineModelIn F A)
     (Ψ : Finset (HahnSeries ℝ κ)) (hΨ : ∀ f ∈ Ψ, f ∈ F ∧ f ≠ 0) :
-    ∃ C : Chart k κ, IsResolvingChart F U ψ A Ψ C ∧ IsMonomial C w := by
+    ∃ (A' : Subalgebra k (HahnSeries ℝ κ)) (Ψ' : Finset (HahnSeries ℝ κ)),
+      IsAffineModelIn F A' ∧ (E : Set (HahnSeries ℝ κ)) ⊆ A' ∧ (∀ f ∈ Ψ', f ∈ F ∧ f ≠ 0) ∧
+      ∀ C : Chart k κ, IsResolvingChart F (normalizedVar U c b) ψ' A' Ψ' C →
+        IsResolvingChart F U ψ A Ψ C := by
   classical
   set T := normalizedVar U c b with hTdef
   have hTb : T * b = U - c := by rw [hTdef, normalizedVar, div_mul_cancel₀ _ hb0]
@@ -101,21 +101,21 @@ theorem resolvingChart_of_normalizedVar {F : IntermediateField k (HahnSeries ℝ
       fun g hg => ?_, fun x hx => absVal_le_one_of_mem_localRing hSm (hD₀S hx)⟩
     obtain ⟨x, hx, y, hy, hy0, rfl⟩ := hA.2.2.1 g hg
     exact ⟨x, hAD₀ hx, y, hAD₀ hy, hy0, rfl⟩
-  -- Step 3: the chart `C` for `(F, T, ψ'; A', Ψ')`.
+  -- Step 3: the set `Ψ'`, and a chart `C` for `(F, T, ψ'; A', Ψ')`.
   set Ψ' := Ψ ∪ Finset.univ.image S.z ∪ X
   have hΨΨ' : ∀ f ∈ Ψ, f ∈ Ψ' := fun f hf =>
     Finset.mem_union_left _ (Finset.mem_union_left _ hf)
   have hSΨ' : ∀ i, S.z i ∈ Ψ' := fun i => Finset.mem_union_left _
     (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ i)))
   have hXΨ' : ∀ x ∈ X, x ∈ Ψ' := fun x hx => Finset.mem_union_right _ hx
-  obtain ⟨C, hCr, hw⟩ := hC D₀ hD₀ hED₀ Ψ' (by
-    intro f hf
+  refine ⟨D₀, Ψ', hD₀, hED₀, ?_, fun C hCr => ?_⟩
+  · intro f hf
     rcases Finset.mem_union.1 hf with hf | hf
     · rcases Finset.mem_union.1 hf with hf | hf
       · exact hΨ f hf
       · obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hf
         exact ⟨hS.model.localRing_subset (hS.z_mem i), hS.z_ne_zero i⟩
-    · exact hXF f hf)
+    · exact hXF f hf
   have hCm : IsMonomialChart (adjoinOne F U) C := by
     have := hCr.isMonomialChart
     rwa [hTdef, adjoinOne_normalizedVar hc hb hb0] at this
@@ -141,7 +141,7 @@ theorem resolvingChart_of_normalizedVar {F : IntermediateField k (HahnSeries ℝ
   have hmon : ∀ {f : HahnSeries ℝ κ}, IsMonomial S f → IsMonomial C f := fun hf =>
     isMonomial_of_subchart hSm hCmod hz hSC hSz hf
   -- Step 4: `C` is a resolving chart for `(F, U, ψ; A, Ψ)`.
-  refine ⟨C, ⟨hCm, ?_, fun f hf => hCr.isAdapted f (hΨΨ' f hf), ?_, fun hU1 => ?_⟩, hw⟩
+  refine ⟨hCm, ?_, fun f hf => hCr.isAdapted f (hΨΨ' f hf), ?_, fun hU1 => ?_⟩
   · -- Monomial denominators over `A[U]`, through `A'[T]`.
     have hAU : Algebra.adjoin k (insert U (A : Set (HahnSeries ℝ κ))) ≤ C.ring := by
       refine Algebra.adjoin_le ?_
@@ -211,5 +211,24 @@ theorem resolvingChart_of_normalizedVar {F : IntermediateField k (HahnSeries ℝ
         field_simp
         ring]
       exact add_mem (one_mem _) (mul_mem (hCY1 _ hbcY hbc.le) hTC)
+
+/-- **Resolving charts along the normalized variable**: let `F` have LM, `|U| ≤ 1`, and `b, c ∈ F` with `b ≠ 0`, `|b| = |U - c|`, and `c = 0` or `|U - c| < |U|`; let `T = (U - c)/b`, and `ψ, ψ' ∈ F[Y]` with `ψ'(T) = e ψ(U)` for a non-zero `e ∈ F`. Let `E` be a finite set of elements of `F` of absolute value at most `1`, and `w ∈ Ω`. Suppose that for every affine model `A'` of `F` containing `E` and every finite `Ψ' ⊆ F^×` there is a resolving chart for `(F, T, ψ'; A', Ψ')` in which `w` is a monomial. Then for every affine model `A` of `F` and every finite `Ψ ⊆ F^×` there is a resolving chart for `(F, U, ψ; A, Ψ)` in which `w` is a monomial. -/
+theorem resolvingChart_of_normalizedVar {F : IntermediateField k (HahnSeries ℝ κ)}
+    (hLM : HasLM F) {U b c : HahnSeries ℝ κ} (hb : b ∈ F) (hb0 : b ≠ 0) (hc : c ∈ F)
+    (hU : absVal U ≤ 1) (hbU : absVal b = absVal (U - c))
+    (hcU : c = 0 ∨ absVal (U - c) < absVal U) {ψ ψ' : Polynomial F} {e : HahnSeries ℝ κ}
+    (he : e ∈ F) (he0 : e ≠ 0) (hψ : aeval (normalizedVar U c b) ψ' = e * aeval U ψ)
+    (E : Finset (HahnSeries ℝ κ)) (hE : ∀ x ∈ E, x ∈ F ∧ absVal x ≤ 1) {w : HahnSeries ℝ κ}
+    (hC : ∀ A' : Subalgebra k (HahnSeries ℝ κ), IsAffineModelIn F A' →
+      (E : Set (HahnSeries ℝ κ)) ⊆ A' →
+      ∀ Ψ' : Finset (HahnSeries ℝ κ), (∀ f ∈ Ψ', f ∈ F ∧ f ≠ 0) →
+        ∃ C : Chart k κ, IsResolvingChart F (normalizedVar U c b) ψ' A' Ψ' C ∧ IsMonomial C w)
+    (A : Subalgebra k (HahnSeries ℝ κ)) (hA : IsAffineModelIn F A)
+    (Ψ : Finset (HahnSeries ℝ κ)) (hΨ : ∀ f ∈ Ψ, f ∈ F ∧ f ≠ 0) :
+    ∃ C : Chart k κ, IsResolvingChart F U ψ A Ψ C ∧ IsMonomial C w := by
+  obtain ⟨A', Ψ', hA', hEA', hΨ', h⟩ := exists_data_resolvingChart_of_normalizedVar hLM hb hb0 hc
+    hU hbU hcU he he0 hψ E hE A hA Ψ hΨ
+  obtain ⟨C, hCr, hw⟩ := hC A' hA' hEA' Ψ' hΨ'
+  exact ⟨C, h C hCr, hw⟩
 
 end Singularity.Monomialization

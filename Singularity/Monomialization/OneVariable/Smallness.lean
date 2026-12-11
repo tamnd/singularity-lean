@@ -27,6 +27,7 @@ The book bounds the coefficients of `r` with Proposition 15.3.7 and the Gauss no
 * `pow_le_natDegree_of_eval_eq_zero`: a non-zero polynomial over `F` vanishing at `x`, where `x^{p^j}` is the first power `x^{p^i}` in `F`, has degree at least `p^j`.
 * `IsResolvingChart.exists_refine`: a refinement of a resolving chart is a resolving chart in which given monomials are adapted.
 * `IsSmallIntegral.exists_eq_mul_add`: the division of `h` by `Y^{q'} - a'`.
+* `exists_data_resolvingChart_isSmallFor`: Lemma 15.5.1(b) pointwise, for one `h`, `A` and `Ψ`, with the set `Ψ'` at which a chart is needed.
 * `resolvingChart_isSmallFor`: Lemma 15.5.1(b).
 * `resolvingChartsExist_of_absVal_lt_one`: Lemma 15.5.1(a).
 -/
@@ -271,19 +272,17 @@ theorem IsResolvingChart.exists_isSmallFor (hC : IsResolvingChart l U ψ A Ψ C)
     · simp [h0]
     · exact (hC'.isAdapted _ (hΨr i h0)).2.2 (hr i)
 
-/-- Lemma 15.5.1(b), smallness: let `p` be the characteristic exponent of `k`, `|U| ≤ 1`, `ψ ∈ l[Y]`, `ρ ≤ 1` and `(a, j)` a minimal power approximation of `U` over `l` at radius `ρ`, with `q = p^j`; if `|U| = 1`, assume `ρ = 1`. Suppose that for every affine model `A` of `l` and every finite `Ψ ⊆ l^×` there are a resolving chart `C` for `(l, U, ψ; A, Ψ)` and a monomial `β` of `C` with `|β| < ρ^q` and `(U^q - a) / β ∈ R_C`. Then for every `h ∈ l[Y]` small integral at `U`, every `A` and every `Ψ` there is such a chart that is also small for `h`. -/
-theorem resolvingChart_isSmallFor (p : ℕ) [ExpChar k p] (hU : absVal U ≤ 1) (ψ : l[X])
-    {ρ : ℝ≥0} {a : HahnSeries ℝ κ} {j : ℕ} (ha : IsMinimalPowerApproximation p l U ρ a j)
-    (hρU : absVal U = 1 → ρ = 1)
-    (hC : ∀ A : Subalgebra k (HahnSeries ℝ κ), IsAffineModelIn l A →
-      ∀ Ψ : Finset (HahnSeries ℝ κ), (∀ f ∈ Ψ, f ∈ l ∧ f ≠ 0) →
-        ∃ (C : Chart k κ) (β : HahnSeries ℝ κ), IsResolvingChart l U ψ A Ψ C ∧
-          IsMonomial C β ∧ absVal β < ρ ^ p ^ j ∧ (U ^ p ^ j - a) / β ∈ C.ring)
+/-- Lemma 15.5.1(b), smallness, pointwise: let `p` be the characteristic exponent of `k`, `|U| ≤ 1`, `ψ ∈ l[Y]`, and `(a, j)` a minimal power approximation of `U` over `l` at radius `ρ`, with `q = p^j`; if `|U| = 1`, assume `ρ = 1`. Then for every `h ∈ l[Y]` small integral at `U`, every `A` and every finite `Ψ ⊆ l^×` there is a finite `Ψ' ⊆ l^×` (`Ψ` with the coefficients of the quotient and the remainder of `h`) such that a resolving chart `C` for `(l, U, ψ; A, Ψ')` with a monomial `β` of `C` such that `|β| < ρ^q` and `(U^q - a) / β ∈ R_C` gives such a chart for `(l, U, ψ; A, Ψ)` that is also small for `h`, with the same `β`. -/
+theorem exists_data_resolvingChart_isSmallFor (p : ℕ) [ExpChar k p] (hU : absVal U ≤ 1)
+    (ψ : l[X]) {ρ : ℝ≥0} {a : HahnSeries ℝ κ} {j : ℕ}
+    (ha : IsMinimalPowerApproximation p l U ρ a j) (hρU : absVal U = 1 → ρ = 1)
     {h : l[X]} (hh : IsSmallIntegral l U h) (A : Subalgebra k (HahnSeries ℝ κ))
-    (hA : IsAffineModelIn l A) (Ψ : Finset (HahnSeries ℝ κ)) (hΨ : ∀ f ∈ Ψ, f ∈ l ∧ f ≠ 0) :
-    ∃ (C : Chart k κ) (β : HahnSeries ℝ κ), IsResolvingChart l U ψ A Ψ C ∧
-      IsSmallFor C (aeval U h) ∧ IsMonomial C β ∧ absVal β < ρ ^ p ^ j ∧
-      (U ^ p ^ j - a) / β ∈ C.ring := by
+    (Ψ : Finset (HahnSeries ℝ κ)) (hΨ : ∀ f ∈ Ψ, f ∈ l ∧ f ≠ 0) :
+    ∃ Ψ' : Finset (HahnSeries ℝ κ), (∀ f ∈ Ψ', f ∈ l ∧ f ≠ 0) ∧
+      ∀ (C : Chart k κ) (β : HahnSeries ℝ κ), IsResolvingChart l U ψ A Ψ' C →
+        IsMonomial C β → absVal β < ρ ^ p ^ j → (U ^ p ^ j - a) / β ∈ C.ring →
+        ∃ C' : Chart k κ, IsResolvingChart l U ψ A Ψ C' ∧ IsSmallFor C' (aeval U h) ∧
+          IsMonomial C' β ∧ absVal β < ρ ^ p ^ j ∧ (U ^ p ^ j - a) / β ∈ C'.ring := by
   classical
   -- The divisor `Y^{q'} - a'`: `Y` if `|U| < 1`, and `Y^q - a` if `|U| = 1`, with a monomial
   -- `β'` of absolute value less than `1` dividing `U^{q'} - a'` in the charts of `hC`.
@@ -313,15 +312,33 @@ theorem resolvingChart_isSmallFor (p : ℕ) [ExpChar k p] (hU : absVal U ≤ 1) 
     · exact hΨ f hf
     · exact ⟨(h₃.coeff i).2, by simpa using hi⟩
     · exact ⟨(r.coeff i).2, by simpa using hi⟩
-  obtain ⟨C, β, hC', hβ, hβρ, hUβ⟩ := hC A hA Ψ' hΨ'
+  refine ⟨Ψ', hΨ', fun C β hC' hβ hβρ hUβ => ?_⟩
   obtain ⟨β', hβ', hβ'1, hw'⟩ := hw Ψ' C β hC' hβ hβρ hUβ
   obtain ⟨C', hC'', hR, hΘ, hsmall⟩ := hC'.exists_isSmallFor {β} (by simpa using hβ) hh₃ hr
     (fun i hi => Finset.mem_union_left _
       (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (mem_support_iff.2 hi))))
     (fun i hi => Finset.mem_union_right _ (Finset.mem_image_of_mem _ (mem_support_iff.2 hi)))
     hβ' hβ'1 hw'
-  refine ⟨C', β, hC''.mono fun f hf => by simp [Ψ', hf], by rw [heq]; exact hsmall,
+  refine ⟨C', hC''.mono fun f hf => by simp [Ψ', hf], by rw [heq]; exact hsmall,
     (hΘ β (Finset.mem_singleton_self _)).1, hβρ, hR hUβ⟩
+
+/-- Lemma 15.5.1(b), smallness: let `p` be the characteristic exponent of `k`, `|U| ≤ 1`, `ψ ∈ l[Y]`, `ρ ≤ 1` and `(a, j)` a minimal power approximation of `U` over `l` at radius `ρ`, with `q = p^j`; if `|U| = 1`, assume `ρ = 1`. Suppose that for every affine model `A` of `l` and every finite `Ψ ⊆ l^×` there are a resolving chart `C` for `(l, U, ψ; A, Ψ)` and a monomial `β` of `C` with `|β| < ρ^q` and `(U^q - a) / β ∈ R_C`. Then for every `h ∈ l[Y]` small integral at `U`, every `A` and every `Ψ` there is such a chart that is also small for `h`. -/
+theorem resolvingChart_isSmallFor (p : ℕ) [ExpChar k p] (hU : absVal U ≤ 1) (ψ : l[X])
+    {ρ : ℝ≥0} {a : HahnSeries ℝ κ} {j : ℕ} (ha : IsMinimalPowerApproximation p l U ρ a j)
+    (hρU : absVal U = 1 → ρ = 1)
+    (hC : ∀ A : Subalgebra k (HahnSeries ℝ κ), IsAffineModelIn l A →
+      ∀ Ψ : Finset (HahnSeries ℝ κ), (∀ f ∈ Ψ, f ∈ l ∧ f ≠ 0) →
+        ∃ (C : Chart k κ) (β : HahnSeries ℝ κ), IsResolvingChart l U ψ A Ψ C ∧
+          IsMonomial C β ∧ absVal β < ρ ^ p ^ j ∧ (U ^ p ^ j - a) / β ∈ C.ring)
+    {h : l[X]} (hh : IsSmallIntegral l U h) (A : Subalgebra k (HahnSeries ℝ κ))
+    (hA : IsAffineModelIn l A) (Ψ : Finset (HahnSeries ℝ κ)) (hΨ : ∀ f ∈ Ψ, f ∈ l ∧ f ≠ 0) :
+    ∃ (C : Chart k κ) (β : HahnSeries ℝ κ), IsResolvingChart l U ψ A Ψ C ∧
+      IsSmallFor C (aeval U h) ∧ IsMonomial C β ∧ absVal β < ρ ^ p ^ j ∧
+      (U ^ p ^ j - a) / β ∈ C.ring := by
+  obtain ⟨Ψ', hΨ', H⟩ := exists_data_resolvingChart_isSmallFor p hU ψ ha hρU hh A Ψ hΨ
+  obtain ⟨C, β, hC', hβ, hβρ, hUβ⟩ := hC A hA Ψ' hΨ'
+  obtain ⟨C', hC''⟩ := H C β hC' hβ hβρ hUβ
+  exact ⟨C', β, hC''⟩
 
 /-- Lemma 15.5.1(a): let `p` be the characteristic exponent of `k`, `|U| < 1` and `ψ ∈ l[Y]`. If `(l, U, ψ; A, Ψ)` has a resolving chart for every affine model `A` of `l` and every finite `Ψ ⊆ l^×`, then `RC(l, U, ψ)` holds. It is Lemma 15.5.1(b) with `(a, j) = (0, 0)` and `ρ = 1`. -/
 theorem resolvingChartsExist_of_absVal_lt_one (p : ℕ) [ExpChar k p] (hU : absVal U < 1)
