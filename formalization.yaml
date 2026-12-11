@@ -2167,6 +2167,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. The orthonormality step over the base for j = 0: the tangent setting of the Taylor data satisfies OrthonormalPreserved, since every series in no variables is a polynomial with exponents below p^0 = 1.'
+    - name: Singularity.Polydisc.subst_pow_char_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-1 of the plan for the proof of Statement F. The Frobenius map on a substitution: in exponential characteristic p, g(a)^(p^e) = g^(Fr)(a^(p^e)), where g^(Fr) raises each coefficient of g to the power p^e.'
+    - name: Singularity.Polydisc.IsUnitBounded.unitNorm_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-1 of the plan for the proof of Statement F. With finitely many variables, the power f^m of a bounded series is bounded with sup norm |f|^m.'
+    - name: Singularity.Polydisc.IsUnitBounded.unitNorm_map_iterateFrobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-1 of the plan for the proof of Statement F. With finitely many variables in exponential characteristic p, raising each coefficient of a bounded series g to the power p^e gives a bounded series with sup norm |g|^(p^e).'
+    - name: Singularity.Model.LevelTower.TaylorData.unitNorm_subst_c
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-1 of the plan for the proof of Statement F. Part (III): over every big extension, substituting the coordinate change c of the Taylor data keeps the sup norm of a bounded series in the n variables of tayj, since c maps the open unit polydisc onto itself.'
+    - name: Singularity.Model.LevelTower.TaylorData.baseTay
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-1 of the plan for the proof of Statement F. The series tayj(u_i) - u_i of the Taylor map of KKj at the orthonormal p-basis u of K''.'
+    - name: Singularity.Model.LevelTower.TaylorData.hasIntegralCoeffs_map_baseTay
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-1 of the plan for the proof of Statement F. Over every big extension, the series tayj(u_i) - u_i have integral coefficients and constant terms 0.'
+    - name: Singularity.Model.LevelTower.TaylorData.base_eq_subst_baseTay
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-1 of the plan for the proof of Statement F. The base series are the series tayj(u_i) - u_i with the coordinate change c substituted.'
+    - name: Singularity.Model.LevelTower.TaylorData.sum_pow_eq_subst_c
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-1 of the plan for the proof of Statement F. The Frobenius reduction: for q = p^a with a = S.a, so that KK^q lies in KKj (pow_mem_KKj), (sum_b g_b(base) T(y_b))^q = (sum_b g_b^(Fr)(Omega) tayj(y_b^q))(c) over every big extension, where Omega_i = (tayj(u_i) - u_i)^q and g^(Fr) raises each coefficient to the power q.'
+    - name: Singularity.Model.LevelTower.TaylorData.OrthonormalStar
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-1 of the plan for the proof of Statement F. The orthonormality step for the Taylor map of KKj: for members y_b of KKj with |y_b| <= 1 orthonormal over K''^q and bounded series g_b in the j base variables, the sup norm of sum_b g_b(Omega) tayj(y_b) is at least the sup norm of each g_s, where Omega_i = (tayj(u_i) - u_i)^q.'
+    - name: Singularity.Model.LevelTower.TaylorData.orthonormalPreserved_of_star
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-1 of the plan for the proof of Statement F. The reduction to tayj: OrthonormalStar gives OrthonormalPreserved for the tangent setting of the Taylor data. The proof raises the sum to the power q with the Frobenius reduction, uses that the sup norm is multiplicative and kept by the coordinate change c, and takes q-th roots.'
     - name: Singularity.Model.LevelTower.TaylorData
       kind: definition
       status: proved
