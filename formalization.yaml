@@ -97409,6 +97409,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: shrinking each radius of a frame with the chain conditions to a radius exp(-N) keeps the chain conditions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.coeff_groupLaw_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: the coefficients of the powers of X + Y + c X Y are carried along a ring map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.algebraMap_stalkSpecializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: on an irreducible scheme, the map of a stalk to the function field factors through specialization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.stalkSpecializes_refl_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: specialization from a point to itself is the identity on the stalk. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.isIntegralElem_germ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: along an integral morphism, the germ of a section over the preimage of an affine open set is integral over the local ring below. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.exists_germ_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: along an affine morphism, every germ is a quotient of germs of sections over the preimage of an affine open set by a unit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.germMap
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: the map from the local ring of X at the image of a point z of the normalization of Y to the function field of the normalization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.germMap_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: the germ map is the map of stalks followed by the map to the function field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.exists_germMap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: every rational function of the normalization of Y is the image of a germ of X at the image of its generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.isRegularRatAt_germMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: the image of the germ of a function regular on X is regular on the normalization of Y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.isGroupLawCoaction_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: the flows of a closure frame are coactions of the laws X + Y + c X Y carried from the frame below. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.algebraMap_stalkMap_eq_germMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: the image of a germ of X at the image of z is the image of its germ at the image of the generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.exists_mul_eq_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: every rational function of the normalization of Y is a quotient of images of germs of X at the image of a point, with nonzero denominator. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.flow_mem_range_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: the flows of a closure frame send every germ of the normalization of Y to a power series of germs, through the integral closure lemma of item PC.4s.1c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.isScaledIntegral_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: the flows of a closure frame are scaled integral of every level. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.chainConditions
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: a closure frame of a frame with the chain conditions has the chain conditions, if its radii are of the form exp(-N). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsApproximateAdditiveFlow.isSeriesContraction
       kind: theorem
       status: proved
