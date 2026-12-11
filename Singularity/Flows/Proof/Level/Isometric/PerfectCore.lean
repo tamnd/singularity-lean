@@ -35,9 +35,9 @@ outside `K'(η'(K))`.
   a `p^N`-th power of `KKj` for every `N` is within less than `1` of `Kj`.
 * `Singularity.Model.LevelTower.exists_sub_Kj_lt_one_of_approx`: the same with approximants
   `ζ(A)/ζ(B)` for any `A` and `B` supported on exponents divisible by `p^N` (`IsPowSupported`).
-* `Singularity.Model.LevelTower.relativeCoreSum` (item F26-7d): an element of `KKj` within one
-  `δ < 1` of a sum `∑_e uj^e A_e^(p^N)` with `A_e ∈ KKj`, for every `N`, is within less than `1`
-  of `Kj`.
+* `Singularity.Model.LevelTower.exists_sub_Kj_lt_one_of_sum` (item F26-7d): an element of `KKj`
+  within one `δ < 1` of a sum `∑_e uj^e A_e^(p^N)` with `A_e ∈ KKj`, for every `N`, is within less
+  than `1` of `Kj`. `RegularKj.lean` restates it as `Singularity.Model.LevelTower.relativeCoreSum`.
 * `Singularity.Model.LevelTower.exists_sub_K'_lt_one` (item F26-7a): an element of `E` within one
   `δ < 1` of a `p^N`-th power of `KK` for every `N` is within less than `1` of `K'`.
 * `Singularity.Model.LevelTower.residuePerfectCore` and
@@ -587,8 +587,10 @@ theorem exists_ζHom_div_eq_sum {ι : Type*} (s : Finset ι) (N : ℕ) (c : ι �
 
 /-- **The relative core of `KKj` in sum form** (item F26-7d). An element `z` of `KKj` that, for
 every `N`, is within one `δ < 1` of a sum `∑_e uj^e A_e^(p^N)` over the exponents `e` with entries
-below `p^N`, with `A_e ∈ KKj`, is within less than `1` of an element of `Kj`. -/
-theorem relativeCoreSum :
+below `p^N`, with `A_e ∈ KKj`, is within less than `1` of an element of `Kj`. This is the body of
+`Singularity.Model.LevelTower.RelativeCoreSum`, which `RegularKj.lean` defines and proves from this
+theorem as `relativeCoreSum`. -/
+theorem exists_sub_Kj_lt_one_of_sum :
     ∀ z ∈ L.KKj, ∀ δ : ℝ≥0, δ < 1 → (∀ N : ℕ, ∃ A : (Fin j → Fin (p ^ N)) → E.Q,
       (∀ e, A e ∈ L.KKj) ∧
         E.val (z - ∑ e, (∏ i, (L.uj i : E.Q) ^ (e i : ℕ)) * A e ^ p ^ N) ≤ δ) →

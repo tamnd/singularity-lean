@@ -1930,7 +1930,11 @@ status:
     - name: Singularity.Model.LevelTower.relativeCoreSum
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434, item F26-7d (part 7d-4) of the plan for the proof of Statement F. The relative core of KKj in sum form: an element of KKj that, for every N, is within one delta below 1 of a sum over exponents e with entries below p to the N of uj to the e times A_e to the p to the N, with A_e in KKj, is within less than 1 of an element of Kj. The regular case over Kj of the orthonormality step uses it.'
+      note: 'Milestone M4, issue #1434, item F26-7d (part 7d-4) of the plan for the proof of Statement F. The residue core of the level in sum form, LevelTower.RelativeCoreSum, holds for every level tower when p is prime; it is exists_sub_Kj_lt_one_of_sum. The regular case over Kj of the orthonormality step (TaylorData.unitNorm_le_sum_tayj) takes it as the hypothesis hRC.'
+    - name: Singularity.Model.LevelTower.exists_sub_Kj_lt_one_of_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (part 7d-4) of the plan for the proof of Statement F. The relative core of KKj in sum form, stated unfolded in PerfectCore.lean: an element of KKj that, for every N, is within one delta below 1 of a sum over exponents e with entries below p to the N of uj to the e times A_e to the p to the N, with A_e in KKj, is within less than 1 of an element of Kj.'
     - name: Singularity.Model.LevelTower.exists_sub_Kj_lt_one_of_approx
       kind: theorem
       status: proved
@@ -2322,7 +2326,7 @@ status:
     - name: Singularity.Model.LevelTower.RelativeCoreSum
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The residue core of a level in sum form, taken as a hypothesis: an element z of KKj that is within delta < 1 of a sum of u^e A_e^(p^N) with A_e in KKj for every N is within less than 1 of Kj.'
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The residue core of a level in sum form: an element z of KKj that is within delta < 1 of a sum of u^e A_e^(p^N) with A_e in KKj for every N is within less than 1 of Kj. It holds when p is prime, by LevelTower.relativeCoreSum.'
     - name: Singularity.Model.LevelTower.boxField
       kind: definition
       status: proved
