@@ -101049,3 +101049,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: Lemma HW'' (the Hensel window): for a formal action polynomial and norm-nonincreasing at radii rho on a subalgebra B generating L, and L <= L_1 <= L^h with L_1 finite over L, some kappa'' > 1 gives, for every Gauss tuple P of radii rho < c <= kappa'' rho, an extension Q_1 : L_1 -> Omega of the push Q_P with Q_1(L_1) in the henselization of Q_P(L). The window depends on L_1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_zsmul_order_eq_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 1 for any U != 0 in a field L containing l with rr(L) = rr(l), N ord(U) = sum_i gamma_i ord(x_i) with N nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_ker_adjOrder_of_zsmul_order_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: part (a) from any relation N ord(U) = sum_i gamma_i ord(x_i) with N nonzero, the kernel of omega is Z nu with nu_0 > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_basis_shift
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6x. Lattice lemma: from a basis nu, b_1, ..., b_m the basis nu, b_j - t nu, with the same coordinates along the b_j and t sum_j alpha_j added along nu. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_ker_adjOrder_of_pow_mem_valueSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6x. Volume 10, Proposition 13.2.3(a) when |u|^n is a value of l for some n > 0: the kernel of a -> |(u, z)^a| is Z nu with nu_0 > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.absVal_lt_one_iff_order_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6x. A nonzero element x of Omega has |x| < 1 exactly when ord(x) > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_unimodularExchange
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6x. Volume 10, Section 16.5, the outside case in unimodular form: for a monomial chart of l and u != 0 with |u| < 1 and |u|^n a value of l for some n > 0, a basis (e, -g), b_1, ..., b_r of Z x Z^r with kernel of a -> |(u, z)^a| equal to Z(e, -g), |(u, z)^(b_j)| < 1, and the coordinates of u and of each z_i all >= 0 and >= 1 along the b_j. From the Perron-Zariski lattice basis, not from blow-ups. The axioms are propext, Classical.choice and Quot.sound.'
