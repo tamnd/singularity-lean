@@ -6,33 +6,35 @@ import Mathlib.Data.Fin.Tuple.NatAntidiagonal
 import Singularity.Monomialization.Chart.Monomial
 
 /-!
-# The exact reduced factorization
+# The reduced factorization up to a unit
 
 Part of the fourth claim after Statement 16.5.6 of Volume 10 of the handbook. The second claim
-asks for `ψ(U)` to be a monomial times `ψ'(ζ)` up to a factor that is a unit in every chart in
-which `ψ'(ζ)` is a monomial. An error that is only small in absolute value does not give this in
-several variables: `x_2^n` is small for large `n` without being a multiple of `x_1`. The form
-that works is an error in the ideal `(x_1, ..., x_r)^N` for every `N`:
+asks for `ψ(U)` to be a monomial `P` times `ψ'(ζ)` up to a factor that is a unit in every chart in
+which `ψ'(ζ)` is a monomial. This file names that form as a Prop over a ring `T`: in every regular
+local chart `D` with `T ⊆ R_D`, in which `ζ` is a unit and `P` and `ψ'(ζ)` are monomials, the
+factor `ψU ζ^L / (P ψ'(ζ))` is a unit of `R_D`. The step of the charts up and down that uses it is
+then direct: `ψU` is a monomial of every such chart.
 
-`ψ(U) ζ^L = P (ψ'(ζ) + ζ^L ∑_{|α| = N} s_α x^α)`
-
-with the `s_α` in a fixed ring `R`. This file names that form as a Prop and proves the step of
-the charts up and down that uses it: in a chart `D` with `R ⊆ R_D`, in which `ζ` is a unit, `P`
-and `ψ'(ζ)` are monomials and each `x_i` is an adapted monomial with `|x_i| < 1`, the element
-`ψ(U)` is a monomial. The order `N` is chosen after `D`, larger than the exponents of `ψ'(ζ)`.
+A form in which the error `ψU ζ^L - P ψ'(ζ)` lies in `P (x_1, ..., x_n)^N` for every `N`, with
+`ψ'(ζ)` fixed, would be too strong: `|ψU ζ^L - P ψ'(ζ)| ≤ |P| max_i |x_i|^N` for every `N` makes the
+difference zero, so that form is an exact factorization, which fails once the étale generator of
+the chart is not trivial. The lemmas on such errors are kept, since they give units of the form
+`1 + E / β`.
 
 ## Main definitions
 
-* `HasExactReducedFactorization R x ψU P ψ'ζ ζ L`: for every `N` there are `s_α ∈ R` with
-  `ψU ζ^L = P (ψ'ζ + ζ^L ∑_{|α| = N} s_α x^α)`.
+* `HasReducedFactorization T ψU P ψ'ζ ζ L`: in every regular local chart `D` with `T ⊆ R_D`, in
+  which `ζ` is a unit and `P` and `ψ'ζ` are monomials, `ψU ζ^L / (P ψ'ζ)` is a unit of `R_D`.
 
 ## Main results
 
+* `HasReducedFactorization.of_isUnitIn`: a unit of `T` gives the factorization.
+* `HasReducedFactorization.mono`: the factorization passes to larger rings.
+* `isMonomial_of_hasReducedFactorization`: the step above.
 * `isMonomial_of_eq_mul_add`: if `ψU ζ^L = P (β + E)` with `ζ` a unit, `P` and `β` monomials and
   `E / β` in the maximal ideal of `R_D`, then `ψU` is a monomial.
 * `exists_div_mem_absVal_lt_one`: for adapted monomials `x_i` with `|x_i| < 1` and a monomial `β`
   there is `N` with `x^α / β` in the maximal ideal of `R_D` for every `|α| = N`.
-* `isMonomial_of_hasExactReducedFactorization`: the step above.
 -/
 
 open NNReal
@@ -45,15 +47,27 @@ open Charts
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
-/-- The exact reduced factorization of the outside case, the form the charts up and down use
-(the fourth claim after Statement 16.5.6). For every `N` there are `s_α ∈ R`, for `α ∈ ℕ^n` with
-`|α| = N`, such that `ψU ζ^L = P (ψ'ζ + ζ^L ∑_{|α| = N} s_α x^α)`. The error lies in the ideal
-`(x_1, ..., x_n)^N` of `R`; the ideal `(x_1 ⋯ x_n)^N` would be too small. -/
-def HasExactReducedFactorization (R : Subalgebra k (HahnSeries ℝ κ)) {n : ℕ}
-    (x : Fin n → HahnSeries ℝ κ) (ψU P ψ'ζ ζ : HahnSeries ℝ κ) (L : ℕ) : Prop :=
-  ∀ N : ℕ, ∃ s : (Fin n → ℕ) → HahnSeries ℝ κ, (∀ α, s α ∈ R) ∧
-    ψU * ζ ^ L = P * (ψ'ζ + ζ ^ L * ∑ α ∈ Finset.Nat.antidiagonalTuple n N,
-      s α * ∏ i, x i ^ α i)
+/-- The reduced factorization of the outside case up to a unit, the form the charts up and down
+use (the second and fourth claims after Statement 16.5.6). In every regular local chart `D` with
+`T ⊆ R_D`, in which `ζ` is a unit and `P` and `ψ'ζ` are monomials, the factor
+`ψU ζ^L / (P ψ'ζ)` is a unit of `R_D`. -/
+def HasReducedFactorization (T : Subalgebra k (HahnSeries ℝ κ)) (ψU P ψ'ζ ζ : HahnSeries ℝ κ)
+    (L : ℕ) : Prop :=
+  ∀ (F : IntermediateField k (HahnSeries ℝ κ)) (D : Chart k κ), IsRegularLocalChart F D →
+    T ≤ D.ring → IsUnitIn D.ring ζ → IsMonomial D P → IsMonomial D ψ'ζ →
+      IsUnitIn D.ring (ψU * ζ ^ L / (P * ψ'ζ))
+
+/-- A factor that is a unit of `T` gives the reduced factorization over `T`. -/
+theorem HasReducedFactorization.of_isUnitIn {T : Subalgebra k (HahnSeries ℝ κ)}
+    {ψU P ψ'ζ ζ : HahnSeries ℝ κ} {L : ℕ} (h : IsUnitIn T (ψU * ζ ^ L / (P * ψ'ζ))) :
+    HasReducedFactorization T ψU P ψ'ζ ζ L :=
+  fun _ _ _ hT _ _ _ => ⟨hT h.1, h.2.1, hT h.2.2⟩
+
+/-- The reduced factorization over `T` gives it over every larger ring. -/
+theorem HasReducedFactorization.mono {T T' : Subalgebra k (HahnSeries ℝ κ)}
+    {ψU P ψ'ζ ζ : HahnSeries ℝ κ} {L : ℕ} (h : HasReducedFactorization T ψU P ψ'ζ ζ L)
+    (hTT' : T ≤ T') : HasReducedFactorization T' ψU P ψ'ζ ζ L :=
+  fun F D hD hT hζ hP hψ => h F D hD (hTT'.trans hT) hζ hP hψ
 
 variable {F : IntermediateField k (HahnSeries ℝ κ)} {D : Chart k κ}
 
@@ -181,36 +195,23 @@ theorem exists_div_mem_absVal_lt_one (hD : IsRegularLocalChart F D) {n : ℕ}
       (prod_mem fun i _ => pow_mem (hy i) _))).trans_lt hZ1
 
 /-- **The monomial step of the charts up and down** (the fourth claim after Statement 16.5.6).
-Let `D` be a regular local chart and assume the exact reduced factorization
-`ψU ζ^L = P (ψ'ζ + ζ^L ∑_{|α| = N} s_α x^α)` with `s_α ∈ R` for every `N`. If `R ⊆ R_D`, `ζ` is
-a unit of `R_D`, `P` and `ψ'ζ` are monomials of `D` and each `x_i` is an adapted monomial of `D`
-with `|x_i| < 1`, then `ψU` is a monomial of `D`. -/
-theorem isMonomial_of_hasExactReducedFactorization (hD : IsRegularLocalChart F D)
-    {R : Subalgebra k (HahnSeries ℝ κ)} {n : ℕ} {x : Fin n → HahnSeries ℝ κ}
-    {ψU P ψ'ζ ζ : HahnSeries ℝ κ} {L : ℕ}
-    (hfac : HasExactReducedFactorization R x ψU P ψ'ζ ζ L) (hR : R ≤ D.ring)
-    (hx : ∀ i, IsAdapted D (x i) ∧ absVal (x i) < 1) (hζ : IsUnitIn D.ring ζ)
-    (hP : IsMonomial D P) (hβ : IsMonomial D ψ'ζ) : IsMonomial D ψU := by
-  have hA := hD.model.2.2.2
-  obtain ⟨N, hN⟩ := exists_div_mem_absVal_lt_one hD hx hβ
-  obtain ⟨s, hs, heq⟩ := hfac N
-  have hβ0 := ne_zero_of_isMonomial hD.z_ne_zero hβ
-  have hdiv : ζ ^ L * ∑ α ∈ Finset.Nat.antidiagonalTuple n N, s α * ∏ i, x i ^ α i =
-      ψ'ζ * (ζ ^ L * ∑ α ∈ Finset.Nat.antidiagonalTuple n N,
-        s α * ((∏ i, x i ^ α i) / ψ'ζ)) := by
-    have hα : ∀ α, s α * ∏ i, x i ^ α i = ψ'ζ * (s α * ((∏ i, x i ^ α i) / ψ'ζ)) := fun α => by
-      field_simp
-    rw [Finset.sum_congr rfl fun α _ => hα α, ← Finset.mul_sum]
-    ring
-  rw [hdiv] at heq
-  refine isMonomial_of_eq_mul_add hD heq hζ hP hβ (by
-    rw [mul_div_cancel_left₀ _ hβ0]
-    exact mul_mem (pow_mem hζ.1 _) (sum_mem fun α hα => mul_mem (hR (hs α)) (hN α hα).1)) ?_
-  rw [mul_div_cancel_left₀ _ hβ0, map_mul, map_pow, ((isUnitIn_localRing_iff hA).1 hζ).2, one_pow,
-    one_mul]
-  exact Valuation.map_sum_lt _ one_ne_zero fun α hα => by
-    rw [map_mul]
-    exact (mul_le_of_le_one_left zero_le (absVal_le_one_of_mem_localRing hA (hR (hs α)))).trans_lt
-      (hN α hα).2
+Given the reduced factorization over `T`, in a regular local chart `D` with `T ⊆ R_D`, in which
+`ζ` is a unit and `P` and `ψ'ζ` are monomials, the element `ψU` is a monomial of `D`: it is the
+unit `ψU ζ^L / (P ψ'ζ)` times `P ψ'ζ ζ^{-L}`. -/
+theorem isMonomial_of_hasReducedFactorization (hD : IsRegularLocalChart F D)
+    {T : Subalgebra k (HahnSeries ℝ κ)} {ψU P ψ'ζ ζ : HahnSeries ℝ κ} {L : ℕ}
+    (hfac : HasReducedFactorization T ψU P ψ'ζ ζ L) (hT : T ≤ D.ring)
+    (hζ : IsUnitIn D.ring ζ) (hP : IsMonomial D P) (hψ : IsMonomial D ψ'ζ) :
+    IsMonomial D ψU := by
+  have hz := hD.z_ne_zero
+  have hu := hfac F D hD hT hζ hP hψ
+  have hP0 := ne_zero_of_isMonomial hz hP
+  have hψ0 := ne_zero_of_isMonomial hz hψ
+  have hζL : ζ ^ L ≠ 0 := pow_ne_zero _ hζ.2.1
+  have heq : ψU = ψU * ζ ^ L / (P * ψ'ζ) * (P * ψ'ζ) * (ζ ^ L)⁻¹ := by
+    field_simp
+  rw [heq]
+  exact isMonomial_mul hz (isMonomial_mul hz (isMonomial_of_isUnitIn hu) (isMonomial_mul hz hP hψ))
+    (isMonomial_inv (isMonomial_pow hz (isMonomial_of_isUnitIn hζ) L))
 
 end Singularity.Monomialization

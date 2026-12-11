@@ -81561,10 +81561,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O5. Volume 10, Section 16.5 of the handbook, good charts for the new state of the outside case, the fourth claim after Statement 16.5.6: on the second and third claims, for the exchanged field l'' and new coordinate zeta of a monomial chart: l(U)^h = l''(zeta)^h, and every psi with monomial coefficients of psi(Y + c_0) has a reduced polynomial psi'' and some c'' in l'' with (l'', zeta - c'') a state of transcendence degree d and RC(l'', zeta - c'', psi''(Y + c'')). Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Monomialization.HasExactReducedFactorization
+    - name: Singularity.Monomialization.HasReducedFactorization
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the exact reduced factorization, a named hypothesis supplied by item O3b: for every N there are s_alpha in a fixed ring R with psi(U) zeta^L = P (psi''(zeta) + zeta^L sum_{|alpha| = N} s_alpha x^alpha), the error in the ideal (x_1, ..., x_n)^N.'
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the reduced factorization up to a unit, a named hypothesis supplied by item O3b and by the open item O6h: in every regular local chart D whose ring contains T, in which zeta is a unit and P and psiPrime(zeta) are monomials, the factor psiU zeta^L / (P psiPrime(zeta)) is a unit of the ring of D. It replaces the exact form with an error in (x)^N for every N, which forces an exact factorization. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.HasReducedFactorization.of_isUnitIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: a factor that is a unit of T gives the reduced factorization over T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.HasReducedFactorization.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the reduced factorization over T gives it over every larger ring. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.ne_zero_of_isMonomial
       kind: theorem
       status: proved
@@ -81585,10 +81593,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: for adapted monomials x_i with |x_i| < 1 and a monomial beta there is N with x^alpha / beta in the maximal ideal of R_D for every |alpha| = N. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Monomialization.isMonomial_of_hasExactReducedFactorization
+    - name: Singularity.Monomialization.isMonomial_of_hasReducedFactorization
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the monomial step: given the exact reduced factorization with R in R_D, zeta a unit of R_D, P and psi''(zeta) monomials and each x_i an adapted monomial with |x_i| < 1, psi(U) is a monomial of D. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the monomial step: given the reduced factorization over T, in a regular local chart D whose ring contains T, in which zeta is a unit and P and psiPrime(zeta) are monomials, psiU is a monomial of D. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.exists_isResolvingChart_of_oneModel
       kind: theorem
       status: proved
