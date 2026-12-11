@@ -7099,6 +7099,34 @@ status:
       kind: statement
       status: open
       note: 'Milestone M5, issue #1435 (item SC23). Volume 10, SC22 proposal (issue #1435): the restated Statement C over every F-finite field of characteristic p, in transcendence degree at most n. This is a definition of a proposition.'
+    - name: Singularity.Charts.HasIntegralModel
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C♭, stage 1). Hypothesis (H5♭) of Statement C♭: the map α : L → L⟦X⟧ has constant coefficient the identity, and there is d ≠ 0 in the local ring R_A of the model A with d^e coeff_e α(f) ∈ R_A for all f ∈ R_A and all e.'
+    - name: Singularity.Charts.Datum.IsFlatDatum
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C♭, stage 1). The hypotheses of Statement C♭ on a datum: (H1) to (H4) and (H6) of Statement C, with (H5) replaced by (H5♭) (Singularity.Charts.HasIntegralModel).'
+    - name: Singularity.Charts.Datum.Solution.IsFlatSolution
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C♭, stage 1). The conclusions of Statement C♭: those of Statement C without the strict bound c_b < γ s of (3a) and without (3c), with (3b) unchanged.'
+    - name: Singularity.Charts.Datum.Solution.IsSolution.isFlatSolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C♭, stage 1). A solution of Statement C is a solution of Statement C♭. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.StableChartFlatWith
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 1). Statement C♭ over k in transcendence degree n, for the class G of generic flows: every datum with the hypotheses of C♭ in HahnSeries ℝ κ has a solution of C♭. This is a definition of a proposition.'
+    - name: Singularity.StableChartFlatOver
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 1). Statement C♭ over the field k, for subfields K₀ of transcendence degree at most n, with generic flows near the identity on k. This is a definition of a proposition.'
+    - name: Singularity.StableChartFlatPerfectInDim
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 1). Statement C♭ over every perfect field of characteristic p, in transcendence degree at most n, with generic flows that fix k. This is a definition of a proposition.'
     - name: Singularity.Charts.IsIsometricEmbedding
       kind: definition
       status: proved
