@@ -4,7 +4,70 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.178 - 2026-12-11
+
+Statement F loses two of its open steps: the automorphism lift of Taylor data and the smooth model hull are now theorems, so the isometric level steps have six fields, and full hulls that are not contracted have independent coordinates. Step F26-8 of Statement F is complete, with Lemmas A, B-i, B-ii, D, F1, F2 and F3, and steps F26-3, F26-7c and F20b part 5 gain their Lean parts. Statement C answers Question 21.3.1 yes, so every coordinate translation has positive radii, and gains the henselization extension SC-ext, the Gauss step with Lemma O, and SC14. Statement P completes (DS.3) and gains the first two parts of (DS.4b1), part 4 of PC.4s.3c and both parts of G.3c. Statement M gains the inside descent datum (W9b steps 8a and 8b) and the inside remainder (W10c), and Statement X is derived from the normalized inside step over every perfect field.
+
 ### Added
+
+- The composition rule and the Leibniz rule for Hasse derivatives on the polydisc, groundwork for step F36 of Statement F (#3450).
+- The Laurent map of a wall coordinate, the stable model, its fraction field and graded preimages, part 2 of (DS.4b1) of Statement P (#3454).
+- The smooth model hull is now used directly, so it is no longer a field of the isometric level steps, which now has six steps (#3453).
+- The automorphism lift of Taylor data is now a theorem, not a field of the isometric level steps, so step F26-8 of Statement F is complete (#3452).
+- The descent through quotient coordinates over a state frame and the automorphism lifts of Taylor data, part c-ii of step F26-8 of Statement F (#3451).
+- The inside remainder also gives the Jacobian identity of the exchange point, with the linear coefficient of a composed power series, step W10c of Statement M (#3449).
+- The graded integral closure of a graded subring of Laurent polynomials, and homogeneous primes under integral extensions, part 1 of (DS.4b1) of Statement P (#3448).
+- The chart of the full hull: a lift in the new variables that solves the base equations of the quotient coordinates, part (b) of step F26-3 of Statement F (#3440).
+- Homogeneity of the fibre hull expansion, part 5b-2 of step F20b of Statement F (#3447).
+- The Taylor remainder ring and the inside remainder of the exchange point, with a faster kernel check for evaluation into a subalgebra, step W10c of Statement M (#3446).
+- The base parts of a substitution respect the quotient relations and the values of W', lemmas F2 and F3 of part c-ii of step F26-8 of Statement F (#3445).
+- Taylor data along an isometric embedding and the existence of a smooth model hull, part 2 of item F26-4 of Statement F (#3438).
+- The full hull of a chart for step F26-3d of Statement F (part 3): homogeneous expansions, `fullHull` with its existence, lift and non-contraction lemmas (#3443).
+- The constant case of the preservation of orthonormality for Taylor data (`orthonormalPreserved_C`), with the coefficient bounds behind it, finishing the Lean of step F26-7c of Statement F (#3442).
+- The inside descent datum from the exchange point (`isInsideDescentDatum_of_exchange`), the sixth claim after Statement 16.6.4, step 8b of W9b of Statement M (#3441).
+- An isometric isomorphism of valued fields extends to exactly one isometric isomorphism of their henselizations that agrees with it (`Charts.existsUnique_isometric_henselization`), item SC-ext of Statement C, with no algebraic closedness assumption on the residue field (#3439).
+- Affine changes of variables of the closed unit polydisc for step F26-3d of Statement F: the map sending f to f(z + uX) on wide-bounded series, with its values and kept sup norms (part 2) (#3434).
+- Part 4 of step PC.4s.3c of Statement P: a factor lying between the Taylor ideal and its integral closure is a step at the point (`IsStepAt`) (#3415).
+- The uniqueness of a substitution fixing the base, applied to the Taylor model of step F26-8 (c-ii) of Statement F: a substitution matching the images of the frame maps is pulled back from the base on the base variables (`extendVars_frameCoeff_of_subst_map`, `subst_frameCoeff_baseMap`, `subst_extendVars_eq`) (#3437).
+- Lemma B-ii of step F26-8 (c-ii) of Statement F: a bounded series that takes equal values wherever an Artin-Schreier tower does is a series in that tower, with no larger sup norm (`IsArtinSchreierTower.exists_eq_subst`), with the integral inverse of a unit polydisc automorphism fixing the origin (`exists_inverse`) and open surjectivity of the members of a tower (`IsArtinSchreierTower.isOpenSurjective`) (#3436).
+- The fibre hull data of step F20b of Statement F now record a radius greater than 1, the bound on the coefficients of degree at least 2 and the order 2 sums (part 5b-1) (#3435).
+- Question 21.3.1 answered yes: every coordinate translation has positive radii (`questionRadiusPos`), with no hypothesis beyond the question's; F-finiteness of the field and finite generation of the function field are not needed (#3433).
+- Values and sup norms on the fibre over a base point for step F26-8 (c-ii) of Statement F: `fibrePoint`, `HasValueAt.restrictFibreAt`, `isUnitBounded_restrictFibreAt` and `unitNorm_restrictFibreAt_le_iff` (#3432).
+- Level towers carried along an isometric embedding of big extensions (`Model.LevelTower.map`), with the image lemmas for valued closed subfields, small sets and orthonormal p-bases, the first part of step F26-4 of Statement F (#3431).
+- Residue directions of the chart of the blown up divisor chart, step (DS.3d) of Statement P: homogeneous fractions of weight outside the unit degrees lie in the monomial ideal (K), the maximal ideal is the monomial ideal plus the homogeneous fractions of unit weight (R), and `exists_homChart_blowupChart`. This completes (DS.3) (#3430).
+- Lemma B-i of step F26-8 (c-ii) of Statement F: a bounded series whose values on the open unit polydisc are invariant under the Artin-Schreier translations is a series in the Artin-Schreier substitution, with no larger sup norm (`exists_eq_subst_artinSchreierSubst`), together with the value of that substitution at a point (`hasValueAt_artinSchreierSubst`) (#3429).
+- Taylor coefficients over the coefficient field (`coeffKK`, `coeff_taylor_coeffKK`) for the constant case of step F26-7c of Statement F, and the restored licence header of the isometric umbrella file (#3428).
+- F26-3d part 1: the hull series of a chart and their sup norms (Statement F) (#3420).
+- BaseOnly: a substitution into the base variables comes from base series (F1 of F26-8 (c-ii), Statement F) (#3425).
+- GaussCompare: Proposition 9.3.8(b) on elements, part 1 of G.3c for Statement P (#3426).
+- Polydisc: a family that keeps a fixed fraction of the sup norm has a large minor (F26-7c part 2 of Statement F) (#3427).
+- F26-8 part (c-ii): a series that vanishes at every point of the open polydisc is zero, and division by an Artin-Schreier substitution (Lemmas A and D) (#3419).
+- PBasis: the norm of a combination along the p^N-th level of an orthonormal p-basis (F26-7c part 1 of Statement F) (#3424).
+- Model: a primitive element of the function field over the state frame (F26-3e prep of Statement F) (#3423).
+- Isometric: the duplicate constantCoeff_base in FullHullJacobian is dropped, which restores the build of the Isometric umbrella (#3422).
+- Statement F: full hulls that are not contracted have independent coordinates, which proves the step FullHullIndependentCoordinates (F26-10) (#3421).
+- LargeField: two ring maps from a separable extension that are close on a primitive element agree, a Krasner step (F26-3e of Statement F) (#3418).
+- Monomialization: the assembly of the inside descent datum (Statement M, W9b step 8a) (#3417).
+- Statement C: the Gauss step and Lemma O, the distance to algebraic elements after a Gauss extension (#3397).
+- Statement C item SC21: the positive radius hypotheses are dropped (#3416).
+- Statement F: the box lemma for Taylor maps along an orthonormal p-basis (F26-7b) (#3414).
+- Statement F: invariance of the fibre hull expansion (F20b part 5a) (#3413).
+- Hull: orthonormal flags over the extension K', by Gram-Schmidt (TangentSetting.exists_flag, F28-1 of Statement F) (#3407).
+- Statement F: the base series of Taylor data are open surjective and keep sup norms, given open surjective base rows (F26-9e) (#3412).
+- Isometric/FullHullJacobian.lean: the Jacobian of the base rows of the full hull chart is invertible (F26-3a of Statement F) (#3411).
+- GaussCompare: the map of local rings of Proposition 9.3.8(a), part 2 of G.3c for Statement P (#3409).
+- PC.4s.3c part 3: the step along a general factor (#3410).
+- Charts: the formal core of SC-R-h for Statement C, and Lemma HW' at mixed radii (#3408).
+- Documentation: the normalized transfer now cites Statement 16.5.6 (#3404).
+- Statement M: the standard étale generator for the inside descent datum (W9b item 3) (#3406).
+- Statement P: the ring-level class zero split of the chart of D'_{y'}, which completes (DS.3c) (#3405).
+- Statement F: the automorphism lift is reduced to a new statement, descent of base families through the quotient polydisc (F26-8 part c-i) (#3403).
+- Statement F: uniqueness of algebra maps into power series that agree on separating generators and on constant terms (F26-3c) (#3402).
+- Statement F: root separation, two roots of a monic polynomial closer than the derivative allows are equal (F26-3e0) (#3401).
+- Statement C: ball lifting into the henselization and the transport of conclusions along an isometric Gauss lift (SC14) (#3399).
+- Statement X: derived from the inside step below the normalization, over every perfect field, with the normalized inside step as the only hypothesis (W12-out) (#3398).
+
+### Details
 
 - Item PC.4s.3c part 4 of the proof of Statement P: Proposition 9.3.5(2) with a further factor holds for any factor on the model of `s` that lies between the Taylor ideal and its integral closure at the log regular points, since an ideal whose integral closure contains a generator of an invertible ideal containing it is that ideal (`isStepAt_of_pullbackIdealAt_eq_mul_of_le`, `stalkIdeal_map_mem_Icc_taylorCoeffIdeal`) (#3415).
 - Statement F: Taylor data carried along an isometric embedding of big extensions, and the proof of the step `Model.ExistsSmoothModelHull` from the hulls of a base change of the model (#1434, F26-4 part 2).
@@ -15,9 +78,6 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Statement P: the map of local rings of Proposition 9.3.8(a) for two choices of data for Gauss points: a local factorization `k` of one normalized blowup through another near the centre maps the centre to the centre and gives a local injective map of local rings, compatible with the inverse images of ideal sheaves ((G.3c) part 2; #3409)
 - Statement P: Proposition 9.3.8(b) on elements for two choices of data for Gauss points: if the two Gauss points agree as points of the link, the map of local rings of (G.3c) part 2 carries one Gauss seminorm to the other (`GaussChoice.gaussSeminorm_stalkHom`), from the value at its centre of a point of `X^beth` built from a seminorm of a local ring (`BethPoint.seminorm_germ_ofStalk`); the Gauss point of a `GaussPointOnLink` is the Gauss point of any choice of data (`GaussPointOnLink.point_toBethPoint_eq_gaussBeth`) ((G.3c) part 1; #3426)
 - Item SC-ext of the proof of Statement C, in `Charts/Proof/TypeCriterionHensel`: an isometric `k`-isomorphism `σ : M ≃ M'` of intermediate fields of `Ω = HahnSeries ℝ κ` extends to exactly one isometric `k`-isomorphism of their henselizations that agrees with `σ` on `M` (`Charts.existsUnique_isometric_henselization`). The extension takes `f` to the limit of `σ(c)` as `c ∈ M` tends to `f` (`Charts.IsLimitImage`, `Charts.exists_isLimitImage`). It needs no `[IsAlgClosed κ]`
-
-### Changed
-
 - Statement C: Lemma HW' (`Charts.FormalAction.exists_hensel_window`) now asks only `c ≤ κ' ρ` of the radii of the Gauss tuple, not `ρ < c ≤ κ' ρ`, so it holds at mixed radii that are tight on some axes. The proof never used `ρ < c`.
 
 ## 0.11.177 - 2026-12-11
