@@ -82997,6 +82997,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the charts up and down for one chart without the inputs O6h-etale and O6x. Every monomial chart S of l has an etale generator theta and a residue section theta_1 (exists_isEtaleResidueSection), and for c_0 in R_S with u = U - c_0 nonzero, |u| not in |l^x| and |u|^n in |l^x| for some n > 0 there is a unimodular exchange Bw at u with e > 0 and |(u, x)^a| = 1 exactly for the multiples a of (e, -g) (exists_isUnimodularExchange), for which the conclusion of exists_isResolvingChart_of_chartsUpDownOut holds under its remaining inputs: O6beta (the property RC over the exchanged field l prime = k(theta_1, w_1, ..., w_r, y, W)) and the exact form of order N of the reduced polynomial, with T contained in expansionRing S theta theta_1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.resolvingChart_of_normalizedVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W12. Volume 10, Section 16.6 of the handbook, the inside wild case, the passage of resolving charts back from the normalized variable T = (U - c)/b of the first claim after Statement 16.6.4 to U: for F with LM, |U| <= 1, b, c in F with |b| = |U - c| and c = 0 or |U - c| < |U|, and phi(T) = e psi(U) with e nonzero in F, resolving charts for (F, T, phi) over every affine model containing a finite set E of integral elements of F, in which w is a monomial, give for every affine model A and finite Psi a resolving chart for (F, U, psi; A, Psi) in which w is a monomial. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.isUnitHenselDatumRoot_comp_X_add_C
       kind: theorem
       status: proved
