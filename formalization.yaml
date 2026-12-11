@@ -100841,6 +100841,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-R, Criterion R). Volume 10, Section 21.3: when g fixes F pointwise, |Q(g f)| = |Q(f)| for all f in L = F(x) if and only if Q(g x) has the valuative type of Q(x) over F, that is |p(Q(g x))| = |p(Q(x))| for every polynomial p over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsPolydiscAut
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): an automorphism of the c-polydisc over F: a substitution phi with phi(0) = 0, every term of every phi_i of Gauss norm at most c_i at radii c, and a two-sided inverse psi with the same bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.gaussNorm_bind₁_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): a substitution phi with Gauss norm of phi_i at most c_i at radii c does not increase the Gauss norm at radii c, term by term, as in the proof of shift invariance. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsPolydiscAut.gaussNorm_bind₁
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): the Gauss norm at radii c of G composed with an automorphism of the c-polydisc equals that of G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.aeval_of_isPolydiscAut
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): an automorphism of the c-polydisc carries a Gauss tuple of radii c over F to a Gauss tuple of radii c over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isPolydiscAut_unit_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): the scaling Y_i to epsilon_i Y_i with |epsilon_i| = 1 is an automorphism of the c-polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isPolydiscAut_perm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): a permutation of the axes that preserves the radii is an automorphism of the c-polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.constantCoeff_bind₁_of_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): a substitution without constant terms preserves the vanishing of the constant coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsPolydiscAut.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): automorphisms of the c-polydisc compose. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.TendsToZero.exists_hasValuedSum
       kind: theorem
       status: proved
