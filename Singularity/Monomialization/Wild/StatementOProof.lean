@@ -12,8 +12,8 @@ import Singularity.Monomialization.Wild.UnimodularExchange
 
 Statement 16.5.6 of Volume 10 of the handbook, Statement O, over a perfect field of
 characteristic `p` in every transcendence degree (item O7 of the plan for Statement M, the
-assembly of items O1 to O6, O3b and O6x, Proposition 16.5.7). The book leaves Statement O open
-and lists the claims a proof needs after it; this file assembles the proofs of those claims.
+assembly of items O1 to O6, O3b and O6x). The book lists the claims a proof needs after
+Statement 16.5.6; this file assembles the proofs of those claims.
 
 Let `(l, U)` be a state, `ψ ≠ 0`, `(a, j)` a minimal power approximation of `U` at radius
 `δ = dist(U, l)` and `c_0 ∈ l` with `|u| ∉ |l^×|` for `u = U - c_0`. The proof assembles the
@@ -63,7 +63,7 @@ open Charts
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
-/-- **Statement O in the big field `Ω`** (Proposition 16.5.7 of Volume 10, item O7 of the plan
+/-- **Statement O in the big field `Ω`** (Statement 16.5.6 of Volume 10, item O7 of the plan
 for Statement M): for `Ω` algebraically closed and `k` of characteristic `p`,
 `StatementOIn k κ p d` holds for every `d`. -/
 theorem statementOIn_of_isAlgClosed [IsAlgClosed (HahnSeries ℝ κ)] {p : ℕ} [hp : Fact p.Prime]
