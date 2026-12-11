@@ -100257,6 +100257,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3a) of the plan for P2 (Step 2 of the proof of (G) for the Gauss points): with (G.2), an equality of Gauss points gives v_l(phi f) = v_(l o h)(f) for every positive integral form l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.param_notMem_boundaryIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3b) of the plan for P2 (Step 3 of the proof of (G), at ring level): the free parameters y_l of a log chart are not in the boundary ideal I_Q, since their images form a regular system of parameters of R / I_Q, of dimension c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.exists_map_eq_of_mul_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3b) of the plan for P2 (Step 3 of the proof of (G), at ring level): under the comparison condition, if z is not in I_(Q_B) and z phi(g) = phi(f), then for every positive integral form l and leading parts sum_F x^a c_a of f and sum_G x^b d_b of g along l o h, some a in F and b in G have h(a) = h(b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.exists_map_mono_eq_unit_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3b) of the plan for P2 (Step 3 of the proof of (G), at ring level): in the same setting, phi(x^a) = u phi(x^b) for a unit u of B, which in Step 3 is the homogeneous unit of degree d_k. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel
       kind: definition
       status: proved

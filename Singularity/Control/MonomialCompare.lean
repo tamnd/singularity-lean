@@ -18,8 +18,9 @@ boundary of `B` is the inverse image of the boundary of `A`: `P_B ⊆ √(P_A B)
 monomials to units times monomials: `φ(x^a) = ε_a y^{h(a)}` for a monoid map `h : Q_A → Q_B` and
 units `ε_a` of `B`, and `h(a) ≠ 0` for `a ≠ 0`.
 
-It also proves (G.2), Lemma V at ring level (Step 2 of the proof of (G) for integral weights), and
-(G.3a), which gives the hypothesis of Lemma V from an equality of Gauss points.
+It also proves (G.2), Lemma V at ring level (Step 2 of the proof of (G) for integral weights),
+(G.3a), which gives the hypothesis of Lemma V from an equality of Gauss points, and (G.3b), the
+degree step (Step 3 of the proof of (G)) at ring level.
 
 ## Main results
 
@@ -35,6 +36,10 @@ It also proves (G.2), Lemma V at ring level (Step 2 of the proof of (G) for inte
 * `Singularity.LogChart.isLeadingInjective_of_taylorGaussSeminorm_eq`: (G.3a), an equality
   `η_B ∘ φ = η_A` of Gauss points gives the comparison condition, and
   `Singularity.LogChart.level_map_eq_of_taylorGaussSeminorm_eq` combines it with (G.2).
+* `Singularity.LogChart.param_notMem_boundaryIdeal`: the free parameters are not in `I_Q`.
+* `Singularity.LogChart.exists_map_mono_eq_unit_mul`: (G.3b), if `z ∉ I_{Q_B}` and
+  `z φ(g) = φ(f)`, monomials `a` and `b` of the leading parts of `f` and `g` have
+  `φ(x^a) = u φ(x^b)` for a unit `u`.
 
 ## The proof
 
