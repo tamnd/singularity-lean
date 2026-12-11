@@ -59,7 +59,7 @@ theorem truncTotal_sub_mem_lowIdeal [Finite σ] (n : ℕ) (f : MvPowerSeries σ 
   rw [map_sub, MvPolynomial.coeff_coe, MvPowerSeries.coeff_truncTotal _ hI, sub_self]
 
 /-- Coefficient bound for products of polynomials. -/
-theorem valuation_coeff_mul_le {f g : MvPolynomial σ F} {a b : ℝ≥0}
+theorem valuation_mvPolynomial_coeff_mul_le {f g : MvPolynomial σ F} {a b : ℝ≥0}
     (hf : ∀ I, v (f.coeff I) ≤ a) (hg : ∀ I, v (g.coeff I) ≤ b) (I : σ →₀ ℕ) :
     v ((f * g).coeff I) ≤ a * b := by
   classical
@@ -69,7 +69,7 @@ theorem valuation_coeff_mul_le {f g : MvPolynomial σ F} {a b : ℝ≥0}
   exact mul_le_mul' (hf _) (hg _)
 
 /-- Coefficient bound for powers of polynomials. -/
-theorem valuation_coeff_pow_le {f : MvPolynomial σ F} {a : ℝ≥0}
+theorem valuation_mvPolynomial_coeff_pow_le {f : MvPolynomial σ F} {a : ℝ≥0}
     (hf : ∀ I, v (f.coeff I) ≤ a) (m : ℕ) (I : σ →₀ ℕ) : v ((f ^ m).coeff I) ≤ a ^ m := by
   classical
   induction m generalizing I with
@@ -78,7 +78,7 @@ theorem valuation_coeff_pow_le {f : MvPolynomial σ F} {a : ℝ≥0}
     split_ifs <;> simp
   | succ m ih =>
     rw [pow_succ, pow_succ]
-    exact valuation_coeff_mul_le ih hf I
+    exact valuation_mvPolynomial_coeff_mul_le ih hf I
 
 end Coeff
 
@@ -276,8 +276,9 @@ theorem exists_valuation_eval_lt_one {T : Set F} (hT : T.Infinite) (hT1 : ∀ s 
       split_ifs
       · exact hμ i
       · simp
-    have := valuation_coeff_mul_le (valuation_coeff_mul_le hC (valuation_coeff_pow_le hφT i))
-      (valuation_coeff_pow_le hψT (D - i)) I
+    have := valuation_mvPolynomial_coeff_mul_le
+      (valuation_mvPolynomial_coeff_mul_le hC (valuation_mvPolynomial_coeff_pow_le hφT i))
+      (valuation_mvPolynomial_coeff_pow_le hψT (D - i)) I
     rwa [one_mul, ← pow_add, Nat.add_sub_cancel' hi'] at this
   have hΘTlow : ∀ I, I.degree < T₀ → ΘT.coeff I =
       MvPowerSeries.coeff I (∑ i ∈ Finset.range (D + 1),
