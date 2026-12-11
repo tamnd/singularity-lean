@@ -84929,6 +84929,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: for a regular local chart with a standard etale presentation (z, theta, G), the specialization G_0 of G along x_1 ... x_r = 0 has a simple root theta_1 with |theta - theta_1| < 1, and every element of R is approximated to any precision by c(x) with c a polynomial over the local ring of k[y, W, theta_1]. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.eval_monomial_equivFunOnFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3b part 1. Volume 10, Section 16.5 of the handbook, the completion part of the first claim after Statement 16.5.6: the monomial X^nu with exponent nu : Fin r -> N evaluates at x to the product of the x_i ^ nu_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_expansion_antidiagonal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3b part 1. Volume 10, Section 16.5 of the handbook, the completion part of the first claim after Statement 16.5.6: if theta - theta_1 = sum x_i h_i with h_i in T, every g in T is c(x) + sum over |nu| = N of s_nu x^nu with c a polynomial over B and every s_nu in T, so the error lies in the ideal (x_1, ..., x_r)^N of T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_residueSection_ideal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3b part 1. Volume 10, Section 16.5 of the handbook, the completion part of the first claim after Statement 16.5.6: for a regular local chart, with the etale generator theta and the residue section theta_1 of the first claim, every f in R is c(x) + sum over |nu| = N of s_nu x^nu for every N, with c a polynomial over the local ring of k[y, W, theta_1] and every s_nu in the local ring of k[z, theta, theta_1]. The ideal is (x_1, ..., x_r)^N, not (x_1 ... x_r)^N. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.absVal_adjMonomial_eq_absVal_toricZMonomial
       kind: theorem
       status: proved
