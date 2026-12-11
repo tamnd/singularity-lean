@@ -143,6 +143,9 @@ theorem isUnitBounded_baseMap (S : PowerSeriesModel p w η t j) (hj : j ≤ n) (
 theorem isQuotientCoordinates_top (S : PowerSeriesModel p w η t j) (hj : j ≤ n) :
     S.IsQuotientCoordinates hj .top X (S.baseMap hj) where
   isQuotientPolydisc := isQuotientPolydisc_X w p
+  isQuotientPolydisc_baseChange E := by
+    simp only [map_X]
+    exact isQuotientPolydisc_X E.val p
   exists_isArtinSchreierTower := ⟨0, isArtinSchreierTower_X w p⟩
   baseMap_eq m := ⟨S.isUnitBounded_baseMap hj m, by rw [subst_self, id]⟩
   separates a a' ha _ := by
