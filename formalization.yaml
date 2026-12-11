@@ -98289,3 +98289,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-base). Volume 10, Section 21.3, Part 2: the base integrality of the corank 0 case. For a configuration with polynomial models, a Gauss tuple u with the radii of the flows and a monomial chart of K(u) with c = 0, some toric refinement makes the rescaled coefficients of the coordinates and of the new monomials integral. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HasLMAtAllEmbeddings.hasLM
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lmK). Volume 10, Definition 20.1.5: local monomialization at all embeddings implies local monomialization, by the identity embedding. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsDatum.hasLM_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lmK). Volume 10, Definition 21.1.2, Lemma 20.2.9(c) and Theorem 20.4.1: for isometric allowed automorphisms the field K = K0(T) of a datum of Statement C has local monomialization, since the torus flows make T a Gauss tuple over K0 with positive radii. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsConfiguration.hasLM_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lmK). Volume 10, Section 21.3, Lemma 20.2.9(c) and Theorem 20.4.1: for isometric allowed automorphisms the field K = K0(T) of a configuration has local monomialization. The axioms are propext, Classical.choice and Quot.sound.'
