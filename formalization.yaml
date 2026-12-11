@@ -1702,7 +1702,35 @@ status:
     - name: Singularity.Model.LevelTowerResiduePerfectCore
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, restatement of the level inputs of the plan for the proof of Statement F. The step LevelTowerResiduePerfectCore (item F26-13, open): every level tower has the residue perfect core, which the orthonormality step over the base uses.'
+      note: 'Milestone M4, issue #1434, restatement of the level inputs of the plan for the proof of Statement F. The step LevelTowerResiduePerfectCore (item F26-13, proved by levelTowerResiduePerfectCore): every level tower has the residue perfect core, which the orthonormality step over the base uses.'
+    - name: Singularity.Model.levelTowerResiduePerfectCore
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-13 of the plan for the proof of Statement F. Every level tower has the residue perfect core.'
+    - name: Singularity.Model.LevelTower.residuePerfectCore
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-13. A level tower has the residue perfect core: write an element of KKj as a quotient of evaluations of bounded fibre series, split the series by residues of exponents modulo p to the N, and compare the slices with the zero slice to reach an element of Kj within one delta below 1, uniformly in N.'
+    - name: Singularity.Model.LevelTower.ζHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-13. The evaluation of bounded series in the fibre variables over Kj at the fibre part of the p-basis of KKj, as a ring map into E.'
+    - name: Singularity.Model.LevelTower.exists_sub_Kj_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-13. An element of KKj within one delta below 1 of a p to the N power of an element of KKj, for every N, is within less than 1 of an element of Kj.'
+    - name: Singularity.Polydisc.slice
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-13. The slice of a power series: the part whose exponents are congruent to a given residue vector modulo q.'
+    - name: Singularity.Polydisc.slice_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-13. For a residue vector with entries below q, the slice of a product with a series supported on exponents divisible by q is the slice times the zero slice of that series.'
+    - name: Singularity.Polydisc.valuation_cross_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-13. The cross bound: under an isometric ring map, a quotient of bounded series close to a quotient of series supported on multiples of q bounds the cross products of coefficients at exponents below q.'
     - name: Singularity.Model.LevelTower.TaylorData
       kind: definition
       status: proved
