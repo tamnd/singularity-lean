@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - New `Charts/Proof/CorankZeroTight`, item SC5b of the proof of Statement C: tightness in corank `0`, the former open hypothesis `Charts.CorankZeroTight` is proved (`Charts.corankZeroTight`) from the corank drop, and with `Charts.rescaledBaseCase` the corank `0` case for configurations with polynomial models holds outright (`Charts.polynomialConclusionsUpToCorank_zero`) (#3253)
+- New `Charts/Proof/PolynomialPush`, item SC7d part 2 of the proof of Statement C: the moves keep polynomial models, by transport along an embedding (`Charts.FormalFlow.IsPolynomialModel.map`) and on a Gauss extension (`Charts.FormalFlow.IsPolynomialModel.adjoinTuple`), and the corank step for configurations with polynomial models through Hensel pushes (`Charts.PolynomialPushStepK₀`) gives conclusions in every corank (`Charts.polynomialConclusions_of_step`, `Charts.polynomialConclusions_of_pushStep`)
 
 ### Changed
 

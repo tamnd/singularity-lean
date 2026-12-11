@@ -98581,3 +98581,51 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Proposition 20.4.3: the field K0 prime of a Hensel push has LM at all embeddings if K0 has. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.eval₂_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3: the value of a polynomial over k[t] at an element of a subalgebra containing t lies in the subalgebra. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.eval₂_aeval_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3: an algebra map commutes with evaluating a polynomial over k[t] at (t, x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isSeparable_of_eval₂_derivative_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3: a simple root theta of a polynomial over k[t] makes k(t, theta) separable over k(t). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_mem_of_mem_algebraAdjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3: an algebra map sends k[S] into k[image of S]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_mem_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3: a field embedding sends k(S) into k(image of S). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.mem_t
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3: the variables t of a polynomial model lie in the field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.mem_θ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3: the root theta of a polynomial model lies in the field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3, item SC7d-a: a polynomial model (t, theta, P) transports to (Q t, Q theta, P) along a k-embedding Q that keeps the closed unit ball and the units of k[t, theta]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3, item SC7d-b: on a Gauss extension L(b) with radii at most 1, a polynomial model (t, theta, P) becomes (t and b, theta, P). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PolynomialPushStepK₀
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3, Part 4, item SC7d-c: the corank step for configurations with polynomial models, through Hensel pushes with free Gauss radii. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.polynomialConclusions_of_step
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3: the corank 0 case and the corank step with polynomial models give conclusions in every corank. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.polynomialConclusions_of_pushStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3: over a perfect field the corank step with polynomial models for ground-fixing flows gives conclusions in every corank. The axioms are propext, Classical.choice and Quot.sound.'
