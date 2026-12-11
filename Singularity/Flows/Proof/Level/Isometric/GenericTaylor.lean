@@ -129,21 +129,13 @@ open Polydisc
 
 variable {σ P : Type*} [Fintype σ] [Field P] (w : Valuation P ℝ≥0)
 
-omit [Fintype σ] in
-theorem valuation_natCast_le_one (m : ℕ) : w (m : P) ≤ 1 := by
-  induction m with
-  | zero => simp
-  | succ m ih =>
-    rw [Nat.cast_succ]
-    exact (w.map_add _ _).trans (max_le ih w.map_one.le)
-
 /-- The coefficients of a divided derivative are at most the coefficients of the series:
 `|(D^(I) f)_J| ≤ |f_(J + I)|`. -/
 theorem valuation_coeff_hasseDeriv_le (I J : σ →₀ ℕ) (f : MvPowerSeries σ P) :
     w (coeff J (hasseDeriv I f)) ≤ w (coeff (J + I) f) := by
   rw [coeff_hasseDeriv, map_mul, map_prod]
   exact mul_le_of_le_one_left zero_le
-    (Finset.prod_le_one (fun _ _ => zero_le) fun s _ => valuation_natCast_le_one w _)
+    (Finset.prod_le_one fun _ _ => Arc.valuation_natCast_le_one (w := w) _)
 
 variable {w}
 
@@ -184,11 +176,11 @@ section Decomposition
 
 open Polydisc
 
-variable {σ P : Type*} [Fintype σ] [Field P] {w : Valuation P ℝ≥0} {p : ℕ} [Fact p.Prime]
-  [CharP P p] [PerfectRing P p]
+variable {σ P : Type*} [Fintype σ] [DecidableEq σ] [Field P] {w : Valuation P ℝ≥0} {p : ℕ}
+  [Fact p.Prime] [CharP P p] [PerfectRing P p]
 
-omit [Fintype σ] [Fact p.Prime] [PerfectRing P p] in
-instance charP_unitBoundedSubring : CharP (unitBoundedSubring σ w) p :=
+omit [Fintype σ] [DecidableEq σ] [Fact p.Prime] [PerfectRing P p] in
+theorem charP_unitBoundedSubring : CharP (unitBoundedSubring σ w) p :=
   haveI : CharP (MvPowerSeries σ P) p :=
     charP_of_injective_ringHom (C_injective (σ := σ) (R := P)) p
   charP_of_injective_ringHom (f := (unitBoundedSubring σ w).subtype) Subtype.val_injective p
@@ -208,18 +200,26 @@ so that `f = ∑_c g_c^p X^c`. -/
 def pthRootPart (c : σ → Fin p) (f : MvPowerSeries σ P) : MvPowerSeries σ P :=
   fun u => (frobeniusEquiv P p).symm (coeff (p • u + finExponent c) f)
 
+variable (p) in
+/-- The series `∑_u a_{pu + c} X^u` of the coefficients of `f = ∑_u a_u X^u` with exponents
+`c` modulo `p`. -/
+def coeffPart (c : σ → Fin p) (f : MvPowerSeries σ P) : MvPowerSeries σ P :=
+  fun u => coeff (p • u + finExponent c) f
+
+theorem coeff_coeffPart (c : σ → Fin p) (f : MvPowerSeries σ P) (u : σ →₀ ℕ) :
+    coeff u (coeffPart p c f) = coeff (p • u + finExponent c) f :=
+  rfl
+
 theorem coeff_pthRootPart (c : σ → Fin p) (f : MvPowerSeries σ P) (u : σ →₀ ℕ) :
     coeff u (pthRootPart p c f) = (frobeniusEquiv P p).symm (coeff (p • u + finExponent c) f) :=
   rfl
 
 theorem pthRootPart_pow (c : σ → Fin p) (f : MvPowerSeries σ P) :
-    pthRootPart p c f ^ p =
-      expand p (Fact.out : p.Prime).ne_zero (fun u => coeff (p • u + finExponent c) f : MvPowerSeries σ P) := by
+    pthRootPart p c f ^ p = expand p (Fact.out : p.Prime).ne_zero (coeffPart p c f) := by
   rw [← map_frobenius_expand p (Fact.out : p.Prime).ne_zero, map_expand]
   refine congrArg (expand p (Fact.out : p.Prime).ne_zero) ?_
   ext u
-  rw [coeff_map, coeff_pthRootPart, frobenius_apply_frobeniusEquiv_symm]
-  rfl
+  rw [coeff_map, coeff_pthRootPart, frobenius_apply_frobeniusEquiv_symm, coeff_coeffPart]
 
 /-- **The decomposition over the `p`-th powers.** Over a perfect ring of characteristic `p` every
 series is `f = ∑_c g_c^p X^c`, with `c ∈ {0, …, p - 1}^σ` and `g_c` the part `pthRootPart p c f`. -/
@@ -235,9 +235,8 @@ theorem eq_sum_pthRootPart (f : MvPowerSeries σ P) :
     ext l
     simp [hq_def, hr_def, finExponent, Nat.div_add_mod]
   rw [Finset.sum_eq_single r]
-  · rw [coeff_mul_monomial, if_pos (le_add_self.trans_eq hr), mul_one,
-      tsub_eq_of_eq_add hr.symm, pthRootPart_pow, coeff_expand_smul]
-    exact (congrArg (fun u => coeff u f) hr).symm
+  · rw [coeff_mul_monomial, ite_eq_left (le_add_self.trans_eq hr), mul_one,
+      tsub_eq_of_eq_add hr.symm, pthRootPart_pow, coeff_expand_smul, coeff_coeffPart, hr]
   · intro c _ hc
     obtain ⟨l, hl⟩ := Function.ne_iff.mp hc
     rw [coeff_mul_monomial]
@@ -253,7 +252,8 @@ theorem eq_sum_pthRootPart (f : MvPowerSeries σ P) :
   · intro h
     exact absurd (Finset.mem_univ r) h
 
-omit [Fintype σ] [CharP P p] [PerfectRing P p] in
+omit [Fintype σ] [DecidableEq σ] [CharP P p] [PerfectRing P p] in
+variable (p) in
 theorem valuation_le_max_pow (w : Valuation P ℝ≥0) (b : P) :
     w b ≤ max 1 (w (b ^ p)) := by
   rcases le_or_gt (w b) 1 with h | h
@@ -270,7 +270,7 @@ theorem isUnitBounded_pthRootPart (c : σ → Fin p) {f : MvPowerSeries σ P} (h
   refine ⟨max 1 M, fun u => ?_⟩
   have h := hM (p • u + finExponent c)
   rw [gaussTerm_one] at h ⊢
-  have key := valuation_le_max_pow w ((frobeniusEquiv P p).symm (coeff (p • u + finExponent c) f))
+  have key := valuation_le_max_pow p w ((frobeniusEquiv P p).symm (coeff (p • u + finExponent c) f))
   rw [frobeniusEquiv_symm_pow_p] at key
   rw [coeff_pthRootPart]
   calc (w ((frobeniusEquiv P p).symm (coeff (p • u + finExponent c) f)) : ℝ)
@@ -281,7 +281,8 @@ theorem isUnitBounded_pthRootPart (c : σ → Fin p) {f : MvPowerSeries σ P} (h
 
 /-- Over a perfect field of characteristic `p`, the series bounded on the closed unit polydisc are
 generated over their `p`-th powers by the variables. -/
-theorem mem_frobeniusAdjoin_unitBoundedSubring [DecidableEq σ] (f : unitBoundedSubring σ w) :
+theorem mem_frobeniusAdjoin_unitBoundedSubring [CharP (unitBoundedSubring σ w) p]
+    (f : unitBoundedSubring σ w) :
     f ∈ frobeniusAdjoin p fun l => (⟨X l, isUnitBounded_X l⟩ : unitBoundedSubring σ w) := by
   refine mem_frobeniusAdjoin.mpr
     ⟨fun c => ⟨pthRootPart p c f.1, isUnitBounded_pthRootPart c f.2⟩, Subtype.ext ?_⟩
@@ -306,7 +307,7 @@ theorem map_subtype_injective :
     Function.Injective (MvPowerSeries.map (σ := σ) (unitBoundedSubring σ w).subtype) := by
   intro F G h
   ext I
-  exact Subtype.ext (by simpa only [coeff_map] using congrArg (coeff I) h)
+  exact Subtype.ext (by simpa only [coeff_map, Subring.coe_subtype] using congrArg (coeff I) h)
 
 theorem map_subtype_hasseUnitBoundedFun (f : unitBoundedSubring σ w) :
     MvPowerSeries.map (unitBoundedSubring σ w).subtype (hasseUnitBoundedFun f) =
@@ -347,7 +348,7 @@ end HasseBounded
 
 namespace Model
 
-open Polydisc
+open Polydisc Hull PowerSeriesModel
 
 variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k P] {p : ℕ}
   {w : Valuation P ℝ≥0} {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ}
@@ -423,6 +424,7 @@ theorem tayj_comp_ξHomKKj :
     L.tayj.comp L.ξHomKKj = (MvPowerSeries.map L.ξHom).comp hasseUnitBounded := by
   haveI := L.charP_KKj
   haveI : CharP E.Q p := (expChar_prime_iff hp.out).mp inferInstance
+  haveI : CharP (unitBoundedSubring (Fin n) w) p := charP_unitBoundedSubring
   refine ringHom_mvPowerSeries_ext_of_mem mem_frobeniusAdjoin_unitBoundedSubring (fun f => ?_)
     fun i => ?_
   · change constantCoeff (L.tayj (L.ξHomKKj f)) =
