@@ -86389,6 +86389,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: over a field with J nonzero, J det jac G~(Y*) = det jac G(q). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.smul_aeval_derivative_scaleRoots
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 3. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the standard etale generator: the derivative of p.scaleRoots s at s r, s (p.scaleRoots s)''(s r) = s^d p''(r) with d = deg p. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_sub_lt_one_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 3. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the standard etale generator: for |a| <= 1 on N and |Y_j| < 1, every element of N[Y] is within less than 1 of an element of N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.absVal_le_one_of_mem_adjoin_union
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 3. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the standard etale generator: for |a| <= 1 on N and |Y_j| < 1, every element of N[Y] has absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_mul_sub_lt_one_of_mem_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 3. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the standard etale generator: for |a| <= 1 on N and |Y_j| < 1, every z in the local ring at the centre of N[Y] has a, s in N with |s| = 1 and |s z - a| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.aeval_mem_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 3. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the standard etale generator: for a polynomial p over N, p(z) lies in N[z]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mvAeval_mem_subring
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 3. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the standard etale generator: for a polynomial p in several variables over R, p(Y) lies in every subring containing the image of R and the Y_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_subring_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 3. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the standard etale generator: a ring map from a localization into Omega takes values in a subring closed under inverses of units of absolute value 1 when it does on the base ring and the denominators go to elements of absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.smallIdealOf
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 3. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the standard etale generator: the ideal {x : |psi(x)| < 1} of a ring with a map psi into Omega of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_smallIdealOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 3. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the standard etale generator: membership in the ideal {x : |psi(x)| < 1}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isPrime_smallIdealOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 3. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the standard etale generator: the ideal {x : |psi(x)| < 1} is prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.absVal_eq_one_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 3. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the standard etale generator: a ring map into Omega with values of absolute value at most 1 sends units to elements of absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.etale_localizationAway_jacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 3. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the standard etale generator: the Jacobian criterion, for a square system G over R with Jacobian determinant Delta the algebra (R[X] / (G))[1/Delta] is etale over R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_standardEtale_of_jacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 3. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the standard etale generator: the local structure of etale algebras at a root in Omega, a root Y in a local subring L of a square system over R with unit Jacobian determinant gives a monic f, a g and a root z in L of f with |f''(z)| = |g(z)| = 1 and every Y_j of the form p(z) / g(z)^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_monic_root_of_jacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 3. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the standard etale generator: for |a| <= 1 on N and a root Y of a square system over N with |Y_j| < 1 and Jacobian determinant of absolute value 1, there are a monic f over N and a root Z of f with |f''(Z)| = 1 and |Z| < 1, with Z in the local ring at the centre of N[Y] and every Y_j in the local ring at the centre of N[Z]. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
