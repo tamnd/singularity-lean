@@ -101021,6 +101021,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the last m parameters of the split chart are the z_k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Toric.ClassFan.sub_sum_smul_classCoord_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the class zero split of the chart of a log blowup at a prime: for p in S_tau_j and a set A of free rays of tau_j, p - sum over l in A of p_l z''_l lies in S_tau_j, with z''_l the class zero coordinates of (DS.1). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Toric.ClassFan.single_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the class zero split of the chart of a log blowup at a prime: the free rays e_k, k in F, lie in sigma. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Toric.ClassFan.mem_monoid_of_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the class zero split of the chart of a log blowup at a prime: the exponents q_i, sums of class generators, lie in S_sigma. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Toric.ClassFan.single_mem_normalCone
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the class zero split of the chart of a log blowup at a prime: if u in tau_j vanishes off F and u_k > 0, then e_k lies in tau_j, because the monomials t^c of class c vanish at u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Toric.ClassFan.apply_eq_zero_of_dotProduct_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the class zero split of the chart of a log blowup at a prime: if u in tau_j vanishes off F and is orthogonal to f in S_tau_j, then f_k = 0 at every k with u_k > 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogBlowup.exists_chartAtMonoid_split
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the class zero split of the chart of a log blowup at a prime: for a log chart with monoid S_sigma, free coordinates F of sigma, t of class 1 vanishing on F, and exponents q_i the sums of class generators, the monoid Q'' of the chart of the log blowup chart B_j at a prime is Q'''' times N^m for a toric Q''''; the free generators are the images of class zero z_k up to the lattice of the face, and the image of a monomial a vanishing on F and interior off F comes from an interior element of Q''''. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LogChart.sum_mem_boundaryIdeal_of_weight
       kind: theorem
       status: proved
