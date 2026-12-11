@@ -4607,6 +4607,22 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. Theorem 5.3.7 in a large field of characteristic p: if every isometric automorphism fixing a field F of countable transcendence degree moves tau by at most r, then tau is within every r'' > r of some alpha with alpha^(p^e) in F.'
+    - name: Singularity.Arc.exists_isAlgebraic_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38A of the plan for the proof of Statement F. Step 1: if every isometric automorphism fixing F moves tau by at most r, then for every s > r some alpha algebraic over F has |tau - alpha| < s; otherwise tau to tau + z with r < |z| < s extends to such an automorphism.'
+    - name: Singularity.Arc.isHenselianIn_topologicalClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38A of the plan for the proof of Statement F. The closure of a subfield of a spherically complete field with a nontrivial valuation is henselian: conjugate elements over it have the same absolute value.'
+    - name: Singularity.Arc.exists_algEquiv_of_isConjRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38A of the plan for the proof of Statement F. Step 3: a conjugate over a henselian field H containing F of an element alpha algebraic over F is the image of alpha under an isometric automorphism fixing F.'
+    - name: Singularity.Arc.axSenTateInLargeField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38A of the plan for the proof of Statement F. The proof of Singularity.Arc.AxSenTateInLargeField k p, Theorem 5.3.7 in a large field, from an algebraic element near tau, the henselian closure of the perfect closure of F and the almost trace.'
     - name: Singularity.Arc.exists_sum_of_mem_sup
       kind: theorem
       status: proved
