@@ -99149,6 +99149,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the constant term argument of step 4, an element of A[varpi] of absolute value less than 1 lies in the ideal (z, y, h(varpi)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeData.hasMonomialDenominators
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the ring of C has monomial denominators in the ring of the exchanged chart, every element of the new ring times some monomial of the new chart lies in the old ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeData.isStableAt_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: an isometric automorphism stable at C that fixes u and keeps the tuple a in the henselized chart ring, both ways, is stable at the exchanged chart. The hypothesis on a is the membership form, which holds when g fixes a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeData.isStableAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: an isometric automorphism stable at C that fixes u is stable at the exchanged chart; no hypothesis on a is needed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeData.integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the integrality clause, a rescaled expansion with coefficients integral over the ring of C stays integral over the ring of the exchanged chart. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isStableAt_gaussChart
       kind: theorem
       status: proved

@@ -3,7 +3,9 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.FieldTheory.SeparableClosure
+import Mathlib.RingTheory.PowerSeries.Inverse
 import Singularity.Charts.Proof.ChartExchange
+import Singularity.Charts.Translation
 import Singularity.Monomialization.Chart.AdjunctionChart
 import Singularity.Monomialization.Chart.GaussInvariants
 import Singularity.Monomialization.Chart.MonomialCriterion
@@ -27,6 +29,9 @@ The proof factors the exchange through the chart `C.exchangeBase ϖ Y` with mode
 * `IsExchangeData.isUnitIn_exchangeUnit`: `ϖ` is a unit of `R♭`.
 * `IsExchangeData.isMonomial_u` and `IsExchangeData.isAdapted_u`: `u` is a monomial of `C♭`, adapted when its exponents in `ζ` are at least `1`.
 * `IsExchangeData.isAdapted`: every adapted monomial of `C` is an adapted monomial of `C♭`.
+* `IsExchangeData.hasMonomialDenominators`: if `C` has monomial denominators over `A`, then `C♭` has monomial denominators over `A[u]` (step 9).
+* `IsExchangeData.isStableAt_of` and `IsExchangeData.isStableAt`: an isometric automorphism that is stable at `C` and fixes `u` is stable at `C♭` (step 5).
+* `IsExchangeData.integral`: the integrality clause, coefficients of a rescaled expansion that lie in `R♭` on `R`, on `z / z` and on `u / u` lie in `R♭` on `R♭` and on `ζ / ζ` (step 6).
 -/
 
 universe u
@@ -516,6 +521,488 @@ theorem isMonomialChart (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N 
     (w' := w') (L := adjoinTuple L ![u]) (hX.isAffineModelIn hC) hy hy1 hmax hcard' hr hs
     hX.absVal_ζ_lt_one hX.ζ_ne_zero hzI hX.order_linearIndependent hw
     hX.residue_algebraicIndependent hws
+
+end IsExchangeData
+
+/-- An element `e` of a Hensel closed ring `H` with `|e| = 1` has all its integer powers in `H`. -/
+theorem zpow_mem_of_absVal_eq_one {H : Subring (HahnSeries ℝ κ)} (hH : IsHenselClosed H)
+    {e : HahnSeries ℝ κ} (he : e ∈ H) (h1 : absVal e = 1) (n : ℤ) : e ^ n ∈ H := by
+  rcases Int.eq_nat_or_neg n with ⟨m, rfl | rfl⟩
+  · rw [zpow_natCast]
+    exact pow_mem he m
+  · rw [zpow_neg, zpow_natCast, ← inv_pow]
+    exact pow_mem (hH.1 _ he h1) m
+
+/-- For an isometric `g` and `x ≠ 0`, `|g(x) / x| = 1`. -/
+theorem absVal_map_div_self {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (hg : IsIsometric g)
+    {x : HahnSeries ℝ κ} (hx : x ≠ 0) : absVal (g x / x) = 1 := by
+  rw [map_div₀, hg, div_self ((Valuation.ne_zero_iff _).2 hx)]
+
+/-- For an isometric `g` and a Hensel closed `H`, if `g(x_i) / x_i ∈ H` for nonzero `x_i`, then `g(x^p) / x^p ∈ H` for every integer exponent vector `p`. -/
+theorem map_div_mem_of_prod_zpow {H : Subring (HahnSeries ℝ κ)} (hH : IsHenselClosed H)
+    {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (hg : IsIsometric g) {ι : Type*} [Fintype ι]
+    {x : ι → HahnSeries ℝ κ} (hx0 : ∀ i, x i ≠ 0) (hx : ∀ i, g (x i) / x i ∈ H) (p : ι → ℤ) :
+    g (∏ i, x i ^ p i) / ∏ i, x i ^ p i ∈ H := by
+  rw [map_prod, ← Finset.prod_div_distrib]
+  refine prod_mem fun i _ => ?_
+  rw [map_zpow₀, ← div_zpow]
+  exact zpow_mem_of_absVal_eq_one hH (hx i) (absVal_map_div_self hg (hx0 i)) (p i)
+
+/-- If `x ∈ H`, `x ≠ 0` and `g(x) / x ∈ H`, then `g(x) ∈ H`. -/
+theorem map_mem_of_div_mem {H : Subring (HahnSeries ℝ κ)} {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
+    {x : HahnSeries ℝ κ} (hx : x ∈ H) (hx0 : x ≠ 0) (hq : g x / x ∈ H) : g x ∈ H := by
+  rw [← div_mul_cancel₀ (g x) hx0]
+  exact H.mul_mem hq hx
+
+namespace IsExchangeData
+
+variable {L : IntermediateField k (HahnSeries ℝ κ)}
+
+/-- One inclusion of the stability of the exchanged chart: if the isometric automorphism `g` maps `R` and the `a_i` into `H♭ = H(C♭, a)`, and `g(z_i) / z_i` and `g(u) / u` lie in `H♭`, then `g(H♭) ⊆ H♭` and `g(ζ_j) / ζ_j ∈ H♭`. The quotients for `ζ_j = z^p u^q` and `ϖ = u^N / z^ν` are products of integer powers of those for `z_i` and `u`, which have absolute value `1`. -/
+theorem image_chartHensel_subset (hC : IsMonomialChart L C)
+    (hX : IsExchangeData L C u N ν h ζ w') {n : ℕ} {a : Fin n → HahnSeries ℝ κ}
+    {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (hg : IsIsometric g)
+    (hR : ∀ x ∈ C.ring, g x ∈ chartHensel (exchangeChart C u N ν h ζ w') a)
+    (hz : ∀ i, g (C.z i) / C.z i ∈ chartHensel (exchangeChart C u N ν h ζ w') a)
+    (hu : g u / u ∈ chartHensel (exchangeChart C u N ν h ζ w') a)
+    (ha : ∀ i, g (a i) ∈ chartHensel (exchangeChart C u N ν h ζ w') a) :
+    g '' chartHensel (exchangeChart C u N ν h ζ w') a ⊆
+        chartHensel (exchangeChart C u N ν h ζ w') a ∧
+      ∀ j, g (ζ j) / ζ j ∈ chartHensel (exchangeChart C u N ν h ζ w') a := by
+  obtain ⟨H, hH⟩ : ∃ H, H = hensClosure (Subring.closure
+      (((exchangeChart C u N ν h ζ w').ring : Set (HahnSeries ℝ κ)) ∪ Set.range a)) := ⟨_, rfl⟩
+  have hcs : chartHensel (exchangeChart C u N ν h ζ w') a = H := by rw [hH]; rfl
+  rw [hcs] at hR hz hu ha ⊢
+  have hHc : IsHenselClosed H := by rw [hH]; exact isHenselClosed_hensClosure _
+  have hD : ∀ f ∈ (exchangeChart C u N ν h ζ w').ring, f ∈ H := fun f hf => by
+    rw [hH]
+    exact le_hensClosure _ (Subring.subset_closure (Or.inl hf))
+  have hu0 : u ≠ 0 := fun h0 => hX.transcendental (h0 ▸ isAlgebraic_zero)
+  have hq : ∀ p : Fin C.r → ℤ, g (zMonomial C p) / zMonomial C p ∈ H := fun p =>
+    map_div_mem_of_prod_zpow hHc hg hC.z_ne_zero hz p
+  have hqu : ∀ q : ℤ, g (u ^ q) / u ^ q ∈ H := fun q => by
+    rw [map_zpow₀, ← div_zpow]
+    exact zpow_mem_of_absVal_eq_one hHc hu (absVal_map_div_self hg hu0) q
+  have hζ : ∀ j, g (ζ j) / ζ j ∈ H := fun j => by
+    obtain ⟨p, q, hpq⟩ := hX.ζ_eq j
+    rw [hpq, map_mul, mul_div_mul_comm]
+    exact H.mul_mem (hq p) (hqu q)
+  have hϖ0 : exchangeUnit C u N ν ≠ 0 :=
+    (Valuation.ne_zero_iff _).1 (by rw [hX.absVal_exchangeUnit]; exact one_ne_zero)
+  have hϖ : g (exchangeUnit C u N ν) / exchangeUnit C u N ν ∈ H := by
+    have hM := zMonomial_ne_zero hC.z_ne_zero ν
+    rw [exchangeUnit, map_div₀, div_div_div_comm, div_eq_mul_inv]
+    refine H.mul_mem ?_ (hHc.1 _ (hq ν) (absVal_map_div_self hg hM))
+    simpa only [zpow_natCast] using hqu N
+  have hmodel : ∀ x ∈ (exchangeChart C u N ν h ζ w').model, g x ∈ H := by
+    intro x hx
+    change x ∈ Algebra.adjoin k (((C.model : Set (HahnSeries ℝ κ)) ∪ Set.range ζ) ∪
+      {exchangeUnit C u N ν}) at hx
+    induction hx using Algebra.adjoin_induction with
+    | mem x hx =>
+      rcases hx with (hx | ⟨j, rfl⟩) | hx
+      · exact hR x (mem_localRing_of_mem hx)
+      · exact map_mem_of_div_mem (hD _ (ζ_mem_exchangeChart_ring (C := C) (u := u) (N := N)
+          (ν := ν) (h := h) (ζ := ζ) (w' := w') j)) (hX.ζ_ne_zero j) (hζ j)
+      · rw [Set.mem_singleton_iff.1 hx]
+        exact map_mem_of_div_mem (hD _ (mem_localRing_of_mem (exchangeUnit_mem_exchangeChart_model
+          (C := C) (u := u) (N := N) (ν := ν) (h := h) (ζ := ζ) (w' := w')))) hϖ0 hϖ
+    | algebraMap c => exact hR _ (Subalgebra.algebraMap_mem C.ring c)
+    | add x y _ _ hx hy => rw [map_add]; exact H.add_mem hx hy
+    | mul x y _ _ hx hy => rw [map_mul]; exact H.mul_mem hx hy
+  have hcl : Subring.closure (((exchangeChart C u N ν h ζ w').ring : Set (HahnSeries ℝ κ)) ∪
+      Set.range a) ≤ H.map (g.symm : HahnSeries ℝ κ →+* HahnSeries ℝ κ) := by
+    refine Subring.closure_le.2 fun f hf => ?_
+    rw [SetLike.mem_coe, Subring.mem_map_equiv, RingEquiv.symm_symm]
+    rcases hf with hf | ⟨i, rfl⟩
+    · exact map_mem_of_mem_localRing hg hHc hmodel hf
+    · exact ha i
+  have hle := hensClosure_le hcl (hHc.map hg.symm)
+  rw [← hH] at hle
+  refine ⟨?_, hζ⟩
+  rintro _ ⟨x, hx, rfl⟩
+  have := hle hx
+  rwa [Subring.mem_map_equiv, RingEquiv.symm_symm] at this
+
+/-- Step 5 of the proof of Lemma V: let `g` be an isometric automorphism such that, for `g` and `g⁻¹`, the images of `R` and of the `a_i` lie in `H♭ = H(C♭, a)`, and the quotients `g^{±1}(z_i) / z_i` and `g^{±1}(u) / u` lie in `H♭`. Then `g` is stable at `C♭`. The images of the `a_i` are asked to lie in `H♭`, which holds when `g` fixes them. -/
+theorem isStableAt_of (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h ζ w')
+    {n : ℕ} {a : Fin n → HahnSeries ℝ κ} {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
+    (hg : IsIsometric g)
+    (hR : ∀ x ∈ C.ring, g x ∈ chartHensel (exchangeChart C u N ν h ζ w') a ∧
+      g.symm x ∈ chartHensel (exchangeChart C u N ν h ζ w') a)
+    (hz : ∀ i, g (C.z i) / C.z i ∈ chartHensel (exchangeChart C u N ν h ζ w') a ∧
+      g.symm (C.z i) / C.z i ∈ chartHensel (exchangeChart C u N ν h ζ w') a)
+    (hu : g u / u ∈ chartHensel (exchangeChart C u N ν h ζ w') a ∧
+      g.symm u / u ∈ chartHensel (exchangeChart C u N ν h ζ w') a)
+    (ha : ∀ i, g (a i) ∈ chartHensel (exchangeChart C u N ν h ζ w') a ∧
+      g.symm (a i) ∈ chartHensel (exchangeChart C u N ν h ζ w') a) :
+    IsStableAt (exchangeChart C u N ν h ζ w') a g := by
+  obtain ⟨h1, h2⟩ := hX.image_chartHensel_subset hC hg (fun x hx => (hR x hx).1)
+    (fun i => (hz i).1) hu.1 (fun i => (ha i).1)
+  obtain ⟨h1', -⟩ := hX.image_chartHensel_subset hC hg.symm (fun x hx => (hR x hx).2)
+    (fun i => (hz i).2) hu.2 (fun i => (ha i).2)
+  exact ⟨subset_antisymm h1 fun x hx => ⟨g.symm x, h1' ⟨x, hx, rfl⟩, g.apply_symm_apply x⟩, h2⟩
+
+/-- Step 5 of the proof of Lemma V: an isometric automorphism `g` that is stable at `C` and fixes `u` is stable at `C♭`. Since `R ⊆ R♭`, `H(C, a) ⊆ H(C♭, a)`, and by Lemma 20.3.3(b) the hypotheses of `isStableAt_of` hold for `g` and `g⁻¹`, with `g^{±1}(u) / u = 1`. -/
+theorem isStableAt (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h ζ w')
+    {n : ℕ} {a : Fin n → HahnSeries ℝ κ} {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
+    (hg : IsIsometric g) (hst : IsStableAt C a g) (hu : g u = u) :
+    IsStableAt (exchangeChart C u N ν h ζ w') a g := by
+  have hsub : chartHensel C a ⊆ chartHensel (exchangeChart C u N ν h ζ w') a :=
+    hensClosure_mono (Subring.closure_mono (Set.union_subset_union_left _
+      (ring_le_exchangeChart (C := C) (u := u) (N := N) (ν := ν) (h := h) (ζ := ζ) (w' := w'))))
+  have hRH : ∀ f ∈ (C.ring : Set (HahnSeries ℝ κ)) ∪ Set.range a, f ∈ chartHensel C a :=
+    fun f hf => le_hensClosure _ (Subring.subset_closure hf)
+  have hs := hst.symm hg
+  have hmem : ∀ f ∈ (C.ring : Set (HahnSeries ℝ κ)) ∪ Set.range a,
+      g f ∈ chartHensel (exchangeChart C u N ν h ζ w') a ∧
+        g.symm f ∈ chartHensel (exchangeChart C u N ν h ζ w') a := fun f hf => by
+    refine ⟨hsub ?_, hsub ?_⟩
+    · rw [← hst.1]
+      exact Set.mem_image_of_mem _ (hRH f hf)
+    · rw [← hs.1]
+      exact Set.mem_image_of_mem _ (hRH f hf)
+  have hu' : g.symm u = u := (RingEquiv.symm_apply_eq g).2 hu.symm
+  have hu0 : u ≠ 0 := fun h0 => hX.transcendental (h0 ▸ isAlgebraic_zero)
+  have h1 : (1 : HahnSeries ℝ κ) ∈ chartHensel (exchangeChart C u N ν h ζ w') a :=
+    (hensClosure _).one_mem
+  refine hX.isStableAt_of hC hg (fun x hx => hmem x (Or.inl hx))
+    (fun i => ⟨hsub (hst.2 i), hsub (hs.2 i)⟩) ?_ (fun i => hmem _ (Or.inr ⟨i, rfl⟩))
+  rw [hu, hu', div_self hu0]
+  exact ⟨h1, h1⟩
+
+end IsExchangeData
+
+namespace IsExchangeData
+
+variable {L : IntermediateField k (HahnSeries ℝ κ)}
+
+/-- `u` lies in the ring `R♭` of the exchanged chart: `u = ϖ^n ζ^γ`. -/
+theorem u_mem (hX : IsExchangeData L C u N ν h ζ w') : u ∈ (exchangeChart C u N ν h ζ w').ring := by
+  obtain ⟨γ, n, hu⟩ := hX.u_eq
+  have he : IsUnitIn (exchangeChart C u N ν h ζ w').ring (exchangeUnit C u N ν ^ n) :=
+    isUnitIn_zpow hX.isUnitIn_exchangeUnit n
+  have hm : exchangeUnit C u N ν ^ n * ∏ j, ζ j ^ γ j ∈ (exchangeChart C u N ν h ζ w').ring :=
+    mul_mem he.1 (prod_mem fun j _ => pow_mem (ζ_mem_exchangeChart_ring (C := C)
+    (u := u) (N := N) (ν := ν) (h := h) (ζ := ζ) (w' := w') j) (γ j))
+  rw [← hu] at hm
+  exact hm
+
+/-- Monomial denominators for the exchanged chart (step 9 of the proof of Lemma V): if `C` has monomial denominators over `A`, then `C♭` has monomial denominators over `A[u]`. The elements `t` with `t b ∈ A[u]` for a monomial `b ∈ A[u]` of `C♭` form a subalgebra, which contains the model of `C` and the elements `z_i^{±1}` and `u^{±1}`, hence `ζ_j = z^p u^q` and `ϖ = u^N / z^ν`. For `f = a / s` with `|s| = 1`, the denominator for `a` times `s` times the denominator for `s` works, since `s` is a unit of `R♭`. -/
+theorem hasMonomialDenominators (hC : IsMonomialChart L C)
+    (hX : IsExchangeData L C u N ν h ζ w') {A : Subalgebra k (HahnSeries ℝ κ)}
+    (hA : HasMonomialDenominators C A) :
+    HasMonomialDenominators (exchangeChart C u N ν h ζ w')
+      (Algebra.adjoin k ((A : Set (HahnSeries ℝ κ)) ∪ {u})) := by
+  obtain ⟨S, hS⟩ : ∃ S, S = Algebra.adjoin k ((A : Set (HahnSeries ℝ κ)) ∪ {u}) := ⟨_, rfl⟩
+  rw [← hS]
+  have hz0 : ∀ j, (exchangeChart C u N ν h ζ w').z j ≠ 0 := hX.ζ_ne_zero
+  have hR : C.ring ≤ (exchangeChart C u N ν h ζ w').ring :=
+    ring_le_exchangeChart (C := C) (u := u) (N := N) (ν := ν) (h := h) (ζ := ζ) (w' := w')
+  have hu0 : u ≠ 0 := fun h0 => hX.transcendental (h0 ▸ isAlgebraic_zero)
+  have huS : u ∈ S := by rw [hS]; exact Algebra.subset_adjoin (Or.inr rfl)
+  have hAS : ∀ x ∈ A, x ∈ S := fun x hx => by rw [hS]; exact Algebra.subset_adjoin (Or.inl hx)
+  let T : Subalgebra k (HahnSeries ℝ κ) :=
+    { carrier := {t | ∃ b ∈ S, IsMonomial (exchangeChart C u N ν h ζ w') b ∧ t * b ∈ S}
+      mul_mem' := fun {x y} hx hy => by
+        obtain ⟨b, hb, hbm, hxb⟩ := hx
+        obtain ⟨c, hc, hcm, hyc⟩ := hy
+        refine ⟨b * c, mul_mem hb hc, isMonomial_mul hz0 hbm hcm, ?_⟩
+        rw [mul_mul_mul_comm]
+        exact mul_mem hxb hyc
+      add_mem' := fun {x y} hx hy => by
+        obtain ⟨b, hb, hbm, hxb⟩ := hx
+        obtain ⟨c, hc, hcm, hyc⟩ := hy
+        refine ⟨b * c, mul_mem hb hc, isMonomial_mul hz0 hbm hcm, ?_⟩
+        rw [show (x + y) * (b * c) = x * b * c + y * c * b by ring]
+        exact add_mem (mul_mem hxb hc) (mul_mem hyc hb)
+      algebraMap_mem' := fun c => ⟨1, one_mem _, isMonomial_one, by
+        rw [mul_one]
+        exact algebraMap_mem _ c⟩ }
+  have hT : ∀ t, t ∈ T ↔ ∃ b ∈ S, IsMonomial (exchangeChart C u N ν h ζ w') b ∧ t * b ∈ S :=
+    fun _ => Iff.rfl
+  have hRT : ∀ x ∈ C.ring, x ∈ T := fun x hx => by
+    obtain ⟨b, hb, hbm, hxb⟩ := hA.2 x hx
+    exact (hT x).2 ⟨b, hAS b hb, hX.isMonomial_of_isMonomial hbm, hAS _ hxb⟩
+  have hPmul : ∀ x y, x ∈ T ∧ x⁻¹ ∈ T → y ∈ T ∧ y⁻¹ ∈ T → x * y ∈ T ∧ (x * y)⁻¹ ∈ T :=
+    fun x y hx hy => ⟨mul_mem hx.1 hy.1, by rw [mul_inv]; exact mul_mem hx.2 hy.2⟩
+  have hPzpow : ∀ x, x ∈ T ∧ x⁻¹ ∈ T → ∀ n : ℤ, x ^ n ∈ T ∧ (x ^ n)⁻¹ ∈ T := by
+    intro x hx n
+    rcases Int.eq_nat_or_neg n with ⟨m, rfl | rfl⟩
+    · rw [zpow_natCast, ← inv_pow]
+      exact ⟨pow_mem hx.1 m, pow_mem hx.2 m⟩
+    · rw [zpow_neg, inv_inv, zpow_natCast, ← inv_pow]
+      exact ⟨pow_mem hx.2 m, pow_mem hx.1 m⟩
+  have hPz : ∀ i, C.z i ∈ T ∧ (C.z i)⁻¹ ∈ T := fun i => by
+    obtain ⟨b, hb, hbm, hzb⟩ := hA.2 _ (hC.z_mem i)
+    refine ⟨hRT _ (hC.z_mem i), (hT _).2 ⟨C.z i * b, hAS _ hzb,
+      isMonomial_mul hz0 (hX.isMonomial_z i) (hX.isMonomial_of_isMonomial hbm), ?_⟩⟩
+    rw [← mul_assoc, inv_mul_cancel₀ (hC.z_ne_zero i), one_mul]
+    exact hAS b hb
+  have hPu : u ∈ T ∧ u⁻¹ ∈ T :=
+    ⟨(hT u).2 ⟨1, one_mem _, isMonomial_one, by rw [mul_one]; exact huS⟩,
+      (hT _).2 ⟨u, huS, hX.isMonomial_u, by rw [inv_mul_cancel₀ hu0]; exact one_mem _⟩⟩
+  have hPM : ∀ p : Fin C.r → ℤ, zMonomial C p ∈ T ∧ (zMonomial C p)⁻¹ ∈ T := fun p => by
+    unfold zMonomial
+    refine Finset.prod_induction _ (fun x => x ∈ T ∧ x⁻¹ ∈ T) hPmul ?_
+      fun i _ => hPzpow _ (hPz i) (p i)
+    rw [inv_one]
+    exact ⟨one_mem _, one_mem _⟩
+  have hmodel : (exchangeChart C u N ν h ζ w').model ≤ T := by
+    change Algebra.adjoin k (((C.model : Set (HahnSeries ℝ κ)) ∪ Set.range ζ) ∪
+      {exchangeUnit C u N ν}) ≤ T
+    refine Algebra.adjoin_le ?_
+    rintro x ((hx | ⟨j, rfl⟩) | hx)
+    · exact hRT x (mem_localRing_of_mem hx)
+    · obtain ⟨p, q, hpq⟩ := hX.ζ_eq j
+      rw [hpq]
+      exact (hPmul _ _ (hPM p) (hPzpow u hPu q)).1
+    · rw [Set.mem_singleton_iff.1 hx, exchangeUnit, div_eq_mul_inv]
+      exact mul_mem (pow_mem hPu.1 N) (hPM ν).2
+  refine ⟨fun x hx => ?_, fun f hf => ?_⟩
+  · rw [hS] at hx
+    refine (Algebra.adjoin_le (S := (exchangeChart C u N ν h ζ w').ring) ?_) hx
+    rintro y (hy | hy)
+    · exact hR (hA.1 hy)
+    · rw [Set.mem_singleton_iff.1 hy]
+      exact hX.u_mem
+  · obtain ⟨a, ha, s, hs, hs1, rfl⟩ := hf
+    obtain ⟨ba, hba, hbam, haS⟩ := (hT a).1 (hmodel ha)
+    obtain ⟨bs, hbs, hbsm, hsS⟩ := (hT s).1 (hmodel hs)
+    have hs0 : s ≠ 0 := (Valuation.ne_zero_iff _).1 (by rw [hs1]; exact one_ne_zero)
+    refine ⟨s * bs * ba, mul_mem hsS hba, isMonomial_mul hz0 (isMonomial_mul hz0
+      (isMonomial_of_isUnitIn (isUnitIn_of_mem_model hs hs1)) hbsm) hbam, ?_⟩
+    rw [mul_assoc s, ← mul_assoc (a / s), div_mul_cancel₀ a hs0,
+      show a * (bs * ba) = a * ba * bs by ring]
+    exact mul_mem haS hbs
+
+end IsExchangeData
+
+/-- The power series over `Ω` whose coefficients all lie in the subalgebra `R`. -/
+noncomputable def seriesIn (R : Subalgebra k (HahnSeries ℝ κ)) : Subring (PowerSeries (HahnSeries ℝ κ)) :=
+  (PowerSeries.map R.val.toRingHom).range
+
+theorem mem_seriesIn {R : Subalgebra k (HahnSeries ℝ κ)} {p : PowerSeries (HahnSeries ℝ κ)} :
+    p ∈ seriesIn R ↔ ∀ e, PowerSeries.coeff e p ∈ R := by
+  refine ⟨?_, fun hp => ⟨PowerSeries.mk fun e => ⟨PowerSeries.coeff e p, hp e⟩, ?_⟩⟩
+  · rintro ⟨q, rfl⟩ e
+    rw [PowerSeries.coeff_map]
+    exact (PowerSeries.coeff e q).2
+  · ext e
+    rw [PowerSeries.coeff_map, PowerSeries.coeff_mk]
+    rfl
+
+theorem C_mem_seriesIn {R : Subalgebra k (HahnSeries ℝ κ)} {x : HahnSeries ℝ κ} (hx : x ∈ R) :
+    PowerSeries.C x ∈ seriesIn R := by
+  refine mem_seriesIn.2 fun e => ?_
+  rw [PowerSeries.coeff_C]
+  split_ifs
+  · exact hx
+  · exact zero_mem _
+
+/-- A power series over `R` whose constant coefficient is a unit of `R` has its inverse over `R`. -/
+theorem mem_seriesIn_of_mul_eq_one {R : Subalgebra k (HahnSeries ℝ κ)}
+    {p p' : PowerSeries (HahnSeries ℝ κ)} (hp : p ∈ seriesIn R)
+    (hc : IsUnitIn R (PowerSeries.constantCoeff p)) (hpp : p * p' = 1) : p' ∈ seriesIn R := by
+  obtain ⟨q, rfl⟩ := hp
+  have hq : ((PowerSeries.constantCoeff q : R) : HahnSeries ℝ κ) =
+      PowerSeries.constantCoeff (PowerSeries.map R.val.toRingHom q) := by
+    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply,
+      ← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map]
+    rfl
+  have hu : IsUnit (PowerSeries.constantCoeff q) := by
+    rw [← hq] at hc
+    exact isUnit_iff_exists_inv.2 ⟨⟨_, hc.2.2⟩, Subtype.ext (mul_inv_cancel₀ hc.2.1)⟩
+  obtain ⟨U, hU⟩ := PowerSeries.isUnit_iff_constantCoeff.2 hu
+  refine ⟨((U⁻¹ : (PowerSeries R)ˣ) : PowerSeries R), ?_⟩
+  refine (left_inv_eq_right_inv (a := PowerSeries.map R.val.toRingHom q) ?_ ?_).symm
+  · rw [mul_comm]
+    exact hpp
+  · rw [← map_mul, ← hU, Units.mul_inv, map_one]
+
+variable {F : IntermediateField k (HahnSeries ℝ κ)} {α : F →ₐ[k] PowerSeries F}
+  {v : HahnSeries ℝ κ}
+
+variable (F α v) in
+/-- The series `∑_e v^e coeff_e(α(f)) X^e` over `Ω`, a ring map of `f ∈ F`. -/
+noncomputable def rescaledSeries : F →+* PowerSeries (HahnSeries ℝ κ) :=
+  (PowerSeries.rescale v).comp ((PowerSeries.map F.val.toRingHom).comp α.toRingHom)
+
+theorem coeff_rescaledSeries (f : F) (e : ℕ) :
+    PowerSeries.coeff e (rescaledSeries F α v f) = v ^ e * seriesCoeff F α e f := by
+  rw [rescaledSeries, RingHom.comp_apply, PowerSeries.coeff_rescale, RingHom.comp_apply,
+    PowerSeries.coeff_map, seriesCoeff, ofAmbient_coe]
+  rfl
+
+theorem constantCoeff_rescaledSeries (hα : ∀ f : F, PowerSeries.constantCoeff (α f) = f)
+    (f : F) : PowerSeries.constantCoeff (rescaledSeries F α v f) = f := by
+  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_rescaledSeries, pow_zero, one_mul,
+    seriesCoeff, ofAmbient_coe, PowerSeries.coeff_zero_eq_constantCoeff_apply, hα]
+
+variable (F α v) in
+/-- The series `∑_e v^e coeff_e(α(f)) / f X^e`, multiplicative in `f ∈ F`. -/
+noncomputable def quotSeries : F →* PowerSeries (HahnSeries ℝ κ) where
+  toFun f := rescaledSeries F α v f * PowerSeries.C ((f⁻¹ : F) : HahnSeries ℝ κ)
+  map_one' := by simp
+  map_mul' f g := by
+    simp only [map_mul, mul_inv, IntermediateField.coe_mul]
+    ring
+
+theorem quotSeries_apply (f : F) :
+    quotSeries F α v f = rescaledSeries F α v f * PowerSeries.C ((f⁻¹ : F) : HahnSeries ℝ κ) :=
+  rfl
+
+theorem coeff_quotSeries (f : F) (e : ℕ) :
+    PowerSeries.coeff e (quotSeries F α v f) = v ^ e * seriesCoeff F α e f / f := by
+  rw [quotSeries_apply, PowerSeries.coeff_mul_C, coeff_rescaledSeries, IntermediateField.coe_inv,
+    div_eq_mul_inv]
+
+theorem rescaledSeries_eq_quotSeries_mul {f : F} (hf : f ≠ 0) :
+    rescaledSeries F α v f = quotSeries F α v f * PowerSeries.C (f : HahnSeries ℝ κ) := by
+  rw [quotSeries_apply, mul_assoc, ← map_mul, ← IntermediateField.coe_mul, inv_mul_cancel₀ hf,
+    IntermediateField.coe_one, map_one, mul_one]
+
+theorem constantCoeff_quotSeries (hα : ∀ f : F, PowerSeries.constantCoeff (α f) = f) {f : F}
+    (hf : f ≠ 0) : PowerSeries.constantCoeff (quotSeries F α v f) = 1 := by
+  rw [quotSeries_apply, map_mul, constantCoeff_rescaledSeries hα, PowerSeries.constantCoeff_C,
+    ← IntermediateField.coe_mul, mul_inv_cancel₀ hf, IntermediateField.coe_one]
+
+namespace IsExchangeData
+
+variable {L : IntermediateField k (HahnSeries ℝ κ)}
+
+/-- Step 6 of the proof of Lemma V, the integrality of a translation on the exchanged chart: let `α : F → F⟦X⟧` be a `k`-algebra map with constant coefficient the identity on a field `F ⊇ L(u)`, and `v ∈ Ω`, such that `v^e coeff_e α(f)` lies in `R♭` for `f ∈ R`, and `v^e coeff_e α(x) / x` lies in `R♭` for `x = z_i` and `x = u`. Then `v^e coeff_e α(f) ∈ R♭` for every `f ∈ R♭`, and `v^e coeff_e α(ζ_j) / ζ_j ∈ R♭`. The map `f ↦ ∑_e v^e coeff_e α(f) X^e` is a ring map, the series `∑_e v^e coeff_e α(x) / x X^e` are multiplicative in `x` and have constant coefficient `1`, so they lie over `R♭` for every Laurent monomial in `z` and `u`, such as `ζ_j` and `ϖ`. -/
+theorem integral (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h ζ w')
+    (hF : adjoinTuple L ![u] ≤ F) (hα : ∀ f : F, PowerSeries.constantCoeff (α f) = f)
+    (hR : ∀ f ∈ C.ring, ∀ e, v ^ e * seriesCoeff F α e f ∈ (exchangeChart C u N ν h ζ w').ring)
+    (hz : ∀ i e, v ^ e * seriesCoeff F α e (C.z i) / C.z i ∈ (exchangeChart C u N ν h ζ w').ring)
+    (hu : ∀ e, v ^ e * seriesCoeff F α e u / u ∈ (exchangeChart C u N ν h ζ w').ring) :
+    (∀ f ∈ (exchangeChart C u N ν h ζ w').ring, ∀ e,
+        v ^ e * seriesCoeff F α e f ∈ (exchangeChart C u N ν h ζ w').ring) ∧
+      ∀ j e, v ^ e * seriesCoeff F α e ((exchangeChart C u N ν h ζ w').z j) /
+        (exchangeChart C u N ν h ζ w').z j ∈ (exchangeChart C u N ν h ζ w').ring := by
+  have hM := hX.isMonomialChart hC
+  have hRF : ∀ x ∈ (exchangeChart C u N ν h ζ w').ring, x ∈ F := by
+    rintro _ ⟨a, ha, s, hs, -, rfl⟩
+    exact div_mem (hF (hM.model.2.1 ha)) (hF (hM.model.2.1 hs))
+  have hCR : C.ring ≤ (exchangeChart C u N ν h ζ w').ring :=
+    ring_le_exchangeChart (C := C) (u := u) (N := N) (ν := ν) (h := h) (ζ := ζ) (w' := w')
+  have hζR : ∀ j, ζ j ∈ (exchangeChart C u N ν h ζ w').ring := fun j =>
+    ζ_mem_exchangeChart_ring (C := C) (u := u) (N := N) (ν := ν) (h := h) (ζ := ζ) (w' := w') j
+  have hϖR : exchangeUnit C u N ν ∈ (exchangeChart C u N ν h ζ w').ring :=
+    hX.isUnitIn_exchangeUnit.1
+  obtain ⟨R', hR'⟩ : ∃ R', R' = (exchangeChart C u N ν h ζ w').ring := ⟨_, rfl⟩
+  rw [← hR'] at hR hz hu hRF hCR hζR hϖR ⊢
+  have hΦ : ∀ f : F, rescaledSeries F α v f ∈ seriesIn R' ↔
+      ∀ e, v ^ e * seriesCoeff F α e f ∈ R' := fun f => by
+    simp only [mem_seriesIn, coeff_rescaledSeries]
+  have hΨ : ∀ f : F, quotSeries F α v f ∈ seriesIn R' ↔
+      ∀ e, v ^ e * seriesCoeff F α e f / f ∈ R' := fun f => by
+    simp only [mem_seriesIn, coeff_quotSeries]
+  let Q : Submonoid (HahnSeries ℝ κ) :=
+    { carrier := {x | ∃ hx : x ∈ F, quotSeries F α v ⟨x, hx⟩ ∈ seriesIn R'}
+      mul_mem' := fun {x y} hx hy => by
+        obtain ⟨hx, hqx⟩ := hx
+        obtain ⟨hy, hqy⟩ := hy
+        refine ⟨mul_mem hx hy, ?_⟩
+        rw [show (⟨x * y, mul_mem hx hy⟩ : F) = ⟨x, hx⟩ * ⟨y, hy⟩ from rfl, map_mul]
+        exact mul_mem hqx hqy
+      one_mem' := ⟨one_mem F, by
+        rw [show (⟨1, one_mem F⟩ : F) = 1 from rfl, map_one]
+        exact one_mem _⟩ }
+  have hQ : ∀ x, x ∈ Q ↔ ∃ hx : x ∈ F, quotSeries F α v ⟨x, hx⟩ ∈ seriesIn R' := fun _ => Iff.rfl
+  have hQinv : ∀ x ∈ Q, x⁻¹ ∈ Q := by
+    intro x hx
+    obtain ⟨hxF, hq⟩ := (hQ x).1 hx
+    rcases eq_or_ne x 0 with rfl | hx0
+    · rwa [inv_zero]
+    have hy0 : (⟨x, hxF⟩ : F) ≠ 0 := fun h0 => hx0 (congrArg Subtype.val h0)
+    refine (hQ _).2 ⟨inv_mem hxF, mem_seriesIn_of_mul_eq_one hq ?_ ?_⟩
+    · rw [constantCoeff_quotSeries hα hy0]
+      exact ⟨one_mem _, one_ne_zero, by rw [inv_one]; exact one_mem _⟩
+    · rw [show (⟨x⁻¹, inv_mem hxF⟩ : F) = (⟨x, hxF⟩ : F)⁻¹ from rfl, ← map_mul,
+        mul_inv_cancel₀ hy0, map_one]
+  have hQzpow : ∀ x ∈ Q, ∀ n : ℤ, x ^ n ∈ Q := by
+    intro x hx n
+    rcases Int.eq_nat_or_neg n with ⟨m, rfl | rfl⟩
+    · rw [zpow_natCast]
+      exact pow_mem hx m
+    · rw [zpow_neg, zpow_natCast]
+      exact hQinv _ (pow_mem hx m)
+  have hzQ : ∀ i, C.z i ∈ Q := fun i =>
+    (hQ _).2 ⟨hRF _ (hCR (hC.z_mem i)), (hΨ _).2 (hz i)⟩
+  have huQ : u ∈ Q := by
+    have huF : u ∈ F := hRF _ (hR' ▸ hX.u_mem)
+    exact (hQ _).2 ⟨huF, (hΨ ⟨u, huF⟩).2 hu⟩
+  have hMQ : ∀ p : Fin C.r → ℤ, zMonomial C p ∈ Q := fun p =>
+    prod_mem fun i _ => hQzpow _ (hzQ i) (p i)
+  have hζQ : ∀ j, ζ j ∈ Q := fun j => by
+    obtain ⟨p, q, hpq⟩ := hX.ζ_eq j
+    rw [hpq]
+    exact mul_mem (hMQ p) (hQzpow _ huQ q)
+  have hϖQ : exchangeUnit C u N ν ∈ Q := by
+    rw [exchangeUnit, div_eq_mul_inv]
+    exact mul_mem (pow_mem huQ N) (hQinv _ (hMQ ν))
+  have hgood : ∀ x ∈ R', x ∈ Q → ∃ hx : x ∈ F, rescaledSeries F α v ⟨x, hx⟩ ∈ seriesIn R' := by
+    intro x hxR hx
+    obtain ⟨hxF, hq⟩ := (hQ x).1 hx
+    refine ⟨hxF, ?_⟩
+    rcases eq_or_ne x 0 with rfl | hx0
+    · rw [show (⟨0, hxF⟩ : F) = 0 from rfl, map_zero]
+      exact zero_mem _
+    rw [rescaledSeries_eq_quotSeries_mul fun h0 => hx0 (congrArg Subtype.val h0)]
+    exact mul_mem hq (C_mem_seriesIn hxR)
+  let G : Subalgebra k (HahnSeries ℝ κ) :=
+    { carrier := {x | ∃ hx : x ∈ F, rescaledSeries F α v ⟨x, hx⟩ ∈ seriesIn R'}
+      mul_mem' := fun {x y} hx hy => by
+        obtain ⟨hx, hqx⟩ := hx
+        obtain ⟨hy, hqy⟩ := hy
+        refine ⟨mul_mem hx hy, ?_⟩
+        rw [show (⟨x * y, mul_mem hx hy⟩ : F) = ⟨x, hx⟩ * ⟨y, hy⟩ from rfl, map_mul]
+        exact mul_mem hqx hqy
+      add_mem' := fun {x y} hx hy => by
+        obtain ⟨hx, hqx⟩ := hx
+        obtain ⟨hy, hqy⟩ := hy
+        refine ⟨add_mem hx hy, ?_⟩
+        rw [show (⟨x + y, add_mem hx hy⟩ : F) = ⟨x, hx⟩ + ⟨y, hy⟩ from rfl, map_add]
+        exact add_mem hqx hqy
+      algebraMap_mem' := fun c => by
+        have hc : algebraMap k (HahnSeries ℝ κ) c ∈ C.ring := algebraMap_mem _ c
+        exact ⟨hRF _ (hCR hc), (hΦ _).2 (hR _ hc)⟩ }
+  have hG : ∀ x, x ∈ G ↔ ∃ hx : x ∈ F, rescaledSeries F α v ⟨x, hx⟩ ∈ seriesIn R' :=
+    fun _ => Iff.rfl
+  have hmodel : (exchangeChart C u N ν h ζ w').model ≤ G := by
+    change Algebra.adjoin k (((C.model : Set (HahnSeries ℝ κ)) ∪ Set.range ζ) ∪
+      {exchangeUnit C u N ν}) ≤ G
+    refine Algebra.adjoin_le ?_
+    rintro x ((hx | ⟨j, rfl⟩) | hx)
+    · have hxR : x ∈ C.ring := mem_localRing_of_mem hx
+      exact (hG x).2 ⟨hRF _ (hCR hxR), (hΦ _).2 (hR x hxR)⟩
+    · exact (hG _).2 (hgood _ (hζR j) (hζQ j))
+    · rw [Set.mem_singleton_iff.1 hx]
+      exact (hG _).2 (hgood _ hϖR hϖQ)
+  refine ⟨fun f hf e => ?_, fun j e => ?_⟩
+  · have hfF := hRF f hf
+    rw [hR'] at hf
+    obtain ⟨a, ha, s, hs, hs1, rfl⟩ := hf
+    obtain ⟨haF, hΦa⟩ := (hG a).1 (hmodel ha)
+    obtain ⟨hsF, hΦs⟩ := (hG s).1 (hmodel hs)
+    have hs0 : (⟨s, hsF⟩ : F) ≠ 0 := fun h0 => by
+      have : s = 0 := congrArg Subtype.val h0
+      rw [this, map_zero] at hs1
+      exact zero_ne_one hs1
+    have hsu : IsUnitIn R' s := hR' ▸ isUnitIn_of_mem_model hs hs1
+    have hinv : rescaledSeries F α v (⟨s, hsF⟩ : F)⁻¹ ∈ seriesIn R' := by
+      refine mem_seriesIn_of_mul_eq_one hΦs ?_ ?_
+      · rw [constantCoeff_rescaledSeries hα]
+        exact hsu
+      · rw [← map_mul, mul_inv_cancel₀ hs0, map_one]
+    have hdiv : rescaledSeries F α v ⟨a / s, hfF⟩ ∈ seriesIn R' := by
+      rw [show (⟨a / s, hfF⟩ : F) = ⟨a, haF⟩ * (⟨s, hsF⟩ : F)⁻¹ from rfl, map_mul]
+      exact mul_mem hΦa hinv
+    exact (hΦ _).1 hdiv e
+  · obtain ⟨hζF, hq⟩ := (hQ _).1 (hζQ j)
+    exact (hΨ ⟨ζ j, hζF⟩).1 hq e
 
 end IsExchangeData
 
