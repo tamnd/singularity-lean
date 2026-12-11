@@ -9,8 +9,8 @@ import Singularity.Flows.Proof.Level.Isometric.TaylorVirtual
 /-!
 # The model over the generic embedding
 
-This file is parts 5 and 6 of step F26-2 of item F26 of the plan for Statement F (issue #1434), the step
-`Singularity.Model.ExistsTaylorData`. The Taylor data of the input
+This file is parts 5 and 6 of step F26-2 of item F26 of the plan for Statement F (issue #1434), the
+step `Singularity.Model.ExistsTaylorData`. The Taylor data of the input
 `Singularity.Model.ExistsIsometricLevel` (paragraph *The inputs at one level.* of the subsection
 "The descent on levels" of Section 19.3) contain a model `S'` over the generic embedding `η'`,
 expanding the same subfield `M` as the model `S`, whose coefficient of `Φ'(h)` at `I` is `ξ` of
