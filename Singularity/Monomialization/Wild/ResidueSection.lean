@@ -46,6 +46,8 @@ again to the `h_i` gives the expansion to any order.
 * `exists_expansion`: the expansion to order `N`.
 * `exists_absVal_sub_eval_lt`: every `g ∈ T` is approximated by `c(x)` with `c` over `B`.
 * `exists_residueSection`: the first claim after Statement 16.5.6, for a regular local chart.
+* `IsEtaleResidueSection`, `exists_isEtaleResidueSection`: the étale generator and the residue
+  section in the form used by the charts up and down of the outside case.
 
 ## Choices
 
@@ -634,6 +636,45 @@ theorem exists_residueSection [IsAlgClosed (HahnSeries ℝ κ)] (hC : IsRegularL
     fun f hf ε hε => exists_absVal_sub_eval_lt C hz hcoord hθ hθ₁ hexp ?_ hε⟩
   rw [hR] at hf
   exact localRing_mono (Algebra.adjoin_mono (Set.subset_insert _ _)) hf
+
+/-- The étale generator and the residue section of a chart `C = (R; x; y; W)`, in the form used
+by the charts up and down of the outside case (item O6h of the plan for Statement M): `θ ∈ R` is
+a root of `G` with coefficients in `k[z]` and `|G'(θ)| = 1`, and `R` is the local ring of
+`k[z, θ]`; `G₀` is monic with coefficients in `k[y, W] ⊆ R`, `G - G₀` has coefficients in
+`(x_1, …, x_r) R`, and `θ₁` is a root of `G₀` with `|G₀'(θ₁)| = 1` and `|θ - θ₁| < 1`. The
+field names are those of the hypotheses of the assembly. -/
+structure IsEtaleResidueSection (C : Chart k κ) (θ : HahnSeries ℝ κ) (G : (HahnSeries ℝ κ)[X])
+    (θ₁ : HahnSeries ℝ κ) (G₀ : (HahnSeries ℝ κ)[X]) : Prop where
+  hθ : θ ∈ C.ring
+  hGS : ∀ n, G.coeff n ∈ Algebra.adjoin k (Set.range C.coord)
+  hGθ : G.eval θ = 0
+  hG' : absVal (G.derivative.eval θ) = 1
+  hring : C.ring = localRing (Algebra.adjoin k (insert θ (Set.range C.coord)))
+  hG₀m : G₀.Monic
+  hG₀ : ∀ n, G₀.coeff n ∈ C.ring
+  hdiff : ∀ n, ∃ h : Fin C.r → HahnSeries ℝ κ, (∀ i, h i ∈ C.ring) ∧
+    G.coeff n - G₀.coeff n = ∑ i, C.z i * h i
+  hG₀θ₁ : G₀.eval θ₁ = 0
+  hG₀' : absVal (G₀.derivative.eval θ₁) = 1
+  hθθ₁ : absVal (θ - θ₁) < 1
+  hG₀yw : ∀ n, G₀.coeff n ∈ Algebra.adjoin k (Set.range (Sum.elim C.y C.w))
+
+/-- **The étale generator and the residue section of a chart** (item O6h of the plan for
+Statement M). Every regular local chart has an étale generator `(θ, G)` and a residue section
+`(θ₁, G₀)` with the coefficients of `G₀` in `k[y, W]`. This is `exists_residueSection`, with
+`k[z] ⊆ R` (`IsRegularLocalChart.adjoin_coord_le`). -/
+theorem exists_isEtaleResidueSection [IsAlgClosed (HahnSeries ℝ κ)]
+    (hC : IsRegularLocalChart L C) :
+    ∃ (θ : HahnSeries ℝ κ) (G : (HahnSeries ℝ κ)[X]) (θ₁ : HahnSeries ℝ κ)
+      (G₀ : (HahnSeries ℝ κ)[X]), IsEtaleResidueSection C θ G θ₁ G₀ := by
+  obtain ⟨θ, hθ, G, G₀, θ₁, hGS, -, hGθ, hG', hring, hG₀yw, hG₀m, hdiff, hG₀θ₁, hG₀', hθθ₁, -⟩ :=
+    exists_residueSection hC
+  have hle := IsRegularLocalChart.adjoin_coord_le hC
+  refine ⟨θ, G, θ₁, G₀, hθ, hGS, hGθ, hG', hring, hG₀m,
+    fun n => hle (Algebra.adjoin_mono (range_residueCoord_subset C) (hG₀yw n)), fun n => ?_,
+    hG₀θ₁, hG₀', hθθ₁, hG₀yw⟩
+  obtain ⟨h, hh, hd⟩ := hdiff n
+  exact ⟨h, fun i => hle (hh i), hd⟩
 
 end Chart
 
