@@ -13,7 +13,7 @@ import Singularity.Valuation.HahnAlgClosed.Basic
 /-!
 # The corank zero case
 
-The proof of Statement C (Volume 10, Chapter 21) runs by strong induction on the corank of a configuration (`Charts.ConclusionsUpToCorank`). This file proves its base, corank `0` (item SC8d of the plan of #1435), for configurations whose allowed automorphisms are the isometric automorphisms fixing the ground field (`Charts.groundFixingFlows`) and whose formal flows have polynomial models (hypothesis (H5''), item SC7b). Two steps of Section 21.3 are not yet proved in the repository. They enter as the named hypotheses `Charts.RescaledBaseCase` and `Charts.CorankZeroTight`.
+The proof of Statement C (Volume 10, Chapter 21) runs by strong induction on the corank of a configuration (`Charts.ConclusionsUpToCorank`). This file proves its base, corank `0` (item SC8d of the plan of #1435), for configurations whose allowed automorphisms are the isometric automorphisms fixing the ground field (`Charts.groundFixingFlows`) and whose formal flows have polynomial models (hypothesis (H5''), item SC7b). Two steps of Section 21.3 enter as the named hypotheses `Charts.RescaledBaseCase` and `Charts.CorankZeroTight`. The first is proved for every ground field in `Singularity.Charts.Proof.RescaledBaseCase` (`Charts.rescaledBaseCase`); the second is open.
 
 **Polynomial models.** The base fails for arbitrary formal flows (#1435, comment 7602671171). On `K = k(x, y)` with `|x| < 1` and `y` a transcendental constant, the formal flow `f ↦ f(x, y + Σ_i x^(-⌊p^i/(p+1)⌋) X^(p^i))`, with law `s + t` and a cap strictly between `|x|^(1/(p+1))` and `1`, has radius `|x|^(1/(p+1))`, is not tight there, and its configuration has no conclusion. A coordinate translation has polynomial images on the chart coordinates, which this flow does not. So the base is stated for configurations with polynomial models (`Charts.FormalFlow.HasPolynomialModel`, `Charts.Configuration.HasPolynomialModels`): `K = k(t, θ)` with `θ` a unit-derivative root of a monic polynomial over `k[t]`, separable over `k(t)`, and each `α(t_i)` a polynomial in `X` over the local ring of `k[t, θ]`. The conclusion is `Charts.PolynomialConclusionsUpToCorank`, the restriction of `Charts.ConclusionsUpToCorank` to such configurations.
 
@@ -27,7 +27,7 @@ The proof of Statement C (Volume 10, Chapter 21) runs by strong induction on the
 * `Charts.FormalFlow.IsPolynomialModel`, `Charts.FormalFlow.HasPolynomialModel`, `Charts.Configuration.HasPolynomialModels`: hypothesis (H5''), polynomial models of the formal flows.
 * `Charts.PolynomialConclusionsUpToCorank`, `Charts.ConclusionsUpToCorank.polynomial`: conclusions up to a corank for configurations with polynomial models.
 * `Charts.CorankZeroTight`: tightness of the formal flows in corank `0` (open).
-* `Charts.RescaledBaseCase`: integrality of the rescaled coefficients of the chart generators in corank `0` (open).
+* `Charts.RescaledBaseCase`: integrality of the rescaled coefficients of the chart generators in corank `0` (proved as `Charts.rescaledBaseCase`).
 * `Charts.conclusionsUpToCorank_zero`: under these two hypotheses, every configuration of corank `0` with ground-fixing flows and polynomial models has a conclusion.
 
 ## The choices
@@ -154,7 +154,7 @@ def CorankZeroTight (n : ℕ)
           IsTightAt X.field (X.α l).toAlgHom (X.α l).radius
 
 variable (k) in
-/-- **The base integrality in corank `0`** (Section 21.3, Part 2 of Volume 10, open). Let `X` be a configuration of corank `0` whose formal flows have polynomial models, `u` a Gauss tuple over `K(a)` with radii the radii of the formal flows, and `α'_l` the extension of `α_l` to `K(u)` fixing `u`. Let `C` be a monomial chart of `K(u)` with `c = 0`, monomial denominators over `A[u]`, adapted to `Ψ` and to `u`, whose model is `k[θ, ξ]` for coordinates `ξ` and an element `θ` that is a root, of unit derivative, of a polynomial with coefficients in `k[ξ]`. These are the properties of the chart of `Charts.corankZero_model_etale`. Then some toric refinement `C'` of `C`, with new monomials `z'_j`, has `u_l^e coeff_e(α'_l(ξ_i)) ∈ O_{C'}` and `u_l^e coeff_e(α'_l(z'_j)) / z'_j ∈ O_{C'}` for all `l`, `e`, `i` and `j`. By item SC8b this gives clause (3)(b) at every further toric refinement. -/
+/-- **The base integrality in corank `0`** (Section 21.3, Part 2 of Volume 10, proved as `Charts.rescaledBaseCase`). Let `X` be a configuration of corank `0` whose formal flows have polynomial models, `u` a Gauss tuple over `K(a)` with radii the radii of the formal flows, and `α'_l` the extension of `α_l` to `K(u)` fixing `u`. Let `C` be a monomial chart of `K(u)` with `c = 0`, monomial denominators over `A[u]`, adapted to `Ψ` and to `u`, whose model is `k[θ, ξ]` for coordinates `ξ` and an element `θ` that is a root, of unit derivative, of a polynomial with coefficients in `k[ξ]`. These are the properties of the chart of `Charts.corankZero_model_etale`. Then some toric refinement `C'` of `C`, with new monomials `z'_j`, has `u_l^e coeff_e(α'_l(ξ_i)) ∈ O_{C'}` and `u_l^e coeff_e(α'_l(z'_j)) / z'_j ∈ O_{C'}` for all `l`, `e`, `i` and `j`. By item SC8b this gives clause (3)(b) at every further toric refinement. -/
 def RescaledBaseCase (n : ℕ)
     (G : ∀ (κ : Type u) [Field κ] [Algebra k κ], (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) :
     Prop :=
