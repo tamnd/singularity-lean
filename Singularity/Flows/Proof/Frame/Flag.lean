@@ -128,8 +128,10 @@ theorem exists_extend_flag {M : ℕ} {h' : Fin M → K} {A : Matrix (Fin M) (Fin
       simp only [hcoe, sub_mul, Finset.sum_sub_distrib, Finset.mul_sum, mul_assoc]
     have h1 : ∑ i, (a' i : P) * flagVec A η h' i + (b : P) * (c⁻¹ * d) =
         (β : P) * (η y - ∑ i, (((z - β⁻¹ • a') i : T.K') : P) * flagVec A η h' i) := by
-      rw [hsum, mul_sub, mul_sub, mul_inv_cancel_left₀ hβP0, hd_def, hβP]
-      ring
+      have hinv : (β : P) * (β : P)⁻¹ = 1 := mul_inv_cancel₀ hβP0
+      rw [hsum]
+      linear_combination (-(∑ i, (a' i : P) * flagVec A η h' i)) * hinv - d * hβP +
+        (β : P) * hd_def
     have hV : w (b : P) ≤ w (∑ i, (a' i : P) * flagVec A η h' i + (b : P) * (c⁻¹ * d)) := by
       rw [h1, map_mul]
       calc w (b : P) = w (β : P) * w d := by
@@ -238,7 +240,8 @@ theorem exists_flag {r : ℕ} (h : Fin (r + 1) → K) (h0 : h 0 = 1) :
           exact ⟨a', ha'.trans ha0, h1.trans ha0'⟩
         · rcases Nat.lt_or_ge (l : ℕ) (m + 1) with hlt | hge
           · exact hsub _ (hspan l (by omega))
-          · obtain rfl : l = ⟨m + 1, by omega⟩ := Fin.ext (by change (l : ℕ) = m + 1; omega)
+          · have hl' : l = ⟨m + 1, by omega⟩ := Fin.ext (by change (l : ℕ) = m + 1; omega)
+            rw [hl']
             exact hy
       · refine ⟨M, h', A, hF, hmem, ⟨a0, ha0, ha0'⟩, fun l hl => hspan l ?_⟩
         have := l.isLt
