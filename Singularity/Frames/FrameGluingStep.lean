@@ -191,36 +191,6 @@ theorem le_of_sup_eq_span (w : BethPoint X) {P Q : Ideal (X.presheaf.stalk w.cen
     _ = Ideal.span {d} := hd
     _ ≤ Ideal.span {q} := Ideal.span_le.2 (Set.singleton_subset_iff.2 hdQ)
 
-/-- The restriction of a point `w` of `X^beth` to an open set `W` containing its centre: the same seminorm on the same local ring. -/
-noncomputable def restrictOpen (w : BethPoint X) (W : X.Opens) (hW : w.centre ∈ W) :
-    BethPoint W.toScheme where
-  centre := ⟨w.centre, hW⟩
-  seminorm :=
-    { toFun := fun g => w.seminorm ((W.stalkIso ⟨w.centre, hW⟩).hom.hom g)
-      map_zero' := by simp
-      add_le' := fun g h => by simpa only [map_add] using map_add_le_add w.seminorm _ _
-      neg' := fun g => by simp
-      map_one' := by simp
-      map_mul' := fun g h => by simp }
-  le_one _ := w.le_one _
-  lt_one g hg := w.lt_one _ ((mem_maximalIdeal _).2 fun hu => hg (by
-    have := hu.map (W.stalkIso ⟨w.centre, hW⟩).inv.hom
-    rwa [← CommRingCat.comp_apply, Iso.hom_inv_id, CommRingCat.id_apply] at this))
-
-set_option backward.isDefEq.respectTransparency.types false in
-/-- The restriction of `w` to an open set lies over `w` along the inclusion. -/
-theorem liesOver_restrictOpen (w : BethPoint X) (W : X.Opens) (hW : w.centre ∈ W) :
-    (w.restrictOpen W hW).LiesOver W.ι w := by
-  refine ⟨rfl, fun U hU s => ?_⟩
-  have h := Scheme.Hom.germ_stalkMap_apply W.ι U (w.restrictOpen W hW).centre hU s
-  have e : ∀ y, (W.stalkIso ⟨w.centre, hW⟩).hom.hom ((W.ι.stalkMap ⟨w.centre, hW⟩).hom y) = y :=
-    fun y => by
-      rw [← Scheme.Opens.stalkIso_inv]
-      exact Iso.inv_hom_id_apply _ _
-  change w.seminorm ((W.stalkIso ⟨w.centre, hW⟩).hom.hom _) = _
-  rw [← h]
-  exact congrArg w.seminorm (e _)
-
 end BethPoint
 
 section Transfer

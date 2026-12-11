@@ -18,6 +18,7 @@ import Singularity.Statements.Principalization
 import Singularity.Statements.PrincipalizationQP
 import Singularity.Statements.StableChart
 import Singularity.Statements.StableChartThick
+import Singularity.Statements.StableChartFlat
 import Singularity.Statements.LinkInputs
 import Singularity.Statements.PatchedKernels
 import Singularity.Statements.Patching
@@ -119,6 +120,7 @@ import Singularity.Frames.CubeInvariants
 import Singularity.Frames.ClassBlowup
 import Singularity.Frames.ClassChart
 import Singularity.Frames.ClassIdeal
+import Singularity.Frames.ClassSplit
 import Singularity.Frames.ClosureFrame
 import Singularity.Frames.StableClosedSubset
 import Singularity.Frames.LocalBox
@@ -464,6 +466,7 @@ import Singularity.Frames.FrameSliceControl
 import Singularity.Frames.FrameSliceGluing
 import Singularity.Frames.FrameSliceTaylor
 import Singularity.Frames.WallChart
+import Singularity.Frames.WallDegree
 import Singularity.Frames.WallDescent
 import Singularity.Frames.WallDimension
 import Singularity.Frames.WallQuotient

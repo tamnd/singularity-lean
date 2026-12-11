@@ -95,12 +95,12 @@ def freeKerEquiv : (Fin d → ℤ) ≃+ freeKer ℓ × (Fin m → ℤ) where
       rw [map_add, x.1.2 k, apply_sum_smul hℓw, zero_add]
   map_add' a b := Prod.ext (Subtype.ext (map_add _ a b)) (funext fun k => map_add (ℓ k) a b)
 
-/-- **Splitting off a free factor of a toric monoid.** Let `Q ⊆ ℤ^d` be toric, `w_1, …, w_m ∈ Q` and `ℓ_1, …, ℓ_m` linear forms, nonnegative on `Q`, with `ℓ_k(w_l) = δ_kl` and `a - ∑_l ℓ_l(a) w_l ∈ Q` for `a ∈ Q`. Then `Q ≅ Q' × ℕ^m` for a toric monoid `Q' ⊆ ℤ^r`, `d = r + m`, by `(b, n) ↦ e(b, 0) + ∑_l n_l w_l`, with `ℓ(e(b, n)) = n`. Here `Q'` is the image of `Q ∩ K` for the common kernel `K` of the `ℓ_l`, and an element `a₀` of `Q ∩ K` that is interior relative to `Q ∩ K` gives an interior element of `Q'`. -/
+/-- **Splitting off a free factor of a toric monoid.** Let `Q ⊆ ℤ^d` be toric, `w_1, …, w_m ∈ Q` and `ℓ_1, …, ℓ_m` linear forms, nonnegative on `Q`, with `ℓ_k(w_l) = δ_kl` and `a - ∑_l ℓ_l(a) w_l ∈ Q` for `a ∈ Q`. Then `Q ≅ Q' × ℕ^m` for a toric monoid `Q' ⊆ ℤ^r`, `d = r + m`, by `(b, n) ↦ ι(b) + ∑_l n_l w_l` for a linear `ι`, with `ℓ(e(b, n)) = n`. Here `Q'` is the image of `Q ∩ K` for the common kernel `K` of the `ℓ_l`, and an element `a₀` of `Q ∩ K` that is interior relative to `Q ∩ K` gives an interior element of `Q'`. -/
 theorem exists_freeSplit (hQ : IsToricMonoid Q) (hw : ∀ l, w l ∈ Q)
     (hℓ : ∀ l, ∀ a ∈ Q, 0 ≤ ℓ l a) (hsub : ∀ a ∈ Q, a - ∑ l, ℓ l a • w l ∈ Q) :
-    ∃ (r : ℕ) (Q' : AddSubmonoid (Fin r → ℤ)) (e : Q' × (Fin m →₀ ℕ) ≃+ Q),
-      IsToricMonoid Q' ∧ d = r + m ∧
-      (∀ k, (e (0, Finsupp.single k 1) : Fin d → ℤ) = w k) ∧
+    ∃ (r : ℕ) (Q' : AddSubmonoid (Fin r → ℤ)) (e : Q' × (Fin m →₀ ℕ) ≃+ Q)
+      (ι : (Fin r → ℤ) →+ (Fin d → ℤ)), IsToricMonoid Q' ∧ d = r + m ∧
+      (∀ b, (e (b, 0) : Fin d → ℤ) = ι b) ∧ (∀ k, (e (0, Finsupp.single k 1) : Fin d → ℤ) = w k) ∧
       (∀ b n k, ℓ k (e (b, n)) = n k) ∧
       ∀ a₀ ∈ Q, (∀ k, ℓ k a₀ = 0) → (∀ a ∈ Q, (∀ k, ℓ k a = 0) → ∃ n : ℕ, n • a₀ - a ∈ Q) →
         ∃ (b₀ : Fin r → ℤ) (h : IsInteriorElement Q' b₀), (e (⟨b₀, h.1⟩, 0) : Fin d → ℤ) = a₀ := by
@@ -165,7 +165,8 @@ theorem exists_freeSplit (hQ : IsToricMonoid Q) (hw : ∀ l, w l ∈ Q)
   have hrank := (freeKerEquiv hℓw).toIntLinearEquiv.finrank_eq
   rw [Module.finrank_fin_fun, Module.finrank_prod, Module.finrank_fin_fun,
     Module.finrank_eq_card_basis bK, Fintype.card_fin] at hrank
-  refine ⟨r, Q', e, ⟨hQ.fg.map g, ?_, ?_⟩, hrank, fun k => ?_, fun b n k => ?_, ?_⟩
+  refine ⟨r, Q', e, h, ⟨hQ.fg.map g, ?_, ?_⟩, hrank, fun b => ?_, fun k => ?_, fun b n k => ?_,
+    ?_⟩
   · rw [AddSubmonoid.coe_map, ← AddMonoidHom.map_closure, hQ.closure_eq_top]
     exact AddSubgroup.map_top_of_surjective g fun x => ⟨h x, hgh x⟩
   · intro n b hn hnb
@@ -174,6 +175,8 @@ theorem exists_freeSplit (hQ : IsToricMonoid Q) (hw : ∀ l, w l ∈ Q)
       rw [← map_nsmul, ← hab, hhg]
       exact hprojQ a ha
     exact ⟨h b, hQ.saturated n _ hn hnh, hgh b⟩
+  · rw [he]
+    simp
   · rw [he, AddSubmonoid.coe_zero, map_zero, zero_add]
     simp only [Finsupp.single_apply, Nat.cast_ite, Nat.cast_one, Nat.cast_zero, ite_smul, one_smul,
       zero_smul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
