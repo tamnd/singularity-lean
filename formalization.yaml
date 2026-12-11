@@ -1671,6 +1671,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-12: the step BaseFieldTranscendence holds: K has transcendence degree n - j over k(t_0, ..., t_(j-1)), n is the transcendence degree of K over k, and K is separable over the field generated over k(t_0, ..., t_(j-1)) by t_j, ..., t_(n-1).'
+    - name: Singularity.Model.IsGradedPBasis.prod_mem_baseField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part a: the monomials t^I of a graded p-basis t_0, ..., t_(s-1) with s at most j lie in the base field k(t_0, ..., t_(j-1)).'
+    - name: Singularity.Model.IsGradedPBasis.ne_zero_char
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part a: a graded p-basis of a nontrivially valued field forces p to be nonzero.'
+    - name: Singularity.Model.IsGradedPBasis.exists_sum_mul_pow_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part a: for a graded p-basis t_0, ..., t_(s-1) of (K, v) with s at most j, every g in K is a sum of terms b_i a_i^(p^N) with b_i in k(t_0, ..., t_(j-1)) and each term at most |g|, up to an error less than |g| when g is nonzero.'
+    - name: Singularity.Model.LevelTower.exists_approx
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part a: the field exists_approx of HenselApproximation holds for a level tower over a level model.'
     - name: Singularity.Hull.BigIsometricExtension.trans
       kind: definition
       status: proved
