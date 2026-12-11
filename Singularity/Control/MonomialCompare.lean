@@ -18,8 +18,9 @@ boundary of `B` is the inverse image of the boundary of `A`: `P_B ⊆ √(P_A B)
 monomials to units times monomials: `φ(x^a) = ε_a y^{h(a)}` for a monoid map `h : Q_A → Q_B` and
 units `ε_a` of `B`, and `h(a) ≠ 0` for `a ≠ 0`.
 
-It also proves (G.2), Lemma V at ring level (Step 2 of the proof of (G) for integral weights), and
-(G.3a), which gives the hypothesis of Lemma V from an equality of Gauss points.
+It also proves (G.2), Lemma V at ring level (Step 2 of the proof of (G) for integral weights),
+(G.3a), which gives the hypothesis of Lemma V from an equality of Gauss points, and (G.3b), the
+degree step (Step 3 of the proof of (G)) at ring level.
 
 ## Main results
 
@@ -35,6 +36,10 @@ It also proves (G.2), Lemma V at ring level (Step 2 of the proof of (G) for inte
 * `Singularity.LogChart.isLeadingInjective_of_taylorGaussSeminorm_eq`: (G.3a), an equality
   `η_B ∘ φ = η_A` of Gauss points gives the comparison condition, and
   `Singularity.LogChart.level_map_eq_of_taylorGaussSeminorm_eq` combines it with (G.2).
+* `Singularity.LogChart.param_notMem_boundaryIdeal`: the free parameters are not in `I_Q`.
+* `Singularity.LogChart.exists_map_mono_eq_unit_mul`: (G.3b), if `z ∉ I_{Q_B}` and
+  `z φ(g) = φ(f)`, monomials `a` and `b` of the leading parts of `f` and `g` have
+  `φ(x^a) = u φ(x^b)` for a unit `u`.
 
 ## The proof
 
@@ -489,6 +494,222 @@ theorem level_map_eq_of_taylorGaussSeminorm_eq [IsNoetherianRing B]
   level_map_eq_of_isLeadingInjective hp hφ hh
     (isLeadingInjective_of_taylorGaussSeminorm_eq hp hφ hh hτA hL hbA hτB hvA hvB hvA0 hvB1 hη)
     hμ hℓ hf
+
+end LogChart
+
+namespace LogChart
+
+section Param
+
+variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {P : Ideal R}
+  (C : LogChart R P)
+
+/-- The free parameters `y_l` are not in the boundary ideal `I_Q`: their images form a regular
+system of parameters of `R / I_Q`, which has dimension `c`, so none of them is zero. -/
+theorem param_notMem_boundaryIdeal (k : Fin C.dim) : C.param k ∉ C.boundaryIdeal := by
+  classical
+  intro hk
+  have : Nontrivial (R ⧸ C.boundaryIdeal) := Ideal.Quotient.nontrivial_iff.mpr
+    (ne_top_of_le_ne_top (maximalIdeal.isMaximal R).ne_top boundaryIdeal_le_maximalIdeal)
+  have : IsLocalRing (R ⧸ C.boundaryIdeal) :=
+    IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
+  have hmax : maximalIdeal (R ⧸ C.boundaryIdeal) =
+      Ideal.span (Set.range fun l => Ideal.Quotient.mk C.boundaryIdeal (C.param l)) := by
+    rw [← IsLocalRing.map_maximalIdeal_of_surjective _ Ideal.Quotient.mk_surjective,
+      C.maximalIdeal_eq, Ideal.map_sup]
+    erw [Ideal.map_quotient_self]
+    rw [bot_sup_eq, Ideal.map_span, ← Set.range_comp]
+    rfl
+  set y := fun l => Ideal.Quotient.mk C.boundaryIdeal (C.param l) with hy
+  set s : Finset (Fin C.dim) := Finset.univ.erase k with hs
+  have hspan : Ideal.span (Set.range y) = Ideal.span (y '' (s : Set (Fin C.dim))) := by
+    refine le_antisymm (Ideal.span_le.mpr ?_) (Ideal.span_mono (Set.image_subset_range _ _))
+    rintro _ ⟨l, rfl⟩
+    by_cases hl : l = k
+    · subst hl
+      rw [SetLike.mem_coe, show y l = 0 from Ideal.Quotient.eq_zero_iff_mem.mpr hk]
+      exact zero_mem _
+    · exact Ideal.subset_span ⟨l, by simp [hs, hl], rfl⟩
+  have hcard : (y '' (s : Set (Fin C.dim))).ncard ≤ C.dim - 1 := by
+    rw [← Finset.coe_image, Set.ncard_coe_finset]
+    refine Finset.card_image_le.trans ?_
+    simp [hs, Finset.card_erase_of_mem]
+  have hdim : ringKrullDim (R ⧸ C.boundaryIdeal) = C.dim := C.ringKrullDim_quotient
+  have h1 := ringKrullDim_le_spanFinrank_maximalIdeal (R ⧸ C.boundaryIdeal)
+  rw [hmax, hspan, hdim] at h1
+  have h2 := Submodule.spanFinrank_span_le_ncard_of_finite (R := R ⧸ C.boundaryIdeal)
+    (Set.toFinite (y '' (s : Set (Fin C.dim))))
+  have h3 : (C.dim : WithBot ℕ∞) ≤ ((C.dim - 1 : ℕ) : WithBot ℕ∞) :=
+    h1.trans (by exact_mod_cast h2.trans hcard)
+  have := k.pos
+  norm_cast at h3
+  omega
+
+end Param
+
+section DegreeStep
+
+variable {A B : Type u} [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]
+  [IsNoetherianRing B] {P_A : Ideal A} {P_B : Ideal B} {C_A : LogChart A P_A}
+  {C_B : LogChart B P_B} {φ : A →+* B} {h : C_A.monoid →+ C_B.monoid} {ε : C_A.monoid → Bˣ}
+  {p : ℕ} [Fact p.Prime] (hp : (p : A) = 0)
+include hp
+
+/-- **The supports match** (Step 3 of the proof of (G), at ring level). Let `φ` satisfy the
+comparison condition, with `φ(x^a) = ε_a y^{h(a)}` and `h(a) ≠ 0` for `a ≠ 0`, let `ℓ` be a
+positive form of `Q_B` and `μ = ℓ ∘ h`. Let `z ∉ I_{Q_B}` and `z φ(g) = φ(f)`, and write the
+leading parts of `f` and `g` along `μ` as `∑_{a ∈ F} x^a c_a` and `∑_{b ∈ G} x^b d_b`. Then some
+`a ∈ F` and `b ∈ G` have `h(a) = h(b)`. The levels of `f` and `g` agree since `v_ℓ(z) = 0`; for
+`q = h(b₀)` with `∑_{h(b) = q} ε_b φ(d_b) ∉ I_{Q_B}`, comparing the coefficients of `y^q` in the
+leading parts of `z φ(g)` and `φ(f)` gives a term of `F` over `q`, because `I_{Q_B}` is prime. -/
+theorem exists_map_eq_of_mul_map_eq (hφ : ∀ a, φ (C_A.mono a) = ε a * C_B.mono (h a))
+    (hh : ∀ a, a ≠ 0 → h a ≠ 0) (hInj : IsLeadingInjective C_A C_B φ h ε)
+    {ℓ : Fin C_B.rank → ℤ} {μ : Fin C_A.rank → ℤ}
+    (hμ : ∀ a : C_A.monoid, μ ⬝ᵥ (a : Fin C_A.rank → ℤ) = ℓ ⬝ᵥ (h a : Fin C_B.rank → ℤ))
+    (hℓ : ∀ b ∈ C_B.monoid, b ≠ 0 → 0 < ℓ ⬝ᵥ b) {z : B} (hz : z ∉ C_B.boundaryIdeal)
+    {f g : A} (hfg : z * φ g = φ f) {s t : ℤ} {F G : Finset C_A.monoid} {c d : C_A.monoid → A}
+    (hF : ∀ a ∈ F, μ ⬝ᵥ (a : Fin C_A.rank → ℤ) = s)
+    (hfF : f - ∑ a ∈ F, C_A.mono a * c a ∈ C_A.formIdeal μ (s + 1))
+    (hf : f ∉ C_A.formIdeal μ (s + 1)) (hG : ∀ b ∈ G, μ ⬝ᵥ (b : Fin C_A.rank → ℤ) = t)
+    (hgG : g - ∑ b ∈ G, C_A.mono b * d b ∈ C_A.formIdeal μ (t + 1))
+    (hg : g ∉ C_A.formIdeal μ (t + 1)) :
+    ∃ a ∈ F, ∃ b ∈ G, h a = h b := by
+  classical
+  have : CharP A p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hp
+  let _ : Algebra (ZMod p) A := ZMod.algebra A p
+  have hpB : (p : B) = 0 := by rw [← map_natCast φ, hp, map_zero]
+  have : CharP B p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hpB
+  let _ : Algebra (ZMod p) B := ZMod.algebra B p
+  have hμpos := pos_of_dotProduct_eq hμ hℓ hh
+  have hlead : ∀ (H : Finset C_A.monoid) (e : C_A.monoid → A) (u : ℤ),
+      (∀ a ∈ H, μ ⬝ᵥ (a : Fin C_A.rank → ℤ) = u) →
+        ∑ a ∈ H, C_A.mono a * e a ∈ C_A.formIdeal μ u := fun H e u hH =>
+    sum_mem fun a ha => Ideal.mul_mem_right _ _ (mono_mem_formIdeal (hH a ha).ge)
+  have hfs : f ∈ C_A.formIdeal μ s := by
+    have := add_mem (formIdeal_anti (by omega : s ≤ s + 1) hfF) (hlead F c s hF)
+    rwa [sub_add_cancel] at this
+  have hgt : g ∈ C_A.formIdeal μ t := by
+    have := add_mem (formIdeal_anti (by omega : t ≤ t + 1) hgG) (hlead G d t hG)
+    rwa [sub_add_cancel] at this
+  have hφf := map_notMem_formIdeal hp hφ hh hInj hμ hℓ hfs hf
+  have hφg := map_notMem_formIdeal hp hφ hh hInj hμ hℓ hgt hg
+  have hφf' := map_mem_formIdeal hφ hμ hfs
+  have hφg' := map_mem_formIdeal hφ hμ hgt
+  have hz0 : z ∈ C_B.formIdeal ℓ 0 := by
+    rw [formIdeal_zero hℓ]
+    exact Submodule.mem_top
+  have hz1 : z ∉ C_B.formIdeal ℓ (0 + 1) := by
+    intro h1
+    refine hz (monoIdeal_ne_zero_le (monoIdeal_mono ?_ h1))
+    intro a ha
+    change a ≠ 0
+    intro h0
+    change (0 : ℤ) + 1 ≤ ℓ ⬝ᵥ (a : Fin C_B.rank → ℤ) at ha
+    rw [h0] at ha
+    simp at ha
+  have hzg := mul_notMem_formIdeal hℓ (ZMod p) hz0 hz1 hφg' hφg
+  rw [hfg] at hzg
+  have hst : s = t := by
+    have h1 : ¬ t + 1 ≤ s := fun hle =>
+      hzg (by rw [show (0 : ℤ) + t + 1 = t + 1 by ring]; exact formIdeal_anti hle hφf')
+    have h2 : ¬ s + 1 ≤ t := fun hle => hφf (by
+      have := mul_mem_formIdeal hz0 hφg'
+      rw [zero_add, hfg] at this
+      exact formIdeal_anti hle this)
+    omega
+  subst hst
+  obtain ⟨b₀, hb₀G, hb₀⟩ : ∃ b ∈ G, d b ∉ C_A.boundaryIdeal := by
+    by_contra hall
+    push Not at hall
+    refine hg ?_
+    have hsum : ∑ b ∈ G, C_A.mono b * d b ∈ C_A.formIdeal μ (s + 1) :=
+      sum_mem fun b hb => mul_mem_formIdeal (mono_mem_formIdeal (hG b hb).ge)
+        (boundaryIdeal_le_formIdeal hμpos (hall b hb))
+    have := add_mem hgG hsum
+    rwa [sub_add_cancel] at this
+  have hX : ∑ b ∈ G with h b = h b₀, (ε b : B) * φ (d b) ∉ C_B.boundaryIdeal :=
+    hInj (G.filter fun b => h b = h b₀) d
+      (fun a ha b hb => (Finset.mem_filter.mp ha).2.trans (Finset.mem_filter.mp hb).2.symm)
+      ⟨b₀, Finset.mem_filter.mpr ⟨hb₀G, rfl⟩, hb₀⟩
+  by_contra hne
+  push Not at hne
+  have emap : ∀ (H : Finset C_A.monoid) (e : C_A.monoid → A),
+      φ (∑ a ∈ H, C_A.mono a * e a) = ∑ a ∈ H, C_B.mono (h a) * ((ε a : B) * φ (e a)) :=
+    fun H e => by
+      rw [map_sum]
+      refine Finset.sum_congr rfl fun a _ => ?_
+      rw [map_mul, hφ]
+      ring
+  have hW : ∑ x ∈ G.disjSum F, C_B.mono (Sum.elim (fun b => h b) (fun a => h a) x) *
+      Sum.elim (fun b => z * ((ε b : B) * φ (d b))) (fun a => -((ε a : B) * φ (c a))) x ∈
+        C_B.formIdeal ℓ (s + 1) := by
+    have e : ∑ x ∈ G.disjSum F, C_B.mono (Sum.elim (fun b => h b) (fun a => h a) x) *
+        Sum.elim (fun b => z * ((ε b : B) * φ (d b))) (fun a => -((ε a : B) * φ (c a))) x =
+          φ (f - ∑ a ∈ F, C_A.mono a * c a) - z * φ (g - ∑ b ∈ G, C_A.mono b * d b) := by
+      rw [Finset.sum_disjSum, map_sub, map_sub, emap, emap, mul_sub, ← hfg, Finset.mul_sum]
+      simp only [Sum.elim_inl, Sum.elim_inr, mul_neg, Finset.sum_neg_distrib]
+      rw [Finset.sum_congr rfl fun b _ => mul_left_comm (C_B.mono (h b)) z _]
+      ring
+    rw [e]
+    exact sub_mem (map_mem_formIdeal hφ hμ hfF)
+      (Ideal.mul_mem_left _ _ (map_mem_formIdeal hφ hμ hgG))
+  have key := sum_mem_boundaryIdeal hℓ (ZMod p) (G.disjSum F)
+    (Sum.elim (fun b => h b) (fun a => h a))
+    (Sum.elim (fun b => z * ((ε b : B) * φ (d b))) (fun a => -((ε a : B) * φ (c a))))
+    (t := s) (fun x hx => by
+      rcases x with b | a
+      · rw [Sum.elim_inl, ← hμ]
+        exact hG b (Finset.inl_mem_disjSum.mp hx)
+      · rw [Sum.elim_inr, ← hμ]
+        exact hF a (Finset.inr_mem_disjSum.mp hx)) hW (h b₀)
+  have e2 : ∑ x ∈ G.disjSum F with Sum.elim (fun b => h b) (fun a => h a) x = h b₀,
+      Sum.elim (fun b => z * ((ε b : B) * φ (d b))) (fun a => -((ε a : B) * φ (c a))) x =
+        z * ∑ b ∈ G with h b = h b₀, (ε b : B) * φ (d b) := by
+    rw [Finset.sum_filter, Finset.sum_disjSum, Finset.sum_eq_zero (s := F) ?_, add_zero,
+      Finset.sum_filter, Finset.mul_sum]
+    · refine Finset.sum_congr rfl fun b _ => ?_
+      split_ifs with h1 h2 h2
+      · rfl
+      · exact absurd h1 h2
+      · exact absurd h2 h1
+      · exact (mul_zero z).symm
+    · intro a ha
+      split_ifs with h1
+      · exact absurd h1 (hne a ha b₀ hb₀G)
+      · rfl
+  have hzX : z * ∑ b ∈ G with h b = h b₀, (ε b : B) * φ (d b) ∈ C_B.boundaryIdeal := by
+    rw [← e2]
+    exact key
+  have hprime : C_B.boundaryIdeal.IsPrime :=
+    (Ideal.Quotient.isDomain_iff_prime C_B.boundaryIdeal).mp
+      (isDomain_quotient_boundaryIdeal (C := C_B))
+  rcases hprime.mem_or_mem hzX with h1 | h1
+  exacts [hz h1, hX h1]
+
+/-- **(G.3b), the degree step at ring level.** Under the hypotheses of
+`LogChart.exists_map_eq_of_mul_map_eq`, some `a ∈ F` and `b ∈ G` have `φ(x^a) = u φ(x^b)` for a
+unit `u` of `B`. In Step 3 of the proof of (G), `z` is a free parameter `z_k` of `B`, `f` and `g`
+come from the local ring of `X_{S,s}` times a power of `t`, and the leading terms of `f` and `g`
+are homogeneous of degrees differing by `d_k`, so `x^a x^{-b}` is a homogeneous unit of `B` of
+degree `d_k`. -/
+theorem exists_map_mono_eq_unit_mul (hφ : ∀ a, φ (C_A.mono a) = ε a * C_B.mono (h a))
+    (hh : ∀ a, a ≠ 0 → h a ≠ 0) (hInj : IsLeadingInjective C_A C_B φ h ε)
+    {ℓ : Fin C_B.rank → ℤ} {μ : Fin C_A.rank → ℤ}
+    (hμ : ∀ a : C_A.monoid, μ ⬝ᵥ (a : Fin C_A.rank → ℤ) = ℓ ⬝ᵥ (h a : Fin C_B.rank → ℤ))
+    (hℓ : ∀ b ∈ C_B.monoid, b ≠ 0 → 0 < ℓ ⬝ᵥ b) {z : B} (hz : z ∉ C_B.boundaryIdeal)
+    {f g : A} (hfg : z * φ g = φ f) {s t : ℤ} {F G : Finset C_A.monoid} {c d : C_A.monoid → A}
+    (hF : ∀ a ∈ F, μ ⬝ᵥ (a : Fin C_A.rank → ℤ) = s)
+    (hfF : f - ∑ a ∈ F, C_A.mono a * c a ∈ C_A.formIdeal μ (s + 1))
+    (hf : f ∉ C_A.formIdeal μ (s + 1)) (hG : ∀ b ∈ G, μ ⬝ᵥ (b : Fin C_A.rank → ℤ) = t)
+    (hgG : g - ∑ b ∈ G, C_A.mono b * d b ∈ C_A.formIdeal μ (t + 1))
+    (hg : g ∉ C_A.formIdeal μ (t + 1)) :
+    ∃ a ∈ F, ∃ b ∈ G, h a = h b ∧ ∃ u : Bˣ, φ (C_A.mono a) = u * φ (C_A.mono b) := by
+  obtain ⟨a, ha, b, hb, hab⟩ :=
+    exists_map_eq_of_mul_map_eq hp hφ hh hInj hμ hℓ hz hfg hF hfF hf hG hgG hg
+  refine ⟨a, ha, b, hb, hab, ε a * (ε b)⁻¹, ?_⟩
+  rw [hφ, hφ, hab, Units.val_mul, mul_assoc, Units.inv_mul_cancel_left]
+
+end DegreeStep
 
 end LogChart
 

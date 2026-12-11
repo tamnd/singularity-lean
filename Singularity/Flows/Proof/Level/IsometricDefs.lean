@@ -9,9 +9,9 @@ import Singularity.Flows.Proof.Level.Hull
 # The steps of isometric level data
 
 This file is part 0 of item F26 of the plan for Statement F (issue #1434). It splits the input
-`Singularity.Model.ExistsIsometricLevel` of the descent into steps, states each step as a
-proposition, and proves the input from the steps and `Singularity.Model.ExistsHullOfModel`
-(`Singularity.Model.existsIsometricLevel_of_steps`).
+`Singularity.Model.ExistsIsometricLevel` of the descent into steps and states each step as a
+proposition. The input follows from the steps and `Singularity.Model.ExistsHullOfModel`
+(`Singularity.Model.existsIsometricLevel_of_steps`, in `Level/Isometric/LevelSteps.lean`).
 
 Throughout, `S` is a model at level `j` over an isometric embedding `η : K → P` into a large valued
 field `(P, w)`, with fibre coordinates and quotient coordinates `W` of the kind `κ`
@@ -49,7 +49,9 @@ field `(P, w)`, with fibre coordinates and quotient coordinates `W` of the kind 
   coordinates of the data, of the kind `κ`, given the deck properties and genericity of `S` when
   `κ = inv`.
 * `TaylorDataProjectionSurjective`, `TaylorDataAutomorphismLift` and
-  `TaylorDataHenselApproximation`: the remaining fields of the tangent setting.
+  `TaylorDataHenselApproximation`: the remaining fields of the tangent setting. The last is proved
+  (`Singularity.Model.taylorDataHenselApproximation`) and is not a field of
+  `IsometricLevelSteps`.
 * `ExistsSmoothModelHull`: hulls of a base change of `S'` given by
   `Singularity.Model.ExistsHullOfModel` give, in a larger big extension, a level tower and Taylor
   data whose model has hulls.
@@ -67,12 +69,7 @@ field `(P, w)`, with fibre coordinates and quotient coordinates `W` of the kind 
 * `Singularity.Model.IsLevelModel`, `Singularity.Model.LevelTower` and
   `Singularity.Model.LevelTower.TaylorData`.
 * `Singularity.Model.LevelTower.TaylorData.toTangentSetting`, `toHullSetting` and `toLevelData`.
-* The steps listed above.
-
-## Main results
-
-* `Singularity.Model.existsIsometricLevel_of_steps`: the input `ExistsIsometricLevel` from the
-  steps and `ExistsHullOfModel`.
+* The steps listed above, and `Singularity.Model.IsometricLevelSteps`, the steps still open.
 -/
 
 open MvPowerSeries NNReal
@@ -645,7 +642,9 @@ def TaylorDataOrthonormalPreserved : Prop :=
       (hg : L.HenselApproximation), L.ResiduePerfectCore →
       (LevelTower.TaylorData.toTangentSetting hS.isLarge hs ha hg).OrthonormalPreserved
 
-/-- The steps of item F26: isometric level data from a model with quotient coordinates. -/
+/-- The steps of item F26 still open: isometric level data from a model with quotient coordinates.
+The step `TaylorDataHenselApproximation` is proved (`Singularity.Model.taylorDataHenselApproximation`)
+and is not a field. -/
 structure IsometricLevelSteps : Prop where
   baseFieldTranscendence : BaseFieldTranscendence k
   existsSmallBaseChange : ExistsSmallBaseChange k p
@@ -654,7 +653,6 @@ structure IsometricLevelSteps : Prop where
   taylorDataPreservesState : TaylorDataPreservesState k p
   taylorDataProjectionSurjective : TaylorDataProjectionSurjective k p
   taylorDataAutomorphismLift : TaylorDataAutomorphismLift k p
-  taylorDataHenselApproximation : TaylorDataHenselApproximation k p
   existsSmoothModelHull : ExistsSmoothModelHull k p
   existsCountableFullHull : ExistsCountableFullHull k p
   fullHullIndependentCoordinates : FullHullIndependentCoordinates k p
@@ -757,64 +755,6 @@ def TaylorData.toLevelData (Y : L.TaylorData) (hP : IsLargeValuedField k w)
   isFibreHull_Hj := V.isFibreHull_Hj
 
 end LevelTower
-
-variable {k p}
-
-/-- **Isometric level data from the steps** (item F26, part 0). The steps and the hulls of models
-give the input `Singularity.Model.ExistsIsometricLevel`.
-
-The model is first base changed to a big extension `E₀` in which `η(K)` is small; this model
-`S₀` is the model of the level data over its second large field. The full hull step gives a big
-extension `E₂` of `E₀`, and a level tower with Taylor data lives in a big extension `E` of `E₂`.
-`ExistsHullOfModel` applied to the model `S'` of the Taylor data gives hulls of a base change of
-`S'`, and the hull step carries them to a big extension `E'` of `E`, with a new level tower and new
-Taylor data, to which the remaining steps apply. -/
-theorem existsIsometricLevel_of_steps (h : IsometricLevelSteps k p)
-    (hH : ExistsHullOfModel k p) : ExistsIsometricLevel k p := by
-  intro K _ _ _ v n t s j hj hfr hsj P _ _ w η hP hη S κ hF hQ hD
-  obtain ⟨W, β, hQ⟩ := hQ
-  have hS : IsLevelModel k p v w η t s j hj κ S W β := ⟨hfr, hsj, hP, hη, hF, hQ⟩
-  obtain ⟨E₀, S₀, hb₀, hsmall, hF₀, ⟨W₀, β₀, hQ₀⟩, hD₀, hfin⟩ :=
-    h.existsSmallBaseChange K v t s j hj P w η κ S W β hS
-  have hη₀ : ∀ g, E₀.val ((E₀.i.comp η) g) = v g := fun g => by
-    rw [AlgHom.comp_apply, E₀.val_i, hη]
-  have hS₀ : IsLevelModel k p v E₀.val (E₀.i.comp η) t s j hj κ S₀ W₀ β₀ :=
-    ⟨hfr, hsj, E₀.isLarge, hη₀, hF₀, hQ₀⟩
-  have hD' : κ = .inv → S₀.DeckProperties hj ∧ S₀.IsGeneric := fun hκ =>
-    ⟨hD₀ (hD hκ).1, (hD hκ).2.of_isBaseChange hb₀⟩
-  obtain ⟨E₂, -, -, -, hfull⟩ :=
-    h.existsCountableFullHull K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀
-      (BigIsometricExtension.self E₀.isLarge)
-  obtain ⟨E, _, e₂, he₂, hc₂, ⟨L⟩⟩ :=
-    h.existsLevelTower K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ hsmall E₂
-  obtain ⟨Y⟩ := h.existsTaylorData K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ E L
-  obtain ⟨hF', -⟩ := h.taylorDataPreservesState K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀
-    W₀ β₀ hS₀ hD' E L Y
-  obtain ⟨E₁, hhull⟩ := hH K v t s j hfr hsj E.Q E.val L.η' E.isLarge
-    (fun g => by rw [L.valuation_η', hη₀]) Y.S' hF'
-  obtain ⟨E', _, e₃, he₃, hc₃, L', Y', ⟨V⟩⟩ :=
-    h.existsSmoothModelHull K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ E L Y E₁
-      hhull
-  obtain ⟨hF', hQ'⟩ := h.taylorDataPreservesState K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀
-    W₀ β₀ hS₀ hD' E' L' Y'
-  have hs := h.taylorDataProjectionSurjective K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
-    hS₀ E' L' Y'
-  have ha := h.taylorDataAutomorphismLift K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀
-    E' L' Y' hQ'
-  have hg := h.taylorDataHenselApproximation K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
-    hS₀ E' L'
-  obtain ⟨Z, hC, hN⟩ := hfull E' (e₃.comp e₂) (fun x => by rw [AlgHom.comp_apply, he₃, he₂])
-    (fun c => by rw [AlgHom.comp_apply, hc₂, hc₃]) L' Y'
-  have hI := h.fullHullIndependentCoordinates K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
-    hS₀ E' L' Y' Z hN
-  have hpc := h.levelTowerResiduePerfectCore K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
-    hS₀ E' L'
-  have hO := h.taylorDataOrthonormalPreserved K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
-    hS₀ E' L' Y' hs ha hg hpc
-  have htr := h.baseFieldTranscendence K t j hj hfr.isTranscendenceBasis hfr.isSeparable
-  refine ⟨E'.Q, inferInstance, inferInstance, inferInstance, E'.val, L'.η',
-    Y'.toLevelData E₀.isLarge hsmall hF₀ hQ₀ hs ha hg htr Z hI hC hF' hQ' V,
-    fun g => by rw [L'.valuation_η', hη₀], hO, hD₀, hfin⟩
 
 end Model
 

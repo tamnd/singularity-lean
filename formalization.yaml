@@ -1795,6 +1795,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-13. A level tower has the residue perfect core: write an element of KKj as a quotient of evaluations of bounded fibre series, split the series by residues of exponents modulo p to the N, and compare the slices with the zero slice to reach an element of Kj within one delta below 1, uniformly in N.'
+    - name: Singularity.Model.LevelTower.exists_sub_K'_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7a of the plan for the proof of Statement F. The uniform perfect core of KK is near K prime: an element of E within one delta below 1 of a p to the N power of an element of KK of absolute value at most 1, for every N, is within less than 1 of an element of K prime. No membership in K prime(eta prime(K)) and no bound on the element is assumed, so the orthonormality step over the base can apply it to every element of KK.'
     - name: Singularity.Model.LevelTower.ζHom
       kind: definition
       status: proved
@@ -1914,11 +1918,11 @@ status:
     - name: Singularity.Model.IsometricLevelSteps
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the thirteen steps of the input ExistsIsometricLevel: the base field transcendence, a small base change, level towers, Taylor data and its state, projections, automorphism lifts, Hensel approximation, the hull of the model, the full hull, independent coordinates, the residue perfect core and orthonormality over the base.'
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the twelve steps of the input ExistsIsometricLevel still taken as hypotheses: the base field transcendence, a small base change, level towers, Taylor data and its state, projections, automorphism lifts, the hull of the model, the full hull, independent coordinates, the residue perfect core and orthonormality over the base.'
     - name: Singularity.Model.existsIsometricLevel_of_steps
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the input ExistsIsometricLevel of the descent follows from the thirteen steps of IsometricLevelSteps and ExistsHullOfModel, applying the hull of the model to the Taylor model and moving to a larger level tower.'
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the input ExistsIsometricLevel of the descent follows from the twelve steps of IsometricLevelSteps and ExistsHullOfModel, with Hensel approximation from taylorDataHenselApproximation (step F26-11), applying the hull of the model to the Taylor model and moving to a larger level tower.'
     - name: Singularity.IsRingPBasis.ringHom_mvPowerSeries_ext
       kind: theorem
       status: proved
@@ -2031,6 +2035,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 4: on the field K'' of the base, the Taylor map of KK is the Taylor map of K'' followed by the substitution of the base series.'
+    - name: Singularity.eq_C_of_forall_exists_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 5: in characteristic p, a power series that is a p^N-th power for every N is its constant term.'
+    - name: Singularity.Model.LevelTower.tayj_eq_extendVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 5: on the field Kj the Taylor map of the field KKj of the level is the Taylor map of Kj in the j base variables, by the uniqueness of Taylor maps.'
+    - name: Singularity.Model.LevelTower.ΦM
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 5: the expansion Phi''(h) = tayj(eta''(h)) of the subfield M of the model at the generic point, a k-algebra map, since the Taylor map is constant on the image of the perfect field P.'
+    - name: Singularity.Model.LevelTower.coeff_ΦM
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 5: the coefficient of Phi''(h) at I is xi of the divided derivative of order I of Phi(h), by the Taylor formula at the generic point.'
+    - name: Singularity.Model.LevelTower.modelM
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 5: the model S'' over the generic embedding eta'', expanding the same subfield M with the same exponent as S, with virtual coordinates Phi'' from step F26-14; for m < j the series Phi''(t_m) involves only the base variables.'
+    - name: Singularity.Model.LevelTower.coeff_modelM_Φ
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 5: the coefficient of the virtual coordinates of S'' at I is xi of the divided derivative of order I of the virtual coordinates of S.'
+    - name: Singularity.Model.LevelTower.W'M
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 6: the quotient coordinates W''_i = tayKj(u_i) - u_i of the model S'' over the generic embedding, the expansion of the quotient coordinates W at the generic point.'
+    - name: Singularity.Model.LevelTower.tayKj_eq_subst_W'M
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 6: on the field K'' of the base, the Taylor map of Kj is the Taylor map tay'' of K'' followed by the substitution of W'', by the uniqueness of Taylor maps.'
+    - name: Singularity.Model.LevelTower.β'M
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 6: the series beta''_m = tay''(eta''(t_m)) in the base variables, bounded on the closed unit polydisc.'
+    - name: Singularity.Model.LevelTower.baseMap_modelM
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 6: the base map of the model S'' over the generic embedding is W'' substituted into the bounded series beta''.'
+    - name: Singularity.Model.LevelTower.baseKK_eq_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 6: the base series taylorKK(u_i) - u_i are the images of W''_i under the substitution of the coordinate change c from the Taylor map of KKj to the Taylor map of KK.'
+    - name: Singularity.Model.LevelTower.taylorData
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 7: the Taylor data of a level tower, from the Taylor maps of KK, KKj and K'', the expansion Phi of K over the generic embedding, the model S'' with its quotient coordinates W'' and beta'', and the coordinate changes c and base.'
+    - name: Singularity.Model.existsTaylorData
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 7: the step ExistsTaylorData: every level tower has Taylor data. The exponent p is prime and the large field P is perfect, being algebraically closed of characteristic p.'
     - name: Singularity.IsImmediateSubfield
       kind: definition
       status: proved
@@ -2286,11 +2342,11 @@ status:
     - name: Singularity.Model.ExistsOrthonormalFrame
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F28: level data preserving orthonormality have an orthonormal flag frame.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F28: level data preserving orthonormality have an orthonormal flag frame, unless (K, v) has a separating flow. Restated (R0): over perfect k and for s < n, which every call site in the descent provides; true over perfect k whenever Statement F is. The conclusion was weakened from a frame alone, which forces a residue condition that LevelData does not give.'
     - name: Singularity.Model.FlowOfNotWound
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F41: an orthonormal flag frame of level data that is not wound gives a separating flow.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F41: an orthonormal flag frame of level data that is not wound gives a separating flow. Restated (R0): over perfect k and for s < n, which every call site in the descent provides; true over perfect k whenever Statement F is.'
     - name: Singularity.Model.DeckPropertiesAtLevels
       kind: definition
       status: proved
@@ -2298,7 +2354,7 @@ status:
     - name: Singularity.Model.FlowOfInfiniteDecks
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F31: infinitely many deck transformations of S0 at level data of the kind top give a separating flow.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F31: infinitely many deck transformations of S0 at level data of the kind top give a separating flow. Restated (R0): over perfect k and for s < n, which every call site in the descent provides; true over perfect k whenever Statement F is.'
     - name: Singularity.Model.InvLevelOfDeckFinite
       kind: definition
       status: proved
@@ -2314,7 +2370,7 @@ status:
     - name: Singularity.Model.WoundDichotomy
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F36: a wound frame of level data of the kind flat at level j + 1 gives a separating flow or a model at level j.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F36: a wound frame of level data of the kind flat at level j + 1 gives a separating flow or a model at level j. Restated (R0): over perfect k; true over perfect k whenever Statement F is.'
     - name: Singularity.Model.NotWoundAtEnd
       kind: definition
       status: proved
@@ -5015,6 +5071,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F, in the two-field form of part 1a of step F26-1. Between two large valued fields over k of characteristic p whose residue fields have the same transcendence degree over the residues of k, an isometric k-embedding of an intermediate field of smaller transcendence degree extends to an isometric k-isomorphism.'
+    - name: Singularity.LargeField.valuation_div_sub_div_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: if a'' is within less than v(a) of a and b'' within less than v(b) of b, then a''/b'' is within less than v(a/b) of a/b.'
+    - name: Singularity.LargeField.valuation_pow_sub_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: if x'' is within less than v(x) of x, then x''^i is within less than v(x)^i of x^i.'
+    - name: Singularity.LargeField.exists_extend_simple
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: a map tau of a field F into P extends to F(x) with x sent to x'' and every nonzero element moved by less than its absolute value, when G^tau(x'') vanishes with G(x) and is otherwise within less than v(G(x)) of G(x).'
+    - name: Singularity.LargeField.eval₂_close_of_gauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: when tau moves nonzero elements of F by less than their absolute value and x'' is close to x, a polynomial with the Gauss formula at x has G^tau(x'') close to G(x), and zero when G(x) is zero.'
+    - name: Singularity.LargeField.exists_extend_of_gauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: the close extension of tau to F(x) when every polynomial reduces to one with the Gauss formula at x, with the same values at x and, after tau, at x''.'
+    - name: Singularity.LargeField.valuation_aeval_eq_sup_of_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: the Gauss formula at an element of absolute value 1 whose residue is a root of no nonzero polynomial of degree less than N over the residues of F, for polynomials of degree less than N.'
+    - name: Singularity.LargeField.valuation_aeval_eq_sup_of_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: the Gauss formula at an element x such that no v(x)^i with 0 < i < N is a value of F, for polynomials of degree less than N.'
+    - name: Singularity.LargeField.exists_root_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: in an algebraically closed valued field, a monic polynomial with coefficients of absolute value at most 1 whose value at y has absolute value less than 1 has a root within less than 1 of y.'
     - name: Singularity.LargeField.trdeg_eq_cardinalMk
       kind: theorem
       status: proved
@@ -82901,6 +82989,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the charts up and down for one chart without the input O6h-etale. Every monomial chart S of l has an etale generator theta, a root of G, and a residue section theta_1, a root of G_0 (exists_isEtaleResidueSection), for which the conclusion of exists_isResolvingChart_of_chartsUpDownOut holds under its other inputs: O6x (the unimodular exchange), O6beta (the property RC over the exchanged field l prime = k(theta_1, w_1, ..., w_r, y, W)), and the exact form of order N of the reduced polynomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_chartsUpDownOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the charts up and down for one chart without the inputs O6h-etale and O6x. Every monomial chart S of l has an etale generator theta and a residue section theta_1 (exists_isEtaleResidueSection), and for c_0 in R_S with u = U - c_0 nonzero, |u| not in |l^x| and |u|^n in |l^x| for some n > 0 there is a unimodular exchange Bw at u with e > 0 and |(u, x)^a| = 1 exactly for the multiples a of (e, -g) (exists_isUnimodularExchange), for which the conclusion of exists_isResolvingChart_of_chartsUpDownOut holds under its remaining inputs: O6beta (the property RC over the exchanged field l prime = k(theta_1, w_1, ..., w_r, y, W)) and the exact form of order N of the reduced polynomial, with T contained in expansionRing S theta theta_1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.isUnitHenselDatumRoot_comp_X_add_C
       kind: theorem
       status: proved
@@ -85877,6 +85969,94 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W11. Volume 10, Section 16.6 of the handbook, the inside wild case, charts up and down (the sixth claim after Statement 16.6.4, restated with |T| = 1, a chart S of F and the named inputs W10c and W9b): for a monomial chart S of F with monomial denominators over A and Psi monomial in S, |T| = 1, |U''| < 1, the ascent data (G, theta, theta_0) over an affine model A'''' of l'', the truncation psi(T) = psi''(U'') + U''^N s with |U''|^N < |psi''(U'')|, W10c and W9b, every resolving chart for (l'', U'', psi'') over A'''' and {mu} together with P gives a resolving chart for (F, T, psi) over A and Psi in which T^q - a'' is a monomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.absVal_le_one_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: a root of a monic polynomial over Omega whose coefficients have absolute value at most 1 has absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_monic_eval_mul_eq_zero_of_isIntegral_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: if y is integral over the local ring at the centre of T, then s y is a root of a monic polynomial over T for some s in T with |s| = 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isIntegrallyClosed_of_forall_div_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: a subalgebra R of Omega is integrally closed when every quotient a/b of elements of R that is integral over R lies in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_adjoin_simple_of_mem_algebraAdjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: A[theta] lies in L(theta) when A lies in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.absVal_aeval_derivative_minpoly_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: for A integrally closed with |a| <= 1 on A and theta a root of a monic G over A with |G''(theta)| = 1, the minimal polynomial m of theta over A has |m''(theta)| = 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.aeval_derivative_minpoly_mul_mem_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: for A integrally closed with field of fractions L, theta integral over A with m''(theta) nonzero and z in L(theta) integral over A, m''(theta) z lies in A[theta], since z lies in the trace dual of A[theta]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_localRing_adjoin_insert_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: for A integrally closed with |a| <= 1 on A and field of fractions L, and theta a root of a monic G over A with |G''(theta)| = 1, every element of L(theta) integral over the local ring R at the centre of A[theta] lies in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isIntegrallyClosed_localRing_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: for A integrally closed with |a| <= 1 on A and field of fractions L, and theta a root of a monic G over A with |G''(theta)| = 1, the local ring at the centre of A[theta] is integrally closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.absVal_le_one_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: an element of Omega integral over a ring A with |a| <= 1 on A has absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.normalModel
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: the normalization of A0 in L, the elements of L integral over A0, as a k-subalgebra of Omega. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_normalModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: the elements of the normalization of A0 in L are the elements of L integral over A0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.le_normalModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: A0 lies in its normalization in L when A0 lies in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.fg_normalModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: the normalization of an affine model A0 of L in L is finitely generated over k, by the finiteness of the normalization. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isIntegrallyClosed_normalModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: the normalization of A0 in L is integrally closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isAffineModelIn_normalModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: the normalization of an affine model A0 of L in L is an affine model of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_isIntegrallyClosed_isAffineModelIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: every affine model A0 of L lies in an integrally closed affine model of L that is integral over A0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isIntegrallyClosed_adjoin_insert_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: A[U] is integrally closed when A is integrally closed and U is transcendental over A, since A[U] is isomorphic to A[X]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isIntegrallyClosed_localRing_adjoin_insert_of_monic
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: for A integrally closed with |a| <= 1 on A and theta a root of a monic G over A with |G''(theta)| = 1, the local ring at the centre of A[theta] is integrally closed (the etale ascent of normality with the field of fractions generated by A). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_pow_mul_mem_of_mem_adjoin_insert_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 6. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), denominators that are powers of one element: for R a subalgebra of Omega and J in R nonzero, every element of R[1/J] is x / J^n with x in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_monic_eval_pow_mul_eq_zero_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 6. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), denominators that are powers of one element: for J in R nonzero, an element y integral over R[1/J] has a multiple J^n y that is a root of a monic polynomial with coefficients in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_of_isIntegral_of_isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 6. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), denominators that are powers of one element: an element of the field of fractions K of an integrally closed subalgebra R of Omega that is integral over R lies in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_pow_mul_mem_of_isIntegral_adjoin_insert_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 6. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), denominators that are powers of one element: for R integrally closed with field of fractions K and J in R nonzero, an element y of K integral over R[1/J] has J^n y in R for some n, so R[1/J] is integrally closed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
@@ -99765,6 +99945,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): Lemma 13.3.3(a) and (c): the ring of a regular local chart is the local ring of k[xi, theta], where theta is a root of G with |d_Y G| = 1 and every polynomial vanishing at (xi, theta) is a multiple of G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.shiftSubst
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): the substitution X_o to a_o + b_o X_(e0 o) from polynomials over k to polynomials over the integers {|x| <= 1} of Omega, for the unknowns of the lifting equations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.evalInt_shiftSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): the value of a substituted polynomial at v is the value of the polynomial at a + b v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.pderiv_shiftSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): the partial derivative of a substituted polynomial in X_j is b_o times the substitution of the partial derivative in X_o, with o = e0^(-1) j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.det_option_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): if K(none, m) + K(none, none) t_m = 0 for all m, then det K = K(none, none) det(K(m prime, m) + K(m prime, none) t_m), by column operations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.monoX
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): the monomial in the variables of the monomial coordinates z of a chart with a given exponent vector. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.aeval_monoX
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): the value of monoX at a point is the product of the coordinates of the point at the monomial variables raised to the exponents. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.monoX_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): monoX with exponent 0 is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.shiftSubst_monoX
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): when b equals a at the monomial variables, the substitution of a monomial is its value at a times the substitution with a = b = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_det_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): the Jacobian of the lifting equations at the base point has absolute value |det M|, for the log Jacobian matrix M of Definition 20.1.6, by the chain rule for the log-dual derivations of Lemma 13.3.6. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_coord_data
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): for a chart C dominated by C prime with ring the local ring of k[xi prime, theta prime], each coordinate of C is A z prime^(mu+) / (B z prime^(mu-)) with polynomials A, B over k, |B| = 1 and |n_l| |z prime^(mu-)| = |z prime^(mu+)|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_lift_of_dominates
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): SC-lift (b): a point Q of the ring of a regular local chart C near the inclusion, with |Q xi_l - xi_l| <= delta |n_l| and delta < |det M|^2, extends to the ring of a dominating regular local chart C prime with |Q prime xi prime_m - xi prime_m| <= eta |n prime_m|, eta |det M| <= delta and eta < 1, by the Newton method. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_dominates_of_hasLM
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (c)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): under local monomialization, for a monomial chart C and a finite set of nonzero elements of L there is a monomial chart dominating C and adapted to each of them. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.absVal_map_sub_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (c)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): under the hypotheses of SC-lift, every g in the ring of the base chart satisfies |Q g - g| epsilon <= delta |g|, by lifting Q to a dominating adapted monomial chart by the Newton method and reading off the monomial g there. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_lift_of_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (c)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): SC-lift: a point Q of the ring of a regular local chart near the inclusion, with |Q xi_l - xi_l| <= delta |n_l| and delta < epsilon^2 for a lower bound epsilon of |det M| over dominating adapted monomial charts, extends to a k-embedding Q prime of L with |Q prime f - f| epsilon <= delta |f| for all f in L, through the fraction field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_lift_of_near_of_c_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (c)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): SC-lift in corank zero: for a monomial chart with c = 0 under local monomialization, every log Jacobian determinant between dominating monomial charts is a unit, so epsilon = 1 works and Q extends to L with |Q prime f - f| <= delta |f| when delta < 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.mem_range_map_iff
       kind: theorem
       status: proved
@@ -100265,6 +100505,166 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, log regularity at the centre of the wall descent: for a graded Noetherian D with a homogeneous chart at y, if H_y = e Z with e >= 1 and (W0) holds, then B0 is log regular for the contraction of the boundary ideal of D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.mem_of_forall_mem_sup_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: in a Noetherian local ring, an element lying in J + m^k for every k lies in J, by the Krull intersection theorem. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.classIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: the ideal of a graded subring D of F[t, t^-1] spanned by the homogeneous elements whose degree is j mod N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.classProduct
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: the product of the class ideals of D over the nonzero classes j mod N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.frac_mem_map_classIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: for H_y = e Z with e dividing N, a fraction of degree d with d congruent to j mod e lies in the extension to D_y of the class ideal of j mod N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.classSpan
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: the ideal of D_y spanned by the chart monomials e^p y^n whose weight deg p + sum n_k d_k is c mod e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.frac_mem_classSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: for a graded Noetherian D with a homogeneous chart at y, a fraction of degree d lies in the span of the chart monomials of class d mod e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.map_classIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: for a graded Noetherian D with a homogeneous chart at y, H_y = e Z and e dividing N, the extension to D_y of the class ideal of j mod N is the span of the chart monomials of class j mod e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.map_classProduct_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: under the same hypotheses, the extension to D_y of the class product is the product over the nonzero classes j mod N of the spans of the chart monomials of class j mod e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.maximalIdeal_quotient_eq_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3a) of the plan for P2, homogeneous parameters: for an ideal J inside the maximal ideal of a local ring R, the maximal ideal of R/J is the image of the maximal ideal of R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.exists_param_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3a) of the plan for P2, homogeneous parameters: if the maximal ideal of a Noetherian local ring with a log chart is the monomial ideal plus the span of a set S, then the parameters of the chart can be taken in S, by a basis of the cotangent space of the quotient by the monomial ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.withParam
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3a) of the plan for P2, homogeneous parameters: the log chart with the same monomials and new parameters z, when the maximal ideal is the monomial ideal plus the span of z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_homChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3a) of the plan for P2, homogeneous parameters: a log chart of D_y whose monomials are homogeneous fractions is a homogeneous chart whose free parameters are taken among any set of homogeneous fractions that generates the maximal ideal together with the monomials. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.param_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the parameters of a log chart of a Noetherian local ring are nonzero, since otherwise the maximal ideal of the quotient by the monomial ideal would need fewer generators than its dimension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.localMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the local map from D_y to D''_{y''} for subrings D of D'' of the Laurent polynomials and a prime y'' of D'' over y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isLocalHom_localMap
+      kind: instance
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the map from D_y to D''_{y''} is local. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.mem_of_inclusion_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: an element of D whose image lies in y'' lies in y, when y is the preimage of y''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsFrac.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: a homogeneous fraction of D with denominator outside y is one of D'' with denominator outside y''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.localMap_frac
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the local map from D_y to D''_{y''} sends the fraction kappa t^d to kappa t^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.comap_localMap_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the preimage of the maximal ideal of D''_{y''} is the maximal ideal of D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_ne_zero_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the coefficient of a homogeneous element outside y is nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isUnit_C_mul_T
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: c t^e is a unit of the Laurent polynomials for c nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_isFrac_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: in a graded D, if m times a nonzero homogeneous fraction of weight d2 is a homogeneous fraction of weight d1 in D_y, then m is a homogeneous fraction of weight d1 - d2, by a homogeneous component of the denominator outside y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.param_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the free parameters of a homogeneous chart lie in the maximal ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.monoParam_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: a chart monomial e^p z^n with p or n nonzero lies in the maximal ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.monoParam_zero_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the chart monomial with p = 0 and n the k-th unit vector is the k-th free parameter. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundaryMono
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the monomial e^p z^n of the boundary chart, for (p, n) in Q times N^c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundaryMono_symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the boundary monomial of (p, n) is the chart monomial e^p z^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundaryMono_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the nonzero boundary monomials lie in the maximal ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.span_boundaryMono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the monomial ideal of the boundary chart is the maximal ideal of D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundaryChart
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the free parameters z_k of a homogeneous chart counted as boundary: a log chart of D_y for pi z_1 ... z_c with monoid Q times N^c, monomials e^p z^n, no parameters and interior element (a_0, 1, ..., 1). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundaryDeg
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the weight deg p + sum of n_k d_k on Z^r times Z^c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundaryDeg_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: on Q times N^c, the boundary weight is the weight of the chart monomial e^p z^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundary
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the boundary chart is a homogeneous chart of D_y for pi z_1 ... z_c, with monomials e^p z^n of weight deg p + sum of n_k d_k and no free parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundary_mono_symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the monomial of the boundary homogeneous chart at (p, n) is e^p z^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogBlowup.chartAtMono_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: in the local ring (B_j)_q of a log blowup chart, e^a e^{q_2} = e^{q_1} whenever s(a) = q_1 - q_2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.comap_chartAlg_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: if (B_j)_q is isomorphic to D''_{y''} over D_y, then q lies over the closed point of D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.radical_chartLoc_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: if the radical of an ideal P'' of D''_{y''} is the radical of the extension of pi, then the radical of its preimage in (B_j)_q is the radical of the extension of pi to (B_j)_q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.blowupChart
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: if D''_{y''} is the localization of the log blowup chart algebra B_j of a homogeneous chart at a prime q, compatibly with D_y, then LogBlowup.chartAt transported to D''_{y''} is a log chart of D''_{y''} for any ideal with the radical of the extension of pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.blowupChart_mono_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the monomials of the blowup chart satisfy e^a e^{q_2} = e^{q_1} in D''_{y''} whenever s(a) = q_1 - q_2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.exists_blowupChart_mono_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: for graded D'', every monomial e^a of the blowup chart is a homogeneous fraction of D'' of weight deg s(a), where s is the section of LogBlowup.chartAt. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LogChart.sum_mem_boundaryIdeal_of_weight
       kind: theorem
       status: proved
@@ -100285,6 +100685,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3a) of the plan for P2 (Step 2 of the proof of (G) for the Gauss points): with (G.2), an equality of Gauss points gives v_l(phi f) = v_(l o h)(f) for every positive integral form l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.param_notMem_boundaryIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3b) of the plan for P2 (Step 3 of the proof of (G), at ring level): the free parameters y_l of a log chart are not in the boundary ideal I_Q, since their images form a regular system of parameters of R / I_Q, of dimension c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.exists_map_eq_of_mul_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3b) of the plan for P2 (Step 3 of the proof of (G), at ring level): under the comparison condition, if z is not in I_(Q_B) and z phi(g) = phi(f), then for every positive integral form l and leading parts sum_F x^a c_a of f and sum_G x^b d_b of g along l o h, some a in F and b in G have h(a) = h(b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.exists_map_mono_eq_unit_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3b) of the plan for P2 (Step 3 of the proof of (G), at ring level): in the same setting, phi(x^a) = u phi(x^b) for a unit u of B, which in Step 3 is the homogeneous unit of degree d_k. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel
       kind: definition
       status: proved
@@ -100701,6 +101113,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-R, Criterion R). Volume 10, Section 21.3: when g fixes F pointwise, |Q(g f)| = |Q(f)| for all f in L = F(x) if and only if Q(g x) has the valuative type of Q(x) over F, that is |p(Q(g x))| = |p(Q(x))| for every polynomial p over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsPolydiscAut
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): an automorphism of the c-polydisc over F: a substitution phi with phi(0) = 0, every term of every phi_i of Gauss norm at most c_i at radii c, and a two-sided inverse psi with the same bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.gaussNorm_bind₁_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): a substitution phi with Gauss norm of phi_i at most c_i at radii c does not increase the Gauss norm at radii c, term by term, as in the proof of shift invariance. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsPolydiscAut.gaussNorm_bind₁
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): the Gauss norm at radii c of G composed with an automorphism of the c-polydisc equals that of G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.aeval_of_isPolydiscAut
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): an automorphism of the c-polydisc carries a Gauss tuple of radii c over F to a Gauss tuple of radii c over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isPolydiscAut_unit_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): the scaling Y_i to epsilon_i Y_i with |epsilon_i| = 1 is an automorphism of the c-polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isPolydiscAut_perm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): a permutation of the axes that preserves the radii is an automorphism of the c-polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.constantCoeff_bind₁_of_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): a substitution without constant terms preserves the vanishing of the constant coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsPolydiscAut.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): automorphisms of the c-polydisc compose. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.TendsToZero.exists_hasValuedSum
       kind: theorem
       status: proved
@@ -100869,3 +101313,95 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-9d of the plan for the proof of Statement F. The translates of an Artin-Schreier tower at a contractive point with values in a spherically complete algebraically closed field of characteristic p map the open unit polydisc onto itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the Taylor expansion of p at r, mapped along a ring map phi, is the Taylor expansion of p mapped along phi at phi(r). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_coeff_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the coefficients of a polynomial over Omega are bounded in absolute value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval_sub_coeff_zero_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: if the coefficients of p are at most K and |u| <= 1 then |p(u) - p(0)| <= K |u|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_taylor_coeff_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: if the Taylor coefficients of G at h are at most K and |u| <= 1 then each Taylor coefficient of G at u + h is within K |u| of the one at h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.le_orderTop_of_absVal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: |x| <= c with c > 0 gives -log c <= ord x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_le_of_le_orderTop
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: -log c <= ord x with c > 0 gives |x| <= c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.le_orderTop_of_absVal_le_exp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: |x| <= e^(-r) gives r <= ord x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_limitClosure_of_mem_closureField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: an element of the closure of a subfield F used by the etale exchange is a limit of elements of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_newton_start
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the start of Newton''s method: for a simple root h of g in F[X] that is a limit of elements of F, some f in F gives a Newton polynomial g(f + u) / g''(f) with coefficients at most some M >= 1 and 2 |G_f(0)| <= e^(-2) / (2M). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_root_of_newton
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: Newton''s method in Omega: if Q : F -> Omega is a map of fields and the Newton polynomial of g at f has image coefficients at most M >= 1 and constant term at most e^(-2) / M, then g^Q has a root in the closure of Q(F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.absVal_aeval_poly_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the degree bound of Lemma HW'': if Theta is norm-nonincreasing at radii rho on B and P is a Gauss tuple of radii c <= kappa'' rho with kappa'' >= 1, then |Theta(x)(P)| <= kappa''^E |x| for x in B, with E the total degree of Theta(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.absVal_push_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the degree bound for the push, |Q_P(x)| <= kappa''^E |x| for x in B with Theta(x) of total degree E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.exists_window
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the window of Lemma HW'' on a finite set S: some kappa'' > 1 gives |Q_P(z)| <= 2 |z| for z in S at every Gauss tuple P of radii c <= kappa'' rho. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.exists_hensel_window
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: Lemma HW'' (the Hensel window): for a formal action polynomial and norm-nonincreasing at radii rho on a subalgebra B generating L, and L <= L_1 <= L^h with L_1 finite over L, some kappa'' > 1 gives, for every Gauss tuple P of radii rho < c <= kappa'' rho, an extension Q_1 : L_1 -> Omega of the push Q_P with Q_1(L_1) in the henselization of Q_P(L). The window depends on L_1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_zsmul_order_eq_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 1 for any U != 0 in a field L containing l with rr(L) = rr(l), N ord(U) = sum_i gamma_i ord(x_i) with N nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_ker_adjOrder_of_zsmul_order_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: part (a) from any relation N ord(U) = sum_i gamma_i ord(x_i) with N nonzero, the kernel of omega is Z nu with nu_0 > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_basis_shift
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6x. Lattice lemma: from a basis nu, b_1, ..., b_m the basis nu, b_j - t nu, with the same coordinates along the b_j and t sum_j alpha_j added along nu. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_ker_adjOrder_of_pow_mem_valueSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6x. Volume 10, Proposition 13.2.3(a) when |u|^n is a value of l for some n > 0: the kernel of a -> |(u, z)^a| is Z nu with nu_0 > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.absVal_lt_one_iff_order_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6x. A nonzero element x of Omega has |x| < 1 exactly when ord(x) > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_unimodularExchange
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6x. Volume 10, Section 16.5, the outside case in unimodular form: for a monomial chart of l and u != 0 with |u| < 1 and |u|^n a value of l for some n > 0, a basis (e, -g), b_1, ..., b_r of Z x Z^r with kernel of a -> |(u, z)^a| equal to Z(e, -g), |(u, z)^(b_j)| < 1, and the coordinates of u and of each z_i all >= 0 and >= 1 along the b_j. From the Perron-Zariski lattice basis, not from blow-ups. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_isUnimodularExchange
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6x. The unimodular exchange in the form IsUnimodularExchange used by the charts up and down of the outside case, with e > 0 and the kernel of a -> |(u, z)^a| equal to Z(e, -g). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.statementOIn_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O7. Volume 10, Statement 16.5.6 of the handbook, Statement O, in one big field: for Omega algebraically closed and k of characteristic p, StatementOIn k kappa p d for every d. The assembly of O1 to O6, O3b and O6x: LM gives a chart S in which Psi, a - c_0^q, c_0 and the coefficients of psi(Y + c_0) are adapted monomials, Lemma 16.5.2 and the unimodular exchange give the basis B with B none = (p^i, -g), exists_outsideNewState_basis gives the new state, its charts and the exact identity of order N, and U^q - a = x^b (zeta^(p^(j - i)) - epsilon) feeds exists_isResolvingChart_of_chartsUpDownOut. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.statementO_of_perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O7. Volume 10, Statement 16.5.6 of the handbook, Statement O over a perfect field k of characteristic p in every transcendence degree d, from statementOIn_of_isAlgClosed and Proposition 14.1.1(a). The proof does not use that k is perfect. This is the hypothesis hO of the forms of items M1 and M2. The axioms are propext, Classical.choice and Quot.sound.'

@@ -46,6 +46,9 @@ MAIN_MODULES |= MAIN_MODULES_KATO
 # The theorem of Ax, Sen and Tate in a large field (`Singularity.Flows.Proof.Action.AxSenTateLarge`, item F38A of the plan for Statement F) for an algebraically closed field with an absolute value: henselian subfields and the almost trace (`Singularity.Valuation.T3AxSenTate`), the henselian property of a closed subfield of a complete field (`Singularity.Valuation.T3ClosurePDegree`), and the closure of a subfield (`Singularity.Valuation.T3PDegreeAtMostM`).
 MAIN_MODULES_AXSENTATE = {"Singularity.Valuation.T3AxSenTate", "Singularity.Valuation.T3ClosurePDegree", "Singularity.Valuation.T3PDegreeAtMostM"}
 MAIN_MODULES |= MAIN_MODULES_AXSENTATE
+# The Hensel window of Volume 10, Section 21.3 (`Singularity.Charts.Proof.HenselWindow`, item SC-hwin-lean of the plan for Statement C): the root of a polynomial by a contraction near an approximate root (`Singularity.Valuation.EtaleExchange.Exchange`), the closure of a subfield (`Singularity.Valuation.T5HenselInClosure`), and the older modules they import.
+MAIN_MODULES_HWIN = {"Singularity.Valuation.EtaleExchange.Basic", "Singularity.Valuation.EtaleExchange.HasseBound", "Singularity.Valuation.EtaleExchange.Exchange", "Singularity.Valuation.T5ConditionNR", "Singularity.Valuation.T5HenselInClosure", "Singularity.Valuation.T5RegimeANonempty", "Singularity.Valuation.T5TestTwoExponents", "Singularity.Valuation.T5TestTwoHahn"}
+MAIN_MODULES |= MAIN_MODULES_HWIN
 MAIN_ROOT = "Singularity.Main"
 # Rule 6: the folder of the patching theorem, its statement file, and what they may import.
 PATCHING = "Patching"

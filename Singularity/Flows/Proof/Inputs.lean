@@ -74,21 +74,23 @@ def ExistsIsometricLevel : Prop :=
             (Y.S₀.DeckTransformationsFinite hj → S.DeckProperties hj →
               S.DeckTransformationsFinite hj)
 
-/-- **Orthonormal frames** (item F28). Level data whose tangent setting preserves orthonormality
-have an orthonormal flag frame. -/
+/-- **Orthonormal frames** (item F28). Over a perfect field `k`, for a state frame with `s < n`,
+level data whose tangent setting preserves orthonormality have an orthonormal flag frame, unless
+`(K, v)` has a separating flow. -/
 def ExistsOrthonormalFrame : Prop :=
-  ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
-    (t : Fin n → K) (s j : ℕ) (hj : j ≤ n), StateFrame k p v t s → s ≤ j →
+  ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
+    {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j ≤ n), StateFrame k p v t s → s ≤ j → s < n →
     ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
       (∀ g, w (η g) = v g) → ∀ (κ : QuotientKind) (Y : LevelData p w η t j hj κ),
         Y.T.toTangentSetting.OrthonormalPreserved →
-          Nonempty (OrthonormalFlagFrame Y.T.toTangentSetting)
+          HasSeparatingFlow k v ∨ Nonempty (OrthonormalFlagFrame Y.T.toTangentSetting)
 
-/-- **Flows from frames that are not wound** (item F41). An orthonormal flag frame of level data
-that is not wound gives a separating flow. -/
+/-- **Flows from frames that are not wound** (item F41). Over a perfect field `k`, for a state
+frame with `s < n`, an orthonormal flag frame of level data that is not wound gives a separating
+flow. -/
 def FlowOfNotWound : Prop :=
-  ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
-    (t : Fin n → K) (s j : ℕ) (hj : j ≤ n), StateFrame k p v t s → s ≤ j →
+  ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
+    {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j ≤ n), StateFrame k p v t s → s ≤ j → s < n →
     ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
       (∀ g, w (η g) = v g) → ∀ (κ : QuotientKind) (Y : LevelData p w η t j hj κ)
         (F : OrthonormalFlagFrame Y.T.toTangentSetting),
@@ -102,12 +104,13 @@ def DeckPropertiesAtLevels : Prop :=
     ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
       (∀ g, w (η g) = v g) → ∀ Y : LevelData p w η t j hj .top, Y.S.DeckProperties hj
 
-/-- **Flows from infinitely many deck transformations** (item F31). At level data of the kind
-`top` with an orthonormal flag frame, if the models `S₀` and `S` have the deck properties and `S₀`
-has infinitely many deck transformations, there is a separating flow. -/
+/-- **Flows from infinitely many deck transformations** (item F31). Over a perfect field `k`,
+for a state frame with `s < n`, at level data of the kind `top` with an orthonormal flag frame, if
+the models `S₀` and `S` have the deck properties and `S₀` has infinitely many deck
+transformations, there is a separating flow. -/
 def FlowOfInfiniteDecks : Prop :=
-  ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
-    (t : Fin n → K) (s j : ℕ) (hj : j ≤ n), StateFrame k p v t s → s ≤ j →
+  ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
+    {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j ≤ n), StateFrame k p v t s → s ≤ j → s < n →
     ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
       (∀ g, w (η g) = v g) → ∀ Y : LevelData p w η t j hj .top,
         Y.S₀.DeckProperties hj → Y.S.DeckProperties hj → ¬ Y.S₀.DeckTransformationsFinite hj →
@@ -154,11 +157,12 @@ def FlatLevelOfFinitePairs : Prop :=
         Y.S₀.DeckProperties hj → Y.T.toTangentSetting.OrthonormalPreserved →
         {a | Y.S.SameBaseValue hj 0 a}.Finite → Y.S.HasQuotientCoordinates hj .flat
 
-/-- **The wound dichotomy** (item F36). A wound orthonormal flag frame of level data of the kind
-`flat` at level `j + 1` gives a separating flow or a model at level `j`. -/
+/-- **The wound dichotomy** (item F36). Over a perfect field `k`, a wound orthonormal flag frame
+of level data of the kind `flat` at level `j + 1` gives a separating flow or a model at level
+`j`. -/
 def WoundDichotomy : Prop :=
-  ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
-    (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), StateFrame k p v t s → s ≤ j →
+  ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
+    {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), StateFrame k p v t s → s ≤ j →
     ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
       (∀ g, w (η g) = v g) → ∀ (Y : LevelData p w η t (j + 1) hj .flat)
         (F : OrthonormalFlagFrame Y.T.toTangentSetting),
@@ -200,14 +204,16 @@ include h
 
 /-- Without a separating flow, level data whose tangent setting preserves orthonormality have a
 wound orthonormal flag frame. -/
-theorem exists_isWound {K : Type u} [Field K] [CharP K p] [Algebra k K] {v : Valuation K ℝ≥0}
-    {n : ℕ} {t : Fin n → K} {s j : ℕ} {hj : j ≤ n} (hfr : StateFrame k p v t s) (hsj : s ≤ j)
-    (hb : ¬ HasSeparatingFlow k v) {P : Type u} [Field P] [Algebra k P] [ExpChar P p]
+theorem exists_isWound [PerfectField k] {K : Type u} [Field K] [CharP K p] [Algebra k K]
+    {v : Valuation K ℝ≥0} {n : ℕ} {t : Fin n → K} {s j : ℕ} {hj : j ≤ n}
+    (hfr : StateFrame k p v t s) (hsj : s ≤ j) (hsn : s < n) (hb : ¬ HasSeparatingFlow k v) {P : Type u} [Field P] [Algebra k P] [ExpChar P p]
     {w : Valuation P ℝ≥0} {η : K →ₐ[k] P} (hη : ∀ g, w (η g) = v g) {κ : QuotientKind}
     (Y : LevelData p w η t j hj κ) (hY : Y.T.toTangentSetting.OrthonormalPreserved) :
     ∃ F : OrthonormalFlagFrame Y.T.toTangentSetting, F.IsWound := by
-  obtain ⟨F⟩ := h.existsOrthonormalFrame K v t s j hj hfr hsj P w η hη κ Y hY
-  exact ⟨F, by_contra fun hF => hb (h.flowOfNotWound K v t s j hj hfr hsj P w η hη κ Y F hY hF)⟩
+  obtain ⟨F⟩ :=
+    (h.existsOrthonormalFrame K v t s j hj hfr hsj hsn P w η hη κ Y hY).resolve_left hb
+  exact ⟨F, by_contra fun hF =>
+    hb (h.flowOfNotWound K v t s j hj hfr hsj hsn P w η hη κ Y F hY hF)⟩
 
 /-- A model at level `j` gives a generic model at level `j` with the deck properties. -/
 theorem exists_model_deckProperties {K : Type u} [Field K] [CharP K p] [Algebra k K]
@@ -225,9 +231,10 @@ theorem exists_model_deckProperties {K : Type u} [Field K] [CharP K p] [Algebra 
     h.deckPropertiesAtLevels K v t s j hj hfr hsj Q w' η' hη' Y, Y.isGeneric⟩
 
 /-- **The step of the descent from the inputs.** -/
-theorem modelStep : ModelStep k p := by
+theorem modelStep [PerfectField k] : ModelStep k p := by
   intro K _ _ _ v n t s j hfr hsj hjn hb hmod
   have hj : j + 1 ≤ n := hjn
+  have hsn : s < n := by omega
   have hsj' : s ≤ j + 1 := hsj.trans (Nat.le_succ j)
   -- A model at level `j + 1` with the deck properties.
   obtain ⟨P₁, _, _, w₁, η₁, hw₁, hη₁, S₁, hS₁, hD₁, hG₁⟩ :=
@@ -239,15 +246,16 @@ theorem modelStep : ModelStep k p := by
       (fun e => by cases e)
   have hfin : S₁.DeckTransformationsFinite hj := by
     refine hfin₁ (by_contra fun hinf => hb ?_) hD₁
-    exact h.flowOfInfiniteDecks K v t s (j + 1) hj hfr hsj' Q₁ w₁' η₁' hη₁' Y₁ (hd₁ hD₁)
+    exact h.flowOfInfiniteDecks K v t s (j + 1) hj hfr hsj' hsn Q₁ w₁' η₁' hη₁' Y₁ (hd₁ hD₁)
       (h.deckPropertiesAtLevels K v t s (j + 1) hj hfr hsj' Q₁ w₁' η₁' hη₁' Y₁) hinf hO₁
-      (h.existsOrthonormalFrame K v t s (j + 1) hj hfr hsj' Q₁ w₁' η₁' hη₁' .top Y₁ hO₁)
+      ((h.existsOrthonormalFrame K v t s (j + 1) hj hfr hsj' hsn Q₁ w₁' η₁' hη₁' .top Y₁
+        hO₁).resolve_left hb)
   -- Level data of the kind `inv`; finitely many points over the origin.
   obtain ⟨Q₂, _, _, _, w₂, η₂, Y₂, hη₂, hO₂, hd₂, -⟩ :=
     h.existsIsometricLevel K v t s (j + 1) hj hfr hsj' P₁ w₁ η₁ hw₁ hη₁ S₁ .inv hS₁
       (h.invLevelOfDeckFinite K v t s (j + 1) hj hfr hsj' P₁ w₁ η₁ hw₁ hη₁ S₁ hS₁ hD₁ hfin)
       (fun _ => ⟨hD₁, hG₁⟩)
-  obtain ⟨F₂, hF₂⟩ := h.exists_isWound hfr hsj' hb hη₂ Y₂ hO₂
+  obtain ⟨F₂, hF₂⟩ := h.exists_isWound hfr hsj' hsn hb hη₂ Y₂ hO₂
   have hpairs := h.finiteZeroPairsOfWound K v t s (j + 1) hj hfr hsj' Q₂ w₂ η₂ hη₂ Y₂ (hd₂ hD₁)
     hO₂ F₂ hF₂
   -- Level data of the kind `flat`, and the wound dichotomy.
@@ -256,11 +264,11 @@ theorem modelStep : ModelStep k p := by
       Y₂.hasFibreCoordinates
       (h.flatLevelOfFinitePairs K v t s (j + 1) hj hfr hsj' Q₂ w₂ η₂ hη₂ Y₂ (hd₂ hD₁) hO₂ hpairs)
       (fun e => by cases e)
-  obtain ⟨F₃, hF₃⟩ := h.exists_isWound hfr hsj' hb hη₃ Y₃ hO₃
+  obtain ⟨F₃, hF₃⟩ := h.exists_isWound hfr hsj' hsn hb hη₃ Y₃ hO₃
   exact (h.woundDichotomy K v t s j hj hfr hsj Q₃ w₃ η₃ hη₃ Y₃ F₃ hO₃ hF₃).resolve_left hb
 
 /-- **The end of the descent from the inputs.** -/
-theorem noModelAtEnd : NoModelAtEnd k p := by
+theorem noModelAtEnd [PerfectField k] : NoModelAtEnd k p := by
   intro K _ _ _ v n t s hfr hsn hb hmod
   have hs : s ≤ n := hsn.le
   obtain ⟨P, _, _, w, η, hw, hη, S, hS, hD, -⟩ :=
@@ -268,7 +276,7 @@ theorem noModelAtEnd : NoModelAtEnd k p := by
   obtain ⟨Q, _, _, _, w', η', Y, hη', hO, hd, -⟩ :=
     h.existsIsometricLevel K v t s s hs hfr le_rfl P w η hw hη S .top hS
       (h.existsTopCoordinates K v t s s hs hfr le_rfl P w η hw hη S hS) (fun e => by cases e)
-  obtain ⟨F, hF⟩ := h.exists_isWound hfr le_rfl hb hη' Y hO
+  obtain ⟨F, hF⟩ := h.exists_isWound hfr le_rfl hsn hb hη' Y hO
   exact h.notWoundAtEnd K v t s hs hfr hsn Q w' η' hη' Y (hd hD) hO F hF
 
 end DescentInputs
@@ -280,6 +288,7 @@ theorem approximateAdditiveFlowPerfectInDim_of_inputs [Fact p.Prime] (n : ℕ)
     (h : ∀ (k : Type u) [Field k] [CharP k p] [PerfectRing k p], DescentInputs k p) :
     ApproximateAdditiveFlowPerfectInDim.{u} p n :=
   approximateAdditiveFlowPerfectInDim_of_descent n fun k _ _ _ =>
+    have : PerfectField k := PerfectRing.toPerfectField k p
     ⟨(h k).initialModel, (h k).modelStep, (h k).noModelAtEnd⟩
 
 end Model

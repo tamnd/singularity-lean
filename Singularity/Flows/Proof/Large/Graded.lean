@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.FieldTheory.Extension
+import Singularity.Flows.Proof.Large.Close
 import Singularity.Flows.Proof.Large.Kaplansky
 
 /-!
@@ -38,48 +39,6 @@ namespace Singularity.LargeField
 section Ultrametric
 
 variable {P : Type*} [Field P] {v : Valuation P ℝ≥0}
-
-/-- A point closer to `a` than `|a|` has the absolute value of `a`. -/
-theorem valuation_eq_of_sub_lt {a a' : P} (h : v (a' - a) < v a) : v a' = v a := by
-  have e : a + (a' - a) = a' := by ring
-  rw [← e]
-  exact v.map_add_eq_of_lt_left h
-
-/-- If `|a' - a| < |a|` then `|a'^i - a^i| < |a|^i`. -/
-theorem valuation_pow_sub_pow_lt {a a' : P} (h : v (a' - a) < v a) (i : ℕ) :
-    v (a' ^ i - a ^ i) < v a ^ i := by
-  have hpos : 0 < v a := lt_of_le_of_lt zero_le h
-  induction i with
-  | zero => simp
-  | succ i ih =>
-    have e : a' ^ (i + 1) - a ^ (i + 1) = a' * (a' ^ i - a ^ i) + (a' - a) * a ^ i := by ring
-    rw [e, pow_succ']
-    refine v.map_add_lt ?_ ?_
-    · rw [map_mul, valuation_eq_of_sub_lt h]
-      exact mul_lt_mul_of_pos_left ih hpos
-    · rw [map_mul, map_pow]
-      exact mul_lt_mul_of_pos_right h (pow_pos hpos i)
-
-/-- If `x'` is closer to `x` than `|x|` and `y'` closer to `y` than `|y|`, then `x'/y'` is closer
-to `x/y` than `|x/y|`. -/
-theorem valuation_div_sub_div_lt {x y x' y' : P} (hx : x ≠ 0) (hy : y ≠ 0)
-    (hx' : v (x' - x) < v x) (hy' : v (y' - y) < v y) : v (x' / y' - x / y) < v (x / y) := by
-  have hy0 : 0 < v y := (Valuation.pos_iff v).2 hy
-  have hx0 : 0 < v x := (Valuation.pos_iff v).2 hx
-  have hy'0 : y' ≠ 0 := fun h0 => by
-    rw [h0, zero_sub, Valuation.map_neg] at hy'
-    exact lt_irrefl _ hy'
-  have e : x' / y' - x / y = ((x' - x) * y - x * (y' - y)) / (y' * y) := by
-    field_simp
-    ring
-  rw [e, map_div₀, map_div₀, map_mul, valuation_eq_of_sub_lt hy']
-  rw [show v x / v y = v x * v y / (v y * v y) by field_simp]
-  refine div_lt_div_of_pos_right ?_ (mul_pos hy0 hy0)
-  refine v.map_sub_lt ?_ ?_
-  · rw [map_mul]
-    exact mul_lt_mul_of_pos_right hx' hy0
-  · rw [map_mul]
-    exact mul_lt_mul_of_pos_left hy' hx0
 
 /-- **Close roots.** A monic polynomial `g` of degree `d` over an algebraically closed field with
 `|g(a)| < |a|^d` has a root `ρ` with `|a - ρ| < |a|`: otherwise `|g(a)| = ∏ |a - ρ| ≥ |a|^d`. -/
@@ -191,7 +150,7 @@ theorem IsGradedLift.valuation_eq {x : Lifts k P P} (hx : IsGradedLift v x) (z :
   by_cases hz : (z : P) = 0
   · have : z = 0 := Subtype.ext hz
     simp [this]
-  · exact valuation_eq_of_sub_lt (hx z hz)
+  · exact v.map_eq_of_sub_lt (hx z hz)
 
 /-- **One step.** A lift `σ` trivial on the graded ring extends to the field generated over its
 domain by `a`, with `a ↦ a'`, trivially on the graded ring, when every polynomial `f` over the
@@ -243,7 +202,7 @@ theorem valuation_eval₂_sub_aeval_lt {F : Type*} [Field F] [Algebra F P] {τ :
         algebraMap F P (f.coeff i) * (a' ^ i - a ^ i) := by ring
   rw [e]
   refine v.map_add_lt ?_ ?_
-  · rw [map_mul, map_pow, valuation_eq_of_sub_lt ha]
+  · rw [map_mul, map_pow, v.map_eq_of_sub_lt ha]
     exact mul_lt_mul_of_pos_right (hτ _ hc) (pow_pos hpos i)
   · rw [map_mul]
     exact mul_lt_mul_of_pos_left (valuation_pow_sub_pow_lt ha i) hc0
@@ -508,7 +467,7 @@ theorem exists_gt_of_residue [IsAlgClosed P] {x : Lifts k P P} (hx : IsGradedLif
   rw [hu] at hua
   have hva : v a = 1 := by
     rw [← hu]
-    exact valuation_eq_of_sub_lt (by rwa [Valuation.map_sub_swap, hu])
+    exact v.map_eq_of_sub_lt (by rwa [Valuation.map_sub_swap, hu])
   have hga : v ((f₀.map τ).eval a) < v a ^ (f₀.map τ).natDegree := by
     rw [hva, one_pow, eval_map, ← sub_zero (eval₂ τ a f₀), ← ha0]
     exact valuation_eval₂_sub_aeval_lt hτ (by rw [sub_self, map_zero, hva]; exact one_pos) f₀
@@ -600,7 +559,7 @@ theorem exists_algEquiv_of_isTrivialOnGraded {p : ℕ} [Fact p.Prime] [CharP P p
     exact lt_irrefl m (hy.trans_le (hmax.2 hyg hy.le))
   have hval : ∀ z : P, z ≠ 0 → ∃ e : m.carrier, v (e : P) = v z := fun z hz => by
     obtain ⟨e, he⟩ := hdense z hz
-    exact ⟨e, valuation_eq_of_sub_lt (by rwa [Valuation.map_sub_swap])⟩
+    exact ⟨e, v.map_eq_of_sub_lt (by rwa [Valuation.map_sub_swap])⟩
   have hres : ∀ c : ResidueField v, ∃ e : m.carrier, v (e : P) ≤ 1 ∧ res v (e : P) = c ∧
       v (m.emb e) ≤ 1 ∧ res v (m.emb e) = c := by
     intro c
@@ -614,13 +573,13 @@ theorem exists_algEquiv_of_isTrivialOnGraded {p : ℕ} [Fact p.Prime] [CharP P p
     rw [hz1'] at he
     have hve : v (e : P) = 1 := by
       rw [← hz1']
-      exact valuation_eq_of_sub_lt (by rwa [Valuation.map_sub_swap, hz1'])
+      exact v.map_eq_of_sub_lt (by rwa [Valuation.map_sub_swap, hz1'])
     have he0 : (e : P) ≠ 0 := fun h0 => by simp [h0] at hve
     have hσe := hmg e he0
     rw [hve] at hσe
     have hve' : v (m.emb e) = 1 := by
       rw [← hve]
-      exact valuation_eq_of_sub_lt (by rwa [hve])
+      exact v.map_eq_of_sub_lt (by rwa [hve])
     refine ⟨e, hve.le, (res_eq_res_iff hve.le hz1).2 (by rwa [Valuation.map_sub_swap]), hve'.le,
       (res_eq_res_iff hve'.le hz1).2 ?_⟩
     have e' : m.emb e - z = (m.emb e - e) + (e - z) := by ring
@@ -644,7 +603,7 @@ theorem exists_algEquiv_of_isTrivialOnGraded {p : ℕ} [Fact p.Prime] [CharP P p
     rwa [AlgHom.commutes] at this
   refine ⟨g', fun z hz => ?_, fun a => ?_⟩
   · obtain ⟨e, he⟩ := hdense z hz
-    have hve : v (e : P) = v z := valuation_eq_of_sub_lt (by rwa [Valuation.map_sub_swap])
+    have hve : v (e : P) = v z := v.map_eq_of_sub_lt (by rwa [Valuation.map_sub_swap])
     have he0 : (e : P) ≠ 0 := fun h0 => hz ((Valuation.zero_iff v).1 (by rw [← hve, h0, map_zero]))
     have e' : g' z - z = g (z - e) + (m.emb e - e) - (z - e) := by
       change g z - z = _
