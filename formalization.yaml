@@ -1843,6 +1843,26 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 3: the Taylor map of the closed field KK of a level tower for its orthonormal p-basis, with values in power series over the big extension.'
+    - name: Singularity.coeff_pow_pow_mul_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 4: in characteristic p, the coefficient of f^(p^N) g at a monomial with exponents less than p^N is f(0)^(p^N) times the coefficient of g.'
+    - name: Singularity.Model.LevelTower.ΦKK
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 4: the expansion of the generic embedding of K by the Taylor map of the closed field KK of a level tower, a k-algebra map with constant terms the generic embedding.'
+    - name: Singularity.Model.LevelTower.valuation_coeff_ΦKK_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 4: the coefficients of the expansion of h are at most the absolute value of the generic embedding of h.'
+    - name: Singularity.Model.LevelTower.taylorKK_eq_subst_cKK
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 4: on the field KKj of the level, the Taylor map of KK is the Taylor map of KKj followed by the substitution of the integral series c_m = taylorKK(εj_m) - εj_m.'
+    - name: Singularity.Model.LevelTower.taylorKK_eq_subst_baseKK
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 4: on the field K'' of the base, the Taylor map of KK is the Taylor map of K'' followed by the substitution of the base series.'
     - name: Singularity.IsImmediateSubfield
       kind: definition
       status: proved
