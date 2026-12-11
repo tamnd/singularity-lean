@@ -6,7 +6,7 @@ import Singularity.Monomialization.Wild.AscentDataOut
 import Singularity.Monomialization.Wild.ChartAscentOut
 import Singularity.Monomialization.Wild.ChartDescentSmall
 import Singularity.Monomialization.Wild.OutsideBetaSmall
-import Singularity.Monomialization.Wild.UnimodularExchangeOut
+import Singularity.Monomialization.Wild.UnimodularExchange
 
 /-!
 # The charts up and down of the outside case
@@ -26,7 +26,9 @@ denominators and every finite `Ψ ⊆ l^×` of monomials of `S`, there are a res
 `v, α ∈ R_S` and `|v ζ^n - α| < 1`.
 
 The open inputs are hypotheses:
-* O6x, `IsUnimodularExchange S u e g B`: the unimodular exchange;
+* O6x, `IsUnimodularExchange S u e g B`: the unimodular exchange. It exists when `|u| < 1` and
+  some power of `|u|` lies in `|l^×|` (`exists_isUnimodularExchange`), so the corollary
+  `exists_chartsUpDownOut` no longer takes it;
 * O6beta, `ResolvingChartsExist l' (ζ - c') ψ'(Y + c')` with `|c'| ≤ 1`: the property `RC` over
   the exchanged field;
 * the exact form of order `N` of the reduced polynomial, the conclusion of the reduced polynomial
@@ -67,6 +69,8 @@ descent from smallness `exists_isResolvingChart_of_henselDescent_of_chart_small`
 * `exists_isResolvingChart_of_chartsUpDownOut`: the charts up and down for one chart.
 * `exists_isEtaleResidueSection_chartsUpDownOut`: the same with the étale generator and the
   residue section chosen, without the input O6h-etale.
+* `exists_chartsUpDownOut`: the same with the unimodular exchange also chosen, without the inputs
+  O6h-etale and O6x.
 -/
 
 open NNReal Polynomial
@@ -660,5 +664,61 @@ theorem exists_isEtaleResidueSection_chartsUpDownOut [IsAlgClosed (HahnSeries �
     hvα γ hγ T hT a₀ ha₀ n₀ L N I ρ hρ hN hred A hA hSA Ψ hΨ hSΨ
   exact exists_isResolvingChart_of_chartsUpDownOut hS hU1 hUl hc₀ hc₀m hu hv hX hE hl' hc'1 hRC
     hβ₀S hβ₀ε hvS hαS hvα hγ hT ha₀ hρ hN hred hA hSA hΨ hSΨ
+
+/-- **The charts up and down of the outside case for one chart, with the étale generator, the
+residue section and the unimodular exchange chosen** (the fourth claim after Statement 16.5.6,
+with the first claim and the exchange of the plan). Every monomial chart `S` of `l` has an étale
+generator `θ` and a residue section `θ_1` (`exists_isEtaleResidueSection`), and for `c_0 ∈ R_S`
+with `u = U - c_0 ≠ 0`, `|u| ∉ |l^×|` and `|u|^n ∈ |l^×|` for some `n > 0` there is a unimodular
+exchange `Bw` at `u` with `e > 0` (`exists_isUnimodularExchange`), for which the conclusion of
+`exists_isResolvingChart_of_chartsUpDownOut` holds under its remaining inputs: the property `RC`
+over the exchanged field `l' = k(θ_1, w_1, …, w_r, y, W)` (O6beta) and the exact form of order
+`N`. The exchange also records that `|(u, x)^a| = 1` exactly for the multiples `a` of
+`(e, -g)`. -/
+theorem exists_chartsUpDownOut [IsAlgClosed (HahnSeries ℝ κ)]
+    {l : IntermediateField k (HahnSeries ℝ κ)} {S : Chart k κ} (hS : IsMonomialChart l S) :
+    ∃ (θ : HahnSeries ℝ κ) (G : (HahnSeries ℝ κ)[X]) (θ₁ : HahnSeries ℝ κ)
+      (G₀ : (HahnSeries ℝ κ)[X]), IsEtaleResidueSection S θ G θ₁ G₀ ∧
+      ∀ {U c₀ : HahnSeries ℝ κ}, absVal U ≤ 1 → Transcendental l U → c₀ ∈ S.ring →
+      (c₀ ≠ 0 → Charts.IsMonomial S c₀) → U - c₀ ≠ 0 → absVal (U - c₀) ∉ valueSet l →
+      (∃ n : ℕ, 0 < n ∧ absVal (U - c₀) ^ n ∈ valueSet l) →
+      ∃ (e : ℕ) (g : Fin S.r → ℤ) (Bw : Module.Basis (Option (Fin S.r)) ℤ (ℤ × (Fin S.r → ℤ))),
+      0 < e ∧ IsUnimodularExchange S (U - c₀) e g Bw ∧
+      (∀ a, absVal (adjMonomial S (U - c₀) a) = 1 ↔ ∃ t : ℤ, a = t • ((e : ℤ), -g)) ∧
+      ∀ {l' : IntermediateField k (HahnSeries ℝ κ)}, l' = basisFieldOut S (U - c₀) Bw θ₁ →
+      ∀ {ψ : l[X]} {ψ' : l'[X]} {c' : l'}, absVal (c' : HahnSeries ℝ κ) ≤ 1 →
+      ResolvingChartsExist l' (adjMonomial S (U - c₀) ((e : ℤ), -g) - c') (ψ'.comp (X + C c')) →
+      ∀ {β₀ v α : HahnSeries ℝ κ}, Charts.IsMonomial S β₀ → ∀ {ε : ℝ≥0}, absVal β₀ ≤ ε →
+      v ∈ S.ring → α ∈ S.ring → ∀ {n : ℕ},
+      absVal (v * adjMonomial S (U - c₀) ((e : ℤ), -g) ^ n - α) < 1 → ∀ {γ : HahnSeries ℝ κ},
+      γ = β₀ * (v * adjMonomial S (U - c₀) ((e : ℤ), -g) ^ n - α) →
+      ∀ {T : Subalgebra k (HahnSeries ℝ κ)}, T ≤ expansionRing S θ θ₁ →
+      ∀ {a₀ : HahnSeries ℝ κ}, Charts.IsMonomial S a₀ →
+      ∀ {n₀ L N : ℕ} {I : Finset ℕ} {ρ : ℝ≥0}, (∀ i, absVal (S.z i) ≤ ρ) →
+      absVal (a₀ * (U - c₀) ^ n₀) * ρ ^ N < absVal (aeval U ψ) →
+      (∃ (M : ℕ → HahnSeries ℝ κ) (t : ℕ → (Fin S.r → ℕ) → HahnSeries ℝ κ),
+        (∀ n ∈ I, absVal (M n) ≤ 1 ∧
+          ∃ β : Fin S.r → ℤ, M n = adjMonomial S (U - c₀) ((n : ℤ) - n₀, β)) ∧
+        (∀ n ν, t n ν ∈ T) ∧
+        aeval U ψ * adjMonomial S (U - c₀) ((e : ℤ), -g) ^ L =
+          a₀ * (U - c₀) ^ n₀ * (aeval (adjMonomial S (U - c₀) ((e : ℤ), -g)) ψ' +
+            adjMonomial S (U - c₀) ((e : ℤ), -g) ^ L *
+              ∑ ν ∈ Finset.Nat.antidiagonalTuple S.r N,
+                (∑ n ∈ I, t n ν * M n) * ∏ i, S.z i ^ ν i)) →
+      ∀ {A : Subalgebra k (HahnSeries ℝ κ)}, IsAffineModelIn l A →
+      HasMonomialDenominators S A → ∀ {Ψ : Finset (HahnSeries ℝ κ)},
+      (∀ f ∈ Ψ, f ∈ l ∧ f ≠ 0) → (∀ f ∈ Ψ, Charts.IsMonomial S f) →
+      ∃ (C' : Chart k κ) (β : HahnSeries ℝ κ), IsResolvingChart l U ψ A Ψ C' ∧
+        Charts.IsMonomial C' β ∧ absVal β < ε ∧ γ / β ∈ C'.ring := by
+  obtain ⟨θ, G, θ₁, G₀, hE, hE'⟩ := exists_isEtaleResidueSection_chartsUpDownOut hS
+  refine ⟨θ, G, θ₁, G₀, hE, ?_⟩
+  intro U c₀ hU1 hUl hc₀ hc₀m hu hv hval
+  have hc₀1 : absVal c₀ ≤ 1 :=
+    absVal_le_one_of_mem_localRing hS.toIsRegularLocalChart.model.2.2.2 hc₀
+  have hu1 : absVal (U - c₀) < 1 :=
+    ((Valuation.map_sub _ _ _).trans (max_le hU1 hc₀1)).lt_of_ne fun h =>
+      hv ⟨1, one_mem _, one_ne_zero, by rw [map_one, h]⟩
+  obtain ⟨e, g, Bw, he, hX, hX1⟩ := exists_isUnimodularExchange hS hu hu1 hval
+  exact ⟨e, g, Bw, he, hX, hX1, fun hl' => hE' hU1 hUl hc₀ hc₀m hu hv hX hl'⟩
 
 end Singularity.Monomialization
