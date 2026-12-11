@@ -20,6 +20,7 @@ import Singularity.Charts.Proof.CorankZeroCase
 import Singularity.Charts.Proof.DatumPolynomialModel
 import Singularity.Charts.Proof.NearLiftBound
 import Singularity.Charts.Proof.NearLiftPoint
+import Singularity.Charts.Proof.CorankDrop
 
 /-!
 # The proof of Statement C
@@ -44,4 +45,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.CorankZeroCase`: the corank `0` case of the induction for Statement C. Given two named open steps, the base integrality of the rescaled coefficients and tightness in corank `0`, every configuration of corank `0` with ground-fixing flows and polynomial models (hypothesis (H5'')) has a conclusion.
 * `Singularity.Charts.Proof.NearLiftBound`: points of the ring `R` of a regular local chart near the inclusion, `|Q f - f| < 1` on `R`. A bound `δ` on the coordinates gives `|Q f - f| ≤ δ` on `R`, a relative bound gives `|Q f - f| ≤ δ |f|` on the monomials of the chart, and two such points that agree on the coordinates are equal (part (a) of plan item SC-lift).
 * `Singularity.Charts.Proof.NearLiftPoint`: the presentation of a regular local chart by a root `θ` of a polynomial `G` over `k` with `|∂_Y G| = 1`, and the point of the chart ring given by a zero of `G` near `(ξ, θ)` (first half of part (b) of plan item SC-lift).
+* `Singularity.Charts.Proof.CorankDrop`: the corank drop of Section 21.3, Part 6. A formal flow with a polynomial model whose radius is below its cap and which is not tight at its radius pushes `L`, along a Gauss element of a suitable radius just above the radius of the flow, to a field of smaller corank.
 -/
