@@ -539,9 +539,9 @@ theorem exists_sub_Kj_lt_one_of_approx {z : E.Q} (hz : z ∈ L.KKj) {δ : ℝ≥
   rw [e]
   exact E.val.map_add_lt (hfg.trans hhalf) hcl
 
+omit hp in
 /-- **Sums of `q`-th powers of quotients.** A finite sum `∑_e c_e (ζ(a_e)/ζ(b_e))^(p^N)` with
 constants `c_e` of `Kj` is a quotient `ζ(A)/ζ(B)` with `A` and `B` both `p^N`-supported. -/
-omit hp in
 theorem exists_ζHom_div_eq_sum {ι : Type*} (s : Finset ι) (N : ℕ) (c : ι → L.Kj)
     (a b : ι → unitBoundedSubring (FibreIndex n j) (E.val.comap L.Kj.subtype))
     (hb : ∀ e, L.ζHom (b e) ≠ 0) :
