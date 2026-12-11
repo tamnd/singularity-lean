@@ -1111,6 +1111,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Part 2b: Step 1 applied to the reduction gives f with |f| = 1 and |D_m f| < 1 for m > 0 and z in A of absolute value at most 1 such that every y in A of absolute value at most 1 has f^(pk) y within 1 of a sum z^I c_I^p with c_I in the unit ball of A, and such sums of absolute value less than 1 have all c_I of absolute value less than 1.'
+    - name: Singularity.Arc.sum_mul_sum_pmon
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 2. A product of two expansions sum_I z^I a_I^p and sum_J z^J b_J^p is the sum over (I, J) of z^K (z^C a_I b_J)^p for the digits K and the carries C of I + J.'
+    - name: Singularity.Arc.scaledLimit
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 2. The limit scaled off the unit ball: y to C t Phi(y / t) for a nonzero t in P0 with |y| at most |t|.'
+    - name: Singularity.Arc.LiftData.limit_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 2. The limit of the iterates is additive on the unit ball.'
+    - name: Singularity.Arc.LiftData.limit_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 2. The limit of the iterates is multiplicative on the unit ball.'
+    - name: Singularity.Arc.LiftData.limit_coeff_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 2. The constant term of the limit of the iterates is the identity on the unit ball.'
+    - name: Singularity.Arc.LiftData.limit_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 2. The limit of the iterates is the constant map on the unit ball of the perfect field P0.'
+    - name: Singularity.Arc.LiftData.C_mul_limit_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 2. The scaling C t Phi(y / t) does not depend on the nonzero t in P0 with |y| at most |t|.'
+    - name: Singularity.Arc.LiftData.scaledLimit_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 2. The scaled limit of y is a restricted series bounded by |y|.'
+    - name: Singularity.Arc.existsTeichmullerLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 2. Step 4 holds: the Teichmueller lift, a ring map from B to restricted series bounded by |y| with constant terms y, within eps of the approximate ring map on the unit ball.'
     - name: Singularity.Arc.CurveSetting
       kind: structure
       status: proved
