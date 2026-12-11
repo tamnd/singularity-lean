@@ -142,7 +142,8 @@ theorem slice_mul {q : ℕ} (hq : 0 < q) {i : σ →₀ ℕ} (hi : ∀ s, i s < 
     refine hne ⟨(m - b, b), ?_, ?_⟩
     · refine Finset.mem_coe.2 (Finset.HasAntidiagonal.mem_antidiagonal.2 ?_)
       ext s
-      rw [Finsupp.add_apply, Finsupp.tsub_apply]
+      show (m - b) s + b s = m s
+      rw [Finsupp.tsub_apply]
       have := (key s).1
       omega
     · show (i + q • (m - b), q • b) = (U, V)
@@ -206,7 +207,7 @@ theorem valuation_sliceR_le (q : ℕ) (i : σ →₀ ℕ) (x : unitBoundedSubrin
     valuation_coeff_le_of_isometric ψ hψ x (i + q • t)
 
 include hψ in
-theorem le_valuation_sliceR_zero {q : ℕ} (hq : 0 < q) (x : unitBoundedSubring σ vF)
+theorem le_valuation_sliceR_zero {q : ℕ} (x : unitBoundedSubring σ vF)
     (hx : ∀ (m : σ →₀ ℕ) (s : σ), ¬q ∣ m s → coeff m x.1 = 0) :
     v (ψ x) ≤ v (ψ (sliceR q 0 x)) :=
   valuation_le_of_forall_coeff_le ψ hψ x fun t => by
@@ -258,7 +259,7 @@ theorem valuation_cross_le {q : ℕ} (hq : 0 < q) {i i' : σ →₀ ℕ} (hi : �
         _ = δ * v (ψ g) ^ 2 * v (ψ B) := by ring
     exact v.map_sub_le (hb i i') (hb i' i)
   have hpos : 0 < v (ψ B) := pos_iff_ne_zero.2 ((v.ne_zero_iff).2 hB0)
-  have hle := le_valuation_sliceR_zero ψ hψ hq B hB
+  have hle := le_valuation_sliceR_zero ψ hψ B hB
   have hT : v (ψ (sliceR q i f * sliceR q i' g - sliceR q i' f * sliceR q i g)) ≤
       δ * v (ψ g) ^ 2 := by
     by_contra hlt
