@@ -1103,6 +1103,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F20: a power series model mapped along the embedding of a big isometric extension is a base change of the model.'
+    - name: Singularity.Model.existsHullOfModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20c of the plan for the proof of Statement F. ExistsHullOfModel k p holds for every k and p: with the large field itself as the big extension and the model mapped to it as the base change, for 0 < |pi| < 1 the fibre hull data of the mapped model with its homogeneous and invariant expansion give a polydisc hull over the shrunk fibre restriction. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.shrinkFibre
       kind: definition
       status: proved
