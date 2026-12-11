@@ -4,13 +4,29 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.174 - 2026-12-11
+
+Statement P now has condition (V5) for G(A) over an F-finite field with no open hypothesis, and lifts integral flows to normalized blowups along stable ideals. Statement C finishes the corank zero case, gains local monomialization of the field of a datum and the Hensel push, and reduces every corank to the polynomial push step. Statement F restates its hulls over the fibre restriction shrunk to a radius, replaces a false field of the Taylor data, and proves the limit linear part of the initial model and an orthonormal p-basis for the closure of an invariant localization. Statement T gains the translation slightly above the radius. Statement M gains the Taylor map along the z_i line and the unit Hensel datum of the outside descent.
+
 ### Added
 
-- New `Charts/Proof/CorankZeroTight`, item SC5b of the proof of Statement C: tightness in corank `0`, the former open hypothesis `Charts.CorankZeroTight` is proved (`Charts.corankZeroTight`) from the corank drop, and with `Charts.rescaledBaseCase` the corank `0` case for configurations with polynomial models holds outright (`Charts.polynomialConclusionsUpToCorank_zero`) (#3253)
-- New `Charts/Proof/PolynomialPush`, item SC7d part 2 of the proof of Statement C: the moves keep polynomial models, by transport along an embedding (`Charts.FormalFlow.IsPolynomialModel.map`) and on a Gauss extension (`Charts.FormalFlow.IsPolynomialModel.adjoinTuple`), and the corank step for configurations with polynomial models through Hensel pushes (`Charts.PolynomialPushStepK₀`) gives conclusions in every corank (`Charts.polynomialConclusions_of_step`, `Charts.polynomialConclusions_of_pushStep`)
+- Statement P: (V5) for G(A) over an F-finite field with no open hypothesis (LinkFrame.frameVis_res_of_isFFiniteField), and the lift of integral flows to normalized blowups along stable ideals (PC.6, PC.4s.1d; #3251, #3249).
+- Statement C: tightness in corank zero, so the corank zero case with polynomial models has no remaining hypothesis; local monomialization of the field of a datum; the Hensel push with the corank step through it, and the transport of polynomial models along the moves, which reduces every corank to the polynomial push step (SC5b, SC-lmK, SC7d parts 1 and 2; #3253, #3250, #3247, #3261).
+- Statement F: an orthonormal p-basis of the closure of an invariant localization, with no hypothesis, the limit linear part of the initial model (ExistsLimitLinearPart), with no hypothesis, and Taylor maps of subfields with an orthonormal p-basis, with their uniqueness, compatibility with substitutions and coefficient bound (F37L-2 part 2, F19-4, F26-2 part 1; #3248, #3257, #3259).
+- From Statement F to Statement T: the fixed point of the translation and the bound on the additivity defect slightly above the radius (T4 part 3c-3; #3258).
+- Statement M: the Taylor map along the z_i line with the Gauss norm of T^q - a, the unit Hensel datum of the outside descent from the minimal polynomial, and the outside descent with both charts given, where H(0) only needs to be a combination of small monomials (W10a, O6 parts 5b and 3; #3255, #3254, #3262).
 
 ### Changed
 
+- Statement F: a hull of a model now lies over the fibre restriction shrunk to a radius 0 < |pi| < 1, one hull for each radius, since a hull over the full restriction forces a strict bound that visible line flows do not satisfy (F20; #3252).
+- Statement F: the field exists_isRadicialSubst of the Taylor data, which fails whenever the two residue fields differ, is replaced by the surjectivity of c onto the open unit polydisc over every big extension (F26-2 part 0; #3256).
+- Statement F: quotient coordinates now ask for the image of W to be a quotient polydisc over every big extension, and the base change of deck properties asks for a unique deck transformation, since neither follows from the data over P (F26-6; #3260).
+- Statement C: the corank step asks for a Hensel push, whose image of K0 only needs to lie in the henselization of K(u) (SC7d part 1; #3247).
+
+### Details
+
+- New `Charts/Proof/CorankZeroTight`, item SC5b of the proof of Statement C: tightness in corank `0`, the former open hypothesis `Charts.CorankZeroTight` is proved (`Charts.corankZeroTight`) from the corank drop, and with `Charts.rescaledBaseCase` the corank `0` case for configurations with polynomial models holds outright (`Charts.polynomialConclusionsUpToCorank_zero`) (#3253)
+- New `Charts/Proof/PolynomialPush`, item SC7d part 2 of the proof of Statement C: the moves keep polynomial models, by transport along an embedding (`Charts.FormalFlow.IsPolynomialModel.map`) and on a Gauss extension (`Charts.FormalFlow.IsPolynomialModel.adjoinTuple`), and the corank step for configurations with polynomial models through Hensel pushes (`Charts.PolynomialPushStepK₀`) gives conclusions in every corank (`Charts.polynomialConclusions_of_step`, `Charts.polynomialConclusions_of_pushStep`)
 - Statement F: quotient coordinates (`Model.PowerSeriesModel.IsQuotientCoordinates`) now also say that the image of the quotient polydisc over every big extension is a quotient polydisc, and the deck properties (`Model.PowerSeriesModel.DeckProperties`) now ask that, over a big extension, points with the same fibre norms be related by a unique deck transformation. Neither follows from the same fact over the smaller field. The top coordinates (`Model.PowerSeriesModel.isQuotientCoordinates_top`) give the new field.
 - Statement C, item SC7d part 1: the corank step `Charts.PushStepK₀` now asks for a Hensel push, with `Q(K₀)` in the henselization of `K(u)` rather than in `K(u)`, since the push map of the corank step sends Hensel roots outside `K(u)`; the Hensel push keeps hypothesis (H1) and every push is one (`Charts.Configuration.IsAlgPushOf`, `Charts.Configuration.IsPushOf.isAlgPushOf`, `Charts.subset_henselization`), and `Charts.pushStep_of_pushStepK₀` is unchanged.
 
