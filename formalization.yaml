@@ -103949,3 +103949,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-1e5a of the plan for the proof of Statement F (node F26). The closure of a set S in a valued field has at most (#S + aleph0) ^ aleph0 elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.prod_cons_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4a) of the plan for P2, the upstairs p-basis: The monomial of (u, v) with exponent (j, alpha) is u^j v^alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeff_expand_mul_X_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4a) of the plan for P2, the upstairs p-basis: For j, j'' < q, the coefficient of X^(q n + j) in expand_q(f) X^j'' is f_n if j'' = j and 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.eval₂_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4a) of the plan for P2, the upstairs p-basis: The value f(u) of a polynomial lies in the span over L^p of the monomials of (u, phi tau), for tau an absolute p-basis of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.eq_zero_of_sum_eval₂_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4a) of the plan for P2, the upstairs p-basis: If u is transcendental over K and tau is a p-basis of K, a relation sum_beta h_beta(u)^p (u, phi tau)^beta = 0 with polynomials h_beta has all h_beta = 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isAbsolutePBasis_cons
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4a) of the plan for P2, the upstairs p-basis: If u is transcendental over K, L = K(u) and tau is an absolute p-basis of K, then (u, phi tau) is an absolute p-basis of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_common_frac_denom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4a) of the plan for P2, the upstairs p-basis: Finitely many homogeneous fractions of D have a common homogeneous denominator outside y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.frac_mem_of_sum_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4a) of the plan for P2, the upstairs p-basis: At a homogeneous prime y, if a sum of homogeneous fractions of distinct weights lies in the maximal ideal of D_y, so does each of them. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.eval₂_residue_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4a) of the plan for P2, the upstairs p-basis: At a homogeneous prime y with a homogeneous unit upsilon t^e, e != 0, the residue of upsilon t^e is transcendental over the residue field of B_0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_eval₂_residue
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4a) of the plan for P2, the upstairs p-basis: For graded D with H_y in e Z and a homogeneous unit upsilon t^e, every element of the residue field of D_y is f(u)/g(u) with f, g polynomials over the residue field of B_0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isAbsolutePBasis_residue_cons
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4a) of the plan for P2, the upstairs p-basis: For graded D, homogeneous y, a homogeneous unit upsilon t^e with e != 0 and H_y in e Z, the residues of (upsilon t^e, b_0) form an absolute p-basis of the residue field of D_y when the residues of b_0 form one of the residue field of B_0. Axioms: propext, Classical.choice, Quot.sound.'
