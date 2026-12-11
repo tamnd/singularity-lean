@@ -26,6 +26,7 @@ import Singularity.Charts.Proof.LMField
 import Singularity.Charts.Proof.CorankZeroTight
 import Singularity.Charts.Proof.PolynomialPush
 import Singularity.Charts.Proof.LogJacBound
+import Singularity.Charts.Proof.PolynomialReduction
 
 /-!
 # The proof of Statement C
@@ -56,4 +57,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.LogJacBound`: a regular local chart `σ` of a full field with local monomialization has a uniform bound `ε ∈ (0, 1]` with `ε ≤ |logJac(σ, C')|` for monomial charts `C'` that dominate `σ` and have any given finite set among their adapted monomials, since logarithmic Jacobian matrices compose.
 * `Singularity.Charts.Proof.CorankZeroTight`: tightness in corank `0`. In a configuration of corank `0` with polynomial models, each formal flow has radius equal to its cap or is tight at its radius, by the corank drop, so with the base integrality the corank `0` case holds outright.
 * `Singularity.Charts.Proof.PolynomialPush`: the moves keep polynomial models. A polynomial model transports along an embedding and extends to a Gauss extension, so the corank step can be stated for configurations with polynomial models through Hensel pushes, and with the corank `0` case it gives conclusions in every corank.
+* `Singularity.Charts.Proof.PolynomialReduction`: the reduction of Statement C to the corank step with polynomial models. The configuration of a datum has polynomial models, so positive radii and conclusions with polynomial models give Statement C, and over a perfect field positive radii and `Charts.PolynomialPushStepK₀` give its perfect form.
 -/

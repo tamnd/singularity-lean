@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - New `Frames/FrameGluingStep`, part of item PC.4 of the proof of Statement P: the stable step `LinkFrame.StableStep`, Proposition 9.3.5 for stable ideals of the cube frames with (BG), Lemma 9.1.6(3) on the log regular locus, as a named hypothesis, and P1 (gluing, Question 11.3.4) for every frame system and for `frameSystemOf` from it, with the glued model `r = Q₁ (b^N)^M + Q₂ (a^N)^M` for the steps `Q₁ = step(s; a, b, t, a^N + b^N π)` and `Q₂ = step(t; a, b, s, b^N + a^N π)` (`FrameSystem.gluing_of_stableStep`, `frameSystemOf_gluing`) (#3263)
+- New `Charts/Proof/PolynomialReduction`, item SC21 of the proof of Statement C: the perfect form of Statement C from positive radii and the corank step with polynomial models (`Charts.stableChartPerfectInDim_of_polynomialPushStep`), through the reduction for configurations with polynomial models (`Charts.stableChartWith_of_polynomialConclusions`)
 
 ## 0.11.174 - 2026-12-11
 
