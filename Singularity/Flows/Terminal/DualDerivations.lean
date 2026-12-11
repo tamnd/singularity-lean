@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Terminal.JacobianInverse
+import Singularity.Flows.Terminal.KaehlerExpansion
 import Singularity.Flows.Terminal.Localization
 
 /-!
@@ -12,7 +13,7 @@ A step of the route from Statement F to Statement T (Question 25.2.2 of Volume 1
 
 ## Main definitions
 
-* `Singularity.HasBoundedDualDerivations v θ ρ A`: elements `τ_i ≠ 0` of `A` and derivations `D_i` of `K` that kill `k`, keep `A`, satisfy `D_i τ_j = δ_{ij}` and `D g = ∑_i D_i(g) D(τ_i)` for every derivation `D`, and are bounded: `|θ_m(D_i g)| ρ^m |τ_i| ≤ C ‖θ g‖_ρ` for `g ∈ A`.
+* `Singularity.HasBoundedDualDerivations v θ ρ A`: elements `τ_i ≠ 0` of `A` and derivations `D_i` of `K` that kill `k`, keep `A`, satisfy `D_i τ_j = δ_{ij}` and `D g = ∑_i D_i(g) D(τ_i)` for every derivation `D`, give the expansion `dg = ∑_i D_i(g) dτ_i` in `Ω_{A/k}` for `g ∈ A`, and are bounded: `|θ_m(D_i g)| ρ^m |τ_i| ≤ C ‖θ g‖_ρ` for `g ∈ A`.
 
 ## Main results
 
@@ -45,13 +46,14 @@ variable (v : Valuation K ℝ≥0) (θ : K →+* PowerSeries K) (ρ : ℝ≥0)
 
 * each `D_i` kills `k` and maps `A` into `A`, and `D_i τ_j = δ_{ij}`;
 * every derivation `D` of `K` is `D g = ∑_i D_i(g) D(τ_i)`;
+* `dg = ∑_i D_i(g) dτ_i` in `Ω_{A/k}` for `g ∈ A` (`Singularity.HasKaehlerExpansion`). Over `K` this follows from the previous clause, but in `Ω_{A/k}` it can fail by a torsion class. It makes a derivation of a quotient of `A` determined by its values on the images of the `τ_i`;
 * `|θ_m(D_i g)| ρ^m |τ_i| ≤ C ‖θ g‖_ρ` for `g ∈ A` and all `i` and `m`. -/
 def HasBoundedDualDerivations {k : Type*} [Field k] [Algebra k K] (A : Subalgebra k K) : Prop :=
   ∃ (n : ℕ) (τ : Fin n → K) (D : Fin n → Derivation ℤ K K) (C : ℝ≥0),
     (∀ i, τ i ∈ A) ∧ (∀ i, τ i ≠ 0) ∧ (∀ i j, D i (τ j) = if i = j then 1 else 0) ∧
     (∀ (D' : Derivation ℤ K K) (g : K), D' g = ∑ i, D i g * D' (τ i)) ∧
     (∀ i (c : k), D i (algebraMap k K c) = 0) ∧ (∀ i, ∀ g ∈ A, D i g ∈ A) ∧
-    ∀ g ∈ A, ∀ i (m : ℕ),
+    (∀ g ∈ A, HasKaehlerExpansion A τ D g) ∧ ∀ g ∈ A, ∀ i (m : ℕ),
       v (PowerSeries.coeff m (θ (D i g))) * ρ ^ m * v (τ i) ≤ C * familyGaussNorm v θ ρ g
 
 end Definition
@@ -104,16 +106,17 @@ theorem IsRingPBasis.derivFun_mem_indexZeroLocalization {k : Type*} [Field k] [A
   exact add_mem (mul_mem (le_indexZeroLocalization ha) (mul_mem (neg_mem (pow_mem hsi 2))
     (hA s hs))) (mul_mem hsi (hA a ha))
 
-/-- **Bounded dual derivations from a `p`-basis.** Over a perfect field `k`, if the members of a `p`-basis `τ` are nonzero elements of `A`, the derivations `∂_i` keep `A`, and `|θ_m(∂_i g)| ρ^m |τ_i| ≤ C ‖θ g‖_ρ` for `g ∈ A`, then `A` has bounded dual derivations at `ρ`. -/
+/-- **Bounded dual derivations from a `p`-basis.** Over a perfect field `k`, if the members of a `p`-basis `τ` are nonzero elements of `A`, the derivations `∂_i` keep `A`, every `g ∈ A` has `dg = ∑_i ∂_i(g) dτ_i` in `Ω_{A/k}`, and `|θ_m(∂_i g)| ρ^m |τ_i| ≤ C ‖θ g‖_ρ` for `g ∈ A`, then `A` has bounded dual derivations at `ρ`. -/
 theorem IsRingPBasis.hasBoundedDualDerivations {k : Type*} [Field k] [Algebra k K] [CharP k p]
     [PerfectRing k p] {n : ℕ} {τ : Fin n → K} (hτ : IsRingPBasis p τ) (hτ0 : ∀ i, τ i ≠ 0)
     {v : Valuation K ℝ≥0} {θ : K →+* PowerSeries K} {ρ : ℝ≥0} {A : Subalgebra k K} {C : ℝ≥0}
     (hτA : ∀ i, τ i ∈ A) (hA : ∀ i, ∀ g ∈ A, hτ.derivFun i g ∈ A)
+    (hK : ∀ g ∈ A, HasKaehlerExpansion A τ hτ.pderiv g)
     (hC : ∀ g ∈ A, ∀ i (m : ℕ), v (PowerSeries.coeff m (θ (hτ.derivFun i g))) * ρ ^ m * v (τ i) ≤
       C * familyGaussNorm v θ ρ g) :
     HasBoundedDualDerivations v θ ρ A :=
   ⟨n, τ, hτ.pderiv, C, hτA, hτ0, hτ.derivFun_coord, hτ.derivation_eq_sum,
-    hτ.derivFun_algebraMap, hA, hC⟩
+    hτ.derivFun_algebraMap, hA, hK, hC⟩
 
 end Derivations
 
