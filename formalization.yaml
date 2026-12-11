@@ -99801,6 +99801,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): Lemma 13.3.3(a) and (c): the ring of a regular local chart is the local ring of k[xi, theta], where theta is a root of G with |d_Y G| = 1 and every polynomial vanishing at (xi, theta) is a multiple of G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.shiftSubst
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): the substitution X_o to a_o + b_o X_(e0 o) from polynomials over k to polynomials over the integers {|x| <= 1} of Omega, for the unknowns of the lifting equations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.evalInt_shiftSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): the value of a substituted polynomial at v is the value of the polynomial at a + b v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.pderiv_shiftSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): the partial derivative of a substituted polynomial in X_j is b_o times the substitution of the partial derivative in X_o, with o = e0^(-1) j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.det_option_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): if K(none, m) + K(none, none) t_m = 0 for all m, then det K = K(none, none) det(K(m prime, m) + K(m prime, none) t_m), by column operations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.monoX
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): the monomial in the variables of the monomial coordinates z of a chart with a given exponent vector. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.aeval_monoX
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): the value of monoX at a point is the product of the coordinates of the point at the monomial variables raised to the exponents. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.monoX_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): monoX with exponent 0 is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.shiftSubst_monoX
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): when b equals a at the monomial variables, the substitution of a monomial is its value at a times the substitution with a = b = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_det_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): the Jacobian of the lifting equations at the base point has absolute value |det M|, for the log Jacobian matrix M of Definition 20.1.6, by the chain rule for the log-dual derivations of Lemma 13.3.6. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_coord_data
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): for a chart C dominated by C prime with ring the local ring of k[xi prime, theta prime], each coordinate of C is A z prime^(mu+) / (B z prime^(mu-)) with polynomials A, B over k, |B| = 1 and |n_l| |z prime^(mu-)| = |z prime^(mu+)|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_lift_of_dominates
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): SC-lift (b): a point Q of the ring of a regular local chart C near the inclusion, with |Q xi_l - xi_l| <= delta |n_l| and delta < |det M|^2, extends to the ring of a dominating regular local chart C prime with |Q prime xi prime_m - xi prime_m| <= eta |n prime_m|, eta |det M| <= delta and eta < 1, by the Newton method. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.mem_range_map_iff
       kind: theorem
       status: proved
