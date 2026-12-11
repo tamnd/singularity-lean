@@ -7599,6 +7599,86 @@ status:
       kind: statement
       status: open
       note: 'Milestone M5, issue #1435 (item C♭, stage 1). Statement C♭ over every perfect field of characteristic p, in transcendence degree at most n, with generic flows that fix k. This is a definition of a proposition.'
+    - name: Singularity.StableChartFlatFFiniteInDim
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Statement C♭ over every F-finite field of characteristic p, in transcendence degree at most n. This is a definition of a proposition.'
+    - name: Singularity.LinkInputsFlatOver
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Statements M_n(k), F_n(k) and C♭_n(k): the inputs at the link with Statement C♭ in place of Statement C.'
+    - name: Singularity.LinkInputsFlatFFinite
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Statements M, F and C♭ over every F-finite field of characteristic p, in dimension n.'
+    - name: Singularity.LinkInputsFlatFFinite.over
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). The inputs with Statement C♭ over F-finite fields give the inputs over each F-finite field.'
+    - name: Singularity.ChartNearFibreOfLinkInputsFlatOver
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Part (a) of Question 8.4.3 from Statements M, F and C♭. It is stronger than ChartNearFibreOfLinkInputsOver (audit, issue #1435, comment 7616726726). This is a definition of a proposition.'
+    - name: Singularity.ChartsOverBoxesOfLinkInputsFlatOver
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Part (b) of Question 8.4.3 from Statements M, F and C♭. It is stronger than ChartsOverBoxesOfLinkInputsOver (audit, issue #1435, comment 7616726726). This is a definition of a proposition.'
+    - name: Singularity.NewFlowOfLinkInputsFlatOver
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Part (c) of Question 8.4.3 from Statements M, F and C♭. It is stronger than NewFlowOfLinkInputsOver (audit, issue #1435, comment 7616726726). This is a definition of a proposition.'
+    - name: Singularity.ChartNearFibreOfLinkInputsFlatFFiniteInDim
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Part (a) of Question 8.4.3 from Statement C♭ over every F-finite field. This is a definition of a proposition.'
+    - name: Singularity.ChartsOverBoxesOfLinkInputsFlatFFiniteInDim
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Part (b) of Question 8.4.3 from Statement C♭ over every F-finite field. This is a definition of a proposition.'
+    - name: Singularity.NewFlowOfLinkInputsFlatFFiniteInDim
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Part (c) of Question 8.4.3 from Statement C♭ over every F-finite field. This is a definition of a proposition.'
+    - name: Singularity.FramePatchingCodimFlatOver
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). The restated Statement P_n(k) (node SG0V10110G) with Statement C♭ in place of Statement C. Its body is that of FramePatchingCodimOver, and it is stronger than FramePatchingCodimOver (audit, issue #1435, comment 7616726726). This is a definition of a proposition.'
+    - name: Singularity.LinkPatchingFlatInDim
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). The patching at the link with Statement C♭: Statements M, F and C♭ over F-finite fields give strong resolution of integral varieties of dimension at most n over F-finite fields. It is stronger than LinkPatchingInDim (audit, issue #1435, comment 7616726726).'
+    - name: Singularity.LinkInputsFlatGiveGlobalRFFiniteInDim
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Statements M, F and C♭ over F-finite fields give global property (R) for the trivial frames. It is stronger than LinkInputsGiveGlobalRFFiniteInDim (audit, issue #1435, comment 7616726726).'
+    - name: Singularity.globalRTrivialInDim_of_framePatchingCodimFlatOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Theorem 11.2.4 for the trivial frames from the restated Statement P with Statement C♭.'
+    - name: Singularity.linkInputsFlatGiveGlobalR_of_framePatchingCodimFlat
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). The restated Statement P with Statement C♭ over every F-finite field gives LinkInputsFlatGiveGlobalRFFiniteInDim.'
+    - name: Singularity.propertyRAtInDim_of_linkInputsFlatOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Parts (a), (b) and (c) of Question 8.4.3 from Statement C♭ give property (R) at every valuative point.'
+    - name: Singularity.linkPatchingFlatInDim_of_globalR
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). LinkInputsFlatGiveGlobalRFFiniteInDim and Theorem 12.3.1 give LinkPatchingFlatInDim.'
+    - name: Singularity.linkPatchingFlatInDim_of_statements
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Corollary 8.5.2 with Statement C♭: parts (a), (b) and (c) of Question 8.4.3 from Statement C♭ and Statement P give LinkPatchingFlatInDim.'
+    - name: Singularity.resolution_of_framePatchingCodimFlatOver_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Theorem 22.1.1 over an F-finite field from Statements M, F, C♭ and the restated Statement P with Statement C♭.'
+    - name: Singularity.resolution_of_perfect_of_codimPatchingFlat_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C♭, stage 2). Theorem 22.1.3 over a perfect field from Statements F, C♭ and the restated Statement P with Statement C♭; Statement X is supplied by statementX_of_perfect. It is resolution_of_perfect_of_codimPatching_charP with hC weakened to Statement C♭ and hP strengthened to FramePatchingCodimFlatOver. Whether the headline switches to it is not yet decided.'
     - name: Singularity.Charts.IsIsometricEmbedding
       kind: definition
       status: proved

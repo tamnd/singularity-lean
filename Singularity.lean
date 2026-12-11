@@ -11,6 +11,7 @@ import Singularity.Statements.Monomialization
 import Singularity.Statements.Flow
 import Singularity.Statements.StableChart
 import Singularity.Statements.StableChartFlat
+import Singularity.Statements.LinkInputsFlat
 import Singularity.Statements.StableChartThick
 import Singularity.Statements.LinkInputs
 import Singularity.Statements.PatchedKernels
