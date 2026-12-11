@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- New `Frames/FrameGluingStep`, part of item PC.4 of the proof of Statement P: the stable step `LinkFrame.StableStep`, Proposition 9.3.5 for stable ideals of the cube frames with (BG), Lemma 9.1.6(3) on the log regular locus, as a named hypothesis, and P1 (gluing, Question 11.3.4) for every frame system and for `frameSystemOf` from it, with the glued model `r = Q₁ (b^N)^M + Q₂ (a^N)^M` for the steps `Q₁ = step(s; a, b, t, a^N + b^N π)` and `Q₂ = step(t; a, b, s, b^N + a^N π)` (`FrameSystem.gluing_of_stableStep`, `frameSystemOf_gluing`) (#3263)
+
 ## 0.11.174 - 2026-12-11
 
 Statement P now has condition (V5) for G(A) over an F-finite field with no open hypothesis, and lifts integral flows to normalized blowups along stable ideals. Statement C finishes the corank zero case, gains local monomialization of the field of a datum and the Hensel push, and reduces every corank to the polynomial push step. Statement F restates its hulls over the fibre restriction shrunk to a radius, replaces a false field of the Taylor data, and proves the limit linear part of the initial model and an orthonormal p-basis for the closure of an invariant localization. Statement T gains the translation slightly above the radius. Statement M gains the Taylor map along the z_i line and the unit Hensel datum of the outside descent.
