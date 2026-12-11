@@ -101613,6 +101613,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-twistext). Volume 10, Lemma 21.1.7(b) and Section 21.3: over a large Omega, for a Gauss tuple a of radius 1 over F with trdeg at most aleph0, a generic flow g over (F, a), a Gauss tuple b of positive radii c over F(a) and an automorphism phi of the c-polydisc with coefficients in the henselization of F(a), a is a Gauss tuple over F(b) and some generic flow over (F(b), a) agrees with g on the henselization of F(a) and sends b to phi(b), step 1 of the twisted Lemma F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval_update_add_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma Fib). Volume 10, Section 21.3: for a tuple z = (z_0, ..., z_e) over an algebraically closed residue field and s with |s| < |z_0 - phi| for every phi algebraic over F(z_1, ..., z_e), |p(z_0 + s, z_1, ..., z_e)| = |p(z)| for every polynomial p with coefficients in F, so the shift of z_0 by s keeps the type of z over F. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.TendsToZero.exists_hasValuedSum
       kind: theorem
       status: proved
