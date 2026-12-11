@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Level.Isometric.Automorphism
+import Singularity.Flows.Proof.Level.Isometric.Projection
 
 /-!
 # The Jacobian of the full hull chart
@@ -69,9 +70,6 @@ variable {S : PowerSeriesModel p w η t j} {hj : j ≤ n} {W : Fin j → MvPower
 namespace TaylorData
 
 variable (Y : L.TaylorData)
-
-theorem constantCoeff_base (i : Fin j) : constantCoeff (Y.base i) = 0 := by
-  rw [Y.base_eq, map_sub, Y.constantCoeff_taylor, constantCoeff_C, sub_self]
 
 /-- The tangent variable of the base member `t_i`, `i < j`. -/
 def baseVar (h : j ≤ n) (i : Fin j) : Fin n ⊕ Fin 0 :=
