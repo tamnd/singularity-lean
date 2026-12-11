@@ -4,15 +4,29 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.173 - 2026-12-11
+
+Statement F now reduces the isometric level input to twelve named steps, proves the existence of a separating flow from a pre-arc modulo two large field inputs, and gains the first step of the initial model, the Teichmuller lift and division with bounds for restricted series. Statement C gains the corank drop under a push, polynomial models for the data, the presentation of a chart ring and the base integrality in corank zero. Statement T gains the coefficient field of the slice. Statement M gains the ascent along the etale generator, and its reduced factorization is restated in the weaker form that holds. Statement P gains the integrality field of the chain conditions and the chain conditions of a closure frame under one radius hypothesis and the control form of slice gluing.
+
 ### Added
+
+- Statement F: the state frame of the initial model, the Teichmuller iteration along an orthonormal p-basis and the Teichmuller lift (ExistsTeichmullerLift), one round of division with bounds in restricted series, the residue action and lifts for the orthonormal localization, the reduction of the isometric level input to twelve named steps, and a separating flow from a pre-arc with large residue field with the limit isometry and Theorem 5.3.7 in a large field as hypotheses (F19 part 1, F37L-4 parts 1 and 2, F37L part 3a, F37L-2 part 1, F26 part 0, F38 part 4b; #3228, #3225, #3238, #3233, #3236, #3237, #3235).
+- Statement C: the presentation of a chart ring by a root of a polynomial with a unit derivative, polynomial models for the configuration of a datum, the corank drop under a push just above the radius, and the base integrality in corank zero (SC-lift part (b) first half, SC7c, SC-drop, SC-base; #3231, #3232, #3240, #3243).
+- From Statement F to Statement T: the inverse of the Jacobian of a flow near its radius, with bounds on its entries, and the coefficient field of the slice of a Weierstrass divisor as a Teichmuller section at a contracting radius (T4 part 3c-2b, T6b part 2; #3242, #3244).
+- Statement M: the ascent of a chart along the etale generator (O6 part 4; #3229).
+- Statement P: the integrality field of the chain conditions, with scaled integral flows and local p-bases, the chain conditions of a closure frame assuming only radii of the form e^(-N), and the control form of slice gluing (PC.1f, PC.3c, PC.5c part 1; #3230, #3241, #3245).
+
+### Changed
+
+- Statement F: the limit substitution of the initial model has the form G = D_e(U) for some 1 < e at most c, since c-automorphisms are not closed under composition (#3234).
+- Statement M: HasReducedFactorization replaces HasExactReducedFactorization, which forced an exact identity; the factor is now asked to be a unit in every chart where the other factors are monomials (#3239).
+
+### Details
 
 - New `Charts/Proof/CorankDrop`, item SC-drop of the proof of Statement C: the corank drops under a push past the radius. A formal flow with a polynomial model whose radius is below its cap and which is not tight at its radius pushes its field, along a Gauss element of a suitable radius just above the radius, to a field of smaller corank (`Charts.FormalFlow.corank_push_lt`, `Charts.FormalFlow.corank_push_lt_of_model`) (#3240)
 - New `Flows/Proof/Model/StateFrame`, item F19 of the proof of Statement F, part 1: step 1 of the initial model, a state frame from an initial-form p-basis with lifts of its residue part, extended to a p-basis that is a separating transcendence basis (`Model.existsInitialStateFrame`, `Model.isGradedPBasis_of_isInitialFormPBasis`, `Model.exists_isTranscendenceBasis_append`) (#3228)
 - New `Charts/Proof/DatumPolynomialModel`, item SC7c of the proof of Statement C: the configuration of a datum has polynomial models, hypothesis (H5'') (`Charts.Datum.hasPolynomialModels_toConfiguration`), from a polynomial model built from a regular local chart and the element `θ` of Lemma 13.3.3(c) (`Charts.IsRegularLocalChart.hasPolynomialModel_of_coord`); the predicate `Charts.FormalFlow.IsPolynomialModel` names the model `(t, θ, P)` of hypothesis (H5'') (`Charts.FormalFlow.hasPolynomialModel_iff`).
 - New `Flows/Proof/Level/IsometricDefs`, item F26 of the proof of Statement F, part 0: the input `Model.ExistsIsometricLevel` of the descent from twelve steps stated as propositions (`Model.IsometricLevelSteps`) and the hulls of models (`Model.existsIsometricLevel_of_steps`). The level data are assembled from the generic point of a level in a big extension (`Model.LevelTower`) and its Taylor data (`Model.LevelTower.TaylorData.toLevelData`), after a base change of the model to a big extension in which the image of `K` is small.
-
-### Changed
-
 - Statement F: step 5 of the initial model, ExistsLimitSubstitution, is restated in a lossy form, with G = D_c'(U) for some 1 < c' ≤ c and a c-automorphism U, since c-automorphisms are not closed under composition and the old route through decreasing sets fails; initialModel_of_steps is proved again from the new form (#3234).
 
 ## 0.11.172 - 2026-12-11
