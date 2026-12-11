@@ -4987,6 +4987,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F, in the two-field form of part 1a of step F26-1. Between two large valued fields over k of characteristic p whose residue fields have the same transcendence degree over the residues of k, an isometric k-embedding of an intermediate field of smaller transcendence degree extends to an isometric k-isomorphism.'
+    - name: Singularity.LargeField.valuation_div_sub_div_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: if a'' is within less than v(a) of a and b'' within less than v(b) of b, then a''/b'' is within less than v(a/b) of a/b.'
+    - name: Singularity.LargeField.valuation_pow_sub_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: if x'' is within less than v(x) of x, then x''^i is within less than v(x)^i of x^i.'
+    - name: Singularity.LargeField.exists_extend_simple
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: a map tau of a field F into P extends to F(x) with x sent to x'' and every nonzero element moved by less than its absolute value, when G^tau(x'') vanishes with G(x) and is otherwise within less than v(G(x)) of G(x).'
+    - name: Singularity.LargeField.eval₂_close_of_gauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: when tau moves nonzero elements of F by less than their absolute value and x'' is close to x, a polynomial with the Gauss formula at x has G^tau(x'') close to G(x), and zero when G(x) is zero.'
+    - name: Singularity.LargeField.exists_extend_of_gauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: the close extension of tau to F(x) when every polynomial reduces to one with the Gauss formula at x, with the same values at x and, after tau, at x''.'
+    - name: Singularity.LargeField.valuation_aeval_eq_sup_of_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: the Gauss formula at an element of absolute value 1 whose residue is a root of no nonzero polynomial of degree less than N over the residues of F, for polynomials of degree less than N.'
+    - name: Singularity.LargeField.valuation_aeval_eq_sup_of_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: the Gauss formula at an element x such that no v(x)^i with 0 < i < N is a value of F, for polynomials of degree less than N.'
+    - name: Singularity.LargeField.exists_root_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. For the homogeneity lemma: in an algebraically closed valued field, a monic polynomial with coefficients of absolute value at most 1 whose value at y has absolute value less than 1 has a root within less than 1 of y.'
     - name: Singularity.LargeField.trdeg_eq_cardinalMk
       kind: theorem
       status: proved
