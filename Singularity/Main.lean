@@ -446,6 +446,7 @@ import Singularity.Valuation.SchemeModelLimit
 import Singularity.Valuation.SchemeModelDirected
 import Singularity.Frames.NonValuativePatching
 import Singularity.Frames.FrameGluingSum
+import Singularity.Frames.FrameGluingStep
 import Singularity.Frames.FrameSliceCoeff
 import Singularity.Frames.FrameSliceGauss
 import Singularity.Frames.FrameSliceStable
