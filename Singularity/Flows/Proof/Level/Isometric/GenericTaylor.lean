@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Level.IsometricDefs
 import Singularity.Flows.Proof.Level.Isometric.TaylorMap
+import Mathlib.Algebra.CharP.Subring
 
 /-!
 # The Taylor formula at the generic point
@@ -188,7 +189,7 @@ omit [Fintype σ] [DecidableEq σ] [Fact p.Prime] [PerfectRing P p] in
 theorem charP_unitBoundedSubring : CharP (unitBoundedSubring σ w) p :=
   have : CharP (MvPowerSeries σ P) p :=
     charP_of_injective_ringHom (C_injective (σ := σ) (R := P)) p
-  CharP.subring' _ p _
+  CharP.subring' (MvPowerSeries σ P) p _
 
 /-- The exponent `c ∈ {0, …, p - 1}^σ` as a finitely supported function. -/
 def finExponent (c : σ → Fin p) : σ →₀ ℕ :=
@@ -222,6 +223,7 @@ theorem coeff_pthRootPart (c : σ → Fin p) (f : MvPowerSeries σ P) (u : σ �
     coeff u (pthRootPart p c f) = (frobeniusEquiv P p).symm (coeff (p • u + finExponent c) f) :=
   rfl
 
+omit [DecidableEq σ] in
 theorem pthRootPart_pow (c : σ → Fin p) (f : MvPowerSeries σ P) :
     pthRootPart p c f ^ p = expand p (Fact.out : p.Prime).ne_zero (coeffPart p c f) := by
   rw [← map_frobenius_expand p (Fact.out : p.Prime).ne_zero, map_expand]
@@ -270,6 +272,7 @@ theorem valuation_le_max_pow (w : Valuation P ℝ≥0) (b : P) :
     rw [map_pow]
     exact le_self_pow₀ h.le (Fact.out : p.Prime).ne_zero
 
+omit [DecidableEq σ] in
 /-- The parts `g_c` of a series bounded on the closed unit polydisc are bounded. -/
 theorem isUnitBounded_pthRootPart (c : σ → Fin p) {f : MvPowerSeries σ P} (hf : IsUnitBounded w f) :
     IsUnitBounded w (pthRootPart p c f) := by
