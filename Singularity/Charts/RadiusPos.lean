@@ -276,7 +276,7 @@ end Charts
 
 open Charts
 
-/-- Statement C over F-finite fields in every transcendence degree answers Question 21.3.1 positively (Volume 10, Section 21.1, the discussion of (H2)): a finitely generated subfield `K` has finite transcendence degree `n`, and Corollary 21.1.5 in degree `n` applies. -/
+/-- Statement C over F-finite fields in every transcendence degree answers Question 21.3.1 positively (Volume 10, Section 21.1, the discussion of (H2)): a finitely generated subfield `K` has finite transcendence degree `n`, and Corollary 21.1.5 in degree `n` applies. The question is now proved outright by `questionRadiusPos`, without Statement C. -/
 theorem questionRadiusPos_of_stableChartFFiniteInDim {p : ℕ} [Fact p.Prime]
     (h : ∀ n, StableChartFFiniteInDim.{u} p n) : QuestionRadiusPos.{u} p := by
   intro k _ _ hk κ _ _ _ h0 h1 K hfg hfull hlm C hσ l α hα

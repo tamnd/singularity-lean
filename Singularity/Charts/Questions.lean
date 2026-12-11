@@ -33,7 +33,7 @@ namespace Singularity
 
 open Charts
 
-/-- Question 21.3.1 (positive radii), open in the book. Let `k` be F-finite and `K ⊆ Ω` a subfield finitely generated over `k`, full, with local monomialization at all embeddings. Is every coordinate translation `α` of a regular local chart of `K` norm-nonincreasing at some `s > 0`, that is, does it have positive radius? -/
+/-- Question 21.3.1 (positive radii), open in the book and proved here by `questionRadiusPos` (Section 21.3, Steps 3 to 5). Let `k` be F-finite and `K ⊆ Ω` a subfield finitely generated over `k`, full, with local monomialization at all embeddings. Is every coordinate translation `α` of a regular local chart of `K` norm-nonincreasing at some `s > 0`, that is, does it have positive radius? -/
 def QuestionRadiusPos (p : ℕ) [Fact p.Prime] : Prop :=
   ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
     ∀ (κ : Type u) [Field κ] [IsAlgClosed κ] [Algebra k κ],
