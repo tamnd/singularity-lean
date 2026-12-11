@@ -99833,6 +99833,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.1) of the plan for P2, monomials go to monomials (Step 1 of the proof of (G)): let phi : A -> B be a local map of local rings with log charts for P_A and P_B, with B Noetherian of characteristic p, such that P_B lies in the radical of P_A B. Then there are a monoid map h : Q_A -> Q_B with h(a) nonzero for a nonzero and units eps_a of B with phi(x^a) = eps_a y^(h(a)). From Lemma 9.1.8 of Volume 10 of the handbook. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.IsLeadingInjective
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.2) of the plan for P2, Lemma V (Step 2 of the proof of (G)): the comparison condition for a ring map phi : A -> B with phi(x^a) = eps_a y^(h(a)): for every finite set of exponents a with the same image h(a) and coefficients r_a not all in the boundary ideal of A, the sum of eps_a phi(r_a) is not in the boundary ideal of B. It says that phi is injective on leading forms.'
+    - name: Singularity.LogChart.level_map_eq_of_isLeadingInjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.2) of the plan for P2, Lemma V (Step 2 of the proof of (G)): under the comparison condition, v_l(phi f) = v_mu(f) for every positive integral form l of Q_B and mu = l o h on Q_A, for Noetherian local rings of characteristic p. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.isLeadingInjective_of_level_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.2) of the plan for P2, Lemma V (Step 2 of the proof of (G)): if phi is injective and v_l(phi f) = v_mu(f) for all nonzero f at one positive integral form l with mu = l o h, then the comparison condition holds. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.level_map_eq_of_level_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.2) of the plan for P2, Lemma V (Step 2 of the proof of (G)): for an injective map phi of Noetherian local rings of characteristic p with log charts, phi(x^a) = eps_a y^(h(a)) and h(a) nonzero for a nonzero, equality of the monomial points at one positive integral weight gives equality at every positive integral weight. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel
       kind: definition
       status: proved
