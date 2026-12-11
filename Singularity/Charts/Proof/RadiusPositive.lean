@@ -1,0 +1,130 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Charts.GaussRadius
+import Singularity.Charts.Proof.LMField
+import Singularity.Charts.Proof.NearLift
+import Singularity.Charts.Proof.TranslationPoint
+
+/-!
+# The translations of a datum have positive radius
+
+Question 21.3.1 of Volume 10 for the fields of Statement C, and part 3 of plan item SC-pos of #1435: every coordinate translation `α` of a regular local chart `σ` of a full field `L` with local monomialization is norm-nonincreasing at some radius `s > 0`. So the hypothesis `Charts.TranslationsHavePositiveRadius` of the reduction of Statement C to configurations holds for every class of isometric flows, in particular for the flows that fix `k` and for the flows near the identity on `k`.
+
+**The proof** (Section 21.3, Steps 3 to 5). Let `R` be the ring of `σ`.
+1. The uniform bound on the logarithmic Jacobians (`Charts.IsRegularLocalChart.exists_logJac_bound`) gives `ε ∈ (0, 1]`. Put `s = ε^2 / 2`, so `0 < s < ε^2 ≤ ε ≤ 1`.
+2. Take a Gauss element `b` of radius `s` over `L` (Theorem 5.2.6, `Charts.exists_isGaussTuple`), and the point `Q_b : R → Ω`, `Q_b(f) = Σ_e coeff_e α(f) b^e` (`Charts.IsCoordinateTranslation.point`). It moves each `f ∈ R` by less than `1` and each coordinate `ξ_m` by at most `s |n_m|`.
+3. The lifting of near points (`Charts.exists_lift_of_near`) extends `Q_b` to `L` with `|Q_b f - f| ε ≤ s |f|`, so `|Q_b f - f| ≤ |f|` and `|Q_b f| ≤ |f|` on `R`.
+4. Since `b` is a Gauss element, `|coeff_e α(f)| s^e ≤ |Q_b f| ≤ |f|` on `R`, and `L` is the fraction field of `R`, so `α` is norm-nonincreasing at `s` (Lemma 20.1.9(b)).
+
+For a datum, the field `K = K₀(T)` is full by (H2), has local monomialization when the flows are isometric (`Charts.Datum.IsDatum.hasLM_field`), and its translations are coordinate translations of regular local charts by (H5).
+
+## Main results
+
+* `Charts.IsCoordinateTranslation.isNormNonincreasingAt_of_ring`: it is enough to test norm-nonincreasing on the ring of the chart.
+* `Charts.IsCoordinateTranslation.exists_isNormNonincreasingAt`: a coordinate translation of a regular local chart of a full field with local monomialization has positive radius.
+* `Charts.translationsHavePositiveRadius`: the translations of data have positive radius for every class of isometric flows.
+* `Charts.translationsHavePositiveRadius_groundFixingFlows`, `Charts.translationsHavePositiveRadius_nearIdentityFlows`: the two classes of Statement C.
+-/
+
+open NNReal Cardinal
+
+universe u
+
+namespace Singularity.Charts
+
+open Monomialization
+
+variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
+  {L : IntermediateField k (HahnSeries ℝ κ)} {σ : Chart k κ} {l : σ.Idx}
+  {α : L →ₐ[k] PowerSeries L}
+
+namespace IsCoordinateTranslation
+
+/-- **Lemma 20.1.9(b) on the ring of a chart.** If `|coeff_e α(f)| ρ^e ≤ |f|` for all `f` in the ring `R` of a regular local chart of `L`, then `α` is norm-nonincreasing at `ρ`, since `L` is the fraction field of `R`. -/
+theorem isNormNonincreasingAt_of_ring (hσ : IsRegularLocalChart L σ)
+    (h : IsCoordinateTranslation L σ l α) {ρ : ℝ≥0}
+    (hR : ∀ (f : σ.ring) (e : ℕ),
+      absVal (seriesCoeff L α e f) * ρ ^ e ≤ absVal (f : HahnSeries ℝ κ)) :
+    IsNormNonincreasingAt L α ρ := by
+  set D : Subalgebra k L := σ.ring.comap L.val
+  have hD : ∀ g : D, ((g : L) : HahnSeries ℝ κ) ∈ σ.ring := fun g => g.2
+  have : FaithfulSMul D L := (faithfulSMul_iff_algebraMap_injective _ _).2 fun a b hab =>
+    Subtype.ext hab
+  have : IsFractionRing D L := IsFractionRing.of_field _ _ fun z => by
+    obtain ⟨a, ha, b, hb, -, hz⟩ := hσ.model.2.2.1 z z.2
+    refine ⟨⟨⟨a, hσ.model.localRing_subset (mem_localRing_of_mem ha)⟩, mem_localRing_of_mem ha⟩,
+      ⟨⟨b, hσ.model.localRing_subset (mem_localRing_of_mem hb)⟩, mem_localRing_of_mem hb⟩,
+      Subtype.ext ?_⟩
+    rw [IntermediateField.coe_div]
+    exact hz
+  exact h.isNormNonincreasingAt_of_isFractionRing D fun g e => hR ⟨_, hD g⟩ e
+
+/-- **Question 21.3.1 for full fields with local monomialization** (Section 21.3, Steps 3 to 5). A coordinate translation `α` of a regular local chart of a full field `L` with local monomialization is norm-nonincreasing at some radius `s > 0`, when `trdeg_k κ` exceeds `ℵ₀` and `#k`. -/
+theorem exists_isNormNonincreasingAt (h0 : ℵ₀ < Algebra.trdeg k κ)
+    (h1 : #k < Algebra.trdeg k κ) (hLM : HasLM L) (hfull : IsFull L)
+    (hσ : IsRegularLocalChart L σ) (h : IsCoordinateTranslation L σ l α) :
+    ∃ s : ℝ≥0, 0 < s ∧ IsNormNonincreasingAt L α s := by
+  obtain ⟨ε, hε0, hε1, hε⟩ := hσ.exists_logJac_bound hLM hfull
+  set s : ℝ≥0 := ε ^ 2 / 2 with hs
+  have hs0 : 0 < s := by positivity
+  have hsε2 : s < ε ^ 2 := NNReal.half_lt_self (pow_pos hε0 2).ne'
+  have hε2 : ε ^ 2 ≤ ε := by
+    rw [sq]
+    exact mul_le_of_le_one_right' hε1
+  have hsε : s ≤ ε := hsε2.le.trans hε2
+  have hs1 : s < 1 := hsε2.trans_le (hε2.trans hε1)
+  have hL : Algebra.trdeg k L ≤ ℵ₀ := by
+    rw [← hσ.card_eq_trdeg]
+    exact natCast_lt_aleph0.le
+  obtain ⟨ω, hω⟩ := exists_isGaussTuple h0 h1 hL (fun _ : Fin 1 => s) fun _ => hs0
+  set b : HahnSeries ℝ κ := HahnSeries.single (-Real.log s) (ω 0) with hbdef
+  have hu : IsGaussTuple L (fun _ : Fin 1 => b) fun _ => s := by
+    have : (fun _ : Fin 1 => b) = fun i => HahnSeries.single (-Real.log s) (ω i) :=
+      funext fun i => by rw [Fin.fin_one_eq_zero i]
+    rw [this]
+    exact hω
+  have hbs : absVal b = s := hu.absVal_eq 0
+  have hb : absVal b < 1 := hbs ▸ hs1
+  obtain ⟨Q', hQ'R, hQ'⟩ := exists_lift_of_near hσ hε0 hε1 hε hsε2 (point hσ h hb)
+    (absVal_point_sub_lt_one hσ h hb) fun m hm => absVal_point_coord_sub_le hσ h hb hbs.le m hm
+  have hRL : ∀ f ∈ σ.ring, f ∈ L := fun f hf => hσ.model.localRing_subset hf
+  refine ⟨s, hs0, isNormNonincreasingAt_of_ring hσ h fun f e => ?_⟩
+  -- `|Q_b f - f| ≤ |f|`
+  have hsub : absVal (point hσ h hb f - (f : HahnSeries ℝ κ)) ≤ absVal (f : HahnSeries ℝ κ) := by
+    have h2 := hQ' ⟨f, hRL f f.2⟩
+    rw [hQ'R f f.2 (hRL f f.2)] at h2
+    refine le_of_mul_le_mul_right ?_ hε0
+    calc absVal (point hσ h hb f - (f : HahnSeries ℝ κ)) * ε
+        ≤ s * absVal (f : HahnSeries ℝ κ) := h2
+      _ ≤ ε * absVal (f : HahnSeries ℝ κ) := mul_le_mul_of_nonneg_right hsε zero_le
+      _ = absVal (f : HahnSeries ℝ κ) * ε := mul_comm _ _
+  have hle : absVal (point hσ h hb f) ≤ absVal (f : HahnSeries ℝ κ) := by
+    rw [← sub_add_cancel (point hσ h hb f) (f : HahnSeries ℝ κ)]
+    exact (Valuation.map_add _ _ _).trans (max_le hsub le_rfl)
+  exact (absVal_seriesCoeff_mul_le_point hσ h hb hu f e).trans hle
+
+end IsCoordinateTranslation
+
+/-- **The translations of data have positive radius** (Question 21.3.1 for the fields of Statement C). For every class `G` of isometric automorphisms of `Ω`, each translation `α_l` of a datum is norm-nonincreasing at some `s > 0`. The field `K` of the datum is full by (H2), it has local monomialization (`Charts.Datum.IsDatum.hasLM_field`), and `α_l` is a coordinate translation of the regular local chart `σ_l` by (H5). -/
+theorem translationsHavePositiveRadius {n : ℕ}
+    {G : ∀ (κ : Type u) [Field κ] [Algebra k κ], (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+    (hG : ∀ (κ : Type u) [Field κ] [Algebra k κ] (g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ),
+      G κ g → IsIsometric g) :
+    TranslationsHavePositiveRadius k n G := by
+  intro κ _ _ _ h₀ hcard D hD l
+  exact (hD.translation l).exists_isNormNonincreasingAt h₀ hcard (hD.hasLM_field (hG κ))
+    hD.full (hD.chart l)
+
+/-- The translations of data have positive radius for the generic flows that fix `k`, those of the perfect form of Statement C. -/
+theorem translationsHavePositiveRadius_groundFixingFlows {n : ℕ} :
+    TranslationsHavePositiveRadius k n (groundFixingFlows k) :=
+  translationsHavePositiveRadius fun _ _ _ _ hg => hg.1
+
+/-- The translations of data have positive radius for the generic flows near the identity on `k`, those of the F-finite form of Statement C. -/
+theorem translationsHavePositiveRadius_nearIdentityFlows {n : ℕ} :
+    TranslationsHavePositiveRadius k n (nearIdentityFlows k) :=
+  translationsHavePositiveRadius fun _ _ _ _ hg => hg.1
+
+end Singularity.Charts

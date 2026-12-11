@@ -101877,3 +101877,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O7. Volume 10, Statement 16.5.6 of the handbook, Statement O over a perfect field k of characteristic p in every transcendence degree d, from statementOIn_of_isAlgClosed and Proposition 14.1.1(a). The proof does not use that k is perfect. It discharges Statement O in the forms of items M1 and M2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.isNormNonincreasingAt_of_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Lemma 20.1.9(b): a coordinate translation is norm-nonincreasing at rho once the bound holds on the ring of its regular local chart, whose fraction field is L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.exists_isNormNonincreasingAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Question 21.3.1 and Section 21.3, Steps 3 to 5: a coordinate translation of a regular local chart of a full field with local monomialization is norm-nonincreasing at some s > 0, through the point Q_b at a Gauss element of radius s below epsilon squared and the lifting of near points. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.translationsHavePositiveRadius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Question 21.3.1 for Statement C: for every class of isometric flows the translations of data have positive radius, since the field of a datum is full and has local monomialization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.translationsHavePositiveRadius_groundFixingFlows
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Question 21.3.1: positive radii of the translations of data for the generic flows that fix k, of the perfect form of Statement C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.translationsHavePositiveRadius_nearIdentityFlows
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Question 21.3.1: positive radii of the translations of data for the generic flows near the identity on k, of the F-finite form of Statement C. The axioms are propext, Classical.choice and Quot.sound.'
