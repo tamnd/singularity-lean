@@ -6,6 +6,7 @@ import Singularity.Charts.GaussRadius
 import Singularity.Charts.Proof.LMField
 import Singularity.Charts.Proof.NearLift
 import Singularity.Charts.Proof.TranslationPoint
+import Singularity.Charts.Questions
 
 /-!
 # The translations of a datum have positive radius
@@ -26,6 +27,7 @@ For a datum, the field `K = K₀(T)` is full by (H2), has local monomialization 
 * `Charts.IsCoordinateTranslation.exists_isNormNonincreasingAt`: a coordinate translation of a regular local chart of a full field with local monomialization has positive radius.
 * `Charts.translationsHavePositiveRadius`: the translations of data have positive radius for every class of isometric flows.
 * `Charts.translationsHavePositiveRadius_groundFixingFlows`, `Charts.translationsHavePositiveRadius_nearIdentityFlows`: the two classes of Statement C.
+* `questionRadiusPos`: Question 21.3.1 has a positive answer, `QuestionRadiusPos p`.
 -/
 
 open NNReal Cardinal
@@ -128,3 +130,14 @@ theorem translationsHavePositiveRadius_nearIdentityFlows {n : ℕ} :
   translationsHavePositiveRadius fun _ _ _ _ hg => hg.1
 
 end Singularity.Charts
+
+namespace Singularity
+
+open Charts
+
+/-- **Question 21.3.1** of Volume 10 has a positive answer (Section 21.3, Steps 3 to 5), with no hypothesis beyond those of the question: every coordinate translation of a regular local chart of a full subfield `K ⊆ Ω` with local monomialization at all embeddings is norm-nonincreasing at some `s > 0`, so has positive radius (`Charts.IsCoordinateTranslation.exists_isNormNonincreasingAt`). The F-finiteness of `k` and the finite generation of `K` are not used, and local monomialization at all embeddings is used only at the identity embedding (`Charts.HasLMAtAllEmbeddings.hasLM`). -/
+theorem questionRadiusPos {p : ℕ} [Fact p.Prime] : QuestionRadiusPos.{u} p := by
+  intro k _ _ _ κ _ _ _ h0 h1 K _ hfull hlm C hσ l α hα
+  exact hα.exists_isNormNonincreasingAt h0 h1 hlm.hasLM hfull hσ
+
+end Singularity

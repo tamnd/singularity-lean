@@ -7557,8 +7557,8 @@ status:
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1 of the handbook: a nonzero constant c of kappa has absolute value 1 in the Hahn field, so the absolute value is trivial on the constants.'
     - name: Singularity.QuestionRadiusPos
       kind: statement
-      status: open
-      note: 'Milestone M5, issue #1435. Volume 10, Question 21.3.1 with a positive answer: over an F-finite k, every coordinate translation of a regular local chart of a finitely generated full subfield K with LM at all embeddings is norm-nonincreasing at some s > 0, so has positive radius. This is a definition of a proposition. Statement C in every degree implies it (questionRadiusPos_of_stableChartFFiniteInDim, #1435).'
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Question 21.3.1 with a positive answer: over an F-finite k, every coordinate translation of a regular local chart of a finitely generated full subfield K with LM at all embeddings is norm-nonincreasing at some s > 0, so has positive radius. This is a definition of a proposition. Statement C in every degree implies it (questionRadiusPos_of_stableChartFFiniteInDim, #1435). Answered yes by Singularity.questionRadiusPos (#1435, item SC-pos).'
     - name: Singularity.QuestionShift
       kind: statement
       status: open
@@ -7623,6 +7623,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Corollary 21.1.5: StableChartOver k n, the Statement C used by the main theorem, gives every coordinate translation of a regular local chart of a finitely generated full subfield K with LM at all embeddings and trdeg_k K at most n a radius s > 0 at which it is norm-nonincreasing.'
+    - name: Singularity.questionRadiusPos
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Question 21.3.1, answered yes (Section 21.3, Steps 3 to 5): every coordinate translation of a regular local chart of a full subfield K with LM at all embeddings is norm-nonincreasing at some s > 0, so has positive radius. F-finiteness of k and finite generation of K are not used; LM at all embeddings is used only at the identity embedding. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.questionRadiusPos_of_stableChartFFiniteInDim
       kind: theorem
       status: proved
