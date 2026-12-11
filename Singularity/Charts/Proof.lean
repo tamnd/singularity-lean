@@ -29,6 +29,7 @@ import Singularity.Charts.Proof.LogJacBound
 import Singularity.Charts.Proof.PolynomialReduction
 import Singularity.Charts.Proof.TranslationPoint
 import Singularity.Charts.Proof.ConclusionCorank
+import Singularity.Charts.Proof.HenselWindow
 
 /-!
 # The proof of Statement C
@@ -62,4 +63,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PolynomialPush`: the moves keep polynomial models. A polynomial model transports along an embedding and extends to a Gauss extension, so the corank step can be stated for configurations with polynomial models through Hensel pushes, and with the corank `0` case it gives conclusions in every corank.
 * `Singularity.Charts.Proof.PolynomialReduction`: the reduction of Statement C to the corank step with polynomial models. The configuration of a datum has polynomial models, so positive radii and conclusions with polynomial models give Statement C, and over a perfect field positive radii and `Charts.PolynomialPushStepK₀` give its perfect form.
 * `Singularity.Charts.Proof.ConclusionCorank`: the chart of a conclusion of a configuration has `cork(K)` non-monomial coordinates, so the descent from a push must add `cork(K₀) - cork(K₀')` new ones.
+* `Singularity.Charts.Proof.HenselWindow`: formal actions `Θ : L → L⟦Y_1, …, Y_m⟧` with constant term the identity, norm-nonincreasing and polynomial on a subset, and the push `Q_P : L → Ω` at a Gauss tuple `P` when `Θ` is polynomial on a subalgebra `B` that generates `L`, which is evaluation at `P` on `B` with `|x| ≤ |Q_P(x)|`.
 -/

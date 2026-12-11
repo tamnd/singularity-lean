@@ -99557,3 +99557,63 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-1d of the plan for the proof of Statement F. When W is a quotient polydisc and P is perfect of characteristic p, the base variables uj form an orthonormal p-basis of Kj, by the p-th power decomposition of bounded series and the orthonormal p-basis u of K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: a formal action of a subfield L with m parameters, a k-algebra map L -> L[[Y_1, ..., Y_m]] with constant term the identity.'
+    - name: Singularity.Charts.FormalAction.IsNormNonincreasingOn
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: a formal action is norm-nonincreasing at radii rho on a subset S of L when |D_e(f)| rho^e <= |f| for f in S and every multi-index e.'
+    - name: Singularity.Charts.FormalAction.IsPolynomialOn
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: a formal action is polynomial on a subalgebra B when Theta(x) is a polynomial for every x in B.'
+    - name: Singularity.Charts.FormalAction.poly
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the polynomial Theta(x) for x in a subalgebra on which Theta is polynomial.'
+    - name: Singularity.Charts.FormalAction.coe_poly
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the polynomial Theta(x) is Theta(x) as a power series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.poly_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the polynomial Theta(x) is any polynomial equal to Theta(x) as a power series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.polyHom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the k-algebra map from B to the polynomials over L that a formal action polynomial on B induces.'
+    - name: Singularity.Charts.FormalAction.coeff_zero_poly
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the constant coefficient of the polynomial Theta(x) is x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.absVal_le_absVal_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: for P a Gauss tuple over L, |x| <= |Theta(x)(P)| for x in B, by the Gauss condition and D_0 = id. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.aeval_poly_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: for P a Gauss tuple over L, evaluation of Theta at P is injective on B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.isFractionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: a subalgebra B of L that generates L as a field has L as its field of fractions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.push
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the push Q_P : L -> Omega at a Gauss tuple P over L of a formal action polynomial on a subalgebra B that generates L, the extension to the field of fractions of evaluation of Theta at P on B.'
+    - name: Singularity.Charts.FormalAction.push_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: on B the push is evaluation of Theta(x) at P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.push_apply_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: on B the push is evaluation at P of any polynomial equal to Theta(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.absVal_le_absVal_push
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the push of x in B has absolute value at least |x|. The axioms are propext, Classical.choice and Quot.sound.'
