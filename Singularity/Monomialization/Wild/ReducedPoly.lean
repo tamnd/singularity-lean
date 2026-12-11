@@ -143,6 +143,34 @@ theorem exchangedExp_smul (hAB : Int.gcdA (g m) e * g m + Int.gcdB (g m) e * e =
   simp only [exchangedExp, Pi.smul_apply, Pi.neg_apply, smul_eq_mul]
   linear_combination j * hAB
 
+/-- `exchangedExp_smul` for the exponent as a function of `b = (a, β)`. -/
+theorem exchangedExp_zsmul (hAB : Int.gcdA (g m) e * g m + Int.gcdB (g m) e * e = 1) (j : ℤ) :
+    (fun b : ℤ × (Fin C.r → ℤ) => exchangedExp g e m b.1 b.2) (j • ((e : ℤ), -g)) = j := by
+  show exchangedExp g e m (j • ((e : ℤ), -g)).1 (j • ((e : ℤ), -g)).2 = j
+  rw [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+  exact exchangedExp_smul hAB j
+
+/-- `u^a x^β ζ^{-t}` lies in the exchanged field, for `t = exchangedExp g e m a β`. -/
+theorem adjMonomial_mul_zpow_mem_exchangedFieldOut (hz : ∀ i, C.z i ≠ 0) (hu : u ≠ 0)
+    (hAB : Int.gcdA (g m) e * g m + Int.gcdB (g m) e * e = 1) (b : ℤ × (Fin C.r → ℤ)) :
+    adjMonomial C u b * adjMonomial C u ((e : ℤ), -g) ^ (-exchangedExp g e m b.1 b.2) ∈
+      exchangedFieldOut C u g e m θ₁ := by
+  obtain ⟨a, β⟩ := b
+  rw [adjMonomial_eq_exchangedMonomial_mul hz hu hAB, mul_assoc,
+    ← zpow_add₀ (adjMonomial_ne_zero hu hz _), add_neg_cancel, zpow_zero, mul_one]
+  exact exchangedMonomial_mem a β
+
+/-- The section ring `k[y, W, θ_1]` localized lies in the exchanged field. -/
+theorem mem_exchangedFieldOut_of_mem_sectionRing {x : HahnSeries ℝ κ}
+    (hx : x ∈ sectionRing C θ₁) : x ∈ exchangedFieldOut C u g e m θ₁ := by
+  have hadj : Algebra.adjoin k (insert θ₁ (Set.range (Sum.elim C.y C.w))) ≤
+      (exchangedFieldOut C u g e m θ₁).toSubalgebra :=
+    Algebra.adjoin_le (Set.insert_subset_iff.2 ⟨self_mem_exchangedFieldOut, by
+      rintro _ ⟨j, rfl⟩
+      exact exchangedCoord_mem_exchangedFieldOut (Sum.inr j)⟩)
+  obtain ⟨a, ha, s, hs, -, rfl⟩ := hx
+  exact div_mem (hadj ha) (hadj hs)
+
 end Exchange
 
 section Laurent
@@ -251,14 +279,20 @@ variable [IsAlgClosed (HahnSeries ℝ κ)] {l : IntermediateField k (HahnSeries 
   {C : Chart k κ} {u θ₁ : HahnSeries ℝ κ} {g : Fin C.r → ℤ} {e : ℕ} {m : Fin C.r}
   {φ : Polynomial l}
 
-/-- The construction of `exists_reducedPoly_of_comp` with its exact identity. The approximations
-`c_n(x)` of the units `f_n` may be asked to satisfy any property `Q` that the expansion provides,
-and besides the conclusions of `exists_reducedPoly_of_comp` the identity
+/-- The construction of `exists_reducedPoly_of_comp` with its exact identity, over any field `l'`
+of an exchange. The exchange is given by an exponent `t(b)` of `ζ = u^e x^{-g}` for each monomial
+`u^a x^β`, `b = (a, β)`, such that `u^a x^β ζ^{-t(b)}` lies in `l'`, with `t(j (e, -g)) = j`; the
+field `l'` contains the section ring. The approximations `c_n(x)` of the units `f_n` may be asked
+to satisfy any property `Q` that the expansion provides, and besides the conclusions of
+`exists_reducedPoly_of_comp` the identity
 `φ(u) ζ^L = φ_{n_0} u^{n_0} (ψ'(ζ) + ζ^L ∑_n (f_n - c_n(x)) M_n)` holds exactly, with
 `f_n ∈ R`, `Q f_n c_n`, and `M_n = u^{n - n_0} x^{β_n}` of absolute value at most `1`. -/
-theorem exists_reducedPoly_of_comp_exact (hC : IsMonomialChart l C) (hu : u ≠ 0) (he : 0 < e)
-    (hker : ∀ b, absVal (adjMonomial C u b) = 1 ↔ ∃ t : ℤ, b = t • ((e : ℤ), -g))
-    (hAB : Int.gcdA (g m) e * g m + Int.gcdB (g m) e * e = 1) (hφ0 : φ ≠ 0)
+theorem exists_reducedPoly_of_comp_exact_of_exchange (hC : IsMonomialChart l C) (hu : u ≠ 0)
+    (he : 0 < e) (hker : ∀ b, absVal (adjMonomial C u b) = 1 ↔ ∃ t : ℤ, b = t • ((e : ℤ), -g))
+    {l' : IntermediateField k (HahnSeries ℝ κ)} (hSl : ∀ x ∈ sectionRing C θ₁, x ∈ l')
+    (ex : ℤ × (Fin C.r → ℤ) → ℤ)
+    (hexl : ∀ b, adjMonomial C u b * adjMonomial C u ((e : ℤ), -g) ^ (-ex b) ∈ l')
+    (hex : ∀ j : ℤ, ex (j • ((e : ℤ), -g)) = j) (hφ0 : φ ≠ 0)
     (hφ : ∀ n ∈ φ.support, Charts.IsMonomial C (φ.coeff n : HahnSeries ℝ κ))
     (hφu : (φ.map (algebraMap l (HahnSeries ℝ κ))).eval u ≠ 0) (hθ₁ : absVal θ₁ ≤ 1)
     (Q : HahnSeries ℝ κ → MvPolynomial (Fin C.r) (HahnSeries ℝ κ) → Prop)
@@ -266,7 +300,7 @@ theorem exists_reducedPoly_of_comp_exact (hC : IsMonomialChart l C) (hu : u ≠ 
       ∃ c : MvPolynomial (Fin C.r) (HahnSeries ℝ κ), (∀ α, c.coeff α ∈ sectionRing C θ₁) ∧
         absVal (f - MvPolynomial.eval C.z c) < ε ∧ Q f c)
     {ε : ℝ≥0} (hε : 0 < ε) :
-    ∃ (ψ' : Polynomial (exchangedFieldOut C u g e m θ₁)) (L : ℕ), ψ' ≠ 0 ∧
+    ∃ (ψ' : Polynomial l') (L : ℕ), ψ' ≠ 0 ∧
       (∀ j, absVal (ψ'.coeff j : HahnSeries ℝ κ) ≤ 1) ∧
       (∀ j, residue (ψ'.coeff j : HahnSeries ℝ κ) =
         (X ^ L * residualPoly C φ u g e).coeff j) ∧
@@ -398,14 +432,6 @@ theorem exists_reducedPoly_of_comp_exact (hC : IsMonomialChart l C) (hu : u ≠ 
       rintro y (rfl | ⟨j, rfl⟩)
       · exact hθ₁
       · exact hcoord (Sum.inr j)) ha) hx
-  have hSl : ∀ x ∈ sectionRing C θ₁, x ∈ exchangedFieldOut C u g e m θ₁ := by
-    have hadj : Algebra.adjoin k (insert θ₁ (Set.range (Sum.elim C.y C.w))) ≤
-        (exchangedFieldOut C u g e m θ₁).toSubalgebra :=
-      Algebra.adjoin_le (Set.insert_subset_iff.2 ⟨self_mem_exchangedFieldOut, by
-        rintro _ ⟨j, rfl⟩
-        exact exchangedCoord_mem_exchangedFieldOut (Sum.inr j)⟩)
-    rintro _ ⟨a, ha, s, hs, -, rfl⟩
-    exact div_mem (hadj ha) (hadj hs)
   have hc1 : ∀ n α, absVal ((c n).coeff α) ≤ 1 := fun n α => hS1 _ (hcS n α)
   -- the terms `s_t ζ^{k_t} = c_{n,α} x^α M_n`
   obtain ⟨A, hA⟩ : ∃ A : Finset (Fin C.r →₀ ℕ),
@@ -415,19 +441,19 @@ theorem exists_reducedPoly_of_comp_exact (hC : IsMonomialChart l C) (hu : u ≠ 
       ∀ n α, β (n, α) = b n - b n₀ + fun j => (α j : ℤ) :=
     ⟨fun t => b t.1 - b n₀ + fun j => (t.2 j : ℤ), fun _ _ => rfl⟩
   obtain ⟨kk, hkk⟩ : ∃ kk : ℕ × (Fin C.r →₀ ℕ) → ℤ,
-      ∀ n α, kk (n, α) = exchangedExp g e m ((n : ℤ) - n₀) (β (n, α)) :=
-    ⟨fun t => exchangedExp g e m ((t.1 : ℤ) - n₀) (β t), fun _ _ => rfl⟩
+      ∀ n α, kk (n, α) = ex ((n : ℤ) - n₀, β (n, α)) :=
+    ⟨fun τ => ex ((τ.1 : ℤ) - n₀, β τ), fun _ _ => rfl⟩
   obtain ⟨s, hs⟩ : ∃ s : ℕ × (Fin C.r →₀ ℕ) → HahnSeries ℝ κ, ∀ n α, s (n, α) =
-      (c n).coeff α * exchangedMonomial C u g e m ((n : ℤ) - n₀) (β (n, α)) :=
-    ⟨fun t => (c t.1).coeff t.2 * exchangedMonomial C u g e m ((t.1 : ℤ) - n₀) (β t),
+      (c n).coeff α * (adjMonomial C u ((n : ℤ) - n₀, β (n, α)) * ζ ^ (-kk (n, α))) :=
+    ⟨fun τ => (c τ.1).coeff τ.2 * (adjMonomial C u ((τ.1 : ℤ) - n₀, β τ) * ζ ^ (-kk τ)),
       fun _ _ => rfl⟩
-  have hsl : ∀ t, s t ∈ exchangedFieldOut C u g e m θ₁ := by
+  have hsl : ∀ τ, s τ ∈ l' := by
     rintro ⟨n, α⟩
-    rw [hs]
-    exact mul_mem (hSl _ (hcS _ _)) (exchangedMonomial_mem _ _)
+    rw [hs, hkk, hζ]
+    exact mul_mem (hSl _ (hcS _ _)) (hexl _)
   have hsζ : ∀ n α, s (n, α) * ζ ^ kk (n, α) = (c n).coeff α * ((∏ j, C.z j ^ α j) * M n) := by
     intro n α
-    rw [hs, hkk, mul_assoc, hζ, ← adjMonomial_eq_exchangedMonomial_mul hz hu hAB, hM, hβ,
+    rw [hs, mul_assoc, mul_assoc, ← zpow_add₀ hζ0, neg_add_cancel, zpow_zero, mul_one, hM, hβ,
       prod_z_pow_eq_zMonomial]
     simp only [adjMonomial, zMonomial_add hz]
     ring
@@ -458,10 +484,12 @@ theorem exists_reducedPoly_of_comp_exact (hC : IsMonomialChart l C) (hu : u ≠ 
       funext x
       simp
     have hk : kk (n, 0) = j := by
-      rw [hkk, hβ0, show ((n : ℤ) - n₀) = (j : ℤ) * e by
-        rw [hnj, Nat.cast_add, Nat.cast_mul]
+      rw [hkk, hβ0, show (((n : ℤ) - n₀, (j : ℤ) • -g) : ℤ × (Fin C.r → ℤ)) =
+          (j : ℤ) • ((e : ℤ), -g) by
+        rw [Prod.smul_mk, smul_eq_mul, hnj, Nat.cast_add, Nat.cast_mul]
+        congr 1
         ring]
-      exact exchangedExp_smul hAB j
+      exact hex j
     have hs0 : s (n, 0) = (c n).coeff 0 := by
       have h := hsζ n 0
       rw [hk, hMn] at h
@@ -488,7 +516,7 @@ theorem exists_reducedPoly_of_comp_exact (hC : IsMonomialChart l C) (hu : u ≠ 
   have hLk : ∀ t ∈ T, 0 ≤ kk t + L := fun t ht => by
     rw [hL]
     exact le_add_sup_toNat T kk ht
-  obtain ⟨ψ', hψ'⟩ : ∃ ψ' : Polynomial (exchangedFieldOut C u g e m θ₁),
+  obtain ⟨ψ', hψ'⟩ : ∃ ψ' : Polynomial l',
       ψ' = ∑ t ∈ T, monomial (kk t + L).toNat ⟨s t, hsl t⟩ := ⟨_, rfl⟩
   have hψ'map : ψ'.map (algebraMap _ (HahnSeries ℝ κ)) =
       ∑ t ∈ T, monomial (kk t + L).toNat (s t) := by
@@ -621,6 +649,45 @@ theorem exists_reducedPoly_of_comp_exact (hC : IsMonomialChart l C) (hu : u ≠ 
   · rw [← hZ, hidentity, hP]
     field_simp
   · rw [hidentity, hP, hZ, hE₀]
+
+/-- The construction of `exists_reducedPoly_of_comp_exact_of_exchange` for the exchanged field
+`l' = exchangedFieldOut` of the Bezout pair `A g_m + B e = 1`, with `ζ^t` the power of `ζ` in
+`u^a x^β = M ζ^t` (`adjMonomial_eq_exchangedMonomial_mul`). -/
+theorem exists_reducedPoly_of_comp_exact (hC : IsMonomialChart l C) (hu : u ≠ 0) (he : 0 < e)
+    (hker : ∀ b, absVal (adjMonomial C u b) = 1 ↔ ∃ t : ℤ, b = t • ((e : ℤ), -g))
+    (hAB : Int.gcdA (g m) e * g m + Int.gcdB (g m) e * e = 1) (hφ0 : φ ≠ 0)
+    (hφ : ∀ n ∈ φ.support, Charts.IsMonomial C (φ.coeff n : HahnSeries ℝ κ))
+    (hφu : (φ.map (algebraMap l (HahnSeries ℝ κ))).eval u ≠ 0) (hθ₁ : absVal θ₁ ≤ 1)
+    (Q : HahnSeries ℝ κ → MvPolynomial (Fin C.r) (HahnSeries ℝ κ) → Prop)
+    (hexp : ∀ f ∈ C.ring, ∀ ε : ℝ≥0, 0 < ε →
+      ∃ c : MvPolynomial (Fin C.r) (HahnSeries ℝ κ), (∀ α, c.coeff α ∈ sectionRing C θ₁) ∧
+        absVal (f - MvPolynomial.eval C.z c) < ε ∧ Q f c)
+    {ε : ℝ≥0} (hε : 0 < ε) :
+    ∃ (ψ' : Polynomial (exchangedFieldOut C u g e m θ₁)) (L : ℕ), ψ' ≠ 0 ∧
+      (∀ j, absVal (ψ'.coeff j : HahnSeries ℝ κ) ≤ 1) ∧
+      (∀ j, residue (ψ'.coeff j : HahnSeries ℝ κ) =
+        (X ^ L * residualPoly C φ u g e).coeff j) ∧
+      (∃ E : HahnSeries ℝ κ, absVal E < ε ∧
+        (φ.map (algebraMap l (HahnSeries ℝ κ))).eval u * adjMonomial C u ((e : ℤ), -g) ^ L =
+          (φ.coeff (leastDominant φ u) : HahnSeries ℝ κ) * u ^ leastDominant φ u *
+            (ψ'.map (algebraMap _ (HahnSeries ℝ κ))).eval (adjMonomial C u ((e : ℤ), -g)) *
+              (1 + E)) ∧
+      Multiset.card ((ψ'.map (algebraMap _ (HahnSeries ℝ κ))).roots.filter
+          fun τ => absVal (τ - adjMonomial C u ((e : ℤ), -g)) < 1) =
+        (residualPoly C φ u g e).rootMultiplicity (residue (adjMonomial C u ((e : ℤ), -g))) ∧
+      ∃ (f : ℕ → HahnSeries ℝ κ) (c : ℕ → MvPolynomial (Fin C.r) (HahnSeries ℝ κ))
+        (M : ℕ → HahnSeries ℝ κ), (∀ n, f n ∈ C.ring) ∧ (∀ n, Q (f n) (c n)) ∧
+        (∀ n ∈ φ.support, absVal (M n) ≤ 1 ∧
+          ∃ β : Fin C.r → ℤ, M n = adjMonomial C u ((n : ℤ) - leastDominant φ u, β)) ∧
+        (φ.map (algebraMap l (HahnSeries ℝ κ))).eval u * adjMonomial C u ((e : ℤ), -g) ^ L =
+          (φ.coeff (leastDominant φ u) : HahnSeries ℝ κ) * u ^ leastDominant φ u *
+            ((ψ'.map (algebraMap _ (HahnSeries ℝ κ))).eval (adjMonomial C u ((e : ℤ), -g)) +
+              adjMonomial C u ((e : ℤ), -g) ^ L *
+                ∑ n ∈ φ.support, (f n - MvPolynomial.eval C.z (c n)) * M n) :=
+  exists_reducedPoly_of_comp_exact_of_exchange hC hu he hker
+    (fun _ => mem_exchangedFieldOut_of_mem_sectionRing) (fun b => exchangedExp g e m b.1 b.2)
+    (adjMonomial_mul_zpow_mem_exchangedFieldOut hC.z_ne_zero hu hAB) (exchangedExp_zsmul hAB)
+    hφ0 hφ hφu hθ₁ Q hexp hε
 
 /-- The second claim after Statement 16.5.6 for `φ(Y) = ψ(Y + c_0)` at `u = U - c_0`: given a
 residue section `θ_1` and `ε > 0`, there are a non-zero `ψ' ∈ l'[Z]` and `L ≥ 0` such that the
