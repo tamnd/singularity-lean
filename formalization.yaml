@@ -2003,6 +2003,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 4: on the field K'' of the base, the Taylor map of KK is the Taylor map of K'' followed by the substitution of the base series.'
+    - name: Singularity.eq_C_of_forall_exists_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 5: in characteristic p, a power series that is a p^N-th power for every N is its constant term.'
+    - name: Singularity.Model.LevelTower.tayj_eq_extendVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 5: on the field Kj the Taylor map of the field KKj of the level is the Taylor map of Kj in the j base variables, by the uniqueness of Taylor maps.'
+    - name: Singularity.Model.LevelTower.ΦM
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 5: the expansion Phi''(h) = tayj(eta''(h)) of the subfield M of the model at the generic point, a k-algebra map, since the Taylor map is constant on the image of the perfect field P.'
+    - name: Singularity.Model.LevelTower.coeff_ΦM
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 5: the coefficient of Phi''(h) at I is xi of the divided derivative of order I of Phi(h), by the Taylor formula at the generic point.'
+    - name: Singularity.Model.LevelTower.modelM
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 5: the model S'' over the generic embedding eta'', expanding the same subfield M with the same exponent as S, with virtual coordinates Phi'' from step F26-14; for m < j the series Phi''(t_m) involves only the base variables.'
+    - name: Singularity.Model.LevelTower.coeff_modelM_Φ
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 5: the coefficient of the virtual coordinates of S'' at I is xi of the divided derivative of order I of the virtual coordinates of S.'
     - name: Singularity.IsImmediateSubfield
       kind: definition
       status: proved
