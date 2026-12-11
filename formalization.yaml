@@ -99757,6 +99757,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.1) of the plan for P2, the quotient identity of the wall descent: for a ring A, a field F, ideals Xi_i, a, b of A, M, N >= 1, xi in Xi_i0 with i0 < K, alpha in a and beta in b with alpha in b, all nonzero in F, let R = A[r0 / g0] for the cleared substitution r0 = sum Xi_i^N a^(M i) b^(M (K - i)) and g0 = xi^N alpha^(M i0) beta^(M (K - i0)). Let D be the normalization of A[t][Xi / xi] in F[t, t^-1] and y a prime of D with (H2) and (H3) at y. Then the integral closure C of R lies in the degree 0 part B0 of the graded local ring of D at y, and every element of B0 is c / c'' with c, c'' in C and 1 / c'' in B0. No separability is used, so p | N is allowed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Toric.IsFreeFactor
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.1) of the plan for P2, the toric split of the blowup along the class ideals: the coordinates k in F are free for the cone sigma: every u in sigma has u_k >= 0, and u + s e_k lies in sigma whenever u_k + s >= 0.'
+    - name: Singularity.Toric.IsClassGenerators
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.1) of the plan for P2, the toric split of the blowup along the class ideals: G c is a finite set of elements of S_sigma of class c, for a class map chi to Z/e, and every element of S_sigma of class c lies in g + S_sigma for some g in G c.'
+    - name: Singularity.Toric.exists_classZero_split
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.1) of the plan for P2, the toric split of the blowup along the class ideals: let F be free coordinates of sigma, chi a class map to Z/e, t in S_sigma of class 1 with t_k = 0 on F, G generators of the class ideals and q the exponents of the product of the class ideals I^(c), c nonzero. On each cone tau_j of its normal fan there are z''_k for the free rays e_k in tau_j, of class 0, dual to the free rays and nonnegative on tau_j, such that u - sum_l z''_l(u) e_l lies in tau_j for u in tau_j. So the free rays split off with free coordinates of class 0. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel
       kind: definition
       status: proved
