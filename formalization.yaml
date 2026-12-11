@@ -101117,6 +101117,86 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): automorphisms of the c-polydisc compose. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ambientGaussNorm
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: the Gauss norm of radii c of a polynomial with coefficients in Omega, the largest |P_d| c^d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.le_ambientGaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: every term |P_d| c^d is at most the Gauss norm of radii c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_map_eq_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: a polynomial over Omega whose coefficients lie in a subfield E comes from a polynomial over E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ambientGaussNorm_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: the Gauss norm of radii c of a polynomial over a subfield E is its Gauss norm over Omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ambientGaussNorm_bind₁_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: a translation Y to e + Y with |e_i| at most c_i keeps the Gauss norm of radii c over Omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ambientGaussNorm_map_of_isIsometric
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: an isometric automorphism of Omega applied to the coefficients keeps the Gauss norm of radii c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ambientGaussNorm_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: for radii c > 0 the Gauss norm over Omega is multiplicative: the product of the Gauss norms of P and Q is at most that of PQ, by the lexicographically largest terms that reach the norms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.prod_ambientGaussNorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: the product of the Gauss norms of radii c > 0 of finitely many polynomials over Omega is at most the Gauss norm of their product. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.max_le_ambientGaussNorm_C_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: for psi without constant term, max(|b|, Gauss norm of psi) is at most the Gauss norm of b + psi. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.eval_eval₂_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: evaluating a one-variable polynomial q composed with a polynomial y gives q at the value of y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.eval_bind₁
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: evaluating a substitution bind f q at z is evaluating q at the values of the f_i at z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mvEval_mem_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: a polynomial with coefficients in a subfield E, evaluated at a tuple in E, lies in E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.coeff_bind₁_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: substituting polynomials with coefficients in E into a polynomial with coefficients in E gives coefficients in E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.coeff_X_add_C_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: X_j + b_j has coefficients in E when b_j lies in E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: P1, recentring: a Gauss tuple of radii c over M translated by a tuple y in M with |y_i| at most c_i is a Gauss tuple of radii c over M, the case epsilon = 1 of IsGaussTuple.mul_add. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_add_eq_gaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: P3a: for x and a in M with |x_i - a_i| at most c_i and P a Gauss tuple of radii c over M, |p(x + P)| is the Gauss norm of radii c of p(a + Y) for every polynomial p over M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval_add_eq_ambientGaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: P3a for a polynomial over Omega with coefficients in M: |p(x + P)| is the Gauss norm of radii c of p(a + Y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: if g x = G(x) and G(a + Y) = G(a) + phi(Y) with |x_i - a_i| at most c_i, then |G_j(a) - g(a_j)| is at most max(c_j, Gauss norm of phi_j). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.sameType_of_isPolydiscAut
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: P3b, the direction from right to left: if the recentred map phi(Y) = G(a + Y) - G(a) of a polynomial twist G over F with g x = G(x) is an automorphism of the c-polydisc, then |p^g(G(x + P))| = |p(x + P)| for every polynomial p over F, where P is a Gauss tuple of radii c over M(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.gaussNorm_le_of_sameType
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Lemma P). Volume 10, Section 21.3: P3b, the direction from left to right: if a is algebraic over F, c > 0 and G(x + P) has the twisted type of x + P over F, then the recentred map phi has Gauss norm of phi_i at most c_i for every i, by comparing the root factors of the minimal polynomial of a_i over F. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.TendsToZero.exists_hasValuedSum
       kind: theorem
       status: proved
