@@ -202,7 +202,7 @@ theorem flow_mem_range_map (i : Fin C.frame.chainLength) (z : C.frame.X)
       (PowerSeries.map (algebraMap (C.frame.X.presheaf.stalk z) C.frame.X.functionField)).range := by
   have : IsIntegralHom C.ν := C.isNormalization.isIntegralHom
   have := C.frame.isIntegrallyClosed z
-  letI := ((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom.toAlgebra
+  let := ((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom.toAlgebra
   have hA : ∀ g : A.X.presheaf.stalk ((C.ν ≫ C.ideal.subschemeι) z),
       C.frame.flow i (algebraMap _ C.frame.X.functionField
         (algebraMap _ (C.frame.X.presheaf.stalk z) g)) ∈
