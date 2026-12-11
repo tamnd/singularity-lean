@@ -102725,3 +102725,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F28-1 of the plan for the proof of Statement F. Gram-Schmidt flags: for h_0 = 1, ..., h_r in K there are a subfamily h'' with h''_0 = 1 and a lower triangular matrix A over K'' with nonzero diagonal in P0 whose vectors x_a = sum_l A_al eta(h''_l) have absolute value 1, are orthonormal over K'' and span every eta(h_l) over K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.isValuedClosed_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-4 of the plan for the proof of Statement F (part 1). Over a spherically complete field, the image of a closed set under an isometric embedding is closed.'
+    - name: Singularity.Hull.IsSmallSet.image
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-4 of the plan for the proof of Statement F (part 1). The image of a small set under an isometric embedding is small, since the embedding embeds the residue fields.'
+    - name: Singularity.IsOrthonormalPBasis.subfieldMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-4 of the plan for the proof of Statement F (part 1). An orthonormal p-basis of a subfield goes to an orthonormal p-basis of its image under an isometric embedding.'
+    - name: Singularity.Model.LevelTower.map
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-4 of the plan for the proof of Statement F (part 1). A level tower in a big extension E gives a level tower in a big extension E2 along an isometric k-embedding of E in E2 over P: the images of the fields, of the generic embedding, of the bases and of the evaluations.'
