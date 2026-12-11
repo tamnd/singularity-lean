@@ -102449,6 +102449,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-9b of the plan for the proof of Statement F. Over a large valued field, the sup norm of a bounded series in finitely many variables is at most every bound of the absolute values of its values on the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.IsWideBounded
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, second part, affine changes of variables of the closed unit polydisc: the series bounded on the polydisc of radius |c|, those with f(cX) bounded on the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.wideBoundedSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, second part, affine changes of variables of the closed unit polydisc: the series bounded on the polydisc of radius |c| form a subring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.IsWideBounded.exists_hasValueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, second part, affine changes of variables of the closed unit polydisc: for |c| > 1, over a spherically complete field, a series bounded on the polydisc of radius |c| has a value at every point of the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.affineChange
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, second part, affine changes of variables of the closed unit polydisc: the ring map f to f(z + uX) on the series bounded on the polydisc of radius |c| > 1, for z in the closed unit polydisc and |u_i| at most 1, with coefficient of X^nu equal to u^nu D^(nu) f (z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.affineChange_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, second part, affine changes of variables of the closed unit polydisc: the substitution f to f(z + uX) fixes the constants. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.affineChange_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, second part, affine changes of variables of the closed unit polydisc: the substitution f to f(z + uX) sends X_i to z_i + u_i X_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.hasValueAt_constantCoeff_affineChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, second part, affine changes of variables of the closed unit polydisc: the constant term of f(z + uX) is the value of f at z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.hasValueAt_affineChange_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, second part, affine changes of variables of the closed unit polydisc: the value of f(z + uX) at a point x of the closed unit polydisc is the value of f at z + ux. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.unitNorm_affineChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, second part, affine changes of variables of the closed unit polydisc: over a large valued field, for |u_i| = 1 the substitution f to f(z + uX) keeps the sup norm on the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.valuation_coeff_affineChange_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, second part, affine changes of variables of the closed unit polydisc: a bound on the nonconstant coefficients of f bounds the nonconstant coefficients of f(z + uX). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.substBounded
       kind: definition
       status: proved
