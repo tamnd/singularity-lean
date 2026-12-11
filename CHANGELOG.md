@@ -8,6 +8,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 - New `Charts/Proof/CorankZeroTight`, item SC5b of the proof of Statement C: tightness in corank `0`, the former open hypothesis `Charts.CorankZeroTight` is proved (`Charts.corankZeroTight`) from the corank drop, and with `Charts.rescaledBaseCase` the corank `0` case for configurations with polynomial models holds outright (`Charts.polynomialConclusionsUpToCorank_zero`) (#3253)
 
+### Changed
+
+- Statement C, item SC7d part 1: the corank step `Charts.PushStepK₀` now asks for a Hensel push, with `Q(K₀)` in the henselization of `K(u)` rather than in `K(u)`, since the push map of the corank step sends Hensel roots outside `K(u)`; the Hensel push keeps hypothesis (H1) and every push is one (`Charts.Configuration.IsAlgPushOf`, `Charts.Configuration.IsPushOf.isAlgPushOf`, `Charts.subset_henselization`), and `Charts.pushStep_of_pushStepK₀` is unchanged.
+
 ## 0.11.173 - 2026-12-11
 
 Statement F now reduces the isometric level input to twelve named steps, proves the existence of a separating flow from a pre-arc modulo two large field inputs, and gains the first step of the initial model, the Teichmuller lift and division with bounds for restricted series. Statement C gains the corank drop under a push, polynomial models for the data, the presentation of a chart ring and the base integrality in corank zero. Statement T gains the coefficient field of the slice. Statement M gains the ascent along the etale generator, and its reduced factorization is restated in the weaker form that holds. Statement P gains the integrality field of the chain conditions and the chain conditions of a closure frame under one radius hypothesis and the control form of slice gluing.
