@@ -123,6 +123,7 @@ import Singularity.Frames.ClassIdeal
 import Singularity.Frames.ClassSplit
 import Singularity.Frames.ClassSaturation
 import Singularity.Frames.ClassResidue
+import Singularity.Frames.WallIntegral
 import Singularity.Frames.ClosureFrame
 import Singularity.Frames.StableClosedSubset
 import Singularity.Frames.LocalBox

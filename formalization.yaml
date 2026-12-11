@@ -103189,3 +103189,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-4 of the plan for the proof of Statement F (part 2). The step ExistsSmoothModelHull: the Taylor data are carried to the big extension of a base change of their model with hulls, which is an image model, so the carried data have these hulls. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.IsGraded.isIntegral_component
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, graded integral closure and homogeneous primes: if b in F[t, t^-1] is integral over a graded subring D, so is each homogeneous component b_n t^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsGraded.integralClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, graded integral closure and homogeneous primes: the integral closure of a graded subring D of F[t, t^-1] in F[t, t^-1] is graded. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.homCore
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, graded integral closure and homogeneous primes: the homogeneous core of an ideal Q of a subring E of F[t, t^-1], the ideal spanned by the homogeneous elements kappa t^n of Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.homCore_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, graded integral closure and homogeneous primes: the homogeneous core of Q lies in Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsGraded.isHomogeneousPrime_homCore
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, graded integral closure and homogeneous primes: for E graded, the homogeneous core of every ideal Q of E is homogeneous. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsGraded.isPrime_homCore
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, graded integral closure and homogeneous primes: for E graded, the homogeneous core of a prime Q of E is prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsGraded.isHomogeneousPrime_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, graded integral closure and homogeneous primes: for graded subrings D of E of F[t, t^-1] with E integral over D, a prime Q of E whose contraction to D is homogeneous is homogeneous. Axioms: propext, Classical.choice, Quot.sound.'
