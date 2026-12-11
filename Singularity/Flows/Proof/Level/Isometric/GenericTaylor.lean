@@ -93,12 +93,12 @@ theorem sumFlatten_injective {τ : Type*} :
   ext I J
   simpa [coeff_sumFlatten] using congrArg (coeff ((sumSplit σ τ).symm (I, J))) h
 
-theorem hasSubst_inl_add_inr :
+theorem hasSubst_X_inl_add_X_inr :
     HasSubst (fun s => (X (Sum.inl s) + X (Sum.inr s) : MvPowerSeries (σ ⊕ σ) R)) :=
   hasSubst_of_constantCoeff_zero fun s => by simp
 
 theorem sumFlatten_hasseSeries_eq_substAlgHom (f : MvPowerSeries σ R) :
-    sumFlatten (hasseSeries f) = substAlgHom hasSubst_inl_add_inr f := by
+    sumFlatten (hasseSeries f) = substAlgHom hasSubst_X_inl_add_X_inr f := by
   rw [sumFlatten_hasseSeries, substAlgHom_apply]
 
 /-- The ring map `f ↦ ∑_I D^(I) f Y^I` from `R[[X]]` to `R[[X]][[Y]]`. -/
@@ -119,7 +119,7 @@ theorem hasseRingHom_apply (f : MvPowerSeries σ R) : hasseRingHom f = hasseSeri
 /-- The divided derivatives of `X_i` are `X_i` and `1`: `∑_I D^(I) X_i Y^I = X_i + Y_i`. -/
 theorem hasseRingHom_X (i : σ) : hasseRingHom (X i : MvPowerSeries σ R) = C (X i) + X i := by
   refine sumFlatten_injective ?_
-  rw [hasseRingHom_apply, sumFlatten_hasseSeries, subst_X hasSubst_inl_add_inr, map_add,
+  rw [hasseRingHom_apply, sumFlatten_hasseSeries, subst_X hasSubst_X_inl_add_X_inr, map_add,
     sumFlatten_C_X, sumFlatten_X, add_comm]
 
 end Hasse
@@ -196,7 +196,7 @@ def finExponent (c : σ → Fin p) : σ →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun l => (c l : ℕ)
 
 omit [DecidableEq σ] [Fact p.Prime] [CharP P p] [PerfectRing P p] in
-theorem prod_X_pow_eq_monomial (c : σ → Fin p) :
+theorem prod_X_pow_finExponent (c : σ → Fin p) :
     ∏ l, (X l : MvPowerSeries σ P) ^ (c l : ℕ) = monomial (finExponent c) 1 := by
   simp_rw [X_pow_eq]
   rw [prod_monomial, Finset.prod_const_one, finExponent, Finsupp.equivFunOnFinite_symm_eq_sum]
@@ -236,7 +236,7 @@ series is `f = ∑_c g_c^p X^c`, with `c ∈ {0, …, p - 1}^σ` and `g_c` the p
 theorem eq_sum_pthRootPart (f : MvPowerSeries σ P) :
     f = ∑ c : σ → Fin p, pthRootPart p c f ^ p * ∏ l, (X l : MvPowerSeries σ P) ^ (c l : ℕ) := by
   have hp0 := (Fact.out : p.Prime).ne_zero
-  simp_rw [prod_X_pow_eq_monomial]
+  simp_rw [prod_X_pow_finExponent]
   ext m
   rw [map_sum]
   set r : σ → Fin p := fun l => ⟨m l % p, Nat.mod_lt _ (Fact.out : p.Prime).pos⟩ with hr_def
