@@ -99873,6 +99873,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.2) of the plan for P2, Lemma V (Step 2 of the proof of (G)): for an injective map phi of Noetherian local rings of characteristic p with log charts, phi(x^a) = eps_a y^(h(a)) and h(a) nonzero for a nonzero, equality of the monomial points at one positive integral weight gives equality at every positive integral weight. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsPureLocal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: a local map f : A -> R is pure with primary fibre if every ideal J of A is the contraction of J R and the radical of the extension of the maximal ideal of A is the maximal ideal of R. No flatness is assumed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsPureLocal.ringKrullDim_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: a pure local map with primary fibre between Noetherian local rings preserves the Krull dimension. The bound dim R <= dim A is by Krull''s height theorem, and dim A <= dim R by induction on dim R with prime avoidance. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsPureLocal.ringKrullDim_quotient_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: for a pure local map with primary fibre f : A -> R of Noetherian local rings and a proper ideal I of A, dim A / I = dim R / I R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.comap_map_locMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: for a graded D, every ideal J of the degree 0 part B0 at y is the contraction of J D_y, by the expansion lemma. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isNoetherianRing_degZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: for a graded Noetherian D, the degree 0 part B0 at y is Noetherian. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.radical_comap_map_locMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: for a graded D and an ideal I of B0, the contraction of the radical of I D_y is the radical of I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.isPureLocal_locMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: for a graded D with a homogeneous chart at y and a homogeneous unit upsilon t^e with e >= 1, the map B0 -> D_y is pure with primary fibre. Neither (W0) nor H_y = eZ is used. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.ringKrullDim_degZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: for a graded Noetherian D with a homogeneous chart at y and a homogeneous unit upsilon t^e with e >= 1, dim B0 = dim D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.ringKrullDim_degZero_quotient
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: under the same hypotheses, dim B0 / I = dim D_y / I D_y for every proper ideal I of B0. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel
       kind: definition
       status: proved
