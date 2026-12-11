@@ -81857,6 +81857,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: when |zeta| = 1, pot(L, zeta, psi) is at most the number of zeros tau of psi with |tau - zeta| < 1, since 0 lies in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_reducedPoly_of_comp_exact
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3b part 2. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: exists_reducedPoly_of_comp with a predicate Q carried by the expansions c_n of the coefficients f_n, and the exact identity phi(u) zeta^L = phi_(n_0) u^(n_0) (psi prime(zeta) + zeta^L sum_n (f_n - c_n(x)) M_n) with every M_n = u^(n - n_0) x^(beta_n) of absolute value at most 1. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.exists_reducedPoly_of_comp
       kind: theorem
       status: proved
@@ -85029,6 +85033,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O3b part 1. Volume 10, Section 16.5 of the handbook, the completion part of the first claim after Statement 16.5.6: for a regular local chart, with the etale generator theta and the residue section theta_1 of the first claim, every f in R is c(x) + sum over |nu| = N of s_nu x^nu for every N, with c a polynomial over the local ring of k[y, W, theta_1] and every s_nu in the local ring of k[z, theta, theta_1]. The ideal is (x_1, ..., x_r)^N, not (x_1 ... x_r)^N. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.prod_pow_add_single_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3b part 2. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: x_i x^mu = x^(mu + e_i). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_sum_antidiagonalTuple_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3b part 2. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: a sum over |nu| = N + 1 of s_nu x^nu is a sum over |mu| = N of r_mu x^mu with the r_mu in any subalgebra containing the s_nu and the x_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_sum_antidiagonalTuple_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3b part 2. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: for N <= M, a sum over |nu| = M of s_nu x^nu is a sum over |mu| = N of r_mu x^mu with the r_mu in any subalgebra containing the s_nu and the x_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_reducedPoly_of_comp_ideal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3b part 2. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: when the expansions of the first claim have their error in the ideal (x_1, ..., x_r)^N of a subalgebra T of elements of absolute value at most 1, for every N there are psi prime and L with the conclusions of exists_reducedPoly_of_comp and phi(u) zeta^L = phi_(n_0) u^(n_0) (psi prime(zeta) + zeta^L sum over |nu| = N of (sum_n t_(n,nu) M_n) x^nu) with every t_(n,nu) in T. The polynomial psi prime depends on N. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isMonomial_of_eq_mul_add_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3b part 2. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: in a regular local chart D, if psiU zeta^L = P (beta + zeta^L sum over |nu| = N of s_nu x^nu) with zeta a unit, P and beta monomials, every s_nu in R_D and every x^nu / beta in R_D of absolute value less than 1, then psiU is a monomial of D. A form with one psi prime for all charts is the open input HasReducedFactorization. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.absVal_adjMonomial_eq_absVal_toricZMonomial
       kind: theorem
       status: proved

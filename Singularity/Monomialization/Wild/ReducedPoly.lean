@@ -38,6 +38,8 @@ Then there are a non-zero `ψ' ∈ l'[Z]` and `L ≥ 0` such that
 * `adjMonomial_eq_exchangedMonomial_mul`: `u^a x^β = M ζ^t`, with `M` a Laurent monomial in
   `x', x_2, …, x_r`.
 * `exists_reducedPoly_of_comp`: the construction of `ψ'` from `φ` and `u`.
+* `exists_reducedPoly_of_comp_exact`: the same construction with its exact identity
+  `φ(u) ζ^L = φ_{n_0} u^{n_0} (ψ'(ζ) + ζ^L ∑_n (f_n - c_n(x)) M_n)`.
 * `pot_le_card_roots_filter`: when `|ζ| = 1`, `pot(L, ζ, ψ)` is at most the number of zeros `τ`
   of `ψ` with `|τ - ζ| < 1`.
 * `exists_reducedPoly`: the second claim, for a given residue section `θ_1`.
@@ -249,19 +251,20 @@ variable [IsAlgClosed (HahnSeries ℝ κ)] {l : IntermediateField k (HahnSeries 
   {C : Chart k κ} {u θ₁ : HahnSeries ℝ κ} {g : Fin C.r → ℤ} {e : ℕ} {m : Fin C.r}
   {φ : Polynomial l}
 
-/-- The second claim after Statement 16.5.6 for `φ(Y) = ψ(Y + c_0)` at `u = U - c_0`: given a
-residue section `θ_1` and `ε > 0`, there are a non-zero `ψ' ∈ l'[Z]` and `L ≥ 0` such that the
-coefficients of `ψ'` have absolute value at most `1`, the reduction of `ψ'` is `Z^L ψ̄'`,
-`φ(u) ζ^L = φ_{n_0} u^{n_0} ψ'(ζ) (1 + E)` with `|E| < ε`, and the zeros `τ` of `ψ'` with
-`|τ - ζ| < 1` number the multiplicity of `ζ̄` as a root of `ψ̄'`. -/
-theorem exists_reducedPoly_of_comp (hC : IsMonomialChart l C) (hu : u ≠ 0) (he : 0 < e)
+/-- The construction of `exists_reducedPoly_of_comp` with its exact identity. The approximations
+`c_n(x)` of the units `f_n` may be asked to satisfy any property `Q` that the expansion provides,
+and besides the conclusions of `exists_reducedPoly_of_comp` the identity
+`φ(u) ζ^L = φ_{n_0} u^{n_0} (ψ'(ζ) + ζ^L ∑_n (f_n - c_n(x)) M_n)` holds exactly, with
+`f_n ∈ R`, `Q f_n c_n`, and `M_n = u^{n - n_0} x^{β_n}` of absolute value at most `1`. -/
+theorem exists_reducedPoly_of_comp_exact (hC : IsMonomialChart l C) (hu : u ≠ 0) (he : 0 < e)
     (hker : ∀ b, absVal (adjMonomial C u b) = 1 ↔ ∃ t : ℤ, b = t • ((e : ℤ), -g))
     (hAB : Int.gcdA (g m) e * g m + Int.gcdB (g m) e * e = 1) (hφ0 : φ ≠ 0)
     (hφ : ∀ n ∈ φ.support, Charts.IsMonomial C (φ.coeff n : HahnSeries ℝ κ))
     (hφu : (φ.map (algebraMap l (HahnSeries ℝ κ))).eval u ≠ 0) (hθ₁ : absVal θ₁ ≤ 1)
+    (Q : HahnSeries ℝ κ → MvPolynomial (Fin C.r) (HahnSeries ℝ κ) → Prop)
     (hexp : ∀ f ∈ C.ring, ∀ ε : ℝ≥0, 0 < ε →
       ∃ c : MvPolynomial (Fin C.r) (HahnSeries ℝ κ), (∀ α, c.coeff α ∈ sectionRing C θ₁) ∧
-        absVal (f - MvPolynomial.eval C.z c) < ε)
+        absVal (f - MvPolynomial.eval C.z c) < ε ∧ Q f c)
     {ε : ℝ≥0} (hε : 0 < ε) :
     ∃ (ψ' : Polynomial (exchangedFieldOut C u g e m θ₁)) (L : ℕ), ψ' ≠ 0 ∧
       (∀ j, absVal (ψ'.coeff j : HahnSeries ℝ κ) ≤ 1) ∧
@@ -274,7 +277,16 @@ theorem exists_reducedPoly_of_comp (hC : IsMonomialChart l C) (hu : u ≠ 0) (he
               (1 + E)) ∧
       Multiset.card ((ψ'.map (algebraMap _ (HahnSeries ℝ κ))).roots.filter
           fun τ => absVal (τ - adjMonomial C u ((e : ℤ), -g)) < 1) =
-        (residualPoly C φ u g e).rootMultiplicity (residue (adjMonomial C u ((e : ℤ), -g))) := by
+        (residualPoly C φ u g e).rootMultiplicity (residue (adjMonomial C u ((e : ℤ), -g))) ∧
+      ∃ (f : ℕ → HahnSeries ℝ κ) (c : ℕ → MvPolynomial (Fin C.r) (HahnSeries ℝ κ))
+        (M : ℕ → HahnSeries ℝ κ), (∀ n, f n ∈ C.ring) ∧ (∀ n, Q (f n) (c n)) ∧
+        (∀ n ∈ φ.support, absVal (M n) ≤ 1 ∧
+          ∃ β : Fin C.r → ℤ, M n = adjMonomial C u ((n : ℤ) - leastDominant φ u, β)) ∧
+        (φ.map (algebraMap l (HahnSeries ℝ κ))).eval u * adjMonomial C u ((e : ℤ), -g) ^ L =
+          (φ.coeff (leastDominant φ u) : HahnSeries ℝ κ) * u ^ leastDominant φ u *
+            ((ψ'.map (algebraMap _ (HahnSeries ℝ κ))).eval (adjMonomial C u ((e : ℤ), -g)) +
+              adjMonomial C u ((e : ℤ), -g) ^ L *
+                ∑ n ∈ φ.support, (f n - MvPolynomial.eval C.z (c n)) * M n) := by
   classical
   obtain ⟨ζ, hζ⟩ : ∃ ζ, ζ = adjMonomial C u ((e : ℤ), -g) := ⟨_, rfl⟩
   obtain ⟨n₀, hn₀⟩ : ∃ n₀, n₀ = leastDominant φ u := ⟨_, rfl⟩
@@ -378,7 +390,7 @@ theorem exists_reducedPoly_of_comp (hC : IsMonomialChart l C) (hu : u ≠ 0) (he
   have hδ0 : 0 < δ := hδ ▸ lt_min (mul_pos (lt_min hε one_pos) hv₀0) one_pos
   have hδ1 : δ ≤ 1 := hδ ▸ min_le_right _ _
   have hδv : δ ≤ min ε 1 * v₀ := hδ ▸ min_le_left _ _
-  choose c hcS hcf using fun n => hexp (f n) (hfR n) δ hδ0
+  choose c hcS hcf hcQ using fun n => hexp (f n) (hfR n) δ hδ0
   have hcoord : ∀ j, absVal (C.coord j) ≤ 1 := fun j =>
     absVal_le_one_of_mem_localRing hC.model.2.2.2 (IsRegularLocalChart.coord_mem hR j)
   have hS1 : ∀ x ∈ sectionRing C θ₁, absVal x ≤ 1 := fun x hx =>
@@ -602,11 +614,44 @@ theorem exists_reducedPoly_of_comp (hC : IsMonomialChart l C) (hu : u ≠ 0) (he
   have hX : (X ^ L : Polynomial κ).rootMultiplicity (residueRingHom ⟨ζ, hζI⟩) = 0 :=
     rootMultiplicity_eq_zero (by simp [ht0])
   rw [hred, rootMultiplicity_mul hprod, hX, zero_add, residueRingHom_apply, hfO] at key
-  refine ⟨ψ', L, hψ'0, hcoef1, hres, ⟨ζ ^ L * E₀ / Z, ?_, ?_⟩, key⟩
+  refine ⟨ψ', L, hψ'0, hcoef1, hres, ⟨ζ ^ L * E₀ / Z, ?_, ?_⟩, key, f, c, M, hfR, hcQ,
+    fun n hn => ⟨hM1 n hn, b n - b n₀, hM n⟩, ?_⟩
   · rw [map_div₀, hZabs]
     exact (div_lt_iff₀ hv₀0).2 (hEL.trans_le (mul_le_mul_of_nonneg_right (min_le_left _ _) zero_le))
   · rw [← hZ, hidentity, hP]
     field_simp
+  · rw [hidentity, hP, hZ, hE₀]
+
+/-- The second claim after Statement 16.5.6 for `φ(Y) = ψ(Y + c_0)` at `u = U - c_0`: given a
+residue section `θ_1` and `ε > 0`, there are a non-zero `ψ' ∈ l'[Z]` and `L ≥ 0` such that the
+coefficients of `ψ'` have absolute value at most `1`, the reduction of `ψ'` is `Z^L ψ̄'`,
+`φ(u) ζ^L = φ_{n_0} u^{n_0} ψ'(ζ) (1 + E)` with `|E| < ε`, and the zeros `τ` of `ψ'` with
+`|τ - ζ| < 1` number the multiplicity of `ζ̄` as a root of `ψ̄'`. -/
+theorem exists_reducedPoly_of_comp (hC : IsMonomialChart l C) (hu : u ≠ 0) (he : 0 < e)
+    (hker : ∀ b, absVal (adjMonomial C u b) = 1 ↔ ∃ t : ℤ, b = t • ((e : ℤ), -g))
+    (hAB : Int.gcdA (g m) e * g m + Int.gcdB (g m) e * e = 1) (hφ0 : φ ≠ 0)
+    (hφ : ∀ n ∈ φ.support, Charts.IsMonomial C (φ.coeff n : HahnSeries ℝ κ))
+    (hφu : (φ.map (algebraMap l (HahnSeries ℝ κ))).eval u ≠ 0) (hθ₁ : absVal θ₁ ≤ 1)
+    (hexp : ∀ f ∈ C.ring, ∀ ε : ℝ≥0, 0 < ε →
+      ∃ c : MvPolynomial (Fin C.r) (HahnSeries ℝ κ), (∀ α, c.coeff α ∈ sectionRing C θ₁) ∧
+        absVal (f - MvPolynomial.eval C.z c) < ε)
+    {ε : ℝ≥0} (hε : 0 < ε) :
+    ∃ (ψ' : Polynomial (exchangedFieldOut C u g e m θ₁)) (L : ℕ), ψ' ≠ 0 ∧
+      (∀ j, absVal (ψ'.coeff j : HahnSeries ℝ κ) ≤ 1) ∧
+      (∀ j, residue (ψ'.coeff j : HahnSeries ℝ κ) =
+        (X ^ L * residualPoly C φ u g e).coeff j) ∧
+      (∃ E : HahnSeries ℝ κ, absVal E < ε ∧
+        (φ.map (algebraMap l (HahnSeries ℝ κ))).eval u * adjMonomial C u ((e : ℤ), -g) ^ L =
+          (φ.coeff (leastDominant φ u) : HahnSeries ℝ κ) * u ^ leastDominant φ u *
+            (ψ'.map (algebraMap _ (HahnSeries ℝ κ))).eval (adjMonomial C u ((e : ℤ), -g)) *
+              (1 + E)) ∧
+      Multiset.card ((ψ'.map (algebraMap _ (HahnSeries ℝ κ))).roots.filter
+          fun τ => absVal (τ - adjMonomial C u ((e : ℤ), -g)) < 1) =
+        (residualPoly C φ u g e).rootMultiplicity (residue (adjMonomial C u ((e : ℤ), -g))) := by
+  obtain ⟨ψ', L, h0, h1, h2, h3, h4, -⟩ := exists_reducedPoly_of_comp_exact hC hu he hker hAB hφ0
+    hφ hφu hθ₁ (fun _ _ => True)
+    (fun f hf ε hε => (hexp f hf ε hε).imp fun _ hc => ⟨hc.1, hc.2, trivial⟩) hε
+  exact ⟨ψ', L, h0, h1, h2, h3, h4⟩
 
 end Reduced
 
