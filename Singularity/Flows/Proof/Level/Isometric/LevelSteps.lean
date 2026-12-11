@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Level.Isometric.BaseDescent
+import Singularity.Flows.Proof.Level.Isometric.ModelHull
 import Singularity.Flows.Proof.Level.Isometric.PerfectCore
 import Singularity.Flows.Proof.Level.Isometric.SimpleRoot
 import Singularity.Flows.Proof.Level.Isometric.SmallBaseChange
@@ -18,10 +19,10 @@ This file belongs to item F26 of the plan for Statement F (issue #1434). It prov
 `Singularity.Model.ExistsHullOfModel`. The proved steps are used directly and are no longer fields
 of the steps: `TaylorDataAutomorphismLift` (`Singularity.Model.taylorDataAutomorphismLift`),
 `TaylorDataHenselApproximation` (`Singularity.Model.taylorDataHenselApproximation`),
-`ExistsSmallBaseChange` (`Singularity.Model.existsSmallBaseChange`), `ExistsTaylorData`
-(`Singularity.Model.existsTaylorData`), `LevelTowerResiduePerfectCore`
-(`Singularity.Model.levelTowerResiduePerfectCore`) and `BaseFieldTranscendence`
-(`Singularity.Model.baseFieldTranscendence`).
+`ExistsSmoothModelHull` (`Singularity.Model.existsSmoothModelHull`), `ExistsSmallBaseChange`
+(`Singularity.Model.existsSmallBaseChange`), `ExistsTaylorData` (`Singularity.Model.existsTaylorData`),
+`LevelTowerResiduePerfectCore` (`Singularity.Model.levelTowerResiduePerfectCore`) and
+`BaseFieldTranscendence` (`Singularity.Model.baseFieldTranscendence`).
 
 ## Main results
 
@@ -41,9 +42,9 @@ variable {k : Type u} [Field k] {p : ℕ}
 
 /-- **Isometric level data from the steps** (item F26, part 0). The steps and the hulls of models
 give the input `Singularity.Model.ExistsIsometricLevel`. The proved steps
-`TaylorDataAutomorphismLift`, `TaylorDataHenselApproximation`, `ExistsSmallBaseChange`,
-`ExistsTaylorData`, `LevelTowerResiduePerfectCore` and `BaseFieldTranscendence` are not fields of
-the steps: they are used directly as theorems.
+`TaylorDataAutomorphismLift`, `TaylorDataHenselApproximation`, `ExistsSmoothModelHull`,
+`ExistsSmallBaseChange`, `ExistsTaylorData`, `LevelTowerResiduePerfectCore` and
+`BaseFieldTranscendence` are not fields of the steps: they are used directly as theorems.
 
 The model is first base changed to a big extension `E₀` in which `η(K)` is small; this model
 `S₀` is the model of the level data over its second large field. The full hull step gives a big
@@ -75,7 +76,7 @@ theorem existsIsometricLevel_of_steps (h : IsometricLevelSteps k p)
   obtain ⟨E₁, hhull⟩ := hH K v t s j hfr hsj E.Q E.val L.η' E.isLarge
     (fun g => by rw [L.valuation_η', hη₀]) Y.S' hF'
   obtain ⟨E', _, e₃, he₃, hc₃, L', Y', ⟨V⟩⟩ :=
-    h.existsSmoothModelHull K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ E L Y E₁
+    existsSmoothModelHull k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ E L Y E₁
       hhull
   obtain ⟨hF', hQ'⟩ := h.taylorDataPreservesState K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀
     W₀ β₀ hS₀ hD' E' L' Y'

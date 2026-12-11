@@ -69,8 +69,9 @@ field `(P, w)`, with fibre coordinates and quotient coordinates `W` of the kind 
 * `Singularity.Model.LevelTower.TaylorData.toTangentSetting`, `toHullSetting` and `toLevelData`.
 * The steps listed above, and `Singularity.Model.IsometricLevelSteps`, the steps still open. The
   steps `ExistsSmallBaseChange`, `ExistsTaylorData`, `TaylorDataAutomorphismLift`,
-  `TaylorDataHenselApproximation`, `LevelTowerResiduePerfectCore` and `BaseFieldTranscendence` are
-  proved in `Level/Isometric/` and are not fields of `IsometricLevelSteps`.
+  `TaylorDataHenselApproximation`, `ExistsSmoothModelHull`, `LevelTowerResiduePerfectCore` and
+  `BaseFieldTranscendence` are proved in `Level/Isometric/` and are not fields of
+  `IsometricLevelSteps`.
 -/
 
 open MvPowerSeries NNReal
@@ -646,7 +647,8 @@ def TaylorDataOrthonormalPreserved : Prop :=
 /-- The steps of item F26 still open: isometric level data from a model with quotient coordinates.
 The proved steps are not fields: `TaylorDataAutomorphismLift`
 (`Singularity.Model.taylorDataAutomorphismLift`), `TaylorDataHenselApproximation`
-(`Singularity.Model.taylorDataHenselApproximation`), `BaseFieldTranscendence`
+(`Singularity.Model.taylorDataHenselApproximation`), `ExistsSmoothModelHull`
+(`Singularity.Model.existsSmoothModelHull`), `BaseFieldTranscendence`
 (`Singularity.Model.baseFieldTranscendence`), `ExistsSmallBaseChange`
 (`Singularity.Model.existsSmallBaseChange`), `ExistsTaylorData` (`Singularity.Model.existsTaylorData`)
 and `LevelTowerResiduePerfectCore` (`Singularity.Model.levelTowerResiduePerfectCore`). -/
@@ -654,7 +656,6 @@ structure IsometricLevelSteps : Prop where
   existsLevelTower : ExistsLevelTower k p
   taylorDataPreservesState : TaylorDataPreservesState k p
   taylorDataProjectionSurjective : TaylorDataProjectionSurjective k p
-  existsSmoothModelHull : ExistsSmoothModelHull k p
   existsCountableFullHull : ExistsCountableFullHull k p
   fullHullIndependentCoordinates : FullHullIndependentCoordinates k p
   taylorDataOrthonormalPreserved : TaylorDataOrthonormalPreserved k p
