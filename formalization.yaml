@@ -99237,3 +99237,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Definition 20.2.3 and Section 21.3, Step 2: at a Gauss element b of radius s each term of Q_b(f) is bounded by Q_b(f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.c_eq_corank
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-B0). Volume 10, Definition 20.1.2, condition (C4): a monomial chart of L has c = cork(L) non-monomial coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.Conclusion.IsConclusion.c_eq_corank
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-B0). Volume 10, Section 21.3: the chart of a conclusion of a configuration has cork(K) non-monomial coordinates, since u is Gauss over K with positive radii (Lemma 20.2.9(a)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.Conclusion.IsConclusion.c_eq_corank_configuration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-B0). Volume 10, Section 21.3: the chart of a conclusion of a configuration X has the corank of X as its number of non-monomial coordinates. The axioms are propext, Classical.choice and Quot.sound.'
