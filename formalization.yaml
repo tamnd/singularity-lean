@@ -99069,3 +99069,75 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-1c of the plan for the proof of Statement F. Let u be an orthonormal p-basis of F and psi an isometric ring map from the bounded series over F to a spherically complete valued field E, with values in a closed subfield L in which the quotients of values of psi are dense. Then the images of the u_a and of the variables form an orthonormal p-basis of L. This is the closure of the field of fractions of the bounded series in an isometric embedding. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.restrictCoeffs
+      kind: def
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 2: a k-algebra map from R to L[[X]] with coefficients in R, read as a map to R[[X]]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.coe_coeff_restrictCoeffs
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 2: the coefficients of the restricted series are those of the original series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.restrictCoeffsHom
+      kind: def
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 2: the restricted series as a k-algebra map from R to R[[X]]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.restrictCoeffsHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 2: the k-algebra map of restricted series applied to an element. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.subalgebraIncl
+      kind: def
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 2: the inclusion of a subalgebra of Omega contained in L as a k-algebra map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.seriesEval_eq_truncEval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 2: a power series whose coefficients vanish from N on is summed by its partial sum below N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.seriesCoeff_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 1 of the proof of positive radii: the coefficients of a coordinate translation preserve the ring of the regular local chart, by Hensel lifting. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.ringSeries
+      kind: def
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 1: the power series of a coordinate translation at an element of the ring of the chart, read over that ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.coe_coeff_ringSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 1: the coefficients of the series over the ring of the chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.coe_constantCoeff_ringSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 1: the constant coefficient of the series over the ring of the chart is the element itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.point
+      kind: def
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 2 of the proof of positive radii: the k-algebra map Q_b from the ring of the chart to Omega given by summing the coordinate translation at b with absolute value less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.point_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 2: the value of Q_b is the sum of the series at b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.absVal_point_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 2: Q_b moves each element of the ring by at most the absolute value of b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.absVal_point_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 2: Q_b moves each element of the ring by less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.point_coord_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 2: Q_b sends the translated coordinate to itself plus its normalizer times b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.point_coord_of_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 2: Q_b fixes the other coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.absVal_point_coord_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 2: Q_b moves each coordinate by at most delta times its normalizer when the absolute value of b is at most delta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.absVal_seriesCoeff_mul_le_point
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Definition 20.2.3 and Section 21.3, Step 2: at a Gauss element b of radius s each term of Q_b(f) is bounded by Q_b(f). The axioms are propext, Classical.choice and Quot.sound.'
