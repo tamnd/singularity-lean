@@ -45,7 +45,7 @@ argument (Proposition 19.3.2(b)), so their `p^n` monomials are linearly independ
 and they span `KK` over `KK^p` since `[KK : KK^p] = p^n`.
 -/
 
-open MvPowerSeries NNReal IsLocalRing Module
+open MvPowerSeries NNReal IsLocalRing Module Singularity.Algebra
 
 noncomputable section
 
@@ -78,7 +78,7 @@ theorem pDegree_eq_of_comp_eq_iterateFrobenius {A B : Type u} [Field A] [Field B
   have hgf : g.comp f = iterateFrobenius A p a := RingHom.ext h
   have hg : g.Finite := RingHom.Finite.of_comp_finite (f := f)
     (by rw [hgf]; exact hA.finite_iterateFrobenius a)
-  letI := g.toAlgebra
+  let _ : Algebra B A := g.toAlgebra
   have : Module.Finite B A := hg
   exact (pDegree_eq_of_finite (M := B) (L := A)).symm
 
@@ -94,19 +94,19 @@ def valuationSubringMap (φ : K →+* K') {N : ℕ} (hφ : ∀ x, v' (φ x) = v 
   φ.restrict _ _ fun x hx => by
     change v' (φ x) ≤ 1
     rw [hφ]
-    exact pow_le_one₀ (zero_le _) hx
+    exact pow_le_one₀ zero_le hx
 
 /-- The map of valuation rings of a ring map `φ` with `|φ(x)| = |x|^N`, `N > 0`, is local. -/
 theorem isLocalHom_valuationSubringMap (φ : K →+* K') {N : ℕ} (hN : N ≠ 0)
     (hφ : ∀ x, v' (φ x) = v x ^ N) : IsLocalHom (valuationSubringMap φ hφ) := by
   refine ⟨fun x hx => ?_⟩
   by_contra hxu
-  have hm : v x < 1 := Valuation.mem_maximalIdeal_iff.1 ((mem_maximalIdeal _).2 hxu)
+  have hm : v x < 1 := (Valuation.mem_maximalIdeal_iff (v := v)).1 ((mem_maximalIdeal _).2 hxu)
   have hm' : valuationSubringMap φ hφ x ∈ maximalIdeal v'.valuationSubring := by
-    refine Valuation.mem_maximalIdeal_iff.2 ?_
+    refine (Valuation.mem_maximalIdeal_iff (v := v')).2 ?_
     change v' (φ x) < 1
     rw [hφ]
-    exact pow_lt_one₀ (zero_le _) hm hN
+    exact pow_lt_one₀ zero_le hm hN
   exact (mem_maximalIdeal _).1 hm' hx
 
 variable {p : ℕ} [hp : Fact p.Prime]
@@ -168,12 +168,13 @@ theorem IsOrthonormalPBasis.isAbsolutePBasis_residue [CharP K p]
       rw [Subfield.smul_def, smul_eq_mul, ← hb β, ← hc β, frobenius_def, map_mul, map_pow,
         map_prod]
       simp only [map_pow]
-    have hlt := Valuation.mem_maximalIdeal_iff.1 ((residue_eq_zero_iff _).1 hres)
+      rfl
+    have hlt := (Valuation.mem_maximalIdeal_iff (v := v)).1 ((residue_eq_zero_iff _).1 hres)
     rw [hcoe, h.valuation_sum] at hlt
-    have hα : v (c α) < 1 := (pow_lt_one_iff_of_nonneg (zero_le _) hp.out.ne_zero).1
+    have hα : v (c α) < 1 := (pow_lt_one_iff_of_nonneg zero_le hp.out.ne_zero).1
       ((Finset.le_sup (f := fun β => v (c β : K) ^ p) (Finset.mem_univ α)).trans_lt hlt)
     have h0 : residue O (c α) = 0 :=
-      (residue_eq_zero_iff _).2 (Valuation.mem_maximalIdeal_iff.2 hα)
+      (residue_eq_zero_iff _).2 ((Valuation.mem_maximalIdeal_iff (v := v)).2 hα)
     refine Subtype.ext ?_
     rw [← hb α, ← hc α, h0, map_zero]
     rfl
@@ -189,7 +190,7 @@ theorem IsOrthonormalPBasis.isAbsolutePBasis_residue [CharP K p]
       have h1 : v (a β) ^ p ≤ v x := by
         rw [hx, h.valuation_sum]
         exact Finset.le_sup (f := fun β => v (a β) ^ p) (Finset.mem_univ β)
-      exact (pow_le_one_iff_of_nonneg (zero_le _) hp.out.ne_zero).1 (h1.trans x.2)
+      exact (pow_le_one_iff_of_nonneg zero_le hp.out.ne_zero).1 (h1.trans x.2)
     have hx' : x = ∑ β, (⟨a β, hle β⟩ : O) ^ p * ∏ i, ρ i ^ (β i : ℕ) :=
       Subtype.ext (by rw [hcoe]; exact hx)
     rw [hx', map_sum]
@@ -346,6 +347,7 @@ theorem pDegree_residueField_KK :
 `n` members. -/
 theorem exists_isOrthonormalPBasis_KK :
     ∃ ε : Fin n ⊕ Fin 0 → L.KK, IsOrthonormalPBasis p (E.val.comap L.KK.subtype) ε := by
+  classical
   have := L.charP_KK
   set v := E.val.comap L.KK.subtype
   have := charP_residueField_valuationSubring (p := p) v
