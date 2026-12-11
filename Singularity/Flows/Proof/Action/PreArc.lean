@@ -3,14 +3,16 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Action.GroupLaw
+import Singularity.Flows.Proof.Action.RestrictedLift
 
 /-!
 # The pre-arc of a curve setting
 
 This file is part 3 of item F37 of the plan for Statement F (issue #1434). It proves the
 isometry bound for the arc of a restricted series lift, and assembles the pre-arc: a curve
-setting for `(K, v)` gives a pre-arc with large residue field, given the existence of restricted
-series lifts (`Singularity.Arc.preArcWithLargeResidueField_of_curveSetting`).
+setting for `(K, v)` gives a pre-arc with large residue field
+(`Singularity.Arc.preArcWithLargeResidueField_of_curveSetting`). The existence of restricted
+series lifts comes from item F37L (`Singularity.Arc.existsRestrictedSeriesLift`).
 
 The isometry bound (`Singularity.Arc.CurveSetting.arcCoeffsMovedLe_arc`). Let `h` be an
 isometric automorphism of `P` over `k` fixing `η(K)`, and put `ρ = h(λ) / λ`. Choose a Gauss
@@ -153,14 +155,14 @@ theorem arcCoeffsMovedLe_arc (h : S.P ≃ₐ[k] S.P)
 
 end CurveSetting
 
-/-- Statement F, item F37: a curve setting for `(K, v)` gives a pre-arc with large residue field,
-given the existence of restricted series lifts. -/
+/-- Statement F, item F37: a curve setting for `(K, v)` gives a pre-arc with large residue field.
+The restricted series lift comes from `Singularity.Arc.existsRestrictedSeriesLift` (item F37L). -/
 theorem preArcWithLargeResidueField_of_curveSetting {k : Type u} [Field k] {p : ℕ} [Fact p.Prime]
     {K : Type u} [Field K] [Algebra k K] {v : Valuation K ℝ≥0}
-    (hL : ExistsRestrictedSeriesLift.{u} p) (hS : Nonempty (CurveSetting k p v)) :
+    (hS : Nonempty (CurveSetting k p v)) :
     PreArcWithLargeResidueField k p v := by
   obtain ⟨S⟩ := hS
-  obtain ⟨φ₀, hφ₀⟩ := S.exists_lift hL
+  obtain ⟨φ₀, hφ₀⟩ := S.exists_lift (existsRestrictedSeriesLift p)
   exact CurveSetting.preArcWithLargeResidueField_of_arc hφ₀ (CurveSetting.isNonNullArc_arc hφ₀)
     (CurveSetting.hasGroupLawAtGenericPair_arc hφ₀) (CurveSetting.arcCoeffsMovedLe_arc hφ₀)
 
