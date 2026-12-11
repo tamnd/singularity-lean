@@ -1247,6 +1247,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-3e0 of the plan for the proof of Statement F. Root separation, the Krasner step of the countable covering of a polydisc hull: over an algebraically closed valued field, two roots a and b of a monic polynomial F of degree d whose coefficients have absolute value at most R, with R at least 1, are equal when |a - b| R^(d - 2) < |F prime(a)|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.ringHom_eq_of_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3e of the plan for the proof of Statement F, the Krasner core of the countable covering of a polydisc hull. Let K = M(y) with y integral over M and minimal polynomial F of degree d, and let phi, psi be ring maps of K into an algebraically closed valued field that agree on M. If the images under phi of the coefficients of F have absolute value at most R, with R at least 1, and |phi(y) - psi(y)| R^(d - 2) < |phi(F prime(y))|, then phi = psi. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
