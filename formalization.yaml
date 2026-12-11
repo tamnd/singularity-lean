@@ -97745,6 +97745,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-lift, part (a)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): (a3) two points of the ring of a regular local chart that are near the inclusion and agree on the coordinates are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_hsum_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): if every term of a summable family has absolute value below M > 0, so does its sum. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hsum_eq_sum_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): a summable family on the naturals that vanishes from N on sums to its first N terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsValTendsToZero.hsum_eq_sum_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): the sum of a family tending to zero splits into its first N terms and the sum of the rest. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_div_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): if x and y are approximated by x2 and y2 to better than their absolute values, then so is x / y by x2 / y2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.le_absVal_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): for a Gauss element u of radius c over L, each term of a polynomial in u with coefficients in L is at most the polynomial: |a_e| c^e <= |sum_d a_d u^d|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_finset_ratRank_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): for a finitely generated L there are finitely many nonzero elements of L such that any field l approximating each of them, and containing an element whose value is outside the rational span of the values of L, has larger rational rank and at least the residue transcendence degree of L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realize_add_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): the realization Q_b(f) = sum_e coeff_e alpha(f) b^e is additive where the three series converge. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realize_mul_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): the realization Q_b is multiplicative where the three series converge. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absValTendsToZero_realizeTerm_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): if all coefficients of alpha(f) have absolute value at most 1 and |b| <= c < 1, the terms of Q_b(f) tend to zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_realizeTerm_le_realize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): for a Gauss element u over L, each term coeff_e alpha(f) u^e is at most Q_u(f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_absVal_realize_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): for a Gauss element u over L and Q_u(f) nonzero, the absolute value of Q_u(f) is that of one of its terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_coeff_mul_radius_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): a formal flow that is not tight at its radius r has |coeff_e alpha(f)| r^e < |f| for f nonzero and e >= 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.seriesCoeff_mem_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): for a polynomial model L = k(t, theta) whose coordinates have coefficients in the local ring of k[t, theta], every element of that local ring does, by Hensel lifting. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_lt_of_not_isNormNonincreasingAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): for a polynomial model L = k(t, theta), a formal flow that is not norm-nonincreasing at c has a witness g in k[t, theta] with |g| < |coeff_m alpha(g)| c^m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.corank_push_lt_of_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): the corank drop with an explicit polynomial model: for r = radius below the cap and alpha not tight at r, there is c0 > r such that for c in (r, c0) with -log c outside the rational span of the values of L and u Gauss of radius c, the series Q_u on the local ring of k[t, theta] extends to a k-embedding of L with smaller corank, moving the local ring by at most c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.corank_push_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): the corank drop: a formal flow with a polynomial model, radius r below its cap and not tight at r has c0 > r such that for c in (r, c0) with -log c outside the rational span of the values of L and u Gauss of radius c, some k-embedding Q of L has cork Q(L) < cork L. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.absVal_aeval_sub_le_of_forall
       kind: theorem
       status: proved
