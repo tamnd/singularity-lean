@@ -100337,6 +100337,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-isom-tight, Lemma B). Volume 10, Section 21.3: if axis a of a formal action is strict at rho, D_(e_a) D_((n-1) e_a) = n D_(n e_a) for n >= 1 and the pure terms of Theta(h) along a are at most B > 0, then D_(n e_a)(h) rho_a^n < B for every n >= 1 that is a unit of kappa. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_push_comp_iff_sameType
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-R, Criterion R). Volume 10, Section 21.3: for L = F(x), a k-algebra map Q of L fixing F and a ring automorphism g with g(F) in F and g(L) in L, |Q(g f)| = |Q(f)| for all f in L if and only if |p^g(Q(g x))| = |p(Q(x))| for every polynomial p over F, where p^g applies g to the coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_push_comp_iff_sameType_of_fixes
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-R, Criterion R). Volume 10, Section 21.3: when g fixes F pointwise, |Q(g f)| = |Q(f)| for all f in L = F(x) if and only if Q(g x) has the valuative type of Q(x) over F, that is |p(Q(g x))| = |p(Q(x))| for every polynomial p over F. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.TendsToZero.exists_hasValuedSum
       kind: theorem
       status: proved
