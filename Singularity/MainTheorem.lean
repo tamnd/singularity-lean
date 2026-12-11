@@ -9,6 +9,7 @@ import Singularity.MainTheorem.CenterRing
 import Singularity.MainTheorem.Compactification
 import Singularity.MainTheorem.Conditional
 import Singularity.MainTheorem.ConditionalCodim
+import Singularity.MainTheorem.ConditionalPerfect
 import Singularity.MainTheorem.Corollaries
 import Singularity.MainTheorem.Inputs
 import Singularity.MainTheorem.LocalUniformization
@@ -42,7 +43,7 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 ## Main results
 
 * `resolution_charP`: Theorem 22.1.1, which is Theorem 1.6.4.
-* `resolution_of_perfect_of_statements_charP`: Theorem 22.1.3, over perfect fields from Statements O, X and T in place of Statement M.
+* `resolution_of_perfect_of_statements_charP`: Theorem 22.1.3, over perfect fields from Statements O and X in place of Statement M, with Statement T from Statement F (Question 25.2.2).
 * `resolution_of_finiteType_over_perfect_charP`: Theorem 22.1.4, over fields finitely generated over a perfect field.
 * `logResolution_of_statements`, `monomialPrincipalization_of_statements`: Corollaries 22.2.1 and 22.2.2.
 * `resolution_of_perfect_charP`: Corollary 22.2.3, which is Corollary 1.6.5.
