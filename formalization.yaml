@@ -100525,6 +100525,118 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3a) of the plan for P2, homogeneous parameters: a log chart of D_y whose monomials are homogeneous fractions is a homogeneous chart whose free parameters are taken among any set of homogeneous fractions that generates the maximal ideal together with the monomials. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.param_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the parameters of a log chart of a Noetherian local ring are nonzero, since otherwise the maximal ideal of the quotient by the monomial ideal would need fewer generators than its dimension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.localMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the local map from D_y to D''_{y''} for subrings D of D'' of the Laurent polynomials and a prime y'' of D'' over y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isLocalHom_localMap
+      kind: instance
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the map from D_y to D''_{y''} is local. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.mem_of_inclusion_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: an element of D whose image lies in y'' lies in y, when y is the preimage of y''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsFrac.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: a homogeneous fraction of D with denominator outside y is one of D'' with denominator outside y''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.localMap_frac
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the local map from D_y to D''_{y''} sends the fraction kappa t^d to kappa t^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.comap_localMap_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the preimage of the maximal ideal of D''_{y''} is the maximal ideal of D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_ne_zero_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the coefficient of a homogeneous element outside y is nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isUnit_C_mul_T
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: c t^e is a unit of the Laurent polynomials for c nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_isFrac_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: in a graded D, if m times a nonzero homogeneous fraction of weight d2 is a homogeneous fraction of weight d1 in D_y, then m is a homogeneous fraction of weight d1 - d2, by a homogeneous component of the denominator outside y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.param_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the free parameters of a homogeneous chart lie in the maximal ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.monoParam_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: a chart monomial e^p z^n with p or n nonzero lies in the maximal ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.monoParam_zero_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the chart monomial with p = 0 and n the k-th unit vector is the k-th free parameter. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundaryMono
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the monomial e^p z^n of the boundary chart, for (p, n) in Q times N^c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundaryMono_symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the boundary monomial of (p, n) is the chart monomial e^p z^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundaryMono_mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the nonzero boundary monomials lie in the maximal ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.span_boundaryMono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the monomial ideal of the boundary chart is the maximal ideal of D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundaryChart
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the free parameters z_k of a homogeneous chart counted as boundary: a log chart of D_y for pi z_1 ... z_c with monoid Q times N^c, monomials e^p z^n, no parameters and interior element (a_0, 1, ..., 1). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundaryDeg
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the weight deg p + sum of n_k d_k on Z^r times Z^c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundaryDeg_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: on Q times N^c, the boundary weight is the weight of the chart monomial e^p z^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundary
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the boundary chart is a homogeneous chart of D_y for pi z_1 ... z_c, with monomials e^p z^n of weight deg p + sum of n_k d_k and no free parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundary_mono_symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the monomial of the boundary homogeneous chart at (p, n) is e^p z^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogBlowup.chartAtMono_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: in the local ring (B_j)_q of a log blowup chart, e^a e^{q_2} = e^{q_1} whenever s(a) = q_1 - q_2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.comap_chartAlg_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: if (B_j)_q is isomorphic to D''_{y''} over D_y, then q lies over the closed point of D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.radical_chartLoc_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: if the radical of an ideal P'' of D''_{y''} is the radical of the extension of pi, then the radical of its preimage in (B_j)_q is the radical of the extension of pi to (B_j)_q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.blowupChart
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: if D''_{y''} is the localization of the log blowup chart algebra B_j of a homogeneous chart at a prime q, compatibly with D_y, then LogBlowup.chartAt transported to D''_{y''} is a log chart of D''_{y''} for any ideal with the radical of the extension of pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.blowupChart_mono_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: the monomials of the blowup chart satisfy e^a e^{q_2} = e^{q_1} in D''_{y''} whenever s(a) = q_1 - q_2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.exists_blowupChart_mono_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: for graded D'', every monomial e^a of the blowup chart is a homogeneous fraction of D'' of weight deg s(a), where s is the section of LogBlowup.chartAt. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LogChart.sum_mem_boundaryIdeal_of_weight
       kind: theorem
       status: proved
