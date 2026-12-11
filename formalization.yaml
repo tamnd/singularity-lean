@@ -86237,6 +86237,14 @@ status:
       kind: def
       status: proved
       note: 'Milestone M3, issue #1433, item W12. Volume 10, Section 16.6 of the handbook, Statement X (Statement 16.6.4) below the normalization T = (U - c)/b of the first claim after it: for F a function field of transcendence degree d with LM_d, T transcendental over F with |T| = 1 and F(T) of the rational rank and residue transcendence degree of F, and a'' in F, j >= 1 and 0 < w <= 1 with |a''| <= 1, |T^q - a''| < w^2, |a'' - g^p| >= w for g in F and the root separation, every non-zero psi in F[Y], affine model A of F containing a'' and the coefficients of psi and finite set in F^x give a state (l'', U'') of transcendence degree d with |U''| < 1 and psi'' with p pot(l'', U'', psi'') at most the number of zeros tau of psi with |tau - T|^q <= |T^q - a''|, and data at (l'', U'', psi'') whose small resolving chart gives a resolving chart for (F, T, psi) in which T^q - a'' is a monomial. This is a definition of a proposition. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.statementXIn_of_normalized
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W12-out. Volume 10, Section 16.6 of the handbook, Statement X (Statement 16.6.4) from its inside step below the normalization: for Omega algebraically closed and k of characteristic p, NormalizedInsideStep k kappa p d gives StatementXIn k kappa p d. For a Krasner pair (a, j) of (l, U) in case W-in, F = l(a) and given h, A, Psi: the pointwise Lemmas 15.5.1(b) and 15.5.2 give data at (F, U), the normalization T = (U - c)/b gives psi'' = m^-1 psi(bY + c) with integral coefficients, the pointwise transfer along U = bT + c gives data at (F, T), the inside step runs there, its root count is at most pot(F, U, psi) <= pot(l, U, psi), and beta = U^q - a = b^q (T^q - a'') is a monomial with |beta| < delta^q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.statementX_of_perfect_of_normalized
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W12-out. Volume 10, Section 16.6 of the handbook, Statement X (Statement 16.6.4) over a perfect field k of characteristic p in transcendence degree d, conditional on NormalizedInsideStep k kappa p d for every big field kappa of Proposition 14.1.1. Once the inside step (W12-in) is proved, this gives statementX_of_perfect. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.aeval_const_mul_of_isHomogeneous
       kind: theorem
       status: proved
