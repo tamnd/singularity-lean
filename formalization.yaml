@@ -1023,6 +1023,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Step 1 holds: the proof of Singularity.Arc.ExistsPBasisLocalizationOfGaAction p, from a slice of the action and a generic p-basis of the invariants.'
+    - name: Singularity.Arc.IsRestrictedIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. A restricted ideal over a subfield: series with coefficients in the subfield, restricted for the absolute value, closed under differences and under multiplication by monomials with coefficients in the subfield.'
+    - name: Singularity.Arc.IsLeadPos
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. A leading position of a series for a monomial order: a nonzero coefficient of largest absolute value, largest in the order among those.'
+    - name: Singularity.Arc.IsRestrictedIdeal.exists_leading_generators
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. A restricted ideal in finitely many variables has finitely many normalized members g_beta with coefficient 1 at beta and coefficients at most eps < 1 above beta, and every leading position of a member lies above some beta.'
+    - name: Singularity.Arc.IsRestrictedIdeal.exists_division
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. One round of division with bounds: every member of a restricted ideal with coefficients at most 1 is sum_beta q_beta g_beta up to a remainder with coefficients at most a fixed eps < 1, with polynomials q_beta over the subfield.'
     - name: Singularity.Arc.IsRestrictedSeriesLE.mul
       kind: theorem
       status: proved
