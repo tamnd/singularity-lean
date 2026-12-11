@@ -2447,6 +2447,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: base descent implies the automorphism lifting property of the Taylor data.'
+    - name: Singularity.Model.exists_eq_single_of_degree_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: an exponent of degree 1 is a single variable.'
+    - name: Singularity.Model.eq_of_subst_eq_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: substitution into a family of power series with invertible linear part is injective on families without constant terms.'
+    - name: Singularity.Model.extendVars_frameCoeff_of_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: if substituting a family rho without constant terms into a family with invertible linear part gives series in the base variables only, then each rho_m involves only the base variables.'
     - name: Singularity.Model.LevelTower.TaylorData.det_coeff_taylor_η't_ne_zero
       kind: theorem
       status: proved
