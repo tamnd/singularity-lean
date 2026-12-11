@@ -2,10 +2,11 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Level.Isometric.Immediate
 import Singularity.Flows.Proof.Level.Isometric.TaylorMap
 
 /-!
 # Isometric level data
 
-The proofs of the steps of isometric level data stated in `Level/IsometricDefs.lean`: Taylor maps of subfields with values in power series over a big extension, their uniqueness, their coordinate changes and their coefficient bounds (`Isometric/TaylorMap.lean`).
+The proofs of the steps of isometric level data stated in `Level/IsometricDefs.lean`: Taylor maps of subfields with values in power series over a big extension, their uniqueness, their coordinate changes and their coefficient bounds (`Isometric/TaylorMap.lean`), and maximal immediate subfields of a spherically complete algebraically closed field, which are spherically complete and keep orthonormal `p`-bases (`Isometric/Immediate.lean`).
 -/

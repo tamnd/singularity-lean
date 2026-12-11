@@ -1587,6 +1587,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 1: for an orthonormal p-basis the coefficients of the Taylor map are at most the absolute value.'
+    - name: Singularity.IsImmediateSubfield
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1b of the plan for the proof of Statement F. A subfield L of E is immediate over a subfield F: every nonzero x in L is within less than |x| of F.'
+    - name: Singularity.exists_maximal_isImmediateSubfield
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1b of the plan for the proof of Statement F. By Zorn''s lemma every subfield F lies in a subfield immediate over F and maximal with this property.'
+    - name: Singularity.isSphericallyComplete_of_maximal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1b of the plan for the proof of Statement F. In an algebraically closed spherically complete field, a maximal immediate subfield is spherically complete, by Kaplansky''s construction of immediate extensions from a point without best approximation.'
+    - name: Singularity.exists_isSphericallyComplete_isImmediateSubfield
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1b of the plan for the proof of Statement F. In an algebraically closed spherically complete field, every subfield F lies in a spherically complete subfield immediate over F.'
+    - name: Singularity.IsOrthonormalPBasis.of_isImmediateSubfield
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1b of the plan for the proof of Statement F. An orthonormal p-basis of F stays an orthonormal p-basis of a spherically complete subfield immediate over F.'
     - name: Singularity.Model.ExistsOrthonormalFrame
       kind: definition
       status: proved
