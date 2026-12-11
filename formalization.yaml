@@ -1470,7 +1470,7 @@ status:
     - name: Singularity.Arc.preArcWithLargeResidueField_of_curveSetting
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F37: a curve setting gives a pre-arc with large residue field, given the existence of restricted series lifts.'
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a curve setting gives a pre-arc with large residue field. The restricted series lift comes from item F37L.'
     - name: Singularity.Polydisc.HasValuedSum
       kind: definition
       status: proved
