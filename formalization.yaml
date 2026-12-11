@@ -2283,6 +2283,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a2: an automorphism of a big extension fixing eta''(K) is undone on the Taylor series of eta''(K) by the substitution of series without constant terms.'
+    - name: Singularity.Model.IsVirtualCoordinates.subst_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part b: two families of series without constant terms that agree after substitution into every member of a system of virtual coordinates are equal.'
+    - name: Singularity.Model.valuation_coeff_le_one_of_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part b: in characteristic p, a power series whose p^a-th power has integral coefficients has integral coefficients.'
+    - name: Singularity.Model.LevelTower.TaylorData.exists_subst_lift_c
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part b: substituting the lift into phi(c) is the substitution into phi(c) of integral series without constant terms, from the uniqueness of virtual coordinates.'
+    - name: Singularity.Model.LevelTower.TaylorData.valuation_coeff_lift_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part b: the lift undoing phi against psi on the Taylor series of eta''(K) has integral coefficients.'
+    - name: Singularity.Model.LevelTower.TaylorData.valuation_det_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part b: the linear part of the lift has a determinant of absolute value 1.'
+    - name: Singularity.Model.LevelTower.TaylorData.exists_isUnitPolydiscAutomorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part b: an isometric automorphism of a big extension fixing eta''(K) is undone on the Taylor series of eta''(K) by a unit polydisc automorphism fixing the origin.'
     - name: Singularity.Hull.BigIsometricExtension.trans
       kind: definition
       status: proved
