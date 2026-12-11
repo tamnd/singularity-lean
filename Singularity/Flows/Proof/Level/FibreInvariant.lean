@@ -19,17 +19,19 @@ applied to the coefficients `c_s`.
 ## The argument
 
 Let `φ, i : P → Q` be isometric embeddings that agree on `η(M)`. The image of `Φ` under `φ` is a
-system of virtual coordinates over `φ ∘ η` on `M`, which agrees with `i ∘ η` there, so by the uniqueness of virtual coordinates
-(`Singularity.Model.IsVirtualCoordinates.exists_subst_eq`) the image of `ex` under `i` is a
-substitution `i(ex(h)) = φ(Φ(h))(β)` with `β(0) = 0` and coefficients of `β` at most `|π|`, since
-those of `ex(h)` outside the constant term are at most `|π| |η(h)|`. The base members `t_m`,
-`m < j`, have constant expansions, so `β_m = 0` for `m < j`
+system of virtual coordinates over `φ ∘ η` on `M`, which agrees with `i ∘ η` there, so by the
+uniqueness of virtual coordinates (`Singularity.Model.IsVirtualCoordinates.exists_subst_eq`) the
+image of `ex` under `i` is a substitution `i(ex(h)) = φ(Φ(h))(β)` with `β(0) = 0` and coefficients
+of `β` at most `|π|`, since those of `ex(h)` outside the constant term are at most `|π| |η(h)|`. The
+base members `t_m`, `m < j`, have constant expansions, so `β_m = 0` for `m < j`
 (`Singularity.Model.PowerSeriesModel.eq_zero_of_subst_base`). The shrunk fibre restriction is the
 substitution of `0` for the base variables and of `π Y_l` for `X_{j+l}`
 (`Singularity.Model.subst_shrinkFibre`), and `ex(c) = Ψ` for the automorphism `c` of the fibre hull
-data. So `i(ex(h)) = φ(ex(h))(γ)` with `γ = φ(c)(π⁻¹ β_fib)`, whose coefficients are at most `1`
-and whose constant terms vanish. A substitution of such a family does not increase sup norms on
-the closed unit polydisc, so
+data. So `i(ex(h)) = φ(ex(h))(γ)` with `γ = φ(c)(π⁻¹ β_fib)`, whose coefficients are at most `1` and
+whose constant terms vanish. The argument only uses the constant terms, the bound on the nonconstant
+coefficients and the base field, so it applies to every `k`-algebra map in place of `i ∘ ex` with
+these properties. A substitution of such a family does not increase sup norms on the closed unit
+polydisc, so
 
   `|∑_s c_s i(ex(h_s))| ≤ |∑_s c_s φ(ex(h_s))|`.
 
@@ -41,6 +43,10 @@ equality.
 
 * `Singularity.Model.subst_killCompl` and `Singularity.Model.subst_shrinkFibre`: substitutions after
   a restriction to some of the variables, and after the shrunk fibre restriction.
+* `Singularity.Model.PowerSeriesModel.FibreHullData.exists_subst_eq_of_constantCoeff`: a
+  `k`-algebra map `Ψ'` with the constant terms `φ(η(h))` of the image of `ex` under an isometric
+  embedding `φ`, nonconstant coefficients at most `|π| |η(h)|` and constant on the base field is
+  an integral substitution `Ψ'(h) = φ(ex(h))(γ)`.
 * `Singularity.Model.PowerSeriesModel.FibreHullData.exists_subst_map_eq`: the images of `ex` under
   two isometric embeddings agreeing on `η(M)` differ by an integral substitution.
 * `Singularity.Model.PowerSeriesModel.FibreHullData.isInvariantExpansion`: the expansion of fibre
@@ -166,41 +172,34 @@ theorem valuation_coeff_ex_le (h : S.M) (u : Fin (n - j) →₀ ℕ) :
 
 variable [Fact p.Prime] [CharP K p]
 
-/-- **Two images of the expansion differ by an integral substitution.** Let `i, φ : P → Q` be
-isometric embeddings agreeing on `η(M)`. Then `i(ex(h)) = φ(ex(h))(γ)` for a family `γ` of series
-with constant terms `0` and coefficients of absolute value at most `1`. -/
-theorem exists_subst_map_eq (hS : StateFrame k p v t s) (hπ : π ≠ 0) {Q : Type u} [Field Q]
-    [Algebra k Q] [CharP Q p] {w' : Valuation Q ℝ≥0} (i φ : P →ₐ[k] Q)
-    (hi : ∀ x, w' (i x) = w x) (hφ : ∀ x, w' (φ x) = w x)
-    (hφη : ∀ h : S.M, φ (η h) = i (η h)) :
+/-- **Maps with the constant terms of the expansion are substitutions into it.** Let `φ : P → Q`
+be an isometric embedding and `Ψ'` a `k`-algebra map from `M` to series over `Q` in the hull
+variables, with constant terms `φ(η(h))`, nonconstant coefficients at most `|π| |η(h)|`, and
+constant on the base field. Then `Ψ'(h) = φ(ex(h))(γ)` for a family `γ` of series with constant
+terms `0` and coefficients of absolute value at most `1`. -/
+theorem exists_subst_eq_of_constantCoeff (hS : StateFrame k p v t s) (hπ : π ≠ 0) {Q : Type u}
+    [Field Q] [Algebra k Q] [CharP Q p] {w' : Valuation Q ℝ≥0} (φ : P →ₐ[k] Q)
+    (hφ : ∀ x, w' (φ x) = w x) (Ψ' : S.M →ₐ[k] MvPowerSeries (Fin (n - j)) Q)
+    (hΨ0 : ∀ h, constantCoeff (Ψ' h) = φ (η h))
+    (hΨρ : ∀ h u, u ≠ 0 → w' (coeff u (Ψ' h)) ≤ w π * w (η h))
+    (hΨb : ∀ h : S.M, (h : K) ∈ baseField k t j → Ψ' h = C (φ (η h))) :
     ∃ γ : Fin (n - j) → MvPowerSeries (Fin (n - j)) Q, (∀ l, constantCoeff (γ l) = 0) ∧
       (∀ l u, w' (coeff u (γ l)) ≤ 1) ∧ ∀ h, subst γ (MvPowerSeries.map (φ : P →+* Q) (D.ex h)) =
-        MvPowerSeries.map (i : P →+* Q) (D.ex h) := by
+        Ψ' h := by
   have hπ' : w π ≠ 0 := (Valuation.ne_zero_iff w).2 hπ
-  -- The image of `ex` under `i` is a substitution into the image of `Φ` under `φ`.
-  have h0 : ∀ h : S.M, constantCoeff (((mapAlgHom i).comp D.ex) h) =
-      ((φ.comp η).comp S.M.val) h := fun h => by
-    change constantCoeff (MvPowerSeries.map (i : P →+* Q) (D.ex h)) = φ (η h)
-    rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply,
-      D.constantCoeff_ex]
-    exact (hφη h).symm
-  have hρ : ∀ (h : S.M) u, u ≠ 0 → w' (coeff u (((mapAlgHom i).comp D.ex) h)) ≤
+  -- The map `Ψ'` is a substitution into the image of `Φ` under `φ`.
+  have hρ : ∀ (h : S.M) u, u ≠ 0 → w' (coeff u (Ψ' h)) ≤
       w π * w' (((φ.comp η).comp S.M.val) h) := fun h u hu => by
-    change w' (coeff u (MvPowerSeries.map (i : P →+* Q) (D.ex h))) ≤ w π * w' (φ (η h))
-    rw [coeff_map]
-    change w' (i _) ≤ w π * w' (φ (η h))
-    rw [hi, hφ]
-    exact D.valuation_coeff_le_pi h u hu
+    change _ ≤ w π * w' (φ (η h))
+    rw [hφ]
+    exact hΨρ h u hu
   obtain ⟨β, hβ0, hβle, hβ⟩ := (S.map φ hφ).isVirtualCoordinates.exists_subst_eq
-    ((S.map φ hφ).pDegreeLE hS) ((mapAlgHom i).comp D.ex) h0 hρ
+    ((S.map φ hφ).pDegreeLE hS) Ψ' hΨ0 hρ
   -- The base components vanish.
   have hbase : ∀ b : BaseIndex n j, β b = 0 :=
     eq_zero_of_subst_base hS (S.map φ hφ) hβ0 fun b => by
-      have hb : (t b : K) ∈ baseField k t j :=
-        IntermediateField.subset_adjoin _ _ ⟨b.1, b.2, rfl⟩
       rw [hβ]
-      exact (congrArg (MvPowerSeries.map (i : P →+* Q)) (D.ex_of_mem ⟨t b, S.base_mem b⟩ hb)).trans
-        (by rw [map_C]; exact congrArg C (hφη ⟨t b, S.base_mem b⟩).symm)
+      exact hΨb ⟨t b, S.base_mem b⟩ (IntermediateField.subset_adjoin _ _ ⟨b.1, b.2, rfl⟩)
   -- The substitution `γ = φ(c)(π⁻¹ β_fib)`.
   have hφπ : φ π ≠ 0 := (map_ne_zero φ).2 hπ
   obtain ⟨δ, hδ⟩ : ∃ δ : Fin (n - j) → MvPowerSeries (Fin (n - j)) Q,
@@ -249,6 +248,31 @@ theorem exists_subst_map_eq (hS : StateFrame k p v t s) (hπ : π ≠ 0) {Q : Ty
       rw [hδ l, smul_smul, show (φ : P →+* Q) π * (φ π)⁻¹ = 1 from mul_inv_cancel₀ hφπ,
         one_smul]) (fun i hi => hbase ⟨i, hi⟩)]
     exact hβ h
+
+/-- **Two images of the expansion differ by an integral substitution.** Let `i, φ : P → Q` be
+isometric embeddings agreeing on `η(M)`. Then `i(ex(h)) = φ(ex(h))(γ)` for a family `γ` of series
+with constant terms `0` and coefficients of absolute value at most `1`. -/
+theorem exists_subst_map_eq (hS : StateFrame k p v t s) (hπ : π ≠ 0) {Q : Type u} [Field Q]
+    [Algebra k Q] [CharP Q p] {w' : Valuation Q ℝ≥0} (i φ : P →ₐ[k] Q)
+    (hi : ∀ x, w' (i x) = w x) (hφ : ∀ x, w' (φ x) = w x)
+    (hφη : ∀ h : S.M, φ (η h) = i (η h)) :
+    ∃ γ : Fin (n - j) → MvPowerSeries (Fin (n - j)) Q, (∀ l, constantCoeff (γ l) = 0) ∧
+      (∀ l u, w' (coeff u (γ l)) ≤ 1) ∧ ∀ h, subst γ (MvPowerSeries.map (φ : P →+* Q) (D.ex h)) =
+        MvPowerSeries.map (i : P →+* Q) (D.ex h) := by
+  refine D.exists_subst_eq_of_constantCoeff hS hπ φ hφ ((mapAlgHom i).comp D.ex)
+    (fun h => ?_) (fun h u hu => ?_) (fun h hh => ?_)
+  · change constantCoeff (MvPowerSeries.map (i : P →+* Q) (D.ex h)) = φ (η h)
+    rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply,
+      D.constantCoeff_ex]
+    exact (hφη h).symm
+  · change w' (coeff u (MvPowerSeries.map (i : P →+* Q) (D.ex h))) ≤ _
+    rw [coeff_map]
+    change w' (i _) ≤ _
+    rw [hi]
+    exact D.valuation_coeff_le_pi h u hu
+  · change MvPowerSeries.map (i : P →+* Q) (D.ex h) = _
+    rw [D.ex_of_mem h hh, map_C]
+    exact congrArg C (hφη h).symm
 
 /-- **Comparison of sup norms.** Let `i, φ : P → Q` be isometric embeddings agreeing on `η(M)`.
 Then `|∑_s c_s i(ex(h_s))| ≤ |∑_s c_s φ(ex(h_s))|` on the closed unit polydisc. -/

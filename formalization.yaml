@@ -1243,6 +1243,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 5: over a state frame and for pi not 0, the images of ex under two isometric embeddings i and phi that agree on eta(M) satisfy i(ex(h)) = phi(ex(h))(gamma) for a family gamma with constant terms 0 and coefficients of absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.FibreHullData.exists_subst_eq_of_constantCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 5b: over a state frame and for pi not 0, every k-algebra map Psi from M to power series over an extension Q whose constant terms are phi(eta(h)), whose nonconstant coefficients are at most |pi| |eta(h)| and which is constant on the base field is a substitution of phi(ex) by a family gamma with constant terms 0 and coefficients at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.det_mul_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 5b: the determinant of a product B G of an m by iota and an iota by m matrix is the sum over all maps f from m to iota of the products of the entries B(l, f l) times the determinant of the rows G(f l). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.valuation_det_add_sub_det_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 5b: for a non-archimedean valuation, if the entries of row l of A are at most r(l) and those of the perturbation Delta are at most eps r(l) with eps at most 1, then |det(A + Delta) - det A| is at most eps times the product of the r(l). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.valuation_coeff_single_affineChange_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 5b: the translation of a widely bounded series by a point z of the closed unit polydisc changes each linear coefficient by at most a bound B on the coefficients of degree at least 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.FibreHullData.translateEx
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 5b: for a point z of the closed unit polydisc of a big isometric extension, the k-algebra map h to ex(h)(z + X), the translation of the expansion of fibre hull data. It is defined through the widely bounded subring for a radius c with 1 < |c| at most rho.'
+    - name: Singularity.Model.PowerSeriesModel.FibreHullData.valuation_det_eq_one_of_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 5b: if a family gamma without constant terms carries iota(ex) to a family Psi whose linear coefficients differ from those of iota(ex(h)) by at most kappa |pi| |eta(h)|, then the linear part of gamma has determinant of absolute value 1. The proof expands the determinant multilinearly and finds a minor that the perturbation does not change. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.FibreHullData.exists_subst_map_eq_translateEx
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 5b: over a state frame and for pi not 0, if an automorphism g of a big isometric extension that is trivial on the graded ring carries eta(h) to ex(h)(z), then the translates ex(h)(z + X) are the substitution of g(ex(h)) by a unit polydisc automorphism gamma fixing the origin. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.FibreHullData.unitNorm_sum_map_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 5b: in the same situation the sup norm of a combination of the g(ex(h_s)) with coefficients g(c_s) equals that of the combination of the ex(h_s) with coefficients c_s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.FibreHullData.isHomogeneousExpansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 5b: over a state frame and for pi not 0, the expansion of fibre hull data satisfies the field exists_equiv of a polydisc hull, the homogeneity of the expansion at every point of the closed unit polydisc of a big isometric extension. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.PowerSeriesModel.FibreHullData.unitNorm_le_map
       kind: theorem
       status: proved
