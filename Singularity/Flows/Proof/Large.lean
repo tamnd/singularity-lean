@@ -6,6 +6,7 @@ import Singularity.Flows.Proof.Large.Defs
 import Singularity.Flows.Proof.Large.Embedding
 import Singularity.Flows.Proof.Large.Extension
 import Singularity.Flows.Proof.Large.Gauss
+import Singularity.Flows.Proof.Large.Graded
 import Singularity.Flows.Proof.Large.Hahn
 import Singularity.Flows.Proof.Large.Kaplansky
 import Singularity.Flows.Proof.Large.Realize
@@ -15,5 +16,5 @@ import Singularity.Flows.Proof.Large.Ultra
 /-!
 # Large valued fields
 
-The big valued field in which the proof of Statement F takes place: the definitions of spherical completeness and of a large valued field (`Large/Defs.lean`), the Hahn field `κ((t^ℝ))` as a large valued field (`Large/Hahn.lean`), the isometric embedding of a valued function field into a large valued field (`Large/Embedding.lean`), and the extension of isometric embeddings of small subfields to isometric automorphisms of a large valued field (`Large/Extension.lean`). The extension uses residues of elements of absolute value at most one (`Large/Residue.lean`), the Gauss formulas with isometric extensions along algebraically independent tuples (`Large/Gauss.lean`) and Kaplansky's uniqueness of maximal immediate extensions (`Large/Kaplansky.lean`). The ultrapower of a valued field along an ultrafilter on `ℕ` (`Large/Ultra.lean`) and the isometric realization of countable data of an algebraically closed valued field in a large valued field (`Large/Realize.lean`) give the limit isometry of the uniform stabilisation.
+The big valued field in which the proof of Statement F takes place: the definitions of spherical completeness and of a large valued field (`Large/Defs.lean`), the Hahn field `κ((t^ℝ))` as a large valued field (`Large/Hahn.lean`), the isometric embedding of a valued function field into a large valued field (`Large/Embedding.lean`), and the extension of isometric embeddings of small subfields to isometric automorphisms of a large valued field (`Large/Extension.lean`). The extension uses residues of elements of absolute value at most one (`Large/Residue.lean`), the Gauss formulas with isometric extensions along algebraically independent tuples (`Large/Gauss.lean`) and Kaplansky's uniqueness of maximal immediate extensions (`Large/Kaplansky.lean`). The same uniqueness extends an embedding which is trivial on the graded ring to an automorphism trivial on the graded ring (`Large/Graded.lean`). The ultrapower of a valued field along an ultrafilter on `ℕ` (`Large/Ultra.lean`) and the isometric realization of countable data of an algebraically closed valued field in a large valued field (`Large/Realize.lean`) give the limit isometry of the uniform stabilisation.
 -/
