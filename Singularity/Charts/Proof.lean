@@ -39,6 +39,7 @@ import Singularity.Charts.Proof.RationalGauss
 import Singularity.Charts.Proof.TwistExtend
 import Singularity.Charts.Proof.FibredShift
 import Singularity.Charts.Proof.RadiusPositive
+import Singularity.Charts.Proof.BallLifting
 
 /-!
 # The proof of Statement C
@@ -82,4 +83,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.RationalGauss`: Gauss points at an algebraic centre. A Gauss tuple of radii `c` translated by a tuple of size at most `c` stays Gauss, `|p(x + P)|` is the Gauss norm of radii `c` of `p(a + Y)` when `|x_i - a_i| ≤ c_i`, and the Gauss norm over `Ω` is multiplicative. A polynomial twist `G` over `F` with `g x = G(x)` keeps the twisted type of `x + P` over `F` when its recentred map `φ(Y) = G(a + Y) - G(a)` is a `c`-polydisc automorphism, and conversely forces `‖φ_i‖_c ≤ c_i` when `a` is algebraic over `F` (Lemma P).
 * `Singularity.Charts.Proof.TwistExtend`: extending a generic flow by a twist. For a Gauss tuple `a` of radius `1` over `F`, a generic flow `g` over `(F, a)`, a Gauss tuple `b` of positive radii `c` over `F(a)` and an automorphism `φ` of the `c`-polydisc with coefficients in `F(a)^h`, the map that is `g` on `F(a)^h` and sends `b` to `φ(b)` extends to a generic flow over `(F(b), a)`; Lemma 21.1.7(b) is the case of a scaling (item SC-twistext).
 * `Singularity.Charts.Proof.FibredShift`: fibred shifts within the tolerance. If `|s| < |z_0 - φ|` for every `φ` algebraic over `F(z_1, ..., z_e)`, then `|p(z_0 + s, z_{≥1})| = |p(z)|` for every polynomial `p` over `F`, so the shift keeps the type of `z` over `F` (Lemma Fib).
+* `Singularity.Charts.Proof.BallLifting`: ball lifting, an isometric automorphism of `Ω` that fixes `M^h` and moves a Gauss tuple over `M` to a Gauss tuple of the same radii over a larger `M'`, and the transport of a conclusion of a configuration along an isometric automorphism that fixes `K(a)^h`.
 -/
