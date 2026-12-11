@@ -99117,6 +99117,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V, residue part in the inseparable case (comment 7629049511), the form for a subfield: if every element of E is separable over k(rho) and lambda is algebraic over E, then for some exchange w-natural every element of k(E, lambda) is separable over k(w-natural). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeData.isMonomialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the exchanged chart, with model A[zeta, varpi], monomial coordinates zeta, non-monomial coordinates (y, h(varpi)) and residue coordinates w-prime, is a monomial chart of L(u). The proof refines the chart with model A[varpi] by zeta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ring_le_exchangeChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the ring R of C lies in the ring of the exchanged chart. It needs no hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeData.isUnitIn_exchangeUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: varpi = u^N / z^nu is a unit of the ring of the exchanged chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeData.isMonomial_u
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: u is a monomial of the exchanged chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeData.isAdapted_u
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: u is an adapted monomial of the exchanged chart when u = varpi^n zeta^gamma with all gamma_j at least 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeData.isAdapted
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: every adapted monomial of C is an adapted monomial of the exchanged chart, by the weak positivity of step 9. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Chart.exchange_eq_refine
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the exchanged chart is the refinement by zeta of the chart with model A[varpi] and non-monomial coordinates (y, Y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isInCoordIdeal_exchangeBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the constant term argument of step 4, an element of A[varpi] of absolute value less than 1 lies in the ideal (z, y, h(varpi)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isStableAt_gaussChart
       kind: theorem
       status: proved
