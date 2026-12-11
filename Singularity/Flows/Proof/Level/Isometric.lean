@@ -11,6 +11,7 @@ import Singularity.Flows.Proof.Level.Isometric.BaseDescent
 import Singularity.Flows.Proof.Level.Isometric.BaseDescentFibre
 import Singularity.Flows.Proof.Level.Isometric.BaseDescentRel
 import Singularity.Flows.Proof.Level.Isometric.BaseOnly
+import Singularity.Flows.Proof.Level.Isometric.BoundedEval
 import Singularity.Flows.Proof.Level.Isometric.DeckBaseChange
 import Singularity.Flows.Proof.Level.Isometric.Embed
 import Singularity.Flows.Proof.Level.Isometric.Finite
