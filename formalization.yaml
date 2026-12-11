@@ -86541,10 +86541,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the remainder in the lifted ring (the sixth claim after Statement 16.6.4, the input that s and s_1 lie in the ring of the lifted chart): for the Taylor map Theta : R -> B[[X]] along x = z_i - w_0, a polynomial psi over R, t in B and M >= 1, psi(t) minus the truncation at M of Theta(psi)(t) at X = x lies in x^M R''''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.coeff_one_aeval_powerSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the Jacobian of the exchange system (the input of the descent datum that the Jacobian determinant at the exchange point is -a_1 Q G_Y): the linear coefficient of f(v) for power series v_o of which only v_(some i) and v_none have a linear term is d_i f(v(0)) v_(some i),1 + d_Y f(v(0)) v_none,1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exchangeJac_taylorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the Jacobian of the exchange system (the input of the descent datum that the Jacobian determinant at the exchange point is -a_1 Q G_Y): for the Taylor map Theta and a_1 the linear coefficient of Theta(a), the Jacobian determinant of (G, P - T^q Q) at the exchange point x_q is -a_1 Q(x_q) G_Y(x_q), from the linear coefficients of Theta(G) = 0 and Theta(P) = Theta(a) Theta(Q). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.exists_sub_eq_linear
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the remainder in the lifted ring (the sixth claim after Statement 16.6.4, the input that s and s_1 lie in the ring of the lifted chart): T^q - a = -a_1 x - x^2 r_2 with a_1 in B the linear coefficient of Theta(a), |a_1| |x| = sigma and r_2 in R''''. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the remainder in the lifted ring (the sixth claim after Statement 16.6.4, the input that s and s_1 lie in the ring of the lifted chart): T^q - a = -a_1 x - x^2 r_2 with a_1 in B the linear coefficient of Theta(a), |a_1| |x| = sigma and r_2 in R'''', and the Jacobian determinant of (G, P - T^q Q) at the exchange point is -a_1 Q G_Y there. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.taylorRing_le_insideLiftRing
       kind: theorem
       status: proved
@@ -86552,7 +86560,7 @@ status:
     - name: Singularity.Monomialization.exists_isInsideRemainder
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the remainder in the lifted ring (the sixth claim after Statement 16.6.4, the input that s and s_1 lie in the ring of the lifted chart): in the setting of the truncation, with varpi = a_1 the linear coefficient of the Taylor map of a, |varpi| |z_i - w_0| = sigma, |z_i - w_0| < |varpi|, and the truncation psi(T) = psi''(U'') + U''^N s with U'' = (z_i - w_0)/varpi satisfies IsInsideRemainder with mu = -varpi^2 for every subalgebra A'''' containing T, w_0, theta_0, varpi and z_j for j distinct from i. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the remainder in the lifted ring (the sixth claim after Statement 16.6.4, the input that s and s_1 lie in the ring of the lifted chart): in the setting of the truncation, with varpi = a_1 the linear coefficient of the Taylor map of a, |varpi| |z_i - w_0| = sigma, |z_i - w_0| < |varpi|, the Jacobian determinant of (G, P - T^q Q) at the exchange point is -varpi Q G_Y there, and the truncation psi(T) = psi''(U'') + U''^N s with U'' = (z_i - w_0)/varpi satisfies IsInsideRemainder with mu = -varpi^2 for every subalgebra A'''' containing T, w_0, theta_0, varpi and z_j for j distinct from i. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.insideLiftRing
       kind: def
       status: proved

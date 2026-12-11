@@ -68,7 +68,8 @@ theorem taylorRing_le_insideLiftRing {A'' : Subalgebra k (HahnSeries ℝ κ)} (h
 
 /-- **The remainder of the inside case (W10c).** In the setting of `exists_truncation`, with
 `σ = |T^q - a|` and `x = z_i - w_0`, there is `ϖ ∈ B` (the linear coefficient of the Taylor map
-of `a`) with `|ϖ| |x| = σ` and `|x| < |ϖ|`, and for `U' = x/ϖ` the truncation
+of `a`) with `|ϖ| |x| = σ` and `|x| < |ϖ|`, such that the Jacobian determinant of
+`(G, P - T^q Q)` at the exchange point `x_q` is `-ϖ Q(x_q) G_Y(x_q)`, and for `U' = x/ϖ` the truncation
 `ψ(T) = ψ'(U') + U'^N s` of `exists_truncation` together with `s₁` such that, for every
 subalgebra `A''` containing `T`, `w_0`, `θ_0`, `ϖ` and `z_j` for `j ≠ i`,
 `IsInsideRemainder l' R₀ T U' a (-ϖ^2) s s₁ q` holds, where `R₀` is the local ring of
@@ -105,6 +106,10 @@ theorem exists_isInsideRemainder [IsAlgClosed (HahnSeries ℝ κ)]
     ∃ ϖ ∈ localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ)),
       absVal ϖ * absVal (C.coord i - w₀) = absVal (T ^ p ^ j - (a : HahnSeries ℝ κ)) ∧
       absVal (C.coord i - w₀) < absVal ϖ ∧
+      exchangeJac i (exchangePt i (etalePoint C θ) ![w₀, θ₀]) (T ^ p ^ j) G P Q =
+        -(ϖ * MvPolynomial.aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀]) Q *
+          MvPolynomial.aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀])
+            (MvPolynomial.pderiv none G)) ∧
       ∃ (ψ' : Polynomial (exchangedFieldIn C T i w₀ θ₀)) (N : ℕ) (s s₁ : HahnSeries ℝ κ),
         ψ' ≠ 0 ∧ packetDegree a (p ^ j) (absVal (T ^ p ^ j - (a : HahnSeries ℝ κ))) ψ < N ∧
         Polynomial.aeval T ψ = Polynomial.aeval ((C.coord i - w₀) / ϖ) ψ' +
@@ -142,7 +147,7 @@ theorem exists_isInsideRemainder [IsAlgClosed (HahnSeries ℝ κ)]
   -- the linear term of `T^q - a`
   obtain ⟨Θ, hΘj, hΘi, hΘθ, hΘ⟩ := exists_taylorMap hz hθ1 hT hG hGY hg hG₀ hw hθ₀ hx
   obtain ⟨g, rfl, hgm⟩ := hg
-  obtain ⟨ϖ, hϖB, hϖσ, r₂, hr₂, hlin⟩ := exists_sub_eq_linear hz hθ1 hT hw hθ₀ hG hGY Θ hΘj hΘi
+  obtain ⟨ϖ, hϖB, hϖσ, hJq, r₂, hr₂, hlin⟩ := exists_sub_eq_linear hz hθ1 hT hw hθ₀ hG hGY Θ hΘj hΘi
     hΘθ hΘ ⟨a, hring ▸ ha⟩ hPQ hPQ₀ hQ₀ hσ hσ0 hb
   have hωϖ : ω ≤ absVal ϖ := le_of_mul_le_mul_right (hb.trans hϖσ.ge) hr0
   have hϖx : absVal (C.coord i - w₀) < absVal ϖ := hrω.trans_le hωϖ
@@ -153,7 +158,7 @@ theorem exists_isInsideRemainder [IsAlgClosed (HahnSeries ℝ κ)]
   obtain ⟨ψ', N, s, hψ'0, hmN, hψT, hs1, hUN, hcount, hpot, n, r, hr, hs⟩ :=
     exists_truncation hC hL ha hω hT hring hG hGY ⟨g, rfl, hgm⟩ hPQ hG₀ hPQ₀ hQ₀ hθ₀
       hσ hσ0 hb hx hsep hψ hψR hmono (localRing_taylorBase_le_exchangedFieldIn hϖB) hϖx
-  refine ⟨ϖ, hϖB, hϖσ, hϖx, ψ', N, s, r₂, hψ'0, hmN, hψT, hs1, hUN, hcount, hpot,
+  refine ⟨ϖ, hϖB, hϖσ, hϖx, hJq, ψ', N, s, r₂, hψ'0, hmN, hψT, hs1, hUN, hcount, hpot,
     fun A'' hTA hwA hθ₀A hzA hϖA => ?_⟩
   have hle := taylorRing_le_insideLiftRing hTA hwA hθ₀A hzA hϖA hϖ0 (θ := θ)
   have hϖR : ϖ ∈ insideLiftRing A'' ((C.coord i - w₀) / ϖ) θ :=
