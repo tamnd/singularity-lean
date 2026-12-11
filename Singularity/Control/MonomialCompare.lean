@@ -74,4 +74,175 @@ theorem exists_map_mono_eq (C_A : LogChart A P_A) (C_B : LogChart B P_B) (φ : A
 
 end LogChart
 
+namespace LogChart
+
+variable {A B : Type u} [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]
+  {P_A : Ideal A} {P_B : Ideal B}
+
+/-- **The comparison condition** of Step 2 of the proof of (G). For monomials `a_i` of `A` with the
+same image `h(a_i)` and coefficients `r_i`, not all in the boundary ideal `I_{Q_A}`, the sum
+`∑ ε_{a_i} φ(r_i)` is not in the boundary ideal `I_{Q_B}`. In the graded rings it says that `φ` is
+injective on the leading terms of a given image monomial. -/
+def IsLeadingInjective (C_A : LogChart A P_A) (C_B : LogChart B P_B) (φ : A →+* B)
+    (h : C_A.monoid →+ C_B.monoid) (ε : C_A.monoid → Bˣ) : Prop :=
+  ∀ (s : Finset C_A.monoid) (r : C_A.monoid → A), (∀ a ∈ s, ∀ b ∈ s, h a = h b) →
+    (∃ a ∈ s, r a ∉ C_A.boundaryIdeal) → ∑ a ∈ s, (ε a : B) * φ (r a) ∉ C_B.boundaryIdeal
+
+variable {C_A : LogChart A P_A} {C_B : LogChart B P_B} {φ : A →+* B}
+  {h : C_A.monoid →+ C_B.monoid} {ε : C_A.monoid → Bˣ}
+
+/-- `φ` maps `J_μ(t)` into `J_ℓ(t)` when `φ(x^a) = ε_a y^{h(a)}` and `μ = ℓ ∘ h` on `Q_A`. -/
+theorem map_mem_formIdeal (hφ : ∀ a, φ (C_A.mono a) = ε a * C_B.mono (h a))
+    {ℓ : Fin C_B.rank → ℤ} {μ : Fin C_A.rank → ℤ}
+    (hμ : ∀ a : C_A.monoid, μ ⬝ᵥ (a : Fin C_A.rank → ℤ) = ℓ ⬝ᵥ (h a : Fin C_B.rank → ℤ))
+    {t : ℤ} {f : A} (hf : f ∈ C_A.formIdeal μ t) : φ f ∈ C_B.formIdeal ℓ t := by
+  have hle : (C_A.formIdeal μ t).map φ ≤ C_B.formIdeal ℓ t := by
+    change (Ideal.span (C_A.mono '' C_A.formSet μ t)).map φ ≤ _
+    rw [Ideal.map_span, Ideal.span_le]
+    rintro _ ⟨_, ⟨a, ha, rfl⟩, rfl⟩
+    rw [SetLike.mem_coe, hφ]
+    refine Ideal.mul_mem_left _ _ (mono_mem_formIdeal ?_)
+    rw [← hμ a]
+    exact ha
+  exact hle (Ideal.mem_map_of_mem φ hf)
+
+/-- `μ = ℓ ∘ h` is positive on `Q_A ∖ 0` when `ℓ` is positive on `Q_B ∖ 0` and `h(a) ≠ 0` for
+`a ≠ 0`. -/
+theorem pos_of_dotProduct_eq {ℓ : Fin C_B.rank → ℤ} {μ : Fin C_A.rank → ℤ}
+    (hμ : ∀ a : C_A.monoid, μ ⬝ᵥ (a : Fin C_A.rank → ℤ) = ℓ ⬝ᵥ (h a : Fin C_B.rank → ℤ))
+    (hℓ : ∀ b ∈ C_B.monoid, b ≠ 0 → 0 < ℓ ⬝ᵥ b) (hh : ∀ a, a ≠ 0 → h a ≠ 0) :
+    ∀ a ∈ C_A.monoid, a ≠ 0 → 0 < μ ⬝ᵥ a := by
+  intro a ha ha0
+  rw [show μ ⬝ᵥ a = _ from hμ ⟨a, ha⟩]
+  exact hℓ _ (h ⟨a, ha⟩).2 fun h0 =>
+    hh ⟨a, ha⟩ (fun h1 => ha0 (congrArg Subtype.val h1)) (Subtype.ext h0)
+
+variable [IsNoetherianRing A] [IsNoetherianRing B] {p : ℕ} [Fact p.Prime] (hp : (p : A) = 0)
+include hp
+
+/-- The leading part of `φ f` along `ℓ` is the image of the leading part of `f` along `μ = ℓ ∘ h`:
+if `f ∈ J_μ(t)` and `f ∉ J_μ(t + 1)`, then `φ f ∉ J_ℓ(t + 1)`, under the comparison condition. -/
+theorem map_notMem_formIdeal (hφ : ∀ a, φ (C_A.mono a) = ε a * C_B.mono (h a))
+    (hh : ∀ a, a ≠ 0 → h a ≠ 0) (hInj : IsLeadingInjective C_A C_B φ h ε)
+    {ℓ : Fin C_B.rank → ℤ} {μ : Fin C_A.rank → ℤ}
+    (hμ : ∀ a : C_A.monoid, μ ⬝ᵥ (a : Fin C_A.rank → ℤ) = ℓ ⬝ᵥ (h a : Fin C_B.rank → ℤ))
+    (hℓ : ∀ b ∈ C_B.monoid, b ≠ 0 → 0 < ℓ ⬝ᵥ b) {t : ℤ} {f : A} (hf : f ∈ C_A.formIdeal μ t)
+    (hf' : f ∉ C_A.formIdeal μ (t + 1)) : φ f ∉ C_B.formIdeal ℓ (t + 1) := by
+  classical
+  have hpB : (p : B) = 0 := by rw [← map_natCast φ, hp, map_zero]
+  have : CharP B p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hpB
+  let _ : Algebra (ZMod p) B := ZMod.algebra B p
+  have hμpos := pos_of_dotProduct_eq hμ hℓ hh
+  obtain ⟨F, c, hF, hfF⟩ := exists_sub_mem_formIdeal hf
+  obtain ⟨a₀, ha₀F, ha₀⟩ : ∃ a ∈ F, c a ∉ C_A.boundaryIdeal := by
+    by_contra hall
+    push Not at hall
+    refine hf' ?_
+    have hsum : ∑ a ∈ F, C_A.mono a * c a ∈ C_A.formIdeal μ (t + 1) :=
+      sum_mem fun a ha => mul_mem_formIdeal (mono_mem_formIdeal (hF a ha).ge)
+        (boundaryIdeal_le_formIdeal hμpos (hall a ha))
+    have := add_mem hfF hsum
+    rwa [sub_add_cancel] at this
+  intro hφf
+  have hφF := map_mem_formIdeal hφ hμ hfF
+  rw [map_sub] at hφF
+  have e : φ (∑ a ∈ F, C_A.mono a * c a) =
+      ∑ a ∈ F, C_B.mono (h a) * ((ε a : B) * φ (c a)) := by
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [map_mul, hφ]
+    ring
+  have hS : ∑ a ∈ F, C_B.mono (h a) * ((ε a : B) * φ (c a)) ∈ C_B.formIdeal ℓ (t + 1) := by
+    rw [← e]
+    have := sub_mem hφf hφF
+    rwa [sub_sub_cancel] at this
+  have hbd := sum_mem_boundaryIdeal hℓ (ZMod p) F (fun a => h a)
+    (fun a => (ε a : B) * φ (c a)) (t := t) (fun a ha => by rw [← hμ a]; exact hF a ha) hS (h a₀)
+  exact hInj (F.filter fun a => h a = h a₀) c
+    (fun a ha b hb => (Finset.mem_filter.mp ha).2.trans (Finset.mem_filter.mp hb).2.symm)
+    ⟨a₀, Finset.mem_filter.mpr ⟨ha₀F, rfl⟩, ha₀⟩ hbd
+
+/-- **Lemma V at one weight.** Under the comparison condition, `v_ℓ(φ f) = v_μ(f)` for every
+positive form `ℓ` of `Q_B` and `μ = ℓ ∘ h` on `Q_A`. -/
+theorem level_map_eq_of_isLeadingInjective (hφ : ∀ a, φ (C_A.mono a) = ε a * C_B.mono (h a))
+    (hh : ∀ a, a ≠ 0 → h a ≠ 0) (hInj : IsLeadingInjective C_A C_B φ h ε)
+    {ℓ : Fin C_B.rank → ℤ} {μ : Fin C_A.rank → ℤ}
+    (hμ : ∀ a : C_A.monoid, μ ⬝ᵥ (a : Fin C_A.rank → ℤ) = ℓ ⬝ᵥ (h a : Fin C_B.rank → ℤ))
+    (hℓ : ∀ b ∈ C_B.monoid, b ≠ 0 → 0 < ℓ ⬝ᵥ b) {f : A} (hf : f ≠ 0) :
+    C_B.level ℓ (φ f) = C_A.level μ f := by
+  have : CharP A p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hp
+  let _ : Algebra (ZMod p) A := ZMod.algebra A p
+  have hpB : (p : B) = 0 := by rw [← map_natCast φ, hp, map_zero]
+  have : CharP B p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hpB
+  let _ : Algebra (ZMod p) B := ZMod.algebra B p
+  obtain ⟨h1, h2⟩ := level_spec (pos_of_dotProduct_eq hμ hℓ hh) (ZMod p) hf
+  exact level_eq hℓ (ZMod p) (map_mem_formIdeal hφ hμ h1)
+    (map_notMem_formIdeal hp hφ hh hInj hμ hℓ h1 h2)
+
+/-- Equal levels at one weight give the comparison condition: the paper argument with
+`f_q = ∑ r_a x^a`, all `h(a) = q`, whose leading form is `∑ r̄_a x^a ≠ 0`. -/
+theorem isLeadingInjective_of_level_map_eq (hφ : ∀ a, φ (C_A.mono a) = ε a * C_B.mono (h a))
+    (hinj : Function.Injective φ) (hh : ∀ a, a ≠ 0 → h a ≠ 0)
+    {ℓ : Fin C_B.rank → ℤ} {μ : Fin C_A.rank → ℤ}
+    (hμ : ∀ a : C_A.monoid, μ ⬝ᵥ (a : Fin C_A.rank → ℤ) = ℓ ⬝ᵥ (h a : Fin C_B.rank → ℤ))
+    (hℓ : ∀ b ∈ C_B.monoid, b ≠ 0 → 0 < ℓ ⬝ᵥ b)
+    (hlev : ∀ f : A, f ≠ 0 → C_B.level ℓ (φ f) = C_A.level μ f) :
+    IsLeadingInjective C_A C_B φ h ε := by
+  classical
+  have : CharP A p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hp
+  let _ : Algebra (ZMod p) A := ZMod.algebra A p
+  have hpB : (p : B) = 0 := by rw [← map_natCast φ, hp, map_zero]
+  have : CharP B p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hpB
+  let _ : Algebra (ZMod p) B := ZMod.algebra B p
+  have hμpos := pos_of_dotProduct_eq hμ hℓ hh
+  rintro s r hs ⟨a₀, ha₀s, ha₀⟩ hS
+  set t := μ ⬝ᵥ (a₀ : Fin C_A.rank → ℤ) with ht
+  have hst : ∀ a ∈ s, μ ⬝ᵥ (a : Fin C_A.rank → ℤ) = t := fun a ha => by
+    rw [hμ a, hμ a₀, hs a ha a₀ ha₀s]
+  have hfmem : ∑ a ∈ s, C_A.mono a * r a ∈ C_A.formIdeal μ t :=
+    sum_mem fun a ha => Ideal.mul_mem_right _ _ (mono_mem_formIdeal (hst a ha).ge)
+  have hfnot : ∑ a ∈ s, C_A.mono a * r a ∉ C_A.formIdeal μ (t + 1) := by
+    intro H
+    have := sum_mem_boundaryIdeal hμpos (ZMod p) s (fun a => a) r hst H a₀
+    rw [Finset.filter_eq', if_pos ha₀s, Finset.sum_singleton] at this
+    exact ha₀ this
+  have hf0 : ∑ a ∈ s, C_A.mono a * r a ≠ 0 := fun h0 => hfnot (h0 ▸ zero_mem _)
+  have hlevA := level_eq hμpos (ZMod p) hfmem hfnot
+  have e : φ (∑ a ∈ s, C_A.mono a * r a) =
+      C_B.mono (h a₀) * ∑ a ∈ s, (ε a : B) * φ (r a) := by
+    rw [map_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun a ha => ?_
+    rw [map_mul, hφ, hs a ha a₀ ha₀s]
+    ring
+  have hmemB : φ (∑ a ∈ s, C_A.mono a * r a) ∈ C_B.formIdeal ℓ (t + 1) := by
+    rw [e]
+    refine mul_mem_formIdeal (mono_mem_formIdeal (hμ a₀).ge)
+      (boundaryIdeal_le_formIdeal hℓ hS)
+  have hφ0 : φ (∑ a ∈ s, C_A.mono a * r a) ≠ 0 := fun h0 =>
+    hf0 (hinj (h0.trans (map_zero φ).symm))
+  have := le_level hℓ (ZMod p) hφ0 hmemB
+  rw [hlev _ hf0, hlevA] at this
+  omega
+
+/-- **(G.2), Lemma V.** Let `φ : A → B` be an injective map of Noetherian local rings of
+characteristic `p` with log charts, with `φ(x^a) = ε_a y^{h(a)}` for a monoid map `h` with
+`h(a) ≠ 0` for `a ≠ 0` (as given by `exists_map_mono_eq`). If the monomial points agree at one
+weight, `v_{ℓ₀}(φ f) = v_{μ₀}(f)` for all `f ≠ 0` with `μ₀ = ℓ₀ ∘ h` on `Q_A`, then they agree at
+every weight: `v_ℓ(φ f) = v_μ(f)` for every positive form `ℓ` of `Q_B` and `μ = ℓ ∘ h`. This is
+Step 2 of the proof of (G) on issue #1432, for integral weights. -/
+theorem level_map_eq_of_level_map_eq (hφ : ∀ a, φ (C_A.mono a) = ε a * C_B.mono (h a))
+    (hinj : Function.Injective φ) (hh : ∀ a, a ≠ 0 → h a ≠ 0)
+    {ℓ₀ : Fin C_B.rank → ℤ} {μ₀ : Fin C_A.rank → ℤ}
+    (hμ₀ : ∀ a : C_A.monoid, μ₀ ⬝ᵥ (a : Fin C_A.rank → ℤ) = ℓ₀ ⬝ᵥ (h a : Fin C_B.rank → ℤ))
+    (hℓ₀ : ∀ b ∈ C_B.monoid, b ≠ 0 → 0 < ℓ₀ ⬝ᵥ b)
+    (hlev₀ : ∀ f : A, f ≠ 0 → C_B.level ℓ₀ (φ f) = C_A.level μ₀ f)
+    {ℓ : Fin C_B.rank → ℤ} {μ : Fin C_A.rank → ℤ}
+    (hμ : ∀ a : C_A.monoid, μ ⬝ᵥ (a : Fin C_A.rank → ℤ) = ℓ ⬝ᵥ (h a : Fin C_B.rank → ℤ))
+    (hℓ : ∀ b ∈ C_B.monoid, b ≠ 0 → 0 < ℓ ⬝ᵥ b) {f : A} (hf : f ≠ 0) :
+    C_B.level ℓ (φ f) = C_A.level μ f :=
+  level_map_eq_of_isLeadingInjective hp hφ hh
+    (isLeadingInjective_of_level_map_eq hp hφ hinj hh hμ₀ hℓ₀ hlev₀) hμ hℓ hf
+
+end LogChart
+
 end Singularity
