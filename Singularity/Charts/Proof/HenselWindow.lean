@@ -417,7 +417,7 @@ theorem exists_window (hρ : Θ.IsNormNonincreasingOn (B : Set L) ρ) (S : Finse
     map_div₀, mul_div_assoc']
   exact div_le_div₀ zero_le (hb.trans (mul_le_mul_left hdeg _)) (pos_iff_ne_zero.2 hd0) hdl
 
-/-- **Lemma HW' (the Hensel window), in polynomial form.** Let `Θ` be a formal action of `L` that is polynomial and norm-nonincreasing at the radii `ρ` on a subalgebra `B` that generates `L`, and let `L ⊆ L₁ ⊆ L^h` with `L₁` finite over `L`. Then there is `κ' > 1` such that for every Gauss tuple `P` over `L` of radii `ρ < c ≤ κ' ρ`, the push `Q = Q_P` (polynomial evaluation at `P` on `B`) extends to `Q₁ : L₁ → Ω` with `Q₁(L₁) ⊆ Q(L)^h`.
+/-- **Lemma HW' (the Hensel window), in polynomial form.** Let `Θ` be a formal action of `L` that is polynomial and norm-nonincreasing at the radii `ρ` on a subalgebra `B` that generates `L`, and let `L ⊆ L₁ ⊆ L^h` with `L₁` finite over `L`. Then there is `κ' > 1` such that for every Gauss tuple `P` over `L` of radii `c ≤ κ' ρ`, the push `Q = Q_P` (polynomial evaluation at `P` on `B`) extends to `Q₁ : L₁ → Ω` with `Q₁(L₁) ⊆ Q(L)^h`.
 
 Write `L₁ = L(h)` with `g` the minimal polynomial of `h`, which is separable. Since `h` is a limit of elements of `L`, some `f ∈ L` starts Newton's method for `g` (`exists_newton_start`). The window for the finitely many coefficients of the Newton polynomial (`exists_window`) gives `|Q(c)| ≤ 2|c|` for them, so Newton's method for `g^Q` from `Q(f)` converges (`exists_root_of_newton`) to a root `y` in the closure of `Q(L)`. It is separable over `Q(L)`, since `g^Q` is, so `y ∈ Q(L)^h`, and `h ↦ y` defines `Q₁`. -/
 theorem exists_hensel_window (Θ : FormalAction L m) (B : Subalgebra k L)
@@ -426,7 +426,7 @@ theorem exists_hensel_window (Θ : FormalAction L m) (B : Subalgebra k L)
     (L₁ : IntermediateField k (HahnSeries ℝ κ)) (hL : L ≤ L₁) (hL₁ : L₁ ≤ henselizationField L)
     (hfin : FiniteDimensional L (IntermediateField.extendScalars hL)) :
     ∃ κ' : ℝ≥0, 1 < κ' ∧ ∀ (c : Fin m → ℝ≥0) (P : Fin m → HahnSeries ℝ κ),
-      (∀ i, ρ i < c i ∧ c i ≤ κ' * ρ i) → IsGaussTuple L P c →
+      (∀ i, c i ≤ κ' * ρ i) → IsGaussTuple L P c →
       ∃ (Q : L →ₐ[k] HahnSeries ℝ κ) (Q₁ : L₁ →ₐ[k] HahnSeries ℝ κ),
         (∀ x ∈ B, ∀ p : MvPolynomial (Fin m) L, Θ.toAlgHom x = (p : MvPowerSeries (Fin m) L) →
           Q x = MvPolynomial.aeval P p) ∧
@@ -454,7 +454,7 @@ theorem exists_hensel_window (Θ : FormalAction L m) (B : Subalgebra k L)
   have hQ : ∀ j, absVal (Q (PL.coeff j)) ≤ 2 * absVal ((PL.coeff j : L) : HahnSeries ℝ κ) := by
     intro j
     by_cases hj : j ≤ PL.natDegree
-    · exact hwin c P (fun i => (hc i).2) hP _
+    · exact hwin c P hc hP _
         (Finset.mem_image_of_mem _ (Finset.mem_range.2 (Nat.lt_succ_of_le hj)))
     · rw [coeff_eq_zero_of_natDegree_lt (not_le.1 hj), map_zero, map_zero]
       exact zero_le
