@@ -103237,3 +103237,47 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, graded integral closure and homogeneous primes: for graded subrings D of E of F[t, t^-1] with E integral over D, a prime Q of E whose contraction to D is homogeneous is homogeneous. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsGraded.closure_union
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the coordinate field and the graded sections: a graded subring D of F[t, t^-1] with a set of monomials c t^n adjoined generates a graded subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coordGerm_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the coordinate field and the graded sections: the coordinate t_v of a cube frame A_T is not zero in the function field K_T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.laurentMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the coordinate field and the graded sections: the map K_S[T, T^-1] -> K_T given by the map kappa : K_S -> K_T of a map of cube frames q : X_T -> X_S and T maps to t_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.stableModel
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the coordinate field and the graded sections: the stable model at a point x0 of X_S: the polynomials in T whose coefficients lie in the image of the sections of X_S on the torus stable affine open set U_x0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isGraded_stableModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the coordinate field and the graded sections: the stable model is a graded subring of K_S[T, T^-1]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.isIso_homOfVector
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the coordinate field and the graded sections: for a map of cube frames q : X_T -> X_S with T = S plus a variable v not in S, the map X_T -> A^1 over X_S given by q and t_v is an isomorphism. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.bijective_eval₂_appLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the coordinate field and the graded sections: under the same hypotheses, on the preimage U = q^-1 U0 of an affine open set U0 of X_S the sections of X_T are the polynomials in t_v over the sections of X_S on U0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.range_sectionsToFunctionField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the coordinate field and the graded sections: under the same hypotheses, the image in K_T of the sections of X_T on the torus stable affine open set U_x is the image of the stable model at q x under the Laurent map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.injective_laurentMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the coordinate field and the graded sections: under the same hypotheses, the Laurent map K_S[T, T^-1] -> K_T is injective. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.isFractionRing_laurentMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the coordinate field and the graded sections: under the same hypotheses, K_T is the fraction field of K_S[T, T^-1] through the Laurent map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.isGraded_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the coordinate field and the graded sections: under the same hypotheses, for an invariant ideal sheaf J on X_T, if the Laurent map sends f to the image of a section of J on U_x, it sends each homogeneous component of f to the image of a section of J on U_x. Axioms: propext, Classical.choice, Quot.sound.'
