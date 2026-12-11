@@ -1635,6 +1635,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 1: for an orthonormal p-basis the coefficients of the Taylor map are at most the absolute value.'
+    - name: Singularity.ringHom_mvPowerSeries_ext_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 2: two ring maps from a ring K of characteristic p to power series over a ring of characteristic p, with the same constant terms and the same values on elements x with K = K^p[x], are equal.'
+    - name: Singularity.hasseRingHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 2: the ring map sending a power series f to the series of its divided derivatives, the sum over I of D^(I) f Y^I.'
+    - name: Singularity.sumFlatten_hasseSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 2: after flattening the variables, the series of divided derivatives of f is f(X + Y).'
+    - name: Singularity.valuation_coeff_hasseDeriv_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 2: the coefficients of a divided derivative of f are at most the coefficients of f, since binomial coefficients have absolute value at most 1.'
+    - name: Singularity.unitBoundedSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 2: the power series bounded on the closed unit polydisc, a subring of the power series.'
+    - name: Singularity.eq_sum_pthRootPart
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 2: over a perfect ring of characteristic p every power series is a sum of g_c^p X^c over the exponents c in {0, ..., p - 1}^n.'
+    - name: Singularity.mem_frobeniusAdjoin_unitBoundedSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 2: over a perfect field of characteristic p the bounded power series are generated over their p-th powers by the variables.'
+    - name: Singularity.Model.LevelTower.tayj
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 2: the Taylor map of the closed field KKj of a level tower for its orthonormal p-basis given by the variables, with values in power series over the big extension.'
+    - name: Singularity.Model.LevelTower.coeff_tayj_ξ
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 2: the Taylor formula at the generic point: the coefficient of X^I in the Taylor expansion of the value of a bounded series f is the value of the divided derivative of order I of f.'
     - name: Singularity.IsImmediateSubfield
       kind: definition
       status: proved
