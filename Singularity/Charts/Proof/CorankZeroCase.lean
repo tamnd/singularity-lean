@@ -24,7 +24,7 @@ The proof of Statement C (Volume 10, Chapter 21) runs by strong induction on the
 ## Main definitions and results
 
 * `Charts.IsAffineModelIn.of_localRing_eq`, `Charts.IsMonomialChart.withModel`: a chart keeps its properties when its model is replaced by an affine model with the same local ring.
-* `Charts.FormalFlow.HasPolynomialModel`, `Charts.Configuration.HasPolynomialModels`: hypothesis (H5''), polynomial models of the formal flows.
+* `Charts.FormalFlow.IsPolynomialModel`, `Charts.FormalFlow.HasPolynomialModel`, `Charts.Configuration.HasPolynomialModels`: hypothesis (H5''), polynomial models of the formal flows.
 * `Charts.PolynomialConclusionsUpToCorank`, `Charts.ConclusionsUpToCorank.polynomial`: conclusions up to a corank for configurations with polynomial models.
 * `Charts.CorankZeroTight`: tightness of the formal flows in corank `0` (open).
 * `Charts.RescaledBaseCase`: integrality of the rescaled coefficients of the chart generators in corank `0` (open).
@@ -91,17 +91,15 @@ end Model
 
 /-! ### Polynomial models -/
 
-/-- **Polynomial model** (hypothesis (H5''), item SC7b). A formal flow `α` of `L` has a polynomial model if there are `t_1, …, t_D, θ ∈ Ω` and a monic `P ∈ k[T_1, …, T_D][Y]` such that
-* `L = k(t, θ)`, and every element of `L` is separable over `k(t)`;
+/-- **Polynomial model** (hypothesis (H5''), item SC7b). `(t, θ, P)`, with `t_1, …, t_D, θ ∈ Ω` and `P ∈ k[T_1, …, T_D][Y]`, is a polynomial model of the formal flow `α` of `L` if
+* `P` is monic, `L = k(t, θ)`, and every element of `L` is separable over `k(t)`;
 * `|t_i| ≤ 1`, `|θ| ≤ 1`, `P(t, θ) = 0` and `|∂_Y P(t, θ)| = 1`;
-* each `α(t_i)` is a polynomial in `X` whose coefficients lie in the local ring of `k[t, θ]` at its centre.
-
-A coordinate translation of a regular local chart is expected to have one, since its images are polynomials of degree at most `1` over the chart ring; this is not proved here. -/
-def FormalFlow.HasPolynomialModel {κ : Type u} [Field κ] [Algebra k κ]
-    {L : IntermediateField k (HahnSeries ℝ κ)} (F : FormalFlow L) : Prop :=
-  ∃ (D : ℕ) (t : Fin D → HahnSeries ℝ κ) (θ : HahnSeries ℝ κ)
-    (P : Polynomial (MvPolynomial (Fin D) k)),
-    P.Monic ∧ L = IntermediateField.adjoin k (insert θ (Set.range t)) ∧
+* each `α(t_i)` is a polynomial in `X` whose coefficients lie in the local ring of `k[t, θ]` at its centre. -/
+def FormalFlow.IsPolynomialModel {κ : Type u} [Field κ] [Algebra k κ]
+    {L : IntermediateField k (HahnSeries ℝ κ)} (F : FormalFlow L) {D : ℕ}
+    (t : Fin D → HahnSeries ℝ κ) (θ : HahnSeries ℝ κ) (P : Polynomial (MvPolynomial (Fin D) k)) :
+    Prop :=
+  P.Monic ∧ L = IntermediateField.adjoin k (insert θ (Set.range t)) ∧
     (∀ f ∈ L, IsSeparable (IntermediateField.adjoin k (Set.range t)) f) ∧
     (∀ i, absVal (t i) ≤ 1) ∧ absVal θ ≤ 1 ∧
     P.eval₂ (MvPolynomial.aeval t).toRingHom θ = 0 ∧
@@ -109,6 +107,18 @@ def FormalFlow.HasPolynomialModel {κ : Type u} [Field κ] [Algebra k κ]
     ∀ i, (∀ e, seriesCoeff L F.toAlgHom e (t i) ∈
         localRing (Algebra.adjoin k (insert θ (Set.range t)))) ∧
       ∃ N, ∀ e, N < e → seriesCoeff L F.toAlgHom e (t i) = 0
+
+/-- A formal flow `α` of `L` has a polynomial model (hypothesis (H5''), item SC7b) if some `(t, θ, P)` is a polynomial model of it (`Charts.FormalFlow.IsPolynomialModel`). The coordinate translations of data of Statement C have one (`Charts.Datum.hasPolynomialModels_toConfiguration`). -/
+def FormalFlow.HasPolynomialModel {κ : Type u} [Field κ] [Algebra k κ]
+    {L : IntermediateField k (HahnSeries ℝ κ)} (F : FormalFlow L) : Prop :=
+  ∃ (D : ℕ) (t : Fin D → HahnSeries ℝ κ) (θ : HahnSeries ℝ κ)
+    (P : Polynomial (MvPolynomial (Fin D) k)), F.IsPolynomialModel t θ P
+
+/-- A formal flow has a polynomial model exactly when some `(t, θ, P)` is a polynomial model of it. -/
+theorem FormalFlow.hasPolynomialModel_iff {κ : Type u} [Field κ] [Algebra k κ]
+    {L : IntermediateField k (HahnSeries ℝ κ)} (F : FormalFlow L) :
+    F.HasPolynomialModel ↔ ∃ D t θ P, F.IsPolynomialModel (D := D) t θ P :=
+  Iff.rfl
 
 /-- Every formal flow of the configuration `X` has a polynomial model (hypothesis (H5'')). -/
 def Configuration.HasPolynomialModels {κ : Type u} [Field κ] [Algebra k κ]

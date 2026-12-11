@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - New `Flows/Proof/Model/StateFrame`, item F19 of the proof of Statement F, part 1: step 1 of the initial model, a state frame from an initial-form p-basis with lifts of its residue part, extended to a p-basis that is a separating transcendence basis (`Model.existsInitialStateFrame`, `Model.isGradedPBasis_of_isInitialFormPBasis`, `Model.exists_isTranscendenceBasis_append`) (#3228)
+- New `Charts/Proof/DatumPolynomialModel`, item SC7c of the proof of Statement C: the configuration of a datum has polynomial models, hypothesis (H5'') (`Charts.Datum.hasPolynomialModels_toConfiguration`), from a polynomial model built from a regular local chart and the element `θ` of Lemma 13.3.3(c) (`Charts.IsRegularLocalChart.hasPolynomialModel_of_coord`); the predicate `Charts.FormalFlow.IsPolynomialModel` names the model `(t, θ, P)` of hypothesis (H5'') (`Charts.FormalFlow.hasPolynomialModel_iff`).
 
 ## 0.11.172 - 2026-12-11
 

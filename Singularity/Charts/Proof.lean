@@ -17,6 +17,7 @@ import Singularity.Charts.Proof.RadiusProperties
 import Singularity.Charts.Proof.Visibility
 import Singularity.Charts.Proof.RescaledIntegral
 import Singularity.Charts.Proof.CorankZeroCase
+import Singularity.Charts.Proof.DatumPolynomialModel
 import Singularity.Charts.Proof.NearLiftBound
 import Singularity.Charts.Proof.NearLiftPoint
 
@@ -31,6 +32,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.CorankStep`: the corank step `Charts.PushStep` as a named hypothesis, the induction on the corank from it, its split into existence of pushes and descent, and the perfect and F-finite forms of Statement C from positive radii, corank `0` and the step.
 * `Singularity.Charts.Proof.Push`: the push of move 3 (`K₀' = Q(K₀) ⊆ K(u)`) with hypothesis (H1) for it, the corank of a configuration as `cork(K₀)`, and the corank step `Charts.PushStepK₀` in the form of the book, which gives `Charts.PushStep`.
 * `Singularity.Charts.Proof.CorankZeroStable`: the fourth step of the corank `0` case. For a monomial chart with `c = 0`, a Gauss tuple of radius `1` and finitely many isometric automorphisms that fix `k` and preserve the henselization of `L(a)`, a toric refinement of the chart at which all of them are stable.
+* `Singularity.Charts.Proof.DatumPolynomialModel`: the configuration of a datum of Statement C has polynomial models (hypothesis (H5'')). A formal flow whose images of the coordinates of a regular local chart are polynomials in `X` over its ring has the polynomial model given by the coordinates and the element `θ` of Lemma 13.3.3(c), and coordinate translations are such flows.
 * `Singularity.Charts.Proof.FlowFamily`: formal flows realized on a ball. For `|b| ≤ ρ` with `ρ` at most the cap and below the radius of Definition 18.3.2, the realization `Q_b(f) = Σ_e coeff_e α(f) b^e` is an isometric `k`-algebra map `L → Ω` with `|Q_b(f) - f| ≤ (ρ / radius) |f|`, and in the model, for `b` a Gauss element over `L`, it extends to an isometric automorphism of `Ω` that fixes `k` and `b`.
 * `Singularity.Charts.Proof.FlowFamilyLaw`: the group law of realized flows. For `|b'|, |b''| ≤ ρ` on a ball of realization, applying `Q_{b'}` coefficientwise to `Q_{b''}(f)`, or through an isometric automorphism of `Ω` that agrees with `Q_{b'}` on `L` and fixes `b''`, gives `Q_{b'' + b' + c b'' b'}(f)`.
 * `Singularity.Charts.Proof.FormalFlow`: formal flows, the class of maps `L → L⟦X⟧` that the induction carries in place of coordinate translations, and their radius.
