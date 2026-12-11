@@ -47,6 +47,7 @@ import Singularity.Frames.FrameGauss
 import Singularity.Frames.FrameGluing
 import Singularity.Frames.FrameGluingSum
 import Singularity.Frames.FrameGluingStep
+import Singularity.Frames.FlowDivisibility
 import Singularity.Frames.FrameVis
 import Singularity.Frames.CubeGraded
 import Singularity.Frames.CubeWeight

@@ -133,6 +133,7 @@ import Singularity.Frames.StableLift
 import Singularity.Frames.ChainConditionsRound
 import Singularity.Frames.ChainConditionsClosure
 import Singularity.Frames.StableLiftFrame
+import Singularity.Frames.FlowDivisibility
 import Singularity.Frames.FramePatching
 import Singularity.Frames.RationalRank
 import Singularity.Frames.GradedPair
