@@ -1623,6 +1623,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-12: the step BaseFieldTranscendence holds: K has transcendence degree n - j over k(t_0, ..., t_(j-1)), n is the transcendence degree of K over k, and K is separable over the field generated over k(t_0, ..., t_(j-1)) by t_j, ..., t_(n-1).'
+    - name: Singularity.Hull.BigIsometricExtension.trans
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. A big isometric extension of a big isometric extension of P is, through the first one, a big isometric extension of P.'
+    - name: Singularity.Model.exists_orthonormal_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a spherically complete field P whose absolute value takes all values, every finite set of an isometric extension lies in the span over P of a family that is orthonormal over P.'
+    - name: Singularity.Model.exists_coeff_aeval_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. If the coefficients of every polynomial G over P are bounded by those of G(y), the same holds over an isometric extension of P for the image of y.'
+    - name: Singularity.Model.PowerSeriesModel.IsBaseChange.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. A base change of a base change of a model is a base change of the model to the composite extension.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. For p nonzero, an Artin-Schreier tower stays an Artin-Schreier tower of the same height after mapping its coefficients along an isometric embedding.'
+    - name: Singularity.Model.PowerSeriesModel.HasFibreCoordinates.of_isBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a large valued field, fibre coordinates of a model pass to its base changes to big extensions.'
+    - name: Singularity.Model.PowerSeriesModel.IsQuotientCoordinates.of_isBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. For p nonzero, quotient coordinates W, beta of a model, mapped along a big extension, are quotient coordinates of the same kind for every base change of the model to that extension.'
+    - name: Singularity.Model.StateFrame.p_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. A state frame has a nonzero exponent p.'
+    - name: Singularity.Model.IsLevelModel.of_isBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. A base change of a model at a level of the descent to a big extension has fibre coordinates and the mapped quotient coordinates of the same kind.'
     - name: Singularity.Model.ExistsOrthonormalFrame
       kind: definition
       status: proved
