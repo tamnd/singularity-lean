@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Monomialization.Abhyankar.Gauss
 import Singularity.Monomialization.Chart.GaussChart
 import Singularity.Monomialization.OneVariable.ResolvingChart
 
@@ -47,7 +48,7 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 /-- If no positive power of `|u|` lies in the value group `|l^×|` and `u ≠ 0`, then two non-zero
 terms `G_i u^i` and `G_j u^j` with `G_i, G_j ∈ l` and the same absolute value have `i = j`. -/
 theorem eq_of_absVal_mul_pow_eq {l : IntermediateField k (HahnSeries ℝ κ)} {u : HahnSeries ℝ κ}
-    (hv : ∀ e : ℕ, 0 < e → absVal u ^ e ∉ valueSet l) {g h : HahnSeries ℝ κ} (hg : g ∈ l)
+    (hv : ∀ e : ℕ, 0 < e → absVal u ^ e ∉ valueSet l) (hu : u ≠ 0) {g h : HahnSeries ℝ κ} (hg : g ∈ l)
     (hh : h ∈ l) (hg0 : g ≠ 0) (hh0 : h ≠ 0) {i j : ℕ}
     (hij : absVal (g * u ^ i) = absVal (h * u ^ j)) : i = j := by
   have key : ∀ {g h : HahnSeries ℝ κ}, g ∈ l → h ∈ l → g ≠ 0 → h ≠ 0 → ∀ {i j : ℕ},
@@ -55,15 +56,11 @@ theorem eq_of_absVal_mul_pow_eq {l : IntermediateField k (HahnSeries ℝ κ)} {u
     intro g h hg hh hg0 hh0 i j hij hji
     refine hv (i - j) (Nat.sub_pos_of_lt hji) ⟨h / g, div_mem hh hg, div_ne_zero hh0 hg0, ?_⟩
     have hg' : absVal g ≠ 0 := (Valuation.ne_zero_iff _).2 hg0
-    rw [map_mul, map_mul, map_pow, map_pow, ← Nat.sub_add_cancel hji.le, pow_add] at hij
-    have hu : absVal u ^ j ≠ 0 := by
-      intro h0
-      rw [h0, mul_zero, mul_zero, zero_eq_mul] at hij
-      exact (Valuation.ne_zero_iff _).2 hh0 (hij.resolve_right (by
-        intro h1; rw [h1] at h0; exact absurd h0 (by simp)))
-    rw [map_div₀, eq_div_iff hg']
-    have := mul_right_cancel₀ hu (by rw [mul_assoc]; exact hij)
-    rw [← this, mul_comm]
+    have hu' : absVal u ^ j ≠ 0 := pow_ne_zero _ ((Valuation.ne_zero_iff _).2 hu)
+    rw [map_mul, map_mul, map_pow, map_pow, ← Nat.sub_add_cancel hji.le, pow_add,
+      ← mul_assoc] at hij
+    rw [map_div₀, div_eq_iff hg', ← mul_right_cancel₀ hu' hij]
+    ring
   rcases lt_trichotomy i j with h' | h' | h'
   · exact absurd h' (key hh hg hh0 hg0 hij.symm)
   · exact h'
@@ -73,7 +70,7 @@ theorem eq_of_absVal_mul_pow_eq {l : IntermediateField k (HahnSeries ℝ κ)} {u
 terms of a polynomial in `u` over `l` have pairwise distinct absolute values, so `u` is a Gauss
 element over `l` of radius `|u|`. -/
 theorem isGaussTuple_of_pow_notMem_valueSet {l : IntermediateField k (HahnSeries ℝ κ)}
-    {u : HahnSeries ℝ κ} (hv : ∀ e : ℕ, 0 < e → absVal u ^ e ∉ valueSet l) :
+    {u : HahnSeries ℝ κ} (hv : ∀ e : ℕ, 0 < e → absVal u ^ e ∉ valueSet l) (hu : u ≠ 0) :
     IsGaussTuple l (fun _ : Unit => u) fun _ => absVal u := by
   have hsum (p : l[X]) : aeval u p = ∑ i ∈ p.support, (p.coeff i : HahnSeries ℝ κ) * u ^ i := by
     rw [aeval_def, eval₂_eq_sum, Polynomial.sum_def]
@@ -84,7 +81,7 @@ theorem isGaussTuple_of_pow_notMem_valueSet {l : IntermediateField k (HahnSeries
     refine absVal_sum_eq_sup _ _ fun i hi j hj hij => ?_
     have hi0 : (p.coeff i : HahnSeries ℝ κ) ≠ 0 := by simpa using mem_support_iff.1 hi
     have hj0 : (p.coeff j : HahnSeries ℝ κ) ≠ 0 := by simpa using mem_support_iff.1 hj
-    exact eq_of_absVal_mul_pow_eq hv (p.coeff i).2 (p.coeff j).2 hi0 hj0 hij
+    exact eq_of_absVal_mul_pow_eq hv hu (p.coeff i).2 (p.coeff j).2 hi0 hj0 hij
   refine isGaussTuple_of_forall (fun p i => ?_) fun p hp => ?_
   · by_cases hi : i ∈ p.support
     · rw [habs, ← map_pow, ← map_mul]
@@ -105,12 +102,12 @@ theorem eq_zero_of_absVal_mul_zpow_eq_one {l : IntermediateField k (HahnSeries �
   · rcases Nat.eq_zero_or_pos n with rfl | hn
     · rfl
     refine absurd ⟨g⁻¹, inv_mem hg, inv_ne_zero hg0, ?_⟩ (hv n hn)
-    rw [Int.ofNat_eq_coe, zpow_natCast, map_mul, map_pow] at h
-    rw [map_inv₀, eq_comm, inv_eq_iff_eq_inv, eq_comm]
-    exact (eq_inv_of_mul_eq_one_right h)
+    rw [Int.ofNat_eq_natCast, zpow_natCast, map_mul, map_pow] at h
+    rw [map_inv₀, eq_comm]
+    exact eq_inv_of_mul_eq_one_right h
   · refine absurd ⟨g, hg, hg0, ?_⟩ (hv (n + 1) n.succ_pos)
     rw [zpow_negSucc, map_mul, map_inv₀, map_pow] at h
-    exact (eq_of_mul_inv_eq_one h).symm
+    exact eq_of_mul_inv_eq_one h
 
 /-- Monomial denominators over `A[u]` give monomial denominators over `A[u + c]`, when `u + c`
 lies in the ring of the chart and some monomial `d ∈ A` of the chart has `c d ∈ A`: every element
@@ -139,15 +136,14 @@ theorem hasMonomialDenominators_adjoin_insert_add {C : Chart k κ} (hz : ∀ i, 
       obtain ⟨N, hN⟩ := hx
       obtain ⟨M, hM⟩ := hy
       refine ⟨N + M, ?_⟩
-      rw [add_mul, pow_add, ← mul_assoc, mul_comm (d ^ N), ← mul_assoc, mul_assoc y]
-      exact add_mem (mul_mem hN (pow_mem hdB M))
-        (by rw [mul_comm (d ^ M), mul_comm y, mul_assoc, mul_comm (d ^ N), ← mul_assoc,
-          mul_comm (d ^ M)]; exact mul_mem hM (pow_mem hdB N))
+      rw [show (x + y) * d ^ (N + M) = x * d ^ N * d ^ M + y * d ^ M * d ^ N by ring]
+      exact add_mem (mul_mem hN (pow_mem hdB M)) (mul_mem hM (pow_mem hdB N))
     | mul x y _ _ hx hy =>
       obtain ⟨N, hN⟩ := hx
       obtain ⟨M, hM⟩ := hy
-      exact ⟨N + M, by rw [pow_add, show x * y * (d ^ N * d ^ M) = x * d ^ N * (y * d ^ M) by ring]
-        exact mul_mem hN hM⟩
+      refine ⟨N + M, ?_⟩
+      rw [show x * y * d ^ (N + M) = x * d ^ N * (y * d ^ M) by ring]
+      exact mul_mem hN hM
   have hAR : ∀ x ∈ A, x ∈ C.ring :=
     fun x hx => hC.1 (Algebra.subset_adjoin (Set.mem_insert_of_mem _ hx))
   refine ⟨fun x hx => (Algebra.adjoin_le (Set.insert_subset_iff.2 ⟨huc, hAR⟩)) hx,
@@ -253,7 +249,7 @@ theorem exists_isResolvingChart_of_valueTranscendental {l : IntermediateField k 
   have hu1 : absVal u < 1 := by
     refine lt_of_le_of_ne ((Valuation.map_sub _ _ _).trans (max_le hU1 hc₀1)) fun h => ?_
     exact hv 1 one_pos ⟨1, one_mem _, one_ne_zero, by rw [pow_one, h, map_one]⟩
-  have hG := isGaussTuple_of_pow_notMem_valueSet hv
+  have hG := isGaussTuple_of_pow_notMem_valueSet hv hu0
   have h1 := eq_zero_of_absVal_mul_zpow_eq_one hv hu0
   have hUeq : adjoinOne l u = adjoinOne l U := adjoinOne_sub_eq hc₀l
   have hU : U = u + c₀ := by rw [hudef, sub_add_cancel]
@@ -270,7 +266,7 @@ theorem exists_isResolvingChart_of_valueTranscendental {l : IntermediateField k 
     · have h : (X + C c₀').coeff 1 = 1 := by simp
       rw [h, IntermediateField.coe_one]
       exact isMonomial_one
-    · exact absurd (by simp [coeff_X, coeff_C]) hi
+    · exact absurd (by simp [coeff_X]) hi
   obtain ⟨C', hC', hmd, hPs, hum, had⟩ := exists_toricChart_gaussChart hS hG hu0 hu1 h1
     {φ, X + C c₀', Pγ} (by
       intro P hP i hi
@@ -278,7 +274,7 @@ theorem exists_isResolvingChart_of_valueTranscendental {l : IntermediateField k 
       · exact hφm i hi
       rcases Finset.mem_insert.1 hP with rfl | hP
       · exact hUm i hi
-      rw [Finset.mem_singleton.1 hP]
+      obtain rfl := Finset.mem_singleton.1 hP
       exact hγm i hi) Ψ hSΨ
   have hB1 : ∀ b ∈ C'.model, absVal b ≤ 1 := hC'.model.2.2.2
   have hz : ∀ i, C'.z i ≠ 0 := hC'.z_ne_zero
@@ -288,7 +284,7 @@ theorem exists_isResolvingChart_of_valueTranscendental {l : IntermediateField k 
     intro h
     exact hUl (h ▸ isAlgebraic_zero)
   have hUmon : IsMonomial C' U := by
-    have h := hPs _ (by simp) (fun h0 => by rw [h0, map_zero] at hUP; exact hU0 hUP.symm)
+    have h := hPs (X + C c₀') (by simp) (fun h0 => by rw [h0, map_zero] at hUP; exact hU0 hUP.symm)
     rwa [hUP] at h
   -- monomial denominators over `A[U]`
   obtain ⟨d, hdA, hdm, hcd⟩ := hSA.2 c₀ hc₀
@@ -303,7 +299,7 @@ theorem exists_isResolvingChart_of_valueTranscendental {l : IntermediateField k 
       exact mem_localRing_of_mem h
     have h := hasMonomialDenominators_adjoin_insert_add hzg
       (hasMonomialDenominators_gaussChart hS hSA hu0 hu1.le) hUR hdA
-      (isMonomial_gaussChart hS hu0 hu1.le hdm) (by rw [mul_comm]; exact hcd)
+      (isMonomial_gaussChart hS hu0 hu1.le hdm) hcd
     rwa [← hU] at h
   have hres : IsResolvingChart l U ψ A Ψ C' :=
     { isMonomialChart := hUeq ▸ hC'
@@ -316,7 +312,7 @@ theorem exists_isResolvingChart_of_valueTranscendental {l : IntermediateField k 
       exists_monomial := fun _ => ⟨U, hUmon, rfl, by rw [div_self hU0]; exact one_mem _⟩ }
   by_cases hγ0 : γ = 0
   · have hε : 0 < ε := lt_of_le_of_lt zero_le hγε
-    obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hε hu1
+    obtain ⟨N, hN⟩ := _root_.exists_pow_lt_of_lt_one hε hu1
     refine ⟨C', u ^ N, hres, isMonomial_pow hz hum N, by rwa [map_pow], ?_⟩
     rw [hγ0, zero_div]
     exact zero_mem _
