@@ -2547,6 +2547,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: under the same hypotheses, substituting rho into extendVars hj f is extendVars hj of substituting sigma into f.'
+    - name: Singularity.Model.valueAt_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: for a family r with integral coefficients and constant terms 0 and a bounded series f, the value of f(r) at a point a of the open unit polydisc is the value of f at r(a), over a spherically complete field.'
+    - name: Singularity.Model.sum_smul_restrictFibreAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: over a spherically complete field, restriction to the fibre over a point of the open unit polydisc commutes with finite linear combinations of bounded series.'
+    - name: Singularity.Model.unitNorm_restrictFibreAt_subst_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii, lemma F2: over a large valued field, if rho is integral without constant terms and its base components are extendVars of r, then the sup norm of F(rho) on the fibre over a is at most the sup norm of F on the fibre over r(a).'
+    - name: Singularity.Model.unitNorm_restrictFibreAt_le_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii, lemma F2: over a large valued field, if moreover rho has an inverse rho'' whose base components are extendVars of r'' with r(r'') = X, then the sup norm of F on the fibre over r(a) is at most the sup norm of F(rho) on the fibre over a.'
+    - name: Singularity.Model.LevelTower.TaylorData.fibreNorm_map_valueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii, lemma F2: under the hypotheses of BaseDescent over a state frame, the fibre norms of S''.map phi at r(a) are the fibre norms of S''.map psi at a, where r is the family of base parts of rho.'
+    - name: Singularity.Model.LevelTower.TaylorData.quotientRel_valueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii, lemma F2: under the hypotheses of BaseDescent over a state frame, the base parts r of rho send points related by S''.map psi to points related by S''.map phi, for each kind of quotient coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.valueAt_subst_W'_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii, lemma F3: under the hypotheses of BaseDescent over a state frame, for quotient coordinates W'' of S'' the series phi(W'') composed with the base parts r of rho take the same value at two points of the open unit polydisc where psi(W'') does. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.LevelTower.TaylorData.det_coeff_taylor_η't_ne_zero
       kind: theorem
       status: proved
