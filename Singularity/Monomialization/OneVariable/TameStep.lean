@@ -15,6 +15,7 @@ Section 15.5 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ))`: 
 ## Main results
 
 * `IsKrasnerPair.resolvingChartsExist`: Steps 5 and 6 of Theorem 15.5.3, from Lemma 15.5.1(b) (`resolvingChart_isSmallFor`) and Lemma 15.5.2 (`resolvingChartsExist_of_adjoin`), for a Krasner pair `(a, j)` of any level. The proof of Theorem 17.3.2 uses it in case W-out.
+* `IsKrasnerPair.exists_data_resolvingChart`: the same steps pointwise, for one `h`, `A` and `Ψ`, with the model `A'` and the set `Ψ'` over `l(a)` at which a chart is needed.
 * `IsKrasnerPair.exists_resolvingChart_isSmallFor_of_tame`: Theorem 15.5.3, for `κ` algebraically closed: resolving charts over `l(a)`, small for any `h`, with `U - a = β r` for a monomial `β` with `|β| < δ`.
 * `IsKrasnerPair.resolvingChartsExist_of_tame`: the conclusion `RC(l, U, ψ)` of Theorem 15.5.3, for `κ` algebraically closed, using (H1).
 
@@ -65,6 +66,35 @@ theorem IsKrasnerPair.resolvingChartsExist [IsAlgClosed (HahnSeries ℝ κ)] {p 
   obtain ⟨C, β, hC', hCg, hβ⟩ := hsmall _ (hg.map_inclusion hle) A' hA' Ψ' hΨ'
   rw [aeval_map_inclusion] at hCg
   exact ⟨C, β, hC', hCg, hβ⟩
+
+/-- Steps 5 and 6 of Theorem 15.5.3, pointwise, for a Krasner pair `(a, j)` of any level, with `δ = dist(U, l)`, `q = p^j` and `l` with LM: for every `h ∈ l[Y]` small integral at `U`, every affine model `A` of `l` and every finite `Ψ ⊆ l^×` there are an affine model `A'` of `l(a)` and a finite `Ψ' ⊆ l(a)^×` such that a resolving chart `C` for `(l(a), U, ψ; A', Ψ')` with a monomial `β` of `C` such that `|β| < δ^q` and `(U^q - a) / β ∈ R_C` gives a resolving chart for `(l, U, ψ; A, Ψ)` small for `h`. The data come from the pointwise Lemma 15.5.2 (`exists_data_resolvingChart_of_adjoin`), then the pointwise Lemma 15.5.1(b) (`exists_data_resolvingChart_isSmallFor`) at its model. -/
+theorem IsKrasnerPair.exists_data_resolvingChart [IsAlgClosed (HahnSeries ℝ κ)] {p j : ℕ}
+    [ExpChar k p] {a : HahnSeries ℝ κ} (hK : IsKrasnerPair p l U a j) (hLM : HasLM l)
+    (ψ : Polynomial l) {h : Polynomial l} (hh : IsSmallIntegral l U h)
+    (A : Subalgebra k (HahnSeries ℝ κ)) (hA : IsAffineModelIn l A)
+    (Ψ : Finset (HahnSeries ℝ κ)) (hΨ : ∀ f ∈ Ψ, f ∈ l ∧ f ≠ 0) :
+    ∃ (A' : Subalgebra k (HahnSeries ℝ κ)) (Ψ' : Finset (HahnSeries ℝ κ)),
+      IsAffineModelIn (adjoinOne l a) A' ∧ (∀ f ∈ Ψ', f ∈ adjoinOne l a ∧ f ≠ 0) ∧
+      ∀ (C : Chart k κ) (β : HahnSeries ℝ κ),
+        IsResolvingChart (adjoinOne l a) U
+          (ψ.map (IntermediateField.inclusion (le_adjoinOne l a) : l →+* adjoinOne l a)) A' Ψ' C →
+        IsMonomial C β → absVal β < distance l U ^ p ^ j → (U ^ p ^ j - a) / β ∈ C.ring →
+        ∃ C₀ : Chart k κ, IsResolvingChart l U ψ A Ψ C₀ ∧ IsSmallFor C₀ (aeval U h) := by
+  have hs := hK.isState
+  have hle := le_adjoinOne l a
+  have hU1 := hs.absVal_le_one
+  have hδ1 : distance l U ≤ 1 := distance_le_absVal.trans hU1
+  -- Lemma 15.5.2 at `(h, A, Ψ)`, at radius `δ^q`: the data `(A₁, Ψ₁)` over `l(a)`.
+  obtain ⟨A₁, Ψ₁, hA₁, hΨ₁, H₂⟩ := exists_data_resolvingChart_of_adjoin (ψ := ψ) hs hLM
+    hK.isSeparable hK.natDegree_minpoly_henselizationIn (pow_le_one₀ (by positivity) hδ1)
+    hK.isIsolatedSimpleRoot hK.isMinimalPowerApproximation.2.1.2 hh A hA Ψ hΨ
+  -- Lemma 15.5.1(b) over `l(a)` at `(h, A₁, Ψ₁)`, at radius `δ`.
+  obtain ⟨Ψ', hΨ', H₁⟩ := exists_data_resolvingChart_isSmallFor p hU1 _
+    hK.isMinimalPowerApproximation hs.distance_eq_one (hh.map_inclusion hle) A₁ Ψ₁ hΨ₁
+  refine ⟨A₁, Ψ', hA₁, hΨ', fun C β hC hβ hβδ hUβ => ?_⟩
+  obtain ⟨C', hC', hC'h, hβ', hβδ', hUβ'⟩ := H₁ C β hC hβ hβδ hUβ
+  rw [aeval_map_inclusion] at hC'h
+  exact H₂ C' β hC' hC'h hβ' hβδ' hUβ'
 
 /-- Theorem 15.5.3, the tame step, the charts over `l(a)`, for `κ` algebraically closed: let `(l, U)` be a state with `trdeg_k l = d`, let `ψ ∈ l[Y]` be non-zero with positive first measure entry, and let `(a, 0)` be a Krasner pair for `(l, U)`, with `δ = dist(U, l)`. Assume `RC(l', U', ψ')` for every state `(l', U')` with `trdeg_k l' = d` and every non-zero `ψ' ∈ l'[Y]` with `μ(l', U', ψ') < μ(l, U, ψ)`. Then for every `h ∈ l(a)[Y]` small integral at `U`, every affine model `A'` of `l(a)` and every finite `Ψ' ⊆ l(a)^×` there is a resolving chart for `(l(a), U, ψ; A', Ψ')`, small for `h`, with `U - a = β r` for a monomial `β` with `|β| < δ` and `r ∈ R`.
 

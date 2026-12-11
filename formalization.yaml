@@ -83085,6 +83085,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the charts up and down for one chart without the inputs O6h-etale and O6x. Every monomial chart S of l has an etale generator theta and a residue section theta_1 (exists_isEtaleResidueSection), and for c_0 in R_S with u = U - c_0 nonzero, |u| not in |l^x| and |u|^n in |l^x| for some n > 0 there is a unimodular exchange Bw at u with e > 0 and |(u, x)^a| = 1 exactly for the multiples a of (e, -g) (exists_isUnimodularExchange), for which the conclusion of exists_isResolvingChart_of_chartsUpDownOut holds under its remaining inputs: O6beta (the property RC over the exchanged field l prime = k(theta_1, w_1, ..., w_r, y, W)) and the exact form of order N of the reduced polynomial, with T contained in expansionRing S theta theta_1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_data_resolvingChart_of_normalizedVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W12. Volume 10, Section 16.6 of the handbook, the inside wild case, the passage of resolving charts back from the normalized variable T = (U - c)/b to U, pointwise: for F with LM, |U| <= 1, b, c in F with |b| = |U - c| and c = 0 or |U - c| < |U|, and psi''(T) = e psi(U), every affine model A of F and finite Psi in F^x give an affine model A'' of F containing a given finite set E and a finite Psi'' in F^x such that every resolving chart for (F, T, psi''; A'', Psi'') is one for (F, U, psi; A, Psi). Used by the proof of Statement X below the normalization, where the chart at (F, T) is given for one (A'', Psi'') only.'
     - name: Singularity.Monomialization.resolvingChart_of_normalizedVar
       kind: theorem
       status: proved
@@ -87321,6 +87325,10 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.5.2 of the handbook: smallness passes to a monomial chart of the same field whose ring contains R_C and in which the full monomial of C is adapted.'
+    - name: Singularity.Monomialization.exists_data_resolvingChart_of_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W12. Volume 10, Lemma 15.5.2 of the handbook in one big field, descent from l(a), pointwise: for one h small integral at U, one affine model A of l and one finite Psi in l^x there are the affine model A'' = D_0[a] of l(a) and a finite Psi'' in l(a)^x such that a resolving chart for (l(a), U, psi; A'', Psi''), small for h, with a monomial beta, |beta| < rho and (U^q - a)/beta in R, descends to a resolving chart for (l, U, psi; A, Psi) small for h. resolvingChartsExist_of_adjoin is derived from it.'
     - name: Singularity.Monomialization.resolvingChartsExist_of_adjoin
       kind: theorem
       status: proved
@@ -87333,6 +87341,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.3.1(c) of the handbook, bookkeeping for case T: for kappa algebraically closed, with (H1), a Krasner pair (a, 0) and a positive first measure entry give mu(l(a), U - a, psi(Y + a)) < mu(l, U, psi).'
+    - name: Singularity.Monomialization.IsKrasnerPair.exists_data_resolvingChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W12. Volume 10, Steps 5 and 6 of the proof of Theorem 15.5.3 of the handbook, pointwise: for a Krasner pair (a, j), l with LM, one h small integral at U, one affine model A of l and one finite Psi in l^x, there are an affine model A'' of l(a) and a finite Psi'' in l(a)^x such that a resolving chart for (l(a), U, psi; A'', Psi'') with a monomial beta, |beta| < delta^q and (U^q - a)/beta in R gives a resolving chart for (l, U, psi; A, Psi) small for h, by the pointwise Lemmas 15.5.2 and 15.5.1(b). Used by the proof of Statement X below the normalization.'
     - name: Singularity.Monomialization.IsKrasnerPair.resolvingChartsExist
       kind: theorem
       status: proved
@@ -87453,6 +87465,10 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, last step of the proof of Lemma 15.5.1(b): a refinement of a resolving chart is small for w h3(U) + r(U) when w = beta s with beta a monomial, |beta| < 1, and the coefficients of h3 and r are bounded by 1 and less than 1.'
+    - name: Singularity.Monomialization.exists_data_resolvingChart_isSmallFor
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W12. Volume 10, Lemma 15.5.1(b) of the handbook in one big field, smallness, pointwise: for one h small integral at U, one affine model A and one finite Psi there is a finite Psi'' (Psi with the coefficients of the quotient h_3 and the remainder r of h) such that a resolving chart for (l, U, psi; A, Psi'') with a monomial beta, |beta| < rho^q and (U^q - a)/beta in R gives one for (l, U, psi; A, Psi) small for h, with the same beta. resolvingChart_isSmallFor is derived from it.'
     - name: Singularity.Monomialization.resolvingChart_isSmallFor
       kind: theorem
       status: proved
