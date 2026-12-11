@@ -98381,6 +98381,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T6, part 2 of the assembly. Volume 10, Question 25.2.2 of the handbook (map node SG0V102503), from Statement F to Statement T, item T6: for L finitely generated over the perfect field k with bounded derivations, a convergent stable family with bounded dual derivations on the localization A of a finitely generated k-algebra at its elements of index zero, with fraction field L, and a Weierstrass divisor W in A, there is a finitely generated subfield l of the henselization of L with W transcendental over l, the henselizations of l(W) and L equal, trdeg l + 1 = trdeg L, and an element t of l with |t - s| below |s| for every element s of index zero of A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.statementT_of_approximateAdditiveFlowOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T8. Volume 10, Question 25.2.2 of the handbook (map node SG0V102503), from Statement F to Statement T: over a perfect field k of characteristic p, Statement F_n(k) implies Statement T_n over k. Items T1 and T4 to T7 put together: the flow of Statement F, a convergent stable family with bounded dual derivations, a Weierstrass divisor W and the coefficient field l, which approximates a finite set that determines the ranks and one element of absolute value other than 0 and 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.questionFToT
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T8. Volume 10, Question 25.2.2 of the handbook (map node SG0V102503) has a positive answer: over a perfect field k of characteristic p, Statement F_n(k) implies Statement T_n over k, for every n at least 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.groupLawPoly
       kind: definition
       status: proved
