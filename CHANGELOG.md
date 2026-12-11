@@ -6,7 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
-- New `Charts/Proof/CorankZeroTight`, item SC5b of the proof of Statement C: tightness in corank `0`, the former open hypothesis `Charts.CorankZeroTight` is proved (`Charts.corankZeroTight`) from the corank drop, and with `Charts.rescaledBaseCase` the corank `0` case for configurations with polynomial models holds outright (`Charts.polynomialConclusionsUpToCorank_zero`) (#PR)
+- New `Charts/Proof/CorankZeroTight`, item SC5b of the proof of Statement C: tightness in corank `0`, the former open hypothesis `Charts.CorankZeroTight` is proved (`Charts.corankZeroTight`) from the corank drop, and with `Charts.rescaledBaseCase` the corank `0` case for configurations with polynomial models holds outright (`Charts.polynomialConclusionsUpToCorank_zero`) (#3253)
 
 ## 0.11.173 - 2026-12-11
 
