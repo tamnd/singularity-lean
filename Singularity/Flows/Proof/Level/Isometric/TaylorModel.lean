@@ -360,7 +360,7 @@ theorem existsTaylorData : ExistsTaylorData k p := by
   have hp : Fact p.Prime :=
     ⟨(expChar_is_prime_or_one E.Q p).resolve_right (CharP.char_ne_one (R := K) p)⟩
   have : CharP P p := charP_of_injective_ringHom (f := η.toRingHom) η.toRingHom.injective p
-  have : ExpChar P p := (expChar_prime_iff hp.out).mpr inferInstance
+  have : ExpChar P p := (expChar_prime_iff (R := P) hp.out).mpr inferInstance
   have := hS.isLarge.isAlgClosed
   have : PerfectRing P p := PerfectField.toPerfectRing p
   exact ⟨L.taylorData⟩
