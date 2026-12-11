@@ -82297,6 +82297,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the Hensel constant of the descent: with m the minimal polynomial of the residue section theta_1 over l, the constant term m(theta) of m(X + theta) is a sum of x_i r_i with r_i in R, since G_0(theta) = G_0(theta) - G(theta) lies in (x_1, ..., x_r) R and G_0 = m q with q(theta) a unit of R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isAffineModelIn_adjoin_image_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: for a finite set T of generators of the field k(T), replacing each t in T with |t| > 1 by its inverse gives generators of an affine model of k(T); used for the model of the exchanged field l prime, whose coordinate x prime may have absolute value greater than 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_isResolvingChart_of_chartsUpDownOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the charts up and down for one chart, with the open inputs as hypotheses: O6x (a unimodular exchange at u = U - c_0, a basis B of the exponent lattice Z x Z^r with B none = (e, -g), |zeta| = |u^e x^(-g)| = 1, the other new variables w_j = (u, x)^(B j) of absolute value less than 1, and nonnegative coordinates of u and of the x_i along w_1, ..., w_r), O6beta (resolving charts over the exchanged field l prime = k(theta_1, w_1, ..., w_r, y, W) for (zeta - c prime, psi prime(Y + c prime)) in which g is a monomial after the ascent along theta - theta_1), the reduced factorization of psi(U) for the fixed psi prime with P u^n a monomial of S, and O6h-etale (the etale generator theta of S, a simple root of G, and the residue section theta_1, a simple root of G_0 with G - G_0 in (x_1, ..., x_r)). For a monomial chart S of l, c_0 in R_S (a monomial when nonzero) with |U - c_0| not in |l^x|, every affine model A of l over which S has monomial denominators and every finite Psi in l^x of monomials of S, there are a resolving chart for (l, U, psi; A, Psi) and a monomial beta with |beta| < epsilon and g / beta in the ring. The proof takes a resolving chart C prime over l prime, in which zeta is a unit and so u and the x_i are monomials, ascends along theta - theta_1 and descends along the Hensel root theta_1 - theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.basisCoordOut
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the coordinates w_1, ..., w_r, y, W of the exchanged field of the unimodular exchange by a basis B of the exponent lattice Z x Z^r, with w_j = (u, x)^(B j). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.basisFieldOut
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the exchanged field l prime = k(theta_1, w_1, ..., w_r, y, W) of the unimodular exchange by a basis B of Z x Z^r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsUnimodularExchange
+      kind: structure
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the input O6x, the data of a unimodular exchange at u: a basis B of Z x Z^r with B none = (e, -g), |u^e x^(-g)| = 1, |w_j| < 1 for the other new variables w_j = (u, x)^(B j), and nonnegative coordinates of u and of the x_i along w_1, ..., w_r. It replaces the exchange of one coordinate by a Bezout pair, which need not exist. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.adjMonomial_one_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the Laurent monomial (u, x)^(1, 0) is u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.adjMonomial_zero_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the Laurent monomial (u, x)^(0, e_i) is the coordinate x_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.adjMonomial_eq_basis
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: for a basis B of Z x Z^r indexed by Option (Fin r), the Laurent monomial (u, x)^a is zeta^(A_0(a)) times the product of the w_j^(A_j(a)), where zeta = (u, x)^(B none), w_j = (u, x)^(B j) and A(a) are the coordinates of a in B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.basisCoordOut_mem_basisFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the coordinates w_1, ..., w_r, y, W lie in the exchanged field l prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.self_mem_basisFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the residue section theta_1 lies in the exchanged field l prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.adjMonomial_mem_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the Laurent monomials (u, x)^a lie in every field containing u and the coordinates x_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.adjoin_insert_basisCoordOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the field of the unimodular exchange: k(zeta, w_1, ..., w_r, y, W) = k(u, x, y, W), since the new variables are Laurent monomials in (u, x) and conversely u and the x_i are Laurent monomials in the new variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.adjoinOne_adjoinOne_basisFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the field of the charts up and down for the unimodular exchange: l(U)(theta_1) = l prime(zeta)(theta), where S is a regular local chart of l whose ring is the local ring of k[theta, x, y, W]. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.isUnitHenselDatumRoot_comp_X_add_C
       kind: theorem
       status: proved
