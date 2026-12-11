@@ -100345,6 +100345,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, log regularity at the centre of the wall descent: for a graded Noetherian D with a homogeneous chart at y, if H_y = e Z with e >= 1 and (W0) holds, then B0 is log regular for the contraction of the boundary ideal of D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.mem_of_forall_mem_sup_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: in a Noetherian local ring, an element lying in J + m^k for every k lies in J, by the Krull intersection theorem. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.classIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: the ideal of a graded subring D of F[t, t^-1] spanned by the homogeneous elements whose degree is j mod N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.classProduct
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: the product of the class ideals of D over the nonzero classes j mod N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.frac_mem_map_classIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: for H_y = e Z with e dividing N, a fraction of degree d with d congruent to j mod e lies in the extension to D_y of the class ideal of j mod N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.classSpan
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: the ideal of D_y spanned by the chart monomials e^p y^n whose weight deg p + sum n_k d_k is c mod e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.frac_mem_classSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: for a graded Noetherian D with a homogeneous chart at y, a fraction of degree d lies in the span of the chart monomials of class d mod e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.map_classIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: for a graded Noetherian D with a homogeneous chart at y, H_y = e Z and e dividing N, the extension to D_y of the class ideal of j mod N is the span of the chart monomials of class j mod e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.map_classProduct_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: under the same hypotheses, the extension to D_y of the class product is the product over the nonzero classes j mod N of the spans of the chart monomials of class j mod e. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LogChart.sum_mem_boundaryIdeal_of_weight
       kind: theorem
       status: proved
