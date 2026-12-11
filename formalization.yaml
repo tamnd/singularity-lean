@@ -84505,6 +84505,106 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: the exchanged field and the new state: for a monomial chart of L, a state (L, T) with |T| <= 1, a in R with |d_i(a)| >= omega and |T^q - a| < omega^2, the exchange point (w_0, theta_0) with its primitive element c'' and l'' = F(w_0, theta_0) satisfy c'' in l'', l'' in L(T)^h, l'' a function field with the transcendence degree, rational rank and residue transcendence degree of L, and for every varpi in l'' with |z_i - w_0| < |varpi| the pair (l'', (z_i - w_0)/varpi) is a state with |U''| < 1 and L(T)^h = L(T)(c'')^h = l''(U'')^h.'
+    - name: Singularity.Monomialization.absVal_aeval_le_of_coeff_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: a polynomial over S whose coefficients below n vanish has |p(x)| <= |x|^n, when |s| <= 1 on S and |x| <= 1.'
+    - name: Singularity.Monomialization.truncEval
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the partial sum of the first n terms of a power series over S at x in Omega.'
+    - name: Singularity.Monomialization.truncEval_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the partial sum is the sum of f_m x^m for m < n.'
+    - name: Singularity.Monomialization.truncEval_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the first partial sum is the constant term.'
+    - name: Singularity.Monomialization.absVal_truncEval_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the partial sums have absolute value at most 1.'
+    - name: Singularity.Monomialization.absVal_truncEval_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: two partial sums with at least n terms differ by at most |x|^n.'
+    - name: Singularity.Monomialization.exists_seriesEval
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: a power series over S with |s| <= 1 on S converges at x with |x| < 1, with error at most |x|^n after n terms.'
+    - name: Singularity.Monomialization.seriesEval
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the sum of a power series over S at x in Omega.'
+    - name: Singularity.Monomialization.absVal_truncEval_sub_seriesEval_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the error of the partial sum with n terms is at most |x|^n.'
+    - name: Singularity.Monomialization.eq_zero_of_forall_absVal_le_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: an element bounded by |x|^n for every n is zero, when |x| < 1.'
+    - name: Singularity.Monomialization.seriesEval_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the sum is the only element approximated by the partial sums with errors |x|^n.'
+    - name: Singularity.Monomialization.absVal_seriesEval_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the sum has absolute value at most 1.'
+    - name: Singularity.Monomialization.absVal_seriesEval_sub_constantCoeff_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the sum differs from the constant term by at most |x|.'
+    - name: Singularity.Monomialization.seriesEval_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the sum of a polynomial is its value.'
+    - name: Singularity.Monomialization.seriesEval_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the sum is additive.'
+    - name: Singularity.Monomialization.seriesEval_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the sum is multiplicative.'
+    - name: Singularity.Monomialization.seriesEvalHom
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the sum at x as a k-algebra map from power series over S to Omega.'
+    - name: Singularity.Monomialization.seriesEvalHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the sum map applied to f is the sum of f.'
+    - name: Singularity.Monomialization.algebraMap_polynomial_powerSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the algebra map from S[X] to power series over S is the coercion.'
+    - name: Singularity.Monomialization.eq_zero_of_seriesEval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: if x is transcendental over S, a power series algebraic over S[X] with sum 0 at x is zero.'
+    - name: Singularity.Monomialization.algebraicSeries
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the power series over S algebraic over S[X], as a k-subalgebra.'
+    - name: Singularity.Monomialization.mem_algebraicSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: membership in the algebraic power series.'
+    - name: Singularity.Monomialization.absVal_le_one_of_mem_taylorBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: every element of k[T, w_0, theta_0, z_j : j distinct from i] has absolute value at most 1.'
+    - name: Singularity.Monomialization.exists_taylorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the Taylor map: for an etale generator theta with G(z, theta) = 0 monic in Y and |dG/dY| = 1, and a zero (w_0, theta_0) of G(z with z_i replaced by w_0; theta_0) near (z_i, theta), with z, theta, T of absolute value at most 1 and z_i - w_0 transcendental over l'''' (item W9), there is a k-algebra map Theta from the local ring R of k[z, theta] to power series over the local ring B of k[T, w_0, theta_0, z_j : j distinct from i] with Theta(z_j) = z_j, Theta(z_i) = w_0 + X, Theta(theta) of constant term theta_0, and the n-th partial sum of Theta(f) at z_i - w_0 within |z_i - w_0|^n of f.'
+    - name: Singularity.Monomialization.isGaussDominant_taylorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: for a Taylor map Theta and a in R with P = a Q at (z, theta), P = T^q Q with |Q| = 1 at the exchange point, sigma = |T^q - a| with 0 < sigma < omega^2 and omega |z_i - w_0| <= sigma, Theta(a) has constant term T^q and T^q - Theta(a) has Gauss norm sigma at the radius |z_i - w_0|, attained at the degree 1.'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
