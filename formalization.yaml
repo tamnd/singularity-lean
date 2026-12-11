@@ -85525,6 +85525,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W10b. Volume 10, Section 16.6 of the handbook, the inside wild case, the truncation in the exchanged state (the fifth claim after Statement 16.6.4, the polynomial psi'' of the new state): the truncation: in the setting of the exchange point with sigma = |T^q - a|, 0 < sigma < omega^2, omega <= |d_i a| and omega |z_i - w_0| <= sigma, z_i - w_0 transcendental over l'' and T transcendental over L, for psi nonzero with coefficients in the ring of the chart whose packets have monomial coefficients, with packet degree m, and for varpi in l'' with |z_i - w_0| < |varpi| and U'' = (z_i - w_0)/varpi, there are psi'' in l''[Y] nonzero, N > m and s with psi(T) = psi''(U'') + U''^N s, |s| <= 1, |U''|^N < |psi''(U'')|, exactly m zeros of psi'' with |tau| <= |U''|, and pot(l'', U'', psi'') <= m.'
+    - name: Singularity.Monomialization.insideLiftRing
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item W11. Volume 10, Section 16.6 of the handbook, the inside wild case, charts up and down (the sixth claim after Statement 16.6.4, restated with |T| = 1, a chart S of F and the named inputs W10c and W9b): the ring of the lifted chart, the local ring at the centre of A''''[U'', theta]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsLiftedMonomial
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item W11. Volume 10, Section 16.6 of the handbook, the inside wild case, charts up and down (the sixth claim after Statement 16.6.4, restated with |T| = 1, a chart S of F and the named inputs W10c and W9b): a lifted monomial u U''^n prod p^(e_p) prod (1 + m)^(f_m) with u a unit of the lifted ring, p in P and m in Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsLiftedMonomial.isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W11. Volume 10, Section 16.6 of the handbook, the inside wild case, charts up and down (the sixth claim after Statement 16.6.4, restated with |T| = 1, a chart S of F and the named inputs W10c and W9b): a lifted monomial is a monomial of every chart whose ring contains the lifted ring and Q, in which U'' and the elements of P are monomials, when |m| < 1 for m in Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsInsideRemainder
+      kind: structure
+      status: proved
+      note: 'Milestone M3, issue #1433, item W11. Volume 10, Section 16.6 of the handbook, the inside wild case, charts up and down (the sixth claim after Statement 16.6.4, restated with |T| = 1, a chart S of F and the named inputs W10c and W9b): item W10c as a named hypothesis: the remainder s of the truncation and the factor s_1 of T^q - a'' = mu U'' (1 + U'' s_1) lie in the lifted ring, with mu a nonzero element of l''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsInsideDescentDatum
+      kind: structure
+      status: proved
+      note: 'Milestone M3, issue #1433, item W11. Volume 10, Section 16.6 of the handbook, the inside wild case, charts up and down (the sixth claim after Statement 16.6.4, restated with |T| = 1, a chart S of F and the named inputs W10c and W9b): item W9b as a named hypothesis: a unit Hensel datum H with root Z over a finitely generated B inside the lifted ring whose elements are quotients x/m of elements of the local ring of k[T, S] by nonzero lifted monomials m, F(T)(Z) = l''(U'')(theta), deg H = [F(T)(Z) : F(T)], T, the model of S and Z in the lifted ring, the coordinates of S and the monomials of H(0) lifted monomials, and lifted monomial multipliers in k[S, B][T, Z] for the elements of A''''[U'', theta]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_resolvingChart_of_exchanged
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W11. Volume 10, Section 16.6 of the handbook, the inside wild case, charts up and down (the sixth claim after Statement 16.6.4, restated with |T| = 1, a chart S of F and the named inputs W10c and W9b): for a monomial chart S of F with monomial denominators over A and Psi monomial in S, |T| = 1, |U''| < 1, the ascent data (G, theta, theta_0) over an affine model A'''' of l'', the truncation psi(T) = psi''(U'') + U''^N s with |U''|^N < |psi''(U'')|, W10c and W9b, every resolving chart for (l'', U'', psi'') over A'''' and {mu} together with P gives a resolving chart for (F, T, psi) over A and Psi in which T^q - a'' is a monomial. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
