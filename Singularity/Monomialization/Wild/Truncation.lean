@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.OneVariable.Measure
-import Singularity.Monomialization.Wild.TaylorMap
+import Singularity.Monomialization.Wild.TaylorRemainder
 
 /-!
 # The truncation in the exchanged state
@@ -20,6 +20,8 @@ the ring of `C`, such that every non-zero coefficient `n_{k,i}` of the packets o
 monomial of `C`, and let `m` be the packet degree. Then there are a non-zero `ψ' ∈ l'[Y]`,
 `N > m` and `s ∈ Ω` with `ψ(T) = ψ'(U') + U'^N s`, `|s| ≤ 1` and `|U'|^N < |ψ'(U')|`, such that
 `ψ'` has exactly `m` zeros in the closed disc of radius `|U'|` and `pot(l', U', ψ') ≤ m`.
+Moreover `s = ϖ^N (z_i - w_0)^n r` with `r` in the local ring of `k[θ, T, w_0, θ_0, z]`
+(`exists_sub_truncEval_eq_mul`), which item W10c uses.
 
 ## Main results
 
@@ -287,7 +289,8 @@ let every zero `τ` of a non-zero polynomial over `L` of degree less than `q` ha
 monomial coefficients, `m` its packet degree, `ϖ ∈ l'` with `|z_i - w_0| < |ϖ|` and
 `U' = (z_i - w_0)/ϖ`. Then there are `ψ' ∈ l'[Y]` non-zero, `N > m` and `s` with
 `ψ(T) = ψ'(U') + U'^N s`, `|s| ≤ 1`, `|U'|^N < |ψ'(U')|`, exactly `m` zeros of `ψ'` with
-`|τ| ≤ |U'|`, and `pot(l', U', ψ') ≤ m`. -/
+`|τ| ≤ |U'|`, `pot(l', U', ψ') ≤ m`, and `s = ϖ^N x^n r` with `r` in the ring `R''` of
+`exists_sub_truncEval_eq_mul`. -/
 theorem exists_truncation [IsAlgClosed (HahnSeries ℝ κ)] {p j : ℕ} [Fact p.Prime] [CharP k p]
     {L : IntermediateField k (HahnSeries ℝ κ)} (hC : IsRegularLocalChart L C)
     (hL : Transcendental L T) {a : L} (ha : (a : HahnSeries ℝ κ) ∈ C.ring) {ω : ℝ≥0}
@@ -328,7 +331,8 @@ theorem exists_truncation [IsAlgClosed (HahnSeries ℝ κ)] {p j : ℕ} [Fact p.
         (HahnSeries ℝ κ))).roots.filter fun τ => absVal τ ≤ absVal ((C.coord i - w₀) / ϖ)) =
         packetDegree a (p ^ j) (absVal (T ^ p ^ j - (a : HahnSeries ℝ κ))) ψ ∧
       pot (exchangedFieldIn C T i w₀ θ₀) ((C.coord i - w₀) / ϖ) ψ' ≤
-        packetDegree a (p ^ j) (absVal (T ^ p ^ j - (a : HahnSeries ℝ κ))) ψ := by
+        packetDegree a (p ^ j) (absVal (T ^ p ^ j - (a : HahnSeries ℝ κ))) ψ ∧
+      ∃ n : ℕ, ∃ r ∈ taylorRing C θ T w₀ θ₀, s = ϖ ^ N * (C.coord i - w₀) ^ n * r := by
   classical
   -- the bounds of the setting
   have hR1 : ∀ y ∈ C.ring, absVal y ≤ 1 := fun y hy => hC.model.absVal_le_one hy
@@ -518,8 +522,21 @@ theorem exists_truncation [IsAlgClosed (HahnSeries ℝ κ)] {p j : ℕ} [Fact p.
       split_ifs
       · exact hdom.lt l hl
       · exact hdom.pos
+  -- the error `ψ(T) - ψ'(U')` lies in `x^N' R''`
+  obtain ⟨g, hgG, -⟩ := hg
+  subst hgG
+  obtain ⟨r, hr, hre⟩ := exists_sub_truncEval_eq_mul hz hθ1 hT hw hθ₀ hG hGY Θ hΘj hΘi hΘ
+    (M := N') (by omega) ι tB ψ₀
+  have hψT' : Polynomial.aeval T ψ = ψ₀.eval₂
+      ((localRing (Algebra.adjoin k (insert θ (Set.range C.coord)))).val.toRingHom.comp ι)
+        (tB : HahnSeries ℝ κ) := by
+    rw [Polynomial.aeval_def, ← hψ₀, Polynomial.eval₂_map]
+    exact congrArg₂ (fun φ y => Polynomial.eval₂ φ y ψ₀) (RingHom.ext fun _ => rfl) rfl
+  have hrem' : Polynomial.aeval T ψ - truncEval x (H ψ₀) N' = x ^ N' * r := by
+    rw [hψT']
+    exact hre
   refine ⟨ψ', N, (Polynomial.aeval T ψ - truncEval x (H ψ₀) N') / (x / ϖ) ^ N,
-    fun h => hPsi0 (by rw [h, Polynomial.map_zero]), hmN, ?_, ?_, ?_, hcount, ?_⟩
+    fun h => hPsi0 (by rw [h, Polynomial.map_zero]), hmN, ?_, ?_, ?_, hcount, ?_, ?_⟩
   · rw [heval, mul_div_cancel₀ _ (pow_ne_zero N hU0)]
     ring
   · rw [map_div₀, map_pow, div_le_one hUN0, Valuation.map_sub_swap]
@@ -532,6 +549,10 @@ theorem exists_truncation [IsAlgClosed (HahnSeries ℝ κ)] {p j : ℕ} [Fact p.
     rw [sub_zero] at h0
     rw [show z = x / ϖ - (x / ϖ - z) by ring]
     exact (Valuation.map_sub _ _ _).trans (max_le le_rfl h0.le)
+  · obtain ⟨n, hn⟩ := Nat.exists_eq_add_of_le (le_max_right n₁ N)
+    refine ⟨n, r, hr, ?_⟩
+    rw [hrem', hN'def, hn, pow_add, div_pow]
+    field_simp
 
 end Truncation
 

@@ -86460,7 +86460,39 @@ status:
     - name: Singularity.Monomialization.exists_truncation
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item W10b. Volume 10, Section 16.6 of the handbook, the inside wild case, the truncation in the exchanged state (the fifth claim after Statement 16.6.4, the polynomial psi'' of the new state): the truncation: in the setting of the exchange point with sigma = |T^q - a|, 0 < sigma < omega^2, omega <= |d_i a| and omega |z_i - w_0| <= sigma, z_i - w_0 transcendental over l'' and T transcendental over L, for psi nonzero with coefficients in the ring of the chart whose packets have monomial coefficients, with packet degree m, and for varpi in l'' with |z_i - w_0| < |varpi| and U'' = (z_i - w_0)/varpi, there are psi'' in l''[Y] nonzero, N > m and s with psi(T) = psi''(U'') + U''^N s, |s| <= 1, |U''|^N < |psi''(U'')|, exactly m zeros of psi'' with |tau| <= |U''|, and pot(l'', U'', psi'') <= m.'
+      note: 'Milestone M3, issue #1433, item W10b. Volume 10, Section 16.6 of the handbook, the inside wild case, the truncation in the exchanged state (the fifth claim after Statement 16.6.4, the polynomial psi'' of the new state): the truncation: in the setting of the exchange point with sigma = |T^q - a|, 0 < sigma < omega^2, omega <= |d_i a| and omega |z_i - w_0| <= sigma, z_i - w_0 transcendental over l'' and T transcendental over L, for psi nonzero with coefficients in the ring of the chart whose packets have monomial coefficients, with packet degree m, and for varpi in l'' with |z_i - w_0| < |varpi| and U'' = (z_i - w_0)/varpi, there are psi'' in l''[Y] nonzero, N > m and s with psi(T) = psi''(U'') + U''^N s, |s| <= 1, |U''|^N < |psi''(U'')|, exactly m zeros of psi'' with |tau| <= |U''|, pot(l'', U'', psi'') <= m, and s = varpi^N (z_i - w_0)^n r with r in the ring R'''' of the Taylor remainder.'
+    - name: Singularity.Monomialization.taylorRing
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the remainder in the lifted ring (the sixth claim after Statement 16.6.4, the input that s and s_1 lie in the ring of the lifted chart): the ring R'''' of the Taylor remainder, the local ring at the centre of k[theta, T, w_0, theta_0, z]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.localRing_chart_le_taylorRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the remainder in the lifted ring (the sixth claim after Statement 16.6.4, the input that s and s_1 lie in the ring of the lifted chart): the ring R = local ring of k[theta, z] lies in R''''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.localRing_taylorBase_le_taylorRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the remainder in the lifted ring (the sixth claim after Statement 16.6.4, the input that s and s_1 lie in the ring of the lifted chart): the ring B = local ring of k[T, w_0, theta_0, z_j : j distinct from i] lies in R''''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.absVal_le_one_of_mem_taylorRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the remainder in the lifted ring (the sixth claim after Statement 16.6.4, the input that s and s_1 lie in the ring of the lifted chart): the elements of R'''' have absolute value at most 1, when theta, T, w_0, theta_0 and the coordinates do. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_sub_truncEval_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the remainder in the lifted ring (the sixth claim after Statement 16.6.4, the input that s and s_1 lie in the ring of the lifted chart): for the Taylor map Theta : R -> B[[X]] along x = z_i - w_0, a polynomial psi over R, t in B and M >= 1, psi(t) minus the truncation at M of Theta(psi)(t) at X = x lies in x^M R''''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_sub_eq_linear
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the remainder in the lifted ring (the sixth claim after Statement 16.6.4, the input that s and s_1 lie in the ring of the lifted chart): T^q - a = -a_1 x - x^2 r_2 with a_1 in B the linear coefficient of Theta(a), |a_1| |x| = sigma and r_2 in R''''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.taylorRing_le_insideLiftRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the remainder in the lifted ring (the sixth claim after Statement 16.6.4, the input that s and s_1 lie in the ring of the lifted chart): R'''' lies in the ring of the lifted chart, the local ring of A''''[U'', theta] with U'' = (z_i - w_0)/varpi, when A'''' contains T, w_0, theta_0, varpi and z_j for j distinct from i and varpi is nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_isInsideRemainder
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10c. Volume 10, Section 16.6 of the handbook, the inside wild case, the remainder in the lifted ring (the sixth claim after Statement 16.6.4, the input that s and s_1 lie in the ring of the lifted chart): in the setting of the truncation, with varpi = a_1 the linear coefficient of the Taylor map of a, |varpi| |z_i - w_0| = sigma, |z_i - w_0| < |varpi|, and the truncation psi(T) = psi''(U'') + U''^N s with U'' = (z_i - w_0)/varpi satisfies IsInsideRemainder with mu = -varpi^2 for every subalgebra A'''' containing T, w_0, theta_0, varpi and z_j for j distinct from i. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.insideLiftRing
       kind: def
       status: proved
