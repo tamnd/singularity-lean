@@ -13,7 +13,10 @@ This file is item F26-13 of the plan for Statement F (issue #1434), the step
 (paragraph *The inputs at one level.* of the subsection "The descent on levels" of Section 19.3).
 Let `L` be a level tower, and let `x` with `|x| ≤ 1` be within one `δ < 1` of a `p^N`-th power of
 an element of `KK` of absolute value at most `1`, for every `N`. Then `x` is within less than `1`
-of an element of `K'`. The proof does not use that `x` lies in `K'(η'(K))`.
+of an element of `K'`. The proof does not use that `x` lies in `K'(η'(K))` or that `|x| ≤ 1`, so
+it is stated without these hypotheses as `Singularity.Model.LevelTower.exists_sub_K'_lt_one`
+(item F26-7a), which the orthonormality step over the base (item F26-7) uses for elements of `KK`
+outside `K'(η'(K))`.
 
 ## Main definitions
 
@@ -30,6 +33,8 @@ of an element of `K'`. The proof does not use that `x` lies in `K'(η'(K))`.
   `q`, then `|f_i g_i' - f_i' g_i| ≤ δ |ψ(g)|^2` for all `i` and `i'` with entries below `q`.
 * `Singularity.Model.LevelTower.exists_sub_Kj_lt_one`: an element of `KKj` within one `δ < 1` of
   a `p^N`-th power of `KKj` for every `N` is within less than `1` of `Kj`.
+* `Singularity.Model.LevelTower.exists_sub_K'_lt_one` (item F26-7a): an element of `E` within one
+  `δ < 1` of a `p^N`-th power of `KK` for every `N` is within less than `1` of `K'`.
 * `Singularity.Model.LevelTower.residuePerfectCore` and
   `Singularity.Model.levelTowerResiduePerfectCore`: the residue perfect core.
 
@@ -438,11 +443,13 @@ theorem exists_sub_Kj_lt_one {z : E.Q} (hz : z ∈ L.KKj) {δ : ℝ≥0} (hδ : 
   rw [e]
   exact E.val.map_add_lt (hfg.trans hhalf) hcl
 
-/-- **The residue perfect core** (item F26-13). In a level tower, an element `x` with `|x| ≤ 1`
-that is within one `δ < 1` of the `p^N`-th power of an element of `KK` of absolute value at most
-`1`, for every `N`, is within less than `1` of an element of `K'`. -/
-theorem residuePerfectCore : L.ResiduePerfectCore := by
-  intro x _ _ δ hδ h
+/-- **The uniform perfect core of `KK` is near `K'`** (item F26-7a). In a level tower, an element
+`x` of `E` that is within one `δ < 1` of the `p^N`-th power of an element of `KK` of absolute value
+at most `1`, for every `N`, is within less than `1` of an element of `K'`. Neither `x ∈ K'(η'(K))`
+nor `|x| ≤ 1` is assumed. -/
+theorem exists_sub_K'_lt_one {x : E.Q} {δ : ℝ≥0} (hδ : δ < 1)
+    (h : ∀ N : ℕ, ∃ y ∈ L.KK, E.val y ≤ 1 ∧ E.val (x - y ^ p ^ N) ≤ δ) :
+    ∃ c ∈ L.K', E.val (x - c) < 1 := by
   choose y hyKK hy1 hy using h
   obtain ⟨d, e, b, hb, hspan, hbound⟩ := L.exists_basis
   have hw : ∀ N, y (S.a + N) ^ p ^ S.a ∈ L.KKj := fun N => L.pow_mem_KKj (hyKK _)
@@ -496,6 +503,13 @@ theorem residuePerfectCore : L.ResiduePerfectCore := by
     ring
   rw [e1]
   exact E.val.map_add_lt (E.val.map_add_lt h1 h2) h3
+
+/-- **The residue perfect core** (item F26-13). In a level tower, an element `x` with `|x| ≤ 1`
+that is within one `δ < 1` of the `p^N`-th power of an element of `KK` of absolute value at most
+`1`, for every `N`, is within less than `1` of an element of `K'`. This is
+`Singularity.Model.LevelTower.exists_sub_K'_lt_one` restricted to `x ∈ K'(η'(K))`. -/
+theorem residuePerfectCore : L.ResiduePerfectCore :=
+  fun _ _ _ _ hδ h => L.exists_sub_K'_lt_one hδ h
 
 end LevelTower
 

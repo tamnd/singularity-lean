@@ -1767,6 +1767,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-13. A level tower has the residue perfect core: write an element of KKj as a quotient of evaluations of bounded fibre series, split the series by residues of exponents modulo p to the N, and compare the slices with the zero slice to reach an element of Kj within one delta below 1, uniformly in N.'
+    - name: Singularity.Model.LevelTower.exists_sub_K'_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7a of the plan for the proof of Statement F. The uniform perfect core of KK is near K prime: an element of E within one delta below 1 of a p to the N power of an element of KK of absolute value at most 1, for every N, is within less than 1 of an element of K prime. No membership in K prime(eta prime(K)) and no bound on the element is assumed, so the orthonormality step over the base can apply it to every element of KK.'
     - name: Singularity.Model.LevelTower.ζHom
       kind: definition
       status: proved
