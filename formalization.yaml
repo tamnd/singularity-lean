@@ -98937,6 +98937,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): the extension of alpha to L(a) fixes each a_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_exchangeBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: for monomial coordinates z with independent positive orders, |u| < 1, N ord u = sum nu_i ord z_i with N >= 1 and gcd(N, nu) = 1, there are Laurent monomials zeta in z and u with independent positive orders such that every z_i and u is a power of varpi = u^N / z^nu times a monomial in zeta with exponents in N, the exponents of u are at least 1, and every zeta_j occurs in z_1 ... z_r (the weak positivity of step 9). It does not use that u is transcendental. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_isExchangeData
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the exchange data of Lemma V with residue coordinates w-natural = w, when the residue of varpi is separable over k(res w); the inseparable case, where w must contain varpi, waits for facts on p-bases. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeData
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the data of Lemma V: u transcendental and valuation-algebraic over L, |varpi| = 1, a residue polynomial h of varpi, the new monomial coordinates zeta as Laurent monomials in z and u with the weak positivity of step 9, and residue coordinates taken from w and varpi. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exchangeChart
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the chart of Lemma V, with model A[zeta, varpi], monomial coordinates zeta, non-monomial coordinates (y, h(varpi)) and residue coordinates w-natural. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsResidueMinpoly
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: h is a monic lift to R[T] of the minimal polynomial of the residue of varpi, stated without residue fields. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isStableAt_gaussChart
       kind: theorem
       status: proved
