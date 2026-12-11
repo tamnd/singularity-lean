@@ -2247,6 +2247,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a1: two ring maps from K to power series with the same constant terms that agree on k and on a p-basis of K over k are equal, for a field k that need not be perfect.'
+    - name: Singularity.Model.LevelTower.TaylorData.taylorK
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a2: the Taylor series of eta''(K), the Taylor map of KK composed with eta''.'
+    - name: Singularity.Model.LevelTower.TaylorData.δ
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a2: the Taylor series delta_m = taylor(eta''(t_m)) - eta''(t_m) of the state frame, without their constant terms.'
+    - name: Singularity.Model.LevelTower.TaylorData.linδ
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a2: the linear part of the series delta.'
+    - name: Singularity.Model.LevelTower.TaylorData.tayj_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a2: the Taylor map of KKj in Taylor data is the Taylor map of the level tower.'
+    - name: Singularity.Model.LevelTower.TaylorData.det_linδ_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a2: the linear part of delta is invertible: a vector killed by it gives a derivation along it which vanishes on K, on the p-basis of KKj through the virtual coordinates of S'' at N = 1, hence on KK, contradicting taylor(eps_b) = eps_b + X_b.'
+    - name: Singularity.Model.LevelTower.TaylorData.lift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a2: the lift tau = phi(delta)^(-1) o psi(delta) for two ring maps phi and psi of the field of the big extension, built with the formal inverse function theorem.'
+    - name: Singularity.Model.LevelTower.TaylorData.eq_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a2: series without constant terms turning phi(delta) into psi(delta) are the lift.'
+    - name: Singularity.Model.LevelTower.TaylorData.subst_lift_taylorK
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a2: if phi and psi agree on eta''(K), the lift turns phi(taylor(eta''(h))) into psi(taylor(eta''(h))) for every h in K.'
+    - name: Singularity.Model.LevelTower.TaylorData.exists_subst_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a2: an automorphism of a big extension fixing eta''(K) is undone on the Taylor series of eta''(K) by the substitution of series without constant terms.'
     - name: Singularity.Hull.BigIsometricExtension.trans
       kind: definition
       status: proved
