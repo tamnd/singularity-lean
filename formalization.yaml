@@ -1903,6 +1903,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. If a base change of a model with the deck properties has finitely many deck transformations, so does the model.'
+    - name: Singularity.Polydisc.coeff_finsuppProd_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The coefficients of a monomial written as a product of powers of the variables.'
+    - name: Singularity.Polydisc.comp_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Composition with the identity family of variables is the identity.'
+    - name: Singularity.Model.PowerSeriesModel.isDeckTransformation_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The identity family is a deck transformation.'
+    - name: Singularity.Model.PowerSeriesModel.inOpenUnitPolydisc_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The origin lies in the open unit polydisc.'
+    - name: Singularity.Model.PowerSeriesModel.valueAt_compFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a spherically complete field, the value of a composition of deck transformations at a point of the open unit polydisc is the value of the outer one at the value of the inner one.'
+    - name: Singularity.Model.PowerSeriesModel.IsDeckTransformation.inOpenUnitPolydisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a spherically complete field, a deck transformation moves a point of the open unit polydisc to a point of the open unit polydisc.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.exists_comp_eq_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a spherically complete field, every deck transformation of a model with the deck properties has a deck transformation as a left inverse.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.eq_of_valueAt_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Two deck transformations of a model with the deck properties over a large field whose images take the same value at a point of the open unit polydisc of a base change are equal.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.hasSameFibreNorms_of_isBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The deck transformations of a base change of a model with the deck properties over a large field keep fibre norms.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.of_isBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. A base change of a model with the deck properties over a large field to a big isometric extension has the deck properties.'
     - name: Singularity.Model.ExistsOrthonormalFrame
       kind: definition
       status: proved
