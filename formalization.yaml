@@ -1567,6 +1567,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the input ExistsIsometricLevel of the descent follows from the twelve steps of IsometricLevelSteps and ExistsHullOfModel.'
+    - name: Singularity.IsRingPBasis.ringHom_mvPowerSeries_ext
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 1: two ring maps from a ring with a p-basis to power series over a ring of characteristic p, with the same constant terms and the same values on the p-basis, are equal.'
+    - name: Singularity.IsRingPBasis.taylorMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 1: the Taylor map of a finite p-basis of K followed by a ring map f from K to E on coefficients, a ring map from K to power series over E.'
+    - name: Singularity.IsRingPBasis.eq_taylorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 1: the Taylor map followed by f is the only ring map with constant terms f that sends x_i to f(x_i) + X_i.'
+    - name: Singularity.IsRingPBasis.eq_subst_taylorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 1: a ring map with constant terms f that sends x_i to f(x_i) + c_i, where the c_i have constant terms 0, is the Taylor map followed by f and the substitution of c.'
+    - name: Singularity.IsRingPBasis.valuation_coeff_taylorMap_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 1: for an orthonormal p-basis the coefficients of the Taylor map are at most the absolute value.'
     - name: Singularity.Model.ExistsOrthonormalFrame
       kind: definition
       status: proved
