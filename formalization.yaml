@@ -85941,6 +85941,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: for A integrally closed with |a| <= 1 on A and field of fractions L, and theta a root of a monic G over A with |G''(theta)| = 1, the local ring at the centre of A[theta] is integrally closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.absVal_le_one_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: an element of Omega integral over a ring A with |a| <= 1 on A has absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.normalModel
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: the normalization of A0 in L, the elements of L integral over A0, as a k-subalgebra of Omega. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_normalModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: the elements of the normalization of A0 in L are the elements of L integral over A0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.le_normalModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: A0 lies in its normalization in L when A0 lies in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.fg_normalModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: the normalization of an affine model A0 of L in L is finitely generated over k, by the finiteness of the normalization. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isIntegrallyClosed_normalModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: the normalization of A0 in L is integrally closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isAffineModelIn_normalModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: the normalization of an affine model A0 of L in L is an affine model of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_isIntegrallyClosed_isAffineModelIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: every affine model A0 of L lies in an integrally closed affine model of L that is integral over A0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isIntegrallyClosed_adjoin_insert_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: A[U] is integrally closed when A is integrally closed and U is transcendental over A, since A[U] is isomorphic to A[X]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isIntegrallyClosed_localRing_adjoin_insert_of_monic
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 2. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the normal affine model: for A integrally closed with |a| <= 1 on A and theta a root of a monic G over A with |G''(theta)| = 1, the local ring at the centre of A[theta] is integrally closed (the etale ascent of normality with the field of fractions generated by A). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
