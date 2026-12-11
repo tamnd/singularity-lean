@@ -33,7 +33,10 @@ field `(P, w)`, with fibre coordinates and quotient coordinates `W` of the kind 
 * `TaylorData.SmoothModelHull`: polydisc hulls of the subfield of `S'`, over the fibre
   restriction of its virtual coordinates shrunk to each radius below `1`.
 * `TaylorData.FullHull`: a polydisc hull of `K` with the map from the tangent polydisc, with
-  `FullHull.HasIndependentCoordinates` and `FullHull.IsCountablyCovering`.
+  `FullHull.HasIndependentCoordinates`, `FullHull.IsNonContracted` and
+  `FullHull.IsCountablyCovering`.
+* `LevelTower.ResiduePerfectCore`: the residues of `K'(η'(K))` in the uniform perfect core of `KK`
+  are residues of `K'`.
 
 ## The steps
 
@@ -43,15 +46,20 @@ field `(P, w)`, with fibre coordinates and quotient coordinates `W` of the kind 
 * `ExistsLevelTower`: over every big extension there is a larger one with a level tower.
 * `ExistsTaylorData`: a level tower has Taylor data.
 * `TaylorDataPreservesState`: the model `S'` of Taylor data has fibre coordinates and the quotient
-  coordinates of the data, of the kind `κ`.
+  coordinates of the data, of the kind `κ`, given the deck properties and genericity of `S` when
+  `κ = inv`.
 * `TaylorDataProjectionSurjective`, `TaylorDataAutomorphismLift` and
   `TaylorDataHenselApproximation`: the remaining fields of the tangent setting.
-* `ExistsSmoothModelHull`: hulls of the base change of `S` given by
-  `Singularity.Model.ExistsHullOfModel` give hulls of `S'`.
+* `ExistsSmoothModelHull`: hulls of a base change of `S'` given by
+  `Singularity.Model.ExistsHullOfModel` give, in a larger big extension, a level tower and Taylor
+  data whose model has hulls.
 * `ExistsCountableFullHull`: after a further extension, Taylor data have a full hull with countable
-  hull parametrization.
-* `FullHullIndependentCoordinates`: full hulls have independent coordinates.
-* `TaylorDataOrthonormalPreserved`: the tangent setting preserves orthonormality.
+  hull parametrization that is not contracted.
+* `FullHullIndependentCoordinates`: full hulls that are not contracted have independent
+  coordinates.
+* `LevelTowerResiduePerfectCore`: the residues of `K'(η'(K))` in the uniform perfect core of `KK`
+  are residues of `K'`.
+* `TaylorDataOrthonormalPreserved`: given this, the tangent setting preserves orthonormality.
 * `BaseFieldTranscendence`: the transcendence facts of the base field `k(t_0, ..., t_{j-1})`.
 
 ## Main definitions
@@ -203,6 +211,25 @@ structure HenselApproximation (L : LevelTower S hj W E) : Prop where
     (∀ i, g.coeff i ∈ L.K' ∧ E.val (g.coeff i) ≤ 1) → E.val x ≤ 1 → E.val (g.eval x) < 1 →
       E.val (g.derivative.eval x) = 1 → ∃ c ∈ L.K', E.val (x - c) < 1
 
+/-- The residues of `K'(η'(K))` in the uniform perfect core of `KK` are residues of `K'`: an element
+`x ∈ K'(η'(K))` with `|x| ≤ 1` such that, for one `δ < 1` and every `N`, `x` is within `δ` of the
+`p^N`-th power of an element of `KK` of absolute value at most `1`, is congruent to an element of
+`K'`.
+
+The bound `δ` is uniform in `N`, because a sup norm below `1` gives one bound for all
+coefficients. With a separate bound below `1` for each `N` the condition can fail. Suppose
+`b_k ∈ P` have `|b_k|^(p^k) < 1` increasing to `1`, and `y` is a fibre variable. The element
+`x = ξ(∑_k b_k^(p^k) y^(p^k))` has `|x| = 1`. It is within `max_(k < N) |b_k|^(p^k)` of the
+`p^N`-th power of `ξ(∑_(k ≥ N) b_k^(p^(k - N)) y^(p^(k - N)))`, while `|x - c| ≥ 1` for every
+`c ∈ K'`. A model with `Φ(h) = η(h) + ∑_k b_k^(p^k) y^(p^k)` puts `x = η'(h) - η(h)` in
+`K'(η'(K))`. Because the `p`-basis `εj` of `KKj` is orthonormal, `x` is within `δ` of a `p^N`-th
+power of `KK` for every `N` only if `|b_k|^(p^k) ≤ δ` for every `k`. So the uniform condition
+excludes `x`. -/
+def ResiduePerfectCore (L : LevelTower S hj W E) : Prop :=
+  ∀ x ∈ L.K' ⊔ L.η'.fieldRange.toSubfield, E.val x ≤ 1 → ∀ δ : ℝ≥0, δ < 1 →
+    (∀ N : ℕ, ∃ y ∈ L.KK, E.val y ≤ 1 ∧ E.val (x - y ^ p ^ N) ≤ δ) →
+      ∃ c ∈ L.K', E.val (x - c) < 1
+
 /-- The Taylor data of a level tower `L`.
 
 * `taylor : KK → E[[X]]` in `n` variables is a ring map with constant terms the identity,
@@ -352,19 +379,12 @@ variable (Y)
 /-- Polydisc hulls of the subfield of the model `S'` of Taylor data over the base field in
 `n - j` variables, one for each `π` with `0 < |π| < 1`, over the restriction of the virtual
 coordinates of `S'` to the fibre over the origin shrunk to radius `|π|`
-(`Singularity.Model.PowerSeriesModel.IsFibreHull`), which keep the sup norms of combinations over
-`Kj` that are orthonormal in `E`. -/
+(`Singularity.Model.PowerSeriesModel.IsFibreHull`). -/
 structure SmoothModelHull where
   /-- The hulls of the subfield of `S'`. -/
   Hj : ∀ π : E.Q, 0 < E.val π → E.val π < 1 →
     PolydiscHull E.val L.η' Y.S'.M (baseField k t j) (n - j)
   isFibreHull_Hj : ∀ π (hπ : 0 < E.val π) (hπ' : E.val π < 1), Y.S'.IsFibreHull π (Hj π hπ hπ')
-  unitNorm_Hj : ∀ π (hπ : 0 < E.val π) (hπ' : E.val π < 1) (r : ℕ) (h : Fin r → Y.S'.M)
-    (A : Matrix (Fin r) (Fin r) L.Kj),
-    (∀ (y : Fin r → L.Kj) a, E.val (y a : E.Q) ≤
-      E.val (∑ b, (y b : E.Q) * ∑ l, (A b l : E.Q) * L.η' (h l))) →
-      ∀ (y : Fin r → E.Q) a, (E.val (y a) : ℝ) ≤
-        unitNorm E.val (∑ b, y b • ∑ l, (A b l : E.Q) • (Hj π hπ hπ').ex (h l))
 
 /-- A polydisc hull of `K` over the base field in `n - j` variables, with a map from the tangent
 polydisc to the hull polydisc sending the Taylor series of `η'(h)` to the hull series of `h` and
@@ -381,19 +401,39 @@ structure FullHull where
 
 variable {Y}
 
-/-- Some combinations over `K'` of the hull series, with integral coefficients, are independent on
-the unit polydisc. -/
+/-- Some combinations over `K'` of the nonconstant parts `ex(h) - η'(h)` of the hull series, with
+integral coefficients, are independent on the unit polydisc (compare
+`Singularity.Hull.HullSetting.exists_independent`). -/
 def FullHull.HasIndependentCoordinates (Z : Y.FullHull) : Prop :=
   ∃ y : Fin (n - j) → MvPowerSeries (Fin (n - j)) E.Q,
-    (∀ l, y l ∈ Submodule.span L.K' (Set.range Z.H.ex) ∧ ∀ u, E.val (coeff u (y l)) ≤ 1) ∧
+    (∀ l, y l ∈ Submodule.span L.K'
+        (Set.range fun h : (⊤ : IntermediateField k K) => Z.H.ex h - C (L.η' (h : K))) ∧
+      ∀ u, E.val (coeff u (y l)) ≤ 1) ∧
       ∀ (G : MvPolynomial (Fin (n - j)) E.Q) (u : Fin (n - j) →₀ ℕ),
         (E.val (G.coeff u) : ℝ) ≤ unitNorm E.val (MvPolynomial.aeval y G)
 
-/-- Countable hull parametrization for the full hull (compare
-`Singularity.Hull.HullSetting.HasCountableHullParametrization`). -/
+/-- The full hull is not contracted: some combinations `v_s` over `K'` of the nonconstant parts
+`ex(h) - η'(h)` of the hull series, with integral coefficients, give every hull variable `X_l` as
+an integral polynomial in the `v_s` up to coefficients of absolute value below `1`. Hull series
+composed with an integral linear map that is not invertible over the integers, such as
+`X_1 ↦ λ X_0 + μ X_1` with `|μ| < 1` and a residue of `λ` transcendental over the residues of the
+coefficients, keep the fields of a full hull and, for a small radius, countable covering, while
+the reductions of all combinations over `K'` then lie in the residue field polynomials in `X_0`
+alone. -/
+def FullHull.IsNonContracted (Z : Y.FullHull) : Prop :=
+  ∃ (r : ℕ) (v : Fin r → MvPowerSeries (Fin (n - j)) E.Q),
+    (∀ s, v s ∈ Submodule.span L.K'
+        (Set.range fun h : (⊤ : IntermediateField k K) => Z.H.ex h - C (L.η' (h : K))) ∧
+      ∀ u, E.val (coeff u (v s)) ≤ 1) ∧
+      ∀ l, ∃ G : MvPolynomial (Fin r) E.Q, (∀ u, E.val (G.coeff u) ≤ 1) ∧
+        ∀ u, E.val (coeff u ((X l : MvPowerSeries (Fin (n - j)) E.Q) -
+          MvPolynomial.aeval v G)) < 1
+
+/-- Countable hull parametrization for the full hull, within a fixed relative distance `c > 0` of
+`η'` (compare `Singularity.Hull.HullSetting.HasCountableHullParametrization`). -/
 def FullHull.IsCountablyCovering (Z : Y.FullHull) : Prop :=
-  ∀ E' : BigIsometricExtension k E.val, ∃ S : Set (K →ₐ[k] E'.Q), S.Countable ∧
-    ∀ φ : K →ₐ[k] E'.Q, IsCloseTo E'.val (fun h => E'.i (L.η' h)) φ →
+  ∃ c : ℝ≥0, 0 < c ∧ ∀ E' : BigIsometricExtension k E.val, ∃ S : Set (K →ₐ[k] E'.Q), S.Countable ∧
+    ∀ φ : K →ₐ[k] E'.Q, (∀ h, E'.val (φ h - E'.i (L.η' h)) ≤ c * E'.val (E'.i (L.η' h))) →
       (∀ h ∈ baseField k t j, φ h = E'.i (L.η' h)) → ∃ φ' ∈ S, ∃ g : E'.Q ≃ₐ[k] E'.Q,
         IsTrivialOnGraded E'.val g ∧ (∀ h, g (E'.i (L.η' h)) = φ' h) ∧
           ∃ z : Fin (n - j) → E'.Q, (∀ l, E'.val (z l) < 1) ∧ ∀ h : K, ∃ y : E'.Q,
@@ -481,13 +521,15 @@ def ExistsTaylorData : Prop :=
 
 /-- **Taylor data keep the state** (step of item F26). The model `S'` of Taylor data has fibre
 coordinates, and `W', β'` are quotient coordinates of the kind `κ` for it, given the deck
-properties of `S` when `κ = inv`. -/
+properties and genericity of `S` when `κ = inv` (`Singularity.Model.PowerSeriesModel.IsGeneric`).
+Genericity is asked for `inv` because the separation of `W'` at the generic point is carried from
+the origin by an isometry moving one generic point to another. -/
 def TaylorDataPreservesState : Prop :=
   ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
     (t : Fin n → K) (s j : ℕ) (hj : j ≤ n) (P : Type u) [Field P] [Algebra k P]
     (w : Valuation P ℝ≥0) (η : K →ₐ[k] P) (κ : QuotientKind) (S : PowerSeriesModel p w η t j)
     (W β : Fin j → MvPowerSeries (Fin j) P), IsLevelModel k p v w η t s j hj κ S W β →
-    (κ = .inv → S.DeckProperties hj) →
+    (κ = .inv → S.DeckProperties hj ∧ S.IsGeneric) →
     ∀ (E : BigIsometricExtension k w) [ExpChar E.Q p] (L : LevelTower S hj W E)
       (Y : L.TaylorData), Y.S'.HasFibreCoordinates ∧ Y.S'.IsQuotientCoordinates hj κ Y.W' Y.β'
 
@@ -532,22 +574,25 @@ def PowerSeriesModel.HasHullOver {K P : Type u} [Field K] [Field P] [Algebra k K
     ∀ π : E₁.Q, 0 < E₁.val π → E₁.val π < 1 →
       ∃ H : PolydiscHull E₁.val (E₁.i.comp η) S₁.M (baseField k t j) (n - j), S₁.IsFibreHull π H
 
-/-- **The hull of the model** (step of item F26). A hull of a base change of `S` to a big
-extension `E₁`, one for each radius, carried to a larger big extension `E`, give hulls of the
-model `S'` of Taylor data in `E`. -/
+/-- **The hull of the model** (step of item F26). Let a base change of the model `S'` of Taylor
+data to a big extension `E₁` of `E` have hulls, one for each radius (the conclusion of
+`Singularity.Model.ExistsHullOfModel` for `S'`). Then `E` lies, isometrically over `P`, in a big
+extension `E'` with a level tower and Taylor data whose model has hulls. The hulls are carried
+from `E₁` to `E'` with the tower and its Taylor data. -/
 def ExistsSmoothModelHull : Prop :=
   ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
     (t : Fin n → K) (s j : ℕ) (hj : j ≤ n) (P : Type u) [Field P] [Algebra k P]
     (w : Valuation P ℝ≥0) (η : K →ₐ[k] P) (κ : QuotientKind) (S : PowerSeriesModel p w η t j)
     (W β : Fin j → MvPowerSeries (Fin j) P), IsLevelModel k p v w η t s j hj κ S W β →
-    ∀ E₁ : BigIsometricExtension k w, S.HasHullOver E₁ →
-    ∀ (E : BigIsometricExtension k w) [ExpChar E.Q p] (e : E₁.Q →ₐ[k] E.Q),
-      (∀ x, E.val (e x) = E₁.val x) → (∀ c, e (E₁.i c) = E.i c) →
-      ∀ (L : LevelTower S hj W E) (Y : L.TaylorData), Nonempty Y.SmoothModelHull
+    ∀ (E : BigIsometricExtension k w) [ExpChar E.Q p] (L : LevelTower S hj W E)
+      (Y : L.TaylorData) (E₁ : BigIsometricExtension k E.val), Y.S'.HasHullOver E₁ →
+      ∃ (E' : BigIsometricExtension k w) (_ : ExpChar E'.Q p) (e : E.Q →ₐ[k] E'.Q),
+        (∀ x, E'.val (e x) = E.val x) ∧ (∀ c, e (E.i c) = E'.i c) ∧
+          ∃ (L' : LevelTower S hj W E') (Y' : L'.TaylorData), Nonempty Y'.SmoothModelHull
 
 /-- **The full hull** (step of item F26). Every big extension `E₁` lies, isometrically over `P`, in
 a big extension `E₂` such that Taylor data in every larger big extension have a full hull with
-countable hull parametrization. -/
+countable hull parametrization that is not contracted. -/
 def ExistsCountableFullHull : Prop :=
   ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
     (t : Fin n → K) (s j : ℕ) (hj : j ≤ n) (P : Type u) [Field P] [Algebra k P]
@@ -557,20 +602,39 @@ def ExistsCountableFullHull : Prop :=
       (e₁ : E₁.Q →ₐ[k] E₂.Q), (∀ x, E₂.val (e₁ x) = E₁.val x) ∧ (∀ c, e₁ (E₁.i c) = E₂.i c) ∧
       ∀ (E : BigIsometricExtension k w) [ExpChar E.Q p] (e : E₂.Q →ₐ[k] E.Q),
         (∀ x, E.val (e x) = E₂.val x) → (∀ c, e (E₂.i c) = E.i c) →
-        ∀ (L : LevelTower S hj W E) (Y : L.TaylorData), ∃ Z : Y.FullHull, Z.IsCountablyCovering
+        ∀ (L : LevelTower S hj W E) (Y : L.TaylorData),
+          ∃ Z : Y.FullHull, Z.IsCountablyCovering ∧ Z.IsNonContracted
 
-/-- **Independent coordinates** (step of item F26). When the model of Taylor data has a hull, every
-full hull has independent coordinates. -/
+/-- **Independent coordinates** (step of item F26). A full hull that is not contracted has
+independent coordinates: the reductions of the `v_s` generate the hull variables, so some `n - j`
+of them are algebraically independent over the residue field. -/
 def FullHullIndependentCoordinates : Prop :=
   ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
     (t : Fin n → K) (s j : ℕ) (hj : j ≤ n) (P : Type u) [Field P] [Algebra k P]
     (w : Valuation P ℝ≥0) (η : K →ₐ[k] P) (κ : QuotientKind) (S : PowerSeriesModel p w η t j)
     (W β : Fin j → MvPowerSeries (Fin j) P), IsLevelModel k p v w η t s j hj κ S W β →
     ∀ (E : BigIsometricExtension k w) [ExpChar E.Q p] (L : LevelTower S hj W E)
-      (Y : L.TaylorData), Y.SmoothModelHull → ∀ Z : Y.FullHull, Z.HasIndependentCoordinates
+      (Y : L.TaylorData) (Z : Y.FullHull), Z.IsNonContracted → Z.HasIndependentCoordinates
 
-/-- **Orthonormality over the base** (step of item F26). The tangent setting of Taylor data
-preserves orthonormality (`Singularity.Hull.TangentSetting.OrthonormalPreserved`). -/
+/-- **The perfect core of the residues** (step of item F26). In a level tower the residues of
+`K'(η'(K))` in the uniform perfect core of `KK` are residues of `K'`
+(`Singularity.Model.LevelTower.ResiduePerfectCore`). -/
+def LevelTowerResiduePerfectCore : Prop :=
+  ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
+    (t : Fin n → K) (s j : ℕ) (hj : j ≤ n) (P : Type u) [Field P] [Algebra k P]
+    (w : Valuation P ℝ≥0) (η : K →ₐ[k] P) (κ : QuotientKind) (S : PowerSeriesModel p w η t j)
+    (W β : Fin j → MvPowerSeries (Fin j) P), IsLevelModel k p v w η t s j hj κ S W β →
+    ∀ (E : BigIsometricExtension k w) [ExpChar E.Q p] (L : LevelTower S hj W E),
+      L.ResiduePerfectCore
+
+/-- **Orthonormality over the base** (step of item F26). When the residues of `K'(η'(K))` in the
+uniform perfect core of `KK` are residues of `K'`, the tangent setting of Taylor data preserves
+orthonormality (`Singularity.Hull.TangentSetting.OrthonormalPreserved`). The condition is needed.
+Let `x ∈ K'(η'(K))` have `|x| = 1` and `|x - c| ≥ 1` for every `c ∈ K'`, and let the nonconstant
+coefficients of its Taylor series be at most some `δ < 1`. Then `x` is orthonormal to `1` over
+`K'`, while `x · taylor(1) - taylor(x)` has sup norm at most `δ` although its coefficient `x` has
+absolute value `1`. By the orthonormal `p`-basis of `KK`, such an `x` is within `δ` of a
+`p^N`-th power for every `N`. -/
 def TaylorDataOrthonormalPreserved : Prop :=
   ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
     (t : Fin n → K) (s j : ℕ) (hj : j ≤ n) (P : Type u) [Field P] [Algebra k P]
@@ -578,7 +642,7 @@ def TaylorDataOrthonormalPreserved : Prop :=
     (W β : Fin j → MvPowerSeries (Fin j) P) (hS : IsLevelModel k p v w η t s j hj κ S W β),
     ∀ (E : BigIsometricExtension k w) [ExpChar E.Q p] (L : LevelTower S hj W E)
       (Y : L.TaylorData) (hs : Y.ProjectionSurjective) (ha : Y.AutomorphismLift)
-      (hg : L.HenselApproximation),
+      (hg : L.HenselApproximation), L.ResiduePerfectCore →
       (LevelTower.TaylorData.toTangentSetting hS.isLarge hs ha hg).OrthonormalPreserved
 
 /-- The steps of item F26: isometric level data from a model with quotient coordinates. -/
@@ -594,6 +658,7 @@ structure IsometricLevelSteps : Prop where
   existsSmoothModelHull : ExistsSmoothModelHull k p
   existsCountableFullHull : ExistsCountableFullHull k p
   fullHullIndependentCoordinates : FullHullIndependentCoordinates k p
+  levelTowerResiduePerfectCore : LevelTowerResiduePerfectCore k p
   taylorDataOrthonormalPreserved : TaylorDataOrthonormalPreserved k p
 
 namespace LevelTower
@@ -690,7 +755,6 @@ def TaylorData.toLevelData (Y : L.TaylorData) (hP : IsLargeValuedField k w)
   taylor_eq_subst_base := Y.taylor_eq_subst_base
   Hj := V.Hj
   isFibreHull_Hj := V.isFibreHull_Hj
-  unitNorm_Hj := V.unitNorm_Hj
 
 end LevelTower
 
@@ -700,46 +764,57 @@ variable {k p}
 give the input `Singularity.Model.ExistsIsometricLevel`.
 
 The model is first base changed to a big extension `E₀` in which `η(K)` is small; this model
-`S₀` is the model of the level data over its second large field. A hull of a base change of `S₀`
-to a big extension `E₁` comes from `ExistsHullOfModel`, the full hull step enlarges `E₁` to
-`E₂`, and the level tower lives in a big extension `E` of `E₂`. -/
+`S₀` is the model of the level data over its second large field. The full hull step gives a big
+extension `E₂` of `E₀`, and a level tower with Taylor data lives in a big extension `E` of `E₂`.
+`ExistsHullOfModel` applied to the model `S'` of the Taylor data gives hulls of a base change of
+`S'`, and the hull step carries them to a big extension `E'` of `E`, with a new level tower and new
+Taylor data, to which the remaining steps apply. -/
 theorem existsIsometricLevel_of_steps (h : IsometricLevelSteps k p)
     (hH : ExistsHullOfModel k p) : ExistsIsometricLevel k p := by
   intro K _ _ _ v n t s j hj hfr hsj P _ _ w η hP hη S κ hF hQ hD
   obtain ⟨W, β, hQ⟩ := hQ
   have hS : IsLevelModel k p v w η t s j hj κ S W β := ⟨hfr, hsj, hP, hη, hF, hQ⟩
-  obtain ⟨E₀, S₀, -, hsmall, hF₀, ⟨W₀, β₀, hQ₀⟩, hD₀, hfin⟩ :=
+  obtain ⟨E₀, S₀, hb₀, hsmall, hF₀, ⟨W₀, β₀, hQ₀⟩, hD₀, hfin⟩ :=
     h.existsSmallBaseChange K v t s j hj P w η κ S W β hS
   have hη₀ : ∀ g, E₀.val ((E₀.i.comp η) g) = v g := fun g => by
     rw [AlgHom.comp_apply, E₀.val_i, hη]
   have hS₀ : IsLevelModel k p v E₀.val (E₀.i.comp η) t s j hj κ S₀ W₀ β₀ :=
     ⟨hfr, hsj, E₀.isLarge, hη₀, hF₀, hQ₀⟩
-  obtain ⟨E₁, hhull⟩ := hH K v t s j hfr hsj E₀.Q E₀.val (E₀.i.comp η) E₀.isLarge hη₀ S₀ hF₀
-  obtain ⟨E₂, e₁, he₁, hc₁, hfull⟩ :=
-    h.existsCountableFullHull K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ E₁
+  have hD' : κ = .inv → S₀.DeckProperties hj ∧ S₀.IsGeneric := fun hκ =>
+    ⟨hD₀ (hD hκ).1, (hD hκ).2.of_isBaseChange hb₀⟩
+  obtain ⟨E₂, -, -, -, hfull⟩ :=
+    h.existsCountableFullHull K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀
+      (BigIsometricExtension.self E₀.isLarge)
   obtain ⟨E, _, e₂, he₂, hc₂, ⟨L⟩⟩ :=
     h.existsLevelTower K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ hsmall E₂
   obtain ⟨Y⟩ := h.existsTaylorData K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ E L
+  obtain ⟨hF', -⟩ := h.taylorDataPreservesState K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀
+    W₀ β₀ hS₀ hD' E L Y
+  obtain ⟨E₁, hhull⟩ := hH K v t s j hfr hsj E.Q E.val L.η' E.isLarge
+    (fun g => by rw [L.valuation_η', hη₀]) Y.S' hF'
+  obtain ⟨E', _, e₃, he₃, hc₃, L', Y', ⟨V⟩⟩ :=
+    h.existsSmoothModelHull K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ E L Y E₁
+      hhull
   obtain ⟨hF', hQ'⟩ := h.taylorDataPreservesState K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀
-    W₀ β₀ hS₀ (fun hκ => hD₀ (hD hκ)) E L Y
+    W₀ β₀ hS₀ hD' E' L' Y'
   have hs := h.taylorDataProjectionSurjective K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
-    hS₀ E L Y
+    hS₀ E' L' Y'
   have ha := h.taylorDataAutomorphismLift K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀
-    E L Y hQ'
+    E' L' Y' hQ'
   have hg := h.taylorDataHenselApproximation K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
-    hS₀ E L
-  obtain ⟨V⟩ := h.existsSmoothModelHull K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀
-    E₁ hhull E (e₂.comp e₁) (fun x => by rw [AlgHom.comp_apply, he₂, he₁])
-    (fun c => by rw [AlgHom.comp_apply, hc₁, hc₂]) L Y
-  obtain ⟨Z, hC⟩ := hfull E e₂ he₂ hc₂ L Y
+    hS₀ E' L'
+  obtain ⟨Z, hC, hN⟩ := hfull E' (e₃.comp e₂) (fun x => by rw [AlgHom.comp_apply, he₃, he₂])
+    (fun c => by rw [AlgHom.comp_apply, hc₂, hc₃]) L' Y'
   have hI := h.fullHullIndependentCoordinates K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
-    hS₀ E L Y V Z
+    hS₀ E' L' Y' Z hN
+  have hpc := h.levelTowerResiduePerfectCore K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
+    hS₀ E' L'
   have hO := h.taylorDataOrthonormalPreserved K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
-    hS₀ E L Y hs ha hg
+    hS₀ E' L' Y' hs ha hg hpc
   have htr := h.baseFieldTranscendence K t j hj hfr.isTranscendenceBasis hfr.isSeparable
-  refine ⟨E.Q, inferInstance, inferInstance, inferInstance, E.val, L.η',
-    Y.toLevelData E₀.isLarge hsmall hF₀ hQ₀ hs ha hg htr Z hI hC hF' hQ' V,
-    fun g => by rw [L.valuation_η', hη₀], hO, hD₀, hfin⟩
+  refine ⟨E'.Q, inferInstance, inferInstance, inferInstance, E'.val, L'.η',
+    Y'.toLevelData E₀.isLarge hsmall hF₀ hQ₀ hs ha hg htr Z hI hC hF' hQ' V,
+    fun g => by rw [L'.valuation_η', hη₀], hO, hD₀, hfin⟩
 
 end Model
 

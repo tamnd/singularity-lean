@@ -722,7 +722,11 @@ status:
     - name: Singularity.Model.PowerSeriesModel.HasFibreCoordinates
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F18: fibre coordinates for a model: combinations of the fibre restrictions of the model series, with coefficients of absolute value at most 1, whose polynomial expressions dominate their coefficients.'
+      note: 'Milestone M4, issue #1434. Statement F, item F18: fibre coordinates for a model: full combinations of the model series with coefficients in P, whose coefficients have absolute value at most 1 and whose fibre restrictions have polynomial expressions dominating their coefficients. Restated to keep the integral full combinations, which pass to base changes.'
+    - name: Singularity.Model.PowerSeriesModel.HasFibreCoordinates.exists_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, restatement of the level inputs of the plan for the proof of Statement F. Fibre coordinates give combinations of the fibre restrictions of the model series, with coefficients of absolute value at most 1, whose polynomial expressions dominate their coefficients.'
     - name: Singularity.Model.PowerSeriesModel.restrictVars_Φ_base
       kind: theorem
       status: proved
@@ -966,11 +970,11 @@ status:
     - name: Singularity.Hull.HullSetting
       kind: structure
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F20a: a tangent setting with a polydisc hull of K over B0 and the cartesian square from the tangent polydisc to the hull polydisc.'
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: a tangent setting with a polydisc hull of K over B0 and the cartesian square from the tangent polydisc to the hull polydisc. The independence of the coordinates is taken over the span of the differences ex(h) - eta(h), since the hull coordinates themselves need not be independent.'
     - name: Singularity.Hull.HullSetting.HasCountableHullParametrization
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F20a: up to countably many choices and automorphisms trivial on the graded ring, every embedding close to eta and equal to eta on B0 is a point of the hull.'
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: for some positive radius c, up to countably many choices and automorphisms trivial on the graded ring, every embedding within c of eta and equal to eta on B0 is a point of the hull. Restated with one positive radius, as in the x-adic setting.'
     - name: Singularity.Hull.OrthonormalFlagFrame
       kind: structure
       status: proved
@@ -1490,7 +1494,19 @@ status:
     - name: Singularity.Model.LevelData
       kind: structure
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F21b: the data at a level of the descent: a second large field with a model and quotient coordinates, a hull setting, the generic point, the fields Kj and KKj with orthonormal p-bases, the model over P with quotient coordinates, the Taylor maps and the hull square.'
+      note: 'Milestone M4, issue #1434. Statement F, item F21b: the data at a level of the descent: a second large field with a model and quotient coordinates, a hull setting, the generic point, the fields Kj and KKj with orthonormal p-bases, the model over P with quotient coordinates, the Taylor maps and the hull square. The field unitNorm_Hj, asking combinations over the whole big field to keep sup norms, was dropped: a hull contradicts it when some lambda eta(h) of absolute value 1 has a residue outside Kj (y = (-x, 1)), and nothing used it.'
+    - name: Singularity.Model.PowerSeriesModel.IsGeneric
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, restatement of the level inputs of the plan for the proof of Statement F. A model is generic when its coordinates are the values of a generic function xi on the Hasse derivatives of the series of a model S0 over a field P0 embedded isometrically in P, with xi additive, multiplicative and isometric for the unit norm.'
+    - name: Singularity.Model.PowerSeriesModel.IsGeneric.of_isBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, restatement of the level inputs of the plan for the proof of Statement F. Genericity of a model passes to its base changes to big extensions, by composing with the embedding of P.'
+    - name: Singularity.Model.LevelData.isGeneric
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, restatement of the level inputs of the plan for the proof of Statement F. The model of level data is generic, with the generic function of the level data.'
     - name: Singularity.Model.LevelData.toHullSetting
       kind: definition
       status: proved
@@ -1586,7 +1602,7 @@ status:
     - name: Singularity.Model.ExistsIsometricLevel
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F26: a model with fibre coordinates and quotient coordinates of the kind kappa gives isometric level data of the kind kappa preserving orthonormality; deck properties pass to S0 and finiteness of deck transformations comes back.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F26: a model with fibre coordinates and quotient coordinates of the kind kappa gives isometric level data of the kind kappa preserving orthonormality; deck properties and genericity pass to S0 and finiteness of deck transformations comes back.'
     - name: Singularity.Model.IsLevelModel
       kind: definition
       status: proved
@@ -1595,6 +1611,18 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the generic point of a level inside a big extension E: an isometric embedding of K, the fields K, KK, Kj and KKj of E with orthonormal p-bases, and the isometric evaluations xi and zeta of bounded series.'
+    - name: Singularity.Model.LevelTower.TaylorData.FullHull.IsNonContracted
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, restatement of the level inputs of the plan for the proof of Statement F. A full hull is not contracted when integral polynomials in combinations over K'' of the nonconstant parts of the hull series give every hull variable up to coefficients below 1. Without it, an integral linear map that is not invertible over the integers keeps a full hull while removing its independent coordinates.'
+    - name: Singularity.Model.LevelTower.ResiduePerfectCore
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, restatement of the level inputs of the plan for the proof of Statement F. The residue perfect core of a level tower: an element of K''(eta''(K)) of absolute value at most 1 that is within one delta < 1 of p to the N powers from KK for every N is close to an element of K''. The bound is uniform in N, since with a separate bound below 1 for each N a model series with coefficients increasing to its norm without reaching it breaks the condition.'
+    - name: Singularity.Model.LevelTowerResiduePerfectCore
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, restatement of the level inputs of the plan for the proof of Statement F. The step LevelTowerResiduePerfectCore (item F26-13, open): every level tower has the residue perfect core, which the orthonormality step over the base uses.'
     - name: Singularity.Model.LevelTower.TaylorData
       kind: definition
       status: proved
@@ -1610,11 +1638,11 @@ status:
     - name: Singularity.Model.IsometricLevelSteps
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the twelve steps of the input ExistsIsometricLevel: the base field transcendence, a small base change, level towers, Taylor data and its state, projections, automorphism lifts, Hensel approximation, the hull of the model, the full hull, independent coordinates and orthonormality over the base.'
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the thirteen steps of the input ExistsIsometricLevel: the base field transcendence, a small base change, level towers, Taylor data and its state, projections, automorphism lifts, Hensel approximation, the hull of the model, the full hull, independent coordinates, the residue perfect core and orthonormality over the base.'
     - name: Singularity.Model.existsIsometricLevel_of_steps
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the input ExistsIsometricLevel of the descent follows from the twelve steps of IsometricLevelSteps and ExistsHullOfModel.'
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the input ExistsIsometricLevel of the descent follows from the thirteen steps of IsometricLevelSteps and ExistsHullOfModel, applying the hull of the model to the Taylor model and moving to a larger level tower.'
     - name: Singularity.IsRingPBasis.ringHom_mvPowerSeries_ext
       kind: theorem
       status: proved
@@ -1710,7 +1738,7 @@ status:
     - name: Singularity.Model.PowerSeriesModel.HasFibreCoordinates.of_isBaseChange
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a large valued field, fibre coordinates of a model pass to its base changes to big extensions.'
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a large valued field, fibre coordinates of a model pass to its base changes to big extensions, by mapping the integral full combinations.'
     - name: Singularity.Model.PowerSeriesModel.IsQuotientCoordinates.of_isBaseChange
       kind: theorem
       status: proved

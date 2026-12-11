@@ -401,19 +401,16 @@ theorem IsBaseChange.baseMap_eq {E : BigIsometricExtension k w}
 theorem HasFibreCoordinates.of_isBaseChange (hP : IsLargeValuedField k w)
     {E : BigIsometricExtension k w} {S' : PowerSeriesModel p E.val (E.i.comp η) t j}
     (h : S.IsBaseChange E S') (hS : S.HasFibreCoordinates) : S'.HasFibreCoordinates := by
-  obtain ⟨y, hy, hG⟩ := hS
-  refine ⟨fun l => MvPowerSeries.map (E.i : P →+* E.Q) (y l), fun l => ⟨?_, fun u => ?_⟩,
-    exists_coeff_aeval_map (E.i : P →+* E.Q) E.val_i hP.isSphericallyComplete hP.surjective y hG⟩
+  obtain ⟨Y, hY, hG⟩ := hS
+  refine ⟨fun l => MvPowerSeries.map (E.i : P →+* E.Q) (Y l), fun l => ⟨?_, fun u => ?_⟩,
+    fun G u => ?_⟩
   · refine Submodule.span_induction (p := fun f _ => MvPowerSeries.map (E.i : P →+* E.Q) f ∈
-      Submodule.span E.Q (Set.range fun h : S'.M =>
-        restrictVars (fun m : Fin n => j ≤ (m : ℕ)) (S'.Φ h))) ?_ ?_ ?_ ?_ (hy l).1
+      Submodule.span E.Q (Set.range S'.Φ)) ?_ ?_ ?_ ?_ (hY l).1
     · rintro _ ⟨g, rfl⟩
       have hmem : (g : K) ∈ S'.M := by
         rw [h.1]
         exact g.2
-      refine Submodule.subset_span ⟨⟨g, hmem⟩, ?_⟩
-      simp only
-      rw [h.2 g ⟨g, hmem⟩ rfl, restrictVars_map]
+      exact Submodule.subset_span ⟨⟨g, hmem⟩, h.2 g ⟨g, hmem⟩ rfl⟩
     · rw [map_zero]
       exact Submodule.zero_mem _
     · intro f g _ _ hf hg
@@ -427,7 +424,10 @@ theorem HasFibreCoordinates.of_isBaseChange (hP : IsLargeValuedField k w)
       rw [this]
       exact Submodule.smul_mem _ _ hf
   · rw [coeff_map]
-    exact (E.val_i _).trans_le ((hy l).2 u)
+    exact (E.val_i _).trans_le ((hY l).2 u)
+  · simp only [restrictVars_map]
+    exact exists_coeff_aeval_map (E.i : P →+* E.Q) E.val_i hP.isSphericallyComplete hP.surjective
+      (fun l => restrictVars (fun m : Fin n => j ≤ (m : ℕ)) (Y l)) hG G u
 
 /-- **Quotient coordinates pass to base changes.** Mapped along `E₀`, quotient coordinates of `S`
 are quotient coordinates of the same kind for every base change of `S` to `E₀`. -/
