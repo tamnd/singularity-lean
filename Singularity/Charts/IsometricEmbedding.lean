@@ -20,6 +20,7 @@ Theorem 5.2.5(a) of Volume 10 of the handbook, which is Proposition 20.2.2(c), a
 * `Charts.mapCoeff`: a field embedding `F → κ` applied to the coefficients, `F((t^ℝ)) → κ((t^ℝ))`.
 * `Charts.absVal_mapCoeff`: this map keeps the absolute value.
 * `Charts.exists_algHom_absVal_eq`: Proposition 20.2.2(c).
+* `Charts.exists_algHom_absVal_eq_of_trdeg_le_trdeg`: the same with `trdeg_k K ≤ trdeg_k κ` in place of `trdeg_k K ≤ ℵ₀ ≤ trdeg_k κ`.
 * `Monomialization.IsBigFieldConstants.hasIsometricEmbeddings`: Proposition 14.1.1(b).
 
 ## The proof
@@ -104,10 +105,10 @@ theorem absVal_mapCoeff (ι : F →+* κ) (f : HahnSeries ℝ F) :
 
 end MapCoeff
 
-/-- **Proposition 20.2.2(c)** (Volume 10), which is Theorem 5.2.5(a). Let `k` have characteristic `p` and let `κ ⊇ k` be algebraically closed of infinite transcendence degree. By Kaplansky's Theorem 5.2.4 (`Monomialization.kaplanskyUniqueness`) and Krull's bound on immediate extensions (`Monomialization.exists_forall_isImmediate_mk_le`), every field `K ⊇ k` with `trdeg_k K ≤ ℵ₀` and a real absolute value `v` trivial on `k` has an isometric `k`-embedding into `Ω = κ((t^ℝ))`. Every `κ` over which Statement C, `Charts.StableChartWith`, is quantified has `ℵ₀ < trdeg_k κ`, so the hypothesis `hκ` holds there. -/
-theorem exists_algHom_absVal_eq {k κ : Type u} [Field k] [Field κ] [Algebra k κ]
-    (p : ℕ) [Fact p.Prime] [CharP k p] [IsAlgClosed κ] (hκ : ℵ₀ ≤ Algebra.trdeg k κ)
-    {K : Type u} [Field K] [Algebra k K] (hKt : Algebra.trdeg k K ≤ ℵ₀)
+/-- **Proposition 20.2.2(c), with a transcendence degree bound.** Let `k` have characteristic `p` and let `κ ⊇ k` be algebraically closed. Every field `K ⊇ k` with `trdeg_k K ≤ trdeg_k κ` and a real absolute value `v` trivial on `k` has an isometric `k`-embedding into `Ω = κ((t^ℝ))`. The proof is that of `Charts.exists_algHom_absVal_eq`. -/
+theorem exists_algHom_absVal_eq_of_trdeg_le_trdeg {k κ : Type u} [Field k] [Field κ]
+    [Algebra k κ] (p : ℕ) [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
+    {K : Type u} [Field K] [Algebra k K] (hKκ : Algebra.trdeg k K ≤ Algebra.trdeg k κ)
     (v : Valuation K ℝ≥0) (hv : ∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) :
     ∃ σ : K →ₐ[k] HahnSeries ℝ κ, ∀ a : K, absVal (σ a) = v a := by
   obtain ⟨w, hw⟩ := exists_comap_eq_of_isAlgebraic (AlgebraicClosure K) v
@@ -121,12 +122,12 @@ theorem exists_algHom_absVal_eq {k κ : Type u} [Field k] [Field κ] [Algebra k 
     (fun c hc => hF1 c c.2 fun h => hc (Subtype.ext h)) fun y hy => by
       obtain ⟨c, hc, h⟩ := hF2 y hy
       exact ⟨⟨c, hc⟩, h⟩
-  -- `trdeg_k F ≤ trdeg_k L = trdeg_k K ≤ ℵ₀ ≤ trdeg_k κ`.
+  -- `trdeg_k F ≤ trdeg_k L = trdeg_k K ≤ trdeg_k κ`.
   have hL : Algebra.trdeg k (AlgebraicClosure K) = Algebra.trdeg k K := by
     rw [← trdeg_add_eq k K (A := AlgebraicClosure K), trdeg_eq_zero (R := K), add_zero]
   have hFL : Algebra.trdeg k F ≤ Algebra.trdeg k (AlgebraicClosure K) := by
     simpa using lift_trdeg_le_of_injective (IntermediateField.val F) Subtype.val_injective
-  have hFκ : Algebra.trdeg k F ≤ Algebra.trdeg k κ := (hFL.trans hL.le).trans (hKt.trans hκ)
+  have hFκ : Algebra.trdeg k F ≤ Algebra.trdeg k κ := (hFL.trans hL.le).trans hKκ
   set ι := (nonempty_algHom_of_trdeg_le k (F := F) (κ := κ) (by simpa using hFκ)).some
   let σ : K →+* HahnSeries ℝ κ := (mapCoeff (ι : F →+* κ)).comp
     ((ψ : AlgebraicClosure K →+* HahnSeries ℝ F).comp (algebraMap K (AlgebraicClosure K)))
@@ -139,6 +140,14 @@ theorem exists_algHom_absVal_eq {k κ : Type u} [Field k] [Field κ] [Algebra k 
   · change absVal (mapCoeff (ι : F →+* κ)
       (ψ (algebraMap K (AlgebraicClosure K) a))) = v a
     rw [absVal_mapCoeff, hψ, ← Valuation.comap_apply, hw]
+
+/-- **Proposition 20.2.2(c)** (Volume 10), which is Theorem 5.2.5(a). Let `k` have characteristic `p` and let `κ ⊇ k` be algebraically closed of infinite transcendence degree. By Kaplansky's Theorem 5.2.4 (`Monomialization.kaplanskyUniqueness`) and Krull's bound on immediate extensions (`Monomialization.exists_forall_isImmediate_mk_le`), every field `K ⊇ k` with `trdeg_k K ≤ ℵ₀` and a real absolute value `v` trivial on `k` has an isometric `k`-embedding into `Ω = κ((t^ℝ))`. Every `κ` over which Statement C, `Charts.StableChartWith`, is quantified has `ℵ₀ < trdeg_k κ`, so the hypothesis `hκ` holds there. -/
+theorem exists_algHom_absVal_eq {k κ : Type u} [Field k] [Field κ] [Algebra k κ]
+    (p : ℕ) [Fact p.Prime] [CharP k p] [IsAlgClosed κ] (hκ : ℵ₀ ≤ Algebra.trdeg k κ)
+    {K : Type u} [Field K] [Algebra k K] (hKt : Algebra.trdeg k K ≤ ℵ₀)
+    (v : Valuation K ℝ≥0) (hv : ∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) :
+    ∃ σ : K →ₐ[k] HahnSeries ℝ κ, ∀ a : K, absVal (σ a) = v a :=
+  exists_algHom_absVal_eq_of_trdeg_le_trdeg p (hKt.trans hκ) v hv
 
 end Charts
 

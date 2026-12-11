@@ -3439,6 +3439,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(c) of the handbook, which is Theorem 5.2.5(a): let k have characteristic p and let κ ⊇ k be algebraically closed of infinite transcendence degree. By the Kaplansky Theorem 5.2.4 (kaplanskyUniqueness, proved) and the Krull bound on immediate extensions (Monomialization.exists_forall_isImmediate_mk_le, proved), every field K ⊇ k with trdeg_k K ≤ ℵ₀ and a real absolute value trivial on k has an isometric k-embedding into Ω = κ((t^ℝ)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_algHom_absVal_eq_of_trdeg_le_trdeg
+      kind: theorem
+      status: proved
+      note: 'Proposition 20.2.2(c) with the bound trdeg_k K <= trdeg_k kappa in place of trdeg_k K <= aleph0 <= trdeg_k kappa: a field over k with a real absolute value trivial on k embeds isometrically into kappa((t^R)) over k. Used for part 1a of step F26-1 of the plan for Statement F (issue #1434).'
     - name: Singularity.Monomialization.IsBigFieldConstants.hasIsometricEmbeddings
       kind: theorem
       status: proved
@@ -4407,6 +4411,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F. A field of uncountable transcendence degree has transcendence bases with the same index over two intermediate fields of countable transcendence degree.'
+    - name: Singularity.LargeField.exists_isTranscendenceBasis_pair_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F, in the two-field form of part 1a of step F26-1. If A over F and A'' over F'' have the same infinite transcendence degree and K, K'' are intermediate fields of smaller transcendence degree, then A over K and A'' over K'' have transcendence bases indexed by the same type.'
     - name: Singularity.LargeField.exists_extend_res
       kind: theorem
       status: proved
@@ -4423,6 +4431,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F. In a large valued field over k of characteristic p, every isometric k-embedding of an intermediate field of countable transcendence degree extends to an isometric k-automorphism.'
+    - name: Singularity.LargeField.exists_algEquiv_of_trdeg_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F, in the two-field form of part 1a of step F26-1. Between two large valued fields over k of characteristic p whose residue fields have the same transcendence degree over the residues of k, an isometric k-embedding of an intermediate field of smaller transcendence degree extends to an isometric k-isomorphism.'
+    - name: Singularity.LargeField.trdeg_eq_cardinalMk
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, part 1a of step F26-1 of item F26 of the plan for the proof of Statement F. A field E over F with more elements than F and than aleph0 has transcendence degree #E over F.'
+    - name: Singularity.LargeField.trdeg_le_cardinalMk'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, part 1a of step F26-1 of item F26 of the plan for the proof of Statement F. The transcendence degree of a field is at most its cardinality.'
+    - name: Singularity.LargeField.res_C_bijective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, part 1a of step F26-1 of item F26 of the plan for the proof of Statement F. The residue field of kappa((t^R)) is kappa: the residues of the constants are a bijection onto it.'
+    - name: Singularity.LargeField.cardinalMk_residueField_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, part 1a of step F26-1 of item F26 of the plan for the proof of Statement F. The residue field of kappa((t^R)) has the cardinality of kappa.'
+    - name: Singularity.LargeField.cardinalMk_resBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, part 1a of step F26-1 of item F26 of the plan for the proof of Statement F. In a large valued field over k the residues of k have the cardinality of k.'
+    - name: Singularity.LargeField.aleph0_lt_cardinalMk_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, part 1a of step F26-1 of item F26 of the plan for the proof of Statement F. The residue field of a large valued field is uncountable.'
+    - name: Singularity.LargeField.trdeg_resBase_eq_cardinalMk
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, part 1a of step F26-1 of item F26 of the plan for the proof of Statement F. If the residue field of a large valued field over k has more elements than k, its transcendence degree over the residues of k is its cardinality.'
+    - name: Singularity.LargeField.exists_algHom_extends_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, part 1a of step F26-1 of item F26 of the plan for the proof of Statement F. Let P be a large valued field over k of characteristic p, M a subfield of a valued field F over k, and tau an isometric k-embedding of M into P. If F has fewer elements than the residue field of P, then tau extends to an isometric k-embedding of F into P.'
+    - name: Singularity.Hull.BigIsometricExtension.exists_lt_cardinalMk_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, part 1a of step F26-1 of item F26 of the plan for the proof of Statement F. Every big isometric extension E1 of (P, w) lies, isometrically over P, in a big isometric extension E whose residue field has more than a given cardinal number of elements.'
     - name: Singularity.Unwind.truncMonomial
       kind: definition
       status: proved
