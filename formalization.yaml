@@ -84868,11 +84868,55 @@ status:
     - name: Singularity.Monomialization.exists_taylorMap
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the Taylor map: for an etale generator theta with G(z, theta) = 0 monic in Y and |dG/dY| = 1, and a zero (w_0, theta_0) of G(z with z_i replaced by w_0; theta_0) near (z_i, theta), with z, theta, T of absolute value at most 1 and z_i - w_0 transcendental over l'''' (item W9), there is a k-algebra map Theta from the local ring R of k[z, theta] to power series over the local ring B of k[T, w_0, theta_0, z_j : j distinct from i] with Theta(z_j) = z_j, Theta(z_i) = w_0 + X, Theta(theta) of constant term theta_0, and the n-th partial sum of Theta(f) at z_i - w_0 within |z_i - w_0|^n of f.'
+      note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: the Taylor map: for an etale generator theta with G(z, theta) = 0 monic in Y and |dG/dY| = 1, and a zero (w_0, theta_0) of G(z with z_i replaced by w_0; theta_0) near (z_i, theta), with z, theta, T of absolute value at most 1 and z_i - w_0 transcendental over l'' (item W9), there is a k-algebra map Theta from the local ring R of k[z, theta] to power series over the local ring B of k[T, w_0, theta_0, z_j : j distinct from i] with Theta(z_j) = z_j, Theta(z_i) = w_0 + X, Theta(theta) of constant term theta_0, and the n-th partial sum of Theta(f) at z_i - w_0 within |z_i - w_0|^n of f.'
     - name: Singularity.Monomialization.isGaussDominant_taylorMap
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W10a. Volume 10, Section 16.6 of the handbook, the inside wild case, the Taylor map along the z_i line (the fifth claim after Statement 16.6.4, the Gauss norm of T^q - a), without the truncation: for a Taylor map Theta and a in R with P = a Q at (z, theta), P = T^q Q with |Q| = 1 at the exchange point, sigma = |T^q - a| with 0 < sigma < omega^2 and omega |z_i - w_0| <= sigma, Theta(a) has constant term T^q and T^q - Theta(a) has Gauss norm sigma at the radius |z_i - w_0|, attained at the degree 1.'
+    - name: Singularity.Monomialization.tendsto_weight_of_absVal_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10b. Volume 10, Section 16.6 of the handbook, the inside wild case, the truncation in the exchanged state (the fifth claim after Statement 16.6.4, the polynomial psi'' of the new state): a power series with coefficients of absolute value at most 1 converges at a radius r < 1.'
+    - name: Singularity.Monomialization.isGaussDominant_of_absVal_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10b. Volume 10, Section 16.6 of the handbook, the inside wild case, the truncation in the exchanged state (the fifth claim after Statement 16.6.4, the polynomial psi'' of the new state): under a map Theta with the convergence of the Taylor map, an element f with |f| > |x| has Gauss norm |f| and degree 0 at |x|.'
+    - name: Singularity.Monomialization.isGaussDominant_of_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10b. Volume 10, Section 16.6 of the handbook, the inside wild case, the truncation in the exchanged state (the fifth claim after Statement 16.6.4, the polynomial psi'' of the new state): a constant power series C b with b = f nonzero has Gauss norm |f| and degree 0.'
+    - name: Singularity.Monomialization.isGaussDominant_one_of_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10b. Volume 10, Section 16.6 of the handbook, the inside wild case, the truncation in the exchanged state (the fifth claim after Statement 16.6.4, the polynomial psi'' of the new state): the image of 1 has Gauss norm 1 and degree 0.'
+    - name: Singularity.Monomialization.isGaussDominant_mul_of_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10b. Volume 10, Section 16.6 of the handbook, the inside wild case, the truncation in the exchanged state (the fifth claim after Statement 16.6.4, the polynomial psi'' of the new state): Gauss norms of degree 0 multiply under Theta.'
+    - name: Singularity.Monomialization.isGaussDominant_pow_of_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10b. Volume 10, Section 16.6 of the handbook, the inside wild case, the truncation in the exchanged state (the fifth claim after Statement 16.6.4, the polynomial psi'' of the new state): Gauss norms of degree 0 are multiplicative on powers under Theta.'
+    - name: Singularity.Monomialization.isGaussDominant_prod_of_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10b. Volume 10, Section 16.6 of the handbook, the inside wild case, the truncation in the exchanged state (the fifth claim after Statement 16.6.4, the polynomial psi'' of the new state): Gauss norms of degree 0 are multiplicative on finite products under Theta.'
+    - name: Singularity.Monomialization.isGaussDominant_of_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10b. Volume 10, Section 16.6 of the handbook, the inside wild case, the truncation in the exchanged state (the fifth claim after Statement 16.6.4, the polynomial psi'' of the new state): if f g and g have Gauss norms |f g| and |g| and degree 0 under Theta, so has f.'
+    - name: Singularity.Monomialization.isGaussDominant_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10b. Volume 10, Section 16.6 of the handbook, the inside wild case, the truncation in the exchanged state (the fifth claim after Statement 16.6.4, the polynomial psi'' of the new state): if every monomial coordinate z_l of a chart has Gauss norm |z_l| and degree 0 under Theta, so has every monomial e z^m of the chart, with integer exponents.'
+    - name: Singularity.Monomialization.localRing_taylorBase_le_exchangedFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10b. Volume 10, Section 16.6 of the handbook, the inside wild case, the truncation in the exchanged state (the fifth claim after Statement 16.6.4, the polynomial psi'' of the new state): the local ring of k[T, w_0, theta_0, z_j : j distinct from i] lies in l'' = k(w_0, theta_0, T, z_j : j distinct from i).'
+    - name: Singularity.Monomialization.exists_truncation
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W10b. Volume 10, Section 16.6 of the handbook, the inside wild case, the truncation in the exchanged state (the fifth claim after Statement 16.6.4, the polynomial psi'' of the new state): the truncation: in the setting of the exchange point with sigma = |T^q - a|, 0 < sigma < omega^2, omega <= |d_i a| and omega |z_i - w_0| <= sigma, z_i - w_0 transcendental over l'' and T transcendental over L, for psi nonzero with coefficients in the ring of the chart whose packets have monomial coefficients, with packet degree m, and for varpi in l'' with |z_i - w_0| < |varpi| and U'' = (z_i - w_0)/varpi, there are psi'' in l''[Y] nonzero, N > m and s with psi(T) = psi''(U'') + U''^N s, |s| <= 1, |U''|^N < |psi''(U'')|, exactly m zeros of psi'' with |tau| <= |U''|, and pot(l'', U'', psi'') <= m.'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
