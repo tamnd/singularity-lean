@@ -42,6 +42,7 @@ import Singularity.Control.LogChartTorus
 import Singularity.Control.LogChartLocalRank
 import Singularity.Control.LogBlowupChartCone
 import Singularity.Control.ClassFan
+import Singularity.Control.LogChartSplit
 import Singularity.Control.MonomialCompare
 import Singularity.Control.LogBlowupRefinement
 import Singularity.Control.LogChartOpen
