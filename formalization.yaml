@@ -1114,11 +1114,15 @@ status:
     - name: Singularity.Model.PowerSeriesModel.FibreHullData
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 1: fibre hull data of a model for pi: an expansion with every field of a polydisc hull over the base field except homogeneity, a bound kappa < 1 on its nonconstant coefficients, and a unit polydisc automorphism fixing the origin that carries it to the shrunk fibre restriction of the virtual coordinates.'
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 1: fibre hull data of a model for pi: an expansion with every field of a polydisc hull over the base field except homogeneity, a bound kappa < 1 on its nonconstant coefficients, and a unit polydisc automorphism fixing the origin that carries it to the shrunk fibre restriction of the virtual coordinates. Part 5b also records a radius rho > 1 on which ex(h) stays bounded by |eta(h)|, the bound kappa |pi| |eta(h)| on the coefficients of degree at least 2, and for every c > 1 each variable as a combination of the ex(h) up to order 2 with coefficients b such that |b| |pi| |eta(h)| is at most c.'
     - name: Singularity.Model.PowerSeriesModel.FibreHullData.isFibreHull_toHull
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 1: fibre hull data with the two homogeneity fields give a polydisc hull lying over the shrunk fibre restriction. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.two_le_order_shrinkFibre_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 5b: a series that agrees with the fibre variable X_(j+l) on the exponents below p, shrunk to radius |pi| and divided by pi, agrees with X_l up to order 2. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.PowerSeriesModel.exists_fibreHullData
       kind: theorem
       status: proved

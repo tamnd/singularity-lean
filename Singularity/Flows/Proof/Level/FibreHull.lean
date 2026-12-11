@@ -25,7 +25,10 @@ virtual coordinates `Φ` of `S` shrunk to the polydisc of radius `|π|`. It prov
 * Fibre hull data. `Singularity.Model.PowerSeriesModel.FibreHullData S π` holds an expansion
   `ex` with all the fields of a polydisc hull over the base field except homogeneity, a bound
   `κ < 1` with `|[X^u] ex(h)| ≤ κ |η(h)|` for `u ≠ 0`, and a unit polydisc automorphism `c`
-  fixing the origin with `ex(h)(c) = Ψ(h)`. With the two homogeneity fields it gives a polydisc
+  fixing the origin with `ex(h)(c) = Ψ(h)`. It also records the radius `ρ > 1` of a polydisc on
+  which `ex(h)` stays bounded by `|η(h)|`, the bound `κ |π| |η(h)|` on the coefficients of degree
+  at least `2`, and for every `c > 1` each variable `X_l` as a combination `∑_s b_s ex(h_s)` up to
+  order `2` with `|b_s| |π| |η(h_s)| ≤ c`. With the two homogeneity fields it gives a polydisc
   hull (`Singularity.Model.PowerSeriesModel.FibreHullData.toHull`), which lies over the shrunk
   fibre restriction (`Singularity.Model.PowerSeriesModel.FibreHullData.isFibreHull_toHull`).
 * Existence. `Singularity.Model.PowerSeriesModel.exists_fibreHullData`: fibre hull data exist
@@ -49,6 +52,11 @@ of radius `x` this gives `|e_l|_x ≤ x`, so the formal inverse `σ` of `X + e` 
 * The automorphism is `c = X + e = τ`: its coefficients have absolute value at most `1`, its
   linear part is the identity and `ex(h)(c) = Ψ(h)(σ(τ)) = Ψ(h)`.
 * `X_l = τ_l(σ) = π⁻¹ ∑_s a_s ex(h_s)` lies in the span of the `ex(h)`.
+* The radius is `ρ = x`. A coefficient of degree at least `2` is at most `κ |η(h)| x^(-2)`, and
+  `x^(-2) = q`, which gives the bound `κ |π| |η(h)|`.
+* For `c > 1`, virtual coordinates with the bound `c` give `F_l = ∑_s a_s Φ(h_s)` as above with
+  `|a_s| |η(h_s)| ≤ c`. Then `π⁻¹ Ψ(F_l)` agrees with `X_l` up to order `2`, and so does its
+  substitution `∑_s π⁻¹ a_s ex(h_s)` of `σ`, since `σ_l - X_l` has order at least `2`.
 * For `m < j` the series `Φ(t_m)` has no fibre variable, so `Ψ` and `ex` are constant on `t_m`,
   hence on the base field `k(t_0, ..., t_{j-1})`, which these elements generate.
 
@@ -208,7 +216,10 @@ theorem coeff_shrunkFibre (π : P) (h : S.M) (I : Fin (n - j) →₀ ℕ) :
 `k(t_0, ..., t_{j-1})` except homogeneity, a bound `κ < 1` on its nonconstant coefficients
 relative to `|η(h)|`, which are also at most `|π| |η(h)|`, and a unit polydisc automorphism `c`
 fixing the origin that carries `ex` to the shrunk fibre restriction `Ψ` of `Φ`
-(`Singularity.Model.PowerSeriesModel.shrunkFibre`). -/
+(`Singularity.Model.PowerSeriesModel.shrunkFibre`). It also records a radius `ρ > 1` on which
+`ex(h)` stays bounded by `|η(h)|`, the bound `κ |π| |η(h)|` on the coefficients of degree at least
+`2`, and, for every `c > 1`, each variable as a combination of the `ex(h)` up to order `2` with
+coefficients `b` such that `|b| |π| |η(h)| ≤ c`. -/
 structure FibreHullData (π : P) where
   /-- The expansion of the elements of `M`. -/
   ex : S.M →ₐ[k] MvPowerSeries (Fin (n - j)) P
@@ -227,6 +238,16 @@ structure FibreHullData (π : P) where
   isUnitPolydiscAutomorphism : IsUnitPolydiscAutomorphism w c
   constantCoeff_c : ∀ l, constantCoeff (c l) = 0
   subst_c : ∀ h, subst c (ex h) = S.shrunkFibre π h
+  /-- A radius `ρ > 1` of a polydisc on which the expansion stays bounded by `|η(h)|`. -/
+  ρ : ℝ≥0
+  one_lt_ρ : 1 < ρ
+  valuation_coeff_mul_le : ∀ h u, w (coeff u (ex h)) * ρ ^ u.degree ≤ w (η h)
+  /-- The coefficients of degree at least `2` are at most `κ |π| |η(h)|`. -/
+  valuation_coeff_le_of_two_le : ∀ h u, 2 ≤ u.degree → w (coeff u (ex h)) ≤ κ * w π * w (η h)
+  /-- For every `c > 1` each variable is, up to order `2`, a combination of the `ex(h)` with
+  coefficients `b` such that `|b| |π| |η(h)| ≤ c`. -/
+  exists_sum_ex : ∀ c : ℝ≥0, 1 < c → ∀ l, ∃ (r : ℕ) (b : Fin r → P) (h : Fin r → S.M),
+    (∀ s, w (b s) * (w π * w (η (h s))) ≤ c) ∧ 2 ≤ (∑ s, b s • ex (h s) - X l).order
 
 namespace FibreHullData
 
@@ -292,6 +313,25 @@ theorem shrunkFibre_of_mem_baseField (π : P) (h : S.M) (hh : (h : K) ∈ baseFi
     rintro _ ⟨i, hi, rfl⟩
     exact S.shrunkFibre_base π ⟨i, hi⟩
   exact AlgHom.congr_fun key ⟨h, hh⟩
+
+/-- A series that agrees with the fibre variable `X_{j+l}` on the exponents below `p`, shrunk and
+divided by `π`, agrees with `X_l` up to order `2`. -/
+theorem two_le_order_shrinkFibre_sub (hp : 1 < p) {π : P} (hπ : π ≠ 0) (l : Fin (n - j))
+    {F : MvPowerSeries (Fin n) P} (hF : ∀ u : Fin n →₀ ℕ, (∀ i, u i < p ^ 1) →
+      coeff u F = coeff u (X (fibreEquiv n j l).1 : MvPowerSeries (Fin n) P)) :
+    2 ≤ (π⁻¹ • shrinkFibre n j π F - X l).order := by
+  have h0 : ∀ I : Fin (n - j) →₀ ℕ, I.degree ≤ 1 →
+      coeff I (π⁻¹ • shrinkFibre n j π F - X l) = 0 := by
+    intro I hI
+    have hu : ∀ i, Finsupp.mapDomain (fun l => (fibreEquiv n j l).1) I i < p ^ 1 := fun i =>
+      lt_of_le_of_lt ((mapDomain_fibre_le_degree I i).trans hI) (by rwa [pow_one])
+    rw [map_sub, coeff_smul, coeff_shrinkFibre, hF _ hu, coeff_mapDomain_fibre_X, sub_eq_zero]
+    rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hI with h0 | h1
+    · rw [(Finsupp.degree_eq_zero_iff I).1 h0, coeff_zero_X, mul_zero, mul_zero]
+    · rw [h1, pow_one, inv_mul_cancel_left₀ hπ]
+  have := nat_le_order (f := π⁻¹ • shrinkFibre n j π F - X l) (n := 2) fun d hd =>
+    h0 d (by omega)
+  exact_mod_cast this
 
 /-- **Fibre hull data** (item F20b, part 1). For `p > 1` and `0 < |π| < 1` every power series
 model at level `j` has fibre hull data for `π`: an expansion `ex` with every field of a polydisc
@@ -442,7 +482,12 @@ theorem exists_fibreHullData (hp : 1 < p) {π : P} (hπ0 : 0 < w π) (hπ1 : w �
     c := fun l => X l + e l
     isUnitPolydiscAutomorphism := ?_
     constantCoeff_c := ?_
-    subst_c := ?_ }⟩
+    subst_c := ?_
+    ρ := x
+    one_lt_ρ := hx1
+    valuation_coeff_mul_le := ?_
+    valuation_coeff_le_of_two_le := ?_
+    exists_sum_ex := ?_ }⟩
   · -- The coefficients tend to `0`.
     intro h
     have hb : IsGaussBounded v (fun _ => (x : ℝ)) (ex h) := by
@@ -515,6 +560,46 @@ theorem exists_fibreHullData (hp : 1 < p) {π : P} (hπ0 : 0 < w π) (hπ1 : w �
       show (fun s => subst (fun l => X l + e l) (inverse e s)) =
         (X : Fin (n - j) → MvPowerSeries (Fin (n - j)) P) from funext (subst_inverse_left he2)]
     exact congrFun subst_self _
+  · -- The bound on the polydisc of radius `x`.
+    intro h u
+    by_cases hu : u = 0
+    · rw [hu, coeff_zero_eq_constantCoeff_apply, hexg, map_add, constantCoeff_C,
+        constantCoeff_subst_eq_zero hsσ (constantCoeff_inverse he2) (hg0 h), add_zero,
+        (Finsupp.degree_eq_zero_iff _).2 rfl, pow_zero, mul_one]
+    · rw [hexg, map_add, coeff_C, ite_eq_right hu, zero_add]
+      exact (hsterm h u).trans (mul_le_of_le_one_left zero_le hκ1.le)
+  · -- The coefficients of degree at least `2`, since `q x² = 1`.
+    intro h u hu
+    have hxx : x * x * q = 1 := by
+      rw [hx_def, NNReal.mul_self_sqrt, inv_mul_cancel₀ hπ0.ne']
+    have h1 : w (coeff u (ex h)) * x ^ u.degree ≤ κ * w (η h) := by
+      rw [hexg, map_add, coeff_C, ite_eq_right (fun h0 => by simp [h0] at hu), zero_add]
+      exact hsterm h u
+    calc w (coeff u (ex h)) = w (coeff u (ex h)) * (x * x) * q := by rw [mul_assoc, hxx, mul_one]
+      _ ≤ w (coeff u (ex h)) * x ^ u.degree * q := by
+          gcongr
+          rw [← pow_two]
+          exact pow_le_pow_right₀ hx1.le hu
+      _ ≤ κ * w (η h) * q := mul_le_mul_of_nonneg_right h1 zero_le
+      _ = κ * w π * w (η h) := by rw [hq_def]; ring
+  · -- The variables up to order `2`.
+    intro c hc l
+    obtain ⟨r', hs', a', ha', hsum'⟩ :=
+      S.isVirtualCoordinates.exists_sum 1 (fibreEquiv n j l).1 c hc
+    refine ⟨r', fun s => π⁻¹ * a' s, hs', fun s => ?_, ?_⟩
+    · rw [map_mul, map_inv₀, ← hq_def, mul_mul_mul_comm, inv_mul_cancel₀ hπ0.ne', one_mul]
+      exact ha' s
+    · have hG := two_le_order_shrinkFibre_sub hp hπ l hsum'
+      have e1 : ∑ s, (π⁻¹ * a' s) • ex (hs' s) =
+          subst (inverse e) (π⁻¹ • shrinkFibre n j π (∑ s, a' s • S.Φ (hs' s))) := by
+        rw [← substAlgHom_apply hsσ]
+        simp only [map_smul, map_sum, Finset.smul_sum, substAlgHom_apply, hex, shrunkFibre_apply,
+          smul_smul]
+      rw [e1, ← add_sub_cancel (X l) (π⁻¹ • shrinkFibre n j π (∑ s, a' s • S.Φ (hs' s))),
+        ← substAlgHom_apply hsσ, map_add, substAlgHom_apply, substAlgHom_apply, subst_X hsσ,
+        add_sub_right_comm]
+      exact (le_min (two_le_order_inverse_sub_X he2 l)
+        (two_le_order_subst (constantCoeff_inverse he2) hG)).trans (min_order_le_add (R := P))
 
 end PowerSeriesModel
 
