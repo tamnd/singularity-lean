@@ -1147,6 +1147,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 2. Step 4 holds: the Teichmueller lift, a ring map from B to restricted series bounded by |y| with constant terms y, within eps of the approximate ring map on the unit ball.'
+    - name: Singularity.Arc.valuedClosureSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Part 2c: the closure of a subring for the absolute value, as a subring.'
+    - name: Singularity.Arc.approxSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Part 2c: the elements of the unit ball within delta of a sum z^I c_I^p with c_I in the unit ball of B form a subring.'
+    - name: Singularity.Arc.exists_eq_pComb_of_approx
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Part 2c: over a spherically complete field with a perfect subfield onto all values, approximations within a fixed delta < 1 in a closed subring B give exact expansions y = sum_I z^I c_I^p with c_I in B.'
+    - name: Singularity.Arc.pow_le_valuation_pComb
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Part 2c: if small sums z^I c_I^p with c_I in the unit ball of B have all c_I small, then |c_J|^p is at most |sum_I z^I c_I^p| for all c_I in B.'
+    - name: Singularity.Arc.existsOrthonormalPBasisOfLocalization_of_pBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Part 2c: step 1 implies step 2, Singularity.Arc.ExistsOrthonormalPBasisOfLocalization.'
+    - name: Singularity.Arc.existsOrthonormalPBasisOfLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Step 2 holds: the closure of an invariant localization of a ring with an affinoid presentation and a lift of an action has an orthonormal p-basis in the ring.'
     - name: Singularity.Arc.CurveSetting
       kind: structure
       status: proved
