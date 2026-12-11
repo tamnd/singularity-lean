@@ -92,7 +92,8 @@ theorem IsIntegralMonic.mul_C_add_X [DecidableEq σ] {P : MvPowerSeries σ F} {d
       by_contra hne
       have := Finsupp.le_def.1 (h1 _ hne) i
       simp at this
-    rw [coeff_mul_C_add_X, hd, zero_mul, zero_add, if_pos le_add_self, add_tsub_cancel_right, h2]
+    rw [coeff_mul_C_add_X, hd, zero_mul, zero_add, ite_eq_left le_add_self, add_tsub_cancel_right,
+      h2]
   · rw [coeff_mul_C_add_X]
     refine v.map_add_le ?_ ?_
     · rw [map_mul]
@@ -117,7 +118,7 @@ theorem isIntegralMonic_one [DecidableEq σ] : IsIntegralMonic v (1 : MvPowerSer
     split_ifs at hm with h
     · exact h.le
     · exact absurd rfl hm
-  · rw [coeff_one, if_pos rfl]
+  · rw [coeff_one, ite_eq_left rfl]
   · rw [coeff_one]
     split_ifs
     · rw [map_one]
@@ -153,7 +154,7 @@ theorem valuation_constantCoeff_le_of_coeff_le [Fintype σ] [DecidableEq σ] {q 
   have hP : ∀ f, IsIntegralMonic v (∏ i, (C (ε i) + X i) ^ (f i : ℕ)) (D f) := fun f => by
     have h := isIntegralMonic_prod (v := v) ε hε fun i => (f i : ℕ)
     have e : (∑ i, Finsupp.single i (f i : ℕ)) = D f := Finsupp.ext fun i => by
-      simp [Finsupp.finset_sum_apply, Finsupp.single_apply, hD]
+      simp [Finsupp.finsetSum_apply, Finsupp.single_apply, hD]
     rwa [e] at h
   have hcoeff : ∀ f', coeff (D f') (∑ f, G f * ∏ i, (C (ε i) + X i) ^ (f i : ℕ)) =
       ∑ f, constantCoeff (G f) * coeff (D f') (∏ i, (C (ε i) + X i) ^ (f i : ℕ)) := by
@@ -162,7 +163,7 @@ theorem valuation_constantCoeff_le_of_coeff_le [Fintype σ] [DecidableEq σ] {q 
     refine Finset.sum_congr rfl fun f _ => ?_
     rw [coeff_mul, Finset.sum_eq_single ((0 : σ →₀ ℕ), D f'), coeff_zero_eq_constantCoeff_apply]
     · rintro ⟨a, b⟩ hab hne
-      rw [Finset.mem_antidiagonal] at hab
+      replace hab : a + b = D f' := Finset.HasAntidiagonal.mem_antidiagonal.1 hab
       have ha0 : a ≠ 0 := by
         rintro rfl
         rw [zero_add] at hab
@@ -178,7 +179,7 @@ theorem valuation_constantCoeff_le_of_coeff_le [Fintype σ] [DecidableEq σ] {q 
       rw [hG f a s (Nat.not_dvd_of_pos_of_lt (Nat.pos_of_ne_zero hs)
         ((hle.trans_eq (hD f' s)).trans_lt (f' s).2)), zero_mul]
     · intro hn
-      exact absurd (Finset.mem_antidiagonal.2 (zero_add _)) hn
+      exact absurd (Finset.HasAntidiagonal.mem_antidiagonal.2 (zero_add _)) hn
   by_contra hlt
   rw [not_le] at hlt
   obtain ⟨f0, -, hf0⟩ := Finset.exists_max_image Finset.univ
@@ -227,7 +228,8 @@ end Polydisc
 /-- **Iterated `p`-bases.** If `τ` is an absolute `p`-basis of `K`, then for every `N` each `x ∈ K`
 is a sum `∑_f z_f^(p^N) ∏_i τ_i^(f_i)` over the exponents `f` with entries below `p^N`. -/
 theorem IsAbsolutePBasis.exists_eq_sum_pow_mul_prod {K : Type*} [Field K] {p : ℕ} [ExpChar K p]
-    {σ : Type*} [Fintype σ] {τ : σ → K} (h : IsAbsolutePBasis p τ) (N : ℕ) (x : K) :
+    {σ : Type*} [Fintype σ] [DecidableEq σ] {τ : σ → K} (h : IsAbsolutePBasis p τ) (N : ℕ)
+    (x : K) :
     ∃ z : (σ → Fin (p ^ N)) → K, x = ∑ f, z f ^ p ^ N * ∏ i, τ i ^ (f i : ℕ) := by
   induction N generalizing x with
   | zero =>
@@ -316,7 +318,8 @@ theorem exists_box (hφ : ∀ x, v (φ x) ≤ E.val x) {r : ℕ} (y : Fin r → 
     ∃ z : Fin r → (Fin n ⊕ Fin 0 → Fin (p ^ N)) → L.KK,
       (∀ b, y b = ∑ f, z b f ^ p ^ N * ∏ i, Y.ε i ^ (f i : ℕ)) ∧
         ∀ f, v (∑ b, l b * φ (z b f) ^ p ^ N) ≤ δ := by
-  choose z hz using fun b => Y.isOrthonormalPBasis_ε.1.1.exists_eq_sum_pow_mul_prod N (y b)
+  choose z hz using fun b =>
+    IsAbsolutePBasis.exists_eq_sum_pow_mul_prod Y.isOrthonormalPBasis_ε.1.1 N (y b)
   exact ⟨z, hz, Y.valuation_sum_pow_le v φ hφ y z hz l h⟩
 
 end LevelTower.TaylorData
