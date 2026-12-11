@@ -206,8 +206,9 @@ theorem coeff_shrunkFibre (π : P) (h : S.M) (I : Fin (n - j) →₀ ℕ) :
 /-- Fibre hull data of the model `S` for `π`: an expansion `ex` of the subfield `M` in the
 `n - j` fibre variables with every field of a polydisc hull over the base field
 `k(t_0, ..., t_{j-1})` except homogeneity, a bound `κ < 1` on its nonconstant coefficients
-relative to `|η(h)|`, and a unit polydisc automorphism `c` fixing the origin that carries `ex`
-to the shrunk fibre restriction `Ψ` of `Φ` (`Singularity.Model.PowerSeriesModel.shrunkFibre`). -/
+relative to `|η(h)|`, which are also at most `|π| |η(h)|`, and a unit polydisc automorphism `c`
+fixing the origin that carries `ex` to the shrunk fibre restriction `Ψ` of `Φ`
+(`Singularity.Model.PowerSeriesModel.shrunkFibre`). -/
 structure FibreHullData (π : P) where
   /-- The expansion of the elements of `M`. -/
   ex : S.M →ₐ[k] MvPowerSeries (Fin (n - j)) P
@@ -217,6 +218,8 @@ structure FibreHullData (π : P) where
   κ : ℝ≥0
   κ_lt_one : κ < 1
   valuation_coeff_le : ∀ h u, u ≠ 0 → w (coeff u (ex h)) ≤ κ * w (η h)
+  /-- The nonconstant coefficients are also at most `|π| |η(h)|`. -/
+  valuation_coeff_le_pi : ∀ h u, u ≠ 0 → w (coeff u (ex h)) ≤ w π * w (η h)
   ex_of_mem : ∀ h : S.M, (h : K) ∈ baseField k t j → ex h = C (η h)
   X_mem_span : ∀ l, (X l : MvPowerSeries (Fin (n - j)) P) ∈ Submodule.span P (Set.range ex)
   /-- The automorphism carrying `ex` to the shrunk fibre restriction. -/
@@ -433,6 +436,7 @@ theorem exists_fibreHullData (hp : 1 < p) {π : P} (hπ0 : 0 < w π) (hπ1 : w �
     κ := κ
     κ_lt_one := hκ1
     valuation_coeff_le := ?_
+    valuation_coeff_le_pi := ?_
     ex_of_mem := ?_
     X_mem_span := ?_
     c := fun l => X l + e l
@@ -462,6 +466,17 @@ theorem exists_fibreHullData (hp : 1 < p) {π : P} (hπ0 : 0 < w π) (hπ1 : w �
     intro h u hu
     rw [hexg, map_add, coeff_C, ite_eq_right hu, zero_add]
     exact (le_mul_of_one_le_right zero_le (one_le_pow₀ hx1.le)).trans (hsterm h u)
+  · -- The nonconstant coefficients are at most `|π| |η(h)|`, since `x ≤ x^|u|` and `κ = q x`.
+    intro h u hu
+    have hd : u.degree ≠ 0 := fun h0 => hu ((Finsupp.degree_eq_zero_iff u).1 h0)
+    have h1 : w (coeff u (ex h)) * x ≤ q * w (η h) * x :=
+      calc w (coeff u (ex h)) * x ≤ w (coeff u (ex h)) * x ^ u.degree :=
+            mul_le_mul_of_nonneg_left (le_self_pow₀ hx1.le hd) zero_le
+        _ ≤ κ * w (η h) := by
+            rw [hexg, map_add, coeff_C, ite_eq_right hu, zero_add]
+            exact hsterm h u
+        _ = q * w (η h) * x := by rw [hκ]; ring
+    exact le_of_mul_le_mul_right h1 (zero_lt_one.trans hx1)
   · -- The base field.
     intro h hh
     rw [hex, S.shrunkFibre_of_mem_baseField π h hh, subst_C]

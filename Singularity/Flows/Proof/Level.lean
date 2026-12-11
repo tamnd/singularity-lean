@@ -6,6 +6,7 @@ import Singularity.Flows.Proof.Level.DeckDefs
 import Singularity.Flows.Proof.Level.Evaluation
 import Singularity.Flows.Proof.Level.SupValue
 import Singularity.Flows.Proof.Level.FibreHull
+import Singularity.Flows.Proof.Level.FibreInvariant
 import Singularity.Flows.Proof.Level.Hull
 import Singularity.Flows.Proof.Level.HullDefs
 import Singularity.Flows.Proof.Level.IsometricDefs
@@ -16,5 +17,5 @@ import Singularity.Flows.Proof.Level.Terminal
 /-!
 # Levels of the descent
 
-Part F of the proof of Statement F: big isometric extensions, polydisc hulls, tangent and hull settings, and orthonormal flag frames at a level of the descent (`Level/HullDefs.lean`), the homogeneity of polydisc hulls (`Level/Hull.lean`), the fibre hull data of a power series model (`Level/FibreHull.lean`), deck transformations and quotient coordinates of power series models (`Level/DeckDefs.lean`), values of bounded series at points of the open unit polydisc (`Level/Evaluation.lean`), sup norms as sups of values over a large valued field (`Level/SupValue.lean`), the data at a level of the descent (`Level/LevelData.lean`), top quotient coordinates (`Level/Terminal.lean`), the steps of isometric level data (`Level/IsometricDefs.lean`), and the proofs of these steps (`Level/Isometric.lean`).
+Part F of the proof of Statement F: big isometric extensions, polydisc hulls, tangent and hull settings, and orthonormal flag frames at a level of the descent (`Level/HullDefs.lean`), the homogeneity of polydisc hulls (`Level/Hull.lean`), the fibre hull data of a power series model (`Level/FibreHull.lean`) and the invariance of their expansion (`Level/FibreInvariant.lean`), deck transformations and quotient coordinates of power series models (`Level/DeckDefs.lean`), values of bounded series at points of the open unit polydisc (`Level/Evaluation.lean`), sup norms as sups of values over a large valued field (`Level/SupValue.lean`), the data at a level of the descent (`Level/LevelData.lean`), top quotient coordinates (`Level/Terminal.lean`), the steps of isometric level data (`Level/IsometricDefs.lean`), and the proofs of these steps (`Level/Isometric.lean`).
 -/
