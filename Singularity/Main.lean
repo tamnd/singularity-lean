@@ -137,6 +137,7 @@ import Singularity.Frames.FlowDivisibility
 import Singularity.Frames.FlowSaturation
 import Singularity.Frames.TorusCoefficients
 import Singularity.Frames.TorusLift
+import Singularity.Frames.TorusInvariance
 import Singularity.Frames.FramePatching
 import Singularity.Frames.RationalRank
 import Singularity.Frames.GradedPair
