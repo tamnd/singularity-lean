@@ -5487,6 +5487,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. A pre-arc with large residue field gives a separating flow of (K, v), given the limit isometry and Theorem 5.3.7 in a large field.'
+    - name: Singularity.Arc.hasSeparatingFlow_of_curveSetting
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 part A of the plan for the proof of Statement F. A valued curve setting of (K, v), with k perfect, K essentially of finite type over k and v thick, gives a separating flow of (K, v), through the pre-arc with large residue field, the limit isometry and Theorem 5.3.7 in a large field. The invisible branch of the wound dichotomy ends here.'
     - name: Singularity.IsInitialFormPBasis.card_eq
       kind: theorem
       status: proved
