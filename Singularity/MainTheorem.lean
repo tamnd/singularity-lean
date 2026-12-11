@@ -43,7 +43,7 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 ## Main results
 
 * `resolution_charP`: Theorem 22.1.1, which is Theorem 1.6.4.
-* `resolution_of_perfect_of_statements_charP`: Theorem 22.1.3, over perfect fields from Statements O and X in place of Statement M, with Statement T from Statement F (Question 25.2.2).
+* `resolution_of_perfect_of_statements_charP`: Theorem 22.1.3, over perfect fields from Statement X in place of Statement M, with Statement O proved (`Monomialization.statementO_of_perfect`), with Statement T from Statement F (Question 25.2.2).
 * `resolution_of_finiteType_over_perfect_charP`: Theorem 22.1.4, over fields finitely generated over a perfect field.
 * `logResolution_of_statements`, `monomialPrincipalization_of_statements`: Corollaries 22.2.1 and 22.2.2.
 * `resolution_of_perfect_charP`: Corollary 22.2.3, which is Corollary 1.6.5.
@@ -65,9 +65,9 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `exists_hasLM_of_lmInDim`, `exists_hasLM_of_trdeg_le_one`: the last sentence of Theorem 14.4.1, LM for function fields outside `Ω` from `LM_m(Ω)` through an isometric embedding into `Ω`, and Corollary 14.4.3 for fields outside `Ω` of transcendence degree at most one.
 * `hasLMAtAllEmbeddings_of_trdeg_le_two`: Proposition 20.4.5 for `n = 2` with no open hypothesis, from Corollary 14.4.3 (`lmInDim_one`) and Proposition 22.3.4.
 * `exists_hasLM_of_trdeg_le_two`: Step 9 of the proof of Proposition 22.3.4, LM for function fields of transcendence degree at most two outside `Ω`, through an isometric embedding into `Ω`.
-* `lmInDim_le_three_of_statementOIn_two`, `monomialization_three_of_statementO_two`: Corollary 17.4.2 and Theorem 17.5.1 in transcendence degree three from Statements O and X in transcendence degree two only.
-* `resolution_two_of_statements_charP`, `resolution_two_of_perfect_charP`, `resolution_three_of_perfect_charP`: Theorems 22.1.1 and 22.1.3 in dimension two, with Statements `F_2(k)`, `C_2(k)`, `P_2(k)` and Question 8.4.3 as the only open hypotheses, and Theorem 22.1.3 in dimension three, which adds only Statements O and X in transcendence degree two.
-* `resolution_of_finiteType_over_perfect_two_charP`, `resolution_of_finiteType_over_perfect_three_charP`: Theorem 22.1.4 for `n + r ≤ 2`, with no hypothesis of Part IV, and for `n + r ≤ 3`, which adds only Statements O and X in transcendence degree two over `F`.
+* `lmInDim_le_three_of_statementOIn_two`, `monomialization_three_of_statementO_two`: Corollary 17.4.2 and Theorem 17.5.1 in transcendence degree three from Statement X in transcendence degree two only, with Statement O from Statement 16.5.6.
+* `resolution_two_of_statements_charP`, `resolution_two_of_perfect_charP`, `resolution_three_of_perfect_charP`: Theorems 22.1.1 and 22.1.3 in dimension two, with Statements `F_2(k)`, `C_2(k)`, `P_2(k)` and Question 8.4.3 as the only open hypotheses, and Theorem 22.1.3 in dimension three, which adds only Statement X in transcendence degree two.
+* `resolution_of_finiteType_over_perfect_two_charP`, `resolution_of_finiteType_over_perfect_three_charP`: Theorem 22.1.4 for `n + r ≤ 2`, with no hypothesis of Part IV, and for `n + r ≤ 3`, which adds only Statement X in transcendence degree two over `F`.
 * `exists_compactification_of_isRegularScheme`: Nagata's compactification theorem for a regular scheme, Appendix A.2.7 in the case that Chapter 25 uses.
 * `regularCompactification_of_statements_charP`: Corollary 25.1.1, regular compactification.
 * `smoothCompactification_of_statements_charP`: Corollary 25.1.2(b), smooth compactification over perfect fields.
