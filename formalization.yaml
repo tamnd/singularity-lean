@@ -2715,6 +2715,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: over a large valued field of characteristic p, a bounded series f whose values agree at points of the open unit polydisc where the values of an Artin-Schreier tower W agree is h(W) for a bounded series h of sup norm at most that of f.'
+    - name: Singularity.Model.LevelTower.TaylorData.fibVar
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. Part b: the tangent variable of the member t_(j+m) of the state frame.'
+    - name: Singularity.Model.LevelTower.TaylorData.chartLift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. Part b: the chart G(w) of the full hull, where G is the formal inverse of the chart map normalized by the inverse of its linear part M, and w = M^(-1)(0, lY) is linear in the new variables Y.'
+    - name: Singularity.Model.LevelTower.TaylorData.subst_chartLift_chartF
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. Part b: the chart turns the chart map F into (0, lY).'
+    - name: Singularity.Model.LevelTower.TaylorData.subst_chartLift_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. Part b: the chart solves the equations base_i = 0 of the quotient coordinates.'
+    - name: Singularity.Model.LevelTower.TaylorData.subst_chartLift_fibVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. Part b: the chart turns the Taylor series of eta''(t_(j+m)) minus its constant term into lY_m.'
+    - name: Singularity.Model.LevelTower.TaylorData.exists_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. Part b: for a in K with 0 < |a| < 1 there are N and series lift in n - j new variables Y, without constant terms, bounded by |a| on the polydisc of radius 2 (hence restricted, with coefficients at most |a|), with base(lift) = 0 and taylor(eta''(t_(j+m)))(lift) = eta''(t_(j+m)) + eta''(a^N) Y_m.'
     - name: Singularity.Hull.BigIsometricExtension.trans
       kind: definition
       status: proved
