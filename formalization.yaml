@@ -5175,6 +5175,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F14 of the plan for the proof of Statement F. For an orthonormal p-basis, the absolute value of sum_I a_I^p tau^I is the maximum of the |a_I|^p.'
+    - name: Singularity.IsOrthonormalPBasis.valuation_sum_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7c of the plan for the proof of Statement F. For an orthonormal p-basis tau and every N, the absolute value of the sum of z_f to the p to the N times tau to the f, over the exponents f with entries below p to the N, is the maximum of the |z_f| to the p to the N.'
     - name: Singularity.isOrthonormalPBasis_of_isSphericallyComplete
       kind: theorem
       status: proved
