@@ -476,6 +476,7 @@ import Singularity.Frames.WallDegree
 import Singularity.Frames.WallDescent
 import Singularity.Frames.WallDimension
 import Singularity.Frames.WallQuotient
+import Singularity.Frames.WallTaylor
 import Singularity.Frames.CubeProductControl
 
 /-!
