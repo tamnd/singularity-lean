@@ -101145,6 +101145,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3b) of the plan for P2 (Step 3 of the proof of (G), at ring level): in the same setting, phi(x^a) = u phi(x^b) for a unit u of B, which in Step 3 is the homogeneous unit of degree d_k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_dotProduct_eq_of_closure_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G) of the plan for P2 (the assembly of (G)): an additive map on a submonoid Q of Z^r that generates Z^r is the restriction of a linear form mu . (-), used to pull a positive form on Q_B back along h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.frac_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G) of the plan for P2 (the assembly of (G)): a fraction kappa t^d with kappa nonzero is nonzero in D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_isFrac_of_eq_unit_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G) of the plan for P2 (the assembly of (G)): for a graded D, if kappa t^d = u kappa'' t^(d'') in D_y with u a unit, then kappa = kappa'' m with m t^(d - d'') a fraction, by the expansion lemma. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.sub_mem_unitDegrees
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G) of the plan for P2 (the assembly of (G)): for a graded D, if kappa t^d = u kappa'' t^(d'') in D_y with u a unit and kappa nonzero, then d - d'' lies in H_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.mem_unitDegrees_of_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G) of the plan for P2 (the assembly of (G)): (G) at ring level: (G.1), (G.3a) and (G.3b) together with a ring map B -> D_y under which the monomials of A are homogeneous give e in H_y, when z phi(g) = phi(f) with leading parts of weights differing by e along every positive form. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.dz_mem_unitDegrees
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G) of the plan for P2 (the assembly of (G)): (W0) for a homogeneous chart of D_y from (G), with z = z_k; the leading parts of the product chart of A are a hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussChoice.dz_mem_unitDegrees
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G) of the plan for P2 (the assembly of (G)): (G) for two choices of data of the Gauss points, along a map phi of the local rings at the centres; the stalk map of Proposition 9.3.8(a) and the equality of the Gauss seminorms from Proposition 9.3.8(b), (G.3c), the lifting property, the positivity on monomials, the map to D_y and the leading parts are hypotheses. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel
       kind: definition
       status: proved
