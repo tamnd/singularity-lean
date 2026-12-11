@@ -98077,6 +98077,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): the corank drop: a formal flow with a polynomial model, radius r below its cap and not tight at r has c0 > r such that for c in (r, c0) with -log c outside the rational span of the values of L and u Gauss of radius c, some k-embedding Q of L has cork Q(L) < cork L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.countable_span_orders
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5b). Volume 10, Section 21.3, Part 2 (map node SG0V10010K): the rational span of the values of the nonzero elements of a finitely generated L is countable, since its dimension, the rational rank, is finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_lt_lt_neg_log_not_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5b). Volume 10, Section 21.3, Part 2 (map node SG0V10010K): between two radii a < b there is a radius c with -log c outside a given countable set of reals. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.corankZeroTight
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5b). Volume 10, Section 21.3, Part 2 (map node SG0V10010K): the claim CorankZeroTight holds: in a configuration of corank 0 with polynomial models, each formal flow has radius equal to its cap or is tight at its radius, since otherwise the corank drop along a Gauss element of a suitable radius gives negative corank (item SC5b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.polynomialConclusionsUpToCorank_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5b). Volume 10, Section 21.3, Part 2 (map node SG0V10010K): over a perfect field, with RescaledBaseCase and CorankZeroTight both proved, every configuration of corank 0 with ground-fixing flows and polynomial models has a conclusion. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.absVal_aeval_sub_le_of_forall
       kind: theorem
       status: proved
