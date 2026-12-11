@@ -458,6 +458,7 @@ import Singularity.Frames.FrameSliceStable
 import Singularity.Frames.FrameSliceControl
 import Singularity.Frames.FrameSliceGluing
 import Singularity.Frames.FrameSliceTaylor
+import Singularity.Frames.WallQuotient
 import Singularity.Frames.CubeProductControl
 
 /-!

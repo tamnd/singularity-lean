@@ -99537,6 +99537,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, item (M) of the plan for P2 on a cube (X_S, pi_S) of a link frame over an F-finite field: if I K is good at w and I controls J at w, then I K controls J at w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isLocalRing_degZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.1) of the plan for P2, the quotient identity of the wall descent: for a subring D of F[t, t^-1] and a prime y of D, the degree 0 part of the graded local ring of D at y is a local ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.mem_degZero_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.1) of the plan for P2, the quotient identity of the wall descent: if D is integrally closed in F[t, t^-1], the degree 0 part of the graded local ring of D at a prime y is integrally closed in F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.WallData.wallQuotient
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.1) of the plan for P2, the quotient identity of the wall descent: for a ring A, a field F, ideals Xi_i, a, b of A, M, N >= 1, xi in Xi_i0 with i0 < K, alpha in a and beta in b with alpha in b, all nonzero in F, let R = A[r0 / g0] for the cleared substitution r0 = sum Xi_i^N a^(M i) b^(M (K - i)) and g0 = xi^N alpha^(M i0) beta^(M (K - i0)). Let D be the normalization of A[t][Xi / xi] in F[t, t^-1] and y a prime of D with (H2) and (H3) at y. Then the integral closure C of R lies in the degree 0 part B0 of the graded local ring of D at y, and every element of B0 is c / c'' with c, c'' in C and 1 / c'' in B0. No separability is used, so p | N is allowed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel
       kind: definition
       status: proved
