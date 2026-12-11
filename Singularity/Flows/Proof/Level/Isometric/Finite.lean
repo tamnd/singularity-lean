@@ -118,8 +118,10 @@ theorem coeff_extendVars (f : MvPowerSeries (Fin j) P) (u : Fin n →₀ ℕ) :
 /-- A series is bounded if and only if it is bounded with extended variables. -/
 theorem isUnitBounded_extendVars_iff {f : MvPowerSeries (Fin j) P} :
     IsUnitBounded w (extendVars hj f) ↔ IsUnitBounded w f := by
-  refine ⟨fun h => (isUnitBounded_of_coeff_le (unitNorm_nonneg' (extendVars hj f)) fun x => ?_).1,
-    fun h => (isUnitBounded_of_coeff_le (unitNorm_nonneg' f) fun u => ?_).1⟩
+  have h0 := unitNorm_nonneg' (w := w) (extendVars hj f)
+  have h1 := unitNorm_nonneg' (w := w) f
+  refine ⟨fun h => (isUnitBounded_of_coeff_le h0 fun x => ?_).1,
+    fun h => (isUnitBounded_of_coeff_le h1 fun u => ?_).1⟩
   · rw [← coeff_embDomain_extendVars hj]
     exact coeff_le_unitNorm h _
   · rcases coeff_extendVars hj f u with ⟨x, hx⟩ | hx
@@ -129,8 +131,8 @@ theorem isUnitBounded_extendVars_iff {f : MvPowerSeries (Fin j) P} :
 /-- Extending the variables keeps the sup norm of a bounded series. -/
 theorem unitNorm_extendVars {f : MvPowerSeries (Fin j) P} (hf : IsUnitBounded w f) :
     unitNorm w (extendVars hj f) = unitNorm w f := by
-  refine le_antisymm (isUnitBounded_of_coeff_le (unitNorm_nonneg' f) fun u => ?_).2
-    (isUnitBounded_of_coeff_le (unitNorm_nonneg' (extendVars hj f)) fun x => ?_).2
+  refine le_antisymm (isUnitBounded_of_coeff_le (unitNorm_nonneg' (w := w) f) fun u => ?_).2
+    (isUnitBounded_of_coeff_le (unitNorm_nonneg' (w := w) (extendVars hj f)) fun x => ?_).2
   · rcases coeff_extendVars hj f u with ⟨x, hx⟩ | hx
     · rw [hx]; exact coeff_le_unitNorm hf x
     · simp [hx, unitNorm_nonneg']
@@ -182,7 +184,7 @@ theorem coeff_sum_digit [DecidableEq σ] (G : (σ → Fin p) → MvPowerSeries �
   classical
   simp only [prod_X_pow_eq_monomial_digitExp, map_sum, coeff_mul_monomial, mul_one]
   rw [Finset.sum_eq_single α]
-  · rw [if_pos le_add_self, add_tsub_cancel_right]
+  · simp only [le_add_self, ↓reduceIte, add_tsub_cancel_right]
   · intro β _ hβ
     obtain ⟨m, hm⟩ : ∃ m, β m ≠ α m := by
       by_contra h
@@ -203,9 +205,9 @@ theorem coeff_sum_digit [DecidableEq σ] (G : (σ → Fin p) → MvPowerSeries �
 
 variable [hp : Fact p.Prime] [CharP P p]
 
+omit [Fintype σ] in
 /-- In characteristic `p`, the `p`-th power of a series vanishes at the exponents not divisible
 by `p`. -/
-omit [Fintype σ] in
 theorem coeff_pow_of_not_dvd (F : MvPowerSeries σ P) {J : σ →₀ ℕ} {m : σ} (hm : ¬ p ∣ J m) :
     coeff J (F ^ p) = 0 := by
   rw [← map_frobenius_expand p hp.out.ne_zero (f := F), coeff_map,
@@ -247,8 +249,8 @@ theorem eq_sum_pthRootSeries [DecidableEq σ] (f : MvPowerSeries σ P) :
   rw [coeff_sum_digit _ (fun β J m hm => coeff_pow_of_not_dvd _ hm), coeff_pthRootSeries_pow_smul]
   rfl
 
-/-- The `p`-th roots in the decomposition of a bounded series are bounded. -/
 omit [Fintype σ] in
+/-- The `p`-th roots in the decomposition of a bounded series are bounded. -/
 theorem isUnitBounded_pthRootSeries_digitSlice {f : MvPowerSeries σ P} (hf : IsUnitBounded w f)
     (α : σ → Fin p) : IsUnitBounded w (pthRootSeries p (digitSlice α f)) := by
   obtain ⟨B, hB⟩ := exists_coeff_le w hf
@@ -704,7 +706,7 @@ theorem isPCombination_sum {ι : Type*} (s : Finset ι) (x : ι → Q)
 
 theorem isPCombination_evalBase (g : unitBoundedSeries w (Fin j)) :
     B.IsPCombination (B.evalBase g) := by
-  have hg : g = ∑ α, (⟨pthRootSeries p (digitSlice α g.1),
+  have hg : g = ∑ α : Fin j → Fin p, (⟨pthRootSeries p (digitSlice α g.1),
       isUnitBounded_pthRootSeries_digitSlice g.2 α⟩ : unitBoundedSeries w (Fin j)) ^ p *
         ∏ i, (⟨X i, isUnitBounded_X i⟩ : unitBoundedSeries w (Fin j)) ^ (α i : ℕ) := by
     apply Subtype.ext
