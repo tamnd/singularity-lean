@@ -2003,6 +2003,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-7c of the plan for the proof of Statement F. If functions u_0, ..., u_(m-1) on a set of indices with values in a valued field satisfy, for every vector c, kappa max |c_b| <= |sum_b c_b u_b(I)| for some index I, then some indices I_0, ..., I_(m-1) give a minor det(u_b(I_k)) of absolute value at least kappa to the m.'
+    - name: Singularity.Model.LevelTower.TaylorData.coeff_taylor_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7c of the plan for the proof of Statement F. For y in KK, every coefficient of the Taylor series T(y) lies in KK: below p to the N in every variable it is a Hasse derivative of a polynomial in the p-basis with p to the N-th power coefficients, evaluated at the p-basis.'
+    - name: Singularity.Model.LevelTower.TaylorData.coeffKK
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7c of the plan for the proof of Statement F. The Taylor coefficient of y at X^I, the coefficient of T(y) at X^I, as an element of KK.'
+    - name: Singularity.Model.LevelTower.TaylorData.coeff_taylor_coeffKK
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7c of the plan for the proof of Statement F. The Taylor coefficients are Hasse derivatives: the coefficient of T(coeff_I(T(y))) at X^J is binom(I + J, I) times the coefficient of T(y) at X^(I + J).'
+    - name: Singularity.Model.LevelTower.TaylorData.valuation_coeffKK_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7c of the plan for the proof of Statement F. The Taylor coefficient of y at X^I has absolute value at most that of y.'
+    - name: Singularity.Model.LevelTower.TaylorData.coeff_sum_C_mul_taylor_coeffKK
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7c of the plan for the proof of Statement F. For a combination sum_b l_b T(y_b) mapped to a field F, replacing each y_b by its Taylor coefficient at X^I shifts the coefficients by I and multiplies them by binom(I + J, I).'
     - name: Singularity.Model.LevelTower.TaylorData
       kind: definition
       status: proved
