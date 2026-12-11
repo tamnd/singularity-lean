@@ -98217,6 +98217,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T6, part 1 of the assembly. Volume 10, Question 25.2.2 of the handbook (map node SG0V102503), from Statement F to Statement T: for L finitely generated over the perfect field k with bounded derivations, a convergent stable family on A with fraction field L, a Weierstrass divisor W in A, and a surjective k-algebra map pi from A onto a field F essentially of finite type over k with a thick valuation w such that w(pi(a)) is the slice norm of a, there is a finitely generated subfield l of the henselization of L with W transcendental over l, the henselizations of l(W) and L equal, trdeg l + 1 = trdeg L, and an element t of l with |t - s| below |s| for every element s of index zero of A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasKaehlerExpansion.algHom_derivation
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6, part 2 of the assembly. Volume 10, Question 25.2.2 of the handbook (map node SG0V102503): if g in A has the expansion dg = sum D_i(g) d tau_i in the Kaehler differentials of A over k, then for every k-algebra map pi from A to a field F and every derivation delta of F over k, delta(pi(g)) is the sum of pi(D_i g) delta(pi(tau_i)).'
+    - name: Singularity.essFiniteType_of_indexZeroLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6, part 2 of the assembly. Volume 10, Question 25.2.2 of the handbook (map node SG0V102503): if A is the localization of a finitely generated k-algebra A_0 at its elements of index zero, every surjective k-algebra map from A onto a field F makes F essentially of finite type over k.'
+    - name: Singularity.IsConvergentStableFamily.isThick_slice
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6, part 2 of the assembly. Volume 10, Question 25.2.2 of the handbook (map node SG0V102503), Proposition 7.10(d) of the source: for a convergent stable family on A with bounded dual derivations, a Weierstrass divisor W and a surjective k-algebra map pi from A onto a field F with a valuation w such that w(pi(a)) is the slice norm of a, the valuation w is thick.'
+    - name: Singularity.Monomialization.exists_coefficientField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6, part 2 of the assembly. Volume 10, Question 25.2.2 of the handbook (map node SG0V102503), from Statement F to Statement T, item T6: for L finitely generated over the perfect field k with bounded derivations, a convergent stable family with bounded dual derivations on the localization A of a finitely generated k-algebra at its elements of index zero, with fraction field L, and a Weierstrass divisor W in A, there is a finitely generated subfield l of the henselization of L with W transcendental over l, the henselizations of l(W) and L equal, trdeg l + 1 = trdeg L, and an element t of l with |t - s| below |s| for every element s of index zero of A. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.groupLawPoly
       kind: definition
       status: proved
