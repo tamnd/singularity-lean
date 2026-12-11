@@ -2611,6 +2611,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii, lemma F3: under the hypotheses of BaseDescent over a state frame, for quotient coordinates W'' of S'' the series phi(W'') composed with the base parts r of rho take the same value at two points of the open unit polydisc where psi(W'') does. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.baseDescent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: over a state frame, when W'', beta'' are quotient coordinates of the model S'' of Taylor data, the descent BaseDescent holds: the base parts sigma of rho give phi(W'') o sigma, which is constant on the fibres of the Artin-Schreier tower psi(W''), so it is psi(W'') substituted with integral series without constant terms.'
+    - name: Singularity.Model.LevelTower.TaylorData.automorphismLift_of_isQuotientCoordinates
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: over a state frame, when W'', beta'' are quotient coordinates of the model S'' of Taylor data, the Taylor data have automorphism lifts.'
     - name: Singularity.Model.LevelTower.TaylorData.det_coeff_taylor_η't_ne_zero
       kind: theorem
       status: proved
