@@ -1947,6 +1947,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. The Taylor coordinates of a level tower, with coefficient at I equal to xi of the divided derivative of order I of Phi(h), are virtual coordinates over the generic embedding, with exists_sum for every bound above 1. The proof uses only exists_sum for S at N = 1.'
+    - name: Singularity.Polydisc.IsIntegralMonic
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7b of the plan for the proof of Statement F. A power series with coefficients of absolute value at most 1, coefficient 1 at the exponent d, and every exponent of its support at most d.'
+    - name: Singularity.Polydisc.coeff_mul_C_add_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7b of the plan for the proof of Statement F. The coefficient at m of P times (a + X_i) is a times the coefficient of P at m, plus the coefficient of P at m minus e_i when m has a positive entry at i.'
+    - name: Singularity.Polydisc.IsIntegralMonic.mul_C_add_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7b of the plan for the proof of Statement F. Multiplying an integral monic series at d by a + X_i with |a| at most 1 gives an integral monic series at d + e_i.'
+    - name: Singularity.Polydisc.IsIntegralMonic.mul_C_add_X_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7b of the plan for the proof of Statement F. Multiplying an integral monic series at d by (a + X_i) to the k with |a| at most 1 gives an integral monic series at d + k e_i.'
+    - name: Singularity.Polydisc.isIntegralMonic_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7b of the plan for the proof of Statement F. The series 1 is integral and monic at the zero exponent.'
+    - name: Singularity.Polydisc.isIntegralMonic_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7b of the plan for the proof of Statement F. The product of (eps_i + X_i) to the d_i over all variables, with every |eps_i| at most 1, is integral and monic at d.'
+    - name: Singularity.Polydisc.valuation_constantCoeff_le_of_coeff_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7b of the plan for the proof of Statement F. Let G_f be series with coefficients only at exponents divisible by q, for the exponents f with entries below q, and let every |eps_i| be at most 1. If every coefficient of the sum of G_f times the product of (eps_i + X_i) to the f_i is at most delta, then every constant term of G_f is at most delta. The proof takes a largest constant term of largest total degree and reads off the coefficient at its exponent.'
+    - name: Singularity.IsAbsolutePBasis.exists_eq_sum_pow_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7b of the plan for the proof of Statement F. For an absolute p-basis tau and every N, each element is a sum of z_f to the p to the N times tau to the f, over the exponents f with entries below p to the N, by iterating the p-basis.'
+    - name: Singularity.Model.LevelTower.TaylorData.valuation_sum_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7b of the plan for the proof of Statement F. The box lemma: let y_b be sums of z_(b,f) to the p to the N times eps to the f in KK, and let phi from E not increase absolute values. If every coefficient of the sum of lambda_b times phi of the Taylor series of y_b is at most delta, then the sum of lambda_b times phi(z_(b,f)) to the p to the N is at most delta for every f.'
+    - name: Singularity.Model.LevelTower.TaylorData.exists_box
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7b of the plan for the proof of Statement F. The box lemma with the decompositions: for every N the elements y_b of KK have decompositions along the orthonormal p-basis of the Taylor data with exponents below p to the N, and the bound of the box lemma holds for them.'
     - name: Singularity.Model.LevelTower.TaylorData
       kind: definition
       status: proved
