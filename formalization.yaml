@@ -96925,6 +96925,90 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T4 (part 3c-2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the dominance lemma: if |theta_m g| Lambda^m < |g| for m > 0, d has constant term 1 with |d_m| Lambda^m tending to 0, and the t^M coefficient of theta(d_M) d is within Lambda^(-2M) of C(2M, M) d_(2M) for every M, then |d_m| Lambda^m < 1 for every m > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.tendsto_coeff_mul_pow_of_seriesBdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a power series in one variable bounded at a radius rho_1 > Lambda has |f_m| Lambda^m tending to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.hasSubst_inl_add_inr
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the substitution u -> s + t is admissible. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.addSubst
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the substitution u -> s + t as a ring map K[[u]] -> K[[s, t]]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.addSubst_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the ring map addSubst is the substitution u -> s + t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.coeff_addSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the coefficient of s^a t^b in f(s + t) is C(a + b, b) f_(a + b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SeriesBdd.addSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the substitution u -> s + t keeps a bound at a radius rho. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.normJacobian
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the normalized Jacobian tau_i^(-1) tau_j d_j phi(tau_i) of a ring map phi along a p-basis tau. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.flowDet
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the determinant of the Jacobian of a flow theta : K -> K[[X]] along a p-basis tau. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.normJacobian_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the normalized Jacobian is the Jacobian conjugated by the diagonal matrix of the tau_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.diagonal_C_mul_diagonal_C_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the diagonal matrix of the tau_i times the diagonal matrix of their inverses is the identity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.diagonal_C_inv_mul_diagonal_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the diagonal matrix of the inverses of the tau_i times the diagonal matrix of the tau_i is the identity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.det_normJacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the normalized Jacobian has the determinant of the Jacobian. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNearOrthogonalPBasis.seriesBdd_normDeriv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: along a kappa-near-orthogonal p-basis, if |F|_rho <= B |tau_i| then |tau_i^(-1) tau_j d_j F|_rho <= kappa^2 B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNearOrthogonalPBasis.seriesBdd_normJacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if |phi(tau_i)|_rho <= B |tau_i| for all i, the normalized Jacobian of phi has entries bounded by kappa^2 B at rho. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNearOrthogonalPBasis.exists_seriesBdd_normJacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if every phi(tau_i) is bounded at rho, the normalized Jacobian of phi has entries bounded by a single beta >= 1 at rho. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.map_addSubst_normJacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the normalized Jacobian of theta(s + t) is the normalized Jacobian of theta evaluated at s + t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesBdd_doubleFlow_sub_addSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if the defect of theta is bounded by c_0 |g| at Lambda, then Theta(g) - theta(g)(s + t) is bounded by c_0 |g| at Lambda. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsApproximateAdditiveFlow.eventually_seriesBdd_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if theta(g) is overconvergent, then |theta(g)|_rho <= |g| for every radius rho > Lambda close enough to Lambda. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNearOrthogonalPBasis.valuation_coeff_flowDet_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: let theta be an approximate additive flow of radius Lambda with defect bounded by c_0 |g|, and tau a kappa-near-orthogonal p-basis with n members, kappa^(2n + 2) c_0 < 1 and theta(tau_i) overconvergent; then the determinant d of the Jacobian has |d_m| Lambda^m < 1 for every m > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNearOrthogonalPBasis.eventually_seriesBdd_inv_flowDet
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: under the same hypotheses, d^(-1) is bounded by 1 at every radius rho > Lambda close enough to Lambda. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNearOrthogonalPBasis.eventually_exists_inverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: under the same hypotheses, for every radius rho > Lambda close enough to Lambda the Jacobian J has a two-sided inverse G with |G_ij|_rho <= kappa^(2n) |tau_i| / |tau_j|. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsTightWitness
       kind: definition
       status: proved
