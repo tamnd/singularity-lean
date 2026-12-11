@@ -7,7 +7,6 @@ import Singularity.Monomialization.Wild.ChartAscentOut
 import Singularity.Monomialization.Wild.ChartDescentOut
 import Singularity.Monomialization.Wild.UnimodularExchangeOut
 import Singularity.Monomialization.Wild.OutsideBeta
-import Singularity.Monomialization.Wild.ReducedFactorization
 
 /-!
 # The charts up and down of the outside case
@@ -29,8 +28,11 @@ The open inputs are hypotheses:
 * O6x, `IsUnimodularExchange S u e g B`: the unimodular exchange;
 * O6beta, `ResolvingChartsExistMonomial l' (ζ - c') ψ'(Y + c') (θ - θ_1) γ`
   (`OutsideBeta.lean`): resolving charts over `l'` that also make `γ` a monomial after the ascent;
-* the reduced factorization for the fixed `ψ'`, `HasReducedFactorization T ψ(U) P ψ'(ζ) ζ L` with
-  `T ⊆ R` (`ReducedFactorization.lean`), with `P u^n` a monomial of `S` for some `n`;
+* the exact form of order `N` of the reduced polynomial, the conclusion of the reduced polynomial
+  theorem of order `N` (`exists_reducedPoly_of_comp_ideal` in `ReducedPolyIdeal.lean`) in the
+  basis form: `ψ(U) ζ^L = a u^{n_0} (ψ'(ζ) + ζ^L ∑_{|ν| = N} c_ν x^ν)` with `a` a monomial of `S`,
+  `c_ν = ∑_n t_{n,ν} M_n`, `t_{n,ν} ∈ T ⊆ R`, `M_n = u^{n - n_0} x^{β_n}` with `|M_n| ≤ 1`, and
+  the order `N` fixed first with `|a u^{n_0}| ρ^N < |ψ(U)|`, where `ρ` bounds the `|x_i|`;
 * O6h-etale: the étale generator `θ` of `S`, a simple root of `G`, and the residue section `θ_1`,
   a simple root of `G₀` with `G - G₀` in `(x_1, …, x_r)`.
 
@@ -41,10 +43,13 @@ is taken with `Ψ'` holding `w_1, …, w_r`, `c'` and a denominator of `c'`. The
 `C'`, so `u` and the `x_i`, which are powers of `ζ` times monomials in `w_1, …, w_r` with
 nonnegative exponents, are monomials of `C'` in `R_{C'}`, and so is `θ_1`. The ascent along
 `θ - θ_1` (`isMonomialChart_rootChart_of_residueSection`) gives a monomial chart `D` of
-`l'(ζ)(θ) = l(U)(θ_1)`. The Hensel datum `m(X + θ)` of `θ_1 - θ`, its degree and its constant
-term come from `HenselDatumOut.lean` and `AscentDataOut.lean`, the monomial denominators over
-`k[S] + A + B[U, θ_1 - θ]` from `ChartTransferOut.lean`, and the descent
-`exists_isResolvingChart_of_henselDescent_of_chart` gives the chart.
+`l'(ζ)(θ) = l(U)(θ_1)`. By the choice of `N`, `|ψ'(ζ)| > ρ^N ≥ |x^ν|` for `|ν| = N`, so a toric
+refinement `D_1` of `D` (`exists_toricRefinement`) in which the finitely many monomials
+`x^ν / ψ'(ζ)` and `M_n` are adapted puts them in `R_{D_1}`. Then `1 + ζ^L ∑ c_ν x^ν / ψ'(ζ)` is a
+unit of `D_1`, and `ψ(U)` is a monomial of `D_1`. The Hensel datum `m(X + θ)` of `θ_1 - θ`, its
+degree and its constant term come from `HenselDatumOut.lean` and `AscentDataOut.lean`, the
+monomial denominators over `k[S] + A + B[U, θ_1 - θ]` from `ChartTransferOut.lean`, and the
+descent `exists_isResolvingChart_of_henselDescent_of_chart` applied to `D_1` gives the chart.
 
 ## Main results
 
@@ -106,8 +111,10 @@ the exchanged field `k(θ_1, w_1, …, w_r, y, W)` and `c' ∈ l'`. The open inp
 * `hX` (O6x): the unimodular exchange;
 * `hO6β` (O6beta): resolving charts over `l'` for `(ζ - c', ψ'(Y + c'))` in which `γ` is a
   monomial of the chart lifted along `θ - θ_1`;
-* `hfac` with `hP`: the reduced factorization of `ψ(U)` as `P ψ'(ζ) ζ^{-L}` up to a unit over
-  `T ⊆ R_S` for the fixed `ψ'`, with `P u^n` a monomial of `S`;
+* `hred` with `ha₀`, `hρ` and `hN`: the exact form of order `N`,
+  `ψ(U) ζ^L = a₀ u^{n₀} (ψ'(ζ) + ζ^L ∑_{|ν| = N} (∑_{n ∈ I} t_{n,ν} M_n) x^ν)`, with `a₀` a
+  monomial of `S`, `t_{n,ν} ∈ T ⊆ R_S`, `M_n = u^{n - n₀} x^{β_n}` with `|M_n| ≤ 1`, and
+  `|a₀ u^{n₀}| ρ^N < |ψ(U)|` for a bound `ρ` of the `|x_i|`;
 * O6h-etale: the hypotheses on `θ`, `G`, `θ_1` and `G₀`.
 Then for every affine model `A` of `l` over which `S` has monomial denominators and every finite
 `Ψ ⊆ l^×` of monomials of `S` there are a resolving chart `C` for `(l, U, ψ; A, Ψ)` and a
@@ -131,10 +138,18 @@ theorem exists_isResolvingChart_of_chartsUpDownOut {l : IntermediateField k (Hah
     {γ : HahnSeries ℝ κ} (hγ : γ ∈ adjoinOne l U) {ε : ℝ≥0} (hγε : absVal γ < ε)
     (hO6β : ResolvingChartsExistMonomial l'
       (adjMonomial S (U - c₀) ((e : ℤ), -g) - c') (ψ'.comp (X + C c')) (θ - θ₁) γ)
-    {T : Subalgebra k (HahnSeries ℝ κ)} (hT : T ≤ S.ring) {P : HahnSeries ℝ κ} {L : ℕ}
-    (hP : ∃ n : ℤ, Charts.IsMonomial S (P * (U - c₀) ^ n))
-    (hfac : HasReducedFactorization T (aeval U ψ) P
-      (aeval (adjMonomial S (U - c₀) ((e : ℤ), -g)) ψ') (adjMonomial S (U - c₀) ((e : ℤ), -g)) L)
+    {T : Subalgebra k (HahnSeries ℝ κ)} (hT : T ≤ S.ring) {a₀ : HahnSeries ℝ κ}
+    (ha₀ : Charts.IsMonomial S a₀) {n₀ L N : ℕ} {I : Finset ℕ} {ρ : ℝ≥0}
+    (hρ : ∀ i, absVal (S.z i) ≤ ρ)
+    (hN : absVal (a₀ * (U - c₀) ^ n₀) * ρ ^ N < absVal (aeval U ψ))
+    (hred : ∃ (M : ℕ → HahnSeries ℝ κ) (t : ℕ → (Fin S.r → ℕ) → HahnSeries ℝ κ),
+      (∀ n ∈ I, absVal (M n) ≤ 1 ∧
+        ∃ β : Fin S.r → ℤ, M n = adjMonomial S (U - c₀) ((n : ℤ) - n₀, β)) ∧
+      (∀ n ν, t n ν ∈ T) ∧
+      aeval U ψ * adjMonomial S (U - c₀) ((e : ℤ), -g) ^ L =
+        a₀ * (U - c₀) ^ n₀ * (aeval (adjMonomial S (U - c₀) ((e : ℤ), -g)) ψ' +
+          adjMonomial S (U - c₀) ((e : ℤ), -g) ^ L *
+            ∑ ν ∈ Finset.Nat.antidiagonalTuple S.r N, (∑ n ∈ I, t n ν * M n) * ∏ i, S.z i ^ ν i))
     {A : Subalgebra k (HahnSeries ℝ κ)} (hA : IsAffineModelIn l A)
     (hSA : HasMonomialDenominators S A) {Ψ : Finset (HahnSeries ℝ κ)}
     (hΨ : ∀ f ∈ Ψ, f ∈ l ∧ f ≠ 0) (hSΨ : ∀ f ∈ Ψ, Charts.IsMonomial S f) :
@@ -346,19 +361,13 @@ theorem exists_isResolvingChart_of_chartsUpDownOut {l : IntermediateField k (Hah
   have hDden : HasMonomialDenominators D E :=
     hasMonomialDenominators_of_hasMonomialMultiple hzD hEle hA'H hZH hζ'H
       (hmdD _ hC'.hasMonomialDenominators)
-  -- `ψ(U)` is a monomial of `D`, by the reduced factorization.
+  -- `ψ'(ζ)` is a monomial of `D`.
   have hψ'eq : aeval ζ' (ψ'.comp (X + C c')) = aeval ζ ψ' := by
     rw [aeval_comp, map_add, aeval_X, aeval_C, IntermediateField.algebraMap_apply, hζ'def,
       sub_add_cancel]
   have hψ'D : Charts.IsMonomial D (aeval ζ ψ') := by
     rw [← hψ'eq]
     exact hmonC'D _ hC'.isMonomial_aeval
-  obtain ⟨n, hn⟩ := hP
-  have hPD : Charts.IsMonomial D P := by
-    have h := isMonomial_mul hzD (hmonD _ hn) (isMonomial_inv (isMonomial_zpow hzD huD n))
-    rwa [mul_assoc, mul_inv_cancel₀ (zpow_ne_zero _ hu), mul_one] at h
-  have hDψ : Charts.IsMonomial D (aeval U ψ) :=
-    isMonomial_of_hasReducedFactorization hDr hfac (hT.trans hSD) hζD hPD hψ'D
   -- `U` is a monomial or a monomial times `1 + w` with `|w| < 1`, since `|u| ≠ |c_0|`.
   have hDU : absVal U < 1 → Charts.IsMonomial D U ∨ ∃ v w : HahnSeries ℝ κ,
       Charts.IsMonomial D v ∧ Charts.IsMonomial D w ∧ absVal w < 1 ∧ U = v * (1 + w) := by
@@ -400,14 +409,104 @@ theorem exists_isResolvingChart_of_chartsUpDownOut {l : IntermediateField k (Hah
     simp only [hr', Finset.sum_mul]
     refine Finset.sum_congr rfl fun i hi => ?_
     rw [(Finset.mem_filter.1 hi).2, mul_comm]
-  have hγD : γ / γ ∈ D.ring := by
+  -- The exact form of order `N`, and `|x^ν| ≤ ρ^N < |ψ'(ζ)|` for `|ν| = N`.
+  obtain ⟨M, t, hM, ht, hexact⟩ := hred
+  set Q := aeval ζ ψ' with hQdef
+  have hζL : absVal (ζ ^ L) = 1 := by rw [map_pow, hζ1, one_pow]
+  have hc1 : ∀ ν, absVal (∑ n ∈ I, t n ν * M n) ≤ 1 := fun ν =>
+    Valuation.map_sum_le _ fun n hn => by
+      rw [map_mul]
+      exact (mul_le_of_le_one_left zero_le (hR1 _ (hT (ht n ν)))).trans (hM n hn).1
+  have hxρ : ∀ ν ∈ Finset.Nat.antidiagonalTuple S.r N, absVal (∏ i, S.z i ^ ν i) ≤ ρ ^ N := by
+    intro ν hν
+    rw [map_prod, ← Finset.Nat.mem_antidiagonalTuple.1 hν, ← Finset.prod_pow_eq_pow_sum]
+    exact Finset.prod_le_prod fun i _ => by
+      rw [map_pow]
+      exact pow_le_pow_left₀ zero_le (hρ i) _
+  have hrest : absVal (ζ ^ L * ∑ ν ∈ Finset.Nat.antidiagonalTuple S.r N,
+      (∑ n ∈ I, t n ν * M n) * ∏ i, S.z i ^ ν i) ≤ ρ ^ N := by
+    rw [map_mul, hζL, one_mul]
+    exact Valuation.map_sum_le _ fun ν hν => by
+      rw [map_mul]
+      exact (mul_le_of_le_one_left zero_le (hc1 ν)).trans (hxρ ν hν)
+  have hQ : ρ ^ N < absVal Q := by
+    by_contra h
+    push Not at h
+    have h2 := congrArg absVal hexact
+    rw [map_mul, hζL, mul_one, map_mul] at h2
+    refine (not_le.2 hN) ?_
+    rw [h2]
+    exact mul_le_mul_of_nonneg_left ((Valuation.map_add _ _ _).trans (max_le h hrest))
+      zero_le
+  have hQpos : 0 < absVal Q := zero_le.trans_lt hQ
+  have hQ0 : Q ≠ 0 := fun h => by simp [h] at hQpos
+  have hxQ : ∀ ν ∈ Finset.Nat.antidiagonalTuple S.r N, absVal ((∏ i, S.z i ^ ν i) / Q) < 1 :=
+    fun ν hν => by
+      rw [map_div₀]
+      exact (div_lt_one hQpos).2 ((hxρ ν hν).trans_lt hQ)
+  -- A toric refinement `D_1` of `D` in which the `x^ν / ψ'(ζ)` and the `M_n` are adapted.
+  have hadjD : ∀ b, Charts.IsMonomial D (adjMonomial S u b) := fun b => by
+    rw [adjMonomial, zMonomial]
+    exact isMonomial_mul hzD (isMonomial_zpow hzD huD _)
+      (isMonomial_prod hzD _ fun i _ => isMonomial_zpow hzD (hSzD i) _)
+  obtain ⟨b, hD₁, hRD₁, -, -, hdom, hmd, had, -⟩ := exists_toricRefinement hD'
+    ((Finset.Nat.antidiagonalTuple S.r N).image (fun ν => (∏ i, S.z i ^ ν i) / Q) ∪ I.image M)
+    (by
+      intro f hf
+      rcases Finset.mem_union.1 hf with hf | hf
+      · obtain ⟨ν, -, rfl⟩ := Finset.mem_image.1 hf
+        rw [div_eq_mul_inv]
+        exact isMonomial_mul hzD (isMonomial_prod hzD _ fun i _ => isMonomial_pow hzD (hSzD i) _)
+          (isMonomial_inv hψ'D)
+      · obtain ⟨n, hn, rfl⟩ := Finset.mem_image.1 hf
+        obtain ⟨β, hβ⟩ := (hM n hn).2
+        rw [hβ]
+        exact hadjD _)
+  set D₁ := toricChart D b with hD₁def
+  have hD₁r := hD₁.toIsRegularLocalChart
+  have hzD₁ := hD₁r.z_ne_zero
+  have hmono : ∀ f, Charts.IsMonomial D f → Charts.IsMonomial D₁ f := fun f hf =>
+    isMonomial_of_subchart hDr.model.2.2.2 hD₁r.model.2.2.2 hzD₁ hRD₁ hdom.2 hf
+  -- `ψ(U) = a₀ u^{n₀} ψ'(ζ) (1 + ζ^L s) ζ^{-L}` with `1 + ζ^L s` a unit of `D_1`.
+  set s := ∑ ν ∈ Finset.Nat.antidiagonalTuple S.r N,
+    (∑ n ∈ I, t n ν * M n) * ((∏ i, S.z i ^ ν i) / Q) with hsdef
+  have hsR : s ∈ D₁.ring :=
+    sum_mem fun ν hν => mul_mem (sum_mem fun n hn => mul_mem (hRD₁ (hSD (hT (ht n ν))))
+      ((had _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hn))).2.1 (hM n hn).1))
+      ((had _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hν))).2.1 (hxQ ν hν).le)
+  have hs1 : absVal s < 1 := Valuation.map_sum_lt _ one_ne_zero fun ν hν => by
+    rw [map_mul]
+    exact (mul_le_of_le_one_left zero_le (hc1 ν)).trans_lt (hxQ ν hν)
+  have hβ₀ : IsUnitIn D₁.ring (1 + ζ ^ L * s) := (isUnitIn_localRing_iff hD₁r.model.2.2.2).2
+    ⟨add_mem (one_mem _) (mul_mem (pow_mem (hRD₁ (hC'D hζR)) _) hsR), by
+      rw [absVal.map_add_eq_of_lt_left (by rw [map_one, map_mul, hζL, one_mul]; exact hs1),
+        map_one]⟩
+  have hψeq : aeval U ψ = a₀ * u ^ n₀ * Q * (1 + ζ ^ L * s) * (ζ ^ L)⁻¹ := by
+    have hkey : Q * (ζ ^ L * s) = ζ ^ L * ∑ ν ∈ Finset.Nat.antidiagonalTuple S.r N,
+        (∑ n ∈ I, t n ν * M n) * ∏ i, S.z i ^ ν i := by
+      rw [hsdef, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun ν _ => ?_
+      linear_combination ζ ^ L * (∑ n ∈ I, t n ν * M n) * div_mul_cancel₀ (∏ i, S.z i ^ ν i) hQ0
+    rw [eq_mul_inv_iff_mul_eq₀ (pow_ne_zero _ hζU.2.1), hexact, ← hkey]
+    ring
+  have hDψ : Charts.IsMonomial D₁ (aeval U ψ) := by
+    rw [hψeq]
+    exact isMonomial_mul hzD₁ (isMonomial_mul hzD₁ (isMonomial_mul hzD₁
+      (isMonomial_mul hzD₁ (hmono _ (hmonD _ ha₀)) (isMonomial_pow hzD₁ (hmono _ huD) _))
+      (hmono _ hψ'D)) (isMonomial_of_isUnitIn hβ₀))
+      (isMonomial_inv (isMonomial_pow hzD₁ (hmono _ (isMonomial_of_isUnitIn hζD)) _))
+  have hγD : γ / γ ∈ D₁.ring := by
     by_cases h : γ = 0
     · rw [h, div_zero]
       exact zero_mem _
     · rw [div_self h]
       exact one_mem _
   exact exists_isResolvingChart_of_henselDescent_of_chart hU1 hB'fg (fun x hx => hSl x (hB'S hx))
-    hH' hdeg hγ hA hΨ hS hSA hB'S hD' hDden (fun f hf => hmonD f (hSΨ f hf)) hSzD hDψ hDU hT₀
-    hH0' hγ hγC' hγε hγD
+    hH' hdeg hγ hA hΨ hS hSA hB'S hD₁ (hmd E.toSubring hDden)
+    (fun f hf => hmono _ (hmonD f (hSΨ f hf))) (fun i => hmono _ (hSzD i)) hDψ
+    (fun h => (hDU h).imp (hmono _) fun ⟨v, w, hv, hw, hw1, hUvw⟩ =>
+      ⟨v, w, hmono _ hv, hmono _ hw, hw1, hUvw⟩)
+    (fun t ht => ⟨hmono _ (hT₀ t ht).1, (hT₀ t ht).2.1, hRD₁ (hT₀ t ht).2.2⟩)
+    hH0' hγ (hmono _ hγC') hγε hγD
 
 end Singularity.Monomialization
