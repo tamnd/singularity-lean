@@ -182,14 +182,14 @@ theorem exists_extend_flag {M : ℕ} {h' : Fin M → K} {A : Matrix (Fin M) (Fin
   · rintro x ⟨e, he', rfl⟩
     refine ⟨Fin.snoc (α := fun _ => P) e 0, fun a => ?_, ?_⟩
     · induction a using Fin.lastCases with
-      | last => simpa using zero_mem T.K'
+      | last => simp
       | cast a => simpa using he' a
     · rw [Fin.sum_univ_castSucc]
       simp only [Fin.snoc_castSucc, Fin.snoc_last, hxc, zero_mul, add_zero]
   · refine ⟨Fin.snoc (α := fun _ => P) (fun i => (z i : P)) c, fun a => ?_, ?_⟩
     · induction a using Fin.lastCases with
       | last => simpa using hcK
-      | cast a => simpa using (z a).2
+      | cast a => simp
     · rw [Fin.sum_univ_castSucc]
       simp only [Fin.snoc_castSucc, Fin.snoc_last, hxc, hxl]
       rw [← mul_assoc, mul_inv_cancel₀ hc0, one_mul, hd_def]
