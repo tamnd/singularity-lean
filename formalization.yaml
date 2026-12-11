@@ -1703,6 +1703,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F21b: the divided derivative of order 0 is the identity.'
+    - name: Singularity.Polydisc.choose_mul_choose_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (I-b), groundwork (E4): the binomial identity C(k + j, j) C(k + j + i, i) = C(i + j, i) C(k + i + j, i + j), both sides being (k + i + j)! / (k! i! j!).'
+    - name: Singularity.Polydisc.hasseDeriv_hasseDeriv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (I-b), groundwork (E4): the composition rule for divided derivatives of multivariate power series, D^J (D^I f) = (prod over s of C(I_s + J_s, I_s)) D^(I + J) f.'
+    - name: Singularity.Polydisc.hasseDeriv_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (I-b), groundwork (E4): on polynomials, the divided derivative of power series is the Hasse-Schmidt derivative of polynomials.'
+    - name: Singularity.Polydisc.coeff_hasseDeriv_trunc'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (I-b), groundwork (E4): the coefficient at K of D^I f only depends on the truncation of f at any bound N with K + I at most N.'
+    - name: Singularity.Polydisc.hasseDeriv_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (I-b), groundwork (E4): the Leibniz rule for divided derivatives of multivariate power series, D^I (f g) = sum over I_1 + I_2 = I of D^(I_1) f D^(I_2) g, over any commutative semiring.'
     - name: Singularity.Hull.IsHullOver
       kind: definition
       status: proved

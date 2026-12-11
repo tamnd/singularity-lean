@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Algebra.MvHasse
 import Singularity.Flows.Proof.Level.DeckDefs
 
 /-!
@@ -29,6 +30,8 @@ This file is item F21b of the plan for Statement F (issue #1434). It bundles the
 ## Main results
 
 * `Singularity.Polydisc.hasseDeriv_zero`: the divided derivative of order `0` is the identity.
+* `Singularity.Polydisc.hasseDeriv_mul`: the Leibniz rule `D^I (f g) = ∑_(I₁ + I₂ = I) D^(I₁) f D^(I₂) g`.
+* `Singularity.Polydisc.hasseDeriv_hasseDeriv`: the composition rule `D^J (D^I f) = (∏_s binom(I_s + J_s, I_s)) D^(I + J) f`, from the binomial identity `Singularity.Polydisc.choose_mul_choose_add`.
 * `Singularity.Model.LevelData.K'_le_Kj`, `Kj_le_KK` and `KKj_le_KK`: the inclusions of the fields of a level.
 * `Singularity.Model.LevelData.valuation_uj` and `valuation_εj`: the members of the orthonormal `p`-bases of `Kj` and `KKj` have absolute value `1`.
 -/
@@ -59,6 +62,65 @@ theorem coeff_hasseDeriv (I J : σ →₀ ℕ) (f : MvPowerSeries σ R) :
 theorem hasseDeriv_zero (f : MvPowerSeries σ R) : hasseDeriv 0 f = f := by
   ext J
   simp [coeff_hasseDeriv]
+
+/-- The binomial identity behind the composition rule: `binom(k + j, j) binom(k + j + i, i) = binom(i + j, i) binom(k + (i + j), i + j)`, both sides being `(k + i + j)! / (k! i! j!)`. -/
+theorem choose_mul_choose_add (k i j : ℕ) :
+    (k + j).choose j * (k + j + i).choose i = (i + j).choose i * (k + (i + j)).choose (i + j) := by
+  have h := Nat.choose_mul (n := k + (i + j)) (k := i + j) (s := i) (by omega)
+  rw [show k + (i + j) - i = k + j by omega, show i + j - i = j by omega,
+    show k + (i + j) = k + j + i by omega] at h
+  rw [show k + (i + j) = k + j + i by omega, mul_comm ((i + j).choose i), h, mul_comm]
+
+/-- The composition rule for divided derivatives: `D^J (D^I f) = (∏_s binom(I_s + J_s, I_s)) D^(I + J) f`. -/
+theorem hasseDeriv_hasseDeriv (I J : σ →₀ ℕ) (f : MvPowerSeries σ R) :
+    hasseDeriv J (hasseDeriv I f) =
+      (∏ s, ((I s + J s).choose (I s) : R)) • hasseDeriv (I + J) f := by
+  ext K
+  rw [coeff_hasseDeriv, coeff_hasseDeriv, map_smul, coeff_hasseDeriv, smul_eq_mul, ← mul_assoc,
+    ← mul_assoc, ← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib,
+    show K + J + I = K + (I + J) by abel]
+  congr 1
+  refine Finset.prod_congr rfl fun s _ => ?_
+  simp only [Finsupp.coe_add, Pi.add_apply]
+  rw [← Nat.cast_mul, ← Nat.cast_mul, choose_mul_choose_add]
+
+/-- On polynomials, the divided derivative is the operator `Singularity.Algebra.MvHasse.hasseDeriv`. -/
+theorem hasseDeriv_coe (I : σ →₀ ℕ) (p : MvPolynomial σ R) :
+    hasseDeriv I (p : MvPowerSeries σ R) =
+      (Singularity.Algebra.MvHasse.hasseDeriv I p : MvPowerSeries σ R) := by
+  ext K
+  rw [coeff_hasseDeriv, MvPolynomial.coeff_coe, MvPolynomial.coeff_coe,
+    Singularity.Algebra.MvHasse.coeff_hasseDeriv,
+    Singularity.Algebra.MvHasse.choose_eq_prod_of_subset _ _ (Finset.subset_univ _), Nat.cast_prod]
+  rfl
+
+/-- A coefficient of a divided derivative only sees the coefficients of the series up to a bound. -/
+theorem coeff_hasseDeriv_trunc' [DecidableEq σ] {I K N : σ →₀ ℕ} (h : K + I ≤ N)
+    (f : MvPowerSeries σ R) :
+    coeff K (hasseDeriv I (trunc' R N f : MvPowerSeries σ R)) = coeff K (hasseDeriv I f) := by
+  rw [coeff_hasseDeriv, coeff_hasseDeriv, MvPolynomial.coeff_coe, MvPowerSeries.coeff_trunc',
+    if_pos h]
+
+open Finset.HasAntidiagonal in
+/-- The Leibniz rule for divided derivatives: `D^I (f g) = ∑_(I₁ + I₂ = I) D^(I₁) f D^(I₂) g`. Coefficientwise it is the identity of Vandermonde; the proof truncates `f` and `g` and applies the rule for polynomials, `Singularity.Algebra.MvHasse.hasseDeriv_mul`. -/
+theorem hasseDeriv_mul [DecidableEq σ] (I : σ →₀ ℕ) (f g : MvPowerSeries σ R) :
+    hasseDeriv I (f * g) = ∑ x ∈ antidiagonal I, hasseDeriv x.1 f * hasseDeriv x.2 g := by
+  ext K
+  have hl : coeff K (hasseDeriv I (f * g)) = coeff K (hasseDeriv I
+      ((trunc' R (K + I) f * trunc' R (K + I) g : MvPolynomial σ R) : MvPowerSeries σ R)) := by
+    rw [coeff_hasseDeriv, coeff_hasseDeriv, MvPolynomial.coeff_coe,
+      coeff_trunc'_mul_trunc'_eq_coeff_mul _ _ _ le_rfl]
+  rw [hl, hasseDeriv_coe, MvPolynomial.coeff_coe, Singularity.Algebra.MvHasse.hasseDeriv_mul,
+    MvPolynomial.coeff_sum, map_sum]
+  refine Finset.sum_congr rfl fun x hx => ?_
+  have hx1 : x.1 ≤ I := by rw [← mem_antidiagonal.mp hx]; exact le_self_add
+  have hx2 : x.2 ≤ I := by rw [← mem_antidiagonal.mp hx]; exact le_add_self
+  rw [← MvPolynomial.coeff_coe, MvPolynomial.coe_mul, ← hasseDeriv_coe, ← hasseDeriv_coe,
+    MvPowerSeries.coeff_mul, MvPowerSeries.coeff_mul]
+  refine Finset.sum_congr rfl fun q hq => ?_
+  have hq1 : q.1 ≤ K := by rw [← mem_antidiagonal.mp hq]; exact le_self_add
+  have hq2 : q.2 ≤ K := by rw [← mem_antidiagonal.mp hq]; exact le_add_self
+  rw [coeff_hasseDeriv_trunc' (add_le_add hq1 hx1), coeff_hasseDeriv_trunc' (add_le_add hq2 hx2)]
 
 end Polydisc
 
