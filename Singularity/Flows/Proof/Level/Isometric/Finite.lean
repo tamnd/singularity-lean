@@ -249,7 +249,6 @@ theorem eq_sum_pthRootSeries [DecidableEq σ] (f : MvPowerSeries σ P) :
   rw [coeff_sum_digit _ (fun β J m hm => coeff_pow_of_not_dvd _ hm), coeff_pthRootSeries_pow_smul]
   rfl
 
-omit [Fintype σ] in
 /-- The `p`-th roots in the decomposition of a bounded series are bounded. -/
 theorem isUnitBounded_pthRootSeries_digitSlice {f : MvPowerSeries σ P} (hf : IsUnitBounded w f)
     (α : σ → Fin p) : IsUnitBounded w (pthRootSeries p (digitSlice α f)) := by
@@ -713,8 +712,8 @@ theorem isPCombination_evalBase (g : unitBoundedSeries w (Fin j)) :
     simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
       SubmonoidClass.coe_finsetProd]
     exact eq_sum_pthRootSeries g.1
-  refine ⟨fun α => B.evalBase ⟨_, isUnitBounded_pthRootSeries_digitSlice g.2 α⟩,
-    fun α => B.evalBase_mem_Kj _, ?_⟩
+  refine ⟨fun α => B.evalBase ⟨pthRootSeries p (digitSlice α g.1),
+    isUnitBounded_pthRootSeries_digitSlice g.2 α⟩, fun α => B.evalBase_mem_Kj _, ?_⟩
   conv_lhs => rw [hg]
   simp only [map_sum, map_mul, map_pow, map_prod]
   rfl
