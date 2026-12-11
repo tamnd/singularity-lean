@@ -100949,3 +100949,59 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-9d of the plan for the proof of Statement F. The translates of an Artin-Schreier tower at a contractive point with values in a spherically complete algebraically closed field of characteristic p map the open unit polydisc onto itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the Taylor expansion of p at r, mapped along a ring map phi, is the Taylor expansion of p mapped along phi at phi(r). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_coeff_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the coefficients of a polynomial over Omega are bounded in absolute value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval_sub_coeff_zero_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: if the coefficients of p are at most K and |u| <= 1 then |p(u) - p(0)| <= K |u|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_taylor_coeff_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: if the Taylor coefficients of G at h are at most K and |u| <= 1 then each Taylor coefficient of G at u + h is within K |u| of the one at h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.le_orderTop_of_absVal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: |x| <= c with c > 0 gives -log c <= ord x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_le_of_le_orderTop
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: -log c <= ord x with c > 0 gives |x| <= c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.le_orderTop_of_absVal_le_exp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: |x| <= e^(-r) gives r <= ord x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_limitClosure_of_mem_closureField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: an element of the closure of a subfield F used by the etale exchange is a limit of elements of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_newton_start
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the start of Newton''s method: for a simple root h of g in F[X] that is a limit of elements of F, some f in F gives a Newton polynomial g(f + u) / g''(f) with coefficients at most some M >= 1 and 2 |G_f(0)| <= e^(-2) / (2M). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_root_of_newton
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: Newton''s method in Omega: if Q : F -> Omega is a map of fields and the Newton polynomial of g at f has image coefficients at most M >= 1 and constant term at most e^(-2) / M, then g^Q has a root in the closure of Q(F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.absVal_aeval_poly_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the degree bound of Lemma HW'': if Theta is norm-nonincreasing at radii rho on B and P is a Gauss tuple of radii c <= kappa'' rho with kappa'' >= 1, then |Theta(x)(P)| <= kappa''^E |x| for x in B, with E the total degree of Theta(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.absVal_push_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the degree bound for the push, |Q_P(x)| <= kappa''^E |x| for x in B with Theta(x) of total degree E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.exists_window
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the window of Lemma HW'' on a finite set S: some kappa'' > 1 gives |Q_P(z)| <= 2 |z| for z in S at every Gauss tuple P of radii c <= kappa'' rho. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.exists_hensel_window
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: Lemma HW'' (the Hensel window): for a formal action polynomial and norm-nonincreasing at radii rho on a subalgebra B generating L, and L <= L_1 <= L^h with L_1 finite over L, some kappa'' > 1 gives, for every Gauss tuple P of radii rho < c <= kappa'' rho, an extension Q_1 : L_1 -> Omega of the push Q_P with Q_1(L_1) in the henselization of Q_P(L). The window depends on L_1. The axioms are propext, Classical.choice and Quot.sound.'
