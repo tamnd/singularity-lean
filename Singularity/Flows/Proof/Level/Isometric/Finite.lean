@@ -118,7 +118,7 @@ theorem coeff_extendVars (f : MvPowerSeries (Fin j) P) (u : Fin n →₀ ℕ) :
 /-- A series is bounded if and only if it is bounded with extended variables. -/
 theorem isUnitBounded_extendVars_iff {f : MvPowerSeries (Fin j) P} :
     IsUnitBounded w (extendVars hj f) ↔ IsUnitBounded w f := by
-  refine ⟨fun h => (isUnitBounded_of_coeff_le (unitNorm_nonneg' _) fun x => ?_).1,
+  refine ⟨fun h => (isUnitBounded_of_coeff_le (unitNorm_nonneg' (extendVars hj f)) fun x => ?_).1,
     fun h => (isUnitBounded_of_coeff_le (unitNorm_nonneg' f) fun u => ?_).1⟩
   · rw [← coeff_embDomain_extendVars hj]
     exact coeff_le_unitNorm h _
@@ -130,7 +130,7 @@ theorem isUnitBounded_extendVars_iff {f : MvPowerSeries (Fin j) P} :
 theorem unitNorm_extendVars {f : MvPowerSeries (Fin j) P} (hf : IsUnitBounded w f) :
     unitNorm w (extendVars hj f) = unitNorm w f := by
   refine le_antisymm (isUnitBounded_of_coeff_le (unitNorm_nonneg' f) fun u => ?_).2
-    (isUnitBounded_of_coeff_le (unitNorm_nonneg' _) fun x => ?_).2
+    (isUnitBounded_of_coeff_le (unitNorm_nonneg' (extendVars hj f)) fun x => ?_).2
   · rcases coeff_extendVars hj f u with ⟨x, hx⟩ | hx
     · rw [hx]; exact coeff_le_unitNorm hf x
     · simp [hx, unitNorm_nonneg']
@@ -145,7 +145,7 @@ theorem isUnitBounded_subst {W : Fin j → MvPowerSeries (Fin j) P}
     IsUnitBounded w (subst W g) ∧ unitNorm w (subst W g) ≤ unitNorm w g := by
   have hb := fun m => isUnitBounded_of_integral (hW m).1
   have hle : ∀ m, gaussNorm (seminormOfValuation w (RingHom.id P)) 1 (W m) ≤ (1 : Fin j → ℝ) m :=
-    fun m => by simpa only [Pi.one_apply] using (hb m).2
+    fun m => (hb m).2
   have hs := hasSubst_of_constantCoeff_zero fun m => (hW m).2
   exact ⟨IsGaussBounded.subst (r := 1) (ρ := 1) (isNonarchimedean_seminormOfValuation w)
       (fun _ => one_pos) hs (fun m => (hb m).1) hle hg,
@@ -157,8 +157,9 @@ section Frobenius
 variable {p : ℕ} [Fintype σ]
 
 /-- A monomial with exponents below `p` as a product of powers of the variables. -/
-theorem prod_X_pow_eq_monomial (α : σ → Fin p) :
+theorem prod_X_pow_eq_monomial_digitExp (α : σ → Fin p) :
     (∏ i, X i ^ (α i : ℕ) : MvPowerSeries σ P) = monomial (Unwind.digitExp p α) 1 := by
+  classical
   have h : ∀ s : Finset σ, (∏ i ∈ s, X i ^ (α i : ℕ) : MvPowerSeries σ P) =
       monomial (∑ i ∈ s, Finsupp.single i (α i : ℕ)) 1 := by
     intro s
@@ -174,18 +175,18 @@ def digitSlice (α : σ → Fin p) (f : MvPowerSeries σ P) : MvPowerSeries σ P
 
 /-- The coefficient at `p q + α` of `∑_β G_β X^β`, when every `G_β` vanishes at the exponents not
 divisible by `p`, is the coefficient of `G_α` at `p q`. -/
-theorem coeff_sum_digit (G : (σ → Fin p) → MvPowerSeries σ P)
+theorem coeff_sum_digit [DecidableEq σ] (G : (σ → Fin p) → MvPowerSeries σ P)
     (hG : ∀ β J m, ¬ p ∣ J m → coeff J (G β) = 0) (q : σ →₀ ℕ) (α : σ → Fin p) :
     coeff (p • q + Unwind.digitExp p α) (∑ β, G β * ∏ i, X i ^ (β i : ℕ)) =
       coeff (p • q) (G α) := by
   classical
-  simp only [prod_X_pow_eq_monomial, map_sum, coeff_mul_monomial, mul_one]
+  simp only [prod_X_pow_eq_monomial_digitExp, map_sum, coeff_mul_monomial, mul_one]
   rw [Finset.sum_eq_single α]
   · rw [if_pos le_add_self, add_tsub_cancel_right]
   · intro β _ hβ
     obtain ⟨m, hm⟩ : ∃ m, β m ≠ α m := by
       by_contra h
-      push_neg at h
+      push Not at h
       exact hβ (funext h)
     split_ifs with hle
     · refine hG β _ m fun hdvd => hm (Fin.ext ?_)
@@ -204,13 +205,14 @@ variable [hp : Fact p.Prime] [CharP P p]
 
 /-- In characteristic `p`, the `p`-th power of a series vanishes at the exponents not divisible
 by `p`. -/
+omit [Fintype σ] in
 theorem coeff_pow_of_not_dvd (F : MvPowerSeries σ P) {J : σ →₀ ℕ} {m : σ} (hm : ¬ p ∣ J m) :
     coeff J (F ^ p) = 0 := by
   rw [← map_frobenius_expand p hp.out.ne_zero (f := F), coeff_map,
     coeff_expand_of_not_dvd _ _ _ hm, map_zero]
 
 /-- **The sup norm of a `p`-th power decomposition.** `|F_α|^p ≤ |∑_β F_β^p X^β|`. -/
-theorem unitNorm_pow_le_sum (F : (σ → Fin p) → MvPowerSeries σ P)
+theorem unitNorm_pow_le_sum [DecidableEq σ] (F : (σ → Fin p) → MvPowerSeries σ P)
     (hF : ∀ α, IsUnitBounded w (F α)) (α : σ → Fin p) :
     unitNorm w (F α) ^ p ≤ unitNorm w (∑ β, F β ^ p * ∏ i, X i ^ (β i : ℕ)) := by
   have hS : IsUnitBounded w (∑ β, F β ^ p * ∏ i, X i ^ (β i : ℕ)) :=
@@ -218,7 +220,7 @@ theorem unitNorm_pow_le_sum (F : (σ → Fin p) → MvPowerSeries σ P)
       ((unitBoundedSeries w σ).pow_mem (hF β) p)
       ((unitBoundedSeries w σ).prod_mem fun i _ =>
         (unitBoundedSeries w σ).pow_mem (isUnitBounded_X i) _)
-  rw [unitNorm, ← gaussNorm_pow_of_isGaussBounded (isNonarchimedean_seminormOfValuation w)
+  rw [unitNorm, ← gaussNorm_pow_of_isGaussBounded (r := 1) (isNonarchimedean_seminormOfValuation w)
     (fun _ => one_pos) (hF α)]
   refine gaussNorm_le_of_forall_le (unitNorm_nonneg' _) fun t => ?_
   rw [gaussTerm_one]
@@ -226,7 +228,7 @@ theorem unitNorm_pow_le_sum (F : (σ → Fin p) → MvPowerSeries σ P)
   · obtain ⟨q, rfl⟩ := exists_eq_smul_of_forall_dvd ht
     rw [← coeff_sum_digit (fun β => F β ^ p) (fun β J m hm => coeff_pow_of_not_dvd _ hm) q α]
     exact coeff_le_unitNorm hS _
-  · push_neg at ht
+  · push Not at ht
     obtain ⟨m, hm⟩ := ht
     rw [coeff_pow_of_not_dvd _ hm, map_zero, NNReal.coe_zero]
     exact unitNorm_nonneg' _
@@ -235,8 +237,8 @@ variable [PerfectRing P p]
 
 /-- **The `p`-th power decomposition.** Over a perfect field of characteristic `p`, every series
 is `∑_α g_α^p X^α` with `0 ≤ α_i < p`. -/
-theorem eq_sum_pthRootSeries (f : MvPowerSeries σ P) :
-    f = ∑ α, pthRootSeries p (digitSlice α f) ^ p * ∏ i, X i ^ (α i : ℕ) := by
+theorem eq_sum_pthRootSeries [DecidableEq σ] (f : MvPowerSeries σ P) :
+    f = ∑ α : σ → Fin p, pthRootSeries p (digitSlice α f) ^ p * ∏ i, X i ^ (α i : ℕ) := by
   ext t
   obtain ⟨q, α, rfl⟩ : ∃ (q : σ →₀ ℕ) (α : σ → Fin p), t = p • q + Unwind.digitExp p α :=
     ⟨t.mapRange (· / p) (Nat.zero_div p), fun i => ⟨t i % p, Nat.mod_lt _ hp.out.pos⟩, by
@@ -246,6 +248,7 @@ theorem eq_sum_pthRootSeries (f : MvPowerSeries σ P) :
   rfl
 
 /-- The `p`-th roots in the decomposition of a bounded series are bounded. -/
+omit [Fintype σ] in
 theorem isUnitBounded_pthRootSeries_digitSlice {f : MvPowerSeries σ P} (hf : IsUnitBounded w f)
     (α : σ → Fin p) : IsUnitBounded w (pthRootSeries p (digitSlice α f)) := by
   obtain ⟨B, hB⟩ := exists_coeff_le w hf
@@ -256,7 +259,7 @@ theorem isUnitBounded_pthRootSeries_digitSlice {f : MvPowerSeries σ P} (hf : Is
     rw [← map_pow, ← frobenius_def, frobenius_apply_frobeniusEquiv_symm]
     exact hB _
   by_contra h
-  push_neg at h
+  push Not at h
   exact absurd ((le_self_pow₀ ((le_max_left _ _).trans h.le) hp.out.ne_zero).trans hz)
     (not_le.2 ((le_max_right _ _).trans_lt h))
 
@@ -283,7 +286,7 @@ theorem exists_mul_eq_of_mem_closure {R : Type*} [CommRing R] (φ : R →+* Q) {
 denominator in the image. -/
 theorem exists_common_denom {R : Type*} [CommRing R] (φ : R →+* Q) {ι : Type*} [Fintype ι]
     (y : ι → Q) (hy : ∀ i, y i ∈ Subfield.closure (Set.range φ)) :
-    ∃ s n, φ s ≠ 0 ∧ ∀ i, φ s * y i = φ (n i) := by
+    ∃ (s : R) (n : ι → R), φ s ≠ 0 ∧ ∀ i, φ s * y i = φ (n i) := by
   classical
   choose a b hb h using fun i => exists_mul_eq_of_mem_closure φ (hy i)
   refine ⟨∏ i, b i, fun i => a i * ∏ k ∈ Finset.univ.erase i, b k, ?_, fun i => ?_⟩
@@ -347,8 +350,8 @@ variable {w p W}
 def substBounded (hW0 : ∀ m, HasIntegralCoeffs w (W m) ∧ constantCoeff (W m) = 0) :
     unitBoundedSeries w (Fin j) →+* unitBoundedSeries w (Fin j) :=
   ((substAlgHom (hasSubst_of_constantCoeff_zero fun m => (hW0 m).2)).toRingHom.comp
-    (unitBoundedSeries w (Fin j)).subtype).codRestrict _ fun g => by
-      simpa [coe_substAlgHom] using (isUnitBounded_subst hW0 g.2).1
+    (unitBoundedSeries w (Fin j)).subtype).codRestrict _ fun g =>
+      show IsUnitBounded w _ by simpa [coe_substAlgHom] using (isUnitBounded_subst hW0 g.2).1
 
 theorem coe_substBounded (hW0 : ∀ m, HasIntegralCoeffs w (W m) ∧ constantCoeff (W m) = 0)
     (g : unitBoundedSeries w (Fin j)) :
@@ -384,7 +387,7 @@ theorem ξ_one {f : {f : MvPowerSeries (Fin n) P // IsUnitBounded w f}} (hf : f.
   have h0 : B.ξ f ≠ 0 := by
     intro h0
     have := B.valuation_ξ f
-    rw [h0, map_zero, hf, unitNorm, gaussNorm_one (fun _ => one_pos)] at this
+    rw [h0, map_zero, hf, unitNorm, gaussNorm_one (r := 1) (fun _ => one_pos)] at this
     norm_num at this
   exact mul_left_cancel₀ h0 (h.symm.trans (mul_one _).symm)
 
@@ -424,7 +427,7 @@ theorem uj_eq (i : Fin j) (f : {f : MvPowerSeries (Fin n) P // IsUnitBounded w f
 
 theorem valuation_uj (i : Fin j) : v (B.uj i : Q) = 1 := by
   have h := B.valuation_evalBase ⟨X i, isUnitBounded_X i⟩
-  rw [unitNorm, gaussNorm_X (fun _ => one_pos), Pi.one_apply] at h
+  rw [unitNorm, gaussNorm_X (r := 1) (fun _ => one_pos), Pi.one_apply] at h
   exact_mod_cast h
 
 section Basis
@@ -483,13 +486,13 @@ theorem evalBase_eq_sum (g : unitBoundedSeries w (Fin j)) :
   refine ⟨fun i => ⟨c i, hc i⟩, ?_⟩
   have : g = ∑ i, substBounded hW0 ⟨c i, hc i⟩ * basisBdd hb i := by
     apply Subtype.ext
-    simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, coe_substBounded]
+    simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, coe_substBounded]
     exact hg
   rw [this, map_sum]
   simp only [map_mul]
   rfl
 
-include hfree in
+include hW0 hfree in
 theorem evalBase_mem_span (g : unitBoundedSeries w (Fin j)) :
     B.evalBase g ∈ Submodule.span B.K' (Set.range (B.basisVal hb)) := by
   obtain ⟨c, hc⟩ := B.evalBase_eq_sum hW0 hb hfree g
@@ -497,6 +500,7 @@ theorem evalBase_mem_span (g : unitBoundedSeries w (Fin j)) :
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ (⟨_, B.evalQuot_mem hW0 (c i)⟩ : B.K')
     (Submodule.subset_span ⟨i, rfl⟩)
 
+include hW0 hb hfree in
 /-- The `K'`-span of the `ξ(b_i)`, a subalgebra of `Q`. -/
 def spanAlgebra : Subalgebra B.K' Q :=
   (Submodule.span B.K' (Set.range (B.basisVal hb))).toSubalgebra
@@ -509,6 +513,7 @@ def spanAlgebra : Subalgebra B.K' Q :=
       have := B.evalBase_mem_span hW0 hb hfree (basisBdd hb i * basisBdd hb k)
       rwa [map_mul] at this
 
+include hW0 hb hfree in
 /-- The `K'`-span of the `ξ(b_i)` is a field: it is finite over `K'`. -/
 def spanField : Subfield Q :=
   { (B.spanAlgebra hW0 hb hfree).toSubring with
@@ -524,10 +529,12 @@ theorem Kj_le_spanField : B.Kj ≤ B.spanField hW0 hb hfree := by
   rw [B.ξ_eq_evalBase hg hfg]
   exact B.evalBase_mem_span hW0 hb hfree _
 
+include hW0 hfree in
 /-- Every element of `Kj` is a combination of the `ξ(b_i)` with coefficients in `K'`. -/
 theorem exists_coord {x : Q} (hx : x ∈ B.Kj) :
     ∃ c : Fin d → Q, (∀ i, c i ∈ B.K') ∧ x = ∑ i, c i * B.basisVal hb i := by
-  obtain ⟨c, hc⟩ := Submodule.mem_span_range_iff_exists_fun.1 (B.Kj_le_spanField hW0 hb hfree hx)
+  obtain ⟨c, hc⟩ :=
+    (Submodule.mem_span_range_iff_exists_fun _).1 (B.Kj_le_spanField hW0 hb hfree hx)
   exact ⟨fun i => c i, fun i => (c i).2, hc.symm⟩
 
 variable (horth : ∀ c : Fin d → MvPowerSeries (Fin j) P, (∀ i, IsUnitBounded w (c i)) →
@@ -543,7 +550,7 @@ theorem valuation_evalQuot_le_sum (c : Fin d → unitBoundedSeries w (Fin j)) (i
   rw [h2, ← NNReal.coe_le_coe, B.valuation_evalBase]
   refine (B.valuation_evalQuot_le hW0 (c i)).trans
     ((horth (fun i => (c i).1) (fun i => (c i).2) i).trans_eq ?_)
-  simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, coe_substBounded]
+  simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, coe_substBounded]
   rfl
 
 include horth in
@@ -560,14 +567,14 @@ theorem valuation_le_sum_of_closure (q : Fin d → Q)
   rw [e, map_mul, map_mul] at h
   exact le_of_mul_le_mul_left h ((Valuation.pos_iff v).2 hs)
 
-include horth in
+include hW0 horth in
 /-- **Orthonormality over `K'`.** `|c_i| ≤ |∑ c_i ξ(b_i)|` for `c_i ∈ K'`. -/
 theorem valuation_le_sum (c : Fin d → Q) (hc : ∀ i, c i ∈ B.K') (i : Fin d) :
     v (c i) ≤ v (∑ i', c i' * B.basisVal hb i') := by
   obtain ⟨i0, -, hi0⟩ :=
     Finset.exists_max_image Finset.univ (fun i => v (c i)) ⟨i, Finset.mem_univ i⟩
   rcases eq_or_ne (v (c i0)) 0 with h0 | h0
-  · exact ((hi0 i (Finset.mem_univ i)).trans h0.le).trans (zero_le _)
+  · exact ((hi0 i (Finset.mem_univ i)).trans h0.le).trans zero_le
   obtain ⟨q, hq, hqc⟩ := exists_approx_family v
     (Subfield.closure (Set.range (B.evalQuot hW0))).zero_mem
     (fun x hx hx0 => B.exists_evalQuot_approx hW0 hx hx0) c hc (pos_iff_ne_zero.2 h0)
@@ -576,14 +583,14 @@ theorem valuation_le_sum (c : Fin d → Q) (hc : ∀ i, c i ∈ B.K') (i : Fin d
     rw [← Finset.sum_sub_distrib]
     refine v.map_sum_lt h0 fun k _ => ?_
     rw [← sub_mul, map_mul]
-    exact (mul_le_of_le_one_right (zero_le _) (B.valuation_basisVal_le hb k)).trans_lt (hqc k).2
+    exact (mul_le_of_le_one_right zero_le (B.valuation_basisVal_le hb k)).trans_lt (hqc k).2
   have hge : v (c i0) ≤ v (∑ i', q i' * B.basisVal hb i') := by
     rw [← (hqc i0).1]
     exact B.valuation_le_sum_of_closure hW0 hb horth q hq i0
   rw [v.map_eq_of_sub_lt (hlt.trans_le hge)]
   exact (hi0 i (Finset.mem_univ i)).trans hge
 
-include hfree horth in
+include hW0 hb hfree horth in
 theorem isSphericallyComplete_of_basis : IsSphericallyComplete (v.comap B.Kj.subtype) := by
   intro S hS
   have hcoord : ∀ y : B.Kj, ∃ c : Fin d → B.K', (y : Q) = ∑ i, (c i : Q) * B.basisVal hb i :=
@@ -609,9 +616,9 @@ theorem isSphericallyComplete_of_basis : IsSphericallyComplete (v.comap B.Kj.sub
   rw [hco s.1, ← Finset.sum_sub_distrib]
   refine v.map_sum_le fun i _ => ?_
   rw [← sub_mul, map_mul]
-  exact (mul_le_of_le_one_right (zero_le _) (B.valuation_basisVal_le hb i)).trans (hz i s hs)
+  exact (mul_le_of_le_one_right zero_le (B.valuation_basisVal_le hb i)).trans (hz i s hs)
 
-include hfree horth in
+include hW0 hb hfree horth in
 /-- `Kj` is immediate over the quotients of the `ξ(g)`. -/
 theorem exists_evalBase_approx {x : Q} (hx : x ∈ B.Kj) (hx0 : x ≠ 0) :
     ∃ y ∈ Subfield.closure (Set.range B.evalBase), v (x - y) < v x := by
@@ -629,7 +636,7 @@ theorem exists_evalBase_approx {x : Q} (hx : x ∈ B.Kj) (hx0 : x ≠ 0) :
   rw [← Finset.sum_sub_distrib]
   refine v.map_sum_lt hpos.ne' fun i _ => ?_
   rw [← sub_mul, map_mul]
-  exact (mul_le_of_le_one_right (zero_le _) (B.valuation_basisVal_le hb i)).trans_lt (hqc i).2
+  exact (mul_le_of_le_one_right zero_le (B.valuation_basisVal_le hb i)).trans_lt (hqc i).2
 
 end Basis
 
@@ -701,8 +708,8 @@ theorem isPCombination_evalBase (g : unitBoundedSeries w (Fin j)) :
       isUnitBounded_pthRootSeries_digitSlice g.2 α⟩ : unitBoundedSeries w (Fin j)) ^ p *
         ∏ i, (⟨X i, isUnitBounded_X i⟩ : unitBoundedSeries w (Fin j)) ^ (α i : ℕ) := by
     apply Subtype.ext
-    simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
-      SubmonoidClass.coe_finset_prod]
+    simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
+      SubmonoidClass.coe_finsetProd]
     exact eq_sum_pthRootSeries g.1
   refine ⟨fun α => B.evalBase ⟨_, isUnitBounded_pthRootSeries_digitSlice g.2 α⟩,
     fun α => B.evalBase_mem_Kj _, ?_⟩
@@ -710,19 +717,19 @@ theorem isPCombination_evalBase (g : unitBoundedSeries w (Fin j)) :
   simp only [map_sum, map_mul, map_pow, map_prod]
   rfl
 
-omit [CharP P p] [PerfectRing P p] in
+omit hp [CharP P p] [PerfectRing P p] in
 theorem exists_u_expansion (c : B.K') : ∃ a : (Fin j → Fin p) → Q, (∀ α, a α ∈ B.K') ∧
     (c : Q) = ∑ α, a α ^ p * ∏ i, (B.u i : Q) ^ (α i : ℕ) := by
   have hc : c ∈ Submodule.span (frobenius B.K' p).fieldRange
       (Set.range fun α : Fin j → Fin p => ∏ i, B.u i ^ (α i : ℕ)) := by
     rw [B.isOrthonormalPBasis_u.1.1.2]
     exact Submodule.mem_top
-  obtain ⟨g, hg⟩ := Submodule.mem_span_range_iff_exists_fun.1 hc
+  obtain ⟨g, hg⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 hc
   choose a ha using fun α => RingHom.mem_fieldRange.1 (g α).2
   refine ⟨fun α => a α, fun α => (a α).2, ?_⟩
   simp only [← hg, Subfield.smul_def, smul_eq_mul, ← ha, frobenius_def,
-    AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
-    SubmonoidClass.coe_finset_prod]
+    AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
+    SubmonoidClass.coe_finsetProd]
 
 theorem isPCombination_mul_evalBase
     (hW0 : ∀ m, HasIntegralCoeffs w (W m) ∧ constantCoeff (W m) = 0) {c : Q} (hc : c ∈ B.K')
@@ -749,13 +756,13 @@ variable (hW0 : ∀ m, HasIntegralCoeffs w (W m) ∧ constantCoeff (W m) = 0) {d
   (horth : ∀ c : Fin d → MvPowerSeries (Fin j) P, (∀ i, IsUnitBounded w (c i)) →
     ∀ i, unitNorm w (c i) ≤ unitNorm w (∑ i', subst W (c i') * b i'))
 
-include hfree in
+include hW0 hb hfree in
 theorem isPCombination_of_mem {x : Q} (hx : x ∈ B.Kj) : B.IsPCombination x := by
   obtain ⟨c, hc, rfl⟩ := B.exists_coord hW0 hb hfree hx
   exact B.isPCombination_sum _ _ fun i _ => B.isPCombination_mul_evalBase hW0 (hc i) _
 
 omit [PerfectRing P p] in
-include hfree horth in
+include hW0 hb hfree horth in
 /-- **Orthogonality of `uj`.** `|a_α|^p ≤ |∑_β a_β^p uj^β|` for `a_β ∈ Kj`. -/
 theorem valuation_le_pCombination (a : (Fin j → Fin p) → Q) (ha : ∀ α, a α ∈ B.Kj)
     (α : Fin j → Fin p) : v (a α) ^ p ≤ v (∑ β, a β ^ p * ∏ i, (B.uj i : Q) ^ (β i : ℕ)) := by
@@ -764,9 +771,9 @@ theorem valuation_le_pCombination (a : (Fin j → Fin p) → Q) (ha : ∀ α, a 
   have hU : ∀ β : Fin j → Fin p, v (∏ i, (B.uj i : Q) ^ (β i : ℕ)) = 1 := fun β => by
     simp [map_prod, map_pow, B.valuation_uj]
   rcases eq_or_ne (v (a α0)) 0 with h0 | h0
-  · rw [show v (a α) = 0 from le_antisymm ((hα0 α (Finset.mem_univ α)).trans h0.le) (zero_le _),
+  · rw [show v (a α) = 0 from le_antisymm ((hα0 α (Finset.mem_univ α)).trans h0.le) zero_le,
       zero_pow hp.out.ne_zero]
-    exact zero_le _
+    exact zero_le
   obtain ⟨y, hy, hya⟩ := exists_approx_family v (Subfield.closure (Set.range B.evalBase)).zero_mem
     (fun x hx hx0 => B.exists_evalBase_approx hW0 hb hfree horth hx hx0) a ha
     (pos_iff_ne_zero.2 h0) fun β => hα0 β (Finset.mem_univ β)
@@ -789,9 +796,9 @@ theorem valuation_le_pCombination (a : (Fin j → Fin p) → Q) (ha : ∀ α, a 
     rw [← Finset.sum_sub_distrib]
     refine v.map_sum_lt (pow_ne_zero _ h0) fun β _ => ?_
     rw [← sub_mul, ← sub_pow_expChar, map_mul, hU, mul_one, map_pow]
-    exact pow_lt_pow_left₀ (hya β).2 (zero_le _) hp.out.ne_zero
+    exact pow_lt_pow_left₀ (hya β).2 zero_le hp.out.ne_zero
   rw [v.map_eq_of_sub_lt (hlt.trans_le hkey)]
-  exact (pow_le_pow_left₀ (zero_le _) (hα0 α (Finset.mem_univ α)) p).trans hkey
+  exact (pow_le_pow_left₀ zero_le (hα0 α (Finset.mem_univ α)) p).trans hkey
 
 end Basis
 
@@ -825,13 +832,13 @@ theorem isOrthonormalPBasis_uj (hW : IsQuotientPolydisc w p W) :
       ((Finset.le_sup (f := fun β => (v.comap B.Kj.subtype) (a β ^ p * ∏ i, B.uj i ^ (β i : ℕ)))
         (Finset.mem_univ α)).trans h1.symm.le)
     have h3 : (a α : Q) = 0 := by
-      have := le_antisymm h2 (zero_le _)
+      have := le_antisymm h2 zero_le
       rwa [pow_eq_zero_iff hp.out.ne_zero, Valuation.zero_iff] at this
     have h4 : a α = 0 := Subtype.ext h3
     exact Subtype.ext (by rw [← ha, h4, map_zero]; rfl)
   · refine Submodule.eq_top_iff'.2 fun x => ?_
     obtain ⟨a, ha, hx⟩ := B.isPCombination_of_mem hW0 hb hfree x.2
-    refine Submodule.mem_span_range_iff_exists_fun.2
+    refine (Submodule.mem_span_range_iff_exists_fun _).2
       ⟨fun α => ⟨frobenius B.Kj p ⟨a α, ha α⟩, RingHom.mem_fieldRange.2 ⟨_, rfl⟩⟩, ?_⟩
     apply Subtype.ext
     rw [hx]
