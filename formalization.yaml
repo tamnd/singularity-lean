@@ -82229,6 +82229,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the input O6beta gives RC(l prime, U prime, psi prime) by forgetting the factorization of g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.eq_of_absVal_mul_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6v. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6, the value transcendental branch: if no positive power of |u| lies in the value group of l, two non-zero terms G_i u^i and G_j u^j over l with the same absolute value have i = j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isGaussTuple_of_pow_notMem_valueSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6v. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6, the value transcendental branch: if no positive power of |u| lies in the value group of l, then u is a Gauss element over l of radius |u|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.eq_zero_of_absVal_mul_zpow_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6v. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6, the value transcendental branch: if no positive power of |u| lies in the value group of l, then no g u^n with g in l and n non-zero has absolute value 1 (Case 1 of Proposition 13.2.4). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.hasMonomialDenominators_adjoin_insert_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6v. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6, the value transcendental branch: monomial denominators over A[u] give monomial denominators over A[u + c] when u + c lies in the ring and a monomial d in A has c d in A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.termSet
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6v. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6, the value transcendental branch: the finite set of the non-zero terms G_i u^i of finitely many polynomials over l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_termSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6v. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6, the value transcendental branch: a non-zero term G_i u^i of a polynomial in the set lies in its term set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_toricChart_gaussChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6v. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6, the value transcendental branch: Steps 7 and 8 of Proposition 13.2.4 in Case 1 over a given monomial chart S: a toric refinement of gaussChart S u is a monomial chart of l(u), keeps monomial denominators, makes u and the P(u) with monomial coefficients monomials, and makes given monomials of S adapted. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_isResolvingChart_of_valueTranscendental
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6v. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6, the value transcendental branch: if no positive power of |U - c_0| lies in the value group of l, and the coefficients of psi(Y + c_0) and of P_gamma with gamma = P_gamma(U - c_0), the elements of Psi and c_0 are monomials of S, then a toric refinement of the chart with the new monomial coordinate U - c_0 is a resolving chart for (l, U, psi; A, Psi) with a monomial beta, |beta| < epsilon and gamma / beta in its ring; no exchange is needed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.HasMonomialMultiple.sub'
       kind: theorem
       status: proved
