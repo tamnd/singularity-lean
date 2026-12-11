@@ -100001,3 +100001,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The value of a composition of series at a point of the open unit polydisc is the value of the outer series at the values of the inner family, over a spherically complete field.'
+    - name: Singularity.IsLargeValuedField.infinite_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9b of the plan for the proof of Statement F. The residue field of a large valued field is infinite: the elements of its uncountable set and their differences have absolute value 1, so their residues are distinct. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_valuation_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9b of the plan for the proof of Statement F. Over a large valued field, a polynomial with integral coefficients, one of absolute value 1, has absolute value 1 at some point with coordinates of absolute value 1, by reduction to the infinite residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_lt_valuation_hasValueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9b of the plan for the proof of Statement F. Over a large valued field, below the sup norm of a bounded series in finitely many variables lies the absolute value of a value of the series at a point of the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.unitNorm_le_of_forall_hasValueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9b of the plan for the proof of Statement F. Over a large valued field, the sup norm of a bounded series in finitely many variables is at most every bound of the absolute values of its values on the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
