@@ -108,10 +108,12 @@ theorem slice_mul {q : ℕ} (hq : 0 < q) {i : σ →₀ ℕ} (hi : ∀ s, i s < 
       simp only [Finsupp.smul_apply, smul_eq_mul] at h
       exact Nat.eq_of_mul_eq_mul_left hq h
   · intro y hy
-    rw [Finset.mem_coe, Finset.mem_antidiagonal] at hy ⊢
-    rw [add_assoc, ← smul_add, hy]
+    have hy' := Finset.HasAntidiagonal.mem_antidiagonal.1 (Finset.mem_coe.1 hy)
+    refine Finset.mem_coe.2 (Finset.HasAntidiagonal.mem_antidiagonal.2 ?_)
+    show i + q • y.1 + q • y.2 = i + q • m
+    rw [add_assoc, ← smul_add, hy']
   · rintro ⟨U, V⟩ hUV hne
-    rw [Finset.mem_coe, Finset.mem_antidiagonal] at hUV
+    have hUV := Finset.HasAntidiagonal.mem_antidiagonal.1 (Finset.mem_coe.1 hUV)
     by_contra hF
     have hV : ∀ s, q ∣ V s := fun s => by
       by_contra hs
@@ -138,7 +140,7 @@ theorem slice_mul {q : ℕ} (hq : 0 < q) {i : σ →₀ ℕ} (hi : ∀ s, i s < 
       generalize q * m s = M at e1 h5 ⊢
       omega
     refine hne ⟨(m - b, b), ?_, ?_⟩
-    · rw [Finset.mem_coe, Finset.mem_antidiagonal]
+    · refine Finset.mem_coe.2 (Finset.HasAntidiagonal.mem_antidiagonal.2 ?_)
       ext s
       rw [Finsupp.add_apply, Finsupp.tsub_apply]
       have := (key s).1
@@ -163,7 +165,7 @@ end Slice
 
 section Cross
 
-variable {σ F Q : Type*} [Fintype σ] [Field F] [Field Q] {vF : Valuation F ℝ≥0}
+variable {σ F Q : Type*} [Field F] [Field Q] {vF : Valuation F ℝ≥0}
   {v : Valuation Q ℝ≥0}
 
 /-- Slices of bounded series are bounded. -/
@@ -217,10 +219,10 @@ theorem le_valuation_sliceR_zero {q : ℕ} (hq : 0 < q) (x : unitBoundedSubring 
         rw [coe_sliceR, coeff_slice, zero_add, ← e]
       rw [← hc]
       exact valuation_coeff_le_of_isometric ψ hψ _ _
-    · push_neg at ht
+    · rw [not_forall] at ht
       obtain ⟨s, hs⟩ := ht
       rw [hx t s hs, map_zero]
-      exact zero_le _
+      exact zero_le
 
 include hψ in
 /-- **The cross bound.** Let `A` and `B` have coefficients only at multiples of `q`, with
@@ -235,7 +237,7 @@ theorem valuation_cross_le {q : ℕ} (hq : 0 < q) {i i' : σ →₀ ℕ} (hi : �
   have key : sliceR q 0 B * (sliceR q i f * sliceR q i' g - sliceR q i' f * sliceR q i g) =
       sliceR q i (f * B - A * g) * sliceR q i' g - sliceR q i' (f * B - A * g) * sliceR q i g := by
     apply Subtype.ext
-    simp only [Subring.coe_mul, Subring.coe_sub, coe_sliceR]
+    simp only [MulMemClass.coe_mul, AddSubgroupClass.coe_sub, coe_sliceR]
     rw [slice_sub, slice_sub, slice_mul hq hi _ _ hB, slice_mul hq hi' _ _ hB, mul_comm A.1 g.1,
       slice_mul hq hi _ _ hA, slice_mul hq hi' _ _ hA]
     ring
@@ -260,19 +262,19 @@ theorem valuation_cross_le {q : ℕ} (hq : 0 < q) {i i' : σ →₀ ℕ} (hi : �
   have hT : v (ψ (sliceR q i f * sliceR q i' g - sliceR q i' f * sliceR q i g)) ≤
       δ * v (ψ g) ^ 2 := by
     by_contra hlt
-    push_neg at hlt
+    rw [not_le] at hlt
     have : δ * v (ψ g) ^ 2 * v (ψ B) < v (ψ (sliceR q 0 B)) *
         v (ψ (sliceR q i f * sliceR q i' g - sliceR q i' f * sliceR q i g)) :=
       calc δ * v (ψ g) ^ 2 * v (ψ B)
           < v (ψ (sliceR q i f * sliceR q i' g - sliceR q i' f * sliceR q i g)) * v (ψ B) :=
             mul_lt_mul_of_pos_right hlt hpos
         _ ≤ v (ψ (sliceR q i f * sliceR q i' g - sliceR q i' f * sliceR q i g)) *
-            v (ψ (sliceR q 0 B)) := mul_le_mul_left' hle _
+            v (ψ (sliceR q 0 B)) := mul_le_mul_of_nonneg_left hle zero_le
         _ = _ := mul_comm _ _
     exact absurd h1 (not_le.2 this)
   have hc := valuation_coeff_le_of_isometric ψ hψ
     (sliceR q i f * sliceR q i' g - sliceR q i' f * sliceR q i g) 0
-  simp only [Subring.coe_mul, Subring.coe_sub, coe_sliceR] at hc
+  simp only [MulMemClass.coe_mul, AddSubgroupClass.coe_sub, coe_sliceR] at hc
   rw [coeff_zero_eq_constantCoeff_apply, map_sub, map_mul, map_mul, constantCoeff_slice,
     constantCoeff_slice, constantCoeff_slice, constantCoeff_slice] at hc
   exact hc.trans hT
@@ -282,7 +284,7 @@ include hψ in
 theorem exists_coeff_gt {g : unitBoundedSubring σ vF} (hg : ψ g ≠ 0) {δ : ℝ≥0} (hδ : δ < 1) :
     ∃ i, δ * v (ψ g) < vF (coeff i g.1) := by
   by_contra h
-  push_neg at h
+  simp only [not_exists, not_lt] at h
   have hle := valuation_le_of_forall_coeff_le ψ hψ g h
   have hpos : 0 < v (ψ g) := pos_iff_ne_zero.2 ((v.ne_zero_iff).2 hg)
   exact absurd hle (not_le.2 (mul_lt_of_lt_one_left hpos hδ))
@@ -299,16 +301,16 @@ theorem valuation_div_sub_C_lt_one {f g : unitBoundedSubring σ vF} (hg : ψ g �
   set c := coeff i₀ f.1 / coeff i₀ g.1 with hc
   set Cc : unitBoundedSubring σ vF := ⟨C c, isUnitBounded_C c⟩ with hCc
   have hpos : 0 < v (ψ g) := pos_iff_ne_zero.2 ((v.ne_zero_iff).2 hg)
-  have hgi₀ : 0 < vF (coeff i₀ g.1) := lt_of_le_of_lt zero_le' hi₀
+  have hgi₀ : 0 < vF (coeff i₀ g.1) := lt_of_le_of_lt zero_le hi₀
   have hg0 : coeff i₀ g.1 ≠ 0 := (vF.ne_zero_iff).1 hgi₀.ne'
   have e : ψ f / ψ g - ψ Cc = ψ (f - Cc * g) / ψ g := by
-    rw [map_sub, map_mul, sub_div, mul_div_assoc, div_self hg, mul_one]
+    rw [map_sub, map_mul, _root_.sub_div, mul_div_assoc, div_self hg, mul_one]
   have hbound : v (ψ (f - Cc * g)) ≤ δ * v (ψ g) ^ 2 / vF (coeff i₀ g.1) :=
     valuation_le_of_forall_coeff_le ψ hψ _ fun t => by
       rw [le_div_iff₀ hgi₀, ← map_mul]
       have e2 : coeff t (f - Cc * g).1 * coeff i₀ g.1 =
           -(coeff i₀ f.1 * coeff t g.1 - coeff t f.1 * coeff i₀ g.1) := by
-        simp only [Subring.coe_sub, Subring.coe_mul, hCc, map_sub, coeff_C_mul, hc]
+        simp only [AddSubgroupClass.coe_sub, MulMemClass.coe_mul, hCc, map_sub, coeff_C_mul, hc]
         field_simp
         ring
       rw [e2, Valuation.map_neg]
@@ -407,8 +409,8 @@ theorem exists_sub_Kj_lt_one {z : E.Q} (hz : z ∈ L.KKj) {δ : ℝ≥0} (hδ : 
       have h2 : E.val (z - y ^ p ^ N) ≤ δ₀ := hzy.trans hδδ₀
       have h3 : E.val (y ^ p ^ N - (L.ζHom a / L.ζHom b) ^ p ^ N) ≤ δ₀ := by
         rw [← sub_pow_expChar_pow, map_pow]
-        exact (pow_le_of_le_one zero_le' (hab.le.trans hhalf.le) (pow_ne_zero _ hp.out.ne_zero)).trans
-          (hab.le.trans h12)
+        exact (pow_le_of_le_one zero_le (hab.le.trans hhalf.le)
+          (pow_ne_zero _ hp.out.ne_zero)).trans (hab.le.trans h12)
       have e : L.ζHom f / L.ζHom g - (L.ζHom a / L.ζHom b) ^ p ^ N =
           (L.ζHom f / L.ζHom g - z) + (z - y ^ p ^ N) +
             (y ^ p ^ N - (L.ζHom a / L.ζHom b) ^ p ^ N) := by ring
@@ -417,12 +419,14 @@ theorem exists_sub_Kj_lt_one {z : E.Q} (hz : z ∈ L.KKj) {δ : ℝ≥0} (hδ : 
     have e : L.ζHom f * L.ζHom b ^ p ^ N - L.ζHom a ^ p ^ N * L.ζHom g =
         (L.ζHom f / L.ζHom g - (L.ζHom a / L.ζHom b) ^ p ^ N) *
           (L.ζHom g * L.ζHom b ^ p ^ N) := by
-      field_simp
+      have hbq : L.ζHom b ^ p ^ N ≠ 0 := pow_ne_zero _ hb
+      rw [div_pow, div_sub_div _ _ hg hbq, div_mul_eq_mul_div, eq_div_iff (mul_ne_zero hg hbq)]
       ring
     rw [e, map_mul, map_mul]
     calc E.val (L.ζHom f / L.ζHom g - (L.ζHom a / L.ζHom b) ^ p ^ N) *
           (E.val (L.ζHom g) * E.val (L.ζHom b ^ p ^ N))
-        ≤ δ₀ * (E.val (L.ζHom g) * E.val (L.ζHom b ^ p ^ N)) := mul_le_mul_right' hd _
+        ≤ δ₀ * (E.val (L.ζHom g) * E.val (L.ζHom b ^ p ^ N)) :=
+          mul_le_mul_of_nonneg_right hd zero_le
       _ = δ₀ * E.val (L.ζHom g) * E.val (L.ζHom b ^ p ^ N) := by ring
   have hcl := valuation_div_sub_C_lt_one L.ζHom L.valuation_ζHom hg hi₀ hcross
   rw [L.ζHom_C] at hcl
@@ -443,7 +447,7 @@ theorem residuePerfectCore : L.ResiduePerfectCore := by
   have hw : ∀ N, y (S.a + N) ^ p ^ S.a ∈ L.KKj := fun N => L.pow_mem_KKj (hyKK _)
   have hw1 : E.val (y (S.a + e) ^ p ^ S.a) ≤ 1 := by
     rw [map_pow]
-    exact pow_le_one₀ zero_le' (hy1 _)
+    exact pow_le_one₀ zero_le (hy1 _)
   have hxw : ∀ N, E.val (x - (y (S.a + N) ^ p ^ S.a) ^ p ^ N) ≤ δ := fun N => by
     rw [← pow_mul, ← pow_add]
     exact hy _
@@ -453,7 +457,7 @@ theorem residuePerfectCore : L.ResiduePerfectCore := by
   have hδ'e : δ' ^ p ^ e = δ := NNReal.rpow_inv_natCast_pow δ hpe
   obtain ⟨c, hcKj, hc⟩ := L.exists_sub_Kj_lt_one (hw e) hδ'1 fun N =>
     ⟨y (S.a + (e + N)) ^ p ^ S.a, hw _, by
-      rw [← pow_le_pow_iff_left₀ zero_le' zero_le' hpe, hδ'e, ← map_pow, sub_pow_expChar_pow]
+      rw [← pow_le_pow_iff_left₀ zero_le zero_le hpe, hδ'e, ← map_pow, sub_pow_expChar_pow]
       have e1 : ((y (S.a + (e + N)) ^ p ^ S.a) ^ p ^ N) ^ p ^ e =
           (y (S.a + (e + N)) ^ p ^ S.a) ^ p ^ (e + N) := by
         rw [← pow_mul, ← pow_add, add_comm N e]
@@ -480,12 +484,12 @@ theorem residuePerfectCore : L.ResiduePerfectCore := by
   have h1 : E.val (x - (y (S.a + e) ^ p ^ S.a) ^ p ^ e) < 1 := (hxw e).trans_lt hδ
   have h2 : E.val ((y (S.a + e) ^ p ^ S.a) ^ p ^ e - c ^ p ^ e) < 1 := by
     rw [← sub_pow_expChar_pow, map_pow]
-    exact pow_lt_one₀ zero_le' hc hpe
+    exact pow_lt_one₀ zero_le hc hpe
   have h3 : E.val (c ^ p ^ e - ∑ i, cc i ^ p ^ e * dd i) < 1 := by
     rw [hpow, ← Finset.sum_sub_distrib]
     refine E.val.map_sum_lt one_ne_zero fun i _ => ?_
     rw [← mul_sub, map_mul, map_pow]
-    exact (mul_le_of_le_one_left zero_le' (pow_le_one₀ zero_le' (hcc1 i))).trans_lt (hdd i)
+    exact (mul_le_of_le_one_left zero_le (pow_le_one₀ zero_le (hcc1 i))).trans_lt (hdd i)
   have e1 : x - ∑ i, cc i ^ p ^ e * dd i = (x - (y (S.a + e) ^ p ^ S.a) ^ p ^ e) +
       ((y (S.a + e) ^ p ^ S.a) ^ p ^ e - c ^ p ^ e) + (c ^ p ^ e - ∑ i, cc i ^ p ^ e * dd i) := by
     ring
@@ -505,7 +509,7 @@ theorem levelTowerResiduePerfectCore : LevelTowerResiduePerfectCore k p := by
   intro K _ _ _ v n t s j hj P _ _ w η κ S W β _ E _ L
   have hp : p.Prime :=
     (expChar_is_prime_or_one E.Q p).resolve_right (CharP.char_ne_one K p)
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   exact L.residuePerfectCore
 
 end Step
