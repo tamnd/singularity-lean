@@ -99429,6 +99429,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3b part 3, torus invariance of push-forwards from a normalized blowup: the step s times compositeIdeal of s, J and d is invariant, as a product of invariant ideals. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.apply_genericPoint_of_preservesGenericPoints
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: a morphism of integral schemes that preserves generic points maps the generic point of the source to the generic point of the target. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isIso_stalkMap_of_isIso_morphismRestrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: a morphism that is an isomorphism over an open set U is an isomorphism on the stalks at the points over U. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.bijective_stalkSpecializes_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: the map of stalks along the specialization given by an equality of points is bijective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.functionFieldMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: the map of function fields along a morphism of integral schemes that maps the generic point to the generic point, the map of stalks at the generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.functionFieldMap_comp_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: the map of function fields extends the map of local rings at every point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.functionFieldMap_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: the map of function fields extends the map of local rings at every point, elementwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.bijective_functionFieldMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: if the map of stalks at the generic point is an isomorphism, the map of function fields is bijective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.apply_genericPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: a normalized blowup maps the generic point to the generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.isIso_stalkMap_genericPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: a normalized blowup along an ideal with nowhere dense support of an integral locally Noetherian scheme with integrally closed local rings is an isomorphism on the stalks at the generic point, which lies off the support. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.functionFieldEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: the isomorphism of the function fields of a normalized blowup and of its target. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.functionFieldEquiv_comp_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: the isomorphism of function fields extends the maps of local rings. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.functionFieldEquiv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: the isomorphism of function fields extends the maps of local rings, elementwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.liftSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: the transport map e o theta o e inverse of a ring map theta into power series along a ring isomorphism e. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.liftSeries_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: the transported map extends theta, its value at e q is theta q with e applied to the coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.constantCoeff_liftSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, the function field of a normalized blowup: the transported map has constant term the identity if theta has. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.isStable_of_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 1, stability from a normalized blowup: an invariant ideal J with support in the boundary is stable if every flow is integral of a level N for which g to the N m times the m-th coefficient of the lifted flow at every germ of J O_Z is integral over J O_Z, since every point of the link is the restriction of a point of the link of the blowup and the bound descends along the map of function fields. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.coeffsIn_mul_of_forall
       kind: theorem
       status: proved
