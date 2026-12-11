@@ -100305,3 +100305,47 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-9b of the plan for the proof of Statement F. Over a large valued field, the sup norm of a bounded series in finitely many variables is at most every bound of the absolute values of its values on the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.substBounded
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9c of the plan for the proof of Statement F. Substitution of a family with integral coefficients and constant terms 0, as a ring map on the series bounded on the closed unit polydisc.'
+    - name: Singularity.Polydisc.translate
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9c of the plan for the proof of Statement F. The translate of a bounded series at a point given by a ring map psi: the ring map sending f to the sum over I of psi(D^(I) f) X^I, which is f(x + X) at the point x.'
+    - name: Singularity.Polydisc.translateFamily
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9c of the plan for the proof of Statement F. The translates f(x + X) - f(x) of a family of bounded series at a point, with constant terms 0.'
+    - name: Singularity.Polydisc.IsContractiveEval
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9c of the plan for the proof of Statement F. A point psi on the bounded series is contractive: |psi(f)| is at most the sup norm of f and at least the absolute value of the constant term of f.'
+    - name: Singularity.Polydisc.ringHom_unitBounded_ext
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9c of the plan for the proof of Statement F. Over a perfect field of characteristic p, two ring maps from the bounded series to power series with the same constant terms that agree on the variables are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.translate_substBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9c of the plan for the proof of Statement F. The chain rule for translates: the translate of f(G) at x is the translate of f at G(x) composed with the translates G(x + X) - G(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.translateFamily_substBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9c of the plan for the proof of Statement F. The chain rule for the translates of families of bounded series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.translateFamily_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9c of the plan for the proof of Statement F. In characteristic p the translates of an Artin-Schreier substitution at every point are the same substitution with pi replaced by its value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsContractiveEval.comp_substBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9c of the plan for the proof of Statement F. A contractive point composed with a substitution with integral coefficients and constant terms 0 is contractive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsContractiveEval.hasIntegralCoeffs_translateFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9c of the plan for the proof of Statement F. The translates of a family with integral coefficients at a contractive point have integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsContractiveEval.valuation_det_translateFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9c of the plan for the proof of Statement F. At a contractive point, the translates of a family with integral coefficients whose linear part has determinant of absolute value 1 again have a linear part with determinant of absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
