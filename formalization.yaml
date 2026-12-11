@@ -2535,6 +2535,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: over a large valued field of characteristic p, a bounded series whose values on the open unit polydisc are invariant under the translations x -> x + pi c e_a is H(AS) for the Artin-Schreier substitution AS and a bounded series H of sup norm at most that of G.'
+    - name: Singularity.Model.fibrePoint
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii, lemma F2: the point in n variables with base coordinates a and fibre coordinates y.'
+    - name: Singularity.Model.inOpenUnitPolydisc_fibrePoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii, lemma F2: the point with base and fibre coordinates in the open unit polydisc lies in the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.pointMonomial_fibrePoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii, lemma F2: the monomial of exponent J + I at the point (a, y) is a^J y^I. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsUnitBounded.frameCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii, lemma F2: the coefficient series of a bounded series in the base variables are bounded, with sup norm at most that of the series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.HasValueAt.restrictFibreAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii, lemma F2: over a spherically complete field, a value of a bounded series F at the point (a, y) of the open unit polydisc is the value at y of the restriction of F to the fibre over a, since the terms c_(J+I) a^J y^I tend to 0 and their sum can be taken over J first. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.isUnitBounded_restrictFibreAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii, lemma F2: over a spherically complete field, the restriction of a bounded series to the fibre over a point of the open unit polydisc is bounded, with sup norm at most that of the series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.unitNorm_restrictFibreAt_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii, lemma F2: over a large valued field, the sup norm of the restriction of a bounded series F to the fibre over a point a of the open unit polydisc is at most N exactly when every value of F at a point (a, y) of the open unit polydisc has absolute value at most N. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Hull.BigIsometricExtension.trans
       kind: definition
       status: proved
