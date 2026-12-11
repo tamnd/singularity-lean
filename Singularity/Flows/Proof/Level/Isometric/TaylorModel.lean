@@ -9,7 +9,7 @@ import Singularity.Flows.Proof.Level.Isometric.TaylorVirtual
 /-!
 # The model over the generic embedding
 
-This file is part 5 of step F26-2 of item F26 of the plan for Statement F (issue #1434), the step
+This file is parts 5 and 6 of step F26-2 of item F26 of the plan for Statement F (issue #1434), the step
 `Singularity.Model.ExistsTaylorData`. The Taylor data of the input
 `Singularity.Model.ExistsIsometricLevel` (paragraph *The inputs at one level.* of the subsection
 "The descent on levels" of Section 19.3) contain a model `S'` over the generic embedding `η'`,
@@ -27,6 +27,12 @@ the `Φ'(h)` is `Singularity.Model.LevelTower.isVirtualCoordinates_of_coeff` (st
 * `Singularity.Model.LevelTower.ΦM`: the expansion `Φ'(h) = tayj(η'(h))` of `M`, a `k`-algebra
   map whose coefficient at `I` is `ξ(D^(I) Φ(h))`.
 * `Singularity.Model.LevelTower.modelM`: the model `S'` over `η'` with virtual coordinates `Φ'`.
+* `Singularity.Model.LevelTower.tayKj_eq_subst_W'M`: on `K'` the Taylor map of `Kj` is `tay'`
+  followed by the substitution of the quotient coordinates `W'_i = tayKj(u_i) - u_i`.
+* `Singularity.Model.LevelTower.baseMap_modelM`: the base map of `S'` factors through `W'` by the
+  bounded series `β'_m = tay'(η'(t_m))`.
+* `Singularity.Model.LevelTower.baseKK_eq_subst`: the base series are the images of `W'` under the
+  substitution of the coordinate change `c`.
 
 ## Proof
 
@@ -37,6 +43,13 @@ orthonormal `p`-basis `uj` of `Kj` with `uj_i = εj_i`, so by the uniqueness of 
 `Kj` is the Taylor map of `Kj` with the base variables put in. The base members `t_m`, `m < j`, lie
 in the base field, so `η'(t_m)` lies in `K' ⊆ Kj`, and `Φ'(t_m)` involves only the base
 variables.
+
+The quotient coordinates of `S'` are `W'_i = tayKj(u_i) - u_i`. Both `tayKj` on `K'` and `tay'`
+followed by the substitution of `W'` are Taylor maps of `K'` for the orthonormal `p`-basis `u`, so
+they agree. Hence the base map `tayKj(η'(t_m))` of `S'` is `W'` substituted into
+`β'_m = tay'(η'(t_m))`, which is bounded on the closed unit polydisc. Applying the coordinate
+change `taylorKK = c ∘ tayj` to `tayKj(u_i) = W'_i + u_i` gives the base series as the images of
+`W'` under `c`.
 -/
 
 open MvPowerSeries NNReal
@@ -225,6 +238,73 @@ theorem coeff_modelM_Φ (h : S.M) (h' : L.modelM.M) (I : Fin n →₀ ℕ)
     (hf : f.1 = hasseDeriv I (S.Φ h)) : coeff I (L.modelM.Φ h') = L.ξ f := by
   obtain rfl : h' = h := Subtype.ext hh
   exact L.coeff_ΦM _ I f hf
+
+/-- The quotient coordinates `W'_i = tayKj(u_i) - u_i` of the model over `η'`: the expansion of
+the quotient coordinates `W` at the generic point. -/
+def W'M (i : Fin j) : MvPowerSeries (Fin j) E.Q :=
+  L.tayKj (Subfield.inclusion L.K'_le_Kj (L.u i)) - C (L.u i : E.Q)
+
+omit [CharP P p] [PerfectRing P p] in
+theorem constantCoeff_W'M (i : Fin j) : constantCoeff (L.W'M i) = 0 := by
+  rw [W'M, map_sub, constantCoeff_tayKj, constantCoeff_C]
+  exact sub_self _
+
+omit [CharP P p] [PerfectRing P p] in
+/-- **The coordinate change from `tay'`.** On `K'` the Taylor map of `Kj` is the Taylor map of
+`K'` followed by the substitution of `W'`. -/
+theorem tayKj_eq_subst_W'M (x : L.K') :
+    L.tayKj (Subfield.inclusion L.K'_le_Kj x) = subst L.W'M (L.tay' x) := by
+  have := L.charP_K'
+  have : CharP E.Q p := (expChar_prime_iff (R := E.Q) hp.out).mp inferInstance
+  exact (L.isOrthonormalPBasis_u.1.1.isRingPBasis).eq_subst_taylorMap L.K'.subtype
+    (θ := L.tayKj.comp (Subfield.inclusion L.K'_le_Kj)) L.constantCoeff_W'M
+    (fun g => L.constantCoeff_tayKj _) (fun i => by
+      rw [RingHom.comp_apply, W'M]
+      change _ = C ((L.u i : L.K') : E.Q) + _
+      ring) x
+
+/-- The factorisation `β'_m = tay'(η'(t_m))` of the base map of the model over `η'`. -/
+def β'M (m : Fin j) : MvPowerSeries (Fin j) E.Q :=
+  L.tay' ⟨L.η' (t (Fin.castLE hj m)), L.η'_t_mem_K' ⟨Fin.castLE hj m, m.2⟩⟩
+
+omit [CharP P p] [PerfectRing P p] in
+/-- The series `β'_m` are bounded on the closed unit polydisc. -/
+theorem isUnitBounded_β'M (m : Fin j) : IsUnitBounded E.val (L.β'M m) :=
+  ⟨E.val (L.η' (t (Fin.castLE hj m))), fun J => by
+    rw [gaussTerm_one]
+    exact_mod_cast L.valuation_coeff_tay'_le _ J⟩
+
+/-- The coefficients of `extendVars hj g` at the base exponents give back `g`. -/
+theorem frameCoeff_extendVars_zero {R : Type*} [Field R] (g : MvPowerSeries (Fin j) R) :
+    frameCoeff hj (extendVars hj g) 0 = g := by
+  ext J
+  change coeff (Finsupp.mapDomain (Fin.castLE hj) J + Finsupp.mapDomain Subtype.val 0)
+    (extendVars hj g) = _
+  rw [Finsupp.mapDomain_zero, add_zero, coeff_extendVars]
+
+/-- **The base map of the model over `η'`** factors through `W'` by the bounded series `β'`. -/
+theorem baseMap_modelM (m : Fin j) :
+    IsUnitBounded E.val (L.β'M m) ∧ L.modelM.baseMap hj m = subst L.W'M (L.β'M m) := by
+  refine ⟨L.isUnitBounded_β'M m, ?_⟩
+  change frameCoeff hj (L.tayj (Subfield.inclusion L.Kj_le_KKj (Subfield.inclusion L.K'_le_Kj
+    ⟨L.η' (t (Fin.castLE hj m)), L.η'_t_mem_K' ⟨Fin.castLE hj m, m.2⟩⟩))) 0 = _
+  rw [tayj_eq_extendVars, tayKj_eq_subst_W'M, frameCoeff_extendVars_zero]
+  rfl
+
+omit [CharP P p] [PerfectRing P p] in
+/-- **The base series through `W'`.** The base series `taylorKK(u_i) - u_i` are the images of
+`W'_i` under the substitution of the coordinate change `c`. -/
+theorem baseKK_eq_subst (i : Fin j) : L.baseKK i = subst L.cKK (extendVars hj (L.W'M i)) := by
+  have ha : HasSubst L.cKK := hasSubst_of_constantCoeff_zero L.constantCoeff_cKK
+  have h1 : L.taylorKK ⟨L.u i, L.K'_le (L.u i).2⟩ = subst L.cKK
+      (L.tayj (Subfield.inclusion L.Kj_le_KKj (Subfield.inclusion L.K'_le_Kj (L.u i)))) :=
+    L.taylorKK_eq_subst_cKK (Subfield.inclusion L.Kj_le_KKj (Subfield.inclusion L.K'_le_Kj (L.u i)))
+      (L.K'_le (L.u i).2)
+  have h2 : L.tayKj (Subfield.inclusion L.K'_le_Kj (L.u i)) = L.W'M i + C (L.u i : E.Q) := by
+    rw [W'M]
+    ring
+  rw [baseKK_eq, sub_eq_iff_eq_add, h1, tayj_eq_extendVars, h2, extendVars_eq_rename,
+    extendVars_eq_rename, map_add, rename_C, subst_add ha, subst_C]
 
 end LevelTower
 

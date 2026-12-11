@@ -2031,6 +2031,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 5: the coefficient of the virtual coordinates of S'' at I is xi of the divided derivative of order I of the virtual coordinates of S.'
+    - name: Singularity.Model.LevelTower.W'M
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 6: the quotient coordinates W''_i = tayKj(u_i) - u_i of the model S'' over the generic embedding, the expansion of the quotient coordinates W at the generic point.'
+    - name: Singularity.Model.LevelTower.tayKj_eq_subst_W'M
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 6: on the field K'' of the base, the Taylor map of Kj is the Taylor map tay'' of K'' followed by the substitution of W'', by the uniqueness of Taylor maps.'
+    - name: Singularity.Model.LevelTower.β'M
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 6: the series beta''_m = tay''(eta''(t_m)) in the base variables, bounded on the closed unit polydisc.'
+    - name: Singularity.Model.LevelTower.baseMap_modelM
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 6: the base map of the model S'' over the generic embedding is W'' substituted into the bounded series beta''.'
+    - name: Singularity.Model.LevelTower.baseKK_eq_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 6: the base series taylorKK(u_i) - u_i are the images of W''_i under the substitution of the coordinate change c from the Taylor map of KKj to the Taylor map of KK.'
     - name: Singularity.IsImmediateSubfield
       kind: definition
       status: proved
