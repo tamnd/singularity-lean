@@ -101561,6 +101561,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3c) part 2 of the plan for P2 (Proposition 9.3.8(a) of Volume 10, the map of local rings): phi is local and injective, and J O_{Y,y} = phi(J O_{Z,x}) O_{Y,y} for every ideal sheaf J of X. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.seminorm_germ_ofStalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3c) part 1 of the plan for P2 (Proposition 9.3.8(b) of Volume 10, the Gauss seminorms along the map of local rings): for a seminorm eta at most 1 on the local ring at x and a section s over an open set V containing x and the centre of ofStalk x eta, the seminorm of ofStalk x eta on the germ of s at its centre is eta of the germ of s at x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussPointOnLink.point_toBethPoint_eq_gaussBeth
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3c) part 1 of the plan for P2 (Proposition 9.3.8(b) of Volume 10, the Gauss seminorms along the map of local rings): the Gauss point of a GaussPointOnLink at an admissible ideal good at w is the Gauss point gaussBeth of any choice of data at w, since both have the same values on ideal sheaves. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussChoice.gaussSeminorm_stalkHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3c) part 1 of the plan for P2 (Proposition 9.3.8(b) of Volume 10, the Gauss seminorms along the map of local rings): if the Gauss points of c1 and c2 agree, then eta1(phi g) = eta2(g) for the Gauss seminorms and every g in the local ring of Z at x, where phi is the map of Proposition 9.3.8(a). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel
       kind: definition
       status: proved
