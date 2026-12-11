@@ -2258,11 +2258,11 @@ status:
     - name: Singularity.Model.ExistsOrthonormalFrame
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F28: level data preserving orthonormality have an orthonormal flag frame.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F28: level data preserving orthonormality have an orthonormal flag frame, unless (K, v) has a separating flow. Restated (R0): over perfect k and for s < n, which every call site in the descent provides; true over perfect k whenever Statement F is. The conclusion was weakened from a frame alone, which forces a residue condition that LevelData does not give.'
     - name: Singularity.Model.FlowOfNotWound
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F41: an orthonormal flag frame of level data that is not wound gives a separating flow.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F41: an orthonormal flag frame of level data that is not wound gives a separating flow. Restated (R0): over perfect k and for s < n, which every call site in the descent provides; true over perfect k whenever Statement F is.'
     - name: Singularity.Model.DeckPropertiesAtLevels
       kind: definition
       status: proved
@@ -2270,7 +2270,7 @@ status:
     - name: Singularity.Model.FlowOfInfiniteDecks
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F31: infinitely many deck transformations of S0 at level data of the kind top give a separating flow.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F31: infinitely many deck transformations of S0 at level data of the kind top give a separating flow. Restated (R0): over perfect k and for s < n, which every call site in the descent provides; true over perfect k whenever Statement F is.'
     - name: Singularity.Model.InvLevelOfDeckFinite
       kind: definition
       status: proved
@@ -2286,7 +2286,7 @@ status:
     - name: Singularity.Model.WoundDichotomy
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F36: a wound frame of level data of the kind flat at level j + 1 gives a separating flow or a model at level j.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F36: a wound frame of level data of the kind flat at level j + 1 gives a separating flow or a model at level j. Restated (R0): over perfect k; true over perfect k whenever Statement F is.'
     - name: Singularity.Model.NotWoundAtEnd
       kind: definition
       status: proved
