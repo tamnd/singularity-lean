@@ -1091,6 +1091,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 1: for p > 1 and 0 < |pi| < 1 every power series model at level j has fibre hull data for pi. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.BoxEq
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 2: two power series agree in the box q when they have the same coefficient at every monomial whose exponents are less than q.'
+    - name: Singularity.Model.boxEq_pow_frobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 2: in characteristic p the power f^(p^N) agrees in the box p^N with the constant f(0)^(p^N).'
+    - name: Singularity.Model.boxEq_linExt_of_boxEq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 2: when F is spanned over its q-th powers by at most q^n elements, q = p^N, and every polynomial agrees in the box q with a combination of virtual coordinates, agreement in the box passes from the combinations of Phi to the same combinations of Phi prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.exists_subst_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 2: the key lemma: given the p-degree bound on F, every k-algebra map with the constant terms of virtual coordinates Phi is a substitution of Phi by series with constant term 0, whose coefficients are at most rho when the nonconstant coefficients of the map are at most rho |eta(h)|. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
