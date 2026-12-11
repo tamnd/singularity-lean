@@ -120,6 +120,7 @@ import Singularity.Frames.CubeInvariants
 import Singularity.Frames.ClassBlowup
 import Singularity.Frames.ClassChart
 import Singularity.Frames.ClassIdeal
+import Singularity.Frames.ClassSplit
 import Singularity.Frames.ClosureFrame
 import Singularity.Frames.StableClosedSubset
 import Singularity.Frames.LocalBox
