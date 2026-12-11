@@ -81921,6 +81921,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the input O6beta gives RC(l prime, U prime, psi prime) by forgetting the factorization of g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.HasMonomialMultiple.sub'
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: elements with a monomial multiplier in E are closed under differences. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.HasMonomialMultiple.div
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: a quotient p / q by a nonzero monomial q, with p and q having monomial multipliers, has a monomial multiplier; used for the recentring constant c prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.hasMonomialMultiple_zMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: a Laurent monomial in the monomial coordinates of S has a monomial multiplier in E when these coordinates are nonzero monomials of the chart lying in E. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.hasMonomialMultiple_adjMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the monomials u^a x^b, among them zeta, have monomial multipliers in E when u is a nonzero monomial with a monomial multiplier and the coordinates of S are nonzero monomials in E. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.hasMonomialMultiple_exchangedCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the generators x prime, x_2, ..., x_r, y, W of the exchanged field have monomial multipliers in E, negative exponents of x prime = u^A x_m^B included. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.hasMonomialMultiple_of_mem_adjoin_exchangedCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: every element of k[theta_1, x prime, x_2, ..., x_r, y, W] has a monomial multiplier in E when theta_1 has one. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.hasMonomialDenominators_of_hasMonomialMultiple
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: Lemma 13.2.1(a) across the exchange: a chart with monomial denominators over A double prime [U prime, Z] has monomial denominators over E when E lies in its ring and U prime, Z and the elements of A double prime have monomial multipliers in E. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.isUnitHenselDatumRoot_comp_X_add_C
       kind: theorem
       status: proved
