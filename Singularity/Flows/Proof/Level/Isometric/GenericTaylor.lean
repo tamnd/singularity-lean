@@ -133,9 +133,14 @@ variable {σ P : Type*} [Fintype σ] [Field P] (w : Valuation P ℝ≥0)
 `|(D^(I) f)_J| ≤ |f_(J + I)|`. -/
 theorem valuation_coeff_hasseDeriv_le (I J : σ →₀ ℕ) (f : MvPowerSeries σ P) :
     w (coeff J (hasseDeriv I f)) ≤ w (coeff (J + I) f) := by
+  have h : ∀ m : ℕ, w (m : P) ≤ 1 := fun m => by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [Nat.cast_succ]
+      exact (w.map_add _ _).trans (max_le ih w.map_one.le)
   rw [coeff_hasseDeriv, map_mul, map_prod]
-  exact mul_le_of_le_one_left zero_le
-    (Finset.prod_le_one fun _ _ => Arc.valuation_natCast_le_one (w := w) _)
+  exact mul_le_of_le_one_left zero_le (Finset.prod_le_one fun _ _ => h _)
 
 variable {w}
 
@@ -181,14 +186,15 @@ variable {σ P : Type*} [Fintype σ] [DecidableEq σ] [Field P] {w : Valuation P
 
 omit [Fintype σ] [DecidableEq σ] [Fact p.Prime] [PerfectRing P p] in
 theorem charP_unitBoundedSubring : CharP (unitBoundedSubring σ w) p :=
-  haveI : CharP (MvPowerSeries σ P) p :=
+  have : CharP (MvPowerSeries σ P) p :=
     charP_of_injective_ringHom (C_injective (σ := σ) (R := P)) p
-  charP_of_injective_ringHom (f := (unitBoundedSubring σ w).subtype) Subtype.val_injective p
+  CharP.subring' _ p _
 
 /-- The exponent `c ∈ {0, …, p - 1}^σ` as a finitely supported function. -/
 def finExponent (c : σ → Fin p) : σ →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun l => (c l : ℕ)
 
+omit [DecidableEq σ] [Fact p.Prime] [CharP P p] [PerfectRing P p] in
 theorem prod_X_pow_eq_monomial (c : σ → Fin p) :
     ∏ l, (X l : MvPowerSeries σ P) ^ (c l : ℕ) = monomial (finExponent c) 1 := by
   simp_rw [X_pow_eq]
@@ -206,10 +212,12 @@ variable (p) in
 def coeffPart (c : σ → Fin p) (f : MvPowerSeries σ P) : MvPowerSeries σ P :=
   fun u => coeff (p • u + finExponent c) f
 
+omit [DecidableEq σ] [Fact p.Prime] [CharP P p] [PerfectRing P p] in
 theorem coeff_coeffPart (c : σ → Fin p) (f : MvPowerSeries σ P) (u : σ →₀ ℕ) :
     coeff u (coeffPart p c f) = coeff (p • u + finExponent c) f :=
   rfl
 
+omit [DecidableEq σ] in
 theorem coeff_pthRootPart (c : σ → Fin p) (f : MvPowerSeries σ P) (u : σ →₀ ℕ) :
     coeff u (pthRootPart p c f) = (frobeniusEquiv P p).symm (coeff (p • u + finExponent c) f) :=
   rfl
@@ -306,7 +314,7 @@ omit [Fintype σ] in
 theorem map_subtype_injective :
     Function.Injective (MvPowerSeries.map (σ := σ) (unitBoundedSubring σ w).subtype) := by
   intro F G h
-  ext I
+  refine MvPowerSeries.ext fun I => ?_
   exact Subtype.ext (by simpa only [coeff_map, Subring.coe_subtype] using congrArg (coeff I) h)
 
 theorem map_subtype_hasseUnitBoundedFun (f : unitBoundedSubring σ w) :
@@ -378,7 +386,7 @@ theorem ξ_congr {f g : {f : MvPowerSeries (Fin n) P // IsUnitBounded w f}} (h :
 
 /-- The evaluation `ξ` as a ring map to `KKj`. -/
 def ξHomKKj : unitBoundedSubring (Fin n) w →+* L.KKj :=
-  L.ξHom.codRestrict L.KKj fun f => L.ξ_mem_KKj _
+  L.ξHom.codRestrict L.KKj fun _ => L.ξ_mem_KKj _
 
 theorem coe_ξHomKKj (f : unitBoundedSubring (Fin n) w) : (L.ξHomKKj f : E.Q) = L.ξHom f :=
   rfl
@@ -392,7 +400,7 @@ theorem ξHomKKj_X (i : Fin n) : L.ξHomKKj ⟨X i, isUnitBounded_X i⟩ = L.εj
 variable [hp : Fact p.Prime]
 
 theorem charP_KKj : CharP L.KKj p :=
-  (expChar_prime_iff hp.out).mp inferInstance
+  (expChar_prime_iff (R := L.KKj) hp.out).mp inferInstance
 
 /-- The Taylor map `KKj → E[[X]]` of the orthonormal `p`-basis `εj` of `KKj`, with values in power
 series over `E`. -/
@@ -422,9 +430,9 @@ variable [CharP P p] [PerfectRing P p]
 /-- The Taylor map of `KKj` after `ξ` is the expansion `f ↦ ∑_I ξ(D^(I) f) X^I`. -/
 theorem tayj_comp_ξHomKKj :
     L.tayj.comp L.ξHomKKj = (MvPowerSeries.map L.ξHom).comp hasseUnitBounded := by
-  haveI := L.charP_KKj
-  haveI : CharP E.Q p := (expChar_prime_iff hp.out).mp inferInstance
-  haveI : CharP (unitBoundedSubring (Fin n) w) p := charP_unitBoundedSubring
+  have := L.charP_KKj
+  have : CharP E.Q p := (expChar_prime_iff (R := E.Q) hp.out).mp inferInstance
+  have : CharP (unitBoundedSubring (Fin n) w) p := charP_unitBoundedSubring
   refine ringHom_mvPowerSeries_ext_of_mem mem_frobeniusAdjoin_unitBoundedSubring (fun f => ?_)
     fun i => ?_
   · change constantCoeff (L.tayj (L.ξHomKKj f)) =
