@@ -82953,6 +82953,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the charts up and down for one chart without the input O6h-etale. Every monomial chart S of l has an etale generator theta, a root of G, and a residue section theta_1, a root of G_0 (exists_isEtaleResidueSection), for which the conclusion of exists_isResolvingChart_of_chartsUpDownOut holds under its other inputs: O6x (the unimodular exchange), O6beta (the property RC over the exchanged field l prime = k(theta_1, w_1, ..., w_r, y, W)), and the exact form of order N of the reduced polynomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_chartsUpDownOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the charts up and down for one chart without the inputs O6h-etale and O6x. Every monomial chart S of l has an etale generator theta and a residue section theta_1 (exists_isEtaleResidueSection), and for c_0 in R_S with u = U - c_0 nonzero, |u| not in |l^x| and |u|^n in |l^x| for some n > 0 there is a unimodular exchange Bw at u with e > 0 and |(u, x)^a| = 1 exactly for the multiples a of (e, -g) (exists_isUnimodularExchange), for which the conclusion of exists_isResolvingChart_of_chartsUpDownOut holds under its remaining inputs: O6beta (the property RC over the exchanged field l prime = k(theta_1, w_1, ..., w_r, y, W)) and the exact form of order N of the reduced polynomial, with T contained in expansionRing S theta theta_1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.isUnitHenselDatumRoot_comp_X_add_C
       kind: theorem
       status: proved
