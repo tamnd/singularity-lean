@@ -657,16 +657,27 @@ theorem exists_map_eq_of_mul_map_eq (hφ : ∀ a, φ (C_A.mono a) = ε a * C_B.m
         exact hG b (Finset.inl_mem_disjSum.mp hx)
       · rw [Sum.elim_inr, ← hμ]
         exact hF a (Finset.inr_mem_disjSum.mp hx)) hW (h b₀)
-  rw [Finset.sum_filter, Finset.sum_disjSum] at key
-  simp only [Sum.elim_inl, Sum.elim_inr] at key
-  have hzX : z * ∑ b ∈ G with h b = h b₀, (ε b : B) * φ (d b) ∈ C_B.boundaryIdeal := by
-    convert key using 1
-    rw [Finset.sum_eq_zero (s := F) ?_, add_zero, Finset.sum_filter, Finset.mul_sum]
-    · exact Finset.sum_congr rfl fun b _ => by split_ifs <;> simp
+  have e2 : ∑ x ∈ G.disjSum F with Sum.elim (fun b => h b) (fun a => h a) x = h b₀,
+      Sum.elim (fun b => z * ((ε b : B) * φ (d b))) (fun a => -((ε a : B) * φ (c a))) x =
+        z * ∑ b ∈ G with h b = h b₀, (ε b : B) * φ (d b) := by
+    rw [Finset.sum_filter, Finset.sum_disjSum, Finset.sum_eq_zero (s := F) ?_, add_zero,
+      Finset.sum_filter, Finset.mul_sum]
+    · refine Finset.sum_congr rfl fun b _ => ?_
+      split_ifs with h1 h2 h2
+      · rfl
+      · exact absurd h1 h2
+      · exact absurd h2 h1
+      · exact mul_zero z
     · intro a ha
-      simp [hne a ha b₀ hb₀G]
+      split_ifs with h1
+      · exact absurd h1 (hne a ha b₀ hb₀G)
+      · rfl
+  have hzX : z * ∑ b ∈ G with h b = h b₀, (ε b : B) * φ (d b) ∈ C_B.boundaryIdeal := by
+    rw [← e2]
+    exact key
   have hprime : C_B.boundaryIdeal.IsPrime :=
-    Ideal.Quotient.isDomain_iff_prime.mp (isDomain_quotient_boundaryIdeal (C := C_B))
+    (Ideal.Quotient.isDomain_iff_prime C_B.boundaryIdeal).mp
+      (isDomain_quotient_boundaryIdeal (C := C_B))
   rcases hprime.mem_or_mem hzX with h1 | h1
   exacts [hz h1, hX h1]
 
