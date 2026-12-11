@@ -23,7 +23,7 @@ import Singularity.Scheme.Reduction
 /-!
 # Gluing in the patching system of a frame from the stable step
 
-This file proves P1 (gluing, Question 11.3.4 of Volume 10 of the handbook) for a frame system `G(A)` of a link frame `A`, in particular for `frameSystemOf`, from a named input, the stable step `LinkFrame.StableStep`. The input is Proposition 9.3.5 of Volume 10 for stable ideals of the cube frames `A_S`, together with the property (BG) below. It is a hypothesis `Prop`, not an axiom.
+This file proves P1 (gluing, Question 11.3.4 of Volume 10 of the handbook) for a frame system `G(A)` of a link frame `A` from a named input, the stable step `LinkFrame.StableStep`. The input is Proposition 9.3.5 of Volume 10 for stable ideals of the cube frames `A_S`, together with the property (BG) below. It is a hypothesis `Prop`, not an axiom. The file `Singularity.Frames.StableStepConstruction` proves the stable step from the chain conditions and a narrower named input, and applies it to `frameSystemOf`.
 
 ## Why the bare sum fails
 
@@ -64,7 +64,7 @@ Where `ψ < x` the inequality `|Q₂ (a^N)^M| < |Q₁ (b^N)^M|` holds by the cho
 * `Singularity.LinkFrame.StableStep`: the stable step with (BG), a hypothesis `Prop`.
 * `Singularity.LinkFrame.CubeFrame.controlsAt_sup_iff_of_stableStep`: the sum of two steps is equivalent to the first one where it has the larger value.
 * `Singularity.LinkFrame.FrameSystem.gluing_of_stableStep`: P1 for a frame system from the stable step.
-* `Singularity.LinkFrame.frameSystemOf_gluing`: P1 for `frameSystemOf` from the stable step.
+* `Singularity.LinkFrame.frameSystemOf_gluing`, P1 for `frameSystemOf`, is in `Singularity.Frames.StableStepConstruction`, which proves the stable step from the chain conditions and a narrower named input.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
@@ -836,13 +836,6 @@ theorem gluing_of_stableStep [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k p
         (w := (F.cube S).rescaleLink (F.cubeLink S z)) hS h.1 h.2
 
 end FrameSystem
-
-/-- **P1** (gluing, Question 11.3.4 of Volume 10 of the handbook) for the patching system `G(A)` of a link frame `A` over an F-finite field of characteristic `p`, for any choice of Gauss points, given `CubeControlBaseChange` and the stable step `StableStep`. -/
-theorem frameSystemOf_gluing [Fact p.Prime] [CharP k p]
-    (G : ∀ S, GaussPointOnLink p (A.cubeFrame S).cubeBoundary) (hk : IsFFiniteField k p)
-    (hB : A.CubeControlBaseChange p) (hstep : A.StableStep p) :
-    (A.frameSystemOf G hk hB).sys.Gluing :=
-  (A.frameSystemOf G hk hB).gluing_of_stableStep hk hstep
 
 end LinkFrame
 
