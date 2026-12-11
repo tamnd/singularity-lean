@@ -1971,6 +1971,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b2a: if the minimal polynomial of an integral element y has a root with a q^n-th power in the base field, q the exponential characteristic, then a q^m-th power of y lies in the base field.'
+    - name: Singularity.Polydisc.valuation_eval_le_one_of_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b2b: a polynomial with integral coefficients has integral values at integral points.'
+    - name: Singularity.Polydisc.valuation_le_one_of_monic
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b2b: a point where a monic polynomial with integral coefficients has absolute value less than 1 is integral.'
+    - name: Singularity.Polydisc.eq_one_or_ringExpChar_resSubfield
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b2b: if a valued field has exponential characteristic p, then p = 1 or the residues of any subfield have exponential characteristic p.'
+    - name: Singularity.Model.LevelTower.K'_le_Kj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b2b: the field K'' of a level tower lies in Kj.'
+    - name: Singularity.Model.LevelTower.pow_mem_KKj_of_mem_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b2b: the p^a-th powers of the elements of K''(eta''(K)) lie in KKj.'
+    - name: Singularity.Model.LevelTower.exists_res_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b2b: the residue of an integral element of Kj has a p^e-th power among the residues of K'', by the basis of Kj over K''.'
+    - name: Singularity.Model.LevelTower.exists_res_pow_ringExpChar_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b2b: the residue of an integral element of Kj has a q^n-th power among the residues of K'', for q the exponential characteristic of these residues.'
+    - name: Singularity.Model.LevelTower.exists_sum_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b2b: for a polynomial mu over Kj and bounded series f and g over Kj in the fibre variables, the sum of the terms mu_i f^i g^(D-i) is a bounded series, whose image under zeta is the same sum of the images.'
+    - name: Singularity.Model.LevelTower.exists_res_pow_mem_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b2b: for a level tower over a level model, an integral element of KKj whose residue is integral over the residues of K'' has a q^m-th power of its residue among them, for q the exponential characteristic of these residues.'
+    - name: Singularity.Model.LevelTower.exists_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b2b: the field exists_sub_lt_one of HenselApproximation holds for a level tower over a level model: a simple root in K''(eta''(K)) of an integral polynomial over K'' is within 1 of an element of K''.'
+    - name: Singularity.Model.taylorDataHenselApproximation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b2b: the step TaylorDataHenselApproximation holds, so every level tower over a level model has Hensel approximation, which completes F26-11.'
     - name: Singularity.Hull.BigIsometricExtension.trans
       kind: definition
       status: proved
