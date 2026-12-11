@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Terminal.Assembly
 import Singularity.Flows.Terminal.BoundedSeries
 import Singularity.Flows.Terminal.Bridge
 import Singularity.Flows.Terminal.CoefficientField
@@ -33,6 +34,7 @@ import Singularity.Flows.Terminal.Weierstrass
 
 The files of `Singularity/Flows/Terminal/` work towards Question 25.2.2 of Volume 10 of the handbook: over a perfect field, Statement F implies Statement T.
 
+* `Singularity.Flows.Terminal.Assembly`: item T8: Statement F implies Statement T over a perfect field, by putting items T1 and T4 to T7 together; this answers Question 25.2.2 (`Singularity.questionFToT`).
 * `Singularity.Flows.Terminal.BoundedSeries`: power series with weighted coefficients bounded at a radius, and Newton's method for the overconvergence of a ring map `K → K[[σ]]` that is a contraction, the analytic engine of the answer to Question 19.3.5.
 * `Singularity.Flows.Terminal.FlowContraction`: an approximate additive flow `θ` and its iterate `θ^{(t)} ∘ θ^{(s)}` are contractions at the radius, so Newton's method applies to them, and every element of a field separable over `k(s)` is a simple root of a polynomial with coefficients in `k[s]`.
 * `Singularity.Flows.Terminal.CoefficientField`: the coefficient field of the slice of a Weierstrass divisor: a `k`-algebra map from the residue field of the slice into a complete valued field that keeps the values and lifts the reduction, built as a Teichmueller section along an almost orthogonal `p`-basis.
