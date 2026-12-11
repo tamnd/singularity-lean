@@ -213,8 +213,13 @@ structure HenselApproximation (L : LevelTower S hj W E) : Prop where
   `Φ'(h)` at `I` is `ξ` of the divided derivative of order `I` of `Φ(h)`. The base map of `S'`
   factors through `W'` by bounded series `β'`.
 * `tayj` is a Taylor map of `KKj` with `tayj(εj_m) = εj_m + X_m`, and `taylor` is `tayj` followed
-  by the substitution of the integral series `c` with constant terms `0`, the image of a quotient
-  polydisc in `n` variables. The base series are the images of `W'` under this substitution.
+  by the substitution of the integral series `c` with constant terms `0`. Over every big extension
+  every point of the open unit polydisc is a value of `c` at a point of the open unit polydisc.
+  The base series are the images of `W'` under this substitution. The series `c` are not asked to
+  form a quotient polydisc: Taylor maps are unique, so `c_m = taylor(εj_m) - εj_m`, and the
+  constant term of the Jacobian of `c` is the determinant of the derivatives of the `εj_a` along
+  `ε`. This determinant is `0` whenever `KK ≠ KKj`, since otherwise the `εj_a` would be a
+  `p`-basis of `KK`, and then `KK = KK^(p^N)(εj) ⊆ KKj` for `N` with `KK^(p^N) ⊆ KKj`.
 * `tay'` is a Taylor map of `K'` in the `j` base variables with `tay'(u_m) = u_m + X_m`, and
   `taylor` on `K'` is `tay'` followed by the substitution of the base series. -/
 structure TaylorData (L : LevelTower S hj W E) where
@@ -248,8 +253,9 @@ structure TaylorData (L : LevelTower S hj W E) where
   valuation_coeff_c_le : ∀ m u, E.val (coeff u (c m)) ≤ 1
   constantCoeff_c : ∀ m, constantCoeff (c m) = 0
   taylor_eq : ∀ (x : L.KKj) (hx : (x : E.Q) ∈ L.KK), taylor ⟨x, hx⟩ = subst c (tayj x)
-  exists_isRadicialSubst : ∃ c' : Fin n → MvPowerSeries (Fin n) E.Q,
-    IsQuotientPolydisc E.val p c' ∧ ∀ m, c m = subst (fun a => X (Sum.inl a)) (c' m)
+  exists_hasValueAt_c : ∀ (E' : BigIsometricExtension k E.val) (z : Fin n → E'.Q),
+    (∀ m, E'.val (z m) < 1) → ∃ a : Fin n ⊕ Fin 0 → E'.Q, (∀ m, E'.val (a m) < 1) ∧
+      ∀ m, HasValueAt E'.val a (MvPowerSeries.map (E'.i : E.Q →+* E'.Q) (c m)) (z m)
   /-- The quotient coordinates of `S'`. -/
   W' : Fin j → MvPowerSeries (Fin j) E.Q
   /-- The factorisation of the base map of `S'`. -/
