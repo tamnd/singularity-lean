@@ -86396,11 +86396,11 @@ status:
     - name: Singularity.Monomialization.IsMonomialChart.ratRank_exchangedFieldIn
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: rr(l'') = rr(L) for a monomial chart of L and a state (L, T).'
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: rr(l'') = rr(L) for a monomial chart of L and T with rr(L(T)) = rr(L).'
     - name: Singularity.Monomialization.IsMonomialChart.residueTrdeg_exchangedFieldIn
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: s(l'') = s(L) for a monomial chart of L and a state (L, T).'
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: s(l'') = s(L) for a monomial chart of L and T with s(L(T)) = s(L).'
     - name: Singularity.Monomialization.IsMonomialChart.isFunctionFieldIn_exchangedFieldIn
       kind: theorem
       status: proved
@@ -86412,7 +86412,7 @@ status:
     - name: Singularity.Monomialization.IsMonomialChart.exists_exchangedState
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: the exchanged field and the new state: for a monomial chart of L, a state (L, T) with |T| <= 1, a in R with |d_i(a)| >= omega and |T^q - a| < omega^2, the exchange point (w_0, theta_0) with its primitive element c'' and l'' = F(w_0, theta_0) satisfy c'' in l'', l'' in L(T)^h, l'' a function field with the transcendence degree, rational rank and residue transcendence degree of L, and for every varpi in l'' with |z_i - w_0| < |varpi| the pair (l'', (z_i - w_0)/varpi) is a state with |U''| < 1 and L(T)^h = L(T)(c'')^h = l''(U'')^h.'
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: the exchanged field and the new state: for a monomial chart of a function field L, T transcendental over L with |T| <= 1 and with L(T) of the rational rank and residue transcendence degree of L, a in R with |d_i(a)| >= omega and |T^q - a| < omega^2, the exchange point (w_0, theta_0) with its primitive element c'' and l'' = F(w_0, theta_0) satisfy c'' in l'', l'' in L(T)^h, l'' a function field with the transcendence degree, rational rank and residue transcendence degree of L, and for every varpi in l'' with |z_i - w_0| < |varpi| the pair (l'', (z_i - w_0)/varpi) is a state with |U''| < 1 and L(T)^h = L(T)(c'')^h = l''(U'')^h.'
     - name: Singularity.Monomialization.absVal_aeval_le_of_coeff_eq_zero
       kind: theorem
       status: proved
@@ -86769,6 +86769,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W12-out. Volume 10, Section 16.6 of the handbook, Statement X (Statement 16.6.4) over a perfect field k of characteristic p in transcendence degree d, conditional on NormalizedInsideStep k kappa p d for every big field kappa of Proposition 14.1.1. Once the inside step (W12-in) is proved, this gives statementX_of_perfect. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_finset_packetPoly_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W12-in. Volume 10, Section 16.6 of the handbook, Statement X (Statement 16.6.4), the inside step below the normalization: the non-zero coefficients n_(k,i) of the packets of psi, over all k, lie in a finite subset of F^x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_le_absVal_logDual
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W12-in. Volume 10, Section 16.6 of the handbook, Statement X (Statement 16.6.4), the inside step below the normalization: if |a - g^p| >= omega > 0 for every g in F, some log-dual derivation of a regular local chart of F has |d_i(a)| >= omega (from dist(a, F^p) <= max_j |d_j(a)|). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.normalizedInsideStep_of_inside
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W12-in. Volume 10, Section 16.6 of the handbook, Statement X (Statement 16.6.4), the inside step below the normalization: NormalizedInsideStep k kappa p d for Omega algebraically closed and k perfect of characteristic p. LM of F gives a monomial chart S with the packet coefficients as monomials, the p-th power criterion gives a direction i with |d_i(a'')| >= omega, the exchange gives (w_0, theta_0) and l'', the remainder gives varpi and U'' = (z_i - w_0)/varpi with p pot(l'', U'', psi'') <= q m (packet count), and the data h'' = Y, A'''' the normalization of k[T, w_0, theta_0, varpi, z_j : j distinct from i] and Psi'' = {-varpi^2} with P give the descent datum and the chart down. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.statementX_of_perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W12. Volume 10, Section 16.6 of the handbook, Statement X (Statement 16.6.4) over a perfect field k of characteristic p in every transcendence degree d: statementX_of_perfect_of_normalized with normalizedInsideStep_of_inside. Its type is that of the hypothesis hX of items M1 and M2. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.aeval_const_mul_of_isHomogeneous
       kind: theorem
       status: proved

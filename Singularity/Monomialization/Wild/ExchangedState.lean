@@ -14,7 +14,7 @@ import Singularity.Monomialization.Wild.ExchangePrimitive
 /-!
 # The exchanged field and the new state of the inside wild case
 
-The fifth claim after Statement 16.6.4 of Volume 10 of the handbook, without the truncation (item W9 of the plan on issue #1433). Let `C` be a monomial chart of `L ⊆ Ω` with coordinates `z`, let `(L, T)` be a state, and let `(w_0, θ_0)` be the exchange point in direction `i` of `Wild/ExchangePoint.lean`, separable over `F = k(z_j : j ≠ i)(T)`, with its primitive element `c'` of `Wild/ExchangePrimitive.lean`. The *exchanged field* is `l' = F(w_0, θ_0) = F(c')`, and for a scale `ϖ ∈ l'` with `|z_i - w_0| < |ϖ|` the new variable is `U' = (z_i - w_0)/ϖ`. Then:
+The fifth claim after Statement 16.6.4 of Volume 10 of the handbook, without the truncation (item W9 of the plan on issue #1433). Let `C` be a monomial chart of `L ⊆ Ω` with coordinates `z`, let `L` be a function field in `Ω` and `T` transcendental over `L` with `L(T)` of the rational rank and residue transcendence degree of `L`, and let `(w_0, θ_0)` be the exchange point in direction `i` of `Wild/ExchangePoint.lean`, separable over `F = k(z_j : j ≠ i)(T)`, with its primitive element `c'` of `Wild/ExchangePrimitive.lean`. The *exchanged field* is `l' = F(w_0, θ_0) = F(c')`, and for a scale `ϖ ∈ l'` with `|z_i - w_0| < |ϖ|` the new variable is `U' = (z_i - w_0)/ϖ`. Then:
 
 * `l'` is a function field in `Ω` with `trdeg_k l' = trdeg_k L`, `rr(l') = rr(L)` and `s(l') = s(L)`;
 * `(l', U')` is a state with `|U'| < 1`;
@@ -515,15 +515,16 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
   {L : IntermediateField k (HahnSeries ℝ κ)} {C : Chart k κ}
   {T w₀ θ₀ ϖ : HahnSeries ℝ κ} {i : C.Idx}
 
-/-- **The rational rank**: `rr(l') = rr(L)`. Above, `l' ⊆ L(T)^h` and `(L, T)` is a state; below, the orders of the monomial coordinates, with `w_0` in place of `z_i`, are independent. -/
-theorem IsMonomialChart.ratRank_exchangedFieldIn (hC : IsMonomialChart L C) (hL : IsState L T)
+/-- **The rational rank**: `rr(l') = rr(L)`. Above, `l' ⊆ L(T)^h` and `rr(L(T)) = rr(L)`; below, the orders of the monomial coordinates, with `w_0` in place of `z_i`, are independent. -/
+theorem IsMonomialChart.ratRank_exchangedFieldIn (hC : IsMonomialChart L C)
+    (hrr : ratRank (adjoinOne L T) = ratRank L)
     (hle : exchangedFieldIn C T i w₀ θ₀ ≤ henselizationIn (adjoinOne L T))
     (hwz : absVal (w₀ - C.coord i) < absVal (C.normalizer i)) :
     ratRank (exchangedFieldIn C T i w₀ θ₀) = ratRank L := by
   refine le_antisymm ?_ ?_
   · calc ratRank (exchangedFieldIn C T i w₀ θ₀) ≤ ratRank (henselizationIn (adjoinOne L T)) :=
           ratRank_mono hle
-      _ = ratRank L := by rw [ratRank_henselizationIn, hL.ratRank_eq]
+      _ = ratRank L := by rw [ratRank_henselizationIn, hrr]
   · rw [← hC.r_eq]
     choose e hel he0 heo using
       IsRegularLocalChart.exists_mem_exchangedFieldIn_order_eq hC.toIsRegularLocalChart (T := T) (θ₀ := θ₀) hwz
@@ -539,16 +540,18 @@ theorem IsMonomialChart.ratRank_exchangedFieldIn (hC : IsMonomialChart L C) (hL 
     rw [rank_span hv, Cardinal.mk_range_eq _ hv.injective, Cardinal.mk_fin] at hrank
     exact hrank
 
-/-- **The residue transcendence degree**: `s(l') = s(L)`. Above, `l' ⊆ L(T)^h`; below, the residues of the residue coordinates, with `w_0` in place of `z_i`, are algebraically independent. -/
+/-- **The residue transcendence degree**: `s(l') = s(L)`. Above, `l' ⊆ L(T)^h` and
+`s(L(T)) = s(L)`; below, the residues of the residue coordinates, with `w_0` in place of `z_i`, are algebraically independent. -/
 theorem IsMonomialChart.residueTrdeg_exchangedFieldIn (hC : IsMonomialChart L C)
-    (hL : IsState L T) (hle : exchangedFieldIn C T i w₀ θ₀ ≤ henselizationIn (adjoinOne L T))
+    (hrt : Charts.residueTrdeg (adjoinOne L T) = Charts.residueTrdeg L)
+    (hle : exchangedFieldIn C T i w₀ θ₀ ≤ henselizationIn (adjoinOne L T))
     (hwz : absVal (w₀ - C.coord i) < absVal (C.normalizer i)) :
     Charts.residueTrdeg (exchangedFieldIn C T i w₀ θ₀) = Charts.residueTrdeg L := by
   set l' := exchangedFieldIn C T i w₀ θ₀ with hl'
   refine le_antisymm ?_ ?_
   · calc Charts.residueTrdeg l' ≤ Charts.residueTrdeg (henselizationIn (adjoinOne L T)) :=
           residueTrdeg_mono hle
-      _ = Charts.residueTrdeg L := by rw [residueTrdeg_henselizationIn, hL.residueTrdeg_eq]
+      _ = Charts.residueTrdeg L := by rw [residueTrdeg_henselizationIn, hrt]
   · rw [← hC.s_eq]
     choose e hel he1 her using
       IsRegularLocalChart.exists_mem_exchangedFieldIn_residue_eq hC.toIsRegularLocalChart (T := T) (θ₀ := θ₀) hwz
@@ -588,7 +591,10 @@ theorem IsMonomialChart.isFunctionFieldIn_exchangedFieldIn (hC : IsMonomialChart
   · rwa [absVal_of_ne_zero hf0, Real.toNNReal_eq_one, Real.exp_eq_one_iff, neg_eq_zero, hfo] at h
 
 /-- **The new state**: `(l', U')` is a state with `|U'| < 1`, for `U' = (z_i - w_0)/ϖ` with `ϖ ∈ l'` and `|z_i - w_0| < |ϖ|`. -/
-theorem IsMonomialChart.isState_exchangedFieldIn (hC : IsMonomialChart L C) (hL : IsState L T)
+theorem IsMonomialChart.isState_exchangedFieldIn (hC : IsMonomialChart L C)
+    (hLf : IsFunctionFieldIn L) (hLT : Transcendental L T)
+    (hrr : ratRank (adjoinOne L T) = ratRank L)
+    (hrt : Charts.residueTrdeg (adjoinOne L T) = Charts.residueTrdeg L)
     (h0 : IsIntegral (insideExchangedField C T i) w₀)
     (h1 : IsIntegral (insideExchangedField C T i) θ₀)
     (hle : exchangedFieldIn C T i w₀ θ₀ ≤ henselizationIn (adjoinOne L T))
@@ -602,16 +608,16 @@ theorem IsMonomialChart.isState_exchangedFieldIn (hC : IsMonomialChart L C) (hL 
     rw [map_div₀, div_lt_one hϖpos]
     exact hϖU
   have hN := adjoinOne_exchangedFieldIn_le hC.toIsRegularLocalChart hle hϖ
-  have hrr := IsMonomialChart.ratRank_exchangedFieldIn hC hL hle hwz
-  have hrt := IsMonomialChart.residueTrdeg_exchangedFieldIn hC hL hle hwz
-  refine ⟨⟨IsMonomialChart.isFunctionFieldIn_exchangedFieldIn hC hL.isFunctionFieldIn hwz,
-    transcendental_exchangedFieldIn hC.toIsRegularLocalChart hL.transcendental h0 h1 hϖ hϖ0,
+  have hrr' := IsMonomialChart.ratRank_exchangedFieldIn hC hrr hle hwz
+  have hrt' := IsMonomialChart.residueTrdeg_exchangedFieldIn hC hrt hle hwz
+  refine ⟨⟨IsMonomialChart.isFunctionFieldIn_exchangedFieldIn hC hLf hwz,
+    transcendental_exchangedFieldIn hC.toIsRegularLocalChart hLT h0 h1 hϖ hϖ0,
     le_antisymm ?_ (ratRank_mono (le_adjoinOne _ _)),
     le_antisymm ?_ (residueTrdeg_mono (le_adjoinOne _ _)), Or.inl hU1⟩, hU1⟩
   · calc _ ≤ ratRank (henselizationIn (adjoinOne L T)) := ratRank_mono hN
-      _ = _ := by rw [ratRank_henselizationIn, hL.ratRank_eq, hrr]
+      _ = _ := by rw [ratRank_henselizationIn, hrr, hrr']
   · calc _ ≤ Charts.residueTrdeg (henselizationIn (adjoinOne L T)) := residueTrdeg_mono hN
-      _ = _ := by rw [residueTrdeg_henselizationIn, hL.residueTrdeg_eq, hrt]
+      _ = _ := by rw [residueTrdeg_henselizationIn, hrt, hrt']
 
 end State
 
@@ -621,9 +627,11 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
   [IsAlgClosed (HahnSeries ℝ κ)] {L : IntermediateField k (HahnSeries ℝ κ)} {C : Chart k κ}
   {T : HahnSeries ℝ κ}
 
-/-- **The fifth claim after Statement 16.6.4, without the truncation** (the exchanged field and the new state). Let `C` be a monomial chart of `L`, `(L, T)` a state with `|T| ≤ 1`, `a ∈ R`, `i` an index with `|d_i(a)| ≥ ω` and `σ = |T^q - a| < ω^2`. Take the exchange point `(w_0, θ_0)` and its primitive element `c' = q_0(w_0, θ_0)` over `F = k(z_j : j ≠ i)(T)` of `IsRegularLocalChart.exists_exchangeField`, and let `l' = F(w_0, θ_0)`. Then `c' ∈ l'`, `l' ⊆ L(T)^h`, `l'` is a function field in `Ω` with the transcendence degree, the rational rank and the residue transcendence degree of `L`, and for every `ϖ ∈ l'` with `|z_i - w_0| < |ϖ|` the pair `(l', U')`, `U' = (z_i - w_0)/ϖ`, is a state with `|U'| < 1`, and `L(T)^h = L(T)(c')^h = l'(U')^h`. -/
+/-- **The fifth claim after Statement 16.6.4, without the truncation** (the exchanged field and the new state). Let `C` be a monomial chart of `L`, `L` a function field in `Ω` and `T` transcendental over `L` with `|T| ≤ 1` and with `L(T)` of the rational rank and residue transcendence degree of `L`, `a ∈ R`, `i` an index with `|d_i(a)| ≥ ω` and `σ = |T^q - a| < ω^2`. Take the exchange point `(w_0, θ_0)` and its primitive element `c' = q_0(w_0, θ_0)` over `F = k(z_j : j ≠ i)(T)` of `IsRegularLocalChart.exists_exchangeField`, and let `l' = F(w_0, θ_0)`. Then `c' ∈ l'`, `l' ⊆ L(T)^h`, `l'` is a function field in `Ω` with the transcendence degree, the rational rank and the residue transcendence degree of `L`, and for every `ϖ ∈ l'` with `|z_i - w_0| < |ϖ|` the pair `(l', U')`, `U' = (z_i - w_0)/ϖ`, is a state with `|U'| < 1`, and `L(T)^h = L(T)(c')^h = l'(U')^h`. -/
 theorem IsMonomialChart.exists_exchangedState [DecidableEq C.Idx] (hC : IsMonomialChart L C)
-    (hL : IsState L T) {a : L} (ha : (a : HahnSeries ℝ κ) ∈ C.ring) (i : C.Idx) {ω : ℝ≥0}
+    (hLf : IsFunctionFieldIn L) (hLT : Transcendental L T)
+    (hrr : ratRank (adjoinOne L T) = ratRank L)
+    (hrt : Charts.residueTrdeg (adjoinOne L T) = Charts.residueTrdeg L) {a : L} (ha : (a : HahnSeries ℝ κ) ∈ C.ring) (i : C.Idx) {ω : ℝ≥0}
     (hω : ω ≤ absVal (IsRegularLocalChart.logDual hC.toIsRegularLocalChart i a :
       HahnSeries ℝ κ))
     (hT : absVal T ≤ 1) (q : ℕ) (hσ : absVal (T ^ q - (a : HahnSeries ℝ κ)) < ω ^ 2) :
@@ -677,13 +685,15 @@ theorem IsMonomialChart.exists_exchangedState [DecidableEq C.Idx] (hC : IsMonomi
     exact h
   refine ⟨θ, hθ, G, P, Q, hG, hGY, hQ, hPQ, hmem, hring, ⟨g, hGg, hgm⟩, w₀, θ₀, h0, h1, hQ1, hb,
     hw, hθw, hs0, hs1, q₀, hq₀, hc', hle,
-    IsMonomialChart.isFunctionFieldIn_exchangedFieldIn hC hL.isFunctionFieldIn hwz,
-    trdeg_exchangedFieldIn hR hL.transcendental hs0.isIntegral hs1.isIntegral,
-    IsMonomialChart.ratRank_exchangedFieldIn hC hL hle hwz, IsMonomialChart.residueTrdeg_exchangedFieldIn hC hL hle hwz,
+    IsMonomialChart.isFunctionFieldIn_exchangedFieldIn hC hLf hwz,
+    trdeg_exchangedFieldIn hR hLT hs0.isIntegral hs1.isIntegral,
+    IsMonomialChart.ratRank_exchangedFieldIn hC hrr hle hwz,
+    IsMonomialChart.residueTrdeg_exchangedFieldIn hC hrt hle hwz,
     fun ϖ hϖ hϖU => ?_⟩
   have hϖ0 : ϖ ≠ 0 := (Valuation.pos_iff _).1 (zero_le.trans_lt hϖU)
   obtain ⟨hst, hU1⟩ :=
-    IsMonomialChart.isState_exchangedFieldIn hC hL hs0.isIntegral hs1.isIntegral hle hwz hϖ hϖU
+    IsMonomialChart.isState_exchangedFieldIn hC hLf hLT hrr hrt hs0.isIntegral hs1.isIntegral hle hwz
+      hϖ hϖU
   have hh := IsRegularLocalChart.henselizationIn_adjoinOne_exchangedFieldIn hR hθ hring hGg hgm hG hGY h0
     (hw.trans_le hω1) (hθw.trans_le hω1) hle hϖ hϖ0
   refine ⟨hst, hU1, hh, ?_⟩
