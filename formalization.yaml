@@ -97760,7 +97760,7 @@ status:
     - name: Singularity.Charts.PushStepK₀
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC10a). Volume 10, Section 21.3, Part 4: the corank step as stated in the book, a push of smaller cork(K0) that is a configuration and whose conclusions give conclusions. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item SC10a, restated in item SC7d). Volume 10, Section 21.3, Part 4: the corank step as stated in the book, a Hensel push (Q(K0) inside K(u)^h) of smaller cork(K0) that is a configuration and whose conclusions give conclusions. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.pushStep_of_pushStepK₀
       kind: theorem
       status: proved
@@ -98321,3 +98321,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-lmK). Volume 10, Section 21.3, Lemma 20.2.9(c) and Theorem 20.4.1: for isometric allowed automorphisms the field K = K0(T) of a configuration has local monomialization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.subset_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Definition 20.2.5: a subfield lies in its henselization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsAlgPushOf
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3, Part 4, move 3: the Hensel push, new Gauss variables u and a k-embedding Q of K0 with Q(K0) inside the henselization of K(u) and K0 prime = Q(K0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsPushOf.isAlgPushOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3, Part 4: every push is a Hensel push. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsAlgPushOf.fg
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Proposition 20.4.3: the field K0 prime of a Hensel push is finitely generated if K0 is. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsAlgPushOf.trdeg_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Proposition 20.4.3: the field K0 prime of a Hensel push has the transcendence degree of K0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsAlgPushOf.lm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Proposition 20.4.3: the field K0 prime of a Hensel push has LM at all embeddings if K0 has. The axioms are propext, Classical.choice and Quot.sound.'
