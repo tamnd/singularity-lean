@@ -35,6 +35,7 @@ import Singularity.Charts.Proof.HenselWindow
 import Singularity.Charts.Proof.TwistBounds
 import Singularity.Charts.Proof.TypeCriterion
 import Singularity.Charts.Proof.PolydiscAut
+import Singularity.Charts.Proof.RationalGauss
 
 /-!
 # The proof of Statement C
@@ -74,4 +75,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.TwistBounds`: bounds for the twists `gΘg⁻¹ = Θ ∘ φ` of a formal action. If `Θ ∘ φ` is norm-nonincreasing at radii `ρ` and the substitution of `φ` is faithful for the Gauss norms at `R` and `ρ`, then `Θ` is norm-nonincreasing at `R` on the elements with polynomial image (Lemma A of item SC-sep). If the coefficients of `Θ` compose along disjoint multi-indices, `Θ` is norm-nonincreasing at `ρ` and axis `a` is strict, the terms `D_e(h) ρ^e` with `e_a ≥ 1` and `e ≠ e_a ε_a`, and the pure terms along `a` of unit degree, are strictly below any bound `B > 0` on the pure terms of `Θ(h)` (Lemma B of item SC-isom-tight).
 * `Singularity.Charts.Proof.TypeCriterion`: Criterion R. For `L = F(x)`, a `k`-algebra map `Q : L → Ω` fixing `F` and a ring automorphism `g` with `g(F) ⊆ F` and `g(L) ⊆ L`, `|Q(g f)| = |Q(f)|` on `L` if and only if `|p^g(Q(g x))| = |p(Q(x))|` for every polynomial `p` over `F`, so `v_c ∘ g = v_c` says that the moved point has the valuative type of `Q(x)` over `F` (item SC-R).
 * `Singularity.Charts.Proof.PolydiscAut`: automorphisms of the `c`-polydisc, substitutions `φ` over `F` with `φ(0) = 0`, `‖φ_i‖_c ≤ c_i` and a two-sided inverse with the same bound. The Gauss norm of radii `c` is invariant under them, and they carry Gauss tuples of radii `c` to Gauss tuples of radii `c`; scalings by units and permutations of axes of equal radii are examples, and they compose (item SC-pdisc).
+* `Singularity.Charts.Proof.RationalGauss`: Gauss points at an algebraic centre. A Gauss tuple of radii `c` translated by a tuple of size at most `c` stays Gauss, `|p(x + P)|` is the Gauss norm of radii `c` of `p(a + Y)` when `|x_i - a_i| ≤ c_i`, and the Gauss norm over `Ω` is multiplicative. A polynomial twist `G` over `F` with `g x = G(x)` keeps the twisted type of `x + P` over `F` when its recentred map `φ(Y) = G(a + Y) - G(a)` is a `c`-polydisc automorphism, and conversely forces `‖φ_i‖_c ≤ c_i` when `a` is algebraic over `F` (Lemma P).
 -/
