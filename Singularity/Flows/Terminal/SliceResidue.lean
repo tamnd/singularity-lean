@@ -219,7 +219,7 @@ theorem sliceNorm_mul_le (hWA : W ∈ A) {g h : K} (hg : g ∈ A) (hh : h ∈ A)
     _ = familyGaussNorm v θ ρ ((g - W * x) * h) := by congr 1; ring
     _ ≤ _ := familyGaussNorm_mul_le (hS.bddAbove hx) (hS.bddAbove hh)
 
-/-- Proposition 7.10(a) of the source: for `γ` of index zero and `x ∈ A`, `|γ| ≤ ‖θ(γ + W x)‖_r` at every radius `r ≤ ρ` with `|W| < ‖θ(W)‖_r`. -/
+/-- **The slice keeps the values of index zero.** For `γ` of index zero and `x ∈ A`, `|γ| ≤ ‖θ(γ + W x)‖_r` at every radius `r ≤ ρ` with `|W| < ‖θ(W)‖_r`. -/
 theorem absVal_le_familyGaussNorm_add_mul (hWA : W ∈ A) {γ x : K} (hγ : IsIndexZero v θ ρ γ)
     (hγA : γ ∈ A) (hx : x ∈ A) {r : ℝ≥0} (hr : r ≤ ρ)
     (hWr : v W < familyGaussNorm v θ r W) :
@@ -285,7 +285,7 @@ theorem sliceNorm_of_isIndexZero (hW : IsWeierstrassDivisor v θ ρ A W) {γ : K
   simpa using hS.sliceNorm_add_mul hW hγ hγA (zero_mem A)
 
 omit hS in
-/-- Proposition 7.10(b) of the source: an element of `A` with `|g|_W ≠ 0` is `γ + W x` with `γ ∈ A` of index zero and `x ∈ A`. -/
+/-- **Normal form on the slice.** An element of `A` with `|g|_W ≠ 0` is `γ + W x` with `γ ∈ A` of index zero and `x ∈ A`. -/
 theorem exists_isIndexZero_add_mul (hW : IsWeierstrassDivisor v θ ρ A W) {g : K} (hg : g ∈ A)
     (h : sliceNorm v θ ρ A W g ≠ 0) :
     ∃ γ ∈ A, IsIndexZero v θ ρ γ ∧ ∃ x ∈ A, g = γ + W * x := by
@@ -315,7 +315,7 @@ theorem sliceNorm_mul (hW : IsWeierstrassDivisor v θ ρ A W) {g h : K} (hg : g 
     (add_mem (add_mem (mul_mem hγA hy) (mul_mem hx hγA')) (mul_mem (mul_mem hW.1 hx) hy)),
     hS.sliceNorm_add_mul hW hγ hγA hx, hS.sliceNorm_add_mul hW hγ' hγA' hy, map_mul]
 
-/-- Proposition 7.10(c) of the source: `|g|_W ≤ ‖θ(g)‖_r` at every radius `r ≤ ρ` with `|W| < ‖θ(W)‖_r`. -/
+/-- **The slice norm is at most the Gauss norm.** `|g|_W ≤ ‖θ(g)‖_r` at every radius `r ≤ ρ` with `|W| < ‖θ(W)‖_r`. -/
 theorem sliceNorm_le_familyGaussNorm_of_le (hW : IsWeierstrassDivisor v θ ρ A W) {g : K}
     (hg : g ∈ A) {r : ℝ≥0} (hr : r ≤ ρ) (hWr : v W < familyGaussNorm v θ r W) :
     sliceNorm v θ ρ A W g ≤ familyGaussNorm v θ r g := by
@@ -365,7 +365,7 @@ theorem mem_sliceIdeal (hW : IsWeierstrassDivisor v θ ρ A W) {g : A} :
     g ∈ hS.sliceIdeal hW ↔ sliceNorm v θ ρ A W (g : K) = 0 :=
   Iff.rfl
 
-/-- Proposition 7.10(c) of the source: the ideal `I` of the slice is maximal, so `A / I` is a field. -/
+/-- **The slice is a field.** The ideal `I` of the slice is maximal, so `A / I` is a field. -/
 theorem sliceIdeal_isMaximal (hW : IsWeierstrassDivisor v θ ρ A W) :
     (hS.sliceIdeal hW).IsMaximal := by
   rw [Ideal.isMaximal_iff]
@@ -413,7 +413,7 @@ theorem sliceValuation_mk (hW : IsWeierstrassDivisor v θ ρ A W) (g : A) :
     hS.sliceValuation hW (Ideal.Quotient.mk _ g) = sliceNorm v θ ρ A W (g : K) :=
   hS.sliceNorm_eq_of_mk_eq hW (Ideal.Quotient.mk_out _)
 
-/-- Lemma 7.11 of the source: a smaller radius `ρ' < ρ` and `ϑ < 1` with `|W| < ‖θ(W)‖_ρ'` and `‖θ(g)‖_ρ' ≤ ϑ ‖θ(g)‖_ρ` for every `g` in the ideal `I` of the slice. Shrinking the disc contracts the ideal of the slice. -/
+/-- **A contracting radius.** A smaller radius `ρ' < ρ` and `ϑ < 1` with `|W| < ‖θ(W)‖_ρ'` and `‖θ(g)‖_ρ' ≤ ϑ ‖θ(g)‖_ρ` for every `g` in the ideal `I` of the slice. Shrinking the disc contracts the ideal of the slice. -/
 theorem exists_contracting_radius (hW : IsWeierstrassDivisor v θ ρ A W) :
     ∃ ρ' ϑ : ℝ≥0, 0 < ρ' ∧ ρ' < ρ ∧ ϑ < 1 ∧ v W < familyGaussNorm v θ ρ' W ∧
       ∀ g ∈ A, sliceNorm v θ ρ A W g = 0 →

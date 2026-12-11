@@ -97301,6 +97301,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T6b. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: if pi composed with s is the identity and pi(U_i) = u_i, then pi composed with every iterate is the identity.'
+    - name: Singularity.isSeparable_adjoin_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6b, part 2. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: a k-algebra map of fields j with j(u_i) = b_i sends an element separable over k(u) to an element separable over k(b).'
+    - name: Singularity.IsConvergentStableFamily.gaussValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6b, part 2. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the Gauss norm of the family at a radius r at most rho, as a valuation of A, by the Gauss lemma.'
+    - name: Singularity.IsConvergentStableFamily.gaussValuation_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6b, part 2. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the Gauss valuation at r takes the value of the Gauss norm of the family at r.'
+    - name: Singularity.IsConvergentStableFamily.sliceNorm_eq_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6b, part 2. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: an element of A that is 0 or of index zero has slice norm equal to its absolute value.'
+    - name: Singularity.IsConvergentStableFamily.familyGaussNorm_eq_sliceNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6b, part 2. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: an element of A that is 0 or of index zero has Gauss norm at every radius r at most rho equal to its slice norm.'
+    - name: Singularity.IsConvergentStableFamily.exists_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6b, part 2. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: for a surjective ring map pi from A onto a field with a valuation w such that w(pi(a)) is the slice norm of a, such as the residue map onto A / I, every element lifts to an element of A that is 0 or of index zero, with the lift 0 of 0 and 1 of 1.'
+    - name: Singularity.IsConvergentStableFamily.exists_algHom_slice
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6b, part 2. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the coefficient field of the slice: for a surjective k-algebra map pi from A onto a field kappa with a valuation w such that w(pi(a)) is the slice norm of a, if kappa is essentially of finite type over the perfect field k and w has bounded derivations, then for an isometric k-embedding of K into a complete valued field there are a smaller radius r, a constant L below 1 and a k-algebra map j from kappa that keeps the values, with |j(pi(a)) - a| at most L times the Gauss norm of a at rho, every j(y) a limit of lifts of y with Gauss norm at r at most w(y), and a family in A whose images are algebraically independent, fixed by j, with every j(y) separable over the field they generate.'
     - name: Singularity.LinkFrame.groupLawPoly
       kind: definition
       status: proved
