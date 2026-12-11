@@ -81913,6 +81913,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the descent of resolving charts along a Hensel root over a given monomial chart S of l with monomial denominators over A and B in R_S: if a monomial chart D of l(U)(Z) with monomial denominators over (k[S] + A + B)[U, Z] makes Psi, the coordinates of S, psi(U), U (when |U| < 1) and some beta in l(U) with |beta| < epsilon and g / beta in R_D monomials, and H(0) is a combination with coefficients in R_D of monomials of D of absolute value less than 1, then there are a resolving chart for (l, U, psi; A, Psi) and such a beta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.ResolvingChartsExistMonomial
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the input O6beta, the factorization of U^q - a stated as a hypothesis: RC(l prime, U prime, psi prime) holds with resolving charts C prime for which g is also a monomial of the chart rootChart C prime Z lifted along the etale generator; used with g = U^q - a and Z = theta - theta_1, since alpha = (a - c^q) / x^m need not lie in the exchanged field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.ResolvingChartsExistMonomial.resolvingChartsExist
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the input O6beta gives RC(l prime, U prime, psi prime) by forgetting the factorization of g. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.isUnitHenselDatumRoot_comp_X_add_C
       kind: theorem
       status: proved
