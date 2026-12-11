@@ -86145,6 +86145,106 @@ status:
       kind: def
       status: proved
       note: 'Milestone M3, issue #1433, item W12. Volume 10, Section 16.6 of the handbook, Statement X (Statement 16.6.4) below the normalization T = (U - c)/b of the first claim after it: for F a function field of transcendence degree d with LM_d, T transcendental over F with |T| = 1 and F(T) of the rational rank and residue transcendence degree of F, and a'' in F, j >= 1 and 0 < w <= 1 with |a''| <= 1, |T^q - a''| < w^2, |a'' - g^p| >= w for g in F and the root separation, every non-zero psi in F[Y], affine model A of F containing a'' and the coefficients of psi and finite set in F^x give a state (l'', U'') of transcendence degree d with |U''| < 1 and psi'' with p pot(l'', U'', psi'') at most the number of zeros tau of psi with |tau - T|^q <= |T^q - a''|, and data at (l'', U'', psi'') whose small resolving chart gives a resolving chart for (F, T, psi) in which T^q - a'' is a monomial. This is a definition of a proposition. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.aeval_const_mul_of_isHomogeneous
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: for a form phi of degree n, phi(c x) = c^n phi(x). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_eq_single_of_degree_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: a multi-index of degree one is a unit vector. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.aeval_homogeneousComponent_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: the linear part of a polynomial at x is the sum of the coefficients of the X_j times x_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.pderiv_aeval_eq_sum_mul_pderiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: the chain rule for a substitution of polynomials over a commutative ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.shiftPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: the polynomial h to phi(p + h). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.aeval_shiftPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: evaluating h to phi(p + h) at y gives phi(p + y). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.coeff_zero_shiftPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: the constant term of h to phi(p + h) is phi(p). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.pderiv_shiftPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: the partial derivatives commute with the shift h to phi(p + h). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.coeff_single_shiftPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: the coefficient of X_j in h to phi(p + h) is the partial derivative of phi in X_j at p. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.jacobianAt
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: the Jacobian matrix of a square system at a point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.jacobianAt_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: the entries of the Jacobian matrix at a point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.aeval_const_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: Phi(c x) is Phi_0 + c Phi_1(x) + c^2 times the sum of the terms c^d Phi_(d+2)(x). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.sum_C_mul_sum_C_adjugate_mul_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: the identity M adj(M) X = det(M) X for polynomials. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.scaledSystem
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: the scaled system G~(Y) = G(p + J adj(M) Y) / J^2 with coefficients in R, for M the Jacobian matrix of G at p, J = det M and G(p) = J^2 g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.scaledPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: the point p + J adj(M) Y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.C_sq_mul_scaledSystem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: J^2 G~ = G(p + J adj(M) X) as polynomials over R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.aeval_aeval_scaledPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: evaluating G(p + J adj(M) X) at Y gives G(p + J adj(M) Y). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.aeval_scaledSystem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: J^2 G~(Y) = G(p + J adj(M) Y). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.pderiv_scaledPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: the partial derivatives of the coordinates of p + J adj(M) X. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.jacobianAt_scaledSystem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: J^2 times the Jacobian matrix of G~ at Y is the Jacobian matrix of G at p + J adj(M) Y times J adj(M). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.det_jacobianAt_scaledSystem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: over a domain with J nonzero, J det jac G~(Y) = det jac G(p + J adj(M) Y). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.scaledRoot
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: the point Y* = M (q - p) / J^2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.scaledPoint_scaledRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: over a field with J nonzero, p + J adj(M) Y* = q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.aeval_scaledSystem_scaledRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: over a field with J nonzero, a root q of G gives the root Y* = M (q - p) / J^2 of G~. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.det_jacobianAt_scaledSystem_scaledRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 4. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the scaled square system: over a field with J nonzero, J det jac G~(Y*) = det jac G(q). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
