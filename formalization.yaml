@@ -1410,7 +1410,7 @@ status:
     - name: Singularity.Model.PowerSeriesModel.IsQuotientCoordinates
       kind: structure
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F21a: quotient coordinates of a kind: a quotient polydisc from an Artin-Schreier tower through which the base map factors and which separates points up to the relation of the kind, also over big extensions.'
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: quotient coordinates of a kind: a quotient polydisc from an Artin-Schreier tower through which the base map factors and which separates points up to the relation of the kind, also over big extensions. Restated (F26-6): the image of the quotient polydisc over every big extension is again a quotient polydisc, since this does not follow from the freeness clause over the smaller field.'
     - name: Singularity.Model.PowerSeriesModel.HasQuotientCoordinates
       kind: definition
       status: proved
@@ -1418,7 +1418,7 @@ status:
     - name: Singularity.Model.PowerSeriesModel.DeckProperties
       kind: structure
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F21a: the deck properties: points with the same fibre norms are related by a unique deck transformation, deck transformations compose, move by less than 1, are finite up to each displacement below 1, act homogeneously and commute with base change.'
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: the deck properties: points with the same fibre norms are related by a unique deck transformation, deck transformations compose, move by less than 1, are finite up to each displacement below 1, act homogeneously and commute with base change. Restated (F26-6): over a big extension, points with the same fibre norms are related by a unique deck transformation of the base change, since uniqueness at points of the extension does not follow from uniqueness at points of the field.'
     - name: Singularity.Model.PowerSeriesModel.quotientRel_mono
       kind: theorem
       status: proved

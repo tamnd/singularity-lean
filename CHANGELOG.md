@@ -10,6 +10,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Changed
 
+- Statement F: quotient coordinates (`Model.PowerSeriesModel.IsQuotientCoordinates`) now also say that the image of the quotient polydisc over every big extension is a quotient polydisc, and the deck properties (`Model.PowerSeriesModel.DeckProperties`) now ask that, over a big extension, points with the same fibre norms be related by a unique deck transformation. Neither follows from the same fact over the smaller field. The top coordinates (`Model.PowerSeriesModel.isQuotientCoordinates_top`) give the new field.
 - Statement C, item SC7d part 1: the corank step `Charts.PushStepK₀` now asks for a Hensel push, with `Q(K₀)` in the henselization of `K(u)` rather than in `K(u)`, since the push map of the corank step sends Hensel roots outside `K(u)`; the Hensel push keeps hypothesis (H1) and every push is one (`Charts.Configuration.IsAlgPushOf`, `Charts.Configuration.IsPushOf.isAlgPushOf`, `Charts.subset_henselization`), and `Charts.pushStep_of_pushStepK₀` is unchanged.
 
 ## 0.11.173 - 2026-12-11

@@ -15,8 +15,8 @@ This file is item F21a of the plan for Statement F (issue #1434). It sets up the
 * The base map. For `m < j`, `Φ(t_m)` involves only the base variables. Its series in the `j` base variables is `baseMap S hj m` (`Singularity.Model.PowerSeriesModel.baseMap`).
 * Fibres. Over a point `a` of the open unit polydisc in the base variables, the restriction of `Φ(h)` to the fibre is a series in the `n - j` fibre variables (`Singularity.Model.restrictFibreAt`). Two points have the same base value when the base map agrees on them, and the same fibre norms when, moreover, the sup norms of all combinations `∑_s c_s Φ(h_s)` restricted to the two fibres agree.
 * Deck transformations. A deck transformation (`Singularity.Model.PowerSeriesModel.IsDeckTransformation`) is a unit polydisc automorphism `δ` of the base polydisc that commutes with the base map and preserves the sup norms of all combinations `∑_s c_s(X) Φ(h_s)` with bounded coefficients in the base variables.
-* Quotient coordinates. For the kinds `top`, `inv` and `flat` (`Singularity.Model.QuotientKind`), quotient coordinates (`Singularity.Model.PowerSeriesModel.IsQuotientCoordinates`) are a quotient polydisc `W` from an Artin-Schreier tower, through which the base map factors, such that two points of the open unit polydisc have the same image under `W` exactly when they are equal (`top`), have the same fibre norms (`inv`) or have the same base value (`flat`), also after base change to big extensions.
-* The deck properties (`Singularity.Model.PowerSeriesModel.DeckProperties`): points with the same fibre norms are related by a unique deck transformation, deck transformations compose, move points by less than `1`, are finite up to every displacement `ρ < 1`, act homogeneously and commute with base change.
+* Quotient coordinates. For the kinds `top`, `inv` and `flat` (`Singularity.Model.QuotientKind`), quotient coordinates (`Singularity.Model.PowerSeriesModel.IsQuotientCoordinates`) are a quotient polydisc `W` from an Artin-Schreier tower, through which the base map factors, such that two points of the open unit polydisc have the same image under `W` exactly when they are equal (`top`), have the same fibre norms (`inv`) or have the same base value (`flat`), also after base change to big extensions, where the image of `W` is again a quotient polydisc.
+* The deck properties (`Singularity.Model.PowerSeriesModel.DeckProperties`): points with the same fibre norms are related by a unique deck transformation, deck transformations compose, move points by less than `1`, are finite up to every displacement `ρ < 1`, act homogeneously and commute with base change, uniquely over big extensions as well.
 
 ## Main definitions
 
@@ -252,12 +252,14 @@ def IsBaseChange (E : BigIsometricExtension k w) (S' : PowerSeriesModel p E.val 
 
 /-- Quotient coordinates of the kind `κ` for the model `S` at level `j`.
 
-* `W` is a quotient polydisc, obtained from an Artin-Schreier tower.
+* `W` is a quotient polydisc, obtained from an Artin-Schreier tower, and its image over every big extension is again a quotient polydisc.
 * The base map factors through `W`: `baseMap m = β_m(W)` with bounded `β_m`.
 * Separation: two points of the open unit polydisc have the same image under `W` exactly when they are related by `QuotientRel κ`, also over every big extension, for the base change of `S`. -/
 structure IsQuotientCoordinates (κ : QuotientKind) (W β : Fin j → MvPowerSeries (Fin j) P) :
     Prop where
   isQuotientPolydisc : IsQuotientPolydisc w p W
+  isQuotientPolydisc_baseChange : ∀ E : BigIsometricExtension k w,
+    IsQuotientPolydisc E.val p fun m => MvPowerSeries.map (E.i : P →+* E.Q) (W m)
   exists_isArtinSchreierTower : ∃ r, IsArtinSchreierTower w p r W
   baseMap_eq : ∀ m, IsUnitBounded w (β m) ∧ S.baseMap hj m = subst W (β m)
   separates : ∀ a a', InOpenUnitPolydisc w a → InOpenUnitPolydisc w a' →
@@ -315,7 +317,7 @@ variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k
 * Deck transformations keep the fibre norms of points of the open unit polydisc, and they compose.
 * Displacement: every deck transformation moves by less than `1`, and for every `ρ < 1` only finitely many move by at most `ρ`.
 * Homogeneity: the base map with the deck transformations of displacement at most `ρ` is homogeneous everywhere.
-* Base change: over a big extension, the deck transformations of the base change are the images of those of `S`, and points with the same fibre norms are related by one of them. -/
+* Base change: over a big extension, the deck transformations of the base change are the images of those of `S`, and points with the same fibre norms are related by a unique one of them. -/
 structure DeckProperties : Prop where
   existsUnique : ∀ a a', S.HasSameFibreNorms hj a a' →
     ∃! δ, S.IsDeckTransformation hj δ ∧ a' = fun m => valueAt w a (δ m)
@@ -333,7 +335,7 @@ structure DeckProperties : Prop where
     (∀ δ', S'.IsDeckTransformation hj δ' ↔ ∃ δ, S.IsDeckTransformation hj δ ∧
       δ' = fun m => MvPowerSeries.map (E.i : P →+* E.Q) (δ m)) ∧
     ∀ a a', S'.HasSameFibreNorms hj a a' ↔ InOpenUnitPolydisc E.val a ∧
-      ∃ δ', S'.IsDeckTransformation hj δ' ∧ a' = fun m => valueAt E.val a (δ' m)
+      ∃! δ', S'.IsDeckTransformation hj δ' ∧ a' = fun m => valueAt E.val a (δ' m)
 
 end Properties
 
