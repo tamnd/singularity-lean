@@ -21,7 +21,7 @@ This file is item F18 of the plan for Statement F (issue #1434). It sets up the 
   * Separability: the family `t` is a separating transcendence basis of `K` over `k`.
   * Grading: the first `s` members of `t` are a graded `p`-basis of `(K, v)` (`Singularity.Model.IsGradedPBasis`).
   * Level: `s ≤ n`.
-* Power series models. `Singularity.Model.PowerSeriesModel p w η t j` is a subfield `M` of `K` that contains every `p^a`-th power and the base members `t_m`, `m < j`, with virtual coordinates `Φ : M → P[[X_0, ..., X_{n-1}]]` over `η`, such that `Φ(t_m)` involves only base variables for `m < j`. Fibre coordinates for the model (`Singularity.Model.PowerSeriesModel.HasFibreCoordinates`) are series `y_l` in the fibre variables. Each `y_l` is a combination of the restrictions of the `Φ(h)` to the fibre variables and has coefficients of absolute value at most `1`. The coefficients of a polynomial `G` are bounded by the coefficients of `G(y)`.
+* Power series models. `Singularity.Model.PowerSeriesModel p w η t j` is a subfield `M` of `K` that contains every `p^a`-th power and the base members `t_m`, `m < j`, with virtual coordinates `Φ : M → P[[X_0, ..., X_{n-1}]]` over `η`, such that `Φ(t_m)` involves only base variables for `m < j`. Fibre coordinates for the model (`Singularity.Model.PowerSeriesModel.HasFibreCoordinates`) are series `Y_l`, one for each fibre variable. Each `Y_l` is a combination of the `Φ(h)` and has coefficients of absolute value at most `1` in all variables. Let `y_l` be the restriction of `Y_l` to the fibre variables. The coefficients of a polynomial `G` are bounded by the coefficients of `G(y)`.
 
 ## Main definitions
 
@@ -413,22 +413,48 @@ namespace PowerSeriesModel
 
 variable {p w η t j}
 
-/-- Fibre coordinates for the model: series `y_l` in the fibre variables `X_l`, `l ≥ j`, with
+/-- Fibre coordinates for the model: series `Y_l`, one for each fibre variable `X_l`, `l ≥ j`, with
 the following properties.
 
-* Each `y_l` is a combination over `P` of the restrictions of the `Φ(h)`, `h ∈ M`, to the fibre
-  variables. The restriction sets the base variables to `0`.
-* The coefficients of each `y_l` have absolute value at most `1`.
-* The coefficients of every polynomial `G` over `P` in the fibre variables are bounded by the
+* Each `Y_l` is a combination over `P` of the series `Φ(h)`, `h ∈ M`, in all `n` variables.
+* The coefficients of each `Y_l` have absolute value at most `1`, in all variables, not only in
+  the fibre variables. So `Y_l` stays integral after a translation by a point of the closed unit
+  polydisc, and fibre coordinates pass to the Taylor model of the level at its generic point.
+* Let `y_l` be the restriction of `Y_l` to the fibre variables, which sets the base variables to
+  `0`. The coefficients of every polynomial `G` over `P` in the fibre variables are bounded by the
   coefficients of `G(y)`: each coefficient of `G` has absolute value at most that of some
-  coefficient of `G(y)`. -/
+  coefficient of `G(y)`.
+
+The restrictions `y_l` are combinations over `P` of the restrictions of the `Φ(h)`
+(`Singularity.Model.PowerSeriesModel.HasFibreCoordinates.exists_restrict`). -/
 def HasFibreCoordinates (S : PowerSeriesModel p w η t j) : Prop :=
-  ∃ y : FibreIndex n j → MvPowerSeries (FibreIndex n j) P,
-    (∀ l, y l ∈ Submodule.span P
-        (Set.range fun h : S.M => restrictVars (fun m : Fin n => j ≤ (m : ℕ)) (S.Φ h)) ∧
-      ∀ u, w (coeff u (y l)) ≤ 1) ∧
+  ∃ Y : FibreIndex n j → MvPowerSeries (Fin n) P,
+    (∀ l, Y l ∈ Submodule.span P (Set.range S.Φ) ∧ ∀ u, w (coeff u (Y l)) ≤ 1) ∧
     ∀ (G : MvPolynomial (FibreIndex n j) P) (u : FibreIndex n j →₀ ℕ),
-      ∃ u', w (G.coeff u) ≤ w (coeff u' (MvPolynomial.aeval y G))
+      ∃ u', w (G.coeff u) ≤ w (coeff u' (MvPolynomial.aeval
+        (fun l => restrictVars (fun m : Fin n => j ≤ (m : ℕ)) (Y l)) G))
+
+/-- Fibre coordinates restricted to the fibre: series `y_l` in the fibre variables, each a
+combination over `P` of the restrictions of the `Φ(h)` to the fibre variables, with coefficients
+of absolute value at most `1`, such that the coefficients of every polynomial `G` over `P` are
+bounded by the coefficients of `G(y)`. -/
+theorem HasFibreCoordinates.exists_restrict {S : PowerSeriesModel p w η t j}
+    (hS : S.HasFibreCoordinates) :
+    ∃ y : FibreIndex n j → MvPowerSeries (FibreIndex n j) P,
+      (∀ l, y l ∈ Submodule.span P
+          (Set.range fun h : S.M => restrictVars (fun m : Fin n => j ≤ (m : ℕ)) (S.Φ h)) ∧
+        ∀ u, w (coeff u (y l)) ≤ 1) ∧
+      ∀ (G : MvPolynomial (FibreIndex n j) P) (u : FibreIndex n j →₀ ℕ),
+        ∃ u', w (G.coeff u) ≤ w (coeff u' (MvPolynomial.aeval y G)) := by
+  obtain ⟨Y, hY, hG⟩ := hS
+  refine ⟨fun l => restrictVars (fun m : Fin n => j ≤ (m : ℕ)) (Y l), fun l => ⟨?_, fun u => ?_⟩,
+    hG⟩
+  · have hmem := Submodule.mem_map_of_mem (f := restrictVarsₗ (fun m : Fin n => j ≤ (m : ℕ)))
+      (hY l).1
+    rw [Submodule.map_span, ← Set.range_comp] at hmem
+    exact hmem
+  · rw [coeff_restrictVars]
+    exact (hY l).2 _
 
 variable (S : PowerSeriesModel p w η t j)
 

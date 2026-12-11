@@ -46,8 +46,8 @@ written with the real valuation `w`.
 * `Singularity.Hull.TangentSetting.OrthonormalPreserved T`: an orthonormal family of the closure
   of `K'[η(K)]` stays orthonormal over bounded series in the base variables.
 * `Singularity.Hull.HullSetting.HasCountableHullParametrization T`: up to countably many
-  choices and automorphisms trivial on the graded ring, every embedding close to `η` and equal to
-  `η` on `B₀` is a point of the hull.
+  choices and automorphisms trivial on the graded ring, every embedding within a fixed relative
+  distance of `η` and equal to `η` on `B₀` is a point of the hull.
 * Orthonormal flag frames. An orthonormal flag frame of a tangent setting
   (`Singularity.Hull.OrthonormalFlagFrame T`) is a lower triangular matrix `A` over `K'` with
   diagonal in `P₀`, together with elements `h_l ∈ K` with `h_0 = 1`, such that the vectors
@@ -424,9 +424,12 @@ end TangentSetting
 * `lift` sends the tangent variables to series in the `m` hull variables, with coefficients of
   absolute value at most `1` and constant term `0`. Substitution along `lift` sends the Taylor
   series of `η(h)` to `ex(h)` and the base series to `0`.
-* Some combinations `y_l` over `K'` of the `ex(h)`, with coefficients of absolute value at most
-  `1`, are independent on the unit polydisc: each coefficient of a polynomial `G` is bounded by
-  the sup norm of `G(y)`. -/
+* Some combinations `y_l` over `K'` of the nonconstant parts `ex(h) - η(h)`, with coefficients of
+  absolute value at most `1`, are independent on the unit polydisc: each coefficient of a
+  polynomial `G` is bounded by the sup norm of `G(y)`. The constant parts are left out: the
+  combinations `∑_s c_s ex(h_s)` with `c_s ∈ K'` are `subst lift (taylor z)` for
+  `z = ∑_s c_s η(h_s)`, whose nonconstant coefficients may all be below `|z|`, and then
+  `G = X_0 - z_0` breaks the bound. -/
 structure HullSetting (η : K →ₐ[k] P) (n n' j m : ℕ) extends TangentSetting p w η n n' j where
   isLarge : IsLargeValuedField k w
   trdeg_le : Algebra.trdeg B₀ K ≤ m
@@ -442,7 +445,9 @@ structure HullSetting (η : K →ₐ[k] P) (n n' j m : ℕ) extends TangentSetti
   subst_lift_taylor : ∀ h : K, subst lift (taylor ⟨η h, map_mem_KK h⟩) = H.ex ⟨h, trivial⟩
   subst_lift_base : ∀ i, subst lift (base i) = (0 : MvPowerSeries (Fin m) P)
   exists_independent : ∃ y : Fin m → MvPowerSeries (Fin m) P,
-    (∀ l, y l ∈ Submodule.span K' (Set.range H.ex) ∧ ∀ u, w (coeff u (y l)) ≤ 1) ∧
+    (∀ l, y l ∈ Submodule.span K'
+        (Set.range fun h : (⊤ : IntermediateField k K) => H.ex h - C (η h)) ∧
+      ∀ u, w (coeff u (y l)) ≤ 1) ∧
       ∀ (G : MvPolynomial (Fin m) P) (u : Fin m →₀ ℕ),
         (w (G.coeff u) : ℝ) ≤ unitNorm w (MvPolynomial.aeval y G)
 
@@ -450,13 +455,18 @@ namespace HullSetting
 
 variable {p w} {η : K →ₐ[k] P} {n n' j m : ℕ}
 
-/-- Countable hull parametrization: for every big extension `Q` there is a countable set `S` of
-embeddings `K → Q` such that every embedding `φ` close to `η` (`Singularity.Hull.IsCloseTo`) and
-equal to `η` on `B₀` is, after an automorphism `g` of `Q` trivial on the graded ring with
-`g ∘ η ∈ S`, a point `z` of the open unit polydisc of the hull: `φ(h) = g(ex(h)(z))`. -/
+/-- Countable hull parametrization: there is a radius `c > 0` such that for every big extension
+`Q` there is a countable set `S` of embeddings `K → Q` such that every embedding `φ` within relative
+distance `c` of `η`, `|φ(h) - η(h)| ≤ c |η(h)|` for every `h`, and equal to `η` on `B₀` is, after
+an automorphism `g` of `Q` trivial on the graded ring with `g ∘ η ∈ S`, a point `z` of the open unit
+polydisc of the hull: `φ(h) = g(ex(h)(z))`.
+
+The radius is not asked to be every `c < 1`. Already for `K = k(x)` with `B₀ = k` and a one
+variable hull of `x`, an embedding `φ` with `|φ(x) - η(x)|` close to `|η(x)|` need not be a point
+of the open unit polydisc of the hull. -/
 def HasCountableHullParametrization (T : HullSetting p w η n n' j m) : Prop :=
-  ∀ E : BigIsometricExtension k w, ∃ S : Set (K →ₐ[k] E.Q), S.Countable ∧
-    ∀ φ : K →ₐ[k] E.Q, IsCloseTo E.val (fun h => E.i (η h)) φ →
+  ∃ c : ℝ≥0, 0 < c ∧ ∀ E : BigIsometricExtension k w, ∃ S : Set (K →ₐ[k] E.Q), S.Countable ∧
+    ∀ φ : K →ₐ[k] E.Q, (∀ h, E.val (φ h - E.i (η h)) ≤ c * E.val (E.i (η h))) →
       (∀ h ∈ T.B₀, φ h = E.i (η h)) → ∃ φ' ∈ S, ∃ g : E.Q ≃ₐ[k] E.Q,
         IsTrivialOnGraded E.val g ∧ (∀ h, g (E.i (η h)) = φ' h) ∧
           ∃ z : Fin m → E.Q, (∀ l, E.val (z l) < 1) ∧ ∀ h : K, ∃ y : E.Q,

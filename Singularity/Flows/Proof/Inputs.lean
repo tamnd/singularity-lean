@@ -56,8 +56,8 @@ def ExistsTopCoordinates : Prop :=
       ∀ S : PowerSeriesModel p w η t j, S.HasFibreCoordinates → S.HasQuotientCoordinates hj .top
 
 /-- **Isometric level data** (item F26). Over a large field, a model at level `j` with fibre
-coordinates and quotient coordinates of the kind `κ`, with the deck properties when `κ = inv`,
-gives level data of the kind `κ` over an isometric embedding whose tangent setting preserves
+coordinates and quotient coordinates of the kind `κ`, with the deck properties and genericity
+(`Singularity.Model.PowerSeriesModel.IsGeneric`) when `κ = inv`, gives level data of the kind `κ` over an isometric embedding whose tangent setting preserves
 orthonormality. The deck properties of the model pass to the model `S₀` of the level data, and
 finitely many deck transformations of `S₀` give finitely many deck transformations of the model. -/
 def ExistsIsometricLevel : Prop :=
@@ -66,7 +66,7 @@ def ExistsIsometricLevel : Prop :=
     ∀ (P : Type u) [Field P] [Algebra k P] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
       IsLargeValuedField k w → (∀ g, w (η g) = v g) →
       ∀ (S : PowerSeriesModel p w η t j) (κ : QuotientKind), S.HasFibreCoordinates →
-        S.HasQuotientCoordinates hj κ → (κ = .inv → S.DeckProperties hj) →
+        S.HasQuotientCoordinates hj κ → (κ = .inv → S.DeckProperties hj ∧ S.IsGeneric) →
         ∃ (Q : Type u) (_ : Field Q) (_ : Algebra k Q) (_ : ExpChar Q p)
           (w' : Valuation Q ℝ≥0) (η' : K →ₐ[k] Q) (Y : LevelData p w' η' t j hj κ),
           (∀ g, w' (η' g) = v g) ∧ Y.T.toTangentSetting.OrthonormalPreserved ∧
@@ -209,19 +209,20 @@ theorem exists_isWound {K : Type u} [Field K] [CharP K p] [Algebra k K] {v : Val
   obtain ⟨F⟩ := h.existsOrthonormalFrame K v t s j hj hfr hsj P w η hη κ Y hY
   exact ⟨F, by_contra fun hF => hb (h.flowOfNotWound K v t s j hj hfr hsj P w η hη κ Y F hY hF)⟩
 
-/-- A model at level `j` gives a model at level `j` with the deck properties. -/
+/-- A model at level `j` gives a generic model at level `j` with the deck properties. -/
 theorem exists_model_deckProperties {K : Type u} [Field K] [CharP K p] [Algebra k K]
     {v : Valuation K ℝ≥0} {n : ℕ} {t : Fin n → K} {s j : ℕ} (hj : j ≤ n)
     (hfr : StateFrame k p v t s) (hsj : s ≤ j) (hmod : ExistsPowerSeriesModel k p v t j) :
     ∃ (Q : Type u) (_ : Field Q) (_ : Algebra k Q) (w : Valuation Q ℝ≥0) (η : K →ₐ[k] Q),
       IsLargeValuedField k w ∧ (∀ g, w (η g) = v g) ∧
-        ∃ S : PowerSeriesModel p w η t j, S.HasFibreCoordinates ∧ S.DeckProperties hj := by
+        ∃ S : PowerSeriesModel p w η t j, S.HasFibreCoordinates ∧ S.DeckProperties hj ∧
+          S.IsGeneric := by
   obtain ⟨P, _, _, w, η, hw, hη, S, hS⟩ := hmod
   obtain ⟨Q, _, _, _, w', η', Y, hη', -, -, -⟩ :=
     h.existsIsometricLevel K v t s j hj hfr hsj P w η hw hη S .top hS
       (h.existsTopCoordinates K v t s j hj hfr hsj P w η hw hη S hS) (fun e => by cases e)
   exact ⟨Q, _, _, w', η', Y.T.isLarge, hη', Y.S, Y.hasFibreCoordinates,
-    h.deckPropertiesAtLevels K v t s j hj hfr hsj Q w' η' hη' Y⟩
+    h.deckPropertiesAtLevels K v t s j hj hfr hsj Q w' η' hη' Y, Y.isGeneric⟩
 
 /-- **The step of the descent from the inputs.** -/
 theorem modelStep : ModelStep k p := by
@@ -229,7 +230,7 @@ theorem modelStep : ModelStep k p := by
   have hj : j + 1 ≤ n := hjn
   have hsj' : s ≤ j + 1 := hsj.trans (Nat.le_succ j)
   -- A model at level `j + 1` with the deck properties.
-  obtain ⟨P₁, _, _, w₁, η₁, hw₁, hη₁, S₁, hS₁, hD₁⟩ :=
+  obtain ⟨P₁, _, _, w₁, η₁, hw₁, hη₁, S₁, hS₁, hD₁, hG₁⟩ :=
     h.exists_model_deckProperties hj hfr hsj' hmod
   -- Level data of the kind `top`; the deck transformations are finite.
   obtain ⟨Q₁, _, _, _, w₁', η₁', Y₁, hη₁', hO₁, hd₁, hfin₁⟩ :=
@@ -245,7 +246,7 @@ theorem modelStep : ModelStep k p := by
   obtain ⟨Q₂, _, _, _, w₂, η₂, Y₂, hη₂, hO₂, hd₂, -⟩ :=
     h.existsIsometricLevel K v t s (j + 1) hj hfr hsj' P₁ w₁ η₁ hw₁ hη₁ S₁ .inv hS₁
       (h.invLevelOfDeckFinite K v t s (j + 1) hj hfr hsj' P₁ w₁ η₁ hw₁ hη₁ S₁ hS₁ hD₁ hfin)
-      (fun _ => hD₁)
+      (fun _ => ⟨hD₁, hG₁⟩)
   obtain ⟨F₂, hF₂⟩ := h.exists_isWound hfr hsj' hb hη₂ Y₂ hO₂
   have hpairs := h.finiteZeroPairsOfWound K v t s (j + 1) hj hfr hsj' Q₂ w₂ η₂ hη₂ Y₂ (hd₂ hD₁)
     hO₂ F₂ hF₂
@@ -262,7 +263,7 @@ theorem modelStep : ModelStep k p := by
 theorem noModelAtEnd : NoModelAtEnd k p := by
   intro K _ _ _ v n t s hfr hsn hb hmod
   have hs : s ≤ n := hsn.le
-  obtain ⟨P, _, _, w, η, hw, hη, S, hS, hD⟩ :=
+  obtain ⟨P, _, _, w, η, hw, hη, S, hS, hD, -⟩ :=
     h.exists_model_deckProperties hs hfr le_rfl hmod
   obtain ⟨Q, _, _, _, w', η', Y, hη', hO, hd, -⟩ :=
     h.existsIsometricLevel K v t s s hs hfr le_rfl P w η hw hη S .top hS
