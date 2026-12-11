@@ -2143,6 +2143,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. Lemma A, the perfect core of K''^(p^N): if g in KK has |g| <= 1 and every coefficient of T(g) - g is at most delta < 1, then for every N there is z in K'' with |g - z^(p^N)| < 1. The proof uses the projection surjectivity of the base series and the box lemma for tay''.'
+    - name: Singularity.Polydisc.prod_add_pow_eq_sum_choose
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. Binomial expansion of a product of powers: for I with entries below q, prod_i (psi(e_i) + A_i)^(I_i) = sum_J psi(prod_i binom(I_i, J_i) e_i^(I_i - J_i)) prod_i A_i^(J_i), over the exponents J with entries below q.'
+    - name: Singularity.Polydisc.eq_sum_monomial_of_coeff_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. A power series whose coefficients vanish at every exponent with an entry at least q is the sum of its monomials with exponents below q.'
+    - name: Singularity.Model.LevelTower.TaylorData.unitNorm_le_of_box
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. Theorem P: if the base series keep sup norms and y_b in KK with |y_b| <= 1 are orthonormal over K'''', then for every big extension and polynomials c_b with exponents below p^N the sup norm of sum_b c_b(base) T(y_b) is at least the sup norm of each c_s. The proof expands c_b(base) as sum_J mu_(b,J) T(u^J y_b), uses the orthonormality of the u^J y_b over K''''^(p^N) with the perfect core of Lemma A, and inverts the unitriangular relation between mu_b and c_b with the box lemma.'
+    - name: Singularity.Model.LevelTower.TaylorData.unitNorm_le_of_polynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. Theorem P in the tangent setting of the Taylor data: the conclusion of the orthonormality step over the base holds for polynomials c_b with exponents below p^N in each variable.'
+    - name: Singularity.Model.LevelTower.TaylorData.unitNorm_le_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. The orthonormality step over the base for at most one member: if the base series keep sup norms and map the open unit polydisc onto itself and y in KK with |y| <= 1 is orthonormal over K'''', then the sup norm of c(base) T(y) is at least that of c for every bounded series c, since T(y) has values of absolute value 1 on the open unit polydisc.'
+    - name: Singularity.Model.LevelTower.TaylorData.orthonormalPreserved_of_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. The orthonormality step over the base for j = 0: the tangent setting of the Taylor data satisfies OrthonormalPreserved, since every series in no variables is a polynomial with exponents below p^0 = 1.'
     - name: Singularity.Model.LevelTower.TaylorData
       kind: definition
       status: proved
