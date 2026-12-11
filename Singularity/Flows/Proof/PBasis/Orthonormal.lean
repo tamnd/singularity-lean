@@ -21,6 +21,7 @@ This file is item F14 of the proof of Statement F (issue #1434). Let `v` be a ra
 * `Singularity.IsOrthogonalPBasis.comp_equiv`: orthogonal `p`-bases may be reindexed.
 * `Singularity.IsInitialFormPBasis.isOrthogonalPBasis_of_isSphericallyComplete`: an initial-form `p`-basis of a spherically complete field is an orthogonal `p`-basis.
 * `Singularity.exists_isOrthogonalPBasis_of_isSphericallyComplete`: a spherically complete field with `Γ_v / pΓ_v` finite and a finite `p`-basis of `κ_v` has an orthogonal `p`-basis.
+* `Singularity.IsOrthonormalPBasis.valuation_sum_pow`: for an orthonormal `p`-basis and every `N`, `|∑_f z_f^(p^N) τ^f| = max_f |z_f|^(p^N)` over the exponents `f` with entries below `p^N`.
 * `Singularity.isOrthonormalPBasis_of_isSphericallyComplete` and `Singularity.exists_isOrthonormalPBasis_of_isSphericallyComplete`: if moreover every value is a `p`-th power, the lifts of a `p`-basis of `κ_v` form an orthonormal `p`-basis.
 
 ## Proof
@@ -249,6 +250,58 @@ theorem IsOrthonormalPBasis.valuation_sum {τ : σ → K} (h : IsOrthonormalPBas
   congr 1
   funext α
   simp [map_prod, h.2]
+
+/-- **Iterated orthonormal `p`-bases.** For an orthonormal `p`-basis `τ` and every `N`, the value of
+`∑_f z_f^(p^N) τ^f`, over the exponents `f` with entries below `p^N`, is the largest value
+`|z_f|^(p^N)` of a term. -/
+theorem IsOrthonormalPBasis.valuation_sum_pow {τ : σ → K} (h : IsOrthonormalPBasis p v τ) (N : ℕ)
+    (z : (σ → Fin (p ^ N)) → K) :
+    v (∑ f, z f ^ p ^ N * ∏ i, τ i ^ (f i : ℕ)) = Finset.univ.sup fun f => v (z f) ^ p ^ N := by
+  induction N generalizing z with
+  | zero =>
+    have h0 : ∀ f : σ → Fin (p ^ 0), f = fun _ => ⟨0, by simp⟩ := fun f => funext fun i =>
+      Fin.ext (by have := (f i).2; simp only [pow_zero, Nat.lt_one_iff] at this; exact this)
+    have hu : (Finset.univ : Finset (σ → Fin (p ^ 0))) = {fun _ => ⟨0, by simp⟩} :=
+      Finset.eq_singleton_iff_unique_mem.2 ⟨Finset.mem_univ _, fun f _ => h0 f⟩
+    simp [hu]
+  | succ N ih =>
+    -- Split each exponent `F_i` below `p^(N+1)` as `α_i + p g_i` with `α_i < p` and `g_i < p^N`.
+    let e : (σ → Fin (p ^ N)) × (σ → Fin p) ≃ (σ → Fin (p ^ (N + 1))) :=
+      (Equiv.arrowProdEquivProdArrow σ (fun _ => Fin (p ^ N)) fun _ => Fin p).symm.trans
+        (Equiv.piCongrRight fun _ => finProdFinEquiv.trans (finCongr (pow_succ p N).symm))
+    have he : ∀ y i, (e y i : ℕ) = y.2 i + p * y.1 i := fun _ _ => rfl
+    set a : (σ → Fin p) → K := fun α => ∑ g, z (e (g, α)) ^ p ^ N * ∏ i, τ i ^ (g i : ℕ) with ha
+    have hsum : ∑ F, z F ^ p ^ (N + 1) * ∏ i, τ i ^ (F i : ℕ) =
+        ∑ α, a α ^ p * ∏ i, τ i ^ (α i : ℕ) := by
+      rw [← e.sum_comp, Fintype.sum_prod_type, Finset.sum_comm]
+      refine Finset.sum_congr rfl fun α _ => ?_
+      have hfrob := map_sum (frobenius K p)
+        (fun g => z (e (g, α)) ^ p ^ N * ∏ i, τ i ^ (g i : ℕ)) Finset.univ
+      simp only [frobenius_def] at hfrob
+      rw [ha, hfrob, Finset.sum_mul]
+      refine Finset.sum_congr rfl fun g _ => ?_
+      rw [mul_pow, ← pow_mul, ← pow_succ, mul_assoc, ← Finset.prod_pow, ← Finset.prod_mul_distrib]
+      congr 1
+      refine Finset.prod_congr rfl fun i _ => ?_
+      rw [he, pow_add, pow_mul', mul_comm]
+    rw [hsum, h.valuation_sum]
+    simp only [ha, ih]
+    refine le_antisymm (Finset.sup_le fun α _ => ?_) (Finset.sup_le fun F _ => ?_)
+    · have hp0 : p ≠ 0 := (expChar_pos K p).ne'
+      rw [Finset.comp_sup_eq_sup_comp_of_is_total (fun x : ℝ≥0 => x ^ p) (pow_left_mono p)
+        (zero_pow hp0)]
+      refine Finset.sup_le fun g _ => ?_
+      simp only [Function.comp_apply, ← pow_mul, ← pow_succ]
+      exact Finset.le_sup (f := fun F => v (z F) ^ p ^ (N + 1)) (Finset.mem_univ (e (g, α)))
+    · obtain ⟨⟨g, α⟩, rfl⟩ := e.surjective F
+      calc v (z (e (g, α))) ^ p ^ (N + 1) = (v (z (e (g, α))) ^ p ^ N) ^ p := by
+            rw [← pow_mul, ← pow_succ]
+        _ ≤ (Finset.univ.sup fun g' => v (z (e (g', α))) ^ p ^ N) ^ p := by
+            gcongr
+            exact Finset.le_sup (f := fun g' => v (z (e (g', α))) ^ p ^ N) (Finset.mem_univ g)
+        _ ≤ _ := Finset.le_sup
+            (f := fun α => (Finset.univ.sup fun g' => v (z (e (g', α))) ^ p ^ N) ^ p)
+            (Finset.mem_univ α)
 
 end Orthonormal
 
