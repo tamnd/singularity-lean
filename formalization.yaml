@@ -99845,6 +99845,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-lift, part (b)). Volume 10, Section 21.3, Part 2 and Lemma 13.3.3 (map node SG0V10010K): SC-lift (b): a point Q of the ring of a regular local chart C near the inclusion, with |Q xi_l - xi_l| <= delta |n_l| and delta < |det M|^2, extends to the ring of a dominating regular local chart C prime with |Q prime xi prime_m - xi prime_m| <= eta |n prime_m|, eta |det M| <= delta and eta < 1, by the Newton method. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_dominates_of_hasLM
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (c)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): under local monomialization, for a monomial chart C and a finite set of nonzero elements of L there is a monomial chart dominating C and adapted to each of them. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.absVal_map_sub_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (c)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): under the hypotheses of SC-lift, every g in the ring of the base chart satisfies |Q g - g| epsilon <= delta |g|, by lifting Q to a dominating adapted monomial chart by the Newton method and reading off the monomial g there. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_lift_of_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (c)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): SC-lift: a point Q of the ring of a regular local chart near the inclusion, with |Q xi_l - xi_l| <= delta |n_l| and delta < epsilon^2 for a lower bound epsilon of |det M| over dominating adapted monomial charts, extends to a k-embedding Q prime of L with |Q prime f - f| epsilon <= delta |f| for all f in L, through the fraction field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_lift_of_near_of_c_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (c)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): SC-lift in corank zero: for a monomial chart with c = 0 under local monomialization, every log Jacobian determinant between dominating monomial charts is a unit, so epsilon = 1 works and Q extends to L with |Q prime f - f| <= delta |f| when delta < 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.mem_range_map_iff
       kind: theorem
       status: proved
