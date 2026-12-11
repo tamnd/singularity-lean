@@ -47,29 +47,30 @@ theorem res_prod {ι : Type*} (s : Finset ι) {f : ι → P} (hf : ∀ i ∈ s, 
       exact Finset.prod_le_one hs
     rw [Finset.prod_cons, Finset.prod_cons, res_mul (hf a (Finset.mem_cons_self a s)) hp, ih hs]
 
-/-- **Isometric embeddings along algebraically independent tuples.** Let `σ : M → P` be an embedding of a subfield, `a` a tuple algebraically independent over `M`, and `a'` a tuple with `v (G^σ(a')) = v (G(a))` for every polynomial `G` over `M`. Then `σ` extends to an isometric embedding of `M(a)` that sends `a` to `a'`: the map `G(a) / H(a) ↦ G^σ(a') / H^σ(a')`. -/
-theorem exists_extend_adjoin {M : Subfield P} (σ : M →+* P) {ι : Type*} {a a' : ι → P}
+/-- **Isometric embeddings along algebraically independent tuples.** Let `σ : M → P` be an embedding of a subfield of a valued field `(P', v')`, `a` a tuple of `P'` algebraically independent over `M`, and `a'` a tuple of `P` with `v (G^σ(a')) = v' (G(a))` for every polynomial `G` over `M`. Then `σ` extends to an isometric embedding of `M(a)` that sends `a` to `a'`: the map `G(a) / H(a) ↦ G^σ(a') / H^σ(a')`. The two fields may be equal. -/
+theorem exists_extend_adjoin {P' : Type*} [Field P'] {v' : Valuation P' ℝ≥0} {M : Subfield P'}
+    (σ : M →+* P) {ι : Type*} {a : ι → P'} {a' : ι → P}
     (hind : AlgebraicIndependent M a)
-    (ha' : ∀ G : MvPolynomial ι M, v (G.eval₂ σ a') = v (MvPolynomial.aeval a G)) :
-    ∃ τ : IntermediateField.adjoin M (Set.range a) →+* P, (∀ x, v (τ x) = v x) ∧
+    (ha' : ∀ G : MvPolynomial ι M, v (G.eval₂ σ a') = v' (MvPolynomial.aeval a G)) :
+    ∃ τ : IntermediateField.adjoin M (Set.range a) →+* P, (∀ x, v (τ x) = v' x) ∧
       (∀ f : M, τ (algebraMap M _ f) = σ f) ∧
       ∀ i, τ ⟨a i, IntermediateField.subset_adjoin M _ ⟨i, rfl⟩⟩ = a' i := by
   set ψ : MvPolynomial ι M →+* P := MvPolynomial.eval₂Hom σ a'
   have hψ : Function.Injective ψ := (injective_iff_map_eq_zero ψ).2 fun G hG =>
-    algebraicIndependent_iff.1 hind G <| (Valuation.zero_iff v).1 <| by
+    algebraicIndependent_iff.1 hind G <| (Valuation.zero_iff v').1 <| by
       rw [← ha' G, show G.eval₂ σ a' = ψ G from rfl, hG, map_zero]
   set Ma := IntermediateField.adjoin M (Set.range a)
   let R : Ma →ₐ[M] FractionRing (MvPolynomial ι M) := AlgebraicIndependent.reprField hind
   let L : FractionRing (MvPolynomial ι M) →+* P :=
     IsFractionRing.lift (K := FractionRing (MvPolynomial ι M)) hψ
-  have hτ₀ : ∀ z : Ma, v (L (R z)) = v (z : P) := by
+  have hτ₀ : ∀ z : Ma, v (L (R z)) = v' (z : P') := by
     intro z
     have hz := AlgebraicIndependent.lift_reprField hind z
     obtain ⟨⟨G, H⟩, hGH⟩ := IsLocalization.mk'_surjective
       (nonZeroDivisors (MvPolynomial ι M)) (R z)
     dsimp only at hGH
     rw [← hz]
-    change v (L (R z)) = v (IsFractionRing.lift _ (R z))
+    change v (L (R z)) = v' (IsFractionRing.lift _ (R z))
     rw [← hGH, IsFractionRing.lift_mk',
       IsFractionRing.lift_mk' (algebraicIndependent_iff_injective_aeval.2 hind), map_div₀,
       map_div₀]

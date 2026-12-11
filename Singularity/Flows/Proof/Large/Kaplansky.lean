@@ -18,7 +18,7 @@ For the extension of isometric embeddings into a large valued field `P` (item F1
 * `Singularity.IsSphericallyComplete.isMaximallyComplete`: a spherically complete field is maximally complete, since the closed balls around the terms of a pseudo-Cauchy sequence are nested.
 * `Singularity.LargeField.isImmediate_of_forall`: `P` is an immediate extension of a field with all values and all residues of `P`.
 * `Singularity.LargeField.satisfiesHypothesisA_comap`: such a field satisfies hypothesis A of Kaplansky when `P` is algebraically closed and `v` is onto.
-* `Singularity.LargeField.exists_ringEquiv_of_kaplansky`: the extension to an isometric automorphism, from Kaplansky's uniqueness theorem (`Monomialization.kaplanskyUniqueness`).
+* `Singularity.LargeField.exists_ringEquiv_of_kaplansky`: the extension to an isometric automorphism, or to an isometric isomorphism onto a second spherically complete field, from Kaplansky's uniqueness theorem (`Monomialization.kaplanskyUniqueness`).
 
 ## The choices
 
@@ -181,56 +181,61 @@ theorem isMaximalImmediateExtension_of_forall (hsc : IsSphericallyComplete v)
   ⟨isExtension_valuationSubring fun _ => rfl, isImmediate_of_forall hval hres,
     hsc.isMaximallyComplete⟩
 
-/-- **The Kaplansky step** (Theorem 5.2.4 of Volume 10, Kaplansky's uniqueness theorem, which is proved as `Monomialization.kaplanskyUniqueness`). Let `P` be algebraically closed and spherically complete of characteristic `p`, with `v` onto `ℝ≥0`, and `E` a subfield of `P` with all values and all residues of `P`. Let `σ : E → P` be an isometric embedding whose image also has all residues of `P`. Then there is an isometric automorphism `g` of `P` with `g|_E = σ`. -/
-theorem exists_ringEquiv_of_kaplansky {p : ℕ} [Fact p.Prime] [CharP P p] [IsAlgClosed P]
-    (hsc : IsSphericallyComplete v) (hsurj : Function.Surjective v) {E : Subfield P}
-    (hval : ∀ x : P, x ≠ 0 → ∃ a : E, v (a : P) = v x)
-    (hres : ∀ c : ResidueField v, ∃ e : E, v (e : P) ≤ 1 ∧ res v (e : P) = c)
-    {σ : E →+* P} (hσ : ∀ x, v (σ x) = v x)
+/-- **The Kaplansky step** (Theorem 5.2.4 of Volume 10, Kaplansky's uniqueness theorem, which is proved as `Monomialization.kaplanskyUniqueness`). Let `P'` be algebraically closed and spherically complete of characteristic `p`, with `v'` onto `ℝ≥0`, and `E` a subfield of `P'` with all values and all residues of `P'`. Let `P` be spherically complete and `σ : E → P` an isometric embedding whose image has all residues of `P`. Then `σ` extends to an isometric isomorphism `g : P' → P`. The two fields may be equal, and then `g` is an isometric automorphism. -/
+theorem exists_ringEquiv_of_kaplansky {P' : Type u} [Field P'] {v' : Valuation P' ℝ≥0} {p : ℕ}
+    [Fact p.Prime] [CharP P' p] [IsAlgClosed P'] (hsc' : IsSphericallyComplete v')
+    (hsurj' : Function.Surjective v') (hsc : IsSphericallyComplete v) {E : Subfield P'}
+    (hval : ∀ x : P', x ≠ 0 → ∃ a : E, v' (a : P') = v' x)
+    (hres : ∀ c : ResidueField v', ∃ e : E, v' (e : P') ≤ 1 ∧ res v' (e : P') = c)
+    {σ : E →+* P} (hσ : ∀ x, v (σ x) = v' x)
     (hres' : ∀ c : ResidueField v, ∃ e : E, v (σ e) ≤ 1 ∧ res v (σ e) = c) :
-    ∃ g : P ≃+* P, (∀ x, v (g x) = v x) ∧ ∀ f : E, g f = σ f := by
+    ∃ g : P' ≃+* P, (∀ x, v (g x) = v' x) ∧ ∀ f : E, g f = σ f := by
   have : CharP E p :=
-    (RingHom.charP_iff (algebraMap E P) (algebraMap E P).injective p).mpr ‹_›
-  have h₁ := isMaximalImmediateExtension_of_forall (R := E) hsc hval hres
-  have hV : (v.comap σ).valuationSubring = (v.comap (algebraMap E P)).valuationSubring := by
-    rw [Valuation.ext (v₁ := v.comap σ) (v₂ := v.comap (algebraMap E P)) hσ]
+    (RingHom.charP_iff (algebraMap E P') (algebraMap E P').injective p).mpr ‹_›
+  have h₁ := isMaximalImmediateExtension_of_forall (R := E) hsc' hval hres
+  have hV : (v.comap σ).valuationSubring = (v'.comap (algebraMap E P')).valuationSubring := by
+    rw [Valuation.ext (v₁ := v.comap σ) (v₂ := v'.comap (algebraMap E P')) hσ]
+  have hval' : ∀ x : P, x ≠ 0 → ∃ a : E, v (σ a) = v x := fun x hx => by
+    obtain ⟨y, hy⟩ := hsurj' (v x)
+    have hy0 : y ≠ 0 := fun h0 => hx ((Valuation.zero_iff v).1 (by rw [← hy, h0, map_zero]))
+    obtain ⟨a, ha⟩ := hval y hy0
+    exact ⟨a, (hσ a).trans (ha.trans hy)⟩
   have h₂ : @IsMaximalImmediateExtension E _ P _ σ.toAlgebra
-      (v.comap (algebraMap E P)).valuationSubring v.valuationSubring := by
+      (v'.comap (algebraMap E P')).valuationSubring v.valuationSubring := by
     let _ : Algebra E P := σ.toAlgebra
     rw [← hV]
-    exact isMaximalImmediateExtension_of_forall (R := E) hsc
-      (fun x hx => (hval x hx).imp fun a ha => (hσ a).trans ha) hres'
+    exact isMaximalImmediateExtension_of_forall (R := E) hsc hval' hres'
   have key := kaplanskyUniqueness E p _
-    (satisfiesHypothesisA_comap (R := E) hsurj hval hres)
-  obtain ⟨g, hg⟩ := @key P P _ _ _ σ.toAlgebra _ _ h₁ h₂
-  have hW : ∀ y, v (g y) ≤ 1 ↔ v y ≤ 1 := fun y => by
+    (satisfiesHypothesisA_comap (R := E) hsurj' hval hres)
+  obtain ⟨g, hg⟩ := @key P' P _ _ _ σ.toAlgebra _ _ h₁ h₂
+  have hW : ∀ y, v (g y) ≤ 1 ↔ v' y ≤ 1 := fun y => by
     have h := SetLike.ext_iff.1 hg y
     rw [ValuationSubring.mem_comap] at h
     exact h
   have hgc : ∀ f : E, g f = σ f := fun f => @AlgEquiv.commutes _ _ _ _ _ _ _ σ.toAlgebra g f
   refine ⟨@AlgEquiv.toRingEquiv _ _ _ _ _ _ _ σ.toAlgebra g, fun f => ?_, hgc⟩
-  change v (g f) = v f
+  change v (g f) = v' f
   by_cases hf : f = 0
-  · rw [hf, map_zero]
+  · simp [hf]
   obtain ⟨a, ha⟩ := hval f hf
-  have ha0 : (a : P) ≠ 0 := by
+  have ha0 : (a : P') ≠ 0 := by
     intro h
     rw [h, map_zero] at ha
     exact hf ((Valuation.zero_iff _).1 ha.symm)
-  have hga : v (g a) = v f := by
-    rw [show g (a : P) = σ a from hgc a, hσ a, ha]
+  have hga : v (g a) = v' f := by
+    rw [show g (a : P') = σ a from hgc a, hσ a, ha]
   have h1 : v (g (f / a)) ≤ 1 := (hW _).2 (by
     rw [map_div₀, ha, div_self ((Valuation.ne_zero_iff _).2 hf)])
   have h2 : v (g (a / f)) ≤ 1 := (hW _).2 (by
     rw [map_div₀, ha, div_self ((Valuation.ne_zero_iff _).2 hf)])
-  have e1 : v (g f) = v (g (f / a)) * v f := by
+  have e1 : v (g f) = v (g (f / a)) * v' f := by
     rw [← hga, ← map_mul, ← map_mul, div_mul_cancel₀ _ ha0]
-  have e2 : v f = v (g (a / f)) * v (g f) := by
+  have e2 : v' f = v (g (a / f)) * v (g f) := by
     rw [← hga, ← map_mul, ← map_mul, div_mul_cancel₀ _ hf]
   refine le_antisymm ?_ ?_
   · rw [e1]
     exact mul_le_of_le_one_left zero_le h1
-  · calc v f = _ := e2
+  · calc v' f = _ := e2
       _ ≤ v (g f) := mul_le_of_le_one_left zero_le h2
 
 end Singularity.LargeField

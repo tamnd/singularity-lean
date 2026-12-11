@@ -20,6 +20,7 @@ Item F13 of the plan for the proof of Statement F: in a large valued field `P` o
 * `Singularity.LargeField.aleph0_lt_trdeg_resBase`: the residue field of `P` has uncountable transcendence degree over the residues of `k`.
 * `Singularity.LargeField.trdeg_resField_le`: the residues of the image of a `k`-algebra map `M → P` have transcendence degree at most that of `M`.
 * `Singularity.LargeField.exists_ringEquiv_of_isAlgebraic`: an isometric embedding of a subfield whose values span `ℝ` over `ℚ` and over whose residues, and those of its image, the residue field of `P` is algebraic, extends to an isometric automorphism.
+* `Singularity.LargeField.exists_algEquiv_of_trdeg_lt`: the same steps between two large valued fields whose residue fields have the same transcendence degree: an isometric `k`-embedding of an intermediate field of smaller transcendence degree extends to an isometric `k`-isomorphism. The steps above are proved in this form, with a source field `P'` and a target field `P`.
 
 ## The proof
 
@@ -158,44 +159,58 @@ theorem trdeg_resField_le (h : IsLargeValuedField k v) {M : Type u} [Field M] [A
 
 end Base
 
+/-- **Transcendence bases over two small intermediate fields, in two fields.** Let `A` over `F` and `A'` over `F'` have the same infinite transcendence degree, and let `K ⊆ A` and `K' ⊆ A'` be intermediate fields of smaller transcendence degree. Then `A` has a transcendence basis over `K` and `A'` has one over `K'` indexed by the same type: both have the transcendence degree of `A` over `F`. -/
+theorem exists_isTranscendenceBasis_pair_of_lt {F A F' A' : Type u} [Field F] [Field A]
+    [Algebra F A] [Field F'] [Field A'] [Algebra F' A'] (K : IntermediateField F A)
+    (K' : IntermediateField F' A') (hK : Algebra.trdeg F K < Algebra.trdeg F A)
+    (hK' : Algebra.trdeg F' K' < Algebra.trdeg F' A') (hA : ℵ₀ ≤ Algebra.trdeg F A)
+    (hAA : Algebra.trdeg F A = Algebra.trdeg F' A') :
+    ∃ (ι : Type u) (ω : ι → A) (ω' : ι → A'),
+      IsTranscendenceBasis K ω ∧ IsTranscendenceBasis K' ω' := by
+  have key : ∀ {F A : Type u} [Field F] [Field A] [Algebra F A] (L : IntermediateField F A),
+      ℵ₀ ≤ Algebra.trdeg F A → Algebra.trdeg F L < Algebra.trdeg F A →
+        Algebra.trdeg L A = Algebra.trdeg F A := by
+    intro F A _ _ _ L hA hL
+    have hsum := trdeg_add_eq F L (A := A)
+    refine le_antisymm ?_ (le_of_not_gt fun hlt => ?_)
+    · rw [← hsum]
+      exact self_le_add_left _ _
+    · have h1 := Cardinal.add_lt_of_lt hA hL hlt
+      rw [hsum] at h1
+      exact lt_irrefl _ h1
+  obtain ⟨ι, ω, hω⟩ := exists_isTranscendenceBasis' K A
+  obtain ⟨ι', ω', hω'⟩ := exists_isTranscendenceBasis' K' A'
+  have hcard : #ι = #ι' := by
+    rw [hω.cardinalMk_eq_trdeg, hω'.cardinalMk_eq_trdeg, key K hA hK,
+      key K' (hA.trans hAA.le) hK', hAA]
+  obtain ⟨e⟩ := Cardinal.eq.1 hcard
+  exact ⟨ι, ω, ω' ∘ e, hω, hω'.comp_equiv e⟩
+
 /-- **Transcendence bases over two small intermediate fields.** If `K` and `K'` have countable transcendence degree over `F` and `A` has uncountable transcendence degree over `F`, then `A` has transcendence bases over `K` and over `K'` indexed by the same type. -/
 theorem exists_isTranscendenceBasis_pair {F A : Type u} [Field F] [Field A] [Algebra F A]
     (K K' : IntermediateField F A) (hK : Algebra.trdeg F K ≤ ℵ₀) (hK' : Algebra.trdeg F K' ≤ ℵ₀)
     (hA : ℵ₀ < Algebra.trdeg F A) :
-    ∃ (ι : Type u) (ω ω' : ι → A), IsTranscendenceBasis K ω ∧ IsTranscendenceBasis K' ω' := by
-  have key : ∀ L : IntermediateField F A, Algebra.trdeg F L ≤ ℵ₀ →
-      Algebra.trdeg L A = Algebra.trdeg F A := by
-    intro L hL
-    have hsum := trdeg_add_eq F L (A := A)
-    have hlt : ℵ₀ < Algebra.trdeg L A := by
-      refine lt_of_not_ge fun hle => ?_
-      have h1 := Cardinal.add_le_aleph0.2 ⟨hL, hle⟩
-      rw [hsum] at h1
-      exact not_le.2 hA h1
-    rw [← hsum, Cardinal.add_eq_right hlt.le (hL.trans hlt.le)]
-  obtain ⟨ι, ω, hω⟩ := exists_isTranscendenceBasis' K A
-  obtain ⟨ι', ω', hω'⟩ := exists_isTranscendenceBasis' K' A
-  have hcard : #ι = #ι' := by
-    rw [hω.cardinalMk_eq_trdeg, hω'.cardinalMk_eq_trdeg, key K hK, key K' hK']
-  obtain ⟨e⟩ := Cardinal.eq.1 hcard
-  exact ⟨ι, ω, ω' ∘ e, hω, hω'.comp_equiv e⟩
+    ∃ (ι : Type u) (ω ω' : ι → A), IsTranscendenceBasis K ω ∧ IsTranscendenceBasis K' ω' :=
+  exists_isTranscendenceBasis_pair_of_lt K K' (hK.trans_lt hA) (hK'.trans_lt hA) hA.le rfl
 
-/-- **The residue step.** Let `τ : S → P` be an isometric embedding of a subfield, and `ω`, `ω'` tuples of absolute value at most `1` whose residues are algebraically independent over the residues of `S` and of `τ(S)`. Then `τ` extends isometrically to a subfield containing `S` and `ω`, sending `ω` to `ω'`. -/
-theorem exists_extend_res {S : Subfield P} (τ : S →+* P) (hτ : ∀ x, v (τ x) = v x) {ι : Type*}
-    {ω ω' : ι → P} (hω : ∀ i, v (ω i) ≤ 1) (hω' : ∀ i, v (ω' i) ≤ 1)
-    (hind : AlgebraicIndependent (resSubfield v S) fun i => res v (ω i))
+/-- **The residue step.** Let `τ : S → P` be an isometric embedding of a subfield of a valued field `(P', v')`, and `ω`, `ω'` tuples of `P'` and `P` of absolute value at most `1` whose residues are algebraically independent over the residues of `S` and of `τ(S)`. Then `τ` extends isometrically to a subfield containing `S` and `ω`, sending `ω` to `ω'`. The two fields may be equal. -/
+theorem exists_extend_res {P' : Type u} [Field P'] {v' : Valuation P' ℝ≥0} {S : Subfield P'}
+    (τ : S →+* P) (hτ : ∀ x, v (τ x) = v' x) {ι : Type*} {ω : ι → P'} {ω' : ι → P}
+    (hω : ∀ i, v' (ω i) ≤ 1) (hω' : ∀ i, v (ω' i) ≤ 1)
+    (hind : AlgebraicIndependent (resSubfield v' S) fun i => res v' (ω i))
     (hind' : AlgebraicIndependent (resSubfield v τ.fieldRange) fun i => res v (ω' i)) :
-    ∃ (T : Subfield P) (hST : S ≤ T) (hωT : ∀ i, ω i ∈ T) (τ' : T →+* P),
-      (∀ x, v (τ' x) = v x) ∧ (∀ x : S, τ' ⟨x, hST x.2⟩ = τ x) ∧
+    ∃ (T : Subfield P') (hST : S ≤ T) (hωT : ∀ i, ω i ∈ T) (τ' : T →+* P),
+      (∀ x, v (τ' x) = v' x) ∧ (∀ x : S, τ' ⟨x, hST x.2⟩ = τ x) ∧
       ∀ i, τ' ⟨ω i, hωT i⟩ = ω' i := by
-  have hind₀ : AlgebraicIndependent (resSubfield v S.subtype.fieldRange) fun i => res v (ω i) := by
+  have hind₀ : AlgebraicIndependent (resSubfield v' S.subtype.fieldRange)
+      fun i => res v' (ω i) := by
     rwa [Subfield.fieldRange_subtype]
   have hG : ∀ G : MvPolynomial ι S,
-      v (MvPolynomial.aeval ω G) = G.support.sup fun d => v (G.coeff d : P) := fun G => by
+      v' (MvPolynomial.aeval ω G) = G.support.sup fun d => v' (G.coeff d : P') := fun G => by
     rw [MvPolynomial.aeval_def]
     exact valuation_eval₂_eq_sup_of_res S.subtype hω hind₀ G
   have hG' : ∀ G : MvPolynomial ι S,
-      v (G.eval₂ τ ω') = G.support.sup fun d => v (G.coeff d : P) := fun G => by
+      v (G.eval₂ τ ω') = G.support.sup fun d => v' (G.coeff d : P') := fun G => by
     rw [valuation_eval₂_eq_sup_of_res τ hω' hind' G]
     simp only [hτ]
   have hindS : AlgebraicIndependent S ω := algebraicIndependent_iff.2 fun G hG0 =>
@@ -206,32 +221,37 @@ theorem exists_extend_res {S : Subfield P} (τ : S →+* P) (hτ : ∀ x, v (τ 
     fun x hx => (IntermediateField.adjoin S (Set.range ω)).algebraMap_mem ⟨x, hx⟩,
     fun i => IntermediateField.subset_adjoin S _ ⟨i, rfl⟩, τ', hτ', fun x => hτS x, hτω⟩
 
-/-- **The value step.** An isometric embedding `τ : S → P` of a subfield extends isometrically to a subfield containing `S` whose values span `ℝ` over `ℚ` in logarithmic form: adjoin elements whose logarithmic values form a basis of a complement of the span of the values of `S`, and fix them. -/
-theorem exists_extend_span (hsurj : Function.Surjective v) {S : Subfield P} (τ : S →+* P)
-    (hτ : ∀ x, v (τ x) = v x) :
-    ∃ (T : Subfield P) (hST : S ≤ T) (τ' : T →+* P), (∀ x, v (τ' x) = v x) ∧
+/-- **The value step.** An isometric embedding `τ : S → P` of a subfield of a valued field `(P', v')` extends isometrically to a subfield containing `S` whose values span `ℝ` over `ℚ` in logarithmic form: adjoin elements `a` of `P'` whose logarithmic values form a basis of a complement of the span of the values of `S`, and send them to elements `a'` of `P` with the same values. The two fields may be equal. -/
+theorem exists_extend_span {P' : Type u} [Field P'] {v' : Valuation P' ℝ≥0}
+    (hsurj' : Function.Surjective v') (hsurj : Function.Surjective v) {S : Subfield P'}
+    (τ : S →+* P) (hτ : ∀ x, v (τ x) = v' x) :
+    ∃ (T : Subfield P') (hST : S ≤ T) (τ' : T →+* P), (∀ x, v (τ' x) = v' x) ∧
       (∀ x : S, τ' ⟨x, hST x.2⟩ = τ x) ∧
-      Submodule.span ℚ ((fun f : P => Real.log (v f)) '' {f | f ∈ T ∧ f ≠ 0}) = ⊤ := by
-  set V := Submodule.span ℚ ((fun f : P => Real.log (v f)) '' {f | f ∈ S ∧ f ≠ 0})
+      Submodule.span ℚ ((fun f : P' => Real.log (v' f)) '' {f | f ∈ T ∧ f ≠ 0}) = ⊤ := by
+  set V := Submodule.span ℚ ((fun f : P' => Real.log (v' f)) '' {f | f ∈ S ∧ f ≠ 0})
   obtain ⟨D, hVD⟩ := V.exists_isCompl
   let b := Module.Basis.ofVectorSpace ℚ D
-  choose a ha using fun j => hsurj ⟨Real.exp (b j : ℝ), (Real.exp_pos _).le⟩
-  have hlog : ∀ j, Real.log (v (a j)) = b j := fun j => by
+  choose a ha using fun j => hsurj' ⟨Real.exp (b j : ℝ), (Real.exp_pos _).le⟩
+  choose a' ha' using fun j => hsurj ⟨Real.exp (b j : ℝ), (Real.exp_pos _).le⟩
+  have hlog : ∀ j, Real.log (v' (a j)) = b j := fun j => by
     rw [ha j]
     exact Real.log_exp _
-  have hpos : ∀ j, (0 : ℝ) < v (a j) := fun j => by
+  have hpos : ∀ j, (0 : ℝ) < v' (a j) := fun j => by
     rw [ha j]
     exact Real.exp_pos _
   have ha0 : ∀ j, a j ≠ 0 := fun j h0 => by simpa [h0] using hpos j
+  have haa : ∀ j, v (a' j) = v' (a j) := fun j => (ha' j).trans (ha j).symm
+  have ha0' : ∀ j, a' j ≠ 0 := fun j h0 =>
+    ha0 j ((Valuation.zero_iff v').1 (by rw [← haa j, h0, map_zero]))
   have hV : ∀ f : S, f ≠ 0 → Real.log (v (τ f)) ∈ V := fun f hf => by
     rw [hτ]
     exact Submodule.subset_span ⟨f, ⟨f.2, fun h0 => hf (Subtype.ext h0)⟩, rfl⟩
-  have hVs : ∀ f : S, f ≠ 0 → Real.log (v (S.subtype f)) ∈ V := fun f hf =>
+  have hVs : ∀ f : S, f ≠ 0 → Real.log (v' (S.subtype f)) ∈ V := fun f hf =>
     Submodule.subset_span ⟨f, ⟨f.2, fun h0 => hf (Subtype.ext h0)⟩, rfl⟩
   have hDspan : Submodule.span ℚ (Set.range fun j => (b j : ℝ)) = D := by
     rw [show (fun j => (b j : ℝ)) = D.subtype ∘ b from rfl, Set.range_comp,
       Submodule.span_image, b.span_eq, Submodule.map_top, Submodule.range_subtype]
-  have hli : LinearIndependent ℚ fun j => V.mkQ (Real.log (v (a j))) := by
+  have hli : LinearIndependent ℚ fun j => V.mkQ (Real.log (v' (a j))) := by
     simp only [hlog]
     refine (b.linearIndependent.map' D.subtype D.ker_subtype).map (f := V.mkQ) ?_
     rw [Submodule.ker_mkQ]
@@ -239,18 +259,21 @@ theorem exists_extend_span (hsurj : Function.Surjective v) {S : Subfield P} (τ 
     rw [Submodule.span_le]
     rintro _ ⟨j, rfl⟩
     exact (b j).2
-  have hS : ∀ G : MvPolynomial _ S, v (MvPolynomial.aeval a G) =
-      G.support.sup fun d => v (G.coeff d : P) * ∏ j ∈ d.support, v (a j) ^ d j := fun G => by
+  have hli' : LinearIndependent ℚ fun j => V.mkQ (Real.log (v (a' j))) := by
+    simp only [haa]
+    exact hli
+  have hS : ∀ G : MvPolynomial _ S, v' (MvPolynomial.aeval a G) =
+      G.support.sup fun d => v' (G.coeff d : P') * ∏ j ∈ d.support, v' (a j) ^ d j := fun G => by
     rw [MvPolynomial.aeval_def]
     exact valuation_eval₂_eq_sup_of_linearIndependent S.subtype V hVs ha0 hli G
   have hindS : AlgebraicIndependent S a := algebraicIndependent_iff.2 fun G hG0 =>
     eq_zero_of_sup_eq_zero G (fun d hd => mul_ne_zero
       (by simpa using MvPolynomial.mem_support_iff.1 hd)
-      (Finset.prod_ne_zero_iff.2 fun j _ => pow_ne_zero _ ((Valuation.ne_zero_iff v).2 (ha0 j))))
+      (Finset.prod_ne_zero_iff.2 fun j _ => pow_ne_zero _ ((Valuation.ne_zero_iff v').2 (ha0 j))))
       ((hS G).symm.trans (by rw [hG0, map_zero]))
   obtain ⟨τ', hτ', hτS, -⟩ := exists_extend_adjoin τ hindS fun G => by
-    rw [valuation_eval₂_eq_sup_of_linearIndependent τ V hV ha0 hli G, hS G]
-    simp only [hτ]
+    rw [valuation_eval₂_eq_sup_of_linearIndependent τ V hV ha0' hli' G, hS G]
+    simp only [hτ, haa]
   set T := (IntermediateField.adjoin S (Set.range a)).toSubfield
   have hST : S ≤ T := fun x hx => (IntermediateField.adjoin S (Set.range a)).algebraMap_mem ⟨x, hx⟩
   refine ⟨T, hST, τ', hτ', fun x => hτS x, eq_top_iff.2 ?_⟩
@@ -261,22 +284,23 @@ theorem exists_extend_span (hsurj : Function.Surjective v) {S : Subfield P} (τ 
   exact Submodule.subset_span
     ⟨a j, ⟨IntermediateField.subset_adjoin S _ ⟨j, rfl⟩, ha0 j⟩, hlog j⟩
 
-/-- **The closure step.** Let `τ : S → P` be an isometric embedding of a subfield of a large field `P` of characteristic `p` whose values span `ℝ` over `ℚ` in logarithmic form. Suppose the residue field of `P` is algebraic over a field `A` of residues of `S` and over a field `A'` of residues of `τ(S)`. Then `τ` extends to an isometric automorphism of `P`: first to the algebraic closure of `S` in `P`, then by Kaplansky's theorem. -/
-theorem exists_ringEquiv_of_isAlgebraic {p : ℕ} [Fact p.Prime] [CharP P p] [IsAlgClosed P]
-    (hsc : IsSphericallyComplete v) (hsurj : Function.Surjective v) {S : Subfield P}
-    (τ : S →+* P) (hτ : ∀ x, v (τ x) = v x)
-    (hspan : Submodule.span ℚ ((fun f : P => Real.log (v f)) '' {f | f ∈ S ∧ f ≠ 0}) = ⊤)
-    {A A' : Type*} [Field A] [Field A'] [Algebra A (ResidueField v)]
-    [Algebra A' (ResidueField v)] [Algebra.IsAlgebraic A (ResidueField v)]
+/-- **The closure step.** Let `P'` and `P` be algebraically closed and spherically complete, with `P'` of characteristic `p` and its absolute value `v'` onto `ℝ≥0`. Let `τ : S → P` be an isometric embedding of a subfield of `P'` whose values span `ℝ` over `ℚ` in logarithmic form. Suppose the residue field of `P'` is algebraic over a field `A` of residues of `S`, and the residue field of `P` over a field `A'` of residues of `τ(S)`. Then `τ` extends to an isometric isomorphism `P' → P`: first to the algebraic closure of `S` in `P'`, then by Kaplansky's theorem. The two fields may be equal. -/
+theorem exists_ringEquiv_of_isAlgebraic {P' : Type u} [Field P'] {v' : Valuation P' ℝ≥0}
+    {p : ℕ} [Fact p.Prime] [CharP P' p] [IsAlgClosed P'] [IsAlgClosed P]
+    (hsc' : IsSphericallyComplete v') (hsurj' : Function.Surjective v')
+    (hsc : IsSphericallyComplete v) {S : Subfield P'} (τ : S →+* P) (hτ : ∀ x, v (τ x) = v' x)
+    (hspan : Submodule.span ℚ ((fun f : P' => Real.log (v' f)) '' {f | f ∈ S ∧ f ≠ 0}) = ⊤)
+    {A A' : Type*} [Field A] [Field A'] [Algebra A (ResidueField v')]
+    [Algebra A' (ResidueField v)] [Algebra.IsAlgebraic A (ResidueField v')]
     [Algebra.IsAlgebraic A' (ResidueField v)]
-    (hA : ∀ a, algebraMap A (ResidueField v) a ∈ resSubfield v S)
+    (hA : ∀ a, algebraMap A (ResidueField v') a ∈ resSubfield v' S)
     (hA' : ∀ a, algebraMap A' (ResidueField v) a ∈ resSubfield v τ.fieldRange) :
-    ∃ g : P ≃+* P, (∀ x, v (g x) = v x) ∧ ∀ f : S, g f = τ f := by
-  let E := algebraicClosure S P
-  have : IsAlgClosure S E := algebraicClosure.isAlgClosure S P
+    ∃ g : P' ≃+* P, (∀ x, v (g x) = v' x) ∧ ∀ f : S, g f = τ f := by
+  let E := algebraicClosure S P'
+  have : IsAlgClosure S E := algebraicClosure.isAlgClosure S P'
   have : IsAlgClosed E := IsAlgClosure.isAlgClosed S
   have : Normal S E := IsAlgClosure.normal S E
-  obtain ⟨τ₄, hcomp, hτ₄⟩ := Charts.exists_ringHom_valuation_eq τ v (v.comap (E.val : E →+* P))
+  obtain ⟨τ₄, hcomp, hτ₄⟩ := Charts.exists_ringHom_valuation_eq τ v (v'.comap (E.val : E →+* P'))
     fun c => hτ c
   have hSE : S ≤ E.toSubfield := fun x hx => E.algebraMap_mem ⟨x, hx⟩
   have : IsAlgClosed E.toSubfield := ‹IsAlgClosed E›
@@ -284,13 +308,13 @@ theorem exists_ringEquiv_of_isAlgebraic {p : ℕ} [Fact p.Prime] [CharP P p] [Is
     obtain ⟨s, rfl⟩ := RingHom.mem_fieldRange.1 hy
     exact RingHom.mem_fieldRange.2 ⟨_, RingHom.congr_fun hcomp s⟩
   have : IsAlgClosed τ₄.fieldRange := IsAlgClosed.of_ringEquiv E _ τ₄.rangeRestrictFieldEquiv
-  have hval : ∀ x : P, x ≠ 0 → ∃ a : E.toSubfield, v (a : P) = v x := fun x hx => by
+  have hval : ∀ x : P', x ≠ 0 → ∃ a : E.toSubfield, v' (a : P') = v' x := fun x hx => by
     obtain ⟨a, ha, hav⟩ := exists_valuation_eq_of_span (S := E.toSubfield) hSE hspan hx
     exact ⟨⟨a, ha⟩, hav⟩
-  have hres : ∀ c : ResidueField v, ∃ e : E.toSubfield, v (e : P) ≤ 1 ∧ res v (e : P) = c :=
+  have hres : ∀ c : ResidueField v', ∃ e : E.toSubfield, v' (e : P') ≤ 1 ∧ res v' (e : P') = c :=
     fun c => by
       obtain ⟨e, he, he1, rfl⟩ := mem_resSubfield_of_isAlgebraic (S := E.toSubfield) (A := A)
-        (algebraMap A (ResidueField v)).injective (fun a => resSubfield_mono hSE (hA a))
+        (algebraMap A (ResidueField v')).injective (fun a => resSubfield_mono hSE (hA a))
         (Algebra.IsAlgebraic.isAlgebraic c)
       exact ⟨⟨e, he⟩, he1, rfl⟩
   have hres' : ∀ c : ResidueField v, ∃ e : E.toSubfield, v (τ₄ e) ≤ 1 ∧ res v (τ₄ e) = c :=
@@ -300,47 +324,52 @@ theorem exists_ringEquiv_of_isAlgebraic {p : ℕ} [Fact p.Prime] [CharP P p] [Is
         (Algebra.IsAlgebraic.isAlgebraic c)
       obtain ⟨y, rfl⟩ := RingHom.mem_fieldRange.1 he
       exact ⟨y, he1, rfl⟩
-  obtain ⟨g, hg, hgE⟩ := exists_ringEquiv_of_kaplansky (p := p) (E := E.toSubfield) (σ := τ₄) hsc
-    hsurj hval hres (fun x => hτ₄ x) hres'
+  obtain ⟨g, hg, hgE⟩ := exists_ringEquiv_of_kaplansky (p := p) (E := E.toSubfield) (σ := τ₄)
+    hsc' hsurj' hsc hval hres (fun x => hτ₄ x) hres'
   exact ⟨g, hg, fun f => (hgE ⟨f, hSE f.2⟩).trans (RingHom.congr_fun hcomp f)⟩
 
-/-- **Isometric embeddings of small subfields extend to automorphisms.** Let `P` be a large valued field over `k` (`Singularity.IsLargeValuedField`) of characteristic `p`, `M` an intermediate field of countable transcendence degree over `k`, and `σ : M → P` an isometric `k`-embedding. Then `σ` extends to an isometric `k`-automorphism of `P`. -/
-theorem exists_algEquiv_extends {k : Type*} [Field k] [Algebra k P] (h : IsLargeValuedField k v)
-    (p : ℕ) [Fact p.Prime] [CharP P p] {M : IntermediateField k P}
-    (hM : Algebra.trdeg k M ≤ ℵ₀) (σ : M →ₐ[k] P) (hσ : ∀ x, v (σ x) = v x) :
-    ∃ g : P ≃ₐ[k] P, (∀ x, v (g x) = v x) ∧ ∀ x : M, g x = σ x := by
+/-- **Isometric embeddings of small subfields extend to isomorphisms.** Let `(P', v')` and `(P, v)` be large valued fields over `k` (`Singularity.IsLargeValuedField`) of characteristic `p` whose residue fields have the same transcendence degree over the residues of `k`. Let `M` be an intermediate field of `P'` of smaller transcendence degree over `k`, and `σ : M → P` an isometric `k`-embedding. Then `σ` extends to an isometric `k`-isomorphism `P' → P`. -/
+theorem exists_algEquiv_of_trdeg_lt {P' : Type u} [Field P'] {v' : Valuation P' ℝ≥0}
+    {k : Type*} [Field k] [Algebra k P'] [Algebra k P] (h' : IsLargeValuedField k v')
+    (h : IsLargeValuedField k v) (p : ℕ) [Fact p.Prime] [CharP P' p]
+    (hres : Algebra.trdeg (resBase v' k) (ResidueField v') =
+      Algebra.trdeg (resBase v k) (ResidueField v))
+    {M : IntermediateField k P'} (hM : Algebra.trdeg k M < Algebra.trdeg (resBase v k) (ResidueField v))
+    (σ : M →ₐ[k] P) (hσ : ∀ x, v (σ x) = v' x) :
+    ∃ g : P' ≃ₐ[k] P, (∀ x, v (g x) = v' x) ∧ ∀ x : M, g x = σ x := by
+  have := h'.isAlgClosed
   have := h.isAlgClosed
-  have hkM : (algebraMap k P).fieldRange ≤ M.toSubfield := fun x hx => by
+  have hkM : (algebraMap k P').fieldRange ≤ M.toSubfield := fun x hx => by
     obtain ⟨c, rfl⟩ := RingHom.mem_fieldRange.1 hx
     exact M.algebraMap_mem c
   have hkσ : (algebraMap k P).fieldRange ≤ (σ : M →+* P).fieldRange := fun x hx => by
     obtain ⟨c, rfl⟩ := RingHom.mem_fieldRange.1 hx
     exact RingHom.mem_fieldRange.2 ⟨algebraMap k M c, σ.commutes c⟩
-  have hMr : (M.val : M →+* P).fieldRange = M.toSubfield := by
+  have hMr : (M.val : M →+* P').fieldRange = M.toSubfield := by
     ext x
     exact ⟨fun hx => by
       obtain ⟨y, rfl⟩ := RingHom.mem_fieldRange.1 hx
       exact y.2, fun hx => RingHom.mem_fieldRange.2 ⟨⟨x, hx⟩, rfl⟩⟩
-  set K := resField v M.toSubfield hkM
+  set K := resField v' M.toSubfield hkM
   set K' := resField v (σ : M →+* P).fieldRange hkσ
-  obtain ⟨ι, ω₀, ω₀', hω, hω'⟩ := exists_isTranscendenceBasis_pair K K'
-    ((trdeg_resField_le h M.val hkM hMr).trans hM) ((trdeg_resField_le h σ hkσ rfl).trans hM)
-    (aleph0_lt_trdeg_resBase h)
-  choose ω hω1 hωr using fun i => exists_res_eq (v := v) (ω₀ i)
+  obtain ⟨ι, ω₀, ω₀', hω, hω'⟩ := exists_isTranscendenceBasis_pair_of_lt K K'
+    ((trdeg_resField_le h' M.val hkM hMr).trans_lt (hM.trans_eq hres.symm))
+    ((trdeg_resField_le h σ hkσ rfl).trans_lt hM) (aleph0_lt_trdeg_resBase h').le hres
+  choose ω hω1 hωr using fun i => exists_res_eq (v := v') (ω₀ i)
   choose ω' hω'1 hω'r using fun i => exists_res_eq (v := v) (ω₀' i)
-  have e1 : (fun i => res v (ω i)) = ω₀ := funext hωr
+  have e1 : (fun i => res v' (ω i)) = ω₀ := funext hωr
   have e2 : (fun i => res v (ω' i)) = ω₀' := funext hω'r
   let σ₁ : M.toSubfield →+* P := (σ : M →+* P)
   obtain ⟨T₂, hMT₂, hωT₂, τ₂, hτ₂, hτ₂M, hτ₂ω⟩ := exists_extend_res σ₁ hσ hω1 hω'1
     (by rw [e1]; exact hω.1) (by rw [e2]; exact hω'.1)
-  obtain ⟨T₃, hT₂₃, τ₃, hτ₃, hτ₃₂, hspan⟩ := exists_extend_span h.surjective τ₂ hτ₂
+  obtain ⟨T₃, hT₂₃, τ₃, hτ₃, hτ₃₂, hspan⟩ := exists_extend_span h'.surjective h.surjective τ₂ hτ₂
   have hτ₃M : ∀ x : M, τ₃ ⟨x, hT₂₃ (hMT₂ x.2)⟩ = σ x := fun x =>
     (hτ₃₂ ⟨x, hMT₂ x.2⟩).trans (hτ₂M x)
   have := hω.isAlgebraic_field
   have := hω'.isAlgebraic_field
-  have hA : ∀ a : IntermediateField.adjoin K (Set.range ω₀), (a : ResidueField v) ∈
-      resSubfield v T₃ := by
-    have hle : IntermediateField.adjoin K (Set.range ω₀) ≤ (resSubfield v T₃).toIntermediateField
+  have hA : ∀ a : IntermediateField.adjoin K (Set.range ω₀), (a : ResidueField v') ∈
+      resSubfield v' T₃ := by
+    have hle : IntermediateField.adjoin K (Set.range ω₀) ≤ (resSubfield v' T₃).toIntermediateField
         (K := K) fun x => resSubfield_mono (hMT₂.trans hT₂₃) x.2 := by
       rw [IntermediateField.adjoin_le_iff]
       rintro _ ⟨i, rfl⟩
@@ -359,12 +388,19 @@ theorem exists_algEquiv_extends {k : Type*} [Field k] [Algebra k P] (h : IsLarge
       refine ⟨ω' i, RingHom.mem_fieldRange.2 ⟨⟨ω i, hT₂₃ (hωT₂ i)⟩, ?_⟩, hω'1 i, hω'r i⟩
       exact (hτ₃₂ ⟨ω i, hωT₂ i⟩).trans (hτ₂ω i)
     exact fun a => hle a.2
-  obtain ⟨g, hg, hgT⟩ := exists_ringEquiv_of_isAlgebraic (p := p) h.isSphericallyComplete
-    h.surjective τ₃ hτ₃ hspan hA hA'
+  obtain ⟨g, hg, hgT⟩ := exists_ringEquiv_of_isAlgebraic (p := p) h'.isSphericallyComplete
+    h'.surjective h.isSphericallyComplete τ₃ hτ₃ hspan hA hA'
   have hgM : ∀ x : M, g x = σ x := fun x => (hgT ⟨x, hT₂₃ (hMT₂ x.2)⟩).trans (hτ₃M x)
   refine ⟨AlgEquiv.ofRingEquiv (f := g) fun c => ?_, hg, hgM⟩
   have h1 := hgM (algebraMap k M c)
   rw [σ.commutes] at h1
   exact h1
+
+/-- **Isometric embeddings of small subfields extend to automorphisms.** Let `P` be a large valued field over `k` (`Singularity.IsLargeValuedField`) of characteristic `p`, `M` an intermediate field of countable transcendence degree over `k`, and `σ : M → P` an isometric `k`-embedding. Then `σ` extends to an isometric `k`-automorphism of `P`. -/
+theorem exists_algEquiv_extends {k : Type*} [Field k] [Algebra k P] (h : IsLargeValuedField k v)
+    (p : ℕ) [Fact p.Prime] [CharP P p] {M : IntermediateField k P}
+    (hM : Algebra.trdeg k M ≤ ℵ₀) (σ : M →ₐ[k] P) (hσ : ∀ x, v (σ x) = v x) :
+    ∃ g : P ≃ₐ[k] P, (∀ x, v (g x) = v x) ∧ ∀ x : M, g x = σ x :=
+  exists_algEquiv_of_trdeg_lt h h p rfl (hM.trans_lt (aleph0_lt_trdeg_resBase h)) σ hσ
 
 end Singularity.LargeField
