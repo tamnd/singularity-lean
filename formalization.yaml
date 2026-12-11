@@ -100717,6 +100717,138 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3b) of the plan for P2, the ring bridge to the class blowup: for graded D'', every monomial e^a of the blowup chart is a homogeneous fraction of D'' of weight deg s(a), where s is the section of LogBlowup.chartAt. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.freeProj
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the projection a to a - sum of l_l(a) w_l of Z^d, for linear forms l_l and vectors w_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.freeProj_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the formula for the projection a to a - sum of l_l(a) w_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.freeKer
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the common kernel K of the linear forms l_l, as a Z-submodule of Z^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mem_freeKer
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: a lies in K if and only if every l_l(a) vanishes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.apply_sum_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: if l_k(w_l) is the Kronecker delta, then l_k(sum of n_l w_l) = n_k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.freeProj_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the projection a - sum of l_l(a) w_l lies in K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.freeProj_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the projection is the identity on K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.freeProj_sum_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the projection kills the combinations of the w_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.freeKerEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: Z^d is isomorphic to K times Z^m by a to (a - sum of l_l(a) w_l, l(a)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_freeSplit
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: a toric monoid Q with elements w_l and linear forms l_l, l_k(w_l) the Kronecker delta, l_l nonnegative on Q and a - sum of l_l(a) w_l in Q for a in Q, is isomorphic to Q'' times N^m for a toric Q'' of rank d - m, by (b, n) to e(b, 0) + sum of n_l w_l with l(e(b, n)) = n; an element of Q in K that is interior relative to Q and K gives an interior element of Q''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.splitMono
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the monomial e^(a, 0) of a log chart whose monoid is identified with Q times N^m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.splitFree
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the monomial z_k = e^(0, delta_k) of the free factor. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.mono_eq_splitMono_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: e^(a, n) = e^(a, 0) e^(0, n). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.splitMono_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: e^(0, 0) = 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.splitMono_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: e^(a + b, 0) = e^(a, 0) e^(b, 0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.splitMono_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: (a, 0) maps to a nonzero element of the monoid for a nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.splitFree_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: (0, delta_k) maps to a nonzero element of the monoid. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.not_isUnit_splitMono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: e^(a, 0) is not a unit for a nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.span_mono_eq_split
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the monomial ideal of the chart is I_Q + (z_1, ..., z_m). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.splitMonoMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the ring map from k[Q] to R, t^a to e^(a, 0), through k[Q times N^m]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.splitMonoMap_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the map from k[Q] to R sends t^a to e^(a, 0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.flatBoundaryIdeal_splitMonoMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the ideal generated by the images of the t^a, a nonzero, is I_Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.flat_splitMonoMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: R is flat over k[Q] by t^a to e^(a, 0), for a field k with only one ring map to each ring and R Noetherian. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.exists_nat_eq_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: an element of WithBot ENat between 0 and a natural number is a natural number. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.ringKrullDim_quotient_split
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: dim R / I_Q = c + m when the rank of the chart is r + m, by flatness over k[Q]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.span_range_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the ideal generated by the range of Fin.append u w is the sum of the ideals generated by the ranges of u and w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.split
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: a log chart of R whose monoid is Q times N^m gives a log chart with monoid Q, monomials e^(a, 0) and parameters y_1, ..., y_c, z_1, ..., z_m, for every ideal with the radical of e^(a_0, 0), a_0 interior in Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.split_rank
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the split chart has rank r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.split_monoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the split chart has monoid Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.split_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the monomials of the split chart are the e^(a, 0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.split_dim
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the split chart has c + m parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.split_param_castAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the first c parameters of the split chart are those of the chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.split_param_natAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, splitting a free factor off a log chart: the last m parameters of the split chart are the z_k. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LogChart.sum_mem_boundaryIdeal_of_weight
       kind: theorem
       status: proved
