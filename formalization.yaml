@@ -1886,11 +1886,11 @@ status:
     - name: Singularity.Model.IsometricLevelSteps
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the thirteen steps of the input ExistsIsometricLevel: the base field transcendence, a small base change, level towers, Taylor data and its state, projections, automorphism lifts, Hensel approximation, the hull of the model, the full hull, independent coordinates, the residue perfect core and orthonormality over the base.'
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the twelve steps of the input ExistsIsometricLevel still taken as hypotheses: the base field transcendence, a small base change, level towers, Taylor data and its state, projections, automorphism lifts, the hull of the model, the full hull, independent coordinates, the residue perfect core and orthonormality over the base.'
     - name: Singularity.Model.existsIsometricLevel_of_steps
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the input ExistsIsometricLevel of the descent follows from the thirteen steps of IsometricLevelSteps and ExistsHullOfModel, applying the hull of the model to the Taylor model and moving to a larger level tower.'
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the input ExistsIsometricLevel of the descent follows from the twelve steps of IsometricLevelSteps and ExistsHullOfModel, with Hensel approximation from taylorDataHenselApproximation (step F26-11), applying the hull of the model to the Taylor model and moving to a larger level tower.'
     - name: Singularity.IsRingPBasis.ringHom_mvPowerSeries_ext
       kind: theorem
       status: proved
