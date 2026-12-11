@@ -33,6 +33,11 @@ outside `K'(η'(K))`.
   `q`, then `|f_i g_i' - f_i' g_i| ≤ δ |ψ(g)|^2` for all `i` and `i'` with entries below `q`.
 * `Singularity.Model.LevelTower.exists_sub_Kj_lt_one`: an element of `KKj` within one `δ < 1` of
   a `p^N`-th power of `KKj` for every `N` is within less than `1` of `Kj`.
+* `Singularity.Model.LevelTower.exists_sub_Kj_lt_one_of_approx`: the same with approximants
+  `ζ(A)/ζ(B)` for any `A` and `B` supported on exponents divisible by `p^N` (`IsPowSupported`).
+* `Singularity.Model.LevelTower.relativeCoreSum` (item F26-7d): an element of `KKj` within one
+  `δ < 1` of a sum `∑_e uj^e A_e^(p^N)` with `A_e ∈ KKj`, for every `N`, is within less than `1`
+  of `Kj`.
 * `Singularity.Model.LevelTower.exists_sub_K'_lt_one` (item F26-7a): an element of `E` within one
   `δ < 1` of a `p^N`-th power of `KK` for every `N` is within less than `1` of `K'`.
 * `Singularity.Model.LevelTower.residuePerfectCore` and
@@ -54,6 +59,11 @@ increase the sup norm and `|sl_0 B| ≥ |B|`, so the constant term `f_i g_i' - f
 absolute value at most `δ₀ |g|^2`. Choose `i₀` with `|g_i₀| > δ₀ |g|`. Then every coefficient of
 `f - c g` for `c = f_i₀ / g_i₀` is at most `δ₀ |g|^2 / |g_i₀|`, so `ζ(f)/ζ(g)` is within
 `δ₀ |g| / |g_i₀| < 1` of `c ∈ Kj`.
+
+The argument uses `A` and `B` only through their supports, so it also applies to any quotient
+`ζ(A)/ζ(B)` with `A` and `B` supported on multiples of `q`. A sum `∑_e uj^e A_e^q` is within `1/2`
+of such a quotient: approximate each `A_e` by `ζ(a_e)/ζ(b_e)`, and note that the quotients
+`ζ(A)/ζ(B)` of this kind are closed under sums and under multiplication by constants of `Kj`.
 
 Finally write the element `c` of `Kj` near `u` as `∑ c_i b_i` with `|c_i| ≤ |c| ≤ 1`. Then
 `c^(p^e) = ∑ c_i^(p^e) b_i^(p^e)` is within less than `1` of `∑ c_i^(p^e) d_i ∈ K'`, where `d_i ∈ K'`
