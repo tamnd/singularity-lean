@@ -103377,3 +103377,59 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the coordinate field and the graded sections: under the same hypotheses, for an invariant ideal sheaf J on X_T, if the Laurent map sends f to the image of a section of J on U_x, it sends each homogeneous component of f to the image of a section of J on U_x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isLocalization_comap_of_exists_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: for an injective map theta : R -> B into a domain such that every element of B times some theta r outside a prime Q lies in the image of theta, the localization B_Q is the localization of R at the contraction of Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.monoField
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: for a homogeneous chart of D_y, the injective map from the localization of D_y at the chart monomials to the fraction field of F[t, t^-1], which sends the monomial e^c to the homogeneous element kappa_c t^(deg c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.monoField_locMono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: the map to the fraction field of F[t, t^-1] sends the monomial e^c to kappa_c t^(deg c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartRing
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: the ring D'' = D[kappa_c t^(deg c) : c in P_j] inside F[t, t^-1] for a chart B_j of a log blowup of a homogeneous chart of D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.isGraded_chartRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: the ring D'' is graded when D is graded. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.isNoetherianRing_chartRing
+      kind: instance
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: the ring D'' is Noetherian when D is Noetherian, since P_j is finitely generated. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartRingMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: the injective map theta : D'' -> B_j over D, through the fraction field of F[t, t^-1]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.exists_mul_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: every element of B_j times some sigma in D outside y lies in the image of theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartPrime
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: the prime y'' of D'' contracted from a prime of B_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.isLocalization_chartPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: the localization of B_j at a prime Q is the localization of D'' at the contraction y''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: the isomorphism of the localization of B_j at Q with the localization of D'' at y''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartEquiv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: when Q lies over the maximal ideal of D_y, the isomorphism of the localizations of B_j and D'' is over D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.exists_chartRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: for D graded and Noetherian with a homogeneous chart at y, there is a graded Noetherian ring D'' between D and F[t, t^-1] such that the localization of the chart B_j at every prime Q over the maximal ideal of D_y is isomorphic over D_y to the localization of D'' at a prime over y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.exists_homChart_chartRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: the ring form of (DS): for the class product generators, at every prime Q over the maximal ideal with homogeneous contraction y'' to D'', the localization of D'' at y'' has a homogeneous chart for pi with every free degree in H_(y''). Axioms: propext, Classical.choice, Quot.sound.'
