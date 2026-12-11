@@ -103089,6 +103089,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, third part, the full hull of a chart: the full hull of a chart is not contracted, since every hull variable X_m is lambda^(-1) (ex(t_(j+m)) - eta''(t_(j+m))). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_countableCover_const
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3e of the plan for the proof of Statement F. The choice of the distance c of the countable covering: c at most 1/2, c q at most 1/2 and c K below D, for given q, K and D > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.valuation_pointHom_sub_le_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3e of the plan for the proof of Statement F. If the point z has |z_l| at most r and r is at most 1, the value ex(h)(z) of a hull series is within |eta''(h)| r of eta''(h). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.exists_hasValueAt_expand
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3e of the plan for the proof of Statement F. For a state frame there is c > 0 such that every embedding phi of K into a big extension, within c |eta''(h)| of eta'' and equal to eta'' on the base field, is h to ex(h)(z) for a point z of the open unit polydisc. Proof by the primitive element of K over k(t) and the Krasner bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.isCountablyCovering_fullHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3e of the plan for the proof of Statement F. The full hull of a chart has countable covering, with the single embedding eta'' and the identity automorphism. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.exists_isCountablyCovering
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3e of the plan for the proof of Statement F. There is a bound rho_0 > 0 on the radius of a chart such that the full hull of every chart within it has countable covering; rho_0 = 1 works. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.map_taylor
       kind: theorem
       status: proved
