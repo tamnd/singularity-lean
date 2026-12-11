@@ -50,7 +50,8 @@ whose coefficients lie in a finitely generated `k`-algebra `B ⊆ l` with `|B| �
 `deg H = [K(Z) : K]`. Let `A` be an affine model of `l`, `Ψ ⊆ l^×` finite, and `S` a monomial
 chart of `l` with monomial denominators over `A` and `B ⊆ R_S`. Let `D` be a monomial chart of
 `K(Z)` with monomial denominators over `D₀[U, Z]`, `D₀ = k[S] + A + B`, in which `Ψ`, the
-coordinates of `S`, `ψ(U)` and, when `|U| < 1`, `U` are monomials, and in which `H(0)` is a
+coordinates of `S` and `ψ(U)` are monomials, in which, when `|U| < 1`, either `U` is a monomial
+or `U = v (1 + w)` with monomials `v` and `w` and `|w| < 1`, and in which `H(0)` is a
 combination with coefficients in `R_D` of monomials of absolute value less than `1`. Let
 `β ∈ K` be a monomial of `D` with `|β| < ε` and `g / β ∈ R_D`. Then there are a resolving chart
 `C` for `(l, U, ψ; A, Ψ)` and a monomial `β` of `C` with `|β| < ε` and `g / β ∈ R_C`. -/
@@ -67,7 +68,9 @@ theorem exists_isResolvingChart_of_henselDescent_of_chart
     (hDden : HasMonomialDenominators D (Algebra.adjoin k (insert Z (insert U
       ((S.model ⊔ A ⊔ B : Subalgebra k (HahnSeries ℝ κ)) : Set (HahnSeries ℝ κ))))))
     (hDΨ : ∀ f ∈ Ψ, IsMonomial D f) (hDS : ∀ i, IsMonomial D (S.z i))
-    (hDψ : IsMonomial D (aeval U ψ)) (hDU : absVal U < 1 → IsMonomial D U)
+    (hDψ : IsMonomial D (aeval U ψ))
+    (hDU : absVal U < 1 → IsMonomial D U ∨ ∃ v w : HahnSeries ℝ κ, IsMonomial D v ∧
+      IsMonomial D w ∧ absVal w < 1 ∧ U = v * (1 + w))
     {T₀ : Finset (HahnSeries ℝ κ)} {r : HahnSeries ℝ κ → HahnSeries ℝ κ}
     (hT₀ : ∀ t ∈ T₀, IsMonomial D t ∧ absVal t < 1 ∧ r t ∈ D.ring)
     (hH0 : H.eval 0 = ∑ t ∈ T₀, r t * t) {β : HahnSeries ℝ κ} (hβK : β ∈ adjoinOne l U)
@@ -92,11 +95,18 @@ theorem exists_isResolvingChart_of_henselDescent_of_chart
     obtain ⟨x, hx, y, hy, hy0, rfl⟩ := hA.2.2.1 f hf
     exact ⟨x, hAD₀ hx, y, hAD₀ hy, hy0, rfl⟩
   -- Step 2: a toric refinement of `D` in which `Ψ`, the coordinates of `S`, the monomials of
-  -- `H(0)`, `ψ(U)`, `β` and, when `|U| < 1`, `U` are adapted.
+  -- `H(0)`, `ψ(U)`, `β` and, when `|U| < 1`, `U` or the factors `v` and `w` of `U` are adapted.
   obtain ⟨T, hT, hTU⟩ : ∃ T : Finset (HahnSeries ℝ κ), (∀ f ∈ T, IsMonomial D f) ∧
-      (absVal U < 1 → U ∈ T) := by
+      (absVal U < 1 → U ∈ T ∨ ∃ v w : HahnSeries ℝ κ, v ∈ T ∧ w ∈ T ∧ absVal w < 1 ∧
+        U = v * (1 + w)) := by
     by_cases hU' : absVal U < 1
-    · exact ⟨{U}, by simpa using hDU hU', fun _ => Finset.mem_singleton_self _⟩
+    · rcases hDU hU' with hU | ⟨v, w, hv, hw, hw1, hUvw⟩
+      · exact ⟨{U}, by simpa using hU, fun _ => Or.inl (Finset.mem_singleton_self _)⟩
+      · refine ⟨{v, w}, fun f hf => ?_, fun _ => Or.inr ⟨v, w, by simp, by simp, hw1, hUvw⟩⟩
+        rcases Finset.mem_insert.1 hf with rfl | hf
+        · exact hv
+        · rw [Finset.mem_singleton.1 hf]
+          exact hw
     · exact ⟨∅, by simp, fun h => absurd h hU'⟩
   obtain ⟨b, hD', hR, -, -, -, hmd, had, -⟩ := exists_toricRefinement hD
     (Ψ ∪ Finset.univ.image S.z ∪ T₀ ∪ insert (aeval U ψ) (insert β T)) fun f hf => by
@@ -109,6 +119,16 @@ theorem exists_isResolvingChart_of_henselDescent_of_chart
       · exact hDψ
       · exact hβ
       · exact hT f hf
+  have hUmon : absVal U < 1 → IsMonomial (toricChart D b) U := fun hU => by
+    rcases hTU hU with hUT | ⟨v, w, hv, hw, hw1, hUvw⟩
+    · exact (had U (by simp [hUT])).1
+    · have hav := had v (by simp [hv])
+      have haw := had w (by simp [hw])
+      have hu : IsUnitIn (toricChart D b).ring (1 + w) :=
+        (isUnitIn_localRing_iff hD'.model.2.2.2).2
+          ⟨add_mem (one_mem _) (haw.2.1 hw1.le), Valuation.map_one_add_of_lt _ hw1⟩
+      rw [hUvw]
+      exact isMonomial_mul hD'.z_ne_zero hav.1 (isMonomial_of_isUnitIn hu)
   -- Step 3: descent to a chart `C` of `K` with monomial denominators over `E = D₀[U]`, by
   -- Proposition 13.3.4(b).
   have hE : IsAffineModelIn (adjoinOne l U)
@@ -137,7 +157,7 @@ theorem exists_isResolvingChart_of_henselDescent_of_chart
     exact mul_mem (hlU (ψ.coeff i).2) (pow_mem mem_adjoinOne_self i)
   refine ⟨C, β, ⟨hCm, ?_, fun f hf => (htr f (hlU (hΨ f hf).1)).2.1.2
     (had f (by simp [hf])), (htr _ haevalK).1.2 (had _ (by simp)).1,
-    fun hU => ⟨U, (htr U mem_adjoinOne_self).1.2 (had U (by simp [hTU hU])).1, rfl, ?_⟩⟩,
+    fun hU => ⟨U, (htr U mem_adjoinOne_self).1.2 (hUmon hU), rfl, ?_⟩⟩,
     (htr β hβK).1.2 (had β (by simp)).1, hβε, ?_⟩
   · -- Monomial denominators over `A[U]`, through `E`.
     have hSC : S.ring ≤ C.ring := localRing_le_localRing fun x hx => hCE.1 (hD₀E (hSD₀ hx))
@@ -270,7 +290,7 @@ theorem exists_isResolvingChart_of_henselDescent {l : IntermediateField k (HahnS
   -- Step 3: the descent over the chart `S`, with `H(0)` itself as the monomial.
   refine exists_isResolvingChart_of_henselDescent_of_chart hU1 ⟨sB, hsB⟩ hBl hH hdeg hg hA hΨ
     hS hSA hBS hD hDden (fun f hf => hDΨ f (by simp [Ψ', hf, (hΨ f hf).2]))
-    (fun i => hDΨ _ (by simp [Ψ', hS.z_ne_zero i])) hDψ hDU
+    (fun i => hDΨ _ (by simp [Ψ', hS.z_ne_zero i])) hDψ (fun hU => Or.inl (hDU hU))
     (T₀ := ({H.eval 0} : Finset (HahnSeries ℝ κ)).filter (· ≠ 0)) (r := fun _ => 1)
     (fun t ht => ?_) ?_ hβK hβ hβε hgβ
   · obtain ⟨rfl, ht0⟩ := by simpa using ht
