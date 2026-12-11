@@ -100017,6 +100017,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the push of x in B has absolute value at least |x|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.isNormNonincreasingOn_of_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-sep, Lemma A). Volume 10, Section 21.3: if the twist Theta prime = Theta o phi of a formal action is norm-nonincreasing at radii rho and every term p_d R^d of a polynomial p is at most some term of p o phi at rho, then Theta is norm-nonincreasing at R on the elements f with Theta(f) a polynomial. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.TendsToZero.exists_hasValuedSum
       kind: theorem
       status: proved
