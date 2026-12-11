@@ -98237,6 +98237,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a4) (node SG0V10110G), item PC.6: LinkFrame.CubeControlBaseChange holds for every link frame over an F-finite field of characteristic p. Control between cube frames is preserved by the base change X_T over X_S: the normalized blowup of X_T is the base change of that of X_S, its local rings are log regular by Statement P(a2), and Lemma 9.3.6 compares the Taylor coefficient ideals. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.frameVis_res_of_isFFiniteField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), (V5) of Definition 10.1.2 for the patching system G(A) of Definition 11.3.1 with no open hypothesis: for every link frame A over an F-finite field of characteristic p and every choice of Gauss points, if a stable ideal I of X_S sees f in Phi_S at p_ST(z), then I O_{X_T} sees p_ST^* f at z. It is frameVis_res applied to cubeControlBaseChange. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel
       kind: definition
       status: proved
