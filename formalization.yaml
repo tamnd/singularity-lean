@@ -9367,6 +9367,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The stability of r on the cube frames of the patching system G(A). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeSliceGluing
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432, checklist item PC.5c (part 1, P.c3, Question 11.3.5). P2 (slice gluing) for the patching system G(A), stated through control on the cube frames: for v not in S, rationals q_a, q_b > 0, stable a, b, J, s_1, s_2 of A_S and a stable Xi of A_(S + v), there is one stable r of A_S such that at every w of L_S with -N_v < q_a log |a| - q_b log |b| < 0, if Xi controls a O, b O and J O on the slice over w, then r controls J at w, and r and s control each other at w for s in {s_1, s_2} under the hypotheses of P2. Its core is open (P.c3). This is a definition of a proposition.'
+    - name: Singularity.LinkFrame.frameCoord_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5c (part 1, P.c3, Question 11.3.5). The coordinate l_v of G(A) on L_(S + v) is log |t_v|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.mem_frameVis_comp_frameProj_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5c (part 1, P.c3, Question 11.3.5). A model of L_T sees the pull back of q log |J| at u if and only if it controls J O_(X_T) at u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.sliceGluing_framePatchingSystemOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5c (part 1, P.c3, Question 11.3.5). P2 for G(A), for any choice of Gauss points, from its control form CubeSliceGluing. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.cubeSliceGluing_of_framePatchingSystemOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5c (part 1, P.c3, Question 11.3.5). CubeSliceGluing from P2 for G(A), for any choice of Gauss points, so the control form asks no more than P2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.sliceGluing_framePatchingSystemOf_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5c (part 1, P.c3, Question 11.3.5). P2 for G(A) is equivalent to CubeSliceGluing, for any choice of Gauss points. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.sliceGluing_frameSystemOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5c (part 1, P.c3, Question 11.3.5). P2, (frameSystemOf hk hB).sys.SliceGluing, from CubeSliceGluing. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.BethPoint.eq_of_forall_mem_basicOpen_iff
       kind: theorem
       status: proved

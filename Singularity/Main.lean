@@ -448,6 +448,7 @@ import Singularity.Frames.FrameGluingSum
 import Singularity.Frames.FrameSliceCoeff
 import Singularity.Frames.FrameSliceGauss
 import Singularity.Frames.FrameSliceStable
+import Singularity.Frames.FrameSliceControl
 import Singularity.Frames.FrameSliceGluing
 
 /-!
