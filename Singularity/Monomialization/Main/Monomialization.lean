@@ -24,6 +24,7 @@ The proof follows the book. A valuation ring `V` of rank one of a function field
 * `exists_lmInDim_of_perfect`: the big field of the proof of Theorem 17.5.1, with isometric embeddings and `LM_m(Ω)` for `1 ≤ m ≤ n`.
 * `monomializationRatRank_of_perfect`: Theorem 17.5.1 for one `n`, with Statement `M_n(k)` in the form of the book.
 * `monomialization_of_perfect`: the same, in the weaker form `RankOneMonomializationOver`.
+* `monomializationRatRank_of_perfect_of_statementT`, `monomialization_of_perfect_of_statementT`: item M1, the same from `T_n` alone, with Statements O and X over perfect fields as hypotheses of the form of `statementO_of_perfect` and `statementX_of_perfect`.
 
 ## Choices
 
@@ -144,5 +145,21 @@ theorem monomialization_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Fiel
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
     (hT : StatementT k n) : RankOneMonomializationOver k n :=
   (monomializationRatRank_of_perfect k hOX hT).rankOneMonomializationOver
+
+/-- **Item M1**, Theorem 17.5.1 for one `n` from Statement `T_n` alone. Let `k` be a perfect field of characteristic `p`. Statements O and X over perfect fields of characteristic `p`, in every transcendence degree, are the explicit hypotheses `hO` and `hX`. Their types are those of `statementO_of_perfect` (item O7) and `statementX_of_perfect` (item W12) of issue #1433, so the two hypotheses go once those are proved. Then Statement `T_n` gives `M_n(k)` in the form of the book. -/
+theorem monomializationRatRank_of_perfect_of_statementT {p n : ℕ} [Fact p.Prime]
+    (hO : ∀ (k : Type u) [Field k] [PerfectField k] [CharP k p] (d : ℕ), StatementO k p d)
+    (hX : ∀ (k : Type u) [Field k] [PerfectField k] [CharP k p] (d : ℕ), StatementX k p d)
+    (k : Type u) [Field k] [PerfectField k] [CharP k p] (hT : StatementT k n) :
+    RankOneMonomializationRatRankOver k n :=
+  monomializationRatRank_of_perfect k (fun d _ _ => ⟨hO k d, hX k d⟩) hT
+
+/-- Item M1 in the weaker form `RankOneMonomializationOver`: Statement `T_n` gives `M_n(k)` over a perfect field `k`, with Statements O and X over perfect fields as the hypotheses `hO` and `hX` of `monomializationRatRank_of_perfect_of_statementT`. -/
+theorem monomialization_of_perfect_of_statementT {p n : ℕ} [Fact p.Prime]
+    (hO : ∀ (k : Type u) [Field k] [PerfectField k] [CharP k p] (d : ℕ), StatementO k p d)
+    (hX : ∀ (k : Type u) [Field k] [PerfectField k] [CharP k p] (d : ℕ), StatementX k p d)
+    (k : Type u) [Field k] [PerfectField k] [CharP k p] (hT : StatementT k n) :
+    RankOneMonomializationOver k n :=
+  (monomializationRatRank_of_perfect_of_statementT hO hX k hT).rankOneMonomializationOver
 
 end Singularity.Monomialization
