@@ -36,6 +36,7 @@ import Singularity.Flows.Proof.Level.Isometric.OrderCongruence
 import Singularity.Flows.Proof.Level.Isometric.OrthonormalConst
 import Singularity.Flows.Proof.Level.Isometric.OrthonormalSubfield
 import Singularity.Flows.Proof.Level.Isometric.OrthonormalPoly
+import Singularity.Flows.Proof.Level.Isometric.OrthonormalReduce
 import Singularity.Flows.Proof.Level.Isometric.PerfectCore
 import Singularity.Flows.Proof.Level.Isometric.Projection
 import Singularity.Flows.Proof.Level.Isometric.Residue
