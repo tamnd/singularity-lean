@@ -19,6 +19,8 @@ Lemma 21.1.7(c): torus flows `T_i ↦ T_i (1 + a_l)` over `K₀` for a Gauss tup
 
 Lemma 21.1.7(d): let `C` be a chart whose ring `R` is the localization of a subring `D ⊆ R` at `D ∩ 𝔪_R`, and let `g` be an isometric automorphism of `Ω` that fixes every `a_i`, with `g(D) ⊆ H(C, a)` and `g⁻¹(D) ⊆ H(C, a)`. Then `g(H(C, a)) = H(C, a)` (`Charts.image_chartHensel_eq_of_le_localRing`). For a chart with affine model `k[S]`, it is enough that `g` multiplies each `s ∈ S` by an element of `H(C, a)` of absolute value `1` that it fixes, and then `g` is stable at `C` when also `g(z_j) / z_j ∈ H(C, a)` (`Charts.isStableAt_of_model_eq_adjoin`).
 
+Two consequences serve Lemma TR of Statement C♭. A flow that is stable at a chart `C` and multiplies a new element `v` by an element of `H(C', a)` of absolute value `1` is stable at the chart `C' = gaussChart C v` of Case 1 of Proposition 13.2.4 (`Charts.isStableAt_gaussChart`), and a Gauss tuple `u` over `F` followed by a Gauss element over `F(u)` is a Gauss tuple over `F` (`Charts.IsGaussTuple.snoc`).
+
 ## The proofs
 
 For (b), the tower property (a) shows that `(b, a)` is a Gauss tuple over `F`, so `a` is a Gauss tuple over `F(b)` and `b` is a Gauss tuple over `E = F(a)^h`. The tuple `b'' = g⁻¹(ε b)` is again a Gauss tuple of radii `c` over `E` (`Charts.IsGaussTuple.of_comp`), so `P(b) ↦ P(b'')` is an isometric embedding of `E(b)` into `Ω`, built on the fraction field of the polynomial ring with `IsFractionRing.lift`. The field `E(b)` is algebraic over `F(a, b)`, so it has transcendence degree at most `ℵ₀` (`Charts.trdeg_adjoinTuple_le_aleph0`), and largeness extends the embedding to an isometric automorphism `τ`. Then `g' = g ∘ τ` maps `E(b)` onto itself, and `F(b)(a) ⊆ E(b) ⊆ F(b)(a)^h` gives `g'(F(b)(a)^h) = F(b)(a)^h` by Lemma 20.2.6(d). Part (c) is (b) with `ε = 1 + a_l` at one entry and `1` elsewhere, or with `ε = 1`.
@@ -109,6 +111,121 @@ theorem isStableAt_of_model_eq_adjoin {S : Set (HahnSeries ℝ κ)}
     have hε0 : ε ≠ 0 := fun h0 => by simp [h0] at hε1
     refine ⟨ε⁻¹, hHc.1 ε hε hε1, ?_⟩
     rw [RingEquiv.symm_apply_eq, map_mul, map_inv₀, hgs, hgε, mul_inv_cancel_right₀ hε0]
+
+section GaussChart
+
+open NNReal Monomialization
+
+/-- An automorphism `h` of `Ω` maps the model `B[z']` of `C.refine z' w'` into a subring `H` when it maps the model `B` of `C` into `H` and each `z'_j` is a non-zero element of `H` with `h(z'_j) / z'_j ∈ H`. -/
+theorem map_mem_of_mem_refine_model {z' : Fin C.r → HahnSeries ℝ κ}
+    {w' : Fin C.s → HahnSeries ℝ κ} {h : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
+    {H : Subring (HahnSeries ℝ κ)} (hC : ∀ x ∈ C.model, h x ∈ H) (hz : ∀ j, z' j ∈ H)
+    (hz0 : ∀ j, z' j ≠ 0) (hq : ∀ j, h (z' j) / z' j ∈ H) {x : HahnSeries ℝ κ}
+    (hx : x ∈ (C.refine z' w').model) : h x ∈ H := by
+  change x ∈ Algebra.adjoin k _ at hx
+  induction hx using Algebra.adjoin_induction with
+  | mem x hx =>
+    rcases hx with hx | ⟨j, rfl⟩
+    · exact hC x hx
+    · rw [← div_mul_cancel₀ (h (z' j)) (hz0 j)]
+      exact H.mul_mem (hq j) (hz j)
+  | algebraMap c => exact hC _ (Subalgebra.algebraMap_mem _ c)
+  | add x y _ _ hx hy => rw [map_add]; exact H.add_mem hx hy
+  | mul x y _ _ hx hy => rw [map_mul]; exact H.mul_mem hx hy
+
+/-- **Stability at the chart of Case 1 of Proposition 13.2.4.** Let `g` be an isometric automorphism of `Ω` that fixes every `a_i` and is stable at the chart `C` with `z_i ≠ 0`, and let `v ≠ 0`. If `g(v) / v` and `g⁻¹(v) / v` lie in `H(C', a)` for the chart `C' = gaussChart C v = (R'; z, v; y; w)`, whose ring `R'` is the local ring of `R[v]`, then `g` is stable at `C'`. By Lemma 21.1.7(d) it suffices that `g` and `g⁻¹` map the model `B[z, v]` of `C'` into `H(C', a)`, which holds since they map `B` into `H(C, a) ⊆ H(C', a)`. -/
+theorem isStableAt_gaussChart {v : HahnSeries ℝ κ} (h : IsStableAt C a g) (hg : IsIsometric g)
+    (ha : ∀ i, g (a i) = a i) (hz : ∀ i, C.z i ≠ 0) (hv : v ≠ 0)
+    (hgv : g v / v ∈ chartHensel (gaussChart C v) a)
+    (hgv' : g.symm v / v ∈ chartHensel (gaussChart C v) a) :
+    IsStableAt (gaussChart C v) a g := by
+  set H := hensClosure (Subring.closure
+    (((gaussChart C v).ring : Set (HahnSeries ℝ κ)) ∪ Set.range a))
+  have hsub : chartHensel C a ⊆ H := hensClosure_mono (Subring.closure_mono
+    (Set.union_subset_union_left _ ring_le_gaussChart))
+  have hz' : ∀ j, (snocChart C v).z j ≠ 0 := gaussChart_z_ne_zero hz hv
+  have hzH : ∀ j, (snocChart C v).z j ∈ H := fun j => le_hensClosure _
+    (Subring.subset_closure (Or.inl (mem_localRing_of_mem (z_mem_refine_model j))))
+  have hq : ∀ f : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ, IsStableAt C a f → f v / v ∈ H →
+      ∀ j, f ((snocChart C v).z j) / (snocChart C v).z j ∈ H := by
+    intro f hf hfv j
+    refine Fin.lastCases ?_ (fun i => ?_) j
+    · rw [snocChart_z_last]
+      exact hfv
+    · rw [snocChart_z_castSucc]
+      exact hsub (hf.2 i)
+  have hmodel : ∀ f : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ, IsStableAt C a f → f v / v ∈ H →
+      ∀ x ∈ (gaussChart C v).model, f x ∈ H := by
+    intro f hf hfv x hx
+    refine map_mem_of_mem_refine_model (fun y hy => hsub ?_) hzH hz' (hq f hf hfv) hx
+    rw [← hf.1]
+    exact Set.mem_image_of_mem _
+      (le_hensClosure _ (Subring.subset_closure (Or.inl (mem_localRing_of_mem hy))))
+  exact ⟨image_chartHensel_eq_of_le_localRing le_rfl hg ha (hmodel g h hgv)
+    (hmodel g.symm (h.symm hg) hgv'), hq g h hgv⟩
+
+end GaussChart
+
+section Snoc
+
+open NNReal
+
+/-- Adjoining two tuples one after the other: `L(x)(y) = L(x, y)`. -/
+theorem adjoinTuple_adjoinTuple (L : IntermediateField k (HahnSeries ℝ κ)) {ι ι' : Type*}
+    (x : ι → HahnSeries ℝ κ) (y : ι' → HahnSeries ℝ κ) :
+    adjoinTuple (adjoinTuple L x) y = adjoinTuple L (Sum.elim x y) := by
+  refine le_antisymm (IntermediateField.adjoin_le_iff.2 (Set.union_subset
+    (IntermediateField.adjoin_le_iff.2 (Set.union_subset (le_adjoinTuple L _)
+      (Set.range_subset_iff.2 fun i => mem_adjoinTuple L (Sum.elim x y) (Sum.inl i))))
+    (Set.range_subset_iff.2 fun j => mem_adjoinTuple L (Sum.elim x y) (Sum.inr j))))
+    (IntermediateField.adjoin_le_iff.2 (Set.union_subset
+      (fun f hf => le_adjoinTuple _ y (le_adjoinTuple L x hf)) ?_))
+  rintro _ ⟨i | j, rfl⟩
+  · exact le_adjoinTuple _ y (mem_adjoinTuple L x i)
+  · exact mem_adjoinTuple _ y j
+
+/-- The field `L(x)` only depends on the set of entries of `x`. -/
+theorem adjoinTuple_congr_range {L : IntermediateField k (HahnSeries ℝ κ)} {ι ι' : Type*}
+    {x : ι → HahnSeries ℝ κ} {y : ι' → HahnSeries ℝ κ} (h : Set.range x = Set.range y) :
+    adjoinTuple L x = adjoinTuple L y := by
+  rw [adjoinTuple, adjoinTuple, h]
+
+/-- The entries of `Fin.snoc u v` are those of `u` and `v`. -/
+theorem range_snoc_eq_range_sumElim {α : Type*} {d : ℕ} (u : Fin d → α) (v : α) :
+    Set.range (Fin.snoc (α := fun _ => α) u v) = Set.range (Sum.elim u fun _ : Unit => v) := by
+  ext x
+  constructor
+  · rintro ⟨i, rfl⟩
+    induction i using Fin.lastCases with
+    | last => exact ⟨Sum.inr (), by simp⟩
+    | cast j => exact ⟨Sum.inl j, by simp⟩
+  · rintro ⟨j | j, rfl⟩
+    · exact ⟨j.castSucc, by simp⟩
+    · exact ⟨Fin.last d, by simp⟩
+
+/-- Adjoining `Fin.snoc u v` is adjoining `u`, then `v`. -/
+theorem adjoinTuple_snoc (L : IntermediateField k (HahnSeries ℝ κ)) {d : ℕ}
+    (u : Fin d → HahnSeries ℝ κ) (v : HahnSeries ℝ κ) :
+    adjoinTuple L (Fin.snoc (α := fun _ => HahnSeries ℝ κ) u v) =
+      adjoinTuple (adjoinTuple L u) fun _ : Unit => v := by
+  rw [adjoinTuple_adjoinTuple]
+  exact adjoinTuple_congr_range (range_snoc_eq_range_sumElim u v)
+
+/-- **Gauss tuples grow by one entry** (the tower property of Lemma 21.1.7(a), with one new entry at the end). If `u` is a Gauss tuple of radii `c` over `F` and `v` is a Gauss element of radius `c'` over `F(u)`, then `(u, v)` is a Gauss tuple of radii `(c, c')` over `F`. -/
+theorem IsGaussTuple.snoc {F : IntermediateField k (HahnSeries ℝ κ)} {d : ℕ}
+    {u : Fin d → HahnSeries ℝ κ} {c : Fin d → ℝ≥0} {v : HahnSeries ℝ κ} {c' : ℝ≥0}
+    (hu : IsGaussTuple F u c)
+    (hv : IsGaussTuple (adjoinTuple F u) (fun _ : Unit => v) fun _ => c') :
+    IsGaussTuple F (Fin.snoc (α := fun _ => HahnSeries ℝ κ) u v)
+      (Fin.snoc (α := fun _ => ℝ≥0) c c') := by
+  have hinj : Function.Injective fun i : Fin (d + 1) =>
+      (Fin.lastCases (Sum.inr ()) Sum.inl i : Fin d ⊕ Unit) := by
+    intro i j hij
+    induction i using Fin.lastCases <;> induction j using Fin.lastCases <;> simp_all
+  have h := (hu.sumElim hv).comp hinj
+  convert h using 1 <;> funext i <;> induction i using Fin.lastCases <;> simp
+
+end Snoc
 
 section Extension
 

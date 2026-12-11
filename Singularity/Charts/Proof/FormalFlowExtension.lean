@@ -10,7 +10,7 @@ import Singularity.Charts.Proof.RadiusProperties
 
 Statement C asks, for each translation `α` of `K`, for its extension `α'` to `K(u)` that fixes the new variables `u`, and the proof carries formal flows along isometric isomorphisms of subfields. This file builds both.
 
-* **Extension.** Let `F` be a formal flow of `L` and `a` a tuple that is algebraically independent over `L`. There is exactly one ring map `α' : L(a) → L(a)⟦X⟧` that agrees with `α` on `L` and fixes each `a_i` (`Charts.FormalFlow.existsUnique_extension`), and it is a formal flow of `L(a)` with the same cap and the same law (`Charts.FormalFlow.extendTuple`). When `a` is a Gauss tuple of positive radii over `L`, it is algebraically independent, and the extension has the radius of `F` and is tight wherever `F` is (`Charts.FormalFlow.radius_extendTuple`, `Charts.FormalFlow.isTightAt_extendTuple`). This is the extension `α'` that a solution of Statement C asks for, and Lemma 21.1.8(a) read for formal flows.
+* **Extension.** Let `F` be a formal flow of `L` and `a` a tuple that is algebraically independent over `L`. There is exactly one ring map `α' : L(a) → L(a)⟦X⟧` that agrees with `α` on `L` and fixes each `a_i` (`Charts.FormalFlow.existsUnique_extension`), and it is a formal flow of `L(a)` with the same cap and the same law (`Charts.FormalFlow.extendTuple`). When `a` is a Gauss tuple of positive radii over `L`, it is algebraically independent, and the extension has the radius of `F` and is tight wherever `F` is (`Charts.FormalFlow.radius_extendTuple`, `Charts.FormalFlow.isTightAt_extendTuple`). This is the extension `α'` that a solution of Statement C asks for, and Lemma 21.1.8(a) read for formal flows. The construction only uses that `α` is a ring map with constant term the identity, so it is stated for such maps (`Charts.extendTupleHom`, `Charts.seriesCoeff_extendTupleHom`, `Charts.extendTupleHom_fix`), which also covers the translations of a datum of Statement C♭.
 * **Transport.** Let `Q : L → L'` be an isometric isomorphism of subfields over `k`. Then `Q α Q⁻¹`, applied coefficientwise, is a formal flow of `L'` with the same cap, law constant `Q(c)` and radius (`Charts.FormalFlow.transport`, `Charts.FormalFlow.radius_transport`).
 
 ## The proofs
@@ -145,105 +145,123 @@ theorem ringHom_ext_adjoinTuple (hind : AlgebraicIndependent L a) {T : Type*} [S
 
 end RationalFunctions
 
+/-! ### Extension to `L(a)` fixing `a` of a map with constant term the identity -/
+
+section MapExtension
+
+variable (α : L →+* PowerSeries L) (hα : ∀ f, PowerSeries.constantCoeff (α f) = f)
+  (hind : AlgebraicIndependent L a)
+
+/-- The map `P ↦ P^α(a)` of `L[T]` into `L(a)⟦X⟧`: `α` on the coefficients, and `T_i ↦ a_i`. -/
+noncomputable def tuplePolyExtension : MvPolynomial ι L →+* PowerSeries (adjoinTuple L a) :=
+  MvPolynomial.eval₂Hom ((PowerSeries.map (inclAdjoinTuple L a)).comp α)
+    fun i => PowerSeries.C (genAdjoinTuple L a i)
+
+include hα in
+/-- The constant term of `P^α(a)` is `P(a)`. -/
+theorem constantCoeff_tuplePolyExtension (P : MvPolynomial ι L) :
+    PowerSeries.constantCoeff (tuplePolyExtension α (a := a) P) =
+      (adjoinTupleEquiv hind).symm (algebraMap _ _ P) := by
+  have : (PowerSeries.constantCoeff).comp (tuplePolyExtension α (a := a)) =
+      (adjoinTupleEquiv hind).symm.toRingHom.comp (algebraMap _ _) := by
+    refine MvPolynomial.ringHom_ext (fun f => ?_) (fun i => ?_)
+    · have h := (adjoinTupleEquiv hind).symm_apply_apply (inclAdjoinTuple L a f)
+      rw [adjoinTupleEquiv_incl] at h
+      simp only [RingHom.comp_apply, tuplePolyExtension, MvPolynomial.coe_eval₂Hom,
+        MvPolynomial.eval₂_C, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, h]
+      rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map,
+        PowerSeries.coeff_zero_eq_constantCoeff_apply]
+      exact congrArg (inclAdjoinTuple L a) (hα f)
+    · have h := (adjoinTupleEquiv hind).symm_apply_apply (genAdjoinTuple L a i)
+      rw [adjoinTupleEquiv_gen] at h
+      simp only [RingHom.comp_apply, tuplePolyExtension, MvPolynomial.coe_eval₂Hom,
+        MvPolynomial.eval₂_X, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, h,
+        PowerSeries.constantCoeff_C]
+  exact congrArg (fun γ => γ P) this
+
+/-- The extension `α' : L(a) → L(a)⟦X⟧` of `α` that fixes `a`, for a ring map `α : L → L⟦X⟧` with constant term the identity: a nonzero polynomial `P` goes to a power series with constant term `P(a) ≠ 0`, a unit, so `P ↦ P^α(a)` extends to the field of fractions. -/
+noncomputable def extendTupleHom : adjoinTuple L a →+* PowerSeries (adjoinTuple L a) :=
+  (IsLocalization.lift (M := nonZeroDivisors (MvPolynomial ι L))
+    (S := FractionRing (MvPolynomial ι L)) (g := tuplePolyExtension α (a := a)) fun P => by
+      rw [PowerSeries.isUnit_iff_constantCoeff, constantCoeff_tuplePolyExtension α hα hind,
+        isUnit_iff_ne_zero, ne_eq, RingEquiv.map_eq_zero_iff]
+      exact IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors P.2).comp
+      (adjoinTupleEquiv hind).toRingHom
+
+theorem extendTupleHom_eq_tuplePolyExtension {x : adjoinTuple L a} {P : MvPolynomial ι L}
+    (hx : (x : HahnSeries ℝ κ) = MvPolynomial.aeval a P) :
+    extendTupleHom α hα hind x = tuplePolyExtension α P := by
+  rw [extendTupleHom, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+    adjoinTupleEquiv_eq_algebraMap hind hx, IsLocalization.lift_eq]
+
+/-- On `L`, the extension is `α`. -/
+theorem extendTupleHom_incl (f : L) :
+    extendTupleHom α hα hind (inclAdjoinTuple L a f) =
+      PowerSeries.map (inclAdjoinTuple L a) (α f) := by
+  rw [extendTupleHom_eq_tuplePolyExtension α hα hind (P := MvPolynomial.C f)
+    (by rw [MvPolynomial.aeval_C]; rfl)]
+  simp [tuplePolyExtension]
+
+/-- The extension fixes each `a_i`. -/
+theorem extendTupleHom_gen (i : ι) :
+    extendTupleHom α hα hind (genAdjoinTuple L a i) = PowerSeries.C (genAdjoinTuple L a i) := by
+  rw [extendTupleHom_eq_tuplePolyExtension α hα hind (P := MvPolynomial.X i)
+    (by rw [MvPolynomial.aeval_X])]
+  simp [tuplePolyExtension]
+
+/-- The constant term of the extension is the identity. -/
+theorem constantCoeff_extendTupleHom (x : adjoinTuple L a) :
+    PowerSeries.constantCoeff (extendTupleHom α hα hind x) = x := by
+  have : (PowerSeries.constantCoeff).comp (extendTupleHom α hα hind) = RingHom.id _ := by
+    refine ringHom_ext_adjoinTuple hind (fun f => ?_) (fun i => ?_)
+    · rw [RingHom.comp_apply, extendTupleHom_incl, ← PowerSeries.coeff_zero_eq_constantCoeff_apply,
+        PowerSeries.coeff_map, PowerSeries.coeff_zero_eq_constantCoeff_apply, hα]
+      rfl
+    · rw [RingHom.comp_apply, extendTupleHom_gen, PowerSeries.constantCoeff_C]
+      rfl
+  exact congrArg (fun γ => γ x) this
+
+/-- The extension of `α` agrees with `α` on `L`, coefficient by coefficient. -/
+theorem seriesCoeff_extendTupleHom {f : HahnSeries ℝ κ} (hf : f ∈ L) (e : ℕ) :
+    seriesCoeff (adjoinTuple L a) (extendTupleHom α hα hind) e f = seriesCoeff L α e f := by
+  have h : ofAmbient (adjoinTuple L a) f = inclAdjoinTuple L a ⟨f, hf⟩ :=
+    ofAmbient_of_mem (le_adjoinTuple L a hf)
+  rw [seriesCoeff, seriesCoeff, h, ofAmbient_of_mem hf, extendTupleHom_incl, PowerSeries.coeff_map]
+  rfl
+
+/-- The extension fixes each `a_i`, read in `Ω`. -/
+theorem extendTupleHom_fix (i : ι) :
+    extendTupleHom α hα hind (ofAmbient _ (a i)) = PowerSeries.C (ofAmbient _ (a i)) := by
+  rw [ofAmbient_of_mem (mem_adjoinTuple L a i)]
+  exact extendTupleHom_gen α hα hind i
+
+end MapExtension
+
 namespace FormalFlow
 
-/-! ### Extension to `L(a)` fixing `a` -/
+/-! ### Extension of a formal flow to `L(a)` fixing `a` -/
 
 section Extension
 
 variable (F : FormalFlow L) (hind : AlgebraicIndependent L a)
 
-/-- The map `P ↦ P^α(a)` of `L[T]` into `L(a)⟦X⟧`: `α` on the coefficients, and `T_i ↦ a_i`. -/
-noncomputable def polyExtension : MvPolynomial ι L →+* PowerSeries (adjoinTuple L a) :=
-  MvPolynomial.eval₂Hom ((PowerSeries.map (inclAdjoinTuple L a)).comp F.toAlgHom.toRingHom)
-    fun i => PowerSeries.C (genAdjoinTuple L a i)
-
-/-- The constant term of `P^α(a)` is `P(a)`. -/
-theorem constantCoeff_polyExtension (P : MvPolynomial ι L) :
-    PowerSeries.constantCoeff (F.polyExtension (a := a) P) =
-      (adjoinTupleEquiv hind).symm (algebraMap _ _ P) := by
-  have : (PowerSeries.constantCoeff).comp (F.polyExtension (a := a)) =
-      (adjoinTupleEquiv hind).symm.toRingHom.comp (algebraMap _ _) := by
-    refine MvPolynomial.ringHom_ext (fun f => ?_) (fun i => ?_)
-    · have h := (adjoinTupleEquiv hind).symm_apply_apply (inclAdjoinTuple L a f)
-      rw [adjoinTupleEquiv_incl] at h
-      simp only [RingHom.comp_apply, polyExtension, MvPolynomial.coe_eval₂Hom,
-        MvPolynomial.eval₂_C, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, h]
-      rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map,
-        PowerSeries.coeff_zero_eq_constantCoeff_apply]
-      exact congrArg (inclAdjoinTuple L a) (F.constantCoeff_eq f)
-    · have h := (adjoinTupleEquiv hind).symm_apply_apply (genAdjoinTuple L a i)
-      rw [adjoinTupleEquiv_gen] at h
-      simp only [RingHom.comp_apply, polyExtension, MvPolynomial.coe_eval₂Hom,
-        MvPolynomial.eval₂_X, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, h,
-        PowerSeries.constantCoeff_C]
-  exact congrArg (fun γ => γ P) this
-
-include hind in
-/-- A nonzero polynomial goes to a unit. -/
-theorem isUnit_polyExtension (P : nonZeroDivisors (MvPolynomial ι L)) :
-    IsUnit (F.polyExtension (a := a) P) := by
-  rw [PowerSeries.isUnit_iff_constantCoeff, constantCoeff_polyExtension F hind, isUnit_iff_ne_zero,
-    ne_eq, RingEquiv.map_eq_zero_iff]
-  exact IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors P.2
-
-/-- The extension `α' : L(a) → L(a)⟦X⟧` of `α` that fixes `a`, as a ring map. -/
-noncomputable def extensionHom : adjoinTuple L a →+* PowerSeries (adjoinTuple L a) :=
-  (IsLocalization.lift (M := nonZeroDivisors (MvPolynomial ι L))
-    (S := FractionRing (MvPolynomial ι L)) (g := F.polyExtension (a := a)) fun P => by
-      rw [PowerSeries.isUnit_iff_constantCoeff, constantCoeff_polyExtension F hind,
-        isUnit_iff_ne_zero, ne_eq, RingEquiv.map_eq_zero_iff]
-      exact IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors P.2).comp
-      (adjoinTupleEquiv hind).toRingHom
-
-theorem extensionHom_eq_polyExtension {x : adjoinTuple L a} {P : MvPolynomial ι L}
-    (hx : (x : HahnSeries ℝ κ) = MvPolynomial.aeval a P) :
-    F.extensionHom hind x = F.polyExtension P := by
-  rw [extensionHom, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-    adjoinTupleEquiv_eq_algebraMap hind hx, IsLocalization.lift_eq]
-
-/-- On `L`, the extension is `α`. -/
-theorem extensionHom_incl (f : L) :
-    F.extensionHom hind (inclAdjoinTuple L a f) =
-      PowerSeries.map (inclAdjoinTuple L a) (F.toAlgHom f) := by
-  rw [F.extensionHom_eq_polyExtension hind (P := MvPolynomial.C f)
-    (by rw [MvPolynomial.aeval_C]; rfl)]
-  simp [polyExtension]
-
-/-- The extension fixes each `a_i`. -/
-theorem extensionHom_gen (i : ι) :
-    F.extensionHom hind (genAdjoinTuple L a i) = PowerSeries.C (genAdjoinTuple L a i) := by
-  rw [F.extensionHom_eq_polyExtension hind (P := MvPolynomial.X i) (by rw [MvPolynomial.aeval_X])]
-  simp [polyExtension]
-
-/-- The constant term of the extension is the identity. -/
-theorem constantCoeff_extensionHom (x : adjoinTuple L a) :
-    PowerSeries.constantCoeff (F.extensionHom hind x) = x := by
-  have : (PowerSeries.constantCoeff).comp (F.extensionHom hind) = RingHom.id _ := by
-    refine ringHom_ext_adjoinTuple hind (fun f => ?_) (fun i => ?_)
-    · rw [RingHom.comp_apply, extensionHom_incl, ← PowerSeries.coeff_zero_eq_constantCoeff_apply,
-        PowerSeries.coeff_map, PowerSeries.coeff_zero_eq_constantCoeff_apply, F.constantCoeff_eq]
-      rfl
-    · rw [RingHom.comp_apply, extensionHom_gen, PowerSeries.constantCoeff_C]
-      rfl
-  exact congrArg (fun γ => γ x) this
-
-/-- The extension as a `k`-algebra map. -/
+/-- The extension of `α` to `L(a)` that fixes `a`, as a `k`-algebra map. -/
 noncomputable def extensionAlgHom : adjoinTuple L a →ₐ[k] PowerSeries (adjoinTuple L a) where
-  toRingHom := F.extensionHom hind
+  toRingHom := extendTupleHom F.toAlgHom.toRingHom F.constantCoeff_eq hind
   commutes' r := by
     have h : algebraMap k (adjoinTuple L a) r = inclAdjoinTuple L a (algebraMap k L r) :=
       ((IntermediateField.inclusion (le_adjoinTuple L a)).commutes r).symm
-    change F.extensionHom hind (algebraMap k (adjoinTuple L a) r) = _
-    rw [h, extensionHom_incl, AlgHom.commutes, PowerSeries.algebraMap_apply,
-      PowerSeries.algebraMap_apply, PowerSeries.map_C, ← h]
+    change extendTupleHom F.toAlgHom.toRingHom F.constantCoeff_eq hind
+      (algebraMap k (adjoinTuple L a) r) = _
+    rw [h, extendTupleHom_incl, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgHom.commutes,
+      PowerSeries.algebraMap_apply, PowerSeries.algebraMap_apply, PowerSeries.map_C, ← h]
 
 /-- The law of the extension on `L`: the law of `α`, moved along the inclusion. -/
 theorem hasLaw_extension :
-    HasseSchmidtMap.HasLaw ⟨(F.extensionAlgHom hind).toRingHom, F.constantCoeff_extensionHom hind⟩
+    HasseSchmidtMap.HasLaw ⟨(F.extensionAlgHom hind).toRingHom, constantCoeff_extendTupleHom _ F.constantCoeff_eq hind⟩
       (inclAdjoinTuple L a F.lawConst) := by
   set θ' : HasseSchmidtMap (adjoinTuple L a) :=
-    ⟨(F.extensionAlgHom hind).toRingHom, F.constantCoeff_extensionHom hind⟩
+    ⟨(F.extensionAlgHom hind).toRingHom, constantCoeff_extendTupleHom _ F.constantCoeff_eq hind⟩
   have hS := HasseSchmidtMap.hasSubst_law (inclAdjoinTuple L a F.lawConst)
   have h : (extendCoeffwise θ'.toRingHom).comp θ'.toRingHom =
       (substAlgHom hS).toRingHom.comp θ'.toRingHom := by
@@ -251,9 +269,9 @@ theorem hasLaw_extension :
     · rw [RingHom.comp_apply, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
         coe_substAlgHom]
       exact F.hasLaw.map_apply (θ' := θ') (φ := inclAdjoinTuple L a)
-        (fun r => F.extensionHom_incl hind r) f
+        (fun r => extendTupleHom_incl F.toAlgHom.toRingHom F.constantCoeff_eq hind r) f
     · have hC : θ'.toRingHom (genAdjoinTuple L a i) = C (genAdjoinTuple L a i) :=
-        F.extensionHom_gen hind i
+        extendTupleHom_gen _ F.constantCoeff_eq hind i
       rw [RingHom.comp_apply, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
         coe_substAlgHom, hC, extendCoeffwise_C hC, subst_C]
   intro g
@@ -264,33 +282,29 @@ theorem hasLaw_extension :
 /-- **The extension of a formal flow to `L(a)` fixing `a`.** For a tuple `a` that is algebraically independent over `L`, the formal flow of `L(a)` that agrees with `F` on `L` and fixes each `a_i`, with the cap and the law constant of `F`. -/
 noncomputable def extendTuple : FormalFlow (adjoinTuple L a) where
   toAlgHom := F.extensionAlgHom hind
-  constantCoeff_eq := F.constantCoeff_extensionHom hind
+  constantCoeff_eq := constantCoeff_extendTupleHom _ F.constantCoeff_eq hind
   cap := F.cap
   cap_pos := F.cap_pos
   cap_lt_one := F.cap_lt_one
   lawConst := inclAdjoinTuple L a F.lawConst
   absVal_lawConst_le_one := F.absVal_lawConst_le_one
   map_lawConst := by
-    change F.extensionHom hind _ = _
-    rw [extensionHom_incl, F.map_lawConst, PowerSeries.map_C]
+    change extendTupleHom F.toAlgHom.toRingHom F.constantCoeff_eq hind _ = _
+    rw [extendTupleHom_incl]
+    change PowerSeries.map _ (F.toAlgHom F.lawConst) = _
+    rw [F.map_lawConst, PowerSeries.map_C]
   hasLaw := F.hasLaw_extension hind
 
 /-- The extension of `α` agrees with `α` on `L`, coefficient by coefficient. -/
 theorem seriesCoeff_extendTuple {f : HahnSeries ℝ κ} (hf : f ∈ L) (e : ℕ) :
     seriesCoeff (adjoinTuple L a) (F.extendTuple hind).toAlgHom e f =
-      seriesCoeff L F.toAlgHom e f := by
-  have h : ofAmbient (adjoinTuple L a) f = inclAdjoinTuple L a ⟨f, hf⟩ :=
-    ofAmbient_of_mem (le_adjoinTuple L a hf)
-  rw [seriesCoeff, seriesCoeff, h, ofAmbient_of_mem hf]
-  change ((PowerSeries.coeff e (F.extensionHom hind _) : adjoinTuple L a) : HahnSeries ℝ κ) = _
-  rw [extensionHom_incl, PowerSeries.coeff_map]
-  rfl
+      seriesCoeff L F.toAlgHom e f :=
+  seriesCoeff_extendTupleHom F.toAlgHom.toRingHom F.constantCoeff_eq hind hf e
 
 /-- The extension fixes each `a_i`. -/
 theorem extendTuple_fix (i : ι) :
-    (F.extendTuple hind).toAlgHom (ofAmbient _ (a i)) = PowerSeries.C (ofAmbient _ (a i)) := by
-  rw [ofAmbient_of_mem (mem_adjoinTuple L a i)]
-  exact F.extensionHom_gen hind i
+    (F.extendTuple hind).toAlgHom (ofAmbient _ (a i)) = PowerSeries.C (ofAmbient _ (a i)) :=
+  extendTupleHom_fix F.toAlgHom.toRingHom F.constantCoeff_eq hind i
 
 /-- The extension extends `F`. -/
 theorem extendsTo_extendTuple : F.ExtendsTo (F.extendTuple hind) :=

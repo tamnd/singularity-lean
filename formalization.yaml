@@ -98881,6 +98881,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. Lemma 21.1.8(a) for formal flows: along a Gauss tuple of positive radii the extension has the radius of the flow.'
+    - name: Singularity.Charts.extendTupleHom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): for a k-algebra map alpha of L into L[[X]] with constant coefficient the identity, and a tuple a algebraically independent over L, the extension of alpha to L(a) that fixes a. It uses only the constant coefficient, not a law or a cap. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.seriesCoeff_extendTupleHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): the extension of alpha to L(a) has the coefficients of alpha on L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.extendTupleHom_fix
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): the extension of alpha to L(a) fixes each a_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isStableAt_gaussChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): an isometric automorphism stable at a chart C that fixes a and moves v by a unit of the new henselized chart ring, both ways, is stable at the Gauss chart of C at v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTuple_snoc
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): adjoining the tuple (u, v) to L is adjoining u and then v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.snoc
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): if u is a Gauss tuple over F and v is Gauss over F(u), then (u, v) is a Gauss tuple over F with the joined radii. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.FormalFlow.isTightAt_extendTuple
       kind: theorem
       status: proved
