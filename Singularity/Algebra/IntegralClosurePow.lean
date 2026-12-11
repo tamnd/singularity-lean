@@ -27,6 +27,7 @@ The elements of `integralClosurePow I n` are the roots of equations `a ^ N + c_{
 * `Singularity.Algebra.integralClosurePow_pow`: the closure of `(I ^ d) ^ k` is the closure of `I ^ (d k)`.
 * `Singularity.Algebra.map_mem_integralClosurePow`: a ring map carries the closure of `I ^ n` into the closure of `(I B) ^ n` (property (e)).
 * `Singularity.Algebra.map_integralClosurePow`: the closure commutes with localization (property (e)).
+* `Singularity.Algebra.integralClosurePow_map_equiv`: the closure commutes with ring isomorphisms.
 * `Singularity.Algebra.integralClosurePow_span_singleton`: in an integrally closed domain the closure of `(h) ^ n` is `(h ^ n)` for `h ≠ 0` (property (g)).
 * `Singularity.Algebra.pow_eq_span_singleton_of_mem_integralClosurePow`: in a local domain, if `I ^ d ⊆ (h)` and `h` is integral over `I ^ d` with `h ≠ 0`, then `I ^ d = (h)` (property (g)).
 -/
@@ -279,6 +280,17 @@ theorem map_integralClosurePow (M : Submonoid A) (B : Type*) [CommRing B] [Algeb
   simp only [Submonoid.coe_mul, map_mul]
   rw [← hxr]
   ring
+
+/-- The integral closure commutes with ring isomorphisms: for `e : A ≃ B`, the integral closure of `(I B) ^ n` is the image of the integral closure of `I ^ n`. -/
+theorem integralClosurePow_map_equiv {B : Type*} [CommRing B] (e : A ≃+* B) (I : Ideal A)
+    (n : ℕ) : integralClosurePow (I.map (e : A →+* B)) n =
+      (integralClosurePow I n).map (e : A →+* B) := by
+  refine le_antisymm (fun y hy => ?_)
+    (Ideal.map_le_iff_le_comap.2 fun a ha => map_mem_integralClosurePow _ ha)
+  have h := map_mem_integralClosurePow (e.symm : B →+* A) hy
+  rw [Ideal.map_of_equiv] at h
+  rw [← e.apply_symm_apply y]
+  exact Ideal.mem_map_of_mem _ h
 
 /-- In an integrally closed domain the integral closure of `(h) ^ n` is `(h ^ n)` for `h ≠ 0` (Volume 10, Definition 6.2.1, property (g) of the handbook). -/
 theorem integralClosurePow_span_singleton [IsDomain A] [IsIntegrallyClosed A] {h : A}
