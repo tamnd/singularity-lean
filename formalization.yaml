@@ -1919,6 +1919,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-12: the step BaseFieldTranscendence holds: K has transcendence degree n - j over k(t_0, ..., t_(j-1)), n is the transcendence degree of K over k, and K is separable over the field generated over k(t_0, ..., t_(j-1)) by t_j, ..., t_(n-1).'
+    - name: Singularity.Model.existsSmallBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The step ExistsSmallBaseChange holds: a model at a level of the descent has a base change to a big extension in which the image of K is a small set, with fibre coordinates and quotient coordinates of the same kind, the deck properties when the model has them, and finitely many deck transformations of the base change giving finitely many of the model.'
     - name: Singularity.Model.IsGradedPBasis.prod_mem_baseField
       kind: theorem
       status: proved
@@ -99869,6 +99873,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.2) of the plan for P2, Lemma V (Step 2 of the proof of (G)): for an injective map phi of Noetherian local rings of characteristic p with log charts, phi(x^a) = eps_a y^(h(a)) and h(a) nonzero for a nonzero, equality of the monomial points at one positive integral weight gives equality at every positive integral weight. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsPureLocal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: a local map f : A -> R is pure with primary fibre if every ideal J of A is the contraction of J R and the radical of the extension of the maximal ideal of A is the maximal ideal of R. No flatness is assumed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsPureLocal.ringKrullDim_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: a pure local map with primary fibre between Noetherian local rings preserves the Krull dimension. The bound dim R <= dim A is by Krull''s height theorem, and dim A <= dim R by induction on dim R with prime avoidance. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsPureLocal.ringKrullDim_quotient_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: for a pure local map with primary fibre f : A -> R of Noetherian local rings and a proper ideal I of A, dim A / I = dim R / I R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.comap_map_locMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: for a graded D, every ideal J of the degree 0 part B0 at y is the contraction of J D_y, by the expansion lemma. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isNoetherianRing_degZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: for a graded Noetherian D, the degree 0 part B0 at y is Noetherian. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.radical_comap_map_locMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: for a graded D and an ideal I of B0, the contraction of the radical of I D_y is the radical of I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.isPureLocal_locMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: for a graded D with a homogeneous chart at y and a homogeneous unit upsilon t^e with e >= 1, the map B0 -> D_y is pure with primary fibre. Neither (W0) nor H_y = eZ is used. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.ringKrullDim_degZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: for a graded Noetherian D with a homogeneous chart at y and a homogeneous unit upsilon t^e with e >= 1, dim B0 = dim D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.ringKrullDim_degZero_quotient
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (A''.2) of the plan for P2, dimension at the centre of the wall descent: under the same hypotheses, dim B0 / I = dim D_y / I D_y for every proper ideal I of B0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.sum_mem_boundaryIdeal_of_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3a) of the plan for P2 (Step 2 of the proof of (G) for the Gauss points): independence of the leading terms for a real multiplicative weight w on Q with values in (0, 1] and w(a) < 1 for a nonzero, the analogue of the integral case from Step 1 of Theorem 9.1.4 of Volume 10 of the handbook. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.mem_monoIdeal_of_taylorGaussSeminorm_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3a) of the plan for P2 (Step 2 of the proof of (G) for the Gauss points): the monomial property of the Gauss point: for a Noetherian local ring of characteristic p with the lifting property, |f|_eta < c puts f in the ideal generated by the monomials e^a with |e^a|_v < c, from Lemma 9.1.6(3) and Proposition 9.2.2(4). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.isLeadingInjective_of_seminorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3a) of the plan for P2 (Step 2 of the proof of (G) for the Gauss points): for seminorms eta_A, eta_B at most 1 with eta_B o phi = eta_A, the monomial property for eta_A, |x^a| > 0 and |y^b| < 1 for b nonzero, phi(x^a) = eps_a y^(h(a)) satisfies the comparison condition. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.isLeadingInjective_of_taylorGaussSeminorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3a) of the plan for P2 (Step 2 of the proof of (G) for the Gauss points): an equality eta_B o phi = eta_A of Gauss points (Definition 9.2.1), with the lifting property for A, |x^a|_v > 0 and v_B < 1 on the maximal ideal, gives the comparison condition. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.level_map_eq_of_taylorGaussSeminorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (G.3a) of the plan for P2 (Step 2 of the proof of (G) for the Gauss points): with (G.2), an equality of Gauss points gives v_l(phi f) = v_(l o h)(f) for every positive integral form l. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel
       kind: definition
       status: proved
@@ -100413,3 +100473,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-9c of the plan for the proof of Statement F. At a contractive point, the translates of a family with integral coefficients whose linear part has determinant of absolute value 1 again have a linear part with determinant of absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsOpenSurjective
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9d of the plan for the proof of Statement F. A family of series maps the open unit polydisc onto itself: every point of the open unit polydisc is a value of the family at a point of the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsOpenSurjective.subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9d of the plan for the proof of Statement F. Over a spherically complete field, substituting an open surjective family with integral coefficients and constant terms 0 into an open surjective family of bounded series gives an open surjective family. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.unitNorm_subst_of_isOpenSurjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9d of the plan for the proof of Statement F. Over a large valued field, substitution of an open surjective family with integral coefficients and constant terms 0 keeps the sup norm of a bounded series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_inv_apply_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9d of the plan for the proof of Statement F. A square matrix with integral entries and determinant of absolute value 1 has an inverse with integral entries. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitPolydiscAutomorphism.isOpenSurjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9d of the plan for the proof of Statement F. Over a spherically complete field, an automorphism of the closed unit polydisc fixing the origin maps the open unit polydisc onto itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasIntegralCoeffs_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9d of the plan for the proof of Statement F. An Artin-Schreier substitution with parameter of absolute value at most 1 has integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.isOpenSurjective_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9d of the plan for the proof of Statement F. Over a spherically complete algebraically closed field, an Artin-Schreier substitution with parameter of absolute value less than 1 maps the open unit polydisc onto itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.hasIntegralCoeffs
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9d of the plan for the proof of Statement F. The members of an Artin-Schreier tower have integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsContractiveEval.isUnitPolydiscAutomorphism_translateFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9d of the plan for the proof of Statement F. The translates of an automorphism of the closed unit polydisc at a contractive point form an automorphism of the closed unit polydisc fixing the origin. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.isOpenSurjective_translateFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9d of the plan for the proof of Statement F. The translates of an Artin-Schreier tower at a contractive point with values in a spherically complete algebraically closed field of characteristic p map the open unit polydisc onto itself. The axioms are propext, Classical.choice and Quot.sound.'
