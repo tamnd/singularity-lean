@@ -1207,6 +1207,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 4: in a large valued field P of characteristic p, an embedding phi of a field M with |phi(x) - eta(x)| < |eta(x)| for every x not 0 is g composed with eta for a k-automorphism g of P trivial on the graded ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.valuation_le_of_isRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3e0 of the plan for the proof of Statement F. The roots of a monic polynomial whose coefficients have absolute value at most R, with R at least 1, have absolute value at most R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.eq_of_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3e0 of the plan for the proof of Statement F. Root separation, the Krasner step of the countable covering of a polydisc hull: over an algebraically closed valued field, two roots a and b of a monic polynomial F of degree d whose coefficients have absolute value at most R, with R at least 1, are equal when |a - b| R^(d - 2) < |F prime(a)|. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
