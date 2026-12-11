@@ -1899,6 +1899,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-12: the step BaseFieldTranscendence holds: K has transcendence degree n - j over k(t_0, ..., t_(j-1)), n is the transcendence degree of K over k, and K is separable over the field generated over k(t_0, ..., t_(j-1)) by t_j, ..., t_(n-1).'
+    - name: Singularity.Model.existsSmallBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The step ExistsSmallBaseChange holds: a model at a level of the descent has a base change to a big extension in which the image of K is a small set, with fibre coordinates and quotient coordinates of the same kind, the deck properties when the model has them, and finitely many deck transformations of the base change giving finitely many of the model.'
     - name: Singularity.Model.IsGradedPBasis.prod_mem_baseField
       kind: theorem
       status: proved
