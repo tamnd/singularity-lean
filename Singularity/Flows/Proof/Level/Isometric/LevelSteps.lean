@@ -2,7 +2,11 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Level.Isometric.PerfectCore
 import Singularity.Flows.Proof.Level.Isometric.SimpleRoot
+import Singularity.Flows.Proof.Level.Isometric.SmallBaseChange
+import Singularity.Flows.Proof.Level.Isometric.TaylorModel
+import Singularity.Flows.Proof.Level.Isometric.Transcendence
 
 /-!
 # Isometric level data from the steps
@@ -10,9 +14,12 @@ import Singularity.Flows.Proof.Level.Isometric.SimpleRoot
 This file belongs to item F26 of the plan for Statement F (issue #1434). It proves the input
 `Singularity.Model.ExistsIsometricLevel` of the descent from the steps still open
 (`Singularity.Model.IsometricLevelSteps`, stated in `Level/IsometricDefs.lean`) and
-`Singularity.Model.ExistsHullOfModel`. The step `TaylorDataHenselApproximation`, proved in
-`Level/Isometric/SimpleRoot.lean` (`Singularity.Model.taylorDataHenselApproximation`), is used
-directly and is no longer a field of the steps.
+`Singularity.Model.ExistsHullOfModel`. The proved steps are used directly and are no longer fields
+of the steps: `TaylorDataHenselApproximation` (`Singularity.Model.taylorDataHenselApproximation`),
+`ExistsSmallBaseChange` (`Singularity.Model.existsSmallBaseChange`), `ExistsTaylorData`
+(`Singularity.Model.existsTaylorData`), `LevelTowerResiduePerfectCore`
+(`Singularity.Model.levelTowerResiduePerfectCore`) and `BaseFieldTranscendence`
+(`Singularity.Model.baseFieldTranscendence`).
 
 ## Main results
 
@@ -31,9 +38,10 @@ open Hull
 variable {k : Type u} [Field k] {p : ℕ}
 
 /-- **Isometric level data from the steps** (item F26, part 0). The steps and the hulls of models
-give the input `Singularity.Model.ExistsIsometricLevel`. The step
-`TaylorDataHenselApproximation` is not a field of the steps: it is
-`Singularity.Model.taylorDataHenselApproximation`.
+give the input `Singularity.Model.ExistsIsometricLevel`. The proved steps
+`TaylorDataHenselApproximation`, `ExistsSmallBaseChange`, `ExistsTaylorData`,
+`LevelTowerResiduePerfectCore` and `BaseFieldTranscendence` are not fields of the steps: they are
+used directly as theorems.
 
 The model is first base changed to a big extension `E₀` in which `η(K)` is small; this model
 `S₀` is the model of the level data over its second large field. The full hull step gives a big
@@ -47,7 +55,7 @@ theorem existsIsometricLevel_of_steps (h : IsometricLevelSteps k p)
   obtain ⟨W, β, hQ⟩ := hQ
   have hS : IsLevelModel k p v w η t s j hj κ S W β := ⟨hfr, hsj, hP, hη, hF, hQ⟩
   obtain ⟨E₀, S₀, hb₀, hsmall, hF₀, ⟨W₀, β₀, hQ₀⟩, hD₀, hfin⟩ :=
-    h.existsSmallBaseChange K v t s j hj P w η κ S W β hS
+    existsSmallBaseChange k p K v t s j hj P w η κ S W β hS
   have hη₀ : ∀ g, E₀.val ((E₀.i.comp η) g) = v g := fun g => by
     rw [AlgHom.comp_apply, E₀.val_i, hη]
   have hS₀ : IsLevelModel k p v E₀.val (E₀.i.comp η) t s j hj κ S₀ W₀ β₀ :=
@@ -59,7 +67,7 @@ theorem existsIsometricLevel_of_steps (h : IsometricLevelSteps k p)
       (BigIsometricExtension.self E₀.isLarge)
   obtain ⟨E, _, e₂, he₂, hc₂, ⟨L⟩⟩ :=
     h.existsLevelTower K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ hsmall E₂
-  obtain ⟨Y⟩ := h.existsTaylorData K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ E L
+  obtain ⟨Y⟩ := existsTaylorData k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ E L
   obtain ⟨hF', -⟩ := h.taylorDataPreservesState K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀
     W₀ β₀ hS₀ hD' E L Y
   obtain ⟨E₁, hhull⟩ := hH K v t s j hfr hsj E.Q E.val L.η' E.isLarge
@@ -79,11 +87,11 @@ theorem existsIsometricLevel_of_steps (h : IsometricLevelSteps k p)
     (fun c => by rw [AlgHom.comp_apply, hc₂, hc₃]) L' Y'
   have hI := h.fullHullIndependentCoordinates K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
     hS₀ E' L' Y' Z hN
-  have hpc := h.levelTowerResiduePerfectCore K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
+  have hpc := levelTowerResiduePerfectCore k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
     hS₀ E' L'
   have hO := h.taylorDataOrthonormalPreserved K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
     hS₀ E' L' Y' hs ha hg hpc
-  have htr := h.baseFieldTranscendence K t j hj hfr.isTranscendenceBasis hfr.isSeparable
+  have htr := baseFieldTranscendence k K t j hj hfr.isTranscendenceBasis hfr.isSeparable
   refine ⟨E'.Q, inferInstance, inferInstance, inferInstance, E'.val, L'.η',
     Y'.toLevelData E₀.isLarge hsmall hF₀ hQ₀ hs ha hg htr Z hI hC hF' hQ' V,
     fun g => by rw [L'.valuation_η', hη₀], hO, hD₀, hfin⟩
