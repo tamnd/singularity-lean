@@ -101073,3 +101073,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6x. Volume 10, Section 16.5, the outside case in unimodular form: for a monomial chart of l and u != 0 with |u| < 1 and |u|^n a value of l for some n > 0, a basis (e, -g), b_1, ..., b_r of Z x Z^r with kernel of a -> |(u, z)^a| equal to Z(e, -g), |(u, z)^(b_j)| < 1, and the coordinates of u and of each z_i all >= 0 and >= 1 along the b_j. From the Perron-Zariski lattice basis, not from blow-ups. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_isUnimodularExchange
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6x. The unimodular exchange in the form IsUnimodularExchange used by the charts up and down of the outside case, with e > 0 and the kernel of a -> |(u, z)^a| equal to Z(e, -g). The axioms are propext, Classical.choice and Quot.sound.'

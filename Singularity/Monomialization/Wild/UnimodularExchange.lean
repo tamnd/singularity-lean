@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.OneVariable.Outside
+import Singularity.Monomialization.Wild.UnimodularExchangeOut
 
 /-!
 # The unimodular exchange
@@ -21,6 +22,7 @@ The proof is lattice theory. The value `|u|^n` is `|f|` for some `f ∈ l`, and 
 * `exists_basis_shift`: the basis `ν, b_j - tν` from a basis `ν, b_j`, with its coordinates.
 * `exists_ker_adjOrder_of_pow_mem_valueSet`: the kernel of `adjOrder S u` is `ℤν` with `ν_0 > 0` when `|u|^n ∈ |l^×|` for some `n > 0`.
 * `exists_unimodularExchange`: item O6x, the unimodular exchange.
+* `exists_isUnimodularExchange`: the same in the form `IsUnimodularExchange` of `Wild/UnimodularExchangeOut.lean`, the input O6x of the charts up and down of the outside case.
 -/
 
 open NNReal
@@ -57,7 +59,7 @@ theorem exists_basis_shift {Λ : Type*} [AddCommGroup Λ] {ι : Type*} [Fintype 
     (LinearMap.ext fun c => by
       simp only [LinearMap.comp_apply, LinearMap.id_apply, hf, hg, hsf, add_sub_cancel_right])
   let B' := Module.Basis.ofEquivFun (B.equivFun.trans φ)
-  have hB' : ∀ a o, B'.repr a o = B.repr a o + (t * ∑ j, B.repr a (some j)) * Pi.single none 1 o := by
+  have hB' : ∀ a o, B'.repr a o = B.repr a o + (t * ∑ j, B.repr a (some j)) * (Pi.single none (1 : ℤ) : Option ι → ℤ) o := by
     intro a o
     rw [← Module.Basis.equivFun_apply, Module.Basis.ofEquivFun_equivFun]
     simp only [LinearEquiv.trans_apply, φ, LinearEquiv.ofLinear_apply, hf, hs, Pi.add_apply,
@@ -82,7 +84,7 @@ theorem exists_ker_adjOrder_of_pow_mem_valueSet (hC : IsMonomialChart l C) (hu0 
 /-- An element `x ≠ 0` has `|x| < 1` exactly when `ord(x) > 0`. -/
 theorem absVal_lt_one_iff_order_pos {x : HahnSeries ℝ κ} (hx : x ≠ 0) :
     absVal x < 1 ↔ 0 < x.order := by
-  rw [absVal_of_ne_zero hx, Real.toNNReal_lt_one, Real.exp_lt_one, neg_lt_zero]
+  rw [absVal_of_ne_zero hx, Real.toNNReal_lt_one, ← Real.exp_zero, Real.exp_lt_exp, neg_lt_zero]
 
 /-- Item O6x of the plan for Statement M, the unimodular exchange of the outside case. Let `C` be a monomial chart of `l` with monomial coordinates `z_1, …, z_r`, and let `u ≠ 0` with `|u| < 1` and `|u|^n ∈ |l^×|` for some `n > 0`. Then there are `e > 0`, `g ∈ ℤ^r` and a basis `B` of `ℤ × ℤ^r` with `B none = (e, -g)` such that:
 
@@ -144,13 +146,13 @@ theorem exists_unimodularExchange (hC : IsMonomialChart l C) (hu0 : u ≠ 0) (hu
     refine B'.repr.injective (Finsupp.ext fun o => ?_)
     rw [B'.repr_self]
     cases o with
-    | none => rw [hB'none, ← hBν, B.repr_self]; simp
-    | some j => rw [hB'some, ← hBν, B.repr_self]; simp
+    | none => rw [hB'none, ← hBν, B.repr_self]; try simp
+    | some j => rw [hB'some, ← hBν, B.repr_self]; try simp
   have hB'pos : ∀ j, 0 < adjOrder C u (B' (some j)) := by
     intro j
     rw [hω]
-    simp only [hB'some, B'.repr_self, Finsupp.single_apply, Option.some_inj]
-    simpa using hBpos j
+    simp only [← hB'some, B'.repr_self]
+    simpa [Finsupp.single_apply] using hBpos j
   have hu1T : ((1 : ℤ), (0 : Fin C.r → ℤ)) ∈ T := Finset.mem_insert_self _ _
   have hzT : ∀ i, ((0 : ℤ), (Pi.single i 1 : Fin C.r → ℤ)) ∈ T := fun i =>
     Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ (Finset.mem_univ i))
@@ -169,5 +171,15 @@ theorem exists_unimodularExchange (hC : IsMonomialChart l C) (hu0 : u ≠ 0) (hu
     | some j => rw [hB'some]; exact zero_le_one.trans (hBT _ (hzT i) j)
   · rw [hB'some]; exact hBT _ hu1T j
   · rw [hB'some]; exact hBT _ (hzT i) j
+
+/-- Item O6x of the plan for Statement M in the form used by the charts up and down of the outside case (`Wild/ChartsUpDownOut.lean`): under the hypotheses of `exists_unimodularExchange`, there is a unimodular exchange `IsUnimodularExchange C u e g B`, with `e > 0` and with `|u^m z^α| = 1` exactly for the multiples of `(e, -g)`. -/
+theorem exists_isUnimodularExchange (hC : IsMonomialChart l C) (hu0 : u ≠ 0)
+    (hu1 : absVal u < 1) (hval : ∃ n : ℕ, 0 < n ∧ absVal u ^ n ∈ valueSet l) :
+    ∃ (e : ℕ) (g : Fin C.r → ℤ) (B : Module.Basis (Option (Fin C.r)) ℤ (ℤ × (Fin C.r → ℤ))),
+      0 < e ∧ IsUnimodularExchange C u e g B ∧
+      ∀ a, absVal (adjMonomial C u a) = 1 ↔ ∃ t : ℤ, a = t • ((e : ℤ), -g) := by
+  obtain ⟨e, g, B, he, hB, hker, hlt, hu, hz, -, -⟩ := exists_unimodularExchange hC hu0 hu1 hval
+  exact ⟨e, g, B, he, ⟨hB, (hker _).2 ⟨1, (one_smul ℤ _).symm⟩, hlt, fun j => hu (some j),
+    fun i j => hz i (some j)⟩, hker⟩
 
 end Singularity.Monomialization
