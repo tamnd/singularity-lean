@@ -29,6 +29,9 @@ Artin-Schreier substitution `AS : X_a ↦ X_a^p - π^(p-1) X_a` with `|π| < 1`,
   for its residue parts `G_r`.
 * `Singularity.Polydisc.exists_eq_sum_X_pow_mul_subst_artinSchreierSubst`: the division by an
   Artin-Schreier substitution.
+* `Singularity.Polydisc.exists_eq_subst_artinSchreierSubst`: over a large valued field of
+  characteristic `p`, a bounded series whose values are invariant under the translations
+  `x ↦ x + π c e_a` is `H(AS)` for a bounded series `H` with sup norm at most that of `G`.
 
 ## Proof
 
@@ -39,6 +42,13 @@ most `|π|^((p-1) i) ‖G‖`, and `H_r` is the sum of the residue parts of the 
 coefficientwise over a spherically complete field. The sums up to `N` leave the remainder `G_N`,
 and the rest of `H_r` has coefficients at most `|π|^((p-1) N) ‖G‖`, so the coefficients of
 `G - ∑_r X_a^r H_r(AS)` are at most `|π|^((p-1) N) ‖G‖` for every `N`, hence `0`.
+
+For a series `G` invariant under the translations, write `G = ∑_r X_a^r H_r(AS)` and fix a point
+`x` of the open unit polydisc. In characteristic `p` the substitution `AS` has the same value at
+`x` and at `x + π c e_a`, so the value of `G` at `x + π c e_a` is `Q(x_a + π c)` for the polynomial
+`Q = ∑_r h_r Z^r` of degree below `p`, with `h_r` the value of `H_r` at `AS(x)`. The invariance
+gives `p` distinct roots of `Q - Q(x_a)`, so `h_r = 0` for `r ≥ 1`. Since `AS` maps the open unit
+polydisc onto itself, `H_r` vanishes there, so `H_r = 0` for `r ≥ 1` and `G = H_0(AS)`.
 -/
 
 open MvPowerSeries NNReal
@@ -383,6 +393,117 @@ theorem exists_eq_sum_X_pow_mul_subst_artinSchreierSubst [Fact p.Prime]
     exact absurd (hz _ hpos) (Set.infinite_univ.mono fun i _ => by simp)
 
 end Division
+
+section Invariance
+
+variable {k P : Type*} [Field k] [Field P] [Algebra k P] {w : Valuation P ℝ≥0} {j p : ℕ}
+
+/-- **Series invariant under the Artin-Schreier translations.** Over a large valued field of
+characteristic `p`, let `π ≠ 0` with `|π| < 1`, and let `G` be a bounded series whose values are
+invariant under the translations `x ↦ x + π c e_a` of the open unit polydisc, for `c` in `ℕ`. Then
+`G = H(AS)` for the Artin-Schreier substitution `AS : X_a ↦ X_a^p - π^(p-1) X_a` and a bounded
+series `H` with sup norm at most that of `G`. -/
+theorem exists_eq_subst_artinSchreierSubst [hp : Fact p.Prime] [CharP P p]
+    (hP : IsLargeValuedField k w) {π : P} (hπ0 : π ≠ 0) (hπ : w π < 1) (a : Fin j)
+    {G : MvPowerSeries (Fin j) P} (hG : IsUnitBounded w G)
+    (hinv : ∀ z, InOpenUnitPolydisc w z → ∀ (c : ℕ) y, HasValueAt w z G y →
+      HasValueAt w (Function.update z a (z a + π * c)) G y) :
+    ∃ H, IsUnitBounded w H ∧ unitNorm w H ≤ unitNorm w G ∧
+      G = subst (artinSchreierSubst p a π) H := by
+  classical
+  have hsc := hP.isSphericallyComplete
+  have := hP.isAlgClosed
+  have hp0 : p ≠ 0 := hp.out.ne_zero
+  have : NeZero p := ⟨hp0⟩
+  obtain ⟨H, hHb, hGH⟩ := exists_eq_sum_X_pow_mul_subst_artinSchreierSubst (p := p) hsc hπ a hG
+  have hASi : ∀ m, HasIntegralCoeffs w (artinSchreierSubst p a π m) :=
+    hasIntegralCoeffs_artinSchreierSubst a hπ.le
+  have hAS0 : ∀ m, constantCoeff (artinSchreierSubst p a π m) = 0 :=
+    constantCoeff_artinSchreierSubst hp0 a π
+  have hX : HasIntegralCoeffs w (X a : MvPowerSeries (Fin j) P) := fun u =>
+    LineFlows.valuation_coeff_X_le_one w a u
+  have hnat : ∀ n : ℕ, w (n : P) ≤ 1 := fun n => by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Nat.cast_succ]
+      exact (w.map_add _ _).trans (max_le ih w.map_one.le)
+  have hzero : ∀ r : Fin p, (r : ℕ) ≠ 0 → H r = 0 := by
+    intro r hr
+    refine eq_zero_of_forall_hasValueAt hP (hHb r).1 fun z hz => ?_
+    obtain ⟨x, hx, hxz⟩ := isOpenSurjective_artinSchreierSubst hp.out hsc a hπ z hz
+    choose h hh using fun s => exists_hasValueAt hsc (hHb s).1 hz
+    let xc : ℕ → Fin j → P := fun c => Function.update x a (x a + π * c)
+    have hxc : ∀ c, InOpenUnitPolydisc w (xc c) := by
+      intro c m
+      by_cases hm : m = a
+      · rw [hm]
+        simp only [xc, Function.update_self]
+        refine (w.map_add _ _).trans_lt (max_lt (hx a) ?_)
+        rw [map_mul]
+        exact (mul_le_of_le_one_right zero_le (hnat c)).trans_lt hπ
+      · simpa [xc, Function.update_of_ne hm] using hx m
+    have hAS : ∀ c m, HasValueAt w (xc c) (artinSchreierSubst p a π m) (z m) := by
+      intro c m
+      have h1 := hasValueAt_artinSchreierSubst (p := p) hsc a π (hxc c) m
+      rw [(hxz m).unique (hasValueAt_artinSchreierSubst (p := p) hsc a π hx m)]
+      convert h1 using 1
+      by_cases hm : m = a
+      · simp only [hm, ite_true, xc, Function.update_self]
+        have hc : (c : P) ^ p = c := by rw [← frobenius_def, map_natCast]
+        have hπp : π ^ (p - 1) * π = π ^ p := pow_sub_one_mul hp0 π
+        rw [add_pow_char, mul_pow, hc]
+        linear_combination (c : P) * hπp
+      · simp [hm, xc]
+    have hval : ∀ c, HasValueAt w (xc c) G (∑ s : Fin p, (x a + π * c) ^ (s : ℕ) * h s) := by
+      intro c
+      rw [hGH]
+      refine HasValueAt.sum fun s _ => ?_
+      have hXv : HasValueAt w (xc c) (X a ^ (s : ℕ)) ((x a + π * c) ^ (s : ℕ)) := by
+        simpa [xc] using (hasValueAt_X (w := w) (xc c) a).pow hsc hX (hxc c) s
+      exact hXv.mul hsc (hX.pow _).isUnitBounded
+        (unitNorm_subst_le (fun m => ⟨hASi m, hAS0 m⟩) (hHb s).1).1 (hxc c)
+        (HasValueAt.subst hsc hASi hAS0 (hHb s).1 (hxc c) (hAS c) (hh s))
+    let Q : Polynomial P := ∑ s : Fin p, Polynomial.C (h s) * Polynomial.X ^ (s : ℕ)
+    have hQ : ∀ T, Q.eval T = ∑ s : Fin p, T ^ (s : ℕ) * h s := fun T => by
+      simp only [Q, Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_C,
+        Polynomial.eval_pow, Polynomial.eval_X]
+      exact Finset.sum_congr rfl fun s _ => mul_comm _ _
+    have hroot : ∀ c : ℕ, Q.eval (x a + π * c) = Q.eval (x a) := by
+      intro c
+      have h0 := hval 0
+      simp only [xc, Nat.cast_zero, mul_zero, add_zero, Function.update_eq_self] at h0
+      rw [hQ, hQ]
+      exact (hval c).unique (hinv x hx c _ h0)
+    have hR : Q - Polynomial.C (Q.eval (x a)) = 0 := by
+      refine Polynomial.eq_zero_of_degree_lt_of_eval_index_eq_zero (Finset.range p)
+        (v := fun c : ℕ => x a + π * c) ?_ ?_ ?_
+      · intro c hc c' hc' hcc
+        have h' : (c : P) = c' := mul_left_cancel₀ hπ0 (add_left_cancel hcc)
+        rw [CharP.natCast_eq_natCast P p, Nat.ModEq,
+          Nat.mod_eq_of_lt (Finset.mem_range.1 (Finset.mem_coe.1 hc)),
+          Nat.mod_eq_of_lt (Finset.mem_range.1 (Finset.mem_coe.1 hc'))] at h'
+        exact h'
+      · rw [Finset.card_range]
+        refine (Polynomial.degree_sub_le _ _).trans_lt (max_lt (Polynomial.degree_sum_fin_lt h) ?_)
+        exact Polynomial.degree_C_le.trans_lt (by exact_mod_cast hp.out.pos)
+      · intro c _
+        simp [hroot c]
+    have hcoeff : h r = 0 := by
+      have h' := congrArg (fun f : Polynomial P => f.coeff (r : ℕ)) hR
+      simpa [Q, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_C, hr,
+        Fin.val_inj] using h'
+    exact hcoeff ▸ hh r
+  have h0 : subst (artinSchreierSubst p a π) (0 : MvPowerSeries (Fin j) P) = 0 := by
+    simpa using subst_sub (hasSubst_of_constantCoeff_zero hAS0) (0 : MvPowerSeries (Fin j) P) 0
+  refine ⟨H 0, (hHb 0).1, (hHb 0).2, ?_⟩
+  rw [hGH, Finset.sum_eq_single (0 : Fin p)]
+  · simp
+  · intro r _ hr
+    rw [hzero r fun h0' => hr (Fin.ext (by simpa using h0')), h0, mul_zero]
+  · simp
+
+end Invariance
 
 end Polydisc
 

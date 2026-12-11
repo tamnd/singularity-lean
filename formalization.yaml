@@ -2527,6 +2527,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: over a spherically complete field, every bounded series G is the sum over r < p of X_a^r H_r(AS) for the Artin-Schreier substitution AS with |pi| < 1 and bounded H_r of sup norm at most that of G.'
+    - name: Singularity.Polydisc.hasValueAt_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: the value of the Artin-Schreier substitution X_a -> X_a^p - pi^(p-1) X_a at a point x of the open unit polydisc is x_a^p - pi^(p-1) x_a in the variable X_a and x_m in the others.'
+    - name: Singularity.Polydisc.exists_eq_subst_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: over a large valued field of characteristic p, a bounded series whose values on the open unit polydisc are invariant under the translations x -> x + pi c e_a is H(AS) for the Artin-Schreier substitution AS and a bounded series H of sup norm at most that of G.'
     - name: Singularity.Hull.BigIsometricExtension.trans
       kind: definition
       status: proved

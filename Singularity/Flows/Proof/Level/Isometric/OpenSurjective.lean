@@ -205,6 +205,22 @@ theorem hasIntegralCoeffs_artinSchreierSubst (a : Fin j) {π : P} (hπ : w π �
     exact (integralSubring (σ := Fin j) w).sub_mem ((hX m).pow _) (hC.mul (hX m))
   · exact hX m
 
+/-- The value of the Artin-Schreier substitution `X_a ↦ X_a^p - π^(p-1) X_a` at a point `x` of the
+open unit polydisc: `x_a^p - π^(p-1) x_a` in the variable `X_a`, and `x_m` in the others. -/
+theorem hasValueAt_artinSchreierSubst (hsc : IsSphericallyComplete w) (a : Fin j) (π : P)
+    {x : Fin j → P} (hx : InOpenUnitPolydisc w x) (m : Fin j) :
+    HasValueAt w x (artinSchreierSubst p a π m)
+      (if m = a then x a ^ p - π ^ (p - 1) * x a else x m) := by
+  classical
+  unfold artinSchreierSubst
+  split_ifs with hm
+  · subst hm
+    have h1 := (hasValueAt_X (w := w) x m).pow hsc
+      (fun u => LineFlows.valuation_coeff_X_le_one w m u) hx p
+    have h2 := (hasValueAt_X (w := w) x m).C_mul (-(π ^ (p - 1)))
+    simpa [sub_eq_add_neg] using h1.add h2
+  · exact hasValueAt_X x m
+
 /-- **Artin-Schreier substitutions are open surjective.** Over a spherically complete
 algebraically closed field of characteristic exponent `p` prime, the substitution
 `X_a ↦ X_a^p - π^(p-1) X_a` with `|π| < 1` maps the open unit polydisc onto itself. -/
@@ -262,23 +278,10 @@ theorem isOpenSurjective_artinSchreierSubst [IsAlgClosed P] (hp : p.Prime)
         exact hT1
       · rw [Function.update_of_ne hl]
         exact hz l
+    convert hasValueAt_artinSchreierSubst (p := p) hsc a π hbo m using 1
     by_cases hm : m = a
-    · subst hm
-      have hA : artinSchreierSubst p m π m = X m ^ p + C (-c) * X m := by
-        simp [artinSchreierSubst, hc_def, sub_eq_add_neg]
-      have hXv := hasValueAt_X (w := w) (Function.update z m T) m
-      rw [Function.update_self] at hXv
-      have h := (hXv.pow hsc (fun u => LineFlows.valuation_coeff_X_le_one w m u) hbo p).add
-        (hXv.C_mul (-c))
-      rw [hA, ← hTeq]
-      convert h using 1
-      ring
-    · have hA : artinSchreierSubst p a π m = X m := by
-        simp [artinSchreierSubst, hm]
-      have h := hasValueAt_X (w := w) (Function.update z a T) m
-      rw [Function.update_of_ne hm] at h
-      rw [hA]
-      exact h
+    · simp [hm, ← hTeq, hc_def]
+    · simp [hm]
 
 end ArtinSchreier
 
