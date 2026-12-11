@@ -1279,6 +1279,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F, part 3b. Step 3 holds: a ring with an affinoid presentation and a lift D of an action has a map into restricted series, built from truncations of the presentation and Tate division, that lifts D, is a ring map up to a fixed eps < 1 and is close to the constants on the subfield.'
+    - name: Singularity.Arc.constantCoeff_mul_coeff_succ_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F, part 5. The recursion F(0) (1/F)_(n+1) = -sum_(k <= n) F_(k+1) (1/F)_(n-k) for the coefficients of the inverse of a power series over a field.'
+    - name: Singularity.Arc.isRestrictedSeriesLE_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F, part 5. A restricted series with coefficients in N at most 1, constant term of absolute value 1 and other coefficients less than 1 has a restricted inverse with coefficients in N at most 1.'
+    - name: Singularity.Arc.existsRestrictedSeriesLift_of_steps
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F, part 5. Steps 2, 3 and 4 give restricted series lifts: the approximate homomorphism extends to the closure of A[1/f] through the inverse of phi_1(f), the Teichmueller lift makes it a ring map there, and its restriction to A is the lift.'
+    - name: Singularity.Arc.existsRestrictedSeriesLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F, part 5. The existence of restricted series lifts holds, closing item F37L.'
     - name: Singularity.Arc.valuedClosureSubring
       kind: definition
       status: proved
