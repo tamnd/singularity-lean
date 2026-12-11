@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Level.HullOfModel
 import Singularity.Flows.Proof.Level.Isometric.BaseDescent
+import Singularity.Flows.Proof.Level.Isometric.CoordinateChange
 import Singularity.Flows.Proof.Level.Isometric.Independent
 import Singularity.Flows.Proof.Level.Isometric.ModelHull
 import Singularity.Flows.Proof.Level.Isometric.PerfectCore
@@ -25,7 +26,8 @@ no longer fields of the steps: `TaylorDataAutomorphismLift`
 (`Singularity.Model.existsSmoothModelHull`), `FullHullIndependentCoordinates`
 (`Singularity.Model.fullHullIndependentCoordinates`), `ExistsSmallBaseChange`
 (`Singularity.Model.existsSmallBaseChange`), `ExistsTaylorData` (`Singularity.Model.existsTaylorData`),
-`LevelTowerResiduePerfectCore` (`Singularity.Model.levelTowerResiduePerfectCore`) and
+`LevelTowerResiduePerfectCore` (`Singularity.Model.levelTowerResiduePerfectCore`),
+`TaylorDataProjectionSurjective` (`Singularity.Model.taylorDataProjectionSurjective_holds`) and
 `BaseFieldTranscendence` (`Singularity.Model.baseFieldTranscendence`).
 
 ## Main results
@@ -48,8 +50,8 @@ variable {k : Type u} [Field k] {p : ℕ}
 (`Singularity.Model.existsHullOfModel`) give the input `Singularity.Model.ExistsIsometricLevel`.
 The proved steps `TaylorDataAutomorphismLift`, `TaylorDataHenselApproximation`,
 `ExistsSmoothModelHull`, `FullHullIndependentCoordinates`, `ExistsSmallBaseChange`,
-`ExistsTaylorData`, `LevelTowerResiduePerfectCore` and `BaseFieldTranscendence` are not fields of
-the steps: they are used directly as theorems.
+`ExistsTaylorData`, `LevelTowerResiduePerfectCore`, `TaylorDataProjectionSurjective` and
+`BaseFieldTranscendence` are not fields of the steps: they are used directly as theorems.
 
 The model is first base changed to a big extension `E₀` in which `η(K)` is small; this model
 `S₀` is the model of the level data over its second large field. The full hull step gives a big
@@ -85,8 +87,8 @@ theorem existsIsometricLevel_of_steps (h : IsometricLevelSteps k p) :
       hhull
   obtain ⟨hF', hQ'⟩ := h.taylorDataPreservesState K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀
     W₀ β₀ hS₀ hD' E' L' Y'
-  have hs := h.taylorDataProjectionSurjective K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
-    hS₀ E' L' Y'
+  have hs := taylorDataProjectionSurjective_holds k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀
+    W₀ β₀ hS₀ E' L' Y'
   have ha := taylorDataAutomorphismLift k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
     hS₀ E' L' Y' hQ'
   have hg := taylorDataHenselApproximation k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
