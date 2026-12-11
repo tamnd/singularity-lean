@@ -1999,6 +1999,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-7b of the plan for the proof of Statement F. The box lemma with the decompositions: for every N the elements y_b of KK have decompositions along the orthonormal p-basis of the Taylor data with exponents below p to the N, and the bound of the box lemma holds for them.'
+    - name: Singularity.Polydisc.exists_pow_le_valuation_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7c of the plan for the proof of Statement F. If functions u_0, ..., u_(m-1) on a set of indices with values in a valued field satisfy, for every vector c, kappa max |c_b| <= |sum_b c_b u_b(I)| for some index I, then some indices I_0, ..., I_(m-1) give a minor det(u_b(I_k)) of absolute value at least kappa to the m.'
     - name: Singularity.Model.LevelTower.TaylorData
       kind: definition
       status: proved
