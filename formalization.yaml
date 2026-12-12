@@ -107105,3 +107105,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, rank bound P2b P2c P2, node: Statement C). Volume 10, Section 21.3, the rank bound for orbit invariant residues: P2: residues fixed by every isometric automorphism that fixes B and W(K), with K algebraic over k(x_1, ..., x_n), have rank at most n over the residue field of B. The invariance hypothesis is the consequence of (Sep2*), carried as an explicit hypothesis and never as an axiom. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.injective_of_trdeg_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3). The injectivity step of the rank stabilization: a surjective K-algebra map from a domain of finite type over a field K onto a domain, with no drop in transcendence degree, is injective. The axioms are propext, Classical.choice and Quot.sound.'
