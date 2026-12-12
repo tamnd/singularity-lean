@@ -519,6 +519,7 @@ import Singularity.Frames.ClassPartStable
 import Singularity.Scheme.IdealSheafColon
 import Singularity.Frames.ClassChain
 import Singularity.Frames.CoordIdealCentre
+import Singularity.Frames.ClassCorrection
 import Singularity.Frames.WallTranslationDichotomy
 import Singularity.Control.ChartEquivLifting
 import Singularity.Frames.WallTranslationCentre
