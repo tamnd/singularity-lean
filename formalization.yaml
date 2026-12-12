@@ -1698,7 +1698,7 @@ status:
     - name: Singularity.Arc.GenericFrameSetting.ExistsTransport
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: the open step: every point of the curve bounded and close to the inclusion has a transport along every induced pair that is again bounded and close to the inclusion.'
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: the open step: every point of the curve bounded and close to the inclusion has a transport along every isometry fixing the image of K and every pair it induces that is again bounded and close to the inclusion. The isometry hypothesis is needed, since the identity pair is induced by automorphisms that move a small displacement out of the unit disc.'
     - name: Singularity.Arc.GenericFrameSetting.ResidueTransitionAt
       kind: definition
       status: proved
