@@ -106229,3 +106229,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4b), the class zero condition at a Gauss point (comment 7649972752): let X_T restrict to X_S with T = S plus v, let s be a stable ideal sheaf of X_S good at the restriction of a point gamma of the cube link, and let Xi be an ideal sheaf of X_T such that the Gauss points of Xi and of the pullback of s at gamma agree, every normalized blowup along Xi factors near the centre of each point over gamma through every normalized blowup along the pullback of s, and these centres are log regular for the cube boundary. Then the condition (W0) holds at gamma for Xi. Proposition 9.3.8 gives the three hypotheses. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.stableStep_of_chainConditions
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the stable step without the named input (comment 7649392215): For a link frame A over an F-finite field k of characteristic p with the chain conditions, the stable step holds: stableStep_of_translationsKeepTaylorClosure with TranslationsKeepTaylorClosure discharged by translationsKeepTaylorClosure. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.frameSystemOf_gluing_of_chainConditions
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the stable step without the named input (comment 7649392215): P1 (gluing, Question 11.3.4) for the patching system G(A) of a link frame A over an F-finite field k of characteristic p, for any choice of Gauss points, given CubeControlBaseChange and the chain conditions: frameSystemOf_gluing with TranslationsKeepTaylorClosure discharged by translationsKeepTaylorClosure. Axioms: propext, Classical.choice, Quot.sound.'

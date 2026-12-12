@@ -23,6 +23,10 @@ and the integral closure of that, and the integrality of the rescaled flow
 
 * `Singularity.LinkFrame.translationsKeepTaylorClosure`: `TranslationsKeepTaylorClosure p A` for
   every link frame `A` over an F-finite field of characteristic `p`.
+* `Singularity.LinkFrame.stableStep_of_chainConditions`: the stable step from the chain
+  conditions alone.
+* `Singularity.LinkFrame.frameSystemOf_gluing_of_chainConditions`: P1 for `G(A)` from
+  `CubeControlBaseChange` and the chain conditions alone.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -63,6 +67,23 @@ theorem translationsKeepTaylorClosure [Fact p.Prime] [CharP k p] (hk : IsFFinite
     exact hN.coeffsIn_top_lift hnorm hs hρ z hg ι (hι z) θ hθ hθ0 F
   · exact C.coeffsIn_integralClosurePow_translation_of_not_isUnit hk hs hJ hρ ι hι v hN θ hθ hθ0 z
       L hb hτ g hg hGu hF
+
+/-- **The stable step from the chain conditions** (Proposition 9.3.5 of Volume 10 of the handbook
+for stable ideals of the cube frames): `stableStep_of_translationsKeepTaylorClosure` with its
+named input discharged by `translationsKeepTaylorClosure`. -/
+theorem stableStep_of_chainConditions [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k p)
+    {A : LinkFrame.{u} k} (hA : A.ChainConditions) : A.StableStep p :=
+  stableStep_of_translationsKeepTaylorClosure hk hA (translationsKeepTaylorClosure hk A)
+
+/-- **P1** (gluing, Question 11.3.4 of Volume 10 of the handbook) for the patching system `G(A)` of
+a link frame `A` over an F-finite field of characteristic `p`, for any choice of Gauss points,
+given `CubeControlBaseChange` and the chain conditions: `frameSystemOf_gluing` with the named input
+`TranslationsKeepTaylorClosure` discharged by `translationsKeepTaylorClosure`. -/
+theorem frameSystemOf_gluing_of_chainConditions [Fact p.Prime] [CharP k p] {A : LinkFrame.{u} k}
+    (G : ∀ S, GaussPointOnLink p (A.cubeFrame S).cubeBoundary) (hk : IsFFiniteField k p)
+    (hB : A.CubeControlBaseChange p) (hA : A.ChainConditions) :
+    (A.frameSystemOf G hk hB).sys.Gluing :=
+  frameSystemOf_gluing G hk hB hA (translationsKeepTaylorClosure hk A)
 
 end LinkFrame
 
