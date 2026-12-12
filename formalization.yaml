@@ -3363,10 +3363,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, cut c4 of the input F31 of the plan for the proof of Statement F. At the level j = n, over a spherically complete field, the identity is the only deck transformation of a model with the deck properties, so there are finitely many.'
-    - name: Singularity.Polydisc.comp_X_right
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434, cut c2 of the input F31 of the plan for the proof of Statement F. Composing a variable X_m with a family of series gives the m-th series of the family.'
     - name: Singularity.Polydisc.compFamily_X_right
       kind: theorem
       status: proved
