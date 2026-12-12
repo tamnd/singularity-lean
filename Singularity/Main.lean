@@ -126,6 +126,8 @@ import Singularity.Frames.ClassPartRing
 import Singularity.Frames.ClassSplit
 import Singularity.Frames.ClassSaturation
 import Singularity.Frames.ClassResidue
+import Singularity.Frames.ClassChartHom
+import Singularity.Frames.ClassChartRegular
 import Singularity.Frames.ClassChartRing
 import Singularity.Frames.ClassChartStalk
 import Singularity.Frames.WallIntegral
