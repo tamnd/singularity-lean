@@ -78,7 +78,7 @@ theorem IsRingPBasis.hasValueAt_taylorMap_of_close (hx : IsRingPBasis p x) {v : 
     ⟨_, hasValueAt_valueRingHom hsc _ hT hz⟩
   -- `ψ` agrees with `f'` on the `p`-basis.
   have hψx : ∀ i, ψ (x i) = f' (x i) := fun i => by
-    have h := (hasValueAt_C (w := v) d (f (x i))).add (hasValueAt_X (w := v) d i)
+    have h := HasValueAt.add (hasValueAt_C (w := v) d (f (x i))) (hasValueAt_X (w := v) d i)
     rw [← hx.taylorMap_coord f i] at h
     rw [(hψ (x i)).unique h]
     show f (x i) + (f' (x i) - f (x i)) = f' (x i)
@@ -93,7 +93,7 @@ theorem IsRingPBasis.hasValueAt_taylorMap_of_close (hx : IsRingPBasis p x) {v : 
     exact (v.map_add _ _).trans (max_le (hx1 i).le ((hd i).trans hr.le))
   have hmon1 : ∀ e, v (f' (taylorMonomial x e)) ≤ 1 := fun e => by
     simp only [taylorMonomial, map_prod, map_pow]
-    exact Finset.prod_le_one (fun _ _ => zero_le) fun i _ => pow_le_one₀ zero_le (hf'x i)
+    exact Finset.prod_le_one₀ (fun _ _ => zero_le) fun i _ => pow_le_one₀ zero_le (hf'x i)
   -- `ψ` is close to `f`, since the Taylor map has constant terms `f`.
   have hψf : ∀ b, v (ψ b - f b) ≤ r * v (f b) := fun b => by
     have h := (hψ b).valuation_sub_constantCoeff_le (hx.valuation_coeff_taylorMap_le f hτ b)
