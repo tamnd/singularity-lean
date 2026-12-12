@@ -106945,3 +106945,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (part L3b) of the plan for the proof of Statement F. Over a spherically complete field, the composition of two deck transformations of a power series model is a deck transformation, the field compFamily of the deck properties. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.adjoinTuple_adjoinTuple_comm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9). Adjoining two tuples to a subfield of the model in either order gives the same field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsConfiguration.exists_auxGauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9). Volume 10, Section 21.3, the induction step of Statement C: over the field K(a) of a configuration there is a Gauss triple u of radii (r, 1/2, 1/2) for each r > 0, and cork(K(u)(a)) = cork(K(a)), by Theorem 5.2.6 and Lemma 20.2.9(a); this covers r inside the divisible hull of the value group (the residue transcendence degree goes up) and r outside it (the rational rank goes up). The axioms are propext, Classical.choice and Quot.sound.'
