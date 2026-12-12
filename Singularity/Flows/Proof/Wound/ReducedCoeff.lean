@@ -66,7 +66,7 @@ private theorem valuation_natCast_eq_one [Field M] [Fact p.Prime] [CharP M p]
     refine mul_right_cancel₀ h0 ?_
     rw [← pow_succ, Nat.sub_add_cancel (Fact.out : p.Prime).one_lt.le, hf, one_mul]
   have h2 : v (m : M) ^ (p - 1) = 1 := by rw [← map_pow, h1, map_one]
-  exact (pow_eq_one_iff_of_nonneg (zero_le _)
+  exact (pow_eq_one_iff_of_nonneg zero_le
     (Nat.sub_ne_zero_of_lt (Fact.out : p.Prime).one_lt)).1 h2
 
 /-- **Lemma R, the identity.** For an iterative ring map `ψ : M → M⟦X⟧` of a ring of
@@ -123,7 +123,8 @@ field and `m` prime to `p`, the reduced coefficients of `G` along `L` satisfy `|
 theorem LineFlow.valuation_reducedFlowCoeff_le [Fact p.Prime] {hj : j + 1 ≤ n}
     {Y : LevelData p w η t (j + 1) hj .flat} (L : LineFlow Y) (G : Y.T.K') (N m : ℕ)
     (hm : ¬ p ∣ m) :
-    w (reducedFlowCoeff p L.ψ G N m : P) ≤ w (reducedFlowCoeff p L.ψ G N 1 : P) := by
+    w ((reducedFlowCoeff p L.ψ G N m : Y.T.K') : P) ≤
+      w ((reducedFlowCoeff p L.ψ G N 1 : Y.T.K') : P) := by
   have : CharP P p := (expChar_prime_iff (R := P) Fact.out).1 inferInstance
   exact valuation_reducedFlowCoeff_le_of_iterative p (w.comap Y.T.K'.subtype)
     (fun x a => L.valuation_coeff_ψ_le x a) L.iterate G N m hm
