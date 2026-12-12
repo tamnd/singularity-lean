@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Control.ChartEquiv
 import Singularity.Control.Step
 import Singularity.Control.Transitivity
+import Singularity.Frames.ClassBlowup
 import Singularity.Frames.FrameCoords
 import Singularity.Frames.WallPoints
 import Singularity.Frames.WallStalks
@@ -312,7 +313,7 @@ theorem exists_wallStalk_of_principal
   have hAT : (∀ r : Γ(C₀.frame.X, U₀),
       LaurentPolynomial.C (sectionsToFunctionField U₀.1 (q (ρ z)) hxU r) ∈ D) ∧
         LaurentPolynomial.T 1 ∈ D := by
-    letI := (sectionsToFunctionField U₀.1 (q (ρ z)) hxU).toAlgebra
+    let := (sectionsToFunctionField U₀.1 (q (ρ z)) hxU).toAlgebra
     obtain ⟨hGD, -⟩ := hW ⟨fun i => (coeffIdeal q (C.coord v) Ξ i).ideal U₀, a.ideal U₀,
       (a ⊔ b).ideal U₀, M, N, K, i0, ξ, 0, 0⟩ rfl rfl rfl rfl
     exact ⟨fun r => hGD (Or.inl (Or.inl ⟨r, rfl⟩)), hGD (Or.inl (Or.inr rfl))⟩
@@ -343,8 +344,8 @@ theorem wallUnit_of_mul (v : T) {w : C₀.frame.Link} {γ : C.frame.Link}
     {γ' : BethPoint Z} (hγ' : γ'.LiesOver ρ (C.rescale γ))
     (hA : (pullbackIdealAt (ρ ≫ q) a γ'.centre).IsPrincipal)
     (hB : (pullbackIdealAt (ρ ≫ q) (a ⊔ b) γ'.centre).IsPrincipal) :
-    Ideal.span {ρ.stalkMap γ'.centre
-        (C.frame.X.presheaf.germ ⊤ (ρ γ'.centre) trivial (C.coord v))} ^ N *
+    Ideal.span {(ρ.stalkMap γ'.centre
+        (C.frame.X.presheaf.germ ⊤ (ρ γ'.centre) trivial (C.coord v)))} ^ N *
       pullbackIdealAt (ρ ≫ q) (a ⊔ b) γ'.centre ^ M = pullbackIdealAt (ρ ≫ q) a γ'.centre ^ M := by
   set τ := ρ.stalkMap γ'.centre (C.frame.X.presheaf.germ ⊤ (ρ γ'.centre) trivial (C.coord v))
   obtain ⟨⟨α', hα'⟩⟩ := hA
