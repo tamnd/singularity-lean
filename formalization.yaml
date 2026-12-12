@@ -104917,3 +104917,47 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u after the descent step, conditional form (comment 7649155236), part (i), the generator step for Statement C: the toric refinement of Lemma M can be chosen so that every ratio D_n(c) / c(u), for c in a finite family whose nonzero ratios are monomials of absolute value at most 1, lies in the refined ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.newtonSet_subset_formSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3b, scaled translations keep the integral closure of a monomial ideal (comment 7649392215): If a form l'' is nonnegative on the monoid of a log chart and l''(a) >= t for every a in a finite set A, then l''(b) >= t for every b in the Newton polyhedron of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.coeff_mem_formIdeal_of_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3b, scaled translations keep the integral closure of a monomial ideal (comment 7649392215): If every coefficient of Theta(e^a) lies in J_l(t) for every monomial with l''(a) >= t, then every coefficient of Theta(q) lies in J_l(t) for q in J_l''(t). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.level_eq_zero_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3b, scaled translations keep the integral closure of a monomial ideal (comment 7649392215): An element outside the boundary ideal of a log chart has level 0 for every positive form. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.coeff_mem_integralClosurePow_monoIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3b, scaled translations keep the integral closure of a monomial ideal (comment 7649392215): The closing step for any log chart: if for every positive form l there is a form l'' nonnegative on the monoid with l''(a) >= min_A l on A and Theta_k mapping J_l''(t) into J_l(t), then every coefficient Theta_k keeps the integral closure of J(A). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.eq_zero_of_level_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3b, scaled translations keep the integral closure of a monomial ideal (comment 7649392215): If lambda = c / t has exact level -m along l and c = 0, then m = 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_coeff_mono_level
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3b, scaled translations keep the integral closure of a monomial ideal (comment 7649392215): For a monomial e^a of a homogeneous chart, some coefficient Theta_k(e^a) of a scaled translation is nonzero of level l''(a), where l'' = l - m deg. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.shiftForm_dotProduct_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3b, scaled translations keep the integral closure of a monomial ideal (comment 7649392215): The rescaled form l'' = l - m deg is nonnegative on the monoid of a homogeneous chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_mono_mem_formIdeal_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3b, scaled translations keep the integral closure of a monomial ideal (comment 7649392215): When w(lambda) <= 1 along l, every coefficient of Theta(e^a) lies in J_l(t) for l(a) >= t. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.level_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3b, scaled translations keep the integral closure of a monomial ideal (comment 7649392215): v_l(g^n) = n v_l(g) for a nonzero g of D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.level_le_of_level_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3b, scaled translations keep the integral closure of a monomial ideal (comment 7649392215): A nonzero fraction xi t^e of D_y with e != 0 and level 0 along l gives w(lambda) <= 1: the level of c^k kappa t^(d - k) is at least the level of kappa t^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_mem_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3b, scaled translations keep the integral closure of a monomial ideal (comment 7649392215): Scaled translations keep the integral closure of a monomial ideal J(A) of a homogeneous chart, when for every positive form l either w(lambda) <= 1, or lambda has exact level -m with m >= 0 and each Theta_k(e^a), a in A, lies in J_l(l(b)) for some b in A. Axioms: propext, Classical.choice, Quot.sound.'
