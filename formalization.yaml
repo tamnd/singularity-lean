@@ -5575,6 +5575,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. The first coordinates of the tower assembled from a section of characters are those characters.'
+    - name: Singularity.Wound.UnipotentTower.isCharacterSplitting_of_section
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. A character that is an additive polynomial in characters with a section and a kernel tower, and that does not vanish at the generic point, splits: the normal form of additive polynomials makes the principal part anisotropic, and the tower is assembled from the new characters.'
+    - name: Singularity.Wound.UnipotentTower.aeval_entries_S_eq_zero_of_isCharacter
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. A character of a tower of length zero vanishes at the generic point, which is the identity.'
+    - name: Singularity.Wound.UnipotentTower.isCharacter_ξ_castAdd_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. The first coordinate of a tower is a character, since the first coordinate of a product of points is the sum.'
+    - name: Singularity.Wound.UnipotentTower.isSection_firstSection
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. The points with all coordinates but the first equal to zero form a section of the first coordinate.'
+    - name: Singularity.Wound.UnipotentTower.mem_subtower_points
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. The points of the subtower of a tower are the points where the first coordinate vanishes.'
+    - name: Singularity.Wound.UnipotentTower.firstPoint_inv_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. Every point of a tower is the section of the first coordinate at its first coordinate times a point of the subtower.'
+    - name: Singularity.Wound.UnipotentTower.mul_mul_inv_mem_subtower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. The subtower where the first coordinate vanishes is normal.'
+    - name: Singularity.Wound.UnipotentTower.isCharacterSplitting_of_aeval_subtower_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. A character that vanishes on the subtower and not at the generic point is an additive polynomial in the first coordinate, and it splits.'
     - name: Singularity.Wound.exists_ultrafilter_mem_cofinite_le
       kind: theorem
       status: proved
