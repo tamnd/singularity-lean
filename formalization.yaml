@@ -1775,6 +1775,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: moving by h and substituting the first series of an induced pair takes the Taylor series of an element of K prime to its twisted Taylor series in the base series.'
+    - name: Singularity.Arc.GenericFrameSetting.eq_zero_of_sum_subst_base_mul_taylor_eta
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: a sum of the Taylor series of elements of the image of K that are linearly independent over K prime, with bounded coefficients in the base series, vanishes only when every coefficient does. The proof passes to an orthonormal family in the K prime span, so it needs no determinants.'
+    - name: Singularity.Arc.GenericFrameSetting.exists_inverse_of_isInducedPair
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: for an isometry h and a pair induced by h, there is a pair induced by the inverse of h with integral coefficients and no constant terms, and twisting by h undoes twisting by the inverse of h on series in the base variables.'
+    - name: Singularity.Arc.GenericFrameSetting.subst_map_taylorK'_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: if the image of an element of K is a combination over K prime of images of elements of K that are linearly independent over K prime, then twisting by an isometry h and a pair induced by h fixes the Taylor series of every coefficient.'
     - name: Singularity.Polydisc.HasValuedSum
       kind: definition
       status: proved
