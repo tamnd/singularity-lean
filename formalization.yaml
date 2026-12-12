@@ -99416,7 +99416,7 @@ status:
     - name: Singularity.Charts.Configuration.IsConfiguration
       kind: structure
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Definition 21.1.2: the hypotheses (H1) to (H4) and (H6) of Statement C on a configuration; (H5) is the structure of a formal flow with positive radius. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Definition 21.1.2: the hypotheses (H1) to (H4) and (H6) of Statement C on a configuration, without the group law of (H4), which no step of the induction uses; (H5) is the structure of a formal flow with positive radius. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Configuration.IsConfiguration.fg_field
       kind: theorem
       status: proved
