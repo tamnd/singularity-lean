@@ -57,12 +57,16 @@ absolute value `1`.
   that is not visible, with start data and a fibre system, gives a valued curve setting
   (`Singularity.Arc.CurveSetting`) with a restricted series lift that is not uniformly small, and
   `Singularity.Arc.hasSeparatingFlow_of_curveSetting` finishes.
+* (Inv) also splits by the level: `FlowOfInvisibleAtTop` is the case `n = j + 1` and
+  `FlowOfInvisibleBelowTop` the case `j + 1 < n`, each with start data and a fibre system given.
 
 ## Main results
 
 * `Singularity.Model.woundDichotomy_of_split`: (LF), (Vis) and (Inv) give the wound dichotomy.
 * `Singularity.Model.modelOfVisible_of_split`: the finer statements give (Vis).
 * `Singularity.Model.flowOfInvisible_of_split`: the finer statements give (Inv).
+* `Singularity.Model.flowOfInvisible_of_top`: (Inv) at the top level `n = j + 1` and below it give (Inv).
+* `Singularity.Model.flowOfInvisibleBelowTop_of_curve`: a curve from a flow that is not visible gives (Inv) below the top level.
 -/
 
 open MvPowerSeries NNReal
@@ -314,6 +318,31 @@ def CurveOfInvisible [Fact p.Prime] : Prop :=
             (hφ₀ : Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D φ₀),
             S.LiftNotUniformlySmall φ₀ ∧ S.LiftArcMovedLe hφ₀
 
+/-- **(Inv) at the top level.** For `n = j + 1`: a line flow that is not visible, with start
+data, a fibre system and a wound orthonormal flag frame, gives a separating flow. Route B of the
+plan proves this case through the tame translation at distance `ρ`. -/
+def FlowOfInvisibleAtTop : Prop :=
+  ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
+    {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), n = j + 1 → StateFrame k p v t s →
+    s ≤ j →
+    ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
+      (∀ g, w (η g) = v g) → ∀ (Y : LevelData p w η t (j + 1) hj .flat)
+        (F : OrthonormalFlagFrame Y.T.toTangentSetting),
+        Y.T.toTangentSetting.OrthonormalPreserved → F.IsWound →
+        ∀ L : LineFlow Y, ¬ L.IsVisible → StartData L → FibreSystem L → HasSeparatingFlow k v
+
+/-- **(Inv) below the top level.** The same conclusion as `FlowOfInvisibleAtTop`, for
+`j + 1 < n` in place of `n = j + 1`. -/
+def FlowOfInvisibleBelowTop : Prop :=
+  ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
+    {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), j + 1 < n → StateFrame k p v t s →
+    s ≤ j →
+    ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
+      (∀ g, w (η g) = v g) → ∀ (Y : LevelData p w η t (j + 1) hj .flat)
+        (F : OrthonormalFlagFrame Y.T.toTangentSetting),
+        Y.T.toTangentSetting.OrthonormalPreserved → F.IsWound →
+        ∀ L : LineFlow Y, ¬ L.IsVisible → StartData L → FibreSystem L → HasSeparatingFlow k v
+
 variable {k p}
 
 /-- **The wound dichotomy from its three parts.** -/
@@ -352,6 +381,27 @@ theorem flowOfInvisible_of_split (hZ : ExistsStartData k p) (hFS : ExistsFibreSy
   have : Fact p.Prime := ⟨prime_of_charP_expChar K P⟩
   obtain ⟨Z⟩ := hZ K v t s j hj hs hsj P w η hη Y hO L
   obtain ⟨Φ⟩ := hFS K v t s j hj hs hsj P w η hη Y hO L
+  obtain ⟨S, φ₀, hφ₀, hnu, hmv⟩ := hC inferInstance K v t s j hj hs hsj P w η hη Y F hO hW L hL Z Φ
+  have : Algebra.EssFiniteType k K := IntermediateField.fg_top_iff.mp hs.isFunctionField
+  exact Arc.hasSeparatingFlow_of_curveSetting hs.isThick S hφ₀ hnu hmv
+
+/-- **(Inv) from the two cases of the level.** Start data and fibre systems, with (Inv) at the
+top level `n = j + 1` and below it `j + 1 < n`, give (Inv). -/
+theorem flowOfInvisible_of_top (hZ : ExistsStartData k p) (hFS : ExistsFibreSystem k p)
+    (hT : FlowOfInvisibleAtTop k p) (hB : FlowOfInvisibleBelowTop k p) : FlowOfInvisible k p := by
+  intro _ K _ _ _ v n t s j hj hs hsj P _ _ _ w η hη Y F hO hW L hL
+  obtain ⟨Z⟩ := hZ K v t s j hj hs hsj P w η hη Y hO L
+  obtain ⟨Φ⟩ := hFS K v t s j hj hs hsj P w η hη Y hO L
+  rcases hj.eq_or_lt with h | h
+  · exact hT K v t s j hj h.symm hs hsj P w η hη Y F hO hW L hL Z Φ
+  · exact hB K v t s j hj h hs hsj P w η hη Y F hO hW L hL Z Φ
+
+/-- **(Inv) below the top level from a curve.** A curve from a flow that is not visible gives
+(Inv) for `j + 1 < n`, through `hasSeparatingFlow_of_curveSetting`. -/
+theorem flowOfInvisibleBelowTop_of_curve (hC : ∀ _ : Fact p.Prime, CurveOfInvisible k p) :
+    FlowOfInvisibleBelowTop k p := by
+  intro _ K _ _ _ v n t s j hj _ hs hsj P _ _ _ w η hη Y F hO hW L hL Z Φ
+  have : Fact p.Prime := ⟨prime_of_charP_expChar K P⟩
   obtain ⟨S, φ₀, hφ₀, hnu, hmv⟩ := hC inferInstance K v t s j hj hs hsj P w η hη Y F hO hW L hL Z Φ
   have : Algebra.EssFiniteType k K := IntermediateField.fg_top_iff.mp hs.isFunctionField
   exact Arc.hasSeparatingFlow_of_curveSetting hs.isThick S hφ₀ hnu hmv
