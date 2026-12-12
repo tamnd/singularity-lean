@@ -3394,7 +3394,7 @@ status:
     - name: Singularity.Model.DeckPropertiesAtLevels
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F23: the model S of level data of the kind top has the deck properties.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F23: the model S of level data of the kind top has the deck properties. Restated (R0): over perfect k and for s < n, with a separating flow as a first alternative, which every call site in the descent provides; true over perfect k whenever Statement F is.'
     - name: Singularity.Model.FlowOfInfiniteDecks
       kind: definition
       status: proved
@@ -3402,15 +3402,15 @@ status:
     - name: Singularity.Model.InvLevelOfDeckFinite
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F24: a model with the deck properties and finitely many deck transformations has quotient coordinates of the kind inv.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F24: a model with the deck properties and finitely many deck transformations has quotient coordinates of the kind inv. Restated (R0): over perfect k and for s < n, with a separating flow as a first alternative, which every call site in the descent provides; true over perfect k whenever Statement F is.'
     - name: Singularity.Model.FiniteZeroPairsOfWound
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F34: at level data of the kind inv, a wound frame forces finitely many points with the base value of the origin.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F34: at level data of the kind inv, a wound frame forces finitely many points with the base value of the origin. Restated (R0): over perfect k and for s < n, with a separating flow as a first alternative, which the call site in the descent provides; true over perfect k whenever Statement F is.'
     - name: Singularity.Model.FlatLevelOfFinitePairs
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F25: at level data of the kind inv whose model S0 has the deck properties and whose tangent setting preserves orthonormality, finitely many points with the base value of the origin give quotient coordinates of the kind flat for the model S. Restated from an arbitrary model, where it fails: a base map (x, y) -> (x, y (x - c)) with 0 < |c| < 1 has a finite fibre over the origin and an infinite one over (c, 0).'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F25: at level data of the kind inv whose model S0 has the deck properties and whose tangent setting preserves orthonormality, finitely many points with the base value of the origin give quotient coordinates of the kind flat for the model S. Restated from an arbitrary model, where it fails: a base map (x, y) -> (x, y (x - c)) with 0 < |c| < 1 has a finite fibre over the origin and an infinite one over (c, 0). Restated (R0): over perfect k and for s < n, with a separating flow as a first alternative, which every call site in the descent provides; true over perfect k whenever Statement F is.'
     - name: Singularity.Model.WoundDichotomy
       kind: definition
       status: proved
@@ -3418,7 +3418,7 @@ status:
     - name: Singularity.Model.NotWoundAtEnd
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F33: at the level s < n of the state frame, frames of level data of the kind top are not wound.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F33: at the level s < n of the state frame, frames of level data of the kind top are not wound. Restated (R0): over perfect k, with a separating flow as a first alternative, which the call site in the descent provides; true over perfect k whenever Statement F is.'
     - name: Singularity.Model.DescentInputs
       kind: definition
       status: proved
