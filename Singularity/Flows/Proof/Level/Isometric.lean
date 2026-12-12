@@ -34,6 +34,7 @@ import Singularity.Flows.Proof.Level.Isometric.ModelHull
 import Singularity.Flows.Proof.Level.Isometric.OpenSurjective
 import Singularity.Flows.Proof.Level.Isometric.OrderCongruence
 import Singularity.Flows.Proof.Level.Isometric.OrthonormalConst
+import Singularity.Flows.Proof.Level.Isometric.OrthonormalKj
 import Singularity.Flows.Proof.Level.Isometric.OrthonormalSubfield
 import Singularity.Flows.Proof.Level.Isometric.OrthonormalPoly
 import Singularity.Flows.Proof.Level.Isometric.OrthonormalReduce
