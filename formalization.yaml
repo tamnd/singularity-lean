@@ -105337,3 +105337,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation on a wall model (comment 7649392215): If the rescaled flow sum of iota(c)^m theta_m T^m has coefficients in O_{Z,z} on O_{Z,z}, its conjugate by the wall model is a ring map from D_y to D_y[[X]], and it is a scaled translation with constant c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsFracEquiv
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: an isomorphism phi from D_y to D''_{y''} preserves fractions if phi(a / s) = a'' / s'' implies a s'' = a'' s in F[T, T^-1]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsFracEquiv.symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: the inverse of an isomorphism that preserves fractions preserves fractions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsFracEquiv.isFrac
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: an isomorphism that preserves fractions, into a graded D'', sends the fraction kappa t^d of D to the fraction kappa t^d of D''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsFracEquiv.unitDegrees_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: an isomorphism that preserves fractions into a graded D'' maps the group H_y of weights of homogeneous units into H_{y''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsFracEquiv.unitDegrees_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: an isomorphism that preserves fractions between graded rings identifies H_y and H_{y''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.transport
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: a homogeneous chart of D_y moved along an isomorphism that preserves fractions into a graded D'', with the same weights and coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.transport_dz
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: the transported chart has the same weights of free parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsWallModel.isFracEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: two wall models (D, y, e) and (D'', y'', e'') of the stalk of a normalized blowup along an ideal with nowhere dense support give an isomorphism e''^-1 e that preserves fractions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsWallModel.exists_homChart_of_homChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: a homogeneous chart with weights in H_y at one wall model of a stalk gives one at every wall model of the same stalk. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.classZeroAt_of_exists
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: (W0), ClassZeroAt, holds at u once the centre of every point over the rescaled u of every normalized blowup along Xi has one wall model with a homogeneous chart for pi_T with weights in H_y. Axioms: propext, Classical.choice, Quot.sound.'
