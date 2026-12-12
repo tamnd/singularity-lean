@@ -4,6 +4,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.186 - 2026-12-12
+
+Statement P gains the rescaled translation on a wall model, transport between wall models, and Lemma A of the class correction. Statement F replaces the act field of the curve setting by the clause its consumer uses. Statement C gains Lemma GL0, that an isometric automorphism with a group law is near the identity.
+
+### Added
+
+- The rescaled translation on a wall model for Statement P, `LinkFrame.CubeFrame.Restricts.exists_isScaledTranslation`: conjugated by a wall model of the stalk, the rescaled flow of a lift of the translation of a new coordinate is a scaled translation of the localized graded ring, with the wall model compatible with the function fields (`LinkFrame.CubeFrame.Restricts.algebraMap_wallModel`), item PC.4s.3c (#3544).
+- The act field of the curve setting for Statement F replaced by the clause its consumer uses, `Arc.CurveSetting.LiftArcMovedLe`, with the old action clause kept as `Arc.CurveSetting.HasLiftedAct` and the sufficient condition `Arc.CurveSetting.liftArcMovedLe_of_hasLiftedAct`, item R3 (#3545).
+- Transport between wall models for Statement P, `LinkFrame.CubeFrame.IsWallModel.exists_homChart_of_homChart` and `LinkFrame.CubeFrame.classZeroAt_of_exists`: two wall models of the same stalk agree on fractions (`WallQuotient.IsFracEquiv`), so they have the same group of weights of homogeneous units and the same homogeneous charts, and (W0) follows from one good wall model at each centre, item DS.4c (#3546).
+- Lemma A of the class correction for Statement P, `LinkFrame.IsIntegralFlow.exists_mem_integralClosurePow_coeff`: an integral flow of level N, rescaled by the boundary, sends the powers of a stable ideal into the integral closures of the same powers, with `coeffsIn_pow_of_forall_le` for ring maps that send one ideal into another, item DS.4c (#3547).
+- Lemma GL0 for Statement C, `Charts.HasGroupLaw.exists_near_of_image_eq`: in the model, an isometric automorphism that maps a field `L` onto itself and has a group law over `(L, a)`, for a Gauss tuple `a` of radius `1`, is near the identity on `L`, so with Lemma 20.2.8(b) the group law is equivalent to this nearness (`Charts.hasGroupLaw_iff_exists_near`), item SC7 (#3548).
+
 ## 0.11.185 - 2026-12-12
 
 Statement F gains the injectivity of the flat base factor, a split of the residue transition with a new residue rigidity step, and the p-basis pin of start data. Statement P gains the radical identity and the ring-level Taylor descent for the wall step. Statement C gets back the group law field of a configuration and gains the residue part of Lemma V.
