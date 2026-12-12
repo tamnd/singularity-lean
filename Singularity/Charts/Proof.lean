@@ -50,6 +50,7 @@ import Singularity.Charts.Proof.ChartExchange
 import Singularity.Charts.Proof.ChartExchangeChart
 import Singularity.Charts.Proof.PushHenselization
 import Singularity.Charts.Proof.ResidueExchange
+import Singularity.Charts.Proof.StableTorus
 
 /-!
 # The proof of Statement C
@@ -104,4 +105,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.ChartExchangeChart`: the exchanged chart of Lemma V (item SC15). It is the refinement by `ζ` of the chart with model `A[ϖ]`, so it is a monomial chart of `L(u)` for exchange data; `ϖ` is a unit of its ring, `u` is a monomial of it, adapted when `u = ϖ^n ζ^γ` with all `γ_j ≥ 1`, and every adapted monomial of `C` stays adapted. It also has monomial denominators over `A[u]` when `C` has them over `A`, every isometric automorphism stable at `C` that fixes `u` is stable at it, and the integrality clause passes to it.
 * `Singularity.Charts.Proof.PushHenselization`: the push keeps the henselization. For a polynomial model of a formal flow, a Gauss element `u` of radius `c < 1` and an embedding `Q` that agrees with the push on the local ring of the model, each `t_i` is a polynomial in `-u / (1 + γ u)` with coefficients in `Q(L)`, and `L(u)` and `Q(L)(u)` have the same henselization, also after adjoining any tuple `a` (item SC-hens).
 * `Singularity.Charts.Proof.ResidueExchange`: the residue part of Lemma V in the inseparable case (item SC15). Over a perfect field `k`, an element `λ` algebraic over `k(ρ)` for algebraically independent `ρ` can replace one member of `ρ` so that the new family `w♮` is algebraically independent, `λ` is separable over `k(w♮)` and each element separable over `k(ρ)` stays separable over `k(w♮)`; also the form for a subfield separable over `k(ρ)`.
+* `Singularity.Charts.Proof.StableTorus`: stability of twist and torus flows at a chart (item SC-S, Proposition A). An isometric automorphism `h` that fixes a `k`-subalgebra `M` and `a`, with `h(u_i) = u_i (1 + σ_i)` and `h⁻¹(u_i) = u_i (1 + σ'_i)` for `σ, σ'` in `H(C, a)`, is stable at a chart with model `k[S]` when every `s ∈ S` is adapted and every `z_j` is log adapted to `u`; the torus case `σ = a_l e_{i₀}` with `|1 + a_l| = 1` is Proposition A. It also proves (R3) in several variables, the closure facts (F1) to (F4) of the adapted elements, and that stability is closed under composition.
 -/
