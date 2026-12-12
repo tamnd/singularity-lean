@@ -18,7 +18,7 @@ The proof follows the book. A finite subset `S ⊆ V` lies in an affine model `A
 * `exists_isAffineModel_subset_of_mem`: a finite subset of a valuation ring `V ⊇ k` of a function field lies in an affine model inside `V`.
 * `Monomialization.hasLocalUniformization_of_lmInDim`: Corollary 13.1.12, LM in `Ω` in transcendence degree at most `n` gives local uniformization of every rank one valuation ring of a function field over `k` of transcendence degree at most `n`.
 * `Monomialization.localUniformization_of_perfect`: Corollary 17.5.2(a) for one `n`.
-* `Monomialization.localUniformization_of_perfect_of_statementT`: item M1, the same from `T_n` alone, with Statement O from `statementO_of_perfect` and Statement X over perfect fields as a hypothesis.
+* `Monomialization.localUniformization_of_perfect_of_statementT`: item M1, the same from `T_n` alone, with Statements O and X from `statementO_of_perfect` and `statementX_of_perfect`.
 
 ## Choices
 
@@ -112,14 +112,14 @@ theorem localUniformization_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [
   obtain ⟨κ, _, _, hE, hLM⟩ := exists_lmInDim_of_perfect k hOX hT
   exact hasLocalUniformization_of_lmInDim hE hLM hK hn V hV hkV
 
-/-- **Item M1**, Corollary 17.5.2(a) for one `n` from Statement `T_n` alone. Let `k` be a perfect field of characteristic `p`, with Statement X over perfect fields of characteristic `p` as the hypothesis `hX`, of the type of `statementX_of_perfect`. Statement O comes from `statementO_of_perfect`. If Statement `T_n` holds, then every valuation ring `V` of rank one of a function field `K/k` with `trdeg_k K ≤ n` and `k ⊆ V` has local uniformization. -/
-theorem localUniformization_of_perfect_of_statementT {p n : ℕ} [Fact p.Prime]
-    (hX : ∀ (k : Type u) [Field k] [PerfectField k] [CharP k p] (d : ℕ), StatementX k p d)
+/-- **Item M1**, Corollary 17.5.2(a) for one `n` from Statement `T_n` alone. Let `k` be a perfect field of characteristic `p`. Statements O and X come from `statementO_of_perfect` and `statementX_of_perfect`. If Statement `T_n` holds, then every valuation ring `V` of rank one of a function field `K/k` with `trdeg_k K ≤ n` and `k ⊆ V` has local uniformization. -/
+theorem localUniformization_of_perfect_of_statementT (p : ℕ) {n : ℕ} [Fact p.Prime]
     (k : Type u) [Field k] [PerfectField k] [CharP k p] (hT : StatementT k n) {K : Type u}
     [Field K] [Algebra k K] (hK : IsFunctionField k K) (hn : Algebra.trdeg k K ≤ n)
     (V : ValuationSubring K) (hV : Nonempty V.valuation.RankOne)
     (hkV : ∀ c : k, algebraMap k K c ∈ V) : HasLocalUniformization k V :=
-  localUniformization_of_perfect k (fun d _ _ => ⟨statementO_of_perfect k d, hX k d⟩) hT hK hn V hV hkV
+  localUniformization_of_perfect k
+    (fun d _ _ => ⟨statementO_of_perfect k d, statementX_of_perfect k d⟩) hT hK hn V hV hkV
 
 end Monomialization
 

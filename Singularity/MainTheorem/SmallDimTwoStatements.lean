@@ -13,7 +13,7 @@ import Singularity.Monomialization.Main.StatementsFromLM
 
 Corollary 22.3.5 of Volume 10 of the handbook. Over a perfect field `k`, Proposition 22.3.4 (`lmInDim_two`) gives `LM_2(Ω)`. With Proposition 17.3.4 this gives `RC(l, U, ψ)` for every state `(l, U)` of transcendence degree one, and with Corollary 17.3.5 for `d = 1` it gives Statements O and X in transcendence degree one. The proof uses local uniformization in transcendence degree two for the hard rest of the valuations (`LocalUniformizationTrdegTwoHard`, a hypothesis that the resolution of surfaces [Lip78] gives by `localUniformizationTrdegTwoHard_of_lipmanSurfaceResolution`), embedded resolution of curves [CJS20, Theorem 0.3] (`embeddedResolutionOfCurves`) and Theorem 13.4.5 (`lm_of_corank_eq_zero`), through Proposition 22.3.4. Theorem 13.4.5 uses Theorem 13.3.7 (`henselizationInvariance`) and the proved case of Theorem 13.4.3 [Kuh10, Theorem 1.1] (`mem_henselizationIn_gaussTower`).
 
-The remark after Corollary 22.3.5 notes that Proposition 20.4.5 for `n = 2` now holds with no open hypothesis: `LM_1(Ω)` (Corollary 14.4.3) and `LM_2(Ω)` (Proposition 22.3.4) replace Corollary 17.4.2 and its Statements O, X and T. In transcendence degree three, Corollary 17.4.2 and Theorem 17.5.1 need only Statements O and X in transcendence degree two, since Statement `T_3` holds for `p > 0` by Corollary 17.2.14(b). Statement O holds in every transcendence degree (Statement 16.5.6, `statementO_of_perfect` and `statementOIn_of_isAlgClosed`), so of these only Statement X in transcendence degree two stays a hypothesis.
+The remark after Corollary 22.3.5 notes that Proposition 20.4.5 for `n = 2` now holds with no open hypothesis: `LM_1(Ω)` (Corollary 14.4.3) and `LM_2(Ω)` (Proposition 22.3.4) replace Corollary 17.4.2 and its Statements O, X and T. In transcendence degree three, Corollary 17.4.2 and Theorem 17.5.1 need only Statements O and X in transcendence degree two, since Statement `T_3` holds for `p > 0` by Corollary 17.2.14(b). Statements O and X hold in every transcendence degree (Statements 16.5.6 and 16.6.4, `statementO_of_perfect`, `statementOIn_of_isAlgClosed` and `statementX_of_perfect`), so neither stays a hypothesis.
 
 The last sentence of Theorem 14.4.1 passes from `LM_m(Ω)` for `1 ≤ m ≤ n` to function fields `K/k` outside `Ω` with `trdeg_k K ≤ n` and a real absolute value trivial on `k` (`exists_hasLM_of_lmInDim`). Local monomialization in Lean is defined for subfields of `Ω`, so `K` having LM is read through an isometric `k`-embedding into `Ω` whose image has LM (Proposition 13.1.10(b)), with the embedding from the named input `HasIsometricEmbeddings` (Proposition 14.1.1(b), which is also Proposition 13.1.10(a)). With `n = 1` and `LM_1(Ω)` this is the second sentence of Corollary 14.4.3 (`exists_hasLM_of_trdeg_le_one`), and with `n = 2` and `LM_2(Ω)` it is Step 9 of the proof of Proposition 22.3.4 (`exists_hasLM_of_trdeg_le_two`).
 
@@ -30,7 +30,7 @@ The last sentence of Theorem 14.4.1 passes from `LM_m(Ω)` for `1 ≤ m ≤ n` t
 * `lmInDim_le_two`: `LM_1(Ω)` and `LM_2(Ω)` together.
 * `hasLMAtAllEmbeddings_of_trdeg_le_two`: Proposition 20.4.5 for `n = 2` with no open hypothesis, from `LM_1(Ω)` and `LM_2(Ω)`.
 * `exists_hasLM_of_trdeg_le_two`: Step 9 of Proposition 22.3.4, LM for function fields of transcendence degree at most two outside `Ω`, through an isometric embedding (Proposition 13.1.10(b)).
-* `lmInDim_le_three_of_statementOIn_two`, `monomialization_three_of_statementO_two`: Corollary 17.4.2 and Theorem 17.5.1 in transcendence degree three from Statement X in transcendence degree two only, with Statement O from Statement 16.5.6 and Statement `T_3` from Corollary 17.2.14(b). The names are kept, although Statement O is no longer a hypothesis.
+* `lmInDim_le_three_of_statementOIn_two`, `monomialization_three_of_statementO_two`: Corollary 17.4.2 and Theorem 17.5.1 in transcendence degree three, with Statements O and X in transcendence degree two from Statements 16.5.6 and 16.6.4 and Statement `T_3` from Corollary 17.2.14(b). The names are kept, although Statements O and X are no longer hypotheses.
 -/
 
 universe u
@@ -143,9 +143,8 @@ theorem lm_and_exists_hasLM_of_statements [IsAlgClosed κ] {p n : ℕ} [ExpChar 
   exact ⟨hLM, fun K _ _ hK hn v hv => exists_hasLM_of_lmInDim hE hLM hK hn v hv⟩
 
 variable (k) in
-/-- **Corollary 17.4.2 over `k`**, the second conclusion. Let `k` be perfect of characteristic `p > 0`, and assume Statement X in transcendence degree `d` for `1 ≤ d ≤ n - 1`, and Statement `T_n`. Statement O holds by Statement 16.5.6 (`statementO_of_perfect`). Then there is a field `κ ⊇ k` such that every field `K` finitely generated over `k` with `trdeg_k K ≤ n` and a real absolute value `v` trivial on `k` has LM, read through an isometric `k`-embedding into `Ω = κ((t^ℝ))` whose image has LM (Proposition 13.1.10(b)). The field `κ` and `LM_m(Ω)` for `1 ≤ m ≤ n` come from `exists_lmInDim_of_perfect`. -/
-theorem exists_hasLM_of_statements {p n : ℕ} [Fact p.Prime] [CharP k p]
-    (hX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementX k p d)
+/-- **Corollary 17.4.2 over `k`**, the second conclusion. Let `k` be perfect of characteristic `p > 0`, and assume Statement `T_n`. Statements O and X hold by Statements 16.5.6 and 16.6.4 (`statementO_of_perfect`, `statementX_of_perfect`). Then there is a field `κ ⊇ k` such that every field `K` finitely generated over `k` with `trdeg_k K ≤ n` and a real absolute value `v` trivial on `k` has LM, read through an isometric `k`-embedding into `Ω = κ((t^ℝ))` whose image has LM (Proposition 13.1.10(b)). The field `κ` and `LM_m(Ω)` for `1 ≤ m ≤ n` come from `exists_lmInDim_of_perfect`. -/
+theorem exists_hasLM_of_statements (p : ℕ) {n : ℕ} [Fact p.Prime] [CharP k p]
     (hT : StatementT k n) :
     ∃ (κ : Type u) (_ : Field κ) (_ : Algebra k κ),
       ∀ (K : Type u) [Field K] [Algebra k K], IsFunctionField k K →
@@ -154,7 +153,7 @@ theorem exists_hasLM_of_statements {p n : ℕ} [Fact p.Prime] [CharP k p]
           ∃ σ : K →ₐ[k] HahnSeries ℝ κ, (∀ a, Charts.absVal (σ a) = v a) ∧
             Charts.HasLM σ.fieldRange := by
   obtain ⟨κ, _, _, hE, hLM⟩ := exists_lmInDim_of_perfect k
-    (fun d hd hd' => ⟨statementO_of_perfect k d, hX d hd hd'⟩) hT
+    (fun d _ _ => ⟨statementO_of_perfect k d, statementX_of_perfect k d⟩) hT
   exact ⟨κ, inferInstance, inferInstance,
     fun K _ _ hK hn v hv => exists_hasLM_of_lmInDim hE hLM hK hn v hv⟩
 
@@ -183,11 +182,11 @@ theorem exists_hasLM_of_trdeg_le_two [IsAlgClosed (HahnSeries ℝ κ)]
     ∃ σ : K →ₐ[k] HahnSeries ℝ κ, (∀ a, Charts.absVal (σ a) = v a) ∧ Charts.HasLM σ.fieldRange :=
   exists_hasLM_of_lmInDim hE (lmInDim_le_two htwo) hK (by exact_mod_cast hn) v hv
 
-/-- **Corollary 17.4.2 in transcendence degree three**, from the remark after Corollary 22.3.5. Let `k` be perfect of characteristic `p > 0` and `κ` a big field of constants. Statements O and X in transcendence degree one hold by Corollary 22.3.5, with `LocalUniformizationTrdegTwoHard` from the resolution of surfaces [Lip78] (`localUniformizationTrdegTwoHard_of_lipmanSurfaceResolution`), and Statement `T_3` holds by Corollary 17.2.14(b) (`statementT_three`). Statement O in transcendence degree two holds by Statement 16.5.6 (`statementOIn_of_isAlgClosed`). So Statement X in transcendence degree two gives `LM_m(Ω)` for `1 ≤ m ≤ 3`. -/
-theorem lmInDim_le_three_of_statementOIn_two {p : ℕ} [Fact p.Prime] [CharP k p]
+/-- **Corollary 17.4.2 in transcendence degree three**, from the remark after Corollary 22.3.5. Let `k` be perfect of characteristic `p > 0` and `κ` a big field of constants. Statements O and X in transcendence degree one hold by Corollary 22.3.5, with `LocalUniformizationTrdegTwoHard` from the resolution of surfaces [Lip78] (`localUniformizationTrdegTwoHard_of_lipmanSurfaceResolution`), and Statement `T_3` holds by Corollary 17.2.14(b) (`statementT_three`). Statements O and X in transcendence degree two hold by Statements 16.5.6 and 16.6.4 (`statementOIn_of_isAlgClosed`, `statementX_of_perfect`). So `LM_m(Ω)` holds for `1 ≤ m ≤ 3`. -/
+theorem lmInDim_le_three_of_statementOIn_two (p : ℕ) [Fact p.Prime] [CharP k p]
     (hL : LipmanSurfaceResolution.{u})
     (hCP : ThreefoldResolution.{u}) (hE : EmbeddedResolutionOfDivisors.{u})
-    (hκ : IsBigFieldConstants k κ) (hX : StatementXIn k κ p 2) :
+    (hκ : IsBigFieldConstants k κ) :
     ∀ m, 1 ≤ m → m ≤ 3 → LMInDim k κ m := by
   haveI := hκ.1
   have := hκ.isAlgClosed
@@ -197,19 +196,19 @@ theorem lmInDim_le_three_of_statementOIn_two {p : ℕ} [Fact p.Prime] [CharP k p
   obtain rfl | rfl : d = 1 ∨ d = 2 := by omega
   · have htwo := localUniformizationTrdegTwoHard_of_lipmanSurfaceResolution hL
     exact ⟨statementOIn_one htwo hp.pos, statementXIn_one htwo p⟩
-  · exact ⟨statementOIn_of_isAlgClosed 2, hX⟩
+  · exact ⟨statementOIn_of_isAlgClosed 2, statementX_of_perfect k 2 κ hκ⟩
 
 variable (k) in
-/-- **Theorem 17.5.1 in transcendence degree three**, from the remark after Corollary 22.3.5. Let `k` be perfect of characteristic `p > 0`. Statements O and X in transcendence degree one hold by Corollary 22.3.5, with `LocalUniformizationTrdegTwoHard` from the resolution of surfaces [Lip78] (`localUniformizationTrdegTwoHard_of_lipmanSurfaceResolution`), and Statement `T_3` holds by Corollary 17.2.14(b) (`statementT_three`). Statement O in transcendence degree two holds by Statement 16.5.6 (`statementO_of_perfect`). So Statement X in transcendence degree two gives Statement `M_3(k)` in the weak form. -/
-theorem monomialization_three_of_statementO_two {p : ℕ} [Fact p.Prime] [CharP k p]
+/-- **Theorem 17.5.1 in transcendence degree three**, from the remark after Corollary 22.3.5. Let `k` be perfect of characteristic `p > 0`. Statements O and X in transcendence degree one hold by Corollary 22.3.5, with `LocalUniformizationTrdegTwoHard` from the resolution of surfaces [Lip78] (`localUniformizationTrdegTwoHard_of_lipmanSurfaceResolution`), and Statement `T_3` holds by Corollary 17.2.14(b) (`statementT_three`). Statements O and X in transcendence degree two hold by Statements 16.5.6 and 16.6.4 (`statementO_of_perfect`, `statementX_of_perfect`). So Statement `M_3(k)` holds in the weak form. -/
+theorem monomialization_three_of_statementO_two (p : ℕ) [Fact p.Prime] [CharP k p]
     (hL : LipmanSurfaceResolution.{u})
-    (hCP : ThreefoldResolution.{u}) (hE : EmbeddedResolutionOfDivisors.{u})
-    (hX : StatementX k p 2) : RankOneMonomializationOver k 3 := by
+    (hCP : ThreefoldResolution.{u}) (hE : EmbeddedResolutionOfDivisors.{u}) :
+    RankOneMonomializationOver k 3 := by
   have hp : p.Prime := Fact.out
   refine monomialization_of_perfect k (fun d hd hd' => ?_) (statementT_three p hCP hE)
   obtain rfl | rfl : d = 1 ∨ d = 2 := by omega
   · have htwo := localUniformizationTrdegTwoHard_of_lipmanSurfaceResolution hL
     exact ⟨statementO_one k htwo hp.pos, statementX_one k htwo p⟩
-  · exact ⟨statementO_of_perfect k 2, hX⟩
+  · exact ⟨statementO_of_perfect k 2, statementX_of_perfect k 2⟩
 
 end Singularity.Monomialization
