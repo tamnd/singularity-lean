@@ -107441,3 +107441,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110N), final assembly lemma P2b, the class correction is controlled at points of class zero: for a stable a with class zero and homogeneous centre charts at u, if at the centre of every point over u of a normalized blowup along a the stalk of R is w^n times the class product of a wall model, with a O_z = (w), then a controls R at u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isMonomial_aeval_of_isGaussTuple_fin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DA-b). Volume 10, Step 7 of the proof of Proposition 13.2.4 in several variables: for a Gauss tuple u and a non-zero polynomial P, if every term of P at u is a monomial of a chart and every quotient of two terms of absolute value at most 1 lies in its ring, then P(u) is a monomial of the chart. The axioms are propext, Classical.choice and Quot.sound.'
