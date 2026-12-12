@@ -107165,3 +107165,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC9, the good radius). For a coordinate translation of a regular local chart that is norm-nonincreasing at |b|, the point Q_b satisfies |Q_b(f)| <= |f| on the ring of the chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BethPoint.rpowPos_rpowPos_of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8h, homogeneous charts with a monomial of class one: Raising a Beth point to the power a and then to the power b gives it back when a b = 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.rpow_rpowPos_of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8h, homogeneous charts with a monomial of class one: Raising a Beth point to a power a at most 1 and then to the power b gives it back when a b = 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.rescale_rpowPos
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8h, homogeneous charts with a monomial of class one: The rescaled point of u raised to the power 1 + c(u) is u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.eq_of_liesOver_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8h, homogeneous charts with a monomial of class one: On a normalized blowup along a stable ideal of A_T, at most one point lies over the rescaled point of a point u of the link: its power 1 + c(u) lies over u, a point of the link of (X_T, pi). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isLogRegular_of_isGoodAt_of_liesOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8h, homogeneous charts with a monomial of class one: If a stable ideal Xi of A_T is good at a point u of the link, the local ring at the centre of every point over the rescaled point of u of every normalized blowup along Xi is log regular for pi_T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.centreHasHomChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8h, homogeneous charts with a monomial of class one: If a stable ideal Xi of A_T is good at a point u graded in t_v, and (H2) and (H3) hold with N > 0 at the centres over the rescaled point of u, then CentreHasHomChart holds: N lies in H_y = e Z, and t_v is a unit times a monomial of the chart, so the monomial has degree 1 mod e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.restrictLink_gaussLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8h, homogeneous charts with a monomial of class one: The Gauss point over a point w of the link of A_S restricts to w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.gaussLink_mem_cubeLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8h, homogeneous charts with a monomial of class one: If w lies in the link set L_S and e^(-N_v) <= sigma, the Gauss point of radius sigma over w lies in the link set L_T, for T = S with v added. Axioms: propext, Classical.choice, Quot.sound.'
