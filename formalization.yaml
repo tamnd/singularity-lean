@@ -107933,3 +107933,51 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC1a). Step 9 of the proof of Lemma V from the core exchange data: if a monomial chart C has monomial denominators over A, the exchanged chart has monomial denominators over A[u]. The transcendence of u is not used. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Chart.levelBase
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC1b). The base of a level step: the model A[varpi], the monomial coordinates z, the non-monomial coordinates y with y_j0 replaced by Y, and the residue coordinates w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.levelChartStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC1b). The level step of a chart at the level coordinate y_j0: with varpi = y_j0^N / z^nu, the refinement of the level base with Y = h(varpi) by the new monomial coordinates zeta and residue coordinates w prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ring_levelChartStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC1b). The level step and the chart of Lemma V for u = y_j0 have the same ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelStepData
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC1b). Level step data: core exchange data for u = y_j0, with all exponents of y_j0 in zeta at least 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_isLevelStepData
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC1b). For a monomial chart, N at least 1, gcd(N, nu) = 1, |y_j0^N / z^nu| = 1, a residue polynomial of varpi and its residue separable over k(res w), there are level step data with residue coordinates w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelStepData.isInCoordIdeal_of_mem_levelBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC1b). Condition (C1) on the base model: an element of A[varpi] of absolute value less than 1 lies in the ideal (zeta, y, h(varpi)) of the level step, where y_j0 is no longer a coordinate. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelStepData.isAffineModelIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC1b). The model A[varpi][zeta] of a level step is an affine model of the same field L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelStepData.isMonomialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC1b). A level step of a monomial chart of L is a monomial chart of L, with the same numbers of coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelStepData.isMonomial_y
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC1b). The old level coordinate y_j0 is a monomial of the level step. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelStepData.isMonomial_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC1b). Monomials of the chart are monomials of the level step. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelStepData.isAdapted
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC1b). Adapted monomials of the chart are adapted monomials of the level step. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelStepData.hasMonomialDenominators
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC1b). Monomial denominators over A for the chart give monomial denominators over A[y_j0] for the level step. The axioms are propext, Classical.choice and Quot.sound.'
