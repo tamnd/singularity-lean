@@ -75,6 +75,7 @@ import Singularity.Charts.Proof.TrdegInjective
 import Singularity.Charts.Proof.PolyFamily
 import Singularity.Charts.Proof.GaussComposition
 import Singularity.Charts.Proof.ModelWitness
+import Singularity.Charts.Proof.GaussMonomial
 
 /-!
 # The proof of Statement C
@@ -152,6 +153,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.TrdegInjective`: the injectivity step of item P3 of Lemma AB. A surjective map of domains over a field, with source of finite type and no drop in transcendence degree, is injective, so two block words of the same transcendence degree have the same vanishing ideal.
 * `Singularity.Charts.Proof.GaussComposition`: part 1 of the good radius in the induction step of Statement C (item SC9). Polynomials over `Ω` with a top term for a weight, their products, powers and compositions, the bound `|ψ(u)| ≥ 1` near `Q(b)` for a Gauss element `b`, and `|Q_b(f)| ≤ |f|` for the point of a coordinate translation that is norm-nonincreasing at `|b|`.
 * `Singularity.Charts.Proof.ModelWitness`: monomial denominators over the model of a datum (item DA-a). For an affine model `A` of `K` and a finite `s ⊆ K` there is a finite `E ⊆ K^×` such that a chart that makes `E` adapted monomials and has monomial denominators over `k[s ∪ U]`, with `U ⊆ R`, has them over `k[A ∪ U]` (Lemma 13.2.5 for one chart); so a solution of the datum with model `k[s]` and finite set `Ψ ∪ E` is a solution of the datum.
+* `Singularity.Charts.Proof.GaussMonomial`: polynomials in a Gauss tuple are monomials (item DA-b). If every term `P_m u^m` of `P ≠ 0` is a monomial of a chart and every quotient of two terms of absolute value at most `1` lies in its ring, then `P(u)` is a monomial: it is a term of largest absolute value times a unit (the form in several variables of Step 7 of the proof of Proposition 13.2.4).
 * `Singularity.Charts.Proof.PolyFamily`: polynomial families for item P3 of Lemma AB. Coordinates on a monoid with a polynomial multiplication law, families whose coordinates are polynomials in the parameters, the families of words in finitely many letters and of the block words, and their vanishing ideals and ranks. Words of polynomial letters are polynomial families; over an infinite field the vanishing ideal is prime and, with finitely many coordinates in each degree, the quotient is of finite type; when every letter is `1` at the parameter `0`, every word of length `l` has a vanishing ideal containing that of the block word of length `l`, and the block ideals decrease.
 * `Singularity.Charts.Proof.StableBaseHull`: the perfect henselian hull `E(α)^{perf, h}` of a subfield `E` of `Ω` at a tuple `α`, for the stable base of Lemma AB. The hull is perfect when `κ` is perfect and it is henselian; an isometric automorphism that fixes `k` and maps `E(α)` into a hull maps the hull of `E` at `α` into it, and two isometric automorphisms that agree on `E(α)` agree on its hull.
 -/
