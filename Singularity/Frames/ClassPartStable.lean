@@ -12,7 +12,7 @@ import Singularity.Link.IdealNormIntegral
 /-!
 # The twisted class parts are stable
 
-Let `A_T` be a cube frame over `A_S` with `T = S ∪ {v}`, `v ∉ S`, for a frame `A` with the chain conditions, and let `q : X_T ⟶ X_S` be the restriction. Let `J` be a stable ideal of `X_T` that is integrally closed at every point. With `t = t_v` and `c = (t_v) + π^(N_v)`, the twisted class part `R = ∑_{n ≡ j mod N} (J_n 𝒪_{X_T}) c^n` of `J` (`Singularity.classPartOf`) is stable for `A_T` (`Singularity.LinkFrame.CubeFrame.Restricts.isStable_classPartOf`).
+Let `A_T` be a cube frame over `A_S` with `v ∈ T` and `v ∉ S`, for a frame `A` with the chain conditions, and let `q : X_T ⟶ X_S` be the restriction. Let `J` be a stable ideal of `X_T` that is integrally closed at every point. With `t = t_v` and `c = (t_v) + π^(N_v)`, the twisted class part `R = ∑_{n ≡ j mod N} (J_n 𝒪_{X_T}) c^n` of `J` (`Singularity.classPartOf`) is stable for `A_T` (`Singularity.LinkFrame.CubeFrame.Restricts.isStable_classPartOf`).
 
 ## The proof
 
@@ -355,9 +355,9 @@ theorem Restricts.coeffsIn_classPartOf (hA : A.ChainConditions) (hq : C.Restrict
   exact (coeffsIn_mul_of_forall Θ (hP n) (fun c hc' => coeffsIn_pow_of_forall Θ htop hC n hc')
     hb).mono (le_iSup₂_of_le n hn le_rfl)
 
-/-- **The twisted class parts are stable** (item DS.4c, PR 8b). Let `A` have the chain conditions, let `A_T` restrict to `A_S` along `q`, with `T = S ∪ {v}` and `v ∉ S`, and let `J` be a stable ideal of `X_T` that is integrally closed at every point. Then the twisted class part `∑_{n ≡ j mod N} (J_n 𝒪_{X_T}) c^n`, with `t = t_v` and `c = (t_v) + π^(N_v)`, is stable. Each flow `θ_i` of `A_T` is integral of some level `M`, the rescaled flow `Θ = ∑ g^(M m) θ_{i,m} T^m` sends the stalk `R_x` of the class part into series with coefficients in `R_x` (`Restricts.coeffsIn_classPartOf`), and `θ_{i,m}(f)^b g^a = Θ_m(f)^b g^(a - b M m)` lies in `R_x^b g^c` when `a - c ≥ b M m`. -/
+/-- **The twisted class parts are stable** (item DS.4c, PR 8b). Let `A` have the chain conditions, let `A_T` restrict to `A_S` along `q`, let `v ∈ T` with `v ∉ S`, and let `J` be a stable ideal of `X_T` that is integrally closed at every point. Then the twisted class part `∑_{n ≡ j mod N} (J_n 𝒪_{X_T}) c^n`, with `t = t_v` and `c = (t_v) + π^(N_v)`, is stable. Each flow `θ_i` of `A_T` is integral of some level `M`, the rescaled flow `Θ = ∑ g^(M m) θ_{i,m} T^m` sends the stalk `R_x` of the class part into series with coefficients in `R_x` (`Restricts.coeffsIn_classPartOf`), and `θ_{i,m}(f)^b g^a = Θ_m(f)^b g^(a - b M m)` lies in `R_x^b g^c` when `a - c ≥ b M m`. -/
 theorem Restricts.isStable_classPartOf (hA : A.ChainConditions) (hq : C.Restricts C₀ q)
-    {v : T} (hv : (v : Patching.Var) ∉ S) (_hT : T = insert (v : Patching.Var) S)
+    {v : T} (hv : (v : Patching.Var) ∉ S)
     {J : C.frame.X.IdealSheafData} (hJ : C.frame.IsStable J)
     (hJc : ∀ (x : C.frame.X) (f : C.frame.X.presheaf.stalk x),
       IsIntegralOverIdeal (stalkIdeal J x) f → f ∈ stalkIdeal J x)
