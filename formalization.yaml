@@ -105569,3 +105569,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4b), the ring and stalk inputs of the class zero condition at a Gauss point: the comparison map of stalks of Proposition 9.3.8(a) carries the image of a germ of X under the second choice to its image under the first. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.stalkMap_comp_of_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4b), the class zero condition at a Gauss point: for a commuting square g f = g'' f'' of schemes, the stalk maps of f and g compose to the stalk maps of f'' and g'', after identifying the stalks of the base at the two equal image points. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussChoice.dz_mem_unitDegrees_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4b), the class zero condition at a Gauss point: in the setting of GaussChoice.dz_mem_unitDegrees, let the chart of the second choice be a product N^V x Q0 over a chart of a local ring R0, along a map j with a retraction that kills the coordinates t_v, and let the comparison map send j(a) to Phi(a) T^0 and every t_v to T. If every parameter of the first choice goes to zeta_k T^(d_k) with zeta_k Phi(b) = Phi(a) for nonzero a and b, then every d_k lies in H_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.isPullback_sdiffCoords
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4b), the class zero condition at a Gauss point: if X_T restricts to X_S, then X_T is the base change of the affine space over A in the coordinates of T minus S along X_S over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.classZeroAt_of_gaussPoint_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4b), the class zero condition at a Gauss point (comment 7649972752): let X_T restrict to X_S with T = S plus v, let s be a stable ideal sheaf of X_S good at the restriction of a point gamma of the cube link, and let Xi be an ideal sheaf of X_T such that the Gauss points of Xi and of the pullback of s at gamma agree, every normalized blowup along Xi factors near the centre of each point over gamma through every normalized blowup along the pullback of s, and these centres are log regular for the cube boundary. Then the condition (W0) holds at gamma for Xi. Proposition 9.3.8 gives the three hypotheses. Axioms: propext, Classical.choice, Quot.sound.'
