@@ -106777,3 +106777,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item DS.4c, (DS.4c) PR 8b2 of the plan for P2: the integral closure of the powers of a stable ideal sheaf of a link frame are stable, with no chain conditions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_isIntegral_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, step (DS), PR 8e2a: if d is in B and every a in A has d^m a in B for some m, then for x integral over A some d^m x is integral over B, by scaling the roots of a monic equation of x by a power of d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_stalkData_of_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, step (DS), PR 8e2a: over a domain S, stalk data for the products z_I = omega z_(I 0) ... z_(I (r-1)) give stalk data for the z_i, with j = J 0. The ratios t_i = z_i / z_j are values of w, the product D of the t_(J k) is a unit with D w_I equal to the product of the t_(I k), and powers of D move integrality from R[w] to R[t]. Axioms: propext, Classical.choice, Quot.sound.'
