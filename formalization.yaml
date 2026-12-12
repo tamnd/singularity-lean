@@ -107737,6 +107737,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the column of a letter on the non-tight block II). CA2-12. The columns form a cocycle in the pull-back order M (g h) = g.M h * M g for the conjugation action of the diagonal units of the characters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ColumnLetter.opHom
+      kind: def
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the columns at generic points on the non-tight block II). CA3-1. The hom op g to D_g inverse on the opposite group attached to a hom D from G to the units. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ColumnLetter.IsRightCocycle.isCocycle_op
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the columns at generic points on the non-tight block II). CA3-1. A cocycle in the pull-back order for the conjugation action through D gives, after conjugation by D, the cocycle op g to D_g inverse M_g D_g on the opposite group, in the order M (x y) = M x * x.M y. The axioms are propext and Quot.sound.'
+    - name: Singularity.Charts.ColumnLetter.distance_anti
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the columns at generic points on the non-tight block II). CA3-2. The distance to a subfield can only drop when the subfield grows. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ColumnLetter.adjoinTuple_le_algHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the columns at generic points on the non-tight block II). CA3-2. If E is in M and the tuple a is algebraic over M, then E(a) lies in the algebraic hull of M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ColumnLetter.algHull_adjoinTuple_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the columns at generic points on the non-tight block II). CA3-2. If E is in M and the tuple a is algebraic over M, then E(a)^alg is in M^alg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ColumnLetter.isAlgebraic_residue_of_finiteFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the columns at generic points on the non-tight block II). CA3-2, finite fibres. An element of absolute value at most 1 at distance 0 from E(a)^alg, with E in M and a algebraic over M, has residue algebraic over the residue field of M. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.BethPoint.rpowPos_rpowPos_of_mul_eq_one
       kind: theorem
       status: proved
