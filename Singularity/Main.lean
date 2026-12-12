@@ -511,6 +511,8 @@ import Singularity.Frames.WallFlowClassIdeal
 import Singularity.Frames.ClassPartOf
 import Singularity.Frames.ClassPartStalk
 import Singularity.Frames.ClassPartStable
+import Singularity.Scheme.IdealSheafColon
+import Singularity.Frames.CoordIdealCentre
 import Singularity.Frames.WallTranslationDichotomy
 import Singularity.Control.ChartEquivLifting
 import Singularity.Frames.WallTranslationCentre
