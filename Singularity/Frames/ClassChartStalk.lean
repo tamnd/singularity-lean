@@ -13,8 +13,9 @@ This file is the ring part of the step "(DS) at the scheme level" of the plan fo
 `Ch` with `H_y = eℤ` and `e ∣ N`. The class product `𝓘 = ∏_{j ≠ 0 mod N} I^{(j)}` becomes, in
 `D_y`, the `(N / e)`-th power of the ideal spanned by the boundary monomials `e^{q_i}`, where the
 `q_i = ∑_{c ≠ 0} g_c` run over the sums of class generators `g_c ∈ G c`. On a normalized blowup
-along such a power, the stalk data of `IsNormalizedBlowup.exists_stalk_data` are taken for the
-products `∏_k e^{q_{I_k}}`.
+along such a power, the stalk data of `IsNormalizedBlowup.exists_stalk_data` for the products
+`ω ∏_k z_{I_k}` give stalk data for the `z_i` themselves, which is what
+`exists_isLocalization_atPrime_of_isIntegral` asks for.
 
 ## Main results
 
@@ -24,6 +25,8 @@ products `∏_k e^{q_{I_k}}`.
   listed as monoid elements `q_1, …, q_n` of the boundary chart.
 * `Singularity.WallQuotient.HomChart.map_classProduct_eq_span_pow`: `𝓘 D_y` is spanned by the
   products `∏_k e^{q_{I_k}}` over `I : Fin (N / e) → Fin n`.
+* `Singularity.exists_stalkData_of_prod`: stalk data for `z_I = ω ∏_k z_{I_k}` give stalk data
+  for the `z_i`.
 -/
 
 open LaurentPolynomial IsLocalRing Pointwise
@@ -283,5 +286,161 @@ theorem map_classProduct_eq_span_pow (hD : IsGraded D) {e N : ℕ} [NeZero e] [N
 end HomChart
 
 end WallQuotient
+
+/-- **Clearing a unit denominator in integrality.** Let `B ≤ A` be subalgebras of `S` (only
+`d ∈ B` and the multiples are used) such that every `a ∈ A` has `d^m a ∈ B` for some `m`. If `x`
+is integral over `A`, then `d^m x` is integral over `B` for some `m`: scale the roots of a monic
+equation of `x` by a power of `d` that clears all its coefficients. -/
+theorem exists_isIntegral_pow_mul {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+    {A B : Subalgebra R S} {d : S} (hd : d ∈ B) (hA : ∀ a ∈ A, ∃ m : ℕ, d ^ m * a ∈ B)
+    {x : S} (hx : IsIntegral A x) : ∃ m : ℕ, IsIntegral B (d ^ m * x) := by
+  classical
+  rcases subsingleton_or_nontrivial S with hS | hS
+  · exact ⟨0, Subsingleton.elim (0 : S) (d ^ 0 * x) ▸ isIntegral_zero⟩
+  obtain ⟨p, hp, hpx⟩ := hx
+  choose N hN using fun i => hA _ (p.coeff i).2
+  set M := ∑ i ∈ Finset.range (p.natDegree + 1), N i
+  have hB : ∀ s ∈ B, IsIntegral B s := fun s hs => isIntegral_algebraMap (x := (⟨s, hs⟩ : B))
+  have hp0 : p.natDegree ≠ 0 := by
+    intro h0
+    rw [Polynomial.eq_one_of_monic_natDegree_zero hp h0, Polynomial.eval₂_one] at hpx
+    exact one_ne_zero hpx
+  refine ⟨M, IsIntegral.of_aeval_monic_of_isIntegral_coeff
+    (p := (p.map (algebraMap A S)).scaleRoots (d ^ M))
+    ((Polynomial.monic_scaleRoots_iff _).2 (hp.map _)) ?_ ?_ ?_⟩
+  · rw [Polynomial.natDegree_scaleRoots, hp.natDegree_map]
+    exact hp0
+  · have h := Polynomial.scaleRoots_eval₂_eq_zero (RingHom.id S) (r := x) (s := d ^ M)
+      (p := p.map (algebraMap A S)) (by rw [← Polynomial.eval, Polynomial.eval_map]; exact hpx)
+    rw [show Polynomial.eval (d ^ M * x) ((p.map (algebraMap A S)).scaleRoots (d ^ M)) = 0
+      from h]
+    exact isIntegral_zero
+  · intro i
+    rw [Polynomial.coeff_scaleRoots, Polynomial.coeff_map, hp.natDegree_map]
+    rcases lt_trichotomy i p.natDegree with hi | rfl | hi
+    · have hle : N i ≤ M := Finset.single_le_sum (fun _ _ => Nat.zero_le _)
+        (Finset.mem_range.2 (by omega))
+      have hM : d ^ M * (p.coeff i : S) ∈ B := by
+        rw [← Nat.sub_add_cancel hle, pow_add, mul_assoc]
+        exact B.mul_mem (B.pow_mem hd _) (hN i)
+      obtain ⟨k, hk⟩ : ∃ k, p.natDegree - i = k + 1 := ⟨p.natDegree - i - 1, by omega⟩
+      have e1 : algebraMap A S (p.coeff i) = (p.coeff i : S) := rfl
+      rw [hk, e1, pow_succ, show (p.coeff i : S) * ((d ^ M) ^ k * d ^ M) =
+        d ^ M * (p.coeff i : S) * (d ^ M) ^ k by ring]
+      exact hB _ (B.mul_mem hM (B.pow_mem (B.pow_mem hd _) _))
+    · rw [Nat.sub_self, pow_zero, mul_one, Polynomial.coeff_natDegree, hp.leadingCoeff, map_one]
+      exact isIntegral_one
+    · rw [Polynomial.coeff_eq_zero_of_natDegree_lt hi, map_zero, zero_mul]
+      exact isIntegral_zero
+
+/-- **Ratios of a power family.** Let `S` be a domain over `R`, `z_1, …, z_n ∈ R`, `ω ∈ R`, and
+suppose that for `z_I = ω ∏_k z_{I_k}`, `I : Fin r → Fin n`, there are `J` with `z_J ≠ 0` in `S`
+and `w_I ∈ S` with `z_J w_I = z_I`, such that every element of `S` is `e / u` with `u` a unit
+and `e, u` integral over `R[w_I]`. Then the same holds for the `z_i`, with `j = J_0`: the ratios
+`t_i = z_i / z_j` are the `w_I` with `I` equal to `J` except at `0`, `D = ∏_k t_{J_k}` is a unit
+with `D w_I = ∏_k t_{I_k}`, and `D^m` clears the denominators of `R[w_I]` over `R[t_i]`. -/
+theorem exists_stalkData_of_prod {R S : Type*} [CommRing R] [CommRing S] [IsDomain S]
+    [Algebra R S] {n r : ℕ} (hr : 0 < r) (ω : R) (z : Fin n → R)
+    (J : Fin r → Fin n) (hJ : algebraMap R S (ω * ∏ k, z (J k)) ≠ 0)
+    (w : (Fin r → Fin n) → S)
+    (hw : ∀ I, algebraMap R S (ω * ∏ k, z (J k)) * w I = algebraMap R S (ω * ∏ k, z (I k)))
+    (hloc : ∀ s : S, ∃ e u : S, IsUnit u ∧ s * u = e ∧
+      IsIntegral (Algebra.adjoin R (Set.range w)) e ∧
+      IsIntegral (Algebra.adjoin R (Set.range w)) u) :
+    ∃ j, algebraMap R S (z j) ≠ 0 ∧ ∃ t : Fin n → S,
+      (∀ i, algebraMap R S (z j) * t i = algebraMap R S (z i)) ∧
+      ∀ s : S, ∃ e u : S, IsUnit u ∧ s * u = e ∧
+        IsIntegral (Algebra.adjoin R (Set.range t)) e ∧
+        IsIntegral (Algebra.adjoin R (Set.range t)) u := by
+  classical
+  rw [map_mul, map_prod] at hJ
+  have hω : algebraMap R S ω ≠ 0 := left_ne_zero_of_mul hJ
+  have hz : ∀ k, algebraMap R S (z (J k)) ≠ 0 := fun k =>
+    Finset.prod_ne_zero_iff.1 (right_ne_zero_of_mul hJ) k (Finset.mem_univ k)
+  -- Changing one index of `J`.
+  have hstep : ∀ l i,
+      algebraMap R S (z (J l)) * w (Function.update J l i) = algebraMap R S (z i) := by
+    intro l i
+    have h := hw (Function.update J l i)
+    have hP : algebraMap R S ω * ∏ k ∈ Finset.univ.erase l, algebraMap R S (z (J k)) ≠ 0 :=
+      mul_ne_zero hω (Finset.prod_ne_zero_iff.2 fun k _ => hz k)
+    refine mul_left_cancel₀ hP ?_
+    have e1 : ∏ k, algebraMap R S (z (J k)) =
+        algebraMap R S (z (J l)) * ∏ k ∈ Finset.univ.erase l, algebraMap R S (z (J k)) :=
+      (Finset.mul_prod_erase _ _ (Finset.mem_univ l)).symm
+    have e2 : ∏ k, algebraMap R S (z (Function.update J l i k)) =
+        algebraMap R S (z i) * ∏ k ∈ Finset.univ.erase l, algebraMap R S (z (J k)) := by
+      rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ l), Function.update_self]
+      congr 1
+      exact Finset.prod_congr rfl fun k hk => by
+        rw [Function.update_of_ne (Finset.ne_of_mem_erase hk)]
+    simp only [map_mul, map_prod] at h
+    rw [e1, e2] at h
+    linear_combination h
+  obtain ⟨j, hj⟩ : ∃ j, j = J ⟨0, hr⟩ := ⟨_, rfl⟩
+  obtain ⟨t, ht_def⟩ : ∃ t : Fin n → S, ∀ i, t i = w (Function.update J ⟨0, hr⟩ i) :=
+    ⟨_, fun _ => rfl⟩
+  have ht : ∀ i, algebraMap R S (z j) * t i = algebraMap R S (z i) := fun i => by
+    rw [ht_def, hj]
+    exact hstep _ i
+  have hzj : algebraMap R S (z j) ≠ 0 := hj ▸ hz _
+  have hinv : ∀ l, t (J l) * w (Function.update J l j) = 1 := fun l =>
+    mul_left_cancel₀ hzj (by rw [← mul_assoc, ht, hstep, mul_one])
+  obtain ⟨D, hD_def⟩ : ∃ D : S, D = ∏ l, t (J l) := ⟨_, rfl⟩
+  have hD : IsUnit D := IsUnit.of_mul_eq_one (∏ l, w (Function.update J l j)) (by
+    rw [hD_def, ← Finset.prod_mul_distrib]
+    exact Finset.prod_eq_one fun l _ => hinv l)
+  have hpow : ∀ I : Fin r → Fin n, algebraMap R S (z j) ^ r * ∏ k, t (I k) =
+      ∏ k, algebraMap R S (z (I k)) := fun I => by
+    calc algebraMap R S (z j) ^ r * ∏ k, t (I k) = ∏ k, (algebraMap R S (z j) * t (I k)) := by
+          rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+      _ = _ := Finset.prod_congr rfl fun k _ => ht (I k)
+  have hDw : ∀ I, D * w I = ∏ k, t (I k) := by
+    intro I
+    refine mul_left_cancel₀ (mul_ne_zero hω (pow_ne_zero r hzj)) ?_
+    have h := hw I
+    simp only [map_mul, map_prod] at h
+    rw [← hpow J, ← hpow I] at h
+    rw [hD_def]
+    linear_combination h
+  have hDB : D ∈ Algebra.adjoin R (Set.range t) := by
+    rw [hD_def]
+    exact Subalgebra.prod_mem _ fun l _ => Algebra.subset_adjoin ⟨J l, rfl⟩
+  have hA : ∀ a ∈ Algebra.adjoin R (Set.range w),
+      ∃ m : ℕ, D ^ m * a ∈ Algebra.adjoin R (Set.range t) := by
+    intro a ha
+    induction ha using Algebra.adjoin_induction with
+    | mem x hx =>
+      obtain ⟨I, rfl⟩ := hx
+      refine ⟨1, ?_⟩
+      rw [pow_one, hDw]
+      exact Subalgebra.prod_mem _ fun k _ => Algebra.subset_adjoin ⟨I k, rfl⟩
+    | algebraMap x =>
+      refine ⟨0, ?_⟩
+      rw [pow_zero, one_mul]
+      exact Subalgebra.algebraMap_mem _ x
+    | add x y _ _ hx hy =>
+      obtain ⟨a, ha⟩ := hx
+      obtain ⟨b, hb⟩ := hy
+      refine ⟨a + b, ?_⟩
+      rw [show D ^ (a + b) * (x + y) = D ^ a * x * D ^ b + D ^ b * y * D ^ a by ring]
+      exact add_mem (mul_mem ha (pow_mem hDB b)) (mul_mem hb (pow_mem hDB a))
+    | mul x y _ _ hx hy =>
+      obtain ⟨a, ha⟩ := hx
+      obtain ⟨b, hb⟩ := hy
+      refine ⟨a + b, ?_⟩
+      rw [show D ^ (a + b) * (x * y) = D ^ a * x * (D ^ b * y) by ring]
+      exact mul_mem ha hb
+  have hDi : IsIntegral (Algebra.adjoin R (Set.range t)) D :=
+    isIntegral_algebraMap (x := (⟨D, hDB⟩ : Algebra.adjoin R (Set.range t)))
+  refine ⟨j, hzj, t, ht, fun s => ?_⟩
+  obtain ⟨e, u, hu, hsu, he, hu'⟩ := hloc s
+  obtain ⟨a, ha⟩ := exists_isIntegral_pow_mul hDB hA he
+  obtain ⟨b, hb⟩ := exists_isIntegral_pow_mul hDB hA hu'
+  refine ⟨D ^ (a + b) * e, D ^ (a + b) * u, (hD.pow _).mul hu, by rw [← hsu]; ring, ?_, ?_⟩
+  · rw [show D ^ (a + b) * e = D ^ a * e * D ^ b by ring]
+    exact ha.mul (hDi.pow b)
+  · rw [show D ^ (a + b) * u = D ^ b * u * D ^ a by ring]
+    exact hb.mul (hDi.pow a)
 
 end Singularity
