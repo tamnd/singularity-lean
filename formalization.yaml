@@ -105141,6 +105141,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit Gauss points. Generic points on circles: over an algebraically closed P, for a centre c, an element pi and finitely many polynomials F_l, some t with |t - c| = |pi| has |F_l(t)| equal to the Gauss norm of radius |pi| of F_l(X + c) for every l. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.exists_solution_on_annulus
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), solutions on an annulus. If a solution a of beta(a) = beta(0) + lambda T^q e_i at a unit Gauss point T lies within eps < rho of G(T) / H(T), then for every eps'' > eps and every centre c with |c| <= 1 there is r_1 < 1 such that on every circle |t - c| = |pi| with r_1 < |pi| < 1 some point t, generic for H and a given finite family of polynomials, carries a solution z of beta(z) = beta(0) + lambda t^q e_i with |z_m| <= rho and |z_m - G_m(t) / H(t)| <= L (2 B eps''). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.startField
       kind: definition
       status: proved
