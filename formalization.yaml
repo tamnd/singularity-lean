@@ -108157,6 +108157,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R1(c), node: Statement C). Volume 10, Section 21.3, R1(c) in axis form: if z_i has witness 0 over E(z_l : l ≠ i, j) and w has witness 0 over E(z_l : l ≠ j), then z_i keeps witness 0 over E(z_l : l ≠ i) with z_j replaced by w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.algHull_adjoinOne_algHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, the algebraic hull of G^alg(y) is the algebraic hull of G(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.trdeg_algHull_lt_aleph0
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, the algebraic hull of G has finite transcendence degree over k when G does. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isClosest_of_not_forall_distance_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, tight or non-tight: if the distance of x from L is not below |x - c| for every c in L, then L has a closest point to x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.not_mem_of_forall_distance_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, a non-tight element, whose distance from L is not attained, does not lie in L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.not_mem_algHull_adjoinOne_comm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, exchange of two elements: if x is transcendental over G and y is transcendental over G(x), then x is transcendental over G(y), for G of finite transcendence degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta_algHull_adjoinOne_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, for w in F = G^alg, the relative invariant delta of F(w)^alg over F is 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta_algHull_adjoinOne_eq_one_of_isClosest
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, a tight step has delta 1: if b in F = G^alg is a closest point of F to w, with w not in F, then delta of F(w)^alg over F is 1, as w - b is a Gauss element of radius |w - b| > 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsExchangeCore
       kind: structure
       status: proved
