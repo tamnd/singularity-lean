@@ -510,6 +510,7 @@ import Singularity.Frames.WallTranslationCentre
 import Singularity.Frames.WallTranslationCentreClosure
 import Singularity.Frames.WallTranslationPoint
 import Singularity.Frames.WallTranslationLocal
+import Singularity.Frames.WallTranslationDischarge
 import Singularity.Frames.CubeProductControl
 
 /-!
