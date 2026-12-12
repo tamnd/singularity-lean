@@ -503,6 +503,7 @@ import Singularity.Frames.WallTranslationTaylor
 import Singularity.Frames.WallTranslationModel
 import Singularity.Frames.WallTranslationInhomogeneous
 import Singularity.Frames.WallTranslationHomogeneous
+import Singularity.Frames.WallFlowMonoIdeal
 import Singularity.Frames.CubeProductControl
 
 /-!
