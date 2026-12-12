@@ -103237,6 +103237,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3: over every perfect field, the corank step with polynomial models for ground-fixing flows gives the perfect form of Statement C, since the translations of data have positive radius for ground-fixing flows. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.residueAlgHomOfLeOne
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3: the residue map on a subfield L of the model on which the absolute value is at most 1, as a k-algebra map from L to the residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.corank_eq_zero_of_trdeg_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3: Proposition 19.2.1 in the model: a subfield L finitely generated over k with trdeg_k L at most 1 has corank 0, since rr(L) is at least 1 when the absolute value is nontrivial on L and s(L) is at least 1 otherwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.polynomialPushStepK₀_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3: for n at most 1 the corank step with polynomial models PolynomialPushStepK₀ k n G holds for every class G, since no configuration has cork(K₀) > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.stableChartPerfectInDim_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3: the perfect form of Statement C, StableChartPerfectInDim p n, holds for n at most 1, by SC21 with the corank step for n at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.stableChartOver_of_perfectRing_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3: Statement C over a perfect field k, StableChartOver k n, holds for n at most 1, since over a perfect field the near-identity flows are the ground-fixing flows. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.unitNorm_subst_of_isQuotientPolydisc
       kind: theorem
       status: proved
