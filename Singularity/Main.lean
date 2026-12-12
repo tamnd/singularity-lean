@@ -539,6 +539,7 @@ import Singularity.Frames.ChainGauss
 import Singularity.Frames.CriticalRadiusSpan
 import Singularity.Frames.CriticalRadiusFinite
 import Singularity.Frames.LaurentIntegral
+import Singularity.Frames.ClassChartFrac
 
 /-!
 # The main line
