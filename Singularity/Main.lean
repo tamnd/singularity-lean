@@ -491,6 +491,7 @@ import Singularity.Frames.WallDimension
 import Singularity.Frames.WallHomChart
 import Singularity.Frames.WallTranslationClosure
 import Singularity.Frames.WallPoints
+import Singularity.Frames.CubeGaussExtension
 import Singularity.Frames.WallQuotient
 import Singularity.Frames.WallResidue
 import Singularity.Frames.WallStalkModel

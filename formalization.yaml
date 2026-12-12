@@ -108497,3 +108497,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q3b) of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, for a unit polydisc automorphism tau with tau^p = id, pi the constant term of tau a0 and displacement at most |pi|, there are coordinates V of the closed unit polydisc, vanishing at the origin, with tau* V a0 = V a0 + pi and tau* V b = V b for b different from a0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BethPoint.LiesOver.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): lying over is transitive along a composite of maps of schemes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.restrictLink_gaussLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): the restriction along a map of cube frames of the Gauss point over w is w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.gaussTower
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): the point of the link of the cube frame for the variables of a list, built one Gauss point at a time over a point w of the link of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.liesOver_gaussTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): the point built one Gauss point at a time lies over w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coordNorm_gaussTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): for a list without repeats, |t_x| is the chosen radius at the point built one Gauss point at a time. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.gaussExt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): the Gauss extension of a point w of the link of A to the link of a cube frame for S, with the radii e^(r_v). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.gaussExt_liesOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): the Gauss extension of w lies over w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coordNorm_gaussExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): |t_v| is e^(r_v) at the Gauss extension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.logCoord_gaussExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): the cube coordinate l_v is r_v at the Gauss extension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.gaussExt_mem_cubeLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): the Gauss extension lies in the cube L_S, since r_v is at least -N_v. Axioms: propext, Classical.choice, Quot.sound.'
