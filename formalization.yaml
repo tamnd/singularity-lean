@@ -108201,3 +108201,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC1b). Monomial denominators over A for the chart give monomial denominators over A[y_j0] for the level step. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isStableAt_of_ring_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC2a). Stability of an automorphism at a chart depends only on the ring of the chart and the set of its monomial coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_div_mem_of_sub_div_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC2a). If (g(y) - y) / y lies in H(C, a) and y is nonzero, then g(y) / y lies in H(C, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_zMonomial_div_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC2a). An isometric automorphism stable at a monomial chart moves every Laurent monomial z^nu by a factor in H(C, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeCore.image_chartHensel_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC2a). One inclusion of the stability of the chart of Lemma V for core exchange data: if g maps R and the a_i into H(C prime, a) and moves z_i and u by factors in H(C prime, a), then g maps H(C prime, a) into itself and moves each zeta_j by a factor in H(C prime, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeCore.isStableAt_of_map_div_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC2a). An isometric automorphism stable at a monomial chart C with g(u) / u in H(C, a) is stable at the chart of Lemma V for core exchange data; u need not be fixed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelStepData.isStableAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC2a). An isometric automorphism stable at a monomial chart C with g(y_j0) / y_j0 in H(C, a) is stable at the level step. The axioms are propext, Classical.choice and Quot.sound.'
