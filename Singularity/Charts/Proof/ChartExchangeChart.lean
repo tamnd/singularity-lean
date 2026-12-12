@@ -26,6 +26,7 @@ The proof factors the exchange through the chart `C.exchangeBase ϖ Y` with mode
 
 * `IsExchangeData.isMonomialChart`: `C♭` is a monomial chart of `L(u)`.
 * `ring_le_exchangeChart`: `R ⊆ R♭`.
+* `IsExchangeCore` and `IsExchangeData.toCore`: the clauses of the exchange data that do not refer to `L`, with `u ≠ 0`. The lemmas on units, monomials, adapted monomials, the ideal `(ζ)`, residues and `u ∈ R♭` are proved for `IsExchangeCore`, and the `IsExchangeData` versions apply `toCore`.
 * `IsExchangeData.isUnitIn_exchangeUnit`: `ϖ` is a unit of `R♭`.
 * `IsExchangeData.isMonomial_u` and `IsExchangeData.isAdapted_u`: `u` is a monomial of `C♭`, adapted when its exponents in `ζ` are at least `1`.
 * `IsExchangeData.isAdapted`: every adapted monomial of `C` is an adapted monomial of `C♭`.
@@ -248,25 +249,54 @@ theorem exchangeUnit_mem_exchangeChart_model :
 theorem ζ_mem_exchangeChart_ring (j : Fin C.r) : ζ j ∈ (exchangeChart C u N ν h ζ w').ring :=
   mem_localRing_of_mem (Algebra.subset_adjoin (Or.inl (Or.inr ⟨j, rfl⟩)))
 
-namespace IsExchangeData
+/-- The part of the Lemma V data that does not refer to a field `L`: the clauses of `IsExchangeData` other than `transcendental`, `ratRank_eq` and `residueTrdeg_eq`, together with `u ≠ 0`. The construction of the exchanged chart (its units, the ideal `(ζ)`, the residues and the adapted monomials) uses only these clauses. -/
+structure IsExchangeCore (C : Chart k κ) (u : HahnSeries ℝ κ) (N : ℕ) (ν : Fin C.r → ℤ)
+    (h : Polynomial (HahnSeries ℝ κ)) (ζ : Fin C.r → HahnSeries ℝ κ)
+    (w' : Fin C.s → HahnSeries ℝ κ) : Prop where
+  u_ne_zero : u ≠ 0
+  absVal_exchangeUnit : absVal (exchangeUnit C u N ν) = 1
+  minpoly : IsResidueMinpoly C (exchangeUnit C u N ν) h
+  ζ_ne_zero : ∀ j, ζ j ≠ 0
+  absVal_ζ_lt_one : ∀ j, absVal (ζ j) < 1
+  order_linearIndependent : LinearIndependent ℤ fun j => (ζ j).order
+  ζ_eq : ∀ j, ∃ (p : Fin C.r → ℤ) (q : ℤ), ζ j = zMonomial C p * u ^ q
+  z_eq : ∀ i, ∃ (β : Fin C.r → ℕ) (n : ℤ),
+    C.z i = exchangeUnit C u N ν ^ n * ∏ j, ζ j ^ β j
+  prod_z_eq : ∃ (δ : Fin C.r → ℕ) (n : ℤ), (∀ j, 1 ≤ δ j) ∧
+    ∏ i, C.z i = exchangeUnit C u N ν ^ n * ∏ j, ζ j ^ δ j
+  u_eq : ∃ (γ : Fin C.r → ℕ) (n : ℤ), u = exchangeUnit C u N ν ^ n * ∏ j, ζ j ^ γ j
+  w'_mem : ∀ l, w' l ∈ Set.range C.w ∨ w' l = exchangeUnit C u N ν
+  residue_algebraicIndependent : AlgebraicIndependent k fun l => residue (w' l)
+  residue_isSeparable : ∀ f ∈ C.ring,
+    IsSeparable (IntermediateField.adjoin k (Set.range fun l => residue (w' l))) (residue f)
+  residue_isSeparable_unit :
+    IsSeparable (IntermediateField.adjoin k (Set.range fun l => residue (w' l)))
+      (residue (exchangeUnit C u N ν))
+
+/-- Lemma V data give core data: `u ≠ 0` because `u` is transcendental over `L` and `0` is not. -/
+theorem IsExchangeData.toCore {L : IntermediateField k (HahnSeries ℝ κ)}
+    (hX : IsExchangeData L C u N ν h ζ w') : IsExchangeCore C u N ν h ζ w' :=
+  { hX with u_ne_zero := fun h0 => hX.transcendental (h0 ▸ isAlgebraic_zero) }
+
+namespace IsExchangeCore
 
 variable {L : IntermediateField k (HahnSeries ℝ κ)}
 
 /-- `ϖ = u^N / z^ν` is a unit of the ring `R♭` of the exchanged chart. -/
-theorem isUnitIn_exchangeUnit (hX : IsExchangeData L C u N ν h ζ w') :
+theorem isUnitIn_exchangeUnit (hX : IsExchangeCore C u N ν h ζ w') :
     IsUnitIn (exchangeChart C u N ν h ζ w').ring (exchangeUnit C u N ν) :=
   isUnitIn_of_mem_model (exchangeUnit_mem_exchangeChart_model (C := C) (u := u) (N := N)
     (ν := ν) (h := h) (ζ := ζ) (w' := w')) hX.absVal_exchangeUnit
 
 /-- `u` is a monomial of the exchanged chart: `u = ϖ^n ζ^γ`. -/
-theorem isMonomial_u (hX : IsExchangeData L C u N ν h ζ w') :
+theorem isMonomial_u (hX : IsExchangeCore C u N ν h ζ w') :
     IsMonomial (exchangeChart C u N ν h ζ w') u := by
   obtain ⟨γ, n, hu⟩ := hX.u_eq
   exact isMonomial_of_eq_mul_prod (C := exchangeChart C u N ν h ζ w')
     (isUnitIn_zpow hX.isUnitIn_exchangeUnit n) (β := γ) hu
 
 /-- `u` is an adapted monomial of the exchanged chart when `u = ϖ^n ζ^γ` with all `γ_j ≥ 1`. -/
-theorem isAdapted_u (hX : IsExchangeData L C u N ν h ζ w')
+theorem isAdapted_u (hX : IsExchangeCore C u N ν h ζ w')
     (hγ : ∃ (γ : Fin C.r → ℕ) (n : ℤ), (∀ j, 1 ≤ γ j) ∧
       u = exchangeUnit C u N ν ^ n * ∏ j, ζ j ^ γ j) :
     IsAdapted (exchangeChart C u N ν h ζ w') u := by
@@ -280,14 +310,14 @@ theorem isAdapted_u (hX : IsExchangeData L C u N ν h ζ w')
   exact isAdapted_of_eq_mul_prod (C := exchangeChart C u N ν h ζ w') hz hz0 he (β := γ) hγ1 hu
 
 /-- Each monomial coordinate `z_i = ϖ^n ζ^β` of `C` is a monomial of the exchanged chart. -/
-theorem isMonomial_z (hX : IsExchangeData L C u N ν h ζ w') (i : Fin C.r) :
+theorem isMonomial_z (hX : IsExchangeCore C u N ν h ζ w') (i : Fin C.r) :
     IsMonomial (exchangeChart C u N ν h ζ w') (C.z i) := by
   obtain ⟨β, n, hz⟩ := hX.z_eq i
   exact isMonomial_of_eq_mul_prod (C := exchangeChart C u N ν h ζ w')
     (isUnitIn_zpow hX.isUnitIn_exchangeUnit n) (β := β) hz
 
 /-- Every monomial of `C` is a monomial of the exchanged chart. -/
-theorem isMonomial_of_isMonomial (hX : IsExchangeData L C u N ν h ζ w') {x : HahnSeries ℝ κ}
+theorem isMonomial_of_isMonomial (hX : IsExchangeCore C u N ν h ζ w') {x : HahnSeries ℝ κ}
     (hx : IsMonomial C x) : IsMonomial (exchangeChart C u N ν h ζ w') x := by
   have hR : C.ring ≤ (exchangeChart C u N ν h ζ w').ring :=
     ring_le_exchangeChart (C := C) (u := u) (N := N) (ν := ν) (h := h) (ζ := ζ) (w' := w')
@@ -298,7 +328,7 @@ theorem isMonomial_of_isMonomial (hX : IsExchangeData L C u N ν h ζ w') {x : H
     (isMonomial_prod hz0 _ fun i _ => isMonomial_zpow hz0 (hX.isMonomial_z i) _)
 
 /-- Every adapted monomial of `C` is an adapted monomial of the exchanged chart (step 9 of the proof of Lemma V). Since `z_1 ⋯ z_r = ϖ^n ζ^δ` with all `δ_j ≥ 1`, the quotient `ψ / (ζ_1 ⋯ ζ_r)` is `ψ / (z_1 ⋯ z_r)` times an element of `R♭`. -/
-theorem isAdapted (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h ζ w')
+theorem isAdapted (hC : IsMonomialChart L C) (hX : IsExchangeCore C u N ν h ζ w')
     {ψ : HahnSeries ℝ κ} (hψ : IsAdapted C ψ) : IsAdapted (exchangeChart C u N ν h ζ w') ψ := by
   have hR : C.ring ≤ (exchangeChart C u N ν h ζ w').ring :=
     ring_le_exchangeChart (C := C) (u := u) (N := N) (ν := ν) (h := h) (ζ := ζ) (w' := w')
@@ -319,6 +349,145 @@ theorem isAdapted (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h �
     rw [div_mul_div_comm, mul_comm ψ, mul_div_mul_left _ _ hP]
   rw [← heq]
   exact mul_mem (hR (hψ.2.2 h1)) hq
+
+/-- Each `z_i = ϖ^n ζ^β` lies in the ideal `(ζ)` of the exchanged chart, since some `β_j ≥ 1` as `|z_i| < 1`. -/
+theorem isInCoordIdeal_z (hC : IsMonomialChart L C) (hX : IsExchangeCore C u N ν h ζ w')
+    (i : Fin C.r) : IsInCoordIdeal ((C.exchangeBase (exchangeUnit C u N ν)
+      (h.eval (exchangeUnit C u N ν))).refine ζ w') (C.z i) := by
+  have hE : exchangeChart C u N ν h ζ w' =
+      (C.exchangeBase (exchangeUnit C u N ν) (h.eval (exchangeUnit C u N ν))).refine ζ w' :=
+    C.exchange_eq_refine _ _ _ _
+  have hunit : IsUnitIn ((C.exchangeBase (exchangeUnit C u N ν)
+      (h.eval (exchangeUnit C u N ν))).refine ζ w').ring (exchangeUnit C u N ν) := by
+    rw [← hE]
+    exact hX.isUnitIn_exchangeUnit
+  have hζR : ∀ j, ζ j ∈ ((C.exchangeBase (exchangeUnit C u N ν)
+      (h.eval (exchangeUnit C u N ν))).refine ζ w').ring := fun j =>
+    mem_localRing_of_mem (z_mem_refine_model (C := C.exchangeBase (exchangeUnit C u N ν)
+      (h.eval (exchangeUnit C u N ν))) (z' := ζ) (w' := w') j)
+  obtain ⟨β, n, hzi⟩ := hX.z_eq i
+  obtain ⟨j, hj⟩ : ∃ j, β j ≠ 0 := by
+    by_contra hne
+    push Not at hne
+    have h1 : absVal (C.z i) = 1 := by
+      rw [hzi]
+      simp [hne, hX.absVal_exchangeUnit]
+    exact (hC.absVal_z_lt_one i).ne h1
+  have hprod : ∏ l, ζ l ^ β l =
+      ζ j * (ζ j ^ (β j - 1) * ∏ l ∈ Finset.univ.erase j, ζ l ^ β l) := by
+    rw [← Finset.mul_prod_erase Finset.univ (fun l => ζ l ^ β l) (Finset.mem_univ j),
+      ← mul_assoc, ← pow_succ', Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.2 hj)]
+  rw [hzi, hprod, show ∀ a b c : HahnSeries ℝ κ, a * (b * c) = (a * c) * b by intros; ring]
+  exact (Monomialization.isInCoordIdeal_z (C := (C.exchangeBase (exchangeUnit C u N ν)
+    (h.eval (exchangeUnit C u N ν))).refine ζ w') j).mul_left
+    (mul_mem (isUnitIn_zpow hunit n).1 (mul_mem (pow_mem (hζR j) _)
+      (prod_mem fun l _ => pow_mem (hζR l) _)))
+
+/-- The residues of the ring of the exchanged chart are separable over `k(res w′)`. -/
+theorem residue_isSeparable_refine (hC : IsMonomialChart L C) (hX : IsExchangeCore C u N ν h ζ w')
+    {f : HahnSeries ℝ κ} (hf : f ∈ ((C.exchangeBase (exchangeUnit C u N ν)
+      (h.eval (exchangeUnit C u N ν))).refine ζ w').ring) :
+    IsSeparable (IntermediateField.adjoin k (Set.range fun l => residue (w' l))) (residue f) := by
+  have hA0 : ∀ a ∈ (C.exchangeBase (exchangeUnit C u N ν) (h.eval (exchangeUnit C u N ν))).model,
+      absVal a ≤ 1 := fun a ha =>
+    absVal_le_one_exchangeBase (C := C) (ϖ := exchangeUnit C u N ν)
+      (Y := h.eval (exchangeUnit C u N ν)) hC.model.2.2.2 hX.absVal_exchangeUnit.le ha
+  have hy1 : ∀ j, absVal
+      ((C.exchangeBase (exchangeUnit C u N ν) (h.eval (exchangeUnit C u N ν))).y j) < 1 := by
+    intro j
+    induction j using Fin.lastCases with
+    | last => rw [Chart.exchangeBase_y_last]; exact hX.minpoly.absVal_eval_lt_one
+    | cast j => rw [Chart.exchangeBase_y_castSucc]; exact hC.absVal_y_lt_one j
+  obtain ⟨f₀, hf₀, he⟩ := exists_residue_eq_refine hA0 hX.absVal_ζ_lt_one hy1 hf
+  rw [he]
+  obtain ⟨a, ha, s, hs, hs1, rfl⟩ := hf₀
+  have key : ∀ x ∈ (C.exchangeBase (exchangeUnit C u N ν) (h.eval (exchangeUnit C u N ν))).model,
+      residue x ∈ separableClosure
+        (IntermediateField.adjoin k (Set.range fun l => residue (w' l))) κ := by
+    intro x hx
+    induction hx using Algebra.adjoin_induction with
+    | mem x hx =>
+      rcases hx with hx | rfl
+      · exact mem_separableClosure_iff.2 (hX.residue_isSeparable x (mem_localRing_of_mem hx))
+      · exact mem_separableClosure_iff.2 hX.residue_isSeparable_unit
+    | algebraMap c =>
+      exact mem_separableClosure_iff.2
+        (hX.residue_isSeparable _ (mem_localRing_of_mem (C.model.algebraMap_mem c)))
+    | add x y _ _ hx hy =>
+      rw [residue_add]
+      exact add_mem hx hy
+    | mul x y hx' hy' hx hy =>
+      rw [residue_mul (hA0 x hx') (hA0 y hy')]
+      exact mul_mem hx hy
+  rw [residue_div (hA0 a ha) hs1]
+  exact mem_separableClosure_iff.1 (div_mem (key a ha) (key s hs))
+
+/-- `u` lies in the ring `R♭` of the exchanged chart: `u = ϖ^n ζ^γ`. -/
+theorem u_mem (hX : IsExchangeCore C u N ν h ζ w') : u ∈ (exchangeChart C u N ν h ζ w').ring := by
+  obtain ⟨γ, n, hu⟩ := hX.u_eq
+  have he : IsUnitIn (exchangeChart C u N ν h ζ w').ring (exchangeUnit C u N ν ^ n) :=
+    isUnitIn_zpow hX.isUnitIn_exchangeUnit n
+  have hm : exchangeUnit C u N ν ^ n * ∏ j, ζ j ^ γ j ∈ (exchangeChart C u N ν h ζ w').ring :=
+    mul_mem he.1 (prod_mem fun j _ => pow_mem (ζ_mem_exchangeChart_ring (C := C)
+    (u := u) (N := N) (ν := ν) (h := h) (ζ := ζ) (w' := w') j) (γ j))
+  rw [← hu] at hm
+  exact hm
+
+end IsExchangeCore
+
+namespace IsExchangeData
+
+variable {L : IntermediateField k (HahnSeries ℝ κ)}
+
+/-- `ϖ = u^N / z^ν` is a unit of the ring `R♭` of the exchanged chart (`IsExchangeCore.isUnitIn_exchangeUnit`). -/
+theorem isUnitIn_exchangeUnit (hX : IsExchangeData L C u N ν h ζ w') :
+    IsUnitIn (exchangeChart C u N ν h ζ w').ring (exchangeUnit C u N ν) :=
+  hX.toCore.isUnitIn_exchangeUnit
+
+/-- `u` is a monomial of the exchanged chart (`IsExchangeCore.isMonomial_u`). -/
+theorem isMonomial_u (hX : IsExchangeData L C u N ν h ζ w') :
+    IsMonomial (exchangeChart C u N ν h ζ w') u :=
+  hX.toCore.isMonomial_u
+
+/-- `u` is an adapted monomial of the exchanged chart when all `γ_j ≥ 1` (`IsExchangeCore.isAdapted_u`). -/
+theorem isAdapted_u (hX : IsExchangeData L C u N ν h ζ w')
+    (hγ : ∃ (γ : Fin C.r → ℕ) (n : ℤ), (∀ j, 1 ≤ γ j) ∧
+      u = exchangeUnit C u N ν ^ n * ∏ j, ζ j ^ γ j) :
+    IsAdapted (exchangeChart C u N ν h ζ w') u :=
+  hX.toCore.isAdapted_u hγ
+
+/-- Each monomial coordinate of `C` is a monomial of the exchanged chart (`IsExchangeCore.isMonomial_z`). -/
+theorem isMonomial_z (hX : IsExchangeData L C u N ν h ζ w') (i : Fin C.r) :
+    IsMonomial (exchangeChart C u N ν h ζ w') (C.z i) :=
+  hX.toCore.isMonomial_z i
+
+/-- Every monomial of `C` is a monomial of the exchanged chart (`IsExchangeCore.isMonomial_of_isMonomial`). -/
+theorem isMonomial_of_isMonomial (hX : IsExchangeData L C u N ν h ζ w') {x : HahnSeries ℝ κ}
+    (hx : IsMonomial C x) : IsMonomial (exchangeChart C u N ν h ζ w') x :=
+  hX.toCore.isMonomial_of_isMonomial hx
+
+/-- Every adapted monomial of `C` is an adapted monomial of the exchanged chart (`IsExchangeCore.isAdapted`). -/
+theorem isAdapted (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h ζ w')
+    {ψ : HahnSeries ℝ κ} (hψ : IsAdapted C ψ) : IsAdapted (exchangeChart C u N ν h ζ w') ψ :=
+  hX.toCore.isAdapted hC hψ
+
+/-- Each `z_i` lies in the ideal `(ζ)` of the exchanged chart (`IsExchangeCore.isInCoordIdeal_z`). -/
+theorem isInCoordIdeal_z (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h ζ w')
+    (i : Fin C.r) : IsInCoordIdeal ((C.exchangeBase (exchangeUnit C u N ν)
+      (h.eval (exchangeUnit C u N ν))).refine ζ w') (C.z i) :=
+  hX.toCore.isInCoordIdeal_z hC i
+
+/-- The residues of the ring of the exchanged chart are separable over `k(res w′)` (`IsExchangeCore.residue_isSeparable_refine`). -/
+theorem residue_isSeparable_refine (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h ζ w')
+    {f : HahnSeries ℝ κ} (hf : f ∈ ((C.exchangeBase (exchangeUnit C u N ν)
+      (h.eval (exchangeUnit C u N ν))).refine ζ w').ring) :
+    IsSeparable (IntermediateField.adjoin k (Set.range fun l => residue (w' l))) (residue f) :=
+  hX.toCore.residue_isSeparable_refine hC hf
+
+/-- `u` lies in the ring `R♭` of the exchanged chart (`IsExchangeCore.u_mem`). -/
+theorem u_mem (hX : IsExchangeData L C u N ν h ζ w') : u ∈ (exchangeChart C u N ν h ζ w').ring :=
+  hX.toCore.u_mem
+
 
 /-- The model `A[ϖ][ζ]` of the exchanged chart, as a refinement, is an affine model of `L(u)`. -/
 theorem isAffineModelIn (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h ζ w') :
@@ -378,78 +547,6 @@ theorem isAffineModelIn (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N 
         (prod_mem fun j _ => pow_mem (IntermediateField.subset_adjoin k _ (hζA j)) _)
     rw [← hu] at key
     exact exists_div_of_le_adjoin (adjoinTuple_le_adjoin hC.model hBA key) hf
-
-/-- Each `z_i = ϖ^n ζ^β` lies in the ideal `(ζ)` of the exchanged chart, since some `β_j ≥ 1` as `|z_i| < 1`. -/
-theorem isInCoordIdeal_z (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h ζ w')
-    (i : Fin C.r) : IsInCoordIdeal ((C.exchangeBase (exchangeUnit C u N ν)
-      (h.eval (exchangeUnit C u N ν))).refine ζ w') (C.z i) := by
-  have hE : exchangeChart C u N ν h ζ w' =
-      (C.exchangeBase (exchangeUnit C u N ν) (h.eval (exchangeUnit C u N ν))).refine ζ w' :=
-    C.exchange_eq_refine _ _ _ _
-  have hunit : IsUnitIn ((C.exchangeBase (exchangeUnit C u N ν)
-      (h.eval (exchangeUnit C u N ν))).refine ζ w').ring (exchangeUnit C u N ν) := by
-    rw [← hE]
-    exact hX.isUnitIn_exchangeUnit
-  have hζR : ∀ j, ζ j ∈ ((C.exchangeBase (exchangeUnit C u N ν)
-      (h.eval (exchangeUnit C u N ν))).refine ζ w').ring := fun j =>
-    mem_localRing_of_mem (z_mem_refine_model (C := C.exchangeBase (exchangeUnit C u N ν)
-      (h.eval (exchangeUnit C u N ν))) (z' := ζ) (w' := w') j)
-  obtain ⟨β, n, hzi⟩ := hX.z_eq i
-  obtain ⟨j, hj⟩ : ∃ j, β j ≠ 0 := by
-    by_contra hne
-    push Not at hne
-    have h1 : absVal (C.z i) = 1 := by
-      rw [hzi]
-      simp [hne, hX.absVal_exchangeUnit]
-    exact (hC.absVal_z_lt_one i).ne h1
-  have hprod : ∏ l, ζ l ^ β l =
-      ζ j * (ζ j ^ (β j - 1) * ∏ l ∈ Finset.univ.erase j, ζ l ^ β l) := by
-    rw [← Finset.mul_prod_erase Finset.univ (fun l => ζ l ^ β l) (Finset.mem_univ j),
-      ← mul_assoc, ← pow_succ', Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.2 hj)]
-  rw [hzi, hprod, show ∀ a b c : HahnSeries ℝ κ, a * (b * c) = (a * c) * b by intros; ring]
-  exact (Monomialization.isInCoordIdeal_z (C := (C.exchangeBase (exchangeUnit C u N ν)
-    (h.eval (exchangeUnit C u N ν))).refine ζ w') j).mul_left
-    (mul_mem (isUnitIn_zpow hunit n).1 (mul_mem (pow_mem (hζR j) _)
-      (prod_mem fun l _ => pow_mem (hζR l) _)))
-
-/-- The residues of the ring of the exchanged chart are separable over `k(res w′)`. -/
-theorem residue_isSeparable_refine (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h ζ w')
-    {f : HahnSeries ℝ κ} (hf : f ∈ ((C.exchangeBase (exchangeUnit C u N ν)
-      (h.eval (exchangeUnit C u N ν))).refine ζ w').ring) :
-    IsSeparable (IntermediateField.adjoin k (Set.range fun l => residue (w' l))) (residue f) := by
-  have hA0 : ∀ a ∈ (C.exchangeBase (exchangeUnit C u N ν) (h.eval (exchangeUnit C u N ν))).model,
-      absVal a ≤ 1 := fun a ha =>
-    absVal_le_one_exchangeBase (C := C) (ϖ := exchangeUnit C u N ν)
-      (Y := h.eval (exchangeUnit C u N ν)) hC.model.2.2.2 hX.absVal_exchangeUnit.le ha
-  have hy1 : ∀ j, absVal
-      ((C.exchangeBase (exchangeUnit C u N ν) (h.eval (exchangeUnit C u N ν))).y j) < 1 := by
-    intro j
-    induction j using Fin.lastCases with
-    | last => rw [Chart.exchangeBase_y_last]; exact hX.minpoly.absVal_eval_lt_one
-    | cast j => rw [Chart.exchangeBase_y_castSucc]; exact hC.absVal_y_lt_one j
-  obtain ⟨f₀, hf₀, he⟩ := exists_residue_eq_refine hA0 hX.absVal_ζ_lt_one hy1 hf
-  rw [he]
-  obtain ⟨a, ha, s, hs, hs1, rfl⟩ := hf₀
-  have key : ∀ x ∈ (C.exchangeBase (exchangeUnit C u N ν) (h.eval (exchangeUnit C u N ν))).model,
-      residue x ∈ separableClosure
-        (IntermediateField.adjoin k (Set.range fun l => residue (w' l))) κ := by
-    intro x hx
-    induction hx using Algebra.adjoin_induction with
-    | mem x hx =>
-      rcases hx with hx | rfl
-      · exact mem_separableClosure_iff.2 (hX.residue_isSeparable x (mem_localRing_of_mem hx))
-      · exact mem_separableClosure_iff.2 hX.residue_isSeparable_unit
-    | algebraMap c =>
-      exact mem_separableClosure_iff.2
-        (hX.residue_isSeparable _ (mem_localRing_of_mem (C.model.algebraMap_mem c)))
-    | add x y _ _ hx hy =>
-      rw [residue_add]
-      exact add_mem hx hy
-    | mul x y hx' hy' hx hy =>
-      rw [residue_mul (hA0 x hx') (hA0 y hy')]
-      exact mul_mem hx hy
-  rw [residue_div (hA0 a ha) hs1]
-  exact mem_separableClosure_iff.1 (div_mem (key a ha) (key s hs))
 
 /-- The exchanged chart is a monomial chart of `L(u)` (Lemma V, steps 3 to 8 of the proof). -/
 theorem isMonomialChart (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h ζ w') :
@@ -676,17 +773,6 @@ end IsExchangeData
 namespace IsExchangeData
 
 variable {L : IntermediateField k (HahnSeries ℝ κ)}
-
-/-- `u` lies in the ring `R♭` of the exchanged chart: `u = ϖ^n ζ^γ`. -/
-theorem u_mem (hX : IsExchangeData L C u N ν h ζ w') : u ∈ (exchangeChart C u N ν h ζ w').ring := by
-  obtain ⟨γ, n, hu⟩ := hX.u_eq
-  have he : IsUnitIn (exchangeChart C u N ν h ζ w').ring (exchangeUnit C u N ν ^ n) :=
-    isUnitIn_zpow hX.isUnitIn_exchangeUnit n
-  have hm : exchangeUnit C u N ν ^ n * ∏ j, ζ j ^ γ j ∈ (exchangeChart C u N ν h ζ w').ring :=
-    mul_mem he.1 (prod_mem fun j _ => pow_mem (ζ_mem_exchangeChart_ring (C := C)
-    (u := u) (N := N) (ν := ν) (h := h) (ζ := ζ) (w' := w') j) (γ j))
-  rw [← hu] at hm
-  exact hm
 
 /-- Monomial denominators for the exchanged chart (step 9 of the proof of Lemma V): if `C` has monomial denominators over `A`, then `C♭` has monomial denominators over `A[u]`. The elements `t` with `t b ∈ A[u]` for a monomial `b ∈ A[u]` of `C♭` form a subalgebra, which contains the model of `C` and the elements `z_i^{±1}` and `u^{±1}`, hence `ζ_j = z^p u^q` and `ϖ = u^N / z^ν`. For `f = a / s` with `|s| = 1`, the denominator for `a` times `s` times the denominator for `s` works, since `s` is a unit of `R♭`. -/
 theorem hasMonomialDenominators (hC : IsMonomialChart L C)
