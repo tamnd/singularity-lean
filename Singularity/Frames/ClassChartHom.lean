@@ -125,6 +125,7 @@ def posMonoid : Submonoid F[T;T⁻¹] where
     rw [show (⟨_, hPB (P.mul_mem h h')⟩ : B) = ⟨_, hPB h⟩ * ⟨_, hPB h'⟩ from rfl, map_mul, map_mul]
     exact mul_pos hpos hpos'
 
+omit [IsLocalRing S] in
 theorem posMonoid_le : posMonoid Φ w hPB ≤ P.toSubmonoid := fun _ h => h.1
 
 /-- **A homogeneous contraction of the maximal ideal.** Let `Φ : B → S` map to a local ring with
@@ -257,7 +258,7 @@ theorem isHomogeneousPrime_chartPrime (hD : IsGraded D) (hw : ∀ s, w s < 1 ↔
         rw [Ch.chartRegularMap_monoPoly q j (monoid_le_chartMonoid Ch.chart q j (q j).2)]
         exact congrArg φ (Subtype.ext (Ch.chart.locMono_coe (q j)))
       rw [show (⟨_, R.pow_mem hqR N⟩ : R) = ⟨_, hqR⟩ ^ N from
-        Subtype.ext (SubmonoidClass.coe_pow _ _).symm, map_pow, map_pow, hq]
+        Subtype.ext (SubmonoidClass.coe_pow (⟨_, hqR⟩ : R) N).symm, map_pow, map_pow, hq]
       exact pow_pos hj N
     · rw [← Ch.monoPoly_nsmul, ← Ch.monoPoly_add]
       exact hQG ⟨_, hN⟩
