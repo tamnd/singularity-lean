@@ -105105,6 +105105,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Start data, fibre systems and a curve from a flow that is not visible give (Inv), through hasSeparatingFlow_of_curveSetting. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_isRoot_valuation_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit substitutions of universal fibres. Over an algebraically closed valued field, a polynomial whose constant term is at most some coefficient of positive degree in absolute value has a root in the closed unit disc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsUnitSubst
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit substitutions of universal fibres. A unit substitution: integral series without constant terms with an integral inverse for substitution. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsUniversalFibre.unitSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit substitutions of universal fibres. Item E1: a unit substitution keeps a universal fibre universal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsUniversalFibre.exists_coeff_ge
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit substitutions of universal fibres. Item E2: each coefficient of a contractive fibre in an isometric extension is bounded by some coefficient of a universal fibre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_coeff_subst_shearSubst_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit substitutions of universal fibres. Item E4: the shear X_l to X_l + s X^mu with an integral s places a value in a coefficient, in every characteristic. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_isUnitSubst_coeff_subst_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit substitutions of universal fibres. Item E5: over an algebraically closed field, a value at most a coefficient in absolute value is a coefficient after a unit substitution, with at least two variables or a bound at (e+1) v. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HasTwistBL
       kind: definition
       status: proved
