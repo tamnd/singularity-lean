@@ -1723,6 +1723,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: every finite family of the image of K lies in the K prime span of a family of the ring of the curve with absolute values at most 1 that is orthonormal over K prime. The members have absolute value 1, which needs every value to be a value of K prime; the field P0 inside K prime is onto all values.'
+    - name: Singularity.Polydisc.unitNorm_subst_map_of_isUnitPolydiscAutomorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: moving the coefficients of a bounded series by an isometry and substituting an automorphism of the closed unit polydisc without constant terms keeps the series bounded and keeps its sup norm.'
+    - name: Singularity.Polydisc.IsUnitBounded.sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: differences of bounded series are bounded.'
+    - name: Singularity.Arc.CurveSetting.taylorK'
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: the Taylor map of K prime in the orthonormal p-basis u, with values in power series over P in the base variables.'
+    - name: Singularity.Arc.CurveSetting.constantCoeff_taylorK'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: the Taylor map of K prime has constant terms the identity.'
+    - name: Singularity.Arc.CurveSetting.valuation_coeff_taylorK'_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: the coefficients of the Taylor map of K prime are at most the absolute value.'
+    - name: Singularity.Arc.CurveSetting.isUnitBounded_taylorK'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: the Taylor series of an element of K prime are bounded.'
+    - name: Singularity.Arc.CurveSetting.surjective_comap_K'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: the absolute value of K prime takes all values, since the field P0 inside K prime does.'
+    - name: Singularity.Arc.GenericFrameSetting.taylor_K'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: on K prime, the Taylor map of the ring of the curve is the Taylor map of K prime with the base series substituted.'
+    - name: Singularity.Arc.GenericFrameSetting.isUnitBounded_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: the Taylor series of an element y of the ring of the curve are bounded with sup norm at most the absolute value of y.'
+    - name: Singularity.Arc.GenericFrameSetting.eq_zero_of_sum_subst_base_mul_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: a sum of the Taylor series of a family orthonormal over K prime with absolute values at most 1, with bounded coefficients in the base series, vanishes only when every coefficient does.'
+    - name: Singularity.Arc.GenericFrameSetting.unitNorm_le_of_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: the coefficients in the base series of a series over the Taylor series of a family orthonormal over K prime with absolute values at most 1 have sup norm at most the sup norm of the series.'
+    - name: Singularity.Arc.GenericFrameSetting.subst_map_subst_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: moving by an automorphism h and substituting the first series of a pair induced by h takes a series in the base series to the series twisted by h and the second series, in the base series.'
+    - name: Singularity.Arc.GenericFrameSetting.subst_map_taylor_K'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: moving by h and substituting the first series of an induced pair takes the Taylor series of an element of K prime to its twisted Taylor series in the base series.'
     - name: Singularity.Polydisc.HasValuedSum
       kind: definition
       status: proved
