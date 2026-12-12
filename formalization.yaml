@@ -105657,3 +105657,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a homogeneous centre, ring level (comment 7649392215): Let D_y have characteristic p, a homogeneous chart with the lifting property for lifts b of an absolute p-basis, and a log Taylor map tau. Let Theta be a scaled translation with constant term the identity that fixes the parameters and the lifts, with slope r / s, where r is nonzero, s is a nonzerodivisor, tau(r) = r U for a unit U and tau(s) = s V. If the Gauss value of Theta_k(f) at the monomial valuation of every positive form is at most the value of Tc_tau(J), for every f in J, then every coefficient of Theta maps the integral closure of Tc_tau(J) into itself. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.map_zpow_of_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, Lemma B, flow units and the induction step on wall models: A ring map phi from K to K[[X]] with phi(t) = t for some t != 0 fixes every integer power of t. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsWallModel.mem_unitDegrees_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, Lemma B, flow units and the induction step on wall models: Let (D, y, e) be a wall model of the stalk of Z at z and theta_j a grading preserving flow of A_T, acting on K_S through a flow theta_i of A_S and fixing t_v, lifted to theta^Z along iota. If c t^d is a fraction of D with a homogeneous denominator and F = g^(N m) theta^Z_m(e(c t^d)) is a unit, with g a generator of the boundary at rho z, then d lies in H_y. The translation of t_v is handled by the automatic bound on the link. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsWallModel.isFrac_of_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, Lemma B, flow units and the induction step on wall models: Let (D, y, e) be a wall model at sigma z'' over rho and (D'', y'', e'') a wall model at z'' over sigma then rho, with maps iota, iota'' of function fields compatible with the stalks. Every fraction c t^d of D with a homogeneous denominator is such a fraction of D'', and the stalk map of sigma sends the one to the other. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsWallModel.unitDegrees_le_of_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, Lemma B, flow units and the induction step on wall models: Under the hypotheses of isFrac_of_comp, the group H_y of weights of homogeneous units is contained in H_{y''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsWallModel.unitDegrees_le_of_isNormalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, Lemma B, flow units and the induction step on wall models: For normalized blowups rho, rho'' along ideals with nowhere dense support and sigma with sigma then rho = rho'', a wall model at sigma z'' over rho and one at z'' over rho'' satisfy H_y contained in H_{y''}. Axioms: propext, Classical.choice, Quot.sound.'
