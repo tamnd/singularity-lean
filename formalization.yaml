@@ -106693,3 +106693,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item DS.4c, (DS.4c) PR 8b2a of the plan for P2, Input 1 at the ring level: for a domain graded by Z^r and a homogeneous ideal I, the integral closure of I^m is homogeneous, through a coarsening along a map Z^r to Z injective on the support. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isHomogeneous_iff_isGradedBy
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item DS.4c, (DS.4c) PR 8b2b of the plan for P2: for an injective ring map phi from R to a field graded by independent subgroups K_l and a grading of R with R_l the preimage of K_l, an ideal of R is homogeneous exactly when its image is graded by the K_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isGradedBy_map_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item DS.4c, (DS.4c) PR 8b2b of the plan for P2, Input 1: if phi is injective, phi(R) and phi(I) are graded by an independent multiplicative family K_l, then the image of the integral closure of I^m is graded; the preimages of the K_l make R a graded ring (gradedRingWeightComap). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsInvariant.integralClosurePowSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item DS.4c, (DS.4c) PR 8b2b of the plan for P2, Input 1: the integral closure of the powers of an invariant ideal sheaf of a link frame are invariant. Axioms: propext, Classical.choice, Quot.sound.'
