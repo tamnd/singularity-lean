@@ -1787,6 +1787,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, transports part 1: if the image of an element of K is a combination over K prime of images of elements of K that are linearly independent over K prime, then twisting by an isometry h and a pair induced by h fixes the Taylor series of every coefficient.'
+    - name: Singularity.Arc.GenericFrameSetting.unitNorm_subst_map_taylorK'_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step 5, Lemma SB: for every generic frame setting, an isometry h fixing the image of K and a pair (tau, sigma) induced by h, the twist sigma(h(T(kappa))) of the Taylor series of kappa in K prime differs from T(kappa) by a bounded series of sup norm at most |kappa - eta(g)| for every g in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.valuation_coeff_subst_map_taylorK'_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step 5, Lemma SB coefficientwise: every coefficient of sigma(h(T(kappa))) - T(kappa) is at most |kappa - eta(g)| for every g in K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.HasValuedSum
       kind: definition
       status: proved
