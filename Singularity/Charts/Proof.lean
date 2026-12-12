@@ -93,6 +93,7 @@ import Singularity.Charts.Proof.TightRecentre
 import Singularity.Charts.Proof.ResidueRelation
 import Singularity.Charts.Proof.GoodRadius
 import Singularity.Charts.Proof.ChartAscent
+import Singularity.Charts.Proof.ShiftChart
 
 /-!
 # The proof of Statement C
@@ -190,4 +191,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.ResidueRelation`: part 2 of the good radius in the induction step of Statement C (item SC9). Over a monomial chart, residues are algebraic over `k[w̄]`, a power of `g ≠ 0` times a monomial in `z` has the absolute value of another monomial, and a `k`-algebra map `Q` that fixes `w`, does not increase absolute values and multiplies `G` by `V` gives a polynomial `ψ` with a top coefficient and `|ψ(V)| < 1`.
 * `Singularity.Charts.Proof.GoodRadius`: part 3 of the good radius in the induction step of Statement C (item SC9). A translation along a non-monomial coordinate `y_j` of a monomial chart, norm-nonincreasing at `0 < ρ < 1`, has no witness of tightness in the ring of the chart, so a formal flow that is such a translation, with `|y_j|` below the cap, has radius below the cap and is not tight there.
 * `Singularity.Charts.Proof.ChartAscent`: part 4 of the good radius in the induction step of Statement C (item SC9). The charts built when local monomialization ascends from `L` to `L(b)` along a finite Gauss tuple `b` keep the non-monomial coordinates `y` of a monomial chart `D` of `L`, and their coordinates `z` and `w` lie in `k(z_D, w_D, b)`. So the field `K₀(T)` of a configuration has a monomial chart that extends a monomial chart of `K₀` along `T`.
+* `Singularity.Charts.Proof.ShiftChart`: part 5 of the good radius in the induction step of Statement C (item SC9). For a configuration with `cork(K₀) > 0` over an F-finite field, a monomial chart `C` of `K₀(T)` that extends a monomial chart `D` of `K₀` along `T` has a coordinate `y_j` of `D`, and the coordinate translation of `D` along `y_j`, extended to `K₀(T)` so that it fixes `T`, is the coordinate translation of `C` along `y_j`: it fixes `k(z_D, w_D, T)`, which contains the coordinates `z` and `w` of `C`. Its restriction to `K₀` has a polynomial model.
 -/

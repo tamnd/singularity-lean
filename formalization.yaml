@@ -107481,6 +107481,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC9, the good radius). The field K0(T) of a configuration with isometric allowed automorphisms has a monomial chart that extends a monomial chart of K0 along T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_ofAmbient_eq_C_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). A k-algebra map alpha from L to L[[X]] that fixes every element of a set s with k(s) inside L fixes every element of k(s). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsConfiguration.exists_shiftChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). The shift chart: for a configuration X with isometric allowed automorphisms and cork(K0) > 0, over an F-finite field k, there are a monomial chart C of K = K0(T), a non-monomial coordinate y_j of C, a formal flow F of K that is the coordinate translation of C along y_j with |y_j| below its cap, and a formal flow F0 of K0 with a polynomial model, such that F fixes each T_i and has the coefficients of F0 on K0. The hypothesis that k is F-finite is added to the stated signature, as Lemma 20.1.8(b) needs it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.BethPoint.rpowPos_rpowPos_of_mul_eq_one
       kind: theorem
       status: proved
