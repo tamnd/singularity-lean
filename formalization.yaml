@@ -108237,3 +108237,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC2b). An isometric automorphism fixing k and the a_i and stable at a monomial chart C, with (g(u) - u) / z^nu in H(C, a), is stable at the linear first level exchangeChart C u 1 nu (X - l) z w prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.coeff_rename_equiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step 5a, the generic frame setting of a level: the coefficient of u in a power series renamed along a bijection e is the coefficient of u renamed back along e⁻¹. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.unitNorm_rename_equiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step 5a, the generic frame setting of a level: renaming the variables of a power series along a bijection keeps the sup norm on the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitBounded.rename_equiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step 5a, the generic frame setting of a level: renaming the variables of a power series along a bijection keeps boundedness on the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasSubst_comp_equiv_symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step 5a, the generic frame setting of a level: a family of power series that can be substituted can still be substituted after its index is renamed along a bijection. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.subst_rename_equiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step 5a, the generic frame setting of a level: substituting a ∘ e⁻¹ into a power series renamed along a bijection e is substituting a into the series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitPolydiscAutomorphism.rename_equiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step 5a, the generic frame setting of a level: renaming the variables and the index of a unit polydisc automorphism along a bijection gives a unit polydisc automorphism (the linear part is reindexed, so its determinant does not change). The axioms are propext, Classical.choice and Quot.sound.'
