@@ -107289,6 +107289,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3). The twisted form used by Lemma AB: if each word column times a unit of tau-degree 0 with inverse of tau-degree 0 is the word in the untwisted letters, and the ranks of the word columns and of the units are at most R and e, then every word column has tau-degree at most (R + e) n d_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.IsRatFamily
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3, rational letters). A rational family: where a polynomial h over K_0 does not vanish, its coordinates are fixed polynomials over K_0 divided by powers of h; its degree is bounded; and each of its values is taken at a point where h does not vanish. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.isRatFamily_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3, rational letters). The polynomial families are the rational families with denominator 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.eq_zero_of_aeval_eq_zero_of_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3, rational letters). Density: over an infinite field, a polynomial over K_0 that vanishes at every point where a nonzero polynomial h does not vanish is zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.exists_mul_pow_eq_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3, rational letters). Clearing denominators: if x_i h(b)^(k_i) = P_i(b) for every i, then for each polynomial F over K_0 some power of h(b) times F(x) is a fixed polynomial in b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.vanishingIdeal_isPrime_of_isRatFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3, rational letters). Over an infinite field the vanishing ideal of a rational family is prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.isRatFamily_wordFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3, rational letters). Words in rational letters with denominator h are rational families, with the product of h over the positions of the word as denominator. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.isRatFamily_patch
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3, rational letters). Letters given where h does not vanish, with rational coordinates and bounded degree there, become rational families after replacing their other values by the value at a point where h does not vanish. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.vanishingIdeal_patch_of_isPolyFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3, rational letters). Density for polynomial families: restricting a polynomial family to the points where a nonzero polynomial h does not vanish does not change its vanishing ideal, hence not its rank. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.BoundaryFrame.OrbitDegLE
       kind: definition
       status: proved
