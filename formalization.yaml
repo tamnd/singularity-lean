@@ -107009,3 +107009,47 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the degree count of the commutative case, PR F2). A product of one element from each of r families, the cocycle having degree at most D t on family t, has degree at most the sum of the D t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_prod_add_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns T1 T2 R0 prime, node: Statement C). Volume 10, Section 21.3, translation within the separation radii: moving omega by eta does not increase a product of factors omega - r when |eta| is at most |omega - r| for every r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval_add_le_of_roots
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns T1 T2 R0 prime, node: Statement C). Volume 10, Section 21.3, translation within the separation radii: with kappa algebraically closed, moving omega by eta does not increase the value of a polynomial over Omega when |eta| is at most the distance from omega to each root. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.aeval_map_inclusion
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns T1 T2 R0 prime, node: Statement C). Volume 10, Section 21.3, translation within the separation radii: reading a polynomial over E as one over a larger subfield F does not change its values. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_le_aeval_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns T1 T2 R0 prime, node: Statement C). Volume 10, Section 21.3, translation within the separation radii: the lower bound of T1: |P(z + Y)| is at least |P(z)| for P over the algebraic hull of C, for Y a Gauss tuple over the algebraic hull of C(z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_add_le_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns T1 T2 R0 prime, node: Statement C). Volume 10, Section 21.3, translation within the separation radii: the upper bound of T1: |P(z + Y)| is at most |P(z)| for P over the algebraic hull of C, when the radii of Y are at most the separation radii of z, moving one coordinate at a time with the Gauss step at each root. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isometric_translate_algHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns T1 T2 R0 prime, node: Statement C). Volume 10, Section 21.3, translation within the separation radii: T1 over the algebraic hull of C: |P(z + Y)| = |P(z)| for every polynomial P over the hull. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isometric_translate
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns T1 T2 R0 prime, node: Statement C). Volume 10, Section 21.3, translation within the separation radii: T1: if the radii of the Gauss tuple Y over the algebraic hull of C(z) are at most the separation radii of z, then |P(z + Y)| = |P(z)| for every polynomial P over C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_add_sub_le_distance
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns T1 T2 R0 prime, node: Statement C). Volume 10, Section 21.3, translation within the separation radii: T2 prime: under the hypotheses of T1, |P(z + Y) - P(z)| is at most the distance from P(z) to the algebraic hull of C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_sub_le_distance_algHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns T1 T2 R0 prime, node: Statement C). Volume 10, Section 21.3, translation within the separation radii: T2: two isometric ring maps of Omega that agree on the algebraic hull of E move x apart by at most the distance from x to that hull. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.distance_eq_zero_iff_mem_limitClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns T1 T2 R0 prime, node: Statement C). Volume 10, Section 21.3, translation within the separation radii: the distance from a subfield L is 0 exactly at the elements of the limit closure of L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.sepRadius_pos_of_minimal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns T1 T2 R0 prime, node: Statement C). Volume 10, Section 21.3, translation within the separation radii: R0 prime: if for each i some element of E(z) has positive distance from the algebraic hull of E(z_j : j not i), every separation radius is positive. The axioms are propext, Classical.choice and Quot.sound.'
