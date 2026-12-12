@@ -105029,6 +105029,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). (P2): for the raw data of start data, the images of the orthonormal p-basis u of K'' and b0 = zeta(X) form an orthonormal p-basis of Kb. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.flowSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). The ring map of power series that applies a ring map theta from R to R[[X]] to each coefficient and collects along the variable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.flowAt
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). The flow f(X) to the sum of psi_l(a_m) s^l X^(l + m) of a ring map psi at a time s, a ring map of power series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.flowAt_flowAt_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). For a ring map psi with constant terms the identity that satisfies the iteration law, the flows at times s and -s are inverse. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.StartData.backEval
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). The flow of the line flow at time -1 on the bounded series over K'', followed by zeta: an isometric evaluation that sends a constant x to kappa(x) and X to b0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.StartData.Kb
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). The closure Kb of start data: the closure of the quotients of the values of zeta on the bounded series with coefficients in K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.StartData.us
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). The family of Kb given by the elements kappa(u_i), the base basis moved back to time -b0, and b0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.StartData.isOrthonormalPBasis_us
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). (P3): for start data, the elements kappa(u_i) and b0 form an orthonormal p-basis of Kb. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.eq_C_of_isAbsolutePBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). A ring map from a field of characteristic p to power series, with given constant terms and constant on a p-basis, is constant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.StartData.eq_C_of_eq_C_us
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). (Anchor): a ring map from Kb to power series over E with constant terms the identity that is constant on the elements kappa(u_i) and on b0 is constant on Kb. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.startField
       kind: definition
       status: proved
