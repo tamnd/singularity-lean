@@ -107497,6 +107497,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3, rational letters). Density for polynomial families: restricting a polynomial family to the points where a nonzero polynomial h does not vanish does not change its vanishing ideal, hence not its rank. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.vanishingIdeal_prodFamily_le_rat
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3, rational letters). Propagation for a rational family F: if the vanishing ideal of the second family is contained in that of the first, then the same holds for their products with F, by clearing denominators with a power of h and density on the points where h does not vanish. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.vanishingIdeal_blockWord_eq_of_polyRank_le_rat
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3, rational letters). For rational letters with value 1 at 0, equal rank of the block words of lengths m and m + 1 gives equal vanishing ideals. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.vanishingIdeal_blockWord_eq_of_eq_rat
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3, rational letters). For rational letters, one equality of the vanishing ideals of consecutive block words gives equality for all longer block words. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.exists_absorbing_rat
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3, rational letters). P3 for rational letters with a common denominator h and value 1 at 0: under a uniform rank bound R, some block word of length m <= R is absorbing and every word has tau-degree at most m n d_0. With h = 1 this is exists_absorbing. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.BoundaryFrame.OrbitDegLE
       kind: definition
       status: proved
