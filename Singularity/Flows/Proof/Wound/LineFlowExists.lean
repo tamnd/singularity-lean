@@ -288,7 +288,7 @@ theorem exists_baseFlow (lam : Y.T.K') (hlam : (lam : P) ∈ Y.T.P₀)
     rw [hφ]
     exact (add_sub_cancel _ _).symm
   have hΘsubst : ∀ g, Θ g = subst φ (Y.tay' g) := fun g => by
-    rw [Y.tay'_eq_taylorMap]
+    rw [Y.tay'_eq_taylorMap_u]
     exact (Y.T.isOrthonormalPBasis_u.1.1.isRingPBasis).eq_subst_taylorMap Y.T.K'.subtype hφ0
       hΘ0 hΘu g
   have hlamC : Y.tay' lam = C (lam : P) :=

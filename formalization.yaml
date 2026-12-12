@@ -105357,7 +105357,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). Over a state frame, the matrix of the linear Taylor coefficients of the v_m in KKj is invertible, since xi is isometric. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Model.LevelData.tay'_eq_taylorMap
+    - name: Singularity.Model.LevelData.tay'_eq_taylorMap_u
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The Taylor map tay'' of K'' is the Taylor map of its orthonormal p-basis u. The axioms are propext, Classical.choice and Quot.sound.'

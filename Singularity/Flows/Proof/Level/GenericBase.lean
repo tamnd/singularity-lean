@@ -241,7 +241,7 @@ theorem det_coeff_tayj_base_ne_zero [CharP K p] [CharP Y.P₀ p] [PerfectRing Y.
 variable [CharP P p] [CharP Y.T.K' p]
 
 /-- The Taylor map `tay'` of `K'` is the Taylor map of the `p`-basis `u` of `K'`. -/
-theorem tay'_eq_taylorMap :
+theorem tay'_eq_taylorMap_u :
     Y.tay' = (Y.T.isOrthonormalPBasis_u.1.1.isRingPBasis).taylorMap Y.T.K'.subtype :=
   (Y.T.isOrthonormalPBasis_u.1.1.isRingPBasis).eq_taylorMap Y.T.K'.subtype Y.constantCoeff_tay'
     Y.tay'_u
@@ -262,7 +262,7 @@ theorem det_coeff_tay'_base_ne_zero [CharP K p] [CharP Y.P₀ p] [PerfectRing Y.
   have h1 : ∀ i, θ (Y.T.u i) = C (Y.T.K'.subtype (Y.T.u i)) + c i := fun i => by
     simp only [c, Subfield.coe_subtype, add_sub_cancel]
   have hθ := hx.eq_subst_taylorMap Y.T.K'.subtype hc h0 h1
-  rw [← Y.tay'_eq_taylorMap] at hθ
+  rw [← Y.tay'_eq_taylorMap_u] at hθ
   have hG : (Matrix.of fun m i : Fin j => coeff (Finsupp.single (Fin.castLE hj i) 1)
       (Y.tayj (Subfield.inclusion Y.K'_le_KKj (Y.baseK' m)))) =
       (Matrix.of fun m i : Fin j => coeff (Finsupp.single i 1) (Y.tay' (Y.baseK' m))) *
@@ -286,7 +286,7 @@ theorem det_coeff_taylor_base_ne_zero [CharP K p] [CharP Y.P₀ p] [PerfectRing 
   rw [RingHom.map_det, map_zero] at h'
   convert h' using 2
   ext m i
-  rw [Y.tay'_eq_taylorMap, Matrix.of_apply, RingHom.mapMatrix_apply, Matrix.map_apply,
+  rw [Y.tay'_eq_taylorMap_u, Matrix.of_apply, RingHom.mapMatrix_apply, Matrix.map_apply,
     Matrix.of_apply]
   exact IsRingPBasis.coeff_taylorMap _ _ _ _
 
