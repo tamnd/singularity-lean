@@ -2511,6 +2511,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 1: for an orthonormal p-basis the coefficients of the Taylor map are at most the absolute value.'
+    - name: Singularity.IsRingPBasis.hasValueAt_taylorMap_of_close
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F. Taylor uniqueness at a displacement: if x is a finite p-basis of K, orthonormal for the absolute value of f, and a ring map f2 from K to a spherically complete field satisfies |f2(g) - f(g)| <= r |f(g)| for all g with r < 1, then f2(g) is the value of the Taylor map followed by f at the point f2(x) - f(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsOrthonormalPBasis.hasValueAt_taylorMap_of_close
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F. Taylor uniqueness at a displacement for a subfield K2 of a spherically complete field with an orthonormal p-basis u: a ring map f2 close to the inclusion on all of K2 is the value of the Taylor map of K2 at the point f2(u) - u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsOrthonormalPBasis.isRingPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F. An orthonormal p-basis of a field is a p-basis of the ring. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ringHom_mvPowerSeries_ext_of_mem
       kind: theorem
       status: proved
