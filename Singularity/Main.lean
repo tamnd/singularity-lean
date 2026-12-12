@@ -508,6 +508,7 @@ import Singularity.Frames.WallTranslationInhomogeneous
 import Singularity.Frames.WallTranslationHomogeneous
 import Singularity.Frames.WallFlowClassIdeal
 import Singularity.Frames.ClassPartOf
+import Singularity.Frames.ClassPartStalk
 import Singularity.Frames.WallTranslationDichotomy
 import Singularity.Control.ChartEquivLifting
 import Singularity.Frames.WallTranslationCentre
