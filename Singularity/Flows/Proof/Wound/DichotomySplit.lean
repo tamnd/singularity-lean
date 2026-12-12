@@ -294,7 +294,8 @@ def ExistsStartData : Prop :=
 
 /-- **A curve from a flow that is not visible** (part of (Inv)). A line flow that is not
 visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve
-setting of `(K, v)` with a restricted series lift that is not uniformly small. -/
+setting of `(K, v)` with a restricted series lift that is not uniformly small, and whose arc is
+moved by less than `1` by every isometry fixing `η(K)`. -/
 def CurveOfInvisible [Fact p.Prime] : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), StateFrame k p v t s → s ≤ j →
@@ -303,8 +304,9 @@ def CurveOfInvisible [Fact p.Prime] : Prop :=
         (F : OrthonormalFlagFrame Y.T.toTangentSetting),
         Y.T.toTangentSetting.OrthonormalPreserved → F.IsWound →
         ∀ L : LineFlow Y, ¬ L.IsVisible → StartData L → FibreSystem L →
-          ∃ (S : Arc.CurveSetting k p v) (φ₀ : S.A →+* PowerSeries S.P),
-            Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D φ₀ ∧ S.LiftNotUniformlySmall φ₀
+          ∃ (S : Arc.CurveSetting k p v) (φ₀ : S.A →+* PowerSeries S.P)
+            (hφ₀ : Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D φ₀),
+            S.LiftNotUniformlySmall φ₀ ∧ S.LiftArcMovedLe hφ₀
 
 variable {k p}
 
@@ -344,9 +346,9 @@ theorem flowOfInvisible_of_split (hZ : ExistsStartData k p) (hFS : ExistsFibreSy
   have : Fact p.Prime := ⟨prime_of_charP_expChar K P⟩
   obtain ⟨Z⟩ := hZ K v t s j hj hs hsj P w η hη Y hO L
   obtain ⟨Φ⟩ := hFS K v t s j hj hs hsj P w η hη Y hO L
-  obtain ⟨S, φ₀, hφ₀, hnu⟩ := hC inferInstance K v t s j hj hs hsj P w η hη Y F hO hW L hL Z Φ
+  obtain ⟨S, φ₀, hφ₀, hnu, hmv⟩ := hC inferInstance K v t s j hj hs hsj P w η hη Y F hO hW L hL Z Φ
   have : Algebra.EssFiniteType k K := IntermediateField.fg_top_iff.mp hs.isFunctionField
-  exact Arc.hasSeparatingFlow_of_curveSetting hs.isThick S hφ₀ hnu
+  exact Arc.hasSeparatingFlow_of_curveSetting hs.isThick S hφ₀ hnu hmv
 
 end Model
 

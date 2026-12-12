@@ -1534,7 +1534,11 @@ status:
     - name: Singularity.Arc.CurveSetting
       kind: structure
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F37: a valued curve setting: a large field with an isometric embedding of K, fields P0, K prime and N, an affinoid curve ring with a lift of an action, a scale and the compatibility with isometries, up to a uniform factor less than 1 on the image of K. It has no field on null arcs: that condition is the hypothesis LiftNotUniformlySmall on the lift.'
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a valued curve setting: a large field with an isometric embedding of K, fields P0, K prime and N, an affinoid curve ring with a lift of an action and a nonzero scale. It has no field on null arcs: that condition is the hypothesis LiftNotUniformlySmall on the lift. It has no field act either: the compatibility with isometries is the definition HasLiftedAct, and only the clause LiftArcMovedLe on the lift is used. Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement.'
+    - name: Singularity.Arc.CurveSetting.HasLiftedAct
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the action of isometries on points of the curve, the former field act of CurveSetting: an isometry of P fixing the image of K moves a bounded point close to the inclusion with flow value t to another such point with flow value h(lambda t) / lambda, up to a uniform factor less than 1 on the image of K. It is kept as a sufficient condition for LiftArcMovedLe. Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement.'
     - name: Singularity.Arc.IsConvergentArc
       kind: structure
       status: proved
@@ -1623,6 +1627,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F36: a ring map from the curve ring to power series is not uniformly small on the image of K: for every c < 1 some higher coefficient at some eta(g) exceeds c |eta(g)|. It replaces the field nn of CurveSetting, which fails when the flow is uniformly small on eta(K).'
+    - name: Singularity.Arc.CurveSetting.LiftArcMovedLe
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: every isometry of P fixing the image of K moves the coefficients of the arc of a lift by a uniform factor less than 1: |h(phi_m(g)) - phi_m(g)| |lambda|^m <= c |eta(g)|. It replaces the field act of CurveSetting, of which it is the only clause the pre-arc uses. Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement.'
     - name: Singularity.Arc.CurveSetting.isNonNullArc_arc_of_not_uniform
       kind: theorem
       status: proved
@@ -1663,14 +1671,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F37: the arc of a restricted series lift has the group law at a generic pair.'
-    - name: Singularity.Arc.CurveSetting.arcCoeffsMovedLe_arc
+    - name: Singularity.Arc.CurveSetting.liftArcMovedLe_of_hasLiftedAct
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F37: every isometry of P fixing the image of K moves the coefficients of the arc of a lift by a factor less than 1. The field act only gives closeness on the image of K, and the ultrametric inequality gives the factor max c c1.'
+      note: 'Milestone M4, issue #1434. Statement F, item F37: given the action HasLiftedAct, every isometry of P fixing the image of K moves the coefficients of the arc of a lift by a factor less than 1 (LiftArcMovedLe). The action only gives closeness on the image of K, and the ultrametric inequality gives the factor max c c1. Formerly arcCoeffsMovedLe_arc, from the field act. Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement.'
     - name: Singularity.Arc.preArcWithLargeResidueField_of_lift
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F37: a curve setting with a restricted series lift that is not uniformly small on the image of K gives a pre-arc with large residue field.'
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a curve setting with a restricted series lift that is not uniformly small on the image of K, and whose arc is moved by less than 1 by every isometry fixing the image of K (LiftArcMovedLe), gives a pre-arc with large residue field.'
     - name: Singularity.Arc.IsInducedPair
       kind: definition
       status: proved
@@ -6534,7 +6542,7 @@ status:
     - name: Singularity.Arc.hasSeparatingFlow_of_curveSetting
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434, item F36 part A of the plan for the proof of Statement F. A valued curve setting of (K, v) with a restricted series lift that is not uniformly small on the image of K, with k perfect, K essentially of finite type over k and v thick, gives a separating flow of (K, v), through the pre-arc with large residue field, the limit isometry and Theorem 5.3.7 in a large field. The invisible branch of the wound dichotomy ends here.'
+      note: 'Milestone M4, issue #1434, item F36 part A of the plan for the proof of Statement F. A valued curve setting of (K, v) with a restricted series lift that is not uniformly small on the image of K, and whose arc is moved by less than 1 by every isometry fixing the image of K (LiftArcMovedLe), with k perfect, K essentially of finite type over k and v thick, gives a separating flow of (K, v), through the pre-arc with large residue field, the limit isometry and Theorem 5.3.7 in a large field. The invisible branch of the wound dichotomy ends here.'
     - name: Singularity.IsInitialFormPBasis.card_eq
       kind: theorem
       status: proved
@@ -105048,7 +105056,7 @@ status:
     - name: Singularity.Model.CurveOfInvisible
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Inv): a line flow that is not visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve setting of (K, v) with a restricted series lift that is not uniformly small. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Inv): a line flow that is not visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve setting of (K, v) with a restricted series lift that is not uniformly small, and whose arc is moved by less than 1 by every isometry fixing the image of K (LiftArcMovedLe). Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.woundDichotomy_of_split
       kind: theorem
       status: proved
@@ -105325,3 +105333,99 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Statement C plan, Lemma GL0 (comment 7650046235): the second half of a Gauss pair of radius 1 is a Gauss tuple of radius 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.map_zpow_of_eq_C_add_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation on a wall model (comment 7649392215): A ring map phi from a field K to K[[X]] with phi(t) = t + X and t nonzero sends t^n to t^n (1 + t^(-1) X)^n for every integer n, where (1 + X)^n is the binomial series with coefficients binom(n, k). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeff_rescale_C_mul_rescale_binomialSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation on a wall model (comment 7649392215): The coefficient of X^k in the b-rescaled series a (1 + t^(-1) X)^n is binom(n, k) b^k a t^(-k). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.map_mk'_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation on a wall model (comment 7649392215): For a ring map Psi from D_y to a field K that extends a map Lambda from F[t, t^(-1)] to K, Psi(a / s) Lambda(s) = Lambda(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.map_coe_primeCompl_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation on a wall model (comment 7649392215): An injective map Lambda from F[t, t^(-1)] does not vanish on the elements of D outside y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.injective_of_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation on a wall model (comment 7649392215): A ring map from D_y to a field that extends an injective map from F[t, t^(-1)] is injective. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.map_frac
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation on a wall model (comment 7649392215): A ring map Psi from D_y to a field that extends an injective map Lambda from F[t, t^(-1)] sends the fraction kappa t^n to Lambda(kappa t^n). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isFrac_of_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation on a wall model (comment 7649392215): Let D be graded and Psi from D_y to a field extend an injective map Lambda from F[t, t^(-1)]. If Psi(x) = Lambda(kappa t^n), then kappa t^n is a fraction of D with a homogeneous denominator outside y, and x is that fraction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.translation_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation on a wall model (comment 7649392215): If X_T to X_S restricts A_T to A_S and v is in T but not in S, the translation of t_v on A_T fixes the image of K_S, since K_S is generated by K and the coordinates t_w with w in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.translation_laurentMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation on a wall model (comment 7649392215): If v is not in S, the translation of t_v on A_T maps kappa t_v^n to kappa t_v^n (1 + t_v^(-1) X)^n for every integer n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.algebraMap_wallModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation on a wall model (comment 7649392215): A wall model e from D_y to O_{Z,z}, compatible with the Laurent map as in Restricts.exists_wallModel, is compatible with the function fields: the image of e(d) in K(Z) is iota(d(t_v)) for every d in D, where iota from K_T to K(Z) is compatible with the maps of local rings. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isScaledTranslation_of_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation on a wall model (comment 7649392215): On a graded wall model e from D_y to O_{Z,z} with T = S plus v, the conjugate by e of the rescaled flow sum of iota(c)^m theta_m T^m of a lift theta of the translation of t_v, with c in K_S, is a scaled translation of D_y with constant c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_isScaledTranslation
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation on a wall model (comment 7649392215): If the rescaled flow sum of iota(c)^m theta_m T^m has coefficients in O_{Z,z} on O_{Z,z}, its conjugate by the wall model is a ring map from D_y to D_y[[X]], and it is a scaled translation with constant c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsFracEquiv
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: an isomorphism phi from D_y to D''_{y''} preserves fractions if phi(a / s) = a'' / s'' implies a s'' = a'' s in F[T, T^-1]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsFracEquiv.symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: the inverse of an isomorphism that preserves fractions preserves fractions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsFracEquiv.isFrac
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: an isomorphism that preserves fractions, into a graded D'', sends the fraction kappa t^d of D to the fraction kappa t^d of D''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsFracEquiv.unitDegrees_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: an isomorphism that preserves fractions into a graded D'' maps the group H_y of weights of homogeneous units into H_{y''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsFracEquiv.unitDegrees_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: an isomorphism that preserves fractions between graded rings identifies H_y and H_{y''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.transport
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: a homogeneous chart of D_y moved along an isomorphism that preserves fractions into a graded D'', with the same weights and coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.transport_dz
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: the transported chart has the same weights of free parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsWallModel.isFracEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: two wall models (D, y, e) and (D'', y'', e'') of the stalk of a normalized blowup along an ideal with nowhere dense support give an isomorphism e''^-1 e that preserves fractions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsWallModel.exists_homChart_of_homChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: a homogeneous chart with weights in H_y at one wall model of a stalk gives one at every wall model of the same stalk. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.classZeroAt_of_exists
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: (W0), ClassZeroAt, holds at u once the centre of every point over the rescaled u of every normalized blowup along Xi has one wall model with a homogeneous chart for pi_T with weights in H_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeffsIn_pow_of_forall_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, Lemma A, integral flows and the integral closure of the powers of a stable ideal: If a ring map Theta with coefficients in R on R sends every element of the ideal I to a series with coefficients in J, it sends every element of I^n to a series with coefficients in J^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsIntegralFlow.exists_mem_integralClosurePow_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, Lemma A, integral flows and the integral closure of the powers of a stable ideal: If the flow theta_i is integral of level N, s is a stable ideal and pi_x = (g), then for f in s_x^n and every m the function g^(N m) theta_{i,m}(f) lies in O_{X,x} and in the integral closure of s_x^n. Axioms: propext, Classical.choice, Quot.sound.'
