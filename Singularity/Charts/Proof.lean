@@ -82,6 +82,7 @@ import Singularity.Charts.Proof.GaussMonomial
 import Singularity.Charts.Proof.TightBlock
 import Singularity.Charts.Proof.TightGenerator
 import Singularity.Charts.Proof.ScaledCoordinate
+import Singularity.Charts.Proof.TightRecentre
 
 /-!
 # The proof of Statement C
@@ -168,4 +169,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.TightBlock`: item BL-1 of the tight block of Lemma AB. The root bound in strict Hasse derivative form: if `x` is at an unattained distance `ρ` from `G^alg`, then every non-zero polynomial `Q` over `G^alg` has `|Q^{[j]}(x₁)| ρ^j < |Q(x)|` for `j ≥ 1` and `x₁ ∈ G^alg` close enough to `x`. The block lemma bounds the Hasse derivatives of `P` with `W(w) - w = P(x)` by `|w - b|` when `W(b)` is closer to `G^alg` than `|w - b|`, and an automorphism that maps `E` into `G^alg` maps `E^alg` into `G^alg`.
 * `Singularity.Charts.Proof.TightGenerator`: item TB-1 of the tight block of Lemma AB. A residue coordinate has absolute value `1` and is a unit of `R`, the local ring of `k[A ∪ a]` at its centre lies between `R` and `H(C, a)`, birational actions `w₁ ↦ w₁ + a_i / w₂` stay in that local ring, and Lemma TB: a flow is stable at a chart once its non-tight generators map into `H(C, a)` and the images of its tight generators split as `q + ε` with `q` in that local ring and `ε ∈ H(C, a)`.
 * `Singularity.Charts.Proof.ScaledCoordinate`: item TB-2 of the tight block of Lemma AB. In a monomial chart an adapted monomial of absolute value at most `1` is `ω z^m` with `ω` a unit of `R`, `|ω| = 1` and `m ≥ 0`; one toric refinement keeps a solution a solution and writes the values `Π_w(w)` of the tight axes in this form; and a torus letter on the tight axes moves the scaled coordinate `ω` by a factor in `H(C, a)`.
+* `Singularity.Charts.Proof.TightRecentre`: items R1(a) and R2 (polynomial case) of the discharge of the witness hypothesis (H0) in the tight block of Lemma AB. A closest point `b ∈ G^alg` to `w` does not increase polynomials over `G^alg`, so for `Π` over `G^alg` with `Π(b) = 0` the re-centred axis `Π(w)` has `|Π(w) - c| = max(|c|, |Π(w)|)` for `c ∈ G^alg` and witness `0`, and the block lemma applies to it with the witness `0`.
 -/
