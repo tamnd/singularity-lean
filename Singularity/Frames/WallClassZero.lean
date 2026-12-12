@@ -10,7 +10,7 @@ import Singularity.Frames.WallStalkModel
 
 This file sets up the condition (W0) of the plan for Statement P(a) (item PC.5c.2 of issue #1432), in the form shared by its producers (DS.4) and (G.4) and its consumer (A'.4e). Let `q : X_T ⟶ X_S` restrict the cube frame `C` on `T = S ∪ {v}` to `C₀` on `S`, let `κ : K_S → K_T` be the map of function fields and let `ρ : Z ⟶ X_T` be a normalized blowup along `Ξ`.
 
-A wall model of the stalk of `Z` at `z` is a graded Noetherian integrally closed subring `D` of `K_S[T, T⁻¹]`, a homogeneous prime `y` of `D` and an isomorphism `e : D_y ≅ 𝒪_{Z,z}` compatible with the Laurent map `T ↦ t_v`. These are the properties of `Restricts.exists_wallModel`, without the generators of the wall quotient. The condition `ClassZeroAt κ v Ξ u` says that at the centre of every point of every normalized blowup along `Ξ` over the rescaled point `û`, every wall model has a homogeneous chart for the boundary all of whose free weights lie in the group `H_y` of weights of homogeneous units.
+A wall model of the stalk of `Z` at `z` is a graded Noetherian integrally closed subring `D` of `K_S[T, T⁻¹]`, a homogeneous prime `y` of `D` and an isomorphism `e : D_y ≅ 𝒪_{Z,z}` compatible with the Laurent map `T ↦ t_v`. These are the properties of `Restricts.exists_wallModel`, without the generators of the wall quotient. The condition `ClassZeroAt κ v Ξ u` says that at the centre of every point of every normalized blowup along `Ξ` over the rescaled point `û`, every wall model has a homogeneous chart for the cube boundary `π_T = π ∏_{v ∈ T} t_v` all of whose free weights lie in the group `H_y` of weights of homogeneous units.
 
 The wall model is quantified universally, so a consumer applies (W0) to the model it already has. `Restricts.exists_isWallModel` gives a model at the centre of every point over `û` for `u` graded in `t_v`, together with the generators of the wall quotient that `exists_wallStalk` needs.
 
@@ -51,7 +51,7 @@ structure IsWallModel (κ : C₀.frame.X.functionField →+* C.frame.X.functionF
     e (IsLocalization.mk' _ a s) = ρ.stalkMap z g →
       laurentMap κ v a = algebraMap _ C.frame.X.functionField g * laurentMap κ v (s : D)
 
-/-- **The condition (W0)** at a point `u` of the link: on every normalized blowup `ρ : Z ⟶ X_T` along `Ξ`, at the centre of every point of `Z` over `û`, every wall model `D_y` has a homogeneous chart for the boundary all of whose free weights lie in `H_y`. -/
+/-- **The condition (W0)** at a point `u` of the link: on every normalized blowup `ρ : Z ⟶ X_T` along `Ξ`, at the centre of every point of `Z` over `û`, every wall model `D_y` has a homogeneous chart for the cube boundary `π_T` all of whose free weights lie in `H_y`. -/
 def ClassZeroAt (κ : C₀.frame.X.functionField →+* C.frame.X.functionField) (v : T)
     (Ξ : C.frame.X.IdealSheafData) (u : C.frame.Link) : Prop :=
   ∀ ⦃Z : Scheme.{u}⦄ ⦃ρ : Z ⟶ C.frame.X⦄, IsNormalizedBlowup ρ Ξ →
@@ -59,7 +59,7 @@ def ClassZeroAt (κ : C₀.frame.X.functionField →+* C.frame.X.functionField) 
       ∀ (D : Subring C₀.frame.X.functionField[T;T⁻¹]) (y : Ideal D) [y.IsPrime]
         (e : Localization.AtPrime y ≃+* Z.presheaf.stalk w'.centre),
         IsWallModel κ v ρ w'.centre D y e →
-        ∃ Ch : WallQuotient.HomChart D y ((pullbackIdealAt ρ C.frame.boundary w'.centre).comap e),
+        ∃ Ch : WallQuotient.HomChart D y ((pullbackIdealAt ρ C.cubeBoundary w'.centre).comap e),
           ∀ i, Ch.dz i ∈ WallQuotient.unitDegrees D y
 
 variable {q : C.frame.X ⟶ C₀.frame.X} {κ : C₀.frame.X.functionField →+* C.frame.X.functionField}
