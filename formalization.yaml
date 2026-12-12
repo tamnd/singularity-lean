@@ -104737,3 +104737,87 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma M of the descent step (comment 7631591872), monomial blow up: for a class G of isometric automorphisms and translations with constant coefficient the identity, a solution S of Statement C and a finite set Phi of monomials of its chart C, a toric refinement C'' of C (Proposition 13.2.2(b)) makes every phi in Phi adapted and keeps S a solution of Statement C, with R contained in R'' and z_i = prod_j z''_j^(M_ij), all M_ij >= 1. Clause (3c) passes by the ultrametric inequality. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.lastBase
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). The last base member t_j at level j + 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.map_base_mem_K'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). At level j + 1, the image eta(t_m) of a base member, m at most j, lies in the base field K'' of the tangent setting. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.baseSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). The Taylor series tay''(eta(t_m)), m at most j, of the base members at level j + 1 in the base variables. The line flow is compatible with these series (option A), not with the base map beta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). A line flow of level data of the kind flat at level j + 1: an exact ring map psi from the base field K'' to K''[[X]], iterative, with constant term the identity and coefficients at most |x|, fixing P0 and the images of t_m for m < j, moving the image of t_j along x + lambda X with lambda in P0 nonzero, of maximal radius (no r > 1 and rho < 1 with |psi_m(u_i)| r^m at most rho for all i and m > 0), and inducing through tay'' a line flow phi of the series tay''(eta(t_m)) in the last direction. It carries no determinant field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.IsVisible
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). A line flow is visible when some coefficient psi_m(u_i), m > 0, has absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsContractiveFibre
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). A contractive fibre over B: a k-algebra map Psi from K to power series with constant terms iota(h), coefficients at most |iota(h)|, and constant on B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsUniversalFibre
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). A universal fibre over B for the family y: a contractive fibre whose linear part on y has nonzero determinant, through which every contractive fibre over B, in every isometric extension and in any number of variables, factors by a substitution of integral series without constant terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.FibreSystem
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). A fibre system for a line flow: a separating transcendence basis y of K over the base field at level j, a universal fibre Psi for y over that field, and unit displacement: some coefficient of lambda^(-1) (Psi(t_j) - eta(t_j)) has absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.StartData
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Start data for a line flow: a big isometric extension E, an isometric map zeta from the bounded series in one variable over the tangent field KK to a closed small field N where its quotients are dense, the start point b0 = zeta(X), the isometric map kappa from K'' sending x to zeta(sum of (-1)^m psi_m(x) X^m), an orthonormal p-basis of N in n + 1 members, and a Taylor map of N extending the one of the level data. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.ExistsLineFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). (LF): every level data of the kind flat at level j + 1 whose tangent setting preserves orthonormality has a line flow. It follows option A (compatibility with tay''(eta(t_m))); visibility is not claimed. The parts are priced with a shared core (start data, fibre systems, universal fibres, independent reductions). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.ModelOfVisible
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). (Vis): a visible line flow and a wound orthonormal flag frame give a model at level j with fibre coordinates. The parts are priced with a shared core (start data, fibre systems, universal fibres, independent reductions). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.FlowOfInvisible
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). (Inv): a line flow that is not visible and a wound orthonormal flag frame give a separating flow. The parts are priced with a shared core (start data, fibre systems, universal fibres, independent reductions). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.ExistsFibreSystem
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis) and (Inv): every line flow has a fibre system. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.ModelOfVisibleFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a visible line flow gives a power series model at level j over eta, with no wound frame. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.FibreCoordinatesOfWound
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a wound orthonormal flag frame, start data and a fibre system turn a model at level j over eta into one with fibre coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.ExistsStartData
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis) and (Inv): every line flow has start data. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.CurveOfInvisible
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Inv): a line flow that is not visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve setting of (K, v) with a restricted series lift that is not uniformly small. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.woundDichotomy_of_split
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). (LF), (Vis) and (Inv) give the wound dichotomy: take a line flow and split on visibility. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.modelOfVisible_of_split
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). A model from a visible flow, start data, fibre systems and fibre coordinates from a wound frame give (Vis). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.prime_of_charP_expChar
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). If K has characteristic p and P has exponential characteristic p, then p is prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.flowOfInvisible_of_split
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Start data, fibre systems and a curve from a flow that is not visible give (Inv), through hasSeparatingFlow_of_curveSetting. The axioms are propext, Classical.choice and Quot.sound.'
