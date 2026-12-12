@@ -90,6 +90,7 @@ import Singularity.Charts.Proof.TightBlock
 import Singularity.Charts.Proof.TightGenerator
 import Singularity.Charts.Proof.ScaledCoordinate
 import Singularity.Charts.Proof.TightRecentre
+import Singularity.Charts.Proof.DeltaTower
 import Singularity.Charts.Proof.ResidueRelation
 import Singularity.Charts.Proof.GoodRadius
 
@@ -186,6 +187,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.TightGenerator`: item TB-1 of the tight block of Lemma AB. A residue coordinate has absolute value `1` and is a unit of `R`, the local ring of `k[A ∪ a]` at its centre lies between `R` and `H(C, a)`, birational actions `w₁ ↦ w₁ + a_i / w₂` stay in that local ring, and Lemma TB: a flow is stable at a chart once its non-tight generators map into `H(C, a)` and the images of its tight generators split as `q + ε` with `q` in that local ring and `ε ∈ H(C, a)`.
 * `Singularity.Charts.Proof.ScaledCoordinate`: item TB-2 of the tight block of Lemma AB. In a monomial chart an adapted monomial of absolute value at most `1` is `ω z^m` with `ω` a unit of `R`, `|ω| = 1` and `m ≥ 0`; one toric refinement keeps a solution a solution and writes the values `Π_w(w)` of the tight axes in this form; and a torus letter on the tight axes moves the scaled coordinate `ω` by a factor in `H(C, a)`.
 * `Singularity.Charts.Proof.TightRecentre`: items R1(a) and R2 (polynomial case) of the discharge of the witness hypothesis (H0) in the tight block of Lemma AB. A closest point `b ∈ G^alg` to `w` does not increase polynomials over `G^alg`, so for `Π` over `G^alg` with `Π(b) = 0` the re-centred axis `Π(w)` has `|Π(w) - c| = max(|c|, |Π(w)|)` for `c ∈ G^alg` and witness `0`, and the block lemma applies to it with the witness `0`.
+* `Singularity.Charts.Proof.DeltaTower`: item (c) of the discharge of the witness hypothesis (H0) in the tight block of Lemma AB, the relative invariant `δ(M/F) = rr(M/F) + s(M/F)` of subfields `F ≤ M` of `Ω`. It is additive in towers whose top has finite transcendence degree over `k`, it is `0` for the algebraic hull and for an extension in which every `z ≠ 0` has `c` in the base with `|z - c| < |z|`, and it is `1` for a Gauss element of positive radius.
 * `Singularity.Charts.Proof.ResidueRelation`: part 2 of the good radius in the induction step of Statement C (item SC9). Over a monomial chart, residues are algebraic over `k[w̄]`, a power of `g ≠ 0` times a monomial in `z` has the absolute value of another monomial, and a `k`-algebra map `Q` that fixes `w`, does not increase absolute values and multiplies `G` by `V` gives a polynomial `ψ` with a top coefficient and `|ψ(V)| < 1`.
 * `Singularity.Charts.Proof.GoodRadius`: part 3 of the good radius in the induction step of Statement C (item SC9). A translation along a non-monomial coordinate `y_j` of a monomial chart, norm-nonincreasing at `0 < ρ < 1`, has no witness of tightness in the ring of the chart, so a formal flow that is such a translation, with `|y_j|` below the cap, has radius below the cap and is not tight there.
 -/
