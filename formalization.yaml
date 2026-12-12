@@ -107761,3 +107761,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, maximal points of a level fibre: P8 at every point of the link of the frame system from clause (R1) at every maximal point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.compLin
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q1a) of the plan for the proof of Statement F. Over a spherically complete field, composition with an integral family delta whose constant terms lie in the open unit disc is a P-linear endomorphism of the bounded series (comp_add, comp_C_mul, comp_sub, comp_C). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.diffOp
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q1a) of the plan for the proof of Statement F. The difference operator D f = (f o tau - f) / pi of a family tau, additive and P-linear on bounded series for a unit polydisc automorphism tau (diffOp_add, diffOp_C_mul), with D c = 0 on constants. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_coeff_finsuppProd_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q1a) of the plan for the proof of Statement F. If two families of integral series differ coefficientwise by at most c, then so do their monomials F^v and G^v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.HasIntegralCoeffs.diffOp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q1a) of the plan for the proof of Statement F. Over a spherically complete field, for a unit polydisc automorphism tau whose displacement is at most |pi| with pi nonzero, the difference operator D and its iterates keep integral series integral (HasIntegralCoeffs.diffOp_iterate). The axioms are propext, Classical.choice and Quot.sound.'
