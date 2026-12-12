@@ -105661,3 +105661,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a homogeneous centre, ring level (comment 7649392215): Let D_y have characteristic p, a homogeneous chart with the lifting property for lifts b of an absolute p-basis, and a log Taylor map tau. Let Theta be a scaled translation with constant term the identity that fixes the parameters and the lifts, with slope r / s, where r is nonzero, s is a nonzerodivisor, tau(r) = r U for a unit U and tau(s) = s V. If the Gauss value of Theta_k(f) at the monomial valuation of every positive form is at most the value of Tc_tau(J), for every f in J, then every coefficient of Theta maps the integral closure of Tc_tau(J) into itself. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.derivation_smul_pow_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. If D c = 0, then (c D)^n = c^n D^n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.derivation_eq_smul_of_constants
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. On a field of characteristic p, let delta be a derivation with delta^p = 0 and delta(y) = 1. A derivation E that kills every constant of delta is E(y) delta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_derivation_ne_zero_of_pow_char
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. On a field of characteristic p, if D^p = 0 and D y is not 0, some element a has D a not 0 and D(D a) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.derivation_inv_smul_pow_char_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. On a field of characteristic p, if D^p = 0 and D y is not 0, then ((D y)^(-1) D)^p = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.derivation_smul_pow_char_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. On a domain of characteristic p, if D^p = 0 and g D y = 1, then (g D)^p = 0, through the field of fractions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsPIndependent.isPBasis_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The exchange of a p-basis across a degree p step: let F be a subfield of K that contains k and K^p, let y not lie in F with K = F(y), and let B be a finite subset of F that is p-independent in K and maximal among the finite subsets of F with this property. Then B together with y is a p-basis of K over k. The axioms are propext, Classical.choice and Quot.sound.'

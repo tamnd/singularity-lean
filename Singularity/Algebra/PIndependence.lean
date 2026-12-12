@@ -316,4 +316,46 @@ theorem exists_isPBasis [Fact p.Prime] [CharP K p] [FiniteDimensional (pSubring 
   obtain ⟨B, -, hB⟩ := h0.exists_isPBasis_superset
   exact ⟨B, hB⟩
 
+
+/-- **The exchange of a `p`-basis across a degree `p` step.** Let `F` be a subfield of `K` that contains `k` and `K^p`, let `y ∉ F` with `K = F(y)`, and let `B ⊆ F` be a finite set that is `p`-independent in `K` and maximal among the finite subsets of `F` with this property. Then `B ∪ {y}` is a `p`-basis of `K` over `k`. By maximality, `F ⊆ L(B)`, where `L = k K^p`. Since `L(B) ⊆ F` and `y ∉ F`, the set `B ∪ {y}` is `p`-independent, and `L(B ∪ {y})` contains `F` and `y`, so it is `K`. -/
+theorem IsPIndependent.isPBasis_insert [hp : Fact p.Prime] [CharP K p] [DecidableEq K]
+    {F : Subfield K} (hkF : ∀ c : k, algebraMap k K c ∈ F) (hpF : ∀ x : K, x ^ p ∈ F) {y : K}
+    (hy : y ∉ F) (hyF : Subfield.closure (insert y (F : Set K)) = ⊤) {B : Finset K}
+    (hBF : ∀ b ∈ B, b ∈ F) (hB : IsPIndependent k p B)
+    (hmax : ∀ b ∈ F, b ∉ B → ¬ IsPIndependent k p (insert b B)) :
+    IsPBasis k p (insert y B) := by
+  set L := pSubring (K := K) k p
+  have hLF : L ≤ F.toSubring := Subring.closure_le.mpr
+    (Set.union_subset (Set.range_subset_iff.mpr hkF) (Set.range_subset_iff.mpr hpF))
+  -- `L(B)` is contained in `F`
+  let FL : Subalgebra L K := { F.toSubring with algebraMap_mem' := fun r => hLF r.2 }
+  have hBle : ∀ x ∈ IntermediateField.adjoin L (B : Set K), x ∈ F := by
+    intro x hx
+    rw [← IntermediateField.mem_toSubalgebra, adjoin_toSubalgebra_pSubring] at hx
+    exact (Algebra.adjoin_le (S := FL) fun b hb => hBF b hb) hx
+  -- by maximality, `F` is contained in `L(B)`
+  have hFle : ∀ b ∈ F, b ∈ IntermediateField.adjoin L (B : Set K) := by
+    intro b hbF
+    by_contra hb
+    have hbB : b ∉ B := fun h => hb (IntermediateField.subset_adjoin _ _ (Finset.mem_coe.mpr h))
+    refine hmax b hbF hbB ?_
+    rw [isPIndependent_iff_finrank] at hB ⊢
+    rw [finrank_adjoin_insert hb, hB, Finset.card_insert_of_notMem hbB, pow_succ']
+  have hyB : y ∉ IntermediateField.adjoin L (B : Set K) := fun h => hy (hBle y h)
+  refine ⟨?_, ?_⟩
+  · have hyB' : y ∉ B := fun h => hy (hBF y h)
+    change IsPIndependent k p (insert y B)
+    rw [isPIndependent_iff_finrank] at hB ⊢
+    rw [finrank_adjoin_insert hyB, hB, Finset.card_insert_of_notMem hyB', pow_succ']
+  · rw [span_pMonomial_eq, ← adjoin_toSubalgebra_pSubring]
+    set M := IntermediateField.adjoin L ((insert y B : Finset K) : Set K)
+    have hBM : IntermediateField.adjoin L (B : Set K) ≤ M :=
+      IntermediateField.adjoin.mono _ _ _ (by rw [Finset.coe_insert]; exact Set.subset_insert _ _)
+    have hcl : Subfield.closure (insert y (F : Set K)) ≤ M.toSubfield := by
+      refine Subfield.closure_le.mpr (Set.insert_subset_iff.mpr ⟨?_, fun b hb => hBM (hFle b hb)⟩)
+      exact IntermediateField.subset_adjoin _ _ (by simp)
+    intro x _
+    have hx : x ∈ Subfield.closure (insert y (F : Set K)) := by rw [hyF]; exact Subfield.mem_top x
+    exact hcl hx
+
 end Singularity.Algebra
