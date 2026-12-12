@@ -318,10 +318,11 @@ variable {K : Type u} [Field K] [Algebra k K] (v : Valuation K ℝ≥0)
 * Curve. `A ⊆ N` is a subring containing `η(K)` with an affinoid presentation over `K'`, and `D`
   lifts an action of the additive group on the reduction of `A`. Some power `η(g)^(p^e)` of
   every `g ≠ 0` is approximated by an element of `K'` to within less than `|η(g)|^(p^e)`.
-* Action. `λ ∈ P₀` is nonzero. For every isometry `h` of `P` fixing `η(K)` and every point `x`
-  of the curve bounded and close to the inclusion at which `D` has the value `t`, `|t| ≤ 1`,
-  there is another such point `x'` at which `D` has the value `h(λ t) / λ` and which agrees with
-  `h ∘ x` on `η(K)` up to a uniform factor `c < 1`: `|x'(η(g)) - h(x(η(g)))| ≤ c |η(g)|`. -/
+* Scale. `λ ∈ P₀` is nonzero; the arc of a lift is rescaled by `λ⁻¹`.
+
+The action of isometries on points of the curve is not a field: the clause
+`Singularity.Arc.CurveSetting.HasLiftedAct` is a sufficient condition for the bound on the arc of
+a lift that the pre-arc uses (`Singularity.Arc.CurveSetting.LiftArcMovedLe`). -/
 structure CurveSetting where
   /-- The large field. -/
   P : Type u
@@ -374,13 +375,27 @@ structure CurveSetting where
   lam : P
   lam_mem : lam ∈ P₀
   lam_ne : lam ≠ 0
-  act : ∀ h : P ≃ₐ[k] P, IsIsometryFixing w (Set.range η) h → ∀ t : P, w t ≤ 1 →
-    ∀ x : A →+* P, IsBoundedCloseToInclusion w K' A x → HasResidueFlowAt w D t x →
-      ∃ x' : A →+* P, IsBoundedCloseToInclusion w K' A x' ∧
-        (∃ c : ℝ≥0, c < 1 ∧ ∀ g, w (x' ⟨η g, mem_A g⟩ - h (x ⟨η g, mem_A g⟩)) ≤ c * w (η g)) ∧
-          HasResidueFlowAt w D (h (lam * t) / lam) x'
 
 attribute [instance] CurveSetting.instField CurveSetting.instAlgebra CurveSetting.instCharP
+
+namespace CurveSetting
+
+/-- The action of isometries on points of the curve, the former action clause of a curve
+setting, kept as a sufficient condition for `Singularity.Arc.CurveSetting.LiftArcMovedLe`
+(`Singularity.Arc.CurveSetting.liftArcMovedLe_of_hasLiftedAct`). For every isometry `h` of `P`
+fixing `η(K)` and every point `x` of the curve bounded and close to the inclusion at which `D` has
+the value `t`, `|t| ≤ 1`, there is another such point `x'` at which `D` has the value
+`h(λ t) / λ` and which agrees with `h ∘ x` on `η(K)` up to a uniform factor `c < 1`:
+`|x'(η(g)) - h(x(η(g)))| ≤ c |η(g)|`. -/
+def HasLiftedAct (S : CurveSetting k p v) : Prop :=
+  ∀ h : S.P ≃ₐ[k] S.P, IsIsometryFixing S.w (Set.range S.η) h → ∀ t : S.P, S.w t ≤ 1 →
+    ∀ x : S.A →+* S.P, IsBoundedCloseToInclusion S.w S.K' S.A x → HasResidueFlowAt S.w S.D t x →
+      ∃ x' : S.A →+* S.P, IsBoundedCloseToInclusion S.w S.K' S.A x' ∧
+        (∃ c : ℝ≥0, c < 1 ∧ ∀ g,
+          S.w (x' ⟨S.η g, S.mem_A g⟩ - h (x ⟨S.η g, S.mem_A g⟩)) ≤ c * S.w (S.η g)) ∧
+          HasResidueFlowAt S.w S.D (h (S.lam * t) / S.lam) x'
+
+end CurveSetting
 
 /-- A pre-arc with large residue field for `(K, v)` over `k`.
 

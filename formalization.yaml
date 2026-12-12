@@ -1534,7 +1534,11 @@ status:
     - name: Singularity.Arc.CurveSetting
       kind: structure
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F37: a valued curve setting: a large field with an isometric embedding of K, fields P0, K prime and N, an affinoid curve ring with a lift of an action, a scale and the compatibility with isometries, up to a uniform factor less than 1 on the image of K. It has no field on null arcs: that condition is the hypothesis LiftNotUniformlySmall on the lift.'
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a valued curve setting: a large field with an isometric embedding of K, fields P0, K prime and N, an affinoid curve ring with a lift of an action and a nonzero scale. It has no field on null arcs: that condition is the hypothesis LiftNotUniformlySmall on the lift. It has no field act either: the compatibility with isometries is the definition HasLiftedAct, and only the clause LiftArcMovedLe on the lift is used. Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement.'
+    - name: Singularity.Arc.CurveSetting.HasLiftedAct
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the action of isometries on points of the curve, the former field act of CurveSetting: an isometry of P fixing the image of K moves a bounded point close to the inclusion with flow value t to another such point with flow value h(lambda t) / lambda, up to a uniform factor less than 1 on the image of K. It is kept as a sufficient condition for LiftArcMovedLe. Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement.'
     - name: Singularity.Arc.IsConvergentArc
       kind: structure
       status: proved
@@ -1623,6 +1627,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F36: a ring map from the curve ring to power series is not uniformly small on the image of K: for every c < 1 some higher coefficient at some eta(g) exceeds c |eta(g)|. It replaces the field nn of CurveSetting, which fails when the flow is uniformly small on eta(K).'
+    - name: Singularity.Arc.CurveSetting.LiftArcMovedLe
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: every isometry of P fixing the image of K moves the coefficients of the arc of a lift by a uniform factor less than 1: |h(phi_m(g)) - phi_m(g)| |lambda|^m <= c |eta(g)|. It replaces the field act of CurveSetting, of which it is the only clause the pre-arc uses. Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement.'
     - name: Singularity.Arc.CurveSetting.isNonNullArc_arc_of_not_uniform
       kind: theorem
       status: proved
@@ -1663,14 +1671,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F37: the arc of a restricted series lift has the group law at a generic pair.'
-    - name: Singularity.Arc.CurveSetting.arcCoeffsMovedLe_arc
+    - name: Singularity.Arc.CurveSetting.liftArcMovedLe_of_hasLiftedAct
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F37: every isometry of P fixing the image of K moves the coefficients of the arc of a lift by a factor less than 1. The field act only gives closeness on the image of K, and the ultrametric inequality gives the factor max c c1.'
+      note: 'Milestone M4, issue #1434. Statement F, item F37: given the action HasLiftedAct, every isometry of P fixing the image of K moves the coefficients of the arc of a lift by a factor less than 1 (LiftArcMovedLe). The action only gives closeness on the image of K, and the ultrametric inequality gives the factor max c c1. Formerly arcCoeffsMovedLe_arc, from the field act. Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement.'
     - name: Singularity.Arc.preArcWithLargeResidueField_of_lift
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F37: a curve setting with a restricted series lift that is not uniformly small on the image of K gives a pre-arc with large residue field.'
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a curve setting with a restricted series lift that is not uniformly small on the image of K, and whose arc is moved by less than 1 by every isometry fixing the image of K (LiftArcMovedLe), gives a pre-arc with large residue field.'
     - name: Singularity.Arc.IsInducedPair
       kind: definition
       status: proved
@@ -6534,7 +6542,7 @@ status:
     - name: Singularity.Arc.hasSeparatingFlow_of_curveSetting
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434, item F36 part A of the plan for the proof of Statement F. A valued curve setting of (K, v) with a restricted series lift that is not uniformly small on the image of K, with k perfect, K essentially of finite type over k and v thick, gives a separating flow of (K, v), through the pre-arc with large residue field, the limit isometry and Theorem 5.3.7 in a large field. The invisible branch of the wound dichotomy ends here.'
+      note: 'Milestone M4, issue #1434, item F36 part A of the plan for the proof of Statement F. A valued curve setting of (K, v) with a restricted series lift that is not uniformly small on the image of K, and whose arc is moved by less than 1 by every isometry fixing the image of K (LiftArcMovedLe), with k perfect, K essentially of finite type over k and v thick, gives a separating flow of (K, v), through the pre-arc with large residue field, the limit isometry and Theorem 5.3.7 in a large field. The invisible branch of the wound dichotomy ends here.'
     - name: Singularity.IsInitialFormPBasis.card_eq
       kind: theorem
       status: proved
@@ -105048,7 +105056,7 @@ status:
     - name: Singularity.Model.CurveOfInvisible
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Inv): a line flow that is not visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve setting of (K, v) with a restricted series lift that is not uniformly small. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Inv): a line flow that is not visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve setting of (K, v) with a restricted series lift that is not uniformly small, and whose arc is moved by less than 1 by every isometry fixing the image of K (LiftArcMovedLe). Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.woundDichotomy_of_split
       kind: theorem
       status: proved
