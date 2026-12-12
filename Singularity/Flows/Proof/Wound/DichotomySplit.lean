@@ -177,7 +177,8 @@ structure FibreSystem {hj : j + 1 ≤ n} {Y : LevelData p w η t (j + 1) hj .fla
 * `b₀ = ζ(X)` is the start point, and `κ : K' → E` sends `x` to the flow at time `-b₀`, that is
   `ζ(∑_m (-1)^m ψ_m(x) X^m)`. It is isometric.
 * `ε` is an orthonormal `p`-basis of `N` in `n + 1` members, and `taylor` is a Taylor map of `N`
-  in `n + 1` variables for `ε`, extending the Taylor map of the tangent setting of `Y`. -/
+  in `n + 1` variables for `ε`, extending the Taylor map of the tangent setting of `Y` and sending
+  the start point `b₀` to `b₀ + X`, where `X` is the last variable. -/
 structure StartData {hj : j + 1 ≤ n} {Y : LevelData p w η t (j + 1) hj .flat}
     (L : LineFlow Y) where
   E : BigIsometricExtension k w
@@ -215,6 +216,8 @@ structure StartData {hj : j + 1 ≤ n} {Y : LevelData p w η t (j + 1) hj .flat}
   taylor_KK : ∀ (x : Y.T.KK) (hx : E.i (x : P) ∈ N), taylor ⟨E.i x, hx⟩ =
     subst (fun m : Fin n ⊕ Fin 0 => X (Sum.elim Sum.inl (fun i => i.elim0) m))
       (MvPowerSeries.map (E.i : P →+* E.Q) (Y.T.taylor x))
+  /-- The Taylor map moves the start point along the last variable. -/
+  taylor_b₀ : ∀ h : b₀ ∈ N, taylor ⟨b₀, h⟩ = C b₀ + X (Sum.inr 0)
 
 end Defs
 
