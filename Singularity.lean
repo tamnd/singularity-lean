@@ -74,6 +74,7 @@ import Singularity.Frames.ClosureFrame
 import Singularity.Frames.NonValuativePatching
 import Singularity.Frames.StableClosedSubset
 import Singularity.Frames.LocalBox
+import Singularity.Frames.CubeGaussExtension
 import Singularity.Frames.Lex
 import Singularity.Frames.OneBlowup
 import Singularity.Frames.LinkPatching
