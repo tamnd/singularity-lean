@@ -478,6 +478,7 @@ import Singularity.Frames.WallCoordField
 import Singularity.Frames.WallDegree
 import Singularity.Frames.WallDescent
 import Singularity.Frames.WallDimension
+import Singularity.Frames.WallHomChart
 import Singularity.Frames.WallPoints
 import Singularity.Frames.WallQuotient
 import Singularity.Frames.WallResidue
