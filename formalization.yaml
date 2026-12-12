@@ -106897,3 +106897,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, columns P2a, node: Statement C). Volume 10, Section 21.3, the rank bound: P2a: if Omega is large over k with kappa algebraically closed and trdeg_k M is at most aleph_0, an element fixed by every isometric automorphism of Omega that fixes M has distance 0 from the algebraic hull of M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CentreHasHomChart
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8.5, homogeneous charts with a monomial of class one: The condition at a point u of the link of A_T: at the centre of every point over the rescaled point of u of every normalized blowup along Xi, every wall model has H_y = e Z with e > 0 dividing N, and a homogeneous chart for pi_T with a monomial whose degree is 1 mod e. Axioms: propext, Classical.choice, Quot.sound.'
