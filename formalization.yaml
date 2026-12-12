@@ -107361,3 +107361,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). Two isometric automorphisms of Omega that agree on E(alpha) agree on the hull E(alpha)^{perf,h}, using only that the Frobenius of Omega is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.gaussFrameSystem
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11: the patching system G(A) of Definition 11.3.1 of a link frame A over an F-finite field of characteristic p, frameSystemOf with the Gauss points of Section 9.2 on the cubes (CubeFrame.gaussPointOnLink) and the base change of control between cube frames (cubeControlBaseChange).'
+    - name: Singularity.framePatchingCodimOver_of_codimClauses
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11: the restated Statement P_n(k) (FramePatchingCodimOver) with the class ChainConditions and the patching systems gaussFrameSystem, from P2 in control form (CubeSliceGluing) and from P4, P5 and P7, P6 and P8 for G(A) under the induction hypothesis CodimSmallerR, which are explicit hypotheses (items 10h and PC.7 to PC.10). The trivial frames, the codimension bound and P1 are discharged by chainConditions_of_isTrivial, ChainConditions.exists_codimLE and frameSystemOf_gluing_of_chainConditions. Axioms: propext, Classical.choice, Quot.sound.'
