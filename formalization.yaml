@@ -107141,6 +107141,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, columns T1 T2 R0 prime, node: Statement C). Volume 10, Section 21.3, translation within the separation radii: R0 prime: if for each i some element of E(z) has positive distance from the algebraic hull of E(z_j : j not i), every separation radius is positive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTuple_adjoinTuple_eq_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, column S1 prime II, node: Statement C). Volume 10, Section 21.3, T2 prime on the non-tight block: adjoining x to C and then y is adjoining the union of their ranges to C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.range_fin_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, column S1 prime II, node: Statement C). Volume 10, Section 21.3, T2 prime on the non-tight block: the range of an appended tuple is the union of the two ranges. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTuple_adjoinTuple_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, column S1 prime II, node: Statement C). Volume 10, Section 21.3, T2 prime on the non-tight block: adjoining z_T to C and then z_I is adjoining the appended tuple (z_T, z_I). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.range_append_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, column S1 prime II, node: Statement C). Volume 10, Section 21.3, T2 prime on the non-tight block: the axes of z_T together with the axes of z_I other than i are the axes of (z_T, z_I) other than the image of i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.sepRadius_adjoinTuple_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, column S1 prime II, node: Statement C). Volume 10, Section 21.3, T2 prime on the non-tight block: the separation radius of a non-tight axis z_i over C(z_T) equals its separation radius in the full tuple (z_T, z_I) over C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_add_sub_le_distance_block
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, column S1 prime II, node: Statement C). Volume 10, Section 21.3, T2 prime on the non-tight block: for a Gauss tuple Y over the algebraic hull of C(z_T, z_I) with radii at most the separation radii of the non-tight axes, |P(z_I + Y) - P(z_I)| is at most the distance from P(z_I) to the algebraic hull of C(z_T), for every polynomial P over C(z_T). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.algebraicIndependent_iff_linearIndependent_monomial
       kind: theorem
       status: proved
