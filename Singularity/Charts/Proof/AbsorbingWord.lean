@@ -122,7 +122,7 @@ theorem vanishingIdeal_prodFamily_le [Infinite κ] {σ τ τ' : Type*} {F : (σ 
       intro β
       rw [← key, map_zero]
       exact hf (Sum.elim β β')
-    simpa [coeff_map] using congrArg (MvPolynomial.coeff e) h0
+    simpa [coeff_map] using congrArg (fun p => p.coeff e) h0
   intro β
   change aeval (C.coord (F (β ∘ Sum.inl) * G (β ∘ Sum.inr))) f = 0
   rw [key, hzero _ fun e => h (hcoeff e) _, map_zero]
