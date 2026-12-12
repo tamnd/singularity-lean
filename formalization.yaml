@@ -107369,3 +107369,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11: the restated Statement P_n(k) (FramePatchingCodimOver) with the class ChainConditions and the patching systems gaussFrameSystem, from P2 in control form (CubeSliceGluing) and from P4, P5 and P7, P6 and P8 for G(A) under the induction hypothesis CodimSmallerR, which are explicit hypotheses (items 10h and PC.7 to PC.10). The trivial frames, the codimension bound and P1 are discharged by chainConditions_of_isTrivial, ChainConditions.exists_codimLE and frameSystemOf_gluing_of_chainConditions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.levelFibre_eq_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a link point along the chain and the torus: the level fibres are the classes of an equivalence relation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isClosed_levelFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a link point along the chain and the torus: the level fibres are closed in the link. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.chartNearFibreAt_iff_of_mem_levelFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a link point along the chain and the torus: clause (R1) of property (R) at w depends on w only through its level fibre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.chainGaussLink
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a link point along the chain and the torus: the Gauss point of w along every flow of the chain and then the torus. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.chainGaussLink_mem_levelFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a link point along the chain and the torus: the Gauss point lies in the level fibre of w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.chartsNearFibreAt_of_chainGaussLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a link point along the chain and the torus: P8 at every point of the link of the frame system from clause (R1) at every Gauss point. Axioms: propext, Classical.choice, Quot.sound.'
