@@ -3,8 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Group.MinimalAxioms
-import Singularity.Flows.Proof.Level.DeckComp
-import Singularity.Flows.Proof.Level.Isometric.DeckBaseChange
+import Singularity.Flows.Proof.Level.OrderPOperator
 
 /-!
 # The deck transformations form a group
@@ -19,7 +18,6 @@ In particular every deck transformation has a two-sided inverse
 
 ## Main results
 
-* `Singularity.Polydisc.comp_X_right`: composing the variable `X_m` with a family `δ` gives `δ_m`.
 * `Singularity.Polydisc.compFamily_X_right` and `Singularity.Polydisc.compFamily_X_left`:
   `X ∘ δ = δ` and `δ ∘ X = δ`.
 * `Singularity.Model.PowerSeriesModel.IsDeckTransformation.compFamily_assoc`: composition of deck
@@ -29,14 +27,14 @@ In particular every deck transformation has a two-sided inverse
 
 ## Proof
 
-The coefficient of `X_m` at the exponent `v` is `1` for `v = e_m` and `0` otherwise, so the sum
-defining `X_m ∘ δ` has the single term `δ_m`. Associativity is the associativity of composition
-(`Singularity.Polydisc.comp_compFamily`): deck transformations have integral coefficients and
-constant terms in the open unit disc, and integral series are bounded. Closure under composition
-is a field of the deck properties, and every deck transformation `δ` has a deck transformation `ε`
-with `ε ∘ δ = X` (`Singularity.Model.PowerSeriesModel.DeckProperties.exists_comp_eq_X`), which
-gives the left inverse axiom. Neither the prime `p`, the level `j` nor the residue field plays a
-role; at `j = 0` the group is trivial.
+The identity `X ∘ δ = δ` is `Singularity.Polydisc.comp_X_apply` in each variable. Associativity is
+the associativity of composition (`Singularity.Polydisc.comp_compFamily`): deck transformations have
+integral coefficients and constant terms in the open unit disc, and integral series are bounded.
+Closure under composition is a field of the deck properties, and every deck transformation `δ` has a
+deck transformation `ε` with `ε ∘ δ = X`
+(`Singularity.Model.PowerSeriesModel.DeckProperties.exists_comp_eq_X`), which gives the left inverse
+axiom. Neither the prime `p`, the level `j` nor the residue field plays a role; at `j = 0` the group
+is trivial.
 -/
 
 open MvPowerSeries NNReal
@@ -51,24 +49,10 @@ namespace Polydisc
 
 variable {P : Type*} [Field P] {w : Valuation P ℝ≥0} {j : ℕ}
 
-/-- Composing the variable `X_m` with the family `δ` gives the series `δ_m`. -/
-theorem comp_X_right (δ : Fin j → MvPowerSeries (Fin j) P) (m : Fin j) : comp w δ (X m) = δ m := by
-  classical
-  ext u
-  change valuedSum w _ = _
-  refine HasValuedSum.valuedSum_eq ?_
-  convert hasValuedSum_of_support_subset (w := w) {Finsupp.single m 1}
-    (g := fun v => coeff v (X m : MvPowerSeries (Fin j) P) * coeff u (v.prod fun i e => δ i ^ e))
-    (fun v hv => by
-      rw [coeff_X, ite_eq_right fun h => hv (Finset.mem_singleton.2 h), zero_mul])
-    using 1
-  rw [Finset.sum_singleton, coeff_X, ite_eq_left rfl, one_mul,
-    Finsupp.prod_single_index (by rw [pow_zero]), pow_one]
-
 /-- Composing the identity family `X` with the family `δ` gives `δ`. -/
 theorem compFamily_X_right (δ : Fin j → MvPowerSeries (Fin j) P) :
     compFamily w δ (fun m => X m) = δ :=
-  funext fun m => comp_X_right δ m
+  funext fun m => comp_X_apply δ m
 
 /-- Composing the family `δ` with the identity family `X` gives `δ`. -/
 theorem compFamily_X_left (δ : Fin j → MvPowerSeries (Fin j) P) :
