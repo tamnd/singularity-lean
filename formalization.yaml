@@ -104117,6 +104117,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: for X_T restricting to X_S with T = S + {v}, a stable ideal Xi of X_T with normalized blowup rho : Z -> X_T and a point z of Z, there are a graded Noetherian subring D of K_S[T, T^-1] and a prime y of D with the stalk of Z at z isomorphic to D_y, compatibly with the Laurent map, and y is homogeneous whenever a point u of the link graded in t_v has its rescaled point under a point of Z with centre z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.ofLocalHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: for a point w of X^beth and a local map phi from the local ring of Y at y to the local ring at the centre of w, the point of Y^beth with centre y and seminorm f -> |phi f|_w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.ofLocalHom_seminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: the seminorm of this point at f is |phi f|_w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.norm_rpowPos_ofLocalHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: for s > 0, the norm of an ideal I at the point f -> |phi f|_w^s is the norm at w of the extension of I along phi, to the power s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.germ_app_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: a germ of X pulled back along a map Spec O_{X,c}[t] -> X equal to the base map is the germ of the constant polynomial given by the germ at c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.gaussLink
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: for X_T restricting to X_S, a point w of the link of A_S and 0 <= sigma <= 1, the Gauss point of radius sigma over w as a point of the link of A_T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.liesOver_gaussLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: the Gauss point over w lies over w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.coordNorm_gaussLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: for v in T and not in S, the coordinate t_v has norm sigma at the Gauss point of radius sigma. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.isCoordGraded_gaussLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: for v in T and not in S, the Gauss point over w is graded in the coordinate t_v: each term of a polynomial in t_v with coefficients from the stalk of X_S has norm at most the norm of the polynomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.rescaleRatio
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: the exponent (1 + c(gamma)) / (1 + c(w)) relating the rescaled points of gamma and w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.rescaleRatio_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: the exponent (1 + c(gamma)) / (1 + c(w)) is positive. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.wallPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: for a point gamma'' of Z and a local map phi from the local ring of Y at z_0 to the local ring of Z at the centre of gamma'', the point w'' of Y^beth with centre z_0 and seminorm f -> |phi f|_{gamma''}^lambda, lambda = (1 + c(gamma)) / (1 + c(w)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.wallPoint_centre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: the centre of w'' is z_0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.wallPoint_seminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: |f|_{w''} = |phi f|_{gamma''}^lambda. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.norm_wallPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: for every ideal I of the local ring of Y at z_0, |I|_{w''} = |I O_{Z,z}|_{gamma''}^lambda. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.liesOver_wallPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: if gamma lies over w along q, gamma'' lies over the rescaled point of gamma along rho : Z -> X_T, rho_0 z_0 = q (rho z) and phi is compatible with rho_0 and q rho on the germs of X_S, then w'' lies over the rescaled point of w along rho_0 : Y -> X_S. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.WallQuotient.isLocalization_comap_of_exists_mul
       kind: theorem
       status: proved
