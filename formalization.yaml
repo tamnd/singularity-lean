@@ -105201,3 +105201,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (e), the translation step that is not homogeneous: for D graded and Theta a scaled translation of D_y with constant c such that c t^-1 is a fraction of D, Theta maps every height one prime Q of D_y that contains the image of a nonzero homogeneous element of D into Q[[X]]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsWallModel.symm_stalkMap_eq_frac
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, the shared step of (DS.4) and (G.4): under a wall model D_y of the stalk of Z at z, an element of the local ring of X_T at rho z whose image in K_T is the image c t_v^d of the monomial c T^d goes to the fraction c T^d of D_y, which has a homogeneous denominator outside y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsWallModel.exists_homChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, the shared step of (DS.4) and (G.4): if rho is a normalized blowup and the stalk of Z at z is log regular for the pullback of the cube boundary of X_T, every wall model D_y of that stalk has a homogeneous chart for the ideal that corresponds to the cube boundary. Axioms: propext, Classical.choice, Quot.sound.'
