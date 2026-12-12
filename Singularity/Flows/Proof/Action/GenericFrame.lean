@@ -26,8 +26,18 @@ the curve of a curve setting `S`, and the steps that remain open as named propos
   `x'` agrees with `h ∘ x` on `η(K)` and the displacement `x'(u) - u` is carried to `h(x(u) - u)`
   by `σ` (`Singularity.Arc.GenericFrameSetting.IsTransport`). The existence of transports
   (`Singularity.Arc.GenericFrameSetting.ExistsTransport`) and the residue transition, by which a
-  transport moves the value `t` of the residue flow to `h(λ t) / λ`
-  (`Singularity.Arc.GenericFrameSetting.ResidueTransition`), are open steps.
+  transport moves the value `t` of the residue flow of a lift `D` to `h(λ t) / λ` for some lift
+  `D` and some scale `λ` (`Singularity.Arc.GenericFrameSetting.ExistsResidueTransition`), are
+  open steps. The transition for a lift and a scale given in advance
+  (`Singularity.Arc.GenericFrameSetting.ResidueTransitionAt`) is not provable in general:
+  replacing `λ` by `c λ` with `c ∈ P₀` multiplies the value `h(λ t) / λ` by `h(c) / c`, and `h`
+  need not fix `P₀`. The consumer rebuilds the curve setting with the lift and the scale that the
+  open step produces; a generic frame setting carries over, since none of its fields mention the
+  lift or the scale.
+* Residue rigidity. For a lower triangular matrix `A` over `K'` with nonzero diagonal in `P₀`
+  whose flag vectors are orthonormal, the values of a transport at the flag vectors are congruent
+  to `Θ⁻¹ h(x(y))` modulo the maximal ideal, with `Θ = h(A) A⁻¹` integral with integral inverse
+  (`Singularity.Arc.GenericFrameSetting.ResidueRigidity`, an open step).
 * Orthonormal spans. Over the spherically complete field `K'`, whose absolute value takes all
   values, every finite family of `A` lies in the `K'`-span of a family of `A` that is orthonormal
   over `K'` with members of absolute value `1`
@@ -41,8 +51,11 @@ the curve of a curve setting `S`, and the steps that remain open as named propos
 * `Singularity.Arc.IsInducedPair`: the pair `(τ, σ)` induced by an isometry.
 * `Singularity.Arc.GenericFrameSetting`: a generic frame setting of a curve setting.
 * `Singularity.Arc.GenericFrameSetting.IsTransport`: a transport of a point of the curve.
-* `Singularity.Arc.GenericFrameSetting.ExistsTransport` and
-  `Singularity.Arc.GenericFrameSetting.ResidueTransition`: the open steps.
+* `Singularity.Arc.GenericFrameSetting.ResidueTransitionAt`: the residue transition for a lift
+  and a scale.
+* `Singularity.Arc.GenericFrameSetting.ExistsTransport`,
+  `Singularity.Arc.GenericFrameSetting.ExistsResidueTransition` and
+  `Singularity.Arc.GenericFrameSetting.ResidueRigidity`: the open steps.
 
 ## Main results
 
@@ -240,16 +253,55 @@ def ExistsTransport : Prop :=
     ∀ x : S.A →+* S.P, IsBoundedCloseToInclusion S.w S.K' S.A x →
       ∃ x', IsBoundedCloseToInclusion S.w S.K' S.A x' ∧ G.IsTransport h τ σ x x'
 
-/-- **The residue transition** (an open step). Every isometry `h` of `P` fixing `η(K)` has an
-induced pair `(τ, σ)` such that every transport `x'` along `h` and `(τ, σ)` of a point `x` bounded
-and close to the inclusion at which the residue flow has the value `t`, `|t| ≤ 1`, has the residue
-flow with the value `h(λ t) / λ`. -/
-def ResidueTransition : Prop :=
+/-- **The residue transition for the lift `D` and the scale `λ`.** Every isometry `h` of `P`
+fixing `η(K)` has an induced pair `(τ, σ)` such that every transport `x'` along `h` and `(τ, σ)`
+of a point `x`, both bounded and close to the inclusion, at which the residue flow of `D` has the
+value `t`, `|t| ≤ 1`, has the residue flow of `D` with the value `h(λ t) / λ`. The bound on `x'` is
+needed: composing a transport with an automorphism of `P` that fixes `h(η(K))` and `u` but moves a
+unit of `P₀` transcendental over them gives another transport at which the flow fails.
+
+This is not provable for an arbitrary curve setting at its own lift `S.D` and scale `S.lam`.
+Replacing `λ` by `c λ` with `c ∈ P₀` nonzero multiplies the value `h(λ t) / λ` by `h(c) / c`, and
+an isometry `h` fixing `η(K)` need not fix `P₀`, so whether the transition holds depends on
+the choice of the scale. The open step is
+`Singularity.Arc.GenericFrameSetting.ExistsResidueTransition`. -/
+def ResidueTransitionAt (D : ℕ → S.A → S.A) (lam : S.P) : Prop :=
   ∀ h : S.P ≃ₐ[k] S.P, IsIsometryFixing S.w (Set.range S.η) h →
     ∃ τ σ, IsInducedPair S.w S.η S.mem_A G.taylor G.base h τ σ ∧
       ∀ (x x' : S.A →+* S.P) (t : S.P), S.w t ≤ 1 →
-        IsBoundedCloseToInclusion S.w S.K' S.A x → HasResidueFlowAt S.w S.D t x →
-          G.IsTransport h τ σ x x' → HasResidueFlowAt S.w S.D (h (S.lam * t) / S.lam) x'
+        IsBoundedCloseToInclusion S.w S.K' S.A x → IsBoundedCloseToInclusion S.w S.K' S.A x' →
+          HasResidueFlowAt S.w D t x → G.IsTransport h τ σ x x' →
+            HasResidueFlowAt S.w D (h (lam * t) / lam) x'
+
+/-- **The residue transition** (an open step). Some lift `D` of an action of the additive group
+and some nonzero scale `λ ∈ P₀` satisfy the residue transition
+`Singularity.Arc.GenericFrameSetting.ResidueTransitionAt`. The intended witness for `λ` is the
+pivot ratio of the echelon of the residue action. The consumer rebuilds the curve
+setting with this lift and this scale in place of `S.D` and `S.lam`; the generic frame setting
+`G` carries over unchanged, since none of its fields mention the lift or the scale. -/
+def ExistsResidueTransition : Prop :=
+  ∃ (D : ℕ → S.A → S.A) (lam : S.P), IsLiftOfGaAction S.w S.K' S.A D ∧ lam ∈ S.P₀ ∧ lam ≠ 0 ∧
+    G.ResidueTransitionAt D lam
+
+/-- **Residue rigidity at displaced points** (an open step). Let `h` be an isometry of `P` fixing
+`η(K)`, and let `x'` be a transport of `x` along `h` and a pair `(τ, σ)` induced by `h`, with `x`
+and `x'` bounded and close to the inclusion. Let `A` be a lower triangular matrix over `K'` whose
+diagonal entries are nonzero and lie in `P₀`, and let `y_a ∈ A` be the flag vectors
+`y_a = ∑_l A_{al} η(g_l)` (`Singularity.Hull.flagVec`), of absolute value at most `1` and
+orthonormal over `K'`. Write `Θ = h(A) A⁻¹`. Then `Θ` and `Θ⁻¹` are integral, and the values of
+`x'` at the flag vectors are congruent to `Θ⁻¹ h(x(y))` modulo the maximal ideal. So the
+transition matrix at the displaced point `x'` has the residue of `Θ⁻¹`, although closeness of
+`x'` to the inclusion alone only bounds the error by a multiple of `|A| |A⁻¹|`. -/
+def ResidueRigidity : Prop :=
+  ∀ h : S.P ≃ₐ[k] S.P, IsIsometryFixing S.w (Set.range S.η) h →
+    ∀ τ σ (x x' : S.A →+* S.P), IsBoundedCloseToInclusion S.w S.K' S.A x →
+      IsBoundedCloseToInclusion S.w S.K' S.A x' → G.IsTransport h τ σ x x' →
+        ∀ (M : ℕ) (A : Matrix (Fin M) (Fin M) S.P) (g : Fin M → K), (∀ a l, A a l ∈ S.K') →
+          (∀ a, A a a ∈ S.P₀) → (∀ a, A a a ≠ 0) → (∀ a l, a < l → A a l = 0) →
+          ∀ y : Fin M → S.A, (∀ a, (y a : S.P) = flagVec A S.η g a) → (∀ a, S.w (y a) ≤ 1) →
+            (∀ c : Fin M → S.P, (∀ a, c a ∈ S.K') → ∀ a, S.w (c a) ≤ S.w (∑ b, c b * y b)) →
+              (∀ a b, S.w ((A.map ⇑h * A⁻¹) a b) ≤ 1 ∧ S.w ((A * (A.map ⇑h)⁻¹) a b) ≤ 1) ∧
+                ∀ a, S.w (x' (y a) - ∑ b, (A * (A.map ⇑h)⁻¹) a b * h (x (y b))) < 1
 
 include G in
 /-- **Orthonormal spans in the ring of the curve.** Every finite family `a` of `A` lies in the
