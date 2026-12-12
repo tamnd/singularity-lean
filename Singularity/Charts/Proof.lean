@@ -104,6 +104,7 @@ import Singularity.Charts.Proof.ChartAscent
 import Singularity.Charts.Proof.ShiftChart
 import Singularity.Charts.Proof.Recentre
 import Singularity.Charts.Proof.SkewCoords
+import Singularity.Charts.Proof.ColumnMatrix
 
 /-!
 # The proof of Statement C
@@ -212,4 +213,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.ShiftChart`: part 5 of the good radius in the induction step of Statement C (item SC9). For a configuration with `cork(K₀) > 0` over an F-finite field, a monomial chart `C` of `K₀(T)` that extends a monomial chart `D` of `K₀` along `T` has a coordinate `y_j` of `D`, and the coordinate translation of `D` along `y_j`, extended to `K₀(T)` so that it fixes `T`, is the coordinate translation of `C` along `y_j`: it fixes `k(z_D, w_D, T)`, which contains the coordinates `z` and `w` of `C`. Its restriction to `K₀` has a polynomial model.
 * `Singularity.Charts.Proof.Recentre`: Stage R of Lemma P0η (item P9 of Lemma AB). A translation by an element of `F` changes neither the distance to `F` nor the total degree of a polynomial letter, so with exact positive distances each axis `x_i` is recentred by some `β_i ∈ F` with `|x_i - β_i| ≤ (1 + η) dist(x_i, F)`, where the margin `η > 0` has `(1 + η)^(D+1) ϑ < 1`.
 * `Singularity.Charts.Proof.SkewCoords`: coordinates on `e × e` matrices over the twisted polynomial ring `κ{τ}`, for item P3 of Lemma AB. The coordinate `(j, (i, l))` of a matrix is the coefficient of `τ^j` in its entry `(i, l)`. With a twist acting as the `p`-th power, a coordinate of a product is a polynomial over the prime field in the coordinates of the factors, and the degree in these coordinates, the largest `τ`-degree of an entry, is subadditive.
+* `Singularity.Charts.Proof.ColumnMatrix`: column matrices of affine `p`-additive maps `κ^e → κ^e`, for item P3 of Lemma AB. Entry `(i, k)` is `Σ_j a_{ikj} τ^j`, with `a_{ikj}` the coefficient of `u_k^{p^j}` in component `i`. Substitution of affine `p`-additive tuples becomes the product of column matrices, outer map on the left, and a character twist becomes conjugation by a diagonal unit.
 -/

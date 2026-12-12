@@ -107665,6 +107665,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, coordinates on matrices over kappa{tau}). G0-3. The degree in the coordinates on matrices over kappa{tau} is subadditive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.IsPAdditive
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, column matrices of affine p-additive maps). CA1-1. A polynomial in e variables is affine p-additive if its support lies in {0} together with the monomials u_k^(p^j). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.IsPAdditive.bind₁
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, column matrices of affine p-additive maps). CA1-4. In characteristic p, substituting affine p-additive polynomials into an affine p-additive polynomial gives an affine p-additive polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.colMatrix
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, column matrices of affine p-additive maps). CA1-2. The column matrix over kappa{tau} of a tuple of polynomials, with tau-degrees below N: entry (i, k) is the sum over j < N of the coefficient of u_k^(p^j) in component i times tau^j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.coeff_colMatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, column matrices of affine p-additive maps). CA1-3. The coefficient of tau^j in entry (i, k) of the column matrix is the coefficient of u_k^(p^j) in component i when j < N, and 0 otherwise; with matCoords_coord these are its coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.colMatrix_bind₁
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, column matrices of affine p-additive maps). CA1-5. For affine p-additive tuples r and s with p-degrees below N, and a twist acting as the p-th power, the column matrix of the substitution s(r) is the product of the column matrix of s and that of r, outer map on the left. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.twist
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, column matrices of affine p-additive maps). CA1-6. The character twist of a tuple: component i of twist chi s is chi_i times s_i evaluated at chi^(-1) u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.diagUnit
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, column matrices of affine p-additive maps). CA1-7. The diagonal unit of a tuple of units of kappa in the e x e matrices over kappa{tau}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.colMatrix_twist
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, column matrices of affine p-additive maps). CA1-8. The column matrix of the character twist is the conjugate of the column matrix by the diagonal unit of chi: colMatrix (twist chi s) = D_chi colMatrix s D_chi^(-1). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.BethPoint.rpowPos_rpowPos_of_mul_eq_one
       kind: theorem
       status: proved
