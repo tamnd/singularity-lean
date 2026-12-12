@@ -107305,3 +107305,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, PR P2a, preparations for the slice gluing step: Two positive rationals are n_a/d and n_b/d for positive naturals n_a, n_b and d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.flowStalkSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a point of the link along one flow of the chain: the seminorm sup_m |θ_{i,m}(g)|_w Λ_i^m on the local ring at the centre of w is multiplicative, by the Gauss lemma in bounded form with bound 1 from condition (C2). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.flowPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a point of the link along one flow of the chain: the point w_i of the Berkovich space built from that seminorm on the sections over the torus stable affine open set of the centre of w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.idealNorm_flowPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a point of the link along one flow of the chain: |J|_(w,i) = |J|_w for every stable ideal J, at most by the stability inequality and at least by the constant coefficient. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.flowGaussLink
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a point of the link along one flow of the chain: w_i as a point of the link, since the boundary ideal is stable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.flowGaussLink_mem_levelFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a point of the link along one flow of the chain: the Gauss point along a flow lies in the level fibre of w. Axioms: propext, Classical.choice, Quot.sound.'
