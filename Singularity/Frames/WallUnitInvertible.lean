@@ -96,7 +96,7 @@ theorem Restricts.isWallUnitAt_of_isNormalizedBlowup {q : C.frame.X ⟶ C₀.fra
   obtain ⟨-, ha'⟩ := (hmul _ _).1 h₄
   have hΞL : IsInvertibleInverseImage ρ ((Q₀ * a.comap q * (a ⊔ b).comap q * C.coordIdeal v * R) *
       (C.coordIdeal v ^ N * (a ⊔ b).comap q ^ M ⊔ a.comap q ^ M)) :=
-    (hmul _ _).2 ⟨(hmul _ _).2 ⟨(hmul _ _).2 ⟨h₄, hc⟩, hR⟩, hL⟩
+    (hmul _ _).2 ⟨(hmul _ _).2 ⟨(hmul _ _).2 ⟨h₃, hc⟩, hR⟩, hL⟩
   have hγ := hq.gaussLink_mem_cubeLink hw hT hσ₀ hσ₁ hσv
   have hcv : Scheme.IdealSheafData.ofIdealTop (Ideal.span {C.coord v}) ≤ C.coordIdeal v := by
     rw [coordIdeal]

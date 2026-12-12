@@ -106721,6 +106721,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8i prerequisites, the assembly of the class correction: If the inverse images under rho of the pull backs of a and b along q are invertible and (t_v)^N (b O_{Z,z})^M = (a O_{Z,z})^M at z, then z is a wall unit: (H2) and (H3) hold at z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.isWallUnitAt_of_isNormalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8i, the assembly of the class correction: Let q restrict the frame to the frame of the cube, v a new coordinate, w a link of the cube and sigma in [max(exp(-bound v), 0), 1] with sigma^N |a + b|_w^M = |a|_w^M, where a is stable. If rho is a normalized blowup of a stable ideal with the factors Q_0, the pull backs of a and a + b, the class ideal (t_v)^N (a + b)^M + a^M, the coordinate ideal of v and R, then every point z over the rescaled Gauss link of w at sigma is a wall unit. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.map_colon_algebraMap_of_fg
       kind: theorem
       status: proved
