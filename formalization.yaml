@@ -107545,6 +107545,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC9, the good radius). The shift chart: for a configuration X with isometric allowed automorphisms and cork(K0) > 0, over an F-finite field k, there are a monomial chart C of K = K0(T), a non-monomial coordinate y_j of C, a formal flow F of K that is the coordinate translation of C along y_j with |y_j| below its cap, and a formal flow F0 of K0 with a polynomial model, such that F fixes each T_i and has the coefficients of F0 on K0. The hypothesis that k is F-finite is added to the stated signature, as Lemma 20.1.8(b) needs it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Recentre.distance_sub_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P9 of Lemma AB, Stage R of Lemma P0eta). R1. For beta in F, dist(x - beta, F) = dist(x, F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Recentre.exists_mem_absVal_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P9 of Lemma AB, Stage R of Lemma P0eta). R2. If dist(x, F) > 0 and eta > 0, some beta in F has |x - beta| <= (1 + eta) dist(x, F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Recentre.exists_recentre
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P9 of Lemma AB, Stage R of Lemma P0eta). R3. For a family of axes x_i with dist(x_i, F) > 0 and eta > 0, there are beta_i in F with |x_i - beta_i| <= (1 + eta) dist(x_i, F) and dist(x_i - beta_i, F) = dist(x_i, F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Recentre.exists_margin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P9 of Lemma AB, Stage R of Lemma P0eta). R4. For theta < 1 and D in N there is eta > 0 with (1 + eta)^(D+1) theta < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Recentre.totalDegree_translate_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P9 of Lemma AB, Stage R of Lemma P0eta). R5. Substituting y_j + beta_j for y_j in a multivariate polynomial does not raise its total degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Recentre.exists_recentre_margin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P9 of Lemma AB, Stage R of Lemma P0eta). R6. Stage R packaged: with dist(x_i, F) > 0, theta < 1 and D in N, there are a > 1 with a^(D+1) theta < 1 and beta_i in F with |x_i - beta_i| <= a dist(x_i, F) and dist(x_i - beta_i, F) = dist(x_i, F). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.BethPoint.rpowPos_rpowPos_of_mul_eq_one
       kind: theorem
       status: proved
