@@ -12,13 +12,18 @@ This file belongs to the class correction step DS.4c of the plan for Statement P
 
 Let `Ch` be a homogeneous chart of `D_y` and `B_j` a chart of a log blowup of `Ch`, which embeds into `F(t)` (`HomChart.chartField`). The Laurent polynomials whose image in `F(t)` comes from `B_j` form a subring `D''` of `F[t, t⁻¹]` (`HomChart.chartRegular`) with a map `D'' → B_j` (`HomChart.chartRegularMap`). It contains the graded chart ring `D'`, on which the map is `θ : D' → B_j`, and every other graded model `D₁` of `D_y`: an isomorphism `D₁_{y₁} ≅ D_y` that preserves fractions commutes with the maps to `F(t)` (`IsFracEquiv.toField_apply`). So `D''` compares `D'` with `D₁` inside `B_j`.
 
+**Multipliers** (`mulSubring`). For a subring `P` and a submonoid `M ⊆ P`, the elements `x` with `x μ ∈ P` for some `μ ∈ M` form a subring. If `P` is integrally closed in the ambient ring, so is this subring for `M` the powers of one `μ ∈ P` (`mem_mulSubring_of_isIntegral`): clear the denominators of an integral equation of `x` by a high power of `μ`.
+
 ## Main definitions
 
+* `Singularity.WallQuotient.mulSubring`: the multiplier ring of a submonoid of a subring.
 * `Singularity.WallQuotient.HomChart.chartRegular`: the Laurent polynomials regular on `B_j`.
 * `Singularity.WallQuotient.HomChart.chartRegularMap`: the map `D'' → B_j`.
 
 ## Main results
 
+* `Singularity.WallQuotient.mem_mulSubring_of_isIntegral`: the multiplier ring of the powers of one
+  element of an integrally closed subring is integrally closed.
 * `Singularity.WallQuotient.HomChart.chartRegularMap_inclusion`: on `D'` the map is `θ`.
 * `Singularity.WallQuotient.HomChart.le_chartRegular`: every graded model of `D_y` lies in `D''`.
 * `Singularity.WallQuotient.HomChart.chartPrime_eq_comap`: the prime `y'` of `D'` is the preimage of
@@ -28,6 +33,87 @@ Let `Ch` be a homogeneous chart of `D_y` and `B_j` a chart of a log blowup of `C
 open LaurentPolynomial IsLocalRing
 
 namespace Singularity.WallQuotient
+
+section MulSubring
+
+variable {A : Type*} [CommRing A] (P : Subring A) (M : Submonoid A) (hM : M ≤ P.toSubmonoid)
+
+/-- The elements `x` with `x μ ∈ P` for some `μ ∈ M`, for a submonoid `M` of the subring `P`. -/
+def mulSubring : Subring A where
+  carrier := {x | ∃ μ ∈ M, x * μ ∈ P}
+  mul_mem' := by
+    rintro x x' ⟨μ, hμ, hx⟩ ⟨μ', hμ', hx'⟩
+    refine ⟨μ * μ', M.mul_mem hμ hμ', ?_⟩
+    rw [mul_mul_mul_comm]
+    exact P.mul_mem hx hx'
+  one_mem' := ⟨1, M.one_mem, by rw [one_mul]; exact P.one_mem⟩
+  add_mem' := by
+    rintro x x' ⟨μ, hμ, hx⟩ ⟨μ', hμ', hx'⟩
+    refine ⟨μ * μ', M.mul_mem hμ hμ', ?_⟩
+    rw [show (x + x') * (μ * μ') = x * μ * μ' + x' * μ' * μ by ring]
+    exact P.add_mem (P.mul_mem hx (hM hμ')) (P.mul_mem hx' (hM hμ))
+  zero_mem' := ⟨1, M.one_mem, by rw [zero_mul]; exact P.zero_mem⟩
+  neg_mem' := by
+    rintro x ⟨μ, hμ, hx⟩
+    exact ⟨μ, hμ, by rw [neg_mul]; exact P.neg_mem hx⟩
+
+variable {P M}
+
+theorem mulSubring_mono {M' : Submonoid A} (hM' : M' ≤ P.toSubmonoid) (h : M ≤ M') :
+    mulSubring P M hM ≤ mulSubring P M' hM' :=
+  fun _ ⟨μ, hμ, hx⟩ => ⟨μ, h hμ, hx⟩
+
+/-- **Division in the multiplier ring.** If `s` and `x s` lie in the multiplier ring and `s μ ∈ M`
+whenever `μ ∈ M` and `s μ ∈ P`, then `x` lies in the multiplier ring. -/
+theorem mem_mulSubring_of_mul_mem {s x : A} (hs : s ∈ mulSubring P M hM)
+    (hxs : x * s ∈ mulSubring P M hM) (hsM : ∀ μ ∈ M, s * μ ∈ P → s * μ ∈ M) :
+    x ∈ mulSubring P M hM := by
+  obtain ⟨μ, hμ, hsμ⟩ := hs
+  obtain ⟨μ', hμ', hx⟩ := hxs
+  refine ⟨s * μ * μ', M.mul_mem (hsM μ hμ hsμ) hμ', ?_⟩
+  rw [show x * (s * μ * μ') = x * s * μ' * μ by ring]
+  exact P.mul_mem hx (hM hμ)
+
+/-- **The multiplier ring of the powers of `μ` is integrally closed** when `P` is: an element
+integral over a subring `R` of the multiplier ring times a high power of `μ` is integral over
+`P`. -/
+theorem mem_mulSubring_of_isIntegral (hP : ∀ z : A, IsIntegral P z → z ∈ P) {μ : A} (hμ : μ ∈ P)
+    {R : Subring A} (hR : R ≤ mulSubring P (Submonoid.powers μ) (Submonoid.powers_le.2 hμ))
+    {x : A} (hx : IsIntegral R x) :
+    x ∈ mulSubring P (Submonoid.powers μ) (Submonoid.powers_le.2 hμ) := by
+  obtain ⟨p, hpm, hpx⟩ := hx
+  have hc : ∀ i, ∃ N : ℕ, (p.coeff i : A) * μ ^ N ∈ P := fun i => by
+    obtain ⟨_, ⟨N, rfl⟩, hN⟩ := hR (p.coeff i).2
+    exact ⟨N, hN⟩
+  choose Nc hNc using hc
+  set N := ∑ i ∈ Finset.range p.natDegree, Nc i
+  have hup : ∀ i k, Nc i ≤ k → (p.coeff i : A) * μ ^ k ∈ P := fun i k hk => by
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hk
+    rw [pow_add, ← mul_assoc]
+    exact P.mul_mem (hNc i) (P.pow_mem hμ _)
+  have hd : (p.map (algebraMap R A)).natDegree = p.natDegree :=
+    Polynomial.natDegree_map_eq_of_injective Subtype.val_injective p
+  have hl : (p.map (algebraMap R A)).scaleRoots (μ ^ N) ∈ Polynomial.lifts (algebraMap P A) := by
+    refine (Polynomial.lifts_iff_coeff_lifts _).2 fun i => ?_
+    rw [Polynomial.coeff_scaleRoots, hd, Polynomial.coeff_map, ← pow_mul]
+    rcases lt_or_ge i p.natDegree with hi | hi
+    · refine ⟨⟨_, hup i _ ((Finset.single_le_sum (fun _ _ => Nat.zero_le _)
+        (Finset.mem_range.2 hi)).trans (Nat.le_mul_of_pos_right _ (by omega)))⟩, rfl⟩
+    · rw [Nat.sub_eq_zero_of_le hi, mul_zero, pow_zero, mul_one]
+      rcases hi.lt_or_eq with hi | rfl
+      · rw [Polynomial.coeff_eq_zero_of_natDegree_lt hi, map_zero]
+        exact ⟨0, map_zero _⟩
+      · rw [hpm.coeff_natDegree, map_one]
+        exact ⟨1, map_one _⟩
+  obtain ⟨Q, hQ, -, hQm⟩ := Polynomial.lifts_and_natDegree_eq_and_monic hl
+    ((Polynomial.monic_scaleRoots_iff _).2 (hpm.map _))
+  have hint : IsIntegral P (μ ^ N * x) := by
+    refine ⟨Q, hQm, ?_⟩
+    rw [← Polynomial.eval_map, hQ, Polynomial.scaleRoots_eval_mul, Polynomial.eval_map, hpx,
+      mul_zero]
+  exact ⟨μ ^ N, ⟨N, rfl⟩, by rw [mul_comm]; exact hP _ hint⟩
+
+end MulSubring
 
 variable {F : Type*} [Field F] {D : Subring F[T;T⁻¹]} {y : Ideal D} [y.IsPrime]
   {D₁ : Subring F[T;T⁻¹]} {y₁ : Ideal D₁} [y₁.IsPrime]
