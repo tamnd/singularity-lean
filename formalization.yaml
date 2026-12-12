@@ -108501,10 +108501,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): lying over is transitive along a composite of maps of schemes. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.LinkFrame.CubeFrame.Restricts.restrictLink_gaussLink
+    - name: Singularity.LinkFrame.restrictLink_gaussTower_cons
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): the restriction along a map of cube frames of the Gauss point over w is w. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): the restriction of the point for v :: l to the cube frame for l is the point for l. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.gaussTower
       kind: definition
       status: proved

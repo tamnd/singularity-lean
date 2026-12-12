@@ -13,7 +13,7 @@ Let `A` be a link frame, `C` a cube frame of `A` for a finite set `S` of variabl
 
 ## The proof
 
-One variable at a time. For a list `l` of variables, the point `γ_l` of the link of the cube frame `A_l` of `A` for the variables of `l` is the Gauss point of radius `1` over `w` for the empty list, and for `v :: l` it is the Gauss point of radius `σ_v` over `γ_l` along the map `q : X_{v :: l} ⟶ X_l` (`LinkFrame.CubeFrame.Restricts.gaussLink`). Each step lies over the one before, so `γ_l` lies over `w`. The coordinate `t_v` of the new variable has the norm `σ_v` at the Gauss point, and a coordinate of `l` keeps its norm, since the restriction of the Gauss point along `q` is `γ_l`. For a list without repeats, `|t_x|_{γ_l} = σ_x` for each `x` in `l`. For `S`, take the list of `S`, so the set of variables is `S`, and restrict along the map `q_{S S}` to the given cube frame `C`.
+One variable at a time. For a list `l` of variables, the point `γ_l` of the link of the cube frame `A_l` of `A` for the variables of `l` is the Gauss point of radius `1` over `w` for the empty list, and for `v :: l` it is the Gauss point of radius `σ_v` over `γ_l` along the map `q : X_{v :: l} ⟶ X_l` (`LinkFrame.CubeFrame.Restricts.gaussLink`). Each step lies over the one before, so `γ_l` lies over `w`. The coordinate `t_v` of the new variable has the norm `σ_v` at the Gauss point, and a coordinate of `l` keeps its norm, since the restriction of `γ_{v :: l}` along `q` is `γ_l`. For a list without repeats, `|t_x|_{γ_l} = σ_x` for each `x` in `l`. For `S`, take the list of `S`, so the set of variables is `S`, and restrict along the map `q_{S S}` to the given cube frame `C`.
 
 ## Main definitions
 
@@ -22,7 +22,7 @@ One variable at a time. For a list `l` of variables, the point `γ_l` of the lin
 
 ## Main results
 
-* `LinkFrame.CubeFrame.Restricts.restrictLink_gaussLink`: the restriction of the Gauss point over `w` is `w`.
+* `LinkFrame.restrictLink_gaussTower_cons`: the restriction of `γ_{v :: l}` is `γ_l`.
 * `LinkFrame.CubeFrame.gaussExt_liesOver`: `γ(w, r)` lies over `w`.
 * `LinkFrame.CubeFrame.logCoord_gaussExt`: `ℓ_v(γ(w, r)) = r_v`.
 * `LinkFrame.CubeFrame.gaussExt_mem_cubeLink`: `γ(w, r)` lies in the cube `L_S`.
@@ -51,22 +51,6 @@ namespace LinkFrame
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
 
-namespace CubeFrame
-
-variable {S T : Finset Patching.Var}
-
-/-- The restriction along `q` of the Gauss point over `w` is `w`. -/
-theorem Restricts.restrictLink_gaussLink {C : A.CubeFrame T} {C₀ : A.CubeFrame S}
-    {q : C.frame.X ⟶ C₀.frame.X} (hq : C.Restricts C₀ q) (w : C₀.frame.Link) {σ : ℝ}
-    (hσ₀ : 0 ≤ σ) (hσ₁ : σ ≤ 1) : restrictLink hq (hq.gaussLink w hσ₀ hσ₁) = w := by
-  have h := (hq.liesOver_gaussLink w hσ₀ hσ₁).eq_comap
-  obtain ⟨w₀, hw⟩ := w
-  change LinkPoint.mk _ _ = LinkPoint.mk _ _
-  congr 1
-  exact h.symm
-
-end CubeFrame
-
 /-- The variables of `l` are among the variables of `v :: l`. -/
 theorem toFinset_subset_cons (v : Patching.Var) (l : List Patching.Var) :
     l.toFinset ⊆ (v :: l).toFinset := fun x hx => by
@@ -91,6 +75,21 @@ theorem gaussTower_cons (v : Patching.Var) (l : List Patching.Var) :
       (toFinset_subset_cons v l)).gaussLink (A.gaussTower w σ h₀ h₁ l) (h₀ v) (h₁ v) :=
   rfl
 
+/-- The restriction of `γ_{v :: l}` along `X_{v :: l} ⟶ X_l` is `γ_l`, since the Gauss point over `γ_l` lies over `γ_l`. -/
+theorem restrictLink_gaussTower_cons (v : Patching.Var) (l : List Patching.Var) :
+    CubeFrame.restrictLink (CubeFrame.restricts_restrictMap (A.cubeFrame (v :: l).toFinset)
+      (A.cubeFrame l.toFinset) (toFinset_subset_cons v l)) (A.gaussTower w σ h₀ h₁ (v :: l)) =
+      A.gaussTower w σ h₀ h₁ l := by
+  have h := ((CubeFrame.restricts_restrictMap (A.cubeFrame (v :: l).toFinset)
+    (A.cubeFrame l.toFinset) (toFinset_subset_cons v l)).liesOver_gaussLink
+      (A.gaussTower w σ h₀ h₁ l) (h₀ v) (h₁ v)).eq_comap
+  rw [gaussTower_cons]
+  generalize A.gaussTower w σ h₀ h₁ l = u at h ⊢
+  obtain ⟨u₀, hu⟩ := u
+  change LinkPoint.mk _ _ = LinkPoint.mk _ _
+  congr 1
+  exact h.symm
+
 /-- The point `γ_l` lies over `w`. -/
 theorem liesOver_gaussTower : ∀ l : List Patching.Var,
     (A.gaussTower w σ h₀ h₁ l).toBethPoint.LiesOver (A.cubeFrame l.toFinset).proj w.toBethPoint
@@ -112,16 +111,15 @@ theorem coordNorm_gaussTower : ∀ l : List Patching.Var, l.Nodup →
     have hq := CubeFrame.restricts_restrictMap (A.cubeFrame (v :: l).toFinset)
       (A.cubeFrame l.toFinset) (toFinset_subset_cons v l)
     obtain ⟨hvl, hl'⟩ := List.nodup_cons.1 hl
-    rw [gaussTower_cons]
     by_cases hxv : x = v
     · subst hxv
+      rw [gaussTower_cons]
       exact hq.coordNorm_gaussLink _ (v := ⟨x, hx⟩) (by simpa using hvl) _ _
     · have hxl : x ∈ l.toFinset := by
         rw [List.mem_toFinset] at hx ⊢
         exact (List.mem_cons.1 hx).resolve_left hxv
-      rw [← coordNorm_gaussTower l hl' x hxl]
-      conv_rhs => rw [← hq.restrictLink_gaussLink (A.gaussTower w σ h₀ h₁ l) (h₀ v) (h₁ v)]
-      rw [CubeFrame.coordNorm_restrictLink hq _ ⟨x, hxl⟩ hx]
+      rw [← coordNorm_gaussTower l hl' x hxl, ← restrictLink_gaussTower_cons w σ h₀ h₁ v l,
+        CubeFrame.coordNorm_restrictLink hq _ ⟨x, hxl⟩ hx]
 
 end LinkFrame
 
