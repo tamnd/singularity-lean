@@ -106289,3 +106289,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Lemma R of the plan for the proof of Statement F (node: none), reduced coefficients of an iterative flow. Lemma R for a line flow: for a line flow L of level data and m prime to p, the reduced coefficients of an element of the base field along L satisfy |Q_m| <= |Q_1|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryCocycle.isCocycle_of_isCoboundaryAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma CB). Lemma CB1: the coboundaries A⁻¹ g(A) of one unit A form a cocycle. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryCocycle.IsCocycle.isCoboundaryAt_of_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma CB). Lemma CB2: a cocycle that is the coboundary of one unit A on a set of letters is the coboundary of A on the subgroup they generate. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryCocycle.IsRightCocycle.isRightCoboundaryAt_of_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma CB). Lemma CB2 in the pull-back order, with coboundaries g(A) A⁻¹. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryCocycle.IsCocycle.isCoboundaryAt_evalWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma CB). Lemma CB3: every word in the letters and their inverses is the coboundary of A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryCocycle.IsCocycle.deg_le_of_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma CB). Lemma CB4: for a submultiplicative degree preserved by the action, every element of the generated subgroup has degree at most deg A⁻¹ + deg A, so no word expands. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryCocycle.IsCocycle.isCocycle_gauge
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma CB). Lemma CB5a: a coordinate change B M_g g(B)⁻¹ keeps the cocycle law. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryCocycle.IsCocycle.gauge_eq_one_of_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma CB). Lemma CB5b: after the coordinate change by A every reduction in the generated subgroup is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryCocycle.isCoboundaryAt_of_gauge_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma CB). Lemma CB5c: if the coordinate change by A makes the reduction at g trivial, then M is the coboundary of A at g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryCocycle.matrix_smul_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma CB). Lemma CB6: ring automorphisms acting entrywise on square matrices are multiplicative. The axioms are propext, Classical.choice and Quot.sound.'
