@@ -106321,6 +106321,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The flow map of a line flow is iterative (Definition 18.2.2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_tay'_eq_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. Dominance: tay''(x) is x times a series e with constant term 1 and integral coefficients that has an inverse with integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.flowMap_coeff_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. Each coefficient theta_m of the flow map is linear over the constants: theta_m(a f) = a theta_m(f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.flowMap_coeff_pow_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. If theta_(p^e)(f) = 0, then theta_(p^e s)(f) = 0 for every s prime to p, by iterativity and Lucas''s theorem. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.IsKernel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The kernel of level k of the flow map: the series f with theta_m(f) = 0 for 0 < m < p^k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.IsKernel.coeff_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. On the kernel of level k, theta_m(f) = 0 for every m not divisible by p^k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.isKernel_succ_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The kernel of level k + 1 is the part of the kernel of level k where theta_(p^k) vanishes. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.kernelSubalgebra
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The kernel of level k of the flow map as a subalgebra of the series in the base variables. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.mem_kernelSubalgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. A series is in the kernel subalgebra of level k if and only if it is in the kernel of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.flowMap_coeff_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The map theta_(p^k) sends the kernel of level k into itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.layerDerivation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The derivation D = theta_(p^k) of the kernel subalgebra of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.coe_layerDerivation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The derivation of the kernel subalgebra of level k is theta_(p^k). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.layerDerivation_pow_char
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The p-th power of the derivation theta_(p^k) of the kernel subalgebra of level k is zero, since D^a = a! theta_(p^k a) on the kernel. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.WallQuotient.residue_algebraMap_eq_component_zero
       kind: theorem
       status: proved
