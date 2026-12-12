@@ -44,8 +44,8 @@ namespace Singularity
 theorem stalkSeminorm_eq_of_germ {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) {x : X}
     (hx : x ∈ U) {v v' : MulRingSeminorm (X.presheaf.stalk x)}
     (h : ∀ f : Γ(X, U), v (X.presheaf.germ U x hx f) = v' (X.presheaf.germ U x hx f)) : v = v' := by
-  letI := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hx⟩
-  haveI := hU.isLocalization_stalk ⟨x, hx⟩
+  let := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hx⟩
+  have := hU.isLocalization_stalk ⟨x, hx⟩
   ext g
   obtain ⟨⟨s, t⟩, hst⟩ := IsLocalization.surj (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl g
   have key : ∀ w : MulRingSeminorm (X.presheaf.stalk x),
@@ -120,30 +120,33 @@ def IsMaximalInFibre (m : A.Link) : Prop :=
   ∀ m' ∈ A.levelFibre m, IdealNormLE m m' → IdealNormLE m' m
 
 theorem isClosed_setOf_idealNormLE (m : A.Link) : IsClosed {m' : A.Link | IdealNormLE m m'} := by
-  simp only [IdealNormLE, Set.setOf_forall]
+  simp only [IdealNormLE, Set.ofPred_forall]
   exact isClosed_iInter fun J => isClosed_le continuous_const (LinkPoint.continuous_idealNorm J)
 
 /-- Every level fibre contains a maximal point, by Zorn's lemma and compactness of the link. -/
 theorem exists_isMaximalInFibre (w : A.Link) : ∃ m ∈ A.levelFibre w, IsMaximalInFibre m := by
-  obtain ⟨m, hm⟩ := exists_maximal_of_chains_bounded (α := A.levelFibre w)
-    (r := fun a b => IdealNormLE a.1 b.1) (fun c hc => ?_)
-    (fun hab hbc J => (hab J).trans (hbc J))
-  · exact ⟨m.1, m.2, fun m' hm' h => hm ⟨m', mem_levelFibre_trans m.2 hm'⟩ h⟩
-  rcases c.eq_empty_or_nonempty with rfl | ⟨a₀, ha₀⟩
-  · exact ⟨⟨w, mem_levelFibre_self w⟩, fun a ha => ha.elim⟩
-  haveI : Nonempty c := ⟨⟨a₀, ha₀⟩⟩
-  let t : c → Set A.Link := fun a => A.levelFibre w ∩ {m | IdealNormLE a.1.1 m}
-  have hcl : ∀ a, IsClosed (t a) := fun a =>
-    (isClosed_levelFibre w).inter (isClosed_setOf_idealNormLE a.1.1)
-  obtain ⟨m, hm⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed t
-    (fun a b => ?_) (fun a => ⟨a.1.1, a.1.2, fun J => le_rfl⟩) (fun a => (hcl a).isCompact) hcl
-  · rw [Set.mem_iInter] at hm
+  have hb : ∀ c : Set (A.levelFibre w), IsChain (fun a b => IdealNormLE a.1 b.1) c →
+      ∃ ub : A.levelFibre w, ∀ a ∈ c, IdealNormLE a.1 ub.1 := by
+    intro c hc
+    rcases c.eq_empty_or_nonempty with rfl | ⟨a₀, ha₀⟩
+    · exact ⟨⟨w, mem_levelFibre_self w⟩, fun a ha => ha.elim⟩
+    have : Nonempty c := ⟨⟨a₀, ha₀⟩⟩
+    let t : c → Set A.Link := fun a => A.levelFibre w ∩ {m | IdealNormLE a.1.1 m}
+    have hcl : ∀ a, IsClosed (t a) := fun a =>
+      (isClosed_levelFibre w).inter (isClosed_setOf_idealNormLE a.1.1)
+    have hd : Directed (· ⊇ ·) t := by
+      intro a b
+      rcases eq_or_ne a b with rfl | hab
+      · exact ⟨a, Set.Subset.rfl, Set.Subset.rfl⟩
+      rcases hc a.2 b.2 (fun h => hab (Subtype.ext h)) with h | h
+      · exact ⟨b, fun x hx => ⟨hx.1, fun J => (h J).trans (hx.2 J)⟩, Set.Subset.rfl⟩
+      · exact ⟨a, Set.Subset.rfl, fun x hx => ⟨hx.1, fun J => (h J).trans (hx.2 J)⟩⟩
+    obtain ⟨m, hm⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed t hd
+      (fun a => ⟨a.1.1, a.1.2, fun J => le_rfl⟩) (fun a => (hcl a).isCompact) hcl
+    rw [Set.mem_iInter] at hm
     exact ⟨⟨m, (hm ⟨a₀, ha₀⟩).1⟩, fun a ha => (hm ⟨a, ha⟩).2⟩
-  rcases eq_or_ne a b with rfl | hab
-  · exact ⟨a, Set.Subset.rfl, Set.Subset.rfl⟩
-  rcases hc a.2 b.2 (fun h => hab (Subtype.ext h)) with h | h
-  · exact ⟨b, fun x hx => ⟨hx.1, fun J => (h J).trans (hx.2 J)⟩, Set.Subset.rfl⟩
-  · exact ⟨a, Set.Subset.rfl, fun x hx => ⟨hx.1, fun J => (h J).trans (hx.2 J)⟩⟩
+  obtain ⟨m, hm⟩ := exists_maximal_of_chains_bounded hb fun hab hbc J => (hab J).trans (hbc J)
+  exact ⟨m.1, m.2, fun m' hm' h => hm ⟨m', mem_levelFibre_trans m.2 hm'⟩ h⟩
 
 /-- `|J|_m ≤ |J|_(m,i)` for every ideal sheaf `J`. -/
 theorem idealNormLE_flowGaussLink (m : A.Link) (i : Fin A.chainLength) :
