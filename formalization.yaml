@@ -105593,3 +105593,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4b), the ring and stalk inputs of the class zero condition at a Gauss point: the comparison map of stalks of Proposition 9.3.8(a) carries the image of a germ of X under the second choice to its image under the first. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coe_oneAddMulX_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a homogeneous centre, ring level (comment 7649392215): For every integer n, (1 + r X)^n is the binomial series of n rescaled by r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeff_oneAddMulX_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a homogeneous centre, ring level (comment 7649392215): For every integer n, the coefficient of X^k in (1 + r X)^n is binom(n, k) r^k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsScaledTranslation.map_frac_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a homogeneous centre, ring level (comment 7649392215): A scaled translation of D_y fixes the fractions of degree 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsSlope
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a homogeneous centre, ring level (comment 7649392215): The slope c / t of a scaled translation with constant c is r / s for r and s in D_y: s^k times the fraction b c^k kappa t^(n - k) equals b r^k times the fraction kappa t^n whenever both are fractions, for every integer b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.rescale_map_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a homogeneous centre, ring level (comment 7649392215): For a scaled translation Theta with slope r / s and a homogeneous chart of D_y, Theta(e^a)(s X) = e^a (1 + r X)^(deg a) for every monomial e^a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_mem_integralClosurePow_of_isFrac_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a homogeneous centre, ring level (comment 7649392215): If a fraction xi t^e of D_y with e nonzero lies outside the boundary ideal of a homogeneous chart, then every coefficient of a scaled translation maps the integral closure of every monomial ideal J(A) into itself, since xi t^e has level 0 for every positive form. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_mem_integralClosurePow_of_isSlope
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a homogeneous centre, ring level (comment 7649392215): Let D_y have characteristic p, a homogeneous chart with the lifting property for lifts b of an absolute p-basis, and a log Taylor map tau. Let Theta be a scaled translation with constant term the identity that fixes the parameters and the lifts, with slope r / s, where r is nonzero, s is a nonzerodivisor, tau(r) = r U for a unit U and tau(s) = s V. If the Gauss value of Theta_k(f) at the monomial valuation of every positive form is at most the value of Tc_tau(J), for every f in J, then every coefficient of Theta maps the integral closure of Tc_tau(J) into itself. Axioms: propext, Classical.choice, Quot.sound.'
