@@ -109161,3 +109161,43 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, the curve setting of a level: the generic frame setting of the curve setting of a level, given by the tangent setting of the level when it preserves orthonormality.'
+    - name: Singularity.derivation_apply_sum_neg_pow_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3b, one layer of the kernel coordinates. Let E be a derivation of an algebra over a field of characteristic p with E^p = 0 and E y = 1. Then E kills the sum over i < p of (-y)^i E^i(f) / i!. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.IsKernel.of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3b. The inverse of a series in the kernel of level k of the flow map of a line flow is in the kernel of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.flowMap_coeff_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3b. The Leibniz rule for the coefficient theta_(p^k) of the flow map of a line flow on two series of the kernel of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.flowMap_coeff_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3b. The chain rule: if the series c_l have constant terms 0 and lie in the kernel of level k, then theta_(p^k)(G(c)) is the sum over l of (d_l G)(c) theta_(p^k)(c_l), for every power series G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.layerOp
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3b. The operator E = g theta_(p^k) on the series in the base variables of a line flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.layerProj
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3b. The projection of f given by the sum over i < p of (-y)^i E^i(f) / i!, for E = g theta_(p^k). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.isKernel_layerOp_iterate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3b. The iterates of E = g theta_(p^k) keep the kernel of level k when g is in it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.isKernel_layerProj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3b. The projection of a series of the kernel of level k is in the kernel of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.constantCoeff_layerProj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3b. If y has constant term 0, the projection of f has the constant term of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.flowMap_coeff_layerProj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3b. If y, g and f are in the kernel of level k and g theta_(p^k)(y) = 1, then theta_(p^k) kills the projection of f, so the projection is in the kernel of level k + 1. The axioms are propext, Classical.choice and Quot.sound.'

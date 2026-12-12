@@ -52,6 +52,9 @@ MAIN_MODULES |= MAIN_MODULES_HWIN
 # The height one test and the discrete valuation rings at the minimal primes of a principal ideal of a Noetherian normal domain (`Singularity.exists_height_one_of_notMem_span_singleton`, `Singularity.Algebra.isDiscreteValuationRing_of_mem_minimalPrimes`), used by the homogeneous chart at a homogeneous prime (`Singularity.Frames.WallHomChart`, item PC.4s.3c of the plan for Statement P).
 MAIN_MODULES_HEIGHTONE = {"Singularity.Algebra.HeightOneColon", "Singularity.Algebra.AnalyticallyUnramifiedCriterion"}
 MAIN_MODULES |= MAIN_MODULES_HEIGHTONE
+# The p-th power scaling rule for derivations (`Singularity.derivation_smul_pow_char_eq_zero`), used by the kernel layer of a line flow (`Singularity.Flows.Proof.Wound.KernelLayer`, item F36 of the plan for Statement F), and the modules of the p-th power derivation (`Singularity.powCharDerivation`) it imports.
+MAIN_MODULES_KERNELPOW = {"Singularity.Algebra.DerivationPowChar", "Singularity.Invariant.LogJacobianCriterion", "Singularity.Invariant.LogDerivations", "Singularity.Invariant.LogJacobian", "Singularity.Invariant.LogJacobianBlowup", "Singularity.Invariant.LogJacobianCenter", "Singularity.Invariant.LogJacobianFirstIntegral"}
+MAIN_MODULES |= MAIN_MODULES_KERNELPOW
 MAIN_ROOT = "Singularity.Main"
 # Rule 6: the folder of the patching theorem, its statement file, and what they may import.
 PATCHING = "Patching"
