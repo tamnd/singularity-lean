@@ -107369,6 +107369,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3). The rank of a family, the transcendence degree of its coordinate algebra, does not increase when the vanishing ideal grows. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_mem_algHull_residue_eq_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the rank bound). Over an algebraically closed residue field, a residue algebraic over the residue field of M is the residue of an element of the algebraic closure of M in the model of absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.card_le_of_residue_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the rank bound). The rank bound from algebraic residues: if M is algebraic over B(y_1, ..., y_n) and the residues of s_1, ..., s_r are algebraic over the residue field of M and algebraically independent over the residue field of B, then r <= n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.rank_le_of_residue_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the rank bound). (Sep2-alg) gives rank at most n: if the residues of s_1, ..., s_r are algebraic over the residue field of B(y_1, ..., y_n) and algebraically independent over the residue field of B, then r <= n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.rank_le_of_distance_algHull_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the rank bound). Finite fibres: if s_1, ..., s_r have absolute value at most 1, lie at distance 0 from the algebraic closure of B(y_1, ..., y_n) and have residues algebraically independent over the residue field of B, then r <= n. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.BoundaryFrame.exists_lead
       kind: theorem
       status: proved
