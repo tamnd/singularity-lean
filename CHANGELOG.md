@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.184 - 2026-12-12
+
+Statement F gains the start point in the Taylor map of start data, finite orbits of wound stabilisers without the transporter bound, and the Taylor map at a displacement. Statement P gains the integral closure of Taylor coefficient ideals under maps that keep the height one primes, homogeneous charts at log regular wall models, and Taylor maps at boundary sections.
+
+### Added
+
+- The start data of the wound dichotomy for Statement F, `Model.StartData`, now records that its Taylor map sends the start point b0 to b0 + X in the last variable (field `taylor_b₀`), the re-cut item R6 (#3530).
+- The finite orbits of wound stabilisers for Statement F, `Wound.finite_image_of_isWound` and `Wound.finite_orbit_of_isWound`, no longer assume the bound on wound transporters, which is now proved, item F32b-C (#3531).
+- A ring map to power series that keeps the height one primes over the ideal of a log chart keeps the integral closure of every Taylor coefficient ideal, `LogChart.coeff_mem_integralClosurePow_taylorCoeffIdeal`, and a scaled translation of the wall ring keeps the height one primes with a nonzero homogeneous element, `WallQuotient.coeff_mem_of_height_eq_one`, item PC.4s.3c (A) step 4a for Statement P (#3532).
+- A ring map close to `f` on all of a field with an orthonormal `p`-basis is the value of the Taylor map followed by `f` at the displacement `f'(x) - f(x)`, `IsRingPBasis.hasValueAt_taylorMap_of_close`, with the version for subfields, item F36 for Statement F (#3533).
+- A wall model of a log regular stalk of a normalized blowup of the cube has a homogeneous chart for the cube boundary, `LinkFrame.CubeFrame.IsWallModel.exists_homChart`, with the image of a monomial under a wall model, `LinkFrame.CubeFrame.IsWallModel.symm_stalkMap_eq_frac`, the step shared by (DS.4) and (G.4) of item PC.5c.2 for Statement P (#3534).
+- Taylor maps at boundary sections for Statement P, `TaylorData.IsTaylorMap.exists_oneUnits_unit_mul_mono`, `LogChart.exists_oneUnits_of_le_radical` and `LinkFrame.CubeFrame.exists_oneUnits_rescale`: a log Taylor map in prime characteristic sends every boundary section g to g times a unit of constant coefficient 1, and the image of a generator of the boundary and the coordinates t_v are boundary sections for the cube boundary (#3535).
+
 ## 0.11.183 - 2026-12-12
 
 Statement F gains character splitting in full, with the bound on wound transporters, generic frames of a curve setting with orthonormal spans in the ring of the curve, and the descent on levels now rests on a single remaining step. Statement C gains condition (BL) from a floor chart, both in general and for the flow of a solution. Statement P gains the class zero condition of the wall descent with wall models, the product Gauss choice, and the Taylor coefficients of scaled translations.
