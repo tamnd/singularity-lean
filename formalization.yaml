@@ -106901,3 +106901,15 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8.5, homogeneous charts with a monomial of class one: The condition at a point u of the link of A_T: at the centre of every point over the rescaled point of u of every normalized blowup along Xi, every wall model has H_y = e Z with e > 0 dividing N, and a homogeneous chart for pi_T with a monomial whose degree is 1 mod e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.HasValuedSum.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (part L3a) of the plan for the proof of Statement F. Over a spherically complete field, the product of two summable families is the sum of the products over pairs of indices, when the products tend to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitBounded.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (part L3a) of the plan for the proof of Statement F. The composition f o delta of a bounded series f with a family delta of integral series is bounded, and integral when f is integral (HasIntegralCoeffs.comp). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.comp_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (part L3a) of the plan for the proof of Statement F. Over a spherically complete field, composition with an integral family delta whose constant terms lie in the open unit disc is multiplicative on bounded series: (f g) o delta = (f o delta) (g o delta), and 1 o delta = 1 (comp_one). The axioms are propext, Classical.choice and Quot.sound.'
