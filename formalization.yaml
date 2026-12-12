@@ -106725,3 +106725,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, step (DS), PR 8e2a: if H_y = eZ with e dividing N and the q_i list the class sums, then the class product I D_y is spanned by the products of the e^(q_(I k)) over I : Fin (N / e) -> Fin n, so it is the (N / e)-th power of the ideal spanned by the e^(q_i). Each class c mod e has N / e lifts mod N, and the class 0 gives D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.IsBoundedSeries.pow_le_of_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item DS.4c, (DS.4c) PR 8b2c of the plan for P2: power multiplicativity of the Gauss norm at a point of Y^beth; if P is bounded and P^N is bounded by C with N > 0, then (|P_k|_w Lambda^k)^N is at most C for every k, by the Gauss lemma and induction on N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStable.normLE_coeff_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item DS.4c, (DS.4c) PR 8b2c of the plan for P2, Input 2: for a stable J, every germ f of the integral closure of J^m at the centre of a point w of the link has |theta_(i,k)(f)|_w Lambda_i^k at most the norm of the integral closure of J^m, in every degree k; a Gauss norm argument on the equation of integral dependence, with no chain conditions and no reduction to valuative points. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isStable_integralClosurePowSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item DS.4c, (DS.4c) PR 8b2 of the plan for P2: the integral closure of the powers of a stable ideal sheaf of a link frame are stable, with no chain conditions. Axioms: propext, Classical.choice, Quot.sound.'
