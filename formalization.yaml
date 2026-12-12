@@ -107217,6 +107217,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3). The injectivity step of the rank stabilization: a surjective K-algebra map from a domain of finite type over a field K onto a domain, with no drop in transcendence degree, is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.exists_absorbing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3). The absorbing block word: if every letter is 1 at the parameter 0 and the ranks of all words are at most R, then for some m <= R the vanishing ideal of the block word of length m vanishes at every value of every word, and every word has tau-degree at most m n d_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.vanishingIdeal_prodFamily_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3). Propagation: for a polynomial family F, if the vanishing ideal of H is contained in that of G, then the vanishing ideal of the product family F H is contained in that of F G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.lift_polyRank_eq_trdeg
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3). At algebraically independent parameters, the rank of a polynomial family is the transcendence degree of its coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryCocycle.IsCocycle.evalWord_eq_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3). Under a trivial action a cocycle at a positive word in the letters is the product of its values at the letters. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.BoundaryFrame.OrbitDegLE
       kind: definition
       status: proved
