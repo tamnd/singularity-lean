@@ -3371,6 +3371,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, cut c4 of the input F31 of the plan for the proof of Statement F. At the level j = n, over a spherically complete field, the identity is the only deck transformation of a model with the deck properties, so there are finitely many.'
+    - name: Singularity.Model.PowerSeriesModel.quotientRel_inv_iff_top_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 of the plan for the proof of Statement F. At the level j = n, over a spherically complete field, two points of the open unit polydisc have the same fibre norms exactly when they are equal, so the relation of the kind inv is the relation of the kind top.'
+    - name: Singularity.Model.PowerSeriesModel.isQuotientCoordinates_inv_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 of the plan for the proof of Statement F. At the level j = n, over a spherically complete field, the variables and the base map are quotient coordinates of the kind inv, also over every big extension.'
     - name: Singularity.Polydisc.compFamily_X_right
       kind: theorem
       status: proved
