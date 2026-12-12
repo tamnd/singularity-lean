@@ -494,6 +494,12 @@ def LiftNotUniformlySmall (φ₀ : S.A →+* PowerSeries S.P) : Prop :=
 variable {S} {φ₀ : S.A →+* PowerSeries S.P}
   (hφ₀ : IsRestrictedSeriesLift S.w S.K' S.N S.A S.D φ₀)
 
+/-- Every isometry of `P` over `k` fixing `η(K)` moves the coefficients of the arc of the lift
+`φ₀` by a uniform factor less than `1`: `|h(φ_m(g)) - φ_m(g)| |λ|^m ≤ c |η(g)|`. -/
+def LiftArcMovedLe : Prop :=
+  ∀ h : S.P ≃ₐ[k] S.P, IsIsometryFixing S.w (S.η.fieldRange : Set S.P) h →
+    ∃ c : ℝ≥0, c < 1 ∧ ArcCoeffsMovedLe S.w S.η (S.arc hφ₀) (S.w S.lam) h c
+
 /-- The partial sums of the arc of a lift at `λ t` are the partial sums of the lift at `t`. -/
 theorem partialSum_arc (g : K) (t : S.P) (M : ℕ) :
     partialSum (S.arc hφ₀ g) (S.lam * t) M = partialSum (φ₀ ⟨S.η g, S.mem_A g⟩) t M := by

@@ -9,16 +9,20 @@ import Singularity.Flows.Proof.Action.RestrictedLift
 # The pre-arc of a curve setting
 
 This file is part 3 of item F37 of the plan for Statement F (issue #1434). It proves the
-isometry bound for the arc of a restricted series lift, and assembles the pre-arc: a curve
-setting for `(K, v)` with a restricted series lift that is not uniformly small on `η(K)` gives a
-pre-arc with large residue field (`Singularity.Arc.preArcWithLargeResidueField_of_lift`). The
+isometry bound for the arc of a restricted series lift from the action of isometries on points of
+the curve, and assembles the pre-arc: a curve setting for `(K, v)` with a restricted series lift
+that is not uniformly small on `η(K)`, and whose arc is moved by less than `1` by every isometry
+fixing `η(K)` (`Singularity.Arc.CurveSetting.LiftArcMovedLe`), gives a pre-arc with large
+residue field (`Singularity.Arc.preArcWithLargeResidueField_of_lift`). The
 existence of restricted series lifts in general comes from item F37L
 (`Singularity.Arc.existsRestrictedSeriesLift`).
 
-The isometry bound (`Singularity.Arc.CurveSetting.arcCoeffsMovedLe_arc`). Let `h` be an
-isometric automorphism of `P` over `k` fixing `η(K)`, and put `ρ = h(λ) / λ`. Choose a Gauss
-point `z` over `N ∪ h(N) ∪ {ρ}`, and put `u = h⁻¹(z)`. By the action of isometries on points of
-the curve, there is a point `x'` with `|x'(η(g)) - h(x_u(η(g)))| ≤ c₁ |η(g)|` for some `c₁ < 1`
+The isometry bound from the action of isometries
+(`Singularity.Arc.CurveSetting.liftArcMovedLe_of_hasLiftedAct`). Assume the action clause
+`Singularity.Arc.CurveSetting.HasLiftedAct`. Let `h` be an isometric automorphism of `P` over `k`
+fixing `η(K)`, and put `ρ = h(λ) / λ`. Choose a Gauss point `z` over `N ∪ h(N) ∪ {ρ}`, and put
+`u = h⁻¹(z)`. By the action of isometries on points of the curve, there is a point `x'` with
+`|x'(η(g)) - h(x_u(η(g)))| ≤ c₁ |η(g)|` for some `c₁ < 1`
 at which the flow has the value `h(λ u) / λ = ρ z`. The point `x_{ρ z}` of the lift has the same
 value of the flow, so the two are uniformly close, with a factor `c < 1`. By the ultrametric
 inequality, `|h(x_u(η(g))) - x_{ρ z}(η(g))| ≤ max(c, c₁) |η(g)|`. The left side is
@@ -29,7 +33,7 @@ bound `|h(φ_m(g)) - φ_m(g)| |λ|^m ≤ c |η(g)|`.
 
 ## Main results
 
-* `Singularity.Arc.CurveSetting.arcCoeffsMovedLe_arc`.
+* `Singularity.Arc.CurveSetting.liftArcMovedLe_of_hasLiftedAct`.
 * `Singularity.Arc.preArcWithLargeResidueField_of_lift`.
 -/
 
@@ -90,11 +94,10 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K : Type u} [Field K] 
   {v : Valuation K ℝ≥0} {S : CurveSetting k p v}
   {φ₀ : S.A →+* PowerSeries S.P} (hφ₀ : IsRestrictedSeriesLift S.w S.K' S.N S.A S.D φ₀)
 
-/-- Every isometric automorphism of `P` over `k` fixing `η(K)` moves the coefficients of the arc
-of a lift by a factor less than `1`. -/
-theorem arcCoeffsMovedLe_arc (h : S.P ≃ₐ[k] S.P)
-    (hh : IsIsometryFixing S.w (S.η.fieldRange : Set S.P) h) :
-    ∃ c : ℝ≥0, c < 1 ∧ ArcCoeffsMovedLe S.w S.η (S.arc hφ₀) (S.w S.lam) h c := by
+/-- Given the action of isometries on points of the curve, every isometric automorphism of `P`
+over `k` fixing `η(K)` moves the coefficients of the arc of a lift by a factor less than `1`. -/
+theorem liftArcMovedLe_of_hasLiftedAct (hA : S.HasLiftedAct) : S.LiftArcMovedLe hφ₀ := by
+  intro h hh
   have hsc : IsSphericallyComplete S.w := S.isLarge.isSphericallyComplete
   have hiso : ∀ z, S.w (h z) = S.w z := hh.1
   have hfix : IsIsometryFixing S.w (Set.range S.η) h := ⟨hh.1, fun z hz => hh.2 z (by
@@ -114,7 +117,7 @@ theorem arcCoeffsMovedLe_arc (h : S.P ≃ₐ[k] S.P)
     rw [map_mul, hz.1, mul_one, hρ, map_div₀, hiso, div_self hl]
   have hu' : h (S.lam * h.symm z) / S.lam = ρ * z := by
     rw [map_mul, AlgEquiv.apply_symm_apply, hρ, mul_div_right_comm]
-  obtain ⟨x', hx'bc, ⟨c₁, hc₁, hx'η⟩, hx'flow⟩ := S.act h hfix (h.symm z) hu1
+  obtain ⟨x', hx'bc, ⟨c₁, hc₁, hx'η⟩, hx'flow⟩ := hA h hfix (h.symm z) hu1
     (liftPoint hsc hφ₀ hu1) (isBoundedCloseToInclusion_liftPoint hsc hφ₀ hu1)
     (hasResidueFlowAt_liftPoint hsc hφ₀ hu1)
   rw [hu'] at hx'flow
@@ -164,15 +167,16 @@ theorem arcCoeffsMovedLe_arc (h : S.P ≃ₐ[k] S.P)
 end CurveSetting
 
 /-- Statement F, item F37: a curve setting for `(K, v)` with a restricted series lift that is not
-uniformly small on `η(K)` gives a pre-arc with large residue field. -/
+uniformly small on `η(K)`, and whose arc is moved by less than `1` by every isometry fixing
+`η(K)`, gives a pre-arc with large residue field. -/
 theorem preArcWithLargeResidueField_of_lift {k : Type u} [Field k] {p : ℕ} [Fact p.Prime]
     {K : Type u} [Field K] [Algebra k K] {v : Valuation K ℝ≥0} (S : CurveSetting k p v)
     {φ₀ : S.A →+* PowerSeries S.P} (hφ₀ : IsRestrictedSeriesLift S.w S.K' S.N S.A S.D φ₀)
-    (hnu : S.LiftNotUniformlySmall φ₀) :
+    (hnu : S.LiftNotUniformlySmall φ₀) (hmv : S.LiftArcMovedLe hφ₀) :
     PreArcWithLargeResidueField k p v :=
   CurveSetting.preArcWithLargeResidueField_of_arc hφ₀
     (CurveSetting.isNonNullArc_arc_of_not_uniform hφ₀ hnu)
-    (CurveSetting.hasGroupLawAtGenericPair_arc hφ₀) (CurveSetting.arcCoeffsMovedLe_arc hφ₀)
+    (CurveSetting.hasGroupLawAtGenericPair_arc hφ₀) hmv
 
 end Arc
 
