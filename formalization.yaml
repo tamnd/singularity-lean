@@ -3347,6 +3347,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, cut c1 of the input F31 of the plan for the proof of Statement F. For a model with the deck properties and infinitely many deck transformations, every bound below 1 is exceeded by the displacement of some deck transformation.'
+    - name: Singularity.Polydisc.HasValueAt.valuation_le_of_coeff_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c4 of the input F31 of the plan for the proof of Statement F. A series with coefficients at most B that vanish at every exponent below q in each variable has a value of absolute value at most B r^q at a point of the polydisc of radius r at most 1.'
+    - name: Singularity.Model.IsVirtualCoordinates.eq_of_forall_valueAt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c4 of the input F31 of the plan for the proof of Statement F. Over a spherically complete field, two points of the open unit polydisc at which every series of a system of virtual coordinates takes the same value are equal.'
+    - name: Singularity.Model.PowerSeriesModel.eq_of_hasSameFibreNorms
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c4 of the input F31 of the plan for the proof of Statement F. At the level j = n, over a spherically complete field, two points with the same fibre norms are equal.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.deckTransformationsFinite_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c4 of the input F31 of the plan for the proof of Statement F. At the level j = n, over a spherically complete field, the identity is the only deck transformation of a model with the deck properties, so there are finitely many.'
     - name: Singularity.Polydisc.coeff_finsuppProd_X
       kind: theorem
       status: proved
