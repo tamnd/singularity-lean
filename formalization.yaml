@@ -107273,6 +107273,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC9, the good radius). For a coordinate translation of a regular local chart that is norm-nonincreasing at |b|, the point Q_b satisfies |Q_b(f)| <= |f| on the ring of the chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.isAlgebraic_residue_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). For a monomial chart C of L, the residue of every x in L with |x| <= 1 is algebraic over k[w-bar], since the residues of the residue coordinates are algebraically independent and there are s(L) of them. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_absVal_pow_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). For a monomial chart C of L and g != 0 in L, some power g^m with m >= 1 times a monomial z^p has the absolute value of another monomial z^q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_absVal_aeval_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). The residue relation: for a k-algebra map Q on the ring of a monomial chart that fixes w and does not increase absolute values, and G, H in the ring with H != 0, |G| = |H|, Q(G) = V G and Q(H) = H, some polynomial psi over L with coefficients of absolute value at most 1, one of absolute value 1 and smaller ones after it, has |psi(V)| < 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.BethPoint.rpowPos_rpowPos_of_mul_eq_one
       kind: theorem
       status: proved
