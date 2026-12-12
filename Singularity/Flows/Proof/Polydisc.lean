@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Flows.Proof.Polydisc.AlgHomExt
 import Singularity.Flows.Proof.Polydisc.Eval
 import Singularity.Flows.Proof.Polydisc.Inverse
+import Singularity.Flows.Proof.Polydisc.LineInverse
 import Singularity.Flows.Proof.Polydisc.Reduction
 import Singularity.Flows.Proof.Polydisc.SubringNewton
 import Singularity.Flows.Proof.Polydisc.Subst
@@ -25,4 +26,6 @@ with given constant terms and given values on a separating transcendence basis i
 `Polydisc/AlgHomExt.lean` (step F26-3c).
 Newton's method for a family of bounded series with a Jacobian of constant absolute value, inside
 a closed subring of a spherically complete field, is in `Polydisc/SubringNewton.lean`.
+The inverse of a polydisc map along the largest line through the origin on which it converges,
+used for the line flows of item F36, is in `Polydisc/LineInverse.lean`.
 -/

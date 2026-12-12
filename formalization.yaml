@@ -105269,6 +105269,142 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Start data, fibre systems and a curve from a flow that is not visible give (Inv), through hasSeparatingFlow_of_curveSetting. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.lineSubst
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The substitution sending X_l to lam T for l = i0 and to 0 otherwise, by power series in one variable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.constantCoeff_lineSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The series of the line substitution have zero constant terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasSubst_lineSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The line substitution can be substituted. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.coeff_subst_lineSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The coefficient of T^d of a series restricted to the line is lam^d times its coefficient of X_i0^d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.prod_const_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The product of a constant radius s over the exponents of a multi-index t is s to the degree of t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.gaussNorm_sum_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The Gauss norm of a finite sum of power series is at most the largest Gauss norm of its terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_inverse_bounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). A polydisc map F with zero constant terms, coefficients of norm at most 1 and invertible linear part has a formal inverse G with zero constant terms that is bounded by 1 on a polydisc of some positive radius s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_lineInverse_maximal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). For such a map F, an index i0 and a set S of elements taking every value, there are a nonzero lam in S and series Y_i in one variable with zero constant terms and coefficients of norm at most 1 such that F_m(Y) is lam T for m = i0 and 0 otherwise, and the Y_i do not converge with norm less than 1 on a disc of radius larger than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.kaehlerBasis_repr_D
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The coordinates of dg in the basis of the differentials given by a p-basis are the first divided derivatives of g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). A p-basis of a ring of characteristic p is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isAbsolutePBasis_iff_isPBasis_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). A family is an absolute p-basis of a field exactly when it is injective and its image is a p-basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.of_det_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). If x is a finite p-basis of a field and the matrix of the linear Taylor coefficients of a family y with as many members is invertible, then y is a p-basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.map_t_mem_K'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The images eta(t_m), m < j, of the base members lie in the base field K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.baseK'
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The base members v_m = eta(t_m), m < j, as elements of K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.K'_le_KKj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The base field K'' lies in the field KKj of the level data. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.ξHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The evaluation at the generic point xi of the level data on bounded series, as a ring map into P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.ξHomKKj
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The evaluation at the generic point xi as a ring map into KKj. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.ξHom_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The evaluation at the generic point sends the variable X_i to the member epsilon_j(i) of the p-basis of KKj. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.tayj_comp_ξHomKKj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The Taylor map of KKj after the evaluation xi is the expansion sending f to the sum of xi(D^(I) f) X^I. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.coeff_tayj_ξ
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The Taylor formula at the generic point: the coefficients of the Taylor map of KKj at xi(f) are the values xi(D^(I) f) of the divided derivatives. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.det_coeff_Φ₀_base_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). Over a state frame, the constant terms of the linear Taylor coefficients of Phi0(t_m), the base Jacobian of S0, form an invertible matrix. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.det_coeff_tayj_base_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). Over a state frame, the matrix of the linear Taylor coefficients of the v_m in KKj is invertible, since xi is isometric. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.tay'_eq_taylorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). The Taylor map tay'' of K'' is the Taylor map of its orthonormal p-basis u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.det_coeff_tay'_base_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). Over a state frame, the matrix of the linear Taylor coefficients of the v_m under tay'' is invertible. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.det_coeff_taylor_base_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). Over a state frame, the matrix of the linear Taylor coefficients of the v_m under the Taylor map of u is invertible. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.isRingPBasis_baseK'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). Over a state frame, the base members v_m form a p-basis of K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LineFlows.optionEquivLeft_subst_spaceVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). A series in the space variables, seen as a series in the time over the space variables, is constant in the time. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LineFlows.subst_zeroTime_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). Setting the time to zero takes the constant term in the time. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_i₀_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). Every element of P0 is the image of an element of the perfect field of the level data. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.map_eq_C_of_mem_P₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). A ring map from K'' to power series over a ring of characteristic p with constant terms i sends every x in P0 to the constant i(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). Over a state frame, at level j + 1, there are lam in P0, lam nonzero, and an iterative ring map psi from K'' to power series in one variable with constant terms the identity and bounded coefficients that moves v_j along v_j + lam T, fixes the other v_m and does not overconverge; psi is the substitution of the maximal line inverse of F_m = c_m (tau(v_m) - v_m) into the Taylor map tau of u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_baseFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). Such a flow psi induces a line flow phi on the base polydisc of the Taylor series tay''(v_m) in the last direction with speed lam, whose coefficients of positive order in the time are the Taylor series of the coefficients of psi(u_i). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.nonempty_lineFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). Over a state frame, every level data of the kind flat at level j + 1 has a line flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsLineFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F ((LF), Section 19.3, subsection "The descent on levels"). (LF) holds: every level data of the kind flat at level j + 1 over a state frame has a line flow. The characteristic p, its primality and the perfectness of the perfect field are derived inside the proof. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.exists_isRoot_valuation_le_one
       kind: theorem
       status: proved
