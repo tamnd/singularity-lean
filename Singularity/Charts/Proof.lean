@@ -77,6 +77,7 @@ import Singularity.Charts.Proof.PolyFamily
 import Singularity.Charts.Proof.GaussComposition
 import Singularity.Charts.Proof.ModelWitness
 import Singularity.Charts.Proof.GaussMonomial
+import Singularity.Charts.Proof.TightBlock
 
 /-!
 # The proof of Statement C
@@ -158,4 +159,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PolyFamily`: polynomial families for item P3 of Lemma AB. Coordinates on a monoid with a polynomial multiplication law, families whose coordinates are polynomials in the parameters, the families of words in finitely many letters and of the block words, and their vanishing ideals and ranks. Words of polynomial letters are polynomial families; over an infinite field the vanishing ideal is prime and, with finitely many coordinates in each degree, the quotient is of finite type; when every letter is `1` at the parameter `0`, every word of length `l` has a vanishing ideal containing that of the block word of length `l`, and the block ideals decrease.
 * `Singularity.Charts.Proof.StableBaseHull`: the perfect henselian hull `E(α)^{perf, h}` of a subfield `E` of `Ω` at a tuple `α`, for the stable base of Lemma AB. The hull is perfect when `κ` is perfect and it is henselian; an isometric automorphism that fixes `k` and maps `E(α)` into a hull maps the hull of `E` at `α` into it, and two isometric automorphisms that agree on `E(α)` agree on its hull.
 * `Singularity.Charts.Proof.StableBase`: letters and signed words at a family of tuples, stable bases, and the largest stable base `F♭` of a subfield `F` (Lemma AB). The join of stable bases is a stable base, and `F♭` contains every subfield of `F` that all signed words fix and the tuple `a` when `F` does.
+* `Singularity.Charts.Proof.TightBlock`: item BL-1 of the tight block of Lemma AB. The root bound in strict Hasse derivative form: if `x` is at an unattained distance `ρ` from `G^alg`, then every non-zero polynomial `Q` over `G^alg` has `|Q^{[j]}(x₁)| ρ^j < |Q(x)|` for `j ≥ 1` and `x₁ ∈ G^alg` close enough to `x`. The block lemma bounds the Hasse derivatives of `P` with `W(w) - w = P(x)` by `|w - b|` when `W(b)` is closer to `G^alg` than `|w - b|`, and an automorphism that maps `E` into `G^alg` maps `E^alg` into `G^alg`.
 -/
