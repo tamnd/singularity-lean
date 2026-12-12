@@ -97,6 +97,12 @@ noncomputable def baseSeries {hj : j + 1 ≤ n} (Y : LevelData p w η t (j + 1) 
     (m : Fin (j + 1)) : MvPowerSeries (Fin (j + 1)) P :=
   Y.tay' ⟨η (t (Fin.castLE hj m)), map_base_mem_K' Y m⟩
 
+/-- The base series of a level are the factorisation `β` of its base map, so a statement about
+`β` on the open unit polydisc is one about the Taylor series `tay'(η(t_m))` at the generic point. -/
+theorem baseSeries_eq_β {hj : j + 1 ≤ n} (Y : LevelData p w η t (j + 1) hj .flat)
+    (m : Fin (j + 1)) : baseSeries Y m = Y.β m :=
+  (Y.β_eq m (map_base_mem_K' Y m)).symm
+
 /-- A line flow of level data `Y` of the kind `flat` at level `j + 1`: an exact flow
 `ψ : K' → K'[[X]]` of the base field, iterative, with coefficients bounded by the absolute value,
 fixing `P₀` and the images of `t_m`, `m < j`, moving the image of `t_j` along `x + λ X`, of

@@ -293,6 +293,8 @@ structure TaylorData (L : LevelTower S hj W E) where
   tay'_u : ∀ m, tay' (L.u m) = C (L.u m : E.Q) + X m
   valuation_coeff_tay'_le : ∀ x u, E.val (coeff u (tay' x)) ≤ E.val x
   taylor_eq_subst_base : ∀ x : L.K', taylor ⟨x, L.K'_le x.2⟩ = subst base (tay' x)
+  /-- The factorisation `β'_m` is the Taylor series `tay'(η'(t_m))` of the base member `t_m`. -/
+  β'_eq : ∀ m (h : L.η' (t (Fin.castLE hj m)) ∈ L.K'), β' m = tay' ⟨_, h⟩
 
 namespace TaylorData
 
@@ -754,6 +756,7 @@ def TaylorData.toLevelData (Y : L.TaylorData) (hP : IsLargeValuedField k w)
   tay'_u := Y.tay'_u
   valuation_coeff_tay'_le := Y.valuation_coeff_tay'_le
   taylor_eq_subst_base := Y.taylor_eq_subst_base
+  β_eq := Y.β'_eq
   Hj := V.Hj
   isFibreHull_Hj := V.isFibreHull_Hj
 

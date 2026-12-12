@@ -324,6 +324,8 @@ structure LevelData where
   tay'_u : ∀ m, tay' (T.u m) = C (T.u m : P) + X m
   valuation_coeff_tay'_le : ∀ x u, w (coeff u (tay' x)) ≤ w x
   taylor_eq_subst_base : ∀ x : T.K', T.taylor ⟨x, T.K'_le x.2⟩ = subst T.base (tay' x)
+  /-- The factorisation `β_m` is the Taylor series `tay'(η(t_m))` of the base member `t_m`. -/
+  β_eq : ∀ m (h : η (t (Fin.castLE hj m)) ∈ T.K'), β m = tay' ⟨_, h⟩
   /-- The polydisc hulls of the subfield of `S` over the base field, one for each radius. -/
   Hj : ∀ π : P, 0 < w π → w π < 1 → PolydiscHull w η S.M T.B₀ (n - j)
   isFibreHull_Hj : ∀ π (hπ : 0 < w π) (hπ' : w π < 1), S.IsFibreHull π (Hj π hπ hπ')
