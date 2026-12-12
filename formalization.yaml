@@ -104920,7 +104920,7 @@ status:
     - name: Singularity.Model.StartData
       kind: structure
       status: proved
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Start data for a line flow: a big isometric extension E, an isometric map zeta from the bounded series in one variable over the tangent field KK to a closed small field N where its quotients are dense, the start point b0 = zeta(X), the isometric map kappa from K'' sending x to zeta(sum of (-1)^m psi_m(x) X^m), an orthonormal p-basis of N in n + 1 members, and a Taylor map of N extending the one of the level data. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Start data for a line flow: a big isometric extension E, an isometric map zeta from the bounded series in one variable over the tangent field KK to a closed small field N where its quotients are dense, the start point b0 = zeta(X), the isometric map kappa from K'' sending x to zeta(sum of (-1)^m psi_m(x) X^m), an orthonormal p-basis of N in n + 1 members, and a Taylor map of N extending the one of the level data and sending b0 to b0 + X in the last variable (re-cut item R6, comment 7649988922). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.ExistsLineFlow
       kind: definition
       status: proved
