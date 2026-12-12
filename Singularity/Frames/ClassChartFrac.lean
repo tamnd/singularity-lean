@@ -138,12 +138,16 @@ theorem IsFracModel.of_le (hL : Function.Injective (laurentMap κ v)) {Z Z' : Sc
     exact h2
   obtain ⟨⟨c, w⟩, hcw⟩ :=
     IsLocalization.mk'_surjective y.primeCompl (e.symm (ρ.stalkMap (ρ' z') g))
-  have hL1 := hD.laurentMap_mk' c w g (by rw [hcw, RingEquiv.apply_symm_apply])
+  have hcw' : IsLocalization.mk' (Localization.AtPrime y) c w =
+      e.symm (ρ.stalkMap (ρ' z') g) := hcw
+  have hL1 : laurentMap κ v c = algebraMap (C.frame.X.presheaf.stalk ((ρ' ≫ ρ) z'))
+      C.frame.X.functionField g * laurentMap κ v (w : D) :=
+    hD.laurentMap_mk' c w g (by rw [hcw', RingEquiv.apply_symm_apply])
   -- In `D`: `w A₀ = c S₀`.
   have h3 : algebraMap D (Localization.AtPrime y) ((w : D) * A₀) =
       algebraMap D _ (c * S₀) := by
     have h4 := congrArg e.symm hG
-    rw [RingEquiv.symm_apply_apply, map_mul, RingEquiv.symm_apply_apply, ← hcw] at h4
+    rw [RingEquiv.symm_apply_apply, map_mul, RingEquiv.symm_apply_apply, ← hcw'] at h4
     rw [map_mul, map_mul, h4, ← IsLocalization.mk'_spec (Localization.AtPrime y) c w]
     ring
   have h5 := congrArg (fun d : D => laurentMap κ v d)
