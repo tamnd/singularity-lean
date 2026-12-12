@@ -127,6 +127,7 @@ import Singularity.Frames.ClassSplit
 import Singularity.Frames.ClassSaturation
 import Singularity.Frames.ClassResidue
 import Singularity.Frames.ClassChartRing
+import Singularity.Frames.ClassChartStalk
 import Singularity.Frames.WallIntegral
 import Singularity.Frames.ClosureFrame
 import Singularity.Frames.StableClosedSubset
