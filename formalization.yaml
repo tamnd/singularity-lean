@@ -106393,3 +106393,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, step (DS), PR 8e3: for a stable ideal sheaf Xi of X_T and a point u of the link, if at the centre of every point over the rescaled u of every normalized blowup along Xi some fraction model has a homogeneous chart for pi_T with weights in H_y, then ClassZeroAt holds at u and Xi is good at u. Goodness: the rescaled u lifts to a normalized blowup along Xi (Theorem 7.3.5(1)), the chart makes the centre log regular, and Proposition 9.2.5(4) applies. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.AreNear.order_eq_and_leadingCoeff_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, node: Statement C). Volume 10, Section 21.3, core P0 of Lemma AB, the graded law: two maps Q and Q prime that are near on L have the same order and the same leading coefficient at every f in L with Q(f) nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AreNear.exists_absVal_sub_sub_lt_distance
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, node: Statement C). Volume 10, Section 21.3, core P0 of Lemma AB, the boundary class modulo the base: if ring maps phi and phi prime are near on L and phi is isometric on L, then for x in L at positive distance rho from a subfield F of L some b in F has |(phi prime(x) - phi(x)) - (phi prime(b) - phi(b))| < rho. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HasGroupLaw.exists_boundary_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, node: Statement C). Volume 10, Section 21.3, core P0 of Lemma AB, the exact boundary law of a group law: for g isometric on L with a group law over (L, a), the two step move Q2 and the composed move Q3 of every Gauss pair have the same boundary class at every x in L at positive distance from a subfield F of L, modulo the motion of F. The base F is quantified, so the largest stable subfield can be put in later. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsWordMove
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, node: Statement C). Volume 10, Section 21.3, P1 prime on orbits: a word of moves over (L, a), starting from the inclusion of L, where letter i moves Q i by the parameters alpha i under the flow g i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Moves.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, node: Statement C). Volume 10, Section 21.3, P1 prime on orbits: an isometric automorphism sigma carries a move of Q by a prime to Q prime to a move of sigma o Q by sigma o a prime to sigma o Q prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsWordMove.exists_of_isIsometric
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, node: Statement C). Volume 10, Section 21.3, P1 prime on orbits: if an isometric automorphism sigma fixes L and the image on L of the final embedding of a word of moves, then the parameters moved by sigma give a word of moves with the same final embedding on L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.eqOn_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, node: Statement C). Volume 10, Section 21.3, P1 prime on orbits: two isometric ring maps of Omega that agree on a subfield F agree on its henselization F^h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.eq_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, node: Statement C). Volume 10, Section 21.3, P1 prime on orbits: two ring maps of Omega that agree on a set S agree at every x with x^(p^e) in S, for p the exponential characteristic of Omega. The axioms are propext, Classical.choice and Quot.sound.'

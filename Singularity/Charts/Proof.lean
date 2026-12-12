@@ -60,6 +60,7 @@ import Singularity.Charts.Proof.RadiusWindow
 import Singularity.Charts.Proof.CorankTrdegOne
 import Singularity.Charts.Proof.LevelStable
 import Singularity.Charts.Proof.BoundaryCocycle
+import Singularity.Charts.Proof.BoundaryLaw
 
 /-!
 # The proof of Statement C
@@ -124,4 +125,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.CorankTrdegOne`: Statement C in transcendence degree at most one. A subfield of `Ω` finitely generated over `k` with `trdeg_k ≤ 1` has corank `0` (Proposition 19.2.1 in `Ω`), so the corank step with polynomial models holds with nothing to prove for `n ≤ 1`, and SC21 gives `StableChartPerfectInDim p n` and, over each perfect field, `StableChartOver k n` for `n ≤ 1`.
 * `Singularity.Charts.Proof.LevelStable`: Lemma TS of route R1 in pointwise form (item SC-S). If an isometric automorphism `g` that fixes `k` and the `a_i` is stable at the chart `C`, and the displacement `(g(u) - u) / m` lies in `H(C, a)`, then `g` is stable at `C` extended by the non-monomial coordinate `u / m - l`. At a monomial level `m = z^ν`, the displacement is the only hypothesis.
 * `Singularity.Charts.Proof.BoundaryCocycle`: Lemma CB of the cycle exclusion in Lemma AB (item P9). If one unit `A` has `M_g = A⁻¹ g(A)` for every letter of a cocycle `M_{gh} = M_g g(M_h)` with values in the units of a monoid with a group action, then the same holds on the generated subgroup and for every word, every word has degree at most `deg A⁻¹ + deg A`, and after the coordinate change by `A` every reduction is `1`; also the pull-back order and the entrywise action on square matrices.
+* `Singularity.Charts.Proof.BoundaryLaw`: the core P0 of Lemma AB and P1′ on automorphism orbits. Near embeddings have the same order and leading coefficient at each element. For a flow with a group law, the two step move and the composed move have the same boundary class at every element at positive distance from a subfield `F ≤ L`, modulo the motion of `F`. An isometric automorphism that fixes `L` and the image of the final embedding of a word of moves gives a word with the moved parameters and the same final embedding, and agreement on `F` passes to `F^h` and to `p^e`-th roots.
 -/
