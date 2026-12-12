@@ -3335,6 +3335,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. If a base change of a model with the deck properties has finitely many deck transformations, so does the model.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.countable
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c1 of the input F31 of the plan for the proof of Statement F. A model with the deck properties has countably many deck transformations.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.tendsto_displacementNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c1 of the input F31 of the plan for the proof of Statement F. For a model with the deck properties, the displacements of the deck transformations tend to 1 along the cofinite filter.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.exists_lt_displacementNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c1 of the input F31 of the plan for the proof of Statement F. For a model with the deck properties and infinitely many deck transformations, every bound below 1 is exceeded by the displacement of some deck transformation.'
     - name: Singularity.Polydisc.coeff_finsuppProd_X
       kind: theorem
       status: proved
