@@ -6423,6 +6423,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F35d (a) of the plan for the proof of Statement F. The radii r at least 0 on which ArtinSchreierSplitsOn holds form an interval (an order connected set). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LineFlows.IsLineFlow.valueAt_point
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the plan for (O'') in the proof of Statement F (the removal of the poles in the descent on levels, Handbook Section 19.3). The flow from a point: a line flow evaluated at a point x of the open unit polydisc and a time s with |s| < 1 gives a point of the open unit polydisc at which beta_i takes the value beta_i(x) + lambda s and the other coordinates keep their values at x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.clearedTrunc
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the plan for (O'') in the proof of Statement F (the removal of the poles in the descent on levels, Handbook Section 19.3). The truncation of a series f in each variable at N, with the variables replaced by polynomials g_i and the denominators cleared by a polynomial H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.degree_le_of_mem_Iic
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the plan for (O'') in the proof of Statement F (the removal of the poles in the descent on levels, Handbook Section 19.3). An exponent at most N in each of the variables of a finite set sigma has degree at most |sigma| N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.eval₂_clearedTrunc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the plan for (O'') in the proof of Statement F (the removal of the poles in the descent on levels, Handbook Section 19.3). At a point x where H does not vanish, the cleared truncation takes the value H(x)^(|sigma| N) times the truncation of f at the point g(x) / H(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.valuation_valueAt_sub_sum_Iic_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the plan for (O'') in the proof of Statement F (the removal of the poles in the descent on levels, Handbook Section 19.3). At a point of the polydisc of radius rho < 1, the value of a series with coefficients of absolute value at most B differs from its truncation in each variable at N by at most B rho^(N + 1). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsRingPBasis.ringHom_powerSeries_ext
       kind: theorem
       status: proved
