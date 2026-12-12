@@ -108005,6 +108005,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), items R1(a) and R2, node: Statement C). Volume 10, Section 21.3, R2 in the polynomial case: the block lemma for a non-zero w in G^alg with witness 0, so |P^{[j]}(x_1)| ρ^j < |w| for j at least 1 when W(w) - w = P(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.valueSpan
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, the Q-span V_L of the value group of a subfield L of Omega; rr(L) is its dimension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.relRatRank
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, the relative rational rank rr(M/F) = dim_Q V_M / V_F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.relResidueTrdeg
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, the relative residue transcendence degree s(M/F), the transcendence degree of k(res F)(res M) over k(res F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, the relative invariant delta(M/F) = rr(M/F) + s(M/F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ratRank_lt_aleph0_of_trdeg
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, a subfield of finite transcendence degree over k has finite rr and s, by the Abhyankar inequality. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.trdeg_algHull_adjoinTuple_lt_aleph0
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, the algebraic hull of L(z), for a finite tuple z, has finite transcendence degree over k when L does. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ratRank_add_relRatRank
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, rr(F) + rr(M/F) = rr(M) for F ≤ M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.residueTrdeg_add_relResidueTrdeg
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, s(F) + s(M/F) = s(M) for F ≤ M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.relRatRank_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, rr(M/F) + rr(N/M) = rr(N/F) for F ≤ M ≤ N with trdeg_k N finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.relResidueTrdeg_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, s(M/F) + s(N/M) = s(N/F) for F ≤ M ≤ N with trdeg_k N finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, additivity of delta in towers: delta(M/F) + delta(N/M) = delta(N/F) for F ≤ M ≤ N with trdeg_k N finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, delta(M/F) ≤ delta(N/F) for F ≤ M ≤ N with trdeg_k N finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta_algHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, delta(M^alg/M) = 0: passing to the algebraic hull changes neither rr nor s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta_eq_zero_of_forall_exists_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, if every non-zero z in K has some c in A with |z - c| < |z|, then delta(K/A) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta_adjoinOne_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, a Gauss element b of positive radius over L, with trdeg_k L finite, has delta(L(b)/L) = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta_algHull_adjoinOne_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, the same over the algebraic hull: delta(L(b)^alg/L) = 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsExchangeCore
       kind: structure
       status: proved
