@@ -104973,3 +104973,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (d), the monomial Gauss corollary: for a log chart L of the stalk at z with boundary inside the radical of the image G of the boundary generator, G not a unit, a log Taylor map tau and a level seminorm w of L, the Gauss value of w along tau of every coefficient y of the rescaled flow of F in J O_{Z,z} is at most the w norm of the Taylor coefficient ideal of J O_{Z,z}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.coeff_expandAt_eq_seriesCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u, the Taylor identity: if a ring map tau from F to F[[X]] fixes the k-subalgebra M of F and sends x in F to x + X, then for a polynomial c over M in one variable the coefficient of Y^e in c(x(1 + Y)) is x^e coeff_e tau(c(x)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hasTwistBL_of_floor
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u, condition (BL) from a floor chart: if tau has constant coefficient the identity, fixes M, sends x to x + X, and v^e coeff_e tau(f) lies in the ring R'' of a chart C'' for every f in R'' while v^e coeff_e tau(z_i) / z_i lies in R'' for every monomial coordinate z_i, then (BL) holds for C'', M and x relative to every subring T containing R'' and x / v. The axioms are propext, Classical.choice and Quot.sound.'
