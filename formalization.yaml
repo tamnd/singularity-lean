@@ -106261,6 +106261,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The exchange of a p-basis across a degree p step: let F be a subfield of K that contains k and K^p, let y not lie in F with K = F(y), and let B be a finite subset of F that is p-independent in K and maximal among the finite subsets of F with this property. Then B together with y is a p-basis of K over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LineFlows.optionElim_eq_single_add_mapDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The exponent T^m X^u with the time indexed by none and the space variables by some is the sum of the single exponent of the time and the exponent of the space variables. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.extendCoeffwise_apply_eq_subst_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. Definition 18.2.2 at a single element g: theta^(t)(theta^(s)(g)) = theta^(s + t)(g) if and only if theta_m(theta_l(g)) = C(m + l, l) theta_(m + l)(g) for all m and l. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.flowMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The flow map of a line flow: f(phi) read as a power series in the time, a Hasse-Schmidt map (Definition 18.2.1) of the series in the base variables with constant term f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.flowMap_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The flow map sends f to the power series in the time of the substitution f(phi). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.coeff_flowMap_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The coefficient of X^u in theta_m(f) is the coefficient of T^m X^u in f(phi). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.flowMap_coeff_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The flow map fixes the constants: theta_m(a) is a for m = 0 and 0 otherwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.valuation_coeff_flowMap_coeff_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The coefficients of theta_m(f) are at most any bound on the coefficients of f, since the series phi_i are integral without constant terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.coeff_flowMap_coeff_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. If the coefficients of f of degree below N vanish, then so do the coefficients of theta_m(f) of degree below N - m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.flowMap_coeff_tay'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. Intertwining: the flow map on tay''(x) is tay'' of the coefficients of psi(x), theta_m(tay''(x)) = tay''(psi_m(x)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.isIterative_flowMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The flow map of a line flow is iterative (Definition 18.2.2). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.WallQuotient.residue_algebraMap_eq_component_zero
       kind: theorem
       status: proved
