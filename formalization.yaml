@@ -5607,6 +5607,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. A character that vanishes on the subtower and not at the generic point is an additive polynomial in the first coordinate, and it splits.'
+    - name: Singularity.Wound.UnipotentTower.inv_mul_mul_mem_subtower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. The subtower where the first coordinate vanishes is normal: g^-1 h g lies in it for g in the tower and h in the subtower.'
+    - name: Singularity.Wound.UnipotentTower.firstCocycle_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. The cocycle S(a + b, 0)^-1 S(a, 0) S(b, 0) lies in the subtower.'
+    - name: Singularity.Wound.UnipotentTower.firstRest
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. The polynomial q(S(x0 g, 0)^-1 g) in the entries of g, for the first coordinate x0.'
+    - name: Singularity.Wound.UnipotentTower.splitChar
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. The candidate characters chi(S(x0 g, 0)^-1 g) - E(x0 g) extending characters chi of the subtower.'
+    - name: Singularity.Wound.UnipotentTower.splitChars
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. The characters of the splitting: the extended characters followed by the first coordinate.'
+    - name: Singularity.Wound.UnipotentTower.splitSection
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. The section (y, a) to S(a, 0) T1(y + E(a), 0) of the extended characters and the first coordinate.'
+    - name: Singularity.Wound.UnipotentTower.aeval_inv_mul_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. If c is an additive polynomial with anisotropic principal part in characters chi on the subtower, conjugation by points of the tower keeps chi, since the kernel of an anisotropic additive polynomial is constant.'
+    - name: Singularity.Wound.UnipotentTower.exists_coboundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. The values of chi at the cocycle S(a + b, 0)^-1 S(a, 0) S(b, 0) are the coboundaries of polynomials E without constant term.'
+    - name: Singularity.Wound.UnipotentTower.isCharacter_splitChar
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. The extended polynomials chi(S(x0 g, 0)^-1 g) - E(x0 g) are characters of the tower.'
+    - name: Singularity.Wound.UnipotentTower.isCharacterSplitting_of_split
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. A character that splits on the subtower and is nonzero at the generic point splits on the tower, by the section of the extended characters and the first coordinate and the normal form step.'
+    - name: Singularity.Wound.UnipotentTower.isCharacterSplitting_one_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. The induction step: a character of a tower of length 1 + k that is nonzero at the generic point splits if characters of the subtower do.'
+    - name: Singularity.Wound.characterSplitting
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. Proves the input CharacterSplitting of the bound on wound transporters, by strong induction on the length of the tower.'
+    - name: Singularity.Wound.unitriangularNormLeOneOfWound
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-C of the plan for the proof of Statement F. The bound on wound transporters, from the four proved inputs.'
     - name: Singularity.Wound.exists_ultrafilter_mem_cofinite_le
       kind: theorem
       status: proved
