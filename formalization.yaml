@@ -106237,10 +106237,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the stable step without the named input (comment 7649392215): P1 (gluing, Question 11.3.4) for the patching system G(A) of a link frame A over an F-finite field k of characteristic p, for any choice of Gauss points, given CubeControlBaseChange and the chain conditions: frameSystemOf_gluing with TranslationsKeepTaylorClosure discharged by translationsKeepTaylorClosure. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.map_zpow_of_eq_C
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, Lemma B, flow units and the induction step on wall models: A ring map phi from K to K[[X]] with phi(t) = t for some t != 0 fixes every integer power of t. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.IsWallModel.mem_unitDegrees_of_isUnit
       kind: theorem
       status: proved

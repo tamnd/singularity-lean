@@ -2,8 +2,8 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Frames.WallFlowClassIdeal
 import Singularity.Frames.WallModelTransport
-import Singularity.Frames.WallTranslationModel
 
 /-!
 # Flow units and the induction step on wall models
@@ -18,7 +18,6 @@ The proof: the generator `g` and the image `g₀` of a generator `a₀` of the b
 
 ## Main results
 
-* `Singularity.map_zpow_of_eq_C`: a ring map `φ : K → K⟦X⟧` that fixes `t` fixes every integer power of `t`.
 * `Singularity.LinkFrame.CubeFrame.IsWallModel.mem_unitDegrees_of_isUnit`: a rescaled flow coefficient that is a unit has its degree in `H_y`.
 * `Singularity.LinkFrame.CubeFrame.IsWallModel.isFrac_of_comp`: fractions move along a map of wall models.
 * `Singularity.LinkFrame.CubeFrame.IsWallModel.unitDegrees_le_of_comp`: `H_y ⊆ H_{y'}`.
@@ -31,25 +30,6 @@ open scoped LaurentPolynomial
 universe u
 
 namespace Singularity
-
-section Fixed
-
-variable {K : Type*} [Field K]
-
-/-- A ring map `φ : K → K⟦X⟧` with `φ(t) = t` for some `t ≠ 0` fixes every integer power of `t`. -/
-theorem map_zpow_of_eq_C (φ : K →+* PowerSeries K) {t : K} (ht : t ≠ 0)
-    (hφ : φ t = PowerSeries.C t) (n : ℤ) : φ (t ^ n) = PowerSeries.C (t ^ n) := by
-  have hnat (m : ℕ) : φ (t ^ m) = PowerSeries.C (t ^ m) := by rw [map_pow, hφ, map_pow]
-  obtain ⟨m, rfl | rfl⟩ := Int.eq_nat_or_neg n
-  · rw [zpow_natCast, hnat]
-  · have hm : t ^ m ≠ 0 := pow_ne_zero m ht
-    rw [zpow_neg, zpow_natCast]
-    calc φ (t ^ m)⁻¹ = φ (t ^ m)⁻¹ * (PowerSeries.C (t ^ m) * PowerSeries.C (t ^ m)⁻¹) := by
-          rw [← map_mul, mul_inv_cancel₀ hm, map_one, mul_one]
-      _ = PowerSeries.C (t ^ m)⁻¹ := by
-          rw [← mul_assoc, ← hnat, ← map_mul, inv_mul_cancel₀ hm, map_one, one_mul]
-
-end Fixed
 
 namespace LinkFrame.CubeFrame
 
@@ -89,7 +69,6 @@ theorem IsWallModel.mem_unitDegrees_of_isUnit (hq : C.Restricts C₀ q)
     (hu : IsUnit F) : d ∈ WallQuotient.unitDegrees D y := by
   set t : C.frame.X.functionField :=
     C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial (C.coord v)
-  have ht : t ≠ 0 := coordGerm_ne_zero C v
   set Ψ : Localization.AtPrime y →+* Z.functionField :=
     (algebraMap _ Z.functionField).comp e.toRingHom
   set Λ : C₀.frame.X.functionField[T;T⁻¹] →+* Z.functionField := ι.comp (laurentMap κ v)
@@ -119,7 +98,7 @@ theorem IsWallModel.mem_unitDegrees_of_isUnit (hq : C.Restricts C₀ q)
       exact (WallQuotient.map_frac hΨ hΛ hc).trans (congrArg ι (laurentMap_C_mul_T κ v c d))
     have h2 : PowerSeries.coeff m (θ (ι (κ c * t ^ d))) =
         ι (κ (PowerSeries.coeff m (C₀.frame.flow i c)) * t ^ d) := by
-      rw [hθ, map_mul, hj, map_zpow_of_eq_C _ ht hjv, PowerSeries.coeff_map,
+      rw [hθ, map_mul, hj, map_zpow_of_eq_C _ hjv, PowerSeries.coeff_map,
         PowerSeries.coeff_mul_C, PowerSeries.coeff_map]
     have h3 : algebraMap _ Z.functionField ((ρ.stalkMap z).hom g₀) = ι (κ (algebraMap _ _ a₀)) := by
       rw [← hι, hg₀]
