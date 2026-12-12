@@ -105101,6 +105101,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, the existence of start data for Statement F (Handbook Section 19.3, The descent on levels). Proof of ExistsStartData: start data exist for every line flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.powerSeries_coeff_pow_char
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the arc row of the descent on levels for Statement F (Handbook Section 19.3, The descent on levels). In characteristic p the coefficient of f^p at l is the p-th power of the coefficient of f at l/p if p divides l, and 0 otherwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.valuation_coeff_mul_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the arc row of the descent on levels for Statement F (Handbook Section 19.3, The descent on levels). Series whose coefficients have absolute value at most 1, and at most c in positive degrees, are closed under products. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.valuation_coeff_pow_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the arc row of the descent on levels for Statement F (Handbook Section 19.3, The descent on levels). Powers of series whose coefficients have absolute value at most 1, and at most c in positive degrees, are again such series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsOrthonormalPBasis.valuation_coeff_le_of_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the arc row of the descent on levels for Statement F (Handbook Section 19.3, The descent on levels). The base bound: for an orthonormal p-basis x of a field and a ring map psi into power series with constant terms the identity, if every coefficient psi_m(x_i) with m > 0 has absolute value at most c <= 1, then |psi_m(g)| <= c |g| for all g and m > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_coeff_le_of_basis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the arc row of the descent on levels for Statement F (Handbook Section 19.3, The descent on levels). The base bound on the base field K2 of level data, for its orthonormal p-basis u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.tay'_eq_taylorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the arc row of the descent on levels for Statement F (Handbook Section 19.3, The descent on levels). The Taylor map of the base field K2 of level data is the Taylor map of its orthonormal p-basis u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.coeff_tay'_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the arc row of the descent on levels for Statement F (Handbook Section 19.3, The descent on levels). The coefficients of the Taylor map of the base field K2 of level data lie in K2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.tayMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, the arc row of the descent on levels for Statement F (Handbook Section 19.3, The descent on levels). The Taylor map of the base field K2 of level data pushed along a ring map kappa from K2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.coeff_tayMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the arc row of the descent on levels for Statement F (Handbook Section 19.3, The descent on levels). The coefficients of the pushed Taylor map are the images under kappa of those of the Taylor map of K2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.hasValueAt_tayMap_of_close
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the arc row of the descent on levels for Statement F (Handbook Section 19.3, The descent on levels). The expansion lemma: if kappa is an isometric ring map from K2 into a spherically complete field and a ring map theta satisfies |theta(a) - kappa(a)| <= c |a| for all a with c < 1, then theta(a) is the value of the pushed Taylor series of a at the point theta(u) - kappa(u). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.valueAt_tayMap_of_close
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the arc row of the descent on levels for Statement F (Handbook Section 19.3, The descent on levels). The expansion lemma as an equation: theta(a) equals valueAt at theta(u) - kappa(u) of the pushed Taylor series of a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.valuation_coeff_ψ_le_of_basis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the arc row of the descent on levels for Statement F (Handbook Section 19.3, The descent on levels). The base bound for a line flow: if its coefficients psi_m(u_i) with m > 0 have absolute value at most c <= 1, then |psi_m(x)| <= c |x| for all x in the base field and m > 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.ExistsLineFlow
       kind: definition
       status: proved
