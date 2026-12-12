@@ -120,12 +120,12 @@ theorem vanishingIdeal_prodFamily_le [Infinite κ] {σ τ τ' : Type*} {F : (σ 
     have h0 : map (aeval (C.coord (G' β'))).toRingHom H' = 0 := by
       apply MvPolynomial.funext
       intro β
-      rw [← key, map_zero, eval_zero]
+      rw [← key, map_zero]
       exact hf (Sum.elim β β')
-    simpa [coeff_map] using congrArg (coeff e) h0
+    simpa [coeff_map] using congrArg (MvPolynomial.coeff e) h0
   intro β
   change aeval (C.coord (F (β ∘ Sum.inl) * G (β ∘ Sum.inr))) f = 0
-  rw [key, hzero _ fun e => h (hcoeff e) _, eval_zero]
+  rw [key, hzero _ fun e => h (hcoeff e) _, map_zero]
 
 /-- The block word of length `m + 1` is the block followed by the block word of length `m`. -/
 theorem vanishingIdeal_blockWord_succ {n : ℕ} {σ : Type*} (A : Fin n → (σ → κ) → T) (m : ℕ) :
@@ -150,9 +150,9 @@ theorem vanishingIdeal_blockWord_eq_of_polyRank_le [Infinite κ] [Finite ι] (hC
       vanishingIdeal C (wordFamily A (blockWord n m)) := by
   have hle := vanishingIdeal_blockWord_succ_le (C := C) h0 m
   have hp := fun k => isPolyFamily_wordFamily hC hA (blockWord n k)
-  haveI := vanishingIdeal_isPrime (hp (m + 1))
-  haveI := vanishingIdeal_isPrime (hp m)
-  haveI := finiteType_quotient_vanishingIdeal (hp (m + 1)).2.choose_spec
+  have := vanishingIdeal_isPrime (hp (m + 1))
+  have := vanishingIdeal_isPrime (hp m)
+  have := finiteType_quotient_vanishingIdeal (hp (m + 1)).2.choose_spec
   have hinj := injective_of_trdeg_le (Ideal.Quotient.factorₐ K₀ hle)
     (Ideal.Quotient.factor_surjective hle) h
   refine le_antisymm hle fun f hf => ?_
