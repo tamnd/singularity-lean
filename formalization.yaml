@@ -105749,3 +105749,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The exchange of a p-basis across a degree p step: let F be a subfield of K that contains k and K^p, let y not lie in F with K = F(y), and let B be a finite subset of F that is p-independent in K and maximal among the finite subsets of F with this property. Then B together with y is a p-basis of K over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.residue_algebraMap_eq_component_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the dichotomy for a homogeneous chart (comment 7649392215): If D is graded and every homogeneous fraction of nonzero degree lies in the maximal ideal of D_y, then an element of D has the same residue in D_y as its component of degree 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_isFrac_zero_residue_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the dichotomy for a homogeneous chart (comment 7649392215): If D is graded and every homogeneous fraction of nonzero degree lies in the maximal ideal of D_y, then every residue of D_y is the residue of a fraction of degree 0, namely the quotient of the components of degree 0 of a numerator and a denominator. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_mem_integralClosurePow_of_homChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the dichotomy for a homogeneous chart (comment 7649392215): Let D be graded, D_y of characteristic p, and a homogeneous chart of D_y for pi with the lifting property for all lifts of an absolute p-basis. Let tau be a log Taylor map for a log chart for pi with the lifting property, and Theta a scaled translation with constant term the identity and slope r / s, where r is nonzero, s is a nonzerodivisor and pi lies in the radicals of r and of s. If the Gauss value of Theta_k(f) at the monomial valuation of every positive form of the chart is at most the value of Tc_tau(J), for every f in J, then every coefficient of Theta maps the integral closure of Tc_tau(J) into itself. The proof splits on whether some fraction of nonzero degree lies outside the boundary ideal; otherwise the parameters and suitable lifts are fractions of degree 0. Axioms: propext, Classical.choice, Quot.sound.'
