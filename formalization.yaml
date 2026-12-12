@@ -106253,3 +106253,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, Lemma B, flow units and the induction step on wall models: For normalized blowups rho, rho'' along ideals with nowhere dense support and sigma with sigma then rho = rho'', a wall model at sigma z'' over rho and one at z'' over rho'' satisfy H_y contained in H_{y''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.chartHensel_subset_exchangeBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, Lemma TS). Volume 10, Lemma 21.1.7(d) applied at a key-polynomial level, Lemma TS in pointwise form: H(C, a) is contained in H(C.exchangeBase w Y, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_chartHensel_exchangeBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, Lemma TS). Volume 10, Lemma 21.1.7(d) applied at a key-polynomial level, Lemma TS in pointwise form: w lies in H(C.exchangeBase w Y, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_div_sub_mem_chartHensel_exchangeBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, Lemma TS). Volume 10, Lemma 21.1.7(d) applied at a key-polynomial level, Lemma TS in pointwise form: if an isometric h maps H(C, a) into itself and h(m) / m and (h(u) - u) / m lie in H(C, a), then h(u / m - l) lies in H of the chart that adds u / m - l to C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isStableAt_exchangeBase_of_div_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, Lemma TS). Volume 10, Lemma 21.1.7(d) applied at a key-polynomial level, Lemma TS in pointwise form: if g fixes k and the a_i, is stable at C, and g(m) / m and the displacement (g(u) - u) / m lie in H(C, a), then g is stable at C extended by the non-monomial coordinate u / m - l. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isStableAt_exchangeBase_zMonomial_of_div_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, Lemma TS). Volume 10, Lemma 21.1.7(d) applied at a key-polynomial level, Lemma TS in pointwise form: the same at a monomial level m = z^nu, where only the displacement hypothesis is needed. The axioms are propext, Classical.choice and Quot.sound.'
