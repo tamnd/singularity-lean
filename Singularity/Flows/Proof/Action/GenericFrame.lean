@@ -246,10 +246,13 @@ def IsTransport (h : S.P ≃ₐ[k] S.P) (τ : Fin G.n → MvPowerSeries (Fin G.n
       (h (x ⟨S.u i, S.mem_A_of_mem_K' (S.u i).2⟩ - S.u i))
 
 /-- **Transports exist** (an open step). Every point of the curve bounded and close to the
-inclusion has, along every automorphism `h` and pair `(τ, σ)` induced by `h`, a transport that is
-again bounded and close to the inclusion. -/
+inclusion has, along every isometry `h` of `P` fixing `η(K)` and every pair `(τ, σ)` induced by
+`h`, a transport that is again bounded and close to the inclusion. The isometry hypothesis is
+needed, since an automorphism that is not an isometry can induce a pair and move a small
+displacement `x(u) - u` to one of absolute value above `1`. -/
 def ExistsTransport : Prop :=
-  ∀ (h : S.P ≃ₐ[k] S.P) τ σ, IsInducedPair S.w S.η S.mem_A G.taylor G.base h τ σ →
+  ∀ (h : S.P ≃ₐ[k] S.P), IsIsometryFixing S.w (Set.range S.η) h → ∀ τ σ,
+    IsInducedPair S.w S.η S.mem_A G.taylor G.base h τ σ →
     ∀ x : S.A →+* S.P, IsBoundedCloseToInclusion S.w S.K' S.A x →
       ∃ x', IsBoundedCloseToInclusion S.w S.K' S.A x' ∧ G.IsTransport h τ σ x x'
 
