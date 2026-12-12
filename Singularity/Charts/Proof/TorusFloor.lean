@@ -138,7 +138,7 @@ theorem Solution.IsFlatSolution.u_ne_zero {G : (HahnSeries ℝ κ ≃+* HahnSeri
   intro h0
   have h := hS.gauss (MvPolynomial.X b)
   simp only [MvPolynomial.aeval_X, MvPolynomial.support_X, Finset.sup_singleton,
-    MvPolynomial.coeff_X, Finsupp.prod_single_index, pow_one, pow_zero,
+    MvPolynomial.coeff_X, Finsupp.prod_single_index, pow_one, pow_zero, ↓reduceIte,
     IntermediateField.coe_one, map_one, one_mul, h0, map_zero] at h
   exact (hS.radius_pos b).ne h
 

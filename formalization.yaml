@@ -105013,6 +105013,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u, condition (BL) from a floor chart: if tau has constant coefficient the identity, fixes M, sends x to x + X, and v^e coeff_e tau(f) lies in the ring R'' of a chart C'' for every f in R'' while v^e coeff_e tau(z_i) / z_i lies in R'' for every monomial coordinate z_i, then (BL) holds for C'', M and x relative to every subring T containing R'' and x / v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsFlatSolution.u_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u, every coordinate u_b of a flat solution is nonzero, since its Gauss value is the positive radius r_b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsFlatSolution.hasTwistBL_of_floor
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u, condition (BL) from a floor chart for a flat solution: for a flow index l, if the extended flow alpha''_l fixes the k-subalgebra M of the solution field and sends x to x + X, then (BL) holds for the chart C of the solution, M and x relative to every subring T containing the ring of C and x / v, where v = u_b with b = ell(l) the new variable of the translation; the floor hypotheses are the integrality clause (3b) of the solution. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsSolution.hasTwistBL_of_floor
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u, condition (BL) from a floor chart for a solution, the same statement for a solution through its flat form. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.exists_logChart_localization_mvPolynomial_equiv
       kind: theorem
       status: proved
