@@ -3187,6 +3187,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. For p nonzero, quotient coordinates W, beta of a model, mapped along a big extension, are quotient coordinates of the same kind for every base change of the model to that extension.'
+    - name: Singularity.Model.PowerSeriesModel.IsQuotientCoordinates.injOn_flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item FI0 of the plan for the proof of Statement F (Section 19.3, the descent on levels). For p prime and flat quotient coordinates W, beta of a model, over every big isometric extension E, two points of the open unit polydisc of E where every beta_m takes the same value are equal: W is onto the open polydisc as an Artin-Schreier tower, and the separation property over E gives the claim.'
+    - name: Singularity.Model.LevelData.injOn_flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item FI0 of the plan for the proof of Statement F (Section 19.3, the descent on levels). For p prime and flat level data Y, the factor Y.beta of the base map is injective on the open unit polydisc over every big isometric extension.'
     - name: Singularity.Model.StateFrame.p_ne_zero
       kind: theorem
       status: proved
