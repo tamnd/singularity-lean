@@ -1691,10 +1691,18 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: the open step: every point of the curve bounded and close to the inclusion has a transport along every induced pair that is again bounded and close to the inclusion.'
-    - name: Singularity.Arc.GenericFrameSetting.ResidueTransition
+    - name: Singularity.Arc.GenericFrameSetting.ResidueTransitionAt
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: the open step: every isometry fixing the image of K has an induced pair along which every transport moves the value t of the residue flow to h(lambda t) / lambda.'
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: the residue transition for a lift D and a scale lambda: every isometry fixing the image of K has an induced pair along which every transport bounded and close to the inclusion moves the value t of the residue flow of D to h(lambda t) / lambda. It is not provable at the lift and scale of an arbitrary curve setting: replacing lambda by c lambda multiplies the value by h(c) / c, and h need not fix P0.'
+    - name: Singularity.Arc.GenericFrameSetting.ExistsResidueTransition
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: the open step: some lift of an action of the additive group and some nonzero scale in P0 satisfy the residue transition. The consumer rebuilds the curve setting with them, and the generic frame setting carries over since none of its fields mention the lift or the scale.'
+    - name: Singularity.Arc.GenericFrameSetting.ResidueRigidity
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: the open step of residue rigidity at displaced points: for a lower triangular matrix A over K'' with nonzero diagonal in P0 whose flag vectors are orthonormal, Theta = h(A) A^-1 and its inverse are integral, and the values of a transport bounded and close to the inclusion at the flag vectors are congruent to Theta^-1 h(x(y)) modulo the maximal ideal.'
     - name: Singularity.Arc.GenericFrameSetting.exists_orthonormal_span
       kind: theorem
       status: proved
