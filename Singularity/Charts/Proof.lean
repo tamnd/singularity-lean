@@ -111,6 +111,7 @@ import Singularity.Charts.Proof.ShiftChart
 import Singularity.Charts.Proof.Recentre
 import Singularity.Charts.Proof.SkewCoords
 import Singularity.Charts.Proof.ColumnMatrix
+import Singularity.Charts.Proof.ColumnLetter
 
 /-!
 # The proof of Statement C
@@ -226,4 +227,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.Recentre`: Stage R of Lemma P0η (item P9 of Lemma AB). A translation by an element of `F` changes neither the distance to `F` nor the total degree of a polynomial letter, so with exact positive distances each axis `x_i` is recentred by some `β_i ∈ F` with `|x_i - β_i| ≤ (1 + η) dist(x_i, F)`, where the margin `η > 0` has `(1 + η)^(D+1) ϑ < 1`.
 * `Singularity.Charts.Proof.SkewCoords`: coordinates on `e × e` matrices over the twisted polynomial ring `κ{τ}`, for item P3 of Lemma AB. The coordinate `(j, (i, l))` of a matrix is the coefficient of `τ^j` in its entry `(i, l)`. With a twist acting as the `p`-th power, a coordinate of a product is a polynomial over the prime field in the coordinates of the factors, and the degree in these coordinates, the largest `τ`-degree of an entry, is subadditive.
 * `Singularity.Charts.Proof.ColumnMatrix`: column matrices of affine `p`-additive maps `κ^e → κ^e`, for item P3 of Lemma AB. Entry `(i, k)` is `Σ_j a_{ikj} τ^j`, with `a_{ikj}` the coefficient of `u_k^{p^j}` in component `i`. Substitution of affine `p`-additive tuples becomes the product of column matrices, outer map on the left, and a character twist becomes conjugation by a diagonal unit.
+* `Singularity.Charts.Proof.ColumnLetter`: the column of a letter, item CA2 of the column API for item P3 of Lemma AB, on the non-tight block II. Reduction of polynomials over `Ω` commutes with substitution of integral polynomials and kills strict errors. The column of a letter is the column matrix of the reduction of its normalized linearization, and its coordinates are the residues of the entries. Under the hypotheses of `IsColumnFamily` the residue chain rule `col (g h) = χ_g col h χ_g⁻¹ col g` holds, and the columns are units forming a cocycle in the pull-back order for the conjugation action of the diagonal units.
 -/

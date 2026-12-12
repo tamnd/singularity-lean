@@ -107705,6 +107705,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, column matrices of affine p-additive maps). CA1-8. The column matrix of the character twist is the conjugate of the column matrix by the diagonal unit of chi: colMatrix (twist chi s) = D_chi colMatrix s D_chi^(-1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ColumnLetter.resPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the column of a letter on the non-tight block II). CA2-2. The coefficientwise reduction of a polynomial over Omega to a polynomial over kappa. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ColumnLetter.resPoly_bind₁_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the column of a letter on the non-tight block II). CA2-4. Reduction commutes with substitution of integral polynomials and kills strict errors: res(Phi(psi) + eps) = res(Phi)(res psi) when Phi and psi are integral and eps is strict. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ColumnLetter.col
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the column of a letter on the non-tight block II). CA2-5. The column of a letter: the column matrix over kappa{tau} of the reduction of its normalized linearization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ColumnLetter.matCoords_coord_col
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the column of a letter on the non-tight block II). CA2-6. The coordinates of the column of a letter are the residues of its entries, the coefficients of u_k^(p^j). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ColumnLetter.IsColumnFamily
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the column of a letter on the non-tight block II). CA2-9. The hypotheses owed per letter family on the block II: integrality, (Add-T) as hadd, the identity letter, the chain rule up to a strict error (the TI block strict by BL-1), the twist law for the moved letter and a uniform degree bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ColumnLetter.col_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the column of a letter on the non-tight block II). CA2-10. The residue chain rule col (g h) = chi_g col h chi_g^(-1) col g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ColumnLetter.colUnit
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the column of a letter on the non-tight block II). The columns of the letters as units of the e x e matrices over kappa{tau}; the inverse of col g is chi_g col g^(-1) chi_g^(-1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ColumnLetter.isRightCocycle_colUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, the column of a letter on the non-tight block II). CA2-12. The columns form a cocycle in the pull-back order M (g h) = g.M h * M g for the conjugation action of the diagonal units of the characters. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.BethPoint.rpowPos_rpowPos_of_mul_eq_one
       kind: theorem
       status: proved
