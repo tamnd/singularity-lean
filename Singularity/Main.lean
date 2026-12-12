@@ -504,6 +504,7 @@ import Singularity.Frames.WallTranslationModel
 import Singularity.Frames.WallTranslationInhomogeneous
 import Singularity.Frames.WallTranslationHomogeneous
 import Singularity.Frames.WallFlowClassIdeal
+import Singularity.Frames.WallTranslationDichotomy
 import Singularity.Frames.CubeProductControl
 
 /-!
