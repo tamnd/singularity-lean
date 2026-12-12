@@ -359,6 +359,7 @@ import Singularity.Algebra.DerivationCompletion
 import Singularity.Algebra.DerivationLocalPow
 import Singularity.Algebra.DerivationSeparable
 import Singularity.Algebra.DerivationGradings
+import Singularity.Algebra.DerivationPowChar
 import Singularity.Algebra.DerivationCoefficients
 import Singularity.Algebra.QuadraticTransformFactor
 import Singularity.Algebra.QuadraticFactorization
