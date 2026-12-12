@@ -216,6 +216,15 @@ def map (S₂ : PowerSeriesModel p E₂.val (φ.comp L.η') t j) (hS₂ : Y.IsMa
     show _ = subst (fun i => MvPowerSeries.map φr (Y.base i)) (MvPowerSeries.map φr (Y.tay' y))
     exact (congrArg _ (Y.taylor_eq_subst_base y)).trans
       (map_subst (hasSubst_of_constantCoeff_zero Y.constantCoeff_base) _)
+  β'_eq m h := by
+    have h' : φr (L.η' (t (Fin.castLE hj m))) ∈ L.K'.map φr := h
+    set y := (subfieldMapEquiv φr L.K').symm ⟨_, h'⟩ with hy_def
+    have hy : (y : E.Q) = L.η' (t (Fin.castLE hj m)) :=
+      coe_subfieldMapEquiv_symm_apply φr L.K' h'
+    have hm : L.η' (t (Fin.castLE hj m)) ∈ L.K' := hy ▸ y.2
+    have e : y = ⟨_, hm⟩ := Subtype.ext hy
+    show MvPowerSeries.map φr (Y.β' m) = MvPowerSeries.map φr (Y.tay' y)
+    rw [e, Y.β'_eq m hm]
 
 end TaylorData
 

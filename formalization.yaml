@@ -104945,6 +104945,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). The Taylor series tay''(eta(t_m)), m at most j, of the base members at level j + 1 in the base variables. The line flow is compatible with these series (option A), not with the base map beta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.baseSeries_eq_β
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the identification behind the injectivity input of the invisible branch. At level j + 1 of flat level data, the base series tay''(eta(t_m)) are the factorisation beta of the base map, so injectivity of beta on the open unit polydisc over every big extension is injectivity of the base series at the generic point, with no homogeneity input. It rests on the new fields TaylorData.β''_eq and LevelData.β_eq, closed by every constructor of the two structures. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.LineFlow
       kind: structure
       status: proved

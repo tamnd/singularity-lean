@@ -348,6 +348,7 @@ def taylorData : L.TaylorData where
   tay'_u := L.tay'_u
   valuation_coeff_tay'_le := L.valuation_coeff_tay'_le
   taylor_eq_subst_base := L.taylorKK_eq_subst_baseKK
+  β'_eq _ _ := rfl
 
 end LevelTower
 
