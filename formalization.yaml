@@ -107449,3 +107449,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item DA-b). Volume 10, Step 7 of the proof of Proposition 13.2.4 in several variables: for a Gauss tuple u and a non-zero polynomial P, if every term of P at u is a monomial of a chart and every quotient of two terms of absolute value at most 1 lies in its ring, then P(u) is a monomial of the chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.isIntegralElem_of_isIntegral_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, integral elements over the image of A[X] in F[T, T^-1]: An element integral over the range of a ring map f is integral along f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_toLaurent_eq_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, integral elements over the image of A[X] in F[T, T^-1]: Over a field F, a Laurent polynomial integral over F[X] is a polynomial, since F[T, T^-1] embeds in the fraction field of the integrally closed ring F[X]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.mem_range_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, integral elements over the image of A[X] in F[T, T^-1]: For an integrally closed domain A with fraction field F, a Laurent polynomial over F that is integral over the image of A[X] under X to T lies in that image. Axioms: propext, Classical.choice, Quot.sound.'
