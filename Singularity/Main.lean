@@ -497,6 +497,7 @@ import Singularity.Frames.WallTranslationStable
 import Singularity.Frames.WallTranslationIntegral
 import Singularity.Frames.WallTranslationBoundary
 import Singularity.Frames.WallTranslationTaylor
+import Singularity.Frames.WallTranslationModel
 import Singularity.Frames.CubeProductControl
 
 /-!
