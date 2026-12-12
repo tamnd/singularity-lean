@@ -9,7 +9,7 @@ import Singularity.Charts.Proof.Configuration
 /-!
 # An auxiliary Gauss triple over a configuration
 
-Part of the induction step of Statement C (item SC9 of #1435). For a configuration with field `K = K₀(T)` and generic parameters `a`, and a radius `r ∈ (0, 1)`, there is a Gauss triple `u` over `K(a)` with radii `(r, 1/2, 1/2)`, and adjoining `u` does not change the corank: `cork(K(u)(a)) = cork(K(a))`.
+Part of the induction step of Statement C (item SC9 of #1435). For a configuration with field `K = K₀(T)` and generic parameters `a`, and a radius `r > 0`, there is a Gauss triple `u` over `K(a)` with radii `(r, 1/2, 1/2)`, and adjoining `u` does not change the corank: `cork(K(u)(a)) = cork(K(a))`.
 
 **The proof.** The field `K(a)` is finitely generated over `k`, so its transcendence degree is finite, and Theorem 5.2.6 (`Charts.exists_isGaussTuple`) gives a Gauss triple `u` over `K(a)` with the radii `(r, 1/2, 1/2)`. Lemma 20.2.9(a) in the finite form `Charts.corank_adjoinTuple` gives `cork(K(a)(u)) = cork(K(a))`. It covers both kinds of radius. If `r` lies in the divisible hull of the value group, the residue transcendence degree goes up by one and the rational rank stays. If not, the rational rank goes up by one and the residue transcendence degree stays. In both cases `trdeg` goes up by one, so the corank stays. Finally `K(a)(u) = K(u)(a)`, since both are `K` with the entries of `a` and `u` adjoined.
 
@@ -37,11 +37,10 @@ theorem adjoinTuple_adjoinTuple_comm (L : IntermediateField k (HahnSeries ℝ κ
   rw [adjoinTuple_adjoinTuple, adjoinTuple_adjoinTuple]
   exact adjoinTuple_congr_range (by rw [Set.Sum.elim_range, Set.Sum.elim_range, Set.union_comm])
 
-/-- **An auxiliary Gauss triple** (item SC9). For a configuration `X` with field `K` and generic parameters `a`, and a radius `r ∈ (0, 1)`, there is a Gauss triple `u` over `K(a)` with radii `(r, 1/2, 1/2)` such that `cork(K(u)(a)) = cork(K(a))`, the corank of `X`. -/
+/-- **An auxiliary Gauss triple** (item SC9). For a configuration `X` with field `K` and generic parameters `a`, and a radius `r > 0` (the induction step uses `r < 1`), there is a Gauss triple `u` over `K(a)` with radii `(r, 1/2, 1/2)` such that `cork(K(u)(a)) = cork(K(a))`, the corank of `X`. -/
 theorem IsConfiguration.exists_auxGauss (h0 : ℵ₀ < Algebra.trdeg k κ)
     (h1 : #k < Algebra.trdeg k κ) {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {n : ℕ}
-    {X : Configuration k κ} (hX : X.IsConfiguration G n) {r : ℝ≥0} (hr : 0 < r)
-    (hr1 : r < 1) :
+    {X : Configuration k κ} (hX : X.IsConfiguration G n) {r : ℝ≥0} (hr : 0 < r) :
     ∃ u : Fin 3 → HahnSeries ℝ κ,
       IsGaussTuple (adjoinTuple X.field X.a) u ![r, 1 / 2, 1 / 2] ∧
         Monomialization.corank (adjoinTuple (adjoinTuple X.field u) X.a) = X.corank := by
