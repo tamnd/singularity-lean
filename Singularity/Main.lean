@@ -508,6 +508,7 @@ import Singularity.Frames.WallTranslationDichotomy
 import Singularity.Control.ChartEquivLifting
 import Singularity.Frames.WallTranslationCentre
 import Singularity.Frames.WallTranslationCentreClosure
+import Singularity.Frames.WallTranslationPoint
 import Singularity.Frames.CubeProductControl
 
 /-!
