@@ -32,6 +32,7 @@ For the converse inclusion, let `z` be a point of `X_{S ⊔ {v}}` over `x ∈ X`
 * `Singularity.mem_coeffIdeal`: `g` is a section of `Ξ_n` on `U` if and only if `q^* g t^n` is a section of `Ξ` on `q⁻¹ U`, for `q` affine.
 * `Singularity.exists_forall_le_of_monotone`: an increasing sequence of ideal sheaves on a noetherian scheme is eventually constant.
 * `Singularity.LinkFrame.CubeFrame.exists_eq_eval₂`: the sections of `X_S` over `U × 𝔸^S` are the polynomials in the `t_v` over the sections of `X` on `U`, for `U` affine.
+* `Singularity.LinkFrame.CubeFrame.Restricts.eq_reesIdeal_of_le`: an invariant ideal `Ξ` of `X_{S ⊔ {v}}` is `∑_{i ≤ K} Ξ_i 𝒪 t_v^i` for every `K` past which the `Ξ_i` stop growing.
 * `Singularity.LinkFrame.CubeFrame.Restricts.eq_reesIdeal`: an invariant ideal `Ξ` of `X_{S ⊔ {v}}` is `∑_{i ≤ K} Ξ_i 𝒪 t_v^i` for some `K`.
 * `Singularity.LinkFrame.CubeFrame.Restricts.exists_idealNorm_eq`: `|Ξ|_u = max_{i ≤ K} |Ξ_i|_w |t_v|_u^i` at every point `u` over `w`.
 * `Singularity.LinkFrame.FrameSystem.exists_idealNorm_cubeIdeal_eq`: the same for the stable ideals of the cube frames of `G(A)`.
@@ -443,14 +444,20 @@ theorem Restricts.ideal_stableOpen_le_reesIdeal {Ξ : C'.frame.X.IdealSheafData}
   rw [hsum] at hn ⊢
   exact hrees n _ ((mem_coeffIdeal q (C'.coord v) Ξ n (U := U) (V := V) hVU).2 hn)
 
+/-- An invariant ideal `Ξ` of `X_T` is `∑_{i ≤ K} Ξ_i 𝒪 t_v^i` for the coefficient ideals `Ξ_i = (Ξ : t_v^i) ∩ 𝒪_{X_S}`, for every `K` with `Ξ_n ⊆ Ξ_K` for all `n`, when `T = S ⊔ {v}`. -/
+theorem Restricts.eq_reesIdeal_of_le {Ξ : C'.frame.X.IdealSheafData} (hΞ : C'.frame.IsInvariant Ξ)
+    {K : ℕ} (hK : ∀ n, coeffIdeal q (C'.coord v) Ξ n ≤ coeffIdeal q (C'.coord v) Ξ K) :
+    Ξ = C'.reesIdeal q v (coeffIdeal q (C'.coord v) Ξ) K := by
+  refine le_antisymm (le_of_stalkIdeal_le fun z => ?_) (reesIdeal_coeffIdeal_le C' q v Ξ K)
+  rw [stalkIdeal_eq_map_germ _ (C'.frame.stableOpen z) (C'.frame.mem_stableOpen z),
+    stalkIdeal_eq_map_germ _ (C'.frame.stableOpen z) (C'.frame.mem_stableOpen z)]
+  exact Ideal.map_mono (hq.ideal_stableOpen_le_reesIdeal v hTS hΞ K hK z)
+
 /-- An invariant ideal `Ξ` of `X_T` is `∑_{i ≤ K} Ξ_i 𝒪 t_v^i` for the coefficient ideals `Ξ_i = (Ξ : t_v^i) ∩ 𝒪_{X_S}` and some `K`, when `T = S ⊔ {v}`. -/
 theorem Restricts.eq_reesIdeal {Ξ : C'.frame.X.IdealSheafData} (hΞ : C'.frame.IsInvariant Ξ) :
     ∃ K, Ξ = C'.reesIdeal q v (coeffIdeal q (C'.coord v) Ξ) K := by
   obtain ⟨K, hK⟩ := exists_forall_le_of_monotone (coeffIdeal_mono q (C'.coord v) Ξ)
-  refine ⟨K, le_antisymm (le_of_stalkIdeal_le fun z => ?_) (reesIdeal_coeffIdeal_le C' q v Ξ K)⟩
-  rw [stalkIdeal_eq_map_germ _ (C'.frame.stableOpen z) (C'.frame.mem_stableOpen z),
-    stalkIdeal_eq_map_germ _ (C'.frame.stableOpen z) (C'.frame.mem_stableOpen z)]
-  exact Ideal.map_mono (hq.ideal_stableOpen_le_reesIdeal v hTS hΞ K hK z)
+  exact ⟨K, hq.eq_reesIdeal_of_le v hTS hΞ hK⟩
 
 /-- A stable ideal `Ξ` of `X_T` has at every point `u` of the link over `w` the norm `|Ξ|_u = max_{i ≤ K} |Ξ_i|_w |t_v|_u^i` for the coefficient ideals `Ξ_i = (Ξ : t_v^i) ∩ 𝒪_{X_S}` and some `K`, when `T = S ⊔ {v}`. -/
 theorem Restricts.exists_idealNorm_eq {Ξ : C'.frame.X.IdealSheafData} (hΞ : C'.frame.IsInvariant Ξ) :
