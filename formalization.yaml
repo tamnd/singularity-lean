@@ -108105,6 +108105,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), items R1(a) and R2, node: Statement C). Volume 10, Section 21.3, R2 in the polynomial case: the block lemma for a non-zero w in G^alg with witness 0, so |P^{[j]}(x_1)| ρ^j < |w| for j at least 1 when W(w) - w = P(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_coeff_prod_X_sub_C_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R2, node: Statement C). Volume 10, Section 21.3, the coefficient bound: the coefficient of X^i in the product of the X - a times μ^i is at most the product of the max(μ, |a|). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_aeval_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R2, node: Statement C). Volume 10, Section 21.3, polynomials barely move near a non-tight axis: if the distance of x from G^alg is not attained, a non-zero polynomial Q over G^alg has |Q(x) - Q(x_1)| < |Q(x)| for x_1 in G^alg close enough to x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_sub_lt_of_mem_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R2, node: Statement C). Volume 10, Section 21.3, G^alg(x) is immediate over G^alg when the distance of x from G^alg is not attained: every non-zero y in G^alg(x) has c in G^alg with |y - c| < |y|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_sub_lt_of_isAlgebraic_of_immediate
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R2, node: Statement C). Volume 10, Section 21.3, algebraic elements over an immediate subfield: if every non-zero element of K is approximated from G^alg, so is every non-zero element algebraic over K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_sub_lt_of_isAlgebraic_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R2, node: Statement C). Volume 10, Section 21.3, the algebraic hull of G^alg(x) is immediate over G^alg when the distance of x from G^alg is not attained. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.valueSpan
       kind: definition
       status: proved
