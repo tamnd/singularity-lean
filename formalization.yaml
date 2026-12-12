@@ -104573,3 +104573,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 1, the homogeneous chart at a homogeneous prime of a graded D (comment 7629060048): For D graded and Noetherian, y a homogeneous prime with D_y integrally closed and a log chart of D_y for pi with rad(pi) = rad(J D_y), J a homogeneous prime of D, there is a homogeneous chart HomChart D y pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isFrac_of_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3a, the translation slope at a centre that is not homogeneous (comment 7648852071): For D graded, if kappa t^d s lies in D with s in D outside y, then kappa t^d is a fraction of D with a homogeneous denominator outside y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_isFrac_pos_of_not_isHomogeneousPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3a, the translation slope at a centre that is not homogeneous (comment 7648852071): For D graded and y a prime that is not homogeneous, some kappa t^j with j > 0 and kappa^-1 t^-j are both fractions of D with homogeneous denominators outside y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isFrac_of_not_isHomogeneousPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3a, the translation slope at a centre that is not homogeneous (comment 7648852071): For D graded, y not homogeneous and D_y integrally closed, if c t^-1 lies in the fraction field of D and c^n kappa is a degree 0 fraction for every fraction kappa t^n with n >= 0, then c t^-1 is a fraction with a homogeneous denominator outside y. Axioms: propext, Classical.choice, Quot.sound.'
