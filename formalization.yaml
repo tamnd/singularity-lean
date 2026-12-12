@@ -106681,3 +106681,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110N), item DS.4c PR 8c2, one step of the class chain for all centres: Let rho : Z to X be a map from a Noetherian integral scheme and P i finitely many sequences of ideal sheaves. There is one k0 such that at every point z where a pulls back to (w) with w nonzero, every P i l pulls back into w^(l N) I_i and some P i M pulls back to w^(M N) I_i, the class chain of P i pulls back to w^(k0 N) I_i at step k0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.exists_addMonoidHom_injOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item DS.4c, (DS.4c) PR 8b2a of the plan for P2: for a finite set s of weights in Z^r there is an additive map Z^r to Z that is injective on s, since the product of the linear forms of the nonzero differences is a nonzero polynomial over Z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.coarseProj_mem_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item DS.4c, (DS.4c) PR 8b2a of the plan for P2: for a domain graded by a commutative monoid, a homogeneous ideal I and an additive map rho to Z, the coarsening of the grading along rho keeps the integral closure of I^m. The Rees algebra of I maps to a Laurent ring over the fraction field of R[X] as a graded subring, and a component of an integral element is integral (WallQuotient.IsGraded.isIntegral_component). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.isHomogeneous_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item DS.4c, (DS.4c) PR 8b2a of the plan for P2, Input 1 at the ring level: for a domain graded by Z^r and a homogeneous ideal I, the integral closure of I^m is homogeneous, through a coarsening along a map Z^r to Z injective on the support. Axioms: propext, Classical.choice, Quot.sound.'
