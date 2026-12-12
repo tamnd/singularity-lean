@@ -179,7 +179,8 @@ theorem exists_wallGen
     ρ.stalkMap z (q.stalkMap (ρ z) (C₀.frame.X.presheaf.germ U₀.1 (q (ρ z)) hxU r))
   have hspan : pullbackIdealAt (ρ ≫ q) c z = Ideal.span (G '' c.ideal U₀) := by
     rw [pullbackIdealAt_comp, pullbackIdealAt, stalkIdeal_eq_map_germ c U₀ hxU, Ideal.map_map,
-      Ideal.map_map] <;> rfl
+      Ideal.map_map]
+    rfl
   obtain ⟨_, ⟨α, hα, rfl⟩, hαg⟩ := exists_mem_span_singleton_eq (hspan.symm.trans hg) hg0
   have hfr : ∀ r, e.symm (G r) = frac D y (sectionsToFunctionField U₀.1 (q (ρ z)) hxU r) 0 :=
     fun r => symm_stalkMap_germ hκ v hxU e he r (hA r)
@@ -379,7 +380,7 @@ theorem wallUnit_of_mul (v : T) {w : C₀.frame.Link} {γ : C.frame.Link}
   have hτ : pullbackIdealAt ρ (Scheme.IdealSheafData.ofIdealTop (Ideal.span {C.coord v}))
       γ'.centre = Ideal.span {τ} := by
     rw [pullbackIdealAt, stalkIdeal_ofIdealTop_span_singleton, Ideal.map_span,
-      Set.image_singleton] <;> rfl
+      Set.image_singleton]
   have hPL : pullbackIdealAt ρ L γ'.centre =
       pullbackIdealAt ρ c γ'.centre ^ N * Ideal.span {β'} ^ M ⊔ Ideal.span {α'} ^ M := by
     rw [← hL, hsup, hmul, hpow, hpow, hpow, hcomap, hcomap, hβ', hα']
