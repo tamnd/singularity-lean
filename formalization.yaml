@@ -105801,6 +105801,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item DS.4c Lemma C, the class ideal step of the uniform product route: The block form with finitely many monomials: under the hypotheses of classIdealAt_eq_flowIdeal, I_d0 = (z_l : l in B) + (e^a : a in M) for a finite set M of elements with deg a congruent to d0 modulo H_y. If d0 lies in H_y, M = {0} is allowed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_pow_mul_of_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110N), item DS.4c, the uniform route, the ring part of the stalks of the class parts (from DS.4b2): for maps psi : R -> K and L : F -> K, an ideal I of R and w in F with psi(w0) = L(w) for some w0 in I, if every generator g of a subring has g w^E in psi(I^E) through L for some E, then so has every element of the subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_mem_integralClosurePow_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110N), item DS.4c, the uniform route, the ring part of the stalks of the class parts (from DS.4b2): over an integrally closed domain R with fraction field K, if d is integral over a subring B of F whose elements b have b w^E in the image of I^E for some E, then for all large m the element d w^m is the image of an element of the integral closure of I^m. It differs from Singularity.Algebra.exists_mem_integralClosurePow_of_isIntegral, which is about the chart A[L/f] inside A_f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.mem_map_classIdeal_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110N), item DS.4c, the uniform route, the ring part of the stalks of the class parts (from DS.4b2): for a graded subring D of F[T, T^-1], a prime y and homogeneous w = c_0 T^a_0 nonzero and d = c T^n in D, if w^m x = d in D_y then x lies in the class ideal of the class of n - m a_0 mod N, extended to D_y. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.Restricts.frac_of_flow
       kind: theorem
       status: proved
