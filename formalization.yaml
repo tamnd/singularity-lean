@@ -106953,3 +106953,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC9). Volume 10, Section 21.3, the induction step of Statement C: over the field K(a) of a configuration there is a Gauss triple u of radii (r, 1/2, 1/2) for each r > 0, and cork(K(u)(a)) = cork(K(a)), by Theorem 5.2.6 and Lemma 20.2.9(a); this covers r inside the divisible hull of the value group (the residue transcendence degree goes up) and r outside it (the rational rank goes up). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SkewDegree.deg
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F1). The degree in τ of a skew polynomial over R{τ}, its largest exponent, with deg 0 = ⊥. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SkewDegree.deg_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F1). The degree of a product of skew polynomials is at most the sum of the degrees, for any semiring and any twist. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SkewDegree.coeff_mul_of_deg_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F1). If deg f ≤ m and deg g ≤ n, the coefficient of f g at m + n is the top coefficient of f times the m-fold twist of the top coefficient of g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SkewDegree.deg_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F1). Over a division ring the degree of a product of skew polynomials is the sum of the degrees, with no perfectness. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SkewDegree.exists_eq_monomial_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F1). Over a division ring a skew polynomial of degree n is c τ^n with c ≠ 0 plus terms of degree below n, the leading left coefficient used by each step of the reduction. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SkewDegree.deg_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F1). A monoid acting on a division ring by ring maps acts coefficientwise on skew polynomials and keeps the degree, as the ground motions do. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SkewDegree.instMulSemiringAction
+      kind: instance
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F1). A scoped instance: a monoid acting on the coefficients by ring maps that commute with the twist acts on the skew polynomials by ring maps. The axioms are propext, Classical.choice and Quot.sound.'
