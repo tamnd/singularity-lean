@@ -107737,3 +107737,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2c1, fraction models of the graded chart rings: A fraction model of the stalk at the image point moves to a larger graded ring whose elements have nonzero denominators in the smaller ring, along an injective stalk map that agrees with the two isomorphisms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsMaximalInFibre
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, maximal points of a level fibre: a point of the link maximal in its level fibre for the order given by the norms of all ideal sheaves. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_isMaximalInFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, maximal points of a level fibre: every level fibre contains a maximal point, by the lemma of Zorn and compactness of the link. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsMaximalInFibre.flowGaussLink_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, maximal points of a level fibre: a maximal point is its own Gauss point along every flow of the chain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsMaximalInFibre.torusLink_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, maximal points of a level fibre: a maximal point is its own Gauss point along the torus. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsMaximalInFibre.ratSeminorm_flowRatCoeff_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, maximal points of a level fibre: the support of a maximal point is invariant under every flow of the chain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.chartsNearFibreAt_of_isMaximalInFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, maximal points of a level fibre: P8 at every point of the link of the frame system from clause (R1) at every maximal point. Axioms: propext, Classical.choice, Quot.sound.'

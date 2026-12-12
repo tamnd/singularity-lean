@@ -30,7 +30,7 @@ For a stable ideal `J` and a section `f` of `J`, stability gives `|θ_{i,m}(f)|_
 
 ## Main definitions
 
-* `LinkFrame.flowCoeff w i g m`: the coefficient `θ_{i,m}(g)` as an element of `BethPoint.ratSubring w`.
+* `LinkFrame.flowRatCoeff w i g m`: the coefficient `θ_{i,m}(g)` as an element of `BethPoint.ratSubring w`.
 * `LinkFrame.flowGaussValue w i g`: `sup_m |θ_{i,m}(g)|_w Λ_i^m`.
 * `LinkFrame.flowStalkSeminorm w i`, `LinkFrame.flowSeminorm w i`: the seminorm `|·|_(w,i)` on the local ring at the centre of `w` and on the sections over `U_x`.
 * `LinkFrame.flowPoint w i`, `LinkFrame.flowGaussLink w i`: the Gauss point `w_i`, as a point of `X^beth` and of the link.
@@ -73,40 +73,40 @@ theorem coeff_flow_mem_ratSubring (g : A.X.presheaf.stalk w.centre) (m : ℕ) :
   ((w.toBethPoint.normLE_iff_ratSeminorm).1 (A.flow_bounded i w g m)).1
 
 /-- The coefficient `θ_{i,m}(g)` as an element of `BethPoint.ratSubring w`. -/
-noncomputable def flowCoeff (g : A.X.presheaf.stalk w.centre) (m : ℕ) : w.toBethPoint.ratSubring :=
+noncomputable def flowRatCoeff (g : A.X.presheaf.stalk w.centre) (m : ℕ) : w.toBethPoint.ratSubring :=
   ⟨_, coeff_flow_mem_ratSubring w i g m⟩
 
-theorem flowCoeff_add (f g : A.X.presheaf.stalk w.centre) (m : ℕ) :
-    flowCoeff w i (f + g) m = flowCoeff w i f m + flowCoeff w i g m :=
-  Subtype.ext (by simp [flowCoeff])
+theorem flowRatCoeff_add (f g : A.X.presheaf.stalk w.centre) (m : ℕ) :
+    flowRatCoeff w i (f + g) m = flowRatCoeff w i f m + flowRatCoeff w i g m :=
+  Subtype.ext (by simp [flowRatCoeff])
 
-theorem flowCoeff_neg (f : A.X.presheaf.stalk w.centre) (m : ℕ) :
-    flowCoeff w i (-f) m = -flowCoeff w i f m :=
-  Subtype.ext (by simp [flowCoeff])
+theorem flowRatCoeff_neg (f : A.X.presheaf.stalk w.centre) (m : ℕ) :
+    flowRatCoeff w i (-f) m = -flowRatCoeff w i f m :=
+  Subtype.ext (by simp [flowRatCoeff])
 
-theorem flowCoeff_zero (m : ℕ) : flowCoeff w i 0 m = 0 :=
-  Subtype.ext (by simp [flowCoeff])
+theorem flowRatCoeff_zero (m : ℕ) : flowRatCoeff w i 0 m = 0 :=
+  Subtype.ext (by simp [flowRatCoeff])
 
-theorem flowCoeff_one (m : ℕ) : flowCoeff w i 1 m = if m = 0 then 1 else 0 :=
-  Subtype.ext (by split_ifs with h <;> simp [flowCoeff, coeff_one, h])
+theorem flowRatCoeff_one (m : ℕ) : flowRatCoeff w i 1 m = if m = 0 then 1 else 0 :=
+  Subtype.ext (by split_ifs with h <;> simp [flowRatCoeff, coeff_one, h])
 
 /-- The coefficient of degree `n` of `θ_i(f g)` is `∑_{a + b = n} θ_{i,a}(f) θ_{i,b}(g)`. -/
-theorem flowCoeff_mul (f g : A.X.presheaf.stalk w.centre) (n : ℕ) :
-    flowCoeff w i (f * g) n =
-      ∑ x ∈ Finset.HasAntidiagonal.antidiagonal n, flowCoeff w i f x.1 * flowCoeff w i g x.2 :=
-  Subtype.ext (by simp [flowCoeff, coeff_mul])
+theorem flowRatCoeff_mul (f g : A.X.presheaf.stalk w.centre) (n : ℕ) :
+    flowRatCoeff w i (f * g) n =
+      ∑ x ∈ Finset.HasAntidiagonal.antidiagonal n, flowRatCoeff w i f x.1 * flowRatCoeff w i g x.2 :=
+  Subtype.ext (by simp [flowRatCoeff, coeff_mul])
 
 /-- The constant coefficient: `|θ_{i,0}(g)|_w = |g|_w`. -/
-theorem ratSeminorm_flowCoeff_zero (g : A.X.presheaf.stalk w.centre) :
-    w.toBethPoint.ratSeminorm (flowCoeff w i g 0) = w.seminorm g := by
+theorem ratSeminorm_flowRatCoeff_zero (g : A.X.presheaf.stalk w.centre) :
+    w.toBethPoint.ratSeminorm (flowRatCoeff w i g 0) = w.seminorm g := by
   change w.toBethPoint.ratValue _ = _
   rw [w.toBethPoint.ratValue_eq (a := g) (b := 1) (by simp) (by
-    simp [flowCoeff, coeff_zero_eq_constantCoeff_apply, A.constantCoeff_flow])]
+    simp [flowRatCoeff, coeff_zero_eq_constantCoeff_apply, A.constantCoeff_flow])]
   simp
 
 /-- Condition (C2): `|θ_{i,m}(g)|_w Λ_i^m ≤ 1`. -/
-theorem ratSeminorm_flowCoeff_mul_le_one (g : A.X.presheaf.stalk w.centre) (m : ℕ) :
-    w.toBethPoint.ratSeminorm (flowCoeff w i g m) * A.radius i ^ m ≤ 1 := by
+theorem ratSeminorm_flowRatCoeff_mul_le_one (g : A.X.presheaf.stalk w.centre) (m : ℕ) :
+    w.toBethPoint.ratSeminorm (flowRatCoeff w i g m) * A.radius i ^ m ≤ 1 := by
   obtain ⟨_, hle⟩ := (w.toBethPoint.normLE_iff_ratSeminorm).1 (A.flow_bounded i w g m)
   have hΛ := pow_pos (A.radius_pos i) m
   calc _ ≤ 1 / A.radius i ^ m * A.radius i ^ m := mul_le_mul_of_nonneg_right hle hΛ.le
@@ -114,18 +114,18 @@ theorem ratSeminorm_flowCoeff_mul_le_one (g : A.X.presheaf.stalk w.centre) (m : 
 
 /-- The Gauss value `sup_m |θ_{i,m}(g)|_w Λ_i^m` of a germ `g` at the centre of `w`. -/
 noncomputable def flowGaussValue (g : A.X.presheaf.stalk w.centre) : ℝ :=
-  ⨆ m, w.toBethPoint.ratSeminorm (flowCoeff w i g m) * A.radius i ^ m
+  ⨆ m, w.toBethPoint.ratSeminorm (flowRatCoeff w i g m) * A.radius i ^ m
 
 theorem bddAbove_flowGaussValue (g : A.X.presheaf.stalk w.centre) :
-    BddAbove (Set.range fun m => w.toBethPoint.ratSeminorm (flowCoeff w i g m) * A.radius i ^ m) :=
-  ⟨1, by rintro _ ⟨m, rfl⟩; exact ratSeminorm_flowCoeff_mul_le_one w i g m⟩
+    BddAbove (Set.range fun m => w.toBethPoint.ratSeminorm (flowRatCoeff w i g m) * A.radius i ^ m) :=
+  ⟨1, by rintro _ ⟨m, rfl⟩; exact ratSeminorm_flowRatCoeff_mul_le_one w i g m⟩
 
 theorem le_flowGaussValue (g : A.X.presheaf.stalk w.centre) (m : ℕ) :
-    w.toBethPoint.ratSeminorm (flowCoeff w i g m) * A.radius i ^ m ≤ flowGaussValue w i g :=
+    w.toBethPoint.ratSeminorm (flowRatCoeff w i g m) * A.radius i ^ m ≤ flowGaussValue w i g :=
   le_ciSup (bddAbove_flowGaussValue w i g) m
 
 theorem flowGaussValue_le {g : A.X.presheaf.stalk w.centre} {c : ℝ}
-    (h : ∀ m, w.toBethPoint.ratSeminorm (flowCoeff w i g m) * A.radius i ^ m ≤ c) :
+    (h : ∀ m, w.toBethPoint.ratSeminorm (flowRatCoeff w i g m) * A.radius i ^ m ≤ c) :
     flowGaussValue w i g ≤ c :=
   ciSup_le h
 
@@ -135,19 +135,19 @@ theorem flowGaussValue_nonneg (g : A.X.presheaf.stalk w.centre) : 0 ≤ flowGaus
 
 theorem seminorm_le_flowGaussValue (g : A.X.presheaf.stalk w.centre) :
     w.seminorm g ≤ flowGaussValue w i g := by
-  simpa [ratSeminorm_flowCoeff_zero] using le_flowGaussValue w i g 0
+  simpa [ratSeminorm_flowRatCoeff_zero] using le_flowGaussValue w i g 0
 
 theorem flowGaussValue_mul_le (f g : A.X.presheaf.stalk w.centre) :
     flowGaussValue w i (f * g) ≤ flowGaussValue w i f * flowGaussValue w i g := by
   refine flowGaussValue_le w i fun n => ?_
-  rw [flowCoeff_mul]
+  rw [flowRatCoeff_mul]
   refine seminorm_sum_mul_le_of_le _ w.toBethPoint.ratSeminorm_add_le_max _ _
     (pow_nonneg (A.radius_pos i).le n)
     (mul_nonneg (flowGaussValue_nonneg w i f) (flowGaussValue_nonneg w i g)) fun x hx => ?_
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
   rw [map_mul, ← hx, pow_add]
-  calc _ = w.toBethPoint.ratSeminorm (flowCoeff w i f x.1) * A.radius i ^ x.1 *
-        (w.toBethPoint.ratSeminorm (flowCoeff w i g x.2) * A.radius i ^ x.2) := by ring
+  calc _ = w.toBethPoint.ratSeminorm (flowRatCoeff w i f x.1) * A.radius i ^ x.1 *
+        (w.toBethPoint.ratSeminorm (flowRatCoeff w i g x.2) * A.radius i ^ x.2) := by ring
     _ ≤ _ := mul_le_mul (le_flowGaussValue w i f x.1) (le_flowGaussValue w i g x.2)
         (mul_nonneg (apply_nonneg _ _) (pow_nonneg (A.radius_pos i).le _))
         (flowGaussValue_nonneg w i f)
@@ -155,10 +155,10 @@ theorem flowGaussValue_mul_le (f g : A.X.presheaf.stalk w.centre) :
 theorem le_flowGaussValue_mul (f g : A.X.presheaf.stalk w.centre) :
     flowGaussValue w i f * flowGaussValue w i g ≤ flowGaussValue w i (f * g) := by
   have key := seminorm_mul_le_of_sum_antidiagonal w.toBethPoint.ratSeminorm
-    w.toBethPoint.ratSeminorm_add_le_max (A.radius_pos i) (flowCoeff w i f) (flowCoeff w i g)
-    (ratSeminorm_flowCoeff_mul_le_one w i f) (ratSeminorm_flowCoeff_mul_le_one w i g)
+    w.toBethPoint.ratSeminorm_add_le_max (A.radius_pos i) (flowRatCoeff w i f) (flowRatCoeff w i g)
+    (ratSeminorm_flowRatCoeff_mul_le_one w i f) (ratSeminorm_flowRatCoeff_mul_le_one w i g)
     (c := flowGaussValue w i (f * g)) fun n => by
-      rw [← flowCoeff_mul]
+      rw [← flowRatCoeff_mul]
       exact le_flowGaussValue w i (f * g) n
   rw [flowGaussValue, Real.iSup_mul_of_nonneg (flowGaussValue_nonneg w i g)]
   refine ciSup_le fun a => ?_
@@ -169,24 +169,24 @@ theorem le_flowGaussValue_mul (f g : A.X.presheaf.stalk w.centre) :
 /-- The seminorm `|·|_(w,i)` on the local ring at the centre of `w`. -/
 noncomputable def flowStalkSeminorm : MulRingSeminorm (A.X.presheaf.stalk w.centre) where
   toFun := flowGaussValue w i
-  map_zero' := le_antisymm (flowGaussValue_le w i fun m => by simp [flowCoeff_zero])
+  map_zero' := le_antisymm (flowGaussValue_le w i fun m => by simp [flowRatCoeff_zero])
     (flowGaussValue_nonneg w i 0)
   add_le' f g := flowGaussValue_le w i fun m => by
-    rw [flowCoeff_add]
-    calc _ ≤ (w.toBethPoint.ratSeminorm (flowCoeff w i f m) +
-          w.toBethPoint.ratSeminorm (flowCoeff w i g m)) * A.radius i ^ m :=
+    rw [flowRatCoeff_add]
+    calc _ ≤ (w.toBethPoint.ratSeminorm (flowRatCoeff w i f m) +
+          w.toBethPoint.ratSeminorm (flowRatCoeff w i g m)) * A.radius i ^ m :=
         mul_le_mul_of_nonneg_right (map_add_le_add _ _ _) (pow_nonneg (A.radius_pos i).le m)
       _ ≤ _ := by
         rw [add_mul]
         exact add_le_add (le_flowGaussValue w i f m) (le_flowGaussValue w i g m)
-  neg' f := by simp only [flowGaussValue, flowCoeff_neg, map_neg_eq_map]
+  neg' f := by simp only [flowGaussValue, flowRatCoeff_neg, map_neg_eq_map]
   map_one' := le_antisymm
     (flowGaussValue_le w i fun m => by
-      rw [flowCoeff_one]
+      rw [flowRatCoeff_one]
       split_ifs with h
       · simp [h]
       · simp)
-    (by simpa [flowCoeff_one] using le_flowGaussValue w i 1 0)
+    (by simpa [flowRatCoeff_one] using le_flowGaussValue w i 1 0)
   map_mul' f g := le_antisymm (flowGaussValue_mul_le w i f g) (le_flowGaussValue_mul w i f g)
 
 theorem flowStalkSeminorm_apply (g : A.X.presheaf.stalk w.centre) :
@@ -204,7 +204,7 @@ theorem flowSeminorm_apply (f : Γ(A.X, A.stableOpen w.centre)) :
   rfl
 
 theorem flowSeminorm_le_one (f : Γ(A.X, A.stableOpen w.centre)) : flowSeminorm w i f ≤ 1 :=
-  flowGaussValue_le w i fun m => ratSeminorm_flowCoeff_mul_le_one w i _ m
+  flowGaussValue_le w i fun m => ratSeminorm_flowRatCoeff_mul_le_one w i _ m
 
 /-- `|f|_w ≤ |f|_(w,i)`, by the constant coefficient. -/
 theorem sectionSeminorm_le_flowSeminorm (f : Γ(A.X, A.stableOpen w.centre)) :
