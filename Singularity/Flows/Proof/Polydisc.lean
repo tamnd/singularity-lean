@@ -6,6 +6,7 @@ import Singularity.Flows.Proof.Polydisc.AlgHomExt
 import Singularity.Flows.Proof.Polydisc.Eval
 import Singularity.Flows.Proof.Polydisc.Inverse
 import Singularity.Flows.Proof.Polydisc.Reduction
+import Singularity.Flows.Proof.Polydisc.SubringNewton
 import Singularity.Flows.Proof.Polydisc.Subst
 import Singularity.Flows.Proof.Polydisc.SupNorm
 
@@ -22,4 +23,6 @@ most `1` to polynomials over the residue field, with the Tate algebra a domain, 
 `Polydisc/Reduction.lean` (item F9). The uniqueness of algebra maps from a field into power series
 with given constant terms and given values on a separating transcendence basis is in
 `Polydisc/AlgHomExt.lean` (step F26-3c).
+Newton's method for a family of bounded series with a Jacobian of constant absolute value, inside
+a closed subring of a spherically complete field, is in `Polydisc/SubringNewton.lean`.
 -/
