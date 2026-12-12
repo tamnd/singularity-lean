@@ -104969,6 +104969,26 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Start data for a line flow: a big isometric extension E, an isometric map zeta from the bounded series in one variable over the tangent field KK to a closed small field N where its quotients are dense, the start point b0 = zeta(X), the isometric map kappa from K'' sending x to zeta(sum of (-1)^m psi_m(x) X^m), an orthonormal p-basis of N in n + 1 members, and a Taylor map of N extending the one of the level data and sending b0 to b0 + X in the last variable (re-cut item R6, comment 7649988922). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.isOrthonormalPBasis_of_seriesEval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). The core of the pin: if u is an orthonormal p-basis of a subfield F of G and zeta is an isometric ring map from the bounded series over G to a spherically complete field, equal to i on constants, with values in a closed field L in which the quotients of its values on the series over F are dense, then the images of the u_a and zeta(X) form an orthonormal p-basis of L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.startBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). The start basis: the images of the orthonormal p-basis of the tangent field KK and the start point b0, in the start field N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.isOrthonormalPBasis_startBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). (P1): for the raw data of start data, the images of the orthonormal p-basis of KK and b0 = zeta(X) form an orthonormal p-basis of the start field N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.startKb
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). The closure Kb of the quotients of the values of zeta on the bounded series with coefficients in the base field K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.isOrthonormalPBasis_startKbBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). (P2): for the raw data of start data, the images of the orthonormal p-basis u of K'' and b0 = zeta(X) form an orthonormal p-basis of Kb. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.ExistsLineFlow
       kind: definition
       status: proved
