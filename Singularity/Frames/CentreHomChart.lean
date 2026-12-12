@@ -138,6 +138,7 @@ theorem isLogRegular_of_isGoodAt_of_liesOver [Fact p.Prime] [CharP k p] (hk : Is
   let ψ := (asIso (e.hom.stalkMap w'.centre)).commRingCatIsoToRingEquiv
   exact ⟨Ch.mapEquiv ψ (by rw [← he, pullbackIdealAt_comp]; rfl)⟩
 
+set_option maxHeartbeats 1600000 in
 /-- **Homogeneous charts with a monomial of class one** (item 8h of DS.4c). Let `q : X_T ⟶ X_S` restrict `C` to `C₀` with `T = S ∪ {v}`, `Ξ` a stable ideal of `A_T` and `u` a point of the link of `A_T` graded in `t_v` at which `Ξ` is good. If (H2) and (H3) hold with `N > 0` at the centre of every point over `û` of every normalized blowup along `Ξ`, then `CentreHasHomChart κ v Ξ u N` holds. -/
 theorem Restricts.centreHasHomChart [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k p)
     (hq : C.Restricts C₀ q)
@@ -193,10 +194,10 @@ theorem Restricts.centreHasHomChart [Fact p.Prime] [CharP k p] (hk : IsFFiniteFi
   obtain ⟨μ, t, ht⟩ := Ch.chart.exists_eq_unit_mul_mono hp hrad
   rw [Ch.mono_eq] at ht
   have hd := sub_mem_unitDegrees hW.isGraded h11 (Ch.isFrac_coef t) one_ne_zero ht
-  rw [hn] at hd
+  have hd' : (1 : ℤ) - Ch.deg t ∈ AddSubgroup.zmultiples (n : ℤ) := by rw [← hn]; exact hd
   refine ⟨t, t.2, ?_⟩
-  have h := (ZMod.intCast_eq_intCast_iff_dvd_sub (Ch.deg t) 1 n).2 (Int.mem_zmultiples_iff.1 hd)
-  rwa [Int.cast_one] at h
+  exact ((ZMod.intCast_eq_intCast_iff_dvd_sub (Ch.deg t) 1 n).2
+    (Int.mem_zmultiples_iff.1 hd')).trans Int.cast_one
 
 /-- The Gauss point over `w` restricts to `w`. -/
 theorem Restricts.restrictLink_gaussLink (hq : C.Restricts C₀ q) (w : C₀.frame.Link) {σ : ℝ}
