@@ -102,7 +102,9 @@ theorem IsMonomialChart.exists_isResidueMinpoly (hC : IsMonomialChart L C) {u : 
       exact ((φ - ψ * q).coeff i).2
     · rw [Polynomial.coeff_map]
       exact hq i
-    · rw [← Polynomial.map_mul, ← Polynomial.map_add, add_sub_cancel]
+    · rw [← Polynomial.map_mul, ← Polynomial.map_add]
+      congr 1
+      ring
 
 /-- Lemma V, the separable case of the residue part: if `h` is a residue polynomial of `ϖ` with `|ϖ| = 1` and `|h′(ϖ)| = 1`, then the residue of `ϖ` is a simple root of the reduction of `h`, so it is separable over the residue field of `R`, and hence over `k(res w)`. -/
 theorem IsMonomialChart.isSeparable_residue_of_derivative (hC : IsMonomialChart L C)

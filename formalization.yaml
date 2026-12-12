@@ -99560,7 +99560,7 @@ status:
     - name: Singularity.Charts.IsMonomialChart.isSeparable_residue_of_derivative
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), residue part: if h is a residue polynomial of varpi with |varpi| = 1 and |h'(varpi)| = 1, the residue of varpi is separable over k(res w). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), residue part: if h is a residue polynomial of varpi with |varpi| = 1 and the derivative of h of absolute value 1 at varpi, the residue of varpi is separable over k(res w). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsMonomialChart.exists_isExchangeData_of_perfectRing
       kind: theorem
       status: proved
