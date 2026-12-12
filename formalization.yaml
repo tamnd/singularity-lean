@@ -106981,3 +106981,31 @@ status:
       kind: instance
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F1). A scoped instance: a monoid acting on the coefficients by ring maps that commute with the twist acts on the skew polynomials by ring maps. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.WeightedMatrix.IsWeighted
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the window condition W0, PR F2). Integer weights d for a square matrix over a ring with a degree: every entry (i, k) has deg X_ik + d_i ≤ d_k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.WeightedMatrix.IsWeighted.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the window condition W0, PR F2). A product of two matrices weighted by the same d is weighted by d, for any degree with deg 0 = ⊥ that is subadditive on products and has the max bound on sums. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.WeightedMatrix.IsWeighted.list_prod_cocycle
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the window condition W0, PR F2). If every letter of a word is weighted by d, so is the value at the word of a cocycle M (g h) = M g · g • M h with M 1 = 1, for an action that keeps the degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.WeightedMatrix.IsWeighted.deg_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the window condition W0, PR F2). Weights at most D bound the degree of every entry by D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.WeightedMatrix.IsWeighted.window_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the window condition W0, PR F2). Weights give the window: with s_i = s₀^(p^(D - d_i)) and s₀ ≥ 1, an entry (i, k) of degree at least m has s_k^(p^m) ≤ s_i, which is W0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.WeightedMatrix.deg_list_prod_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the degree count, PR F2). The degree of a cocycle at the product of a word is at most the sum of its degrees at the letters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.WeightedMatrix.deg_prod_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the degree count of the commutative case, PR F2). A product of one element from each of r families, the cocycle having degree at most D t on family t, has degree at most the sum of the D t. The axioms are propext, Classical.choice and Quot.sound.'

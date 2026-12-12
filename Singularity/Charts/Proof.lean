@@ -65,6 +65,7 @@ import Singularity.Charts.Proof.FrobeniusTwist
 import Singularity.Charts.Proof.ColumnRank
 import Singularity.Charts.Proof.AuxGauss
 import Singularity.Charts.Proof.SkewDegree
+import Singularity.Charts.Proof.WeightedMatrix
 
 /-!
 # The proof of Statement C
@@ -134,4 +135,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.ColumnRank`: P2a of the rank bound. The algebraic hull `E^alg` of a subfield `E` of `Ω` and the separation radii `dist(z_i, E(z_j : j ≠ i)^alg)`. If `Ω` is large and `κ` algebraically closed, an element fixed by every isometric automorphism of `Ω` that fixes a subfield `M` with `trdeg_k M ≤ ℵ₀` has distance `0` from `M^alg`.
 * `Singularity.Charts.Proof.AuxGauss`: an auxiliary Gauss triple for the induction step of Statement C (item SC9). Over the field `K(a)` of a configuration there is a Gauss triple of radii `(r, 1/2, 1/2)` for each `r > 0`, and adjoining it keeps the corank, whether or not `r` lies in the divisible hull of the value group.
 * `Singularity.Charts.Proof.SkewDegree`: the degree in `τ` of a skew polynomial over `R{τ}`, for the window condition W0 and the frame lemma of the cycle exclusion in Lemma AB (item P9). The degree of a sum is at most the larger degree and that of a product at most the sum, with equality over a division ring; a polynomial of degree `n` is `c τ^n` plus lower terms with `c ≠ 0`; and a monoid acting on the coefficients by ring maps that commute with the twist acts by ring maps that keep the degree.
+* `Singularity.Charts.Proof.WeightedMatrix`: the window condition W0 of the cycle exclusion in Lemma AB (item P9) as integer weights. A square matrix over a ring with a degree is weighted by `d` when every entry has `deg X_{ik} + d_i ≤ d_k`; weighted matrices are closed under sums, products, a degree preserving action and the values of a cocycle at words, and the window `s_i = s₀^{p^{D - d_i}}` then satisfies W0. Also the degree count of the commutative case: a cocycle at a product of one element from each of `r` bounded families has degree at most the sum of the bounds.
 -/
