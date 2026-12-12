@@ -105385,3 +105385,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, transport between wall models: (W0), ClassZeroAt, holds at u once the centre of every point over the rescaled u of every normalized blowup along Xi has one wall model with a homogeneous chart for pi_T with weights in H_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeffsIn_pow_of_forall_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, Lemma A, integral flows and the integral closure of the powers of a stable ideal: If a ring map Theta with coefficients in R on R sends every element of the ideal I to a series with coefficients in J, it sends every element of I^n to a series with coefficients in J^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsIntegralFlow.exists_mem_integralClosurePow_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, Lemma A, integral flows and the integral closure of the powers of a stable ideal: If the flow theta_i is integral of level N, s is a stable ideal and pi_x = (g), then for f in s_x^n and every m the function g^(N m) theta_{i,m}(f) lies in O_{X,x} and in the integral closure of s_x^n. Axioms: propext, Classical.choice, Quot.sound.'
