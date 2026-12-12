@@ -107109,3 +107109,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3). The injectivity step of the rank stabilization: a surjective K-algebra map from a domain of finite type over a field K onto a domain, with no drop in transcendence degree, is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.OrbitDegLE
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3a). The bound δ(v) ≤ n on the orbit degree of a column: every Φ_g v = M g *ᵥ g • v with g in H has all entries of degree at most n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.IsOrthoFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3a). An orthogonal frame with weights d: the columns of B have orbit degree at most d, and δ(B *ᵥ s) ≤ n forces deg s_i + d_i ≤ n for every i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.OrbitDegLE.colAct
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3a). The orbit degree does not grow under Φ_h for h in H, by the cocycle law. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.OrbitDegLE.of_mul_X_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3a). The exact rule for a right factor τ^j: δ(v τ^j) ≤ n + j gives δ(v) ≤ n, over a division ring with an action that keeps the degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.IsOrthoFrame.isWeighted
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3a). In an orthogonal frame B with B B′ = 1, every reduction B′ M_g g(B) with g in H is weighted by d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.deg_le_of_isWeighted_frame
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3a). The converse of the frame lemma: weights at most D in one frame bound the degree of every reduction of H by deg B + D + deg B′. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.updateCol_one_mul_updateCol_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3a). The column change that replaces one column of the identity, with a unit pivot, has an explicit inverse of the same shape. The axioms are propext, Classical.choice and Quot.sound.'
