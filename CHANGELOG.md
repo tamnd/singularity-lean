@@ -6,7 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## 0.11.186 - 2026-12-12
 
-Statement P gains the rescaled translation on a wall model, transport between wall models, and Lemma A of the class correction. Statement F replaces the act field of the curve setting by the clause its consumer uses. Statement C gains Lemma GL0, that an isometric automorphism with a group law is near the identity.
+Statement P gains the rescaled translation on a wall model, transport between wall models, Lemma A of the class correction, and control of the cleared substitution through the wall descent. Statement F replaces the act field of the curve setting by the clause its consumer uses. Statement C gains Lemma GL0, that an isometric automorphism with a group law is near the identity.
 
 ### Added
 
@@ -15,6 +15,7 @@ Statement P gains the rescaled translation on a wall model, transport between wa
 - Transport between wall models for Statement P, `LinkFrame.CubeFrame.IsWallModel.exists_homChart_of_homChart` and `LinkFrame.CubeFrame.classZeroAt_of_exists`: two wall models of the same stalk agree on fractions (`WallQuotient.IsFracEquiv`), so they have the same group of weights of homogeneous units and the same homogeneous charts, and (W0) follows from one good wall model at each centre, item DS.4c (#3546).
 - Lemma A of the class correction for Statement P, `LinkFrame.IsIntegralFlow.exists_mem_integralClosurePow_coeff`: an integral flow of level N, rescaled by the boundary, sends the powers of a stable ideal into the integral closures of the same powers, with `coeffsIn_pow_of_forall_le` for ring maps that send one ideal into another, item DS.4c (#3547).
 - Lemma GL0 for Statement C, `Charts.HasGroupLaw.exists_near_of_image_eq`: in the model, an isometric automorphism that maps a field `L` onto itself and has a group law over `(L, a)`, for a Gauss tuple `a` of radius `1`, is near the identity on `L`, so with Lemma 20.2.8(b) the group law is equivalent to this nearness (`Charts.hasGroupLaw_iff_exists_near`), item SC7 (#3548).
+- Control of the cleared substitution through the wall descent for Statement P, `LinkFrame.CubeFrame.Restricts.controlsAt_sliceIdeal_of_classZeroAt`: at a point graded in the new coordinate where (W0) holds and the slope is a unit at the centres (`LinkFrame.CubeFrame.IsWallUnitAt`), control of `J` by `Ξ` upstairs gives control of `J` by the cleared substitution downstairs. The corollary `LinkFrame.CubeFrame.Restricts.isGoodAt_sliceIdeal_of_classZeroAt` gives goodness. Item PC.5c.2 (#3549).
 
 ## 0.11.185 - 2026-12-12
 
