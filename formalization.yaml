@@ -104837,6 +104837,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: the ring form of (DS): for the class product generators, at every prime Q over the maximal ideal with homogeneous contraction y'' to D'', the localization of D'' at y'' has a homogeneous chart for pi with every free degree in H_(y''). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.mulSubring
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: For a subring P and a submonoid M of P, the elements x with x m in P for some m in M form a subring, the multiplier ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.mulSubring_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: The multiplier ring grows with the submonoid. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.mem_mulSubring_of_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: If s and x s lie in the multiplier ring, and s m lies in M whenever m lies in M and s m lies in P, then x lies in the multiplier ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.mem_mulSubring_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: If P is integrally closed in the ambient ring and mu lies in P, every element integral over a subring of the multiplier ring of the powers of mu lies in that multiplier ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsFracEquiv.toField_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: An isomorphism between localizations of two subrings of F[t, t^-1] that preserves fractions commutes with their maps to F(t). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.monoPoly_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: The Laurent polynomial of a monomial of a homogeneous chart is its coefficient times t to its degree. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.monoPoly_nsmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: The Laurent polynomial of N times an exponent is the N-th power of the Laurent polynomial of the exponent. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartRegular
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: The Laurent polynomials whose image in F(t) comes from the chart B_j of a log blowup of a homogeneous chart form a subring of F[t, t^-1]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartRing_le_chartRegular
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: The graded chart ring D'' consists of Laurent polynomials regular on B_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartRegularMap
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: The map from the Laurent polynomials regular on B_j to B_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartField_chartRegularMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: The map to B_j followed by the embedding of B_j into F(t) is the inclusion of the Laurent polynomials into F(t). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartRegularMap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: The map to B_j sends a Laurent polynomial to the element of B_j with the same image in F(t). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartRegularMap_inclusion
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: On the graded chart ring D'' the map to B_j is the map theta from D'' to B_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartRegularMap_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: On D the map to B_j is the map from D through D_y to B_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartRegularMap_monoPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: The map to B_j sends the Laurent polynomial of an exponent in the chart monoid P_j to the monomial of that exponent. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.le_chartRegular
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: If a subring D_1 of F[t, t^-1] with a prime y_1 has an isomorphism from its localization at y_1 to D_y that preserves fractions, then D_1 consists of Laurent polynomials regular on B_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartRegularMap_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: On such a D_1 the map to B_j is the map from D_1 through the isomorphism and D_y to B_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartPrime_eq_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2b, Laurent polynomials regular on a chart: For a map from B_j to a local ring, the prime y'' of D'' is the preimage of the maximal ideal under the map from D'' through the regular Laurent polynomials and B_j to the local ring. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.cardinalMk_le_of_isImmediateSubfield
       kind: theorem
       status: proved
