@@ -483,16 +483,17 @@ variable {R : Type u} [CommRing R] [IsLocalRing R] {P : Ideal R}
   [IsLocalRing R'] [Algebra (MvPolynomial n R) R'] {𝔓 : Ideal (MvPolynomial n R)} [𝔓.IsPrime]
   [IsLocalization.AtPrime R' 𝔓]
 
-/-- **A log chart of a local ring of a polynomial ring, with its monomials.** Let `R'` be the localization of `R[X_v : v ∈ n]` at a prime `𝔓` that lies over the maximal ideal of `R`. Then `R'` has a log chart for every ideal `P'` with `√P' = √(P R' · ∏_v X_v)` whose monomials are the images of the products `e^c G` of a monomial `e^c` of `C` and a monomial `G` in the `X_v`. The variables `X_v` in `𝔓` join the monoid of the chart as `ℕ^m`, and the others are units of `R'`, so they drop out of the radical (`LogChart.cubeChart`). -/
-theorem exists_logChart_localization_mvPolynomial (C : LogChart R P) [IsNoetherianRing R]
+open Classical in
+/-- **A log chart of a local ring of a polynomial ring, with its monoid.** Let `R'` be the localization of `R[X_v : v ∈ n]` at a prime `𝔓` that lies over the maximal ideal of `R`, and `V` the set of variables `X_v` in `𝔓`. Then `R'` has a log chart for every ideal `P'` with `√P' = √(P R' · ∏_v X_v)` whose monoid is `ℕ^V × Q`, with the monomial `e^c ∏_{v ∈ V} X_v^(b_v)` at `(b, c)`. The variables not in `𝔓` are units of `R'`, so they drop out of the radical (`LogChart.cubeChart`). -/
+theorem exists_logChart_localization_mvPolynomial_equiv (C : LogChart R P) [IsNoetherianRing R]
     [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)]
     (h𝔪 : ∀ x ∈ maximalIdeal R, MvPolynomial.C x ∈ 𝔓) (P' : Ideal R')
     (hP' : P'.radical = (P.map ((algebraMap (MvPolynomial n R) R').comp MvPolynomial.C) *
       Ideal.span {algebraMap (MvPolynomial n R) R' (∏ v, MvPolynomial.X v)}).radical) :
-    ∃ C' : LogChart R' P', ∀ a' : C'.monoid, ∃ (c : C.monoid) (G : MvPolynomial n R),
-      G ∈ Submonoid.closure (Set.range MvPolynomial.X) ∧
-        C'.mono a' = algebraMap (MvPolynomial n R) R' (MvPolynomial.C (C.mono c) * G) := by
-  classical
+    ∃ (C' : LogChart R' P')
+      (ψ : C'.monoid ≃+ ({v : n // MvPolynomial.X v ∈ 𝔓} →₀ ℕ) × C.monoid), ∀ x : C'.monoid,
+        C'.mono x = algebraMap (MvPolynomial n R) R' (MvPolynomial.C (C.mono (ψ x).2) *
+          ∏ v : {v : n // MvPolynomial.X v ∈ 𝔓}, MvPolynomial.X v.1 ^ (ψ x).1 v) := by
   have : IsNoetherianRing R' := IsLocalization.isNoetherianRing 𝔓.primeCompl R' inferInstance
   let V := {v : n // MvPolynomial.X v ∈ 𝔓}
   let W := {v : n // MvPolynomial.X v ∉ 𝔓}
@@ -541,16 +542,35 @@ theorem exists_logChart_localization_mvPolynomial (C : LogChart R P) [IsNoetheri
       exact congrArg _ (Equiv.prod_comp e.symm fun v : V => MvPolynomial.X v.1)
     rw [h1, h2, hP', ← Fintype.prod_subtype_mul_prod_subtype (fun v => MvPolynomial.X v ∈ 𝔓),
       map_mul, Ideal.span_singleton_mul_right_unit hunit]
+  let ψ : prodOrthant C.monoid (Fintype.card V) ≃+ (V →₀ ℕ) × C.monoid :=
+    prodOrthantEquiv.trans (AddEquiv.prodCongr (Finsupp.domCongr e.symm) (AddEquiv.refl _))
+  have hψ (x : prodOrthant C.monoid (Fintype.card V)) (j : Fin (Fintype.card V)) :
+      (ψ x).1 (e.symm j) = (prodOrthantEquiv x).1 j := by
+    change (Finsupp.domCongr e.symm (prodOrthantEquiv x).1) (e.symm j) = _
+    simp
   refine ⟨C.cubeChart 𝕜 (W := W) (m := Fintype.card V) (𝔓 := 𝔓.comap Φ.symm.toRingHom)
-    hX𝔓 h𝔪' P' hP'', fun a' => ?_⟩
-  refine ⟨(prodOrthantEquiv a').2,
-    ∏ j, MvPolynomial.X (e.symm j).1 ^ (prodOrthantEquiv a').1 j,
-    Submonoid.prod_mem _ fun j _ => Submonoid.pow_mem _
-      (Submonoid.subset_closure (Set.mem_range_self _)) _, ?_⟩
+    hX𝔓 h𝔪' P' hP'', ψ, fun x => ?_⟩
   refine (cubeChart_mono ..).trans ?_
   rw [RingHom.algebraMap_toAlgebra, RingHom.comp_apply, MvPolynomial.monomial_eq,
-    Finsupp.prod_fintype _ _ fun _ => pow_zero _]
+    Finsupp.prod_fintype _ _ fun _ => pow_zero _, ← Fintype.prod_equiv e.symm
+      (fun j => MvPolynomial.X (R := R) (e.symm j).1 ^ (prodOrthantEquiv x).1 j) _
+      fun j => congrArg _ (hψ x j).symm]
   simp only [RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, map_mul, map_prod, map_pow, hC, hX]
+  rfl
+
+/-- **A log chart of a local ring of a polynomial ring, with its monomials.** Let `R'` be the localization of `R[X_v : v ∈ n]` at a prime `𝔓` that lies over the maximal ideal of `R`. Then `R'` has a log chart for every ideal `P'` with `√P' = √(P R' · ∏_v X_v)` whose monomials are the images of the products `e^c G` of a monomial `e^c` of `C` and a monomial `G` in the `X_v` (`LogChart.exists_logChart_localization_mvPolynomial_equiv`). -/
+theorem exists_logChart_localization_mvPolynomial (C : LogChart R P) [IsNoetherianRing R]
+    [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)]
+    (h𝔪 : ∀ x ∈ maximalIdeal R, MvPolynomial.C x ∈ 𝔓) (P' : Ideal R')
+    (hP' : P'.radical = (P.map ((algebraMap (MvPolynomial n R) R').comp MvPolynomial.C) *
+      Ideal.span {algebraMap (MvPolynomial n R) R' (∏ v, MvPolynomial.X v)}).radical) :
+    ∃ C' : LogChart R' P', ∀ a' : C'.monoid, ∃ (c : C.monoid) (G : MvPolynomial n R),
+      G ∈ Submonoid.closure (Set.range MvPolynomial.X) ∧
+        C'.mono a' = algebraMap (MvPolynomial n R) R' (MvPolynomial.C (C.mono c) * G) := by
+  classical
+  obtain ⟨C', ψ, hψ⟩ := C.exists_logChart_localization_mvPolynomial_equiv 𝕜 h𝔪 P' hP'
+  exact ⟨C', fun x => ⟨(ψ x).2, _, Submonoid.prod_mem _ fun v _ => Submonoid.pow_mem _
+    (Submonoid.subset_closure (Set.mem_range_self _)) _, hψ x⟩⟩
 
 /-- **Log regularity of a local ring of a polynomial ring.** Let `R'` be the localization of `R[X_v : v ∈ n]` at a prime `𝔓` that lies over the maximal ideal of `R`. Then `R'` is log regular for every ideal `P'` with `√P' = √(P R' · ∏_v X_v)` (`LogChart.exists_logChart_localization_mvPolynomial`). -/
 theorem isLogRegular_localization_mvPolynomial (C : LogChart R P) [IsNoetherianRing R]
