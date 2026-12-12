@@ -106705,3 +106705,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item DS.4c, (DS.4c) PR 8b2b of the plan for P2, Input 1: the integral closure of the powers of an invariant ideal sheaf of a link frame are invariant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Toric.exists_isClassGenerators
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, step (DS), PR 8e2a: a finitely generated monoid S_sigma has finite class generators for every class map to Z/e. For generators a_1, ..., a_m, the sums of n_i a_i with n_i < e of class c are class generators, since an element of S_sigma is such a sum plus e times an element of S_sigma. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.boundary_monoid_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, step (DS), PR 8e2a: the monoid Q x N^c of the boundary chart is the monoid of its dual cone. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.exists_classSum_enum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, step (DS), PR 8e2a: for class generators G of the boundary chart, the sums over the classes c not 0 of elements g_c of G c form a finite set of elements q_1, ..., q_n of the monoid Q x N^c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.classSpan_eq_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, step (DS), PR 8e2a: for class generators G of the boundary chart, the class span of the class c is spanned by the boundary monomials e^g with g in G c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.map_classProduct_eq_span_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, step (DS), PR 8e2a: if H_y = eZ with e dividing N and the q_i list the class sums, then the class product I D_y is spanned by the products of the e^(q_(I k)) over I : Fin (N / e) -> Fin n, so it is the (N / e)-th power of the ideal spanned by the e^(q_i). Each class c mod e has N / e lifts mod N, and the class 0 gives D_y. Axioms: propext, Classical.choice, Quot.sound.'
