@@ -104961,3 +104961,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3b, scaled translations keep the integral closure of a monomial ideal (comment 7649392215): Scaled translations keep the integral closure of a monomial ideal J(A) of a homogeneous chart, when for every positive form l either w(lambda) <= 1, or lambda has exact level -m with m >= 0 and each Theta_k(e^a), a in A, lies in J_l(l(b)) for some b in A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStable.seminorm_coeff_rescale_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (d), the stable bound at a Gauss value: if J is stable on a link frame, rho : Z -> X with Z integral, theta lifts the flow of radius e^-N, g generates the boundary at rho z and eta is a seminorm on the stalk at z bounded by 1 with 0 < eta(g) < 1, then every coefficient y of the rescaled flow theta(F)(G^N T) with F in J O_{Z,z} has eta(y) at most the eta norm of J O_{Z,z}: the rescaling of eta with eta(g)^s = e^-1 restricts to a link point of X. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.pullbackIdealAt_cubeBoundary_le_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (d): if g generates the boundary of a cube frame at rho z, then the cube boundary pulled back to the stalk at z lies in the radical of the ideal of the image of g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsStable.gaussValue_coeff_rescale_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (d), the monomial Gauss corollary: for a log chart L of the stalk at z with boundary inside the radical of the image G of the boundary generator, G not a unit, a log Taylor map tau and a level seminorm w of L, the Gauss value of w along tau of every coefficient y of the rescaled flow of F in J O_{Z,z} is at most the w norm of the Taylor coefficient ideal of J O_{Z,z}. The axioms are propext, Classical.choice and Quot.sound.'
