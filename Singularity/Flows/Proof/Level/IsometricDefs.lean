@@ -71,9 +71,9 @@ field `(P, w)`, with fibre coordinates and quotient coordinates `W` of the kind 
 * The steps listed above, and `Singularity.Model.IsometricLevelSteps`, the steps still open. The
   steps `ExistsSmallBaseChange`, `ExistsTaylorData`, `TaylorDataProjectionSurjective`,
   `TaylorDataAutomorphismLift`, `TaylorDataHenselApproximation`, `ExistsSmoothModelHull`,
-  `ExistsCountableFullHull`, `FullHullIndependentCoordinates`, `LevelTowerResiduePerfectCore` and
-  `BaseFieldTranscendence` are proved in `Level/Isometric/` and are not fields of
-  `IsometricLevelSteps`.
+  `ExistsCountableFullHull`, `FullHullIndependentCoordinates`, `LevelTowerResiduePerfectCore`,
+  `TaylorDataOrthonormalPreserved` and `BaseFieldTranscendence` are proved in `Level/Isometric/` and
+  are not fields of `IsometricLevelSteps`.
 -/
 
 open MvPowerSeries NNReal
@@ -656,11 +656,11 @@ The proved steps are not fields: `TaylorDataAutomorphismLift`
 `TaylorDataProjectionSurjective` (`Singularity.Model.taylorDataProjectionSurjective_holds`),
 `FullHullIndependentCoordinates` (`Singularity.Model.fullHullIndependentCoordinates`),
 `ExistsCountableFullHull` (`Singularity.Model.existsCountableFullHull`),
-`LevelTowerResiduePerfectCore` (`Singularity.Model.levelTowerResiduePerfectCore`) and
+`LevelTowerResiduePerfectCore` (`Singularity.Model.levelTowerResiduePerfectCore`),
+`TaylorDataOrthonormalPreserved` (`Singularity.Model.taylorDataOrthonormalPreserved`) and
 `ExistsLevelTower` (`Singularity.Model.existsLevelTower`). -/
 structure IsometricLevelSteps : Prop where
   taylorDataPreservesState : TaylorDataPreservesState k p
-  taylorDataOrthonormalPreserved : TaylorDataOrthonormalPreserved k p
 
 namespace LevelTower
 

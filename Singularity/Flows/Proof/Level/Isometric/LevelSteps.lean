@@ -8,6 +8,7 @@ import Singularity.Flows.Proof.Level.Isometric.CoordinateChange
 import Singularity.Flows.Proof.Level.Isometric.CountableCover
 import Singularity.Flows.Proof.Level.Isometric.Independent
 import Singularity.Flows.Proof.Level.Isometric.ModelHull
+import Singularity.Flows.Proof.Level.Isometric.OrthonormalStar
 import Singularity.Flows.Proof.Level.Isometric.PerfectCore
 import Singularity.Flows.Proof.Level.Isometric.SimpleRoot
 import Singularity.Flows.Proof.Level.Isometric.SmallBaseChange
@@ -30,6 +31,7 @@ no longer fields of the steps: `TaylorDataAutomorphismLift`
 (`Singularity.Model.existsSmallBaseChange`), `ExistsTaylorData` (`Singularity.Model.existsTaylorData`),
 `ExistsCountableFullHull` (`Singularity.Model.existsCountableFullHull`),
 `LevelTowerResiduePerfectCore` (`Singularity.Model.levelTowerResiduePerfectCore`),
+`TaylorDataOrthonormalPreserved` (`Singularity.Model.taylorDataOrthonormalPreserved`),
 `TaylorDataProjectionSurjective` (`Singularity.Model.taylorDataProjectionSurjective_holds`),
 `BaseFieldTranscendence` (`Singularity.Model.baseFieldTranscendence`) and `ExistsLevelTower`
 (`Singularity.Model.existsLevelTower`).
@@ -55,8 +57,8 @@ variable {k : Type u} [Field k] {p : ℕ}
 The proved steps `TaylorDataAutomorphismLift`, `TaylorDataHenselApproximation`,
 `ExistsSmoothModelHull`, `FullHullIndependentCoordinates`, `ExistsSmallBaseChange`,
 `ExistsTaylorData`, `ExistsCountableFullHull`, `LevelTowerResiduePerfectCore`,
-`TaylorDataProjectionSurjective`, `BaseFieldTranscendence` and `ExistsLevelTower` are not fields of
-the steps: they are used directly as theorems.
+`TaylorDataOrthonormalPreserved`, `TaylorDataProjectionSurjective`, `BaseFieldTranscendence` and
+`ExistsLevelTower` are not fields of the steps: they are used directly as theorems.
 
 The model is first base changed to a big extension `E₀` in which `η(K)` is small; this model
 `S₀` is the model of the level data over its second large field. The full hull step gives a big
@@ -104,8 +106,8 @@ theorem existsIsometricLevel_of_steps (h : IsometricLevelSteps k p) :
     hS₀ E' L' Y' Z hN
   have hpc := levelTowerResiduePerfectCore k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
     hS₀ E' L'
-  have hO := h.taylorDataOrthonormalPreserved K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀
-    hS₀ E' L' Y' hs ha hg hpc
+  have hO := taylorDataOrthonormalPreserved k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀
+    β₀ hS₀ E' L' Y' hs ha hg hpc
   have htr := baseFieldTranscendence k K t j hj hfr.isTranscendenceBasis hfr.isSeparable
   refine ⟨E'.Q, inferInstance, inferInstance, inferInstance, E'.val, L'.η',
     Y'.toLevelData E₀.isLarge hsmall hF₀ hQ₀ hs ha hg htr Z hI hC hF' hQ' V,
