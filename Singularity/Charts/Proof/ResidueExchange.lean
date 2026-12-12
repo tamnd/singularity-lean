@@ -37,7 +37,7 @@ private lemma isSeparable_of_le_of_le {F₁ F₂ : IntermediateField k κ} (h : 
   exact IsSeparable.tower_top (L := F₂) hx
 
 /-- Transitivity of separability for intermediate fields `F ≤ E`. -/
-private lemma isSeparable_trans_of_le {F E : IntermediateField k κ} (h : F ≤ E)
+theorem isSeparable_trans_of_le {F E : IntermediateField k κ} (h : F ≤ E)
     (hE : ∀ y ∈ E, IsSeparable F y) {x : κ} (hx : IsSeparable E x) : IsSeparable F x := by
   let : Algebra F E := (IntermediateField.inclusion h).toRingHom.toAlgebra
   have : IsScalarTower F E κ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
