@@ -107725,3 +107725,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC0). With the core data, u lies in the ring of the exchanged chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.exists_mul_monoPoly_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2c1, fraction models of the graded chart rings: The generator of a homogeneous chart for an exponent vector c has a nonzero denominator in D: some nonzero b in D has b times the generator in D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.exists_mul_mem_of_mem_chartRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2c1, fraction models of the graded chart rings: Every element of the graded chart ring of a homogeneous chart has a nonzero denominator in D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsFracModel.of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, item 8e2c1, fraction models of the graded chart rings: A fraction model of the stalk at the image point moves to a larger graded ring whose elements have nonzero denominators in the smaller ring, along an injective stalk map that agrees with the two isomorphisms. Axioms: propext, Classical.choice, Quot.sound.'
