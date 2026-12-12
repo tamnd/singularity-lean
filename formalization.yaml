@@ -105429,3 +105429,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, Lemma A, integral flows and the integral closure of the powers of a stable ideal: If the flow theta_i is integral of level N, s is a stable ideal and pi_x = (g), then for f in s_x^n and every m the function g^(N m) theta_{i,m}(f) lies in O_{X,x} and in the integral closure of s_x^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsToricRefinement.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u, refinement that puts x / v in the ring: a toric refinement relative to a field L is a toric refinement relative to every field F containing L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hasTwistBL_chartHensel_of_floor
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u, refinement that puts x / v in the ring: if tau is integral on the regular local chart C after rescaling by v, and the ring of a chart C1 contains the ring of C and x / v, then (BL) holds for C, M and x relative to the Henselian subring H(C1, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeData.exists_toricRefine_div_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u, comment 7632346883 section 2: if v is a monomial of the monomial chart C and |x / v| <= 1, one toric refinement C1 of the exchanged chart of Lemma V at x is a monomial chart of L(x) whose ring contains the exchanged ring and x / v, makes a given finite set of monomials adapted, and keeps monomial denominators, stability of isometric automorphisms and the integrality clause (3b) for translations on fields containing L(x). The floor |x / v| <= 1 is a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeData.isStableAt_toricChart_of_floor
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u, comment 7632346883 section 2: under the hypotheses of the floor lemma for tau on a field F containing L, if x / v lies in the ring of a toric refinement C1 of the exchanged chart of Lemma V at x, then every torus twist g of x with g(x) = x (1 + a_l) that fixes M and a is stable at C1. Matching tau on the field of the solution with the push translation belongs to building X'' and is not done here. The axioms are propext, Classical.choice and Quot.sound.'
