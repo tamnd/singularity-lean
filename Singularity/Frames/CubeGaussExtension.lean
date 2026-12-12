@@ -121,7 +121,7 @@ theorem coordNorm_gaussTower : ∀ l : List Patching.Var, l.Nodup →
         exact (List.mem_cons.1 hx).resolve_left hxv
       rw [← coordNorm_gaussTower l hl' x hxl]
       conv_rhs => rw [← hq.restrictLink_gaussLink (A.gaussTower w σ h₀ h₁ l) (h₀ v) (h₁ v)]
-      rw [coordNorm_restrictLink hq _ ⟨x, hxl⟩ hx]
+      rw [CubeFrame.coordNorm_restrictLink hq _ ⟨x, hxl⟩ hx]
 
 end LinkFrame
 
