@@ -105073,6 +105073,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, re-cut item R6 of the plan for the proof of Statement F (the p-basis pin of start data, comment 7649988922). (Anchor): a ring map from Kb to power series over E with constant terms the identity that is constant on the elements kappa(u_i) and on b0 is constant on Kb. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.IsUnitGaussPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit Gauss points. A point T of Q is a unit Gauss point for sigma : P to Q when |T - sigma(c)| = 1 for every c in the closed unit disc of P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.IsUnitGaussPoint.valuation_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit Gauss points. A unit Gauss point has absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.IsUnitGaussPoint.of_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit Gauss points. In characteristic exponent p, if T^(p^e) is a unit Gauss point then so is T, since (T - sigma(c))^(p^e) = T^(p^e) - sigma(c^(p^e)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.IsUnitGaussPoint.sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit Gauss points. If T is a unit Gauss point and |c| <= 1, then T - sigma(c) is a unit Gauss point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.IsUnitGaussPoint.valuation_sub_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit Gauss points. For an isometric sigma and a unit Gauss point T, |T - sigma(z)| = max(1, |z|) for every z in P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.gaussNorm_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit Gauss points. The Gauss norm of radius r does not change when the centre moves by at most r: the Gauss norm of F(X + c) of radius r is that of F when |c| <= r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.gaussNorm_zero_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit Gauss points. The Gauss norm of radius 0 of a polynomial is the absolute value of its constant coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.IsUnitGaussPoint.valuation_eval₂
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit Gauss points. Fact (G1): over an algebraically closed P and an isometric sigma, the value |F(T)| of a polynomial at a unit Gauss point T is its Gauss norm of radius 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.IsUnitGaussPoint.valuation_eval₂_eq_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit Gauss points. Fact (G1) about a centre c with |c| <= 1: |F(T)| is the Gauss norm of radius 1 of F(X + c). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.continuous_gaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit Gauss points. The Gauss norm of a polynomial is continuous in the radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.exists_valuation_sub_eq_max
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit Gauss points. Over an algebraically closed valued field, for a finite set S there is y with |y| = 1 and |y - s| = max(1, |s|) for every s in S, since the residue field is algebraically closed and hence infinite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.exists_valuation_eval_eq_gaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit Gauss points. Generic points on circles: over an algebraically closed P, for a centre c, an element pi and finitely many polynomials F_l, some t with |t - c| = |pi| has |F_l(t)| equal to the Gauss norm of radius |pi| of F_l(X + c) for every l. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.startField
       kind: definition
       status: proved
