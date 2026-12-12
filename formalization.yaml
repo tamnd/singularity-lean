@@ -108336,7 +108336,7 @@ status:
     - name: Singularity.Charts.adjoinTuple_update_eq_adjoinOne
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), items R1(a) to R1(d), node: Statement C). Volume 10, Section 21.3, for i != j, E(z'_l : l != i) = G(w) with G = E(z_l : l != i, j), where z' is z with z_j replaced by w. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), items R1(a) to R1(d), node: Statement C). Volume 10, Section 21.3, for i != j, E(z''_l : l != i) = G(w) with G = E(z_l : l != i, j), where z'' is z with z_j replaced by w. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.axisHull_eq_algHull_adjoinOne
       kind: theorem
       status: proved
