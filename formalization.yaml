@@ -108569,6 +108569,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC3b). An isometric automorphism stable at the first level, which at each level chart where it is stable moves the level coordinate by a factor in H of that chart, is stable at every level chart. The hypothesis that g fixes k and the a_i is not needed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.qAdicDigit
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4a). Digit j of the Q-adic expansion of P, the remainder of P divided by Q^j on division by Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.qAdicAbs
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4a). The truncated value of P at x along Q, the largest |digit_j(x)| |Q(x)|^j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.divByMonic_pow_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4a). For monic Q, dividing by Q^(j+1) is dividing by Q^j and then by Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.sum_qAdicDigit_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4a). For monic Q, P is the sum of its first m digits times Q^j plus Q^m times the quotient of P by Q^m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.sum_qAdicDigit
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4a). For monic Q of positive degree, the Q-adic expansion recovers P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.chainConstants
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4a). The constants of the full expansion of P along a chain Q_i, ..., Q_0: expand along Q_i, each digit along Q_(i-1), and so on down to Q_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyChain
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4a). A MacLane chain Q_0, ..., Q_n of key polynomials of x over L: coefficients in L, monic, Q_0 = X - a with |x - a| < 1, dividing degrees, the value of P(x) for deg P < deg Q_(i+1) equals its truncated value along Q_i, and Q_(i+1)(x) is strictly smaller than its truncated value. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.coeff_rename_equiv
       kind: theorem
       status: proved
