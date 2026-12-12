@@ -478,6 +478,7 @@ import Singularity.Frames.FrameSliceStable
 import Singularity.Frames.FrameSliceControl
 import Singularity.Frames.FrameSliceGluing
 import Singularity.Frames.FrameSliceTaylor
+import Singularity.Frames.FrameThickening
 import Singularity.Frames.WallChart
 import Singularity.Frames.WallCoordField
 import Singularity.Frames.WallDegree
