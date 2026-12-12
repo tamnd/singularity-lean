@@ -27,8 +27,9 @@ the curve of a curve setting `S`, and the steps that remain open as named propos
   by `σ` (`Singularity.Arc.GenericFrameSetting.IsTransport`). The existence of transports
   (`Singularity.Arc.GenericFrameSetting.ExistsTransport`) and the residue transition, by which a
   transport moves the value `t` of the residue flow of a lift `D` to `h(λ t) / λ` for some lift
-  `D` and some scale `λ` (`Singularity.Arc.GenericFrameSetting.ExistsResidueTransition`), are
-  open steps. The transition for a lift and a scale given in advance
+  `D` and some scale `λ` when the curve has a residue curve
+  (`Singularity.Arc.GenericFrameSetting.ExistsResidueTransition`), are open steps. The transition
+  for a lift and a scale given in advance
   (`Singularity.Arc.GenericFrameSetting.ResidueTransitionAt`) is not provable in general:
   replacing `λ` by `c λ` with `c ∈ P₀` multiplies the value `h(λ t) / λ` by `h(c) / c`, and `h`
   need not fix `P₀`. The consumer rebuilds the curve setting with the lift and the scale that the
@@ -49,6 +50,8 @@ the curve of a curve setting `S`, and the steps that remain open as named propos
 ## Main definitions
 
 * `Singularity.Arc.IsInducedPair`: the pair `(τ, σ)` induced by an isometry.
+* `Singularity.Arc.CurveSetting.IsResidueCurve`: any two elements of the unit ball of the ring of
+  the curve have algebraically dependent residues.
 * `Singularity.Arc.GenericFrameSetting`: a generic frame setting of a curve setting.
 * `Singularity.Arc.GenericFrameSetting.IsTransport`: a transport of a point of the curve.
 * `Singularity.Arc.GenericFrameSetting.ResidueTransitionAt`: the residue transition for a lift
@@ -194,6 +197,16 @@ theorem exists_orthonormal_span_of_mem (hP : IsSphericallyComplete w)
 
 end Span
 
+/-- The curve `S` has a residue curve: any two elements of the unit ball of `A` have residues that
+are algebraically dependent over the residue field of `K'`. Some polynomial with coefficients in
+the unit ball of `K'`, one of them of absolute value `1`, takes a value of absolute value less
+than `1` at them. -/
+def CurveSetting.IsResidueCurve {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K : Type u}
+    [Field K] [Algebra k K] {v : Valuation K ℝ≥0} (S : CurveSetting k p v) : Prop :=
+  ∀ y z : S.A, S.w y ≤ 1 → S.w z ≤ 1 → ∃ F : MvPolynomial (Fin 2) S.P,
+    (∀ I, F.coeff I ∈ S.K' ∧ S.w (F.coeff I) ≤ 1) ∧ (∃ I, S.w (F.coeff I) = 1) ∧
+      S.w (MvPolynomial.eval ![(y : S.P), (z : S.P)] F) < 1
+
 /-- A generic frame setting of the curve setting `S`.
 
 * Taylor map. `taylor` maps the ring `A` of the curve to power series in `n` variables over `P`,
@@ -276,15 +289,19 @@ def ResidueTransitionAt (D : ℕ → S.A → S.A) (lam : S.P) : Prop :=
           HasResidueFlowAt S.w D t x → G.IsTransport h τ σ x x' →
             HasResidueFlowAt S.w D (h (lam * t) / lam) x'
 
-/-- **The residue transition** (an open step). Some lift `D` of an action of the additive group
-and some nonzero scale `λ ∈ P₀` satisfy the residue transition
+/-- **The residue transition** (an open step). If the curve has a residue curve
+(`Singularity.Arc.CurveSetting.IsResidueCurve`), then some lift `D` of an action of the additive
+group and some nonzero scale `λ ∈ P₀` satisfy the residue transition
 `Singularity.Arc.GenericFrameSetting.ResidueTransitionAt`. The intended witness for `λ` is the
 pivot ratio of the echelon of the residue action. The consumer rebuilds the curve
 setting with this lift and this scale in place of `S.D` and `S.lam`; the generic frame setting
-`G` carries over unchanged, since none of its fields mention the lift or the scale. -/
+`G` carries over unchanged, since none of its fields mention the lift or the scale, and neither
+does the hypothesis. The hypothesis is needed, since without it the transition fails for curves
+whose residue ring has transcendence degree `2`. -/
 def ExistsResidueTransition : Prop :=
-  ∃ (D : ℕ → S.A → S.A) (lam : S.P), IsLiftOfGaAction S.w S.K' S.A D ∧ lam ∈ S.P₀ ∧ lam ≠ 0 ∧
-    G.ResidueTransitionAt D lam
+  S.IsResidueCurve →
+    ∃ (D : ℕ → S.A → S.A) (lam : S.P), IsLiftOfGaAction S.w S.K' S.A D ∧ lam ∈ S.P₀ ∧
+      lam ≠ 0 ∧ G.ResidueTransitionAt D lam
 
 /-- **Residue rigidity at displaced points** (an open step). Let `h` be an isometry of `P` fixing
 `η(K)`, and let `x'` be a transport of `x` along `h` and a pair `(τ, σ)` induced by `h`, with `x`

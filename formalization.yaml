@@ -1687,6 +1687,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: over a spherically complete field onto all values, every finite set of an additive subgroup of an isometric extension, stable under multiplication by the field, lies in the span of a family of the subgroup that is orthonormal over the field.'
+    - name: Singularity.Arc.CurveSetting.IsResidueCurve
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: the curve has a residue curve: any two elements of the unit ball of the ring of the curve have residues algebraically dependent over the residue field of K'': some polynomial with coefficients in the unit ball of K'', one of them of absolute value 1, takes a value of absolute value less than 1 at them.'
     - name: Singularity.Arc.GenericFrameSetting
       kind: structure
       status: proved
@@ -1706,7 +1710,7 @@ status:
     - name: Singularity.Arc.GenericFrameSetting.ExistsResidueTransition
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: the open step: some lift of an action of the additive group and some nonzero scale in P0 satisfy the residue transition. The consumer rebuilds the curve setting with them, and the generic frame setting carries over since none of its fields mention the lift or the scale.'
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: the open step: if the curve has a residue curve, then some lift of an action of the additive group and some nonzero scale in P0 satisfy the residue transition. The consumer rebuilds the curve setting with them, and the generic frame setting and the hypothesis carry over since none of them mention the lift or the scale. The hypothesis is needed, since without it the transition fails for curves whose residue ring has transcendence degree 2.'
     - name: Singularity.Arc.GenericFrameSetting.ResidueRigidity
       kind: definition
       status: proved
