@@ -104641,3 +104641,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 3a, the translation slope at a centre that is not homogeneous (comment 7648852071): For D graded, y not homogeneous and D_y integrally closed, if c t^-1 lies in the fraction field of D and c^n kappa is a degree 0 fraction for every fraction kappa t^n with n >= 0, then c t^-1 is a fraction with a homogeneous denominator outside y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_coeff_mul_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma M of the descent step (comment 7631591872), monomial blow up: the power series with constant coefficient 1 whose coefficients of index 1 to e have absolute value < 1 are closed under products, by the ultrametric inequality. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsToricRefinement.exists_absVal_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma M of the descent step (comment 7631591872), monomial blow up: clause (3c) passes to a toric refinement in its second case. If v^e coeff_e alpha(z_i) / z_i has absolute value 1 with e >= 1, and every v^e'' coeff_e'' alpha(z''_j) / z''_j has absolute value at most 1, then one of them has absolute value 1 for some 1 <= e'' <= e, since beta(z_i) / z_i is the product of the (beta(z''_j) / z''_j)^(M_ij). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.constantCoeff_α'
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma M of the descent step (comment 7631591872), monomial blow up: the extension alpha''_l of a candidate solution has constant coefficient the identity when alpha_l has, as it agrees with alpha_l on K and fixes u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.α'_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma M of the descent step (comment 7631591872), monomial blow up: the extension alpha''_l of a candidate solution fixes k, as it agrees with the k-algebra map alpha_l on K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsFlatSolution.exists_toricRefine
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma M of the descent step (comment 7631591872), monomial blow up: for a class G of isometric automorphisms and translations with constant coefficient the identity, a solution S of Statement C♭ and a finite set Phi of monomials of its chart C, a toric refinement C'' of C (Proposition 13.2.2(b)) makes every phi in Phi adapted and keeps S a solution of C♭, with R contained in R'' and z_i = prod_j z''_j^(M_ij), all M_ij >= 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsSolution.exists_toricRefine
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma M of the descent step (comment 7631591872), monomial blow up: for a class G of isometric automorphisms and translations with constant coefficient the identity, a solution S of Statement C and a finite set Phi of monomials of its chart C, a toric refinement C'' of C (Proposition 13.2.2(b)) makes every phi in Phi adapted and keeps S a solution of Statement C, with R contained in R'' and z_i = prod_j z''_j^(M_ij), all M_ij >= 1. Clause (3c) passes by the ultrametric inequality. The axioms are propext, Classical.choice and Quot.sound.'
