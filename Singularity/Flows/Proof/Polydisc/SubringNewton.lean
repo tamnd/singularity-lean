@@ -18,6 +18,7 @@ All the absolute values of points are coordinatewise: a point `z` lies in the po
 * `Singularity.Polydisc.valueAt_jacobian`: the value of the Jacobian determinant is the determinant of the values of the partial derivatives.
 * `Singularity.Polydisc.valuation_valueAt_jacobian`: when the Jacobian has constant absolute value, so do these determinants.
 * `Singularity.Polydisc.valuation_taylor_le`: the Taylor remainder of order `2`, `|f(x + h) - f(x) - ∑_l h_l ∂_l f(x)| ≤ B |h|^2`.
+* `Singularity.Polydisc.valuation_valueAt_add_sub_le`: the Lipschitz bound `|f(x + h) - f(x)| ≤ B |h|` for `|h| ≤ 1`.
 * `Singularity.Polydisc.exists_root_of_subring_newton`: Newton's method in a closed subring.
 
 ## Proof
@@ -95,7 +96,7 @@ private theorem valuation_det_le {n : Type*} [Fintype n] [DecidableEq n] (M : Ma
   rw [Matrix.det_apply]
   refine w.map_sum_le fun σ _ => ?_
   rw [hs, map_prod]
-  calc ∏ i, w (M (σ i) i) ≤ ∏ _i : n, C := Finset.prod_le_prod' fun i _ => hM _ _
+  calc ∏ i, w (M (σ i) i) ≤ ∏ _i : n, C := Finset.prod_le_prod fun i _ => hM _ _
     _ = C ^ Fintype.card n := by rw [Finset.prod_const, Finset.card_univ]
 
 end Helpers
@@ -171,9 +172,12 @@ theorem inv_mem_of_valuation_sub_lt {S : Subring P} (hS : IsValuedClosed w (S : 
     obtain ⟨N, hN⟩ := NNReal.exists_pow_lt_of_lt_one hε hg
     refine ⟨∑ i ∈ Finset.range N, g ^ i, S.sum_mem fun i _ => S.pow_mem hgS i, ?_⟩
     have e : (1 - g)⁻¹ - ∑ i ∈ Finset.range N, g ^ i = g ^ N * (1 - g)⁻¹ := by
-      have hm := mul_neg_geom_sum g N
-      field_simp
-      linear_combination hm
+      calc (1 - g)⁻¹ - ∑ i ∈ Finset.range N, g ^ i =
+          (1 - g)⁻¹ * (1 - (1 - g) * ∑ i ∈ Finset.range N, g ^ i) := by
+            rw [mul_sub, mul_one, ← mul_assoc, inv_mul_cancel₀ hg10, one_mul]
+        _ = g ^ N * (1 - g)⁻¹ := by
+            rw [mul_neg_geom_sum]
+            ring
     rw [e, map_mul, map_inv₀, hg1, inv_one, mul_one, map_pow]
     exact hN
   have e : a⁻¹ = c⁻¹ * (1 - g)⁻¹ := by
@@ -272,34 +276,45 @@ private theorem pointMonomial_single (x : Fin j → P) (i : Fin j) :
 private theorem firstOrder_add_single (x h : Fin j → P) (u : Fin j →₀ ℕ) (i : Fin j) :
     firstOrder x h (u + Finsupp.single i 1) =
       x i * firstOrder x h u + h i * pointMonomial x u := by
-  have hsplit : ∀ l, ((u + Finsupp.single i 1) l : P) *
+  have hsplit : ∀ l, (((u + Finsupp.single i 1 : Fin j →₀ ℕ) l : ℕ) : P) *
       pointMonomial x (u + Finsupp.single i 1 - Finsupp.single l 1) =
         x i * ((u l : P) * pointMonomial x (u - Finsupp.single l 1)) +
           if l = i then pointMonomial x u else 0 := by
     intro l
     by_cases hl : l = i
     · subst hl
-      simp only [Finsupp.add_apply, Finsupp.single_eq_same, if_true, add_tsub_cancel_right,
-        Nat.cast_add, Nat.cast_one]
+      rw [Finsupp.add_apply, Finsupp.single_eq_same, add_tsub_cancel_right, Nat.cast_add,
+        Nat.cast_one]
+      simp only [↓reduceIte]
       rcases Nat.eq_zero_or_pos (u l) with h0 | hpos
-      · simp [h0]
+      · rw [h0]
+        simp
       · have hle : Finsupp.single l 1 ≤ u := Finsupp.single_le_iff.2 hpos
         have e : pointMonomial x u =
             pointMonomial x (u - Finsupp.single l 1) * x l := by
           rw [← pointMonomial_single x l, ← pointMonomial_add, tsub_add_cancel_of_le hle]
         rw [e]
         ring
-    · have hil : (Finsupp.single i 1 : Fin j →₀ ℕ) l = 0 := Finsupp.single_eq_of_ne' hl
-      rw [Finsupp.add_apply, hil, add_zero, if_neg hl, add_zero]
+    · have hil : (Finsupp.single i 1 : Fin j →₀ ℕ) l = 0 := Finsupp.single_eq_of_ne' (Ne.symm hl)
+      rw [Finsupp.add_apply, hil, add_zero]
+      simp only [hl, ↓reduceIte, add_zero]
       rcases Nat.eq_zero_or_pos (u l) with h0 | hpos
-      · simp [h0]
+      · rw [h0]
+        simp
       · have hle : Finsupp.single l 1 ≤ u := Finsupp.single_le_iff.2 hpos
         rw [← tsub_add_eq_add_tsub hle, pointMonomial_add, pointMonomial_single]
         ring
-  simp only [firstOrder, hsplit, mul_add, Finset.sum_add_distrib, mul_ite, mul_zero,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.mul_sum]
-  congr 1
-  exact Finset.sum_congr rfl fun l _ => by ring
+  unfold firstOrder
+  calc ∑ l, h l * ((((u + Finsupp.single i 1 : Fin j →₀ ℕ) l : ℕ) : P) *
+        pointMonomial x (u + Finsupp.single i 1 - Finsupp.single l 1)) =
+      ∑ l, (x i * (h l * ((u l : P) * pointMonomial x (u - Finsupp.single l 1))) +
+        if l = i then h l * pointMonomial x u else 0) :=
+        Finset.sum_congr rfl fun l _ => by
+          rw [hsplit l]
+          split_ifs <;> ring
+    _ = _ := by
+      rw [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mul_sum]
+      simp only [Finset.mem_univ, ↓reduceIte]
 
 /-- **Monomial Taylor bounds.** On the closed unit polydisc, with `|h_i| ≤ η`, the monomial `X^u`
 satisfies `|(x + h)^u - x^u| ≤ η`, `|∑_l h_l u_l x^(u - e_l)| ≤ η` and
@@ -332,8 +347,8 @@ private theorem monomial_taylor {x h : Fin j → P} {η : ℝ≥0} (hx : ∀ i, 
     set v := u - Finsupp.single i 1 with hv
     have huv : u = v + Finsupp.single i 1 := (tsub_add_cancel_of_le hle).symm
     have hvdeg : v.degree = n := by
-      have := congrArg Finsupp.degree huv
-      rw [Finsupp.degree_add, Finsupp.degree_single, hu] at this
+      have : u.degree = (v + Finsupp.single i 1).degree := by rw [← huv]
+      rw [map_add, Finsupp.degree_single, hu] at this
       omega
     obtain ⟨h1, h2, h3⟩ := ih v hvdeg
     set A := pointMonomial (x + h) v
@@ -424,7 +439,7 @@ theorem valuation_valueAt_add_sub_le (hsc : IsSphericallyComplete w)
   rw [e]
   refine (w.map_add _ _).trans (max_le ?_ ?_)
   · refine (valuation_taylor_le hsc hf hx hxh hh).trans ?_
-    exact mul_le_mul_left' (by simpa [sq] using mul_le_mul' hη (le_refl η)) B
+    exact mul_le_mul_right (by simpa [sq] using mul_le_mul' hη (le_refl η)) B
   · refine w.map_sum_le fun l _ => ?_
     rw [map_mul, mul_comm]
     exact mul_le_mul' (valuation_valueAt_pderiv_le hsc hf hx l) (hh l)
@@ -444,7 +459,7 @@ private def residual (w : Valuation P ℝ≥0) (β : Fin j → MvPowerSeries (Fi
 partial derivatives. -/
 private def newtonStep (w : Valuation P ℝ≥0) (β : Fin j → MvPowerSeries (Fin j) P)
     (y z : Fin j → P) : Fin j → P :=
-  z + -((Matrix.of fun a b => valueAt w z (pderiv b (β a)))⁻¹ *ᵥ residual w β y z)
+  z + -Matrix.mulVec (Matrix.of fun a b => valueAt w z (pderiv b (β a)))⁻¹ (residual w β y z)
 
 /-- One Newton step: from a point of `S^j` in the polydisc of radius `ρ < 1` with residual at most
 `δ`, the step lies in `S^j`, has size at most `L δ`, and leaves a residual at most `B (L δ)^2`. -/
@@ -460,7 +475,7 @@ private theorem newtonStep_spec (hsc : IsSphericallyComplete w) {S : Subring P}
   have hzo : InOpenUnitPolydisc w z := fun m => (hz m).trans_lt hρ
   set A : Matrix (Fin j) (Fin j) P := Matrix.of fun a b => valueAt w z (pderiv b (β a)) with hA
   set r := residual w β y z with hr
-  set h := -(A⁻¹ *ᵥ r) with hh
+  set h := -Matrix.mulVec A⁻¹ r with hh
   have hstep : newtonStep w β y z = z + h := rfl
   -- the entries of `A`
   have hAS : ∀ a b, A a b ∈ S := fun a b =>
@@ -507,14 +522,14 @@ private theorem newtonStep_spec (hsc : IsSphericallyComplete w) {S : Subring P}
       · exact hAB c d
     simpa using this
   have hinv : ∀ a b, A⁻¹ a b = A.det⁻¹ * A.adjugate a b := fun a b => by
-    rw [Matrix.inv_def, Matrix.smul_apply, Ring.inverse_eq_inv', smul_eq_mul]
+    rw [Matrix.inv_def, Matrix.smul_apply, Ring.inverse_eq_inv, smul_eq_mul]
   have hinvS : ∀ a b, A⁻¹ a b ∈ S := fun a b => by
     rw [hinv]
     exact S.mul_mem hdetinv (hadjS a b)
   have hinvL : ∀ a b, w (A⁻¹ a b) ≤ L := fun a b => by
     rw [hinv, map_mul, map_inv₀, hwdet]
     calc (w (constantCoeff (jacobian β)))⁻¹ * w (A.adjugate a b)
-        ≤ (w (constantCoeff (jacobian β)))⁻¹ * B ^ j := mul_le_mul_left' (hadjB a b) _
+        ≤ (w (constantCoeff (jacobian β)))⁻¹ * B ^ j := mul_le_mul_right (hadjB a b) _
       _ ≤ L := by
         rw [inv_mul_le_iff₀ hJpos, mul_comm]
         exact hL
@@ -532,7 +547,7 @@ private theorem newtonStep_spec (hsc : IsSphericallyComplete w) {S : Subring P}
   have hzh : ∀ m, w ((z + h) m) ≤ ρ := fun m =>
     (w.map_add _ _).trans (max_le (hz m) ((hhL m).trans hLδ))
   have hzho : InOpenUnitPolydisc w (z + h) := fun m => (hzh m).trans_lt hρ
-  have hAh : A *ᵥ h = -r := by
+  have hAh : Matrix.mulVec A h = -r := by
     rw [hh, Matrix.mulVec_neg, Matrix.mulVec_mulVec,
       Matrix.mul_nonsing_inv A (isUnit_iff_ne_zero.2 hdet0), Matrix.one_mulVec]
   refine ⟨fun m => ?_, fun m => ?_, fun m => ?_⟩
@@ -541,7 +556,9 @@ private theorem newtonStep_spec (hsc : IsSphericallyComplete w) {S : Subring P}
   · rw [hstep, Pi.add_apply, add_sub_cancel_left]
     exact hhL m
   · have hAhm : ∑ l, h l * valueAt w z (pderiv l (β m)) = -r m := by
-      rw [← congrFun hAh m]
+      have hAhm' := congrFun hAh m
+      rw [Pi.neg_apply] at hAhm'
+      rw [← hAhm']
       simp only [Matrix.mulVec, dotProduct, hA, Matrix.of_apply]
       exact Finset.sum_congr rfl fun l _ => mul_comm _ _
     have e : residual w β y (newtonStep w β y z) m =
@@ -592,7 +609,7 @@ theorem exists_root_of_subring_newton (hsc : IsSphericallyComplete w) {S : Subri
         have e : seq k m = (seq k m - x m) + x m := by ring
         rw [e]
         exact (w.map_add _ _).trans (max_le ((hS2 m).trans hLε) (hx m))
-      have hLδ : L * (ε * q ^ k) ≤ ρ := (mul_le_mul_left' (hδk k) L).trans hLε
+      have hLδ : L * (ε * q ^ k) ≤ ρ := (mul_le_mul_right (hδk k) L).trans hLε
       obtain ⟨t1, t2, t3⟩ := newtonStep_spec hsc hS hβS hB1 hB hJ hJS hL hρ hyS hS1 hzk hS3 hLδ
       rw [hseqs]
       refine ⟨fun m => ?_, fun m => ?_, fun m => ?_⟩
@@ -603,15 +620,16 @@ theorem exists_root_of_subring_newton (hsc : IsSphericallyComplete w) {S : Subri
       · have e : newtonStep w β y (seq k) m - x m =
             (newtonStep w β y (seq k) m - seq k m) + (seq k m - x m) := by ring
         rw [e]
-        exact (w.map_add _ _).trans (max_le ((t2 m).trans (mul_le_mul_left' (hδk k) L)) (hS2 m))
+        exact (w.map_add _ _).trans (max_le ((t2 m).trans (mul_le_mul_right (hδk k) L)) (hS2 m))
       · refine (t3 m).trans ?_
         have e : B * (L * (ε * q ^ k)) ^ 2 = (2 * B * L ^ 2 * (ε * q ^ k)) * (ε * q ^ (k + 1)) := by
           rw [pow_succ]
-          calc B * (L * (ε * q ^ k)) ^ 2 = B * (L * (ε * q ^ k)) ^ 2 * (2 * q) := by rw [hq2, mul_one]
+          calc B * (L * (ε * q ^ k)) ^ 2 = B * (L * (ε * q ^ k)) ^ 2 * (2 * q) := by
+                rw [hq2, mul_one]
             _ = _ := by ring
         rw [e]
         calc 2 * B * L ^ 2 * (ε * q ^ k) * (ε * q ^ (k + 1)) ≤ 1 * (ε * q ^ (k + 1)) :=
-              mul_le_mul_right' ((mul_le_mul_left' (hδk k) _).trans hε) _
+              mul_le_mul_left ((mul_le_mul_right (hδk k) _).trans hε) _
           _ = ε * q ^ (k + 1) := one_mul _
   -- the steps and the Cauchy bound
   have hstep : ∀ k m, w (seq (k + 1) m - seq k m) ≤ L * ε * q ^ k := fun k m => by
@@ -620,7 +638,7 @@ theorem exists_root_of_subring_newton (hsc : IsSphericallyComplete w) {S : Subri
       have e : seq k m = (seq k m - x m) + x m := by ring
       rw [e]
       exact (w.map_add _ _).trans (max_le ((hS2 m).trans hLε) (hx m))
-    have hLδ : L * (ε * q ^ k) ≤ ρ := (mul_le_mul_left' (hδk k) L).trans hLε
+    have hLδ : L * (ε * q ^ k) ≤ ρ := (mul_le_mul_right (hδk k) L).trans hLε
     obtain ⟨-, t2, -⟩ := newtonStep_spec hsc hS hβS hB1 hB hJ hJS hL hρ hyS hS1 hzk hS3 hLδ
     rw [hseqs, mul_assoc]
     exact t2 m
@@ -635,7 +653,7 @@ theorem exists_root_of_subring_newton (hsc : IsSphericallyComplete w) {S : Subri
         ring
       rw [e]
       refine (w.map_add _ _).trans (max_le ((hstep (k + d) m).trans ?_) ih)
-      exact mul_le_mul_left' (pow_le_pow_of_le_one zero_le hq1 (Nat.le_add_right k d)) _
+      exact mul_le_mul_right (pow_le_pow_of_le_one zero_le hq1 (Nat.le_add_right k d)) _
   -- the limit point
   have hlim : ∀ m, ∃ z : P, ∀ k, w (z - seq k m) ≤ L * ε * q ^ k := fun m => by
     obtain ⟨z, hz⟩ := hsc (Set.range fun k => (seq k m, L * ε * q ^ k)) (by
