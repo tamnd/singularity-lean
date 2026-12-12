@@ -8,11 +8,12 @@ import Singularity.Charts.RadiusPos
 import Singularity.Flows.Proof.Wound.Defs
 import Singularity.Flows.Proof.Wound.GenericPoint
 import Singularity.Flows.Proof.Wound.SpanEquations
+import Singularity.Flows.Proof.Wound.Splitting
 
 /-!
 # Finite orbits of wound stabilisers
 
-This file is the third part of item F32c of the plan for the proof of Statement F (issue #1434), part (b) of item F32: over an algebraically closed field, wound stabilisers have finite orbits. It assumes the bound on wound transporters, `Singularity.Wound.UnitriangularNormLeOneOfWound p` of `Proof/Wound/Defs.lean`, as a hypothesis.
+This file is the third part of item F32c of the plan for the proof of Statement F (issue #1434), part (b) of item F32: over an algebraically closed field, wound stabilisers have finite orbits. It uses the bound on wound transporters, `Singularity.Wound.unitriangularNormLeOneOfWound` of `Proof/Wound/Splitting.lean`.
 
 Let `κ` be an algebraically closed field of characteristic `p`, let `J` be a wound set of polynomials of bounded total degree over `κ` with span `W`, and let `Q₁, ..., Q_N` be polynomials over `κ` that are linearly independent modulo `W`. Let `S` be a set of pairs `(g, A)` of matrices over `κ` with `g` lower unitriangular, the linear substitution of `g` stabilising `W`, and `g Q_i ≡ ∑ A_il Q_l` modulo `W` for every `i`. Then every entry of `A` takes only finitely many values on `S` (`Singularity.Wound.finite_image_of_isWound`).
 
@@ -122,13 +123,14 @@ theorem absVal_algebraMap_le_one (c : κ) :
   rw [algebraMap_hahnSeries_apply]
   exact Charts.absVal_C_le_one c
 
-variable {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClosed κ]
+variable [IsAlgClosed κ]
 
 /-- **The bound on wound transporters over the Hahn field.** Let `κ` be algebraically closed and
 `J` a wound set of polynomials of bounded total degree over `κ`. A lower unitriangular matrix over
 `κ((t^ℝ))` whose linear substitution maps the span of `J` onto itself has integral entries. This
-is the bound `UnitriangularNormLeOneOfWound p` with the empty `p`-bases of `κ` and `κ((t^ℝ))`. -/
-theorem absVal_le_one_of_isWound (hB : UnitriangularNormLeOneOfWound.{u} p) {m : ℕ}
+is the proved bound `unitriangularNormLeOneOfWound` with the empty `p`-bases of `κ` and
+`κ((t^ℝ))`. -/
+theorem absVal_le_one_of_isWound (p : ℕ) [Fact p.Prime] [CharP κ p] {m : ℕ}
     {J : Set (MvPolynomial (Fin m) κ)} (hJ : BoundedTotalDegree J) (hW : IsWound J)
     {τ : Matrix (Fin m) (Fin m) (HahnSeries ℝ κ)} (hτ : IsLowerUnitriangular τ)
     (h : (spanMap (algebraMap κ (HahnSeries ℝ κ)) J).map (linearSubst τ).toLinearMap =
@@ -153,7 +155,8 @@ theorem absVal_le_one_of_isWound (hB : UnitriangularNormLeOneOfWound.{u} p) {m :
     intro x hx
     rw [algebraMap_hahnSeries_apply]
     exact ⟨Charts.absVal_C hx, Charts.absVal_C hx⟩
-  exact hB κ 0 m Fin.elim0 J (isAbsolutePBasis_of_isEmpty _) hJ hW (HahnSeries ℝ κ) Charts.absVal
+  exact unitriangularNormLeOneOfWound (p := p) κ 0 m Fin.elim0 J (isAbsolutePBasis_of_isEmpty _)
+    hJ hW (HahnSeries ℝ κ) Charts.absVal
     hroots (algebraMap κ _) (algebraMap κ _) 0 Fin.elim0 hone
     (isOrthonormalPBasis_of_isEmpty _ _) τ hτ h a l
 
@@ -239,14 +242,14 @@ end Relation
 
 section FiniteOrbits
 
-variable {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] [IsAlgClosed κ] {m N : ℕ}
+variable {κ : Type u} [Field κ] [IsAlgClosed κ] {m N : ℕ}
 
 /-- **Finite orbits of wound stabilisers** (part (b) of item F32). Let `κ` be algebraically
 closed, `J` a wound set of polynomials of bounded total degree over `κ`, and `Q` a family of
 polynomials linearly independent modulo the span `W` of `J`. Let `S` be a set of pairs `(g, A)`
-with `g` lower unitriangular, stabilising `W`, and `g Q_i - ∑_l A_il Q_l ∈ W` for every `i`. If
-wound transporters are bounded, every entry of `A` takes finitely many values on `S`. -/
-theorem finite_image_of_isWound (hB : UnitriangularNormLeOneOfWound.{u} p)
+with `g` lower unitriangular, stabilising `W`, and `g Q_i - ∑_l A_il Q_l ∈ W` for every `i`.
+Then every entry of `A` takes finitely many values on `S`. -/
+theorem finite_image_of_isWound (p : ℕ) [Fact p.Prime] [CharP κ p]
     {J : Set (MvPolynomial (Fin m) κ)} (hJ : BoundedTotalDegree J) (hW : IsWound J)
     {Q : Fin N → MvPolynomial (Fin m) κ}
     (hQ : LinearIndependent κ fun i => (Submodule.span κ J).mkQ (Q i))
@@ -328,7 +331,7 @@ theorem finite_image_of_isWound (hB : UnitriangularNormLeOneOfWound.{u} p)
     rw [← spanMap_congr_span _ hJ₀]
     refine le_antisymm (Submodule.map_le_iff_le_comap.2 fun G hG => hstab G hG) fun G hG => ?_
     exact ⟨linearSubst gz⁻¹ G, hinv G hG, hgz.linearSubst_apply_inv G⟩
-  have hbound := absVal_le_one_of_isWound hB hJ hW hgz hmap
+  have hbound := absVal_le_one_of_isWound p hJ hW hgz hmap
   -- The relation over `M`.
   have hrel : relPoly gz (secondMatrix z) Q i ∈
       Submodule.span M (MvPolynomial.map (algebraMap κ M) '' (Submodule.span κ J₀ : Set _)) := by
@@ -380,7 +383,7 @@ end Field
 
 section FieldFiniteOrbits
 
-variable {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] [IsAlgClosed κ] {m N : ℕ}
+variable {κ : Type u} [Field κ] [IsAlgClosed κ] {m N : ℕ}
   {L : Type*} [CommRing L] [Algebra κ L]
 
 /-- **Finite orbits of wound stabilisers**, for automorphisms (part (b) of item F32). Let `κ` be
@@ -388,9 +391,8 @@ algebraically closed, `L` a `κ`-algebra, `x` a point of `L^m` whose relations `
 at most `D` form a wound set, and `w_i = Q_i(x)` elements of `L` that are linearly independent
 over `κ`, with `deg Q_i ≤ D`. Let `G` be a set of `κ`-algebra maps `σ : L → L` that act on `x` by
 lower unitriangular matrices over `κ`, `σ (x a) = ∑_l g_al x_l`, and on `w` by matrices over
-`κ`, `σ (w i) = ∑_l A_il w_l`. If wound transporters are bounded, every orbit `G w_i` is
-finite. -/
-theorem finite_orbit_of_isWound (hB : UnitriangularNormLeOneOfWound.{u} p) {x : Fin m → L}
+`κ`, `σ (w i) = ∑_l A_il w_l`. Then every orbit `G w_i` is finite. -/
+theorem finite_orbit_of_isWound (p : ℕ) [Fact p.Prime] [CharP κ p] {x : Fin m → L}
     {D : ℕ} (hW : IsWound (relationsLE (κ := κ) x D)) {Q : Fin N → MvPolynomial (Fin m) κ}
     (hQD : ∀ i, (Q i).totalDegree ≤ D) (hw : LinearIndependent κ fun i => aeval x (Q i))
     {G : Set (L →ₐ[κ] L)}
@@ -428,7 +430,7 @@ theorem finite_orbit_of_isWound (hB : UnitriangularNormLeOneOfWound.{u} p) {x : 
       rw [← smul_eq_C_mul]
       exact Submodule.smul_mem _ _ ((mem_restrictTotalDegree _ _ _).2 (hQD l))
     · simp only [map_sub, map_sum, map_mul, aeval_C, hsub σ hσ, hA σ hσ i, sub_self]
-  have hfin := fun l => finite_image_of_isWound hB hJ hW hQ hS i l
+  have hfin := fun l => finite_image_of_isWound p hJ hW hQ hS i l
   refine ((Set.Finite.pi' hfin).image
     fun r : Fin N → κ => ∑ l, algebraMap κ L (r l) * aeval x (Q l)).subset ?_
   rintro _ ⟨σ, hσ, rfl⟩
