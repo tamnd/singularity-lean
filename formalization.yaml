@@ -106933,3 +106933,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110N), item DS.4c PR 8d, the class correction and its stalks at the centres: for a stable b and a normalized blowup rho : Z to X_T along b c, with c the coordinate ideal, there is one k0 such that at the centre z of every point of Z over the rescaled point of a graded u on the cube link, the wall model D_y at z has a nonzero monomial w generating b c O_{Z,z}, and the class correction for k0 pulls back to w^((N - 1) k0 N) times the class product of D, mapped to O_{Z,z}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.comp_compFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (part L3b) of the plan for the proof of Statement F. Over a spherically complete field, composition of power series is associative: for integral families delta and delta prime with constant terms in the open unit disc and a bounded series f, f o (delta prime o delta) = (f o delta prime) o delta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitPolydiscAutomorphism.compFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (part L3b) of the plan for the proof of Statement F. Over a spherically complete field, the composition of two automorphisms of the closed unit polydisc is one: its coefficients are integral, its constant terms lie in the open unit disc, and the determinant of its linear part has absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.IsDeckTransformation.compFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (part L3b) of the plan for the proof of Statement F. Over a spherically complete field, the composition of two deck transformations of a power series model is a deck transformation, the field compFamily of the deck properties. The axioms are propext, Classical.choice and Quot.sound.'
