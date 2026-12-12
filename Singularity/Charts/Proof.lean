@@ -66,6 +66,7 @@ import Singularity.Charts.Proof.ColumnRank
 import Singularity.Charts.Proof.AuxGauss
 import Singularity.Charts.Proof.SkewDegree
 import Singularity.Charts.Proof.WeightedMatrix
+import Singularity.Charts.Proof.SeparationRadius
 
 /-!
 # The proof of Statement C
@@ -136,4 +137,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.AuxGauss`: an auxiliary Gauss triple for the induction step of Statement C (item SC9). Over the field `K(a)` of a configuration there is a Gauss triple of radii `(r, 1/2, 1/2)` for each `r > 0`, and adjoining it keeps the corank, whether or not `r` lies in the divisible hull of the value group.
 * `Singularity.Charts.Proof.SkewDegree`: the degree in `τ` of a skew polynomial over `R{τ}`, for the window condition W0 and the frame lemma of the cycle exclusion in Lemma AB (item P9). The degree of a sum is at most the larger degree and that of a product at most the sum, with equality over a division ring; a polynomial of degree `n` is `c τ^n` plus lower terms with `c ≠ 0`; and a monoid acting on the coefficients by ring maps that commute with the twist acts by ring maps that keep the degree.
 * `Singularity.Charts.Proof.WeightedMatrix`: the window condition W0 of the cycle exclusion in Lemma AB (item P9) as integer weights. A square matrix over a ring with a degree is weighted by `d` when every entry has `deg X_{ik} + d_i ≤ d_k`; weighted matrices are closed under sums, products, a degree preserving action and the values of a cocycle at words, and the window `s_i = s₀^{p^{D - d_i}}` then satisfies W0. Also the degree count of the commutative case: a cocycle at a product of one element from each of `r` bounded families has degree at most the sum of the bounds.
+* `Singularity.Charts.Proof.SeparationRadius`: T1, T2′, T2 and R0′. A Gauss tuple `Y` over `C(z)^alg` with radii at most the separation radii of `z` gives `|P(z + Y)| = |P(z)|` and `|P(z + Y) - P(z)| ≤ dist(P(z), C^alg)` for every polynomial `P` over `C`; two isometric maps that agree on `E^alg` differ at `x` by at most `dist(x, E^alg)`; and the separation radii are positive when some element of `E(z)` keeps a positive distance from each `E(z_j : j ≠ i)^alg`.
 -/
