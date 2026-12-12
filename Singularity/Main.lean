@@ -517,6 +517,7 @@ import Singularity.Frames.WallTranslationLocal
 import Singularity.Frames.WallTranslationDischarge
 import Singularity.Frames.CubeProductControl
 import Singularity.Scheme.NormalizedBlowupFactor
+import Singularity.Frames.WallFracModel
 
 /-!
 # The main line

@@ -13,17 +13,21 @@ Let `D, D'` be subrings of `F[T, T⁻¹]` with primes `y, y'` and let `φ : D_y 
 
 Two wall models `(D, y, e)` and `(D', y', e')` of the stalk of a normalized blowup `ρ : Z ⟶ X_T` at `z` give such a `φ = e'⁻¹ ∘ e`. Write `w = e(a / s)` as a quotient `g / h` of germs of `X_T` at `ρ z` in the function field `K(Z) ≅ K_T`, and `e⁻¹(h) = b / r`. The compatibility of `e` with the Laurent map `Λ : T ↦ t_v` gives `Λ(a b) = g Λ(s r)` and `Λ b = h Λ r`, so `Λ a = w Λ s` in `K(Z)`, and the same for `e'`. Since `Λ` is injective, `a s' = a' s`.
 
+The argument uses only that `D'` is graded and the compatibility of `e` with `Λ` on fractions, not that `D` is Noetherian, integrally closed or that `y` is homogeneous. These two properties make a fraction model (`IsFracModel`), for instance the graded chart rings of the construction of step (DS), which need not be integrally closed.
+
 ## Main definitions
 
 * `Singularity.WallQuotient.IsFracEquiv`: an isomorphism of localizations that preserves fractions.
 * `Singularity.WallQuotient.HomChart.transport`: a homogeneous chart moved along such an isomorphism.
+* `Singularity.LinkFrame.CubeFrame.IsFracModel`: a graded subring with an isomorphism to a stalk that is compatible with the Laurent map on fractions.
 
 ## Main results
 
 * `Singularity.WallQuotient.IsFracEquiv.unitDegrees_eq`: such an isomorphism preserves `H_y`.
-* `Singularity.LinkFrame.CubeFrame.IsWallModel.isFracEquiv`: two wall models of the same stalk give such an isomorphism.
-* `Singularity.LinkFrame.CubeFrame.IsWallModel.exists_homChart_of_homChart`: a homogeneous chart with weights in `H_y` at one wall model gives one at every wall model of the same stalk.
-* `Singularity.LinkFrame.CubeFrame.classZeroAt_of_exists`: (W0) holds once every centre over `û` has one wall model with such a chart.
+* `Singularity.LinkFrame.CubeFrame.IsWallModel.toIsFracModel`: a wall model is a fraction model.
+* `Singularity.LinkFrame.CubeFrame.IsFracModel.isFracEquiv`, `Singularity.LinkFrame.CubeFrame.IsWallModel.isFracEquiv`: two fraction models, or two wall models, of the same stalk give such an isomorphism.
+* `Singularity.LinkFrame.CubeFrame.IsFracModel.exists_homChart_of_homChart`, `Singularity.LinkFrame.CubeFrame.IsWallModel.exists_homChart_of_homChart`: a homogeneous chart with weights in `H_y` at one fraction model gives one at every fraction model of the same stalk.
+* `Singularity.LinkFrame.CubeFrame.classZeroAt_of_exists_fracModel`, `Singularity.LinkFrame.CubeFrame.classZeroAt_of_exists`: (W0) holds once every centre over `û` has one fraction model, or one wall model, with such a chart.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -123,6 +127,22 @@ end WallQuotient
 
 namespace LinkFrame.CubeFrame
 
+section FracModel
+
+variable {k : Type u} [Field k] {A : LinkFrame.{u} k} {S T : Finset Patching.Var}
+  {C : A.CubeFrame T} {C₀ : A.CubeFrame S}
+
+/-- A fraction model of the stalk of `Z` at `z`: `D` is a graded subring of `K_S[T, T⁻¹]`, `y` is a prime of `D` and `e : D_y ≅ 𝒪_{Z,z}` is compatible with the Laurent map `T ↦ t_v` on fractions: if `e(a / s)` is the image of a germ `g` of `X_T` at `ρ z`, then `Λ a = g Λ s`. A wall model is a fraction model (`IsWallModel.toIsFracModel`); a fraction model need not be Noetherian or integrally closed, and `y` need not be homogeneous. -/
+structure IsFracModel (κ : C₀.frame.X.functionField →+* C.frame.X.functionField) (v : T)
+    {Z : Scheme.{u}} (ρ : Z ⟶ C.frame.X) (z : Z) (D : Subring C₀.frame.X.functionField[T;T⁻¹])
+    (y : Ideal D) [y.IsPrime] (e : Localization.AtPrime y ≃+* Z.presheaf.stalk z) : Prop where
+  isGraded : WallQuotient.IsGraded D
+  laurentMap_mk' : ∀ (a : D) (s : y.primeCompl) (g : C.frame.X.presheaf.stalk (ρ z)),
+    e (IsLocalization.mk' _ a s) = ρ.stalkMap z g →
+      laurentMap κ v a = algebraMap _ C.frame.X.functionField g * laurentMap κ v (s : D)
+
+end FracModel
+
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k} {S T : Finset Patching.Var}
   {C : A.CubeFrame T} {C₀ : A.CubeFrame S} {q : C.frame.X ⟶ C₀.frame.X}
   {κ : C₀.frame.X.functionField →+* C.frame.X.functionField} {v : T}
@@ -132,13 +152,17 @@ variable {k : Type u} [Field k] {A : LinkFrame.{u} k} {S T : Finset Patching.Var
   [y.IsPrime] [y'.IsPrime] {e : Localization.AtPrime y ≃+* Z.presheaf.stalk z}
   {e' : Localization.AtPrime y' ≃+* Z.presheaf.stalk z}
 
-/-- **Two wall models of a stalk agree on fractions.** If `(D, y, e)` and `(D', y', e')` are wall models of the stalk of a normalized blowup `ρ` along an ideal with nowhere dense support, then `e'⁻¹ ∘ e : D_y ≅ D'_{y'}` preserves fractions: both send `a / s` to `Λ a / Λ s` in the function field of `Z`, where `Λ` is the Laurent map `T ↦ t_v`. -/
-theorem IsWallModel.isFracEquiv (hq : C.Restricts C₀ q)
+/-- A wall model is a fraction model. -/
+theorem IsWallModel.toIsFracModel (hW : IsWallModel κ v ρ z D y e) : IsFracModel κ v ρ z D y e :=
+  ⟨hW.isGraded, hW.laurentMap_mk'⟩
+
+/-- **Two fraction models of a stalk agree on fractions.** If `(D, y, e)` and `(D', y', e')` are fraction models of the stalk of a normalized blowup `ρ` along an ideal with nowhere dense support, then `e'⁻¹ ∘ e : D_y ≅ D'_{y'}` preserves fractions: both send `a / s` to `Λ a / Λ s` in the function field of `Z`, where `Λ` is the Laurent map `T ↦ t_v`. -/
+theorem IsFracModel.isFracEquiv (hq : C.Restricts C₀ q)
     (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
       (algebraMap (C.frame.X.presheaf.stalk z) _).comp (q.stalkMap z).hom)
     (hv : (v : Patching.Var) ∉ S) (hT : T = insert (v : Patching.Var) S)
     (hΞ : IsNowhereDense (Ξ.support : Set C.frame.X)) (hρ : IsNormalizedBlowup ρ Ξ)
-    (hW : IsWallModel κ v ρ z D y e) (hW' : IsWallModel κ v ρ z D' y' e') :
+    (hW : IsFracModel κ v ρ z D y e) (hW' : IsFracModel κ v ρ z D' y' e') :
     WallQuotient.IsFracEquiv D y D' y' (e.trans e'.symm) := by
   classical
   have : LocallyOfFiniteType C.frame.toBase := IsVariety.finiteType
@@ -149,7 +173,7 @@ theorem IsWallModel.isFracEquiv (hq : C.Restricts C₀ q)
   have hL := hq.injective_laurentMap hκ hv hT
   -- A wall model sends `a / s` to `Λ a / Λ s`.
   have key : ∀ {D : Subring C₀.frame.X.functionField[T;T⁻¹]} {y : Ideal D} [y.IsPrime]
-      {e : Localization.AtPrime y ≃+* Z.presheaf.stalk z}, IsWallModel κ v ρ z D y e →
+      {e : Localization.AtPrime y ≃+* Z.presheaf.stalk z}, IsFracModel κ v ρ z D y e →
       ∀ (a : D) (s : y.primeCompl),
         algebraMap (Z.presheaf.stalk z) Z.functionField (e (IsLocalization.mk' _ a s)) *
           ε (laurentMap κ v (s : D)) = ε (laurentMap κ v a) := by
@@ -204,13 +228,23 @@ theorem IsWallModel.isFracEquiv (hq : C.Restricts C₀ q)
   simp only [map_mul]
   linear_combination ε (laurentMap κ v (s : D)) * k2 - ε (laurentMap κ v (s' : D')) * k1
 
-/-- **One wall model is enough.** If a wall model `(D, y, e)` of the stalk at `z` has a homogeneous chart for `π` with weights in `H_y`, then so does every wall model `(D', y', e')` of the same stalk. -/
-theorem IsWallModel.exists_homChart_of_homChart (hq : C.Restricts C₀ q)
+/-- **Two wall models of a stalk agree on fractions.** If `(D, y, e)` and `(D', y', e')` are wall models of the stalk of a normalized blowup `ρ` along an ideal with nowhere dense support, then `e'⁻¹ ∘ e : D_y ≅ D'_{y'}` preserves fractions (`IsFracModel.isFracEquiv`). -/
+theorem IsWallModel.isFracEquiv (hq : C.Restricts C₀ q)
     (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
       (algebraMap (C.frame.X.presheaf.stalk z) _).comp (q.stalkMap z).hom)
     (hv : (v : Patching.Var) ∉ S) (hT : T = insert (v : Patching.Var) S)
     (hΞ : IsNowhereDense (Ξ.support : Set C.frame.X)) (hρ : IsNormalizedBlowup ρ Ξ)
-    (hW : IsWallModel κ v ρ z D y e) (hW' : IsWallModel κ v ρ z D' y' e')
+    (hW : IsWallModel κ v ρ z D y e) (hW' : IsWallModel κ v ρ z D' y' e') :
+    WallQuotient.IsFracEquiv D y D' y' (e.trans e'.symm) :=
+  hW.toIsFracModel.isFracEquiv hq hκ hv hT hΞ hρ hW'.toIsFracModel
+
+/-- **One fraction model is enough.** If a fraction model `(D, y, e)` of the stalk at `z` has a homogeneous chart for `π` with weights in `H_y`, then so does every fraction model `(D', y', e')` of the same stalk. -/
+theorem IsFracModel.exists_homChart_of_homChart (hq : C.Restricts C₀ q)
+    (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
+      (algebraMap (C.frame.X.presheaf.stalk z) _).comp (q.stalkMap z).hom)
+    (hv : (v : Patching.Var) ∉ S) (hT : T = insert (v : Patching.Var) S)
+    (hΞ : IsNowhereDense (Ξ.support : Set C.frame.X)) (hρ : IsNormalizedBlowup ρ Ξ)
+    (hW : IsFracModel κ v ρ z D y e) (hW' : IsFracModel κ v ρ z D' y' e')
     {P : Ideal (Z.presheaf.stalk z)} (Ch : WallQuotient.HomChart D y (P.comap e))
     (hCh : ∀ i, Ch.dz i ∈ WallQuotient.unitDegrees D y) :
     ∃ Ch' : WallQuotient.HomChart D' y' (P.comap e'),
@@ -228,6 +262,37 @@ theorem IsWallModel.exists_homChart_of_homChart (hq : C.Restricts C₀ q)
   rw [← h.unitDegrees_eq hW.isGraded hW'.isGraded]
   exact hCh i
 
+/-- **One wall model is enough.** If a wall model `(D, y, e)` of the stalk at `z` has a homogeneous chart for `π` with weights in `H_y`, then so does every wall model `(D', y', e')` of the same stalk. -/
+theorem IsWallModel.exists_homChart_of_homChart (hq : C.Restricts C₀ q)
+    (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
+      (algebraMap (C.frame.X.presheaf.stalk z) _).comp (q.stalkMap z).hom)
+    (hv : (v : Patching.Var) ∉ S) (hT : T = insert (v : Patching.Var) S)
+    (hΞ : IsNowhereDense (Ξ.support : Set C.frame.X)) (hρ : IsNormalizedBlowup ρ Ξ)
+    (hW : IsWallModel κ v ρ z D y e) (hW' : IsWallModel κ v ρ z D' y' e')
+    {P : Ideal (Z.presheaf.stalk z)} (Ch : WallQuotient.HomChart D y (P.comap e))
+    (hCh : ∀ i, Ch.dz i ∈ WallQuotient.unitDegrees D y) :
+    ∃ Ch' : WallQuotient.HomChart D' y' (P.comap e'),
+      ∀ i, Ch'.dz i ∈ WallQuotient.unitDegrees D' y' :=
+  hW.toIsFracModel.exists_homChart_of_homChart hq hκ hv hT hΞ hρ hW'.toIsFracModel Ch hCh
+
+/-- **(W0) from one fraction model.** If at the centre of every point over `û` of every normalized blowup along `Ξ` some fraction model has a homogeneous chart for `π_T` with weights in `H_y`, then `ClassZeroAt κ v Ξ u` holds. -/
+theorem classZeroAt_of_exists_fracModel (hq : C.Restricts C₀ q)
+    (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
+      (algebraMap (C.frame.X.presheaf.stalk z) _).comp (q.stalkMap z).hom)
+    (hv : (v : Patching.Var) ∉ S) (hT : T = insert (v : Patching.Var) S)
+    (hΞ : IsNowhereDense (Ξ.support : Set C.frame.X)) {u : C.frame.Link}
+    (h : ∀ ⦃Z : Scheme.{u}⦄ ⦃ρ : Z ⟶ C.frame.X⦄, IsNormalizedBlowup ρ Ξ →
+      ∀ w' : BethPoint Z, w'.LiesOver ρ (C.rescale u) →
+        ∃ (D : Subring C₀.frame.X.functionField[T;T⁻¹]) (y : Ideal D) (_ : y.IsPrime)
+          (e : Localization.AtPrime y ≃+* Z.presheaf.stalk w'.centre),
+          IsFracModel κ v ρ w'.centre D y e ∧
+          ∃ Ch : WallQuotient.HomChart D y ((pullbackIdealAt ρ C.cubeBoundary w'.centre).comap e),
+            ∀ i, Ch.dz i ∈ WallQuotient.unitDegrees D y) :
+    C.ClassZeroAt κ v Ξ u := by
+  intro Z ρ hρ w' hw' D' y' _ e' hW'
+  obtain ⟨D, y, _, e, hW, Ch, hCh⟩ := h hρ w' hw'
+  exact hW.exists_homChart_of_homChart hq hκ hv hT hΞ hρ hW'.toIsFracModel Ch hCh
+
 /-- **(W0) from one wall model.** If at the centre of every point over `û` of every normalized blowup along `Ξ` some wall model has a homogeneous chart for `π_T` with weights in `H_y`, then `ClassZeroAt κ v Ξ u` holds. -/
 theorem classZeroAt_of_exists (hq : C.Restricts C₀ q)
     (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
@@ -242,9 +307,9 @@ theorem classZeroAt_of_exists (hq : C.Restricts C₀ q)
           ∃ Ch : WallQuotient.HomChart D y ((pullbackIdealAt ρ C.cubeBoundary w'.centre).comap e),
             ∀ i, Ch.dz i ∈ WallQuotient.unitDegrees D y) :
     C.ClassZeroAt κ v Ξ u := by
-  intro Z ρ hρ w' hw' D' y' _ e' hW'
-  obtain ⟨D, y, _, e, hW, Ch, hCh⟩ := h hρ w' hw'
-  exact hW.exists_homChart_of_homChart hq hκ hv hT hΞ hρ hW' Ch hCh
+  refine classZeroAt_of_exists_fracModel hq hκ hv hT hΞ fun Z ρ hρ w' hw' => ?_
+  obtain ⟨D, y, _, e, hW, hCh⟩ := h hρ w' hw'
+  exact ⟨D, y, inferInstance, e, hW.toIsFracModel, hCh⟩
 
 end LinkFrame.CubeFrame
 
