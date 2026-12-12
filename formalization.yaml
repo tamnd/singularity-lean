@@ -107613,3 +107613,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item TB-2, node: Statement C). Volume 10, Section 21.3, a torus letter u_i to u_i (1 + σ_i) with σ_i in H(C, a), fixing the coefficients of c and the monomial coordinates, with every D_n(c) / c(u) in R, maps the scaled coordinate ω of c(u) = ω z^m to g(ω) with g(ω) / ω in H(C, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsStableBase.image_hensPerf_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). At a Gauss family alpha, every signed word maps the hull E(alpha)^{perf,h} of a stable base E onto itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.tildeBase
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). The relative algebraic closure in Omega of the hull E(alpha)^{perf,h}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsStableBase.image_tildeBase_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). At a Gauss family alpha, every signed word maps the relative algebraic closure of the hull of a stable base onto itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.flatBase_le_flatBase_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). The stable base does not shrink when generators are dropped. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.wordOf
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). The signed word with letters phi_i and signs s_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLetterAt.image_hensPerf_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). A letter maps the hull K(a)(alpha)^{perf,h} onto itself, when every allowed automorphism is isometric and each generator maps K(a)^h onto itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.wordOf_eqOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). On the hull K(a)(alpha)^{perf,h}, a signed word depends only on the indices and signs of its letters. The axioms are propext, Classical.choice and Quot.sound.'
