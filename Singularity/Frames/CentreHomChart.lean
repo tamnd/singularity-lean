@@ -12,6 +12,7 @@ import Singularity.Frames.WallModelChart
 import Singularity.Frames.WallModelTransport
 import Singularity.Frames.WallPoints
 import Singularity.Frames.WallSliceControl
+import Singularity.Frames.WallTranslationBoundary
 
 /-!
 # Homogeneous charts with a monomial of class one at the centres
