@@ -108541,6 +108541,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC3a). For a in L and in the ring of C, 0 < N and exchange data for x - a, the chart of Lemma V is a first level of x with level coordinate at Fin.last. hN added; producers supply it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelChart
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3b). The level charts of L(x) over a first level C1 with level coordinate y_j1: C1 itself, and the charts reached by a level step at the level coordinate, a toric refinement over L(x), or an admissible shift of the level coordinate. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelChart.isMonomialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3b). Every level chart over a first level of x is a monomial chart of L(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelChart.ring_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3b). The ring of every level chart contains the ring of the first level. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelChart.isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3b). Monomials of the first level are monomials of every level chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelChart.isAdapted
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3b). Adapted monomials of the first level are adapted monomials of every level chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelChart.hasMonomialDenominators
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3b). If the base chart C has monomial denominators over A, every level chart has monomial denominators over A[x]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelChart.isStableAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3b). An isometric automorphism stable at the first level, which at each level chart where it is stable moves the level coordinate by a factor in H of that chart, is stable at every level chart. The hypothesis that g fixes k and the a_i is not needed. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.coeff_rename_equiv
       kind: theorem
       status: proved
