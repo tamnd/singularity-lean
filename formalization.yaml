@@ -5774,7 +5774,7 @@ status:
     - name: Singularity.Wound.absVal_le_one_of_isWound
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434, item F32c of the plan for the proof of Statement F. The bound on wound transporters over the Hahn field kappa((t^R)) with kappa algebraically closed: a lower unitriangular matrix whose substitution maps the span of a wound J of bounded degree onto itself has integral entries, given UnitriangularNormLeOneOfWound p.'
+      note: 'Milestone M4, issue #1434, item F32c of the plan for the proof of Statement F. The bound on wound transporters over the Hahn field kappa((t^R)) with kappa algebraically closed: a lower unitriangular matrix whose substitution maps the span of a wound J of bounded degree onto itself has integral entries, from the proved bound unitriangularNormLeOneOfWound.'
     - name: Singularity.Wound.coeff_linearSubst_map_mem
       kind: theorem
       status: proved
@@ -5782,7 +5782,7 @@ status:
     - name: Singularity.Wound.finite_image_of_isWound
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434, item F32c of the plan for the proof of Statement F. Finite orbits of wound stabilisers, part (b) of item F32: over an algebraically closed kappa, for pairs (g, A) with g lower unitriangular stabilising the span W of a wound J of bounded degree and g Q_i = sum_l A_il Q_l modulo W, with the Q_l independent modulo W, every entry of A takes finitely many values. Assumes UnitriangularNormLeOneOfWound p.'
+      note: 'Milestone M4, issue #1434, item F32c of the plan for the proof of Statement F. Finite orbits of wound stabilisers, part (b) of item F32: over an algebraically closed kappa, for pairs (g, A) with g lower unitriangular stabilising the span W of a wound J of bounded degree and g Q_i = sum_l A_il Q_l modulo W, with the Q_l independent modulo W, every entry of A takes finitely many values.'
     - name: Singularity.Wound.relationsLE
       kind: definition
       status: proved
@@ -5794,7 +5794,7 @@ status:
     - name: Singularity.Wound.finite_orbit_of_isWound
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434, item F32c of the plan for the proof of Statement F. Finite orbits of wound stabilisers for algebra maps: if the relations of degree at most D of x are wound, w_i = Q_i(x) are independent over kappa, and every sigma in G acts on x by a lower unitriangular matrix and on w by a matrix over kappa, then each orbit G w_i is finite. Assumes UnitriangularNormLeOneOfWound p.'
+      note: 'Milestone M4, issue #1434, item F32c of the plan for the proof of Statement F. Finite orbits of wound stabilisers for algebra maps: if the relations of degree at most D of x are wound, w_i = Q_i(x) are independent over kappa, and every sigma in G acts on x by a lower unitriangular matrix and on w by a matrix over kappa, then each orbit G w_i is finite.'
     - name: Singularity.Wound.revLex
       kind: definition
       status: proved
