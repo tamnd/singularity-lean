@@ -105461,3 +105461,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, Lemma A, integral flows and the integral closure of the powers of a stable ideal: If the flow theta_i is integral of level N, s is a stable ideal and pi_x = (g), then for f in s_x^n and every m the function g^(N m) theta_{i,m}(f) lies in O_{X,x} and in the integral closure of s_x^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, step (O'') of the plan for the proof of Statement F (Newton''s method in a closed subring, for the band of invisible flows). For a spherically complete valued field P and a closed subring S, the value of a bounded power series with coefficients in S at a point of S^n in the open unit polydisc lies in S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.inv_mem_of_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, step (O'') of the plan for the proof of Statement F (Newton''s method in a closed subring, for the band of invisible flows). In a closed subring S of a valued field, if c^-1 lies in S, a lies in S and |a - c| < |c|, then a^-1 lies in S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_jacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, step (O'') of the plan for the proof of Statement F (Newton''s method in a closed subring, for the band of invisible flows). At a point of the open unit polydisc of a spherically complete field, the value of the Jacobian determinant of a family of series with bounded coefficients is the determinant of the values of the partial derivatives. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_valueAt_jacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, step (O'') of the plan for the proof of Statement F (Newton''s method in a closed subring, for the band of invisible flows). When the Jacobian determinant has constant absolute value on the closed unit polydisc, the determinant of the values of the partial derivatives at a point of the open unit polydisc has the absolute value of the constant term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_taylor_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, step (O'') of the plan for the proof of Statement F (Newton''s method in a closed subring, for the band of invisible flows). For a series f with coefficients at most B and points x and x + h of the open unit polydisc with |h_i| at most eta, the Taylor remainder f(x + h) - f(x) - sum of h_l times the partial derivative of f at x has absolute value at most B eta^2, in every characteristic. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_valueAt_add_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, step (O'') of the plan for the proof of Statement F (Newton''s method in a closed subring, for the band of invisible flows). For a series f with coefficients at most B and points x and x + h of the open unit polydisc with |h_i| at most eta at most 1, |f(x + h) - f(x)| is at most B eta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_root_of_subring_newton
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, step (O'') of the plan for the proof of Statement F (Newton''s method in a closed subring, for the band of invisible flows). Newton''s method in a closed subring S of a spherically complete field: for a family beta of j series in j variables with coefficients in S of absolute value at most B, with 1 at most B, whose Jacobian has constant absolute value J with the inverse of its constant term in S, and for L with B^j at most L J, a point x of S^j in the polydisc of radius rho < 1 with residual beta(x) - y at most eps, where y lies in S^j, L eps is at most rho and 2 B L^2 eps is at most 1, gives a root z in S^j of beta(z) = y in the same polydisc with |z_m - x_m| at most L eps. The axioms are propext, Classical.choice and Quot.sound.'
