@@ -105029,3 +105029,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4a), the product Gauss choice: if the cube frame of T restricts to the cube frame of S along q and the cube frame of S is good for a stable ideal I at the restriction of z, then the base change of the normalized blowup along I has a Gauss choice at the rescaled z for the cube boundary of T with a log lifting, positive seminorm on its monomials, and a product chart: its monoid is N^V times the monoid of a chart downstairs, V the coordinates t_v of T minus S that vanish at the centre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeff_mem_span_singleton_of_forall_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (e), the translation step that is not homogeneous: for a noetherian normal domain R, g nonzero and a ring map Theta from R to R[[X]] with constant term the identity that maps every minimal prime Q over gR into Q[[X]], every coefficient of Theta(g) lies in gR. The proof works in the discrete valuation ring R_Q at a height one prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_oneUnits_of_forall_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (e), the translation step that is not homogeneous: under the same hypotheses, Theta(g) = g V with V a power series of constant coefficient 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.le_of_mem_minimalPrimes_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (e), the translation step that is not homogeneous: every prime minimal over a monomial of a log chart for P contains P, by the interior element of the chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.height_eq_one_of_mem_minimalPrimes_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (e), the translation step that is not homogeneous: every prime minimal over a monomial of a log chart of a noetherian local domain has height one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.taylorCoeffIdeal_le_of_forall_height_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (e), the translation step that is not homogeneous: Lemma 9.3.6 for a ring map Theta from R to R[[X]] with constant term the identity that maps every height one prime Q containing P into Q[[X]], on a noetherian normal local domain of characteristic p with a log chart for P and the lifting property: the Taylor coefficient ideal of J for Theta lies in Tc_R(J). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.coeff_mem_integralClosurePow_taylorCoeffIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (e), the translation step that is not homogeneous: under the same hypotheses, with R containing a prime field and b lifting an absolute p-basis of the residue field, Theta maps the integral closure of every Tc_R(J) into series with coefficients in that integral closure. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_frac_mem_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (e), the translation step that is not homogeneous: a scaled translation Theta of D_y with constant c such that c t^-1 is a fraction of D maps a homogeneous element of an ideal q of D into q D_y[[X]]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_mem_map_of_isHomogeneousPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (e), the translation step that is not homogeneous: for D graded and Theta a scaled translation of D_y with constant c such that c t^-1 is a fraction of D, Theta maps q D_y into q D_y[[X]] for every homogeneous ideal q of D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.eq_map_homCore_of_height_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (e), the translation step that is not homogeneous: for D graded, a height one prime Q of D_y that contains the image of a nonzero homogeneous element of D is the localization of the homogeneous core of its contraction to D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_mem_of_height_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (e), the translation step that is not homogeneous: for D graded and Theta a scaled translation of D_y with constant c such that c t^-1 is a fraction of D, Theta maps every height one prime Q of D_y that contains the image of a nonzero homogeneous element of D into Q[[X]]. The axioms are propext, Classical.choice and Quot.sound.'
