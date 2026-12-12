@@ -770,13 +770,13 @@ theorem isStableAt (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h 
 
 end IsExchangeData
 
-namespace IsExchangeData
+namespace IsExchangeCore
 
 variable {L : IntermediateField k (HahnSeries ℝ κ)}
 
 /-- Monomial denominators for the exchanged chart (step 9 of the proof of Lemma V): if `C` has monomial denominators over `A`, then `C♭` has monomial denominators over `A[u]`. The elements `t` with `t b ∈ A[u]` for a monomial `b ∈ A[u]` of `C♭` form a subalgebra, which contains the model of `C` and the elements `z_i^{±1}` and `u^{±1}`, hence `ζ_j = z^p u^q` and `ϖ = u^N / z^ν`. For `f = a / s` with `|s| = 1`, the denominator for `a` times `s` times the denominator for `s` works, since `s` is a unit of `R♭`. -/
 theorem hasMonomialDenominators (hC : IsMonomialChart L C)
-    (hX : IsExchangeData L C u N ν h ζ w') {A : Subalgebra k (HahnSeries ℝ κ)}
+    (hX : IsExchangeCore C u N ν h ζ w') {A : Subalgebra k (HahnSeries ℝ κ)}
     (hA : HasMonomialDenominators C A) :
     HasMonomialDenominators (exchangeChart C u N ν h ζ w')
       (Algebra.adjoin k ((A : Set (HahnSeries ℝ κ)) ∪ {u})) := by
@@ -785,7 +785,7 @@ theorem hasMonomialDenominators (hC : IsMonomialChart L C)
   have hz0 : ∀ j, (exchangeChart C u N ν h ζ w').z j ≠ 0 := hX.ζ_ne_zero
   have hR : C.ring ≤ (exchangeChart C u N ν h ζ w').ring :=
     ring_le_exchangeChart (C := C) (u := u) (N := N) (ν := ν) (h := h) (ζ := ζ) (w' := w')
-  have hu0 : u ≠ 0 := fun h0 => hX.transcendental (h0 ▸ isAlgebraic_zero)
+  have hu0 : u ≠ 0 := hX.u_ne_zero
   have huS : u ∈ S := by rw [hS]; exact Algebra.subset_adjoin (Or.inr rfl)
   have hAS : ∀ x ∈ A, x ∈ S := fun x hx => by rw [hS]; exact Algebra.subset_adjoin (Or.inl hx)
   let T : Subalgebra k (HahnSeries ℝ κ) :=
@@ -862,7 +862,15 @@ theorem hasMonomialDenominators (hC : IsMonomialChart L C)
       show a * (bs * ba) = a * ba * bs by ring]
     exact mul_mem haS hbs
 
-end IsExchangeData
+end IsExchangeCore
+
+/-- Monomial denominators for the exchanged chart (`IsExchangeCore.hasMonomialDenominators`). -/
+theorem IsExchangeData.hasMonomialDenominators {L : IntermediateField k (HahnSeries ℝ κ)}
+    (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h ζ w')
+    {A : Subalgebra k (HahnSeries ℝ κ)} (hA : HasMonomialDenominators C A) :
+    HasMonomialDenominators (exchangeChart C u N ν h ζ w')
+      (Algebra.adjoin k ((A : Set (HahnSeries ℝ κ)) ∪ {u})) :=
+  hX.toCore.hasMonomialDenominators hC hA
 
 /-- The power series over `Ω` whose coefficients all lie in the subalgebra `R`. -/
 noncomputable def seriesIn (R : Subalgebra k (HahnSeries ℝ κ)) : Subring (PowerSeries (HahnSeries ℝ κ)) :=
