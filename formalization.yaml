@@ -104493,3 +104493,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4a) of the plan for P2, the upstairs p-basis: For graded D, homogeneous y, a homogeneous unit upsilon t^e with e != 0 and H_y in e Z, the residues of (upsilon t^e, b_0) form an absolute p-basis of the residue field of D_y when the residues of b_0 form one of the residue field of B_0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.Frame.valuation_le_of_coeff_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item G4-L1 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels", comments 7628781565 and 7623003034. The isometry of the substitution of a series alpha with integral coefficients, no terms below U^q and coefficient 1 at U^q: if the coefficients of positive degree of the sum of b_m alpha^m are at most delta, then so is every b_m with m >= 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.Frame.coeff_eq_sum_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item G4-L1 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels", comments 7628781565 and 7623003034. The Taylor formula for a ring map Theta from a field L with a p-basis (x_0, x_1) to power series, with constant terms theta and Theta(x_0) constant: the coefficient of U^n in Theta(g) is the sum over m <= n of theta(D^[m] g) times the coefficient of U^n in tau^m, where tau = Theta(x_1) - theta(x_1) and D^[m] are the Hasse derivatives along x_1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.Frame.false_of_flag
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item G4-L1 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels", comments 7628781565 and 7623003034. The flag (1, u + c u^p, u^2) does not occur, for p >= 3 and r = 0: under (E3), with Theta(x_0) constant and tau = Theta(x_1) - theta(x_1) without terms below U^q, there are no A_11, A_21, A_22, h_2 and lambda, c, nu, mu with |lambda| = |c| = |nu| = 1 and |mu| <= 1 such that A_11 tau is close to lambda (U^q + c U^(pq)) and A_21 tau + A_22 (Theta(h_2) - theta(h_2)) is close to nu U^(2q) + mu (U^q + c U^(pq)) coefficientwise. This is the flag-exclusion core for r = 0; the r > 0 form (G4-L1b) and the wiring (G4-L2) are on hold. The axioms are propext, Classical.choice and Quot.sound.'
