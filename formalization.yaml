@@ -3311,6 +3311,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. A base change of a model with the deck properties over a large field to a big isometric extension has the deck properties.'
+    - name: Singularity.Model.PowerSeriesModel.isDeckTransformation_of_level_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 of the plan for the proof of Statement F. At level 0 every family of series is a deck transformation, since it is the identity family.'
+    - name: Singularity.Model.PowerSeriesModel.deckProperties_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 of the plan for the proof of Statement F. A power series model at level 0 has the deck properties: the only family of series is the identity family and the only point is the origin.'
     - name: Singularity.Model.ExistsOrthonormalFrame
       kind: definition
       status: proved
