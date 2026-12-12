@@ -3363,6 +3363,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, cut c4 of the input F31 of the plan for the proof of Statement F. At the level j = n, over a spherically complete field, the identity is the only deck transformation of a model with the deck properties, so there are finitely many.'
+    - name: Singularity.Polydisc.comp_X_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c2 of the input F31 of the plan for the proof of Statement F. Composing a variable X_m with a family of series gives the m-th series of the family.'
+    - name: Singularity.Polydisc.compFamily_X_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c2 of the input F31 of the plan for the proof of Statement F. Composing the identity family of variables with a family gives that family.'
+    - name: Singularity.Polydisc.compFamily_X_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c2 of the input F31 of the plan for the proof of Statement F. Composing a family with the identity family of variables gives that family.'
+    - name: Singularity.Model.PowerSeriesModel.DeckTransformations
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c2 of the input F31 of the plan for the proof of Statement F. The type of deck transformations of a power series model at a level.'
+    - name: Singularity.Model.PowerSeriesModel.IsDeckTransformation.compFamily_assoc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c2 of the input F31 of the plan for the proof of Statement F. Over a spherically complete field, composition of deck transformations is associative.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.group
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c2 of the input F31 of the plan for the proof of Statement F. Over a spherically complete field, the deck transformations of a model with the deck properties form a group under composition, with the identity family as unit.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.group_mul_val
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c2 of the input F31 of the plan for the proof of Statement F. The product in the deck group is the composition of deck transformations.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.group_one_val
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c2 of the input F31 of the plan for the proof of Statement F. The unit of the deck group is the identity family of variables.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.compFamily_inv_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c2 of the input F31 of the plan for the proof of Statement F. The inverse of a deck transformation in the deck group is a left inverse for composition.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.compFamily_inv_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c2 of the input F31 of the plan for the proof of Statement F. The inverse of a deck transformation in the deck group is also a right inverse for composition.'
     - name: Singularity.Polydisc.coeff_finsuppProd_X
       kind: theorem
       status: proved
