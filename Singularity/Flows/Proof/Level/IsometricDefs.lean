@@ -655,10 +655,10 @@ The proved steps are not fields: `TaylorDataAutomorphismLift`
 (`Singularity.Model.existsSmallBaseChange`), `ExistsTaylorData` (`Singularity.Model.existsTaylorData`),
 `TaylorDataProjectionSurjective` (`Singularity.Model.taylorDataProjectionSurjective_holds`),
 `FullHullIndependentCoordinates` (`Singularity.Model.fullHullIndependentCoordinates`),
-`ExistsCountableFullHull` (`Singularity.Model.existsCountableFullHull`) and
-`LevelTowerResiduePerfectCore` (`Singularity.Model.levelTowerResiduePerfectCore`). -/
+`ExistsCountableFullHull` (`Singularity.Model.existsCountableFullHull`),
+`LevelTowerResiduePerfectCore` (`Singularity.Model.levelTowerResiduePerfectCore`) and
+`ExistsLevelTower` (`Singularity.Model.existsLevelTower`). -/
 structure IsometricLevelSteps : Prop where
-  existsLevelTower : ExistsLevelTower k p
   taylorDataPreservesState : TaylorDataPreservesState k p
   taylorDataOrthonormalPreserved : TaylorDataOrthonormalPreserved k p
 

@@ -2374,11 +2374,11 @@ status:
     - name: Singularity.Model.IsometricLevelSteps
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the three steps of the input ExistsIsometricLevel still taken as hypotheses: level towers, the state of Taylor data and orthonormality over the base. The base field transcendence, the small base change, the existence of Taylor data, projections, automorphism lifts, Hensel approximation, the hull of the model, the full hull, independent coordinates and the residue perfect core are proved and are not fields.'
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the two steps of the input ExistsIsometricLevel still taken as hypotheses: the state of Taylor data and orthonormality over the base. Level towers, the base field transcendence, the small base change, the existence of Taylor data, projections, automorphism lifts, Hensel approximation, the hull of the model, the full hull, independent coordinates and the residue perfect core are proved and are not fields.'
     - name: Singularity.Model.existsIsometricLevel_of_steps
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the input ExistsIsometricLevel of the descent follows from the three steps of IsometricLevelSteps, with the hulls of models from existsHullOfModel (step F20c) and the proved steps taken from theorems: automorphism lifts (taylorDataAutomorphismLift, step F26-8), Hensel approximation (taylorDataHenselApproximation, step F26-11), the hull of the model (existsSmoothModelHull, step F26-4), the full hull (existsCountableFullHull, step F26-3), independent coordinates (fullHullIndependentCoordinates, step F26-10), the small base change (existsSmallBaseChange), Taylor data (existsTaylorData, step F26-2), projections (taylorDataProjectionSurjective_holds, step F26-9), the residue perfect core (levelTowerResiduePerfectCore, step F26-7) and the base field transcendence (baseFieldTranscendence), applying the hull of the model to the Taylor model and moving to a larger level tower.'
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the input ExistsIsometricLevel of the descent follows from the two steps of IsometricLevelSteps, with the hulls of models from existsHullOfModel (step F20c) and the proved steps taken from theorems: automorphism lifts (taylorDataAutomorphismLift, step F26-8), Hensel approximation (taylorDataHenselApproximation, step F26-11), the hull of the model (existsSmoothModelHull, step F26-4), the full hull (existsCountableFullHull, step F26-3), independent coordinates (fullHullIndependentCoordinates, step F26-10), the small base change (existsSmallBaseChange), Taylor data (existsTaylorData, step F26-2), projections (taylorDataProjectionSurjective_holds, step F26-9), the residue perfect core (levelTowerResiduePerfectCore, step F26-7), the base field transcendence (baseFieldTranscendence) and level towers (existsLevelTower, step F26-1), applying the hull of the model to the Taylor model and moving to a larger level tower.'
     - name: Singularity.IsRingPBasis.ringHom_mvPowerSeries_ext
       kind: theorem
       status: proved
@@ -104369,6 +104369,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-1e5a of the plan for the proof of Statement F (node F26). The closure of a set S in a valued field has at most (#S + aleph0) ^ aleph0 elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.evalExtend
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1e5b of the plan for the proof of Statement F. The restriction of a map on the bounded series over P in n variables to the series in the j base variables, g |-> xi(g) for g in the base variables.'
+    - name: Singularity.Model.isIsometricEval_evalExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1e5b of the plan for the proof of Statement F. The restriction of an isometric evaluation to the series in the base variables is isometric, since the inclusion of the base variables is a ring map keeping sup norms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.levelBaseOf
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1e5b of the plan for the proof of Statement F. The first stage of a level tower (LevelBase) from a field K'' with an orthonormal p-basis u and the properties of exists_levelTowerBase for the restriction of an isometric evaluation xi in n variables to the base variables.'
+    - name: Singularity.Model.LevelBase.LevelFibre.cardinalMk_KKj_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1e5b of the plan for the proof of Statement F. If aleph0 <= c, #Kj ^ aleph0 <= c and c ^ aleph0 <= c, then the closed field KKj of a second stage has at most c elements, since it lies in the closure of the quotients of the values of zeta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.eta_mem_K'_of_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1e5b of the plan for the proof of Statement F. The generic embedding sends the base members t_m, m < j, into K'', because Phi(t_m) is the series beta_m(W) in the base variables, on which the evaluation takes values in K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.map_mem_K'_of_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1e5b of the plan for the proof of Statement F. The generic embedding sends the base field k(t_0, ..., t_(j-1)) into K'' when K'' contains the image of k, by the base members and the universal property of the adjoined field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsLevelTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1e5b of the plan for the proof of Statement F (Section 19.3, subsection The descent on levels, paragraph The inputs at one level). The step ExistsLevelTower: every big extension of the large valued field (P, w) of a level model lies, isometrically over P, in a big extension with a level tower. The extension has more than (#P + aleph0) ^ aleph0 residues; the base K'' comes from exists_levelTowerBase and the second stage from nonempty_levelFibre, the generic embedding eta'' from exists_genericEmbedding, and KK = KKj + eta''(K) is closed by isValuedClosed_sup_closure and small by the size bounds of K'', Kj and KKj. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.prod_cons_pow
       kind: theorem
       status: proved
