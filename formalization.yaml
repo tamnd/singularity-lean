@@ -107205,6 +107205,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, column S1 prime II, node: Statement C). Volume 10, Section 21.3, T2 prime on the non-tight block: for a Gauss tuple Y over the algebraic hull of C(z_T, z_I) with radii at most the separation radii of the non-tight axes, |P(z_I + Y) - P(z_I)| is at most the distance from P(z_I) to the algebraic hull of C(z_T), for every polynomial P over C(z_T). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.affineCocycle_apply_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, column S1 prime II, node: Statement C). Volume 10, Section 21.3, integrality of the affine cocycle v(gh) = A_g(v_h) + R_h(v_g): with A_1 and R_1 the identity, the cocycle vanishes at 1. The axioms are propext.'
+    - name: Singularity.Charts.affineCocycle_mem_of_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, column S1 prime II, node: Statement C). Volume 10, Section 21.3, integrality of the affine cocycle v(gh) = A_g(v_h) + R_h(v_g): if every A_g and R_g keeps an additive subgroup B and v lies in B at the letters, then v lies in B on the monoid the letters generate. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.affineCocycle_mem_of_mem_subgroupClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, column S1 prime II, node: Statement C). Volume 10, Section 21.3, integrality of the affine cocycle v(gh) = A_g(v_h) + R_h(v_g): when R is a right action, v lies in B on the group the letters generate, since R at the inverse undoes R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.affineCocycle_mem_evalWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, column S1 prime II, node: Statement C). Volume 10, Section 21.3, integrality of the affine cocycle v(gh) = A_g(v_h) + R_h(v_g): when R is a right action, v lies in B at every word in the letters and their inverses. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.algebraicIndependent_iff_linearIndependent_monomial
       kind: theorem
       status: proved
