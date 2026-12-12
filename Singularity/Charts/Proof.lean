@@ -58,6 +58,7 @@ import Singularity.Charts.Proof.ChartExchangeResidue
 import Singularity.Charts.Proof.GroupLawNear
 import Singularity.Charts.Proof.RadiusWindow
 import Singularity.Charts.Proof.CorankTrdegOne
+import Singularity.Charts.Proof.LevelStable
 
 /-!
 # The proof of Statement C
@@ -120,4 +121,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.GroupLawNear`: Lemma GL0 (item SC7). In the model, an isometric automorphism `g` of `Ω` with `g(L) = L` and a group law over `(L, a)`, for `a` a Gauss tuple of radius `1` over `L` with `trdeg_k L ≤ ℵ₀`, is near the identity on `L`: `|g(f) - f| ≤ ϑ |f|` for some `ϑ < 1`. With Lemma 20.2.8(b) the group law is equivalent to this nearness.
 * `Singularity.Charts.Proof.RadiusWindow`: the radius step of the push window (Section 21.3, Part 4, move 3). If a formal flow is not tight at its radius `r`, every element whose coefficients are bounded at some radius above `r` keeps `|coeff_e α(f)| s^e ≤ |f|` for all `e` and all `s > r` close to `r`, and finitely many elements have a common such `s` below any given bound.
 * `Singularity.Charts.Proof.CorankTrdegOne`: Statement C in transcendence degree at most one. A subfield of `Ω` finitely generated over `k` with `trdeg_k ≤ 1` has corank `0` (Proposition 19.2.1 in `Ω`), so the corank step with polynomial models holds with nothing to prove for `n ≤ 1`, and SC21 gives `StableChartPerfectInDim p n` and, over each perfect field, `StableChartOver k n` for `n ≤ 1`.
+* `Singularity.Charts.Proof.LevelStable`: Lemma TS of route R1 in pointwise form (item SC-S). If an isometric automorphism `g` that fixes `k` and the `a_i` is stable at the chart `C`, and the displacement `(g(u) - u) / m` lies in `H(C, a)`, then `g` is stable at `C` extended by the non-monomial coordinate `u / m - l`. At a monomial level `m = z^ν`, the displacement is the only hypothesis.
 -/
