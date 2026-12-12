@@ -651,13 +651,13 @@ theorem map_mem_of_div_mem {H : Subring (HahnSeries ℝ κ)} {g : HahnSeries ℝ
   rw [← div_mul_cancel₀ (g x) hx0]
   exact H.mul_mem hq hx
 
-namespace IsExchangeData
+namespace IsExchangeCore
 
 variable {L : IntermediateField k (HahnSeries ℝ κ)}
 
 /-- One inclusion of the stability of the exchanged chart: if the isometric automorphism `g` maps `R` and the `a_i` into `H♭ = H(C♭, a)`, and `g(z_i) / z_i` and `g(u) / u` lie in `H♭`, then `g(H♭) ⊆ H♭` and `g(ζ_j) / ζ_j ∈ H♭`. The quotients for `ζ_j = z^p u^q` and `ϖ = u^N / z^ν` are products of integer powers of those for `z_i` and `u`, which have absolute value `1`. -/
 theorem image_chartHensel_subset (hC : IsMonomialChart L C)
-    (hX : IsExchangeData L C u N ν h ζ w') {n : ℕ} {a : Fin n → HahnSeries ℝ κ}
+    (hX : IsExchangeCore C u N ν h ζ w') {n : ℕ} {a : Fin n → HahnSeries ℝ κ}
     {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (hg : IsIsometric g)
     (hR : ∀ x ∈ C.ring, g x ∈ chartHensel (exchangeChart C u N ν h ζ w') a)
     (hz : ∀ i, g (C.z i) / C.z i ∈ chartHensel (exchangeChart C u N ν h ζ w') a)
@@ -674,7 +674,7 @@ theorem image_chartHensel_subset (hC : IsMonomialChart L C)
   have hD : ∀ f ∈ (exchangeChart C u N ν h ζ w').ring, f ∈ H := fun f hf => by
     rw [hH]
     exact le_hensClosure _ (Subring.subset_closure (Or.inl hf))
-  have hu0 : u ≠ 0 := fun h0 => hX.transcendental (h0 ▸ isAlgebraic_zero)
+  have hu0 : u ≠ 0 := hX.u_ne_zero
   have hq : ∀ p : Fin C.r → ℤ, g (zMonomial C p) / zMonomial C p ∈ H := fun p =>
     map_div_mem_of_prod_zpow hHc hg hC.z_ne_zero hz p
   have hqu : ∀ q : ℤ, g (u ^ q) / u ^ q ∈ H := fun q => by
@@ -720,6 +720,25 @@ theorem image_chartHensel_subset (hC : IsMonomialChart L C)
   rintro _ ⟨x, hx, rfl⟩
   have := hle hx
   rwa [Subring.mem_map_equiv, RingEquiv.symm_symm] at this
+
+end IsExchangeCore
+
+namespace IsExchangeData
+
+variable {L : IntermediateField k (HahnSeries ℝ κ)}
+
+/-- One inclusion of the stability of the exchanged chart (`IsExchangeCore.image_chartHensel_subset`). -/
+theorem image_chartHensel_subset (hC : IsMonomialChart L C)
+    (hX : IsExchangeData L C u N ν h ζ w') {n : ℕ} {a : Fin n → HahnSeries ℝ κ}
+    {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (hg : IsIsometric g)
+    (hR : ∀ x ∈ C.ring, g x ∈ chartHensel (exchangeChart C u N ν h ζ w') a)
+    (hz : ∀ i, g (C.z i) / C.z i ∈ chartHensel (exchangeChart C u N ν h ζ w') a)
+    (hu : g u / u ∈ chartHensel (exchangeChart C u N ν h ζ w') a)
+    (ha : ∀ i, g (a i) ∈ chartHensel (exchangeChart C u N ν h ζ w') a) :
+    g '' chartHensel (exchangeChart C u N ν h ζ w') a ⊆
+        chartHensel (exchangeChart C u N ν h ζ w') a ∧
+      ∀ j, g (ζ j) / ζ j ∈ chartHensel (exchangeChart C u N ν h ζ w') a :=
+  hX.toCore.image_chartHensel_subset hC hg hR hz hu ha
 
 /-- Step 5 of the proof of Lemma V: let `g` be an isometric automorphism such that, for `g` and `g⁻¹`, the images of `R` and of the `a_i` lie in `H♭ = H(C♭, a)`, and the quotients `g^{±1}(z_i) / z_i` and `g^{±1}(u) / u` lie in `H♭`. Then `g` is stable at `C♭`. The images of the `a_i` are asked to lie in `H♭`, which holds when `g` fixes them. -/
 theorem isStableAt_of (hC : IsMonomialChart L C) (hX : IsExchangeData L C u N ν h ζ w')
