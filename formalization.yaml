@@ -107744,7 +107744,7 @@ status:
     - name: Singularity.LinkFrame.exists_isMaximalInFibre
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, maximal points of a level fibre: every level fibre contains a maximal point, by Zorn's lemma and compactness of the link. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, maximal points of a level fibre: every level fibre contains a maximal point, by the lemma of Zorn and compactness of the link. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.IsMaximalInFibre.flowGaussLink_eq
       kind: theorem
       status: proved
