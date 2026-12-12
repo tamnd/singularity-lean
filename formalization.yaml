@@ -105881,3 +105881,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the dichotomy for a homogeneous chart (comment 7649392215): Let D be graded, D_y of characteristic p, and a homogeneous chart of D_y for pi with the lifting property for all lifts of an absolute p-basis. Let tau be a log Taylor map for a log chart for pi with the lifting property, and Theta a scaled translation with constant term the identity and slope r / s, where r is nonzero, s is a nonzerodivisor and pi lies in the radicals of r and of s. If the Gauss value of Theta_k(f) at the monomial valuation of every positive form of the chart is at most the value of Tc_tau(J), for every f in J, then every coefficient of Theta maps the integral closure of Tc_tau(J) into itself. The proof splits on whether some fraction of nonzero degree lies outside the boundary ideal; otherwise the parameters and suitable lifts are fractions of degree 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.HasLogLifting.mapEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the transport along a ring isomorphism (comment 7649392215): If a log chart of a local ring R has the lifting property for lifts b, then the chart transported along a ring isomorphism psi from R to R'' has the lifting property for psi of b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.formIdeal_mapEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the transport along a ring isomorphism (comment 7649392215): The ideal J_lambda(t) of a log chart transported along a ring isomorphism psi is the image under psi of the ideal J_lambda(t) of the chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.level_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the transport along a ring isomorphism (comment 7649392215): If an element g'' lies in the ideal J_lambda''(t) of one chart exactly when g lies in the ideal J_lambda(t) of another, for every t, then the level of g'' along lambda'' equals the level of g along lambda. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.level_mapEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the transport along a ring isomorphism (comment 7649392215): The level of psi(g) along a form lambda for a log chart transported along a ring isomorphism psi is the level of g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.levelNorm_mapEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the transport along a ring isomorphism (comment 7649392215): The function 2^(-v_lambda) of a log chart transported along a ring isomorphism psi takes the same value at psi(g) as the function of the chart at g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.levelSeminorm_mapEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the transport along a ring isomorphism (comment 7649392215): For Noetherian local rings and a form lambda positive away from 0, the monomial valuation of a log chart transported along a ring isomorphism psi takes the same value at psi(g) as the monomial valuation of the chart at g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.gaussValue_taylorMapEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the transport along a ring isomorphism (comment 7649392215): If the seminorms v of R and v'' of R'' satisfy v''(psi(x)) = v(x) for a ring isomorphism psi, then the Gauss value for v'' of the Taylor map transported along psi at psi(f) is the Gauss value for v of the Taylor map at f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.seminormIdeal_map_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the transport along a ring isomorphism (comment 7649392215): If the seminorms v of R and v'' of R'' satisfy v''(psi(x)) = v(x) for a ring isomorphism psi, then the norm for v'' of the image of an ideal I is the norm of I for v. Axioms: propext, Classical.choice, Quot.sound.'
