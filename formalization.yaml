@@ -2359,6 +2359,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-7d-5a2 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". For an admissible tower with composite W^q and x_rho in K'', |x_rho|^q <= |sum_rho'' x_rho''^q z_rho''|, by (W''2) for the translates.'
+    - name: Singularity.Polydisc.unitNorm_le_of_matrix_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a3 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". If G = T(A) g for a square matrix A over a valued field F with entries of absolute value at most 1 and determinant of absolute value 1, and a ring map T into power series whose coefficients on x are at most |x|^q, then every common bound of the sup norms of the G_k bounds the sup norms of the g_s.'
+    - name: Singularity.Polydisc.IsContractiveEval.valuation_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a3 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". A contractive point has absolute value at most 1 on bounded series with integral coefficients.'
+    - name: Singularity.Model.LevelTower.surjective_valuation_Kj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a3 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". Over a large valued field, the absolute value of the field Kj of a level tower takes every value.'
+    - name: Singularity.Model.LevelTower.exists_orthonormal_KKj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a3 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". Finitely many members of KKj lie in the span over Kj of finitely many members e_i of KKj of absolute value 1 and orthonormal over Kj.'
+    - name: Singularity.Model.LevelTower.TaylorData.orthonormalStar
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a3 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". The orthonormality step over K''^q for bounded series, q = p^a: when the quotient coordinates form an Artin-Schreier tower, for y_b in KKj orthonormal over K''^q with |y_b| <= 1 and bounded series g_b over a big extension, the sup norm of sum_b g_b((tayj(u) - u)^q) tayj(y_b) is at least the sup norm of each g_s. The proof combines the regular case over Kj, the linear part of the translates of the tower and a minor of determinant of absolute value 1.'
+    - name: Singularity.Model.taylorDataOrthonormalPreserved
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a3 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". The step TaylorDataOrthonormalPreserved of item F26: Taylor data over a level model keep orthonormality, from orthonormalStar and orthonormalPreserved_of_star.'
     - name: Singularity.Polydisc.boxGroup
       kind: definition
       status: proved
