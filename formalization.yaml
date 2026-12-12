@@ -105197,6 +105197,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, row 3 of the plan for (O'') in the proof of Statement F (the removal of the poles in the descent on levels, Handbook Section 19.3). The roots of a nonzero H in the closed unit disc fall into finitely many residue classes with centres at distance 1 from each other, H is the product of monic factors Qc_j, one for each class, and a factor without roots in the closed unit disc, and every G_m has a partial fraction decomposition along the classes. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.gaussNorm_taylor_principalPart_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), the principal part in a residue class. Let a be a solution of beta(a) = beta(0) + lambda T^q e_i at a unit Gauss point T that lies within eps of G(T) / H(T), where beta has a line flow and is injective on the open unit polydisc of P. If H = Qc H_2 with Qc monic with its roots in the residue class D(c, 1^-) and H_2 without roots there, and G_m = A_m H_2 + E_m Qc with deg A_m < deg Qc, then the Taylor expansion of A_m at c has Gauss norm at most 2 L B eps at radius 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.startField
       kind: definition
       status: proved

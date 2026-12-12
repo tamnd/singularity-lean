@@ -6,6 +6,7 @@ import Singularity.Flows.Proof.Wound.AnisotropicNorm
 import Singularity.Flows.Proof.Wound.AnnulusNewton
 import Singularity.Flows.Proof.Wound.ArcExpansion
 import Singularity.Flows.Proof.Wound.ArtinSchreierDisc
+import Singularity.Flows.Proof.Wound.ClassEstimate
 import Singularity.Flows.Proof.Wound.ClassFractions
 import Singularity.Flows.Proof.Wound.Cocycle
 import Singularity.Flows.Proof.Wound.Defs
@@ -42,4 +43,6 @@ The `p`-basis pin of start data (re-cut item R6), that the images of an orthonor
 The flow of a line flow from a point of the open unit polydisc, and the truncations in each variable with cleared denominators with their values and their distance to the value of the series, used for the removal of the poles in (O'), are in `Proof/Wound/FlowPoint.lean`. The solutions on an annulus near a unit Gauss point, obtained from the cleared truncations by continuity of the Gauss norm in the radius and Newton's method at a generic point of a circle, are in `Proof/Wound/AnnulusNewton.lean`.
 
 The partial fractions over the residue classes of the closed unit disc used for the removal of the poles in (O'), with the orthogonality of the principal part in the Gauss norm and the decomposition of a polynomial along all residue classes of its roots at once, are in `Proof/Wound/ClassFractions.lean`.
+
+The bound on the principal part of an approximant in each residue class of the closed unit disc, from the solutions on an annulus, the flow through one of them and the injectivity of `β` on the open unit polydisc, is in `Proof/Wound/ClassEstimate.lean`.
 -/
