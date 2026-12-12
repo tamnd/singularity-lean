@@ -8,7 +8,7 @@ import Singularity.Frames.WallTranslationModel
 /-!
 # Flow units and the induction step on wall models
 
-This file proves Lemma B of the class correction step DS.4c of the plan for Statement P(a) (item PC.5c.2 of issue #1432). Let `q : X_T ⟶ X_S` restrict the cube frame `C` on `T = S ∪ {v}` to `C₀` on `S`, let `κ : K_S → K_T` be the map of function fields, `Λ` the Laurent map `T ↦ t_v`, and let `(D, y, e)` be a wall model of the stalk of `Z` at `z` over `ρ : Z ⟶ X_T`.
+This file proves Lemma B of the class correction step DS.4c of the plan for Statement P(a) (item PC.5c.2 of issue #1432). Let `q : X_T ⟶ X_S` restrict the cube frame `C` on `T = S ∪ {v}` to `C₀` on `S`, let `κ : K_S → K_T` be the map of function fields, `Λ` the Laurent map `T ↦ t_v`, and let `(D, y, e)` be a wall model of the stalk of `Z` at `z` over `ρ : Z ⟶ X_T`. These lemmas serve the uniform class ideal route of DS.4c: B1 rules out unit values of the rescaled flow coefficients `F_m`, and B2 holds for any map of wall models, in particular for blowups along the product of class ideals.
 
 **Flow units** (`LinkFrame.CubeFrame.IsWallModel.mem_unitDegrees_of_isUnit`). Let `θ_j` be a flow of `A_T` that preserves the grading: it acts on `K_S` through a flow `θ_i` of `A_S` and fixes `t_v`. Let `θ^Z` extend `θ_j` along a map `ι : K_T → K(Z)` compatible with the stalks, and let `g` generate the boundary of `A_T` at `ρ z`. If `κ t^d` is a fraction of `D` with a homogeneous denominator, and the rescaled coefficient `F = g^(N m) θ^Z_m(e(κ t^d))` is a unit of `𝒪_{Z,z}`, then `d` lies in the group `H_y` of weights of homogeneous units. Only grading preserving flows are covered. The translation of `t_v` is handled by the automatic bound on the link, as in the split of Lemma C.
 
