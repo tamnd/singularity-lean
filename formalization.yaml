@@ -105209,3 +105209,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, the shared step of (DS.4) and (G.4): if rho is a normalized blowup and the stalk of Z at z is log regular for the pullback of the cube boundary of X_T, every wall model D_y of that stalk has a homogeneous chart for the ideal that corresponds to the cube boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorData.IsTaylorMap.exists_oneUnits_unit_mul_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the Case A input at boundary sections (comment 7649392215): A Taylor map sends u e^a, with u a unit, to u e^a U with U a unit of constant coefficient 1, namely U = u^(-1) tau(u) times the product of the (1 + X_i)^(a_i). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorData.exists_oneUnits_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the Case A input at boundary sections (comment 7649392215): If a ring map sends x to x U with U a unit of constant coefficient 1, it sends x^n to x^n U^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.exists_oneUnits_of_le_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the Case A input at boundary sections (comment 7649392215): In prime characteristic p, a log Taylor map sends every g with P contained in the radical of (g) to g U with U a unit of constant coefficient 1, since g is a unit times a monomial by Lemma 9.1.8. This includes the case of a unit g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.pullbackIdealAt_cubeBoundary_le_radical_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the Case A input at boundary sections (comment 7649392215): The coordinate t_v is a boundary section for the cube boundary: the ideal pi_S O_{Z,z} = G prod t_w O_{Z,z} lies in t_v O_{Z,z}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.stalkMap_germ_coord_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the Case A input at boundary sections (comment 7649392215): The image of the coordinate t_v in O_{Z,z} is nonzero when Z is integral and the map to X_S is compatible with a map of function fields. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_oneUnits_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the Case A input at boundary sections (comment 7649392215): The input of Case A: for a log chart of O_{Z,z} for the cube boundary in prime characteristic and a log Taylor map tau, tau(G^N) = G^N U and tau(t_v) = t_v V with U and V units of constant coefficient 1, where G is the image of a generator of the boundary and t_v of a coordinate. Axioms: propext, Classical.choice, Quot.sound.'
