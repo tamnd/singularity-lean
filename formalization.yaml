@@ -106325,3 +106325,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma CB). Lemma CB6: ring automorphisms acting entrywise on square matrices are multiplicative. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.exists_factor_of_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, step (DS) at the scheme level, the factorization: on a normal integral Noetherian scheme with universally finite normalizations locally, for ideal sheaves I and J with nowhere dense supports, the normalized blowup along I J factors uniquely through the normalized blowup rho along I, and the factor is the normalized blowup along J O_Z. Proved from Proposition 6.2.5(3) (exists_iso_comp) and Theorem 6.2.4. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_factor_of_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, step (DS) at the scheme level, the factorization on a link frame: for ideal sheaves I and J with support in the boundary, the normalized blowup along I J factors uniquely through the normalized blowup along I, and the factor is the normalized blowup along J O_Z. Axioms: propext, Classical.choice, Quot.sound.'
