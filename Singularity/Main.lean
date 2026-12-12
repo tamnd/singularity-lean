@@ -534,6 +534,7 @@ import Singularity.Frames.CubeProductControl
 import Singularity.Scheme.NormalizedBlowupFactor
 import Singularity.Frames.WallFracModel
 import Singularity.Frames.FlowGauss
+import Singularity.Frames.ChainGauss
 
 /-!
 # The main line
