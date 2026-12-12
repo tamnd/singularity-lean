@@ -52,7 +52,6 @@ theorem exists_toLaurent_eq_of_isIntegral {F : Type*} [Field F] {z : F[T;T⁻¹]
   obtain ⟨p, hp⟩ := IsIntegrallyClosed.isIntegral_iff.1 hz'
   refine ⟨p, hι ?_⟩
   rw [← hp, ← LaurentPolynomial.algebraMap_eq_toLaurent, IsLocalization.lift_eq]
-  rfl
 
 attribute [local instance] Polynomial.algebra in
 /-- Let `A` be an integrally closed domain with fraction field `F`. A Laurent polynomial over `F`
