@@ -320,8 +320,8 @@ variable {K : Type u} [Field K] [Algebra k K] (v : Valuation K ℝ≥0)
   every `g ≠ 0` is approximated by an element of `K'` to within less than `|η(g)|^(p^e)`.
 * Action. `λ ∈ P₀` is nonzero. For every isometry `h` of `P` fixing `η(K)` and every point `x`
   of the curve bounded and close to the inclusion at which `D` has the value `t`, `|t| ≤ 1`,
-  there is another such point `x'` agreeing with `h ∘ x` on `η(K)` at which `D` has the value
-  `h(λ t) / λ`. -/
+  there is another such point `x'` at which `D` has the value `h(λ t) / λ` and which agrees with
+  `h ∘ x` on `η(K)` up to a uniform factor `c < 1`: `|x'(η(g)) - h(x(η(g)))| ≤ c |η(g)|`. -/
 structure CurveSetting where
   /-- The large field. -/
   P : Type u
@@ -377,7 +377,7 @@ structure CurveSetting where
   act : ∀ h : P ≃ₐ[k] P, IsIsometryFixing w (Set.range η) h → ∀ t : P, w t ≤ 1 →
     ∀ x : A →+* P, IsBoundedCloseToInclusion w K' A x → HasResidueFlowAt w D t x →
       ∃ x' : A →+* P, IsBoundedCloseToInclusion w K' A x' ∧
-        (∀ g, x' ⟨η g, mem_A g⟩ = h (x ⟨η g, mem_A g⟩)) ∧
+        (∃ c : ℝ≥0, c < 1 ∧ ∀ g, w (x' ⟨η g, mem_A g⟩ - h (x ⟨η g, mem_A g⟩)) ≤ c * w (η g)) ∧
           HasResidueFlowAt w D (h (lam * t) / lam) x'
 
 attribute [instance] CurveSetting.instField CurveSetting.instAlgebra CurveSetting.instCharP
