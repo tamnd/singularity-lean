@@ -107325,3 +107325,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a point of the link along one flow of the chain: the Gauss point along a flow lies in the level fibre of w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.perfHull
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). The perfect closure of a subfield E of Omega, read over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hensPerf
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). The hull E(alpha)^{perf,h} of a subfield E at a tuple alpha: the henselization of the perfect closure of E(alpha) in Omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.perfectField_perfHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). The perfect closure of a subfield of Omega is a perfect field when kappa is perfect of characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_hensPerf_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). The hull E(alpha)^{perf,h} is perfect when kappa is perfect: an element whose p-th power lies in the hull lies in the hull. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.henselization_hensPerf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). The hull is henselian: the henselization of E(alpha)^{perf,h} is itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.image_henselization_subset_of_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). An isometric automorphism g of Omega with g(F) contained in F'' maps the henselization of F into that of F''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.image_hensPerf_subset_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). An isometric automorphism that fixes k and maps E(alpha) into a hull E''(alpha'')^{perf,h} maps the hull of E at alpha into it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.image_hensPerf_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). An isometric automorphism that fixes k and alpha and maps E into the hull E(alpha)^{perf,h} maps the hull into itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.eqOn_hensPerf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). Two isometric automorphisms of Omega that agree on E(alpha) agree on the hull E(alpha)^{perf,h}, using only that the Frobenius of Omega is injective. The axioms are propext, Classical.choice and Quot.sound.'
