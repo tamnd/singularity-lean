@@ -107649,6 +107649,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item P9 of Lemma AB, Stage R of Lemma P0eta). R6. Stage R packaged: with dist(x_i, F) > 0, theta < 1 and D in N, there are a > 1 with a^(D+1) theta < 1 and beta_i in F with |x_i - beta_i| <= a dist(x_i, F) and dist(x_i - beta_i, F) = dist(x_i, F). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.matCoords
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, coordinates on matrices over kappa{tau}). G0-1. The coordinates on e x e matrices over kappa{tau}, for a twist acting as the p-th power: coordinate (j, (i, l)) of X is the coefficient of tau^j in X i l, and coordinate (j, (i1, i2)) of a product is the sum over l and j1 + j2 = j of X_(j1,(i1,l)) Y_(j2,(l,i2))^(p^j1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.matCoords_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, coordinates on matrices over kappa{tau}). The coordinate (j, (i, l)) of a matrix is the coefficient of tau^j in its entry (i, l). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.matCoords_degLE_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, coordinates on matrices over kappa{tau}). G0-2. A matrix has degree at most D in the coordinates exactly when every entry has tau-degree at most D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsorbingWord.matCoords_degMul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, coordinates on matrices over kappa{tau}). G0-3. The degree in the coordinates on matrices over kappa{tau} is subadditive. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.BethPoint.rpowPos_rpowPos_of_mul_eq_one
       kind: theorem
       status: proved
