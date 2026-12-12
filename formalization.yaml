@@ -107437,6 +107437,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC9, the good radius). A formal flow of L that is a translation along a coordinate y_j of a monomial chart of L, with |y_j| below the cap, has radius below the cap and is not tight at its radius, when trdeg_k kappa exceeds aleph_0 and #k. This generalizes the stated signature: no algebraic closedness of kappa and no finite generation of L are assumed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Chart.zwField
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). The subfield k(z, w, S) of Omega generated over k by the monomial coordinates z and the residue coordinates w of a chart D and a set S.'
+    - name: Singularity.Charts.Chart.ExtendsAlong
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). A chart C extends a chart D along a set S when C has the non-monomial coordinates y of D and the coordinates z and w of C lie in k(z_D, w_D, S).'
+    - name: Singularity.Charts.Chart.ExtendsAlong.toricChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). The toric refinement of a chart that extends D along S extends D along S: its coordinates z are Laurent monomials in those of the chart, and y and w are kept. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Chart.ExtendsAlong.gaussChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). The chart gaussChart C a of Case 1 of Proposition 13.2.4 extends D along S when C does and a lies in k(z_D, w_D, S): it adds a to z and keeps y and w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Chart.ExtendsAlong.gaussChartTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). The chart gaussChartTwo C a B of Case 2 of Proposition 13.2.4 extends D along S when C does and a lies in k(z_D, w_D, S): its coordinates z and its new coordinate w_0 are Laurent monomials in a and z, and it keeps y and the old w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hasLMWith_extendsAlong
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). If L is finitely generated over k and has LM, and b is a finite Gauss tuple over L with positive radii, then L(b) has LM with monomial charts that extend a monomial chart of L along the entries of b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsConfiguration.exists_extendsAlong
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). The field K0(T) of a configuration with isometric allowed automorphisms has a monomial chart that extends a monomial chart of K0 along T. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.BethPoint.rpowPos_rpowPos_of_mul_eq_one
       kind: theorem
       status: proved
