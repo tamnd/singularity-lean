@@ -64,6 +64,7 @@ import Singularity.Charts.Proof.BoundaryLaw
 import Singularity.Charts.Proof.FrobeniusTwist
 import Singularity.Charts.Proof.ColumnRank
 import Singularity.Charts.Proof.AuxGauss
+import Singularity.Charts.Proof.SkewDegree
 
 /-!
 # The proof of Statement C
@@ -132,4 +133,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.FrobeniusTwist`: Lemma FT of the cycle exclusion in Lemma AB (item P9). Over a perfect residue field `dist(U^{p^m}, L) = dist(U, L^{1/p^m})^{p^m}`, a letter keeps its total degree under the Frobenius twist, and the level `m` condition `(1 + ε)^{D+1} ϑ^{1/p^m} < 1` is the level `0` condition `((1 + ε)^{p^m})^{D+1} ϑ < 1`.
 * `Singularity.Charts.Proof.ColumnRank`: P2a of the rank bound. The algebraic hull `E^alg` of a subfield `E` of `Ω` and the separation radii `dist(z_i, E(z_j : j ≠ i)^alg)`. If `Ω` is large and `κ` algebraically closed, an element fixed by every isometric automorphism of `Ω` that fixes a subfield `M` with `trdeg_k M ≤ ℵ₀` has distance `0` from `M^alg`.
 * `Singularity.Charts.Proof.AuxGauss`: an auxiliary Gauss triple for the induction step of Statement C (item SC9). Over the field `K(a)` of a configuration there is a Gauss triple of radii `(r, 1/2, 1/2)` for each `r > 0`, and adjoining it keeps the corank, whether or not `r` lies in the divisible hull of the value group.
+* `Singularity.Charts.Proof.SkewDegree`: the degree in `τ` of a skew polynomial over `R{τ}`, for the window condition W0 and the frame lemma of the cycle exclusion in Lemma AB (item P9). The degree of a sum is at most the larger degree and that of a product at most the sum, with equality over a division ring; a polynomial of degree `n` is `c τ^n` plus lower terms with `c ≠ 0`; and a monoid acting on the coefficients by ring maps that commute with the twist acts by ring maps that keep the degree.
 -/
