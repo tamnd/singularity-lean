@@ -2271,6 +2271,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-7d-2a of the plan for the proof of Statement F. An Artin-Schreier tower of height r is the composite of an admissible tower with r Artin-Schreier steps, so (W''1) and (W''2) apply to it.'
+    - name: Singularity.Polydisc.unitNorm_le_unitNorm_sum_add_C_pow_mul_subst_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a1 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". A shifted Artin-Schreier step: for |pi| < 1, |c| <= 1 and bounded series H_s, the series sum_(s < p) (X_a + c)^s H_s(AS) is bounded with sup norm at least the sup norm of each H_s.'
+    - name: Singularity.Polydisc.towerSubst_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a1 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". For admissible towers l1 and l2, the composite of l1 ++ l2 is the composite of l1 after the composite of l2.'
+    - name: Singularity.Polydisc.frobeniusSteps
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a1 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". The Frobenius steps X_m -> X_m^p, as Artin-Schreier steps with pi = 0, on the variables of a list L.'
+    - name: Singularity.Polydisc.isAdmissibleTower_frobeniusSteps
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a1 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". The Frobenius steps form an admissible tower.'
+    - name: Singularity.Polydisc.towerSubst_frobeniusSteps
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a1 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". The composite of the Frobenius steps on L sends X_m to X_m^(p^k), with k the number of times m occurs in L.'
+    - name: Singularity.Polydisc.frobeniusTower
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a1 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". The tower of a Frobenius steps on each of the j variables.'
+    - name: Singularity.Polydisc.isAdmissibleTower_frobeniusTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a1 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". The Frobenius tower is admissible.'
+    - name: Singularity.Polydisc.towerSubst_frobeniusTower_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a1 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". After a Frobenius steps on each variable, the composite of an admissible tower is raised to the power p^a.'
+    - name: Singularity.Polydisc.translateFamily_pow_char_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a1 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". In characteristic p, the translates at a point of the p^a-th powers of a bounded family are the p^a-th powers of the translates.'
+    - name: Singularity.Polydisc.IsContractiveEval.unitNorm_le_sum_translate_towerMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-5a1 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels". (W''2) of Lemma W'' for the translates of a tower: for an admissible tower over P with composite Z and monomials beta_rho, a contractive point psi with values in a field of characteristic p, and bounded series g_rho, the sup norm of sum_rho g_rho(Z'') beta''_rho is at least the sup norm of each g_rho, where Z'' and beta''_rho are the translates of Z and beta_rho at psi.'
     - name: Singularity.Polydisc.boxGroup
       kind: definition
       status: proved

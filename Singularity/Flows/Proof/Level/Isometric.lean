@@ -56,6 +56,7 @@ import Singularity.Flows.Proof.Level.Isometric.TowerBase
 import Singularity.Flows.Proof.Level.Isometric.TowerDivision
 import Singularity.Flows.Proof.Level.Isometric.TowerFibre
 import Singularity.Flows.Proof.Level.Isometric.TowerMap
+import Singularity.Flows.Proof.Level.Isometric.TowerTranslate
 import Singularity.Flows.Proof.Level.Isometric.TowerTop
 import Singularity.Flows.Proof.Level.Isometric.Transcendence
 
