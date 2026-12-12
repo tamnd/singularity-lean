@@ -17,11 +17,11 @@ The file also fixes the vocabulary of the exchanged chart, which the chart part 
 ## Main results
 
 * `exists_exchangeBasis`: the lattice part of Lemma V. Its inputs are the independence and positivity of the orders of `z′`, `|u| < 1`, `N ≥ 1`, `gcd(N, ν) = 1` and `|ϖ| = 1`.
-* `IsMonomialChart.exists_isExchangeData`: the exchange data with `w♮ = w′`, when the residue of `ϖ` is separable over `k(res w′)`.
+* `IsMonomialChart.exists_isExchangeData`: the exchange data with `w♮ = w′`, when the residue of `ϖ` is separable over `k(res w′)`. The general case over a perfect field, with `w♮` taken from `w′` and `ϖ`, is `IsMonomialChart.exists_isExchangeData_of_perfectRing` in `Singularity.Charts.Proof.ChartExchangeResidue`.
 
 ## Choices
 
-The positivity of `ζ` is the weak form used by step 9 of the proof of Lemma V: the exponents of every `z′_i` lie in `ℕ`, those of `u` are at least `1`, and every `ζ_j` occurs in `z′_1 ⋯ z′_r`. The stronger form of the setting of Lemma V, with every `ord z′_i` of coordinates at least `1`, holds for the basis built here, but it is not part of `IsExchangeData`, so that other bases (such as the basis `(s, v)` of the mirror example) qualify. The lattice part does not use that `u` is transcendental over `F`. The case of an inseparable residue of `ϖ`, where `w♮` must contain `ϖ`, needs facts on `p`-bases and is not treated here.
+The positivity of `ζ` is the weak form used by step 9 of the proof of Lemma V: the exponents of every `z′_i` lie in `ℕ`, those of `u` are at least `1`, and every `ζ_j` occurs in `z′_1 ⋯ z′_r`. The stronger form of the setting of Lemma V, with every `ord z′_i` of coordinates at least `1`, holds for the basis built here, but it is not part of `IsExchangeData`, so that other bases (such as the basis `(s, v)` of the mirror example) qualify. The lattice part does not use that `u` is transcendental over `F`. The case of an inseparable residue of `ϖ`, where `w♮` must contain `ϖ`, is treated in `Singularity.Charts.Proof.ChartExchangeResidue`.
 -/
 
 universe u

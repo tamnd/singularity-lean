@@ -99532,7 +99532,7 @@ status:
     - name: Singularity.Charts.IsMonomialChart.exists_isExchangeData
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the exchange data of Lemma V with residue coordinates w-natural = w, when the residue of varpi is separable over k(res w); the inseparable case, where w must contain varpi, waits for facts on p-bases. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: the exchange data of Lemma V with residue coordinates w-natural = w, when the residue of varpi is separable over k(res w); the general case over a perfect field is exists_isExchangeData_of_perfectRing. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsExchangeData
       kind: definition
       status: proved
@@ -99553,6 +99553,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V, residue part in the inseparable case (comment 7629049511), the form for a subfield: if every element of E is separable over k(rho) and lambda is algebraic over E, then for some exchange w-natural every element of k(E, lambda) is separable over k(w-natural). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_isResidueMinpoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), residue part: for a monomial chart C of L, s(L(u)) = s(L) and |varpi| = 1, a residue polynomial h of varpi exists: a monic lift to R[T] of the minimal polynomial of the residue of varpi over the residue field of R. The comment also assumes u transcendental and rr(L(u)) = rr(L); the proof does not use them. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.isSeparable_residue_of_derivative
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), residue part: if h is a residue polynomial of varpi with |varpi| = 1 and the derivative of h of absolute value 1 at varpi, the residue of varpi is separable over k(res w). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_isExchangeData_of_perfectRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), residue part: over a perfect field k of characteristic p, the exchange data of Lemma V hold with residue coordinates taken from w and varpi, with no separability hypothesis, from the residue exchange for a subfield. Perfectness is needed: for k = F_p(t), s = 0 and residue t^(1/p) the statement fails. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exchangeUnit_eq_adjMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), residue part: varpi = u^N / z^nu is the Laurent monomial (u, z)^(N, -nu) of Proposition 13.2.3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isSeparable_trans_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V, residue part (comment 7629049511): transitivity of separability for intermediate fields F <= E, when every element of E is separable over F. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsExchangeData.isMonomialChart
       kind: theorem
       status: proved
