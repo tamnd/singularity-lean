@@ -53,7 +53,7 @@ theorem rpowPos_rpowPos_of_mul_eq_one (w : BethPoint X) {a b : ℝ} (ha : 0 < a)
   congr 1
   ext g
   change (s g ^ a) ^ b = s g
-  rw [← Real.rpow_mul (apply_nonneg _ _), h, Real.rpow_one]
+  exact (Real.rpow_mul (apply_nonneg s g) a b).symm.trans (by rw [h, Real.rpow_one]; rfl)
 
 /-- `(w^a)^b = w` when `a b = 1`, for `a ≤ 1`. -/
 theorem rpow_rpowPos_of_mul_eq_one (w : BethPoint X) {a b : ℝ} (ha : 0 < a) (ha1 : a ≤ 1)
@@ -63,7 +63,7 @@ theorem rpow_rpowPos_of_mul_eq_one (w : BethPoint X) {a b : ℝ} (ha : 0 < a) (h
   congr 1
   ext g
   change (s g ^ a) ^ b = s g
-  rw [← Real.rpow_mul (apply_nonneg _ _), h, Real.rpow_one]
+  exact (Real.rpow_mul (apply_nonneg s g) a b).symm.trans (by rw [h, Real.rpow_one]; rfl)
 
 end BethPoint
 
@@ -181,18 +181,16 @@ theorem Restricts.centreHasHomChart [Fact p.Prime] [CharP k p] (hk : IsFFiniteFi
       rw [laurentMap_C_mul_T, map_one, one_mul, zpow_one]
       exact Scheme.algebraMap_germ_eq_germToFunctionField _ _ _)
   have hp : ((p : ℕ) : Localization.AtPrime y) = 0 := by
-    rw [← map_natCast e.symm, natCast_eq_zero_stalk k (ρ ≫ C.frame.toBase) w'.centre, map_zero]
+    have h0 := congrArg e.symm (natCast_eq_zero_stalk (p := p) k (ρ ≫ C.frame.toBase) w'.centre)
+    rwa [map_natCast, map_zero] at h0
   have hrad : (pullbackIdealAt ρ C.cubeBoundary w'.centre).comap e ≤
-      (Ideal.span {e.symm (ρ.stalkMap w'.centre
-        (C.frame.X.presheaf.germ ⊤ (ρ w'.centre) trivial (C.coord v)))}).radical := by
-    intro x hx
-    obtain ⟨m, hm⟩ := C.pullbackIdealAt_cubeBoundary_le_radical_coord ρ w'.centre v
-      (Ideal.mem_comap.1 hx)
-    obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.1 hm
-    exact ⟨m, Ideal.mem_span_singleton'.2
-      ⟨e.symm c, by rw [← map_mul, hc, map_pow, RingEquiv.symm_apply_apply]⟩⟩
+      (Ideal.span {frac D y 1 1}).radical := by
+    refine (Ideal.comap_mono (C.pullbackIdealAt_cubeBoundary_le_radical_coord ρ w'.centre v)).trans
+      (le_of_eq ?_)
+    rw [Ideal.comap_radical, ← Ideal.map_symm, Ideal.map_span, Set.image_singleton]
+    exact congrArg (fun g => (Ideal.span {g}).radical) hg
   obtain ⟨μ, t, ht⟩ := Ch.chart.exists_eq_unit_mul_mono hp hrad
-  rw [hg, Ch.mono_eq] at ht
+  rw [Ch.mono_eq] at ht
   have hd := sub_mem_unitDegrees hW.isGraded h11 (Ch.isFrac_coef t) one_ne_zero ht
   rw [hn] at hd
   refine ⟨t, t.2, ?_⟩
@@ -219,9 +217,8 @@ theorem Restricts.gaussLink_mem_cubeLink (hq : C.Restricts C₀ q) {w : C₀.fra
     rw [← hq.restrictLink_gaussLink w hσ₀ hσ₁, coordNorm_restrictLink hq _ ⟨v', hv'⟩ v'.2] at h
     exact h
   · have hvv : (v' : Patching.Var) = v := by
-      have h := v'.2
-      rw [hT, Finset.mem_insert] at h
-      exact h.resolve_right hv'
+      have h : (v' : Patching.Var) ∈ insert (v : Patching.Var) S := hT ▸ v'.2
+      exact (Finset.mem_insert.1 h).resolve_right hv'
     rw [hq.coordNorm_gaussLink w hv' hσ₀ hσ₁, hvv]
     exact hσ
 
