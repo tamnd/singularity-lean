@@ -103793,6 +103793,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-isom-tight, Lemma B). Volume 10, Section 21.3: if axis a of a formal action is strict at rho, D_(e_a) D_((n-1) e_a) = n D_(n e_a) for n >= 1 and the pure terms of Theta(h) along a are at most B > 0, then D_(n e_a)(h) rho_a^n < B for every n >= 1 that is a unit of kappa. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.cast_choose_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, input (Add-T) of the column law on the non-tight block II). Lucas at the lowest digit: C(p^j m, p^j) = m in characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_choose_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, input (Add-T) of the column law on the non-tight block II). An n at least 1 that is not a power of p has a split n = q + (n - q) with 1 <= q < n and C(n, q) non-zero in characteristic p, with q = p^j at the lowest non-zero base p digit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.absVal_coeff_single_eq_of_hasse
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, input (Add-T) of the column law on the non-tight block II). The pure term D_{n e_a}(h) has the absolute value of D_{q e_a}(D_{(n-q) e_a}(h)) when the pure terms compose by C(n, q) and C(n, q) is non-zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.coeff_single_lt_of_strictAxis_hasse
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, input (Add-T) of the column law on the non-tight block II). (Add-T), strict form. For a strict axis a whose pure terms compose by D_{q e_a} D_{(n-q) e_a} = C(n, q) D_{n e_a}, the pure term D_{n e_a}(h) rho_a^n is strictly below any bound B > 0 on the pure terms of degree at least 1, for every n at least 1 that is not a power of p. The pure terms at powers of p enter only through the bound and are not claimed strict. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.coeff_single_le_of_strictAxis_hasse
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, input (Add-T) of the column law on the non-tight block II). (Add-T), with a gap theta: under the same composition law, the pure terms of non-p-power degree are at most theta B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalAction.coeff_single_lt_of_margin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of Lemma AB, input (Add-T) of the column law on the non-tight block II). (Add-T), with a margin: if the pure terms are bounded by B (1 + eta)^(D + 1), the pure terms of non-p-power degree are strictly below B, under the explicit hypothesis theta (1 + eta)^(D + 1) < 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.absVal_push_comp_iff_sameType
       kind: theorem
       status: proved
