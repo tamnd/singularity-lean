@@ -471,6 +471,7 @@ import Singularity.Frames.NonValuativePatching
 import Singularity.Frames.FrameGluingSum
 import Singularity.Frames.FrameGluingStep
 import Singularity.Frames.CoordRefinement
+import Singularity.Frames.CentreHomChart
 import Singularity.Frames.FrameSliceCoeff
 import Singularity.Frames.FrameSliceGauss
 import Singularity.Frames.FrameSliceStable
