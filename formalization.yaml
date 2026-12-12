@@ -108289,6 +108289,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, a tight step has delta 1: if b in F = G^alg is a closest point of F to w, with w not in F, then delta of F(w)^alg over F is 1, as w - b is a Gauss element of radius |w - b| > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.trdeg_adjoinOne_lt_aleph0
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, L(y) has finite transcendence degree over k when L does. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta_algHull_adjoinOne_eq_zero_of_not_attained
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, C0, a non-tight step has delta 0: if the distance of x from F = G^alg is not attained, the immediate hull of x brings every nonzero element of F(x)^alg strictly closer to F, so delta of F(x)^alg over F is 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta_algHull_adjoinOne_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, C2, every one-element step has delta at most 1: delta of F(w)^alg over F = G^alg is 0 for w in F or w non-tight, and 1 for w tight. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.forall_distance_lt_of_pair
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, R0(a): if x is non-tight over G(w)^alg and w, not in G(x)^alg, has a closest point in G(x)^alg, then x is non-tight over G^alg, by counting delta along the two towers from G^alg to G(x, w)^alg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isClosest_algHull_of_pair
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, R0, the pair lemma: if x is non-tight over G(w)^alg and w, not in G(x)^alg, has a closest point in G(x)^alg, then w has a closest point of G(x)^alg that lies in G^alg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.forall_distance_lt_adjoinOne_of_witness_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, R1(b): if x is non-tight over G^alg, w is nonzero with witness 0 over G^alg and x is not in G(w)^alg, then x is non-tight over G(w)^alg. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsExchangeCore
       kind: structure
       status: proved
