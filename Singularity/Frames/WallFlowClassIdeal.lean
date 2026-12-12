@@ -3,31 +3,43 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Algebra.IntegralClosurePow
+import Singularity.Frames.ClassBlowup
 import Singularity.Frames.ClassIdeal
 import Singularity.Frames.WallClassZero
 import Singularity.Frames.WallTranslationModel
 
 /-!
-# The flow ideal of a block of free parameters
+# The flows preserve the class ideals
 
 This file proves Lemma C of the route for item DS.4c of issue #1432. Let `X_T → X_S` restrict the
-cube frame `A_T` to `A_S` with `T = S ∪ {v}`, let `e : D_y ≅ 𝒪_{Z,z}` be a wall model of a stalk
-of `Z` over `X_T`, and let `Ch` be a homogeneous chart of `D_y` for the cube boundary, with free
-parameters `z_l = ζ_l t^{d_l}`. Let `H_y` be the group of weights of homogeneous units, and let `B`
-be a set of free parameters whose weights are all `≡ d₀ mod H_y`, such that `d_l ∈ H_y` for every
-`l ∉ B`. Then there is a finite set `M` of monomials `e^a` with `deg a ≡ d₀ mod H_y` such that, for
-every chain flow `θ_i` of `A_T` that preserves the grading and every `k ∈ B`, each coefficient
-`g^{N j} θ_{i,j}(z_k)` that lies in `D_y` lies in the ideal `(z_l : l ∈ B) + (e^a : a ∈ M)`, so
-also in its integral closure (`Restricts.exists_flowBlockIdeal`). The case `B = {l}` is the form
-for one free parameter (`Restricts.exists_flowMonoIdeal`).
+cube frame `A_T` to `A_S` with `T = S ∪ {v}`, and let `e : D_y ≅ 𝒪_{Z,z}` be a wall model of a stalk
+of `Z` over `X_T`. Let `H_y` be the group of weights of homogeneous units of `D_y`. For a weight
+`d₀`, the class ideal `I_{d₀}` of `D_y` is spanned by the homogeneous elements of class `d₀`, the
+fractions `κ t^d` with `d ≡ d₀ mod H_y` (`WallQuotient.classIdealAt`). Let `θ_i` be a chain flow
+of `A_T` that preserves the grading. Then for every fraction `f = κ t^n` with `n ≡ d₀ mod H_y`, each
+coefficient `g^{N j} θ_{i,j}(f)` that lies in `D_y` lies in `I_{d₀}`, so also in its integral
+closure (`Restricts.flow_mem_integralClosure_classIdealAt`). In particular this holds for every
+free parameter `z_k` of a homogeneous chart with `d_k ≡ d₀ mod H_y`
+(`Restricts.flow_param_mem_integralClosure_classIdealAt`). The generators of `I_{d₀}` are such
+fractions, so `I_{d₀}` passes the integral closure test for the flows.
 
-A block is needed in general: a flow can move a bad parameter to another bad parameter of the same
-class, as `y₂ ∂/∂y₁ - y₁ ∂/∂y₂` does. The block need not be closed under the flows for the
-statement, and `j = 0` is allowed.
+This is the class ideal step of the uniform product route: the ideal that is lifted is a product of
+class ideals, the same at every point of the link, and each class ideal is closed under the flows by
+weight. It is not a correction at one point of the link.
 
-The parameters need not be bad. If `d₀ ∈ H_y`, the set `M = {0}` is allowed, since `e^0 = 1` and
-`deg 0 - d₀ = -d₀ ∈ H_y`, and then the ideal is the unit ideal. If `d₀ ∉ H_y`, no `a` with `e^a` a
-unit is allowed, so the ideal lies in the maximal ideal and the statement has content.
+No closure condition on a set of parameters is needed, and `j = 0` is allowed. If `d₀ ∈ H_y`,
+then `I_{d₀}` contains `1`, a fraction of weight `0`, and is the unit ideal. If `d₀ ∉ H_y`, every
+generator is a non-unit, so `I_{d₀}` lies in the maximal ideal and the statement has content.
+
+## The block form
+
+Let `Ch` be a homogeneous chart of `D_y` with free parameters `z_l = ζ_l t^{d_l}`, and let `B` be a
+set of free parameters with `d_k ≡ d₀ mod H_y` for `k ∈ B` and `d_l ∈ H_y` for `l ∉ B`. Then
+`I_{d₀} = (z_l : l ∈ B) + (e^a : a ∈ M)` for a finite set `M` of monomials with
+`deg a ≡ d₀ mod H_y` (`WallQuotient.HomChart.exists_finset_classIdealAt`). So the block form of
+Lemma C is the special case in which every free parameter outside `B` is good. The block form alone
+does not drive the refinement: when two bad parameters of different classes feed each other under
+the flows, no ideal of this shape is closed under them, while every class ideal is.
 
 ## The flows covered
 
@@ -40,44 +52,43 @@ bound for the lifted ideal holds on the link because `|t_v| ≥ e^{-N_v}` there.
 
 The flow lift (`IsIntegralFlow.flow_lift`) is not used, and neither are the chain conditions or the
 stability of the centre: the coefficients are assumed to lie in `D_y`, which is what the flow lift
-gives.
+gives. A general element of `I_{d₀}` is a sum `∑ a_i f_i` of multiples of generators; the flows of
+such sums are left to the Leibniz rule and are not treated here.
 
 ## The proof
 
-**Algebra** (`WallQuotient.HomChart.frac_mem_flowIdeal`). Let `κ t^d` be a fraction of `D` with a
-homogeneous denominator outside `y`, with `d ≡ d₀ mod H_y`. Write `G = e^a P` with `P` a product
-of the free parameters `z_l`, `l ∉ B`. By induction on `n`, if `κ t^d` is a fraction with
-`d + deg a ≡ d₀ mod H_y`, then `κ t^d G` lies in `(z_l : l ∈ B) + (e^a : deg a ≡ d₀) + G 𝔪^n`. If
-`κ t^d` is a unit, then `d ∈ H_y`, so `deg a ≡ d₀` and `e^a` is a generator. Otherwise `κ t^d`
-lies in the maximal ideal, which is generated by the monomials `e^b` with `b ≠ 0` and the free
-parameters, so `κ t^d = ∑ κ_i t^{d_i} μ_i t^{d - d_i}` (`WallQuotient.exists_expansion`). The
-term of `z_l` with `l ∈ B` lies in the ideal. The term of `e^b` is `μ t^{d - deg b} e^{a + b} P`
-and the term of `z_l` with `l ∉ B` is `μ t^{d - d_l} e^a (P z_l)`. Both satisfy the congruence,
-since `d_l ∈ H_y`, and gain a factor from `𝔪`. The Krull intersection theorem in the Noetherian
-local ring `D_y` gives the claim. The ideal is finitely generated, so finitely many of the `e^a`
-generate it.
-
 **Homogeneity** (`LinkFrame.CubeFrame.Restricts.frac_of_flow`). Under the Laurent map `T ↦ t_v`,
 the flow `θ_i` maps `κ t_v^n` to `θ^S(κ) t_v^n`, so its `j`-th coefficient at a fraction
-`κ t^n` is the fraction `θ^S_j(κ) t^n` (`WallQuotient.isFrac_of_map_eq`).
+`κ t^n` is the fraction `θ^S_j(κ) t^n` of the same weight (`WallQuotient.isFrac_of_map_eq`).
 
-**The scale** (`LinkFrame.CubeFrame.Restricts.exists_flowBlockIdeal_mem`). The boundary of `A_T`
-at `ρ z` is generated by the image of a generator `g₀` of the boundary of `A_S`, which has degree
-`0`. A generator `g` differs from it by a unit, which does not change ideal membership.
+**The scale** (`LinkFrame.CubeFrame.Restricts.flow_mem_classIdealAt`). The boundary of `A_T` at
+`ρ z` is generated by the image of a generator `g₀` of the boundary of `A_S`, which has weight `0`.
+A generator `g` differs from it by a unit, which does not change ideal membership.
+
+**The block form** (`WallQuotient.HomChart.frac_mem_flowIdeal`). Let `κ t^d` be a fraction with
+`d ≡ d₀ mod H_y`. Write `G = e^a P` with `P` a product of the free parameters `z_l`, `l ∉ B`. By
+induction on `n`, if `κ t^d` is a fraction with `d + deg a ≡ d₀ mod H_y`, then `κ t^d G` lies in
+`(z_l : l ∈ B) + (e^a : deg a ≡ d₀) + G 𝔪^n`. If `κ t^d` is a unit, then `d ∈ H_y`, so
+`deg a ≡ d₀` and `e^a` is a generator. Otherwise `κ t^d` lies in the maximal ideal, which is
+generated by the monomials `e^b` with `b ≠ 0` and the free parameters, so
+`κ t^d = ∑ κ_i t^{d_i} μ_i t^{d - d_i}` (`WallQuotient.exists_expansion`). The term of `z_l` with
+`l ∈ B` lies in the ideal. The term of `e^b` is `μ t^{d - deg b} e^{a + b} P` and the term of `z_l`
+with `l ∉ B` is `μ t^{d - d_l} e^a (P z_l)`. Both satisfy the congruence, since `d_l ∈ H_y`, and
+gain a factor from `𝔪`. The Krull intersection theorem in the Noetherian local ring `D_y` gives the
+claim. The ideal is finitely generated, so finitely many of the `e^a` generate it.
 
 ## Main results
 
-* `Singularity.WallQuotient.HomChart.frac_mem_flowIdeal`: a fraction of weight `≡ d₀` lies in
-  `(z_l : l ∈ B) + (e^a : deg a ≡ d₀ mod H_y)`.
-* `Singularity.WallQuotient.HomChart.exists_finset_flowIdeal`: finitely many monomials generate it.
+* `Singularity.WallQuotient.classIdealAt`: the class ideal `I_{d₀}` of `D_y`.
 * `Singularity.LinkFrame.CubeFrame.Restricts.frac_of_flow`: a flow that preserves the grading maps
   fractions to fractions of the same weight.
-* `Singularity.LinkFrame.CubeFrame.Restricts.exists_flowBlockIdeal_mem`: Lemma C, membership in
-  the ideal.
-* `Singularity.LinkFrame.CubeFrame.Restricts.exists_flowBlockIdeal`: Lemma C, membership in the
-  integral closure.
-* `Singularity.LinkFrame.CubeFrame.Restricts.exists_flowMonoIdeal`: Lemma C for one free
-  parameter.
+* `Singularity.LinkFrame.CubeFrame.Restricts.flow_mem_classIdealAt`: Lemma C, membership in
+  `I_{d₀}`.
+* `Singularity.LinkFrame.CubeFrame.Restricts.flow_mem_integralClosure_classIdealAt`: Lemma C,
+  membership in the integral closure of `I_{d₀}`.
+* `Singularity.LinkFrame.CubeFrame.Restricts.flow_param_mem_integralClosure_classIdealAt`: Lemma C
+  for a free parameter of a homogeneous chart.
+* `Singularity.WallQuotient.HomChart.exists_finset_classIdealAt`: the block form of `I_{d₀}`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
@@ -107,13 +118,25 @@ open LaurentPolynomial
 
 variable {F : Type*} [Field F] {D : Subring F[T;T⁻¹]} {y : Ideal D} [y.IsPrime]
 
+variable (D y) in
+/-- The class ideal `I_{d₀}` of `D_y`: spanned by the homogeneous elements of class `d₀`, the
+fractions `κ t^d` with `d ≡ d₀ mod H_y`. -/
+noncomputable def classIdealAt (d₀ : ℤ) : Ideal (Localization.AtPrime y) :=
+  Ideal.span {f | ∃ (κ : F) (d : ℤ), IsFrac D y κ d ∧ d - d₀ ∈ unitDegrees D y ∧ frac D y κ d = f}
+
+/-- A fraction `κ t^d` with `d ≡ d₀ mod H_y` lies in the class ideal `I_{d₀}`. -/
+theorem frac_mem_classIdealAt {κ : F} {d d₀ : ℤ} (h : IsFrac D y κ d)
+    (hd : d - d₀ ∈ unitDegrees D y) : frac D y κ d ∈ classIdealAt D y d₀ :=
+  Ideal.subset_span ⟨κ, d, h, hd, rfl⟩
+
 namespace HomChart
 
 variable {π : Ideal (Localization.AtPrime y)} (Ch : HomChart D y π)
 
 /-- The flow ideal `(z_l : l ∈ B) + (e^a : deg a ≡ d₀ mod H_y)` of `D_y` of a set `B` of free
 parameters and a weight `d₀`. -/
-def flowIdeal (B : Set (Fin Ch.chart.dim)) (d₀ : ℤ) : Ideal (Localization.AtPrime y) :=
+noncomputable def flowIdeal (B : Set (Fin Ch.chart.dim)) (d₀ : ℤ) :
+    Ideal (Localization.AtPrime y) :=
   Ideal.span (Ch.chart.param '' B ∪ Ch.chart.mono '' {a | Ch.deg a - d₀ ∈ unitDegrees D y})
 
 /-- A fraction in the maximal ideal of `D_y` is a sum of the generators `e^b`, `b ≠ 0`, and `z_l`
@@ -130,10 +153,6 @@ theorem frac_eq_sum (hD : IsGraded D) {κ : F} {d : ℤ} (h : IsFrac D y κ d)
   refine ⟨S, μ, hμ, ?_⟩
   rw [frac_sum S fun i => ((Ch.isFrac_gen i).mul (hμ i)).of_eq rfl (hd i)]
   exact Finset.sum_congr rfl fun i _ => frac_mul_of_eq (Ch.isFrac_gen i) (hμ i) (hd i)
-
-theorem param_mem_maximalIdeal (l : Fin Ch.chart.dim) :
-    Ch.chart.param l ∈ maximalIdeal (Localization.AtPrime y) :=
-  Ch.chart.maximalIdeal_eq ▸ Ideal.mem_sup_right (Ideal.subset_span ⟨l, rfl⟩)
 
 theorem mono_mem_maximalIdeal {a : Ch.chart.monoid} (ha : a ≠ 0) :
     Ch.chart.mono a ∈ maximalIdeal (Localization.AtPrime y) :=
@@ -231,22 +250,53 @@ theorem exists_finset_flowIdeal [IsNoetherianRing (Localization.AtPrime y)]
     ∃ M : Finset Ch.chart.monoid, (∀ a ∈ M, Ch.deg a - d₀ ∈ unitDegrees D y) ∧
       Ideal.span (Ch.chart.param '' B ∪ Ch.chart.mono '' M) = Ch.flowIdeal B d₀ := by
   classical
-  set C := {a : Ch.chart.monoid | Ch.deg a - d₀ ∈ unitDegrees D y}
+  set Cl := {a : Ch.chart.monoid | Ch.deg a - d₀ ∈ unitDegrees D y}
   obtain ⟨s, hs, hspan⟩ := (Submodule.fg_span_iff_fg_span_finset_subset
-    (Ch.chart.param '' B ∪ Ch.chart.mono '' C)).mp (IsNoetherian.noetherian _)
-  have hsub : ((s.filter (· ∈ Ch.chart.mono '' C) : Finset _) : Set _) ⊆ Ch.chart.mono '' C :=
+    (Ch.chart.param '' B ∪ Ch.chart.mono '' Cl)).mp
+    (IsNoetherian.noetherian (R := Localization.AtPrime y) (M := Localization.AtPrime y) _)
+  have hsub : ((s.filter (· ∈ Ch.chart.mono '' Cl) : Finset _) : Set _) ⊆ Ch.chart.mono '' Cl :=
     fun x hx => (Finset.mem_filter.mp hx).2
   obtain ⟨M, hMC, hMs⟩ := Finset.subset_set_image_iff.mp hsub
   refine ⟨M, fun a ha => hMC ha, le_antisymm (Ideal.span_mono
     (Set.union_subset_union_right _ (Set.image_mono hMC))) ?_⟩
   rw [flowIdeal, Ideal.span, hspan]
   refine Submodule.span_le.mpr fun x hx => ?_
-  by_cases hxC : x ∈ Ch.chart.mono '' C
-  · have hx' : x ∈ s.filter (· ∈ Ch.chart.mono '' C) := Finset.mem_filter.mpr ⟨hx, hxC⟩
+  by_cases hxC : x ∈ Ch.chart.mono '' Cl
+  · have hx' : x ∈ s.filter (· ∈ Ch.chart.mono '' Cl) := Finset.mem_filter.mpr ⟨hx, hxC⟩
     rw [← hMs, Finset.mem_image] at hx'
     obtain ⟨a, ha, rfl⟩ := hx'
     exact Ideal.subset_span (Set.mem_union_right _ ⟨a, ha, rfl⟩)
   · exact Ideal.subset_span (Set.mem_union_left _ ((hs hx).resolve_right hxC))
+
+
+/-- **The block form of the class ideal.** Let `D` be graded and Noetherian, `Ch` a homogeneous
+chart of `D_y`, and `B` a set of free parameters with `d_k ≡ d₀ mod H_y` for `k ∈ B` and
+`d_l ∈ H_y` for `l ∉ B`. Then the class ideal `I_{d₀}` is the flow ideal of `B` and `d₀`. -/
+theorem classIdealAt_eq_flowIdeal [IsNoetherianRing D] (hD : IsGraded D)
+    (B : Set (Fin Ch.chart.dim)) {d₀ : ℤ} (hB : ∀ k ∈ B, Ch.dz k - d₀ ∈ unitDegrees D y)
+    (hgood : ∀ l ∉ B, Ch.dz l ∈ unitDegrees D y) :
+    classIdealAt D y d₀ = Ch.flowIdeal B d₀ := by
+  refine le_antisymm (Ideal.span_le.mpr ?_) (Ideal.span_le.mpr ?_)
+  · rintro _ ⟨κ, d, h, hd, rfl⟩
+    exact Ch.frac_mem_flowIdeal hD B hgood hd h
+  · rintro _ (⟨k, hk, rfl⟩ | ⟨a, ha, rfl⟩)
+    · rw [Ch.param_eq]
+      exact frac_mem_classIdealAt (Ch.isFrac_free k) (hB k hk)
+    · rw [Ch.mono_eq]
+      exact frac_mem_classIdealAt (Ch.isFrac_coef a) ha
+
+/-- **The block form of the class ideal, with finitely many monomials.** Under the hypotheses of
+`classIdealAt_eq_flowIdeal`, there is a finite set `M` of elements `a` with `deg a ≡ d₀ mod H_y`
+such that `I_{d₀} = (z_l : l ∈ B) + (e^a : a ∈ M)`. If `d₀ ∈ H_y`, the set `M = {0}` is allowed. -/
+theorem exists_finset_classIdealAt [IsNoetherianRing D] (hD : IsGraded D)
+    (B : Set (Fin Ch.chart.dim)) {d₀ : ℤ} (hB : ∀ k ∈ B, Ch.dz k - d₀ ∈ unitDegrees D y)
+    (hgood : ∀ l ∉ B, Ch.dz l ∈ unitDegrees D y) :
+    ∃ M : Finset Ch.chart.monoid, (∀ a ∈ M, Ch.deg a - d₀ ∈ unitDegrees D y) ∧
+      Ideal.span (Ch.chart.param '' B ∪ Ch.chart.mono '' M) = classIdealAt D y d₀ := by
+  have : IsNoetherianRing (Localization.AtPrime y) :=
+    IsLocalization.isNoetherianRing y.primeCompl _ inferInstance
+  rw [Ch.classIdealAt_eq_flowIdeal hD B hB hgood]
+  exact Ch.exists_finset_flowIdeal B d₀
 
 end HomChart
 
@@ -315,172 +365,142 @@ theorem Restricts.frac_of_flow (hq : C.Restricts C₀ q)
     rw [hL, RingHom.comp_apply, laurentMap_C_mul_T]
   exact WallQuotient.isFrac_of_map_eq hD hΨ hΛ hx
 
-/-- **The flow ideal of a block, membership in the ideal** (Lemma C of the route for item DS.4c of
-issue #1432). Let `X_T → X_S` restrict `A_T` to `A_S` with `T = S ∪ {v}`, let `e : D_y ≅ 𝒪_{Z,z}`
-be a wall model and `Ch` a homogeneous chart of `D_y` for the cube boundary. Let `B` be a set of
-free parameters whose weights are all `≡ d₀ mod H_y`, such that every free weight `d_l` with
-`l ∉ B` lies in `H_y`. Then there is a finite set `M` of monomials `e^a` with `deg a ≡ d₀ mod H_y`
-such that the following holds. Let `θ_i` be a chain flow of `A_T` that maps `κ(K_S)` into
-`κ(K_S)⟦X⟧` along `θ^S` and fixes `t_v` (a flow of `A`, or the translation of `t_u` with
-`u ∈ S`), let `θ^Z` extend it along `ι`, and let `g` generate the boundary of `A_T` at `ρ z`. Then
-for every `k ∈ B` and every `j`, every `F ∈ D_y` that maps to `g^{N j} θ^Z_j(z_k)` lies in
-`(z_l : l ∈ B) + (e^a : a ∈ M)`.
+/-- **A generator of the boundary from the smaller frame.** If `X_T → X_S` restricts `A_T` to
+`A_S` and `g` generates the boundary of `A_T` at `x`, then `g u` is the image of a germ `g₀` at
+`q x` for a unit `u`. -/
+theorem Restricts.exists_mul_unit_eq_boundary (hq : C.Restricts C₀ q) (x : C.frame.X)
+    {g : C.frame.X.presheaf.stalk x} (hg : stalkIdeal C.frame.boundary x = Ideal.span {g}) :
+    ∃ (g₀ : C₀.frame.X.presheaf.stalk (q x)) (w : (C.frame.X.presheaf.stalk x)ˣ),
+      g * w = (q.stalkMap x).hom g₀ := by
+  obtain ⟨g₀, -, hg₀⟩ := C₀.frame.boundary_invertible (q x)
+  have hgg : Ideal.span {g} = Ideal.span {(q.stalkMap x).hom g₀} := by
+    rw [← hg, hq.stalkIdeal_boundary, pullbackIdealAt, hg₀, Ideal.map_span, Set.image_singleton]
+  obtain ⟨w, hw⟩ := Ideal.span_singleton_eq_span_singleton.mp hgg
+  exact ⟨g₀, w, hw⟩
 
-The block `B` need not be closed under the flows, and `j = 0` is allowed. The parameters need not
-be bad: if `d₀ ∈ H_y`, the set `M = {0}` is allowed and the ideal is the unit ideal. The chain
-conditions are not needed, nor is the stability of the centre: the coefficient is assumed to lie
-in `D_y`, which `IsIntegralFlow.flow_lift` gives. -/
-theorem Restricts.exists_flowBlockIdeal_mem (hq : C.Restricts C₀ q)
+/-- **The flows preserve the class ideals** (Lemma C of the route for item DS.4c of issue #1432).
+Let `X_T → X_S` restrict `A_T` to `A_S` with `T = S ∪ {v}`, and let `e : D_y ≅ 𝒪_{Z,z}` be a wall
+model. Let `θ_i` be a chain flow of `A_T` that maps `κ(K_S)` into `κ(K_S)⟦X⟧` along `θ^S` and fixes
+`t_v` (a flow of `A`, or the translation of `t_u` with `u ∈ S`), let `θ^Z` extend it along `ι`, and
+let `g` generate the boundary of `A_T` at `ρ z`. Then for every fraction `f = κ t^n` with
+`n ≡ d₀ mod H_y` and every `j`, every `F ∈ D_y` that maps to `g^{N j} θ^Z_j(f)` lies in the class
+ideal `I_{d₀}`.
+
+No closure condition is needed, and `j = 0` is allowed. The chain conditions are not needed, nor
+is the stability of the centre: the coefficient is assumed to lie in `D_y`, which
+`IsIntegralFlow.flow_lift` gives. -/
+theorem Restricts.flow_mem_classIdealAt (hq : C.Restricts C₀ q)
     (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
       (algebraMap (C.frame.X.presheaf.stalk z) _).comp (q.stalkMap z).hom)
     {v : T} (hv : (v : Patching.Var) ∉ S) (hT : T = insert (v : Patching.Var) S)
     {ρ : Z ⟶ C.frame.X} {z : Z}
     {D : Subring C₀.frame.X.functionField[T;T⁻¹]} {y : Ideal D} [y.IsPrime]
     {e : Localization.AtPrime y ≃+* Z.presheaf.stalk z} (hW : IsWallModel κ v ρ z D y e)
-    (Ch : WallQuotient.HomChart D y ((pullbackIdealAt ρ C.cubeBoundary z).comap e))
-    (B : Set (Fin Ch.chart.dim)) (d₀ : ℤ)
-    (hB : ∀ k ∈ B, Ch.dz k - d₀ ∈ WallQuotient.unitDegrees D y)
-    (hgood : ∀ l ∉ B, Ch.dz l ∈ WallQuotient.unitDegrees D y) :
-    ∃ M : Finset Ch.chart.monoid,
-      (∀ a ∈ M, Ch.deg a - d₀ ∈ WallQuotient.unitDegrees D y) ∧
-      ∀ {i : Fin C.frame.chainLength}
-        (θS : C₀.frame.X.functionField →+* PowerSeries C₀.frame.X.functionField),
-        (∀ x, C.frame.flow i (κ x) = PowerSeries.map κ (θS x)) →
-        C.frame.flow i (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial
-          (C.coord v)) = PowerSeries.C (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X)
-            trivial (C.coord v) : C.frame.X.functionField) →
-        ∀ (N : ℕ) {g : C.frame.X.presheaf.stalk (ρ z)},
-        stalkIdeal C.frame.boundary (ρ z) = Ideal.span {g} →
-        ∀ (ι : C.frame.X.functionField →+* Z.functionField),
-        (∀ f, ι (algebraMap (C.frame.X.presheaf.stalk (ρ z)) _ f) =
-          algebraMap _ Z.functionField ((ρ.stalkMap z).hom f)) →
-        ∀ (θZ : Z.functionField →+* PowerSeries Z.functionField),
-        (∀ x, θZ (ι x) = PowerSeries.map ι (C.frame.flow i x)) →
-        ∀ k ∈ B, ∀ (j : ℕ) (F : Localization.AtPrime y),
-          algebraMap _ Z.functionField (e F) =
-            algebraMap _ _ ((ρ.stalkMap z).hom g) ^ (N * j) *
-              PowerSeries.coeff j (θZ (algebraMap _ _ (e (Ch.chart.param k)))) →
-          F ∈ Ideal.span (Ch.chart.param '' B ∪ Ch.chart.mono '' M) := by
-  have := hW.isNoetherianRing
-  have : IsNoetherianRing (Localization.AtPrime y) :=
-    IsLocalization.isNoetherianRing y.primeCompl _ inferInstance
-  obtain ⟨M, hM, hspan⟩ := Ch.exists_finset_flowIdeal B d₀
-  refine ⟨M, hM, ?_⟩
-  intro i θS hθS hθv N g hg ι hι θZ hθ k hk j F hF
-  rw [hspan]
-  -- A generator of the boundary of `A_T` at `ρ z` coming from `A_S`, and the unit relating it
-  -- to `g`.
-  obtain ⟨g₀, -, hg₀⟩ := C₀.frame.boundary_invertible (q (ρ z))
-  have hgg : Ideal.span {g} = Ideal.span {(q.stalkMap (ρ z)).hom g₀} := by
-    rw [← hg, hq.stalkIdeal_boundary, pullbackIdealAt, hg₀, Ideal.map_span, Set.image_singleton]
-  obtain ⟨w, hw⟩ := Ideal.span_singleton_eq_span_singleton.mp hgg
-  set c : C₀.frame.X.functionField := algebraMap _ _ g₀
+    {i : Fin C.frame.chainLength}
+    (θS : C₀.frame.X.functionField →+* PowerSeries C₀.frame.X.functionField)
+    (hθS : ∀ x, C.frame.flow i (κ x) = PowerSeries.map κ (θS x))
+    (hθv : C.frame.flow i (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial
+      (C.coord v)) = PowerSeries.C (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial
+        (C.coord v) : C.frame.X.functionField))
+    (N : ℕ) {g : C.frame.X.presheaf.stalk (ρ z)}
+    (hg : stalkIdeal C.frame.boundary (ρ z) = Ideal.span {g})
+    (ι : C.frame.X.functionField →+* Z.functionField)
+    (hι : ∀ f, ι (algebraMap (C.frame.X.presheaf.stalk (ρ z)) _ f) =
+      algebraMap _ Z.functionField ((ρ.stalkMap z).hom f))
+    (θZ : Z.functionField →+* PowerSeries Z.functionField)
+    (hθ : ∀ x, θZ (ι x) = PowerSeries.map ι (C.frame.flow i x))
+    {d₀ : ℤ} {a : C₀.frame.X.functionField} {n : ℤ} (ha : WallQuotient.IsFrac D y a n)
+    (hn : n - d₀ ∈ WallQuotient.unitDegrees D y) (j : ℕ) {F : Localization.AtPrime y}
+    (hF : algebraMap _ Z.functionField (e F) =
+      algebraMap _ _ ((ρ.stalkMap z).hom g) ^ (N * j) *
+        PowerSeries.coeff j (θZ (algebraMap _ _ (e (WallQuotient.frac D y a n))))) :
+    F ∈ WallQuotient.classIdealAt D y d₀ := by
+  obtain ⟨g₀, w, hw⟩ := hq.exists_mul_unit_eq_boundary (ρ z) hg
   have hc : ι (algebraMap _ _ g) * ι (algebraMap _ _ (w : C.frame.X.presheaf.stalk (ρ z))) =
-      ι (κ c) := by
+      ι (κ (algebraMap _ C₀.frame.X.functionField g₀)) := by
     rw [← map_mul, ← map_mul, hw]
     exact congrArg ι (RingHom.congr_fun (hκ (ρ z)) g₀).symm
-  set U : Localization.AtPrime y :=
-    e.symm ((ρ.stalkMap z).hom (w : C.frame.X.presheaf.stalk (ρ z)))
-  have hU : IsUnit U := (w.isUnit.map (ρ.stalkMap z).hom).map e.symm
-  have hΨU : algebraMap _ Z.functionField (e U) =
+  have hU : IsUnit (e.symm ((ρ.stalkMap z).hom w)) :=
+    (w.isUnit.map (ρ.stalkMap z).hom).map e.symm
+  have hΨU : algebraMap _ Z.functionField (e (e.symm ((ρ.stalkMap z).hom w))) =
       ι (algebraMap _ _ (w : C.frame.X.presheaf.stalk (ρ z))) := by
     rw [e.apply_symm_apply, hι]
   rw [← Ideal.mul_unit_mem_iff_mem _ (hU.pow (N * j))]
   obtain ⟨hfr, hF₀⟩ := hq.frac_of_flow hκ hv hT ρ z ι hι hW.isGraded e hW.laurentMap_mk' θS hθS
-    hθv θZ hθ (c ^ N) j (Ch.isFrac_free k) (F := F * U ^ (N * j)) (by
+    hθv θZ hθ (algebraMap _ C₀.frame.X.functionField g₀ ^ N) j ha
+    (F := F * e.symm ((ρ.stalkMap z).hom w) ^ (N * j)) (by
       simp only [map_mul, map_pow]
-      rw [hF, hΨU, ← Ch.param_eq, ← hι, ← hc]
+      rw [hF, hΨU, ← hι, ← hc]
       ring)
   rw [hF₀]
-  exact Ch.frac_mem_flowIdeal hW.isGraded B hgood (hB k hk) hfr
+  exact WallQuotient.frac_mem_classIdealAt hfr hn
 
-/-- **The flow ideal of a block** (Lemma C of the route for item DS.4c of issue #1432), in the form
-with the integral closure. Under the hypotheses of `Restricts.exists_flowBlockIdeal_mem`, for every
-`k ∈ B`, every `F ∈ D_y` that maps to `g^{N j} θ^Z_j(z_k)` lies in the integral closure of
-`(z_l : l ∈ B) + (e^a : a ∈ M)`. -/
-theorem Restricts.exists_flowBlockIdeal (hq : C.Restricts C₀ q)
+/-- **The flows preserve the class ideals, integral closure form** (Lemma C of the route for item
+DS.4c of issue #1432). Under the hypotheses of `Restricts.flow_mem_classIdealAt`, every `F ∈ D_y`
+that maps to `g^{N j} θ^Z_j(κ t^n)` with `n ≡ d₀ mod H_y` lies in the integral closure of the class
+ideal `I_{d₀}`. -/
+theorem Restricts.flow_mem_integralClosure_classIdealAt (hq : C.Restricts C₀ q)
     (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
       (algebraMap (C.frame.X.presheaf.stalk z) _).comp (q.stalkMap z).hom)
     {v : T} (hv : (v : Patching.Var) ∉ S) (hT : T = insert (v : Patching.Var) S)
     {ρ : Z ⟶ C.frame.X} {z : Z}
     {D : Subring C₀.frame.X.functionField[T;T⁻¹]} {y : Ideal D} [y.IsPrime]
     {e : Localization.AtPrime y ≃+* Z.presheaf.stalk z} (hW : IsWallModel κ v ρ z D y e)
-    (Ch : WallQuotient.HomChart D y ((pullbackIdealAt ρ C.cubeBoundary z).comap e))
-    (B : Set (Fin Ch.chart.dim)) (d₀ : ℤ)
-    (hB : ∀ k ∈ B, Ch.dz k - d₀ ∈ WallQuotient.unitDegrees D y)
-    (hgood : ∀ l ∉ B, Ch.dz l ∈ WallQuotient.unitDegrees D y) :
-    ∃ M : Finset Ch.chart.monoid,
-      (∀ a ∈ M, Ch.deg a - d₀ ∈ WallQuotient.unitDegrees D y) ∧
-      ∀ {i : Fin C.frame.chainLength}
-        (θS : C₀.frame.X.functionField →+* PowerSeries C₀.frame.X.functionField),
-        (∀ x, C.frame.flow i (κ x) = PowerSeries.map κ (θS x)) →
-        C.frame.flow i (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial
-          (C.coord v)) = PowerSeries.C (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X)
-            trivial (C.coord v) : C.frame.X.functionField) →
-        ∀ (N : ℕ) {g : C.frame.X.presheaf.stalk (ρ z)},
-        stalkIdeal C.frame.boundary (ρ z) = Ideal.span {g} →
-        ∀ (ι : C.frame.X.functionField →+* Z.functionField),
-        (∀ f, ι (algebraMap (C.frame.X.presheaf.stalk (ρ z)) _ f) =
-          algebraMap _ Z.functionField ((ρ.stalkMap z).hom f)) →
-        ∀ (θZ : Z.functionField →+* PowerSeries Z.functionField),
-        (∀ x, θZ (ι x) = PowerSeries.map ι (C.frame.flow i x)) →
-        ∀ k ∈ B, ∀ (j : ℕ) (F : Localization.AtPrime y),
-          algebraMap _ Z.functionField (e F) =
-            algebraMap _ _ ((ρ.stalkMap z).hom g) ^ (N * j) *
-              PowerSeries.coeff j (θZ (algebraMap _ _ (e (Ch.chart.param k)))) →
-          F ∈ Algebra.integralClosurePow
-            (Ideal.span (Ch.chart.param '' B ∪ Ch.chart.mono '' M)) 1 := by
-  obtain ⟨M, hM, hmem⟩ := hq.exists_flowBlockIdeal_mem hκ hv hT hW Ch B d₀ hB hgood
-  refine ⟨M, hM, ?_⟩
-  intro i θS hθS hθv N g hg ι hι θZ hθ k hk j F hF
-  exact Algebra.le_integralClosurePow_one _ (hmem θS hθS hθv N hg ι hι θZ hθ k hk j F hF)
+    {i : Fin C.frame.chainLength}
+    (θS : C₀.frame.X.functionField →+* PowerSeries C₀.frame.X.functionField)
+    (hθS : ∀ x, C.frame.flow i (κ x) = PowerSeries.map κ (θS x))
+    (hθv : C.frame.flow i (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial
+      (C.coord v)) = PowerSeries.C (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial
+        (C.coord v) : C.frame.X.functionField))
+    (N : ℕ) {g : C.frame.X.presheaf.stalk (ρ z)}
+    (hg : stalkIdeal C.frame.boundary (ρ z) = Ideal.span {g})
+    (ι : C.frame.X.functionField →+* Z.functionField)
+    (hι : ∀ f, ι (algebraMap (C.frame.X.presheaf.stalk (ρ z)) _ f) =
+      algebraMap _ Z.functionField ((ρ.stalkMap z).hom f))
+    (θZ : Z.functionField →+* PowerSeries Z.functionField)
+    (hθ : ∀ x, θZ (ι x) = PowerSeries.map ι (C.frame.flow i x))
+    {d₀ : ℤ} {a : C₀.frame.X.functionField} {n : ℤ} (ha : WallQuotient.IsFrac D y a n)
+    (hn : n - d₀ ∈ WallQuotient.unitDegrees D y) (j : ℕ) {F : Localization.AtPrime y}
+    (hF : algebraMap _ Z.functionField (e F) =
+      algebraMap _ _ ((ρ.stalkMap z).hom g) ^ (N * j) *
+        PowerSeries.coeff j (θZ (algebraMap _ _ (e (WallQuotient.frac D y a n))))) :
+    F ∈ Algebra.integralClosurePow (WallQuotient.classIdealAt D y d₀) 1 :=
+  Algebra.le_integralClosurePow_one _
+    (hq.flow_mem_classIdealAt hκ hv hT hW θS hθS hθv N hg ι hι θZ hθ ha hn j hF)
 
-/-- **The flow monomial ideal of one free parameter** (Lemma C of the route for item DS.4c of issue
-#1432, for one free parameter). Let `z_l` be a free parameter such that every other free weight
-lies in `H_y`. Then there is a finite set `M` of monomials `e^a` with `deg a ≡ d_l mod H_y` such
-that, for every chain flow `θ_i` as in `Restricts.exists_flowBlockIdeal_mem`, every `F ∈ D_y` that
-maps to `g^{N j} θ^Z_j(z_l)` lies in the integral closure of `(z_l) + (e^a : a ∈ M)`. This is the
-case `B = {l}` of `Restricts.exists_flowBlockIdeal`.
-
-The parameter `z_l` need not be bad: if `d_l ∈ H_y`, the set `M = {0}` is allowed and the ideal is
-the unit ideal. -/
-theorem Restricts.exists_flowMonoIdeal (hq : C.Restricts C₀ q)
+/-- **The flows preserve the class ideals, for a free parameter** (Lemma C of the route for item
+DS.4c of issue #1432). Let `Ch` be a homogeneous chart of `D_y` and `z_k` a free parameter with
+`d_k ≡ d₀ mod H_y`. Under the hypotheses of `Restricts.flow_mem_classIdealAt`, every `F ∈ D_y`
+that maps to `g^{N j} θ^Z_j(z_k)` lies in the integral closure of the class ideal `I_{d₀}`. -/
+theorem Restricts.flow_param_mem_integralClosure_classIdealAt (hq : C.Restricts C₀ q)
     (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
       (algebraMap (C.frame.X.presheaf.stalk z) _).comp (q.stalkMap z).hom)
     {v : T} (hv : (v : Patching.Var) ∉ S) (hT : T = insert (v : Patching.Var) S)
     {ρ : Z ⟶ C.frame.X} {z : Z}
     {D : Subring C₀.frame.X.functionField[T;T⁻¹]} {y : Ideal D} [y.IsPrime]
     {e : Localization.AtPrime y ≃+* Z.presheaf.stalk z} (hW : IsWallModel κ v ρ z D y e)
-    (Ch : WallQuotient.HomChart D y ((pullbackIdealAt ρ C.cubeBoundary z).comap e))
-    (l : Fin Ch.chart.dim) (hgood : ∀ l', l' ≠ l → Ch.dz l' ∈ WallQuotient.unitDegrees D y) :
-    ∃ M : Finset Ch.chart.monoid,
-      (∀ a ∈ M, Ch.deg a - Ch.dz l ∈ WallQuotient.unitDegrees D y) ∧
-      ∀ {i : Fin C.frame.chainLength}
-        (θS : C₀.frame.X.functionField →+* PowerSeries C₀.frame.X.functionField),
-        (∀ x, C.frame.flow i (κ x) = PowerSeries.map κ (θS x)) →
-        C.frame.flow i (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial
-          (C.coord v)) = PowerSeries.C (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X)
-            trivial (C.coord v) : C.frame.X.functionField) →
-        ∀ (N : ℕ) {g : C.frame.X.presheaf.stalk (ρ z)},
-        stalkIdeal C.frame.boundary (ρ z) = Ideal.span {g} →
-        ∀ (ι : C.frame.X.functionField →+* Z.functionField),
-        (∀ f, ι (algebraMap (C.frame.X.presheaf.stalk (ρ z)) _ f) =
-          algebraMap _ Z.functionField ((ρ.stalkMap z).hom f)) →
-        ∀ (θZ : Z.functionField →+* PowerSeries Z.functionField),
-        (∀ x, θZ (ι x) = PowerSeries.map ι (C.frame.flow i x)) →
-        ∀ (j : ℕ) (F : Localization.AtPrime y),
-          algebraMap _ Z.functionField (e F) =
-            algebraMap _ _ ((ρ.stalkMap z).hom g) ^ (N * j) *
-              PowerSeries.coeff j (θZ (algebraMap _ _ (e (Ch.chart.param l)))) →
-          F ∈ Algebra.integralClosurePow
-            (Ideal.span (insert (Ch.chart.param l) (Ch.chart.mono '' M))) 1 := by
-  obtain ⟨M, hM, hmem⟩ := hq.exists_flowBlockIdeal hκ hv hT hW Ch {l} (Ch.dz l)
-    (fun k hk => by rw [Set.mem_singleton_iff.mp hk, sub_self]; exact zero_mem _)
-    (fun l' hl' => hgood l' hl')
-  refine ⟨M, hM, ?_⟩
-  intro i θS hθS hθv N g hg ι hι θZ hθ j F hF
-  have := hmem θS hθS hθv N hg ι hι θZ hθ l (Set.mem_singleton l) j F hF
-  rwa [Set.image_singleton, Set.singleton_union] at this
+    {π : Ideal (Localization.AtPrime y)} (Ch : WallQuotient.HomChart D y π)
+    {i : Fin C.frame.chainLength}
+    (θS : C₀.frame.X.functionField →+* PowerSeries C₀.frame.X.functionField)
+    (hθS : ∀ x, C.frame.flow i (κ x) = PowerSeries.map κ (θS x))
+    (hθv : C.frame.flow i (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial
+      (C.coord v)) = PowerSeries.C (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial
+        (C.coord v) : C.frame.X.functionField))
+    (N : ℕ) {g : C.frame.X.presheaf.stalk (ρ z)}
+    (hg : stalkIdeal C.frame.boundary (ρ z) = Ideal.span {g})
+    (ι : C.frame.X.functionField →+* Z.functionField)
+    (hι : ∀ f, ι (algebraMap (C.frame.X.presheaf.stalk (ρ z)) _ f) =
+      algebraMap _ Z.functionField ((ρ.stalkMap z).hom f))
+    (θZ : Z.functionField →+* PowerSeries Z.functionField)
+    (hθ : ∀ x, θZ (ι x) = PowerSeries.map ι (C.frame.flow i x))
+    {d₀ : ℤ} {k : Fin Ch.chart.dim} (hk : Ch.dz k - d₀ ∈ WallQuotient.unitDegrees D y) (j : ℕ)
+    {F : Localization.AtPrime y}
+    (hF : algebraMap _ Z.functionField (e F) =
+      algebraMap _ _ ((ρ.stalkMap z).hom g) ^ (N * j) *
+        PowerSeries.coeff j (θZ (algebraMap _ _ (e (Ch.chart.param k))))) :
+    F ∈ Algebra.integralClosurePow (WallQuotient.classIdealAt D y d₀) 1 :=
+  hq.flow_mem_integralClosure_classIdealAt hκ hv hT hW θS hθS hθv N hg ι hι θZ hθ
+    (Ch.isFrac_free k) hk j (by rw [← Ch.param_eq k]; exact hF)
 
 end LinkFrame.CubeFrame
 
