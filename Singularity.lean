@@ -66,6 +66,8 @@ import Singularity.Frames.CubeTransport
 import Singularity.Frames.SelfCube
 import Singularity.Frames.FrameSystemExists
 import Singularity.Frames.CriticalRadius
+import Singularity.Frames.CriticalRadiusFinite
+import Singularity.Frames.CriticalRadiusSpan
 import Singularity.Frames.RoundFrame
 import Singularity.Frames.CubeInvariants
 import Singularity.Frames.ClosureFrame
