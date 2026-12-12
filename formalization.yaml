@@ -107285,6 +107285,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC9, the good radius). The residue relation: for a k-algebra map Q on the ring of a monomial chart that fixes w and does not increase absolute values, and G, H in the ring with H != 0, |G| = |H|, Q(G) = V G and Q(H) = H, some polynomial psi over L with coefficients of absolute value at most 1, one of absolute value 1 and smaller ones after it, has |psi(V)| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.not_isTightWitness_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). For a translation alpha along a coordinate y_j of a monomial chart C of L that is norm-nonincreasing at 0 < rho < 1, no nonzero element g of the ring of the chart has |coeff_e alpha(g)| rho^e = |g| with e >= 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.not_isTightAt_radius_of_isCoordinateTranslation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). A formal flow of L that is a translation along a coordinate y_j of a monomial chart of L, with |y_j| below the cap, has radius below the cap and is not tight at its radius, when trdeg_k kappa exceeds aleph_0 and #k. This generalizes the stated signature: no algebraic closedness of kappa and no finite generation of L are assumed. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.BethPoint.rpowPos_rpowPos_of_mul_eq_one
       kind: theorem
       status: proved
