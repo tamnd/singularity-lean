@@ -106008,7 +106008,7 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.Restricts.isStable_classPartOf
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item DS.4c PR 8b, the stability of the twisted class parts: If A has the chain conditions, A_T restricts to A_S along q with T = S plus v and v not in S, and J is a stable ideal of X_T that is integrally closed at every point, then the twisted class parts of J with t = t_v and c = (t_v) + pi^(N_v) are stable. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item DS.4c PR 8b, the stability of the twisted class parts: If A has the chain conditions, A_T restricts to A_S along q, v is in T and not in S, and J is a stable ideal of X_T that is integrally closed at every point, then the twisted class parts of J with t = t_v and c = (t_v) + pi^(N_v) are stable. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.WallQuotient.IsFracEquiv
       kind: def
       status: proved
