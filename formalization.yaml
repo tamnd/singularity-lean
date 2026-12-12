@@ -106273,3 +106273,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, route R1, Lemma TS). Volume 10, Lemma 21.1.7(d) applied at a key-polynomial level, Lemma TS in pointwise form: the same at a monomial level m = z^nu, where only the displacement hypothesis is needed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.reducedFlowCoeff
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Lemma R of the plan for the proof of Statement F (node: none), reduced coefficients of an iterative flow. For a ring map psi from M to M[[X]], an element G and N, m, the reduced coefficient Q_m, the sum over k <= N of (psi_(p^k m) G)^(p^(N - k)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.coeff_reducedFlowCoeff_one_of_iterative
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Lemma R of the plan for the proof of Statement F (node: none), reduced coefficients of an iterative flow. For an iterative ring map psi from a commutative ring M of characteristic p to M[[X]] and m prime to p, the coefficient of index p^N (m - 1) of psi(Q_1) is m Q_m, by the Frobenius and the theorem of Lucas. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.valuation_reducedFlowCoeff_le_of_iterative
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Lemma R of the plan for the proof of Statement F (node: none), reduced coefficients of an iterative flow. Lemma R: for an iterative ring map psi from a valued field M of characteristic p to M[[X]] whose coefficients satisfy |psi_a(x)| <= |x|, and m prime to p, the reduced coefficients satisfy |Q_m| <= |Q_1|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.valuation_reducedFlowCoeff_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Lemma R of the plan for the proof of Statement F (node: none), reduced coefficients of an iterative flow. Lemma R for a line flow: for a line flow L of level data and m prime to p, the reduced coefficients of an element of the base field along L satisfy |Q_m| <= |Q_1|. The axioms are propext, Classical.choice and Quot.sound.'
