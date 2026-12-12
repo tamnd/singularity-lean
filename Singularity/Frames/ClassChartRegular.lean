@@ -101,7 +101,8 @@ theorem chartRegularMap_inclusion (x : Ch.chartRing q j) :
   Ch.chartRegularMap_eq q j (Ch.chartField_chartRingMap q j x)
 
 theorem chartRegularMap_of_mem {x : F[T;T⁻¹]} (hx : x ∈ D) (hxR : x ∈ Ch.chartRegular q j) :
-    Ch.chartRegularMap q j ⟨x, hxR⟩ = algebraMap _ _ (algebraMap D _ ⟨x, hx⟩) :=
+    Ch.chartRegularMap q j ⟨x, hxR⟩ =
+      algebraMap _ _ (algebraMap D (Localization.AtPrime y) ⟨x, hx⟩) :=
   Ch.chartRegularMap_eq q j (by rw [chartField_algebraMap, toField_algebraMap])
 
 theorem chartRegularMap_monoPoly {c : Fin Ch.chart.rank → ℤ} (hc : c ∈ chartMonoid Ch.chart q j)
@@ -128,7 +129,6 @@ theorem chartPrime_eq_comap {S : Type*} [CommRing S] [IsLocalRing S]
       (Ch.chartRegularMap q j)).comp (Subring.inclusion (Ch.chartRing_le_chartRegular q j))) := by
   rw [chartPrime, Ideal.comap_comap]
   congr 1
-  exact RingHom.ext fun x => congrArg φ (Ch.chartRegularMap_inclusion q j x).symm
 
 end HomChart
 

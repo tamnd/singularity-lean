@@ -193,7 +193,8 @@ theorem isHomogeneousPrime_chartPrime (hD : IsGraded D) (hw : ∀ s, w s < 1 ↔
       Φ ⟨x, hxR⟩ = φ (algebraMap _ _ (ψ (algebraMap D₁ _ ⟨x, hx⟩))) := fun x hx _ =>
     congrArg φ (Ch.chartRegularMap_of_le q j hψ hx _)
   have hΦD : ∀ x (hx : x ∈ D) (hxR : x ∈ R),
-      Φ ⟨x, hxR⟩ = φ (algebraMap _ _ (algebraMap D _ ⟨x, hx⟩)) := fun x hx _ =>
+      Φ ⟨x, hxR⟩ = φ (algebraMap _ _ (algebraMap D (Localization.AtPrime y) ⟨x, hx⟩)) :=
+    fun x hx _ =>
     congrArg φ (Ch.chartRegularMap_of_mem q j hx _)
   have hpos : ∀ s : S, IsUnit s → 0 < w s := fun s hs =>
     one_pos.trans_le (not_lt.1 fun h => (hw s).1 h hs)
@@ -240,7 +241,8 @@ theorem isHomogeneousPrime_chartPrime (hD : IsGraded D) (hw : ∀ s, w s < 1 ↔
     obtain ⟨⟨s, hs⟩, hy, c, e, hsc : s = _, hnum⟩ := Ch.isFrac_coef a
     refine hdiv s (hDR hs) ⟨c, e, hsc⟩ (hDpos s hs hy) (hDG hs) _ ?_
     rw [Ch.monoPoly_coe, show C (Ch.coef a) * T (Ch.deg a) * s =
-      C (c * Ch.coef a) * T (e + Ch.deg a) by rw [hsc, C_mul_T_mul_C_mul_T, mul_comm (Ch.coef a) c, add_comm (Ch.deg a) e]]
+      C (c * Ch.coef a) * T (e + Ch.deg a) by
+        rw [hsc, C_mul_T_mul_C_mul_T, mul_comm (Ch.coef a) c, add_comm (Ch.deg a) e]]
     exact hDG hnum
   -- The monomials of `P_j`: `c + N q_j ∈ Q`.
   have hPG : ∀ c ∈ chartMonoid Ch.chart q j, Ch.monoPoly c ∈ G := by
