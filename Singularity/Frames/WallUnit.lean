@@ -361,6 +361,13 @@ theorem wallUnit_of_mul (v : T) {w : C₀.frame.Link} {γ : C.frame.Link}
       pullbackIdealAt ρ (I * J) γ'.centre =
         pullbackIdealAt ρ I γ'.centre * pullbackIdealAt ρ J γ'.centre :=
     fun I J => by simp only [pullbackIdealAt, stalkIdeal_mul, Ideal.map_mul]
+  have hsup : ∀ I J : C.frame.X.IdealSheafData,
+      pullbackIdealAt ρ (I ⊔ J) γ'.centre =
+        pullbackIdealAt ρ I γ'.centre ⊔ pullbackIdealAt ρ J γ'.centre :=
+    fun I J => by simp only [pullbackIdealAt, stalkIdeal_sup, Ideal.map_sup]
+  have hpow : ∀ (I : C.frame.X.IdealSheafData) (n : ℕ),
+      pullbackIdealAt ρ (I ^ n) γ'.centre = pullbackIdealAt ρ I γ'.centre ^ n :=
+    fun I n => by simp only [pullbackIdealAt, stalkIdeal_pow, Ideal.map_pow]
   -- The inverse image of `L` is principal.
   obtain ⟨L, hL⟩ : ∃ L, c ^ N * (a ⊔ b).comap q ^ M ⊔ a.comap q ^ M = L := ⟨_, rfl⟩
   rw [hL] at hρ
@@ -375,12 +382,11 @@ theorem wallUnit_of_mul (v : T) {w : C₀.frame.Link} {γ : C.frame.Link}
       Set.image_singleton] <;> rfl
   have hPL : pullbackIdealAt ρ L γ'.centre =
       pullbackIdealAt ρ c γ'.centre ^ N * Ideal.span {β'} ^ M ⊔ Ideal.span {α'} ^ M := by
-    rw [← hL, pullbackIdealAt_sup, hmul, pullbackIdealAt_pow, pullbackIdealAt_pow, pullbackIdealAt_pow,
-      hcomap, hcomap, hβ', hα']
+    rw [← hL, hsup, hmul, hpow, hpow, hpow, hcomap, hcomap, hβ', hα']
   have hτc : τ ∈ pullbackIdealAt ρ c γ'.centre := by
-    apply pullbackIdealAt_mono hcv ρ γ'.centre
-    rw [hτ]
-    exact Ideal.mem_span_singleton_self τ
+    have h := Ideal.mem_span_singleton_self τ
+    rw [← hτ] at h
+    exact Ideal.map_mono (stalkIdeal_mono hcv _) h
   have hx₁ : τ ^ N * β' ^ M ∈ pullbackIdealAt ρ L γ'.centre := by
     rw [hPL]
     exact Ideal.mem_sup_left (Ideal.mul_mem_mul (Ideal.pow_mem_pow hτc N)
