@@ -108357,3 +108357,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, step 5a, the generic frame setting of a level: renaming the variables and the index of a unit polydisc automorphism along a bijection gives a unit polydisc automorphism (the linear part is reindexed, so its determinant does not change). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.risingSlice
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q3a) of the plan for the proof of Statement F. The rising factor R_i = h (h + pi) ... (h + (i-1) pi) / i! of a slice h, used only for i < p in characteristic p, integral for integral h and pi (HasIntegralCoeffs.risingSlice). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.piOp
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q3a) of the plan for the proof of Statement F. The operator Pi f = sum over i < p of (-1)^i R_i D^i f, which keeps integral series integral and keeps the constant term when h(0) = 0 (HasIntegralCoeffs.piOp, constantCoeff_piOp). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.diffOp_risingSlice_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q3a) of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, for a unit polydisc automorphism tau and an integral slice h with D h = 1, D R_(i+1) = tau* R_i for i + 1 < p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.diffOp_piOp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q3a) of the plan for the proof of Statement F. If moreover tau^p = id and the displacement of tau is at most |pi|, then D (Pi f) = 0 for every integral series f, so Pi f is fixed by tau. The axioms are propext, Classical.choice and Quot.sound.'
