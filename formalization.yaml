@@ -105201,6 +105201,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), the principal part in a residue class. Let a be a solution of beta(a) = beta(0) + lambda T^q e_i at a unit Gauss point T that lies within eps of G(T) / H(T), where beta has a line flow and is injective on the open unit polydisc of P. If H = Qc H_2 with Qc monic with its roots in the residue class D(c, 1^-) and H_2 without roots there, and G_m = A_m H_2 + E_m Qc with deg A_m < deg Qc, then the Taylor expansion of A_m at c has Gauss norm at most 2 L B eps at radius 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.exists_approx_poles_outside
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), the removal of the poles in the closed unit disc. Let a be a solution of beta(a) = beta(0) + lambda T^q e_i at a unit Gauss point T that lies within eps of G(T) / H(T), where beta has a line flow and is injective on the open unit polydisc of P. Then a lies within max(eps, 2 L B eps) of G''(T) / H''(T) for polynomials G'' and H'' over P with H'' nonzero and all the roots of H'' outside the closed unit disc. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.startField
       kind: definition
       status: proved

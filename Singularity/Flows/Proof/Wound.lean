@@ -20,6 +20,7 @@ import Singularity.Flows.Proof.Wound.LineFlow
 import Singularity.Flows.Proof.Wound.LineFlowExists
 import Singularity.Flows.Proof.Wound.MonicBasis
 import Singularity.Flows.Proof.Wound.NormalForm
+import Singularity.Flows.Proof.Wound.PoleRemoval
 import Singularity.Flows.Proof.Wound.PthRootChart
 import Singularity.Flows.Proof.Wound.Sections
 import Singularity.Flows.Proof.Wound.SpanEquations
@@ -45,4 +46,6 @@ The flow of a line flow from a point of the open unit polydisc, and the truncati
 The partial fractions over the residue classes of the closed unit disc used for the removal of the poles in (O'), with the orthogonality of the principal part in the Gauss norm and the decomposition of a polynomial along all residue classes of its roots at once, are in `Proof/Wound/ClassFractions.lean`.
 
 The bound on the principal part of an approximant in each residue class of the closed unit disc, from the solutions on an annulus, the flow through one of them and the injectivity of `β` on the open unit polydisc, is in `Proof/Wound/ClassEstimate.lean`.
+
+The removal of the poles of an approximant in the closed unit disc, by dropping the principal part in each residue class, is in `Proof/Wound/PoleRemoval.lean`.
 -/
