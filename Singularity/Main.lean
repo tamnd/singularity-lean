@@ -122,6 +122,7 @@ import Singularity.Frames.CubeInvariants
 import Singularity.Frames.ClassBlowup
 import Singularity.Frames.ClassChart
 import Singularity.Frames.ClassIdeal
+import Singularity.Frames.ClassPartRing
 import Singularity.Frames.ClassSplit
 import Singularity.Frames.ClassSaturation
 import Singularity.Frames.ClassResidue
