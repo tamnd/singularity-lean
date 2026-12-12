@@ -107501,3 +107501,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). The tuple a lies in F-flat when it lies in F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_coeff_prod_X_add_C_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item BL-1, node: Statement C). Volume 10, Section 21.3, the coefficient bound: if μ < |a| for every a in a multiset s, the coefficient of X^j in the product of the X + a times μ^j is at most the product of the |a|, and strictly less for j at least 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_hasseDeriv_mul_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item BL-1, node: Statement C). Volume 10, Section 21.3, the root bound, a strict Hasse derivative form of Lemma 17.1.4: if the distance ρ from x to G^alg is not attained, then for every non-zero polynomial Q over G^alg every x_1 in G^alg close enough to x has |Q^{[j]}(x_1)| ρ^j < |Q(x)| for every j at least 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_hasseDeriv_mul_lt_of_tight_target
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item BL-1, node: Statement C). Volume 10, Section 21.3, the block lemma: if x is at an unattained distance ρ from G^alg, w lies in G^alg, W is isometric with W(b) closer to G^alg than |w - b|, and W(w) - w = P(x) with P over G^alg, then |P^{[j]}(x_1)| ρ^j < |w - b| for every j at least 1 and every x_1 in G^alg close enough to x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_mem_algHull_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item BL-1, node: Statement C). Volume 10, Section 21.3, the witness condition: an automorphism of Ω that maps a subfield E into G^alg maps E^alg into G^alg. The axioms are propext, Classical.choice and Quot.sound.'
