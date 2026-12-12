@@ -107641,3 +107641,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the stable base). On the hull K(a)(alpha)^{perf,h}, a signed word depends only on the indices and signs of its letters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_le_of_isClosest
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), items R1(a) and R2, node: Statement C). Volume 10, Section 21.3, a closest point: if b is at least as close to w as every point of G^alg, then |Q(b)| ≤ |Q(w)| for every polynomial Q over G^alg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_sub_eq_max_of_isClosest
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), items R1(a) and R2, node: Statement C). Volume 10, Section 21.3, R1(a), re-centring at a witness: if b is a closest point of G^alg to w and Π(b) = 0 for a polynomial Π over G^alg, then |Π(w) - c| = max(|c|, |Π(w)|) for every c in G^alg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_le_absVal_aeval_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), items R1(a) and R2, node: Statement C). Volume 10, Section 21.3, the re-centred axis Π(w) has witness 0: 0 is a closest point of G^alg to Π(w). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_hasseDeriv_mul_lt_of_witness_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), items R1(a) and R2, node: Statement C). Volume 10, Section 21.3, R2 in the polynomial case: the block lemma for a non-zero w in G^alg with witness 0, so |P^{[j]}(x_1)| ρ^j < |w| for j at least 1 when W(w) - w = P(x). The axioms are propext, Classical.choice and Quot.sound.'
