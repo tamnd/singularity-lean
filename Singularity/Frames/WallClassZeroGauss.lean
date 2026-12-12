@@ -14,6 +14,8 @@ import Singularity.Frames.WallModelChart
 
 This file proves the condition (W0) of the plan for Statement P(a) at a point `γ` of the link where two Gauss points agree, the step (G.4b) of item PC.5c.2 of issue #1432. Let `q : X_T ⟶ X_S` restrict the cube frame `C` on `T = S ∪ {v}` to `C₀` on `S`, let `Ξ` be an ideal sheaf of `X_T` and `s` a stable ideal sheaf of `X_S` that is good at the restriction of `γ`. Assume that the Gauss points of `Ξ` and `q^* s` at the rescaled point `γ̂` agree, that every normalized blowup along `Ξ` factors locally, near the centre of each point over `γ̂`, through every normalized blowup along `q^* s`, and that these centres are log regular for the cube boundary. Proposition 9.3.8 (`exists_commonLogRefinement`) gives these three hypotheses for `Ξ = s'_l` and `s_m = q^* s`. Then `C.ClassZeroAt κ v Ξ γ` holds: every wall model `D_y` at such a centre has a homogeneous chart for the cube boundary all of whose free weights lie in `H_y`.
 
+Where this fits in the assembly of Statement P. The consumers of (W0) are `Restricts.isGoodAt_sliceIdeal_of_classZeroAt` and `Restricts.controlsAt_sliceIdeal_of_classZeroAt` (Frames/WallSliceControl.lean), feeding clause 1 of `LinkFrame.CubeSliceGluing`. That statement asks for one ideal `r` for all `w`, so (W0) is needed for **one** ideal `Ξ⁺` at the points `u = γ_σ(w)` for **every** point `w` of the cube link of `X_S` with `-N_v < δ(w) < 0`, points of every rational rank. The theorem here is pointwise in `γ` but keeps `Ξ` fixed, and it does not assume (W0) at an arbitrary coordinate graded point: it is to be applied to the single ideal `Ξ⁺` at each such `γ`, with `hη`, `hfac` and `hlog` supplied at that `γ` by Proposition 9.3.8.
+
 The proof applies `GaussChoice.dz_mem_unitDegrees` to the choice `c₁` of Gauss data on `ρ` built from the homogeneous chart, and to the choice `c₂` of `Restricts.exists_gaussChoice_prod`, whose chart is a product `ℕ^V × Q₀` over a normalized blowup `f₀ : Y₀ ⟶ X_S` along `s`. The comparison map `φ` is the stalk map of the local factorization, and `ι = e⁻¹`. The germs of `Y₀` go to fractions of degree `0` and the coordinate `t_v` goes to `T`. If `t_v` is a unit at the centre of `c₂`, then `1 ∈ H_y` and there is nothing to prove. Otherwise the leading parts come from `LogChart.exists_lead_prod`, applied to the numerator and the denominator of the free coefficient `ζ_k` of each parameter `ζ_k T^(d_k)`.
 
 ## Main results
@@ -132,7 +134,7 @@ open WallQuotient in
 * `hfac`: every normalized blowup along `Ξ` factors, near the centre of each point over `γ̂`, through every normalized blowup along `q^* s`;
 * `hlog`: the centres of the points over `γ̂` on the normalized blowups along `Ξ` are log regular for the cube boundary.
 
-Then `C.ClassZeroAt κ v Ξ γ` holds. Proposition 9.3.8 (`exists_commonLogRefinement`) gives the three hypotheses with `Ξ = s'_l` and `s_m = q^* s`. -/
+Then `C.ClassZeroAt κ v Ξ γ` holds. Proposition 9.3.8 (`exists_commonLogRefinement`) gives the three hypotheses with `Ξ = s'_l` and `s_m = q^* s`. The assembly of Statement P applies this at every point `γ = γ_σ(w)` of the cube link with one fixed ideal `Ξ⁺`, as the input `hW0` of `Restricts.isGoodAt_sliceIdeal_of_classZeroAt`. -/
 theorem Restricts.classZeroAt_of_gaussPoint_eq [Fact p.Prime] [CharP k p]
     (hk : IsFFiniteField k p) (hq : C.Restricts C₀ q)
     (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
