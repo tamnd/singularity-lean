@@ -37,6 +37,8 @@ change of `τ'`.
   `Tc_{τ'}(J D_y) = Tc_{τ₀}(J) D_y`.
 * `Singularity.LinkFrame.CubeFrame.Restricts.pullbackIdealAt_cubeBoundary`: `π_T = q^*π_S t_v` at a
   point over `X_T`, for `T = S ∪ {v}`.
+* `Singularity.LinkFrame.CubeFrame.map_pullbackIdealAt_of_germ`: a map of local rings compatible
+  with the germs of `X_S` maps `J 𝒪_{Y,z₀}` onto `J 𝒪_{Z,z}`.
 * `Singularity.LinkFrame.CubeFrame.Restricts.radical_comap_pullbackIdealAt_cubeBoundary`: the
   radical identity `√(π_T 𝒪_{Z,z} ∩ 𝒪_{Y,z₀}) = √(π_S 𝒪_{Y,z₀})`.
 -/
@@ -221,6 +223,29 @@ theorem le_radical_of_span_pow_mul_eq {R : Type*} [CommRing R] {t : R} {a c : Id
     Ideal.mul_le.2 fun r hr r' _ => Ideal.mul_mem_right r' _ hr
   exact Ideal.pow_le_self hN.ne' (hle hx')
 
+/-- Let `φ` map the local ring of `Y` at `z₀` to that of `Z` at `z`, compatibly with
+`ρ₀ : Y ⟶ X_S` and `q ∘ ρ` on the germs of `X_S`. Then `φ` maps `J 𝒪_{Y,z₀}` onto `J 𝒪_{Z,z}`
+for every ideal `J` of `X_S`. -/
+theorem map_pullbackIdealAt_of_germ {Y : Scheme.{u}} {ρ₀ : Y ⟶ C₀.frame.X} {z₀ : Y}
+    (hz₀ : ρ₀ z₀ = q (ρ z)) (φ : Y.presheaf.stalk z₀ →+* Z.presheaf.stalk z)
+    (hφ : ∀ (U : C₀.frame.X.Opens) (hU : q (ρ z) ∈ U) (f : Γ(C₀.frame.X, U)),
+      φ (Y.presheaf.germ (ρ₀ ⁻¹ᵁ U) z₀ (show ρ₀ z₀ ∈ U by rw [hz₀]; exact hU) (ρ₀.app U f)) =
+        Z.presheaf.germ (ρ ⁻¹ᵁ (q ⁻¹ᵁ U)) z hU (ρ.app _ (q.app U f)))
+    (J : C₀.frame.X.IdealSheafData) :
+    (pullbackIdealAt ρ₀ J z₀).map φ = pullbackIdealAt (ρ ≫ q) J z := by
+  obtain ⟨U₀, hxU⟩ := exists_affineOpens_mem (q (ρ z))
+  have hx₀ : ρ₀ z₀ ∈ U₀.1 := by
+    rw [hz₀]
+    exact hxU
+  rw [pullbackIdealAt_comp, pullbackIdealAt, pullbackIdealAt, stalkIdeal_eq_map_germ _ U₀ hx₀,
+    stalkIdeal_eq_map_germ _ U₀ hxU]
+  simp only [Ideal.map_map]
+  refine congrArg (Ideal.map · _) (RingHom.ext fun f => ?_)
+  change φ (ρ₀.stalkMap z₀ (C₀.frame.X.presheaf.germ U₀.1 (ρ₀ z₀) hx₀ f)) =
+    ρ.stalkMap z (q.stalkMap (ρ z) (C₀.frame.X.presheaf.germ U₀.1 (q (ρ z)) hxU f))
+  rw [Scheme.Hom.germ_stalkMap_apply, hφ U₀.1 hxU f, Scheme.Hom.germ_stalkMap_apply]
+  exact (Scheme.Hom.germ_stalkMap_apply ρ (q ⁻¹ᵁ U₀.1) z hxU _).symm
+
 /-- **The radical identity** (item (A'.4e1) of the plan for P2). Let `φ` map the local ring of `Y`
 at `z₀` to that of `Z` at `z`, compatibly with `ρ₀ : Y ⟶ X_S` and `q ∘ ρ` on the germs of `X_S`,
 and injectively on radicals. Let `a` be admissible for `π_S` with `a 𝒪_{Z,z} ⊆ √(t_v)`, which
@@ -244,20 +269,7 @@ theorem Restricts.radical_comap_pullbackIdealAt_cubeBoundary (hq : C.Restricts C
   rw [ht] at hat
   rw [hq.pullbackIdealAt_cubeBoundary hv hT, ht]
   -- The image of `π_S 𝒪_{Y,z₀}` is `π_S 𝒪_{Z,z}`.
-  obtain ⟨U₀, hxU⟩ := exists_affineOpens_mem (q (ρ z))
-  have hx₀ : ρ₀ z₀ ∈ U₀.1 := by
-    rw [hz₀]
-    exact hxU
-  have hmap : (pullbackIdealAt ρ₀ C₀.cubeBoundary z₀).map φ =
-      pullbackIdealAt (ρ ≫ q) C₀.cubeBoundary z := by
-    rw [pullbackIdealAt_comp, pullbackIdealAt, pullbackIdealAt, stalkIdeal_eq_map_germ _ U₀ hx₀,
-      stalkIdeal_eq_map_germ _ U₀ hxU]
-    simp only [Ideal.map_map]
-    refine congrArg (Ideal.map · _) (RingHom.ext fun f => ?_)
-    change φ (ρ₀.stalkMap z₀ (C₀.frame.X.presheaf.germ U₀.1 (ρ₀ z₀) hx₀ f)) =
-      ρ.stalkMap z (q.stalkMap (ρ z) (C₀.frame.X.presheaf.germ U₀.1 (q (ρ z)) hxU f))
-    rw [Scheme.Hom.germ_stalkMap_apply, hφ U₀.1 hxU f, Scheme.Hom.germ_stalkMap_apply]
-    exact (Scheme.Hom.germ_stalkMap_apply ρ (q ⁻¹ᵁ U₀.1) z hxU _).symm
+  have hmap := map_pullbackIdealAt_of_germ hz₀ φ hφ C₀.cubeBoundary
   -- `π_S 𝒪_{Z,z} ⊆ √(a 𝒪_{Z,z}) ⊆ √(t)`.
   have hSt : pullbackIdealAt (ρ ≫ q) C₀.cubeBoundary z ≤ (Ideal.span {t}).radical := by
     refine (Ideal.map_mono (ha.stalkIdeal_le_radical _)).trans
