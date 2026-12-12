@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Pow.NNRpow
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Singularity.Charts.HahnPerfect
 import Singularity.Monomialization.Basic.Setting
 
@@ -35,6 +35,9 @@ variable {k κ : Type u} [Field k] [Field κ] [Algebra k κ] (p : ℕ) [Fact p.P
 
 local notation "Ω" => HahnSeries ℝ κ
 
+omit [Algebra k κ] in
+private instance expCharHahn : ExpChar Ω p := HahnField.expChar_hahnSeries p
+
 omit [Fact p.Prime] [CharP κ p] in
 private theorem pow_iInf {ι : Type*} [Nonempty ι] (f : ι → ℝ≥0) (n : ℕ) :
     (⨅ i, f i) ^ n = ⨅ i, f i ^ n :=
@@ -43,22 +46,21 @@ private theorem pow_iInf {ι : Type*} [Nonempty ι] (f : ι → ℝ≥0) (n : �
 
 /-- The field `L^{1/p^m}` of the elements of `Ω = κ((t^ℝ))` whose `p^m`-th power lies in `L`. -/
 def rootField (L : IntermediateField k Ω) (m : ℕ) : IntermediateField k Ω :=
-  haveI := HahnField.expChar_hahnSeries (Γ := ℝ) (R := κ) p
   { carrier := {x | x ^ p ^ m ∈ L}
     mul_mem' := fun {x y} hx hy => by
-      rw [Set.mem_setOf_eq, mul_pow]
+      rw [Set.mem_ofPred_eq, mul_pow]
       exact L.mul_mem hx hy
     one_mem' := by simp [L.one_mem]
     add_mem' := fun {x y} hx hy => by
-      rw [Set.mem_setOf_eq, add_pow_expChar_pow]
+      rw [Set.mem_ofPred_eq, add_pow_expChar_pow]
       exact L.add_mem hx hy
     zero_mem' := by
       simp [zero_pow (pow_ne_zero m (Fact.out : p.Prime).ne_zero), L.zero_mem]
     algebraMap_mem' := fun c => by
-      rw [Set.mem_setOf_eq, ← map_pow]
+      rw [Set.mem_ofPred_eq, ← map_pow]
       exact L.algebraMap_mem _
     inv_mem' := fun x hx => by
-      rw [Set.mem_setOf_eq, inv_pow]
+      rw [Set.mem_ofPred_eq, inv_pow]
       exact L.inv_mem hx }
 
 theorem mem_rootField {L : IntermediateField k Ω} {m : ℕ} {x : Ω} :
@@ -69,7 +71,6 @@ omit [Algebra k κ] in
 /-- `|x^{p^m} - y^{p^m}| = |x - y|^{p^m}`. -/
 theorem absVal_pow_sub_pow (m : ℕ) (x y : Ω) :
     absVal (x ^ p ^ m - y ^ p ^ m) = absVal (x - y) ^ p ^ m := by
-  haveI := HahnField.expChar_hahnSeries (Γ := ℝ) (R := κ) p
   rw [← sub_pow_expChar_pow, map_pow]
 
 /-- **Lemma FT, distance part, one inequality.** `dist(U^{p^m}, L) ≤ dist(U, L^{1/p^m})^{p^m}` for every residue field. -/
@@ -83,9 +84,11 @@ theorem distance_pow_le (L : IntermediateField k Ω) (m : ℕ) (U : Ω) :
 /-- **Lemma FT, distance part.** Over a perfect residue field, `dist(U^{p^m}, L) = dist(U, L^{1/p^m})^{p^m}`. -/
 theorem distance_pow [PerfectRing κ p] (L : IntermediateField k Ω) (m : ℕ) (U : Ω) :
     distance L (U ^ p ^ m) = distance (rootField p L m) U ^ p ^ m := by
-  haveI := HahnField.expChar_hahnSeries (Γ := ℝ) (R := κ) p
-  haveI := HahnField.perfectRing (Γ := ℝ) (κ := κ) p fun γ =>
-    ⟨γ / p, by rw [nsmul_eq_mul]; field_simp [(Fact.out : p.Prime).ne_zero]⟩
+  have := HahnField.perfectRing (Γ := ℝ) (κ := κ) p fun γ =>
+    ⟨γ / p, by
+      have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
+      rw [nsmul_eq_mul]
+      field_simp⟩
   refine le_antisymm (distance_pow_le p L m U) ?_
   rw [distance, distance, pow_iInf]
   refine le_ciInf fun c => ?_
@@ -102,20 +105,21 @@ omit [Algebra k κ] in
 theorem aeval_pow {ι : Type*} (m : ℕ) (P : MvPolynomial ι Ω) (x : ι → Ω) :
     MvPolynomial.eval x P ^ p ^ m =
       MvPolynomial.eval (fun i => x i ^ p ^ m) (P.map (iterateFrobenius Ω p m)) := by
-  haveI := HahnField.expChar_hahnSeries (Γ := ℝ) (R := κ) p
-  rw [← iterateFrobenius_def, MvPolynomial.eval_map, ← MvPolynomial.eval₂_comp_left]
+  have h := MvPolynomial.eval₂_comp_left (iterateFrobenius Ω p m) (RingHom.id Ω) x P
+  rw [RingHom.comp_id] at h
+  rw [MvPolynomial.eval_map, ← iterateFrobenius_def, MvPolynomial.eval, MvPolynomial.coe_eval₂Hom, h]
   rfl
 
 omit [Algebra k κ] in
 /-- **Lemma FT, letter part.** The Frobenius twist keeps the total degree `D` of a letter. -/
 theorem totalDegree_map_iterateFrobenius {ι : Type*} (m : ℕ) (P : MvPolynomial ι Ω) :
     (P.map (iterateFrobenius Ω p m)).totalDegree = P.totalDegree := by
-  haveI := HahnField.expChar_hahnSeries (Γ := ℝ) (R := κ) p
-  exact MvPolynomial.totalDegree_map_of_injective _ (iterateFrobenius_inj Ω p m)
+  rw [MvPolynomial.totalDegree, MvPolynomial.totalDegree,
+    MvPolynomial.support_map_of_injective _ (iterateFrobenius_inj Ω p m)]
 
 omit [Fact p.Prime] [CharP κ p] in
 /-- **Lemma FT, margin part.** The level `m` condition `(1 + ε)^{D+1} ϑ^{1/p^m} < 1` is the level `0` condition `((1 + ε)^{p^m})^{D+1} ϑ < 1`, for `a = 1 + ε` and `q = p^m`. -/
 theorem pow_mul_rpow_lt_one_iff (a ϑ : ℝ≥0) (D q : ℕ) (hq : q ≠ 0) :
     a ^ (D + 1) * ϑ ^ ((q : ℝ)⁻¹) < 1 ↔ (a ^ q) ^ (D + 1) * ϑ < 1 := by
-  rw [← pow_lt_one_iff_of_nonneg (zero_le _) hq, mul_pow, NNReal.rpow_inv_natCast_pow hq,
+  rw [← pow_lt_one_iff_of_nonneg (by positivity) hq, mul_pow, NNReal.rpow_inv_natCast_pow ϑ hq,
     ← pow_mul, ← pow_mul, mul_comm (D + 1) q]

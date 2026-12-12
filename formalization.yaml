@@ -106425,6 +106425,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma CB). Lemma CB6: ring automorphisms acting entrywise on square matrices are multiplicative. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryCocycle.IsCocycle.mul_smul_comm_of_commute
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma CM). If the reduction M factors through a hom π and π g, π h commute, then M_g g(M_h) = M_h h(M_g). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryCocycle.IsRightCocycle.smul_mul_comm_of_commute
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma CM). Lemma CM in the pull-back order: g(M_h) M_g = h(M_g) M_h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryCocycle.IsCocycle.not_commute_of_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma CM). If M_g g(M_h) differs from M_h h(M_g), as for the witness of an additive cycle, the ground motions of g and h do not commute. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FrobeniusTwist.absVal_pow_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma FT). |x^(p^m) - y^(p^m)| = |x - y|^(p^m) in the Hahn field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FrobeniusTwist.distance_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma FT). dist(U^(p^m), L) <= dist(U, L^(1/p^m))^(p^m) for every residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FrobeniusTwist.distance_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma FT). Over a perfect residue field, dist(U^(p^m), L) = dist(U, L^(1/p^m))^(p^m). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FrobeniusTwist.aeval_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma FT). A letter H(a; x) becomes H^(p^m)(a^(p^m); x^(p^m)), with the Frobenius applied to the coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FrobeniusTwist.totalDegree_map_iterateFrobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma FT). The Frobenius twist keeps the total degree of a letter. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FrobeniusTwist.pow_mul_rpow_lt_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, Lemma FT). The level m condition (1 + ε)^(D+1) ϑ^(1/q) < 1 is the level 0 condition ((1 + ε)^q)^(D+1) ϑ < 1, for q = p^m. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsNormalizedBlowup.exists_factor_of_mul
       kind: theorem
       status: proved
