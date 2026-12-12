@@ -105513,3 +105513,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a centre that is not homogeneous (comment 7649392215): Let X_T over X_S restrict A_T to A_S with T = S plus v, and let e from D_y to the local ring of Z at z be a graded wall model with y not homogeneous. Let theta extend the translation of t_v along iota with constant term the identity, and let the rescaled flow sum of iota(c)^m theta_m T^m map the local ring into its power series. If the local ring is Noetherian and normal of characteristic p, with a log chart for pi_T, the lifting property and a log Taylor map tau, then the rescaled flow maps the integral closure of Tc_tau(J) into series with coefficients in it, for every ideal J. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isFrac_div_of_mul_eq_of_isFrac
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4b), the ring and stalk inputs of the class zero condition at a Gauss point: for D graded, if mu t^m and nu t^n are fractions of D_y with mu nonzero and mu t^m x = nu t^n, then x is the fraction (nu / mu) t^(n - m). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_stalk_retraction
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4b), the ring and stalk inputs of the class zero condition at a Gauss point: for a pullback square over affine space A^n over Z, the stalk of the top corner at a point where every coordinate lies in the maximal ideal has a retraction onto the stalk of Z that kills the coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.exists_lead_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4b), the ring and stalk inputs of the class zero condition at a Gauss point: on a product chart N^V x Q0 with a retraction that kills the coordinates t_v, the element j(z) t^b has a leading part along every positive form, supported on monomials whose N^V part is b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussChoice.stalkHom_stalkMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4b), the ring and stalk inputs of the class zero condition at a Gauss point: the comparison map of stalks of Proposition 9.3.8(a) carries the image of a germ of X under the second choice to its image under the first. Axioms: propext, Classical.choice, Quot.sound.'
