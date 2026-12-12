@@ -149,7 +149,7 @@ theorem subset_toList_toFinset (S : Finset Patching.Var) : S ⊆ S.toList.toFins
 
 /-- The Gauss extension `γ(w, r)` of the point `w` of the link of `A` to the link of the cube frame `C` for `S`, with the radii `e^(r_v)`: the point `γ_l` for the list `l` of `S`, restricted along `q_{S S}` to `C`. -/
 noncomputable def gaussExt (C : A.CubeFrame S) (w : A.Link) (r : S → ℝ)
-    (hr : ∀ v, -(v : Patching.Var).bound ≤ r v ∧ r v < 0) : C.frame.Link :=
+    (hr : ∀ v : S, -(v : Patching.Var).bound ≤ r v ∧ r v < 0) : C.frame.Link :=
   restrictLink (restricts_restrictMap (A.cubeFrame S.toList.toFinset) C
     (subset_toList_toFinset S))
     (A.gaussTower w (gaussRadius r) (gaussRadius_nonneg r)
@@ -157,7 +157,7 @@ noncomputable def gaussExt (C : A.CubeFrame S) (w : A.Link) (r : S → ℝ)
 
 /-- The Gauss extension `γ(w, r)` lies over `w`. -/
 theorem gaussExt_liesOver (C : A.CubeFrame S) (w : A.Link) (r : S → ℝ)
-    (hr : ∀ v, -(v : Patching.Var).bound ≤ r v ∧ r v < 0) :
+    (hr : ∀ v : S, -(v : Patching.Var).bound ≤ r v ∧ r v < 0) :
     (C.gaussExt w r hr).toBethPoint.LiesOver C.proj w.toBethPoint := by
   obtain ⟨-, hp, -⟩ := restricts_restrictMap (A.cubeFrame S.toList.toFinset) C
     (subset_toList_toFinset S)
@@ -169,21 +169,22 @@ theorem gaussExt_liesOver (C : A.CubeFrame S) (w : A.Link) (r : S → ℝ)
 
 /-- The norm `|t_v|` is `e^(r_v)` at the Gauss extension `γ(w, r)`. -/
 theorem coordNorm_gaussExt (C : A.CubeFrame S) (w : A.Link) (r : S → ℝ)
-    (hr : ∀ v, -(v : Patching.Var).bound ≤ r v ∧ r v < 0) (v : S) :
+    (hr : ∀ v : S, -(v : Patching.Var).bound ≤ r v ∧ r v < 0) (v : S) :
     C.coordNorm v (C.gaussExt w r hr) = Real.exp (r v) := by
   have hv : (v : Patching.Var) ∈ S.toList.toFinset := subset_toList_toFinset S v.2
   rw [gaussExt, coordNorm_restrictLink _ _ v hv,
-    coordNorm_gaussTower _ _ _ _ _ (Finset.nodup_toList S), gaussRadius, dif_pos v.2]
+    coordNorm_gaussTower _ _ _ _ _ (Finset.nodup_toList S)]
+  simp only [gaussRadius, v.2, dite_true]
 
 /-- The cube coordinate `ℓ_v` is `r_v` at the Gauss extension `γ(w, r)`. -/
 theorem logCoord_gaussExt (C : A.CubeFrame S) (w : A.Link) (r : S → ℝ)
-    (hr : ∀ v, -(v : Patching.Var).bound ≤ r v ∧ r v < 0) (v : S) :
+    (hr : ∀ v : S, -(v : Patching.Var).bound ≤ r v ∧ r v < 0) (v : S) :
     C.logCoord v (C.gaussExt w r hr) = r v := by
   rw [logCoord, coordNorm_gaussExt, Real.log_exp]
 
 /-- The Gauss extension `γ(w, r)` lies in the cube `L_S`, since `r_v ≥ -N_v`. -/
 theorem gaussExt_mem_cubeLink (C : A.CubeFrame S) (w : A.Link) (r : S → ℝ)
-    (hr : ∀ v, -(v : Patching.Var).bound ≤ r v ∧ r v < 0) :
+    (hr : ∀ v : S, -(v : Patching.Var).bound ≤ r v ∧ r v < 0) :
     C.gaussExt w r hr ∈ C.cubeLink := fun v => by
   rw [coordNorm_gaussExt]
   exact Real.exp_le_exp.2 (hr v).1
