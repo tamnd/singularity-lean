@@ -108225,3 +108225,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC2a). An isometric automorphism stable at a monomial chart C with g(y_j0) / y_j0 in H(C, a) is stable at the level step. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.classZeroAt_mul_of_isStepAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, PR P2c, the condition (W0) after a step along the base: Let q restrict C to C_0 with T = S with v added, gamma a point of the cube link of X_T and s a stable ideal of X_S good at the restriction of gamma. Let Xi, Xi prime and K be stable, with Xi prime a log refinement of Xi such that every normalized blowup along Xi prime has the step property of Xi along q^* s at every point of the link. If Xi prime K is good at gamma, Xi and q^* s control each other at gamma and q^* s controls K at gamma, then (W0) holds for Xi prime K at gamma. Axioms: propext, Classical.choice, Quot.sound.'
