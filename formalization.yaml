@@ -95961,6 +95961,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), in the form of the book: under (b) and (c) the map theta fixes M pointwise, so it fixes k.'
+    - name: Singularity.RatFuncTranslation.coeff_eval_of_eq_C_add_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Question 19.3.4 (positive distance for thick fields), route B piece (a): if theta(y) = y + t and theta fixes the coefficients of Q, then theta_m(Q(y)) is the coefficient (D_m Q)(y) of the Taylor expansion of Q at y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RatFuncTranslation.le_norm_sub_of_isIsometricAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Question 19.3.4 (positive distance for thick fields), route B piece (a): if a Hasse-Schmidt map theta of K fixes M, has theta(y) = y + t and is isometric at Lambda, then |y - alpha| >= Lambda for every alpha algebraic over M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RatFuncTranslation.le_norm_sub_of_isIsometricAt_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Question 19.3.4 (positive distance for thick fields), route B piece (a): under the same hypotheses, |y - c| >= Lambda for every c in the closure C of the algebraic closure of M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RatFuncTranslation.le_infDist_of_isIsometricAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Question 19.3.4 (positive distance for thick fields), route B piece (a): under the same hypotheses, dist(y, C) >= Lambda. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RatFuncTranslation.tameTranslation_eq_C_of_isPBasisSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Question 19.3.4 (positive distance for thick fields), route B piece (a): if M inside K has a p-basis made of members of B other than y, the translation theta along y fixes M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RatFuncTranslation.exists_le_infDist_of_isAbsolutelyThick
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Question 19.3.4 (positive distance for thick fields), route B piece (a): if v is absolutely thick, B is finite and contains y, and M has a p-basis made of members of B other than y, then dist(y, C) >= |y| / c^2 for a near orthogonality constant c >= 1 of B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RatFuncTranslation.infDist_pos_of_isAbsolutelyThick
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Question 19.3.4 (positive distance for thick fields), route B piece (a): under the same hypotheses, dist(y, C) > 0, hypothesis (a) of Theorem 19.2.6. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RatFuncTranslation.tameTranslation_isApproximateAdditiveFlow_of_isAbsolutelyThick
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Question 19.3.4 (positive distance for thick fields), route B piece (a): under the same hypotheses and (b), (c) of Theorem 19.2.6, theta is an approximate additive flow of radius dist(y, C). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.cotangentImage
       kind: definition
       status: proved
