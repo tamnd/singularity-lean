@@ -3399,6 +3399,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, cut c2 of the input F31 of the plan for the proof of Statement F. The inverse of a deck transformation in the deck group is also a right inverse for composition.'
+    - name: Singularity.Polydisc.valuation_coeff_sub_X_le_of_displacementNorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c3 of the input F31 of the plan for the proof of Statement F. An integral family with displacement at most c moves each variable by coefficients of absolute value at most c.'
+    - name: Singularity.Polydisc.valuation_coeff_comp_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c3 of the input F31 of the plan for the proof of Statement F. Over a spherically complete field, if an integral family with constant terms in the open unit disc moves the variables by coefficients at most c, then composing a series with coefficients at most B with it changes the coefficients by at most B c.'
+    - name: Singularity.Polydisc.valuation_coeff_comp_iterate_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c3 of the input F31 of the plan for the proof of Statement F. In characteristic p, the p^e-th iterate of composition with such a family changes a series with coefficients at most B by coefficients at most B c^(p^e), since (T - 1)^(p^e) = T^(p^e) - 1.'
+    - name: Singularity.Polydisc.compFamily_iterate_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c3 of the input F31 of the plan for the proof of Statement F. The iterates of composition of families, applied to the identity family, are the iterates of composition applied to the variables.'
+    - name: Singularity.Polydisc.displacementNorm_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c3 of the input F31 of the plan for the proof of Statement F. The displacement of a family of series is nonnegative.'
+    - name: Singularity.Model.PowerSeriesModel.IsDeckTransformation.eq_X_of_displacementNorm_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c3 of the input F31 of the plan for the proof of Statement F. A deck transformation with displacement 0 is the identity family.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.group_pow_val
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c3 of the input F31 of the plan for the proof of Statement F. The powers of a deck transformation in the deck group are the iterates of composition.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.displacementNorm_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c3 of the input F31 of the plan for the proof of Statement F. In characteristic p, the displacement of the p^e-th power of a deck transformation is at most the p^e-th power of its displacement.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.isPGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, cut c3 of the input F31 of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, the deck transformations of a model with the deck properties form a p-group, since the displacements of the p^e-th powers tend to 0 while the positive displacements below 1 are bounded away from 0.'
     - name: Singularity.Polydisc.coeff_finsuppProd_X
       kind: theorem
       status: proved
