@@ -105845,6 +105845,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a homogeneous centre, ring level (comment 7649392215): Let D_y have characteristic p, a homogeneous chart with the lifting property for lifts b of an absolute p-basis, and a log Taylor map tau. Let Theta be a scaled translation with constant term the identity that fixes the parameters and the lifts, with slope r / s, where r is nonzero, s is a nonzerodivisor, tau(r) = r U for a unit U and tau(s) = s V. If the Gauss value of Theta_k(f) at the monomial valuation of every positive form is at most the value of Tc_tau(J), for every f in J, then every coefficient of Theta maps the integral closure of Tc_tau(J) into itself. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_coeff_mul_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, push window, comment 7652934820). Volume 10, Section 21.3, Part 4, move 3, the radius step of the push window: the bounds |coeff_e alpha(f)| s^e <= |f| for all e pass from s to every t <= s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.eventually_absVal_coeff_mul_le_of_not_isTightAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, push window, comment 7652934820). Volume 10, Section 21.3, Part 4, move 3, Lemma (L), the radius step of the push window: if a formal flow alpha is not tight at its radius r and the coefficients of alpha(f) are bounded at some s0 > r, then |coeff_e alpha(f)| s^e <= |f| for all e and all s > r close enough to r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_lt_absVal_coeff_mul_le_of_not_isTightAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, push window, comment 7652934820). Volume 10, Section 21.3, Part 4, move 3, Lemma (L), the radius step of the push window: under the same hypotheses, below any bound b > r there is s > r with |coeff_e alpha(f)| s^e <= |f| for all e. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_lt_forall_finset_absVal_coeff_mul_le_of_not_isTightAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, push window, comment 7652934820). Volume 10, Section 21.3, Part 4, move 3, Lemma (L) for finitely many elements, the radius step of the push window r < c < min rho(delta_{t,i}): if the flow is not tight at its radius r and each f in a finite set has coefficients bounded at some radius above r, then below any bound b > r one s > r gives |coeff_e alpha(f)| s^e <= |f| for all f in the set and all e. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.derivation_smul_pow_apply
       kind: theorem
       status: proved
