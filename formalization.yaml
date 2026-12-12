@@ -104885,3 +104885,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Start data, fibre systems and a curve from a flow that is not visible give (Inv), through hasSeparatingFlow_of_curveSetting. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HasTwistBL
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u after the descent step, conditional form (comment 7649155236), condition (BL): for every polynomial c over the k-subalgebra M with c(u) in the subring A and a monomial of the chart C, every coefficient of c(u(1 + Y)), divided by c(u), lies in the subring T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isTwistAdapted_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u after the descent step, conditional form (comment 7649155236), part (ii-a): for a regular local chart C with monomial denominators over A, every element of A of the form c(u) with c over M, and (BL) relative to a subring T containing R, every f in R is adapted relative to T. A unit f gives the monomial numerator f b, and for |f| < 1 the numerator is handled through the monomial b(1 + f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isTwistLogAdapted_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u after the descent step, conditional form (comment 7649155236), part (ii-b): under the hypotheses of part (ii-a), without T containing R, every monomial of C is log adapted relative to T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isStableAt_of_torus_of_laurent
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u after the descent step, conditional form (comment 7649155236), part (ii-c0): for a chart C1 with R contained in R1, whose model is A_C[E] with E in R1, and whose elements of E and monomial coordinates are m u_i0^q with m a monomial of C, (BL) relative to H(C1, a) makes the torus twist of u_i0 stable at C1, by Proposition A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isStableAt_exchangeChart_of_torus
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u after the descent step, conditional form (comment 7649155236), part (ii-c''): the torus twist of u_i0 is stable at the exchanged chart of Lemma V with u = u_i0, under (BL) relative to its ring H, using only zeta_j = z^(p_j) u_i0^(q_j) from the exchange data. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isStableAt_toricChart_exchangeChart_of_torus
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u after the descent step, conditional form (comment 7649155236), part (ii-d''): the torus twist of u_i0 is stable at a toric refinement of the exchanged chart of Lemma V with u = u_i0, under (BL) relative to its ring H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsFlatSolution.exists_toricRefine_expandAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u after the descent step, conditional form (comment 7649155236), part (i), the generator step for Statement C♭: the toric refinement of Lemma M can be chosen so that every ratio D_n(c) / c(u), for c in a finite family whose nonzero ratios are monomials of absolute value at most 1, lies in the refined ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsSolution.exists_toricRefine_expandAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u after the descent step, conditional form (comment 7649155236), part (i), the generator step for Statement C: the toric refinement of Lemma M can be chosen so that every ratio D_n(c) / c(u), for c in a finite family whose nonzero ratios are monomials of absolute value at most 1, lies in the refined ring. The axioms are propext, Classical.choice and Quot.sound.'
