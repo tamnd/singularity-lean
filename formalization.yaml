@@ -108105,6 +108105,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item (c), node: Statement C). Volume 10, Section 21.3, the same over the algebraic hull: delta(L(b)^alg/L) = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isGaussTuple_algHull_of_witness_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R1(c), node: Statement C). Volume 10, Section 21.3, if 0 is a closest point of B^alg to y, then y is a Gauss element of radius |y| over B^alg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_le_absVal_sub_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R1(c), node: Statement C). Volume 10, Section 21.3, a Gauss element y of radius |y| over K has witness 0 over K: |y| ≤ |y - c| for every c in K^alg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.sumElim_swap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R1(c), node: Statement C). Volume 10, Section 21.3, valuation independence of a pair is symmetric: a Gauss tuple (a, b) over G gives the Gauss tuple (b, a) over G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_le_absVal_sub_of_witness_zero_pair
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R1(c), node: Statement C). Volume 10, Section 21.3, R1(c) for a pair: if y has witness 0 over G and w has witness 0 over G(y), then y has witness 0 over G(w). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_le_absVal_sub_of_witness_zero_update
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R1(c), node: Statement C). Volume 10, Section 21.3, R1(c) in axis form: if z_i has witness 0 over E(z_l : l ≠ i, j) and w has witness 0 over E(z_l : l ≠ j), then z_i keeps witness 0 over E(z_l : l ≠ i) with z_j replaced by w. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsExchangeCore
       kind: structure
       status: proved
