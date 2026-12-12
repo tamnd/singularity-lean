@@ -107329,6 +107329,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3b). The frame lemma in the units language of Lemma CB: a cocycle with values in the units of Mat_e(K{τ}) that satisfies (BD) on a subgroup H has a coordinate change A after which every reduction of H is weighted by some d ≤ D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.IsRel
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F4). A relation at the level t for the frame B with weights d: the coefficients c vanish outside the indices with d_i ≤ t, and the image of B (c_i τ^(t − d_i)) under every reduction of H drops below degree t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.exists_isRel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F4). If the frame B is not orthogonal, there is a relation at the level d_(i₀) with c_(i₀) ≠ 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.exists_step_of_isRel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F4). A relation at the level d_(i₀) with c_(i₀) ≠ 0 gives a column change with a unit pivot that lowers the weight at i₀ by one and keeps the column bounds; the change and its inverse are fixed by every ring map that fixes the monomials c_i τ^n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.mapCoeff
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F4). A field automorphism θ of K that commutes with the Frobenius acts on K{τ} coefficientwise, as a ring map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.coeff_mapCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F4). The coefficients of the coefficientwise image are the images of the coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.deg_mapCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F4). The coefficientwise image keeps the degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.IsFixed
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F4). A matrix over K{τ} is fixed by a set Θ of automorphisms if every θ in Θ maps it to itself coefficientwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.IsNormalized
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F4). The hypothesis (Σ): for every θ in Θ and every g in H there is g'' in H such that θ applied coefficientwise to the reduction by g of a vector equals the reduction by g'' of the image vector. It is only a hypothesis here, with no claim about all axes. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.IsRel.map_symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F4). Under (Σ) and for a frame fixed by θ, applying θ⁻¹ to the coefficients of a relation gives a relation at the same level. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.exists_isRel_fixed
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F4). Under (Σ), for a fixed frame that is not orthogonal there is a relation at the level d_(i₀) with c_(i₀) ≠ 0 whose coefficients are fixed by every θ in Θ; it is a relation with the smallest support, normalized at its top index. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.exists_isWeighted_frame_of_fixed
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F4). The frame lemma with descent: under (BD) on H and (Σ), one invertible frame B, with inverse B'', whose coefficients lie in a set K₀ that contains every element fixed by Θ, and weights d ≤ D make every reduction B'' M_g g(B) with g in H weighted. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.controlsAt_of_isGoodAt_of_isBoundaryGen
       kind: theorem
       status: proved

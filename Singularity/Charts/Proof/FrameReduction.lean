@@ -101,15 +101,33 @@ theorem OrbitDegLE.neg {v : Fin e → SkewPolynomial K} {n : WithBot ℕ} (hv : 
   rw [smul_neg, mulVec_neg, Pi.neg_apply, deg_neg]
   exact hv g hg i
 
-/-- One step of the reduction: a frame that is not orthogonal is replaced by one with the same
-bounds on the columns, weights at most the old ones, and a smaller sum of weights. -/
-theorem exists_step (hdeg : ∀ (g : G) (f : SkewPolynomial K), deg (g • f) = deg f) (hM1 : M 1 = 1)
-    {B B' : Matrix (Fin e) (Fin e) (SkewPolynomial K)} (hB : B * B' = 1) (hB' : B' * B = 1)
-    {d : Fin e → ℕ} (hcol : ∀ k, OrbitDegLE M H (fun i => B i k) (d k))
-    (hno : ¬IsOrthoFrame M H B d) :
-    ∃ (B₂ B₂' : Matrix (Fin e) (Fin e) (SkewPolynomial K)) (d₂ : Fin e → ℕ), B₂ * B₂' = 1 ∧
-      B₂' * B₂ = 1 ∧ (∀ k, OrbitDegLE M H (fun i => B₂ i k) (d₂ k)) ∧ (∀ i, d₂ i ≤ d i) ∧
-      ∑ i, d₂ i < ∑ i, d i := by
+theorem update_pred_le (d : Fin e → ℕ) (i₀ : Fin e) (i : Fin e) :
+    Function.update d i₀ (d i₀ - 1) i ≤ d i := by
+  rw [Function.update_apply]
+  split_ifs with hi
+  · rw [hi]; omega
+  · exact le_rfl
+
+theorem sum_update_pred_lt (d : Fin e → ℕ) {i₀ : Fin e} (hpos : 0 < d i₀) :
+    ∑ i, Function.update d i₀ (d i₀ - 1) i < ∑ i, d i := by
+  refine Finset.sum_lt_sum (fun i _ => update_pred_le d i₀ i) ⟨i₀, Finset.mem_univ _, ?_⟩
+  rw [Function.update_self]
+  omega
+
+/-- A relation at the level `t` for the frame `B` with weights `d`: the coefficients `c i` sit at
+indices with `d i ≤ t`, and the column `B u` with `u i = c i τ^(t - d i)` has orbit degree below `t`. -/
+def IsRel (M : G → Matrix (Fin e) (Fin e) (SkewPolynomial K)) (H : Submonoid G)
+    (B : Matrix (Fin e) (Fin e) (SkewPolynomial K)) (d : Fin e → ℕ) (t : ℕ) (c : Fin e → K) :
+    Prop :=
+  (∀ i, c i ≠ 0 → d i ≤ t) ∧
+    ∀ g ∈ H, ∀ k, deg ((M g *ᵥ g • (B *ᵥ fun i => monomial (t - d i) (c i))) k) < t
+
+/-- A frame that is not orthogonal has a relation at the level of one of its weights, with a
+nonzero coefficient there. -/
+theorem exists_isRel (hdeg : ∀ (g : G) (f : SkewPolynomial K), deg (g • f) = deg f)
+    {B : Matrix (Fin e) (Fin e) (SkewPolynomial K)} {d : Fin e → ℕ}
+    (hcol : ∀ k, OrbitDegLE M H (fun i => B i k) (d k)) (hno : ¬IsOrthoFrame M H B d) :
+    ∃ (c : Fin e → K) (i₀ : Fin e), c i₀ ≠ 0 ∧ IsRel M H B d (d i₀) c := by
   classical
   obtain ⟨s, n, hsn, i₁, hi₁⟩ :
       ∃ s n, OrbitDegLE M H (B *ᵥ s) n ∧ ∃ i, n < deg (s i) + d i := by
@@ -165,6 +183,22 @@ theorem exists_step (hdeg : ∀ (g : G) (f : SkewPolynomial K), deg (g • f) = 
     have h2 := h.trans_lt hn'
     rw [hmj] at h2
     exact withBot_lt_of_add_lt h2
+  exact ⟨c, i₀, hi₀, hmax, hlt⟩
+
+/-- The step from a relation: the column of the top index is replaced by the leading combination,
+by a column change `U` with a unit pivot and its inverse `W`. The new column has orbit degree below
+the old weight, and a ring map that fixes the monomials of the coefficients fixes `U` and `W`. -/
+theorem exists_step_of_isRel (hM1 : M 1 = 1) {B B' : Matrix (Fin e) (Fin e) (SkewPolynomial K)} (hB : B * B' = 1)
+    (hB' : B' * B = 1) {d : Fin e → ℕ} (hcol : ∀ k, OrbitDegLE M H (fun i => B i k) (d k))
+    {c : Fin e → K} {i₀ : Fin e} (hi₀ : c i₀ ≠ 0) (hc : IsRel M H B d (d i₀) c) :
+    ∃ U W : Matrix (Fin e) (Fin e) (SkewPolynomial K), B * U * (W * B') = 1 ∧
+      W * B' * (B * U) = 1 ∧
+      (∀ k, OrbitDegLE M H (fun i => (B * U) i k) (Function.update d i₀ (d i₀ - 1) k)) ∧
+      0 < d i₀ ∧ ∀ σ : SkewPolynomial K →+* SkewPolynomial K,
+        (∀ i n, σ (monomial n (c i)) = monomial n (c i)) → ∀ i k, σ (U i k) = U i k ∧ σ (W i k) = W i k := by
+  classical
+  obtain ⟨-, hlt⟩ := hc
+  set u : Fin e → SkewPolynomial K := fun i => monomial (d i₀ - d i) (c i)
   have hpos : 0 < d i₀ := by
     by_contra h0
     have hz : B *ᵥ u = 0 := by
@@ -188,9 +222,8 @@ theorem exists_step (hdeg : ∀ (g : G) (f : SkewPolynomial K), deg (g • f) = 
     fun i hi => by simp [w, hi]
   have hWU := updateCol_one_mul_updateCol_one i₀ w u (by simp [w, hu₀, hCC'])
     fun i hi => by simp [w, hi, hu₀, mul_assoc, hCC']
-  refine ⟨B * (1 : Matrix (Fin e) (Fin e) (SkewPolynomial K)).updateCol i₀ u,
-    (1 : Matrix (Fin e) (Fin e) (SkewPolynomial K)).updateCol i₀ w * B',
-    Function.update d i₀ (d i₀ - 1), ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨(1 : Matrix (Fin e) (Fin e) (SkewPolynomial K)).updateCol i₀ u,
+    (1 : Matrix (Fin e) (Fin e) (SkewPolynomial K)).updateCol i₀ w, ?_, ?_, ?_, hpos, ?_⟩
   · rw [Matrix.mul_assoc, ← Matrix.mul_assoc _ _ B', hUW, Matrix.one_mul, hB]
   · rw [Matrix.mul_assoc, ← Matrix.mul_assoc B', hB', Matrix.one_mul, hWU]
   · intro k
@@ -204,18 +237,39 @@ theorem exists_step (hdeg : ∀ (g : G) (f : SkewPolynomial K), deg (g • f) = 
         funext fun i => by simp [hk]
       rw [this, Function.update_of_ne hk]
       exact hcol k
-  · intro i
-    rw [Function.update_apply]
-    split_ifs with hi
-    · rw [hi]; omega
-    · exact le_rfl
-  · refine Finset.sum_lt_sum (fun i _ => ?_) ⟨i₀, Finset.mem_univ _, ?_⟩
-    · rw [Function.update_apply]
-      split_ifs with hi
-      · rw [hi]; omega
-      · exact le_rfl
-    · rw [Function.update_self]
-      omega
+  · intro σ hσ
+    have hσu : ∀ i, σ (u i) = u i := fun i => hσ i _
+    have hσC : σ (C (c i₀)) = C (c i₀) := by simpa using hσ i₀ 0
+    have hσCi : σ (C (c i₀)⁻¹) = C (c i₀)⁻¹ :=
+      calc σ (C (c i₀)⁻¹) = C (c i₀)⁻¹ * C (c i₀) * σ (C (c i₀)⁻¹) := by rw [hCC', one_mul]
+        _ = C (c i₀)⁻¹ * σ (C (c i₀) * C (c i₀)⁻¹) := by rw [map_mul, hσC, mul_assoc]
+        _ = C (c i₀)⁻¹ := by rw [hCC, map_one, mul_one]
+    have hσ1 : ∀ i k, σ ((1 : Matrix (Fin e) (Fin e) (SkewPolynomial K)) i k) =
+        (1 : Matrix (Fin e) (Fin e) (SkewPolynomial K)) i k := fun i k => by
+      rw [one_apply]
+      split_ifs <;> simp
+    intro i k
+    rw [updateCol_apply, updateCol_apply]
+    split_ifs
+    · refine ⟨hσu i, ?_⟩
+      simp only [w]
+      split_ifs
+      · exact hσCi
+      · rw [map_neg, map_mul, hσu, hσCi]
+    · exact ⟨hσ1 i k, hσ1 i k⟩
+
+/-- One step of the reduction: a frame that is not orthogonal is replaced by one with the same
+bounds on the columns, weights at most the old ones, and a smaller sum of weights. -/
+theorem exists_step (hdeg : ∀ (g : G) (f : SkewPolynomial K), deg (g • f) = deg f) (hM1 : M 1 = 1)
+    {B B' : Matrix (Fin e) (Fin e) (SkewPolynomial K)} (hB : B * B' = 1) (hB' : B' * B = 1)
+    {d : Fin e → ℕ} (hcol : ∀ k, OrbitDegLE M H (fun i => B i k) (d k))
+    (hno : ¬IsOrthoFrame M H B d) :
+    ∃ (B₂ B₂' : Matrix (Fin e) (Fin e) (SkewPolynomial K)) (d₂ : Fin e → ℕ), B₂ * B₂' = 1 ∧
+      B₂' * B₂ = 1 ∧ (∀ k, OrbitDegLE M H (fun i => B₂ i k) (d₂ k)) ∧ (∀ i, d₂ i ≤ d i) ∧
+      ∑ i, d₂ i < ∑ i, d i := by
+  obtain ⟨c, i₀, hi₀, hc⟩ := exists_isRel hdeg hcol hno
+  obtain ⟨U, W, h1, h2, h3, hpos, -⟩ := exists_step_of_isRel hM1 hB hB' hcol hi₀ hc
+  exact ⟨B * U, W * B', _, h1, h2, h3, update_pred_le d i₀, sum_update_pred_lt d hpos⟩
 
 /-- The reduction, by strong induction on the sum of the weights. -/
 theorem exists_isOrthoFrame_of (hdeg : ∀ (g : G) (f : SkewPolynomial K), deg (g • f) = deg f)
