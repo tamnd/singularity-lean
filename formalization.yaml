@@ -107073,3 +107073,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, columns T1 T2 R0 prime, node: Statement C). Volume 10, Section 21.3, translation within the separation radii: R0 prime: if for each i some element of E(z) has positive distance from the algebraic hull of E(z_j : j not i), every separation radius is positive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.algebraicIndependent_iff_linearIndependent_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, rank bound P2b P2c P2, node: Statement C). Volume 10, Section 21.3, the rank bound for orbit invariant residues: a family is algebraically independent over R exactly when its monomials are linearly independent over R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_finsuppProd_le_one_and_residue
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, rank bound P2b P2c P2, node: Statement C). Volume 10, Section 21.3, the rank bound for orbit invariant residues: a monomial in elements of absolute value at most 1 has absolute value at most 1, and its residue is the same monomial in the residues. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.algebraicIndependent_of_algebraicIndependent_residue
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, rank bound P2b P2c P2, node: Statement C). Volume 10, Section 21.3, the rank bound for orbit invariant residues: elements of absolute value at most 1 whose residues are algebraically independent over the residue field of E are algebraically independent over E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_mem_algHull_residue_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, rank bound P2b P2c P2, node: Statement C). Volume 10, Section 21.3, the rank bound for orbit invariant residues: an element of absolute value at most 1 at distance 0 from the algebraic hull of M has the residue of some element of that hull of absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isAlgebraic_residue_of_distance_algHull_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, rank bound P2b P2c P2, node: Statement C). Volume 10, Section 21.3, the rank bound for orbit invariant residues: P2b: an element of absolute value at most 1 at distance 0 from the algebraic hull of M has residue algebraic over the residue field of M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.card_le_of_algebraicIndependent_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, rank bound P2b P2c P2, node: Statement C). Volume 10, Section 21.3, the rank bound for orbit invariant residues: r elements algebraically independent over B and algebraic over B(y_1, ..., y_m) number at most m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.card_le_of_residue_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, rank bound P2b P2c P2, node: Statement C). Volume 10, Section 21.3, the rank bound for orbit invariant residues: P2c: if M is algebraic over B(y_1, ..., y_m), at most m elements of absolute value at most 1 at distance 0 from the algebraic hull of M have residues algebraically independent over the residue field of B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.rank_le_of_orbitInvariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, rank bound P2b P2c P2, node: Statement C). Volume 10, Section 21.3, the rank bound for orbit invariant residues: P2: residues fixed by every isometric automorphism that fixes B and W(K), with K algebraic over k(x_1, ..., x_n), have rank at most n over the residue field of B. The invariance hypothesis is the consequence of (Sep2*), carried as an explicit hypothesis and never as an axiom. The axioms are propext, Classical.choice and Quot.sound.'
