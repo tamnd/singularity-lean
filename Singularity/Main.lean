@@ -532,6 +532,7 @@ import Singularity.Frames.WallTranslationDischarge
 import Singularity.Frames.CubeProductControl
 import Singularity.Scheme.NormalizedBlowupFactor
 import Singularity.Frames.WallFracModel
+import Singularity.Frames.FlowGauss
 
 /-!
 # The main line
