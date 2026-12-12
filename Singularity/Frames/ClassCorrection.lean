@@ -152,6 +152,67 @@ theorem exists_mem_integralClosurePow_of_isIntegral {R K F : Type*} [CommRing R]
 
 end Ring
 
+namespace WallQuotient
+
+open LaurentPolynomial
+
+variable {F : Type*} [Field F]
+
+/-- Let `D` be a graded subring of `F[t, t⁻¹]` and `y` a prime of `D`. If `w = c₀ t^{a₀} ≠ 0` and `d = c t^n` are homogeneous elements of `D`, and `w^m δ = d` in `D_y`, then `δ` lies in the class ideal `I^{(j)} D_y` for the class `j` of `n - m a₀` mod `N`. -/
+theorem mem_map_classIdeal_of_mul_eq {D : Subring F[T;T⁻¹]} (hD : IsGraded D) {y : Ideal D}
+    [y.IsPrime] {N : ℕ} [NeZero N] {w d : D} (hw0 : w ≠ 0) {c₀ c : F} {a₀ n : ℤ}
+    (hw : (w : F[T;T⁻¹]) = C c₀ * T a₀) (hd : (d : F[T;T⁻¹]) = C c * T n) {m : ℕ} {j : ZMod N}
+    (hj : ((n - m * a₀ : ℤ) : ZMod N) = j) {δ : Localization.AtPrime y}
+    (h : algebraMap D _ w ^ m * δ = algebraMap D _ d) :
+    δ ∈ (classIdeal D N j).map (algebraMap D (Localization.AtPrime y)) := by
+  obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective y.primeCompl δ
+  dsimp only at h ⊢
+  have hinj := IsLocalization.injective (Localization.AtPrime y) y.primeCompl_le_nonZeroDivisors
+  have h1 : w ^ m * a = d * s := by
+    apply hinj
+    simp only [map_mul, map_pow]
+    rw [← h, mul_assoc, IsLocalization.mk'_spec]
+  obtain ⟨e, hse, hsy⟩ := exists_component_notMem hD s.2
+  set se : D := ⟨_, hse⟩ with hse_def
+  set i : ℤ := e + n - m * a₀ with hi
+  set a' : D := ⟨_, hD a a.2 i⟩ with ha'_def
+  have hcoef : c₀ ^ m * (a : F[T;T⁻¹]).coeff i = c * ((s : D) : F[T;T⁻¹]).coeff e := by
+    have := congrArg (fun f : D => (f : F[T;T⁻¹]).coeff (e + n)) h1
+    simpa only [MulMemClass.coe_mul, SubmonoidClass.coe_pow, hw, hd, C_mul_T_pow,
+      coeff_C_mul_T_mul, add_sub_cancel_right] using this
+  have h2 : w ^ m * a' = d * se := Subtype.ext (by
+    simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow, hw, hd, C_mul_T_pow,
+      C_mul_T_mul_C_mul_T, a', se]
+    exact C_mul_T_congr hcoef (by rw [hi]; ring))
+  have h3 : a * se = a' * s := by
+    apply mul_left_cancel₀ (pow_ne_zero m hw0)
+    rw [← mul_assoc, h1, ← mul_assoc, h2]
+    ring
+  have hN : se ^ N = se ^ (N - 1) * se := by
+    rw [← pow_succ, Nat.sub_add_cancel NeZero.one_le]
+  have hδ : IsLocalization.mk' (Localization.AtPrime y) a s =
+      IsLocalization.mk' (Localization.AtPrime y) (a' * se ^ (N - 1))
+        (⟨se, hsy⟩ ^ N : y.primeCompl) := by
+    rw [IsLocalization.mk'_eq_iff_eq]
+    congr 1
+    simp only [SubmonoidClass.coe_pow]
+    rw [hN]
+    linear_combination se ^ (N - 1) * h3
+  rw [hδ, IsLocalization.mk'_eq_mul_mk'_one]
+  refine Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ (Ideal.subset_span
+    ⟨(a : F[T;T⁻¹]).coeff i * ((s : D) : F[T;T⁻¹]).coeff e ^ (N - 1),
+      i + ((N - 1 : ℕ) : ℤ) * e, ?_, ?_⟩))
+  · simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow, a', se, C_mul_T_pow,
+      C_mul_T_mul_C_mul_T]
+  · have : i + ((N - 1 : ℕ) : ℤ) * e = (n - m * a₀) + N * e := by
+      rw [hi]
+      push_cast [Nat.cast_sub (NeZero.one_le : 1 ≤ N)]
+      ring
+    rw [this, Int.cast_add, Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul,
+      add_zero, hj]
+
+end WallQuotient
+
 
 namespace LinkFrame.CubeFrame
 
