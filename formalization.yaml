@@ -104545,3 +104545,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item G4-L1 of the plan for the proof of Statement F, Section 19.3, subsection "The descent on levels", comments 7628781565 and 7623003034. The flag (1, u + c u^p, u^2) does not occur, for p >= 3 and r = 0: under (E3), with Theta(x_0) constant and tau = Theta(x_1) - theta(x_1) without terms below U^q, there are no A_11, A_21, A_22, h_2 and lambda, c, nu, mu with |lambda| = |c| = |nu| = 1 and |mu| <= 1 such that A_11 tau is close to lambda (U^q + c U^(pq)) and A_21 tau + A_22 (Theta(h_2) - theta(h_2)) is close to nu U^(2q) + mu (U^q + c U^(pq)) coefficientwise. This is the flag-exclusion core for r = 0; the r > 0 form (G4-L1b) and the wiring (G4-L2) are on hold. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.IsGraded.le_addVal_component
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 1, the homogeneous chart at a homogeneous prime of a graded D (comment 7629060048): The Gauss lemma for homogeneous primes: if q is a homogeneous prime of a graded D with D_q a discrete valuation ring of valuation v, then v(f_n t^n) >= v(f) for every homogeneous component of f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsGraded.isHomogeneousPrime_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 1, the homogeneous chart at a homogeneous prime of a graded D (comment 7629060048): A prime q of a graded D with D_q a discrete valuation ring that contains a nonzero homogeneous prime J is homogeneous. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_associated_of_component_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 1, the homogeneous chart at a homogeneous prime of a graded D (comment 7629060048): If b != 0 in D_y and the components of every element of D in b D_y lie in b D_y, then b is associated to a homogeneous kappa t^d of D with kappa != 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.component_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 1, the homogeneous chart at a homogeneous prime of a graded D (comment 7629060048): For D graded and Noetherian with D_y integrally closed, J a nonzero homogeneous prime and b != 0 in D_y lying only in primes over J, the components of an element of D in b D_y lie in b D_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.twistChart
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 1, the homogeneous chart at a homogeneous prime of a graded D (comment 7629060048): The log chart with each monomial e^a replaced by an associated element m(a), for a multiplicative m; it has the same rank, monoid and ideals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_homMono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 1, the homogeneous chart at a homogeneous prime of a graded D (comment 7629060048): If every monomial e^a of a log chart of D_y is associated to a homogeneous element of D, there is an additive Phi from Z^r to F^x x Z with Phi(a) = (kappa_a, d_a) a fraction associated to e^a for every a in the monoid. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_homChart_of_isHomogeneousPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 1, the homogeneous chart at a homogeneous prime of a graded D (comment 7629060048): For D graded and Noetherian, y a homogeneous prime with D_y integrally closed and a log chart of D_y for pi with rad(pi) = rad(J D_y), J a homogeneous prime of D, there is a homogeneous chart HomChart D y pi. Axioms: propext, Classical.choice, Quot.sound.'
