@@ -104273,6 +104273,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4c) of the plan for P2, points and rescaling: if gamma lies over w along q, gamma'' lies over the rescaled point of gamma along rho : Z -> X_T, rho_0 z_0 = q (rho z) and phi is compatible with rho_0 and q rho on the germs of X_S, then w'' lies over the rescaled point of w along rho_0 : Y -> X_S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.sectionsToFunctionField_appLE_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4b) of the plan for P2, the wall model of a stalk: the image in K_T of the pullback of a section r of X_S times t_v^n is the image of the Laurent monomial r T^n under the Laurent map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_monomial_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4b) of the plan for P2, the wall model of a stalk: an invariant ideal sheaf of X_T is generated on the stable affine open set by finitely many pulled back sections of X_S times powers of t_v, with the coefficients of degree n in the coefficient ideal of degree n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_wallModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4b) of the plan for P2, the wall model of a stalk: for a stable ideal Xi of X_T with normalized blowup rho : Z -> X_T and z in Z, the stalk of Z at z is D_y for a graded Noetherian integrally closed subring D of K_S[T, T^-1], compatibly with the Laurent map, and D contains the generators A, T and eta T^i / xi T^i0 of the wall quotient for a section xi of Xi_i0 and is integral over them. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.ideal_finsetSup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4b) of the plan for P2, the stalk of the cleared substitution: the sections of a finite supremum of ideal sheaves on an affine open set are the sum of the sections. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.ideal_sliceIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4b) of the plan for P2, the stalk of the cleared substitution: the sections on an affine open set of the cleared substitution r_0 = sum over i <= K of Xi_i^N a^(M i) b^(M (K - i)) are the corresponding sum of products of sections. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_wallStalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4b) of the plan for P2, the stalk of the cleared substitution: under (H2) and (H3) at y and i0 < K, the normalized blowup of X_S along the cleared substitution r_0 has a point z_0 over x = q (rho z) whose local ring is the degree 0 part B_0 of D_y, compatibly with the germs of X_S, and the map from the stalk at z_0 through B_0 and D_y to the stalk of Z at z is compatible with the stalk maps. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.WallQuotient.isLocalization_comap_of_exists_mul
       kind: theorem
       status: proved

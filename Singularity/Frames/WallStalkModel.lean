@@ -425,17 +425,123 @@ theorem Restricts.exists_homogeneous_span (hq : C.Restricts C₀ q)
     obtain ⟨n, -, rfl⟩ := Finset.mem_image.1 ha
     exact ⟨_, n, hh g (hGJ g hgG) n⟩
 
-set_option maxHeartbeats 800000 in
-/-- **The graded model of a stalk** (item (DS.4b1) of the plan for P2). Let `X_T → X_S` restrict the cube frame `A_T` to `A_S` with `T = S ∪ {v}`, let `Ξ` be a stable ideal of `X_T` and `ρ : Z → X_T` its normalized blowup, and let `z ∈ Z`. Then there are a graded Noetherian subring `D` of `K_S[T, T⁻¹]` and a prime `y` of `D` with `𝒪_{Z,z} ≅ D_y`, compatibly with the Laurent map `T ↦ t_v`, and `y` is homogeneous as soon as some point `u` of the link graded in `t_v` has its rescaled point under a point of `Z` with centre `z`. -/
-theorem Restricts.exists_gradedModel (hq : C.Restricts C₀ q)
+/-- The image of `q^* a t_v^n` in the function field of `X_T` is the Laurent map of `a T^n`. -/
+theorem sectionsToFunctionField_appLE_mul_pow
+    (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
+      (algebraMap (C.frame.X.presheaf.stalk z) _).comp (q.stalkMap z).hom)
+    (v : T) {U₀ : C₀.frame.X.Opens} {U : C.frame.X.Opens} (e : U ≤ q ⁻¹ᵁ U₀) (x : C.frame.X)
+    (hx : x ∈ U) (a : Γ(C₀.frame.X, U₀)) (n : ℕ) :
+    sectionsToFunctionField U x hx ((q.appLE U₀ U e).hom a *
+      C.frame.X.presheaf.map (homOfLE le_top).op (C.coord v) ^ n) =
+        laurentMap κ v (LaurentPolynomial.C (sectionsToFunctionField U₀ (q x) (e hx) a) *
+          LaurentPolynomial.T n) := by
+  have h := sectionsToFunctionField_eval₂_appLE hκ v e x hx (Polynomial.monomial n a)
+  rwa [Polynomial.eval₂_monomial, Polynomial.map_monomial, Polynomial.toLaurent_C_mul_T] at h
+
+/-- If `Ξ` is invariant and `Ξ_n ⊆ Ξ_K` for all `n`, then on the torus stable affine open set `U_x` the ideal `Ξ` is spanned by finitely many sections `q^* a t_v^n` with `n ≤ K` and `a ∈ Ξ_n` on `U_{q x}`. -/
+theorem Restricts.exists_monomial_span (hq : C.Restricts C₀ q)
     (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
       (algebraMap (C.frame.X.presheaf.stalk z) _).comp (q.stalkMap z).hom)
     {v : T} (hv : (v : Patching.Var) ∉ S) (hT : T = insert (v : Patching.Var) S)
-    {Ξ : C.frame.X.IdealSheafData} (hΞ : C.frame.IsStable Ξ)
+    {Ξ : C.frame.X.IdealSheafData} (hΞ : C.frame.IsInvariant Ξ) {K : ℕ}
+    (hK : ∀ n, coeffIdeal q (C.coord v) Ξ n ≤ coeffIdeal q (C.coord v) Ξ K) (x : C.frame.X) :
+    ∃ H : Finset (Γ(C₀.frame.X, C₀.frame.stableOpen (q x)) × ℕ),
+      Ideal.span (Set.range fun h : H => (q.appLE _ _ (hq.stableOpen_eq x).le).hom h.1.1 *
+        C.frame.X.presheaf.map (homOfLE le_top).op (C.coord v) ^ h.1.2) =
+          Ξ.ideal (C.frame.stableOpen x) ∧
+      ∀ h ∈ H, h.2 ≤ K ∧
+        h.1 ∈ (coeffIdeal q (C.coord v) Ξ h.2).ideal (C₀.frame.stableOpen (q x)) := by
+  classical
+  have : IsAffineHom q := hq.isAffineHom
+  have hU := hq.stableOpen_eq x
+  have hx := C.frame.mem_stableOpen x
+  let tv : Γ(C.frame.X, C.frame.stableOpen x) :=
+    C.frame.X.presheaf.map (homOfLE le_top).op (C.coord v)
+  have hmem (a : Γ(C₀.frame.X, C₀.frame.stableOpen (q x))) (n : ℕ) :
+      a ∈ (coeffIdeal q (C.coord v) Ξ n).ideal (C₀.frame.stableOpen (q x)) ↔
+        (q.appLE _ _ hU.le).hom a * tv ^ n ∈ Ξ.ideal (C.frame.stableOpen x) :=
+    mem_coeffIdeal q (C.coord v) Ξ n hU
+  have hmin (a : Γ(C₀.frame.X, C₀.frame.stableOpen (q x))) (n : ℕ)
+      (ha : a ∈ (coeffIdeal q (C.coord v) Ξ n).ideal (C₀.frame.stableOpen (q x))) :
+      a ∈ (coeffIdeal q (C.coord v) Ξ (min n K)).ideal (C₀.frame.stableOpen (q x)) := by
+    rcases le_total n K with h | h
+    · rwa [min_eq_left h]
+    · rw [min_eq_right h]
+      exact Scheme.IdealSheafData.le_def.1 (hK n) _ ha
+  -- Every generator `c T^n` is `q^* a t_v^n` for a section `a` on `U_{q x}`.
+  have hgen (g : Γ(C.frame.X, C.frame.stableOpen x)) (c : C₀.frame.X.functionField) (n : ℤ)
+      (hg : sectionsToFunctionField _ x hx g =
+        laurentMap κ v (LaurentPolynomial.C c * LaurentPolynomial.T n)) :
+      ∃ p : Γ(C₀.frame.X, C₀.frame.stableOpen (q x)) × ℕ,
+        g = (q.appLE _ _ hU.le).hom p.1 * tv ^ p.2 := by
+    by_cases hc : c = 0
+    · refine ⟨(0, 0), injective_sectionsToFunctionField_stableOpen C.frame x ?_⟩
+      rw [hg, hc]
+      simp
+    have hr := hq.range_sectionsToFunctionField hκ hv hT x
+    have hs := RingHom.mem_range_self (sectionsToFunctionField _ x hx) g
+    rw [hr] at hs
+    obtain ⟨_, ⟨P, rfl⟩, hP⟩ := Subring.mem_map.1 hs
+    have hPe := hq.injective_laurentMap hκ hv hT (hP.trans hg)
+    simp only [RingHom.comp_apply, Polynomial.coe_mapRingHom] at hPe
+    have hcoeff := congrArg (fun f : C₀.frame.X.functionField[T;T⁻¹] => f.coeff n) hPe
+    simp only [WallQuotient.coeff_C_mul_T, ite_true] at hcoeff
+    rcases lt_or_ge n 0 with hn | hn
+    · exact absurd (by rw [← hcoeff, WallQuotient.coeff_toLaurent_of_neg _ hn]) hc
+    lift n to ℕ using hn
+    refine ⟨(P.coeff n, n), injective_sectionsToFunctionField_stableOpen C.frame x ?_⟩
+    rw [hg, sectionsToFunctionField_appLE_mul_pow hκ v hU.le x hx, ← hcoeff,
+      WallQuotient.coeff_toLaurent_natCast, Polynomial.coeff_map]
+  obtain ⟨H₁, hspan, hmon⟩ := hq.exists_homogeneous_span hκ hv hT hΞ x
+  have hgen' (g) (hg : g ∈ H₁) : ∃ p : Γ(C₀.frame.X, C₀.frame.stableOpen (q x)) × ℕ,
+      g = (q.appLE _ _ hU.le).hom p.1 * tv ^ p.2 := by
+    obtain ⟨c, n, hcn⟩ := hmon g hg
+    exact hgen g c n hcn
+  choose! p hp using hgen'
+  have hpJ (g) (hg : g ∈ H₁) :
+      (p g).1 ∈ (coeffIdeal q (C.coord v) Ξ (p g).2).ideal (C₀.frame.stableOpen (q x)) := by
+    rw [hmem, ← hp g hg, ← hspan]
+    exact Ideal.subset_span hg
+  refine ⟨H₁.image fun g => ((p g).1, min (p g).2 K), le_antisymm ?_ ?_, ?_⟩
+  · rw [Ideal.span_le]
+    rintro _ ⟨⟨_, hh⟩, rfl⟩
+    obtain ⟨g, hg, rfl⟩ := Finset.mem_image.1 hh
+    exact (hmem _ _).1 (hmin _ _ (hpJ g hg))
+  · rw [← hspan, Ideal.span_le]
+    intro g hg
+    rw [hp g hg, show (p g).2 = (p g).2 - min (p g).2 K + min (p g).2 K by omega, pow_add,
+      mul_left_comm]
+    exact Ideal.mul_mem_left _ _ (Ideal.subset_span
+      ⟨⟨_, Finset.mem_image_of_mem (fun g => ((p g).1, min (p g).2 K)) hg⟩, rfl⟩)
+  · intro h hh
+    obtain ⟨g, hg, rfl⟩ := Finset.mem_image.1 hh
+    exact ⟨min_le_right _ _, hmin _ _ (hpJ g hg)⟩
+
+set_option maxHeartbeats 1600000 in
+/-- **The wall model of a stalk** (item (A'.4b) of the plan for P2). Let `X_T → X_S` restrict the cube frame `A_T` to `A_S` with `T = S ∪ {v}`, let `Ξ = ∑_{i ≤ K} Ξ_i t_v^i` be a stable ideal of `X_T` with coefficient ideals `Ξ_n ⊆ Ξ_K`, let `ρ : Z → X_T` be its normalized blowup and let `z ∈ Z`. Then there are a graded Noetherian integrally closed subring `D` of `K_S[T, T⁻¹]` and a prime `y` of `D` with `𝒪_{Z,z} ≅ D_y`, compatibly with the Laurent map `T ↦ t_v`, and a section `ξ` of `Ξ_{i0}` on `U_{q x}`, with `x = ρ z` and `i0 ≤ K`, such that `D` contains the generators `A`, `T` and `η T^i / ξ T^{i0}` (`η ∈ Ξ_i`, `i ≤ K`) of the wall quotient and is integral over the ring they generate. The prime `y` is homogeneous as soon as some point `u` of the link graded in `t_v` has its rescaled point under a point of `Z` with centre `z`. -/
+theorem Restricts.exists_wallModel (hq : C.Restricts C₀ q)
+    (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
+      (algebraMap (C.frame.X.presheaf.stalk z) _).comp (q.stalkMap z).hom)
+    {v : T} (hv : (v : Patching.Var) ∉ S) (hT : T = insert (v : Patching.Var) S)
+    {Ξ : C.frame.X.IdealSheafData} (hΞ : C.frame.IsStable Ξ) {K : ℕ}
+    (hK : ∀ n, coeffIdeal q (C.coord v) Ξ n ≤ coeffIdeal q (C.coord v) Ξ K)
     {Z : Scheme.{u}} {ρ : Z ⟶ C.frame.X} (hρ : IsNormalizedBlowup ρ Ξ) (z : Z) :
     ∃ (D : Subring C₀.frame.X.functionField[T;T⁻¹]) (y : Ideal D) (_ : y.IsPrime),
       WallQuotient.IsGraded D ∧ IsNoetherianRing D ∧
+      (∀ d : C₀.frame.X.functionField[T;T⁻¹], IsIntegral D d → d ∈ D) ∧
+      (∃ (ξ : Γ(C₀.frame.X, C₀.frame.stableOpen (q (ρ z)))) (i0 : ℕ), i0 ≤ K ∧
+        ξ ∈ (coeffIdeal q (C.coord v) Ξ i0).ideal (C₀.frame.stableOpen (q (ρ z))) ∧
+        sectionsToFunctionField _ (q (ρ z)) (C₀.frame.mem_stableOpen _) ξ ≠ 0 ∧
+        letI := (sectionsToFunctionField _ (q (ρ z)) (C₀.frame.mem_stableOpen _)).toAlgebra
+        ∀ W : WallQuotient.WallData Γ(C₀.frame.X, C₀.frame.stableOpen (q (ρ z))),
+          W.Ξ = (fun i => (coeffIdeal q (C.coord v) Ξ i).ideal (C₀.frame.stableOpen (q (ρ z)))) →
+          W.K = K → W.i0 = i0 → W.ξ = ξ →
+          W.gens C₀.frame.X.functionField ⊆ D ∧
+            ∀ d ∈ D, IsIntegral (Subring.closure (W.gens C₀.frame.X.functionField)) d) ∧
       ∃ e : Localization.AtPrime y ≃+* Z.presheaf.stalk z,
+        (∀ (d : D) (U : C.frame.X.Opens) (hU : ρ z ∈ U) (f : Γ(C.frame.X, U)),
+          laurentMap κ v d = sectionsToFunctionField U (ρ z) hU f →
+            e (algebraMap D _ d) = ρ.stalkMap z (C.frame.X.presheaf.germ U (ρ z) hU f)) ∧
         (∀ (a : D) (s : y.primeCompl) (g : C.frame.X.presheaf.stalk (ρ z)),
           e (IsLocalization.mk' _ a s) = ρ.stalkMap z g →
             laurentMap κ v a = algebraMap _ C.frame.X.functionField g * laurentMap κ v (s : D)) ∧
@@ -475,17 +581,22 @@ theorem Restricts.exists_gradedModel (hq : C.Restricts C₀ q)
   letI := (ρ.stalkMap z).hom.toAlgebra
   -- The generators of `Ξ` on `U_x` and the data of the stalk.
   have hx : ρ z ∈ (C.frame.stableOpen (ρ z) : C.frame.X.Opens) := C.frame.mem_stableOpen _
-  obtain ⟨H, hHspan, hHmon⟩ := hq.exists_homogeneous_span hκ hv hT hΞ.1 (ρ z)
-  have hHmon' (h : H) : ∃ (c : C₀.frame.X.functionField) (n : ℤ),
-      sectionsToFunctionField _ (ρ z) hx h =
-        laurentMap κ v (LaurentPolynomial.C c * LaurentPolynomial.T n) := hHmon h h.2
-  choose c n hcn using hHmon'
+  have : IsAffineHom q := hq.isAffineHom
+  have hUx := hq.stableOpen_eq (ρ z)
+  obtain ⟨H, hHspan, hHK⟩ := hq.exists_monomial_span hκ hv hT hΞ.1 hK (ρ z)
+  let gen : H → Γ(C.frame.X, C.frame.stableOpen (ρ z)) := fun h =>
+    (q.appLE _ _ hUx.le).hom h.1.1 * C.frame.X.presheaf.map (homOfLE le_top).op (C.coord v) ^ h.1.2
+  let c : H → C₀.frame.X.functionField := fun h => sectionsToFunctionField
+    (C₀.frame.stableOpen (q (ρ z)) : C₀.frame.X.Opens) (q (ρ z)) (C₀.frame.mem_stableOpen _) h.1.1
+  let n : H → ℤ := fun h => (h.1.2 : ℤ)
+  have hcn (h : H) : sectionsToFunctionField _ (ρ z) hx (gen h) =
+      laurentMap κ v (LaurentPolynomial.C (c h) * LaurentPolynomial.T (n h)) :=
+    sectionsToFunctionField_appLE_mul_pow hκ v hUx.le (ρ z) hx h.1.1 h.1.2
   have hz : stalkIdeal Ξ (ρ z) = Ideal.span (Set.range fun h : H =>
-      C.frame.X.presheaf.germ (C.frame.stableOpen (ρ z) : C.frame.X.Opens) (ρ z) hx h) := by
-    rw [stalkIdeal_eq_map_germ Ξ (C.frame.stableOpen (ρ z)) hx, ← hHspan, Ideal.map_span]
-    congr 1
-    ext a
-    simp
+      C.frame.X.presheaf.germ (C.frame.stableOpen (ρ z) : C.frame.X.Opens) (ρ z) hx (gen h)) := by
+    rw [stalkIdeal_eq_map_germ Ξ (C.frame.stableOpen (ρ z)) hx, ← hHspan, Ideal.map_span,
+      ← Set.range_comp]
+    rfl
   obtain ⟨j, hj0, hinj, w, hw, -, hS⟩ := hρ.exists_stalk_data
     (LocallyUniversallyFiniteNormalization.of_field C.frame.toBase) hX hΞd z _ hz
   -- The map `Λ : K_S[T, T⁻¹] → K_Z`.
@@ -516,7 +627,7 @@ theorem Restricts.exists_gradedModel (hq : C.Restricts C₀ q)
   let μ : H → C₀.frame.X.functionField[T;T⁻¹] := fun h =>
     LaurentPolynomial.C (c h) * LaurentPolynomial.T (n h)
   have hΛμ (h : H) : Λ (μ h) = algebraMap _ _ ((ρ.stalkMap z).hom
-      (C.frame.X.presheaf.germ _ (ρ z) hx h)) := hΛσ h (μ h) (hcn h).symm
+      (C.frame.X.presheaf.germ _ (ρ z) hx (gen h))) := hΛσ (gen h) (μ h) (hcn h).symm
   have hne : Λ (μ j) ≠ 0 := by
     rw [hΛμ]
     exact (map_ne_zero_iff _ (IsFractionRing.injective _ _)).2 ((map_ne_zero_iff _ hinj).2 hj0)
@@ -531,7 +642,7 @@ theorem Restricts.exists_gradedModel (hq : C.Restricts C₀ q)
     rw [← map_mul, hμm, hΛμ, hΛμ, ← map_mul]
     exact congrArg _ (hw h).symm
   have hμS (h : H) : μ h ∈ stableModel C₀ (q (ρ z)) := by
-    obtain ⟨f, hf, hfe⟩ := hpre h
+    obtain ⟨f, hf, hfe⟩ := hpre (gen h)
     rwa [hq.injective_laurentMap hκ hv hT (hfe.trans (hcn h))] at hf
   -- The subring `B`, generated over the stable model by the `m_h`.
   let U₀ : C₀.frame.X.affineOpens := C₀.frame.stableOpen (q (ρ z))
@@ -550,6 +661,43 @@ theorem Restricts.exists_gradedModel (hq : C.Restricts C₀ q)
     exact WallQuotient.toLaurent_map_mem (fun r => by rw [hσ₀]; exact hC r) hT1 P
   have hT1S : LaurentPolynomial.T 1 ∈ stableModel C₀ (q (ρ z)) :=
     ⟨Polynomial.X, by simp⟩
+  -- The generators `η T^i / ξ T^{i0}` of the wall quotient lie in `B`.
+  have hmono (i : ℕ) (η : Γ(C₀.frame.X, U₀))
+      (hη : η ∈ (coeffIdeal q (C.coord v) Ξ i).ideal (C₀.frame.stableOpen (q (ρ z)))) :
+      LaurentPolynomial.C (sectionsToFunctionField (U₀ : C₀.frame.X.Opens) (q (ρ z))
+        (C₀.frame.mem_stableOpen _) η / c j) * LaurentPolynomial.T ((i : ℤ) - n j) ∈
+          B'.toSubring := by
+    have hg := (mem_coeffIdeal q (C.coord v) Ξ i hUx).1 hη
+    rw [← hHspan, Ideal.mem_span_range_iff_exists_fun] at hg
+    obtain ⟨a, ha⟩ := hg
+    choose p hpS hp using fun h : H => hpre (a h)
+    have hsum : LaurentPolynomial.C (sectionsToFunctionField (U₀ : C₀.frame.X.Opens) (q (ρ z))
+        (C₀.frame.mem_stableOpen _) η) * LaurentPolynomial.T (i : ℤ) =
+          μ j * ∑ h, p h * m h := by
+      apply hq.injective_laurentMap hκ hv hT
+      have h1 : laurentMap κ v (LaurentPolynomial.C (sectionsToFunctionField
+          (U₀ : C₀.frame.X.Opens) (q (ρ z)) (C₀.frame.mem_stableOpen _) η) *
+            LaurentPolynomial.T (i : ℤ)) =
+          sectionsToFunctionField _ (ρ z) hx (∑ h : H, a h * gen h) := by
+        rw [show (∑ h : H, a h * gen h) = _ from ha]
+        exact (sectionsToFunctionField_appLE_mul_pow hκ v hUx.le (ρ z) hx η i).symm
+      rw [h1, map_sum, Finset.mul_sum, map_sum]
+      refine Finset.sum_congr rfl fun h _ => ?_
+      rw [map_mul, ← hp h, hcn h, ← map_mul, mul_left_comm (μ j), hμm h]
+    have hmul : μ j * (LaurentPolynomial.C (sectionsToFunctionField (U₀ : C₀.frame.X.Opens)
+        (q (ρ z)) (C₀.frame.mem_stableOpen _) η / c j) * LaurentPolynomial.T ((i : ℤ) - n j)) =
+          LaurentPolynomial.C (sectionsToFunctionField (U₀ : C₀.frame.X.Opens) (q (ρ z))
+            (C₀.frame.mem_stableOpen _) η) * LaurentPolynomial.T (i : ℤ) := by
+      simp only [μ]
+      rw [WallQuotient.C_mul_T_mul_C_mul_T, mul_div_cancel₀ _ hcj, add_sub_cancel]
+    have heq : LaurentPolynomial.C (sectionsToFunctionField (U₀ : C₀.frame.X.Opens) (q (ρ z))
+        (C₀.frame.mem_stableOpen _) η / c j) * LaurentPolynomial.T ((i : ℤ) - n j) =
+          ∑ h, p h * m h := by
+      refine hΛ (mul_left_cancel₀ hne ?_)
+      rw [← map_mul, ← map_mul, hmul, hsum]
+    rw [heq]
+    exact sum_mem fun h _ => mul_mem (hstab _ (hpS h))
+      (Algebra.subset_adjoin (Set.mem_insert_of_mem _ ⟨h, rfl⟩))
   have hBeq : B'.toSubring = Subring.closure ((stableModel C₀ (q (ρ z)) : Set _) ∪ s) := by
     refine le_antisymm ?_ (Subring.closure_le.2 (Set.union_subset hstab Algebra.subset_adjoin))
     rw [Algebra.adjoin_eq_ring_closure]
@@ -647,9 +795,76 @@ theorem Restricts.exists_gradedModel (hq : C.Restricts C₀ q)
       (hd : laurentMap κ v d = sectionsToFunctionField _ (ρ z) hx t) :
       ψ d = (ρ.stalkMap z).hom (C.frame.X.presheaf.germ _ (ρ z) hx t) :=
     IsFractionRing.injective (Z.presheaf.stalk z) Z.functionField ((hψ d).trans (hΛσ t d hd))
+  -- `D` is integrally closed in `K_S[T, T⁻¹]`.
+  have hDint : ∀ d : C₀.frame.X.functionField[T;T⁻¹],
+      IsIntegral (integralClosure B'.toSubring C₀.frame.X.functionField[T;T⁻¹]).toSubring d →
+        d ∈ (integralClosure B'.toSubring C₀.frame.X.functionField[T;T⁻¹]).toSubring :=
+    fun d hd => isIntegral_trans (R := B'.toSubring)
+      (A := integralClosure B'.toSubring C₀.frame.X.functionField[T;T⁻¹]) d hd
+  -- `D` contains the generators of the wall quotient and is integral over them. The subrings get
+  -- names first, so that the algebra structure below does not clash with that of `B'`.
+  obtain ⟨Bs, hBs⟩ : ∃ Bs : Subring C₀.frame.X.functionField[T;T⁻¹], B'.toSubring = Bs := ⟨_, rfl⟩
+  obtain ⟨Dc, hDc⟩ : ∃ Dc : Subring C₀.frame.X.functionField[T;T⁻¹],
+      (integralClosure B'.toSubring C₀.frame.X.functionField[T;T⁻¹]).toSubring = Dc := ⟨_, rfl⟩
+  have hW : letI := (sectionsToFunctionField _ (q (ρ z)) (C₀.frame.mem_stableOpen _)).toAlgebra
+      ∀ W : WallQuotient.WallData Γ(C₀.frame.X, C₀.frame.stableOpen (q (ρ z))),
+        W.Ξ = (fun i => (coeffIdeal q (C.coord v) Ξ i).ideal (C₀.frame.stableOpen (q (ρ z)))) →
+        W.K = K → W.i0 = j.1.2 → W.ξ = j.1.1 →
+        W.gens C₀.frame.X.functionField ⊆ Dc ∧
+          ∀ d ∈ Dc, IsIntegral (Subring.closure (W.gens C₀.frame.X.functionField)) d := by
+    have hC' : ∀ r, LaurentPolynomial.C (sectionsToFunctionField _ (q (ρ z))
+        (C₀.frame.mem_stableOpen _) r) ∈ Bs := fun r => by
+      rw [← hBs, hσ₀]
+      exact hC r
+    have hT1' : LaurentPolynomial.T 1 ∈ Bs := hBs ▸ hT1
+    have hmono' : ∀ (i : ℕ), ∀ η ∈ (coeffIdeal q (C.coord v) Ξ i).ideal
+        (C₀.frame.stableOpen (q (ρ z))), LaurentPolynomial.C (sectionsToFunctionField _ (q (ρ z))
+          (C₀.frame.mem_stableOpen _) η / c j) * LaurentPolynomial.T (↑i - n j) ∈ Bs :=
+      hBs ▸ hmono
+    have hBeq' : Bs = Subring.closure (↑(C₀.stableModel (q (ρ z))) ∪ s) := hBs ▸ hBeq
+    have hBD' : Bs ≤ Dc := by
+      rw [← hBs, ← hDc]
+      exact hBD
+    have hint : ∀ d ∈ Dc, IsIntegral Bs d := by
+      rw [← hDc, ← hBs]
+      exact fun d hd => hd
+    letI := (sectionsToFunctionField _ (q (ρ z)) (C₀.frame.mem_stableOpen _)).toAlgebra
+    intro W hWΞ hWK hWi0 hWξ
+    have hgens : W.gens C₀.frame.X.functionField ⊆ Bs := by
+      rintro _ ((⟨r, rfl⟩ | rfl) | ⟨i, hi, η, hη, rfl⟩)
+      · exact hC' r
+      · exact hT1'
+      · rw [hWK] at hi
+        rw [hWΞ] at hη
+        rw [hWi0, hWξ]
+        exact hmono' i η hη
+    have hclos : Bs ≤ Subring.closure (W.gens C₀.frame.X.functionField) := by
+      rw [hBeq']
+      refine Subring.closure_le.2 (Set.union_subset ?_ ?_)
+      · rintro _ ⟨P, rfl⟩
+        exact WallQuotient.toLaurent_map_mem (B := Subring.closure (W.gens _))
+          (fun r => Subring.subset_closure (Or.inl (Or.inl ⟨r, rfl⟩)))
+          (Subring.subset_closure (Or.inl (Or.inr rfl))) P
+      · rintro _ (rfl | ⟨h, rfl⟩)
+        · exact Subring.subset_closure (Or.inl (Or.inr rfl))
+        · refine Subring.subset_closure (Or.inr ⟨h.1.2, by rw [hWK]; exact (hHK h.1 h.2).1,
+            h.1.1, by rw [hWΞ]; exact (hHK h.1 h.2).2, ?_⟩)
+          rw [hWi0, hWξ]
+          rfl
+    exact ⟨fun g hg => hBD' (hgens hg), fun d hd => WallQuotient.WallData.isIntegral_of_le hclos (hint d hd)⟩
+  subst hDc hBs
   refine ⟨_, (IsLocalRing.maximalIdeal (Z.presheaf.stalk z)).comap ψ, Ideal.comap_isPrime _ _,
     hBgr.integralClosure, WallQuotient.isNoetherianRing_integralClosure hUFN
-      (WallQuotient.exists_mul_mem hC hT1), e, fun a t g hg => ?_, ?_⟩
+      (WallQuotient.exists_mul_mem hC hT1), hDint,
+    ⟨j.1.1, j.1.2, (hHK j.1 j.2).1, (hHK j.1 j.2).2, hcj, hW⟩, e, fun d U hU f hf => ?_,
+    fun a t g hg => ?_, ?_⟩
+  · -- Compatibility with the sections.
+    have h1 := he d 1
+    simp only [IsLocalization.mk'_one, OneMemClass.coe_one, map_one, mul_one] at h1
+    rw [h1]
+    refine IsFractionRing.injective (Z.presheaf.stalk z) Z.functionField ?_
+    rw [hψ]
+    exact (congrArg ε hf).trans (hε _)
   · -- Compatibility with the Laurent map.
     refine ε.injective ?_
     rw [map_mul, hε]
@@ -703,11 +918,11 @@ theorem Restricts.exists_gradedModel (hq : C.Restricts C₀ q)
           (div_nonneg zero_le_one (by linarith [C.shift_nonneg u]))
     · -- The value of `μ_j` is positive.
       change 0 < W (ψ ⟨_, hBD (hstab _ (hμS j))⟩)
-      rw [hψσ j ⟨_, hBD (hstab _ (hμS j))⟩ (hcn j).symm]
+      rw [hψσ (gen j) ⟨_, hBD (hstab _ (hμS j))⟩ (hcn j).symm]
       rw [stalkIdeal_comap, pullbackIdealAt, hz, Ideal.map_span] at hf
       have hle : Ideal.span ((ρ.stalkMap z).hom '' Set.range fun h : H =>
-          C.frame.X.presheaf.germ (C.frame.stableOpen (ρ z) : C.frame.X.Opens) (ρ z) hx h) ≤
-            Ideal.span {(ρ.stalkMap z).hom (C.frame.X.presheaf.germ _ (ρ z) hx j)} := by
+          C.frame.X.presheaf.germ (C.frame.stableOpen (ρ z) : C.frame.X.Opens) (ρ z) hx (gen h)) ≤
+            Ideal.span {(ρ.stalkMap z).hom (C.frame.X.presheaf.germ _ (ρ z) hx (gen j))} := by
         rw [Ideal.span_le]
         rintro _ ⟨_, ⟨h, rfl⟩, rfl⟩
         exact Ideal.mem_span_singleton'.2 ⟨w h, by rw [mul_comm]; exact hw h⟩
@@ -741,6 +956,27 @@ theorem Restricts.exists_gradedModel (hq : C.Restricts C₀ q)
         refine ⟨N₁ + N₂, ?_⟩
         rw [pow_add, mul_mul_mul_comm]
         exact mul_mem hN₁ hN₂
+
+/-- **The graded model of a stalk** (item (DS.4b1) of the plan for P2). Let `X_T → X_S` restrict the cube frame `A_T` to `A_S` with `T = S ∪ {v}`, let `Ξ` be a stable ideal of `X_T` and `ρ : Z → X_T` its normalized blowup, and let `z ∈ Z`. Then there are a graded Noetherian subring `D` of `K_S[T, T⁻¹]` and a prime `y` of `D` with `𝒪_{Z,z} ≅ D_y`, compatibly with the Laurent map `T ↦ t_v`, and `y` is homogeneous as soon as some point `u` of the link graded in `t_v` has its rescaled point under a point of `Z` with centre `z`. -/
+theorem Restricts.exists_gradedModel (hq : C.Restricts C₀ q)
+    (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
+      (algebraMap (C.frame.X.presheaf.stalk z) _).comp (q.stalkMap z).hom)
+    {v : T} (hv : (v : Patching.Var) ∉ S) (hT : T = insert (v : Patching.Var) S)
+    {Ξ : C.frame.X.IdealSheafData} (hΞ : C.frame.IsStable Ξ)
+    {Z : Scheme.{u}} {ρ : Z ⟶ C.frame.X} (hρ : IsNormalizedBlowup ρ Ξ) (z : Z) :
+    ∃ (D : Subring C₀.frame.X.functionField[T;T⁻¹]) (y : Ideal D) (_ : y.IsPrime),
+      WallQuotient.IsGraded D ∧ IsNoetherianRing D ∧
+      ∃ e : Localization.AtPrime y ≃+* Z.presheaf.stalk z,
+        (∀ (a : D) (s : y.primeCompl) (g : C.frame.X.presheaf.stalk (ρ z)),
+          e (IsLocalization.mk' _ a s) = ρ.stalkMap z g →
+            laurentMap κ v a = algebraMap _ C.frame.X.functionField g * laurentMap κ v (s : D)) ∧
+        ∀ u : C.frame.Link, C.IsCoordGraded C₀ q v u → ∀ w' : BethPoint Z,
+          w'.LiesOver ρ (C.rescale u) → w'.centre = z → WallQuotient.IsHomogeneousPrime D y := by
+  have : LocallyOfFiniteType C₀.frame.toBase := IsVariety.finiteType
+  have : IsNoetherian C₀.frame.X := Reduction.isNoetherian_of_isVariety C₀.frame.toBase
+  obtain ⟨K, hK⟩ := exists_forall_le_of_monotone (coeffIdeal_mono q (C.coord v) Ξ)
+  obtain ⟨D, y, hy, hD, hDN, -, -, e, -, he, hhom⟩ := hq.exists_wallModel hκ hv hT hΞ hK hρ z
+  exact ⟨D, y, hy, hD, hDN, e, he, hhom⟩
 
 end LinkFrame.CubeFrame
 
