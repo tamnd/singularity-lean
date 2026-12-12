@@ -14,6 +14,8 @@ import Mathlib.Tactic.Group
 
 In the proof of Statement C (Section 21.3 of Volume 10), the letters `g` of a datum act on the boundary of a chart through reductions `M_g`, square matrices over the twisted polynomial ring `R{τ}` of the graded residue ring, with the cocycle law `M_{gh} = M_g ḡ(M_h)`. A coordinate change with reduction `A` replaces `M_g` by `A M_g ḡ(A)⁻¹`. This file proves Lemma CB of the cycle exclusion (item P9 of Lemma AB): if one unit `A` has `M_g = A⁻¹ ḡ(A)` for every letter, then the same holds for every element of the group the letters generate, in particular for every word in the letters and their inverses, every word has degree at most `deg A⁻¹ + deg A`, and after the coordinate change by `A` every reduction is `1`.
 
+The file also proves Lemma CM. If the reduction factors through a hom `π`, as P1′ on automorphism orbits gives with `π` the ground motion, then `M_g ḡ(M_h) = M_h h̄(M_g)` whenever `π g` and `π h` commute. So a pair of letters with commuting ground motions cannot carry the witness `E_21(āλτ)`, `E_12(ā′μ)` of an additive cycle.
+
 The statements are pure algebra over a monoid `T` on which a group `G` acts by multiplicative maps. The intended case is `T = Matrix n n S` with `S = R{τ}` and `G` acting on the coefficients; `matrixMulDistribMulAction` supplies that action from an action of `G` on `S` by ring automorphisms. The unit `A` only needs to be invertible in `T`, so the caller chooses the ring: the degree bound is meaningful when `A` and `A⁻¹` have finite degree. Both orders of the cocycle law are covered: `IsCocycle` with coboundaries `A⁻¹ g(A)` and `IsRightCocycle`, the pull-back convention, with coboundaries `g(A) A⁻¹`.
 -/
 
@@ -207,5 +209,33 @@ abbrev matrixMulDistribMulAction (n S : Type*) [Fintype n] [DecidableEq n] [Semi
       ext i j
       rw [Matrix.smul_apply, Matrix.one_apply]
       split_ifs <;> simp }
+
+section Commuting
+
+variable {Γ : Type*} [Group Γ]
+
+/-- `M` factors through `π`: it takes the same value on elements with the same image. In the proof of Statement C, `π` sends a word to its ground motion, and P1′ on automorphism orbits says that the reduction factors through it. -/
+def FactorsThrough (M : G → Tˣ) (π : G →* Γ) : Prop :=
+  ∀ g g' : G, π g = π g' → M g = M g'
+
+/-- **Lemma CM.** If `M` factors through `π` and the ground motions `π g` and `π h` commute, then `M_g ḡ(M_h) = M_h h̄(M_g)`: both sides are `M_{gh} = M_{hg}`. -/
+theorem IsCocycle.mul_smul_comm_of_commute {M : G → Tˣ} (hM : IsCocycle M) {π : G →* Γ}
+    (hπ : FactorsThrough M π) {g h : G} (hgh : Commute (π g) (π h)) :
+    (M g : T) * g • (M h : T) = M h * h • (M g : T) := by
+  rw [← hM g h, ← hM h g, hπ (g * h) (h * g) (by rw [map_mul, map_mul, hgh.eq])]
+
+/-- Lemma CM in the pull-back order: `ḡ(M_h) M_g = h̄(M_g) M_h`. -/
+theorem IsRightCocycle.smul_mul_comm_of_commute {M : G → Tˣ} (hM : IsRightCocycle M)
+    {π : G →* Γ} (hπ : FactorsThrough M π) {g h : G} (hgh : Commute (π g) (π h)) :
+    g • (M h : T) * M g = h • (M g : T) * M h := by
+  rw [← hM g h, ← hM h g, hπ (g * h) (h * g) (by rw [map_mul, map_mul, hgh.eq])]
+
+/-- **Lemma CM, the witness is excluded.** If the reductions of two letters do not satisfy `M_g ḡ(M_h) = M_h h̄(M_g)`, as for the pair `E_21(āλτ)`, `E_12(ā′μ)` with trivial twist, then the ground motions of the letters do not commute. -/
+theorem IsCocycle.not_commute_of_ne {M : G → Tˣ} (hM : IsCocycle M) {π : G →* Γ}
+    (hπ : FactorsThrough M π) {g h : G}
+    (hne : (M g : T) * g • (M h : T) ≠ M h * h • (M g : T)) : ¬ Commute (π g) (π h) :=
+  fun hgh => hne (hM.mul_smul_comm_of_commute hπ hgh)
+
+end Commuting
 
 end Singularity.Charts.BoundaryCocycle
