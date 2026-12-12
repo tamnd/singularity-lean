@@ -99329,6 +99329,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): if u is a Gauss tuple over F and v is Gauss over F(u), then (u, v) is a Gauss tuple over F with the joined radii. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.dropTranslations
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): the datum D with its translations removed and Psi enlarged by a finite set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsFlatDatum.dropTranslations
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): removing the translations of a datum of C♭ and adding non-zero elements of K to Psi gives a datum of C♭. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsFlatDatum.isDatum_of_m_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): a datum of C♭ with no translations is a datum of Statement C, since (H5) is vacuous. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.exists_isFlatSolution_of_dropTranslations
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): Lemma TR (tiny radius). Over k of characteristic p, for a class G of isometric automorphisms that contains the identity and is closed under composition on the right with isometric automorphisms fixing k, if the datum D with its translations removed and Psi enlarged by integral models d_l has a solution of C♭, then D has one. A Gauss variable v of tiny radius, outside the divisible hull of the value group, is added as a monomial coordinate, and a toric refinement puts v / (d_l b) in the chart ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.StableChartFlatNoTranslationsWith
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): Statement C♭ for data with no translations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.stableChartFlatWith_of_noTranslations
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): Lemma TR, global form: under the hypotheses on G of Lemma TR, Statement C♭ follows from its case with no translations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.stableChartFlatWith_of_stableChartWith
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): Statement C gives Statement C♭ for every class G that contains the identity and is closed under composition on the right with isometric automorphisms fixing k, since (3a) to (3c) are vacuous with no translations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.stableChartFlatOver_of_stableChartOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): Statement C gives Statement C♭ over a field of characteristic p, for flows near the identity on k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.stableChartFlatFFiniteInDim_of_stableChartFFiniteInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): Statement C over every F-finite field of characteristic p gives Statement C♭ there, in each transcendence degree n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.stableChartFlatPerfectInDim_of_stableChartPerfectInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): Statement C over every perfect field of characteristic p, with flows fixing k, gives Statement C♭ there, in each transcendence degree n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.rescaledUnits
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): the units x of L with w^e coeff_e alpha(x) / x in R for every e form a subgroup, so this property passes to products, inverses and Laurent monomials. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isStableAt_gaussChart_of_eqOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): a flow that agrees with a stable flow on a set containing the chart ring and fixes a is stable at the Gauss chart at v once g(v) / v and its inverse form lie in the henselized chart ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_tinyRadius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): a radius 0 < c < 1 below finitely many positive bounds, with -log c outside the rational span of the values of a finitely generated field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.rescaled_integral_tinyRadius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): clause (3b) at the chart built from a Gauss variable v of tiny radius, from v^e coeff_e alpha(f) / b = (v / (d b)) (v / d)^(e-1) d^e coeff_e alpha(f). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.FormalFlow.isTightAt_extendTuple
       kind: theorem
       status: proved
