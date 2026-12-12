@@ -105489,3 +105489,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, step (O'') of the plan for the proof of Statement F (Newton''s method in a closed subring, for the band of invisible flows). Newton''s method in a closed subring S of a spherically complete field: for a family beta of j series in j variables with coefficients in S of absolute value at most B, with 1 at most B, whose Jacobian has constant absolute value J with the inverse of its constant term in S, and for L with B^j at most L J, a point x of S^j in the polydisc of radius rho < 1 with residual beta(x) - y at most eps, where y lies in S^j, L eps is at most rho and 2 B L^2 eps is at most 1, gives a root z in S^j of beta(z) = y in the same polydisc with |z_m - x_m| at most L eps. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.exists_C_mul_T_mem_of_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a centre that is not homogeneous (comment 7649392215): Let D be graded and Q an ideal of D_y that contains the image of kappa t^n s with kappa nonzero and s in D outside y. Then Q contains the image of a nonzero homogeneous element of D, a component of kappa t^n s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isFrac_slope_of_not_isHomogeneousPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a centre that is not homogeneous (comment 7649392215): Let D be graded with D_y integrally closed and y not homogeneous, and let Theta be a scaled translation of D_y with constant c such that c t^(-1) lies in the fraction field of D. Then c t^(-1) is a fraction of D with a homogeneous denominator outside y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_mem_integralClosurePow_of_not_isHomogeneousPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a centre that is not homogeneous (comment 7649392215): Let R be a Noetherian normal local domain of characteristic p with a log chart for P, the lifting property and a log Taylor map tau, and let e from D_y to R be a ring isomorphism with D graded and y not homogeneous. Let Theta be a scaled translation of D_y with constant term the identity and constant c, with c t^(-1) in the fraction field of D, and let the inverse image of P contain a nonzero homogeneous element of D. Then the conjugate of Theta by e maps the integral closure of Tc_tau(J) into series with coefficients in it, for every ideal J. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_mul_eq_of_wallModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a centre that is not homogeneous (comment 7649392215): For a wall model e from D_y to the local ring of Z at z, compatible with the Laurent map, every Laurent polynomial w over K_S has a = w b with a and b in D and b nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_C_mul_T_mem_cubeBoundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a centre that is not homogeneous (comment 7649392215): For a graded wall model e from D_y to the local ring of Z at z, compatible with the Laurent map, the inverse image under e of the cube boundary pi_T times the local ring contains the image of a nonzero homogeneous element of D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.coeffsIn_integralClosurePow_of_not_isHomogeneousPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the rescaled translation at a centre that is not homogeneous (comment 7649392215): Let X_T over X_S restrict A_T to A_S with T = S plus v, and let e from D_y to the local ring of Z at z be a graded wall model with y not homogeneous. Let theta extend the translation of t_v along iota with constant term the identity, and let the rescaled flow sum of iota(c)^m theta_m T^m map the local ring into its power series. If the local ring is Noetherian and normal of characteristic p, with a log chart for pi_T, the lifting property and a log Taylor map tau, then the rescaled flow maps the integral closure of Tc_tau(J) into series with coefficients in it, for every ideal J. Axioms: propext, Classical.choice, Quot.sound.'
