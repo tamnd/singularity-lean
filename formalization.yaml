@@ -107261,3 +107261,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P3). The rank of a family, the transcendence degree of its coordinate algebra, does not increase when the vanishing ideal grows. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.exists_lead
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3b). The leading terms of a relation at the level m: s_i = c_i τ^(m − d_i) + r_i with deg r_i + d_i < m, and c_i ≠ 0 exactly at the indices that reach m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.orbitDegLE_mulVec
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3b). If the columns of B have orbit degree at most d, then δ(B s) is at most n as soon as d_i + deg s_i ≤ n for every i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.OrbitDegLE.neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3b). The orbit degree of −v equals that of v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.exists_step
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3b). One step of the reduction: a frame that is not orthogonal is replaced, by a column change with a unit pivot, by an invertible frame whose columns keep their bounds, with weights at most the old ones and a smaller sum of weights. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.exists_isOrthoFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3b). Under the bound (BD) on H, by strong induction on the sum of the weights from the standard frame with all weights D, there is an invertible orthogonal frame with weights at most D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryFrame.exists_isWeighted_frame
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3b). The frame lemma: for a cocycle M with M 1 = 1 and a submonoid H with (BD), one invertible frame B and weights d ≤ D make every reduction B⁻¹ M_g g(B) with g in H weighted. No perfectness, unipotency or finite generation is used. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.BoundaryCocycle.IsCocycle.exists_gauge_isWeighted
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3b). The frame lemma in the units language of Lemma CB: a cocycle with values in the units of Mat_e(K{τ}) that satisfies (BD) on a subgroup H has a coordinate change A after which every reduction of H is weighted by some d ≤ D. The axioms are propext, Classical.choice and Quot.sound.'
