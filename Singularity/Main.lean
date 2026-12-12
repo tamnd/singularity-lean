@@ -493,6 +493,7 @@ import Singularity.Frames.WallModelTransport
 import Singularity.Frames.WallControl
 import Singularity.Frames.WallSliceControl
 import Singularity.Frames.WallGaussLead
+import Singularity.Frames.WallClassZeroGauss
 import Singularity.Frames.WallTaylor
 import Singularity.Frames.WallTranslationGauss
 import Singularity.Frames.WallStableGauss
