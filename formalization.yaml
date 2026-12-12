@@ -107137,3 +107137,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, item P9, the frame lemma, PR F3a). The column change that replaces one column of the identity, with a unit pivot, has an explicit inverse of the same shape. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsTopAt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). A polynomial over the model has its top term at D for the weight rho: every weight |A_d| rho^d is at most 1, the weight at D is 1, and every weight above D is below 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsTopAt.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). Top terms multiply: if A has its top term at D and B at E, then AB has its top term at D + E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsTopAt.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). If A has its top term at D, then A^n has its top term at D n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsTopAt.absVal_coeff_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). If Q has its top term at D >= 1 and psi has coefficients of absolute value at most 1, with |psi_n| = 1 and |psi_i| < 1 for i > n, then the coefficient of X^(D n) in psi(Q) has weight 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_pow_sub_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). On the closed unit ball of the model, |u^i - v^i| <= |u - v|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.one_le_absVal_aeval_of_isTopAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). For a Gauss element b over F, polynomials Q and psi over F with Q of top term at D >= 1 for the weight |b| and psi as in IsTopAt.absVal_coeff_comp, |psi(u)| >= 1 at every u with |u| <= 1 and |u - Q(b)| < 1 (Proposition 13.2.4 at the index D n). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.absVal_point_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9, the good radius). For a coordinate translation of a regular local chart that is norm-nonincreasing at |b|, the point Q_b satisfies |Q_b(f)| <= |f| on the ring of the chart. The axioms are propext, Classical.choice and Quot.sound.'

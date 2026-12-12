@@ -70,6 +70,7 @@ import Singularity.Charts.Proof.WeightedMatrix
 import Singularity.Charts.Proof.BoundaryFrame
 import Singularity.Charts.Proof.SeparationRadius
 import Singularity.Charts.Proof.TrdegInjective
+import Singularity.Charts.Proof.GaussComposition
 
 /-!
 # The proof of Statement C
@@ -144,4 +145,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.BoundaryFrame`: orbit degrees and orthogonal frames for the frame lemma of the cycle exclusion in Lemma AB (item P9). For a cocycle `M` of matrices over `K{τ}` and a submonoid `H`, the bound `δ(v) ≤ n` on the orbit degree of a column and its rules for sums, right factors and the maps `Φ_h`; in an orthogonal frame every reduction of `H` is weighted, and conversely weights in one frame bound every reduction; and the column change with a unit pivot with its inverse.
 * `Singularity.Charts.Proof.SeparationRadius`: T1, T2′, T2 and R0′. A Gauss tuple `Y` over `C(z)^alg` with radii at most the separation radii of `z` gives `|P(z + Y)| = |P(z)|` and `|P(z + Y) - P(z)| ≤ dist(P(z), C^alg)` for every polynomial `P` over `C`; two isometric maps that agree on `E^alg` differ at `x` by at most `dist(x, E^alg)`; and the separation radii are positive when some element of `E(z)` keeps a positive distance from each `E(z_j : j ≠ i)^alg`.
 * `Singularity.Charts.Proof.TrdegInjective`: the injectivity step of item P3 of Lemma AB. A surjective map of domains over a field, with source of finite type and no drop in transcendence degree, is injective, so two block words of the same transcendence degree have the same vanishing ideal.
+* `Singularity.Charts.Proof.GaussComposition`: part 1 of the good radius in the induction step of Statement C (item SC9). Polynomials over `Ω` with a top term for a weight, their products, powers and compositions, the bound `|ψ(u)| ≥ 1` near `Q(b)` for a Gauss element `b`, and `|Q_b(f)| ≤ |f|` for the point of a coordinate translation that is norm-nonincreasing at `|b|`.
 -/
