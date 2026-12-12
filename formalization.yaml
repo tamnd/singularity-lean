@@ -105121,6 +105121,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, row 3 of the overconvergence step (O'') of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit Gauss points. Generic points on circles: over an algebraically closed P, for a centre c, an element pi and finitely many polynomials F_l, some t with |t - c| = |pi| has |F_l(t)| equal to the Gauss norm of radius |pi| of F_l(X + c) for every l. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.exists_eq_mul_monic_of_roots
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the plan for (O'') in the proof of Statement F (the removal of the poles in the descent on levels, Handbook Section 19.3). Over an algebraically closed field, the roots of a nonzero polynomial H in the open disc of radius s around c split off as a monic factor, and the other factor has no root in that disc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.exists_partialFraction
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the plan for (O'') in the proof of Statement F (the removal of the poles in the descent on levels, Handbook Section 19.3). For coprime polynomials Qc and H2 with Qc monic, every polynomial G is A H2 + E Qc with deg A < deg Qc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.gaussIndex_eq_zero_of_roots
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the plan for (O'') in the proof of Statement F (the removal of the poles in the descent on levels, Handbook Section 19.3). A nonzero polynomial over an algebraically closed field without roots in the closed disc of radius r has Gauss index 0 at r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.gaussIndexMin_eq_natDegree_of_roots
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the plan for (O'') in the proof of Statement F (the removal of the poles in the descent on levels, Handbook Section 19.3). A monic polynomial over an algebraically closed field with all roots in the open disc of radius r has least Gauss index at r equal to its degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.gaussIndex_le_natDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the plan for (O'') in the proof of Statement F (the removal of the poles in the descent on levels, Handbook Section 19.3). The Gauss index of a nonzero polynomial at a positive radius is at most its degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.gaussNorm_mul_le_add_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the plan for (O'') in the proof of Statement F (the removal of the poles in the descent on levels, Handbook Section 19.3). The orthogonality of the principal part: if the roots of the monic Qc lie in the open disc of radius r, those of H2 outside the closed disc of radius r, and deg A < deg Qc, then the Gauss norms at r satisfy |A| |H2| <= |A H2 + E Qc|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.gaussNorm_one_le_of_degree_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the plan for (O'') in the proof of Statement F (the removal of the poles in the descent on levels, Handbook Section 19.3). For 0 < r <= 1 and deg A < d, a bound |A|_r <= delta r^d on the Gauss norm at r gives |A|_1 <= delta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Overconvergence.exists_classDecomposition
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, row 3 of the plan for (O'') in the proof of Statement F (the removal of the poles in the descent on levels, Handbook Section 19.3). The roots of a nonzero H in the closed unit disc fall into finitely many residue classes with centres at distance 1 from each other, H is the product of monic factors Qc_j, one for each class, and a factor without roots in the closed unit disc, and every G_m has a partial fraction decomposition along the classes. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.startField
       kind: definition
       status: proved
