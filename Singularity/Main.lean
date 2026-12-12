@@ -536,6 +536,8 @@ import Singularity.Scheme.NormalizedBlowupFactor
 import Singularity.Frames.WallFracModel
 import Singularity.Frames.FlowGauss
 import Singularity.Frames.ChainGauss
+import Singularity.Frames.CriticalRadiusSpan
+import Singularity.Frames.CriticalRadiusFinite
 
 /-!
 # The main line
