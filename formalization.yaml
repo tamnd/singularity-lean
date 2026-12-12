@@ -106797,3 +106797,47 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4c) of the plan for P2, step (DS), PR 8e2a: over a domain S, stalk data for the products z_I = omega z_(I 0) ... z_(I (r-1)) give stalk data for the z_i, with j = J 0. The ratios t_i = z_i / z_j are values of w, the product D of the t_(J k) is a unit with D w_I equal to the product of the t_(I k), and powers of D move integrality from R[w] to R[t]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.algHull
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns P2a, node: Statement C). Volume 10, Section 21.3, the rank bound: the algebraic hull of a subfield E of Omega, the elements of Omega algebraic over E, as a subfield over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.sepRadius
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns P2a, node: Statement C). Volume 10, Section 21.3, the rank bound: the separation radius of the axis i, the distance from z_i to the algebraic hull of E(z_j : j not i). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_algHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns P2a, node: Statement C). Volume 10, Section 21.3, the rank bound: an element lies in the algebraic hull of E exactly when it is algebraic over E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.le_algHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns P2a, node: Statement C). Volume 10, Section 21.3, the rank bound: a subfield lies in its algebraic hull. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isAlgebraic_of_isAlgebraic_algHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns P2a, node: Statement C). Volume 10, Section 21.3, the rank bound: an element algebraic over the algebraic hull of E is algebraic over E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_algHull_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns P2a, node: Statement C). Volume 10, Section 21.3, the rank bound: the algebraic hull is relatively algebraically closed in Omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.algHull_algHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns P2a, node: Statement C). Volume 10, Section 21.3, the rank bound: the algebraic hull of the algebraic hull of E is the algebraic hull of E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.algHull_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns P2a, node: Statement C). Volume 10, Section 21.3, the rank bound: the algebraic hull is monotone in the subfield. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.distance_eq_zero_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns P2a, node: Statement C). Volume 10, Section 21.3, the rank bound: the distance from a subfield to one of its elements is 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_eq_of_lt_distance
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns P2a, node: Statement C). Volume 10, Section 21.3, the rank bound: a polynomial over the algebraic hull of E keeps its absolute value when omega moves to phi, if phi is closer to omega than the distance from omega to the hull. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.distance_algHull_eq_zero_of_forall_isIsometric
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, columns P2a, node: Statement C). Volume 10, Section 21.3, the rank bound: P2a: if Omega is large over k with kappa algebraically closed and trdeg_k M is at most aleph_0, an element fixed by every isometric automorphism of Omega that fixes M has distance 0 from the algebraic hull of M. The axioms are propext, Classical.choice and Quot.sound.'

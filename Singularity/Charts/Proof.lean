@@ -62,6 +62,7 @@ import Singularity.Charts.Proof.LevelStable
 import Singularity.Charts.Proof.BoundaryCocycle
 import Singularity.Charts.Proof.BoundaryLaw
 import Singularity.Charts.Proof.FrobeniusTwist
+import Singularity.Charts.Proof.ColumnRank
 
 /-!
 # The proof of Statement C
@@ -128,4 +129,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.BoundaryCocycle`: Lemma CB of the cycle exclusion in Lemma AB (item P9). If one unit `A` has `M_g = A⁻¹ g(A)` for every letter of a cocycle `M_{gh} = M_g g(M_h)` with values in the units of a monoid with a group action, then the same holds on the generated subgroup and for every word, every word has degree at most `deg A⁻¹ + deg A`, and after the coordinate change by `A` every reduction is `1`; also the pull-back order and the entrywise action on square matrices. Lemma CM: if the reduction factors through a hom `π`, then `M_g g(M_h) = M_h h(M_g)` whenever `π g` and `π h` commute.
 * `Singularity.Charts.Proof.BoundaryLaw`: the core P0 of Lemma AB and P1′ on automorphism orbits. Near embeddings have the same order and leading coefficient at each element. For a flow with a group law, the two step move and the composed move have the same boundary class at every element at positive distance from a subfield `F ≤ L`, modulo the motion of `F`. An isometric automorphism that fixes `L` and the image of the final embedding of a word of moves gives a word with the moved parameters and the same final embedding, and agreement on `F` passes to `F^h` and to `p^e`-th roots.
 * `Singularity.Charts.Proof.FrobeniusTwist`: Lemma FT of the cycle exclusion in Lemma AB (item P9). Over a perfect residue field `dist(U^{p^m}, L) = dist(U, L^{1/p^m})^{p^m}`, a letter keeps its total degree under the Frobenius twist, and the level `m` condition `(1 + ε)^{D+1} ϑ^{1/p^m} < 1` is the level `0` condition `((1 + ε)^{p^m})^{D+1} ϑ < 1`.
+* `Singularity.Charts.Proof.ColumnRank`: P2a of the rank bound. The algebraic hull `E^alg` of a subfield `E` of `Ω` and the separation radii `dist(z_i, E(z_j : j ≠ i)^alg)`. If `Ω` is large and `κ` algebraically closed, an element fixed by every isometric automorphism of `Ω` that fixes a subfield `M` with `trdeg_k M ≤ ℵ₀` has distance `0` from `M^alg`.
 -/
