@@ -108165,6 +108165,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R2, node: Statement C). Volume 10, Section 21.3, the algebraic hull of G^alg(x) is immediate over G^alg when the distance of x from G^alg is not attained. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.distance_lt_of_tight_target_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R2, node: Statement C). Volume 10, Section 21.3, the block lemma for an algebraic displacement: if the distance of x from G^alg is not attained, w is in G^alg, W is isometric with W(b) closer to G^alg than |w - b|, and W(w) - w is algebraic over G^alg(x), then dist(W(w) - w, G^alg) < |w - b|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.distance_lt_of_witness_zero_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R2, node: Statement C). Volume 10, Section 21.3, R2 for a re-centred axis: for a non-zero w in G^alg with witness 0 and W(w) - w algebraic over G^alg(x), dist(W(w) - w, G^alg) < |w|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_mul_aeval_sub_eq_max_of_isClosest
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R2, node: Statement C). Volume 10, Section 21.3, clearing a denominator keeps the witness 0: if b is a closest point of G^alg to w and q(b) = 0, then |D q(w) - c| = max(|c|, |D q(w)|) for D and c in G^alg. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.valueSpan
       kind: definition
       status: proved
