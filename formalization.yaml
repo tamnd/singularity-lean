@@ -105013,3 +105013,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u, condition (BL) from a floor chart: if tau has constant coefficient the identity, fixes M, sends x to x + X, and v^e coeff_e tau(f) lies in the ring R'' of a chart C'' for every f in R'' while v^e coeff_e tau(z_i) / z_i lies in R'' for every monomial coordinate z_i, then (BL) holds for C'', M and x relative to every subring T containing R'' and x / v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.exists_logChart_localization_mvPolynomial_equiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4a): the localization of R[X_v] at a prime over the maximal ideal of R has a log chart whose monoid is identified with N^V times the monoid of the chart of R, V the variables X_v in the prime, and whose monomials are the products of a monomial of R and a monomial in the X_v of V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_logChart_stalk_of_isPullback_equiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4a): at a point w of the base change W of V along affine space over Z, the stalk of W has a log chart whose monoid is identified with N^V times the monoid of a chart of the stalk of V, V the coordinates that vanish at w, and whose monomials are the products of the image of a monomial of V and a monomial in the coordinate germs. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.seminorm_mono_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4a): for a seminorm v at most 1 on a noetherian local ring with v(P) > 0, every monomial of a log chart for P has positive seminorm. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_gaussChoice_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, step (G.4a), the product Gauss choice: if the cube frame of T restricts to the cube frame of S along q and the cube frame of S is good for a stable ideal I at the restriction of z, then the base change of the normalized blowup along I has a Gauss choice at the rescaled z for the cube boundary of T with a log lifting, positive seminorm on its monomials, and a product chart: its monoid is N^V times the monoid of a chart downstairs, V the coordinates t_v of T minus S that vanish at the centre. Axioms: propext, Classical.choice, Quot.sound.'
