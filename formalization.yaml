@@ -107777,3 +107777,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q1a) of the plan for the proof of Statement F. Over a spherically complete field, for a unit polydisc automorphism tau whose displacement is at most |pi| with pi nonzero, the difference operator D and its iterates keep integral series integral (HasIntegralCoeffs.diffOp_iterate). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.pderiv_subst_powSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3a, facts for one layer of the kernel coordinates. In characteristic p the partial derivative in X_a kills every series H(X_a^p). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.eq_subst_powSubst_of_pderiv_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3a. In characteristic p a series G whose partial derivative in X_a vanishes is H(X_a^p) for its residue part H of residue 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.unitNorm_subst_powSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3a. For a bounded series H, the series H(X_a^p) is bounded on the closed unit polydisc with the sup norm of H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.subst_subst_powSubst_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3a. Substituting c after X_0 to X_0^p is substituting (c_0^p, c_1, ..., c_r). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.isUnitPolydiscAutomorphism_cons_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3a. The family (X_0, Phi_1, ..., Phi_r) is an automorphism of the closed unit polydisc when the Phi_l have integral coefficients and constant terms 0 and the linear part of Phi_l is X_l plus a multiple of X_0. The axioms are propext, Classical.choice and Quot.sound.'
