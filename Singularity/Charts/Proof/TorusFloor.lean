@@ -12,6 +12,7 @@ This file is part of item SC15 of the proof of Statement C (Chapter 21 of Volume
 
 * The Taylor identity (`Charts.coeff_expandAt_eq_seriesCoeff`). Let `τ : F → F⟦X⟧` be a ring map that fixes a `k`-subalgebra `M ⊆ F` and sends `x ∈ F` to `x + X`. For a polynomial `c` over `M` in one variable, the coefficient of `Y^e` in `c(x (1 + Y))` is `x^e coeff_e τ(c(x))`.
 * The floor lemma (`Charts.hasTwistBL_of_floor`). Assume `τ` has constant coefficient the identity, `v ≠ 0` lies in `F`, `v^e coeff_e τ(f) ∈ R'` for every `f` in the ring `R'` of `C'`, and `v^e coeff_e τ(z_i) / z_i ∈ R'` for every monomial coordinate `z_i` of `C'`. If `T ⊇ R'` contains `x / v`, then (BL) holds for `C'`, `M`, `x` and `T`, for every subring `A`.
+* The solution form (`Charts.Datum.Solution.IsFlatSolution.hasTwistBL_of_floor`, `Charts.Datum.Solution.IsSolution.hasTwistBL_of_floor`). For a solution `S` of Statement C or `C♭`, a translation `l` and `v = u_{ℓ(l)}`, clause (3b) of `S` gives the integrality hypotheses of the floor lemma with `τ = α'_l`. So if `α'_l` fixes `M` and sends `x` to `x + X`, (BL) holds at the chart of `S` relative to every subring containing its ring and `x / v`. The new variables are nonzero because they form a Gauss tuple with positive radii (`Charts.Datum.Solution.IsFlatSolution.u_ne_zero`).
 
 ## The proofs
 
@@ -126,5 +127,52 @@ theorem hasTwistBL_of_floor {C' : Chart k κ} {A : Subring (HahnSeries ℝ κ)} 
   exact mul_mem (pow_mem hxv _) (hT _ key)
 
 end Floor
+
+namespace Datum
+
+variable {D : Datum k κ}
+
+/-- The new variables of a solution of Statement `C♭` are nonzero: `|u_b| = c_b > 0`, since `u` is a Gauss tuple with radii `c`. -/
+theorem Solution.IsFlatSolution.u_ne_zero {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+    {S : D.Solution} (hS : S.IsFlatSolution G) (b : Fin S.d) : S.u b ≠ 0 := by
+  intro h0
+  have h := hS.gauss (MvPolynomial.X b)
+  simp only [MvPolynomial.aeval_X, MvPolynomial.support_X, Finset.sup_singleton,
+    MvPolynomial.coeff_X, Finsupp.prod_single_index, pow_one, pow_zero, ↓reduceIte,
+    IntermediateField.coe_one, map_one, one_mul, h0, map_zero] at h
+  exact (hS.radius_pos b).ne h
+
+/-- **(BL) for one push variable from a solution**, for Statement `C♭`. Let `S` be a solution, `l` a translation and `v = u_{ℓ(l)}`. If the extension `α'_l` fixes a `k`-subalgebra `M ⊆ K(u)` and sends `x ∈ K(u)` to `x + X`, then (BL) holds at the chart of `S` for `M` and `x`, relative to every subring `T` containing the ring of the chart and `x / v`. Clause (3b) of `S` gives the integrality hypotheses of `Charts.hasTwistBL_of_floor`. -/
+theorem Solution.IsFlatSolution.hasTwistBL_of_floor
+    {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {S : D.Solution} (hS : S.IsFlatSolution G)
+    (hα0 : ∀ l (f : D.field), PowerSeries.constantCoeff (D.α l f) = f)
+    (l : Fin D.m) {M : Subalgebra k (HahnSeries ℝ κ)} {x : HahnSeries ℝ κ}
+    (hMF : ∀ y ∈ M, y ∈ S.field) (hxF : x ∈ S.field)
+    (hτM : ∀ y (hy : y ∈ M), S.α' l ⟨y, hMF y hy⟩ = PowerSeries.C ⟨y, hMF y hy⟩)
+    (hτx : S.α' l ⟨x, hxF⟩ = PowerSeries.C ⟨x, hxF⟩ + PowerSeries.X)
+    {A T : Subring (HahnSeries ℝ κ)} (hT : ∀ f ∈ S.C.ring, f ∈ T)
+    (hxv : x / S.u (S.ℓ l) ∈ T) :
+    HasTwistBL S.C A M (fun _ : Unit => x) T := by
+  have hRF : ∀ f ∈ S.C.ring, f ∈ S.field := fun f hf =>
+    hS.chart.model.localRing_subset hf
+  exact Charts.hasTwistBL_of_floor (F := S.field) (τ := S.α' l) hS.chart.z_ne_zero
+    (fun i => hRF _ (hS.chart.z_mem i)) hRF hMF hxF
+    (Solution.constantCoeff_α' hα0 hS.extension hS.extension_fix l) hτM hτx
+    (hS.u_ne_zero _) (mem_adjoinTuple D.field S.u _) (hS.integral l) (hS.integral_z l) hT hxv
+
+/-- **(BL) for one push variable from a solution**, for Statement C: the same as `Charts.Datum.Solution.IsFlatSolution.hasTwistBL_of_floor` for a solution of Statement C. -/
+theorem Solution.IsSolution.hasTwistBL_of_floor
+    {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {S : D.Solution} (hS : S.IsSolution G)
+    (hα0 : ∀ l (f : D.field), PowerSeries.constantCoeff (D.α l f) = f)
+    (l : Fin D.m) {M : Subalgebra k (HahnSeries ℝ κ)} {x : HahnSeries ℝ κ}
+    (hMF : ∀ y ∈ M, y ∈ S.field) (hxF : x ∈ S.field)
+    (hτM : ∀ y (hy : y ∈ M), S.α' l ⟨y, hMF y hy⟩ = PowerSeries.C ⟨y, hMF y hy⟩)
+    (hτx : S.α' l ⟨x, hxF⟩ = PowerSeries.C ⟨x, hxF⟩ + PowerSeries.X)
+    {A T : Subring (HahnSeries ℝ κ)} (hT : ∀ f ∈ S.C.ring, f ∈ T)
+    (hxv : x / S.u (S.ℓ l) ∈ T) :
+    HasTwistBL S.C A M (fun _ : Unit => x) T :=
+  hS.isFlatSolution.hasTwistBL_of_floor hα0 l hMF hxF hτM hτx hT hxv
+
+end Datum
 
 end Singularity.Charts
