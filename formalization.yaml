@@ -104493,6 +104493,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.4a) of the plan for P2, the upstairs p-basis: For graded D, homogeneous y, a homogeneous unit upsilon t^e with e != 0 and H_y in e Z, the residues of (upsilon t^e, b_0) form an absolute p-basis of the residue field of D_y when the residues of b_0 form one of the residue field of B_0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_choose_ne_zero_of_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (b), comments 7613808255 and 7629060048, the translated Gauss seminorm of a monomial valuation: For n < 0 the binomial coefficients binom(n, k) are nonzero in a field F for arbitrarily large k, by the Vandermonde identity for binom(n + |n|, k). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.C_intCast_mul_T_zero_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (b), comments 7613808255 and 7629060048, the translated Gauss seminorm of a monomial valuation: An integer b gives the element b t^0 of a subring D of F[t, t^-1]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.intCast_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (b), comments 7613808255 and 7629060048, the translated Gauss seminorm of a monomial valuation: An integer that is nonzero in F lies outside the prime y of D, when the local ring D_y contains a field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.IsFrac.of_intCast_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (b), comments 7613808255 and 7629060048, the translated Gauss seminorm of a monomial valuation: An integer factor that is nonzero in F cancels from a homogeneous fraction b kappa t^e of D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.IsScaledTranslation
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (b), comments 7613808255 and 7629060048, the translated Gauss seminorm of a monomial valuation: A scaled translation of D_y with constant c: a ring map Theta from D_y to power series over D_y with Theta(kappa t^n) = kappa t^n (1 + lambda X)^n, lambda = c / t, whose coefficients binom(n, k) c^k kappa t^(n - k) are fractions of D.'
+    - name: Singularity.WallQuotient.HomChart.shiftForm
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (b), comments 7613808255 and 7629060048, the translated Gauss seminorm of a monomial valuation: The rescaled form l'' = l - m deg on the monoid of a homogeneous chart.'
+    - name: Singularity.WallQuotient.HomChart.shiftForm_dotProduct
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (b), comments 7613808255 and 7629060048, the translated Gauss seminorm of a monomial valuation: l''(a) = l(a) - m deg(a) for the rescaled form. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.deg_nonneg_of_isFrac
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (b), comments 7613808255 and 7629060048, the translated Gauss seminorm of a monomial valuation: When the exact level m of lambda is positive, every nonzero fraction kappa t^d has d >= 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.frac_mem_shiftForm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (b), comments 7613808255 and 7629060048, the translated Gauss seminorm of a monomial valuation: A fraction kappa t^j of level at least t + j m along l lies in J_l''(t). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_mono_mem_formIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (b), comments 7613808255 and 7629060048, the translated Gauss seminorm of a monomial valuation: The coefficients of Theta(e^a) for a monomial with l''(a) >= t lie in J_l(t). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_mem_formIdeal_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (b), comments 7613808255 and 7629060048, the translated Gauss seminorm of a monomial valuation: If q lies in J_l''(t), then every coefficient of Theta(q) lies in J_l(t). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.frac_mem_shiftForm_of_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (b), comments 7613808255 and 7629060048, the translated Gauss seminorm of a monomial valuation: The top step of the Gauss direction: if c^K kappa t^0 lies in J_l(t), then kappa t^K lies in J_l''(t). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.sum_mem_formIdeal_of_forall_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (b), comments 7613808255 and 7629060048, the translated Gauss seminorm of a monomial valuation: The Gauss direction for a sum of fractions kappa_n t^n, by induction on the top degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.WallQuotient.mem_formIdeal_of_forall_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c (A), part (b), comments 7613808255 and 7629060048, the translated Gauss seminorm of a monomial valuation: The Gauss direction: if every coefficient of Theta(q) lies in J_l(t), then q lies in J_l''(t). So sup_k w(coeff_k Theta f) is the monomial valuation with the weight of T rescaled. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.Frame.valuation_le_of_coeff_sum
       kind: theorem
       status: proved

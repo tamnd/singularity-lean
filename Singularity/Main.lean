@@ -483,6 +483,7 @@ import Singularity.Frames.WallQuotient
 import Singularity.Frames.WallResidue
 import Singularity.Frames.WallStalkModel
 import Singularity.Frames.WallTaylor
+import Singularity.Frames.WallTranslationGauss
 import Singularity.Frames.CubeProductControl
 
 /-!
