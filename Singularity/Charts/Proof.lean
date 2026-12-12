@@ -56,6 +56,7 @@ import Singularity.Charts.Proof.TorusFloor
 import Singularity.Charts.Proof.TorusFloorRefine
 import Singularity.Charts.Proof.ChartExchangeResidue
 import Singularity.Charts.Proof.GroupLawNear
+import Singularity.Charts.Proof.RadiusWindow
 
 /-!
 # The proof of Statement C
@@ -116,4 +117,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.TorusFloorRefine`: the refinement that puts `x / v` in the ring (item SC15). If `v` is a monomial of a monomial chart `C` and `|x / v| ≤ 1`, one toric refinement of the exchanged chart of Lemma V at `x` puts `x / v` in the ring and keeps adapted monomials, monomial denominators, stability and the integrality clause (3b). With the floor lemma, the torus twist of `x` is then stable at the refined chart. The floor `|x / v| ≤ 1` is a hypothesis.
 * `Singularity.Charts.Proof.ChartExchangeResidue`: the residue part of Lemma V (item SC15). A monic lift `h` of the minimal polynomial of the residue of `ϖ` over the residue field of `R′` is a residue polynomial of `ϖ`; the residue of `ϖ` is separable over `k(res w′)` when `|h′(ϖ)| = 1`; and over a perfect field the exchange data hold with residue coordinates taken from `w′` and `ϖ`, with no separability hypothesis.
 * `Singularity.Charts.Proof.GroupLawNear`: Lemma GL0 (item SC7). In the model, an isometric automorphism `g` of `Ω` with `g(L) = L` and a group law over `(L, a)`, for `a` a Gauss tuple of radius `1` over `L` with `trdeg_k L ≤ ℵ₀`, is near the identity on `L`: `|g(f) - f| ≤ ϑ |f|` for some `ϑ < 1`. With Lemma 20.2.8(b) the group law is equivalent to this nearness.
+* `Singularity.Charts.Proof.RadiusWindow`: the radius step of the push window (Section 21.3, Part 4, move 3). If a formal flow is not tight at its radius `r`, every element whose coefficients are bounded at some radius above `r` keeps `|coeff_e α(f)| s^e ≤ |f|` for all `e` and all `s > r` close to `r`, and finitely many elements have a common such `s` below any given bound.
 -/
