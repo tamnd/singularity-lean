@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Flows.Proof.Level.HullOfModel
 import Singularity.Flows.Proof.Level.Isometric.BaseDescent
 import Singularity.Flows.Proof.Level.Isometric.CoordinateChange
+import Singularity.Flows.Proof.Level.Isometric.CountableCover
 import Singularity.Flows.Proof.Level.Isometric.Independent
 import Singularity.Flows.Proof.Level.Isometric.ModelHull
 import Singularity.Flows.Proof.Level.Isometric.PerfectCore
@@ -26,6 +27,7 @@ no longer fields of the steps: `TaylorDataAutomorphismLift`
 (`Singularity.Model.existsSmoothModelHull`), `FullHullIndependentCoordinates`
 (`Singularity.Model.fullHullIndependentCoordinates`), `ExistsSmallBaseChange`
 (`Singularity.Model.existsSmallBaseChange`), `ExistsTaylorData` (`Singularity.Model.existsTaylorData`),
+`ExistsCountableFullHull` (`Singularity.Model.existsCountableFullHull`),
 `LevelTowerResiduePerfectCore` (`Singularity.Model.levelTowerResiduePerfectCore`),
 `TaylorDataProjectionSurjective` (`Singularity.Model.taylorDataProjectionSurjective_holds`) and
 `BaseFieldTranscendence` (`Singularity.Model.baseFieldTranscendence`).
@@ -50,8 +52,9 @@ variable {k : Type u} [Field k] {p : ℕ}
 (`Singularity.Model.existsHullOfModel`) give the input `Singularity.Model.ExistsIsometricLevel`.
 The proved steps `TaylorDataAutomorphismLift`, `TaylorDataHenselApproximation`,
 `ExistsSmoothModelHull`, `FullHullIndependentCoordinates`, `ExistsSmallBaseChange`,
-`ExistsTaylorData`, `LevelTowerResiduePerfectCore`, `TaylorDataProjectionSurjective` and
-`BaseFieldTranscendence` are not fields of the steps: they are used directly as theorems.
+`ExistsTaylorData`, `ExistsCountableFullHull`, `LevelTowerResiduePerfectCore`,
+`TaylorDataProjectionSurjective` and `BaseFieldTranscendence` are not fields of the steps: they are
+used directly as theorems.
 
 The model is first base changed to a big extension `E₀` in which `η(K)` is small; this model
 `S₀` is the model of the level data over its second large field. The full hull step gives a big
@@ -73,7 +76,7 @@ theorem existsIsometricLevel_of_steps (h : IsometricLevelSteps k p) :
   have hD' : κ = .inv → S₀.DeckProperties hj ∧ S₀.IsGeneric := fun hκ =>
     ⟨hD₀ (hD hκ).1, (hD hκ).2.of_isBaseChange hb₀⟩
   obtain ⟨E₂, -, -, -, hfull⟩ :=
-    h.existsCountableFullHull K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀
+    existsCountableFullHull k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀
       (BigIsometricExtension.self E₀.isLarge)
   obtain ⟨E, _, e₂, he₂, hc₂, ⟨L⟩⟩ :=
     h.existsLevelTower K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ hsmall E₂

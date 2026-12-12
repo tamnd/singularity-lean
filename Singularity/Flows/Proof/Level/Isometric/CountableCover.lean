@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Large.RootSeparation
+import Singularity.Flows.Proof.Level.Isometric.FullHullChart
 import Singularity.Flows.Proof.Level.Isometric.FullHullEquiv
 import Singularity.Flows.Proof.Model.Primitive
 
@@ -26,6 +27,8 @@ single embedding `η'`, the identity of `E'`, and the point `z`.
   of a chart has countable covering.
 * `Singularity.Model.LevelTower.TaylorData.exists_isCountablyCovering`: the full hull of every
   chart has countable covering, so the bound on the radius of the chart can be taken to be `1`.
+* `Singularity.Model.existsCountableFullHull`: the full hull step `ExistsCountableFullHull` of
+  the descent on levels, with `E₂ = E₁`.
 
 ## Proof
 
@@ -263,6 +266,22 @@ theorem exists_isCountablyCovering [CharP K p] (Y : L.TaylorData)
 end TaylorData
 
 end LevelTower
+
+variable (k : Type u) [Field k] (p : ℕ)
+
+/-- **The full hull** (step of item F26). Every big extension `E₁` works as `E₂`: Taylor data in a
+larger big extension have the full hull of a chart, which has countable covering and is not
+contracted. The chart takes `a` in `K` with `0 < |a| < 1`, which exists since `v` is nontrivial. -/
+theorem existsCountableFullHull : ExistsCountableFullHull k p := by
+  intro K _ _ _ v n t s j hj P _ _ w η κ S W β hS E₁
+  refine ⟨E₁, AlgHom.id k E₁.Q, fun _ => rfl, fun _ => rfl, ?_⟩
+  intro E _ e _ _ L Y
+  haveI := hS.stateFrame.isNontrivial
+  obtain ⟨a, ha0, ha1⟩ := Valuation.IsNontrivial.exists_lt_one (v := v)
+  obtain ⟨N, lift, h1, h2, h3, h4, h5, h6⟩ :=
+    Y.exists_lift hS a (pos_iff_ne_zero.mpr ((map_ne_zero v).mpr ha0)) ha1
+  let D : Y.HullChart := ⟨a, N, lift, v a, ha1, ha0, h1, h2, h3, h4, h5, h6⟩
+  exact ⟨D.fullHull hS, D.isCountablyCovering_fullHull hS, D.isNonContracted_fullHull hS⟩
 
 end Model
 
