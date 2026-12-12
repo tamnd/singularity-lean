@@ -108445,6 +108445,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC2b). An isometric automorphism fixing k and the a_i and stable at a monomial chart C, with (g(u) - u) / z^nu in H(C, a), is stable at the linear first level exchangeChart C u 1 nu (X - l) z w prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTuple_add_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). For b in L, L(y + b) lies in L(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTuple_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). For a in L, L(x - a) = L(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Chart.shiftY
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). The chart C with the coordinate y_j0 replaced by y_j0 + rho; the model, the ring and the other coordinates are unchanged. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsShiftAdmissible
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). rho = sum g_i z_i + sum h_j y_j with g, h in the ring of C and |h_j0| < 1, so the shifted coordinates generate the same ideal as (z, y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ring_shiftY
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). A shift keeps the ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.z_shiftY
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). A shift keeps the monomial coordinates z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.y_shiftY_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). The shifted coordinate is y_j0 + rho. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.y_shiftY_of_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). A shift keeps the coordinates y_j for j different from j0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isMonomial_shiftY_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). Monomials of a shifted chart are those of C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isAdapted_shiftY_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). Adapted monomials of a shifted chart are those of C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hasMonomialDenominators_shiftY_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). Monomial denominators of a shifted chart are those of C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isMonomialChart_shiftY
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). An admissible shift of a monomial chart of L is a monomial chart of L: rho lies in the maximal ideal, and 1 + h_j0 is a unit, so the two coordinate ideals agree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isStableAt_shiftY
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). Stability at C gives stability at a shift of C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hasMonomialDenominators_of_adjoin_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). If C prime has monomial denominators over B[y], C has them over B, y lies in the ring of C, B lies in the ring of C prime and monomials of C are monomials of C prime, then C prime has monomial denominators over B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsFirstLevel
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). A first level of x over a chart C of L with level coordinate y_j1: a monomial chart of L(x) whose ring contains that of C, keeping monomials and adapted monomials of C, with monomial denominators over A[x] when C has them over A, and with y_j1 = P(x) / m for a monic P over L and a nonzero monomial m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsExchangeData.isFirstLevel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC3a). For a in L and in the ring of C, 0 < N and exchange data for x - a, the chart of Lemma V is a first level of x with level coordinate at Fin.last. hN added; producers supply it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.coeff_rename_equiv
       kind: theorem
       status: proved
