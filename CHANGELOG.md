@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.185 - 2026-12-12
+
+Statement F gains the injectivity of the flat base factor, a split of the residue transition with a new residue rigidity step, and the p-basis pin of start data. Statement P gains the radical identity and the ring-level Taylor descent for the wall step. Statement C gets back the group law field of a configuration and gains the residue part of Lemma V.
+
+### Added
+
+- Injectivity of the flat base factor for Statement F, `Model.PowerSeriesModel.IsQuotientCoordinates.injOn_flat` and `Model.LevelData.injOn_flat`: for flat quotient coordinates, the factor of the base map is injective on the open unit polydisc over every big isometric extension, item FI0 (#3538).
+- The radical identity and the ring-level Taylor descent for the wall step of Statement P, `LogChart.ofRadicalEq`, `HomChart.exists_taylorCoeffIdeal_locMap_eq` and `CubeFrame.Restricts.radical_comap_pullbackIdealAt_cubeBoundary`: a log Taylor map of the degree 0 ring computes the Taylor coefficients of the graded local ring, and under (H3) the pulled-back boundary of the larger cube has the radical of the smaller one, item PC.5c.2 (A'.4e1) (#3537).
+- The group law of (H4) is again a field of a configuration for Statement C, `Charts.Configuration.IsConfiguration.groupLaw`, so the open push steps keep it, item SC7 (#3539).
+- The residue part of Lemma V for Statement C, `Charts.IsMonomialChart.exists_isResidueMinpoly`, `Charts.IsMonomialChart.isSeparable_residue_of_derivative` and `Charts.IsMonomialChart.exists_isExchangeData_of_perfectRing`: the residue of the exchange unit has a residue polynomial, it is separable when the derivative of that polynomial is a unit, and over a perfect field the exchange data hold with residue coordinates taken from the old ones and the exchange unit, item SC15 (#3528).
+- The residue transition of Statement F is split into `Arc.GenericFrameSetting.ResidueTransitionAt`, for a lift and a scale given in advance with the transport bounded and close to the inclusion, and the open step `Arc.GenericFrameSetting.ExistsResidueTransition`, which asks for some lift and some nonzero scale in P0, since the old form is not provable at the scale of an arbitrary curve setting; the new open step `Arc.GenericFrameSetting.ResidueRigidity` states that a transport has the residue of the inverse transition matrix at the flag vectors, item F41 (#3541).
+- The p-basis pin of start data for Statement F, `Model.isOrthonormalPBasis_startBasis` and `Model.isOrthonormalPBasis_startKbBasis`: the images of an orthonormal p-basis of the tangent field together with the start point form an orthonormal p-basis of the start field, and the same holds for the base field and the closure of the values on series over it, item R6 (#3542).
+
 ## 0.11.184 - 2026-12-12
 
 Statement F gains the start point in the Taylor map of start data, finite orbits of wound stabilisers without the transporter bound, and the Taylor map at a displacement. Statement P gains the integral closure of Taylor coefficient ideals under maps that keep the height one primes, homogeneous charts at log regular wall models, and Taylor maps at boundary sections.
