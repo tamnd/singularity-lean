@@ -105297,6 +105297,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.4s.3c part (A) step 4b, the Case A input at boundary sections (comment 7649392215): The input of Case A: for a log chart of O_{Z,z} for the cube boundary in prime characteristic and a log Taylor map tau, tau(G^N) = G^N U and tau(t_v) = t_v V with U and V units of constant coefficient 1, where G is the image of a generator of the boundary and t_v of a coordinate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HasGroupLaw.exists_near_of_image_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Statement C plan, Lemma GL0 (comment 7650046235): Lemma GL0. In the model, let L have trdeg_k L at most aleph_0, a a Gauss tuple of radius 1 over L, and g an isometric automorphism of Omega with g(L) = L and a group law over (L, a). Then |g(f) - f| <= theta |f| for some theta < 1 and all f in L. The plan states it for a generic flow; the proof uses only the group law, isometry and g(L) = L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hasGroupLaw_iff_exists_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Statement C plan, Lemma GL0 (comment 7650046235): Lemma GL0 with Lemma 20.2.8(b): under the same hypotheses, g has a group law over (L, a) exactly when it is near the identity on L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.groupLaw
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Statement C plan, Lemma GL0 (comment 7650046235): for a Gauss pair (a'', a'''') of radius 1 over L and c in L with |c_i| <= 1, the tuple a'' + a'''' + c a'' a'''' is a Gauss tuple of radius 1 over L, as a unit multiple of a'''' translated by a'' over L(a''). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isGaussTuple_sumElim
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Statement C plan, Lemma GL0 (comment 7650046235): a Gauss pair of radius 1 over a subfield L with trdeg_k L at most aleph_0 exists in the model, from Theorem 5.2.6. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_one_add_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Statement C plan, Lemma GL0 (comment 7650046235): for a Gauss tuple a'' of radius 1 over L and c in L with |c| <= 1, |1 + c a''_i| = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.sumElim_finSumFinEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Statement C plan, Lemma GL0 (comment 7650046235): a Gauss tuple of N + N entries with constant radius splits into a Gauss pair. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.sumElim_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Statement C plan, Lemma GL0 (comment 7650046235): the radius 1 of a Gauss pair, split along its two halves. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.inl_of_sumElim_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Statement C plan, Lemma GL0 (comment 7650046235): the first half of a Gauss pair of radius 1 is a Gauss tuple of radius 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.inr_of_sumElim_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Statement C plan, Lemma GL0 (comment 7650046235): the second half of a Gauss pair of radius 1 is a Gauss tuple of radius 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.map_zpow_of_eq_C_add_X
       kind: theorem
       status: proved
