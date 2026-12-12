@@ -105969,6 +105969,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item DS.4c PR 8a, the twisted class parts of the uniform route: For a restriction q from A_T to A_S, v in T and N positive, the twisted class parts with t = t_v and c = (t_v) + pi^(N_v) of an ideal of X_T with support in the boundary have support in the boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeffsIn_C_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item DS.4c PR 8b, the stability of the twisted class parts: A constant power series a with a in an ideal I has coefficients in I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeffsIn_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item DS.4c PR 8b, the stability of the twisted class parts: The power series variable X has coefficients in the whole ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeffsIn_of_mem_iSup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item DS.4c PR 8b, the stability of the twisted class parts: If a ring map into power series sends each element of each ideal I_i to a series with coefficients in L, it sends each element of the supremum of the I_i to such a series. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.algebraMap_germ_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item DS.4c PR 8b, the stability of the twisted class parts: On an irreducible scheme, the germs of a section at two points of an open set have the same image in the function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mem_stalkIdeal_colonIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item DS.4c PR 8b, the stability of the twisted class parts: If u times the germ of a global section t lies in the stalk of J at x, then u lies in the stalk at x of the colon ideal of J by t. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mem_stalkIdeal_integralClosurePowSheaf_of_isIntegralOverIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item DS.4c PR 8b, the stability of the twisted class parts: The stalks of the integral closure of J^m are integrally closed: an element integral over the stalk of the integral closure of J^m is in it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.flow_restrict_or_fix
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item DS.4c PR 8b, the stability of the twisted class parts: For a restriction q from A_T to A_S with T containing v and v not in S, each flow of A_T either fixes the function field of X_S, or sends t_v to itself and restricts to a flow of A_S with the same radius. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_coeff_mem_coeffIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item DS.4c PR 8b, the stability of the twisted class parts: For a restriction q from A_T to A_S a flow theta of A_T that fixes t_v and restricts to a flow theta_0 of A_S, both integral of level M, and a germ e of the coefficient ideal J_n at a point y of X_S with pi_y = (g_0), the scaled coefficient g_0^(M m) theta_(0,m)(e) is again a germ of J_n at y, when J is stable and integrally closed at every point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.coeffsIn_classPartOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item DS.4c PR 8b, the stability of the twisted class parts: Let theta_i be an integral flow of A_T of level M and x a point with pi_x = (g). For F in the stalk at x of the twisted class part of a stable ideal J that is integrally closed at every point, the rescaled flow, the sum of g^(M m) theta_(i,m)(F) T^m, has coefficients in that stalk. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.isStable_classPartOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item DS.4c PR 8b, the stability of the twisted class parts: If A has the chain conditions, A_T restricts to A_S along q with T = S plus v and v not in S, and J is a stable ideal of X_T that is integrally closed at every point, then the twisted class parts of J with t = t_v and c = (t_v) + pi^(N_v) are stable. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.WallQuotient.IsFracEquiv
       kind: def
       status: proved
