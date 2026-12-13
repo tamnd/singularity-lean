@@ -46,6 +46,7 @@ import Singularity.Flows.Proof.Wound.LeafHomogeneous
 import Singularity.Flows.Proof.Wound.LeafTower
 import Singularity.Flows.Proof.Wound.Levels
 import Singularity.Flows.Proof.Wound.LineFlow
+import Singularity.Flows.Proof.Wound.MatrixDistance
 import Singularity.Flows.Proof.Wound.MaxPivot
 import Singularity.Flows.Proof.Wound.LineFlowExists
 import Singularity.Flows.Proof.Wound.MonicBasis
@@ -133,4 +134,6 @@ The canonical curves of item F41 (S9), one-parameter subgroups of the stabilizer
 The descent of canonical curves of item F41 (S9), that a non-wound set of polynomials of bounded degree over a field of characteristic p has a canonical curve over the field itself, found over the separable closure and descended by Galois invariance, normalised along every map that lifts to a separable map of separable closures and along every map that keeps an absolute p-basis absolute, is in `Proof/Wound/CanonicalDescent.lean`.
 
 The frame over an étale extension of item F33 (step ET), that a wound triangular frame is approximated to within distance `1` over an unramified extension `Kc (θ)`, is stated with the inputs of its proof in `Proof/Wound/EtaleDefs.lean`. The input on clopen sets of the tensor spectrum containing a separable locus, used only by the tensor norm step, is stated in `Proof/Wound/SeparableLocus.lean`.
+
+The distance of triangular matrices and the last step of the descent of a triangular frame from an immediate extension in track T-B of item F33, which turns a lower unitriangular correction over a subfield `K` that brings an approximation within less than `1` of the frame matrix into a lower triangular matrix over `K` with the same diagonal at distance at most `1`, are in `Proof/Wound/MatrixDistance.lean`.
 -/
