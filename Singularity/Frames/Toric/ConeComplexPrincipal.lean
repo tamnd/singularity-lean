@@ -42,7 +42,9 @@ theorem isRegular_monoidDual_of_addEquiv {Q : AddSubmonoid (Fin r → ℤ)} (hQ 
   have hsym : ∀ x : Fin m → ℕ, ((e.symm x : Q) : Fin r → ℤ) = ∑ i, (x i : ℤ) • g i := by
     intro x
     conv_lhs => rw [hsum x]
-    simp [map_sum, map_nsmul, g]
+    rw [map_sum, AddSubmonoid.coe_finset_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [map_nsmul, AddSubmonoid.coe_nsmul, natCast_zsmul]
   have hQsum : ∀ w (hw : w ∈ Q), w = ∑ i, (e ⟨w, hw⟩ i : ℤ) • g i := fun w hw => by
     simpa using hsym (e ⟨w, hw⟩)
   -- the `g_i` form a basis of `ℤ^r`
@@ -56,8 +58,7 @@ theorem isRegular_monoidDual_of_addEquiv {Q : AddSubmonoid (Fin r → ℤ)} (hQ 
       rw [← sub_smul]
       congr 1
       omega
-    have h2 := congrFun (e.symm.injective (Subtype.ext h1)) i
-    simp only at h2
+    have h2 : (c i).toNat = (-c i).toNat := congrFun (e.symm.injective (Subtype.ext h1)) i
     omega
   have hspan : ⊤ ≤ Submodule.span ℤ (Set.range g) := by
     rintro x -
@@ -110,8 +111,7 @@ theorem isRegular_monoidDual_of_addEquiv {Q : AddSubmonoid (Fin r → ℤ)} (hQ 
   have himg : b '' ↑(Finset.univ : Finset (Fin r)) =
       ↑(Finset.univ.image fun i : Fin m => b' i) := by
     ext x
-    simp only [Finset.coe_univ, Set.image_univ, Set.mem_range, Finset.coe_image,
-      Set.mem_image, Finset.mem_coe, Finset.mem_univ, true_and]
+    simp only [Finset.coe_univ, Set.image_univ, Set.mem_range, Finset.coe_image]
     constructor
     · rintro ⟨j, rfl⟩
       exact ⟨(finCongr hmr).symm j, by rw [← hbe, Equiv.apply_symm_apply]⟩
