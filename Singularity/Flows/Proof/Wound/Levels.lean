@@ -129,7 +129,7 @@ theorem hasLevel_one_iff {g : Matrix (Fin m) (Fin m) R} :
     HasLevel 1 g ↔ IsLowerUnitriangular g := by
   refine ⟨fun hg => ⟨fun a l hal => ?_, fun a => ?_⟩, fun hg a l hal => ?_⟩
   · have hal : a < l := OrderDual.toDual_lt_toDual.mp hal
-    have := hg a l (by have := Fin.lt_iff_val_lt_val.mp hal; omega)
+    have := hg a l (by have := Fin.lt_def.mp hal; omega)
     rwa [Matrix.sub_apply, Matrix.one_apply_ne (ne_of_lt hal), sub_zero] at this
   · have := hg a a (by omega)
     rwa [Matrix.sub_apply, Matrix.one_apply_eq, sub_eq_zero] at this
@@ -144,7 +144,8 @@ theorem HasLevel.isLowerUnitriangular {r : ℕ} (hr : 1 ≤ r) {g : Matrix (Fin 
 
 theorem mul_sub_one_eq (g h : Matrix (Fin m) (Fin m) R) :
     g * h - 1 = (g - 1) + (h - 1) + (g - 1) * (h - 1) := by
-  noncomm_ring
+  simp only [mul_sub, sub_mul, mul_one, one_mul]
+  abel
 
 /-- On the subdiagonals `r, ..., 2r - 1` the product of matrices of level `r` is additive. -/
 theorem HasLevel.mul_sub_one_apply {r : ℕ} {g h : Matrix (Fin m) (Fin m) R} (hg : HasLevel r g)
@@ -223,23 +224,20 @@ theorem lowerTriangular_mul_mul_apply {A N B : Matrix (Fin m) (Fin m) R}
     (hA : A.IsLowerTriangular) (hB : B.IsLowerTriangular) {a l : Fin m}
     (hN : ∀ b c, posKey b c < posKey a l → N b c = 0) :
     (A * N * B) a l = A a a * N a l * B l l := by
-  have hAN : ∀ c, l ≤ c → (A * N) a c = if c = l then A a a * N a l else 0 := by
+  have hAN : ∀ c, l ≤ c → (A * N) a c = A a a * N a c := by
     intro c hc
     rw [Matrix.mul_apply, Finset.sum_eq_single a]
-    · split_ifs with h
-      · rw [h]
-      · rw [hN a c (posKey_lt le_rfl hc (Or.inr h)), mul_zero]
     · intro b _ hba
       rcases lt_or_gt_of_ne hba with h | h
       · rw [hN b c (posKey_lt h.le hc (Or.inl hba)), mul_zero]
       · rw [hA (OrderDual.toDual_lt_toDual.mpr h), zero_mul]
     · simp
   rw [Matrix.mul_apply, Finset.sum_eq_single l]
-  · rw [hAN l le_rfl, if_pos rfl]
+  · rw [hAN l le_rfl]
   · intro c _ hcl
     rcases lt_or_gt_of_ne hcl with h | h
     · rw [hB (OrderDual.toDual_lt_toDual.mpr h), mul_zero]
-    · rw [hAN c h.le, if_neg hcl, zero_mul]
+    · rw [hAN c h.le, hN a c (posKey_lt le_rfl h.le (Or.inr hcl)), mul_zero, zero_mul]
   · simp
 
 /-- For lower triangular `A` and `B`, if `N` vanishes at every position before the key `k` then so
