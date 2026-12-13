@@ -117014,3 +117014,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), commuting flows modulo the maximal ideal: Under the commutation of step (G19c) with g congruent to X modulo m_z, the positive degree coefficients of alpha(f), f in z, lie in the translate prime of phi, not only in m_z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_mul_sub_mul_mem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), commuting flows modulo the maximal ideal: Congruence modulo m_w is compatible with products of series over w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.exists_mul_eq_one_of_sub_one_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), commuting flows modulo the maximal ideal: A series over w congruent to 1 modulo m_w has an inverse congruent to 1 modulo m_w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_sub_C_mem_maxSet_genericTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), commuting flows modulo the maximal ideal: Under the hypotheses of the key lemma, alpha(f) is congruent to f modulo the maximal ideal of the generic translate xi, for every f in xi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_mem_maxSet_genericTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), commuting flows modulo the maximal ideal: Step (G19b): alpha preserves the generic translate xi of z, and the positive degree coefficients of alpha(f), f in xi, lie in m_xi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_div_mem_maxSet_genericTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), commuting flows modulo the maximal ideal: Step (G19b), the unit multiples: if phi(m) and alpha(m) are unit multiples of m over z and the positive degree coefficients of alpha(m)/m lie in m_z, they lie in m_xi. Axioms: propext, Classical.choice, Quot.sound.'
