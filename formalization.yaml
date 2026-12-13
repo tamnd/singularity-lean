@@ -111749,3 +111749,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-2: over a perfect field of characteristic p the elements c_i + X_i are a p-basis of the fraction field of the power series ring, for every c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.relRank
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c2b). The rank of the least support of y over a set A, with values in ℕ∞.'
+    - name: Singularity.Dimension.mem_typeOrbit_of_indepOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c2b). Two elements of one type orbit over a flat A of finite rank whose least supports are independent of B over A lie in one type orbit over A ∪ B; exists_mem_typeOrbit_indepOver gives such elements. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.relRank_mul_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c2b). For a group with a distributive action, a factor whose least support lies in the closure of B does not change the relative rank over B; leastSupport_mul_subset bounds the least support of a product. Axioms: propext, Classical.choice, Quot.sound.'
