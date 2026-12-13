@@ -58,7 +58,7 @@ theorem exists_eval₂_sub_eval₂_eq_sum {A R : Type*} [CommRing A] [CommRing R
     obtain ⟨h, h1, h2⟩ := hg
     refine ⟨fun j => h j * x i + if j = i then eval₂ φ x₀ g else 0, ?_, fun j => ?_⟩
     · simp only [eval₂_mul, eval₂_X, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul,
-        Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       rw [show ∑ j, h j * x i * (x j - x₀ j) = (∑ j, h j * (x j - x₀ j)) * x i by
         rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun j _ => by ring, ← h1]
       ring
@@ -69,7 +69,7 @@ theorem exists_eval₂_sub_eval₂_eq_sum {A R : Type*} [CommRing A] [CommRing R
         · subst hji
           simp
         · have hij : i ≠ j := Ne.symm hji
-          simp [Pi.single_apply, hji, hij]
+          simp [hji, hij]
       rw [e]
       convert d.add_mem (d.mul_mem_right (x i) (h2 j)) (d.mul_mem_left
         (eval₂ φ x₀ (pderiv j g)) (hd i)) using 1
