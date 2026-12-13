@@ -9,23 +9,23 @@ import Singularity.Flows.Proof.Wound.UnitSubstitution
 
 Part of the descent on levels in the plan for Statement F (issue #1434, Handbook Section 19.3).
 This file reduces `Singularity.Model.ExistsFibreSystem` to three statements about universal
-fibres.
+fibres and contractive fibres.
 
 A universal fibre `Ψ` for a separating basis, with a coefficient of `Ψ(t_j) - η(t_j)` of absolute
-value at least `|λ|`, gives a fibre system after a unit substitution. With at least two fibre
-variables the coefficient comes from the displacement bound through
-`Singularity.Model.IsUniversalFibre.exists_coeff_ge`. With one fibre variable it comes from
-attainment, which also gives the coefficient at `(e+1) v` needed by the shear.
+value at least `|λ|`, gives a fibre system after a unit substitution. The displacement bound gives
+a contractive fibre with a coefficient of absolute value at least `|λ|`, and
+`Singularity.Model.IsUniversalFibre.exists_coeff_ge` moves it into `Ψ`. Integral displacement
+bounds every coefficient of `Ψ(t_j) - η(t_j)` by `|λ|`, so that coefficient has absolute value
+exactly `|λ|`, and no unit substitution is needed.
 
 ## Main results
 
 * `Singularity.Model.FibreSystem.of_coeff`: a universal fibre with a large coefficient gives a
   fibre system.
 * `Singularity.Model.ExistsUniversalFibre`, `Singularity.Model.DisplacementBound`,
-  `Singularity.Model.UniversalFibreAttains`: the three statements.
-* `Singularity.Model.existsFibreSystem_of_split`: the three statements give `ExistsFibreSystem`.
+  `Singularity.Model.IntegralDisplacement`: the three statements.
+* `Singularity.Model.existsFibreSystem_of_leaf`: the three statements give `ExistsFibreSystem`.
 -/
-
 open MvPowerSeries NNReal
 
 universe u
@@ -85,55 +85,60 @@ def ExistsUniversalFibre : Prop :=
           Algebra.IsSeparable (IntermediateField.adjoin (baseField k t j) (Set.range y)) K ∧
           IsUniversalFibre w (baseField k t j) η y Ψ
 
-/-- **(D) The displacement bound.** For a line flow with speed `λ` and at least two fibre
-variables, some contractive fibre over the base field at level `j`, in a big isometric extension,
-has a coefficient of `Ψ'(t_j) - η(t_j)` of absolute value at least `|λ|`. -/
+/-- **(D) The displacement bound.** For a line flow with speed `λ`, some contractive fibre over
+the base field at level `j`, in a big isometric extension, has a coefficient of `Ψ'(t_j) - η(t_j)`
+of absolute value at least `|λ|`. -/
 def DisplacementBound : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), StateFrame k p v t s → s ≤ j →
     ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
       (∀ g, w (η g) = v g) → ∀ Y : LevelData p w η t (j + 1) hj .flat,
-        Y.T.toTangentSetting.OrthonormalPreserved → ∀ L : LineFlow Y, 2 ≤ n - j →
+        Y.T.toTangentSetting.OrthonormalPreserved → ∀ L : LineFlow Y,
         ∃ (E : BigIsometricExtension k w) (m' : ℕ) (Ψ' : K →ₐ[k] MvPowerSeries (Fin m') E.Q)
           (u : Fin m' →₀ ℕ), IsContractiveFibre E.val (baseField k t j) (E.i.comp η) Ψ' ∧
           E.val (E.i L.lam) ≤
             E.val (coeff u (Ψ' (lastBase t hj) - C (E.i (η (lastBase t hj)))))
 
-/-- **(Att) Attainment in one fibre variable.** With one fibre variable, every universal fibre
-`Ψ` over the base field at level `j` for a separating basis has a coefficient `v` of
-`Ψ(t_j) - η(t_j)` of absolute value at least `|λ|` and some `e ≥ 1` with the coefficient at
-`(e+1) v` at most the one at `v`. -/
-def UniversalFibreAttains : Prop :=
+/-- **(I) Integral displacement.** For a line flow with speed `λ`, every contractive fibre over
+the base field at level `j`, in a big isometric extension and in any number of variables, moves
+`t_j` by at most `|λ|`: every coefficient of `Ψ'(t_j) - η(t_j)` has absolute value at most `|λ|`.
+-/
+def IntegralDisplacement : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), StateFrame k p v t s → s ≤ j →
     ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
       (∀ g, w (η g) = v g) → ∀ Y : LevelData p w η t (j + 1) hj .flat,
-        Y.T.toTangentSetting.OrthonormalPreserved → ∀ L : LineFlow Y, n - j = 1 →
-        ∀ y : Fin (n - j) → K, AlgebraicIndependent (baseField k t j) y →
-        Algebra.IsSeparable (IntermediateField.adjoin (baseField k t j) (Set.range y)) K →
-        ∀ Ψ : K →ₐ[k] MvPowerSeries (Fin (n - j)) P,
-        IsUniversalFibre w (baseField k t j) η y Ψ →
-        ∃ (v : Fin (n - j) →₀ ℕ) (e : ℕ), 1 ≤ e ∧
-          w L.lam ≤ w (coeff v (Ψ (lastBase t hj) - C (η (lastBase t hj)))) ∧
-          w (coeff ((e + 1) • v) (Ψ (lastBase t hj) - C (η (lastBase t hj)))) ≤
-            w (coeff v (Ψ (lastBase t hj) - C (η (lastBase t hj))))
+        Y.T.toTangentSetting.OrthonormalPreserved → ∀ L : LineFlow Y,
+        ∀ (E : BigIsometricExtension k w) (m' : ℕ) (Ψ' : K →ₐ[k] MvPowerSeries (Fin m') E.Q),
+          IsContractiveFibre E.val (baseField k t j) (E.i.comp η) Ψ' → ∀ u,
+          E.val (coeff u (Ψ' (lastBase t hj) - C (E.i (η (lastBase t hj))))) ≤ E.val (E.i L.lam)
 
 variable {k p}
 
-/-- **Fibre systems from their parts.** Universal fibres, the displacement bound for at least two
-fibre variables and attainment for one fibre variable give `ExistsFibreSystem`. -/
-theorem existsFibreSystem_of_split (hU : ExistsUniversalFibre k p) (hD : DisplacementBound k p)
-    (hA : UniversalFibreAttains k p) : ExistsFibreSystem k p := by
+/-- **Fibre systems from their parts.** Universal fibres, the displacement bound and integral
+displacement give `ExistsFibreSystem`: the displacement bound puts a coefficient of absolute value
+at least `|λ|` into the universal fibre, and integral displacement bounds it by `|λ|`. -/
+theorem existsFibreSystem_of_leaf (hU : ExistsUniversalFibre k p) (hD : DisplacementBound k p)
+    (hI : IntegralDisplacement k p) : ExistsFibreSystem k p := by
   intro _ K _ _ _ v n t s j hj hs hsj P _ _ _ w η hη Y hO L
   obtain ⟨y, Ψ, hy, hsep, hΨ⟩ := hU K v t s j hj hs hsj P w η hη Y hO
-  by_cases h2 : 2 ≤ n - j
-  · obtain ⟨E, m', Ψ', u, hΨ', hu⟩ := hD K v t s j hj hs hsj P w η hη Y hO L h2
-    obtain ⟨v', hv'⟩ := hΨ.exists_coeff_ge E.val_i hΨ' (lastBase t hj) u
-    exact FibreSystem.of_coeff L y hy hsep Ψ hΨ v' (by rw [← E.val_i]; exact hu.trans hv')
-      (Or.inl h2)
-  · obtain ⟨v', e, he, hv', hle⟩ :=
-      hA K v t s j hj hs hsj P w η hη Y hO L (by omega) y hy hsep Ψ hΨ
-    exact FibreSystem.of_coeff L y hy hsep Ψ hΨ v' hv' (Or.inr ⟨e, he, hle⟩)
+  obtain ⟨E, m', Ψ', u, hΨ', hu⟩ := hD K v t s j hj hs hsj P w η hη Y hO L
+  obtain ⟨v', hv'⟩ := hΨ.exists_coeff_ge E.val_i hΨ' (lastBase t hj) u
+  have hge : w L.lam ≤ w (coeff v' (Ψ (lastBase t hj) - C (η (lastBase t hj)))) := by
+    rw [← E.val_i]
+    exact hu.trans hv'
+  have hle : w (coeff v' (Ψ (lastBase t hj) - C (η (lastBase t hj)))) ≤ w L.lam :=
+    hI K v t s j hj hs hsj P w η hη Y hO L (BigIsometricExtension.self Y.T.isLarge) (n - j) Ψ
+      hΨ.isContractiveFibre v'
+  refine ⟨{
+    y := y
+    algebraicIndependent := hy
+    isSeparable := hsep
+    Ψ := Ψ
+    isUniversalFibre := hΨ
+    exists_unit := ⟨v', ?_⟩ }⟩
+  rw [map_mul, map_inv₀, le_antisymm hle hge, inv_mul_cancel₀]
+  exact (map_ne_zero w).2 L.lam_ne
 
 end Model
 
