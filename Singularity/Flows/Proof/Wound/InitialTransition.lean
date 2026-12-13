@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Singularity.Flows.Proof.Wound.SpanEquations
 
 /-!
@@ -53,17 +54,16 @@ theorem comap_linearSubst_span_eq {M M' : Matrix (Fin m) (Fin m) E} (hM : M * M'
     (I : Set (MvPolynomial (Fin m) E)) :
     (Submodule.span E I).comap (linearSubst M).toLinearMap =
       (Submodule.span E I).map (linearSubst M').toLinearMap := by
-  have hM' : M' * M = 1 := Matrix.mul_eq_one_comm.1 hM
+  have hM' : M' * M = 1 := mul_eq_one_comm.1 hM
   ext G
+  rw [Submodule.mem_comap, Submodule.mem_map, AlgHom.toLinearMap_apply]
   constructor
   · intro hG
     refine ⟨linearSubst M G, hG, ?_⟩
-    change linearSubst M' (linearSubst M G) = G
-    rw [← linearSubst_mul_apply, hM, linearSubst_one]
-    rfl
-  · rintro ⟨P, hP, rfl⟩
-    change linearSubst M (linearSubst M' P) ∈ Submodule.span E I
-    rw [← linearSubst_mul_apply, hM', linearSubst_one]
+    rw [AlgHom.toLinearMap_apply, ← linearSubst_mul_apply, hM, linearSubst_one, AlgHom.id_apply]
+  · rintro ⟨P, hP, hPG⟩
+    rw [AlgHom.toLinearMap_apply] at hPG
+    rw [← hPG, ← linearSubst_mul_apply, hM', linearSubst_one, AlgHom.id_apply]
     exact hP
 
 /-- The span of the image under `φ` of the polynomials carried into the span of `I` by
@@ -82,18 +82,17 @@ theorem mem_spanMap_comap_linearSubst_iff {M M' : Matrix (Fin m) (Fin m) E} (hM 
     (I : Set (MvPolynomial (Fin m) E)) (φ : E →+* R) {Q : MvPolynomial (Fin m) R} :
     Q ∈ spanMap φ ((Submodule.span E I).comap (linearSubst M).toLinearMap : Set _) ↔
       linearSubst (M.map φ) Q ∈ spanMap φ I := by
-  rw [spanMap_comap_linearSubst hM I φ]
+  rw [spanMap_comap_linearSubst hM I φ, Submodule.mem_map]
   constructor
-  · rintro ⟨P, hP, rfl⟩
-    change linearSubst (M.map φ) (linearSubst (M'.map φ) P) ∈ spanMap φ I
-    rw [← linearSubst_mul_apply, map_mul_map_eq_one (Matrix.mul_eq_one_comm.1 hM) φ,
-      linearSubst_one]
+  · rintro ⟨P, hP, hPQ⟩
+    rw [AlgHom.toLinearMap_apply] at hPQ
+    rw [← hPQ, ← linearSubst_mul_apply, map_mul_map_eq_one (mul_eq_one_comm.1 hM) φ,
+      linearSubst_one, AlgHom.id_apply]
     exact hP
   · intro hQ
     refine ⟨linearSubst (M.map φ) Q, hQ, ?_⟩
-    change linearSubst (M'.map φ) (linearSubst (M.map φ) Q) = Q
-    rw [← linearSubst_mul_apply, map_mul_map_eq_one hM φ, linearSubst_one]
-    rfl
+    rw [AlgHom.toLinearMap_apply, ← linearSubst_mul_apply, map_mul_map_eq_one hM φ,
+      linearSubst_one, AlgHom.id_apply]
 
 namespace NormalBasis
 
@@ -102,7 +101,7 @@ members of a normal basis of `W` with its pivot coefficients. -/
 theorem eq_sum_of_mem_spanMap {W : Submodule E (MvPolynomial (Fin m) E)} (B : NormalBasis W)
     (φ : E →+* R) {P : MvPolynomial (Fin m) R} (hP : P ∈ spanMap φ (W : Set _)) :
     P = ∑ a, P.coeff (B.μ a) • MvPolynomial.map φ (B.G a) := by
-  letI : Algebra E R := φ.toAlgebra
+  let : Algebra E R := φ.toAlgebra
   exact B.eq_sum_of_eqn ((B.mem_span_iff P).1 hP)
 
 end NormalBasis
@@ -126,8 +125,9 @@ theorem linearSubst_transition_mem {M M' : Matrix (Fin m) (Fin m) E} (hM : M * M
   have h1 : MvPolynomial.map T₁ (linearSubst M G) ∈ spanMap T₂ I := by
     rw [← hI']
     exact map_mem_span_image T₁ hG
-  rw [spanMap_comap_linearSubst hM I T₂, linearSubst_mul_apply, ← map_linearSubst]
-  exact ⟨_, h1, rfl⟩
+  rw [spanMap_comap_linearSubst hM I T₂, linearSubst_mul_apply, ← map_linearSubst,
+    Submodule.mem_map]
+  exact ⟨_, h1, AlgHom.toLinearMap_apply _ _⟩
 
 /-- **The transition in a normal basis.** In the setting of
 `Singularity.Wound.linearSubst_transition_mem`, the image of `T₁(G)` is the combination of the
