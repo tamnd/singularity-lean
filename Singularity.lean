@@ -1498,3 +1498,4 @@ import Singularity.Scheme.NormalizedBlowupQuasiExcellent
 import Singularity.Scheme.StalkGeneralization
 import Singularity.Frames.CubeGaussSeriesNorm
 import Singularity.Algebra.Dimension
+import Singularity.Frames.CubeCriterionB
