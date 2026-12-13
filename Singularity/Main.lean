@@ -621,6 +621,7 @@ import Singularity.Frames.TorusStalk
 import Singularity.Frames.MvFlowDivisibility
 import Singularity.Frames.BoundaryMonomialIntegral
 import Singularity.Frames.BallTube
+import Singularity.Frames.BallBoundary
 
 /-!
 # The main line
