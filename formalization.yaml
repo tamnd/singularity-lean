@@ -119303,6 +119303,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a2 (unit series on the cube region frame): on the cube region frame, the normalized expansion of t_v with respect to an element of the boundary of the cube frame is a unit series, since t_v generates an ideal containing a power of the boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.normalizedExpansion_one_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3c1 (new residues on the cube region frame): the normalized expansion of 1 with respect to n = 1 and u = 1 is the series 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isUnitSeriesAt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3c1 (new residues on the cube region frame): the series 1 is a unit series at every point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isBoundaryMonomialAt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3c1 (new residues on the cube region frame): 1 is a boundary monomial at every point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.WitnessMap.eTC_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3c1 (new residues on the cube region frame): the renaming of variables of a composite witness map is the composite of the renamings. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.WitnessMap.coeff_normalizedExpansion_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3c1 (new residues on the cube region frame): along a witness map, the normalized expansion of images has no monomial in a variable outside the image of the renaming of variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coeff_single_normalizedExpansion_coord_regionFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3c1 (new residues on the cube region frame): on the cube region frame, the normalized expansion of the pullback of t_v has coefficient 1 at the torus variable of v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coeff_normalizedExpansion_coord_regionFrame_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3c1 (new residues on the cube region frame): on the cube region frame, the normalized expansion of the pullback of t_v has no monomial in the torus variable of another cube variable w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.regionVar_notMem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3c1 (new residues on the cube region frame): when the torus of A and the cube variables use disjoint torus coordinates, the torus variable of a cube variable is not in the image of the variables of A along the witness map from A to the cube region frame. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.maxSet
       kind: definition
       status: proved
