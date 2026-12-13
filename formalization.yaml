@@ -114334,6 +114334,202 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Specialization of the Hensel closure: for a local normal subring D ≤ 𝒪, every local contraction of D extends to a local contraction of Hens(D). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.subringToField
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The inclusion of a subring D of Ω into a subfield F that contains it.'
+    - name: Singularity.Charts.subringToField_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The inclusion of D into F is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The Gauss norm over D: for τ Gauss over F ⊇ D of radii r, |p(τ)| is the maximum of |p_d| r^d over the support of p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.eval₂_injective_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). Evaluation at a Gauss tuple of positive radii is injective on polynomials over D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_lt_one_of_gauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). Over a local contraction π of D ≤ 𝒪 and a point t with |t_i| ≤ r_i ≤ 1, |p(τ)| < 1 gives |p^π(t)| < 1, by the Gauss norm. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isUnit_eval₂Hom_of_absVal_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). Evaluation at τ sends δ₀ to a unit of Ω when |δ₀(τ)| = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.patchBaseEval
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The evaluation of D[X][δ₀⁻¹] at τ.'
+    - name: Singularity.Charts.patchBaseEval_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). On polynomials the evaluation of D[X][δ₀⁻¹] is evaluation at τ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ne_zero_of_absVal_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). A polynomial δ₀ with |δ₀(τ)| = 1 is non-zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.patchBaseEval_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). For τ Gauss of positive radii, the evaluation of D[X][δ₀⁻¹] at τ is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.patchBase
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The ring A = D[τ][δ₀(τ)⁻¹], the image of D[X][δ₀⁻¹] under evaluation at τ.'
+    - name: Singularity.Charts.patchBaseEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). A is isomorphic to D[X][δ₀⁻¹].'
+    - name: Singularity.Charts.patchBaseEquiv_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The isomorphism D[X][δ₀⁻¹] ≃ A is the evaluation at τ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.patchBaseEval_symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The evaluation at τ undoes the inverse of the isomorphism D[X][δ₀⁻¹] ≃ A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isIntegrallyClosed_patchBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). For normal D, the ring A is normal, as a localization of a polynomial ring over D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_patchBase_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). D lies in A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.τ_mem_patchBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). Each τ_i lies in A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.inv_mem_patchBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). δ₀(τ)⁻¹ lies in A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_mul_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). Every element of D[X][δ₀⁻¹] is p / δ₀^n, in the same way for every map out of it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.patchBase_le_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). For D ≤ 𝒪 and radii at most 1, A lies in 𝒪. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isUnit_eval₂Hom_point
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). Evaluation at t over π sends δ₀ to a unit of Ω when |δ₀^π(t)| = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.patchBasePoint
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The point τ ↦ t of A over a ring hom π of D, for |δ₀^π(t)| = 1.'
+    - name: Singularity.Charts.patchBasePoint_apply_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The point τ ↦ t sends p(τ) to p^π(t). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.patchBasePoint_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The point τ ↦ t agrees with π on D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.patchBasePoint_τ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The point τ ↦ t sends τ_i to t_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isLocalContraction_patchBasePoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). Over a local contraction π of D ≤ 𝒪 and |t_i| ≤ r_i ≤ 1, the point τ ↦ t of A is a local contraction, by the Gauss norm. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.mapSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). A Hensel system over B modulo the ideal of the open unit ball, read over B'' ⊇ B.'
+    - name: Singularity.Charts.presentableSubring_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). Monotonicity of presentable elements: B ≤ B'' gives P(B) ≤ P(B''). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isPresentable_inv_of_isDeltaUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The inverse of a presentable δ-unit of P(B) is presentable when δ⁻¹ is presentable and |δ| = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isDeltaHenselClosed_presentableSubring_of_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). P(B) is δ-Hensel closed when δ⁻¹ is presentable and |δ| = 1, with no locality of B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ne_zero_of_absVal_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). An element of absolute value 1 is non-zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.unitLoc
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The ring D₁ = {p / q : p, q ∈ D, |q| = 1}, the localization of D at its elements of absolute value 1.'
+    - name: Singularity.Charts.mem_unitLoc
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). Membership in D₁. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.le_unitLoc
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). D lies in D₁. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.inv_mem_unitLoc
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). For q ∈ D with |q| = 1, q⁻¹ lies in D₁. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.eq_mul_inv_of_mem_unitLoc
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). x q = p with |q| = 1 gives x = p q⁻¹. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.unitLoc_inv_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). D₁ is local: an element of D₁ of absolute value 1 has its inverse in D₁. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.unitLoc_le_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). For D ≤ 𝒪, D₁ lies in 𝒪. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.unitLoc_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). For D inside a subfield F, D₁ lies in F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.unitLoc_le_hensClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). D₁ lies in Hens(D), by clause 1 of Hensel closedness. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.unitSubmonoid
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The submonoid of the elements of D of absolute value 1.'
+    - name: Singularity.Charts.mem_unitSubmonoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). Membership in the submonoid of elements of absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.unitSubmonoid_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The elements of D of absolute value 1 are non-zero divisors. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isIntegrallyClosed_unitLoc
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). For normal D, D₁ is normal, as a localization of D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.residueHull
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). The subring of the elements of 𝒪 at distance < 1 from B.'
+    - name: Singularity.Charts.isHenselClosed_residueHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). For local B, the elements of 𝒪 at distance < 1 from B form a Hensel closed subring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_sub_lt_of_mem_hensClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). Residues of the Hensel closure: over a local B ≤ 𝒪, every element of Hens(B) is at distance < 1 from B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_approx_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). A polynomial over S with coefficients at distance < 1 from B ≤ S has an approximation over B, at distance < 1 under every local contraction of S and at every point of the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_specialize_deltaHens
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). Lemma A, existence: for a normal D ≤ 𝒪 inside a subfield F, a Gauss tuple τ over F of radii 0 < r ≤ 1 and δ over S = Hens(D) with |δ(τ)| = 1, every local contraction π of S and every t with |t_i| ≤ r_i and |δ^π(t)| = 1 give a local contraction of the patch ring of δ over S that extends π and sends τ to t. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.PatchMax.evalR_C
       kind: theorem
       status: proved
