@@ -130,7 +130,7 @@ theorem Restricts.exists_sliceGluing [Fact p.Prime] [CharP k p] (hk : IsFFiniteF
     refine ⟨bgK, ?_⟩
     rw [pullbackIdealAt_mul]
     exact bgK.mul bgc
-  have hctl := C.controlsAt_mul_iff_of_isBoundaryGen hk hΞ'' hK₁ hγ gΞ''
+  have hctl := fun I => C.controlsAt_mul_iff_of_isBoundaryGen (J := I) hk hΞ'' hK₁ hγ gΞ''
     (fun Z g hg w₀ hw₀ => (hbg Z g hg w₀ hw₀).1)
   obtain ⟨c1, c2⟩ := h8i w hw hσ₀ hσ₁ hσv hσ
     (e₁ ▸ C.isGoodAt_mul_of_isBoundaryGen hk hΞ'' hK₁ hγ gΞ''
@@ -139,7 +139,7 @@ theorem Restricts.exists_sliceGluing [Fact p.Prime] [CharP k p] (hk : IsFFiniteF
   have ctl : ∀ {I : C₀.frame.X.IdealSheafData},
       C.ControlsAt p Ξ (I.comap q) (hq.gaussLink w hσ₀ hσ₁) →
         C₀.ControlsAt p (sliceIdeal (coeffIdeal q (C.coord v) Ξp) a (a ⊔ b) M N K) I w :=
-    fun hI => c1 _ (e₁ ▸ hctl.2
+    fun hI => c1 _ (e₁ ▸ (hctl _).2
       (controlsAt_of_isLogRefinement k hk C.frame.toBase hX (adm hΞ) (adm hΞ'') hl (w := wγ) hI))
   refine ⟨ctl hΞJ, fun s hsm hsa hsb hΞs hsΞ => ⟨ctl hΞs, ?_⟩⟩
   obtain ⟨hs, hsteps⟩ : C₀.frame.IsStable s ∧ ∀ (Y : Scheme.{u}) (f : Y ⟶ C.frame.X),
