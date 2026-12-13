@@ -58,6 +58,7 @@ theorem exists_henselizationIn_eq_of_corank_eq_zero {F E : IntermediateField k (
   have hfin' := hfin
   rw [IntermediateField.relfinrank_eq_finrank_of_le hE] at hfin'
   have : FiniteDimensional H L := Module.finite_of_finrank_pos (Nat.pos_of_ne_zero hfin')
+  have : Module.Free H L := Module.Free.of_divisionRing H L
   set b := Module.finBasis H L
   set K := F ⊔ IntermediateField.adjoin k (Set.range fun i => ((b i : L) : HahnSeries ℝ κ))
   have hFK : F ≤ K := le_sup_left
