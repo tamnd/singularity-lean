@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Algebra.Dimension.AlgebraicMatroid
 import Singularity.Charts.HahnModel
 import Singularity.Charts.RadiusPos
+import Singularity.Charts.Proof.MoveLift
 import Singularity.Charts.Proof.MovePoint
 
 /-!
@@ -28,8 +29,8 @@ system of item Θ2e.
   residues of `k` lies in the closure of a finite set. The near-identity extension moves the values
   on `k` to constants, and Fact 3 handles the finitely many generators one at a time.
 
-The residue field of a point (item b7) has finite rank by the second result, since a graded-trivial
-automorphism keeps the residues of units; that corollary is stated with the residue field.
+* `Singularity.Charts.isRkFinite_residueField`: the residue field of such a point (item b7) has
+  finite rank, since a graded-trivial automorphism keeps the residues of units.
 -/
 
 open Cardinal Polynomial Singularity.Dimension
@@ -296,6 +297,31 @@ theorem exists_gradedTrivial_coeff_mem_closure_finite {p : ℕ} [Fact p.Prime] [
   intro f r
   rw [RingAut.mul_apply]
   exact hgood f (ht ▸ f.2) r
+
+/-- **The residue field of a point has finite rank.** Under the hypotheses of
+`exists_gradedTrivial_coeff_mem_closure_finite`, the residue field of `P` has finite rank in the
+algebraic matroid of `κ` over `κ₀`. A graded-trivial automorphism `ρ` keeps the residue of a value
+of absolute value `1`, and the residue of the moved value is its coefficient of `t^0`, which lies in
+the closure of a finite set. -/
+theorem isRkFinite_residueField {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClosed κ]
+    (h0 : ℵ₀ < Algebra.trdeg k κ) (hL : L.FG) (hfact3 : GradedMoveFixingFlat κ₀)
+    (P : IsoPoint L) (hP : ∀ c : k, residue (P.1 (algebraMap k L c)) = algebraMap k κ c) :
+    (AlgebraicIndependent.matroid κ₀ κ).IsRkFinite (pointResidueField L P : Set κ) := by
+  obtain ⟨ρ, hρ, S, hS⟩ := exists_gradedTrivial_coeff_mem_closure_finite h0 hL hfact3 P hP
+  have hle : pointResidueField L P ≤ (closureField κ₀ (S : Set κ)).toSubfield := by
+    refine Subfield.closure_le.2 ?_
+    rintro _ ⟨f, hf1, rfl⟩
+    have hne : P.1 f ≠ 0 := fun h => by simp [h] at hf1
+    have h1 := hρ (P.1 f) hne
+    rw [hf1] at h1
+    rw [← Monomialization.residue_eq_of_absVal_sub_lt_one h1]
+    change (ρ (P.1 f)).coeff 0 ∈ (closureField κ₀ (S : Set κ) : Set κ)
+    rw [coe_closureField]
+    exact hS f 0
+  refine ((AlgebraicIndependent.matroid κ₀ κ).isRkFinite_of_finite
+    S.finite_toSet).closure.subset fun x hx => ?_
+  rw [← coe_closureField]
+  exact hle hx
 
 end
 
