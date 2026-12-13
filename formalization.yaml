@@ -116890,6 +116890,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1b (boundary monomials on the cube region frame): on the cube region frame every coordinate t_v is a boundary monomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.witnessMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R2 (witness maps of the constructed frames): the witness map from A at the image of z to the restriction to a torus stable open set at z, from the stalk map of the inclusion and the isomorphism of function fields. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.blowupFrame_witnessMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R2 (witness maps of the constructed frames): the witness map from A at f y to the frame on the normalized blowup f along a stable ideal at y, from the stalk map of f and the isomorphism of function fields. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.chainEmb
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R2 (witness maps of the constructed frames): the chain of A as the first block of the chain of the cube frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.chainEmb_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R2 (witness maps of the constructed frames): the first block embedding is Fin.cast of Fin.castAdd. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_eq_translation
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R2 (witness maps of the constructed frames): an index of the chain of the cube frame outside the first block is the index of a translation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.witnessMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R2 (witness maps of the constructed frames): when the identification of characters sends (l, 0) to l extended by zero along an embedding of the torus of A, the witness map from A at the projection of z to the cube frame at z. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.maxSet
       kind: definition
       status: proved
