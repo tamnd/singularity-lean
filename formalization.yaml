@@ -109089,6 +109089,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, under HenselFrameResidual, every hull independent z with a non-tight axis has a Hensel frame. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eq_one_of_pow_eq_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the omega-free centre, node: Statement C). Volume 10, Section 21.3, in characteristic p, a nonzero d with d^p = d has absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.artinSchreier_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the omega-free centre, node: Statement C). Volume 10, Section 21.3, the Artin-Schreier map X^p - X is additive in characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_artinSchreier_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the omega-free centre, node: Statement C). Volume 10, Section 21.3, |w^p - w| is at most max(|w|^p, |w|). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.eq_of_artinSchreier_root_of_absVal_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the omega-free centre, node: Statement C). Volume 10, Section 21.3, S2e: two roots of X^p - X = g at distance less than 1 are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.prod_sub_zmod_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the omega-free centre, node: Statement C). Volume 10, Section 21.3, the product of d - i over i in F_p is d^p - d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.artinSchreier_root_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the omega-free centre, node: Statement C). Volume 10, Section 21.3, S2f: if delta lies in F and |delta| < 1, every root of X^p - X = delta lies in the henselization of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_artinSchreier_root_absVal_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the omega-free centre, node: Statement C). Volume 10, Section 21.3, S2a: if b^p - b = f and |f - g| <= sigma^p, some root c of X^p - X = g has |b - c| <= sigma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_inv_add_inv_sub_inv_add_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the omega-free centre, node: Statement C). Volume 10, Section 21.3, S2b: the Moebius Lipschitz identity for 1/(Delta + 1/P'') - 1/(Delta + 1/P). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_omegaFree_centre
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the omega-free centre, node: Statement C). Volume 10, Section 21.3, S2c: an Artin-Schreier root of G(z_1) = 1/(a_1 - a_2 + 1/(z_1^p - z_1)) is a centre for z_2 when the error of z_1 is small against that of z_2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.omegaFree_centre_or
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the omega-free centre, node: Statement C). Volume 10, Section 21.3, S2d: in the gap band one of the two swap orders has an omega-free centre. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsTaylorAt
       kind: definition
       status: proved
