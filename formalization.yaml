@@ -118487,6 +118487,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2c, c2b). For a group with a distributive action, a factor whose least support lies in the closure of B does not change the relative rank over B; leastSupport_mul_subset bounds the least support of a product. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.LargeModel
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S4). The model is large as a statement: under the standing hypotheses with the cardinality bound #k < trdeg_k κ, the Hahn field is large over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.largeModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S4). Under the standing hypotheses with the cardinality bound, the Hahn field is large over k, by Charts.isLarge_model. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsStartFamily
       kind: definition
       status: proved
