@@ -6539,6 +6539,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for J of bounded total degree, an invertible matrix carrying the span of J under T2 into the span under T1 carries it onto it, and its inverse carries the span under T1 into the span under T2.'
+    - name: Singularity.Wound.exists_ringHom_polynomial_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a monic polynomial f of positive degree over O with a Bezout identity a f + b f' = 1 has, under a ring map ev from O to a separably closed field, an extension of ev to O[X] that kills f.'
+    - name: Singularity.Wound.dvd_of_aeval_eq_zero_of_map_eq_minpoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for a subring O of a field F and a monic f over O mapping to the minimal polynomial of theta over F, every polynomial over O vanishing at theta is a multiple of f.'
+    - name: Singularity.Wound.exists_ringHom_polynomial_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): under the Bezout identity and if the polynomials vanishing at theta are the multiples of f, a ring map from O to a separably closed field extends to O[X] killing every polynomial that vanishes at theta and nonzero on every P with P R - 1 vanishing at theta.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
