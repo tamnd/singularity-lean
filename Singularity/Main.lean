@@ -599,6 +599,7 @@ import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.StableLogResolution
+import Singularity.Frames.BadLocus
 import Singularity.Frames.CodimWitnessIntegral
 import Singularity.Frames.TorusStalk
 

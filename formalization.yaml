@@ -117458,6 +117458,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Over a local ring the minimal primes of an invariant ideal lie in the generic translate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.constantCoeff_map_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The constant coefficient of the image of theta(a) under a ring map f is f(a), for a flow theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.flowLocalization
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The flow theta_q on a localization S of R at a prime q, extending theta: for s outside q the series theta(s) has the unit s as constant coefficient.'
+    - name: Singularity.Algebra.flowLocalization_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The flow theta_q sends the image of r in S to the image of theta(r) in S[[X]]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.coeff_flowLocalization_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The coefficients of theta_q on the image of r are the images of the coefficients of theta(r). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.constantCoeff_flowLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The localized flow theta_q is a flow: its constant coefficient is the identity of S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant.map_flowLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The extension to S of an ideal invariant under theta is invariant under theta_q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.translatePrime_flowLocalization_eq_maximalIdeal_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The generic translate of theta_q is the maximal ideal of S if and only if q is invariant under theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.comap_translatePrime_flowLocalization_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The contraction to R of the generic translate of theta_q lies in q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.badLocus
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The bad locus of a frame: the points at which the boundary is not snc.'
+    - name: Singularity.LinkFrame.isClosed_badLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The bad locus of a frame is closed, since the snc locus of an ideal sheaf on a scheme locally of finite type over a field is open. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.badIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The bad ideal of a frame: the reduced ideal sheaf whose support is the bad locus.'
+    - name: Singularity.LinkFrame.coe_support_badIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The support of the bad ideal is the bad locus. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.badLocus_subset_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The bad locus lies in the support of the boundary: off the boundary the local ring is regular and the reduced boundary ideal is the unit ideal, which is snc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isSncPointOf_of_notMem_support_badIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Off the support of the bad ideal the boundary is snc. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.mem_translatePrime_iff
       kind: theorem
       status: proved
