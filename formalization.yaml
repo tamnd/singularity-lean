@@ -123963,3 +123963,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS: under the chain conditions on C, let T lie in the maximal ideal at z, let g be a nonzero germ whose pure ball iterated coefficients are g times germs, and let f in (g) have a pure ball iterated coefficient g s at a nonzero index with s a unit. Then the ball is visible at z. Otherwise every pure ball coefficient of positive degree of a germ lies in the maximal ideal, the ratios of g lie in it by mem_of_isGroupLawCoaction, and exists_mem_iterCoeff_mul puts s in it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.exists_coeff_mem_of_ball
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, RED, the ball part: at an index with a positive ball entry, the coefficient of the normalized expansion on C of the image of a witness n, u of A lies in the maximal ideal at z, when T and the boundary lie in it. The ball brings a factor T^(E - s) and the translation of T a factor a^(N_T s), with E at least 1 the total ball exponent, s the exponent of the translation of T and N_T at least 1; the rest is integral by S2.3 on A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.old_witness
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, RED, the old witnesses on C: if T and the boundary lie in the maximal ideal at z, the image of a witness n, u of A at the image of z has a normalized expansion on C that is a unit series at z and is congruent modulo the maximal ideal to the image of the normalized expansion on A, with the variables renamed along eOld. Off the ball this is the witness map to C without its ball. Axioms: propext, Classical.choice, Quot.sound.'
