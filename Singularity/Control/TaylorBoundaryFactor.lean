@@ -4,7 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Control.BoundarySection
 import Singularity.Control.TaylorCoeff
-import Singularity.Control.Transitivity
+import Singularity.Control.Step
 
 /-!
 # Taylor coefficient ideals and boundary factors
