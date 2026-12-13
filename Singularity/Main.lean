@@ -504,6 +504,7 @@ import Singularity.Frames.CubeWitnessMap
 import Singularity.Frames.WitnessMapFrames
 import Singularity.Frames.CubeRegionCount
 import Singularity.Frames.CubeRegionExpansion
+import Singularity.Frames.CubeRegionUnit
 import Singularity.Frames.MaximalExtension
 import Singularity.Frames.BoundaryComponentStable
 import Singularity.Frames.BoundaryBlowup
@@ -606,7 +607,10 @@ import Singularity.Frames.StableLogResolution
 import Singularity.Frames.StableLogLocus
 import Singularity.Frames.StableLogResolutionExists
 import Singularity.Frames.BadLocus
+import Singularity.Frames.BadLocusInvariant
 import Singularity.Frames.PartialPrincipalization
+import Singularity.Frames.StableCentre
+import Singularity.Frames.StableCentreKept
 import Singularity.Frames.CodimWitnessIntegral
 import Singularity.Frames.TorusStalk
 import Singularity.Frames.MvFlowDivisibility
