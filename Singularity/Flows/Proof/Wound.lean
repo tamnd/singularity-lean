@@ -16,6 +16,7 @@ import Singularity.Flows.Proof.Wound.FlowMap
 import Singularity.Flows.Proof.Wound.FrobeniusBound
 import Singularity.Flows.Proof.Wound.GenericPoint
 import Singularity.Flows.Proof.Wound.GoodCoordinate
+import Singularity.Flows.Proof.Wound.KillDegree
 import Singularity.Flows.Proof.Wound.Kernel
 import Singularity.Flows.Proof.Wound.KernelCoordinates
 import Singularity.Flows.Proof.Wound.KernelLayer
