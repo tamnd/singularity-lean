@@ -35,6 +35,7 @@ import Singularity.Flows.Proof.Wound.OrbitLift
 import Singularity.Flows.Proof.Wound.FiniteOrbitsPBasis
 import Singularity.Flows.Proof.Wound.GoodBasis
 import Singularity.Flows.Proof.Wound.GoodCoordinate
+import Singularity.Flows.Proof.Wound.IntegralNormalBasis
 import Singularity.Flows.Proof.Wound.Kernel
 import Singularity.Flows.Proof.Wound.KernelCoordinates
 import Singularity.Flows.Proof.Wound.KernelLayer
@@ -128,4 +129,6 @@ The criterion of step SEP-Z of item F33 that the linear parts of a Taylor map de
 The canonical curves of item F41 (S9), one-parameter subgroups of the stabilizer of `J` with a pivot below the diagonal that are normalised by lower triangular twists carrying the image of `J` under one map to its image under another, with the twist on coefficients and as polynomials, are in `Proof/Wound/Canonical.lean`.
 
 The descent of canonical curves of item F41 (S9), that a non-wound set of polynomials of bounded degree over a field of characteristic p has a canonical curve over the field itself, found over the separable closure and descended by Galois invariance, normalised along every map that lifts to a separable map of separable closures and along every map that keeps an absolute p-basis absolute, is in `Proof/Wound/CanonicalDescent.lean`.
+
+The integral normal bases of step L5 of track T-B of item F33, normal bases whose members have coefficients of absolute value at most `1`, which exist for every finitely generated subspace and whose reductions form a normal basis of the initial reductions of a matrix and a set of polynomials, are in `Proof/Wound/IntegralNormalBasis.lean`.
 -/
