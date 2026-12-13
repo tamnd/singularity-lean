@@ -20,7 +20,7 @@ Finally `Singularity.Wound.Carries T₁ T₂ J A` says that the linear substitut
 
 * `Singularity.Wound.IsBand r N`: `N a l = 0` whenever `a < l + r`.
 * `Singularity.Wound.HasLevel r g`: `g - 1` lies in the band of width `r`.
-* `Singularity.Wound.posKey a l`: the key `(a + m - l, a)` of a position, ordered lexicographically.
+* `Singularity.Wound.levelKey a l`: the key `(a + m - l, a)` of a position, ordered lexicographically.
 * `Singularity.Wound.Carries T₁ T₂ J A`: the substitution of `A` carries the span of the image of `J` under `T₂` into that under `T₁`.
 
 ## Main results
@@ -200,13 +200,13 @@ variable {R : Type*} [CommRing R]
 
 /-- The key `(a + m - l, a)` of the position `(a, l)`, ordered lexicographically: first by the
 distance `a - l` from the diagonal, then by the row. -/
-def posKey (a l : Fin m) : ℕ ×ₗ ℕ :=
+def levelKey (a l : Fin m) : ℕ ×ₗ ℕ :=
   toLex ((a : ℕ) + m - l, (a : ℕ))
 
 /-- Moving up a column or right along a row moves a position earlier in the key order. -/
-theorem posKey_lt {a l b c : Fin m} (hb : b ≤ a) (hc : l ≤ c) (hne : b ≠ a ∨ c ≠ l) :
-    posKey b c < posKey a l := by
-  rw [posKey, posKey, Prod.Lex.toLex_lt_toLex]
+theorem levelKey_lt {a l b c : Fin m} (hb : b ≤ a) (hc : l ≤ c) (hne : b ≠ a ∨ c ≠ l) :
+    levelKey b c < levelKey a l := by
+  rw [levelKey, levelKey, Prod.Lex.toLex_lt_toLex]
   dsimp only
   have hb' := Fin.le_iff_val_le_val.mp hb
   have hc' := Fin.le_iff_val_le_val.mp hc
@@ -222,14 +222,14 @@ theorem posKey_lt {a l b c : Fin m} (hb : b ≤ a) (hc : l ≤ c) (hne : b ≠ a
 key order, `(A N B) a l = A a a * N a l * B l l`. -/
 theorem lowerTriangular_mul_mul_apply {A N B : Matrix (Fin m) (Fin m) R}
     (hA : A.IsLowerTriangular) (hB : B.IsLowerTriangular) {a l : Fin m}
-    (hN : ∀ b c, posKey b c < posKey a l → N b c = 0) :
+    (hN : ∀ b c, levelKey b c < levelKey a l → N b c = 0) :
     (A * N * B) a l = A a a * N a l * B l l := by
   have hAN : ∀ c, l ≤ c → (A * N) a c = A a a * N a c := by
     intro c hc
     rw [Matrix.mul_apply, Finset.sum_eq_single a]
     · intro b _ hba
       rcases lt_or_gt_of_ne hba with h | h
-      · rw [hN b c (posKey_lt h.le hc (Or.inl hba)), mul_zero]
+      · rw [hN b c (levelKey_lt h.le hc (Or.inl hba)), mul_zero]
       · rw [hA (OrderDual.toDual_lt_toDual.mpr h), zero_mul]
     · simp
   rw [Matrix.mul_apply, Finset.sum_eq_single l]
@@ -237,14 +237,14 @@ theorem lowerTriangular_mul_mul_apply {A N B : Matrix (Fin m) (Fin m) R}
   · intro c _ hcl
     rcases lt_or_gt_of_ne hcl with h | h
     · rw [hB (OrderDual.toDual_lt_toDual.mpr h), mul_zero]
-    · rw [hAN c h.le, hN a c (posKey_lt le_rfl h.le (Or.inr hcl)), mul_zero, zero_mul]
+    · rw [hAN c h.le, hN a c (levelKey_lt le_rfl h.le (Or.inr hcl)), mul_zero, zero_mul]
   · simp
 
 /-- For lower triangular `A` and `B`, if `N` vanishes at every position before the key `k` then so
 does `A N B`. -/
 theorem lowerTriangular_mul_mul_apply_eq_zero {A N B : Matrix (Fin m) (Fin m) R}
     (hA : A.IsLowerTriangular) (hB : B.IsLowerTriangular) {k : ℕ ×ₗ ℕ}
-    (hN : ∀ b c, posKey b c < k → N b c = 0) {a l : Fin m} (hal : posKey a l < k) :
+    (hN : ∀ b c, levelKey b c < k → N b c = 0) {a l : Fin m} (hal : levelKey a l < k) :
     (A * N * B) a l = 0 := by
   rw [lowerTriangular_mul_mul_apply hA hB fun b c h => hN b c (h.trans hal), hN a l hal,
     mul_zero, zero_mul]

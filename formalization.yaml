@@ -6283,7 +6283,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): conjugation by lower triangular matrices B and A with BA = 1 preserves level r.'
-    - name: Singularity.Wound.posKey_lt
+    - name: Singularity.Wound.levelKey_lt
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the key order on positions: if b is at most a, l is at most c and (b, c) differs from (a, l), then the key of (b, c) is below the key of (a, l).'
