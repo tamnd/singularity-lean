@@ -151,6 +151,7 @@ import Singularity.Charts.Proof.BallPoint
 import Singularity.Charts.Proof.ThetaInterface
 import Singularity.Charts.Proof.ThetaStart
 import Singularity.Charts.Proof.ThetaTower
+import Singularity.Charts.Proof.ThetaPush
 
 /-!
 # The proof of Statement C
@@ -306,4 +307,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.ThetaInterface`: points and letters for route Θ. A point of `L` is a ring hom `L →+* Ω`; `PointNear` is relative nearness of two points with an explicit constant, `LetterMoves` is the action of a letter on points through `Moves`, `coeffEquiv` is the coefficientwise action of an automorphism of `κ` on `Ω`, and `IsCoeffBase` is an algebraically closed subfield of `κ` that holds every coefficient of `L` and of `a`.
 * `Singularity.Charts.Proof.ThetaStart`: start data and the normal action of route Θ. `IsStartData` is the output of Θ1: a formal flow `F` with positive radius, its start family, three new variables Gauss with radii `r(F)`, `c`, `c` where no positive power of `c` is an integer power of `r(F)`, and the start datum `Datum.withStart`. `IsNormalActionθ` is the output of Θ2, the normal action (L1) in the correspondence form. `StartFamilyStep`, `StartReductionStep` and `NormalActionStep` state the pieces.
 * `Singularity.Charts.Proof.ThetaTower`: Henselian formulas and the chart tower of route Θ (Θ3). `HenselianFormθ` gives exact formulas of the normal action on finitely many patches over a dominating chart, `HenselianFormθ₁` the formulas at normalizer `1` with condition X1 on the letters in its weak form, and `ChartTowerθ` the evaluation of the henselian chart ring at parameters of norm up to `ρ > 1`, exact at `0`. `ExactFormulasStep`, `DominatingChartExtension` and `ChartTowerStep` state the pieces.
+* `Singularity.Charts.Proof.ThetaPush`: the push of route Θ (Θ4 and Θ6). `ThetaPush` is a push point of `Hens(K(a))`, the chart tower at `s′ / u` for a new Gauss variable `u`, with the later datum `ThetaPush.later`, whose field is `Q(K)(u)` (`ThetaPush.later_field`). `IsThetaPush` lists (L3) and (L4), with the corank drop. `ThetaPushStep` states Θ4, and `StartFamilyBallMoves` states Θ6, the comparison of the tower with the start flow on finite sets.
 -/
