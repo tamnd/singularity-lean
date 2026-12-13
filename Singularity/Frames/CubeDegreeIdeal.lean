@@ -108,7 +108,9 @@ theorem mem_degreeIdeal (Ξ : C.frame.X.IdealSheafData) (d : S → ℕ) {U : A.X
 theorem comap_degreeIdeal_mul_le (Ξ : C.frame.X.IdealSheafData) (d : S → ℕ) :
     (C.degreeIdeal Ξ d).comap C.proj *
       Scheme.IdealSheafData.ofIdealTop (Ideal.span {∏ v, C.coord v ^ d v}) ≤ Ξ := by
-  simpa only [pow_one] using comap_coeffIdeal_mul_le C.proj (∏ v, C.coord v ^ d v) Ξ 1
+  have h := comap_coeffIdeal_mul_le C.proj (∏ v, C.coord v ^ d v) Ξ 1
+  rw [pow_one] at h
+  exact h
 
 /-- The image in the function field of `C` of a section `b t^d` on `U_x × 𝔸^S` is `ι(b) t^d`. -/
 private theorem sectionsToFunctionField_mul_coord (z : C.frame.X) {V : C.frame.X.Opens}
@@ -247,20 +249,23 @@ theorem exists_iSup_degreeIdeal_eq {Ξ : C.frame.X.IdealSheafData} (hΞ : C.fram
   have hφ (d : ULift.{u} S →₀ ℕ) : φ (m d) ∈
       ⨆ μ ∈ {μ | (C.weightEquiv μ).2 = fun v => (e d v : ℤ)}, C.frame.weight μ := by
     rw [hm, C.sectionsToFunctionField_mul_coord z hVA hz]
-    exact C.ι_mul_mem_biSup ((iSup_mono fun ℓ => inf_le_right)
-      ((A.graded (C.proj z)).le ⟨_, rfl⟩)) _
+    have h := (A.graded (C.proj z)).le ⟨Q.coeff d, rfl⟩
+    exact C.ι_mul_mem_biSup
+      ((iSup_mono fun ℓ => (inf_le_right : _ ⊓ A.weight ℓ ≤ A.weight ℓ)) h) _
   refine Ideal.sum_mem _ fun d hd => ?_
+  have hrest : φ (∑ d' ∈ Q.support.erase d, m d') ∈
+      ⨆ μ ∈ {μ | (C.weightEquiv μ).2 ≠ fun v => (e d v : ℤ)}, C.frame.weight μ := by
+    rw [map_sum]
+    refine sum_mem fun d' hd' => biSup_mono (fun μ (hμ : _ = _) => ?_) (hφ d')
+    change _ ≠ _
+    rw [hμ]
+    intro h
+    exact Finset.ne_of_mem_erase hd' (Finsupp.ext fun i => by exact_mod_cast congrFun h i.down)
   have hmΞ : m d ∈ Ξ.ideal (C.frame.stableOpen z) := by
     obtain ⟨y, hy, hyx⟩ := mem_of_isGradedBy_fibre C.frame.independent (hΞ z)
-      (fun μ => (C.weightEquiv μ).2) _ (hφ d) (y := φ (∑ d' ∈ Q.support.erase d, m d')) ?_
+      (fun μ => (C.weightEquiv μ).2) _ (hφ d) hrest
       (by rw [← map_add, Finset.add_sum_erase _ _ hd]; exact ⟨_, hs, rfl⟩)
-    · rwa [← sectionsToFunctionField_injective _ z hz hyx]
-    · rw [map_sum]
-      refine sum_mem fun d' hd' => biSup_mono (fun μ (hμ : _ = _) => ?_) (hφ d')
-      change _ ≠ _
-      rw [hμ]
-      intro h
-      exact Finset.ne_of_mem_erase hd' (Finsupp.ext fun i => by exact_mod_cast congrFun h i.down)
+    rwa [← sectionsToFunctionField_injective _ z hz hyx]
   -- its coefficient is a section of `J_d`
   have hc : Q.coeff d ∈ (C.degreeIdeal Ξ (e d)).ideal (A.stableOpen (C.proj z)) :=
     (C.mem_degreeIdeal Ξ (e d) hVA).2 (hm d ▸ hmΞ)
@@ -284,7 +289,8 @@ theorem exists_homogeneousComponents {Ξ : C.frame.X.IdealSheafData} (hΞ : C.fr
         Scheme.IdealSheafData.ofIdealTop (Ideal.span {∏ v, C.coord v ^ d v})) =
         Ξ * Scheme.IdealSheafData.ofIdealTop (Ideal.span {∏ v, C.coord v}) ^ n := by
   obtain ⟨K, hK⟩ := C.exists_iSup_degreeIdeal_eq hΞ.1
-  refine ⟨_, C.degreeIdeal Ξ, 0, Fintype.piFinset_nonempty.2 fun _ => Finset.nonempty_range_add_one,
+  refine ⟨Fintype.piFinset fun _ : S => Finset.range (K + 1), C.degreeIdeal Ξ, 0,
+    Fintype.piFinset_nonempty.2 fun _ => Finset.nonempty_range_add_one,
     fun d _ => C.isInvariant_degreeIdeal hΞ.1 d,
     fun d _ => C.support_degreeIdeal_subset hΞ.2.1 d, ?_⟩
   rw [pow_zero, Scheme.IdealSheafData.one_eq_top, Scheme.IdealSheafData.mul_top]

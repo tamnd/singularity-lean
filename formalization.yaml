@@ -122311,6 +122311,34 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (cell data, Theorem 7.12 of Volume 10): the cell decomposition at a point of the link over a set of log radii: a stable log refinement Xi_1 of the ideal, finitely many cells with log radii in the box and a kept chart centred at the Gauss point on the normalized blowup along Xi_1, weights of the coordinates, D at least 1 and m > 0 with m D^3 < 1, a coordinate translation moving the Gauss point at radius m for each cell, the cover of the set of radii, and the homogeneous components of Xi_1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.degreeIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(b) of Volume 10, the homogeneous components of an invariant ideal of a cube frame): the component J_d = (Xi : t^d) intersected with O_X of degree d of an ideal Xi of the cube frame, the push forward along the projection of the colon ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.mem_degreeIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(b) of Volume 10, the homogeneous components of an invariant ideal of a cube frame): a section g on U lies in J_d if and only if g t^d lies in Xi on U x A^S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.comap_degreeIdeal_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(b) of Volume 10, the homogeneous components of an invariant ideal of a cube frame): J_d t^d is contained in Xi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isInvariant_degreeIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(b) of Volume 10, the homogeneous components of an invariant ideal of a cube frame): the component J_d of an invariant ideal of the cube frame is invariant under the torus of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.support_degreeIdeal_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(b) of Volume 10, the homogeneous components of an invariant ideal of a cube frame): the support of J_d lies in the support of the boundary of A when the support of Xi lies in the support of the boundary of the cube frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_iSup_degreeIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(b) of Volume 10, the homogeneous components of an invariant ideal of a cube frame): an invariant ideal Xi of the cube frame is the sum of the J_d t^d over the box of exponents {0, ..., K}^S for some K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_homogeneousComponents
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(b) of Volume 10, the homogeneous components of an invariant ideal of a cube frame): a stable ideal of the cube frame is the sum of the J_d t^d over a nonempty finite set of exponents, with each J_d invariant under the torus and with support in the boundary, in the form of the cell data. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.GradedNakayama.fibreClass
       kind: definition
       status: proved
