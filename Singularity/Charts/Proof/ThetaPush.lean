@@ -76,6 +76,7 @@ namespace ThetaPush
 variable {D : Datum k κ} {e : ℕ} {ϑ : ℝ≥0} {Θ : (D.field →+* HahnSeries ℝ κ) → (Fin e → HahnSeries ℝ κ) → (D.field →+* HahnSeries ℝ κ)}
   {T : ChartTowerθ D.field D.a ϑ Θ} (P : ThetaPush D T)
 
+open scoped Classical in
 /-- `Q` as a function on `HahnSeries ℝ κ`, zero off `Hens(K(a))`. -/
 noncomputable def Qf : HahnSeries ℝ κ → HahnSeries ℝ κ := fun x => if h : x ∈ hensRing D then P.Q ⟨x, h⟩ else 0
 
