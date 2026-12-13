@@ -80,6 +80,7 @@ import Singularity.Flows.Proof.Wound.StartArcs
 import Singularity.Flows.Proof.Wound.StartDataExists
 import Singularity.Flows.Proof.Wound.StartPin
 import Singularity.Flows.Proof.Wound.TaylorDeterminant
+import Singularity.Flows.Proof.Wound.TensorMonomial
 import Singularity.Flows.Proof.Wound.TowerOrbitPairs
 import Singularity.Flows.Proof.Wound.TowerOrbitLevels
 import Singularity.Flows.Proof.Wound.TowerOrbitFields
@@ -138,6 +139,8 @@ The substitution of a curve used for the lift of an additive curve in item F41, 
 The criterion of step SEP-Z of item F33 that the linear parts of a Taylor map detect orthonormal `p`-bases, that is, a family `z` with `|z_a| ≤ 1` whose matrix of coefficients of `Y_b` in `tay(z_a)` has a determinant of absolute value `1` is an orthonormal `p`-basis, with `p`-independence from derivations with an invertible matrix and the fact that a Taylor map is constant on a perfect subfield, is in `Proof/Wound/TaylorDeterminant.lean`.
 
 The residues in `E_Y` of bounded series in item F33, step SEP-Z2a, with the orthogonality of the variables for the sup norm, the residue map on series of sup norm at most `1`, the `p`-independence of the residues of the variables over `E_Y^p` and the fact that adding `p`-th powers keeps `p`-independence, is in `Proof/Wound/BoundedResidue.lean`.
+
+The lower bounds for `p`-th power combinations from the tensor norm in item F33, step ZC-1, that a family orthogonal over `A` stays orthogonal against `N` when `A`, `B` and `N` satisfy the tensor norm condition, the bound for the quotient monomials `(τ/θ)^I` and the binomial change from `u^I` to `(u - 1)^I`, is in `Proof/Wound/TensorMonomial.lean`.
 
 The canonical curves of item F41 (S9), one-parameter subgroups of the stabilizer of `J` with a pivot below the diagonal that are normalised by lower triangular twists carrying the image of `J` under one map to its image under another, with the twist on coefficients and as polynomials, are in `Proof/Wound/Canonical.lean`.
 

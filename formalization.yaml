@@ -117143,6 +117143,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step SEP-Z2a: adding p-th powers keeps p-independence: if the monomials in tau with exponents below p are linearly independent over K^p, so are the monomials in tau + d^p. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.valuation_mul_le_of_hasTensorNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ZC-1: if A, B and N satisfy the tensor norm condition and x_s in B is orthogonal over A, then |x_s y_s| <= |sum_t x_t y_t| for all y_s in N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.valuation_mul_le_of_hasTensorNorm_of_fintype
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ZC-1: the tensor norm bound |x_s y_s| <= |sum_t x_t y_t| for x orthogonal over A, over any finite index type. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.valuation_pow_le_sum_pow_mul_prod_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ZC-1: the quotient monomials: if the monomials tau^I are orthogonal over B^p, the tensor norm condition holds for B^p in B and N^p, and theta_m has a p-th root in N with |theta_m| = |tau_m|, then |a_J|^p <= |sum a_I^p (tau/theta)^I| for all a_I in N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.sub_one_pow_eq_sum_fin
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ZC-1: the expansion of (x - 1)^i for i < q as a sum over the exponents below q with coefficients (-1)^(k + i) binom(i, k). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.prod_sub_one_pow_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ZC-1: the expansion of the monomial (u - 1)^I in the monomials u^K with coefficients prod_m (-1)^(K_m + I_m) binom(I_m, K_m). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.valuation_pow_le_sum_pow_mul_prod_sub_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ZC-1: the binomial change: if |b_J|^p <= |sum b_I^p u^I| for all b_I in a subfield L, then |a_J|^p <= |sum a_I^p (u - 1)^I| for all a_I in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.valuation_pow_le_sum_pow_mul_prod_div_sub_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ZC-1: under the hypotheses of the quotient monomials, |a_J|^p <= |sum a_I^p (tau/theta - 1)^I| for all a_I in N. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.isUnitBounded_sum_pow_mul_prod_X_pow
       kind: theorem
       status: proved
