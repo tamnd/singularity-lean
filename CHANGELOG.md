@@ -4,6 +4,23 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.198 - 2026-12-13
+
+This release adds 10 results across Statements P, C and F. For Statement P it proves slice gluing for link frames with the chain conditions, adds control through the maximal extension for item PC.9, and shows that the restated Statement P with Statement C flat follows from its clauses P4 to P8. For Statement C it adds Lemma FIL for the bottom push, adapted values of chain dominated polynomials, the extension of a local embedding through a unit Hensel root, which completes Route H, and the truncation and reduction lemmas for essential limit steps. For Statement F it adds solutions on an annulus for (O'), Artin-Schreier coordinates centred at a point for Lemma Q, and the chain rule for power series on the main line.
+
+### Added
+
+- Solutions on an annulus for (O') in the proof of Statement F: a solution of the line flow equation at a unit Gauss point, approximated by a rational function, gives solutions with nearly the same approximation at generic points of every circle just inside the unit circle about any centre of the closed unit disc (#3592).
+- Artin-Schreier coordinates for an automorphism of order p of the closed unit polydisc, with the displacement measured at a point of the open unit polydisc instead of the origin, step Q3r of Lemma Q of the proof of Statement F (#3799).
+- Lemma FIL for the bottom push in the proof of Statement C: a small shift y to y + u keeps the size of p(y) / q(y) when every root of p q is farther from y than the size of the shift (#3805).
+- Control through the maximal extension, steps E3e and E3f of the extension lemma for round frames in Statement P: on a common model, the composite ideal controls the extension of the second ideal exactly when the stable ideal controls it, and a good stable ideal makes the composite control each factor of the frame ideal (#3806).
+- Adapted values of chain dominated polynomials in the proof of Statement C: finitely many sums of monomials with no term above the sum, and finitely many polynomials dominated along a key chain, become adapted after one toric refinement (#3807).
+- Slice gluing (P2, Question 11.3.5) for the patching system of every link frame with the chain conditions, so the slice gluing clause of Statement P is proved for that class (#3801).
+- The restated Statement P with Statement C flat follows from its clauses P4 to P8, with slice gluing already proved, both in general and over a perfect field (#3810).
+- The chain rule for multivariable power series without constant terms now sits in the main line of the proof of Statement F, ready for the Jacobian of an Artin-Schreier tower in step Q6d of Lemma Q (#3808).
+- Extension of a local embedding through a unit Hensel root in the proof of Statement C: a k-embedding of the top field of the Hensel tower that moves the local ring by less than 1 extends to the chart field, with the same bound, image in the henselization and corank (#3809).
+- Essential limit steps of the chain of MacLane and Vaquie in the proof of Statement C: below the limit, the value at x is bounded by the truncations at the true values, every polynomial of degree below the limit degree is equivalent to a remainder of smaller degree, and for transcendental x a root of the limit key polynomial has the limit degree over the henselization (#3811).
+
 ## 0.11.197 - 2026-12-13
 
 This release adds 9 results across Statements P, C and F. For Statement P it adds the local hull ideal and the local codimension of a link frame at a point for item PC.9. For Statement C it adds key chains from the chain of MacLane and Vaquie, the ball valuation with its product formula and (K), Ostrowski's theorem for subfields of the big field, Lemma TR keeping a chosen set of translations in place together with its marked form, and the tools for extending an embedding through a Hensel root. For Statement F it adds line flows at points for (O') and the fact that near arcs are moved little (Lemmas N, H and T). No headline status changes.
