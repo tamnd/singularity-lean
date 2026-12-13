@@ -115798,6 +115798,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by a flow is fixed by the extended flow): the Gauss extension of a point fixed by theta_i is fixed by the extended flow; no tower of one variable extensions is needed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.isBoundedSeries_X_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point is fixed by the translations of a cube frame): the series T is bounded by Lambda for the radius Lambda. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.isBoundedSeries_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point is fixed by the translations of a cube frame): a finite product of series bounded by c_i for the radius Lambda is bounded by the product of the c_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.isBoundedSeries_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point is fixed by the translations of a cube frame): a finite sum of series bounded by c for the radius Lambda is bounded by c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.flowGaussLink_eq_of_isBoundedSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point is fixed by the translations of a cube frame): w is its own Gauss point along a flow theta_i if theta_i(f) is bounded by |f|_w for the radius Lambda_i, for the germ of every section f over U_x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coordNorm_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point is fixed by the translations of a cube frame): the norm |t_v|_u of a coordinate of a cube frame is nonnegative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isBoundedSeries_translation_coordFn
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point is fixed by the translations of a cube frame): the translation tau_v maps the coordinate t_x to a series bounded by |t_x|_u for the radius e^(-N_v), if e^(-N_v) <= |t_v|_u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.flowGaussLink_translation_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point is fixed by the translations of a cube frame): a point u of the link of a cube frame that is graded in the monomials t^d and has e^(-N_v) <= |t_v|_u is its own Gauss point along the translation tau_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.flowGaussLink_translation_gaussExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point is fixed by the translations of a cube frame): the Gauss extension gamma(w, r) of a point w with -N_v <= r_v < 0 is its own Gauss point along every translation tau_v of the cube frame. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.gaussExt
       kind: definition
       status: proved

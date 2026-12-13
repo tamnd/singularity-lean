@@ -617,6 +617,7 @@ import Singularity.Frames.CubeGaussValuative
 import Singularity.Frames.CubeGaussValue
 import Singularity.Frames.CubeGaussContinuity
 import Singularity.Frames.GaussExtFlowFixed
+import Singularity.Frames.GaussExtTranslationFixed
 import Singularity.Frames.GaussFixed
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
