@@ -109969,3 +109969,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a part 6, the datum at a torus Gauss point: the field K_0(T) of the datum at sigma is sigma(K). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.exists_isFlatSolution_of_dropTranslations_of_fields
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): Lemma TR with explicit hypotheses on the datum instead of the full datum condition: K_0 finitely generated over k, N positive, a a Gauss tuple over the field, positive caps, an integral model of every translation and an affine model. The datum need not be full. If the datum with its translations removed and Psi enlarged by integral models d_l has a solution of C♭, then D has one. The old theorem exists_isFlatSolution_of_dropTranslations is now a wrapper. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.exists_isFlatSolution_of_torusFlows
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): a solution of C♭ at a torus Gauss datum that need not be full: if K_0 is finitely generated over k with the LM property, T and a are Gauss tuples, the flows are generic torus flows, the caps are positive, every translation has an integral model and A is an affine model, then the datum has a flat solution. It combines the toric solution for torus flows with Lemma TR. This is not Statement C or C♭ and is used only in the proof of Statement P. The axioms are propext, Classical.choice and Quot.sound.'
