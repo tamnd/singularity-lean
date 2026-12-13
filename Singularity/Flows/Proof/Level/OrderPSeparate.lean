@@ -35,7 +35,7 @@ variable {P : Type*} [Field P] {w : Valuation P ℝ≥0} {j : ℕ} {p : ℕ} [Fa
 theorem exists_lt_eq_natCast_of_pow_sub_eq_zero {u : P} (h : u ^ p - u = 0) :
     ∃ k < p, u = (k : P) := by
   by_contra hne
-  push_neg at hne
+  push Not at hne
   have hdeg := FiniteField.X_pow_card_sub_X_natDegree_eq P (Fact.out : p.Prime).one_lt
   let f : Option (Fin p) → P := fun o => o.elim u fun k => ((k : ℕ) : P)
   have hf : Function.Injective f := by
@@ -80,6 +80,7 @@ theorem inOpenUnitPolydisc_valueAt_iterate (hsc : IsSphericallyComplete w)
 
 /-- The value of the Artin-Schreier family `W` at a point `x` of the open unit polydisc is the
 Artin-Schreier substitution evaluated at `V(x)`. -/
+omit [Fact (Nat.Prime p)] [CharP P p] in
 theorem valueAt_subst_artinSchreierSubst (hsc : IsSphericallyComplete w)
     {V : Fin j → MvPowerSeries (Fin j) P} (hV : ∀ m, HasIntegralCoeffs w (V m))
     (hV0 : ∀ m, constantCoeff (V m) = 0) {a₀ : Fin j} {π : P} (hπ1 : w π < 1)
@@ -157,7 +158,7 @@ theorem valueAt_artinSchreierSubst_eq_iff (hsc : IsSphericallyComplete w)
       (a₀ := a₀) hπ1 (x := x) hx m
     -- the difference of the `a₀`-th coordinates is a root of `t^p - π^(p-1) t`
     have ha₀ := h a₀
-    rw [hW a ha, hW a' ha', if_pos rfl, if_pos rfl] at ha₀
+    rw [hW a ha, hW a' ha', ite_eq_left rfl, ite_eq_left rfl] at ha₀
     obtain ⟨k, hk, hkv⟩ := exists_lt_eq_natCast_mul_of_pow_sub_eq_zero (p := p) hπ0
       (t := valueAt w a' (V a₀) - valueAt w a (V a₀)) (by
         rw [sub_pow_char]
@@ -173,7 +174,7 @@ theorem valueAt_artinSchreierSubst_eq_iff (hsc : IsSphericallyComplete w)
           (hasValueAt_C a _)).valueAt_eq, ← hkv]
       ring
     · have hm' := h m
-      rw [hW a ha, hW a' ha', if_neg hm, if_neg hm] at hm'
+      rw [hW a ha, hW a' ha', ite_eq_right hm, ite_eq_right hm] at hm'
       rw [Function.iterate_fixed (hVb m hm) k, hm']
   · rintro ⟨k, -, rfl⟩ m
     have hT := comp_iterate hsc hτ k
