@@ -119106,7 +119106,7 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.IsKeptChart
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: A chart kept by the chain of the cube frame: its ring is a stable centre, each monomial coordinate is nonzero and divides a power of the boundary at the point below, and every coordinate is semi-invariant. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: A chart kept by the chain of the cube frame: its ring is a stable centre, each monomial coordinate is nonzero and divides a power of the boundary at the point below, and every coordinate is homogeneous for G_m^S (7.12(i)), of the form iota g times a product of the t_v to integer powers. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.DirectionData
       kind: structure
       status: proved
