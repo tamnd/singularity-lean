@@ -103333,6 +103333,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): where |coeff_e ψ(f)| m^|e| ≤ |f| and |X_i| ≤ m, the realization does not increase the absolute value: |Q_X(f)| ≤ |f|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_mvRealizeTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): at a Gauss tuple X of radii r the term coeff_e ψ(f) X^e has absolute value |coeff_e ψ(f)| r^e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_mvRealizeTerm_le_mvRealize
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): the Gauss lower bound: at a Gauss tuple X, each term of a small realization is at most the realization, |coeff_e ψ(f) X^e| ≤ |Q_X(f)|; the head over the finite set of large terms is the value at X of a polynomial, whose absolute value is its Gauss norm. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): a Gauss tuple of radii r_i ≤ m has |X_i| ≤ m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvSubalgebraRealize_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): at a Gauss tuple of radii r_i ≤ m < 1, when the constant coefficient of ψ is the identity, the realization on a subalgebra R with coefficients of size at most 1 is injective, since |Q_X(f)| ≥ |f|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvPush
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): the push Q_X : L → Ω along a Gauss tuple of radii r_i ≤ m < 1, the k-embedding extending the realization on a subalgebra R with fraction field L on which the coefficients of ψ have size at most 1, so Q_X(n / d) = Q_X(n) / Q_X(d). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvPush_eq_realize
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): on R the push is the realization Q_X(f) = Σ_e coeff_e ψ(f) X^e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_mvPush_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): on R the push moves each element by at most m: |Q_X(f) - f| ≤ m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_mvPush_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): on R the push keeps absolute values where |coeff_e ψ(f)| r^e ≤ |f| for all f and e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_mvPush
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): the push is isometric: if |coeff_e ψ(f)| r^e ≤ |f| for all f and e, then |Q_X(f)| = |f| for every f in L. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.realizeTerm
       kind: definition
       status: proved
