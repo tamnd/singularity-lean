@@ -126,10 +126,9 @@ theorem TaylorRadiusAt.comap (q : X' ⟶ X) [IsIso q] [IsLocallyNoetherian X] {p
   refine ⟨CΞ, s, b, hb, τ, hτ, CW, s', b', hb', hτ', hpr, a₁, a₂, N, hN,
     fun u uΞ uW hu hΞu hWu hlΞ hcΞ hlW hcW => ?_⟩
   have hu' : u = (uΞ.comap fΞ).comap q := by rw [hlΞ.eq_comap, BethPoint.comap_comp]
-  have hlW' : uW.LiesOver fW (uΞ.comap fΞ) := by
-    rw [← hinj (by rw [← BethPoint.comap_comp, ← hlW.eq_comap, hu'] :
-      uW.comap fW = uΞ.comap fΞ)]
-    exact BethPoint.liesOver_comap fW uW
+  have hWΞ : uW.comap fW = uΞ.comap fΞ :=
+    hinj (by rw [← BethPoint.comap_comp, ← hlW.eq_comap, hu'])
+  have hlW' : uW.LiesOver fW (uΞ.comap fΞ) := hWΞ ▸ BethPoint.liesOver_comap fW uW
   subst hu'
   rw [BethPoint.idealNorm_comap, ← hcomap hΞ] at hΞu
   rw [BethPoint.idealNorm_comap, ← hcomap hW] at hWu ⊢
@@ -247,8 +246,8 @@ theorem stableChartRel_restrictLink_iff {q' : C₂.frame.X ⟶ C₁.frame.X} (hq
     C₂.StableChartRel p Ξ W (restrictLink hq u) ↔ C₁.StableChartRel p Ξ' W' u := by
   have hπ := hq.stalkIdeal_cubeBoundary
   have hqq : q ≫ q' = 𝟙 _ := by
-    obtain ⟨-, hp, hc, -⟩ := id hq
-    obtain ⟨-, hp', hc', -⟩ := id hq'
+    obtain ⟨h₁, hp, hc, -⟩ := id hq
+    obtain ⟨h₁', hp', hc', -⟩ := id hq'
     refine C₁.hom_ext (by rw [Category.assoc, hp', hp, Category.id_comp]) fun v => ?_
     rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hc', hc]
     simp

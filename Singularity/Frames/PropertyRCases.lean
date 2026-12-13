@@ -118,14 +118,17 @@ theorem chartsOverBoxesAtDepth_zero [Fact p.Prime] [CharP k p] (w : A.Link) :
     fun z hzL hz => by
       obtain ⟨r, hr⟩ := hQ
       exact (interior_subset (hΞ z hzL hz (Subsingleton.elim r (C.cubeCoords 0 z) ▸ hr))).2
+  have hadm : IsAdmissible C.cubeBoundary Ξ := by
+    refine hΞst.2.1.trans ?_
+    rw [CubeFrame.cubeBoundary, Scheme.IdealSheafData.support_mul]
+    exact Set.subset_union_left
   refine ⟨∅, fun _ => 0, ?_⟩
   rw [Finset.union_empty]
   refine ⟨C, 𝟙 _, by simp, by simp, ⟨subset_rfl, Category.id_comp _, fun v => by simp, RingHom.id _,
     fun z => by ext; simp; rfl⟩, Ξ, J₀, Ξ,
     hΞst, fun z => ?_, hJ₀, fun z hzL hz _ _ => ⟨hctrl z hzL hz, fun _ =>
-      C.stableChartRel_self (natCast_eq_zero_stalk k C.frame.toBase)
-        (hΞst.2.1.trans (by rw [CubeFrame.cubeBoundary, Scheme.IdealSheafData.support_mul]
-          exact Set.subset_union_left)) (isGoodAt_of_controlsAt (hctrl z hzL hz))⟩⟩
+      C.stableChartRel_self (natCast_eq_zero_stalk k C.frame.toBase) hadm
+        (isGoodAt_of_controlsAt (hctrl z hzL hz))⟩⟩
   simp only [pullbackIdealAt]
   simp
   exact (Ideal.map_id _).symm
