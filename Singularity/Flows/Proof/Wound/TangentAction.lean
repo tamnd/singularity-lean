@@ -61,7 +61,7 @@ theorem isUnitBounded_tangentTensor (x : P ⊗[k] K) : IsUnitBounded w (T.tangen
   | zero => exact isUnitBounded_of_le (C := 0) fun u => by simp
   | tmul c h =>
     refine isUnitBounded_of_le (C := w c * w (η h)) fun u => ?_
-    rw [tangentTensor_tmul, coeff_smul, smul_eq_mul, map_mul]
+    rw [tangentTensor_tmul, coeff_smul, map_mul]
     exact mul_le_mul_left' (T.valuation_coeff_Φ_le h u) _
   | add x y hx hy =>
     rw [map_add]
@@ -128,13 +128,15 @@ theorem PreservesTangentNorm.tangentAction_apply {g : P ≃ₐ[k] P} (hg : T.Pre
     (x : P ⊗[k] K) :
     hg.tangentAction ⟨T.tangentTensor x, T.tangentTensor_mem_tangentSpan x⟩ =
       ⟨T.tangentTensor (tensorAut g x), T.tangentTensor_mem_tangentSpan _⟩ := by
-  set f : P ⊗[k] K →+* MvPowerSeries (Fin n) P := T.tangentTensor.toRingHom
-  have hsymm : (RingHom.quotientKerEquivRange f).symm ⟨f x, x, rfl⟩ =
-      Ideal.Quotient.mk (RingHom.ker f) x :=
-    (RingHom.quotientKerEquivRange f).symm_apply_eq.2 rfl
-  simp only [PreservesTangentNorm.tangentAction, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom]
-  erw [hsymm, Ideal.quotientMap_mk]
+  have hsymm : (RingHom.quotientKerEquivRange T.tangentTensor.toRingHom).symm
+      ⟨T.tangentTensor x, T.tangentTensor_mem_tangentSpan x⟩ =
+        Ideal.Quotient.mk (RingHom.ker T.tangentTensor.toRingHom) x :=
+    (RingHom.quotientKerEquivRange _).symm_apply_eq.2 rfl
+  show RingHom.quotientKerEquivRange T.tangentTensor.toRingHom
+      (Ideal.quotientMap (RingHom.ker T.tangentTensor.toRingHom) (tensorAut g).toRingHom _
+        ((RingHom.quotientKerEquivRange T.tangentTensor.toRingHom).symm
+          ⟨T.tangentTensor x, T.tangentTensor_mem_tangentSpan x⟩)) = _
+  rw [hsymm, Ideal.quotientMap_mk]
   rfl
 
 /-- The tangent action sends `c Φ(h)` to `g(c) Φ(h)`. -/
@@ -149,7 +151,7 @@ theorem PreservesTangentNorm.tangentAction_smul_Φ {g : P ≃ₐ[k] P}
 /-- **The tangent action keeps the sup norm.** -/
 theorem PreservesTangentNorm.unitNorm_tangentAction {g : P ≃ₐ[k] P}
     (hg : T.PreservesTangentNorm g) (y : T.tangentSpan) :
-    unitNorm w (hg.tangentAction y : MvPowerSeries (Fin n) P) = unitNorm w y := by
+    unitNorm w (hg.tangentAction y : MvPowerSeries (Fin n) P) = unitNorm w (y : MvPowerSeries (Fin n) P) := by
   obtain ⟨_, x, rfl⟩ := y
   rw [show (⟨_, x, rfl⟩ : T.tangentSpan) = ⟨T.tangentTensor x, T.tangentTensor_mem_tangentSpan x⟩
     from rfl, hg.tangentAction_apply]
