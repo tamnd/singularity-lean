@@ -115079,6 +115079,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2b, b8). Under Fact 3, the residue field of a point P of a finitely generated L with the residues of k has finite rank in the algebraic matroid over κ₀, since graded-trivial automorphisms keep the residues of units. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.LetterMovesBy
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: g moves the point P by the tuple a'' to the point P'' (Definition 20.2.7 with point functions): Charts.Moves for the point functions of P and P''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsLetter
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: A letter over (L, a): an isometric automorphism of Ω mapping L into the henselization of L(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.letterMoves_iff_letterMovesBy
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: Charts.LetterMoves is LetterMovesBy with a'' = a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.pointFun_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: The point function of P at an element of L is P of that element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.pointFun_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: The point function of P at f ∈ L is P f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ringEquiv_eqOn_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: Two ring automorphisms of Ω that agree on L and on a agree on L(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.eqOn_henselization_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: Two isometric automorphisms of Ω that agree on L and on a agree on the henselization of L(a), which lies in the closure of L(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.LetterMovesBy.unique
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: A letter moves a point by a tuple to at most one point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.LetterMovesBy.isIsometricEmbedding
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: An isometric g moves points to points. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_letterMovesBy
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: Existence (Proposition 20.2.4(c)): in a large model, for a Gauss tuple a over L and a Gauss tuple a'' over the point P, an isometric g moves P by a'' to some point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.LetterMovesBy.inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: If g moves P by a'' to P'', then g⁻¹ moves P'' by a'' to P over (L, g⁻¹ a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.LetterMovesBy.inv_of_fix
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: The inverse of a move, for a letter fixing a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.LetterMovesBy.isometric_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: Composing both points with an isometric h and moving the tuple by h keeps the move. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.LetterMovesBy.gauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: If the isometric g fixes the Gauss tuple a, a move by a'' to P'' makes a'' a Gauss tuple of radius 1 over P''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_aeval_div_of_mem_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: An element of L(a) is a quotient R(a) / S(a) of polynomials over L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.map_aeval_eq_eval₂
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: A ring automorphism j that is P on L and sends a to a'' maps R(a) to R^P(a''). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.axisTerm
       kind: definition
       status: proved
