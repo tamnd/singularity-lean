@@ -1563,6 +1563,7 @@ import Singularity.Algebra.GenericTranslateFactor
 import Singularity.Algebra.GenericTranslateSnc
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
+import Singularity.Frames.TriangularResidue
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.CodimWitnessIntegral
 import Singularity.Frames.TorusStalk
