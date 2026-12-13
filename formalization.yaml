@@ -109473,6 +109473,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-1, codimension drop of Question 11.4.6, step 3: if a new flow raises the orbit rank at z, the codimension at z for the extended chain is at most the codimension of A at z minus one. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c, step 3, restriction of a frame to an open set: a torus stable open set U of the frame A: around each point of U an affine open set inside U whose ring of sections is graded and on which every invariant ideal sheaf of A has graded sections.'
+    - name: Singularity.LinkFrame.StableOpen.fieldEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c, step 3, restriction of a frame to an open set: the isomorphism K(X) = K(U) of function fields for a nonempty open set U of X; it extends the maps of local rings.'
+    - name: Singularity.LinkFrame.restrictOpen
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c, step 3, restriction of a frame to an open set: the restriction A|W of A to a torus stable open set W: the open subscheme U with the boundary pi O_U, the grading and the chain of A carried to K(U), the same radii, and the charts of W as torus stable affine open sets.'
+    - name: Singularity.LinkFrame.chainConditions_restrictOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c, step 3, restriction of a frame to an open set: if A has the chain conditions then so has its restriction A|W. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.n_restrictOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c, step 3, restriction of a frame to an open set: the restriction does not change the effective dimension, n(A|W) = n(A). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.j_restrictOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c, step 3, restriction of a frame to an open set: the restriction does not change the torus rank, j(A|W) = j(A). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.comp_eq_subst
       kind: theorem
       status: proved
