@@ -116178,6 +116178,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Regularity descends from the generic translate: an F-finite Noetherian local ring R of characteristic p with a flow theta is regular if it is regular at the generic translate of theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): An ideal I is invariant under a flow theta if every coefficient of theta(f) lies in I for every f in I.'
+    - name: Singularity.Algebra.isFlowInvariant_iff_coeffsIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Invariance of I under theta is CoeffsIn I (theta f) for every f in I, with K = R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.isFlowInvariant_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The unit ideal is invariant under every flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.isFlowInvariant_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The zero ideal is invariant under every flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant.sInf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): An intersection of invariant ideals is invariant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.isFlowInvariant_inf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The intersection of two invariant ideals is invariant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant.of_mem_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The minimal primes of an invariant ideal are invariant (orbit lemma, Lemma 4.11): the elements f such that every coefficient of theta(f) lies in q form a prime between I and q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant.radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The radical of an invariant ideal is invariant, as the intersection of its minimal primes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant.le_translatePrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Over a local ring an invariant proper ideal lies in the generic translate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant.le_translatePrime_of_mem_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Over a local ring the minimal primes of an invariant ideal lie in the generic translate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.mem_translatePrime_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): f lies in the generic translate if and only if every coefficient of theta(f) lies in the maximal ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.flowExt_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The extension Phi of theta applied to a series, as the sum of the truncated evaluations. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.flowExt_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Phi(C a) = theta(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.flowExt_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Phi(X) = X. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.coeff_flowExt_eq_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The coefficient n of Phi(f) is f_n plus terms in the coefficients f_i with i < n, when theta has constant coefficient the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.flowExtEquiv_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The automorphism flowExtEquiv is the extension Phi. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.iterCoeff_map_of_strictMono
       kind: theorem
       status: proved
