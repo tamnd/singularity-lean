@@ -42,7 +42,7 @@ a real valuation `w` of a field `P`.
   in general position over `η(K)`.
 * Pre-arcs. `Singularity.Arc.PreArc k p v` is a convergent, non-null arc with the group law at
   a generic pair, together with fields `η(K) ⊆ F ⊆ N` such that a Frobenius iterate of `F` lies
-  in `η(K)`, the Frobenius images of `F` and `N` satisfy a tensor norm condition, the
+  in `η(K)`, an element `α` with `α^(p^e) ∈ F` near `η(K) ⊔ N^(p^a)` is as near `η(K)`, the
   coefficients lie near `η(K) ⊔ N^(p^a)`, `F` and the coefficients form a set smaller than the
   residue field, and each isometry fixing `F` moves the coefficients by a factor less than `1`.
   `Singularity.Arc.PreArcWithLargeResidueField k p v` says that a pre-arc exists.
@@ -313,8 +313,8 @@ variable {K : Type u} [Field K] [Algebra k K] (v : Valuation K ℝ≥0)
   `k`-embedding `η : K → P`. `P₀ ⊆ K'` are subfields of `P`, with `P₀` perfect, onto all values
   and containing `k`. `K'` is closed with an orthonormal `p`-basis `u`. `N` is closed, small
   (`Singularity.Hull.IsSmallSet`), has Gauss points, and every isometric embedding over `k` of a
-  subfield of `N` into `P` extends to an isometric automorphism of `P`. The Frobenius images of
-  `η(K)` and `N` satisfy the tensor norm condition.
+  subfield of `N` into `P` extends to an isometric automorphism of `P`. If `η(h)` is near the
+  `p^e`-th power of an element of `N`, it is as near the `p^e`-th power of an element of `η(K)`.
 * Curve. `A ⊆ N` is a subring containing `η(K)` with an affinoid presentation over `K'`, and `D`
   lifts an action of the additive group on the reduction of `A`. Some power `η(g)^(p^e)` of
   every `g ≠ 0` is approximated by an element of `K'` to within less than `|η(g)|^(p^e)`.
@@ -350,8 +350,8 @@ structure CurveSetting where
   mem_A : ∀ g, η g ∈ A
   isValuedClosed_N : IsValuedClosed w (N : Set P)
   isValuedClosed_K' : IsValuedClosed w (K' : Set P)
-  tens : ∀ n, HasTensorNorm w (iterateFrobeniusImage p n η.fieldRange.toSubfield)
-    η.fieldRange.toSubfield (iterateFrobeniusImage p n N)
+  approx : ∀ (h : K) (e : ℕ) (Z : P), Z ∈ N → ∀ s : ℝ≥0, w (η h - Z ^ p ^ e) < s →
+    ∃ a : K, w (η (h - a ^ p ^ e)) < s
   /-- The length of the orthonormal `p`-basis of `K'`. -/
   j : ℕ
   /-- The orthonormal `p`-basis of `K'`. -/
@@ -402,8 +402,9 @@ end CurveSetting
 * `(P, w)` is a large valued field of characteristic `p` with an isometric `k`-embedding
   `η : K → P`, and `φ : K → P[[X]]` is a convergent arc of radius `Λ` over `η`, non-null, with
   the group law at a generic pair.
-* `F` and `N` are fields with `η(K) ⊆ F ⊆ N` and `F^(p^a) ⊆ η(K)`, and for every `n` the
-  Frobenius images `F^(p^n) ⊆ F` and `N^(p^n)` satisfy the tensor norm condition.
+* `F` and `N` are fields with `η(K) ⊆ F ⊆ N` and `F^(p^a) ⊆ η(K)`, and an element `α` with
+  `α^(p^e) ∈ F` within `r` of `η(K) ⊔ N^(p^a)` is within `r` of `η(K)`. The tensor norm
+  condition implies this (`Singularity.Arc.exists_mem_sub_lt_of_hasTensorNorm`).
 * The coefficients of `φ` lie near `η(K) ⊔ N^(p^a)`, and `F` together with the coefficients of
   `φ` form a set smaller than the residue field.
 * Every isometry of `P` fixing `F` moves the coefficients of `φ` by a factor `c < 1`. -/
@@ -435,8 +436,9 @@ structure PreArc where
   fieldRange_le : η.fieldRange ≤ F
   le_N : F.toSubfield ≤ N
   frobenius_le : iterateFrobeniusImage p a F.toSubfield ≤ η.fieldRange.toSubfield
-  tens : ∀ n, HasTensorNorm w (iterateFrobeniusImage p n F.toSubfield) F.toSubfield
-    (iterateFrobeniusImage p n N)
+  approx : ∀ (α y : P) (e : ℕ) (r : ℝ≥0), α ^ p ^ e ∈ F →
+    y ∈ η.fieldRange.toSubfield ⊔ iterateFrobeniusImage p a N → w (α - y) < r →
+    ∃ x ∈ η.fieldRange.toSubfield, w (α - x) < r
   coeffsNear : ArcCoeffsNear w η φ Λ
     ((η.fieldRange.toSubfield ⊔ iterateFrobeniusImage p a N : Subfield P) : Set P)
   isSmallSet : IsSmallSet w ((F : Set P) ∪ Set.range fun x : K × ℕ => coeff x.2 (φ x.1))
@@ -602,6 +604,20 @@ theorem isSmallSet_arc : IsSmallSet S.w
     · exact coeff_arc_mem hφ₀ x.1 x.2
   exact ⟨(mk_le_mk_of_subset hsub).trans_lt S.isSmallSet.1, S.isSmallSet.2⟩
 
+/-- The approximation clause of the pre-arc of a curve setting, with `F = η(K)` and `a = 0`. -/
+theorem exists_fieldRange_sub_lt {α y : S.P} {e : ℕ} {r : ℝ≥0}
+    (hα : α ^ p ^ e ∈ S.η.fieldRange)
+    (hy : y ∈ S.η.fieldRange.toSubfield ⊔ iterateFrobeniusImage p 0 S.N) (hr : S.w (α - y) < r) :
+    ∃ x ∈ S.η.fieldRange.toSubfield, S.w (α - x) < r := by
+  obtain ⟨h, hh⟩ := AlgHom.mem_fieldRange.1 hα
+  rw [iterateFrobeniusImage_zero, sup_eq_right.2 fieldRange_le_N] at hy
+  have hq : p ^ e ≠ 0 := pow_ne_zero _ (Fact.out : p.Prime).ne_zero
+  obtain ⟨a, ha⟩ := S.approx h e y hy (r ^ p ^ e) (by
+    rw [hh, ← sub_pow_char_pow, map_pow]
+    exact pow_lt_pow_left₀ hr zero_le hq)
+  refine ⟨S.η a, ⟨a, rfl⟩, lt_of_pow_lt_pow_left₀ (p ^ e) zero_le ?_⟩
+  rwa [← map_pow, sub_pow_char_pow, ← hh, ← map_pow, ← map_sub]
+
 /-- The arc of a restricted series lift is a pre-arc with large residue field, with `F = η(K)`
 and `a = 0`, once it is non-null, has the group law at a generic pair, and every isometry of `P`
 fixing `η(K)` moves its coefficients by a factor less than `1`. -/
@@ -626,7 +642,7 @@ theorem preArcWithLargeResidueField_of_arc (hnn : IsNonNullArc S.w S.η (S.arc h
      fieldRange_le := le_rfl
      le_N := fieldRange_le_N
      frobenius_le := by rw [iterateFrobeniusImage_zero]
-     tens := S.tens
+     approx _ _ _ _ := exists_fieldRange_sub_lt
      coeffsNear := arcCoeffsNear_arc hφ₀
      isSmallSet := isSmallSet_arc hφ₀
      movedLe := hmv }⟩
