@@ -546,6 +546,7 @@ import Singularity.Frames.ClassCorrectionControl
 import Singularity.Frames.ClassCorrectionDS
 import Singularity.Frames.SliceIdealControl
 import Singularity.Frames.SliceGluingAssembly
+import Singularity.Frames.SliceGluingDischarge
 import Singularity.Frames.WallTranslationDichotomy
 import Singularity.Control.ChartEquivLifting
 import Singularity.Frames.WallTranslationCentre
