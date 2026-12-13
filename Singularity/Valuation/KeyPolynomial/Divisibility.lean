@@ -96,7 +96,7 @@ theorem exists_mul_modByMonic_eq_one (hφ : KeyPolynomial μ φ) (h0 : μ φ ≠
     rw [degree_one]
     exact natDegree_pos_iff_degree_pos.1 hφ.natDegree_pos)
   have hdvd : φ ∣ u %ₘ φ * a - 1 := ⟨-(u /ₘ φ * a + v), by
-    rw [modByMonic_eq_sub_mul_div u hm]
+    rw [modByMonic_eq_sub_mul_div u φ]
     linear_combination huv⟩
   rw [modByMonic_eq_of_dvd_sub hm hdvd, h1]
 
