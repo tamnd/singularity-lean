@@ -106721,6 +106721,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The base coordinates u are a layer of level 0, with coordinates c = X. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.mem_kernelField_iff_isKernel
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. An element x of K'' is in the kernel field of level k if and only if tay''(x) is in the kernel of level k of the flow map, since theta_m(tay''(x)) = tay''(psi_m(x)) and tay'' is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.layerSpeed
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The speed psi_(p^k)(gamma_l) of a family gamma in the kernel field of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.exists_sum_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. If psi_(p^k)(gamma) is not zero, then every element of M_k is a_0 + a_1 gamma + ... + a_(p-1) gamma^(p-1) with a_i in M_(k+1), by the Taylor formula for the derivation W = D / D(gamma), where D = psi_(p^k) has D^p = 0 and kernel M_(k+1), so W^p = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.valuation_sum_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. If gamma is an orthonormal p-basis of M_k and gamma_l0 has the largest speed, which is not zero, then the value of a_0 + a_1 gamma_l0 + ... + a_(p-1) gamma_l0^(p-1) with a_i in M_(k+1) is the largest value of the a_i: W = D / D(gamma_l0) is contractive, and W^n of the partial sum up to n is n! a_n. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.WallQuotient.residue_algebraMap_eq_component_zero
       kind: theorem
       status: proved
