@@ -115070,6 +115070,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18a). Under the same hypotheses, the flow maps every monomial of the chart to a multiple of itself by a series over the ring with constant term one. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.exists_commonDenominator
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18a). If a subring has monomial denominators in a regular local chart, there is one monomial b in the subring and a finite set of generators of the model over k with g b in the subring for every generator g. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.chartIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18a). For a subring inside the chart ring and an element b, the ideal of the subring of all f with f over b in the chart ring. A proof-side definition; nothing under Statements uses it.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.mem_chartIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18a). Membership in the chart ideal unfolds to f over b lying in the chart ring. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.self_mem_chartIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18a). A nonzero b in the subring lies in its own chart ideal. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.exists_pow_mem_chartIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18a). For a monomial b and an element p of the subring with p over the product of the coordinates in the chart ring, some power of p lies in the chart ideal of b. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.coeff_mem_chartIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18a). For a monomial b and a flow that keeps the chart ring and the subring, every coefficient of the flow of an element of the chart ideal of b lies in the chart ideal again. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
       kind: theorem
       status: proved
