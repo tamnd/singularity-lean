@@ -113926,6 +113926,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (9b-1a). In a regular local ring with a regular system of parameters t and a prime coefficient field, the Newton set of b is empty exactly when b is zero. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.OrthantOrder.monoOrd
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (9b-1a). The monomial order of b for a real weight s: the least weighted degree of the points of the Newton set of b, and top when the Newton set is empty. A proof-side definition; nothing under Statements uses it.'
+    - name: Singularity.OrthantOrder.monoOrd_eq_top_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (9b-1a). In a regular local ring with a regular system of parameters t and a prime coefficient field, the monomial order of b is top exactly when b is zero. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.OrthantOrder.mem_monoSpan_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (9b-1a). In a regular local ring with a regular system of parameters t and a prime coefficient field, for a weight s with nonnegative entries, b lies in the ideal of the monomials of weighted degree at least d exactly when d is at most the monomial order of b. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.OrthantOrder.monoOrd_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (9b-1a). In a regular local ring with a regular system of parameters t and a prime coefficient field, for a weight s with nonnegative entries, the monomial order of a sum is at least the minimum of the monomial orders. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.OrthantOrder.monoOrd_unit_mul_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (9b-1a). In a regular local ring with a regular system of parameters t and a prime coefficient field, for a weight s with positive entries, the monomial order of a unit times a monomial is the weighted degree of the monomial. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.OrthantOrder.monoOrd_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (9b-1a). In a regular local ring with a regular system of parameters t and a prime coefficient field, for a weight s with positive entries, the monomial order of a product is the sum of the monomial orders. Proved with lexicographically largest leading vertices and flatness of the orthant chart. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
       kind: theorem
       status: proved

@@ -421,6 +421,7 @@ import Singularity.Charts.ValuedField
 import Singularity.Charts.ValuedFieldRegular
 import Singularity.Charts.ValuedFieldTransfer
 import Singularity.Charts.MonomialNewton
+import Singularity.Charts.MonomialOrder
 import Singularity.Charts.Translation
 import Singularity.Charts.HensClosure
 import Singularity.Charts.Henselization
