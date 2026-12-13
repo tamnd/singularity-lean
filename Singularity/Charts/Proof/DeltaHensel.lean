@@ -342,7 +342,7 @@ theorem ringHom_ext_hensClosure {D : Subring (HahnSeries ℝ κ)}
         refine (Valuation.map_add _ _ _).trans_lt (max_lt (hsub σ₂ h₂) ?_)
         rw [Valuation.map_sub_swap]
         exact hsub σ₁ h₁
-  ext x
+  refine RingHom.ext fun x => ?_
   obtain ⟨y, hy, hyx⟩ := Subring.mem_map.1 (hensClosure_le hDE hE x.2)
   obtain rfl : y = x := Subtype.ext hyx
   exact hy
@@ -379,7 +379,7 @@ theorem ringHom_ext_deltaHens {D : Subring (HahnSeries ℝ κ)} {δ : HahnSeries
         (fun v hv => ?_) (hsub σ₁ h₁) (by rw [heq₀]; exact hsub σ₂ h₂)
       obtain ⟨hw, hvw⟩ := hinv _ v.2 (by rw [hv]; exact hδu.mono hEH)
       exact h₁.absVal_map_eq_one (u := v) (v := ⟨_, hw⟩) hvw
-  ext x
+  refine RingHom.ext fun x => ?_
   obtain ⟨y, hy, hyx⟩ := Subring.mem_map.1 (deltaHens_le hDE hE x.2)
   obtain rfl : y = x := Subtype.ext hyx
   exact hy
