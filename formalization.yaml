@@ -7044,6 +7044,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): with an absolute p-basis of the residue field of K'', the canonical curve of a frame that is not wound is canonical at its pivot for the maps that keep the p-basis absolute.'
+    - name: Singularity.map_eq_C_constantCoeff_of_forall_exists_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step T: in characteristic p a ring map into power series is constant on an element with a p^e-th root for every e.'
+    - name: Singularity.Model.LevelData.HasVirtualCoordinates
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution hypothesis T0: the series Phi of the tangent setting of the level are virtual coordinates over eta on all of K.'
+    - name: Singularity.Model.StartData.i_mem_N
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step T: the image of a member of the tangent field lies in the start field.'
+    - name: Singularity.Model.StartData.exists_arcs_inl
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step T: under T0, an arc psi from K with constant terms eta and coefficients at most rho |eta| is the Taylor series of the start field at eta(h) with series tau (no constant terms, coefficients at most rho) substituted for the level variables and 0 for the last, for every h in K.'
+    - name: Singularity.Model.StartData.exists_arcs_inl_of_subring
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step T for a ring map on a subring of the big field containing the image of eta, in the form used by step R.'
+    - name: Singularity.Model.StartData.eq_of_eq_on_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step T: two ring maps from K to power series over the big field that agree on the subfield M of the model agree on K.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
