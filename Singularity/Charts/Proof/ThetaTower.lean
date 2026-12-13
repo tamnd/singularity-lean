@@ -29,7 +29,7 @@ Patch `j` is a ring hom `gen j` from `H(C, a)` to the patch ring of a polynomial
 * The block constants `α` join `a` in the formulas, so every patch fixes them, and they are Gauss over `L(a)`.
 * E0 holds exactly (`HenselianFormθ.gen_zero`, `ChartTowerθ.eval_zero`). E1 is asked for every extension `π₂` (`ChartTowerθ.eval_add`), with one constant `ϑ' < 1` for the whole tower.
 * `ChartTowerθ.eval_spec` asks for a good patch and its specialization only on the closed unit polydisc, over local contractions with `|π(ν₀)| ≤ |ν₀|`. Beyond the unit polydisc the evaluation is not a specialization of a patch of `H`. A patch with `r₀ < 1` has `|δ_j(0)| = 1`, so it has no pole on the whole disc of radius `ρ`. So the continuation to `1 < |s| ≤ ρ` comes from other patch rings, and the tower only keeps its values there, with `ballPoint`, `eval_add` and `closure`.
-* The constant `ϑ` is below the largest relative move `ρ_disp` of the action on the unit polydisc, by `IsNormalActionθ.exists_lt_move`. The relative bound `ρ_disp ρ^p < 1` is not available in general: when `r(F)` is below the cap, `ρ_disp` can be `1`. The tower is an existential of Θ3, and `ChartTowerθ.shrink` lowers it to any `ρ' ∈ (1, ρ]`.
+* Every `θ < 1`, and so the constant `ϑ`, is below some relative move of the action at the inclusion on the unit polydisc, by `IsNormalActionθ.exists_forall_lt_move` and `IsNormalActionθ.exists_lt_move`. So the largest relative move `ρ_disp` is `1`, and a relative bound `ρ_disp ρ^p < 1` is not available. The tower is an existential of Θ3, and `ChartTowerθ.shrink` lowers it to any `ρ' ∈ (1, ρ]`.
 -/
 
 open NNReal
@@ -42,16 +42,26 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
 local notation "Ω" => HahnSeries ℝ κ
 
+/-- At one parameter of the unit polydisc, every `θ < 1` is below the relative move of some value under the action at the inclusion. -/
+theorem IsNormalActionθ.exists_forall_lt_move {p : ℕ} {L : IntermediateField k Ω} {N : ℕ}
+    {a : Fin N → Ω} {e D : ℕ} {ϑ : ℝ≥0} {Θ Θi : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)} {w : L}
+    {letters : Set (Ω ≃+* Ω)} (h : IsNormalActionθ p L a e D ϑ Θ Θi w letters) :
+    ∃ s : Fin e → Ω, (∀ i, absVal (s i) ≤ 1) ∧ ∀ θ : ℝ≥0, θ < 1 →
+      ∃ f : L, θ * absVal (f : Ω) < absVal (Θ L.val.toRingHom s f - (f : Ω)) := by
+  obtain ⟨s, hs, hn⟩ := h.nontrivial
+  refine ⟨s, hs, fun θ hθ => ?_⟩
+  have := hn θ hθ
+  simp only [PointNear, not_forall, not_le] at this
+  exact this
+
 /-- The constant `ϑ` of a normal action is below some move of the action at the inclusion on the unit polydisc. -/
 theorem IsNormalActionθ.exists_lt_move {p : ℕ} {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
     {e D : ℕ} {ϑ : ℝ≥0} {Θ Θi : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)} {w : L}
     {letters : Set (Ω ≃+* Ω)} (h : IsNormalActionθ p L a e D ϑ Θ Θi w letters) :
     ∃ s : Fin e → Ω, (∀ i, absVal (s i) ≤ 1) ∧
       ∃ f : L, ϑ * absVal (f : Ω) < absVal (Θ L.val.toRingHom s f - (f : Ω)) := by
-  obtain ⟨s, hs, hn⟩ := h.nontrivial L.val.toRingHom ⟨RingEquiv.refl Ω, fun _ => rfl,
-    fun _ => rfl, fun _ => rfl⟩
-  simp only [PointNear, not_forall, not_le] at hn
-  exact ⟨s, hs, hn⟩
+  obtain ⟨s, hs, hn⟩ := h.exists_forall_lt_move
+  exact ⟨s, hs, hn ϑ h.ϑ_lt_one⟩
 
 /-- Patch `j` is good at `(π, s)`: patch `0` only at `s = 0`, and `δ_j` has absolute value `1` at `τ ↦ π(ν₀) s`. -/
 def goodθ {S : Subring Ω} {e m' : ℕ} (δ : Fin m' → MvPolynomial (Fin e) S) {ν₀ : Ω}
