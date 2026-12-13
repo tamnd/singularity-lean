@@ -120707,6 +120707,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the image under mk of a polynomial over the valuation ring moved to the growth subring is the image of its residue under residueLift. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.HasSmallMonicValue
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D1 (dense orthonormal family from a simple root): theta has a small integral monic value in degree n over a subfield E: some monic polynomial of degree n with coefficients in E of absolute value at most 1 has absolute value less than 1 at theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.not_hasSmallMonicValue_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D1 (dense orthonormal family from a simple root): Degree 0 never gives a small integral monic value, since the monic polynomial of degree 0 is 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.hasSmallMonicValue_natDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D1 (dense orthonormal family from a simple root): An integral monic polynomial over E vanishing at theta gives a small integral monic value in its degree. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_minimal_hasSmallMonicValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D1 (dense orthonormal family from a simple root): If an integral monic polynomial g over E vanishes at theta, there is a least degree r with a small integral monic value, and 0 < r <= deg g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.valuation_le_valuation_sum_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D1 (dense orthonormal family from a simple root): Orthonormality below the least degree: if |theta| <= 1 and no degree below r gives a small integral monic value over E, then for n <= r and b_0, ..., b_(n-1) in E every |b_i| is at most |sum b_j theta^j|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.valuation_coeff_le_valuation_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D1 (dense orthonormal family from a simple root): Orthonormality for polynomials: under the same hypotheses a polynomial f over E of degree less than r has |f_i| <= |f(theta)| for every i. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Wound.MatrixDistLe
       kind: definition
       status: proved
