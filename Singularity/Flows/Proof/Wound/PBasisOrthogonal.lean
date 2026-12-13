@@ -109,12 +109,12 @@ theorem valuation_prod_pow_sub_lt_one (s : Finset ι) (a b : ι → R) (e : ι �
       ν (∏ i ∈ s, a i ^ e i - ∏ i ∈ s, b i ^ e i) < 1 := by
   classical
   have hpow : ∀ i m, ν (a i ^ m) ≤ 1 ∧ ν (b i ^ m) ≤ 1 ∧ ν (a i ^ m - b i ^ m) < 1 := by
-    intro i m
-    induction m with
+    intro i n
+    induction n with
     | zero => simp
-    | succ m ih =>
+    | succ n hn =>
       rw [pow_succ, pow_succ]
-      exact valuation_mul_sub_mul_lt_one ν ih (h i)
+      exact valuation_mul_sub_mul_lt_one ν hn (h i)
   induction s using Finset.induction_on with
   | empty => simp
   | insert i s hi ih =>
