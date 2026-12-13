@@ -111089,3 +111089,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6d1) of the plan for the proof of Statement F. The Jacobian clause of IsQuotientPolydisc for an Artin-Schreier tower: in characteristic p its Jacobian has constant absolute value on the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.sectionsToFunctionField_map_homOfLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): restricting a section from an open set V to a smaller open set D does not change its image in the function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isGradedBy_basicOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): for a link frame, an affine open set V with graded sections and a homogeneous section t on V, the basic open set D(t) again has graded sections, since a section on D(t) is a / t^n and the homogeneous parts of a divided by t^n are homogeneous sections on D(t). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_homogeneous_mem_basicOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): if an ideal of the sections on an affine open set has graded image in the function field and contains a section that is a unit at a point y, then it contains a homogeneous section that is a unit at y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.top
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): the whole scheme of a link frame as a torus stable open set, with the charts of the frame.'
+    - name: Singularity.LinkFrame.StableOpen.basicOpen
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): the basic open set D(t) of a homogeneous section t on the chart at x of a torus stable open set, with x in D(t), as a torus stable open set whose chart at every point is D(t) itself; it lies in the original set (StableOpen.basicOpen_le).'
