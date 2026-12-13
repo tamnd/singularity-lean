@@ -248,7 +248,7 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
     absVal (Θ L.val.toRingHom s f - x) < ε
 
 variable (k) in
-/-- **Θ2.** Start data give a normal action on the points of `L = D₁.field`, with the flows of `D₁` as letters, the semi-invariant `u₁ / u₂`, and the start family as its first coordinate: `φ(s)` is `Θ` at `s / u₀` on `L`. -/
+/-- **Θ2.** Start data give a normal action on the points of `L = D₁.field`, with the flows of `D₁` as letters, the semi-invariant `u₁ / u₂`, and the start family as its first coordinate: `φ(s)` is near `Θ` at `s / u₀` on `L`, with one constant below `1` for all `|s| ≤ r(F)`. This constant is its own, not the Close scale `ϑ` of the action. -/
 def NormalActionStep (p n : ℕ) (G : ∀ (κ : Type u) [Field κ] [Algebra k κ],
     (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) : Prop :=
   ∀ (κ : Type u) [Field κ] [IsAlgClosed κ] [Algebra k κ],
@@ -260,7 +260,7 @@ def NormalActionStep (p n : ℕ) (G : ∀ (κ : Type u) [Field κ] [Algebra k κ
         ∃ (e Dg : ℕ) (ϑ : ℝ≥0) (Θ Θi : ((D.withStart u g₁).field →+* HahnSeries ℝ κ) →
             (Fin e → HahnSeries ℝ κ) → ((D.withStart u g₁).field →+* HahnSeries ℝ κ)),
           1 ≤ e ∧ (e : Cardinal) ≤ Algebra.trdeg k (D.withStart u g₁).field ∧
-          (∀ s, absVal s ≤ F.radius → PointNear (D.withStart u g₁).field ϑ
+          (∃ θs : ℝ≥0, θs < 1 ∧ ∀ s, absVal s ≤ F.radius → PointNear (D.withStart u g₁).field θs
             ((φ s).toRingHom.comp (D.withStart u g₁).field.val.toRingHom)
             (Θ (D.withStart u g₁).field.val.toRingHom
               (fun i => if (i : ℕ) = 0 then s / u 0 else 0))) ∧
