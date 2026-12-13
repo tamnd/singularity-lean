@@ -260,7 +260,8 @@ theorem exists_gradedTrivial_coeff_mem_closure_finite {p : ℕ} [Fact p.Prime] [
         exact isAlgebraic_zero
       let a' : Algebra.adjoin k ({a} : Set L) := ⟨a, Algebra.subset_adjoin rfl⟩
       refine ⟨C a' * X - C 1, fun h => ?_, ?_⟩
-      · have h1 : a' = 0 := by simpa using congrArg (fun q => coeff q 1) h
+      · have h1 : a' = 0 := by
+          simpa [Polynomial.coeff_one] using congrArg (fun q => coeff q 1) h
         exact ha0 (congrArg Subtype.val h1)
       · simp only [map_sub, map_mul, aeval_C, aeval_X, map_one]
         change a * a⁻¹ - 1 = 0
