@@ -61,7 +61,8 @@ theorem IsAbsolutePBasis.exists_eq_sum_mul_pow {u : ι → K} (hu : IsAbsolutePB
       (Set.range fun α : ι → Fin p => ∏ i, u i ^ (α i : ℕ)) := by
     rw [hu.2]
     exact Submodule.mem_top
-  obtain ⟨c, hc⟩ := Submodule.mem_span_range_iff_exists_fun.mp hy
+  rw [Submodule.mem_span_range_iff_exists_fun] at hy
+  obtain ⟨c, hc⟩ := hy
   choose a ha using fun α => RingHom.mem_fieldRange.mp (c α).2
   refine ⟨a, ?_⟩
   rw [← hc]
