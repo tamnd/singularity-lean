@@ -138,7 +138,7 @@ theorem exists_orthonormal_coords {ι : Type*} (B : Finset ι) {x : ι → S.P}
     rw [← Finset.mul_sum, ← hz l]
     rfl
   refine ⟨r, z, fun β s => if β ∈ B then c β s else 0, hz1, fun β s => ?_,
-    fun β hβ => by simp only [if_pos hβ]; exact key β hβ, horth⟩
+    fun β hβ => by simp only [ite_eq_left hβ]; exact key β hβ, horth⟩
   split_ifs with hβ
   · exact ⟨hc β s, (horth (c β) (hc β) s).trans (by rw [← key β hβ]; exact hx1 β hβ)⟩
   · exact ⟨zero_mem _, by simp⟩
