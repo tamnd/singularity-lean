@@ -117151,6 +117151,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item L5-3a-2). Statement C, route Θ, ball points with a prescribed value: for kappa infinite and h in R outside (z) there is a degree d such that for every tau with |tau| < 1 and |z_i| < |tau|^d some ball point Q of R with bound 0 on k fixes z and has |Q h| = |tau|^d. Proof by the leading form of h and the ball points with y sent to tau v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.absVal_prod_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-3). Statement C, route Θ, the value of a monomial z^q of a regular local chart is at most |z_i|^(q_i) for each i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.absVal_prod_pow_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-3). Statement C, route Θ, a monomial z^q of a regular local chart has positive value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_eq_mul_prod_add_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-3). Statement C, route Θ, boundary decomposition: every nonzero g in the ring R of a monomial chart is h z^alpha plus an R-combination of monomials z^q with |z^q| < |z^alpha|, where h lies outside the ideal (z). Proof by a representation with fewest terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_ballPoint_lt_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-3). Statement C, route Θ, for kappa infinite, g = h z^alpha plus terms of smaller monomial value with h outside (z), and t < 1, some ball point pi of R with bound 0 on k has |pi g| > t |z^alpha|. Proof by the ball points with prescribed value of h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_toricRefinement_of_ballPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-3). Statement C, route Θ, ball criterion: for kappa infinite, finitely many w in R with |pi w| = |w| at every ball point and finitely many pairs (g, q) with |pi g| <= |z^q| at every ball point admit one toric refinement in which every w is adapted and every g / z^q lies in the ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_toricRefinement_div_mem_of_ballPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-3). Statement C, route Θ, ball criterion for families: for kappa infinite, monomials mu_t in R and families g_t, possibly infinite, with |pi (g_t j)| <= |mu_t| at every ball point admit one toric refinement whose ring contains every g_t j / mu_t. Proof by finite spanning sets, as R is Noetherian. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_toricRefinement_div_mem_of_ballPoint_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-3). Statement C, route Θ, the ball criterion for families with one monomial and one family. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_eval₂_sub_eval₂_eq_sum
       kind: theorem
       status: proved
