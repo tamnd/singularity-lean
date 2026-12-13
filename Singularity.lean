@@ -1540,3 +1540,4 @@ import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.CodimWitnessIntegral
 import Singularity.Frames.TorusStalk
 import Singularity.Frames.MvFlowDivisibility
+import Singularity.Frames.BoundaryMonomialIntegral
