@@ -101130,6 +101130,26 @@ status:
       kind: statement
       status: open
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, proved in a later file of the block, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean.'
+    - name: Singularity.Charts.Letter.exists_algEquiv_apply_eq_add
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): for `c` in the closure of `B` and `t` outside it, some automorphism of `κ` over `L` fixing the closure of `B` sends `t` to `t + c`, when `κ` is algebraically closed. In Singularity/Charts/Letter/Additive/VectorConnected.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ofAdd_single_mem_identityComponent_top
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): when `κ` is algebraically closed of infinite rank over `L`, a vector with a single nonzero coordinate lies in the identity component of the whole vector group. In Singularity/Charts/Letter/Additive/VectorConnected.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.identityComponent_top_pi
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): when `κ` is algebraically closed of infinite rank over `L`, the identity component of the whole vector group `Multiplicative (ι → κ)`, for a finite index type `ι`, is the whole group. In Singularity/Charts/Letter/Additive/VectorConnected.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isConnectedSubgroup_top_pi
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): when `κ` is algebraically closed of infinite rank over `L`, the whole vector group `Multiplicative (ι → κ)`, for a finite index type `ι`, is connected. In Singularity/Charts/Letter/Additive/VectorConnected.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isConnectedSubgroup_range_pi
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): when `κ` is algebraically closed of infinite rank over `L`, the range of a homomorphism out of the vector group that commutes with the automorphisms fixing a set of finite rank is connected. In Singularity/Charts/Letter/Additive/VectorConnected.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.multiplicativePi_ext
       kind: theorem
       status: proved
