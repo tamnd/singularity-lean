@@ -6,6 +6,7 @@ import Singularity.Flows.Proof.Frame.CanonicalCurve
 import Singularity.Flows.Proof.Frame.CoeffKernel
 import Singularity.Flows.Proof.Frame.Flag
 import Singularity.Flows.Proof.Frame.FlagExclusion
+import Singularity.Flows.Proof.Frame.LeadingTerm
 import Singularity.Flows.Proof.Frame.Reduced
 import Singularity.Flows.Proof.Frame.SeparableResidue
 import Singularity.Flows.Proof.Frame.Triangular
@@ -14,5 +15,5 @@ import Singularity.Flows.Proof.Frame.Wound
 /-!
 # Frames
 
-The frames of the proof of Statement F: wound spaces of polynomials, whose stabilizing unitriangular polynomial curves are constant (`Frame/Wound.lean`), the triangular frames and their initial reductions (`Frame/Triangular.lean`), the reduced relations of an orthonormal flag frame, whose woundness the descent uses (`Frame/Reduced.lean`), kernels of coefficient matrices, which extend by scalars (`Frame/CoeffKernel.lean`), and the Gram-Schmidt flags of a tangent setting, which give the orthonormal part of a flag frame (`Frame/Flag.lean`). The flag `(1, u + c u^p, u^2)` of case (I-b) of the descent on levels does not occur (`Frame/FlagExclusion.lean`). A frame that is not wound has a canonical curve over the residue field of `K'`, with a pivot and the pivot ratio of its triangular matrix as canonical scale (`Frame/CanonicalCurve.lean`). An element of `F[x^(p^N)]` for every `N` is separable over `F`, which gives the residues of the leading terms over `K'` (`Frame/SeparableResidue.lean`).
+The frames of the proof of Statement F: wound spaces of polynomials, whose stabilizing unitriangular polynomial curves are constant (`Frame/Wound.lean`), the triangular frames and their initial reductions (`Frame/Triangular.lean`), the reduced relations of an orthonormal flag frame, whose woundness the descent uses (`Frame/Reduced.lean`), kernels of coefficient matrices, which extend by scalars (`Frame/CoeffKernel.lean`), and the Gram-Schmidt flags of a tangent setting, which give the orthonormal part of a flag frame (`Frame/Flag.lean`). The flag `(1, u + c u^p, u^2)` of case (I-b) of the descent on levels does not occur (`Frame/FlagExclusion.lean`). A frame that is not wound has a canonical curve over the residue field of `K'`, with a pivot and the pivot ratio of its triangular matrix as canonical scale (`Frame/CanonicalCurve.lean`). An element of `F[x^(p^N)]` for every `N` is separable over `F`, which gives the residues of the leading terms over `K'` (`Frame/SeparableResidue.lean`). A tangent setting with an orthonormal flag frame gives every `η(h)` with `h ≠ 0` a leading term in `K'`, and a flag that spans the images of generators of `K` has the multipliers of a frame (`Frame/LeadingTerm.lean`).
 -/
