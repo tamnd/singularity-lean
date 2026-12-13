@@ -240,9 +240,9 @@ variable {Γ}
 theorem smul_eq_of_mem_fixingSubgroup {σ : Γ} (hσ : σ ∈ fixingSubgroup Γ A) : σ • A = A := by
   ext y
   rw [mem_smul_set]
-  refine ⟨?_, fun hy => ⟨y, hy, mem_fixingSubgroup_iff.1 hσ y hy⟩⟩
+  refine ⟨?_, fun hy => ⟨y, hy, (mem_fixingSubgroup_iff Γ).1 hσ y hy⟩⟩
   rintro ⟨x, hx, rfl⟩
-  rwa [mem_fixingSubgroup_iff.1 hσ x hx]
+  rwa [(mem_fixingSubgroup_iff Γ).1 hσ x hx]
 
 namespace IsHomogeneousAction
 
