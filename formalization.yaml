@@ -110921,3 +110921,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (TR marked variant). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): with the empty marking, the marked form of Lemma TR gives back Lemma TR for a datum of C♭. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.pointShift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q3r) of the plan for the proof of Statement F. The translation X + b of the closed unit polydisc by a point b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.isUnitPolydiscAutomorphism_pointShift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q3r) of the plan for the proof of Statement F. The translation by a point of the open unit polydisc is an automorphism of the closed unit polydisc, with linear part the identity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.compFamily_pointShift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q3r) of the plan for the proof of Statement F. Over a spherically complete field, composing the translation X + b with an integral family delta whose constant terms lie in the open unit disc gives delta + b (comp_X_add_C). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.constantCoeff_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q3r) of the plan for the proof of Statement F. Over a spherically complete field, the constant term of the composition of a bounded series f with an integral family delta is the value of f at the point delta(0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitPolydiscAutomorphism.iterate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q3r) of the plan for the proof of Statement F. Over a spherically complete field, the iterates of an automorphism of the closed unit polydisc are automorphisms; composition of automorphisms is associative on bounded series (IsUnitPolydiscAutomorphism.comp_compFamily). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_coords_of_orderP_at
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q3r) of the plan for the proof of Statement F. Step Q3 centred at a point b of the open unit polydisc: over a spherically complete field of characteristic p, for a unit polydisc automorphism tau with tau^p = id, pi = tau(b)_a0 - b_a0 and displacement at most |pi|, there are coordinates V of the closed unit polydisc, vanishing at the origin, with tau* V a0 = V a0 + pi and tau* V c = V c for c different from a0. The proof conjugates tau by the translation X + b and applies step Q3. The axioms are propext, Classical.choice and Quot.sound.'
