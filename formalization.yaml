@@ -110388,7 +110388,7 @@ status:
     - name: Singularity.Charts.iterCommutator_mul_mem
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ2a). For N <= W normalized by W, x, x' in N and a list l in W, the iterated commutator along l is a homomorphism in x modulo N_(|l|+1). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ2a). For N <= W normalized by W and a list l in W, the iterated commutator along l is a homomorphism on N modulo N_(|l|+1). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.relativeLowerCentralSeries_le_closure
       kind: theorem
       status: proved
