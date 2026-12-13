@@ -31,6 +31,8 @@ compatible support function `φ` (`ConeComplex.Subdivision`).
 
 * `ConeComplex.Subdivision.hasRegularSupport`: a regular projective subdivision of a complex
   gives a regular integral support function.
+* `ConeComplex.Subdivision.exists_regularSupport`: the same, where the form of a cell `t` whose
+  cone `σ_t` is a cone of `Σ_t` is the minimum of the forms of `t` on `σ_t`.
 -/
 
 open scoped Matrix
@@ -69,11 +71,22 @@ namespace Subdivision
 
 variable {K : ConeComplex} (S : K.Subdivision)
 
-/-- **A regular support function from a regular projective subdivision.** If a complex has a
-subdivision into regular fans with a compatible support function, then it has a regular
-integral support function: for each cell the forms `D m_{σ'}`, one for each cone `σ'`, where
-`m_{σ'} ≥ φ_t` with equality exactly on `σ'`. -/
-theorem hasRegularSupport (hS : ∀ t, IsRegularFan (S.fan t)) : K.HasRegularSupport := by
+/-- **A regular support function from a regular projective subdivision, with its minimum.** If a
+complex has a subdivision into regular fans with a compatible support function, then it has a
+regular integral support function: for each cell the forms `D m_{σ'}`, one for each cone `σ'`,
+where `m_{σ'} ≥ φ_t` with equality exactly on `σ'`. If the cone `σ_t` itself is a cone of `Σ_t`,
+its form `ℓ^t_i` is the minimum of the `ℓ^t_j` on all of `σ_t`. -/
+theorem exists_regularSupport (hS : ∀ t, IsRegularFan (S.fan t)) :
+    ∃ (n : K.Cell → ℕ) (ℓ : ∀ t, Fin (n t) → K.monoid t), (∀ t, 0 < n t) ∧
+      (∀ s t (h : s ≤ t), ∀ u ∈ K.cone s,
+        (∀ i, ∃ j, toReal (ℓ s j : Fin (K.rank s) → ℤ) ⬝ᵥ u ≤
+          toReal (ℓ t i : Fin (K.rank t) → ℤ) ⬝ᵥ incl h u) ∧
+        ∀ j, ∃ i, toReal (ℓ t i : Fin (K.rank t) → ℤ) ⬝ᵥ incl h u ≤
+          toReal (ℓ s j : Fin (K.rank s) → ℤ) ⬝ᵥ u) ∧
+      (∀ t, ∀ τ ∈ normalFan (K.cone t) (fun i => (ℓ t i : Fin (K.rank t) → ℤ)),
+        Toric.IsRegular τ) ∧
+      ∀ t, K.cone t ∈ S.fan t → ∃ i, ∀ j, ∀ u ∈ K.cone t,
+        toReal (ℓ t i : Fin (K.rank t) → ℤ) ⬝ᵥ u ≤ toReal (ℓ t j : Fin (K.rank t) → ℤ) ⬝ᵥ u := by
   classical
   obtain ⟨φ, hφ, hφc⟩ := S.exists_support
   have hφ0 : ∀ t, ∀ u ∈ K.cone t, 0 ≤ φ t u := fun t u hu => (hφ t).1 u (by
@@ -115,7 +128,7 @@ theorem hasRegularSupport (hS : ∀ t, IsRegularFan (S.fan t)) : K.HasRegularSup
       rw [Equiv.apply_symm_apply]
       exact hfeq t ⟨σ, hσ⟩ u huσ
   refine ⟨fun t => Nat.card (S.fan t), fun t i => ⟨L t (e t i), hLM t _⟩, fun t => ?_,
-    fun s t h u hu => ⟨fun i => ?_, fun j => ?_⟩, fun t τ hτ => ?_⟩
+    fun s t h u hu => ⟨fun i => ?_, fun j => ?_⟩, fun t τ hτ => ?_, fun t ht => ?_⟩
   · obtain ⟨i, -⟩ := hmin t 0 (zero_mem _)
     exact lt_of_le_of_lt (Nat.zero_le _) i.isLt
   · have hut := (mem_cone_iff h).1 hu
@@ -144,6 +157,17 @@ theorem hasRegularSupport (hS : ∀ t, IsRegularFan (S.fan t)) : K.HasRegularSup
         rw [hLu] at h1 h2
         exact ((hm t (e t j) u hu).2).1 (mul_left_cancel₀ hD'.ne' (le_antisymm h1 h2))
     exact hS t τ ((S.isFan t).2.2.1 _ (e t j).2 τ hj')
+  · refine ⟨(e t).symm ⟨K.cone t, ht⟩, fun j u hu => ?_⟩
+    change toReal (L t (e t ((e t).symm ⟨K.cone t, ht⟩))) ⬝ᵥ u ≤ toReal (L t (e t j)) ⬝ᵥ u
+    rw [Equiv.apply_symm_apply, hfeq t ⟨K.cone t, ht⟩ u hu]
+    exact hge t (e t j) u hu
+
+/-- **A regular support function from a regular projective subdivision.** If a complex has a
+subdivision into regular fans with a compatible support function, then it has a regular
+integral support function (`ConeComplex.Subdivision.exists_regularSupport`). -/
+theorem hasRegularSupport (hS : ∀ t, IsRegularFan (S.fan t)) : K.HasRegularSupport :=
+  let ⟨n, ℓ, hn, hcomp, hreg, -⟩ := S.exists_regularSupport hS
+  ⟨n, ℓ, hn, hcomp, hreg⟩
 
 end Subdivision
 

@@ -38,6 +38,8 @@ monoid ideal `I_t = {m ∈ M_t : m ≥ φ_t on σ_t}`.
 
 * `ConeComplex.HasRegularSupport.hasRegularExponents`: a regular integral support function on
   a complex gives compatible exponents with regular normal fans.
+* `ConeComplex.exists_regularExponents_of_support`: the same, where the monoid ideal of a cell on
+  whose cone one form of the support function is the minimum is principal.
 -/
 
 open scoped Matrix
@@ -253,13 +255,31 @@ theorem exists_add_nsmul_faceForm_mem {s t : K.Cell} (h : s ≤ t) {n m : ℕ} [
     rw [toReal_add_nsmul, add_dotProduct]
     linarith
 
-/-- **Regular exponents from a regular support function.** If a complex has a regular integral
-support function `φ_t = min_i ℓ^t_i`, then the generators `q^t` of the complete monoid ideals
-`{m ∈ M_t : m ≥ φ_t on σ_t}` are compatible exponents whose normal fans are regular. -/
-theorem HasRegularSupport.hasRegularExponents (hK : K.HasRegularSupport) :
-    K.HasRegularExponents := by
+/-- **Regular exponents from a regular support function, with principal cells.** If
+`φ_t = min_i ℓ^t_i` is a regular integral support function on a complex, then the generators `q^t`
+of the complete monoid ideals `{m ∈ M_t : m ≥ φ_t on σ_t}` are compatible exponents whose normal
+fans are regular. If some `ℓ^t_i` is the minimum of the `ℓ^t_j` on all of `σ_t`, the monoid ideal
+of the cell `t` is principal: some `q^t_k` divides every `q^t_{k'}` in `M_t`. Indeed `ℓ^t_i` lies
+in the ideal, so `ℓ^t_i - q^t_k ∈ M_t` for some `k`, and every `q^t_{k'} ≥ φ_t = ℓ^t_i` on `σ_t`,
+so `q^t_{k'} - ℓ^t_i ∈ M_t`. -/
+theorem exists_regularExponents_of_support {n : K.Cell → ℕ} {ℓ : ∀ t, Fin (n t) → K.monoid t}
+    (hn : ∀ t, 0 < n t)
+    (hcomp : ∀ s t (h : s ≤ t), ∀ u ∈ K.cone s,
+      (∀ i, ∃ j, toReal (ℓ s j : Fin (K.rank s) → ℤ) ⬝ᵥ u ≤
+        toReal (ℓ t i : Fin (K.rank t) → ℤ) ⬝ᵥ incl h u) ∧
+      ∀ j, ∃ i, toReal (ℓ t i : Fin (K.rank t) → ℤ) ⬝ᵥ incl h u ≤
+        toReal (ℓ s j : Fin (K.rank s) → ℤ) ⬝ᵥ u)
+    (hreg : ∀ t, ∀ τ ∈ normalFan (K.cone t) (fun i => (ℓ t i : Fin (K.rank t) → ℤ)),
+      Toric.IsRegular τ) :
+    ∃ (m : K.Cell → ℕ) (q : ∀ t, Fin (m t) → K.monoid t), (∀ t, 0 < m t) ∧
+      (∀ s t (h : s ≤ t), monoidIdeal (K.monoid s) (fun i => K.proj h (q t i)) =
+        monoidIdeal (K.monoid s) (fun i => (q s i : Fin (K.rank s) → ℤ))) ∧
+      (∀ t, ∀ τ ∈ normalFan (K.cone t) (fun i => (q t i : Fin (K.rank t) → ℤ)),
+        Toric.IsRegular τ) ∧
+      ∀ t i, (∀ j, ∀ u ∈ K.cone t, toReal (ℓ t i : Fin (K.rank t) → ℤ) ⬝ᵥ u ≤
+          toReal (ℓ t j : Fin (K.rank t) → ℤ) ⬝ᵥ u) →
+        ∃ k, ∀ k', (q t k' : Fin (K.rank t) → ℤ) - q t k ∈ K.monoid t := by
   classical
-  obtain ⟨n, ℓ, hn, hcomp, hreg⟩ := hK
   have hne : ∀ t, Nonempty (Fin (n t)) := fun t => ⟨⟨0, hn t⟩⟩
   have hℓI : ∀ t i, (ℓ t i : Fin (K.rank t) → ℤ) ∈ supportIdeal t (ℓ t) := fun t i =>
     ⟨(ℓ t i).2, fun u _ => ⟨i, le_rfl⟩⟩
@@ -284,7 +304,7 @@ theorem HasRegularSupport.hasRegularExponents (hK : K.HasRegularSupport) :
       have h0 := toReal_mem_dual_cone hk u hu
       rw [toReal_sub, sub_dotProduct, sub_nonneg] at h0
       exact ⟨i, hi.trans h0⟩
-  refine ⟨m, q, fun t => ?_, fun s t h => ?_, fun t => ?_⟩
+  refine ⟨m, q, fun t => ?_, fun s t h => ?_, fun t => ?_, fun t i hi => ?_⟩
   · obtain ⟨k, -⟩ := hIq t _ (hℓI t ⟨0, hn t⟩)
     exact lt_of_le_of_lt (Nat.zero_le _) k.isLt
   · rw [hideal s]
@@ -311,6 +331,25 @@ theorem HasRegularSupport.hasRegularExponents (hK : K.HasRegularSupport) :
     have h0 := toReal_mem_dual_cone hk u hu
     rw [toReal_sub, sub_dotProduct, sub_nonneg] at h0
     exact ⟨k, h0⟩
+  · obtain ⟨k, hk⟩ := hIq t _ (hℓI t i)
+    refine ⟨k, fun k' => ?_⟩
+    have hk' : (q t k' : Fin (K.rank t) → ℤ) - (ℓ t i : Fin (K.rank t) → ℤ) ∈ K.monoid t := by
+      rw [K.monoid_eq t]
+      intro u hu
+      obtain ⟨j, hj⟩ := (hqI t k').2 u hu
+      rw [toReal_sub, sub_dotProduct, sub_nonneg]
+      exact (hi j u hu).trans hj
+    simpa using add_mem hk' hk
+
+/-- **Regular exponents from a regular support function.** If a complex has a regular integral
+support function `φ_t = min_i ℓ^t_i`, then the generators `q^t` of the complete monoid ideals
+`{m ∈ M_t : m ≥ φ_t on σ_t}` are compatible exponents whose normal fans are regular
+(`ConeComplex.exists_regularExponents_of_support`). -/
+theorem HasRegularSupport.hasRegularExponents (hK : K.HasRegularSupport) :
+    K.HasRegularExponents :=
+  let ⟨_, _, hn, hcomp, hreg⟩ := hK
+  let ⟨m, q, hm, hcompat, hreg', -⟩ := exists_regularExponents_of_support hn hcomp hreg
+  ⟨m, q, hm, hcompat, hreg'⟩
 
 end ConeComplex
 
