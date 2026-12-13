@@ -112185,6 +112185,94 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Θ3 as a statement: start data and a normal action give, for some block constants α, a chart tower on (a, α) of radius ρ with ρ r(F) < 1, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.jacobianDet
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). The Jacobian determinant det(∂G_i/∂Y_j) of a square system G over A in m variables.'
+    - name: Singularity.Charts.SystemQuot
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). The quotient A[Y]/(G) of a square system G.'
+    - name: Singularity.Charts.SystemEtale
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). The algebra (A[Y]/(G))_J of a square system G, the localization of A[Y]/(G) away from the Jacobian determinant J.'
+    - name: Singularity.Charts.SystemEtale.ofPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). The A-algebra map A[Y] → (A[Y]/(G))_J.'
+    - name: Singularity.Charts.SystemEtale.ofPoly_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). The map A[Y] → (A[Y]/(G))_J is the quotient map followed by the localization map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.SystemEtale.etale
+      kind: instance
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). The algebra (A[Y]/(G))_J is étale over A: the system and the inverse of J form a submersive presentation of relative dimension 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.SystemEtale.span_le_ker
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). A ring hom from A[Y] that kills the system kills the ideal (G). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.SystemEtale.lift
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). A ring hom from A[Y] that kills the system and inverts its Jacobian determinant factors through (A[Y]/(G))_J.'
+    - name: Singularity.Charts.SystemEtale.lift_ofPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). The factorization through (A[Y]/(G))_J agrees with the given ring hom on A[Y]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.SystemEtale.ringHom_ext
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). Two ring homs out of (A[Y]/(G))_J that agree on A[Y] are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isIdempotentElem_of_etale
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). Let E be étale over a normal domain A and φ a ring hom from E to a field, injective on A. If φ z = 0, then some idempotent ε of E has φ ε = 0 and z^n (1 - ε) = 0. Over the fraction field K of A, K ⊗ E is finite and Artinian, so a power of z gives an idempotent there; it is integral over E, so it comes from E, because smooth base change keeps integral closures and A is normal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.openUnitBall
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). The open unit ball {|x| < 1} of the closed unit ball 𝒪 of Ω, as an ideal of 𝒪.'
+    - name: Singularity.Charts.mem_openUnitBall
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). Membership in the open unit ball of 𝒪. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.one_notMem_openUnitBall
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). 1 is not in the open unit ball of 𝒪. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isUnit_of_isUnit_mk_openUnitBall
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). An element of 𝒪 whose residue modulo the open unit ball is a unit is a unit of 𝒪. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsAdmissiblePoint
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). A ring hom π from A to Ω is admissible for the ideal I when |π a| ≤ 1 for all a and |π a| < 1 for a in I.'
+    - name: Singularity.Charts.HenselSystem
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). A Hensel system over A modulo I: a square system G in m variables with a root y₀ modulo I at which the Jacobian determinant is a unit modulo I.'
+    - name: Singularity.Charts.HenselSystem.IsSolution
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). y is a solution of a Hensel system over π when G^π(y) = 0 and |y - π y₀| < 1.'
+    - name: Singularity.Charts.HenselSystem.reduction
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). The reduction (A[Y]/(G))_J → A/I at the root y₀ modulo I.'
+    - name: Singularity.Charts.HenselSystem.reduction_ofPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). The reduction sends the class of q to q(y₀) modulo I. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.exists_ringHom_of_isSolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). A solution over an admissible point π gives a ring hom χ from (A[Y]/(G))_J into 𝒪 that extends π, evaluates polynomials at the solution, and reduces modulo the open unit ball to the residue of π after the reduction at y₀. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.eval₂_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). The identity principle: over a normal domain A and a prime I, if a polynomial q vanishes at a solution of a Hensel system over one injective admissible point, then it vanishes at every solution over every admissible point. No uniqueness of solutions is needed. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Dimension.leastSupport
       kind: definition
       status: proved
