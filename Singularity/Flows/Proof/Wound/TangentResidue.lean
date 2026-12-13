@@ -27,7 +27,7 @@ Its constant terms are the residue inclusion, and it sends the residue of a memb
 * `Singularity.Hull.TangentSetting.taylor_of_mem_P₀`: the Taylor map is constant on `P₀`.
 -/
 
-open MvPowerSeries NNReal
+open MvPowerSeries NNReal Singularity.Polydisc
 
 universe u
 
@@ -62,7 +62,8 @@ theorem residueTaylorK'_res {x : T.K'} (hx : w x ≤ 1) :
 theorem constantCoeff_residueTaylorK' (e : ResidueField (w.comap T.K'.subtype)) :
     constantCoeff (T.residueTaylorK' e) =
       resMap T.K'.subtype (valuation_subtype_apply w T.K') e :=
-  constantCoeff_gaussTaylor _ _ (fun _ => T.constantCoeff_taylor _) e
+  constantCoeff_gaussTaylor (T.taylor.comp (Subfield.inclusion T.K'_le)) _
+    (fun _ => T.constantCoeff_taylor _) e
 
 /-- **The residue of the Taylor map on the `p`-basis.** It sends `ū_i` to `ū_i` plus the reduction
 of the base series `base i`. -/
