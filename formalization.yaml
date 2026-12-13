@@ -115947,6 +115947,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item L5-1b-i of the ball-map descent, Statement C♭, route Θ). For a regular local chart C and |a| ≤ 1, two ball points of H(C, a) that agree on the chart ring R and on each a_i are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_specialize_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta5-3 of the ball-map descent, Statement C♭, route Θ). If a local contraction of B moves every element of B by less than 1, a specialization of the presentable ring P(B) that sends each presented q(Y) to q evaluated at the solutions over it moves every element of P(B) by less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.chartBaseRing
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta5-3 of the ball-map descent, Statement C♭, route Θ). The base ring D of a chart C and a tuple a: the local ring at the centre of the model of C with a adjoined. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ring_union_range_subset_chartBaseRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta5-3 of the ball-map descent, Statement C♭, route Θ). The chart ring R and the entries of a lie in the base ring D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.chartBaseRing_le_chartHenselSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta5-3 of the ball-map descent, Statement C♭, route Θ). The base ring D lies in the Hensel closure H(C, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.chartHenselSubring_le_hensClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta5-3 of the ball-map descent, Statement C♭, route Θ). H(C, a) lies in the Hensel closure of the base ring D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.chartBaseRing_eq_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta5-3 of the ball-map descent, Statement C♭, route Θ). The base ring D is the local ring at the centre of R[a]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.chartBaseRing_le_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta5-3 of the ball-map descent, Statement C♭, route Θ). For a regular local chart and |a| ≤ 1, the base ring D lies in the closed unit ball. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.isIntegrallyClosed_chartBaseRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta5-3 of the ball-map descent, Statement C♭, route Θ). For a regular local chart and a Gauss tuple a of radius 1 with |a| ≤ 1, the base ring D is integrally closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.existsUnique_extend_chartHensel_of_isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta5-3 of the ball-map descent, Statement C♭, route Θ). For a regular local chart, |a| ≤ 1 and an integrally closed base ring D, every ball point of D extends uniquely to a ball point of H(C, a) with the same coordinates and bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.existsUnique_extend_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta5-3 of the ball-map descent, Statement C♭, route Θ). For a regular local chart and a Gauss tuple a of radius 1 with |a| ≤ 1, every ball point of the base ring D extends uniquely to a ball point of H(C, a) with the same coordinates and bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.chartBaseRing_nil
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta5-3 of the ball-map descent, Statement C♭, route Θ). With the empty tuple the base ring is the chart ring R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.existsUnique_extend_chartHensel_nil
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta5-3 of the ball-map descent, Statement C♭, route Θ). For a regular local chart, every ball point of the chart ring R extends uniquely to a ball point of the Hensel closure H(C, empty tuple) with the same coordinates and bound. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsPoleDivisible
       kind: definition
       status: proved
