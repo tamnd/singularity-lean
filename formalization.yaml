@@ -114713,7 +114713,35 @@ status:
     - name: Singularity.Arc.ActionCoreAtFrameSettings
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): the action core at frame settings, an open step: for a curve setting built on a tangent setting that preserves orthonormality and an orthonormal flag frame that is not wound, some lift of an action of the additive group and some nonzero scale in P0 satisfy the residue transition at the generic frame setting of the tangent setting. The field P0 of the tangent setting is asked to lie in that of the curve setting (C3c).'
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): the action core at frame settings, proved by actionCoreAtFrameSettings (24a): for a curve setting built on a tangent setting that preserves orthonormality and an orthonormal flag frame that is not wound, some lift of an action of the additive group and some nonzero scale in P0 satisfy the residue transition at the generic frame setting of the tangent setting. The field P0 of the tangent setting is asked to lie in that of the curve setting (C3c).'
+    - name: Singularity.Hull.OrthonormalFlagFrame.residueCoeff
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (24a): the m-th residue coefficient matrix of the canonical curve of a frame that is not wound, the residues of the m-th coefficients of its entries. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.exists_residueCoeff_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (24a): the residue coefficient matrices of the canonical curve vanish from some index on. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.residueCoeff_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (24a): the residue coefficient matrix of index 0 of the canonical curve is the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.res_sum_canonicalLift_flagVec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (24a): the residue of a partial sum of the canonical lift at a flag vector is the partial sum of the residue coefficient matrices applied to the residues of the flag vectors. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.residueCoeff_twist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (24a): the residue of the twist matrix of an isometry carries the residue coefficient matrices of the canonical curve to themselves, up to the power of the residue of the ratio h(lambda)/lambda for the canonical scale lambda. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.residueTransitionAt_canonicalLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (24a): the canonical lift and the canonical scale of a frame that is not wound satisfy the residue transition at the generic frame setting of a tangent setting. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.actionCoreAtFrameSettings
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (24a): the action core at frame settings holds, with the canonical lift and the canonical scale as witnesses. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Arc.liftCast
       kind: definition
       status: proved
