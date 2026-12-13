@@ -107886,6 +107886,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F28-2, leading terms (a4-D): for a flag x_a = sum_l A_al eta(h''_l) over K'' whose span over K'' contains every eta(h_l) for generators h_l of K over k, every g in K has a nonzero b in K with eta(b) and eta(g b) in K''[eta(h''_0), ...]: the field exists_mul_mem of a frame. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.exists_relations_totalDegree_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28-2, a degree bound for the relations of a flag (Hilbert basis): if every integral polynomial G over K'' with |G(x)| < 1 is congruent, coefficientwise modulo the maximal ideal, to a combination of integral relations of x with integral multipliers, then the relations can be chosen of total degree at most one bound N, since the reductions of the relations span a finitely generated ideal over the residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.FlagFrameInput
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28-2, open hard problem (F28-2 hR), stated as a hypothesis: for every Gram-Schmidt flag over K'' of generators of K, (i) residue generation, (ii) exact relations with no degree bound and (iii) strict series. The open content is residue generation; (ii) and (iii) rest on the generalized stability theorem, a standard published theorem not yet formalized here. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.nonempty_orthonormalFlagFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28-2, assembly: if generators h_0 = 1, ..., h_r of K over k have the residue input FlagFrameInput (the open hypothesis hR), then the tangent setting has an orthonormal flag frame, from the Gram-Schmidt flag, the multipliers of its span and one degree bound for its relations. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Hull.isValuedClosed_image
       kind: theorem
       status: proved
