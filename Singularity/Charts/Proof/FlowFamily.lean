@@ -119,15 +119,16 @@ theorem absVal_hsum_le {α : Type*} (s : HahnSeries.SummableFamily ℝ κ α) {M
   rw [← HahnSeries.order_eq_orderTop_of_ne_zero h0]
   exact HahnSeries.orderTop_le_of_coeff_ne_zero hi
 
-/-- The Cauchy product of summable families: a family `t` on `ℕ` whose terms are the sums of a family `s` on `ℕ × ℕ` along the antidiagonals has the same sum as `s`. -/
-theorem hsum_eq_of_antidiagonal (s : HahnSeries.SummableFamily ℝ κ (ℕ × ℕ))
-    (t : HahnSeries.SummableFamily ℝ κ ℕ) (h : ∀ e, t e = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, s p) :
+/-- The Cauchy product of summable families: a family `t` on `A` (for example `ℕ`, or the multi-indices) whose terms are the sums of a family `s` on `A × A` along the antidiagonals has the same sum as `s`. -/
+theorem hsum_eq_of_antidiagonal {A : Type*} [AddMonoid A] [Finset.HasAntidiagonal A]
+    (s : HahnSeries.SummableFamily ℝ κ (A × A))
+    (t : HahnSeries.SummableFamily ℝ κ A) (h : ∀ e, t e = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, s p) :
     t.hsum = s.hsum := by
   classical
   ext γ
   set S := (s.finite_co_support' γ).toFinset
   set T := S.image fun p => p.1 + p.2
-  have hdisj : (T : Set ℕ).PairwiseDisjoint Finset.HasAntidiagonal.antidiagonal := by
+  have hdisj : (T : Set A).PairwiseDisjoint Finset.HasAntidiagonal.antidiagonal := by
     intro e _ e' _ hee'
     refine Finset.disjoint_left.2 fun p hp hp' => hee' ?_
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp hp'

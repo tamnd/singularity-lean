@@ -497,6 +497,7 @@ import Singularity.Frames.FixedBoundaryPow
 import Singularity.Frames.FixedBoundaryPowFrames
 import Singularity.Frames.GradedDenominator
 import Singularity.Frames.PreScale
+import Singularity.Frames.PreScaleCharts
 import Singularity.Frames.MaximalExtension
 import Singularity.Frames.BoundaryComponentStable
 import Singularity.Frames.BoundaryBlowup
@@ -589,10 +590,12 @@ import Singularity.Frames.CubeGaussSeriesNorm
 import Singularity.Frames.CubeCriterionB
 import Singularity.Frames.PBasisAdjoin
 import Singularity.Frames.CubeCriterionBRadius
+import Singularity.Frames.CubeCriterionBCube
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.StableLogResolution
+import Singularity.Frames.CodimWitnessIntegral
 
 /-!
 # The main line
