@@ -56,7 +56,9 @@ absolute value `1`.
 * (Inv) splits into `ExistsStartData`, `ExistsFibreSystem`, and `CurveOfInvisible`: a line flow
   that is not visible, with start data and a fibre system, gives a valued curve setting
   (`Singularity.Arc.CurveSetting`) with a restricted series lift that is not uniformly small, and
-  `Singularity.Arc.hasSeparatingFlow_of_curveSetting` finishes.
+  `Singularity.Arc.hasSeparatingFlow_of_curveSetting` finishes. `CurveOfInvisible` is an open
+  hypothesis of the proof, and `Singularity.Model.woundDichotomy_of_curveOfInvisible` in
+  `Proof/Wound/StartDataExists.lean` gives the wound dichotomy from it.
 * (Inv) also splits by the level: `FlowOfInvisibleAtTop` is the case `n = j + 1` and
   `FlowOfInvisibleBelowTop` the case `j + 1 < n`, each with start data and a fibre system given.
 
@@ -302,10 +304,11 @@ def ExistsStartData : Prop :=
       (∀ g, w (η g) = v g) → ∀ Y : LevelData p w η t (j + 1) hj .flat,
         Y.T.toTangentSetting.OrthonormalPreserved → ∀ L : LineFlow Y, Nonempty (StartData L)
 
-/-- **A curve from a flow that is not visible** (part of (Inv)). A line flow that is not
-visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve
-setting of `(K, v)` with a restricted series lift that is not uniformly small, and whose arc is
-moved by less than `1` by every isometry fixing `η(K)`. -/
+/-- **A curve from a flow that is not visible** (part of (Inv)); an **open hypothesis** of the proof of Statement F. A line flow that is not visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve setting of `(K, v)` with a restricted series lift that is not uniformly small, and whose arc is moved by less than `1` by every isometry fixing `η(K)`.
+
+This statement is not proved. At a wound frame the line flow gives only a formal one-parameter group, while a lift of an additive action on the residue ring needs a polynomial one, so no derivation can be built on the level's own ring. The known route goes through start data. It builds a formal flow in one more variable, passes to the subring of its constants with re-embedded constants, and unwinds the formal group by additive polynomials to reach a frame that is not wound. That route rests on the overconvergence input `ArcOverconvergent`, and it is long and uncertain. It is not formalized.
+
+Everything else in the invisible case is proved: `existsStartData`, `Arc.hasSeparatingFlow_of_curveSetting` and `flowOfInvisible_of_split`. The only other input is `ExistsFibreSystem`, which the visible case also uses. -/
 def CurveOfInvisible [Fact p.Prime] : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), StateFrame k p v t s → s ≤ j →
