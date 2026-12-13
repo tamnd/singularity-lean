@@ -497,6 +497,7 @@ import Singularity.Frames.WallPoints
 import Singularity.Frames.CubeGaussExtension
 import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
+import Singularity.Frames.AppendFlows
 import Singularity.Frames.WallQuotient
 import Singularity.Frames.WallResidue
 import Singularity.Frames.WallStalkModel
