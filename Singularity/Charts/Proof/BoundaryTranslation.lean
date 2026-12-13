@@ -6,6 +6,7 @@ import Singularity.Charts.Proof.AxisLetter
 import Singularity.Charts.Proof.BoundaryFlow
 import Singularity.Charts.Proof.BoundaryFlowLaw
 import Singularity.Charts.Proof.DatumPolynomialModel
+import Singularity.Charts.Proof.TranslationPoint
 
 /-!
 # The flow at the boundary of a coordinate translation
@@ -19,11 +20,13 @@ Item RT-2 of the proof of Statement C (Volume 10, Section 21.3, Part 7). Let `α
 * `Charts.IsCoordinateTranslation.exists_boundaryFlow`: the flow at the boundary of a coordinate translation.
 -/
 
-open NNReal Cardinal Monomialization
+open NNReal Cardinal
 
 universe u
 
 namespace Singularity.Charts
+
+open Monomialization
 
 noncomputable section
 
@@ -36,9 +39,11 @@ local notation "Ω" => HahnSeries ℝ κ
 theorem prod_single_add_single_pow_eq {M : Type*} [CommMonoid M] {ι : Type*} (f : ι → M)
     (a b : ι) :
     (Finsupp.single a 1 + Finsupp.single b 1).prod (fun i e => f i ^ e) = f a * f b := by
-  rw [Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _),
-    Finsupp.prod_single_index (pow_zero _), Finsupp.prod_single_index (pow_zero _), pow_one,
-    pow_one]
+  classical
+  rw [Finsupp.prod_add_index' (h := fun i e => f i ^ e) (fun _ => pow_zero _)
+      (fun _ _ _ => pow_add _ _ _),
+    Finsupp.prod_single_index (h := fun i e => f i ^ e) (pow_zero _),
+    Finsupp.prod_single_index (h := fun i e => f i ^ e) (pow_zero _), pow_one, pow_one]
 
 namespace IsCoordinateTranslation
 
@@ -108,7 +113,7 @@ theorem exists_boundaryFlow {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ
   have hRL : (C.ring : Set Ω) ⊆ L := hC.model.localRing_subset
   set x : L := ⟨f, hRL hf⟩
   have hx1 : ∀ e, absVal ((PowerSeries.coeff e (F.toAlgHom x) : L) : Ω) ≤ 1 := fun e => by
-    have h' := hC.model.absVal_le_one (h.seriesCoeff_mem_ring hC hf e)
+    have h' := hC.model.absVal_le_one (seriesCoeff_mem_ring hC h hf e)
     simpa only [seriesCoeff, ofAmbient_coe] using h'
   have hconv := F.absValTendsToZero_realizeTerm_of_le_one hb hc hx1
   have hterm : axisTerm L α (z l₀ * a i₀) f = F.realizeTerm (z l₀ * a i₀) x := by
