@@ -26,8 +26,8 @@ why the outer tower has its own tuple.
 * `Charts.HenselianFormθ.IsEvalAt`: a value of the formulas at `(π, s)`, from a good patch.
 * `Charts.IsTowerEvalAux`: a value of the split tower at `(π, s)`, inner or outer.
 * `Charts.OuterTowerθ`: the outer tower of formulas `H`.
-* `Charts.HenselianFormθ.IsAxisTranslation`, `Charts.OuterTowerθ.IsAxisTranslation`: along an axis,
-  the patches translate one coordinate of a chart `C₀` and fix the others.
+* `Charts.ChartTowerθ.HasUnitExpansion`: power series expansions of the chart tower on the closed
+  unit polydisc.
 * `Charts.OuterExtension`: H2′, an outer tower of `H₁` for every normalizer in a window.
 -/
 
@@ -175,7 +175,8 @@ structure OuterTowerθ {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
   /-- **Laurent.** Over the inclusion, at Gauss tuples of common radius `t ∈ (1, ρ]` over `L(a)`, and
   at every `s` with `|s_{i₀}| = t` and `|s_j| ≤ t` (the region of the outer patch `i₀`, axis points
   included), the outer values of `f` are the sum of one Laurent series, with coefficients bounded by
-  `|f|` that are limits of elements of `L(a)`. -/
+  `|f|` that are limits of elements of `L(a)`. **Seam:** the same series gives the inner values on
+  each axis at Gauss points `σ` of radius `1`, where only the terms of index `m e_{i₀}` survive. -/
   laurent : ∀ f : chartHenselSubring H.C a, ∃ b : (Fin e → ℤ) → Ω,
     (∀ n, absVal (b n) ≤ absVal (f : Ω)) ∧
     (∀ n, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ adjoinTuple L a, absVal (b n - y) < ε) ∧
@@ -184,56 +185,38 @@ structure OuterTowerθ {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
       IsTowerEvalAux H C'' le'' ν ν_mem τ coord δ gen (chartHenselSubring C'' a).subtype s g →
       ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
         absVal (g f - ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε) ∧
-    ∀ t : ℝ≥0, 1 < t → t ≤ ρ → ∀ (i₀ : Fin e) (s : Fin e → Ω), absVal (s i₀) = t →
+    (∀ t : ℝ≥0, 1 < t → t ≤ ρ → ∀ (i₀ : Fin e) (s : Fin e → Ω), absVal (s i₀) = t →
     (∀ j, absVal (s j) ≤ t) → ∀ g : chartHenselSubring H.C a →+* Ω,
       IsTowerEvalAux H C'' le'' ν ν_mem τ coord δ gen (chartHenselSubring C'' a).subtype s g →
       ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
-        absVal (g f - ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε
+        absVal (g f - ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε) ∧
+    ∀ (i₀ : Fin e) (σ : Ω), IsGaussTuple (adjoinTuple L a) (fun _ : Fin 1 => σ) (fun _ => 1) →
+    ∀ g : chartHenselSubring H.C a →+* Ω,
+      IsTowerEvalAux H C'' le'' ν ν_mem τ coord δ gen (chartHenselSubring C'' a).subtype
+        (Pi.single i₀ σ) g →
+      ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
+        absVal (g f - ∑ n ∈ M', b n * ∏ i, (Pi.single i₀ σ : Fin e → Ω) i ^ n i) < ε
 
-/-- **The formulas translate coordinate `l` of `C₀` on the axis `i₀`.** Every patch fixes `k`, and
-at every specialization over the inclusion that sends `τ_i` to `0` for `i ≠ i₀` it fixes the other
-coordinates of `C₀` and moves `y_l` to `y_l + β σ(τ_{i₀})`. For `H₁`, with `τ` standing for `s`,
-`β = N_l b` is the start flow at `σ b` along the axis. -/
-def HenselianFormθ.IsAxisTranslation {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {e : ℕ}
-    {ϑ : ℝ≥0} {Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)} (H : HenselianFormθ L a ϑ Θ) (i₀ : Fin e)
-    (C₀ : Chart k κ) (l : C₀.Idx) (β : Ω) : Prop :=
-  ∀ j, (∀ (c : k) (h : algebraMap k Ω c ∈ chartHenselSubring H.C a),
-    (H.gen j ⟨algebraMap k Ω c, h⟩ : Ω) = algebraMap k Ω c) ∧
-  ∀ σ : patchRing (chartHenselSubring H.C' a) H.τ (H.δ j) →+* Ω,
-    (∀ f : chartHenselSubring H.C' a, σ ⟨f, patchRing.left_le f.2⟩ = (f : Ω)) →
-    (∀ i, i ≠ i₀ → σ ⟨H.τ i, patchRing.τ_mem i⟩ = 0) →
-    (∀ m, m ≠ l → ∀ h : C₀.coord m ∈ chartHenselSubring H.C a,
-      σ (H.gen j ⟨C₀.coord m, h⟩) = C₀.coord m) ∧
-    ∀ h : C₀.coord l ∈ chartHenselSubring H.C a,
-      σ (H.gen j ⟨C₀.coord l, h⟩) = C₀.coord l + β * σ ⟨H.τ i₀, patchRing.τ_mem i₀⟩
-
-/-- **Outer patch `j` translates coordinate `l` of `C₀` on its axis.** `gen j` fixes `k`
-(`gen_coeff`). At every specialization `σ` of the patch ring over the inclusion that sends `τ_i` to
-`0` for `i ≠ coord j`, that is at the axis points of coordinate `coord j`, `gen j` fixes the other
-coordinates of `C₀` (`gen_fix`) and moves `y_l` to `y_l + β σ(τ_{coord j})`. On the polynomials in
-the coordinates of `C₀` the patch is then the translation of `y_l` there. With `β = N_l b / ν` this
-is the start flow at `σ b`, which the witness of the push needs. -/
-def OuterTowerθ.IsAxisTranslation {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {e : ℕ}
-    {ϑ : ℝ≥0} {Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)} {H : HenselianFormθ L a ϑ Θ}
-    (O : OuterTowerθ H) (j : Fin O.m) (C₀ : Chart k κ) (l : C₀.Idx) (β : Ω) : Prop :=
-  (∀ (c : k) (h : algebraMap k Ω c ∈ chartHenselSubring H.C a),
-    (O.gen j ⟨algebraMap k Ω c, h⟩ : Ω) = algebraMap k Ω c) ∧
-  ∀ σ : patchRing (chartHenselSubring O.C'' a) (outerTuple O.τ O.ν (O.coord j)) (O.δ j) →+* Ω,
-    (∀ f : chartHenselSubring O.C'' a, σ ⟨f, patchRing.left_le f.2⟩ = (f : Ω)) →
-    (∀ i, i ≠ O.coord j → σ ⟨outerTuple O.τ O.ν (O.coord j) i.castSucc, patchRing.τ_mem _⟩ = 0) →
-    (∀ m, m ≠ l → ∀ h : C₀.coord m ∈ chartHenselSubring H.C a,
-      σ (O.gen j ⟨C₀.coord m, h⟩) = C₀.coord m) ∧
-    ∀ h : C₀.coord l ∈ chartHenselSubring H.C a,
-      σ (O.gen j ⟨C₀.coord l, h⟩) = C₀.coord l +
-        β * σ ⟨outerTuple O.τ O.ν (O.coord j) (O.coord j).castSucc, patchRing.τ_mem _⟩
+/-- **Expansions on the closed unit polydisc.** Every `f ∈ H(C, a)` has one power series, with
+constant term `f` and coefficients that are limits of elements of `L(a)`, whose finite sums tend to
+the tower values at every `s` with `|s_i| ≤ 1`. This is the inner half of the split tower; with the
+seam clause of `OuterTowerθ.laurent` it identifies the axis coefficients on both sides of `|s| = 1`. -/
+def ChartTowerθ.HasUnitExpansion {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {e : ℕ}
+    {ϑ : ℝ≥0} {Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)} (T : ChartTowerθ L a ϑ Θ) : Prop :=
+  ∀ f : chartHenselSubring T.H.C a, ∃ b : (Fin e → ℕ) → Ω, b 0 = f ∧
+    (∀ n, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ adjoinTuple L a, absVal (b n - y) < ε) ∧
+    ∀ s : Fin e → Ω, (∀ i, absVal (s i) ≤ 1) → ∀ ε : ℝ≥0, 0 < ε →
+      ∃ M : Finset (Fin e → ℕ), ∀ M' : Finset (Fin e → ℕ), M ⊆ M' →
+        absVal (T.eval (chartHenselSubring T.H.C' a).subtype s f -
+          ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε
 
 variable (k) in
 /-- **H2′.** From the formulas `H₁` there is `ρ₀ < 1` such that every `ν ∈ L` with
 `ρ₀ < |ν| < 1` is the normalizer of an outer tower of `H₁`, and for each `b ∈ L` with `|b| ≤ |ν|`
 the tower can be taken with `b / ν` in its outer base. The consumer picks `ν` above `max(ρ₀, r(F))`
-and `b = u₀`, so that the start letter fits the outer patches. When the formulas translate a
-coordinate of a chart `C₀` inside `H(C, a)` along an axis, the outer patches on that axis continue
-the translation, with `τ` now standing for `ν s`. -/
+and `b = u₀`, so that the start letter fits the outer patches. Along each axis the Laurent series
+of the outer tower also gives the inner values on the unit circle (the seam clause of `laurent`), so
+the consumer reads the axis coefficients off the nearness of `H₁` to the start family there. -/
 def OuterExtension : Prop :=
   ∀ (κ : Type u) [Field κ] [IsAlgClosed κ] [Algebra k κ],
     ∀ (L : IntermediateField k (HahnSeries ℝ κ)) {N M : ℕ} (a : Fin N → HahnSeries ℝ κ)
@@ -244,10 +227,6 @@ def OuterExtension : Prop :=
       ∀ H₁ : HenselianFormθ₁ L a α ϑ Θ letters,
         ∃ ρ₀ : ℝ≥0, ρ₀ < 1 ∧ ∀ ν ∈ L, ρ₀ < absVal ν → absVal ν < 1 →
           ∀ b ∈ L, absVal b ≤ absVal ν →
-          ∀ (C₀ : Chart k κ) (l : C₀.Idx) (i₀ : Fin e) (β₀ : HahnSeries ℝ κ),
-            (∀ m, C₀.coord m ∈ chartHenselSubring H₁.H.C (Fin.append a α)) →
-            H₁.H.IsAxisTranslation i₀ C₀ l (β₀ * b) →
-            ∃ O : OuterTowerθ H₁.H, O.ν = ν ∧ b / ν ∈ chartHenselSubring O.C'' (Fin.append a α) ∧
-              ∀ j, O.coord j = i₀ → O.IsAxisTranslation j C₀ l (β₀ * b / ν)
+            ∃ O : OuterTowerθ H₁.H, O.ν = ν ∧ b / ν ∈ chartHenselSubring O.C'' (Fin.append a α)
 
 end Singularity.Charts
