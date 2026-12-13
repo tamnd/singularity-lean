@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.ChartShift.Cover
+import Singularity.Charts.Letter.ChartShift.Fix
 
 /-!
 # The chart shift that fixes an adjoined tuple
@@ -14,4 +15,6 @@ every `T i`.
 
 * `Singularity.Charts.Letter.ChartShift.Cover`: local monomialization ascends along a Gauss tuple
   with charts whose field `k(z, w)` contains the tuple.
+* `Singularity.Charts.Letter.ChartShift.Fix`: maps that agree on the coordinates `z` and `w` of a
+  monomial chart agree on `k(z, w)`, so translates along a non-monomial coordinate fix it.
 -/
