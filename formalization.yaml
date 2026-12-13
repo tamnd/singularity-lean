@@ -113637,3 +113637,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5d (graded denominators): two graded ideals I and J of the chart at y, with J finitely generated and the same image in the stalk at y, have a homogeneous section in the colon (I : J) that is a unit at y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.recentre
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-1): the recentred series H(c + T) of a series in one variable, with coefficients summed for the absolute value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentreTail
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-1): the recentred series H(c + T) - H(c) without its constant term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.ArtinSchreierSplitsAt
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-1): the equation y^p - π^(p-1) y = H(c + T) has a solution on the disc of radius r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.splittingRadii
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-1): the radii 0 < r < 1 on which y^p - π^(p-1) y = H(c + T) splits. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.PreservesTower
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-1): an isometric automorphism and an automorphism of the closed unit polydisc preserve the base map and descend through every level of a tower. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsArtinSchreierLeaf
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-1): a leaf disc of the Artin-Schreier coordinates over the curve (T, H): a universal integral solution of y^p - π^(p-1) y = H(e). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsArtinSchreierLeafAt
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-1): an Artin-Schreier leaf after recentring at a point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.ArtinSchreierUniversal
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-1): input statement: over a large valued field, if only finitely many sets of splitting radii occur, some solution is an Artin-Schreier leaf at every point of the open unit disc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.TowerFiniteOrbits
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-1): input statement: the quotient coordinates of flat level data come from an admissible tower, and every set of points of the open unit polydisc is covered by finitely many of them up to pairs preserving the base map and the tower. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.BaseMapHomogeneousAtLevels
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-1): input statement: for level data of every kind, the base map is homogeneous everywhere. The axioms are propext, Classical.choice and Quot.sound.'
