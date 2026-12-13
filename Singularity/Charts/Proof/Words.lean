@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Charts.Proof.Words.Absorbing
 import Singularity.Charts.Proof.Words.Conjugate
 import Singularity.Charts.Proof.Words.ConjugateInvariance
+import Singularity.Charts.Proof.Words.ConjugateMembership
 import Singularity.Charts.Proof.Words.ConjugateNilpotent
 import Singularity.Charts.Proof.Words.ConjugateProduct
 import Singularity.Charts.Proof.Words.ConjugateSubgroup
@@ -34,4 +35,5 @@ Item Θ2e of issue #1435, the abstract part of the producer of Θ2: words of mov
 * `Singularity.Charts.Proof.Words.ConjugateNilpotent`: the generic conjugate loops over a set generate the image of one connected subgroup, which does not depend on the set, so the generic conjugate subgroup is nilpotent when connected subgroups are.
 * `Singularity.Charts.Proof.Words.ShapeInstantiate`: inverse, conjugate and commutator shapes and their instances at block constants, and generic families over a sum of block indices.
 * `Singularity.Charts.Proof.Words.ConjugateInvariance`: the group moves generic conjugate subgroups, conjugating by the run of a legal word of moves keeps them, and the generic conjugate subgroup of the moves in `T'` normalizes the one of the moves in `T`.
+* `Singularity.Charts.Proof.Words.ConjugateMembership`: conjugate words of the additive move give loops in its generic conjugate subgroup, that subgroup is not trivial, and it has central iterated commutators of some length inside the generic conjugate subgroup of the moves that keep the graded data.
 -/

@@ -100674,6 +100674,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2e-2). Invariance of the generic conjugate subgroup: the generic conjugate subgroup of the moves in `T''` normalizes the one of the moves in `T`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.const_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Membership in the generic conjugate subgroup: translating a generic tuple by an element of the base keeps it generic. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.mem_genericConjugateSubgroup_of_isLegalLoop_conjugateWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Membership in the generic conjugate subgroup: a conjugate word of a value of the additive move, with conjugating parameters generic over the defining field, gives a loop in the generic conjugate subgroup of the additive move. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.genericConjugateSubgroup_singleton_ne_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Membership in the generic conjugate subgroup: the generic conjugate subgroup of the additive move is not trivial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_hasCentralIteratedCommutators_genericConjugateSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Membership in the generic conjugate subgroup: for some length, the iterated commutators of the generic conjugate subgroup of the additive move with the one of the moves that keep the graded data are central and additive in the first slot, at every class, and the first subgroup is not inside that term of the upper central series. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.coe_adjoin_subset_closure
       kind: theorem
       status: proved
