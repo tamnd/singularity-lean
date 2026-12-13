@@ -151,18 +151,19 @@ theorem IsTorusExpansion.exists_isUnit_eq_C_mul_map (hτ : A.IsTorusExpansion τ
   have hc := fun d => hτ.exists_coeff_stalkIdeal_boundary (ha ▸ Ideal.mem_span_singleton_self a) d
   rw [ha] at hc
   choose y hy e using hc
-  choose u hu using fun d => Ideal.mem_span_singleton'.1 (hy d)
+  obtain ⟨U, hU⟩ : ∃ U : MvPowerSeries (Fin A.rank) (A.X.presheaf.stalk x),
+      ∀ d, MvPowerSeries.coeff d U * a = y d := by
+    choose u hu using fun d => Ideal.mem_span_singleton'.1 (hy d)
+    exact ⟨u, hu⟩
   have hV : τ (algebraMap _ _ a) = MvPowerSeries.C (algebraMap _ A.X.functionField a) *
-      MvPowerSeries.map (algebraMap _ A.X.functionField) (u : MvPowerSeries (Fin A.rank) _) := by
+      MvPowerSeries.map (algebraMap _ A.X.functionField) U := by
     refine MvPowerSeries.ext fun d => ?_
-    rw [MvPowerSeries.coeff_C_mul, MvPowerSeries.coeff_map, ← e, ← hu, map_mul, mul_comm]
-    rfl
-  refine ⟨_, MvPowerSeries.isUnit_iff_constantCoeff.2 ?_, hV⟩
+    rw [MvPowerSeries.coeff_C_mul, MvPowerSeries.coeff_map, ← e, ← hU, map_mul, mul_comm]
+  refine ⟨U, MvPowerSeries.isUnit_iff_constantCoeff.2 ?_, hV⟩
   have h0 := congrArg MvPowerSeries.constantCoeff hV
   rw [hτ.constantCoeff_eq, map_mul, MvPowerSeries.constantCoeff_C,
     ← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, MvPowerSeries.coeff_map] at h0
-  have h1 : algebraMap _ A.X.functionField (MvPowerSeries.coeff 0
-      (u : MvPowerSeries (Fin A.rank) (A.X.presheaf.stalk x))) = 1 :=
+  have h1 : algebraMap _ A.X.functionField (MvPowerSeries.coeff 0 U) = 1 :=
     mul_left_cancel₀ hK (h0.symm.trans (mul_one _).symm)
   rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, hinj (h1.trans (map_one _).symm)]
   exact isUnit_one
