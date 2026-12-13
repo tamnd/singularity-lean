@@ -31,26 +31,33 @@ theorem exists_coeff_of_mul_unit (hinj : Function.Injective (algebraMap R K))
     (ha : ∀ d, ∃ y ∈ I, algebraMap R K y = MvPowerSeries.coeff d (Φ (algebraMap R K a)))
     (hb' : ∀ d, ∃ y, algebraMap R K y = MvPowerSeries.coeff d (Φ (algebraMap R K b))) (d) :
     ∃ y ∈ I, algebraMap R K y = MvPowerSeries.coeff d (Φ (algebraMap R K c)) := by
-  choose Y hYI hY using ha
-  choose B hB using hb'
-  have eY : Φ (algebraMap R K a) = MvPowerSeries.map (algebraMap R K) (Y : MvPowerSeries σ R) :=
-    MvPowerSeries.ext fun d => by rw [MvPowerSeries.coeff_map, ← hY]; rfl
-  have eB : Φ (algebraMap R K b) = MvPowerSeries.map (algebraMap R K) (B : MvPowerSeries σ R) :=
-    MvPowerSeries.ext fun d => by rw [MvPowerSeries.coeff_map, ← hB]; rfl
-  have hBu : IsUnit (B : MvPowerSeries σ R) := by
+  obtain ⟨Y, hYI, hY⟩ : ∃ Y : MvPowerSeries σ R, (∀ d, MvPowerSeries.coeff d Y ∈ I) ∧
+      ∀ d, algebraMap R K (MvPowerSeries.coeff d Y) =
+        MvPowerSeries.coeff d (Φ (algebraMap R K a)) := by
+    choose Y hYI hY using ha
+    exact ⟨Y, hYI, hY⟩
+  obtain ⟨B, hB⟩ : ∃ B : MvPowerSeries σ R, ∀ d, algebraMap R K (MvPowerSeries.coeff d B) =
+      MvPowerSeries.coeff d (Φ (algebraMap R K b)) := by
+    choose B hB using hb'
+    exact ⟨B, hB⟩
+  have eY : Φ (algebraMap R K a) = MvPowerSeries.map (algebraMap R K) Y :=
+    MvPowerSeries.ext fun d => by rw [MvPowerSeries.coeff_map, hY]
+  have eB : Φ (algebraMap R K b) = MvPowerSeries.map (algebraMap R K) B :=
+    MvPowerSeries.ext fun d => by rw [MvPowerSeries.coeff_map, hB]
+  have hBu : IsUnit B := by
     refine MvPowerSeries.isUnit_iff_constantCoeff.2 ?_
-    have h0 : algebraMap R K (MvPowerSeries.constantCoeff (B : MvPowerSeries σ R)) =
+    have h0 : algebraMap R K (MvPowerSeries.constantCoeff B) =
         algebraMap R K b := by
       rw [← hΦ0 (algebraMap R K b), eB, ← MvPowerSeries.coeff_zero_eq_constantCoeff_apply,
         ← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, MvPowerSeries.coeff_map]
     rw [hinj h0]
     exact hb
   have e : Φ (algebraMap R K c) =
-      MvPowerSeries.map (algebraMap R K) ((Y : MvPowerSeries σ R) * ↑hBu.unit⁻¹) := by
+      MvPowerSeries.map (algebraMap R K) (Y * ↑hBu.unit⁻¹) := by
     have h1 : Φ (algebraMap R K c) * Φ (algebraMap R K b) = Φ (algebraMap R K a) := by
       rw [← map_mul, ← map_mul, hcb]
     rw [map_mul, ← eY, ← h1, eB, mul_assoc, ← map_mul, IsUnit.mul_val_inv, map_one, mul_one]
-  refine ⟨_, ?_, by rw [e, MvPowerSeries.coeff_map]⟩
+  refine ⟨MvPowerSeries.coeff d (Y * ↑hBu.unit⁻¹), ?_, by rw [e, MvPowerSeries.coeff_map]⟩
   rw [MvPowerSeries.coeff_mul]
   exact Ideal.sum_mem _ fun p _ => Ideal.mul_mem_right _ _ (hYI p.1)
 
@@ -121,7 +128,7 @@ theorem IsTorusExpansion.exists_coeff_stalk (hτ : A.IsTorusExpansion τ) {x : A
     (F : A.X.presheaf.stalk x) (d : Fin A.rank →₀ ℕ) :
     ∃ y : A.X.presheaf.stalk x,
       algebraMap _ A.X.functionField y = MvPowerSeries.coeff d (τ (algebraMap _ _ F)) := by
-  obtain ⟨y, -, e⟩ := hτ.exists_coeff_map_germ x (I := ⊤) (fun s _ d => by
+  obtain ⟨y, -, e⟩ := hτ.exists_coeff_map_germ x (I := ⊤) (F := F) (fun s _ d => by
       obtain ⟨s', e'⟩ := hτ.coeff_mem_of_isGradedBy (A.graded x) ⟨s, rfl⟩ d
       exact ⟨_, Ideal.mem_map_of_mem _ Submodule.mem_top, e'⟩)
     (by rw [Ideal.map_top]; exact Submodule.mem_top) d
