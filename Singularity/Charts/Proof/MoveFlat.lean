@@ -91,7 +91,7 @@ theorem coeff_mem_closure_of_isAlgebraic (hfact3 : GradedMoveFixingFlat κ₀) {
   classical
   set A := (AlgebraicIndependent.matroid κ₀ κ).closure S with hA
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hne : {r | (Q f).coeff r ∉ A}.Nonempty := hcon
   have hsub : {r | (Q f).coeff r ∉ A} ⊆ (Q f).support := fun r hr h0 =>
     hr (by rw [h0, hA, ← coe_closureField]; exact zero_mem _)
@@ -126,8 +126,7 @@ theorem coeff_mem_closure_of_isAlgebraic (hfact3 : GradedMoveFixingFlat κ₀) {
       Polynomial.eval_map, ← hρf n]
     have hcomp : ((ρ n : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ).toRingHom.comp Q).comp
         (algebraMap (Algebra.adjoin k s) L) = φ := by
-      ext x
-      exact hagree n x x.2
+      exact RingHom.ext fun x => hagree n x x.2
     have h := Polynomial.hom_eval₂ p (algebraMap (Algebra.adjoin k s) L)
       ((ρ n : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ).toRingHom.comp Q) f
     rw [hcomp, ← Polynomial.aeval_def, hpf, map_zero] at h
@@ -135,7 +134,6 @@ theorem coeff_mem_closure_of_isAlgebraic (hfact3 : GradedMoveFixingFlat κ₀) {
   have hinj : Function.Injective fun n : ℕ => Q f + HahnSeries.single (γ + 1 + n) (1 : κ) := by
     intro n m hnm
     have h := congrArg (fun x => HahnSeries.coeff x (γ + 1 + n)) (add_left_cancel hnm)
-    simp only at h
     rw [HahnSeries.coeff_single_same, HahnSeries.coeff_single] at h
     split_ifs at h with h'
     · have h'' : (n : ℝ) = m := add_left_cancel h'
@@ -156,7 +154,7 @@ theorem exists_gradedTrivial_coeff_mem_closure_insert (hfact3 : GradedMoveFixing
   set A := (AlgebraicIndependent.matroid κ₀ κ).closure (S : Set κ) with hA
   by_cases hall : ∀ r, b.coeff r ∈ A
   · exact ⟨1, one_mem _, S, subset_rfl, fun c _ => rfl, hall⟩
-  push_neg at hall
+  push Not at hall
   have hsub : {r | b.coeff r ∉ A} ⊆ b.support := fun r hr h0 =>
     hr (by rw [h0, hA, ← coe_closureField]; exact zero_mem _)
   have hwf : Set.IsWF {r | b.coeff r ∉ A} := b.isWF_support.mono hsub
@@ -180,7 +178,7 @@ theorem exists_gradedTrivial_coeff_mem_closure_insert (hfact3 : GradedMoveFixing
   split_ifs with hr
   · rcases hr.lt_or_eq with hr | rfl
     · exact hmono (hlt r hr)
-    · exact (AlgebraicIndependent.matroid κ₀ κ).subset_closure _ (by simp)
+    · exact (AlgebraicIndependent.matroid κ₀ κ).subset_closure _ (Set.subset_univ _) (by simp)
   · rw [← coe_closureField]
     exact zero_mem _
 
@@ -231,9 +229,9 @@ theorem exists_gradedTrivial_coeff_mem_closure_finite {p : ℕ} [Fact p.Prime] [
           (AlgebraicIndependent.matroid κ₀ κ).closure S' :=
         (AlgebraicIndependent.matroid κ₀ κ).closure_subset_closure (by exact_mod_cast hSS')
       refine ⟨ρ' * ρ, mul_mem hρ' hρ, S', fun c r => ?_, fun y hy r => ?_⟩
-      · rw [Subgroup.coe_mul, RingEquiv.mul_apply, hρ'A _ (hSk c)]
+      · rw [RingEquiv.mul_apply, hρ'A _ (hSk c)]
         exact hmono (hSk c r)
-      · rw [Subgroup.coe_mul, RingEquiv.mul_apply]
+      · rw [RingEquiv.mul_apply]
         rcases Finset.mem_insert.1 hy with rfl | hy
         · exact hρ'x r
         · rw [hρ'A _ (hST y hy)]
@@ -248,8 +246,8 @@ theorem exists_gradedTrivial_coeff_mem_closure_finite {p : ℕ} [Fact p.Prime] [
       ∀ r, (Q ⟨x, ht ▸ hx⟩).coeff r ∈ (AlgebraicIndependent.matroid κ₀ κ).closure S := by
     intro x hx
     induction hx using IntermediateField.adjoin_induction with
-    | mem x hx => exact hST ⟨x, ht ▸ IntermediateField.subset_adjoin k _ hx⟩
-        (Finset.mem_subtype.2 hx)
+    | mem x hx =>
+      exact hST ⟨x, ht ▸ IntermediateField.subset_adjoin k _ hx⟩ (Finset.mem_subtype.2 hx)
     | algebraMap c => exact hQk c
     | add x y hx hy ihx ihy =>
       refine coeff_mem_closure_of_isAlgebraic hfact3
@@ -274,12 +272,10 @@ theorem exists_gradedTrivial_coeff_mem_closure_finite {p : ℕ} [Fact p.Prime] [
         by_cases hx0 : x = 0
         · refine ⟨X, X_ne_zero, ?_⟩
           rw [aeval_X]
-          ext
-          simp [hx0]
+          subst hx0
+          exact Subtype.ext inv_zero
         refine ⟨C a * X - C 1, fun h => ?_, ?_⟩
-        · have h1 := congrArg (fun q => coeff q 1) h
-          simp only [coeff_sub, coeff_C_mul_X, coeff_C, if_pos rfl, one_ne_zero, if_false,
-            sub_zero, coeff_zero] at h1
+        · have h1 : a = 0 := by simpa using congrArg (fun q => coeff q 1) h
           exact hx0 (congrArg Subtype.val (congrArg Subtype.val h1))
         · have hx0' : (⟨x, ht ▸ hx⟩ : L) ≠ 0 := fun h => hx0 (congrArg Subtype.val h)
           simp only [map_sub, map_mul, aeval_C, aeval_X, map_one]
@@ -288,8 +284,8 @@ theorem exists_gradedTrivial_coeff_mem_closure_finite {p : ℕ} [Fact p.Prime] [
       · rintro u rfl
         exact ihx
   intro f r
-  have := hgood f (ht ▸ f.2) r
-  exact this
+  rw [RingEquiv.mul_apply]
+  exact hgood f (ht ▸ f.2) r
 
 end
 

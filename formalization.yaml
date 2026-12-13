@@ -114447,6 +114447,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2b, b9). The lift over k: for a point residually over k, the lift of an automorphism fixing the residue field of P has residue map fixing k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.GradedMoveFixingFlat
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b8). Fact 3 of the move system over an intermediate field κ₀ of κ / k: a series whose coefficients leave a flat A of finite rank of the algebraic matroid over κ₀ first at the index γ moves, by a graded-trivial automorphism fixing the series with coefficients in A, to any series that agrees with it up to γ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.gradedMoveFixingFlat_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b8). Test case: Fact 3 holds over κ₀ = κ, where every element lies in the closure of the empty set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeff_algebraMap_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b8). The coefficients of the constant series of an element of k lie in the closure of every set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeff_mem_closure_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b8). Under Fact 3, if the coefficients of a ring hom Q on k and on a set s lie in the closure of S, so do the coefficients of Q f for f algebraic over k[s]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_gradedTrivial_coeff_mem_closure_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b8). Under Fact 3, one step: a graded-trivial automorphism fixing the series with coefficients in the closure of a finite set S moves a series b so that its coefficients lie in the closure of S with one more element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_gradedTrivial_coeff_mem_closure_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b8). Under Fact 3, for a point P of a finitely generated L with the residues of k, a graded-trivial automorphism moves P so that every coefficient of every value lies in the closure of a finite set. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.axisTerm
       kind: definition
       status: proved
