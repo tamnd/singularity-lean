@@ -108997,6 +108997,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC4b-iii, part b). With deg Q_1 = M N and w = u^N / z^nu of absolute value 1 for u = Q_0(x), a polynomial q over R of degree below M with |q(w)| < 1 has all coefficients of absolute value below 1, by dominance for Q_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyChain.exists_eval_div_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part b). With N, nu the least relation of u = Q_0(x) and w = u^N / z^nu, and adapted chain constants along Q_0, the dominant digits of Q_1 give Q_1(x) / z^gamma = h(w) + sum over T of e_t z^(alpha_t) u^t, with h a residue polynomial of w, each e_t a unit of R and each term of absolute value below 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.coeff_rename_equiv
       kind: theorem
       status: proved
