@@ -81,7 +81,8 @@ namespace Charts
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
   {L : IntermediateField k (HahnSeries ℝ κ)} {ι : Type*} {u : ι → HahnSeries ℝ κ}
-  {α : L → PowerSeries L} {α' : adjoinTuple L u →+* PowerSeries (adjoinTuple L u)}
+  {α : L → PowerSeries L}
+  {α' : Charts.adjoinTuple L u →+* PowerSeries (Charts.adjoinTuple L u)}
 
 /-- The strict bound on polynomials: if `|coeff_e α(f)| s^e < |f|` for every `f ≠ 0` of `L` and `e ≥ 1`, then `|coeff_e α'(P(u))| s^e < |P(u)|` for every `P` with `P(u) ≠ 0`. The Gauss norm of `coeff_e α'(P(u))` is the largest of its finitely many terms, and each is below the corresponding term of `P`. -/
 theorem absVal_seriesCoeff_aeval_mul_lt {c : ι → ℝ≥0} (hu : IsGaussTuple L u c)
