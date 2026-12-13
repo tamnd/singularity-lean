@@ -29,12 +29,16 @@ This file is part of item A3 of the plan for the proof of Statement F (issue #14
   when `ψ_{p^k}(γ) ≠ 0`.
 * `Singularity.Model.LineFlow.valuation_sum_pow_eq`: this decomposition is orthonormal when `γ` is
   part of an orthonormal `p`-basis of `M_k` with largest speed.
+* `Singularity.Model.LineFlow.IsLayer.of_isOrthonormalPBasis`: every orthonormal `p`-basis of the
+  kernel field of a layer is a layer.
 
 ## Proof
 
 The kernel field is the image in `P` of the equaliser of the ring maps `ψ` and `C` from `K'` to `K'[[T]]` modulo `T^(p^k)`, so it is a subfield. At level `0` there is no `m` with `0 < m < 1`, the base coordinates `u` are an orthonormal `p`-basis of `K'`, and `tay'(u_l) - u_l = X_l`, so substitution of `c` is the identity.
 
 The map `D = ψ_{p^k}` is a derivation of `M_k`, because `ψ_m` vanishes on `M_k` for `0 < m < p^k`. Through `tay'` it is the derivation `θ_{p^k}` of the kernel of level `k` of the flow map, so `D^p = 0` and the kernel of `D` is `M_{k+1}`. If `D γ ≠ 0`, then `W = D / D(γ)` has `W γ = 1` and `W^p = 0`, and the Taylor formula for `W` gives the decomposition. If `γ` is part of an orthonormal `p`-basis with largest speed, then `|W y| ≤ |y|` by the orthonormal expansion, and `W^n` of `∑_{i ≤ n} a_i γ^i` is `n! a_n`, so `|a_n|` is at most the value of the sum.
+
+If `γ` is a layer and `γ'` is another orthonormal `p`-basis of `M_k`, then `tay'(y) = G(y)(c)` for a unique bounded series `G(y)` for each `y ∈ M_k`, and `G` is a ring map. The linear coefficients of `G` are derivations `D_b` of `M_k` with `D_b(γ_i) = δ_{b i}`, and a derivation is determined by its values on the `p`-basis `γ'`, so `D_b = ∑_a D_b(γ'_a) ∂'_a` for the dual derivations `∂'_a` of `γ'`. So the linear part of `V_a = G(γ'_a) - γ'_a` times the matrix `∂'_a(γ_i)` is the identity, and both have integral entries, so `V` is an automorphism of the closed unit polydisc. The coordinates of `γ'` are `V(c)`, which gives both conditions for `γ'`.
 -/
 
 open MvPowerSeries NNReal
@@ -377,6 +381,149 @@ theorem valuation_sum_pow_eq {k : ℕ} {γ : Fin (j + 1) → L.kernelField k}
       _ ≤ _ := key p le_rfl i i.2
 
 end Decomposition
+
+section ChangeOfLayer
+
+variable [Fact p.Prime]
+
+/-- Two derivations that agree on a finite `p`-basis are equal. -/
+private theorem derivation_ext_of_isAbsolutePBasis {F M : Type*} [Field F] [CharP F p]
+    [AddCommGroup M] [Module F M] {ι : Type*} [Fintype ι] [DecidableEq ι] {τ : ι → F}
+    (hτ : IsAbsolutePBasis p τ) {D D' : Derivation ℤ F M} (h : ∀ i, D (τ i) = D' (τ i)) :
+    D = D' := by
+  rw [← sub_eq_zero]
+  set E := D - D'
+  have hE (i : ι) : E (τ i) = 0 := by rw [Derivation.coe_sub, Pi.sub_apply, h, sub_self]
+  have hmul (a b : F) (ha : E a = 0) (hb : E b = 0) : E (a * b) = 0 := by
+    rw [Derivation.leibniz, ha, hb, smul_zero, smul_zero, add_zero]
+  ext y
+  obtain ⟨z, rfl⟩ := hτ.exists_eq_sum_pow_mul_prod 1 y
+  rw [map_sum, Derivation.zero_apply]
+  refine Finset.sum_eq_zero fun f _ => hmul _ _ ?_ (Finset.prod_induction _ (fun z => E z = 0) hmul
+    E.map_one_eq_zero fun i _ => by rw [Derivation.leibniz_pow, hE, smul_zero, smul_zero])
+  rw [pow_one, Derivation.leibniz_pow, ← Nat.cast_smul_eq_nsmul F, CharP.cast_eq_zero, zero_smul]
+
+/-- A layer can be changed to any orthonormal `p`-basis of the same kernel field. -/
+theorem IsLayer.of_isOrthonormalPBasis {k : ℕ} {γ γ' : Fin (j + 1) → L.kernelField k}
+    (h : L.IsLayer k γ) (hγ' : IsOrthonormalPBasis p (w.comap (L.kernelField k).subtype) γ') :
+    L.IsLayer k γ' := by
+  have : CharP P p := (expChar_prime_iff (R := P) Fact.out).1 inferInstance
+  have : CharP (L.kernelField k) p :=
+    RingHom.charP (L.kernelField k).subtype Subtype.val_injective p
+  set c := L.layerCoord γ with hc
+  have hc0 (l : Fin (j + 1)) : constantCoeff (c l) = 0 := by
+    rw [hc, layerCoord, map_sub, Y.constantCoeff_tay', constantCoeff_C, sub_self]
+  have hs : HasSubst c := hasSubst_of_constantCoeff_zero hc0
+  have hadd {f g : MvPowerSeries (Fin (j + 1)) P} (hf : IsUnitBounded w f)
+      (hg : IsUnitBounded w g) : IsUnitBounded w (f + g) :=
+    IsGaussBounded.add (isNonarchimedean_seminormOfValuation w) (fun _ => one_pos) hf hg
+  have hinj {f g : MvPowerSeries (Fin (j + 1)) P} (hf : IsUnitBounded w f)
+      (hg : IsUnitBounded w g) (he : subst c f = subst c g) : f = g := by
+    have hfg : IsUnitBounded w (f - g) := by
+      rw [sub_eq_add_neg]
+      exact hadd hf (IsGaussBounded.neg hg)
+    refine sub_eq_zero.1 (hfg.eq_zero_of_unitNorm_eq_zero ?_)
+    rw [← h.unitNorm_subst _ hfg, subst_sub hs, he, sub_self]
+    exact le_antisymm (unitNorm_le_of_forall le_rfl fun t => by simp) (unitNorm_nonneg _)
+  have hG (y : L.kernelField k) : ∃ g, IsUnitBounded w g ∧ Y.tay' (L.incl k y) = subst c g := by
+    obtain ⟨e, -, -, he, -, -, hxe⟩ := Y.exists_tay'_eq_C_mul (L.incl k y)
+    have hb : IsUnitBounded w (Y.tay' (L.incl k y)) := by
+      rw [hxe]
+      exact (isUnitBounded_C _).mul (HasIntegralCoeffs.isUnitBounded he)
+    exact (h.isKernel_iff _ hb).1 ((L.mem_kernelField_iff_isKernel _).1 y.2)
+  choose G hGb hG using hG
+  have hGadd (x y : L.kernelField k) : G (x + y) = G x + G y :=
+    hinj (hGb _) (hadd (hGb x) (hGb y)) (by rw [subst_add hs, ← hG, ← hG, ← hG, map_add, map_add])
+  have hGmul (x y : L.kernelField k) : G (x * y) = G x * G y :=
+    hinj (hGb _) ((hGb x).mul (hGb y)) (by rw [subst_mul hs, ← hG, ← hG, ← hG, map_mul, map_mul])
+  have hG0 (y : L.kernelField k) : constantCoeff (G y) = y := by
+    rw [← constantCoeff_subst_of_constantCoeff_zero hs hc0, ← hG, Y.constantCoeff_tay']
+    rfl
+  have hGγ (i : Fin (j + 1)) : G (γ i) = X i + C (γ i : P) :=
+    hinj (hGb _) (hadd (Polydisc.isUnitBounded_X i) (isUnitBounded_C _)) (by
+      rw [← hG, subst_add hs, subst_X hs, subst_C]
+      exact (sub_add_cancel _ _).symm)
+  obtain ⟨D, hD⟩ : ∃ D : Fin (j + 1) → Derivation ℤ (L.kernelField k) P,
+      ∀ b y, D b y = coeff (Finsupp.single b 1) (G y) :=
+    ⟨fun b => Derivation.mk' (AddMonoidHom.mk' (fun y => coeff (Finsupp.single b 1) (G y))
+      fun x y => by rw [hGadd, map_add]).toIntLinearMap fun x y => by
+        change coeff _ (G (x * y)) = x • coeff _ (G y) + y • coeff _ (G x)
+        rw [hGmul, Polydisc.coeff_single_one_mul, hG0, hG0, Subfield.smul_def, Subfield.smul_def,
+          smul_eq_mul, smul_eq_mul]
+        ring, fun _ _ => rfl⟩
+  obtain ⟨E, hE⟩ : ∃ E : Fin (j + 1) → Derivation ℤ (L.kernelField k) (L.kernelField k),
+      ∀ a l, E a (γ' l) = Finsupp.single a 1 l :=
+    ⟨hγ'.1.1.isRingPBasis.derivationBasis, fun a l => by
+      rw [← hγ'.1.1.isRingPBasis.derivationBasis_repr, Module.Basis.repr_self]⟩
+  have hDE (b : Fin (j + 1)) (y : L.kernelField k) :
+      D b y = ∑ a, D b (γ' a) * (E a y : P) := by
+    have hS (z : L.kernelField k) : (∑ a, D b (γ' a) •
+        (Algebra.linearMap (L.kernelField k) P).compDer (E a)) z = ∑ a, D b (γ' a) * (E a z : P) := by
+      rw [show ∀ F : Fin (j + 1) → Derivation ℤ (L.kernelField k) P, ⇑(∑ a, F a) = ∑ a, ⇑(F a)
+        from fun F => map_sum (FunLike.coeAddMonoidHom _ _ _) F _, Finset.sum_apply]
+      rfl
+    have hDD := derivation_ext_of_isAbsolutePBasis hγ'.1.1 (D := D b)
+      (D' := ∑ a, D b (γ' a) • (Algebra.linearMap (L.kernelField k) P).compDer (E a)) fun l => by
+        rw [hS, Finset.sum_eq_single l (fun a _ ha => by rw [hE, Finsupp.single_eq_of_ne' ha,
+          ZeroMemClass.coe_zero, mul_zero]) (by simp), hE, Finsupp.single_eq_same,
+          OneMemClass.coe_one, mul_one]
+    exact (DFunLike.congr_fun hDD y).trans (hS y)
+  obtain ⟨V, hVdef⟩ : ∃ V : Fin (j + 1) → MvPowerSeries (Fin (j + 1)) P,
+      ∀ a, V a = G (γ' a) - C (γ' a : P) := ⟨_, fun _ => rfl⟩
+  have hγ'1 (a : Fin (j + 1)) : w (γ' a : P) = 1 := hγ'.2 a
+  have hV0 (a : Fin (j + 1)) : constantCoeff (V a) = 0 := by
+    rw [hVdef, map_sub, hG0, constantCoeff_C, sub_self]
+  have hVs : HasSubst V := hasSubst_of_constantCoeff_zero hV0
+  have hVi (a : Fin (j + 1)) : HasIntegralCoeffs w (V a) := by
+    rw [hVdef]
+    refine HasIntegralCoeffs.sub ((hGb _).hasIntegralCoeffs ?_) (hasIntegralCoeffs_C (hγ'1 a).le)
+    obtain ⟨e, -, -, he, -, -, hxe⟩ := Y.exists_tay'_eq_C_mul (L.incl k (γ' a))
+    rw [← h.unitNorm_subst _ (hGb _), ← hG, hxe]
+    exact ((hasIntegralCoeffs_C (hγ'1 a).le).mul he).unitNorm_le_one
+  set A : Matrix (Fin (j + 1)) (Fin (j + 1)) P :=
+    Matrix.of fun a b => coeff (Finsupp.single b 1) (V a) with hA
+  set N : Matrix (Fin (j + 1)) (Fin (j + 1)) P := Matrix.of fun a i => (E a (γ i) : P) with hN
+  have hAN : A.transpose * N = 1 := by
+    ext b i
+    have hb := hDE b (γ i)
+    simp only [hD, hGγ, map_add, coeff_C, coeff_X, Finsupp.single_eq_zero, one_ne_zero, ↓reduceIte,
+      add_zero, Finsupp.single_left_inj one_ne_zero] at hb
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, hA, hN, hVdef,
+      Matrix.of_apply, map_sub, coeff_C, Finsupp.single_eq_zero, one_ne_zero, ↓reduceIte, sub_zero]
+    exact hb.symm
+  have hdet : w A.det = 1 := by
+    have h1 := congrArg (fun M => w M.det) hAN
+    simp only [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one, map_mul, map_one] at h1
+    refine le_antisymm (Polydisc.valuation_det_le_one w A fun a b => hVi a _) ?_
+    rw [← h1]
+    refine mul_le_of_le_one_right' (Polydisc.valuation_det_le_one w N fun a i => ?_)
+    refine (valuation_derivation_le hγ' (E a) (fun l => ?_) (γ i)).trans
+      (h.isOrthonormalPBasis.2 i).le
+    rw [hE, Finsupp.single_apply]
+    split_ifs <;> simp
+  have hV : IsUnitPolydiscAutomorphism w V :=
+    ⟨fun a u => hVi a u, fun a => by rw [hV0, map_zero]; exact zero_lt_one, hdet⟩
+  obtain ⟨Vi, hVii, hVi0, -, hVVi⟩ := hV.exists_inverse hV0
+  have hc' : L.layerCoord γ' = fun a => subst c (V a) := funext fun a => by
+    rw [hVdef, subst_sub hs, subst_C, ← hG]
+    rfl
+  refine ⟨hγ', fun g hg => ?_, fun f hf => ?_⟩
+  · have hVg := unitNorm_subst_le (fun m => ⟨hVi m, hV0 m⟩) hg
+    rw [hc', ← subst_comp_subst_apply hVs hs, h.unitNorm_subst _ hVg.1,
+      unitNorm_subst_of_isUnitPolydiscAutomorphism hV hV0 hg]
+  rw [h.isKernel_iff f hf, hc']
+  constructor
+  · rintro ⟨g, hg, rfl⟩
+    refine ⟨subst Vi g, (unitNorm_subst_le (fun m => ⟨hVii m, hVi0 m⟩) hg).1, ?_⟩
+    rw [← subst_comp_subst_apply hVs hs,
+      subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hVi0) hVs]
+    simp only [hVVi]
+    rw [subst_X_self]
+  · rintro ⟨g, hg, rfl⟩
+    exact ⟨subst V g, (unitNorm_subst_le (fun m => ⟨hVi m, hV0 m⟩) hg).1,
+      (subst_comp_subst_apply hVs hs g).symm⟩
+
+end ChangeOfLayer
 
 end LineFlow
 
