@@ -9588,6 +9588,54 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). A monic presentation of the ring of a chart C: G monic over k[ξ], G(θ) = 0 and |G''(θ)| = 1 at the coordinates of C, and the ring of C is the local ring of k[θ, ξ]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Chart.Dominates.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). Volume 10, Definition 20.1.6: domination of charts is transitive when the monomial coordinates of the top chart are non-zero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Chart.Dominates.trans_of_isMonomialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). Domination between monomial charts is transitive. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.EventuallyDom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). A property holds far enough up over a chart C: for every monomial chart of L dominating some fixed monomial chart that dominates C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.EventuallyDom.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). A property far enough up implies every property it implies on monomial charts. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.EventuallyDom.and
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). Two properties far enough up hold together far enough up, when any two monomial charts have a common dominating monomial chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.EventuallyDom.of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). A property of every monomial chart holds far enough up over a monomial chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.chartSub
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The elements of an intermediate field K that lie in the ring of a chart, as a subring of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.mem_chartSub
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). Membership in chartSub K C is membership of the underlying element in the ring of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsCentredPt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). A point of a subalgebra B of the Hahn field is centred at a tuple x: it keeps the closed and open unit balls of B and the absolute values of the x_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isCentredPt_val
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The inclusion of a subalgebra is centred at every tuple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.extendPt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The point of a polynomial ring over R that is a given point on R and sends the variables to a given tuple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.addSysEval
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The value at (x, y) of a square system of one-variable polynomials in two blocks of variables. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
