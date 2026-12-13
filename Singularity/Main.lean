@@ -434,6 +434,7 @@ import Singularity.Charts.Known
 import Singularity.Charts.Examples
 import Singularity.Charts.Proof
 import Singularity.Charts.Bridge
+import Singularity.Charts.Letter
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.AutFixedField
