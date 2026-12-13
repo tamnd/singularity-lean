@@ -112777,6 +112777,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): over an F-finite field, homogeneous sections r on the chart at x of a torus stable open set whose germs at x are a p-basis of the stalk give a homogeneous section t, a unit at x, such that the images of r are a local p-basis (IsLocalPBasis) of the frame restricted to the torus stable open set D(t). The homogeneous p-basis of the stalk at x is a separate input. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isGradedBy_colon
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): for an injective map from R to a field with graded image, the colon (I : J) of two ideals with graded images has graded image, since the homogeneous parts of s d for a homogeneous d of J have distinct weights. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.wallLocus
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): the wall of two ideal sheaves in a torus stable open set, the points at which they have the same stalk.'
+    - name: Singularity.LinkFrame.exists_basicOpen_subset_wallLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): each point of the wall of two invariant ideal sheaves lies in the basic open set of a homogeneous section on the chart there, and this basic open set lies in the wall. The section is a product of homogeneous sections of the two colon ideals that are units at the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.wall
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): the nonempty wall of two invariant ideal sheaves in a torus stable open set, as a torus stable open set with basic open charts.'
+    - name: Singularity.LinkFrame.StableOpen.idealNorm_wall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): on the wall of two invariant ideal sheaves, their pullbacks have the same norm at every point. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.gaussTwist
       kind: definition
       status: proved
