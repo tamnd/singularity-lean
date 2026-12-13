@@ -8468,6 +8468,26 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: the Gauss norm with positive radii vanishes only at the zero polynomial.'
+    - name: Singularity.Charts.IsNearOne
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). An element z of the Hahn field is near 1 when |z - 1| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNearOne.absVal_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). An element near 1 has absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNearOne.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). The product of two elements near 1 is near 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNearSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). An element t is near a subring S when |t| <= 1 and |t - s| < 1 for some s in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNearSubring.div
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). If S contains the inverses of its elements of absolute value 1, then the quotient x / y of two elements near S, with |y| = 1, is near S. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.algebraicIndependent
       kind: lemma
       status: proved
