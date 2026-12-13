@@ -40,7 +40,7 @@ theorem jacobian_subst {a : Fin j → MvPowerSeries (Fin j) P} (ha : ∀ l, cons
   have e : (Matrix.of fun m b => pderiv b (subst a (F m))) =
       (Matrix.of fun m l => pderiv l (F m)).map (substAlgHom (R := P) hs) *
         Matrix.of fun l b => pderiv b (a l) := by
-    ext m b
+    refine Matrix.ext fun m b => ?_
     simp only [Matrix.of_apply, Matrix.mul_apply, Matrix.map_apply, coe_substAlgHom]
     exact pderiv_subst ha b (F m)
   have h2 : subst a (jacobian F) =
@@ -70,7 +70,7 @@ theorem HasConstantNorm.mul {f g : MvPowerSeries (Fin j) P} (hf : HasConstantNor
 theorem HasConstantNorm.subst {a : Fin j → MvPowerSeries (Fin j) P}
     (ha0 : ∀ l, constantCoeff (a l) = 0) (ha : ∀ l, HasIntegralCoeffs w (a l))
     {f : MvPowerSeries (Fin j) P} (hf : HasConstantNorm w f) : HasConstantNorm w (subst a f) := by
-  have hc : constantCoeff (subst a f) = constantCoeff f :=
+  have hc : constantCoeff (MvPowerSeries.subst a f) = constantCoeff f :=
     constantCoeff_subst_of_constantCoeff_zero (hasSubst_of_constantCoeff_zero ha0) ha0 f
   refine ⟨by rw [hc]; exact hf.1, fun u => ?_⟩
   rw [hc]
@@ -83,7 +83,7 @@ theorem hasConstantNorm_C {c : P} (hc : c ≠ 0) :
   rw [constantCoeff_C, coeff_C]
   split_ifs <;> simp
 
-/-- In characteristic `p` the Artin-Schreier substitution has Jacobian `-π^(p-1)`. -/
+/-- In characteristic `p` the Artin-Schreier substitution `artinSchreierSubst p a π`, which sends `X_a` to `X_a^p - π^(p-1) X_a` and fixes `X_m` for `m ≠ a`, has Jacobian `-π^(p-1)`. -/
 theorem jacobian_artinSchreierSubst {p : ℕ} [CharP P p] (a : Fin j) (π : P) :
     jacobian (artinSchreierSubst p a π) = C (-π ^ (p - 1)) := by
   classical
@@ -97,13 +97,14 @@ theorem jacobian_artinSchreierSubst {p : ℕ} [CharP P p] (a : Fin j) (π : P) :
     · subst hm
       by_cases hb : m = b
       · subst hb
-        simp [pderiv_pow, hpz, Derivation.leibniz, pderiv_X_self]
-      · simp [hb, pderiv_pow, hpz, Derivation.leibniz, pderiv_X_of_ne hb]
+        simp [hpz, Derivation.leibniz, pderiv_X_self]
+      · simp [hb, Derivation.leibniz, pderiv_X_of_ne hb]
     · by_cases hb : m = b
       · subst hb
         simp [hm, pderiv_X_self]
       · simp [hm, hb, pderiv_X_of_ne hb]
-  rw [jacobian, e, Matrix.det_diagonal, Finset.prod_ite_eq' Finset.univ a, if_pos (Finset.mem_univ a)]
+  rw [jacobian, e, Matrix.det_diagonal, Finset.prod_ite_eq' Finset.univ a]
+  simp
 
 /-- The Jacobian of an automorphism of the closed unit polydisc has constant absolute value. -/
 theorem IsUnitPolydiscAutomorphism.hasConstantNorm_jacobian {V : Fin j → MvPowerSeries (Fin j) P}
