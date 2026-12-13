@@ -109457,6 +109457,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC-lim-1). In a key chain, a polynomial with coefficients in L of degree below deg Q_(i+1) is dominated from level i down. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval_le_qAdicAbs
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-1). The truncated value of P along a monic Q of positive degree bounds |P(x)|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.qAdicDigit_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-1). The digits of P along X - b are the Taylor coefficients of P at b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.evalValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-1). The valuation F to |F(x)| on L[X], the comap of absVal along evaluation at x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_expansionCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-1). The coefficients of the expansion of F along a monic P over L, mapped to HahnSeries, are the digits of F along P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.qAdicAbs_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-1). If a valuation mu on L[X] agrees with |F(x)| below the degree of a monic P, then the augmented value [mu; P, |P(x)|] of F is the truncated value of F along P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.startValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-1). The start of the chain of MacLane-Vaquie towards |F(x)|: the monomial valuation centred at a in L with radius |x - a|, sending F to the maximum of |c_j| |x - a|^j over the Taylor coefficients c_j of F at a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.startValuation_eq_qAdicAbs
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-1). The start valuation centred at a is the truncated value along X - a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.evalValuation_C_eq_startValuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-1). The start valuation agrees with |F(x)| on the constants. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.evalValuation_le_startValuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-1). The start valuation bounds |F(x)|. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.coeff_rename_equiv
       kind: theorem
       status: proved
