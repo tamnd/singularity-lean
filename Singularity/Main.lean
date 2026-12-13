@@ -609,6 +609,7 @@ import Singularity.Frames.StableLogResolutionExists
 import Singularity.Frames.BadLocus
 import Singularity.Frames.PartialPrincipalization
 import Singularity.Frames.StableCentre
+import Singularity.Frames.StableCentreKept
 import Singularity.Frames.CodimWitnessIntegral
 import Singularity.Frames.TorusStalk
 import Singularity.Frames.MvFlowDivisibility

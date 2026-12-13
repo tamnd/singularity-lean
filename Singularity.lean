@@ -105,6 +105,7 @@ import Singularity.Frames.BlowupFrame
 import Singularity.Frames.BlowupFrameCharts
 import Singularity.Frames.BlowupFrameChain
 import Singularity.Frames.StableCentre
+import Singularity.Frames.StableCentreKept
 import Singularity.Frames.BlowupFrameStable
 import Singularity.Frames.FixedBoundaryPow
 import Singularity.Frames.StableLogResolution
