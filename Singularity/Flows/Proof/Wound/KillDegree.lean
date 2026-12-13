@@ -54,16 +54,16 @@ variable {κ R : Type*} [Field κ] [CommRing R] [IsDomain R] [Algebra κ R]
 theorem exists_forall_mul_pow_mem_eq_zero (V : Submodule κ R) [FiniteDimensional κ V] {y : R}
     (hy : Transcendental κ y) : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ w ∈ V, w * y ^ n ∈ V → w = 0 := by
   classical
-  letI : Algebra κ[X] R := (aeval y).toRingHom.toAlgebra
+  let _ : Algebra κ[X] R := (aeval y).toRingHom.toAlgebra
   have hsmul : ∀ (f : κ[X]) (r : R), f • r = aeval y f * r := fun _ _ => rfl
-  haveI : IsScalarTower κ κ[X] R := IsScalarTower.of_algebraMap_eq fun c => (aeval_C y c).symm
-  haveI : Module.IsTorsionFree κ[X] R :=
+  have : IsScalarTower κ κ[X] R := IsScalarTower.of_algebraMap_eq fun c => (aeval_C y c).symm
+  have : Module.IsTorsionFree κ[X] R :=
     Module.isTorsionFree_iff_algebraMap_injective.2 (transcendental_iff_injective.1 hy)
   let b₀ := Module.finBasis κ V
   let s : Set R := Set.range fun i => (b₀ i : R)
   let M : Submodule κ[X] R := Submodule.span κ[X] s
-  haveI : Module.Finite κ[X] M := Module.Finite.span_of_finite _ (Set.finite_range _)
-  haveI : Module.Free κ[X] M := Module.free_of_finite_type_torsion_free'
+  have : Module.Finite κ[X] M := Module.Finite.span_of_finite _ (Set.finite_range _)
+  have : Module.Free κ[X] M := Module.free_of_finite_type_torsion_free'
   let b := Module.Free.chooseBasis κ[X] M
   have hVs : V = Submodule.span κ s := by
     rw [← Submodule.map_subtype_top V, ← b₀.span_eq, Submodule.map_span, ← Set.range_comp]
@@ -129,8 +129,7 @@ theorem one_tmul_mul_lTensor_subtype (V : Submodule κ R) (L : Type*) [CommRing 
     (r : R) (x : L ⊗[κ] V) :
     ((1 : L) ⊗ₜ[κ] r) * V.subtype.lTensor L x =
       ((LinearMap.mulRight κ r).comp V.subtype).lTensor L x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp only [map_zero, mul_zero]
+  induction x using TensorProduct.inductionOn with
   | tmul a w => simp [Algebra.TensorProduct.tmul_mul_tmul, mul_comm]
   | add x z hx hz => rw [map_add, mul_add, hx, hz, map_add]
 
@@ -147,7 +146,7 @@ theorem mul_pow_mem_baseChange_eq_zero (V : Submodule κ R) {y : R} {n : ℕ}
     intro w hw
     have hw' : (w : R) * y ^ n ∈ V := (Submodule.Quotient.mk_eq_zero V).1 hw
     exact Subtype.ext (h w w.2 hw')
-  haveI : Module.Flat κ L := Module.Flat.of_free
+  have : Module.Flat κ L := Module.Flat.of_free
   have hfL := Module.Flat.lTensor_preserves_injective_linearMap (M := L) f hf
   have hex := lTensor_exact L (LinearMap.exact_subtype_mkQ V) (Submodule.mkQ_surjective V)
   have e1 : ∀ t, V.subtype.baseChange L t = V.subtype.lTensor L t := fun t => by
