@@ -40,6 +40,7 @@ import Singularity.Flows.Proof.Wound.LeafFactor
 import Singularity.Flows.Proof.Wound.LeafTower
 import Singularity.Flows.Proof.Wound.Levels
 import Singularity.Flows.Proof.Wound.LineFlow
+import Singularity.Flows.Proof.Wound.MaxPivot
 import Singularity.Flows.Proof.Wound.LineFlowExists
 import Singularity.Flows.Proof.Wound.MonicBasis
 import Singularity.Flows.Proof.Wound.NoJump
@@ -101,6 +102,8 @@ The specialisation of stabilizing curves for the canonical subgroup of item F41 
 The level data of the stabilizing curves for the canonical subgroup of item F41 (S9), the largest level `r` of a nontrivial curve over a separably closed field `κ` and the least degree `d` of the `r`-th subdiagonal at that level, with the bounds that a curve of level `r + 1`, or of level `r` with smaller degree, over any separable map is `1`, are in `Proof/Wound/CurveLevel.lean`.
 
 The additivity of bounded curves for the canonical subgroup of item F41 (S9), that a curve over a separable map to an infinite field bounded by the level data satisfies `c(t + y) = c(y) c(t)`, so is additive, and is `1` when its coefficient of `t` vanishes, is in `Proof/Wound/BoundedCurve.lean`.
+
+The curve of maximal pivot of the canonical subgroup of item F41 (S9), a bounded curve over a separably closed field whose first nonzero coefficient of `t` below the diagonal comes last in the key order, normalised to `1` there, with the maximality over every separable map, is in `Proof/Wound/MaxPivot.lean`.
 
 The `p`-basis of the residue of a Gauss frame in item F41 (S9), that over a perfect field `κ` of characteristic `p` the variables are a `p`-basis of `κ[[X]]` and the elements `c_i + X_i` are a `p`-basis of its fraction field, is in `Proof/Wound/SeriesPBasis.lean`.
 
