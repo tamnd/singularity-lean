@@ -25,6 +25,7 @@ Let `W` be a log regular scheme for an ideal sheaf `π`, of finite type over an 
 ## Main results
 
 * `Singularity.logFanComplex`: the cone complex of the generic points of the log strata.
+* `Singularity.exists_logFanData_isRegular_cone`: the log fan data from charts and chart neighbourhoods with finitely many log strata, with regular cones on the cells below a point where the charts at the generic points of the log strata above it have regular dual cones.
 * `Singularity.nonempty_logFanData_of_finite`: the log fan data from charts and chart neighbourhoods with finitely many log strata.
 * `Singularity.nonempty_logFanData_of_forall`: the log fan data of a quasi-compact log regular scheme whose local rings are algebras over a base field, given a chart neighbourhood of every log chart.
 * `Singularity.nonempty_logFanData`: the log fan data of a log regular scheme, with Appendix A.3.2 supplied by `Singularity.katoChartNear`.
@@ -224,9 +225,11 @@ noncomputable def logFanComplex (hfin : {η : W | IsLogStratumPoint π η}.Finit
       (H ⟨c, hcQ⟩ ((coe_mem_face_generizationPrime_iff 𝕜 N h' ⟨c, hcQ⟩).1 hc))
 
 include 𝕜 N in
-/-- **The log fan data from charts and chart neighbourhoods.** Given a log chart and a chart neighbourhood at every point, with local rings that are algebras over a base field `𝕜`, and finitely many generic points of log strata, the log fan data exist. -/
-theorem nonempty_logFanData_of_finite (hfin : {η : W | IsLogStratumPoint π η}.Finite) :
-    Nonempty (LogFanData W π) := by
+/-- **The log fan data from charts and chart neighbourhoods, with regular cones where the charts have them.** Given a log chart and a chart neighbourhood at every point, with local rings that are algebras over a base field `𝕜`, and finitely many generic points of log strata, the log fan data exist. The cells are the generic points of the log strata with the monoids of their charts, and the cell of `z` is a generization of `z`; so if the charts at the generic points of the log strata that generize `z` have regular dual cones, the cell of `z` and all cells below it have regular cones. -/
+theorem exists_logFanData_isRegular_cone (hfin : {η : W | IsLogStratumPoint π η}.Finite)
+    {P : W → Prop} (hP : ∀ η, P η → Toric.IsRegular (Toric.monoidDual (C η).monoid)) :
+    ∃ D : LogFanData W π, ∀ z, (∀ η, IsLogStratumPoint π η → η ⤳ z → P η) →
+      ∀ s ≤ D.cell z, Toric.IsRegular (D.K.cone s) := by
   classical
   have hprime : ∀ z : W, ((C z).stratumIdeal (maximalIdeal (W.presheaf.stalk z))).IsPrime :=
     fun z => (C z).isPrime_stratumIdeal 𝕜 _
@@ -276,7 +279,7 @@ theorem nonempty_logFanData_of_finite (hfin : {η : W | IsLogStratumPoint π η}
     chart := chart
     cell_le := fun x z hz => (hVp x z hz).2
     germ_chart := fun x z hz a => ?_
-    isFaceChart := fun z => ?_ }⟩
+    isFaceChart := fun z => ?_ }, fun z hz s hs => ?_⟩
   · have e := FaceMapComplex.projMonoid_toConeComplex (K := logFanComplex 𝕜 N hfin)
       (s := (⟨η z, hst z⟩ : {η : W // IsLogStratumPoint π η}))
       (t := (⟨η x, hst x⟩ : {η : W // IsLogStratumPoint π η})) (hVp x z hz).2 a
@@ -292,6 +295,14 @@ theorem nonempty_logFanData_of_finite (hfin : {η : W | IsLogStratumPoint π η}
       funext fun a => (hgerm z z (hxV z) a).trans ((N z).germ_e _)
     exact (congrArg (fun e => IsFaceChart e ⊥ (stalkIdeal π z)) e).mpr
       ((C z).isFaceChart_bot_of_addEquiv (C (η z)).isToric (ψ z))
+  · exact hP s.1 (hz s.1 s.2 ((show s.1 ⤳ η z from hs).trans (hη z)))
+
+include 𝕜 N in
+/-- **The log fan data from charts and chart neighbourhoods.** Given a log chart and a chart neighbourhood at every point, with local rings that are algebras over a base field `𝕜`, and finitely many generic points of log strata, the log fan data exist (`exists_logFanData_isRegular_cone`). -/
+theorem nonempty_logFanData_of_finite (hfin : {η : W | IsLogStratumPoint π η}.Finite) :
+    Nonempty (LogFanData W π) :=
+  let ⟨D, _⟩ := exists_logFanData_isRegular_cone 𝕜 N hfin (P := fun _ => False) fun _ h => h.elim
+  ⟨D⟩
 
 include 𝕜 in
 /-- **The log fan data of a quasi-compact log regular scheme** whose local rings are algebras over a base field `𝕜`, given a chart neighbourhood of every log chart. Pick a log chart at every point; its chart neighbourhoods give finitely many generic points of log strata (`finite_setOf_isLogStratumPoint_of_forall`), and then the log fan data (`nonempty_logFanData_of_finite`). -/
