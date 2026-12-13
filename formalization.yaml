@@ -108257,6 +108257,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R2, node: Statement C). Volume 10, Section 21.3, clearing a denominator keeps the witness 0: if b is a closest point of G^alg to w and q(b) = 0, then |D q(w) - c| = max(|c|, |D q(w)|) for D and c in G^alg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_reduced_of_mem_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, Theorem NT, the non-tight block, item NT-0, node: Statement C). Volume 10, Section 21.3, the reduced form: if x is not algebraic over L, every f in L(x) is p(x) / q(x) with p and q over L, q monic, p and q coprime and q(x) non-zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_coeff_eq_of_map_div_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, Theorem NT, the non-tight block, item NT-1, node: Statement C). Volume 10, Section 21.3, the core of Theorem NT: if L is in G, sigma maps L into G and fixes x, x is not algebraic over G, and sigma fixes p(x) / q(x) with q monic and p, q coprime over L, then sigma fixes every coefficient of p and q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.rank_le_of_nonTight
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, Theorem NT, the non-tight block, item NT-2, node: Statement C). Volume 10, Section 21.3, Theorem NT (a) and (b): if each s_i is a coefficient of the reduced form over L_i of an element fixed, with y_i, by every isometric automorphism fixing B and W(K) (from (N1) and (N2)), and each such automorphism maps L_i into a field G over which y_i is transcendental (from (N3)), then r <= n when the residues are independent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCocycle.exists_toBlocks₂₂
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, Theorem NT, the non-tight block, item NT-3, node: Statement C). Volume 10, Section 21.3, block restriction: a cocycle with values in the units of block matrices over T + Fin e whose upper right block vanishes for every g restricts to a cocycle on the lower right block II. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_div_mem_chartHensel_of_scaled_translation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, Theorem NT, the non-tight block, item NT-4, node: Statement C). Volume 10, Section 21.3, translation letters on a scaled coordinate: if g(u_i) = u_i + tau_i with u_i a unit of R and tau_i in H(C, a), g fixes the coefficients of c and the monomial coordinates, every D_n(c) / c(u) lies in R and c(u) = omega z^m, then g(omega) / omega lies in H(C, a). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.valueSpan
       kind: definition
       status: proved
