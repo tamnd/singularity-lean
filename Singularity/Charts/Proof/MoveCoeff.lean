@@ -35,6 +35,7 @@ namespace Singularity.Charts
 noncomputable section
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
+  {L : IntermediateField k (HahnSeries ℝ κ)}
 
 local notation "Ω" => HahnSeries ℝ κ
 
@@ -69,8 +70,6 @@ theorem coeffEquiv_eq_self_of_coeff_mem (τ : κ ≃ₐ[κ₀] κ) {x : HahnSeri
   rw [coeffEquiv_coeff]
   exact τ.commutes ⟨_, hx r⟩
 
-variable {L : IntermediateField k (HahnSeries ℝ κ)}
-
 /-- An isometry fixing a point maps its graded classes onto themselves. -/
 theorem mem_gradedStabilizer_of_comp_eq {P : IsoPoint L} {g : isometryGroup (κ := κ)}
     (hg : (g : Ω ≃+* Ω).toRingHom.comp P.1 = P.1) : g ∈ gradedStabilizer L P := by
@@ -82,7 +81,7 @@ theorem mem_gradedStabilizer_of_comp_eq {P : IsoPoint L} {g : isometryGroup (κ 
     rw [hh] at h'
     exact h'
   have hg' : ((g⁻¹ : isometryGroup (κ := κ)) : Ω ≃+* Ω).toRingHom.comp P.1 = P.1 := by
-    ext f
+    refine RingHom.ext fun f => ?_
     change (g : Ω ≃+* Ω).symm (P.1 f) = P.1 f
     rw [RingEquiv.symm_apply_eq]
     exact (DFunLike.congr_fun hg f).symm
