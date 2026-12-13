@@ -112437,6 +112437,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2c, c4). A finite connected subgroup is trivial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.frobeniusColon
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): for a subring M of a ring R of characteristic p, the ideal of the elements s with s^p a in M for every a in R.'
+    - name: Singularity.isGradedBy_frobeniusAdjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): for an injective map from R to a field with graded image and a finite family y with homogeneous images, the subring of the sums of g_c^p y^c has graded image, since (sum of b_l)^p is the sum of the b_l^p in characteristic p. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isGradedBy_frobeniusColon
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): for an injective map from R to a field with graded image and a subring M with graded image, the ideal of the s with s^p R in M has graded image, since the homogeneous parts of s^p d have the distinct weights p l + mu. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_basicOpen_frobeniusAdjoin_stalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): over an F-finite field, if homogeneous sections r on an affine open set with graded sections have germs at x that are a p-basis of the stalk (every germ is a sum of g_c^p r^c), then there is a homogeneous section t, a unit at x, such that the same holds at every point of D(t). The homogeneous p-basis of the stalk at x is a separate input. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.exists_isLocalPBasis_basicOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): over an F-finite field, homogeneous sections r on the chart at x of a torus stable open set whose germs at x are a p-basis of the stalk give a homogeneous section t, a unit at x, such that the images of r are a local p-basis (IsLocalPBasis) of the frame restricted to the torus stable open set D(t). The homogeneous p-basis of the stalk at x is a separate input. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.gaussTwist
       kind: definition
       status: proved
