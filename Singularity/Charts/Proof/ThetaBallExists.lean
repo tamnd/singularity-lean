@@ -149,7 +149,7 @@ noncomputable def translateHom (α : L →+* PowerSeries L) (π : S →+* Ω)
     show (hs 1).family.hsum = 1
     rw [(hs 1).hsum_eq_sum (s := {0}) fun e he => by
       rw [translateTerm_one, if_neg fun h => he (Finset.mem_singleton.2 h)],
-      Finset.sum_singleton, translateTerm_one, if_pos rfl]
+      Finset.sum_singleton, translateTerm_one, ite_eq_left rfl]
   map_mul' f g := by
     show (hs (f * g)).family.hsum = (hs f).family.hsum * (hs g).family.hsum
     rw [← HahnSeries.SummableFamily.hsum_mul]
