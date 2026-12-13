@@ -47,7 +47,7 @@ theorem IsNormalActionθ.exists_lt_move {p : ℕ} {L : IntermediateField k Ω} {
     {e D : ℕ} {ϑ : ℝ≥0} {Θ Θi : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)} {w : L}
     {letters : Set (Ω ≃+* Ω)} (h : IsNormalActionθ p L a e D ϑ Θ Θi w letters) :
     ∃ s : Fin e → Ω, (∀ i, absVal (s i) ≤ 1) ∧
-      ∃ f : L, ϑ * absVal (f : Ω) < absVal (Θ L.val.toRingHom s f - f) := by
+      ∃ f : L, ϑ * absVal (f : Ω) < absVal (Θ L.val.toRingHom s f - (f : Ω)) := by
   obtain ⟨s, hs, hn⟩ := h.nontrivial L.val.toRingHom ⟨RingEquiv.refl Ω, fun _ => rfl,
     fun _ => rfl, fun _ => rfl⟩
   simp only [PointNear, not_forall, not_le] at hn
@@ -90,7 +90,7 @@ structure HenselianFormθ (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → 
   /-- **E0, exact.** Patch `0` is the inclusion. -/
   gen_zero : ∀ f : chartHenselSubring C a, (gen ⟨0, m'_pos⟩ f : Ω) = f
   gen_a : ∀ j i (h : a i ∈ chartHenselSubring C a), (gen j ⟨a i, h⟩ : Ω) = a i
-  gen_near : ∀ j (f : chartHenselSubring C a), absVal ((gen j f : Ω) - f) < 1
+  gen_near : ∀ j (f : chartHenselSubring C a), absVal ((gen j f : Ω) - (f : Ω)) < 1
   gen_unit : ∀ j i (h : C.z i ∈ chartHenselSubring C a),
     (gen j ⟨C.z i, h⟩ : Ω) / C.z i ∈ patchRing (chartHenselSubring C' a) τ (δ j) ∧
       absVal ((gen j ⟨C.z i, h⟩ : Ω) / C.z i - 1) < 1
@@ -223,7 +223,7 @@ def ChartTowerθ.shrink {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω
   ϑ' := T.ϑ'
   eval := T.eval
   one_lt_ρ := h₁
-  ρ_mul_ν₀ := lt_of_le_of_lt (mul_le_mul_of_nonneg_right h (zero_le _)) T.ρ_mul_ν₀
+  ρ_mul_ν₀ := lt_of_le_of_lt (mul_le_mul_of_nonneg_right h zero_le) T.ρ_mul_ν₀
   r₀_lt_one := T.r₀_lt_one
   ϑ'_lt_one := T.ϑ'_lt_one
   ϑ_le := T.ϑ_le
