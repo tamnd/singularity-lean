@@ -112145,6 +112145,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). Two local contractions of the δ-Hensel closure of D that agree on D are equal. The proof shows that their equalizer is δ-Hensel closed, using the uniqueness of Hensel roots. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsNormalActionθ.exists_lt_move
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). The constant ϑ of a normal action is below the relative move of some value under the action at the inclusion, at a parameter of norm at most 1. This is the side condition ϑ < ρ_disp of the chart tower. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.goodθ
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Patch j is good at (π, s): patch 0 only at s = 0, and its denominator δ_j has absolute value 1 at τ ↦ π(ν₀) s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselianFormθ
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Exact Henselian formulas of a normal action Θ: patches gen j from H(C, a) into the patch ring of δ_j over H(C′, a) at a Gauss tuple τ, with patch 0 the inclusion, good sets that cover the closed unit polydisc over local contractions, specializations on good patches, and agreement with Θ up to ϑ over isometric points. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselianFormθ.good
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Patch j of the formulas H is good at (π, s). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselianFormθ₁
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). The Henselian formulas on (a, α) with normalizer 1 and radius 1, with α Gauss over L(a) and condition X1 in its weak form for the letters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ExactFormulasStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). H3 as a statement: start data and a normal action give the formulas HenselianFormθ₁ for some block constants α, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.DominatingChartExtension
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). The dominating chart extension as a statement: from HenselianFormθ₁ there is ρ₀ < 1 such that every ν in L with ρ₀ < |ν| < 1 is the normalizer of exact formulas of radius below 1 on the same chart with as many patches. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). A chart tower of a normal action Θ: an evaluation of H(C, a) over each local contraction π of H(C′, a) with |π(ν₀)| ≤ |ν₀| and each parameter of norm at most ρ, with 1 < ρ and ρ |ν₀| < 1, given by a patch and its specialization; a ball point over ball points, exact at s = 0, with E1 up to one constant below 1, and values in the closure of L(a)(s). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.shrink
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). A chart tower at a smaller radius in (1, ρ]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Θ3 as a statement: start data and a normal action give, for some block constants α, a chart tower on (a, α) of radius ρ with ρ r(F) < 1, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Dimension.leastSupport
       kind: definition
       status: proved
