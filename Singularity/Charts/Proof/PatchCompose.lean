@@ -39,7 +39,7 @@ namespace Singularity.Charts
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
 local notation "Ω" => HahnSeries ℝ κ
-local notation "𝒪" => (absVal (κ := κ)).integer
+local notation "𝒪" => Valuation.integer (absVal (κ := κ))
 
 /-! ### Uniqueness -/
 
