@@ -94,6 +94,7 @@ import Singularity.Frames.ConductorSheaf
 import Singularity.Frames.ConductorSupport
 import Singularity.Frames.Twist
 import Singularity.Frames.BlowupFrame
+import Singularity.Frames.BlowupFrameGraded
 import Singularity.Frames.BlowupTwist
 import Singularity.Frames.Descent
 import Singularity.Frames.Veronese
