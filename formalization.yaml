@@ -106504,15 +106504,15 @@ status:
     - name: Singularity.Model.DisplacementBound
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), fibre systems from universal fibres. (D) The displacement bound: with at least two fibre variables, some contractive fibre in a big isometric extension has a coefficient of Psi''(t_j) - eta(t_j) of absolute value at least |lambda|. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Model.UniversalFibreAttains
+      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), fibre systems from universal fibres. (D) The displacement bound: some contractive fibre in a big isometric extension has a coefficient of Psi''(t_j) - eta(t_j) of absolute value at least |lambda|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IntegralDisplacement
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), fibre systems from universal fibres. (Att) Attainment in one fibre variable: every universal fibre for a separating basis has a coefficient v of Psi(t_j) - eta(t_j) of absolute value at least |lambda| and some e at least 1 with the coefficient at (e+1) v at most the one at v. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Model.existsFibreSystem_of_split
+      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), fibre systems from universal fibres. (I) Integral displacement: every contractive fibre in a big isometric extension, in any number of variables, has every coefficient of Psi''(t_j) - eta(t_j) of absolute value at most |lambda|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsFibreSystem_of_leaf
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), fibre systems from universal fibres. Universal fibres, (D) for at least two fibre variables and (Att) for one fibre variable give ExistsFibreSystem. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), fibre systems from universal fibres. Universal fibres, (D) and (I) give ExistsFibreSystem: the coefficient from (D) moves into the universal fibre and has absolute value exactly |lambda| by (I). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HasTwistBL
       kind: definition
       status: proved
