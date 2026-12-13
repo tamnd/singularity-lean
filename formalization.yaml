@@ -103525,6 +103525,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). The push along u is isometric when the flow is norm-nonincreasing at c: |Q_u(f)| = |f| for every f in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_aeval_eq_gaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). The defining property of a Gauss tuple w of radii r over L, written with the Gauss norm: |G(w)| = ||G||_r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_aeval_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). A monomial w^d in a Gauss tuple w of radii r has absolute value r^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeff_polynomialAeval_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). For μ ≠ 0, the coefficient of p(Y^μ) at iμ is the coefficient of p at i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isGaussTuple_aeval_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). A monomial w^μ with μ ≠ 0 in a Gauss tuple w of radii r over L is a Gauss element of radius r^μ over L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.absVal_eval₂_boundaryPush_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). The bound |sum_m Q_u(G_m) w^m| ≤ ||G||_r over the push at the boundary, since Q_u is isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.gaussNorm_le_absVal_eval₂_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). For G over the local ring of the model and u = w^μ with μ ≠ 0, ||G||_r ≤ |sum_m Q_u(G_m) w^m|, by the leading term at a maximizer with least exponent in a direction of μ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.absVal_eval₂_boundaryPush
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). A Gauss tuple w of radii r over L stays a Gauss tuple of radii r over the image of the push at the boundary along u = w^μ, for μ ≠ 0 and r^μ < 1 at most the radius of the flow. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.exists_absVal_realize_eq
       kind: theorem
       status: proved
