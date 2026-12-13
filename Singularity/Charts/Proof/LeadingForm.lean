@@ -144,7 +144,7 @@ theorem IsRegularLocalChart.exists_eq_add_eval_isHomogeneous {L : IntermediateFi
   · rw [coeff_map]
     refine le_antisymm (absVal_le_one_of_mem_localRing hC.model.2.2.2 (P.coeff β).2) ?_
     by_contra hlt
-    exact hβ ((mem_maximalIdeal_localRing hC.model.2.2.2).mpr (not_le.mp hlt))
+    exact hβ ((mem_maximalIdeal_localRing hC.model.2.2.2 (hR := ‹_›)).mpr (not_le.mp hlt))
   · have h1 := congrArg Subtype.val hPh
     have h2 : φ (eval y P) = eval C.y (P.map φ) := by
       rw [eval₂_comp, ← eval_map]
