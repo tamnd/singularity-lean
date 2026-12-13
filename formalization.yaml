@@ -117074,7 +117074,7 @@ status:
     - name: Singularity.Charts.IsStartData.corank_pos
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ1, the start datum). Positive corank passes from a datum D to its start datum D₁, by IsStartData.corank_eq. Axioms: propext, Classical.choice, Quot.sound.
+      note: 'Milestone M5, issue #1435 (item Θ1, the start datum). Positive corank passes from a datum D to its start datum D₁, by IsStartData.corank_eq. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Dimension.orbitSubgroup
       kind: definition
       status: proved
