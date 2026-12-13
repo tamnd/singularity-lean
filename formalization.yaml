@@ -108865,6 +108865,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC4b). After the level step and a toric refinement making the remainder terms adapted, the remainder is an admissible shift of the new level coordinate, with no y part. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.divByMonic_pow_succ'
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). Dividing by Q^(j+1) is dividing by Q and then by Q^j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.qAdicDigit_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). The constant digit of the Q-adic expansion is the remainder by Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.qAdicDigit_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). The digits of P divided by Q are the digits of P shifted by one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.qAdicDigit_sum_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). Uniqueness of the Q-adic expansion: if each d_j has degree below deg Q, the digits of the sum of d_j Q^j over j < M are the d_j, and 0 from M on. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.qAdicDigit_eq_zero_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). Digit j of P vanishes when deg P < j deg Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.one_modByMonic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). For monic Q of positive degree, 1 mod Q is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_digit_mul_le_qAdicAbs
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). Every term of the truncated value, at any index, is at most the truncated value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_qAdicAbs_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). The truncated value is attained at some digit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.degree_sub_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). For monic A and B with d deg A = deg B, the difference B - A^d has lower degree than A^d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.divByMonic_pow_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). For monic A and B with d deg A = deg B, the quotient of B by A^d is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.qAdicDigit_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). The top digit of a monic B along a monic A of positive degree with d deg A = deg B is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.lifts_algebraMap_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). A polynomial with coefficients in L lifts to L[X]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.coeff_mem_of_lifts_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). A polynomial that lifts to L[X] has coefficients in L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.coeff_divByMonic_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). Dividing by a monic polynomial with coefficients in L keeps the coefficients in L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyChain.natDegree_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). Every polynomial of a key chain has positive degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyChain.absVal_digit_zero_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). The constant digit of Q_(i+1) along Q_i has the truncated value of Q_(i+1), by dominance for the quotient by Q_i and augmentation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyChain.absVal_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). With d = deg Q_(i+1) / deg Q_i, the power |Q_i(x)|^d is the truncated value of Q_(i+1), by dominance for Q_(i+1) - Q_i^d and augmentation. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.coeff_rename_equiv
       kind: theorem
       status: proved
