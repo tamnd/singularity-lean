@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Frames.Toric.ConeComplex
 import Singularity.Frames.Toric.ConeComplexExponents
+import Singularity.Frames.Toric.ConeComplexPrincipal
 import Singularity.Frames.Toric.ConeComplexRegular
 import Singularity.Frames.Toric.ConeComplexStar
 import Singularity.Frames.Toric.ConeComplexSupport
@@ -52,4 +53,5 @@ This folder proves the combinatorial theorems of toric resolution, Sections 6.4 
 * `ConeComplex.Subdivision.hasRegularSupport`: a regular projective subdivision of a complex
   gives a regular integral support function.
 * `ConeComplex.exists_regular_subdivision`, `ConeComplex.hasRegularExponents`: a complex of toric monoids has a projective subdivision by regular fans, hence compatible exponents with regular normal fans.
+* `ConeComplex.exists_regularExponents_principal`, `Toric.isRegular_monoidDual_of_addEquiv`: the exponents can be taken principal on the cells all of whose faces have regular cones, and a toric monoid isomorphic to `ℕ^m` has a regular dual cone.
 -/

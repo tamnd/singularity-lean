@@ -66,7 +66,7 @@ def IsUnifGradedTrivialAt (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → 
   ∃ θ : ℝ≥0, θ < 1 ∧ ∀ (Q Q' : Ω → Ω) (a' : Fin N → Ω), Moves L a g Q a' Q' →
     absVal (Q' f - Q f) ≤ θ * absVal f
 
-variable {L : IntermediateField k Ω} {α : L → PowerSeries L}
+variable {L : IntermediateField k (HahnSeries ℝ κ)} {α : L → PowerSeries L}
 
 /-- The coefficients of `α` lie in `L`. -/
 theorem seriesCoeff_mem (L : IntermediateField k Ω) (α : L → PowerSeries L) (e : ℕ) (f : Ω) :
@@ -91,7 +91,8 @@ theorem absVal_axisTerm_lt {ρ : ℝ≥0} (hρ : IsNormNonincreasingAt L α ρ) 
   exact (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ zero_le hb e) zero_le).trans_lt
     (lt_of_le_of_ne hle hne)
 
-variable {R : Set Ω} {z : Ω} {N : ℕ} {a : Fin N → Ω} {i₀ : Fin N} {Φ : Ω ≃+* Ω}
+variable {R : Set (HahnSeries ℝ κ)} {z : HahnSeries ℝ κ} {N : ℕ} {a : Fin N → HahnSeries ℝ κ}
+  {i₀ : Fin N} {Φ : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
 
 /-- **The axis letter moves strictly.** For a family `α` that is not tight at `ρ`, with `|z| ≤ ρ`
 and `|a_{i₀}| ≤ 1`, the letter moves each `0 ≠ f ∈ R ∩ L` by less than `|f|`. -/
@@ -127,7 +128,7 @@ theorem moves_refl (L : IntermediateField k Ω) (a : Fin N → Ω) (g : Ω ≃+*
     Moves L a g id a g :=
   ⟨RingEquiv.refl _, fun _ => rfl, fun _ _ => rfl, fun _ => rfl, fun _ _ => rfl⟩
 
-variable {g : Ω ≃+* Ω} {f f₁ f₂ : Ω}
+variable {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} {f f₁ f₂ : HahnSeries ℝ κ}
 
 /-- Uniform graded triviality at `f ∈ L` is the bound `|g f - f| ≤ θ |f|` with `θ < 1`: a move
 `Moves L a g Q a' Q'` acts on `L` as `j` and `j ∘ g` with `j` isometric. -/
@@ -224,7 +225,7 @@ theorem exists_isUnifGradedTrivialAt_finset {S : Finset Ω}
   exact ⟨S.sup θ, (Finset.sup_lt_iff (by simp)).2 hθ, fun f hf Q Q' a' hm =>
     (hθf f hf Q Q' a' hm).trans (mul_le_mul_of_nonneg_right (Finset.le_sup hf) zero_le)⟩
 
-variable {M : ℕ} (c : Fin M → Ω)
+variable {M : ℕ} (c : Fin M → HahnSeries ℝ κ)
 
 /-- **Graded triviality on `R`.** The letter of a non-tight family is uniformly graded trivial at
 each `f ∈ R ∩ L`, over every field `L'` containing `f` and every tuple `c`. -/
