@@ -6823,6 +6823,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F41 (Lemma CK) of the plan for the proof of Statement F. For a function field over an F-finite field and a valuation trivial on the constants, a graded p-basis t_0, ..., t_(s-1) has e''(v) + pdeg of the residue field at most s.'
+    - name: Singularity.Model.StateFrame.ratRank_add_residueTrdeg_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 (Lemma CK) of the plan for the proof of Statement F. Over a perfect field, a state frame t_0, ..., t_(n-1) whose graded part has s < n members gives rr(v) + s(v) < trdeg_k K, the hypothesis of SeparatingFlowOver.'
     - name: Singularity.RatFuncTranslation.derivY_algebraMap
       kind: theorem
       status: proved
