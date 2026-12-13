@@ -52,7 +52,7 @@ noncomputable def scaledResiduePoly (L : IntermediateField k Ω) (α : L → Pow
 theorem coeff_scaledResiduePoly {f : HahnSeries ℝ κ} {N e : ℕ} (he1 : 1 ≤ e) (heN : e ≤ N) :
     (scaledResiduePoly L α v f N).coeff e = residue (v ^ e * seriesCoeff L α e f) := by
   classical
-  rw [scaledResiduePoly, Polynomial.finset_sum_coeff]
+  rw [scaledResiduePoly, Polynomial.finsetSum_coeff]
   simp only [Polynomial.coeff_C_mul_X_pow]
   rw [Finset.sum_ite_eq]
   exact ite_eq_left (Finset.mem_Icc.2 ⟨he1, heN⟩)
@@ -67,7 +67,7 @@ theorem scaledResiduePoly_ne_zero {f : HahnSeries ℝ κ} {N e : ℕ} (he1 : 1 �
 theorem eval_scaledResiduePoly {f : HahnSeries ℝ κ} {N : ℕ} (x : κ) :
     (scaledResiduePoly L α v f N).eval x =
       ∑ e ∈ Finset.Icc 1 N, residue (v ^ e * seriesCoeff L α e f) * x ^ e := by
-  simp only [scaledResiduePoly, Polynomial.eval_finset_sum, Polynomial.eval_mul,
+  simp only [scaledResiduePoly, Polynomial.eval_finsetSum, Polynomial.eval_mul,
     Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
 
 namespace IsFlowTranslate
@@ -105,8 +105,8 @@ theorem absVal_sub_lt_one (ht : IsFlowTranslate L α S v c Z π π')
     (hnv : ∀ e, 1 ≤ e → absVal (co e : Ω) < 1) : absVal (π' f - π f) < 1 :=
   ht.absVal_sub_lt_of_terms hα0 hf co hco one_pos fun e he => by
     rw [map_mul, map_pow]
-    exact mul_lt_one_of_nonneg_of_lt_one_left zero_le (hπ.absVal_map_lt_one (hnv e he))
-      (pow_le_one₀ zero_le hc)
+    exact (mul_le_of_le_one_right zero_le (pow_le_one₀ zero_le hc)).trans_lt
+      (hπ.absVal_map_lt_one (hnv e he))
 
 /-- **An invisible translate keeps the coordinates.** For `|c| ≤ 1`, if the scaled coefficients of positive degree of a coordinate `z_i ∈ S ∩ L`, divided by `z_i`, lie in `S` and have absolute value less than `1`, the translate of a ball point moves `z_i` by less than `|z_i|`. -/
 theorem absVal_sub_coord_lt (ht : IsFlowTranslate L α S v c Z π π')
@@ -162,7 +162,7 @@ theorem absVal_sub_eq_one (ht : IsFlowTranslate L α S v c Z π π')
   have hle : ∀ e, absVal (π (co e)) ≤ 1 := fun e => hπ.absVal_map_le_one (hS1 _ (co e).2)
   have hsupp : {e | (s e).coeff 0 ≠ 0} ⊆ ↑(Finset.Icc 1 N) := by
     intro e he
-    simp only [Set.mem_setOf_eq] at he
+    simp only [Set.mem_ofPred_eq] at he
     rw [Finset.coe_Icc, Set.mem_Icc]
     rcases eq_or_ne e 0 with rfl | he0
     · rw [hs0, HahnSeries.coeff_zero] at he
