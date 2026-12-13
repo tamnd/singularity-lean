@@ -80,9 +80,9 @@ theorem exists_henselizationIn_eq_of_corank_eq_zero {F E : IntermediateField k (
       fun y hy => isAlgebraic_of_mem_of_relfinrank_ne_zero hE hfin (hKE hy)
     have hr : (ratRank F).toNat ≤ (ratRank K).toNat :=
       Cardinal.toNat_le_toNat (ratRank_mono hFK) hrK
-    have hs : (residueTrdeg F).toNat ≤ (residueTrdeg K).toNat :=
+    have hs : (Charts.residueTrdeg F).toNat ≤ (Charts.residueTrdeg K).toNat :=
       Cardinal.toNat_le_toNat (residueTrdeg_mono hFK) hsK
-    have ht : (Algebra.trdeg k K).toNat = (ratRank F).toNat + (residueTrdeg F).toNat := by
+    have ht : (Algebra.trdeg k K).toNat = (ratRank F).toNat + (Charts.residueTrdeg F).toNat := by
       rw [htr, trdeg_eq_of_corank_eq_zero hF h0, Cardinal.toNat_natCast]
     rw [corank, ht]
     omega
@@ -95,7 +95,8 @@ theorem exists_henselizationIn_eq_of_corank_eq_zero {F E : IntermediateField k (
     have h := congrArg (fun z : L => (z : HahnSeries ℝ κ)) (b.sum_repr ⟨y, hy⟩)
     simp only [IntermediateField.coe_sum, IntermediateField.coe_smul] at h
     rw [← h]
-    refine Subfield.sum_mem _ fun i _ => ?_
+    refine sum_mem fun i _ => ?_
+    rw [Algebra.smul_def, IntermediateField.algebraMap_apply]
     exact (henselizationIn K).mul_mem (hHK (b.repr ⟨y, hy⟩ i).2)
       (le_henselizationIn K (hbK i))
 
