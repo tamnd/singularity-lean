@@ -114,9 +114,10 @@ theorem span_prod_pow_le_of_sub_mem {y y' : ι → K}
   have hone : (1 : K) ∈ M := Submodule.subset_span ⟨fun _ => ⟨0, hp.pos⟩, by simp⟩
   have hS : ∀ c ∈ (frobenius K p).fieldRange, c ∈ M := fun c hc => by
     have h1 := M.smul_mem (⟨c, hc⟩ : (frobenius K p).fieldRange) hone
-    rwa [Subfield.smul_def, mul_one] at h1
+    rwa [Subfield.smul_def, smul_eq_mul, mul_one] at h1
   have hy : ∀ i, y i ∈ M := fun i => Submodule.subset_span
     ⟨fun l => if l = i then ⟨1, hp.one_lt⟩ else ⟨0, hp.pos⟩, by
+      dsimp only
       rw [Finset.prod_eq_single i (fun l _ hl => by simp [hl]) (by simp)]
       simp⟩
   have hy' : ∀ i, y' i ∈ M := fun i => by
@@ -160,7 +161,7 @@ namespace Polydisc
 section Orthogonal
 
 variable {P σ : Type*} [Field P] {w : Valuation P ℝ≥0} {p : ℕ} [Fact p.Prime] [CharP P p]
-  [Fintype σ]
+  [Fintype σ] [DecidableEq σ]
 
 omit [Fact p.Prime] [CharP P p] in
 /-- A sum `∑_α B_α^p Y^α` of bounded `B_α` is bounded. -/
@@ -170,7 +171,7 @@ theorem isUnitBounded_sum_pow_mul_prod_X_pow {B : (σ → Fin p) → MvPowerSeri
   have h : ∑ α, B α ^ p * ∏ i, (X i : MvPowerSeries σ P) ^ (α i : ℕ) ∈ unitBounded σ w :=
     Subring.sum_mem _ fun α _ => Subring.mul_mem _ (Subring.pow_mem _ (hB α) p)
       (Subring.prod_mem _ fun i _ => Subring.pow_mem _ (Polydisc.isUnitBounded_X i) _)
-  exact h
+  exact mem_gaussBounded.1 h
 
 /-- **The variables are orthogonal for the sup norm.** The sup norm of `∑_α B_α^p Y^α`, over the
 exponents `α` below `p`, is at least `|B_β|^p` for each `β`: its coefficient at `p u + β` is the
@@ -189,8 +190,8 @@ theorem unitNorm_pow_le_sum_pow_mul_prod_X_pow {B : (σ → Fin p) → MvPowerSe
       ext s
       simp [N, quotExp, Nat.mul_div_cancel' (hK s)]
     have h := hG.coeff_le (p • N + finExponent β)
-    rw [map_sum, Finset.sum_eq_single β (fun α _ hα => by rw [coeff_pow_mul_prod_X_pow, if_neg hα])
-      (fun h => absurd (Finset.mem_univ β) h), coeff_pow_mul_prod_X_pow, if_pos rfl,
+    rw [map_sum, Finset.sum_eq_single β (fun α _ hα => by rw [coeff_pow_mul_prod_X_pow, ite_eq_right hα])
+      (fun h => absurd (Finset.mem_univ β) h), coeff_pow_mul_prod_X_pow, ite_eq_left rfl,
       map_pow] at h
     rw [hKN, coeff_smul_pow, map_pow]
     exact h
@@ -219,7 +220,8 @@ theorem coe_boundedFracVal_algebraMap (f : unitBounded σ w) :
 /-- A bounded series of sup norm at most `1` has extended sup norm at most `1`. -/
 theorem boundedFracVal_algebraMap_le_one {f : MvPowerSeries σ P} (hf : IsUnitBounded w f)
     (hf1 : unitNorm w f ≤ 1) :
-    boundedFracVal σ w (algebraMap _ (FractionRing (unitBounded σ w)) ⟨f, hf⟩) ≤ 1 := by
+    boundedFracVal σ w (algebraMap _ (FractionRing (unitBounded σ w))
+      (⟨f, hf⟩ : unitBounded σ w)) ≤ 1 := by
   rw [← NNReal.coe_le_coe, coe_boundedFracVal_algebraMap, NNReal.coe_one]
   exact hf1
 
@@ -228,7 +230,8 @@ field of the bounded series, for the extended sup norm. It is `0` on series of s
 `1`. -/
 def resBounded (f : MvPowerSeries σ P) (hf : IsUnitBounded w f) :
     LargeField.ResidueField (boundedFracVal σ w) :=
-  LargeField.res _ (algebraMap (unitBounded σ w) (FractionRing (unitBounded σ w)) ⟨f, hf⟩)
+  LargeField.res _
+    (algebraMap (unitBounded σ w) (FractionRing (unitBounded σ w)) (⟨f, hf⟩ : unitBounded σ w))
 
 /-- The residue does not depend on the proof of boundedness. -/
 theorem resBounded_congr {f g : MvPowerSeries σ P} (h : f = g) (hf : IsUnitBounded w f)
@@ -272,14 +275,17 @@ theorem resBounded_C (c : P) (hc : IsUnitBounded w (C c : MvPowerSeries σ P)) :
   rw [resConst, LargeField.resMap_res]
   rfl
 
+omit [Fintype σ] in
 /-- The bounded series have characteristic `p`. -/
 theorem charP_unitBounded (p : ℕ) [CharP P p] : CharP (unitBounded σ w) p :=
   charP_of_injective_ringHom (constBounded σ w).injective p
 
+omit [Fintype σ] in
 /-- The fraction field of the bounded series has characteristic `p`. -/
 theorem charP_boundedFrac (p : ℕ) [CharP P p] : CharP (FractionRing (unitBounded σ w)) p :=
   have := charP_unitBounded (σ := σ) (w := w) p
-  charP_of_injective_algebraMap (IsFractionRing.injective _ _) p
+  charP_of_injective_algebraMap
+    (IsFractionRing.injective (unitBounded σ w) (FractionRing (unitBounded σ w))) p
 
 /-- The residue field `E_Y` has characteristic `p`. -/
 instance charP_boundedResidue {p : ℕ} [Fact p.Prime] [CharP P p] :
@@ -294,33 +300,31 @@ variables, with exponents below `p`, are linearly independent over the `p`-th po
 theorem linearIndependent_resBounded_X :
     LinearIndependent (frobenius (LargeField.ResidueField (boundedFracVal σ w)) p).fieldRange
       (fun α : σ → Fin p => ∏ i,
-        resBounded (X i : MvPowerSeries σ P) (Polydisc.isUnitBounded_X i) ^ (α i : ℕ)) := by
+        resBounded (w := w) (X i : MvPowerSeries σ P) (Polydisc.isUnitBounded_X i) ^ (α i : ℕ)) := by
   classical
   have hp := (Fact.out : p.Prime)
   set v := boundedFracVal σ w
   set O := v.valuationSubring
   set ι := algebraMap (unitBounded σ w) (FractionRing (unitBounded σ w))
-  have hY : ∀ i, v (ι ⟨X i, Polydisc.isUnitBounded_X i⟩) ≤ 1 := fun i =>
+  let xb : σ → unitBounded σ w := fun i => ⟨X i, Polydisc.isUnitBounded_X i⟩
+  have hY : ∀ i, v (ι (xb i)) ≤ 1 := fun i =>
     boundedFracVal_algebraMap_le_one _ (unitNorm_X i).le
   refine Fintype.linearIndependent_iff.mpr fun g hg β => ?_
   choose e he using fun α => RingHom.mem_fieldRange.mp (g α).2
-  choose c hc1 hc using fun α => LargeField.exists_res_eq v (e α)
+  choose c hc1 hc using fun α => LargeField.exists_res_eq (e α)
   let c' : (σ → Fin p) → O := fun α => ⟨c α, (Valuation.mem_valuationSubring_iff _ _).2 (hc1 α)⟩
-  let Y' : σ → O := fun i => ⟨ι ⟨X i, Polydisc.isUnitBounded_X i⟩,
-    (Valuation.mem_valuationSubring_iff _ _).2 (hY i)⟩
+  let Y' : σ → O := fun i => ⟨ι (xb i), (Valuation.mem_valuationSubring_iff _ _).2 (hY i)⟩
   set S : O := ∑ α, c' α ^ p * ∏ i, Y' i ^ (α i : ℕ)
   have hres : IsLocalRing.residue O S = 0 := by
-    have h1 : ∀ α, IsLocalRing.residue O (c' α) = e α := fun α => by
-      rw [← LargeField.res_coe]
-      exact hc α
+    have h1 : ∀ α, IsLocalRing.residue O (c' α) = e α := fun α =>
+      (LargeField.res_coe (c' α)).symm.trans (hc α)
     have h2 : ∀ i, IsLocalRing.residue O (Y' i) =
-        resBounded (X i : MvPowerSeries σ P) (Polydisc.isUnitBounded_X i) := fun i => by
-      rw [← LargeField.res_coe]
-      rfl
+        resBounded (X i : MvPowerSeries σ P) (Polydisc.isUnitBounded_X i) := fun i =>
+      (LargeField.res_coe (Y' i)).symm
     simp only [S, map_sum, map_mul, map_pow, map_prod, h1, h2]
     rw [← hg]
     refine Finset.sum_congr rfl fun α _ => ?_
-    rw [Subfield.smul_def, ← he α, frobenius_def]
+    rw [Subfield.smul_def, ← he α, frobenius_def, smul_eq_mul]
   have hs : v (S : FractionRing (unitBounded σ w)) < 1 := by
     have h := (LargeField.res_eq_zero_iff ((Valuation.mem_valuationSubring_iff _ _).1 S.2)).1
     rw [LargeField.res_coe] at h
@@ -328,21 +332,21 @@ theorem linearIndependent_resBounded_X :
   obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples (nonZeroDivisors (unitBounded σ w))
     Finset.univ c
   choose a ha using fun α => hb α (Finset.mem_univ α)
-  set T : unitBounded σ w := ∑ α, a α ^ p * ∏ i, (⟨X i, Polydisc.isUnitBounded_X i⟩ :
-    unitBounded σ w) ^ (α i : ℕ)
+  set T : unitBounded σ w := ∑ α, a α ^ p * ∏ i, xb i ^ (α i : ℕ)
   have hT : ι T = ι b ^ p * (S : FractionRing (unitBounded σ w)) := by
-    simp only [T, S, map_sum, Finset.mul_sum, map_mul, map_pow, map_prod, ha]
+    simp only [T, S, map_sum, map_mul, map_pow, map_prod, AddSubmonoidClass.coe_finsetSum,
+      MulMemClass.coe_mul, SubmonoidClass.coe_pow, SubmonoidClass.coe_finsetProd, Finset.mul_sum]
     refine Finset.sum_congr rfl fun α _ => ?_
-    simp only [c', Y', AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul,
-      SubmonoidClass.coe_pow, SubmonoidClass.coe_finset_prod, Algebra.smul_def]
+    rw [ha α, Algebra.smul_def]
+    simp only [c', Y']
     ring
   have hT1 : (T : MvPowerSeries σ P) =
       ∑ α, (a α : MvPowerSeries σ P) ^ p * ∏ i, (X i : MvPowerSeries σ P) ^ (α i : ℕ) := by
-    simp only [T, AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
-      SubmonoidClass.coe_finset_prod]
+    simp only [T, xb, AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
+      SubmonoidClass.coe_finsetProd]
   have hA : v (ι (a β)) ^ p ≤ v (ι T) := by
     have h := unitNorm_pow_le_sum_pow_mul_prod_X_pow (w := w)
-      (B := fun α => (a α : MvPowerSeries σ P)) (fun α => (a α).2) β
+      (B := fun α => (a α : MvPowerSeries σ P)) (fun α => mem_gaussBounded.1 (a α).2) β
     rw [← hT1, ← coe_boundedFracVal_algebraMap, ← coe_boundedFracVal_algebraMap] at h
     exact_mod_cast h
   have hb0 : v (ι (b : unitBounded σ w)) ≠ 0 := by
@@ -353,7 +357,7 @@ theorem linearIndependent_resBounded_X :
     (le_of_mul_le_mul_left hA (pow_pos (pos_iff_ne_zero.mpr hb0) p)).trans_lt hs
   have hc0 : e β = 0 := by
     rw [← hc β, LargeField.res_eq_zero_iff (hc1 β)]
-    exact (pow_lt_one_iff_of_nonneg (zero_le _) hp.ne_zero).1 hlt
+    exact (pow_lt_one_iff_of_nonneg (v (c β)).2 hp.ne_zero).1 hlt
   apply Subtype.ext
   rw [← he β, hc0, map_zero, ZeroMemClass.coe_zero]
 
