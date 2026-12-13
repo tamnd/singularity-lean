@@ -108789,6 +108789,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, S1e, (Col-h) from (Sep_h): if L lies in the henselization of E(z''''), every frame axis lies in the henselization of L, E is contained in C and g maps the henselization of L onto itself, then g(z''''_i) lies in the henselization of C(z'''') for every i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsTaylorAt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, Taylor maps at a non-tight axis, node: Statement C). Volume 10, Section 21.3, a Taylor map at x over L on a field F: a ring map tau from F to Omega[[Y]] with tau(c) = c for c in L and tau(x) = x + Y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTuple_ringHom_ext
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, Taylor maps at a non-tight axis, node: Statement C). Volume 10, Section 21.3, two ring maps out of L(z) into a commutative ring that agree on L and on every z_j are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsTaylorAt.apply_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, Taylor maps at a non-tight axis, node: Statement C). Volume 10, Section 21.3, T1b: two Taylor maps at x over L agree on L(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PowerSeries.eq_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, Taylor maps at a non-tight axis, node: Statement C). Volume 10, Section 21.3, T1c: two roots in Omega[[Y]] of a polynomial P with the same constant term are equal when P'' at the first has non-zero constant term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsTaylorAt.constantCoeff_eq_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, Taylor maps at a non-tight axis, node: Statement C). Volume 10, Section 21.3, a Taylor map at x over L has the identity as its constant term on L(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsTaylorAt.constantCoeff_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, Taylor maps at a non-tight axis, node: Statement C). Volume 10, Section 21.3, T1d: on L(x)(z), a Taylor map whose constant term is z_j at every z_j has the identity as its constant term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isTaylorAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, Taylor maps at a non-tight axis, node: Statement C). Volume 10, Section 21.3, T1a: if x is not in G^alg there is a Taylor map on G(x), q(x) going to q(x + Y), and its constant term is the identity. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsExchangeCore
       kind: structure
       status: proved
