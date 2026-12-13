@@ -131,11 +131,11 @@ theorem exists_coords_of_orderP_at (hsc : IsSphericallyComplete w)
   have hTT' : compFamily w T T' = fun m => X m := by
     rw [hT'def, compFamily_pointShift hsc hT.1 hT.2.1]
     ext1 m
-    simp [hTdef, pointShift]
+    simp [pointShift]
   have hT'T : compFamily w T' T = fun m => X m := by
     rw [hTdef, compFamily_pointShift hsc hT'.1 hT'.2.1]
     ext1 m
-    simp [hT'def, pointShift]
+    simp [pointShift]
   have hτi : ∀ m, HasIntegralCoeffs w (τ m) := hτ.1
   -- the conjugate `τ' = T⁻¹ ∘ τ ∘ T`
   set τ' := compFamily w T (compFamily w τ T') with hτ'def
@@ -154,7 +154,7 @@ theorem exists_coords_of_orderP_at (hsc : IsSphericallyComplete w)
       ← hπ, sub_eq_add_neg]
     congr 2
     ext1 m
-    simp [hTdef, pointShift]
+    simp [pointShift]
   -- the displacement of `τ'` is at most `|π|`
   have hdisp' : displacementNorm w τ' ≤ w π := by
     refine Real.iSup_le (fun m => unitNorm_le_of_forall_le (w π).2 fun u => ?_) (w π).2
@@ -212,19 +212,22 @@ theorem exists_coords_of_orderP_at (hsc : IsSphericallyComplete w)
   have hU : IsUnitPolydiscAutomorphism w U := hT'.compFamily hsc hV'
   have hτU : ∀ m, comp w τ (U m) = comp w T' (comp w τ' (V' m)) := fun m => by
     change comp w τ (comp w T' (V' m)) = _
-    rw [← hτ.comp_compFamily hsc hT' (hV'.1 m).isUnitBounded, hconj,
-      hT'.comp_compFamily hsc hτ' (hV'.1 m).isUnitBounded]
+    rw [← IsUnitPolydiscAutomorphism.comp_compFamily hsc hτ hT'
+        (HasIntegralCoeffs.isUnitBounded (hV'.1 m)), hconj,
+      IsUnitPolydiscAutomorphism.comp_compFamily hsc hT' hτ'
+        (HasIntegralCoeffs.isUnitBounded (hV'.1 m))]
   have hτC : ∀ c : P, comp w τ (C c) = C c := comp_C hsc hτi hτ.2.1
-  refine ⟨fun m => U m - C (constantCoeff (U m)), hU.sub_constantCoeff, fun m => by simp,
+  refine ⟨fun m => U m - C (constantCoeff (U m)), IsUnitPolydiscAutomorphism.sub_constantCoeff hU,
+    fun m => by simp,
     ?_, fun c hc => ?_⟩
-  · rw [comp_sub hsc hτi hτ.2.1 (hU.1 a₀).isUnitBounded
+  · rw [comp_sub hsc hτi hτ.2.1 (HasIntegralCoeffs.isUnitBounded (hU.1 a₀))
       (isUnitBounded_of_le (C := 1) (hasIntegralCoeffs_C (hU.2.1 a₀).le)), hτC, hτU, hV'a,
-      comp_add hsc hT'.1 hT'.2.1 (hV'.1 a₀).isUnitBounded
+      comp_add hsc hT'.1 hT'.2.1 (HasIntegralCoeffs.isUnitBounded (hV'.1 a₀))
         (isUnitBounded_of_le (C := w π) fun u => by rw [coeff_C]; split_ifs <;> simp),
       comp_C hsc hT'.1 hT'.2.1]
     change comp w T' (V' a₀) + C π - _ = comp w T' (V' a₀) - _ + C π
     ring
-  · rw [comp_sub hsc hτi hτ.2.1 (hU.1 c).isUnitBounded
+  · rw [comp_sub hsc hτi hτ.2.1 (HasIntegralCoeffs.isUnitBounded (hU.1 c))
       (isUnitBounded_of_le (C := 1) (hasIntegralCoeffs_C (hU.2.1 c).le)), hτC, hτU, hV'b c hc]
     rfl
 
