@@ -11,13 +11,7 @@ import Singularity.Frames.StableBasicOpen
 
 For Statement P (node SG0V10110G), item PC.9, on issue #1432. Let `A` be a link frame over an F-finite field `k` of characteristic `p`, `V` an affine open set of `X` with graded sections, and `r` a family of homogeneous sections on `V` whose germs at `x` are a `p`-basis of the stalk at `x`: every germ at `x` is a sum `∑_c g_c^p r^c` over `c ∈ {0, …, p - 1}^n`. Then there is a homogeneous section `t` on `V`, a unit at `x`, such that the germs of `r` are a `p`-basis in this sense at every point of `D(t)`. So `r` is a local `p`-basis (`LinkFrame.IsLocalPBasis`) of the torus stable open set `D(t)`.
 
-Let `R` be the ring of sections on `V` and `M = R^p[r]` the subring of the sums `∑_c g_c^p r^c`. The proof has three steps.
-
-* The image of `M` in the function field is graded, since the `r^c` are homogeneous and `(∑ b_ℓ)^p = ∑ b_ℓ^p` in characteristic `p`. So is the image of the ideal `𝔟` of the `s` with `s^p R ⊆ M`: the homogeneous parts of `s^p a` have distinct weights `pℓ + μ`.
-* `R` is a finite module over `R^p`, since `k` is F-finite. For each of finitely many generators `a`, the stalk condition at `x` writes `w^p a ∈ M` for a section `w` that is a unit at `x`. The product of these `w` lies in `𝔟` and is a unit at `x`, so a homogeneous `t ∈ 𝔟` is a unit at `x` (`LinkFrame.exists_homogeneous_mem_basicOpen`).
-* At a point `z` of `D(t)`, a germ is `a / v` with `v` a unit at `z`, and `a / v = (v t)^(-p) t^p a v^(p - 1)` with `t^p a v^(p - 1) ∈ M`.
-
-That the stalk at `x` has a homogeneous `p`-basis `r` at a regular point is a separate input.
+Let `R` be the ring of sections on `V` and `M = R^p[r]`. The images of `M` and of the ideal `𝔟` of the `s` with `s^p R ⊆ M` in the function field are graded, since `(∑ b_ℓ)^p = ∑ b_ℓ^p` and the homogeneous parts of `s^p a` have the distinct weights `pℓ + μ`. As `k` is F-finite and `X` is of finite type over `k`, `R` is a finite module over `R^p` (`finite_frobeniusPushforward_sections`). Clearing denominators at `x` for finitely many generators gives an `s ∈ 𝔟` that is a unit at `x`, hence a homogeneous `t ∈ 𝔟` that is a unit at `x` (`LinkFrame.exists_homogeneous_mem_basicOpen`). At `z ∈ D(t)` a germ is `a / v = (v t)^(-p) t^p a v^(p - 1)` with `t^p a v^(p - 1) ∈ M`. That the stalk at `x` has such a homogeneous `p`-basis `r` is a separate input.
 
 ## Main definitions
 
@@ -152,7 +146,7 @@ namespace LinkFrame
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k} {p : ℕ} [Fact p.Prime] [CharP k p]
 
-/-- **A `p`-basis of a stalk spreads to a basic open set** (item PC.9). Let `k` be F-finite, `V` an affine open set with graded sections and `r` homogeneous sections on `V` whose germs at `x` are a `p`-basis of the stalk: every germ at `x` is `∑_c g_c^p r^c`. Then there is a homogeneous section `t` on `V`, a unit at `x`, such that the same holds at every point of `D(t)`. -/
+/-- **A `p`-basis of a stalk spreads to a basic open set** (item PC.9). Let `k` be F-finite, `V` an affine open set with graded sections and `r` homogeneous sections on `V` whose germs at `x` are a `p`-basis of the stalk: every germ at `x` is `∑_c g_c^p r^c`. Then there is a homogeneous section `t` on `V`, a unit at `x`, such that the same holds at every point of `D(t)`. The finitely many generators whose denominators are cleared at `x` exist because `k` is F-finite and `X` is of finite type over `k`, so `R` is finite over `R^p`. -/
 theorem exists_basicOpen_frobeniusAdjoin_stalk (hk : IsFFiniteField k p) (V : A.X.affineOpens)
     {x : A.X} (hx : x ∈ (V : A.X.Opens))
     (hV : IsGradedBy A.weight (sectionsToFunctionField (V : A.X.Opens) x hx).range.toAddSubgroup)
