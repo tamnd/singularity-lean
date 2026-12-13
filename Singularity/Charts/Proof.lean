@@ -156,6 +156,7 @@ import Singularity.Charts.Proof.BallPointHensel
 import Singularity.Charts.Proof.DeltaHensel
 import Singularity.Charts.Proof.ThetaInterface
 import Singularity.Charts.Proof.ThetaStart
+import Singularity.Charts.Proof.ThetaTower
 import Singularity.Charts.Proof.ThetaWindow
 
 /-!
@@ -317,5 +318,6 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.DeltaHensel`: the `δ`-Hensel closure and local contractions (part I of the patch base of route Θ). A local contraction is a ring hom into `Ω` that keeps the closed and the open unit ball. The `δ`-Hensel closure of `D` holds the inverses of its `δ`-units and the Hensel roots with a `δ`-unit derivative at the approximate root; the patch ring is the `δ(τ)`-Hensel closure of `S[τ]`. Two local contractions out of a Hensel closure or a `δ`-Hensel closure that agree on `D` are equal.
 * `Singularity.Charts.Proof.ThetaInterface`: points and letters for route Θ. A point of `L` is a ring hom `L →+* Ω`; `PointNear` is relative nearness of two points with an explicit constant, `LetterMoves` is the action of a letter on points through `Moves`, `coeffEquiv` is the coefficientwise action of an automorphism of `κ` on `Ω`, and `IsCoeffBase` is an algebraically closed subfield of `κ` that holds every coefficient of `L` and of `a`.
 * `Singularity.Charts.Proof.ThetaStart`: start data and the normal action of route Θ. `IsStartData` is the output of Θ1: a formal flow `F` with positive radius, its start family, three new variables Gauss with radii `r(F)`, `c`, `c` where no positive power of `c` is an integer power of `r(F)`, and the start datum `Datum.withStart`. `IsNormalActionθ` is the output of Θ2, the normal action (L1) in the correspondence form. `StartFamilyStep`, `StartReductionStep` and `NormalActionStep` state the pieces.
+* `Singularity.Charts.Proof.ThetaTower`: Henselian formulas and the chart tower of route Θ. `HenselianFormθ` gives exact formulas of a normal action on patches, each a ring hom into the patch ring of its denominator, with good sets that cover the unit polydisc over local contractions and agree with the action over isometric points. `HenselianFormθ₁` adds the block constants and condition X1. `ChartTowerθ` evaluates the Henselian chart ring at parameters of norm up to `ρ > 1`. `ExactFormulasStep`, `DominatingChartExtension` and `ChartTowerStep` state the pieces.
 * `Singularity.Charts.Proof.ThetaWindow`: the window of the start datum of route Θ. For `0 < r < 1` some `c ∈ (0, 1)` has no positive power equal to an integer power of `r`; then the values `r ^ m c ^ n` meet every interval `(ρ', 1)`, so the field of the start datum has an element `ν` with `ρ' < |ν| < 1`.
 -/
