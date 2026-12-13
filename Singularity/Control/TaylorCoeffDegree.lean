@@ -111,7 +111,7 @@ theorem taylorCoeffIdealLE_eq_span_generators (s : Set R) (n : ℕ) :
       classical
       rw [smul_eq_mul, map_mul, coeff_mul]
       refine Ideal.sum_mem _ fun q hq => Ideal.mul_mem_left _ _ (hx q.2 (le_trans ?_ hd))
-      rw [← Finset.mem_antidiagonal.mp hq, Finsupp.degree_add]
+      rw [← Finset.mem_antidiagonal.mp hq, map_add]
       exact Nat.le_add_left _ _
   · rintro _ ⟨f, hf, d, hd, rfl⟩
     exact ⟨f, Ideal.subset_span hf, d, hd, rfl⟩
