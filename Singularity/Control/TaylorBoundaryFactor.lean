@@ -19,8 +19,8 @@ The file also proves that a factor of a nonzero principal ideal of a local domai
 ## Main results
 
 * `taylorCoeffIdeal_span_mul_of_map_eq`: `Tc(r J) = r Tc(J)` when `τ(r) = r W` with `W` a unit.
-* `LogChart.IsLogTaylorMap.exists_map_mono_eq`: `τ(e^a) = e^a W` with `W` a unit.
-* `LogChart.IsLogTaylorMap.taylorCoeffIdeal_span_mul_of_le_radical`: `Tc(r J) = r Tc(J)` for a boundary section `r`.
+* `IsLogTaylorMap.exists_map_mono_eq`: `τ(e^a) = e^a W` with `W` a unit.
+* `IsLogTaylorMap.taylorCoeffIdeal_span_mul_of_le_radical`: `Tc(r J) = r Tc(J)` for a boundary section `r`.
 * `exists_eq_span_singleton_of_mul_eq_span`: a factor of a nonzero principal ideal of a local domain is principal.
 -/
 
@@ -65,7 +65,7 @@ theorem taylorCoeffIdeal_span_mul_of_map_eq {r : R} {W : MvPowerSeries σ R} (hW
         rw [map_mul, hr]
         calc V * (C r * W * τ f) = C r * (V * W) * τ f := by ring
           _ = C r * τ f := by rw [hV, mul_one]
-      have h := coeff_mul_mem_taylorCoeffIdeal V
+      have h := coeff_mul_mem_taylorCoeffIdeal (τ := τ) V
         (Ideal.mem_span_singleton_mul.2 ⟨f, hf, rfl⟩ : r * f ∈ Ideal.span {r} * J) n
       rwa [e, coeff_C_mul] at h
     | zero => rw [mul_zero]; exact zero_mem _
@@ -80,7 +80,7 @@ theorem map_mul_eq_C_mul {r r' : R} {W W' : MvPowerSeries σ R} (hr : τ r = C r
 
 end TaylorMap
 
-namespace LogChart
+section LogTaylorMap
 
 variable {R : Type*} [CommRing R] [IsLocalRing R] {P : Ideal R} {C : LogChart R P} {s : ℕ}
   {b : Fin s → R} {τ : R →+* MvPowerSeries (Fin C.rank ⊕ Fin C.dim ⊕ Fin s) R}
@@ -121,7 +121,7 @@ theorem IsLogTaylorMap.taylorCoeffIdeal_span_of_le_radical (hp : (p : R) = 0)
   have h := hτ.taylorCoeffIdeal_span_mul_of_le_radical hp hr ⊤
   rwa [Ideal.mul_top, taylorCoeffIdeal_top hτ.constantCoeff_eq, Ideal.mul_top] at h
 
-end LogChart
+end LogTaylorMap
 
 /-- A factor of a nonzero principal ideal of a local domain is principal. If `I I₂ = (r)` with `r ≠ 0`, some product `a b` with `a ∈ I` and `b ∈ I₂` is `c r` with `c` a unit, since otherwise `(r) ⊆ r m`. Then `I = (a)`: for `x ∈ I`, `x b = d r` gives `x c r = a d r`, so `x = a d c⁻¹`. -/
 theorem exists_eq_span_singleton_of_mul_eq_span {R : Type*} [CommRing R] [IsDomain R]
@@ -132,7 +132,8 @@ theorem exists_eq_span_singleton_of_mul_eq_span {R : Type*} [CommRing R] [IsDoma
     exact Ideal.mul_mem_mul hx hy
   obtain ⟨a, ha, b, hb, habm⟩ : ∃ a ∈ I, ∃ b ∈ I₂, a * b ∉ Ideal.span {r} * maximalIdeal R := by
     by_contra! H
-    have hle : Ideal.span {r} ≤ Ideal.span {r} * maximalIdeal R := h ▸ Ideal.mul_le.2 H
+    have hle : Ideal.span {r} ≤ Ideal.span {r} * maximalIdeal R :=
+      h.symm.trans_le (Ideal.mul_le.2 H)
     obtain ⟨x, hx, hxr⟩ := Ideal.mem_span_singleton_mul.1 (hle (Ideal.mem_span_singleton_self r))
     have hx1 : x = 1 := mul_left_cancel₀ hr (by rw [hxr, mul_one])
     exact (maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).2 (hx1 ▸ hx))

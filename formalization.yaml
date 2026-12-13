@@ -10191,19 +10191,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): the elements r with tau(r) = r W for a unit W are closed under products.'
-    - name: Singularity.LogChart.IsLogTaylorMap.exists_map_mono_eq
+    - name: Singularity.IsLogTaylorMap.exists_map_mono_eq
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): for a log Taylor map, tau(e^a) = e^a W with W a unit power series.'
-    - name: Singularity.LogChart.IsLogTaylorMap.taylorCoeffIdeal_span_unit_mul_mono
+    - name: Singularity.IsLogTaylorMap.taylorCoeffIdeal_span_unit_mul_mono
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): for a log Taylor map, Tc(u e^a J) = u e^a Tc(J) for a unit u and a monomial e^a.'
-    - name: Singularity.LogChart.IsLogTaylorMap.taylorCoeffIdeal_span_mul_of_le_radical
+    - name: Singularity.IsLogTaylorMap.taylorCoeffIdeal_span_mul_of_le_radical
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): Lemma CM for a boundary section: in prime characteristic, if P is in the radical of (r), then Tc(r J) = r Tc(J), through Lemma 9.1.8. The boundary hypothesis is needed, as x squared over k[x] localized at x shows.'
-    - name: Singularity.LogChart.IsLogTaylorMap.taylorCoeffIdeal_span_of_le_radical
+    - name: Singularity.IsLogTaylorMap.taylorCoeffIdeal_span_of_le_radical
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): Tc((r)) = (r) for a boundary section r, in prime characteristic.'
