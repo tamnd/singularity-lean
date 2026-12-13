@@ -117699,6 +117699,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Off the support of the bad ideal the boundary is snc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant.of_mem_minimalPrimes_of_coeff_mem_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-B1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): If every coefficient of theta(f), f in I, lies in the radical of I, then every minimal prime of I is invariant under theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant.radical_of_coeff_mem_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-B1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): If every coefficient of theta(f), f in I, lies in the radical of I, then the radical of I is invariant under theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.quotientFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-B1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The flow induced by theta on R / E, for an ideal E invariant under theta.'
+    - name: Singularity.Algebra.quotientFlow_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-B1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The induced flow sends the class of f to theta(f) reduced modulo E. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.constantCoeff_quotientFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-B1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The induced flow on R / E has constant coefficient the identity, so it is a flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.comap_translatePrime_quotientFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-B1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Over a local ring, the preimage in R of the generic translate of the induced flow on R / E is the generic translate of theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.translatePrime_quotientFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-B1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Over a local ring, the generic translate of the induced flow on R / E is the image of the generic translate of theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.isRegularLocalRing_quotient_of_translate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-B1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Let R be an F-finite Noetherian local ring of characteristic p with a flow theta and E a proper invariant ideal, so E lies in the generic translate P. If R_P / E R_P is regular, then R / E is regular. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.mem_translatePrime_iff
       kind: theorem
       status: proved
