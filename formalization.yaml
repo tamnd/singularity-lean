@@ -116386,3 +116386,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: If the double expansion of alpha then phi is that of phi then alpha with the two blocks of variables swapped (an explicit Equiv.sumComm rename), then the commutation substitution is g_i = X_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_commuteSubst_sub_X_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: For the rescaled flows phi = q(u X) and alpha = alpha0(u1 Y) (u1 is the second scale), every coefficient of g_i - X_i lies in the maximal ideal of z. STRONGER than the reference bound: it assumes u1/h^3 in m_z in place of u1/h^4 in m_z. Axioms: propext, Classical.choice, Quot.sound.'
