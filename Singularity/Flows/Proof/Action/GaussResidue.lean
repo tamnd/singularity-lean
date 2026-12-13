@@ -173,13 +173,25 @@ variable {P : Type*} [Field P] {w : Valuation P ℝ≥0} {ι : Type*} [Fintype �
   {σ : ι → MvPowerSeries ι P} (hσ : IsUnitPolydiscAutomorphism w σ)
   (hσ0 : ∀ i, constantCoeff (σ i) = 0) (h : P ≃+* P) (hh : ∀ x, w (h x) = w x)
 
+theorem resMap_resMap_symm (hh' : ∀ x, w (h.symm x) = w x) (c : ResidueField w) :
+    resMap (h : P →+* P) hh (resMap (h.symm : P →+* P) hh' c) = c := by
+  obtain ⟨x, -, rfl⟩ := exists_res_eq (v := w) c
+  rw [resMap_res, resMap_res]
+  congr 1
+  exact h.apply_symm_apply x
+
+theorem resMap_symm_resMap (hh' : ∀ x, w (h.symm x) = w x) (c : ResidueField w) :
+    resMap (h.symm : P →+* P) hh' (resMap (h : P →+* P) hh c) = c := by
+  obtain ⟨x, -, rfl⟩ := exists_res_eq (v := w) c
+  rw [resMap_res, resMap_res]
+  congr 1
+  exact h.symm_apply_apply x
+
 theorem map_resMap_map_resMap_symm (hh' : ∀ x, w (h.symm x) = w x)
     (f : MvPowerSeries ι (ResidueField w)) :
     map (resMap (h : P →+* P) hh) (map (resMap (h.symm : P →+* P) hh') f) = f := by
   ext u
-  obtain ⟨x, -, hx⟩ := exists_res_eq (coeff u f)
-  simp only [coeff_map, ← hx, resMap_res]
-  simp
+  rw [coeff_map, coeff_map, resMap_resMap_symm]
 
 /-- **The residue of the twist.** For an automorphism `σ` of the closed unit polydisc fixing the
 origin and an isometry `h`, the map `f ↦ σ̄(h̄(f))` of power series over the residue field, with
@@ -202,7 +214,8 @@ def gaussTwist : MvPowerSeries ι (ResidueField w) ≃+* MvPowerSeries ι (Resid
           X := funext fun i => by
         rw [← (gaussReduce_subst hσ.1 hσ0 (hci i)).2, hσc, ← map_X w.valuationSubring.subtype,
           gaussReduce_map_subtype, map_X]
-      rw [hX, subst_self])
+      rw [hX, subst_self]
+      rfl)
     (by
       obtain ⟨hci, hc0, hcσ, -⟩ := hc.choose_spec
       refine RingHom.ext fun f => ?_
@@ -215,14 +228,12 @@ def gaussTwist : MvPowerSeries ι (ResidueField w) ≃+* MvPowerSeries ι (Resid
           gaussReduce_map_subtype, map_X]
       rw [hX, subst_self]
       ext u
-      obtain ⟨x, -, hx⟩ := exists_res_eq (coeff u f)
-      simp only [coeff_map, ← hx, resMap_res]
-      simp)
+      rw [id, coeff_map, coeff_map, resMap_symm_resMap])
 
 theorem gaussTwist_apply (f : MvPowerSeries ι (ResidueField w)) :
     gaussTwist hσ hσ0 h hh f =
       subst (fun i => gaussReduce w (σ i)) (map (resMap (h : P →+* P) hh) f) := by
-  simp [gaussTwist, substAlgHom_apply]
+  exact substAlgHom_apply _ _
 
 /-- **The twist on reductions.** The residue of the twist reduces `σ(h(f))` to `σ̄(h̄(f̄))`. -/
 theorem gaussTwist_gaussReduce {f : MvPowerSeries ι P} (hf : HasIntegralCoeffs w f) :
@@ -242,6 +253,8 @@ section Taylor
 
 variable {P : Type*} [Field P] {w : Valuation P ℝ≥0} {ι : Type*} {L : Subfield P}
   (tay : L →+* MvPowerSeries ι P) (htay : ∀ x u, w (coeff u (tay x)) ≤ w x)
+
+include htay
 
 theorem hasIntegralCoeffs_tay (x : (w.comap L.subtype).valuationSubring) :
     HasIntegralCoeffs w (tay (x : L)) := fun u =>
