@@ -110577,3 +110577,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: if F H = 1 and every term of F is at most v(F_0), then H has finite norm, the norm of F is v(F_0) and the norm of H is its inverse. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussSeries.exists_mul_eq_one_gaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: if the constant term of F is a unit and every term of F is at most v(F_0), then F has an inverse of finite norm whose norm is the inverse of v(F_0), and the norm of F is v(F_0). Axioms: propext, Classical.choice, Quot.sound.'

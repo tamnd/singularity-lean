@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.MvPowerSeries.GaussNorm
+import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.Data.Finsupp.MonomialOrder
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
@@ -22,6 +23,7 @@ The bound `N_r(F G) ≤ N_r(F) N_r(G)` holds for any submultiplicative nonarchim
 * `Singularity.GaussSeries.gaussNorm_pow`: `N_r(F^n) = N_r(F)^n`.
 * `Singularity.GaussSeries.gaussNorm_le_one_of_isIntegral`: if `F` has finite norm and satisfies a monic equation whose other coefficients have norm at most `1`, then `N_r(F) ≤ 1`.
 * `Singularity.GaussSeries.gaussNorm_eq_inv_of_mul_eq_one`: if `F H = 1` and every term of `F` is at most `v(F_0)`, then `H` has finite norm and `N_r(H) = v(F_0)⁻¹ = N_r(F)⁻¹`.
+* `Singularity.GaussSeries.exists_mul_eq_one_gaussNorm`: the same when `F_0` is a unit of `R`, with the inverse of `F`.
 -/
 
 open MvPowerSeries Filter Topology
@@ -404,6 +406,16 @@ theorem gaussNorm_eq_inv_of_mul_eq_one {r : ℝ} (hr : 0 < r) {F H : MvPowerSeri
   have h := gaussNorm_mul hna hr hFn hH
   rw [hFH, gaussNorm_one, hNF] at h
   exact eq_inv_of_mul_eq_one_right h.symm
+
+/-- The units criterion of the Gauss norm: if the constant term of `F` is a unit of `R` and every term of `F` is at most `v(F_0)`, then `F` has an inverse `H` of finite norm with `N_r(H) = v(F_0)⁻¹ = N_r(F)⁻¹`. -/
+theorem exists_mul_eq_one_gaussNorm {r : ℝ} (hr : 0 < r) {F : MvPowerSeries σ R}
+    (hu : IsUnit (coeff 0 F)) (hF : ∀ d, v (coeff d F) * r ^ d.degree ≤ v (coeff 0 F)) :
+    ∃ H, F * H = 1 ∧ HasGaussNorm v (fun _ => r) H ∧ gaussNorm v (fun _ => r) F = v (coeff 0 F) ∧
+      gaussNorm v (fun _ => r) H = (v (coeff 0 F))⁻¹ := by
+  obtain ⟨u, hu⟩ := hu
+  have hFH : F * F.invOfUnit u = 1 :=
+    mul_invOfUnit F u (by rw [← coeff_zero_eq_constantCoeff_apply, hu])
+  exact ⟨_, hFH, gaussNorm_eq_inv_of_mul_eq_one hna hr hFH hF⟩
 
 end Finite
 
