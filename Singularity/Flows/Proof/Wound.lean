@@ -12,6 +12,7 @@ import Singularity.Flows.Proof.Wound.ClassFractions
 import Singularity.Flows.Proof.Wound.Cocycle
 import Singularity.Flows.Proof.Wound.Cramer
 import Singularity.Flows.Proof.Wound.CurveCoeff
+import Singularity.Flows.Proof.Wound.CurveLevel
 import Singularity.Flows.Proof.Wound.CurveSpecialize
 import Singularity.Flows.Proof.Wound.CurveSubst
 import Singularity.Flows.Proof.Wound.Defs
@@ -87,6 +88,8 @@ The descent of stabilizers of the canonical subgroup of item F41 (S9) along inje
 The roots of separable polynomials under specialisation used for the canonical subgroup of item F41 (S9), an extension of a ring map into a separably closed field to polynomials that kills the relations of a primitive element, is in `Proof/Wound/Specialize.lean`. The same file specialises a point with coordinates in a separable extension of a separably closed field `κ` to a point of `κ` that keeps its relations and a given nonvanishing.
 
 The specialisation of stabilizing curves for the canonical subgroup of item F41 (S9), from a curve over `E[t]` stabilizing the image of `J` under a separable map of a separably closed field `κ` to a curve over `κ[t]` stabilizing `J` that keeps a nonzero coefficient, the zero coefficients, the constant term `1`, the level and the degree bounds, is in `Proof/Wound/CurveSpecialize.lean`.
+
+The level data of the stabilizing curves for the canonical subgroup of item F41 (S9), the largest level `r` of a nontrivial curve over a separably closed field `κ` and the least degree `d` of the `r`-th subdiagonal at that level, with the bounds that a curve of level `r + 1`, or of level `r` with smaller degree, over any separable map is `1`, are in `Proof/Wound/CurveLevel.lean`.
 
 The `p`-basis of the residue of a Gauss frame in item F41 (S9), that over a perfect field `κ` of characteristic `p` the variables are a `p`-basis of `κ[[X]]` and the elements `c_i + X_i` are a `p`-basis of its fraction field, is in `Proof/Wound/SeriesPBasis.lean`.
 
