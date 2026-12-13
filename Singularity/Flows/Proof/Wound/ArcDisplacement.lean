@@ -71,6 +71,14 @@ theorem PowerSeriesModel.exists_subst_eq_of_contractive (hS : StateFrame k p v t
     (S.pDegreeLE hS) Ψ' hΨ0 (ρ := 1) fun h u _ => by rw [one_mul]; exact hΨ h u
   exact ⟨τ, hτ0, hτ, fun h => (heq h).symm⟩
 
+end Reduction
+
+section Base
+
+variable {k : Type u} [Field k] {K P Q : Type u} [Field K] [Field P] [Field Q] [Algebra k K]
+  [Algebra k P] [Algebra k Q] {p : ℕ} [ExpChar P p] {w : Valuation P ℝ≥0} {η : K →ₐ[k] P}
+  {n j : ℕ} {t : Fin n → K}
+
 /-- **The base members along a substitution.** If a map `Ψ'` of the model field is the
 substitution `Φ(τ)` with `τ` without constant terms, then on the base member `t_m` it is `β_m`
 of the disc `W(τ_0, ..., τ_(j-1))`. -/
@@ -93,7 +101,7 @@ theorem LevelData.subst_map_β_eq {hj : j ≤ n} {κ : QuotientKind} (Y : LevelD
     subst_extendVars hj (hasSubst_of_constantCoeff_zero hτ0),
     (Y.isQuotientCoordinates.baseMap_eq m).2, map_subst hWs, subst_comp_subst_apply hWs' hτs]
 
-end Reduction
+end Base
 
 variable (k : Type u) [Field k] (p : ℕ)
 
