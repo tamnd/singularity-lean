@@ -869,6 +869,7 @@ import Singularity.Algebra.CohenStructure
 import Singularity.Algebra.LocalPolynomialCompletion
 import Singularity.Algebra.DifferentialOperator
 import Singularity.Algebra.MvHasseDiffOp
+import Singularity.Algebra.MvPowerSeriesSum
 import Singularity.Surface.Examples
 import Singularity.Surface.Lipman
 import Singularity.Surface.Embedded

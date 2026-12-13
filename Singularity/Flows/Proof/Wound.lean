@@ -49,6 +49,7 @@ import Singularity.Flows.Proof.Wound.ReducedCoeff
 import Singularity.Flows.Proof.Wound.Sections
 import Singularity.Flows.Proof.Wound.SeparableClosureLift
 import Singularity.Flows.Proof.Wound.SeparableHom
+import Singularity.Flows.Proof.Wound.SeparableTransfer
 import Singularity.Flows.Proof.Wound.SeriesPBasis
 import Singularity.Flows.Proof.Wound.SpanEquations
 import Singularity.Flows.Proof.Wound.Specialize
@@ -81,6 +82,8 @@ The matrix calculus of the canonical subgroup of item F41 (S9), with bands and l
 The separable ring maps of fields used to compare the canonical subgroup of item F41 (S9) across extensions of the residue field, with the separable algebraic and surjective cases and the infinitude of separably closed fields, are in `Proof/Wound/SeparableHom.lean`.
 
 The extension of a ring map `T : κ → E` that carries a finite absolute `p`-basis to a finite absolute `p`-basis to a separable ring map of the separable closures, with the stability of absolute `p`-bases under separable algebraic extensions, is in `Proof/Wound/SeparableClosureLift.lean`.
+
+Woundness along a ring map of fields that carries a finite absolute `p`-basis into a finite absolute `p`-basis (item D3-b of the split of item F33), from the bound on wound transporters over the Hahn field of a separable closure, is in `Proof/Wound/SeparableTransfer.lean`.
 
 The coefficient matrices of curves used for the canonical subgroup of item F41 (S9), with the coefficient of `t` of products and inverses, rescaling, conjugation by constant matrices, additive curves and the Frobenius lemma, are in `Proof/Wound/CurveCoeff.lean`.
 

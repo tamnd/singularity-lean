@@ -238,7 +238,7 @@ theorem isGoodAt_restrictLink_iff (hq : C₁.Restricts C₂ q)
   controlsAt_restrictLink_iff hq hI
     (fun z => by rw [pullbackIdealAt, stalkIdeal_top, stalkIdeal_top, Ideal.map_top]) u
 
-/-- The stable chart relation is invariant under an isomorphism `q : X₁ ⟶ X₂` of cube frames for `S` with a map of cube frames `q'` back (Definition 11.1.8): for ideal sheaves `Ξ'` and `W'` on `X₁` with the stalks of `Ξ 𝒪_{X₁}` and `W 𝒪_{X₁}`, `ρ(Ξ, W; q(u))` on `C₂` if and only if `ρ(Ξ', W'; u)` on `C₁`. Both directions are `Singularity.TaylorRadiusAt.comap`, along `q⁻¹` and along `q`. The map `q'` is the inverse of `q`, since both composites lie over `X` and fix the coordinates, so a point of `X₁` whose restriction to `X₂` is a rescaled point of the link is one itself. -/
+/-- The stable chart relation is invariant under an isomorphism `q : X₁ ⟶ X₂` of cube frames for `S` with a map of cube frames `q'` back (Definition 11.1.8): for ideal sheaves `Ξ'` and `W'` on `X₁` with the stalks of `Ξ 𝒪_{X₁}` and `W 𝒪_{X₁}`, `ρ(Ξ, W; q(u))` on `C₂` if and only if `ρ(Ξ', W'; u)` on `C₁`. Both directions are `Singularity.TaylorRadiusAt.comap`, along `q⁻¹` and along `q`. The map `q'` is the inverse of `q`, since both composites lie over `X` and fix the coordinates, so a point of `X₁` whose restriction to `X₂` is a rescaled point of the link is one itself, and the value of `π_S` is the same at both. -/
 theorem stableChartRel_restrictLink_iff {q' : C₂.frame.X ⟶ C₁.frame.X} (hq : C₁.Restricts C₂ q)
     (hq' : C₂.Restricts C₁ q') {Ξ W : C₂.frame.X.IdealSheafData}
     {Ξ' W' : C₁.frame.X.IdealSheafData} (hΞ : ∀ z, stalkIdeal Ξ' z = pullbackIdealAt q Ξ z)
@@ -251,17 +251,24 @@ theorem stableChartRel_restrictLink_iff {q' : C₂.frame.X ⟶ C₁.frame.X} (hq
     refine C₁.hom_ext (by rw [Category.assoc, hp', hp, Category.id_comp]) fun v => ?_
     rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hc', hc]
     simp
+  have hcπ : C₁.cubeBoundary = C₂.cubeBoundary.comap q := le_antisymm
+    (le_of_stalkIdeal_le fun z => by rw [stalkIdeal_comap, hπ])
+    (le_of_stalkIdeal_le fun z => by rw [stalkIdeal_comap, hπ])
   unfold StableChartRel
   rw [rescale_restrictLink]
-  refine ⟨fun h => ?_, TaylorRadiusAt.comap q hπ hΞ hW fun u₁ ⟨z, hz⟩ =>
+  refine ⟨fun h => ?_, TaylorRadiusAt.comap q hπ hΞ hW fun u₁ ⟨z, hz, hpos⟩ =>
     ⟨restrictLink hq' z, by
-      rw [rescale_restrictLink, ← hz, ← BethPoint.comap_comp, hqq, BethPoint.comap_id]⟩⟩
+      rw [rescale_restrictLink, ← hz, ← BethPoint.comap_comp, hqq, BethPoint.comap_id],
+      by rwa [BethPoint.idealNorm_comap, ← hcπ] at hpos⟩⟩
   have h' := h.comap (inv q) (stalkIdeal_eq_pullbackIdealAt_inv (asIso q) hπ)
     (stalkIdeal_eq_pullbackIdealAt_inv (asIso q) hΞ)
-    (stalkIdeal_eq_pullbackIdealAt_inv (asIso q) hW) (P := fun u => ∃ z, u = C₁.rescale z)
-    fun u₂ ⟨z, hz⟩ => ⟨restrictLink hq z, by
+    (stalkIdeal_eq_pullbackIdealAt_inv (asIso q) hW)
+    (P := fun u => ∃ z, u = C₁.rescale z ∧ 0 < u.idealNorm C₁.cubeBoundary)
+    fun u₂ ⟨z, hz, hpos⟩ => ⟨restrictLink hq z, by
       rw [rescale_restrictLink, ← hz, ← BethPoint.comap_comp, IsIso.inv_hom_id,
-        BethPoint.comap_id]⟩
+        BethPoint.comap_id], by
+      rwa [hcπ, ← BethPoint.idealNorm_comap, ← BethPoint.comap_comp, IsIso.inv_hom_id,
+        BethPoint.comap_id] at hpos⟩
   rwa [← BethPoint.comap_comp, IsIso.hom_inv_id, BethPoint.comap_id] at h'
 
 end IsIso
