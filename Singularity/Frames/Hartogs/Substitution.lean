@@ -186,7 +186,7 @@ theorem coeff_commuteSubst_of_X_eq_zero (hφ0 : ∀ f, constantCoeff (φ f) = f)
       ext l
       · rfl
       · exact he l
-    rw [map_sub, he', doubleExpand_apply, coeff_extendCoeffwise, coeff_rename_inl, if_pos rfl,
+    rw [map_sub, he', doubleExpand_apply, coeff_extendCoeffwise, coeff_rename_inl, ite_eq_left rfl,
       AddEquiv.apply_symm_apply]
     dsimp only
     rw [coeff_zero_eq_constantCoeff_apply, RingHom.coe_coe, hφ0, sub_self]
@@ -210,8 +210,8 @@ theorem coeff_commuteSubst_of_Y_eq_zero (hα0 : ∀ f, constantCoeff (α f) = f)
     exacts [hd l, rfl]⟩
   have hR : (X (Sum.inr i) : MvPowerSeries (σY ⊕ σX) K) =
       rename (Function.Embedding.inr : σX ↪ σY ⊕ σX) (X i) :=
-    (rename_X _ i).symm
-  rw [hR, coeff_rename_inr, if_pos rfl, commuteSubst, coeff_mul,
+    (rename_X (Function.Embedding.inr : σX ↪ σY ⊕ σX) i).symm
+  rw [hR, coeff_rename_inr, ite_eq_left rfl, commuteSubst, coeff_mul,
     Finset.sum_eq_single ((sumSplit σY σX).symm (0, b), 0)]
   · rw [coeff_zero_eq_constantCoeff_apply, constantCoeff_rename, constantCoeff_inv, hα0, map_sub,
       doubleExpand_apply, coeff_extendCoeffwise, coeff_rename_inl, AddEquiv.apply_symm_apply]
@@ -232,7 +232,7 @@ theorem coeff_commuteSubst_of_Y_eq_zero (hα0 : ∀ f, constantCoeff (α f) = f)
       rintro rfl
       have h0 : p.2 = 0 := by rw [← hq, ha', Prod.mk_zero_zero, map_zero]
       exact hne (Prod.ext (by simpa [h0] using hp') h0)
-    rw [← hq, coeff_rename_inl, if_neg hb', mul_zero]
+    rw [← hq, coeff_rename_inl, ite_eq_right hb', mul_zero]
   · exact fun h => absurd (Finset.mem_antidiagonal.mpr (add_zero _)) h
 
 end Hartogs
