@@ -110817,6 +110817,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Route H, item H-2a). Volume 10, Section 21.3 (map node SG0V10010K): if |s| <= 1 on S and a k-embedding Q moves every element of S by at most c < 1, then Q moves every element of the local ring of k[S] by at most c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_add_eq_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3, Lemma FIL). Volume 10, Section 21.3 (map node SG0V10010K): for a polynomial p over an intermediate field M, if |u| <= c and every root of p in the Hahn field is farther than c from y, then |p(y + u)| = |p(y)|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_div_add_eq_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3, Lemma FIL). Volume 10, Section 21.3 (map node SG0V10010K): for polynomials p and q over an intermediate field M, if |u| <= c and every root of p q is farther than c from y, then |p(y + u) / q(y + u)| = |p(y) / q(y)|, so the bottom push keeps the size of finitely many given elements. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.GaussSeries.gaussNorm_const
       kind: theorem
       status: proved
