@@ -58,6 +58,7 @@ import Singularity.Flows.Proof.Wound.MonicBasis
 import Singularity.Flows.Proof.Wound.NoJump
 import Singularity.Flows.Proof.Wound.NormalForm
 import Singularity.Flows.Proof.Wound.OrbitTransfer
+import Singularity.Flows.Proof.Wound.PBasisOrthogonal
 import Singularity.Flows.Proof.Wound.PIndepAlgebraic
 import Singularity.Flows.Proof.Wound.PthRootChart
 import Singularity.Flows.Proof.Wound.ReducedCoeff
@@ -134,6 +135,8 @@ The residue `res(K') → κ[[Y]]` of the Taylor map of an orthonormal `p`-basis 
 The residue `res(K') → κ[[X]]` of the Taylor map of the base field of a tangent setting in item F33, step E2 (ii), with its constant terms and its values on the `p`-basis, is in `Proof/Wound/TangentResidue.lean`.
 
 The tangent action of item F33, step E2 (i): an automorphism of `P` that preserves tangent norms acts on the combinations `∑_a c_a Φ(h_a)` by `∑_a g(c_a) Φ(h_a)` and keeps their sup norm, through the map `P ⊗_k K → P[[X]]`, is in `Proof/Wound/TangentAction.lean`.
+
+Orthogonality over `P₀` for step TRF-a of item F33, that the value of a polynomial over `P₀` in an orthonormal `p`-basis of `K'` is the largest value of a coefficient, and near fixed points of ring maps, that a ring map moving the constants by less than `B` and elements of value at most `1` by less than `1` moves polynomials in them by less than `B`, are in `Proof/Wound/PBasisOrthogonal.lean`.
 
 The substitution of a curve used for the lift of an additive curve in item F41, the ring map `X_a ↦ ∑_l δ_{al}(t) X_l` whose coefficients are the Hasse maps of the curve, with the ideals preserved by the Hasse maps of a stabilizing curve and the iteration rule of an additive curve, is in `Proof/Wound/CurveSubst.lean`.
 
