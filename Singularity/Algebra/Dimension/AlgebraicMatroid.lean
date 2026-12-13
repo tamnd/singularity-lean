@@ -114,11 +114,14 @@ theorem eRk_image_of_injective {S : Type*} [Field S] [Algebra κ₀ S] (φ : κ 
 /-- An automorphism commutes with the closure of the algebraic matroid. -/
 theorem closure_image_algEquiv (σ : κ ≃ₐ[κ₀] κ) (s : Set κ) :
     (𝔸).closure (σ '' s) = σ '' (𝔸).closure s := by
-  refine subset_antisymm (fun x hx => ⟨σ.symm x, ?_, σ.apply_symm_apply x⟩) ?_
-  · have := map_mem_closure_algebraicMatroid σ.symm.toAlgHom σ.symm.injective hx
+  ext x
+  constructor
+  · intro hx
+    refine ⟨σ.symm x, ?_, σ.apply_symm_apply x⟩
+    have := map_mem_closure_algebraicMatroid σ.symm.toAlgHom σ.symm.injective hx
     simpa [image_image] using this
-  · rintro _ ⟨x, hx, rfl⟩
-    exact map_mem_closure_algebraicMatroid σ.toAlgHom σ.injective hx
+  · rintro ⟨y, hy, rfl⟩
+    exact map_mem_closure_algebraicMatroid σ.toAlgHom σ.injective hy
 
 variable (κ₀) in
 /-- The closure of `A` in the algebraic matroid, as an intermediate field of `κ / κ₀`: the elements of `κ` algebraic over `κ₀(A)`. -/
@@ -220,8 +223,8 @@ theorem exists_algEquiv_comp_eq_of_injective [IsAlgClosed κ] {R : Type v} [Comm
     @AlgEquiv.commutes R κ κ _ _ _ f.toRingHom.toAlgebra g.toRingHom.toAlgebra e
   refine ⟨AlgEquiv.ofRingEquiv (f := e') fun c => ?_, he⟩
   change e' (algebraMap κ₀ κ c) = algebraMap κ₀ κ c
-  rw [← f.commutes, ← g.commutes]
-  exact he _
+  have := he (algebraMap κ₀ R c)
+  rwa [f.commutes, g.commutes] at this
 
 end Extension
 
