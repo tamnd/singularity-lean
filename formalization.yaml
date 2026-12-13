@@ -112273,6 +112273,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-4): residue rigidity holds for every generic frame setting: Theta = h(A) A^-1 and its inverse are integral, and the values of a transport at orthonormal flag vectors are congruent to Theta^-1 h(x(y)) modulo the maximal ideal.'
+    - name: Singularity.Polydisc.IsUnitPolydiscAutomorphism.exists_hasValueAt_eq_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 2 (C4-5): over a spherically complete field, every point of the closed polydisc of radius c < 1 is the value of an automorphism of the closed unit polydisc without constant terms at a point of the same polydisc.'
+    - name: Singularity.Arc.GenericFrameSetting.exists_displacement_transport
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 2 (C4-5): T2, the displacement of a transport: for an isometry h, a pair (tau, sigma) induced by h and a point x bounded and close to the inclusion, sigma takes the value h(x(u) - u) at a point delta'' of a closed polydisc of radius c < 1.'
+    - name: Singularity.Arc.CurveSetting.pointK'
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 2 (C4-5): T3, the point on K'': the ring map K'' -> P taking kappa to the value of its Taylor series at a point delta of the open unit polydisc.'
+    - name: Singularity.Arc.CurveSetting.hasValueAt_pointK'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 2 (C4-5): the point on K'' at delta takes kappa to the value of T(kappa) at delta.'
+    - name: Singularity.Arc.CurveSetting.valuation_pointK'_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 2 (C4-5): if |delta_i| <= c <= 1, the point on K'' at delta moves each kappa by at most c |kappa|.'
+    - name: Singularity.Arc.CurveSetting.valuation_pointK'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 2 (C4-5): if |delta_i| <= c < 1, the point on K'' at delta keeps absolute values.'
+    - name: Singularity.Arc.CurveSetting.pointK'_u
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 2 (C4-5): the point on K'' at delta takes u_i to u_i + delta_i.'
+    - name: Singularity.Arc.CurveSetting.pointK'_displacement
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 2 (C4-5): at the displacement of a point x bounded and close to the inclusion, the point on K'' is x on K''.'
     - name: Singularity.Charts.pointFun
       kind: definition
       status: proved
