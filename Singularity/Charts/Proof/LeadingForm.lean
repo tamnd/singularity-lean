@@ -113,8 +113,8 @@ theorem IsRegularLocalChart.exists_eq_add_eval_isHomogeneous {L : IntermediateFi
       (∀ β, P.coeff β ∈ C.ring) ∧ P.IsHomogeneous d ∧ (∃ β, absVal (P.coeff β) = 1) ∧
       h = ∑ i, g i * C.z i + eval C.y P := by
   classical
-  have := hC.isLocalRing
-  have := hC.isNoetherianRing
+  have := Monomialization.IsRegularLocalChart.isLocalRing hC
+  have := Monomialization.IsRegularLocalChart.isNoetherianRing hC
   set x : Fin C.r → C.ring := fun i => IsRegularLocalChart.coords hC (Sum.inl i)
   set y : Fin C.c → C.ring := fun j => IsRegularLocalChart.coords hC (Sum.inr j)
   have hrange : Set.range (IsRegularLocalChart.coords hC) = Set.range x ∪ Set.range y := by
@@ -157,7 +157,8 @@ the constant polynomial `h`, of degree `0`. -/
 example (h : ℚ) (hh : h ≠ 0) :
     ∃ (d : ℕ) (a : ℚ) (P : MvPolynomial (Fin 0) ℚ), a ∈ Ideal.span (Set.range (Fin.elim0 : Fin 0 → ℚ)) ∧
       P.IsHomogeneous d ∧ (∃ β, P.coeff β ∉ maximalIdeal ℚ) ∧ h = a + eval Fin.elim0 P :=
-  exists_eq_add_eval_isHomogeneous Fin.elim0 Fin.elim0 (by simp) (by simp)
+  exists_eq_add_eval_isHomogeneous Fin.elim0 Fin.elim0 (by simp)
+    (by simp [IsLocalRing.maximalIdeal_eq_bot])
     (by simpa using hh)
 
 end Singularity.Charts
