@@ -83,6 +83,7 @@ import Singularity.Frames.DirectionConclusion
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
 import Singularity.Frames.CubeCells
+import Singularity.Frames.CubeDegreeIdeal
 import Singularity.Frames.CubePolyannulus
 import Singularity.Frames.CubeRelabel
 import Singularity.Frames.CubeGaussExtension
