@@ -78554,6 +78554,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), the n-th coefficient of the series in X_l kept from F is the coefficient of F at n times the unit vector of l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.keepVar_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), keeping X_l maps a constant r to the constant r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.keepVar_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), keeping X_l maps X_v to the variable T if v = l and to 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.TaylorSplit.coeff_splitVar
       kind: theorem
       status: proved

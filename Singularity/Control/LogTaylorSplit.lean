@@ -58,27 +58,32 @@ noncomputable def splitVar (φ : R →+* MvPowerSeries σ R) (l : σ) :
 noncomputable def zeroVar (l : σ) : MvPowerSeries σ R →+* MvPowerSeries σ R :=
   (mergeVar l).comp ((PowerSeries.C (R := MvPowerSeries {j // j ≠ l} R)).comp (dropVar l))
 
+omit [DecidableEq σ] in
 theorem coeff_keepVar (l : σ) (F : MvPowerSeries σ R) (n : ℕ) :
     PowerSeries.coeff n (keepVar l F) = coeff (Finsupp.single l n) F := by
   change coeff (Finsupp.single () n) (killCompl _ F) = _
   rw [coeff_killCompl, Finsupp.embDomain_single]
   rfl
 
-private theorem keepVar_C (l : σ) (r : R) : keepVar l (C r) = PowerSeries.C r :=
+omit [DecidableEq σ] in
+theorem keepVar_C (l : σ) (r : R) : keepVar l (C r) = PowerSeries.C r :=
   killCompl_C r
 
-private theorem keepVar_X (l v : σ) : keepVar (R := R) l (X v) = if v = l then PowerSeries.X else 0 := by
+theorem keepVar_X (l v : σ) : keepVar (R := R) l (X v) = if v = l then PowerSeries.X else 0 := by
   split_ifs with h
   · subst h
     exact killCompl_X (R := R) (e := ⟨fun _ : Unit => v, fun _ _ _ => rfl⟩) ()
   · exact killCompl_X_eq_zero fun ⟨_, h'⟩ => h h'.symm
 
+omit [DecidableEq σ] in
 private theorem dropVar_C (l : σ) (r : R) : dropVar l (C r) = C r :=
   killCompl_C r
 
+omit [DecidableEq σ] in
 private theorem dropVar_X_self (l : σ) : dropVar (R := R) l (X l) = 0 :=
   killCompl_X_eq_zero fun ⟨j, hj⟩ => j.2 hj
 
+omit [DecidableEq σ] in
 private theorem dropVar_X_of_ne {l v : σ} (h : v ≠ l) : dropVar (R := R) l (X v) = X ⟨v, h⟩ :=
   killCompl_X (R := R) (e := Function.Embedding.subtype _) ⟨v, h⟩
 
@@ -106,8 +111,9 @@ theorem coeff_splitVar (φ : R →+* MvPowerSeries σ R) (l : σ) (F : MvPowerSe
   have hd : Finsupp.embDomain e.toEmbedding x = d := by
     ext a
     obtain ⟨a, rfl⟩ := e.surjective a
-    rw [Equiv.coe_toEmbedding, ← Equiv.coe_toEmbedding, Finsupp.embDomain_apply_self,
-      Finsupp.equivMapDomain_apply, Equiv.symm_symm, Equiv.coe_toEmbedding]
+    have h' : e a = e.toEmbedding a := rfl
+    rw [h', Finsupp.embDomain_apply_self, Finsupp.equivMapDomain_apply, Equiv.symm_symm]
+    rfl
   have hx : Finsupp.embDomain (Function.Embedding.subtype (· ≠ l)) x.some = d.erase l := by
     ext a
     by_cases ha : a = l
