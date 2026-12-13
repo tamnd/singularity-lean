@@ -7048,10 +7048,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step T: in characteristic p a ring map into power series is constant on an element with a p^e-th root for every e.'
-    - name: Singularity.coeff_mul_pow_char_pow
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step T: in characteristic p the coefficient of X^(p^a m) in f^(p^a) is the p^a-th power of the coefficient of X^m in f.'
     - name: Singularity.Model.LevelData.HasVirtualCoordinates
       kind: definition
       status: proved
