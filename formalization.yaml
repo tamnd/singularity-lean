@@ -108654,6 +108654,42 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, the existence of start data for Statement F (Handbook Section 19.3, The descent on levels). Start data from an isometric evaluation of series over a large valued field, with the start basis and its Taylor map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.ringHom_eq_of_eqOn_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step R3: two ring maps A → Q[[T]] whose coefficients are bounded by the argument and which agree on a set generating a dense subring of A are equal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.ringHom_apply_eq_of_forall_exists_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step R2: two ring maps R → S[[T]] in characteristic p with the same constant terms agree on every element with a p^e-th root for every e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.StartData.taylorSubst
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step R: the Taylor substitution subst a ∘ taylor : N → E[[T]] of the start field, for arcs a without constant terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.StartData.taylorSubst_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step R: the Taylor substitution of x is the substitution of the arcs into the Taylor series of x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.StartData.constantCoeff_taylorSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step R: the Taylor substitution has constant terms the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.StartData.valuation_coeff_taylorSubst_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step B2: for arcs with coefficients at most ρ ≤ 1, the coefficients of positive index of the Taylor substitution of x are at most ρ |x|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.StartData.subst_taylor_KK_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step R1: on the images of the tangent field KK the substitution into the Taylor map depends only on the arcs of the first n variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.StartData.κ_eq_of_ψ_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step R2: where the line flow is constant, the base field moved back to time -b₀ is the inclusion. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.StartData.κ_lastBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step R2: the last base member moved back to time -b₀ is η(t_j) - λ b₀. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Model.LineFlow.nonempty_startData
       kind: theorem
       status: proved
