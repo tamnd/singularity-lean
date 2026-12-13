@@ -109505,3 +109505,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3c, one layer of the kernel coordinates. Let c_0, ..., c_r be coordinates of the kernel of level k of the flow map of a line flow: integral series with constant terms 0 such that G maps to G(c) isometrically and the bounded series of the kernel are the G(c) with G bounded. If theta_(p^k)(c_0) = lambda e with lambda nonzero and e a unit with integral inverse e2, and the coefficients of every theta_(p^k)(c_l) have valuation at most that of lambda, then c_0^p, F_1, ..., F_r are coordinates of the kernel of level k + 1, where F_l is the projection of c_l for y = c_0 and E = lambda^(-1) e2 theta_(p^k). The proof writes (X_0, Phi) with Phi(c) = F as an automorphism of the closed unit polydisc and uses that theta_(p^k)(G(c_0, F)) = (d_0 G)(c_0, F) lambda e. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.FlowsFixBase
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, valuative points in the Hahn field: every flow of the chain fixes the constants of k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.flowsFixBase_of_perfectField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, valuative points in the Hahn field: over a perfect field of characteristic p every flow of the chain fixes the constants, since c = d^(p^m) gives theta(c) = c + T^(p^m) u^(p^m). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_algHom_absVal_eq_functionFieldValuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, valuative points in the Hahn field: the function field of a frame has an isometric k-embedding into the Hahn field for the valuation of a valuative point of the link (Proposition 20.2.2(c)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.transportFlowAlgHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, valuative points in the Hahn field: a flow of the chain that fixes the constants, moved to the image of the embedding, as a k-algebra map. Axioms: propext, Classical.choice, Quot.sound.'
