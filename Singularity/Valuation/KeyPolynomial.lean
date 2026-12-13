@@ -11,6 +11,7 @@ import Singularity.Valuation.KeyPolynomial.LimitAugmentation
 import Singularity.Valuation.KeyPolynomial.LimitKeyPolynomial
 import Singularity.Valuation.KeyPolynomial.MacLaneDiscrete
 import Singularity.Valuation.KeyPolynomial.MacLaneVaquie
+import Singularity.Valuation.KeyPolynomial.Divisibility
 
 /-!
 # Key polynomials and the chains of MacLane and Vaquié
@@ -28,4 +29,5 @@ This module collects the files on the key polynomials of MacLane and Vaquié for
 * `Singularity.Valuation.KeyPolynomial.LimitKeyPolynomial`: a limit key polynomial is a key polynomial for the limit augmentation, and the limit step of MacLane-Vaquié.
 * `Singularity.Valuation.KeyPolynomial.MacLaneDiscrete`: part 4 of Theorem 3.3.5 for a discrete valuation of rank 1, where a limit step can only be the last step.
 * `Singularity.Valuation.KeyPolynomial.MacLaneVaquie`: the chain of MacLane-Vaquié with ordinary and limit steps for any value group, and part 4 of Theorem 3.3.5.
+* `Singularity.Valuation.KeyPolynomial.Divisibility`: a key polynomial with a nonzero value is irreducible, and the degree of `φ` divides the degree of each key polynomial of `[μ; φ, γ]` with a nonzero value (MacLane).
 -/
