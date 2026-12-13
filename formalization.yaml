@@ -103317,6 +103317,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the image under pi of the cleared coefficient h^(|x|+|y|) coeff_x q(coeff_y q(f)) is the sum over g of pi(h^|g| coeff_g q(f)) pi(h)^(|E|-|g|) n_(g,E). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isSmall_of_le_mul_pow_of_degree_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): a family on pairs (g, E) of multi-indices bounded by C q^|E| with q < 1, that vanishes unless |g| is at most |E|, is small. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.prod_sumElim_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): a monomial in the variables X and Y is the product of its X part and its Y part. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.sum_lawPolyPow_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): the g-th power of the law at (X, Y) is the finite sum of its monomials. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.prod_div_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): the monomial (Y / c)^e is Y^e / c^|e|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.recentreTerm
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): the terms pi(h^|g| coeff_g q(f)) / pi(h)^|g| n_(g,E) (X, Y)^E of the push of a push. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.recentreTerm_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): the terms vanish unless |g| is at most |E|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_recentreTerm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): the terms are at most (m / |pi h|)^|E| when |pi| is at most 1 on R and |X_i|, |Y_i| are at most m < |pi h|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isSmall_recentreTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): under these bounds the terms form a small family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.fiberSum_fst_recentreTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): summing the terms along g gives the terms of the push at the law. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.fiberSum_snd_recentreTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): on a separable chart, summing the terms along g at E = (x, y) gives the term of the push at X of the coefficient of Y^y in q(f), times Y^y. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.sumFinsuppEquivProdFinsupp_add
       kind: theorem
       status: proved
