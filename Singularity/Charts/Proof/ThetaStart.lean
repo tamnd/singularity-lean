@@ -87,7 +87,7 @@ noncomputable def Datum.withStart (D : Datum k κ) (u : Fin 3 → Ω) {q₁ : �
   A := Algebra.adjoin k ((D.A : Set Ω) ∪ Set.range u)
   Ψ := D.Ψ
 
-/-- The output of Θ1 for `D`. The radius of `F` is positive. The new variables `u` are Gauss over `K(a)` with radii `r(F)`, `c` and `c`, for some `c ∈ (0, 1)` with `c ^ n ≠ r(F) ^ m` whenever `n > 0`. The start family is taken at `u₀ a₀`. The start datum `D₁` is flat, with corank at most that of `D`. Its flows include `φ(u₀ a₀)` and extensions of the flows of `D` that fix `u`. Finally `κ₀` is a coefficient base of `D₁`, and `F` is the translation along a non-monomial coordinate of a regular local chart, so its law is additive. -/
+/-- The output of Θ1 for `D`. The radius of `F` is positive. The new variables `u` are Gauss over `K(a)` with radii `r(F)`, `c` and `c`, for some `c ∈ (0, 1)` with `c ^ n ≠ r(F) ^ m` whenever `n > 0`. The start family is taken at `u₀ a₀`. The start datum `D₁` is flat, with corank at most that of `D`. Its flows include `φ(u₀ a₀)` and extensions of the flows of `D` that fix `u`. Finally `κ₀` is a coefficient base of `D₁`, and `F` is the translation along a non-monomial coordinate of a regular local chart, so its law is additive. The chart `C` of the family is a regular local chart of `K`, and the radius of `F` is below its cap. -/
 structure IsStartData (G : (Ω ≃+* Ω) → Prop) (n : ℕ) (D : Datum k κ) (hN : 0 < D.N)
     (u : Fin 3 → Ω) {q₁ : ℕ} (g₁ : Fin q₁ → Ω ≃+* Ω) (C : Chart k κ) (F : FormalFlow D.field)
     (φ : Ω → (Ω ≃+* Ω)) (κ₀ : IntermediateField k κ) : Prop where
@@ -113,6 +113,10 @@ structure IsStartData (G : (Ω ≃+* Ω) → Prop) (n : ℕ) (D : Datum k κ) (h
   /-- `F` is the translation along a non-monomial coordinate `y_j` of a regular local chart. -/
   translation : ∃ (C₀ : Chart k κ) (j : Fin C₀.c), IsRegularLocalChart D.field C₀ ∧
     IsCoordinateTranslation D.field C₀ (Sum.inr (Sum.inl j)) F.toAlgHom
+  /-- The chart `C` of the start family is a regular local chart of `K`, so `K` is the field of fractions of `C.ring`. -/
+  chart : IsRegularLocalChart D.field C
+  /-- The radius of `F` is below its cap, so it is the radius of Definition 18.3.2 and `F` is not norm nonincreasing beyond it. -/
+  radius_lt_cap : F.radius < F.cap
 
 variable (k) in
 /-- **Θ1.** Every flat datum with no translations and positive corank has start data. -/
