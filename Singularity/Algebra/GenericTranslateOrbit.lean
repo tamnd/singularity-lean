@@ -57,7 +57,7 @@ theorem IsFlowInvariant.sInf {S : Set (Ideal R)} (hS : ∀ I ∈ S, IsFlowInvari
     IsFlowInvariant Θ (sInf S) := fun f hf n =>
   Ideal.mem_sInf.2 fun ⦃I⦄ hI => hS I hI f (Ideal.mem_sInf.1 hf hI) n
 
-theorem IsFlowInvariant.inf {I J : Ideal R} (hI : IsFlowInvariant Θ I)
+theorem isFlowInvariant_inf {I J : Ideal R} (hI : IsFlowInvariant Θ I)
     (hJ : IsFlowInvariant Θ J) : IsFlowInvariant Θ (I ⊓ J) := fun f hf n =>
   ⟨hI f hf.1 n, hJ f hf.2 n⟩
 

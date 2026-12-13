@@ -114958,7 +114958,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): An intersection of invariant ideals is invariant. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Algebra.IsFlowInvariant.inf
+    - name: Singularity.Algebra.isFlowInvariant_inf
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The intersection of two invariant ideals is invariant. Axioms: propext, Classical.choice, Quot.sound.'
