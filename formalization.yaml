@@ -108969,6 +108969,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the other axes of the Krasner swap frame, node: Statement C). Volume 10, Section 21.3, S3d: if E(y, omega)^alg = E(z''_n, z''_j)^alg, every axis of the swap frame outside n and j keeps its field F_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRecentredOutput
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, the output clauses of exists_recentred_axes_sep for a re-centring z'' of z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isRecentredOutput
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, a hull independent z with a non-tight axis has a re-centring z'' with these clauses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsHenselFrame
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, a Hensel frame z'''' for z: hull independent, with the algebraic hull of z, every axis non-tight or of witness 0, every original axis in E(z'''')^h and every frame axis in E(z)^h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsHenselFrame.isSeparable_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, in a Hensel frame every original axis is separable over E(z''''_l : l != n)(z''''_n), for every n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.not_isNonTightAxis_of_isWitnessZeroAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, an axis of witness 0 is not non-tight. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.henselizationField_le_algHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, the henselization of F lies in the algebraic hull of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.algHull_eq_of_le_henselizationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, if F'' is contained in F and F in the henselization of F'', then F and F'' have the same algebraic hull. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.SingleSwapData
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, the data of a single Krasner swap: a re-centring z'' with j the only tight axis, a, b in E with b != 0, a value omega in E(z) of witness 0 in the frame with a z_n + b z_j in slot n, and a relation over the frame field with z_n a simple root whose other roots are farther from z_n than E is. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.SingleSwapData.sepH
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, every original axis lies in the henselization of the twisted swap frame field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.SingleSwapData.frame_mem_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, every axis of the twisted swap frame lies in E(z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.SingleSwapData.algHull_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, the twisted swap frame has the algebraic hull of z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.SingleSwapData.isNonTightAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, every non-tight axis of z is a non-tight axis of the twisted swap frame, in the same slot. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.swap_isHenselFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, a single Krasner swap gives a Hensel frame. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFrameResidual
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, the named residual hypothesis: every hull independent z with a non-tight axis that is covered neither by a re-centring with the same henselization nor by a single Krasner swap has a Hensel frame. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isHenselFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Hensel frame of a single Krasner swap, node: Statement C). Volume 10, Section 21.3, under HenselFrameResidual, every hull independent z with a non-tight axis has a Hensel frame. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsTaylorAt
       kind: definition
       status: proved
