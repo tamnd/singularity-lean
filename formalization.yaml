@@ -112957,3 +112957,47 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3 (local p-basis and tube): the fresh variable lemma. If (F_i, G_i) is residue independent, every coefficient of F_i and G_i at a monomial involving a variable in V lies in the maximal ideal, and h has a unit coefficient at such a monomial, then the family with (h, 1) added in front is residue independent. Over the residue field h = h_0 + g with h_0 free of V and g a nonzero series all of whose monomials involve V, and a nonzero polynomial over the series free of V does not vanish at h, by induction on the degree; power series over a field form a domain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ring_le_chartHenselSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-2). The ring R of a chart C lies in H(C, a), as subrings. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.map_mem_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-2). A flow g stable at C maps H(C, a) into itself. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.map_div_self_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-2). If the isometric automorphism g is stable at C and mu = e z^m is a monomial of C, then g(mu) / mu lies in H(C, a) and has absolute value 1: the non-zero x with g(x) / x in H(C, a) form a group, since H(C, a) is Hensel closed, and it contains e and each z_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.absVal_ballPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-2). Stability gives the ball norm bounds: for g isometric and stable at a regular local chart C, a ball point pi of H(C, a) for the coordinates of C, a monomial mu in R and m with m / mu in R, |pi(g mu)| = |mu| and |pi(g m)| <= |mu|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_mul_sub_mul_lt_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-2). The pairs (x, y) with |x - y| < |y| are closed under products, by the ultrametric inequality. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_prod_pow_sub_prod_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-2). If |x_j - y_j| < |y_j| for all j, then |prod x_j^n_j - prod y_j^n_j| < |prod y_j^n_j|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.of_eq_prod_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-2). Coordinate change: if z_i = prod_j z''_j^M_ij with every z''_j in S, a ball point of S for the coordinates z'' is a ball point for the coordinates z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.chartHenselSubring_le_refine
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-2). H(C, a) lies in H(C'', a) for the refinement C'' = C.refine z'' w''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.restrict_toricRefinement
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-2). A ball point of H(C'', a) for a toric refinement C'' of C restricts to a ball point of H(C, a) for the coordinates of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.map_mem_chartHensel_of_mem_hensClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-2). An isometric g that maps a subring T into H(C, a) maps the Hensel closure of T into H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.map_model_mem_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-2). Generators: an isometric g that fixes a and maps A and v into H(C, a) maps the model of C into H(C, a) when the model lies in the Hensel closure of the local ring of k[A, v, a]. Axioms: propext, Classical.choice, Quot.sound.'

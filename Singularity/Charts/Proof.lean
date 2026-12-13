@@ -160,6 +160,7 @@ import Singularity.Charts.Proof.ThetaStart
 import Singularity.Charts.Proof.ThetaTower
 import Singularity.Charts.Proof.ThetaWindow
 import Singularity.Charts.Proof.ChartNormal
+import Singularity.Charts.Proof.BallStable
 
 /-!
 # The proof of Statement C
@@ -324,4 +325,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.ThetaTower`: Henselian formulas and the chart tower of route Θ. `HenselianFormθ` gives exact formulas of a normal action on patches, each a ring hom into the patch ring of its denominator, with good sets that cover the unit polydisc over local contractions and agree with the action over isometric points. `HenselianFormθ₁` adds the block constants and condition X1. `ChartTowerθ` evaluates the Henselian chart ring at parameters of norm up to `ρ > 1`. `ExactFormulasStep`, `DominatingChartExtension` and `ChartTowerStep` state the pieces.
 * `Singularity.Charts.Proof.ThetaWindow`: the window of the start datum of route Θ. For `0 < r < 1` some `c ∈ (0, 1)` has no positive power equal to an integer power of `r`; then the values `r ^ m c ^ n` meet every interval `(ρ', 1)`, so the field of the start datum has an element `ν` with `ρ' < |ν| < 1`.
 * `Singularity.Charts.Proof.ChartNormal`: normality of chart rings (item R1b of route Θ). The ring `R` of a regular local or monomial chart of `L` is integrally closed, also as a subring of `Ω`; `L` is its field of fractions, so an element of `L` integral over `R` lies in `R`; and for a finite Gauss tuple `a` over `L` the ring `R[a]` is integrally closed, as a polynomial ring over `R` once the entries of radius `0` are dropped.
+* `Singularity.Charts.Proof.BallStable`: ball points and stable flows (item L5-2 of the ball-map descent). A flow stable at a chart moves each monomial `μ` by a unit `g(μ) / μ` of `H(C, a)`, so a ball point `π` of `H(C, a)` has `|π(g μ)| = |μ|` and `|π(g m)| ≤ |μ|` when `m / μ ∈ R`. Ball points pass to monomial coordinate changes and restrict from a toric refinement, and an isometric flow that fixes `a` and maps the generators into `H(C, a)` maps the model of `C` into `H(C, a)`.
 -/
