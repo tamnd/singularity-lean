@@ -111497,3 +111497,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-2): the Taylor map of the ring of the curve is constant on P0.'
+    - name: Singularity.Charts.isometryGroup
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b5). The isometric ring automorphisms g of Ω = κ((t^ℝ)), those with |g f| = |f| for every f, as a subgroup of the ring automorphisms. They need not fix the ground field k.'
+    - name: Singularity.Charts.gradedTrivial
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b5). The ring automorphisms g of Ω trivial on the graded ring, |g f - f| < |f| for f ≠ 0, as a subgroup of the ring automorphisms. They are isometric (gradedTrivial_le_isometryGroup).'
+    - name: Singularity.Charts.normal_gradedTrivial_subgroupOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b5). The graded-trivial automorphisms form a normal subgroup of the isometries of Ω. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.aleph0_lt_trdeg_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b5). An algebraically closed field κ of uncountable transcendence degree over some subfield k has uncountable transcendence degree over its prime subfield, by cardinality: κ is uncountable and the prime subfield is countable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_gradedTrivial_extend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b5). The near-identity extension in ring form: for κ algebraically closed of characteristic p and uncountable transcendence degree, a ring hom σ of a subfield M of Ω with |σ a - a| < |a| for a ≠ 0 is the restriction of a graded-trivial automorphism of Ω. Every ring hom is linear over the prime subfield, over which Ω is a large valued field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_gradedTrivial_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b5). Two ring homs η, φ of a field into Ω with |φ x - η x| < |η x| for x ≠ 0 differ by a graded-trivial automorphism: φ = g ∘ η. Axioms: propext, Classical.choice, Quot.sound.'
