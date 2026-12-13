@@ -114518,6 +114518,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (ii): the Taylor map of a tangent setting is constant on the perfect field P0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.tangentTensor
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the map P tensor_k K -> P[[X]], c tensor h to c Phi(h), of a tangent setting. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.tangentTensor_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the map P tensor_k K -> P[[X]] sends c tensor h to c Phi(h). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.isUnitBounded_tangentTensor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the images of P tensor_k K in P[[X]] are bounded on the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.tensorAut
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the action c tensor h to g(c) tensor h of an automorphism g of P on P tensor_k K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.tensorAut_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the action of g on P tensor_k K sends c tensor h to g(c) tensor h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.unitNorm_tangentTensor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): an automorphism preserving tangent norms keeps the sup norm of every image of P tensor_k K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.tangentTensor_tensorAut_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): an automorphism preserving tangent norms keeps the kernel of P tensor_k K -> P[[X]]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.tangentSpan
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the subring of P[[X]] of the combinations sum_a c_a Phi(h_a) with c_a in P and h_a in K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.tangentTensor_mem_tangentSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): every image of P tensor_k K lies in the subring of combinations sum_a c_a Phi(h_a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.tangentAction
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the tangent action: an automorphism g preserving tangent norms acts on the combinations sum_a c_a Phi(h_a) by sum_a g(c_a) Phi(h_a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.tangentAction_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the tangent action on the image of x in P tensor_k K is the image of g applied to x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.tangentAction_smul_Φ
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the tangent action sends c Phi(h) to g(c) Phi(h). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.unitNorm_tangentAction
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the tangent action keeps the sup norm on the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Dimension.relRank
       kind: definition
       status: proved
