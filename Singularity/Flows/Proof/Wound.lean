@@ -44,6 +44,7 @@ import Singularity.Flows.Proof.Wound.MonicBasis
 import Singularity.Flows.Proof.Wound.NoJump
 import Singularity.Flows.Proof.Wound.NormalForm
 import Singularity.Flows.Proof.Wound.OrbitTransfer
+import Singularity.Flows.Proof.Wound.PIndepAlgebraic
 import Singularity.Flows.Proof.Wound.PthRootChart
 import Singularity.Flows.Proof.Wound.ReducedCoeff
 import Singularity.Flows.Proof.Wound.ResidueTaylor
@@ -85,6 +86,8 @@ The separable ring maps of fields used to compare the canonical subgroup of item
 The extension of a ring map `T : κ → E` that carries a finite absolute `p`-basis to a finite absolute `p`-basis to a separable ring map of the separable closures, with the stability of absolute `p`-bases under separable algebraic extensions, is in `Proof/Wound/SeparableClosureLift.lean`.
 
 Woundness along a ring map of fields that carries a finite absolute `p`-basis into a finite absolute `p`-basis (item D3-b of the split of item F33), from the bound on wound transporters over the Hahn field of a separable closure, is in `Proof/Wound/SeparableTransfer.lean`.
+
+The algebraic independence over a perfect subfield of a finite family whose monomials with exponents below `p` are linearly independent over the `p`-th powers, input SEP-AI of item F33, is in `Proof/Wound/PIndepAlgebraic.lean`.
 
 The coefficient matrices of curves used for the canonical subgroup of item F41 (S9), with the coefficient of `t` of products and inverses, rescaling, conjugation by constant matrices, additive curves and the Frobenius lemma, are in `Proof/Wound/CurveCoeff.lean`.
 
