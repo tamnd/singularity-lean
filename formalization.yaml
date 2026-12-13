@@ -118931,3 +118931,103 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.3 (normalized expansions of boundary monomials): under the chain conditions, for a torus expansion, a generator a of the boundary at z, a boundary monomial n at z and a germ u, every coefficient of the normalized scaled expansion of n and u is a germ at z. Since a lies in the radical of (n), the scaled flows and the torus expansion preserve (n), so the scaled expansion of n u has coefficients in (n). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.tensorSpectrum
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the tensor spectrum of N over C: the multiplicative ultrametric functions on N ⊗ N taking a ⊗ b to |a| |b|.'
+    - name: Singularity.Wound.ClopenContainsSeparableLocus
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the input (f) of the tensor norm step, stated in the weakest form it consumes, as a predicate on the one pair of a valued field and its subfield: a set clopen in the tensor spectrum that contains the diagonal point contains the locus where a ⊗ 1 - 1 ⊗ a vanishes for a finite set of separable elements a.'
+    - name: Singularity.Wound.MatrixDistLe
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the normalized distance of two matrices is at most ρ: the entries of M₁ M₂⁻¹ and of M₂ M₁⁻¹ have values at most ρ.'
+    - name: Singularity.Wound.IsLowerTriangularOver
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the matrix is lower triangular with a given diagonal and entries in a given subfield.'
+    - name: Singularity.Wound.IsAlmostOrthonormalPBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): an almost orthonormal p-basis with constant ρ: members of value at most 1, spanning over p-th powers, and |a_J|^p ≤ ρ |∑ a_I^p u^I|.'
+    - name: Singularity.Wound.additiveSystemEval
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the value of an additive system ∑_l ∑_{i ≤ d l} α l i b x_l^{p^i} at a point.'
+    - name: Singularity.Wound.TriangularFrame.HasLinearDistanceBound
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): a triangular frame has a linear distance bound: images under two isometric maps agreeing on B and P₀, with almost orthonormal p-bases of constant R, at distance at most T₀ are at distance at most R^C₀.'
+    - name: Singularity.Wound.DistanceBoundOfWound
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET2: a wound triangular frame has a linear distance bound.'
+    - name: Singularity.Wound.TensorNormFromSeparable
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET1: a frame with a linear distance bound is approximated to within every ρ > 1 over Kc(θ) for some θ separable over the closed subfield Kc.'
+    - name: Singularity.Wound.AmalgamationKeepsOrthonormal
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET3: two isometric maps keeping an orthonormal p-basis are amalgamated isometrically in a complete field where the p-basis stays orthonormal.'
+    - name: Singularity.Wound.AdditiveSystemApprox
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the approximation property of additive systems over a subfield K1: a point within distance 1 of K1 whose values are within less than 1 of K1 is within less than 1.'
+    - name: Singularity.Wound.FrameDescendsFromImmediate
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET3: a wound frame approximated over a closed subfield K1 within every ρ > 1, with the field immediate over K1, is approximated over K1 within 1.'
+    - name: Singularity.Wound.ExistsLimitFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET3: in a spherically complete field a Cauchy sequence of lower triangular matrices with fixed nonzero diagonal has a limit for the normalized distance.'
+    - name: Singularity.Wound.ExistsMaximalImmediateExtension
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET3: every valued field has a spherically complete isometric immediate extension.'
+    - name: Singularity.Wound.WoundInvarianceMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET4, part 1: woundness of the initial reductions is kept by an isometric map under which an orthonormal p-basis extends to an orthonormal p-basis.'
+    - name: Singularity.Wound.WoundInvarianceNear
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET4, part 2: woundness of the initial reductions is kept by a lower triangular change with the same diagonal at distance at most 1.'
+    - name: Singularity.Wound.IsWoundInvariance
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET4: both parts of the invariance of woundness.'
+    - name: Singularity.Wound.OrthonormalTransferResidue
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): p-basis transfer, part 1: the residues of an orthonormal p-basis form a p-basis of the residue field.'
+    - name: Singularity.Wound.OrthonormalTransferSeparable
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): p-basis transfer, part 2: an orthonormal p-basis stays orthonormal in separable extensions.'
+    - name: Singularity.Wound.OrthonormalTransferClosure
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): p-basis transfer, part 3: u, s is an orthonormal p-basis of the closure of K''''(s), and polynomials over K'''' in s have their Gauss values.'
+    - name: Singularity.Wound.OrthonormalTransferImmediate
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): p-basis transfer, part 4: an isometric map into a spherically complete field immediate over the image keeps orthonormal p-bases.'
+    - name: Singularity.Wound.OrthonormalPBasisTransfer
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the four parts of the transfer of orthonormal p-bases.'
+    - name: Singularity.Wound.SeparableSubextensionUnramified
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input: for θ₀ separable over the closure Kc of K''''(s), Kc(θ₀) = Kc(θ) for a simple root θ of a monic integral polynomial over K''''(s) with |g''(θ)| = 1.'
+    - name: Singularity.Wound.AdditiveDistReduction
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET3e: the distance reduction for additive systems over K1 between K''(s, θ) and its closure, for points of an immediate extension L with orthonormal p-basis s.'
+    - name: Singularity.Wound.EtaleFrameOfWound
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the frame over an étale extension: a wound frame mapped isometrically into a complete field is approximated within distance 1 by a lower triangular matrix over Kc(θ), θ a simple root of a monic integral polynomial over Kc with |g''(θ)| = 1 and θ₀ ∈ Kc(θ).'
