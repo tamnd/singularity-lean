@@ -1762,7 +1762,7 @@ status:
     - name: Singularity.Arc.GenericFrameSetting.ResidueRigidity
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: the open step of residue rigidity at displaced points: for a lower triangular matrix A over K'' with nonzero diagonal in P0 whose flag vectors are orthonormal, Theta = h(A) A^-1 and its inverse are integral, and the values of a transport bounded and close to the inclusion at the flag vectors are congruent to Theta^-1 h(x(y)) modulo the maximal ideal.'
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: residue rigidity at displaced points, proved as GenericFrameSetting.residueRigidity (C4-4): for a lower triangular matrix A over K'' with nonzero diagonal in P0 whose flag vectors are orthonormal, Theta = h(A) A^-1 and its inverse are integral, and the values of a transport bounded and close to the inclusion at the flag vectors are congruent to Theta^-1 h(x(y)) modulo the maximal ideal.'
     - name: Singularity.Arc.GenericFrameSetting.bestApprox_of_isSphericallyComplete
       kind: theorem
       status: proved
@@ -111721,6 +111721,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): Lemma TW. For orthonormal flag vectors, the twist matrix is lower triangular with constant diagonal h(A_aa) / A_aa, has bounded entries of sup norm at most 1, and carries the Taylor series of the flag vectors to their twists.'
+    - name: Singularity.Arc.valuation_sub_inv_mulVec_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-4): a perturbed inverse: for a matrix Theta with integral entries and determinant of absolute value 1, a matrix theta within c of Theta entrywise and theta X = Y with X integral, X and Theta^-1 Y differ by at most c entrywise.'
+    - name: Singularity.Arc.CurveSetting.exists_displacement_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-4): the displacement x(u) - u of a point bounded and close to the inclusion lies in a closed polydisc of radius less than 1.'
+    - name: Singularity.Arc.GenericFrameSetting.sum_mul_eq_of_hasValueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-4): if theta is the value of the twist matrix at the displacement of a transport x'' of x, then sum_b theta_ab x''(y_b) = h(x(y_a)) for the flag vectors y.'
+    - name: Singularity.Arc.GenericFrameSetting.hasValueAt_twistMatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-4): the twist at points: h(x(y_a)) is the value of sum_b Theta_ab x''(y_b) at the displacement of a transport x'' of x.'
+    - name: Singularity.Arc.GenericFrameSetting.residueRigidity
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-4): residue rigidity holds for every generic frame setting: Theta = h(A) A^-1 and its inverse are integral, and the values of a transport at orthonormal flag vectors are congruent to Theta^-1 h(x(y)) modulo the maximal ideal.'
     - name: Singularity.Charts.pointFun
       kind: definition
       status: proved
