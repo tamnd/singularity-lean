@@ -109141,6 +109141,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Lemma AB, the Cremona criterion, node: Statement C). Volume 10, Section 21.3, Lemma Cr, the Cremona criterion: for two hull independent axes z with z_0 non-tight, if E(v, t) = E(z) and t is of transcendental type over E (t not in E^alg, of witness 0 over E^alg), then (v, t) is a Hensel frame of z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsDenseFrame
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (dense form of the Hensel frame residual, route A2). A dense frame z'' for z: a Hensel frame with z_i in E(z'')^h replaced by density in E(z'') and a separating Jacobian of z over E(z''). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsDenseFrame.isHenselFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (dense form of the Hensel frame residual, route A2). A dense frame is a Hensel frame, by forall_mem_henselization_iff. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsHenselFrame.isDenseFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (dense form of the Hensel frame residual, route A2). A Hensel frame is a dense frame. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isHenselFrame_iff_isDenseFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (dense form of the Hensel frame residual, route A2). Hensel frames and dense frames are the same. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.DenseFrameResidual
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (dense form of the Hensel frame residual, route A2). The dense residual: every hull independent z with a non-tight axis in neither case (C1) nor case (C2) has a dense frame. An equivalent form of HenselFrameResidual, meant for the density route, not a weakening. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.henselFrameResidual_of_denseFrameResidual
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (dense form of the Hensel frame residual, route A2). The dense residual gives HenselFrameResidual. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.denseFrameResidual_of_henselFrameResidual
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (dense form of the Hensel frame residual, route A2). HenselFrameResidual gives the dense residual. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsTaylorAt
       kind: definition
       status: proved
