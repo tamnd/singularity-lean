@@ -6507,6 +6507,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-6 of the canonical subgroup: a ring map from kappa to E that sends a finite absolute p-basis of kappa to an absolute p-basis of E extends to a separable ring map of the separable closures.'
+    - name: Singularity.Wound.Stabilizes.map_eq_of_boundedTotalDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step D3-b: a lower unitriangular matrix that stabilizes the span of a set of polynomials of bounded total degree maps that span onto itself.'
+    - name: Singularity.Wound.stabilizes_image_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step D3-b: a matrix stabilizes the image of a set of polynomials under a change of coefficients phi, along f, exactly when it stabilizes the set along f composed with phi.'
+    - name: Singularity.Wound.coeff_eval₂_single_neg_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step D3-b: the coefficient at -n of a polynomial evaluated at t^(-1) in a Hahn series field is its coefficient at n.'
+    - name: Singularity.Wound.exists_one_lt_absVal_eval₂_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step D3-b: a polynomial matrix with constant term 1 other than 1 has an entry whose value at t^(-1) in a Hahn series field has absolute value greater than 1.'
+    - name: Singularity.Wound.IsWound.map_of_isAbsolutePBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step D3-b: a wound set of polynomials of bounded total degree stays wound under a ring map of fields that carries a finite absolute p-basis into a finite absolute p-basis.'
     - name: Singularity.Wound.coeffMatrix
       kind: definition
       status: proved
