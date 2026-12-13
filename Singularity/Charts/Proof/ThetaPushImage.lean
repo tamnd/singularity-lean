@@ -192,7 +192,7 @@ theorem mem_hensRing_of_isGenericFlow {G : (HahnSeries ℝ κ ≃+* HahnSeries �
 
 /-- The transported letters of a push are compatible letters. -/
 theorem IsThetaPush.isCompatibleLetter_transport {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
-    {n₀ n : ℕ} (hD : D.IsFlatDatum G n₀) (h : P.IsThetaPush (groundFixingFlows k) n)
+    {n₀ n : ℕ} (hD : D.IsFlatDatum G n₀) (h : P.IsThetaPush (groundFixingFlows k κ) n)
     (t : Fin D.q) : P.IsCompatibleLetter t (P.g (P.transport t)) := by
   obtain ⟨hiso, -⟩ := (h.datum.flow (P.transport t)).1
   refine ⟨hiso, h.transport_u t, fun f hf => ?_⟩
