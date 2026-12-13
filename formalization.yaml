@@ -9692,6 +9692,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The inclusion into H(C, a) is the identity on underlying elements. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Chart.Dominates.ring_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The ring of a chart lies in the ring of every chart that dominates it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.chartSubIncl
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The inclusion of chart subrings of K when one chart ring lies in the other. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.coe_chartSubIncl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The inclusion of chart subrings is the identity on elements of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.restrictPt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). A point of K restricted to the chart subring chartSub K C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.restrictPt_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The restricted point takes the value of the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.restrictPt_comp_chartSubIncl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). Restriction of points commutes with the inclusion of chart subrings. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.chartSubOfK
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The ground field k inside the chart subring chartSub K C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.coe_chartSubOfK
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The element of chartSub K C given by c in k is algebraMap k Ω c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.chartSubIncl_chartSubOfK
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The inclusion of chart subrings is the identity on k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.chartPtIncl
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The inclusion of chartSub K C into the ring of the product chart of C and a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.coe_chartPtIncl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The inclusion into the product chart ring is the identity on underlying elements. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.aPt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The entry a j as an element of the ring of the product chart of C and a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.coe_aPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The underlying element of aPt C a j is a j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ptTuple_inr
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The second block of the centring tuple is aPt. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.coordPt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The coordinates (z, y, w) of a regular local chart as elements of the ring of its product chart with a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.coe_coordPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The underlying element of coordPt hC a l is the chart coordinate C.coord l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ptTuple_inl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The first block of the centring tuple is the monomial part of coordPt. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
