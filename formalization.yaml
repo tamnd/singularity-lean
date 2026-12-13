@@ -110917,3 +110917,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (TR marked variant). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): with the empty marking, the marked form of Lemma TR gives back Lemma TR for a datum of C♭. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NoJump.exists_isPBasis_noJump
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, branch (II), a p-basis without jumps: for k perfect, K / k a function field and v nontrivial with rational rank plus residue transcendence degree below the transcendence degree of K, there are a p-basis B of K and y0 in B such that M = k(B minus y0) has a positive power of every value among its values and every element of value at most 1 is a root modulo the maximal ideal of a monic polynomial over M with coefficients of value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NoJump.isPBasis_erase
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, branch (II), a p-basis without jumps: if B is a finite p-basis of K over a perfect field k and y0 is a point of K, then B minus y0 is a p-basis of M = k(B minus y0), by Proposition 3.2.5. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NoJump.isSeparable_of_forall_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, branch (II), a p-basis without jumps: if K is separable over an intermediate field E1 and E1 lies in an intermediate field E2, possibly over another base, then K is separable over E2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NoJump.NoJumpBase
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, branch (II), the data of a p-basis without jumps for a valuation v of K / k: a finitely generated subfield M with trdeg_k M + 1 = trdeg_k K, a point y0 with K separable over M(y0), an element of M with nontrivial value, a positive power of every nonzero value among the values of M, and for every g with v(g) at most 1 a monic polynomial f over M with coefficients of value at most 1 and v(f(g)) < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NoJump.nonempty_noJumpBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, branch (II), a p-basis without jumps: for k perfect of characteristic p, K / k a function field and v nontrivial with rational rank plus residue transcendence degree below the transcendence degree of K, the valuation v has a NoJumpBase, with M = k(B minus y0) for a p-basis B of K and y0 in B. The axioms are propext, Classical.choice and Quot.sound.'

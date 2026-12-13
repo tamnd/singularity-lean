@@ -26,6 +26,9 @@ Choose `u_1, ..., u_r ∈ K` whose values are a maximal family of values linearl
 * `Singularity.NoJump.exists_isPIndependent_sub_lt`: small steps make a finite family `p`-independent.
 * `Singularity.NoJump.exists_pow_eq_prod_zpow`: a finite family of values that generates the value group up to torsion.
 * `Singularity.NoJump.exists_monic_valuation_lt_one`: a lift of an algebraic equation of a residue.
+* `Singularity.NoJump.exists_isPBasis_noJump`: the `p`-basis `B` and the point `y₀`.
+* `Singularity.NoJump.isPBasis_erase`: `B \ {y₀}` is a `p`-basis of `M`.
+* `Singularity.NoJump.nonempty_noJumpBase`: the same data packed as a `NoJumpBase`.
 -/
 
 open Module Singularity.Algebra IsLocalRing Polynomial Cardinal TensorProduct
@@ -250,6 +253,208 @@ theorem exists_monic_valuation_lt_one (hO : v.IsEquiv O.valuation) (M : Intermed
     exact hO.lt_one_iff_lt_one.mpr ((O.valuation_lt_one_iff e).mp ((residue_eq_zero_iff e).mp hres))
 
 end Residues
+
+section Main
+
+variable {p : ℕ} [hp : Fact p.Prime] {k K : Type u} [Field k] [PerfectField k] [Field K] [CharP K p]
+  [Algebra k K]
+
+/-- **A `p`-basis without jumps.** Let `k` be perfect, `K / k` a function field and `v` a nontrivial valuation of `K` with `rr(v) + s(v) < trdeg_k K`. Then `K` has a `p`-basis `B` with a member `y₀` such that, for `M = k(B \ {y₀})`, a positive power of each nonzero value is a value of an element of `M`, and each `g` with `v(g) ≤ 1` satisfies `v(f(g)) < 1` for a monic polynomial `f` over `M` with coefficients of value at most one. -/
+theorem exists_isPBasis_noJump (hK : IsFunctionField k K) (v : Valuation K ℝ≥0)
+    (hv : v.IsNontrivial) [Algebra k v.valuationSubring] [IsScalarTower k v.valuationSubring K]
+    (hrr : Module.rank ℚ (ℚ ⊗[ℤ] Additive v.valuationSubring.ValueGroupˣ) +
+      Algebra.trdeg k (ResidueField v.valuationSubring) < Algebra.trdeg k K) :
+    ∃ (B : Finset K) (y₀ : K), y₀ ∈ B ∧ IsPBasis (⊥ : Subfield K) p B ∧
+      (∀ g : K, g ≠ 0 → ∃ (N : ℕ) (m : K), 0 < N ∧
+        m ∈ IntermediateField.adjoin k ((B : Set K) \ {y₀}) ∧ v g ^ N = v m) ∧
+      ∀ g : K, v g ≤ 1 →
+        ∃ f : Polynomial (IntermediateField.adjoin k ((B : Set K) \ {y₀})),
+          f.Monic ∧ (∀ i, v (f.coeff i : K) ≤ 1) ∧ v (aeval g f) < 1 := by
+  classical
+  have : Algebra.EssFiniteType k K := IntermediateField.fg_top_iff.mp hK
+  obtain ⟨C, hC, hCn⟩ := exists_isPBasis_card_eq_trdeg (k := k) (L := K) (p := p)
+  have := hv
+  obtain ⟨π, hπ0, hπ1⟩ := Valuation.IsNontrivial.exists_lt_one (v := v)
+  rw [hCn] at hrr
+  obtain ⟨S, _, u, hS, hu0, hval⟩ :=
+    exists_pow_eq_prod_zpow v ((le_self_add.trans_lt hrr).trans (natCast_lt_aleph0))
+  obtain ⟨ι, l, hl⟩ := exists_isTranscendenceBasis_residue (k := k) v.valuationSubring
+  have hι : #ι = Algebra.trdeg k (ResidueField v.valuationSubring) := hl.cardinalMk_eq_trdeg
+  have : Finite ι := lt_aleph0_iff_finite.mp
+    (by rw [hι]; exact (le_add_self.trans_lt hrr).trans (natCast_lt_aleph0))
+  let := Fintype.ofFinite ι
+  have hT : Fintype.card (S ⊕ ι) < C.card := by
+    have h1 : #(S ⊕ ι) < C.card := by
+      rw [mk_sum, lift_id, lift_id, hι]
+      exact (add_le_add hS le_rfl).trans_lt hrr
+    rwa [mk_fintype, Nat.cast_lt] at h1
+  obtain ⟨y, hyinj, hyx, hyind⟩ := exists_isPIndependent_sub_lt v ((v.ne_zero_iff).mpr hπ0) hπ1
+    (fun A hA => exists_notMem_adjoin_of_card_lt hC hA) hT.le
+    (Sum.elim u fun i => (l i : K)) (Sum.elim (fun s => v (u s)) fun _ => 1)
+    (by rintro (s | i) <;> simp [pos_iff_ne_zero, hu0])
+  have : FiniteDimensional (pSubring (K := K) (⊥ : Subfield K) p) K :=
+    Module.finite_of_finrank_pos (by rw [finrank_pSubring_eq hC]; exact pow_pos hp.out.pos _)
+  obtain ⟨B, hAB, hB⟩ := hyind.exists_isPBasis_superset
+  obtain ⟨y₀, hy₀B, hy₀A⟩ := Finset.exists_mem_notMem_of_card_lt_card (s := Finset.univ.image y)
+    (t := B) (by rw [Finset.card_image_of_injective _ hyinj, Finset.card_univ,
+      hB.card_eq hp.out.two_le hC]; exact hT)
+  set M := IntermediateField.adjoin k ((B : Set K) \ {y₀})
+  have hyM : ∀ t, y t ∈ M := fun t => by
+    have ht : y t ∈ Finset.univ.image y := Finset.mem_image_of_mem _ (Finset.mem_univ t)
+    refine IntermediateField.subset_adjoin _ _ ⟨Finset.mem_coe.mpr (hAB ht), ?_⟩
+    rintro (h : y t = y₀)
+    exact hy₀A (h ▸ ht)
+  refine ⟨B, y₀, hy₀B, hB, fun g hg => ?_, fun g hg => ?_⟩
+  · have hvy : ∀ s, v (y (Sum.inl s)) = v (u s) := fun s =>
+      Valuation.map_eq_of_sub_lt v (hyx (Sum.inl s))
+    obtain ⟨N, n, e, σ, hN, h⟩ := hval g hg
+    refine ⟨N, ∏ i, y (Sum.inl (σ i)) ^ e i, hN,
+      prod_mem fun i _ => zpow_mem (hyM _) _, ?_⟩
+    rw [h, map_prod]
+    exact Finset.prod_congr rfl fun i _ => by rw [map_zpow₀, hvy]
+  · have hO : v.IsEquiv v.valuationSubring.valuation := v.isEquiv_valuation_valuationSubring
+    have hyl : ∀ i, v (y (Sum.inr i) - l i) < 1 := fun i => hyx (Sum.inr i)
+    have hy1 : ∀ i, v (y (Sum.inr i)) ≤ 1 := fun i => by
+      rw [← sub_add_cancel (y (Sum.inr i)) (l i)]
+      exact (v.map_add _ _).trans (max_le (hyl i).le (l i).2)
+    let l' : ι → v.valuationSubring := fun i => ⟨y (Sum.inr i), hy1 i⟩
+    have hres : ∀ i, residue _ (l' i) = residue _ (l i) := fun i => by
+      rw [← sub_eq_zero, ← map_sub, residue_eq_zero_iff, ValuationSubring.valuation_lt_one_iff]
+      exact (hO.lt_one_iff_lt_one).mp (hyl i)
+    have hl' : IsTranscendenceBasis k fun i => residue _ (l' i) := by
+      simpa only [hres] using hl
+    exact exists_monic_valuation_lt_one v _ hO M hl' (fun i => hyM _) g hg
+
+end Main
+
+section Base
+
+variable {p : ℕ} [hp : Fact p.Prime] {k K : Type u} [Field k] [PerfectField k] [Field K] [CharP K p]
+  [Algebra k K]
+
+/-- **The `p`-basis of the smaller field.** If `B` is a finite `p`-basis of `K` and `y₀` is a point of `K`, then `B \ {y₀}` is a `p`-basis of `M = k(B \ {y₀})`: it is algebraically independent over `k` and generates `M`, so Proposition 3.2.5 of Volume 10 of the handbook applies. -/
+theorem isPBasis_erase [Algebra.EssFiniteType k K] [DecidableEq K] {B : Finset K}
+    (hB : IsPBasis (⊥ : Subfield K) p B) (y₀ : K) :
+    IsPBasis (⊥ : Subfield (IntermediateField.adjoin k ((B : Set K) \ {y₀}))) p
+      ((B.erase y₀).preimage ((↑) : IntermediateField.adjoin k ((B : Set K) \ {y₀}) → K)
+        (Set.injOn_of_injective Subtype.val_injective)) := by
+  set M := IntermediateField.adjoin k ((B : Set K) \ {y₀})
+  set B' := (B.erase y₀).preimage ((↑) : M → K) (Set.injOn_of_injective Subtype.val_injective)
+    with hB'
+  have : CharP k p := (Algebra.charP_iff k K p).mpr inferInstance
+  have : CharP M p := (Algebra.charP_iff k M p).mp inferInstance
+  have hI : AlgebraicIndependent k ((↑) : B' → M) := by
+    have h1 := (isTranscendenceBasis_of_isPBasis (k := k) hB).1.comp
+      (fun x : B' => (⟨(x : M), (Finset.mem_erase.mp (Finset.mem_preimage.mp x.2)).2⟩ : B))
+      fun a b hab => by
+        have := congrArg Subtype.val hab
+        exact Subtype.ext (Subtype.ext this)
+    exact h1.of_comp M.val
+  have hB'' : (B' : Set M) = (↑) ⁻¹' ((B : Set K) \ {y₀}) := by
+    ext x
+    simp [hB', and_comm]
+  have hadj : IntermediateField.adjoin k (B' : Set M) = ⊤ := by
+    apply IntermediateField.lift_injective
+    rw [IntermediateField.lift_adjoin, IntermediateField.lift_top, hB'',
+      Set.image_preimage_eq_of_subset fun x hx =>
+        ⟨⟨x, IntermediateField.subset_adjoin _ _ hx⟩, rfl⟩]
+  have key : ∀ E : IntermediateField k M, E = ⊤ → Algebra.IsSeparable E M := by
+    rintro E rfl
+    exact ⟨fun x => isSeparable_algebraMap (⟨x, trivial⟩ : (⊤ : IntermediateField k M))⟩
+  have := key _ hadj
+  exact isPBasis_of_algebraicIndependent_of_isSeparable hI
+
+omit [PerfectField k] [CharP K p] in
+/-- Separability over an intermediate field passes to any intermediate field containing it, possibly over another base. -/
+theorem isSeparable_of_forall_mem {F : Type*} [Field F] [Algebra F K] {E₁ : IntermediateField k K}
+    {E₂ : IntermediateField F K} (h : ∀ x ∈ E₁, x ∈ E₂) [Algebra.IsSeparable E₁ K] :
+    Algebra.IsSeparable E₂ K := by
+  let : Algebra E₁ E₂ := RingHom.toAlgebra
+    { toFun := fun a => ⟨a, h _ a.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl,
+      map_zero' := rfl, map_add' := fun _ _ => rfl }
+  have : IsScalarTower E₁ E₂ K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  exact Algebra.isSeparable_tower_top_of_isSeparable E₁ K (L := E₂)
+
+end Base
+
+section Structure
+
+variable {K : Type u} [Field K]
+
+/-- **The data of a `p`-basis without jumps.** For a valuation `v` of `K / k`: a finitely generated subfield `M` with `trdeg_k M + 1 = trdeg_k K`, a point `y0` with `K` separable over `M(y0)`, an element `u` of `M` with nontrivial value, a positive power of every nonzero value among the values of `M`, and for every `g` with `v(g) ≤ 1` a monic polynomial `f` over `M` with coefficients of value at most one and `v(f(g)) < 1`. -/
+structure NoJumpBase (k : Type u) [Field k] [Algebra k K] (v : Valuation K ℝ≥0) where
+  /-- The subfield `k(B \ {y0})`. -/
+  M : IntermediateField k K
+  fg : M.FG
+  trdeg_succ : Algebra.trdeg k M + 1 = Algebra.trdeg k K
+  /-- The basis element left out. -/
+  y0 : K
+  sep : Algebra.IsSeparable (IntermediateField.adjoin M {y0}) K
+  /-- An element of `M` with nontrivial value. -/
+  u : M
+  nontriv : v (u : K) ≠ 0 ∧ v (u : K) ≠ 1
+  valTorsion : ∀ g : K, g ≠ 0 → ∃ (N : ℕ) (m : M), 0 < N ∧ v g ^ N = v (m : K)
+  resAlg : ∀ g : K, v g ≤ 1 → ∃ f : Polynomial M, f.Monic ∧ (∀ i, v (f.coeff i : K) ≤ 1) ∧
+    v (aeval g f) < 1
+
+end Structure
+
+section Exists
+
+variable {k K : Type u} [Field k] [PerfectField k] [Field K] [Algebra k K]
+
+/-- **A `p`-basis without jumps, as data.** Under the hypotheses of `exists_isPBasis_noJump`, the valuation `v` has a `NoJumpBase`, taken from `M = k(B \ {y₀})`. -/
+theorem nonempty_noJumpBase (p : ℕ) [Fact p.Prime] [CharP K p] (hK : IsFunctionField k K)
+    (v : Valuation K ℝ≥0) (hv : v.IsNontrivial) [Algebra k v.valuationSubring]
+    [IsScalarTower k v.valuationSubring K]
+    (hrr : Module.rank ℚ (ℚ ⊗[ℤ] Additive v.valuationSubring.ValueGroupˣ) +
+      Algebra.trdeg k (ResidueField v.valuationSubring) < Algebra.trdeg k K) :
+    Nonempty (NoJumpBase k v) := by
+  classical
+  have : Algebra.EssFiniteType k K := IntermediateField.fg_top_iff.mp hK
+  have : CharP k p := (Algebra.charP_iff k K p).mpr inferInstance
+  obtain ⟨B, y₀, hy₀, hB, hval, hres⟩ := exists_isPBasis_noJump (p := p) hK v hv hrr
+  set M := IntermediateField.adjoin k ((B : Set K) \ {y₀})
+  have hMfg : M.FG := ⟨B.erase y₀, by rw [Finset.coe_erase]⟩
+  have : Algebra.EssFiniteType k M := IntermediateField.essFiniteType_iff.mpr hMfg
+  have : CharP M p := (Algebra.charP_iff k M p).mp inferInstance
+  have hTM := isTranscendenceBasis_of_isPBasis (k := k) (isPBasis_erase (k := k) hB y₀)
+  have hTK := isTranscendenceBasis_of_isPBasis (k := k) hB
+  have hcard : ((B.erase y₀).preimage ((↑) : M → K)
+      (Set.injOn_of_injective Subtype.val_injective)).card =
+      (B.erase y₀).card := by
+    rw [Finset.card_preimage, Finset.filter_true_of_mem fun x hx =>
+      ⟨⟨x, IntermediateField.subset_adjoin _ _ (by rw [← Finset.coe_erase]; exact hx)⟩, rfl⟩]
+  have hsep : Algebra.IsSeparable (IntermediateField.adjoin M {y₀}) K := by
+    have := isSeparable_of_isPBasis (k := k) hB
+    refine isSeparable_of_forall_mem fun x hx => IntermediateField.adjoin_le_iff.mpr
+      (show (B : Set K) ⊆ ((IntermediateField.adjoin M {y₀}).restrictScalars k : Set K) from
+        fun b hb => ?_) hx
+    by_cases hb0 : b = y₀
+    · rw [hb0]
+      exact IntermediateField.mem_adjoin_simple_self M y₀
+    · exact (IntermediateField.adjoin M {y₀}).algebraMap_mem
+        (⟨b, IntermediateField.subset_adjoin _ _ ⟨hb, hb0⟩⟩ : M)
+  obtain ⟨g, hg0, hg1⟩ := hv.exists_val_nontrivial
+  obtain ⟨N, m, hN, hm, hgm⟩ := hval g ((v.ne_zero_iff).mp hg0)
+  exact ⟨{
+    M := M
+    fg := hMfg
+    trdeg_succ := by
+      rw [← hTM.cardinalMk_eq_trdeg, ← hTK.cardinalMk_eq_trdeg, Cardinal.mk_coe_finset,
+        Cardinal.mk_coe_finset, hcard, ← Nat.cast_one, ← Nat.cast_add,
+        Finset.card_erase_add_one hy₀]
+    y0 := y₀
+    sep := hsep
+    u := ⟨m, hm⟩
+    nontriv := ⟨by rw [← hgm]; exact pow_ne_zero _ hg0, fun h =>
+      hg1 ((pow_eq_one_iff_of_nonneg zero_le hN.ne').mp (hgm.trans h))⟩
+    valTorsion := fun g hg => by
+      obtain ⟨N, m, hN, hm, h⟩ := hval g hg
+      exact ⟨N, ⟨m, hm⟩, hN, h⟩
+    resAlg := hres }⟩
+
+end Exists
 
 end NoJump
 
