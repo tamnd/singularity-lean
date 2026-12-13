@@ -113445,3 +113445,119 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item E1-R, route E1 of Statement C). A solution whose radius at the new variable of α_l is below the cap has ρ < c whenever α_l is norm-nonincreasing but not tight at ρ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.rescale_groupLawSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): rescaling both variables of the law S + U + c S U by t gives t times the law S + U + c t S U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeff_groupLawPoly_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the coefficient of S^a U^b in (S + U + c S U)^m times t^(a+b) is t^m times the coefficient of S^a U^b in (S + U + c t S U)^m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isGroupLawCoaction_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): if a coaction theta of the law X + Y + c X Y fixes t, then f maps to theta(f)(t e) is a coaction of the law X + Y + c t X Y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.nonempty_opens
+      kind: instance
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): a torus stable open set is nonempty as a subspace. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.toFunctionField
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the map from the sections on a torus stable open set to the function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.algebraMap_germ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the image in the function field of the germ of a section on a torus stable open set is its image under toFunctionField. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.sectionsToFunctionField_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the map to the function field through the stalk at any point of a torus stable open set is toFunctionField. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart
+      kind: structure
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): a pre-scaling chart: a torus stable open set V, the level N_i of each flow read from its radius exp(-N_i), and for each flow a homogeneous section T_i on V that depends only on the level, is 1 at level 0, generates the N_i-th power of the boundary at every point of V and is fixed by the flow i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.germT
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the germ of T_i at a point of V, as a germ of the open subscheme V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.algebraMap_germT
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the image of the germ of T_i in the function field of V is the image of T_i under the identification of function fields. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.span_germT
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the germ of T_i generates the N_i-th power of the restricted boundary at every point of V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.germ_mem_span_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the germ of T_i at a point of V is a multiple of a^(N_i), for a generator a of the boundary there. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.seminorm_germ_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): at a point of the link of V, the value of T_i is at most exp(-N_i). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.flow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the flow i pre-scaled by T_i, f maps to theta_i(f)(T_i e), carried to the function field of V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.coeff_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the m-th coefficient of the pre-scaled flow i is T_i^m times the m-th coefficient of theta_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.normLE_coeff_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): a bound c exp(N_i m) for the m-th coefficient of theta_i at the restricted point gives the bound c for the m-th coefficient of the pre-scaled flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.flow_normLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): an ideal J with the flow bound of a stable ideal for the flows of A has the flow bound with radius 1 for the pre-scaled flows on V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.flow_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): condition (C3) for the pre-scaled flows, with radius 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.isGroupLawCoaction_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): if theta_i is a coaction of the law X + Y + c X Y then the pre-scaled flow i is a coaction of the law X + Y + c T_i X Y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.exists_algebraMap_eq_law
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): if c is regular at every point then c T_i is regular at every point of V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.exists_algebraMap_eq_coeff_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): under the chain conditions every pre-scaled flow is integral of level 0: T_i^m times the m-th coefficient of theta_i of a regular germ is regular. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.preScale
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the pre-scaled frame on a pre-scaling chart: the restriction of A to V with the flow i replaced by f maps to theta_i(f)(T_i e) and every radius 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.preScale_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the space of the pre-scaled frame is V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.preScale_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the boundary of the pre-scaled frame is the restriction of the boundary to V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.preScale_chainLength
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the pre-scaled frame has the chain length of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.preScale_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): every radius of the pre-scaled frame is 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeff_preScale_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): the m-th coefficient of a pre-scaled flow is T_i^m times the m-th coefficient of theta_i, carried to the function field of V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.chainConditions_preScale
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): if A has the chain conditions then so has the pre-scaled frame: the torus expansion of the restriction, the law X + Y + c T_i X Y with c T_i regular, and every flow integral of level 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStable.preScale
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): a stable ideal J of A restricts to a stable ideal of the pre-scaled frame. Axioms: propext, Classical.choice, Quot.sound.'
