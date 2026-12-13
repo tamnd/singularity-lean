@@ -113085,6 +113085,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Over an admissible point, a solution of a Hensel system extends to a solution of the system extended by one equation in one new variable, by the lemma of Hensel in Ω. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.evalR_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). A constant a of S evaluates to a in the patch ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.evalR_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The variable X_i evaluates to τ_i in the patch ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.mem_approxRing_of_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). An element approximated within c^J by elements of approxRing, for c < 1, every J and all admissible maps of one radius ρ > 1, lies in approxRing. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.mem_approxRing_of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). approxRing holds the inverse of each of its δ(τ)-units: the inverse is the sum of a geometric series, and the uniform bound makes the series converge uniformly in the admissible maps. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.mem_approxRing_of_isRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). approxRing holds the root ϑ of a polynomial over approxRing near a point ϑ₀ of approxRing at which the derivative has an inverse in approxRing: the Newton iterates with fixed slope converge to ϑ uniformly in the admissible maps. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.coe_mem_map_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). An element of the patch ring lies in a subring T exactly when its value in Ω lies in the image of T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.isDeltaHenselClosed_map_approxRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). approxRing, read in Ω, is δ(τ)-Hensel closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.mem_approxRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). Every element of the patch ring is uniformly approximated by fractions, since approxRing contains S and τ and is δ(τ)-Hensel closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_specialize_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The maximum principle on a patch ring, outward form: for y in the patch ring with |y| < c there is ρ > 1 such that |σ y| < c for every local contraction σ of the patch ring that restricts to an isometric map on S and has |σ τ_i| ≤ ρ r_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_specialize_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The maximum principle on a patch ring: a local contraction of the patch ring that restricts to an isometric map on S and sends τ_i to t_i with |t_i| ≤ r_i does not increase absolute values. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Dimension.leastSupport
       kind: definition
       status: proved
