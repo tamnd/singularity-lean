@@ -51,6 +51,7 @@ import Singularity.Flows.Proof.Wound.LeafFactor
 import Singularity.Flows.Proof.Wound.LeafHomogeneous
 import Singularity.Flows.Proof.Wound.LeafTower
 import Singularity.Flows.Proof.Wound.Levels
+import Singularity.Flows.Proof.Wound.LimitTransition
 import Singularity.Flows.Proof.Wound.LineFlow
 import Singularity.Flows.Proof.Wound.MatrixDistance
 import Singularity.Flows.Proof.Wound.MaxPivot
@@ -158,6 +159,8 @@ The descent of canonical curves of item F41 (S9), that a non-wound set of polyno
 The integral normal bases of step L5 of track T-B of item F33, normal bases whose members have coefficients of absolute value at most `1`, which exist for every finitely generated subspace and whose reductions form a normal basis of the initial reductions of a matrix and a set of polynomials, are in `Proof/Wound/IntegralNormalBasis.lean`.
 
 The transition between two embeddings of a frame in step L5 of track T-B of item F33, that the substitution of `T₁(M) T₂(M)⁻¹` carries the image under `T₁` of the polynomials sent into the span of `I` by `M` into their image under `T₂` when `T₁` and `T₂` agree on the coefficients of `I`, with the base change of that subspace, is in `Proof/Wound/InitialTransition.lean`.
+
+The limit of that transition in step L5 of track T-B of item F33, that for sequences of embeddings `T₁ n` and `T₂ n` with bounded transitions the limit transition in the rescaled ultralimit carries the image of the initial reductions under the first residue lift into the span of their image under the second, with the pivot identity over the growth subring, is in `Proof/Wound/LimitTransition.lean`.
 
 The frame over an étale extension of item F33 (step ET), that a wound triangular frame is approximated to within distance `1` over an unramified extension `Kc (θ)`, is stated with the inputs of its proof in `Proof/Wound/EtaleDefs.lean`. The input on clopen sets of the tensor spectrum containing a separable locus, used only by the tensor norm step, is stated in `Proof/Wound/SeparableLocus.lean`. Its input on limit frames, that in a spherically complete field a sequence of lower triangular matrices with a fixed diagonal that is Cauchy for the normalized distance has a limit, is proved in `Proof/Wound/LimitFrame.lean`.
 
