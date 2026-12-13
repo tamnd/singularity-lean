@@ -111109,3 +111109,19 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): the basic open set D(t) of a homogeneous section t on the chart at x of a torus stable open set, with x in D(t), as a torus stable open set whose chart at every point is D(t) itself; it lies in the original set (StableOpen.basicOpen_le).'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.exists_basis_towerMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6d2) of the plan for the proof of Statement F. The freeness clause of IsQuotientPolydisc for an Artin-Schreier tower W over a spherically complete field: the bounded series are a free module over the bounded series in W, with the monomials of the tower as an orthonormal basis of integral series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_pow_sub_subst_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6d2) of the plan for the proof of Statement F. In characteristic p, for |pi| < 1 and an integral series g, there is an integral series k such that g^p - k(AS) has coefficients of absolute value at most |pi|^(p-1), where AS sends X_a to X_a^p - pi^(p-1) X_a and fixes the other variables. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.exists_pow_sub_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6d2) of the plan for the proof of Statement F. The Frobenius clause of IsQuotientPolydisc for an Artin-Schreier tower W of height r in characteristic p: there is c < 1 such that for every integral series f the power f^(p^r) is within c of g(W) for an integral series g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.isQuotientPolydisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6d) of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, an Artin-Schreier tower is a quotient polydisc: integral with constant terms 0, a Jacobian of constant absolute value, free with an orthonormal basis, and close to p^r-th powers. The axioms are propext, Classical.choice and Quot.sound.'
