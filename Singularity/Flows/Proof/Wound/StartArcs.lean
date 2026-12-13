@@ -110,7 +110,8 @@ theorem exists_arcs_inl [Fact p.Prime] [CharP K p] [CharP P p] [PerfectField k]
         (Z.taylor ⟨Z.E.i (η h), Z.i_mem_N (Y.T.map_mem_KK h)⟩) := by
   classical
   have : CharP Z.E.Q p := charP_of_injective_ringHom (Z.E.i : P →+* Z.E.Q).injective p
-  have : CharP k p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP k p := RingHom.charP (algebraMap k K) (algebraMap k K).injective p
+  have : ExpChar k p := ExpChar.prime Fact.out
   -- `ψ` is `k`-linear, since `k` is perfect.
   have hψk : ∀ c : k, ψ (algebraMap k K c) = C (algebraMap k Z.E.Q c) := by
     intro c
@@ -118,7 +119,7 @@ theorem exists_arcs_inl [Fact p.Prime] [CharP K p] [CharP P p] [PerfectField k]
       ⟨algebraMap k K ((iterateFrobeniusEquiv k p e).symm c), by
         have h := (iterateFrobeniusEquiv k p e).apply_symm_apply c
         rw [iterateFrobeniusEquiv_apply] at h
-        rw [← map_pow, h]⟩
+        rw [← map_pow, ← iterateFrobenius_def, h]⟩
     rw [hc]
     congr 1
     change PowerSeries.constantCoeff (ψ _) = _
@@ -169,12 +170,12 @@ theorem exists_arcs_inl [Fact p.Prime] [CharP K p] [CharP P p] [PerfectField k]
     rw [h2, ← h1, rename_eq_subst, subst_comp_subst_apply hβs (HasSubst.X_comp _)]
     congr 1
     funext l
-    rw [hτ, rename_eq_subst]
-    rfl
-  have hτs : HasSubst (Sum.elim τ 0) := hasSubst_of_constantCoeff_zero (by
+    exact (rename_eq_subst _ _).symm
+  have hτs : HasSubst (Sum.elim τ 0 : Fin n ⊕ Fin 1 → PowerSeries Z.E.Q) := by
+    refine hasSubst_of_constantCoeff_zero ?_
     rintro (l | l)
     · exact hτ0 l
-    · simp)
+    · simp
   have hB : HasSubst (fun m : Fin n => (X (Sum.inl m) : MvPowerSeries (Fin n ⊕ Fin 0) P)) :=
     hasSubst_of_constantCoeff_zero fun _ => constantCoeff_X _
   have hB' : HasSubst (fun m : Fin n => (X (Sum.inl m) : MvPowerSeries (Fin n ⊕ Fin 0) Z.E.Q)) :=
@@ -218,7 +219,7 @@ theorem eq_of_eq_on_pow [Fact p.Prime] [CharP P p] (α β : K →+* PowerSeries 
   have : CharP (PowerSeries Z.E.Q) p :=
     charP_of_injective_ringHom (PowerSeries.C_injective (R := Z.E.Q)) p
   have : ExpChar (PowerSeries Z.E.Q) p := ExpChar.prime Fact.out
-  ext g
+  refine RingHom.ext fun g => ?_
   have h := hαβ _ (Y.S.pow_mem g)
   rw [map_pow, map_pow] at h
   exact iterateFrobenius_inj (PowerSeries Z.E.Q) p Y.S.a (by simpa [iterateFrobenius_def] using h)
