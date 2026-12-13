@@ -114241,3 +114241,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, PER-1a (maps of frames at a point): the iterated chain coefficients of iota(g) along A'' are those of g along the subchain, and 0 at exponents that do not vanish off the subchain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CodimLEAtPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, codimension witnesses at a scheme point: the condition of CodimLEAt with the centre of the link point replaced by a point z of the frame: a torus expansion, a generator of the boundary at z, rho with trdeg at most rho + m, boundary monomials and germs at z whose normalized scaled expansions have coefficients in the local ring, are units, and have residue independent quotients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.codimLEAt_iff_point
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, codimension witnesses at a scheme point: the codimension at a point of the link is the codimension at its centre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CodimLEAtPoint.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, codimension witnesses at a scheme point: a bound on the codimension at a point holds for every larger number. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CodimLEAt.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, codimension witnesses at a scheme point: a bound on the codimension at a point of the link holds for every larger number. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.level_eq_of_isIntegralFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, codimension witnesses at a scheme point: a flow that is integral of level N has level N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ChainConditions.isScaledIntegral_level
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, codimension witnesses at a scheme point: under the chain conditions every flow of the chain is integral after scaling by the boundary generator to the power of its level. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.constantCoeff_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, codimension witnesses at a scheme point: a torus expansion of q has constant term q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.unique
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, codimension witnesses at a scheme point: two torus expansions agree, first on every weight space since the product of the (1 + X_i) powers is a unit, then on the function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.residueIndep_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, codimension witnesses at a scheme point: for series that are images of series over the local ring at z, residue independence at z is residue independence over the local ring. Axioms: propext, Classical.choice, Quot.sound.'
