@@ -52,7 +52,7 @@ theorem IsBounded.coeff_one_eq_zero_of_le {E : Type u} [Field E] {T : κ →+* E
   have hu := hc.2.2.1.isLowerUnitriangular L.one_le
   rcases h.lt_or_eq with h | rfl
   · rw [hu.apply_eq_zero h, coeff_zero]
-  · rw [hu.2 a, coeff_one, if_neg one_ne_zero]
+  · simp [hu.2 a, coeff_one]
 
 /-- **The pivot of a bounded curve.** A bounded curve other than `1` over a separable map has a
 position below the diagonal where its coefficient of `t` is not zero and before which, in the key
@@ -75,7 +75,8 @@ theorem IsBounded.exists_pivot [ExpChar κ p] (hp : p.Prime) (hJ : BoundedTotalD
   simp only [s, Finset.mem_filter, Finset.mem_univ, true_and] at hx
   refine ⟨x.1, x.2, hx.1, hx.2, fun a' l' hl' hk => ?_⟩
   by_contra h'
-  exact (hmin (a', l') (by simp [s, hl', h'])).not_lt hk
+  have hle : levelKey x.1 x.2 ≤ levelKey a' l' := hmin (a', l') (by simp [s, hl', h'])
+  exact lt_irrefl _ (lt_of_le_of_lt hle hk)
 
 /-- **The curve of maximal pivot** (step C1-10a of the canonical subgroup). Over a separably closed
 field `κ` there is a bounded curve `γ` over `κ` with pivot `(a₀, l₀)`, normalised so that its
@@ -104,7 +105,7 @@ theorem exists_maxPivot [IsSepClosed κ] [ExpChar κ p] (hp : p.Prime) (hJ : Bou
       unfold IsBounded
       exact ⟨by rwa [RingHom.comp_id], h0, hl, hd⟩
     obtain ⟨a, l, hla, h1, hmin⟩ := hb.exists_pivot hp hJ hid hne
-    exact ⟨(a, l), by simpa [P] using ⟨γ, hb, hla, h1, hmin⟩⟩
+    exact ⟨(a, l), Finset.mem_filter.2 ⟨Finset.mem_univ _, γ, hb, hla, h1, hmin⟩⟩
   obtain ⟨x, hx, hmax⟩ := P.exists_max_image (fun x => levelKey x.1 x.2) hP
   simp only [P, Finset.mem_filter, Finset.mem_univ, true_and] at hx
   obtain ⟨γ, hb, hlt, h1, hmin⟩ := hx
@@ -129,10 +130,10 @@ theorem exists_maxPivot [IsSepClosed κ] [ExpChar κ p] (hp : p.Prime) (hJ : Bou
     unfold IsBounded
     exact ⟨by rwa [RingHom.comp_id], coeffMatrix_zero_eq_one_of_specialize h h0,
       HasLevel.of_specialize h hl, fun a l hal => natDegree_le_of_specialize h (hd a l hal)⟩
-  have hmem : (a, l) ∈ P := by
-    simpa [P] using ⟨c₀, hb₀, hla, hk₀, fun a' l' hl' hk =>
-      coeff_eq_zero_of_specialize h (hδmin a' l' hl' hk)⟩
-  exact (hmax _ hmem).not_lt hgt
+  have hmem : (a, l) ∈ P := Finset.mem_filter.2 ⟨Finset.mem_univ _, c₀, hb₀, hla, hk₀,
+    fun a' l' hl' hk => coeff_eq_zero_of_specialize h (hδmin a' l' hl' hk)⟩
+  have hle : levelKey a l ≤ levelKey x.1 x.2 := hmax _ hmem
+  exact lt_irrefl _ (lt_of_le_of_lt hle hgt)
 
 end CurveLevel
 
