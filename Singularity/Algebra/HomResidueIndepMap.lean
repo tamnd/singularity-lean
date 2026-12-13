@@ -101,7 +101,7 @@ theorem HomResidueIndep.map (φ : R →+* S) [IsLocalHom φ]
   classical
   intro D q hq hdeg
   obtain ⟨α₀, hα₀⟩ := hq
-  letI : Algebra (ResidueField R) (ResidueField S) := (ResidueField.map φ).toAlgebra
+  let : Algebra (ResidueField R) (ResidueField S) := (ResidueField.map φ).toAlgebra
   have hsmul : ∀ (y : ResidueField R) (z : ResidueField S), z * ResidueField.map φ y = y • z :=
     fun y z => (mul_comm _ _).trans (Algebra.smul_def y z).symm
   obtain ⟨ℓ, hℓ⟩ := Module.Projective.exists_dual_ne_zero (ResidueField R)
@@ -116,11 +116,11 @@ theorem HomResidueIndep.map (φ : R →+* S) [IsLocalHom φ]
     simp only [q', MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq']
   have hres : ∀ β ∈ q.support, residue R (q'.coeff β) = ℓ (residue S (q.coeff β)) := by
     intro β hβ
-    rw [hq', if_pos hβ, hlift]
+    rw [hq', ite_eq_left hβ, hlift]
   have hsupp : q'.support ⊆ q.support := by
     intro β hβ
     by_contra hn
-    rw [MvPolynomial.mem_support_iff, hq', if_neg hn] at hβ
+    rw [MvPolynomial.mem_support_iff, hq', ite_eq_right hn] at hβ
     exact hβ rfl
   have hα₀' : α₀ ∈ q.support := MvPolynomial.mem_support_iff.2 hα₀.ne_zero
   obtain ⟨d, hd⟩ := h D q' ⟨α₀, (residue_ne_zero_iff_isUnit _).1 (by rw [hres α₀ hα₀']; exact hℓ)⟩
