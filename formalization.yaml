@@ -113677,3 +113677,55 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-1): input statement: for level data of every kind, the base map is homogeneous everywhere. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Arc.LiftPairCloseAt
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-1: two ring maps into power series are close at x with bound b: every coefficient of both images is at most b, and their difference at most C b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.LiftPairCloseAt.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-1: closeness at a bound passes to a larger bound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.LiftPairCloseAt.zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-1: the two maps are close at 0 with every bound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.LiftPairCloseAt.one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-1: the two maps are close at 1 with bound 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.LiftPairCloseAt.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-1: closeness with a common bound is closed under sums of two elements. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.LiftPairCloseAt.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-1: closeness is closed under products, with the product of the bounds. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.LiftPairCloseAt.sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-1: closeness with a common bound is closed under finite sums. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.LiftPairCloseAt.prod_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-1: closeness with bound 1 is closed under finite products. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.LiftPairCloseAt.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-1: closeness with bound 1 is closed under powers. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.IsAffinoidPresentation.sub_le_of_liftPairCloseAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-1: for an algebra with an affinoid presentation over K'' and two ring maps to P[[X]] with coefficients at most |y|, closeness on K'' with bound |x| and on the generators with bound 1 gives every coefficient of the difference at y at most C |y|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.IsRestrictedSeriesLift.exists_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-1: Lemma U, two restricted series lifts of the same action on an algebra with an affinoid presentation are uniformly close: there is c < 1 with every coefficient of their difference at y at most c |y|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.CurveSetting.LiftNotUniformlySmall.of_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-1: if one restricted series lift of the action of a curve setting is not uniformly small on the embedded field, neither is any other. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.CurveSetting.liftNotUniformlySmall_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-1: for two restricted series lifts of the action of a curve setting, one is not uniformly small if and only if the other is not. Axioms: propext, Classical.choice, Quot.sound.'
