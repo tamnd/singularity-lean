@@ -10,11 +10,17 @@ import Singularity.Charts.Proof.ThetaTower
 This file states H2′ of route Θ for Statement C♭ (item Θ3). The formulas `H₁` of H3 have
 normalizer `ν₀ = 1` and radius `r₀ = 1`, and they may have poles on the unit circle. They carry the
 chart tower on the closed unit polydisc. The open annulus `1 < max_i |s_i| ≤ ρ` is carried by an
-outer tower: patch rings at the outer tuple `(τ₁, ν / τ₁_i)`, with `τ₁` Gauss of radius `|ν|` and
-standing for `ν s` at the seam `|s| = 1`. There `ν / τ₁_i` goes to `1 / s_i`, of absolute value at
-most `1`, so a pole factor `1 - c / s_i` of `H₁` becomes the unit `1 - (ν / τ₁_i) c`. A second
-tuple `τ`, Gauss of radius `ρ |ν|`, is the outer edge `|s| = ρ`. The denominators are units at both
-edges.
+outer tower: patch rings at the outer tuple `(τ₁, ν / τ₁_i, τ₁ / τ₁_i)`, with `τ₁` Gauss of radius
+`|ν|` and standing for `ν s` at the seam `|s| = 1`. There `ν / τ₁_i` goes to `1 / s_i`, of absolute
+value at most `1`, so a pole factor `1 - c / s_i` of `H₁` becomes the unit `1 - (ν / τ₁_i) c`, and
+the ratios `τ₁ / τ₁_i` go to `u = s / s_i`. A second tuple `τ`, Gauss of radius `ρ |ν|`, is the
+outer edge `|s| = ρ`. The denominators are units at both edges.
+
+With two or more coordinates, a value of `H₁` need not be one Laurent series in `s` on the
+annulus: `1 / (1 + s₁ - s₂)` is not, since its pole meets every torus `|s₁| = |s₂| = t`. On the
+region of the patch of coordinate `i` it is one Laurent series in `s_i` whose coefficients are
+functions of the ratios `u`, and this is the form of the Laurent clause. With one coordinate the
+ratio is the constant `1`.
 
 A single patch ring at radius `r₀ < 1` cannot do this. If `|δ(τ)| = 1` and `τ` is Gauss of radius
 `r₀ < 1`, then `|δ(0)| = 1`, so the patch has no pole on the whole disc of radius `ρ`. This is
@@ -23,7 +29,7 @@ why the outer tower has its own tuple.
 ## Main definitions
 
 * `Charts.outerTuple`, `Charts.outerPoint`: the outer tuple of coordinate `i` and its value at
-  `(π(ν), s)`.
+  `(π(ν), s)`, in ratio form.
 * `Charts.goodOut`: an outer patch is good at `(π, s)`.
 * `Charts.HenselianFormθ.IsEvalAt`: a value of the formulas at `(π, s)`, from a good patch.
 * `Charts.IsTowerEvalAux`: a value of the split tower at `(π, s)`, inner or outer.
@@ -41,17 +47,43 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
 local notation "Ω" => HahnSeries ℝ κ
 
-/-- The outer tuple of coordinate `i`: `τ` followed by `ν / τ_i`. -/
-noncomputable def outerTuple {e : ℕ} (τ : Fin e → Ω) (ν : Ω) (i : Fin e) : Fin (e + 1) → Ω :=
-  Fin.snoc (α := fun _ => Ω) τ (ν / τ i)
+/-- The outer tuple of coordinate `i`, in ratio form: `τ`, then `ν / τ_i`, then the ratios
+`τ_l / τ_i`. -/
+noncomputable def outerTuple {e : ℕ} (τ : Fin e → Ω) (ν : Ω) (i : Fin e) : Fin (e + 1 + e) → Ω :=
+  Fin.append (Fin.snoc (α := fun _ => Ω) τ (ν / τ i)) fun l => τ l / τ i
 
-/-- The outer point of `(π(ν), s)` for coordinate `i`: `τ ↦ π(ν) s` and `ν / τ_i ↦ 1 / s_i`. -/
-noncomputable def outerPoint {e : ℕ} (πν : Ω) (s : Fin e → Ω) (i : Fin e) : Fin (e + 1) → Ω :=
-  Fin.snoc (α := fun _ => Ω) (fun l => πν * s l) (s i)⁻¹
+/-- The outer point of `(π(ν), s)` for coordinate `i`: `τ ↦ π(ν) s`, `ν / τ_i ↦ 1 / s_i` and
+`τ_l / τ_i ↦ s_l / s_i`. -/
+noncomputable def outerPoint {e : ℕ} (πν : Ω) (s : Fin e → Ω) (i : Fin e) : Fin (e + 1 + e) → Ω :=
+  Fin.append (Fin.snoc (α := fun _ => Ω) (fun l => πν * s l) (s i)⁻¹) fun l => s l / s i
+
+@[simp] theorem outerTuple_castAdd_castSucc {e : ℕ} (τ : Fin e → Ω) (ν : Ω) (i l : Fin e) :
+    outerTuple τ ν i (Fin.castAdd e (Fin.castSucc l)) = τ l := by
+  simp [outerTuple]
+
+@[simp] theorem outerTuple_castAdd_last {e : ℕ} (τ : Fin e → Ω) (ν : Ω) (i : Fin e) :
+    outerTuple τ ν i (Fin.castAdd e (Fin.last e)) = ν / τ i := by
+  simp [outerTuple]
+
+@[simp] theorem outerTuple_natAdd {e : ℕ} (τ : Fin e → Ω) (ν : Ω) (i l : Fin e) :
+    outerTuple τ ν i (Fin.natAdd (e + 1) l) = τ l / τ i := by
+  simp [outerTuple]
+
+@[simp] theorem outerPoint_castAdd_castSucc {e : ℕ} (πν : Ω) (s : Fin e → Ω) (i l : Fin e) :
+    outerPoint πν s i (Fin.castAdd e (Fin.castSucc l)) = πν * s l := by
+  simp [outerPoint]
+
+@[simp] theorem outerPoint_castAdd_last {e : ℕ} (πν : Ω) (s : Fin e → Ω) (i : Fin e) :
+    outerPoint πν s i (Fin.castAdd e (Fin.last e)) = (s i)⁻¹ := by
+  simp [outerPoint]
+
+@[simp] theorem outerPoint_natAdd {e : ℕ} (πν : Ω) (s : Fin e → Ω) (i l : Fin e) :
+    outerPoint πν s i (Fin.natAdd (e + 1) l) = s l / s i := by
+  simp [outerPoint]
 
 /-- Outer patch `j`, on coordinate `c j`, is good at `(π, s)`: `s_{c j}` is a largest coordinate,
 `|s_{c j}| > 1`, and `δ_j` has absolute value `1` at the outer point. -/
-def goodOut {S : Subring Ω} {e m : ℕ} (δ : Fin m → MvPolynomial (Fin (e + 1)) S)
+def goodOut {S : Subring Ω} {e m : ℕ} (δ : Fin m → MvPolynomial (Fin (e + 1 + e)) S)
     (c : Fin m → Fin e) {ν : Ω} (hν : ν ∈ S) (j : Fin m) (π : S →+* Ω) (s : Fin e → Ω) : Prop :=
   1 < absVal (s (c j)) ∧ (∀ l, absVal (s l) ≤ absVal (s (c j))) ∧
     absVal (MvPolynomial.eval₂ π (outerPoint (π ⟨ν, hν⟩) s (c j)) (δ j)) = 1
@@ -72,7 +104,7 @@ def IsTowerEvalAux {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {e 
     {Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)} (H : HenselianFormθ L a ϑ Θ) (C'' : Chart k κ)
     (le'' : chartHenselSubring H.C' a ≤ chartHenselSubring C'' a) (ν : Ω)
     (ν_mem : ν ∈ chartHenselSubring C'' a) (τ : Fin e → Ω) {m : ℕ} (coord : Fin m → Fin e)
-    (δ : Fin m → MvPolynomial (Fin (e + 1)) (chartHenselSubring C'' a))
+    (δ : Fin m → MvPolynomial (Fin (e + 1 + e)) (chartHenselSubring C'' a))
     (gen : ∀ j, chartHenselSubring H.C a →+*
       patchRing (chartHenselSubring C'' a) (outerTuple τ ν (coord j)) (δ j))
     (π : chartHenselSubring C'' a →+* Ω) (s : Fin e → Ω)
@@ -93,8 +125,9 @@ at the inner edge `|s| = 1` and the outer edge `|s| = ρ`. Outer patch `j` sits 
 edges. The good sets cover
 `1 < max |s_i| ≤ ρ` over local contractions with `|π(ν)| ≤ |ν|`, and good patches specialize. Over
 ball points the outer values are ball points. E1 holds against `H` across the seam `|s| = 1`. Over
-the inclusion, the outer values lie in the closure of `L(a)(s)` and are one Laurent series at Gauss
-tuples of radius in `(1, ρ]`. -/
+the inclusion, the outer values lie in the closure of `L(a)(s)`, and on the region of each outer
+patch of coordinate `i` they are one Laurent series in `s_i` with coefficients that are functions of
+the ratios `s / s_i`. -/
 structure OuterTowerθ {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {e : ℕ} {ϑ : ℝ≥0}
     {Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)} (H : HenselianFormθ L a ϑ Θ) where
   /-- The chart of the outer patches. -/
@@ -126,7 +159,7 @@ structure OuterTowerθ {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
   /-- The coordinate of each outer patch, the one that is largest on its good set. -/
   coord : Fin m → Fin e
   /-- The denominator of each outer patch. -/
-  δ : Fin m → MvPolynomial (Fin (e + 1)) (chartHenselSubring C'' a)
+  δ : Fin m → MvPolynomial (Fin (e + 1 + e)) (chartHenselSubring C'' a)
   gen : ∀ j, chartHenselSubring H.C a →+*
     patchRing (chartHenselSubring C'' a) (outerTuple τ₁ ν (coord j)) (δ j)
   /-- `δ_j` is a unit at the outer edge. -/
@@ -183,23 +216,23 @@ structure OuterTowerθ {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
     ∀ g : chartHenselSubring H.C a →+* Ω,
       IsTowerEvalAux H C'' le'' ν ν_mem τ₁ coord δ gen (chartHenselSubring C'' a).subtype s g →
       ∀ f, ∀ ε : ℝ≥0, 0 < ε → ∃ x ∈ adjoinTuple (adjoinTuple L a) s, absVal (g f - x) < ε
-  /-- **Laurent.** Over the inclusion, at Gauss tuples of common radius `t ∈ (1, ρ]` over `L(a)`, and
-  at every `s` with `|s_{i₀}| = t` and `|s_j| ≤ t` (the region of the outer patch `i₀`, axis points
-  included), the outer values of `f` are the sum of one Laurent series, with coefficients bounded by
-  `|f|` that are limits of elements of `L(a)`. -/
-  laurent : ∀ f : chartHenselSubring H.C a, ∃ b : (Fin e → ℤ) → Ω,
-    (∀ n, absVal (b n) ≤ absVal (f : Ω)) ∧
-    (∀ n, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ adjoinTuple L a, absVal (b n - y) < ε) ∧
-    (∀ t : ℝ≥0, 1 < t → t ≤ ρ → ∀ s : Fin e → Ω, IsGaussTuple (adjoinTuple L a) s (fun _ => t) →
-    ∀ g : chartHenselSubring H.C a →+* Ω,
+  /-- **Laurent, one index per patch.** Over the inclusion, on the region of outer patch `j` of
+  coordinate `i = coord j` (a good point with `|s_i| ≤ ρ`), the outer value of `f` is the sum of
+  `β_k(s / s_i) s_i^k` over `k ∈ ℤ`. The coefficients are at most `|f|` and at most their value at
+  the ratios of any Gauss tuple of radius in `(1, ρ]` over `L(a)`, and `β_k(u)` is a limit of
+  elements of `L(a)(u)`. -/
+  laurent : ∀ (j : Fin m) (f : chartHenselSubring H.C a), ∃ β : ℤ → (Fin e → Ω) → Ω,
+    (∀ k u, absVal (β k u) ≤ absVal (f : Ω)) ∧
+    (∀ s : Fin e → Ω, absVal (s (coord j)) ≤ ρ →
+      goodOut δ coord ν_mem j (chartHenselSubring C'' a).subtype s →
+      ∀ g : chartHenselSubring H.C a →+* Ω,
       IsTowerEvalAux H C'' le'' ν ν_mem τ₁ coord δ gen (chartHenselSubring C'' a).subtype s g →
-      ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
-        absVal (g f - ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε) ∧
-    (∀ t : ℝ≥0, 1 < t → t ≤ ρ → ∀ (i₀ : Fin e) (s : Fin e → Ω), absVal (s i₀) = t →
-    (∀ j, absVal (s j) ≤ t) → ∀ g : chartHenselSubring H.C a →+* Ω,
-      IsTowerEvalAux H C'' le'' ν ν_mem τ₁ coord δ gen (chartHenselSubring C'' a).subtype s g →
-      ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
-        absVal (g f - ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε)
+      ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset ℤ, ∀ M' : Finset ℤ, M ⊆ M' →
+        absVal (g f - ∑ k ∈ M', β k (fun l => s l / s (coord j)) * s (coord j) ^ k) < ε) ∧
+    (∀ t : ℝ≥0, 1 < t → t ≤ ρ → ∀ s₀ : Fin e → Ω,
+      IsGaussTuple (adjoinTuple L a) s₀ (fun _ => t) →
+      ∀ k u, absVal (β k u) ≤ absVal (β k (fun l => s₀ l / s₀ (coord j)))) ∧
+    ∀ k u, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ adjoinTuple (adjoinTuple L a) u, absVal (β k u - y) < ε
 
 variable (k) in
 /-- **H2′.** From the formulas `H₁` there is `ρ₀ < 1` such that every `ν ∈ L` with
