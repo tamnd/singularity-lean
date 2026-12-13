@@ -56,8 +56,8 @@ noncomputable def coeffEquiv (σ : κ ≃+* κ) : HahnSeries ℝ κ ≃+* HahnSe
   invFun x := x.map (σ.symm : κ →+* κ)
   left_inv x := by ext; simp
   right_inv x := by ext; simp
-  map_mul' x y := HahnSeries.map_mul (σ : κ →+* κ).toNonUnitalRingHom x y
-  map_add' x y := HahnSeries.map_add (σ : κ →+* κ).toAddMonoidHom x y
+  map_mul' x y := HahnSeries.map_mul (σ : κ →+* κ).toNonUnitalRingHom (x := x) (y := y)
+  map_add' x y := HahnSeries.map_add (σ : κ →+* κ).toAddMonoidHom (x := x) (y := y)
 
 omit [Algebra k κ] in
 /-- `coeffEquiv σ` acts on each coefficient by `σ`. -/
