@@ -103737,6 +103737,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC6d). Volume 10, Section 21.3, Part 1(d): for |b''|, |b''''| ≤ ρ on a ball of realization and an isometric automorphism g of Ω with g = Q_{b''} on L and g(b'''') = b'''', g(Q_{b''''}(f)) = Q_{b'''' + b'' + c b'''' b''}(f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_coeff_coeff_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). If the coefficients of α(f) lie in the unit ball, so do those of α(coeff_e α(f)) for every e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.isSmall_lawTerm_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). If the coefficients of α(f) lie in the unit ball and |b''|, |b''| ≤ ρ < 1, the triple family of the formal law of α at (b'', b'') is small, with terms at most ρ^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_law_le_of_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). For |b''|, |b''| ≤ ρ < 1 the law parameter b'' + b'' + c b'' b'' has size at most ρ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realize_law_eq_hsum_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). For |b''|, |b''| ≤ ρ < 1 and coefficients of α(f) in the unit ball, the realization of f at b'' + b'' + c b'' b'' is the sum of the triple family of the formal law. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeCompTerm_eq_fiberSum_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). For |b''| ≤ ρ < 1 and coefficients of α(f) in the unit ball, realizing each coefficient of α(f) at b'' gives the fiber sums of the triple family of the formal law. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.map_realize_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). The group law of realizations at the boundary: for |b|, |b''|, |b''| ≤ ρ < 1, coefficients of α(f) in the unit ball and an isometric automorphism σ of Ω equal to Q_{b''} on the elements with coefficients in the unit ball and with σ(b) = b'', σ(Q_b(f)) = Q_{b'' + b'' + c b'' b''}(f). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.map_realize_of_fixes
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). An isometric automorphism σ of Ω fixing L maps a convergent realization Q_b(f) to Q_{σ(b)}(f). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.eq_realize_of_isFractionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). If the coefficients of α lie in the unit ball on a subalgebra R with fraction field L, a ring map L → Ω equal to Q_b on R, for |b| ≤ ρ < 1, equals Q_b at every f whose realization converges. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.hasGroupLaw_of_eq_realize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). The group law of the flow at the boundary: if the coefficients of α lie in the unit ball on a subalgebra R with fraction field L, an automorphism g of Ω with g = Q_{z_l a_0} on R and g(z) = z, for |z_l| ≤ ρ < 1 and |a_0| ≤ 1, has a group law over (L(z), a), with constants c z_l at a_0 and 0 elsewhere. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.isLogRegular_stalk_of_iso
       kind: theorem
       status: proved
