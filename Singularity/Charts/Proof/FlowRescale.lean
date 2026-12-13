@@ -28,7 +28,8 @@ which is the translate at the scale `1` and the parameter `t c'`.
 * `Charts.hint_mul_scale`, `Charts.hint_z_mul_scale`: integral scaled coefficients stay integral
   at the scale `v w`.
 * `Charts.IsFlowTranslate.of_unit_scale`: for `|c| < |π(w)|`, a translate at the scale `v w` and
-  the unit parameter `c / π(w)` is a translate at the scale `v` and the parameter `c`.
+  the unit parameter `c / π(w)` is a translate at the scale `v` and the parameter `c`, with
+  `π(w) (c / π(w)) = c` (`Charts.mul_div_of_absVal_lt`).
 -/
 
 open NNReal
@@ -81,6 +82,11 @@ theorem hint_z_mul_scale {r : ℕ} {z : Fin r → Ω}
 theorem absVal_div_lt_one {b : Ω} (hc : absVal c < absVal b) : absVal (c / b) < 1 := by
   rw [map_div₀]
   exact (div_lt_one (zero_le.trans_lt hc)).2 hc
+
+/-- The unit parameter `c / b` recovers `c` as `b (c / b) = c`, for `|c| < |b|`. -/
+theorem mul_div_of_absVal_lt {b : Ω} (hc : absVal c < absVal b) : b * (c / b) = c := by
+  have hne : b ≠ 0 := (Valuation.ne_zero_iff _).1 (zero_le.trans_lt hc).ne'
+  field_simp
 
 /-! ## Moving between scales -/
 
@@ -139,9 +145,8 @@ parameter `c`. -/
 theorem of_unit_scale (hw : w ∈ S) (hc : absVal c < absVal (π ⟨w, hw⟩))
     (ht : IsFlowTranslate L α S (v * w) (c / π ⟨w, hw⟩) Z π π') :
     IsFlowTranslate L α S v c Z π π' := by
-  have hne : π ⟨w, hw⟩ ≠ 0 := (Valuation.ne_zero_iff _).1 (zero_le.trans_lt hc).ne'
   have h := ht.of_mul_scale hw
-  rwa [show π ⟨w, hw⟩ * (c / π ⟨w, hw⟩) = c by field_simp] at h
+  rwa [mul_div_of_absVal_lt hc] at h
 
 end IsFlowTranslate
 
