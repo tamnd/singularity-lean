@@ -4,6 +4,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.197 - 2026-12-13
+
+This release adds 9 results across Statements P, C and F. For Statement P it adds the local hull ideal and the local codimension of a link frame at a point for item PC.9. For Statement C it adds key chains from the chain of MacLane and Vaquie, the ball valuation with its product formula and (K), Ostrowski's theorem for subfields of the big field, Lemma TR keeping a chosen set of translations in place together with its marked form, and the tools for extending an embedding through a Hensel root. For Statement F it adds line flows at points for (O') and the fact that near arcs are moved little (Lemmas N, H and T). No headline status changes.
+
+### Added
+
+- Key chains for Statement C from the chain of MacLane and Vaquie: the hypothesis SepLim that no essential limit step of small degree occurs towards F to |F(x)|, the fact that the family of a limit step is essential, and under SepLim a key chain over L starting at X - a that dominates a given finite set of polynomials over L (#3790).
+- The ball valuation at a point of the Hahn field for Statement C: the Gauss norm of radius r of the Taylor expansion as a valuation, its product formula over the roots, orthogonality of expansions whose base has a root in the ball, and (K), which identifies the truncated value along a suitable monic Q over L with a ball valuation (#3798).
+- Ostrowski's theorem for subfields of the big field: a finite extension of a henselization has degree p^nu e f, with e the index of the value groups and f the degree of the residue fields (#3791).
+- Statement P, item PC.9: the local hull ideal and the local codimension of a link frame at a point, `LinkFrame.localHullIdeal` and `LinkFrame.codimLoc` (#3793).
+- Lemma TR for Statement C♭ keeping a chosen set of translations at their variables and radii, with only the others realized at tiny radius, for the marked form of the corank induction (#3795).
+- Lemma TR for a marked datum of Statement C♭: only the unmarked translations go to tiny radius, so the floors of the marked ones carry over (#3796).
+- Line flows at points for (O') in the proof of Statement F: the flow from a point of the open unit polydisc for a small time, and truncations of a series in each variable with cleared denominators, with their values and a bound B rho^(N + 1) on the truncation error (#3573).
+- Near arcs are moved little in the proof of Statement F: an isometry fixing the image of K and the perfect hull moves each arc coefficient by at most its nearness bound, ring maps into power series are determined over a separable family, and the moved bound of the arc of a lift is a twisted bound on the lift (#3792).
+- Tools for extending an embedding through a Hensel root in the proof of Statement C♭: polynomial estimates on the unit ball, equal coranks for two fields in the henselizations of each other, the extension of an embedding through a root of the image of the minimal polynomial, and the bound on a local ring from the bound on its generators (#3797).
+
 ## 0.11.196 - 2026-12-13
 
 This release adds 37 results across Statements P, C and F. For Statement P it adds the round chart setup B4 (the stable chart relation as the Taylor radius relation), the rest of item PC.10 (the frame on a normalized blowup along a stable ideal: graded charts, the chain conditions, and stable ideals coming from stable ideals upstairs), parts 6, 7 and 8 of item PC.8 (the datum and a C flat chart at a torus Gauss point), the Gauss extension and the multiplicativity of the Gauss norm for item PC.7, Taylor coefficient ideals, boundary factors and the maximal extension of a stable ideal for item PC.9c, and items 8i and P2d of DS.4c. For Statement C it adds the Krasner swap frame, the Hensel frame of one swap, the Artin-Schreier estimates, the omega-free centre and the Cremona criterion for Lemma AB, Lemma TR of Statement C flat with explicit hypotheses, the marked flat form for the corank induction, the dense form of the Hensel frame residual, an induction principle for defect like relations (DL-3), the tower inside the henselization from a monomial chart, the residue bound along a level step and the bridge to key chains. For Statement F it adds Lemma CK in both halves, Lemma H, good transcendence bases from a good coordinate, the first steps toward a p-basis without jumps, and distances and pullbacks on the unit polydisc. No headline status changes.
