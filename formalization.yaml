@@ -122371,6 +122371,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (flows at the local rings of stable centres, Definition 14.4 of Volume 10): every axis of a torus expansion keeps the local ring at every point of the normalized blowup along a stable ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.exists_map_axis_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (flows at the local rings of stable centres, Definition 14.4 of Volume 10; lemma (d) of the sub-ball form of 7.15(b)): if the boundary lies in the radical of a germ x at a point of the normalized blowup along a stable ideal, every axis of a torus expansion sends x to x times a series of germs with constant coefficient 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.mem_map_stalkRing_iff
       kind: theorem
       status: proved
@@ -122386,7 +122390,7 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.IsKeptRing
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the kept clause at a stable centre, Definition 14.4 of Volume 10): a local subring R is kept by the flows and the torus with a nonzero boundary generator g: the scaled flows keep R, the rescaled flow of x is x times a unit series over R whenever a power of g is a multiple of x in R, and the torus axes keep R. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the kept clause at a stable centre, Definition 14.4 of Volume 10): a local subring R is kept by the flows and the torus with a nonzero boundary generator g: the scaled flows keep R, the rescaled flow of x is x times a unit series over R whenever a power of g is a multiple of x in R, the torus axes keep R, and for such x every torus axis sends x to x times a series over R with constant coefficient 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.IsStableCentre.isKeptRing
       kind: theorem
       status: proved
