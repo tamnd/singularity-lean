@@ -100569,6 +100569,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the group moves legal loops. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.evalShape
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-4). Words of moves: the run of the shape `sh` at the block constants `α` and the value `s`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalShape
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-4). Words of moves: the shape `sh` is legal at `y` for the value `s`: each move letter of `sh(α, s)` is legal at the class it acts on. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsAdditiveAt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-4). Words of moves: the shape `sh` is additive at `y`: `sh(α, s + t)` and `sh(α, s) sh(α, t)` run the same way on `y`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.evalShape_eq_runWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-4). Words of moves: `evalShape_eq_runWord` of Charts/Proof/Words/EvalShape.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.evalShape_nil
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-4). Words of moves: `evalShape_nil` of Charts/Proof/Words/EvalShape.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.evalShape_cons_inl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-4). Words of moves: `evalShape_cons_inl` of Charts/Proof/Words/EvalShape.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.evalShape_cons_inr
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-4). Words of moves: `evalShape_cons_inr` of Charts/Proof/Words/EvalShape.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.evalShape_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-4). Words of moves: `evalShape_append` of Charts/Proof/Words/EvalShape.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.isLegalShape_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-4). Words of moves: `isLegalShape_append` of Charts/Proof/Words/EvalShape.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.isLegalShape_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-4). Words of moves: legality of a shape, one move letter at a time: the block constant `α j` of each move letter is legal at the class where the letter is read. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalShape.of_grade_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-4). Words of moves: `IsLegalShape.of_grade_eq` of Charts/Proof/Words/EvalShape.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.run_defectWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-4). Words of moves: the defect word `sh(s + t)⁻¹ sh(s) sh(t)` of a shape that is additive at `y` runs back to `y`, as soon as `sh(s + t)` is legal at `y`. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.completeLocalNagataOf_holds
       kind: theorem
       status: proved
