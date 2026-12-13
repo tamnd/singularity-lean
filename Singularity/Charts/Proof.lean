@@ -178,6 +178,7 @@ import Singularity.Charts.Proof.LeadingForm
 import Singularity.Charts.Proof.AxisTransport
 import Singularity.Charts.Proof.ThetaBallMove
 import Singularity.Charts.Proof.ThetaBallExists
+import Singularity.Charts.Proof.FlowRescale
 
 /-!
 # The proof of Statement C
@@ -360,4 +361,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.AxisTransport`: transport of a chart along an isomorphism of subfields (first half of item E1-A1 of Statement C). For `Q : L ≃ L'` over `k` and a regular local chart `C` of `L`, the chart `Q(C)` has model and coordinates the images under `Q`; when `Q` moves each element of the model by less than `1`, it moves each element of the ring of `C` by less than `1`, keeps residues and the conditions `|f| < 1` and `|f| ≤ 1`, and maps the ring of `C` onto the ring of `Q(C)`.
 * `Singularity.Charts.Proof.ThetaBallMove`: flow translates of ball points (item E1-Da α of Statement C). A ring hom `π'` is a flow translate of `π` along a translation `α`, rescaled by `v`, at the parameter `c`, when `π'(f)` is the sum of the small family `π(v^e coeff_e α(f)) c^e`. For `|c| < 1` and integral scaled coefficients, a flow translate of a ball point is a ball point, since the sum of a summable family is at most its largest term.
 * `Singularity.Charts.Proof.ThetaBallExists`: existence of flow translates of ball points (item E1-Da β1 of Statement C). For `|c| < 1`, integral scaled coefficients and a ball point `π` of a ring `S ⊆ L` with `|S| ≤ 1`, the map `f ↦ Σ_e π(v^e coeff_e α(f)) c^e` is a ring hom, by the Cauchy product, and a flow translate of `π` that is a ball point. An axis family restricts to a flow translate of the inclusion.
+* `Singularity.Charts.Proof.FlowRescale`: rescaling flow translates (item E1-Da, rescale and transfer, of Statement C). For `w ∈ S` a flow translate at the scale `v w` and the parameter `c` is a flow translate at the scale `v` and the parameter `π(w) c`, and conversely when the scaled coefficients at the scale `v` are integral; integral scaled coefficients stay integral at the scale `v w`. So for `|c| < |π(w)|` a translate at the unit parameter `c / π(w)` gives one at the parameter `c`.
 -/
