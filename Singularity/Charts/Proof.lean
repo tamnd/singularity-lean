@@ -172,6 +172,7 @@ import Singularity.Charts.Proof.BallStable
 import Singularity.Charts.Proof.LooseRadius
 import Singularity.Charts.Proof.LeadingForm
 import Singularity.Charts.Proof.AxisTransport
+import Singularity.Charts.Proof.ThetaBallMove
 
 /-!
 # The proof of Statement C
@@ -348,4 +349,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.LooseRadius`: the radius of a visible loose translation (item E1-R of Statement C). A translation that is norm-nonincreasing but not tight at `ρ` stays so after extension to `L(u)` along a Gauss tuple `u` that it fixes, since the strict bound holds on polynomials in `u` by the Gauss maximum and passes to quotients by the Leibniz formula. So a solution in which it is visible has `ρ < c`.
 * `Singularity.Charts.Proof.LeadingForm`: leading forms in the non-monomial coordinates (item L5-3a-1 of the ball-map descent). In a Noetherian local ring with `(y) ⊆ 𝔪 ⊆ (x) + (y)`, every `h ∉ (x)` is `a + P(y)` with `a ∈ (x)` and `P` homogeneous with a unit coefficient (Krull's intersection theorem on `S / (x)`). In the ring of a regular local chart, an element that is not a combination of the monomial coordinates is `∑ g_i z_i + P(y)` with `P` homogeneous and a coefficient of absolute value `1`.
 * `Singularity.Charts.Proof.AxisTransport`: transport of a chart along an isomorphism of subfields (first half of item E1-A1 of Statement C). For `Q : L ≃ L'` over `k` and a regular local chart `C` of `L`, the chart `Q(C)` has model and coordinates the images under `Q`; when `Q` moves each element of the model by less than `1`, it moves each element of the ring of `C` by less than `1`, keeps residues and the conditions `|f| < 1` and `|f| ≤ 1`, and maps the ring of `C` onto the ring of `Q(C)`.
+* `Singularity.Charts.Proof.ThetaBallMove`: flow translates of ball points (item E1-Da α of Statement C). A ring hom `π'` is a flow translate of `π` along a translation `α`, rescaled by `v`, at the parameter `c`, when `π'(f)` is the sum of the small family `π(v^e coeff_e α(f)) c^e`. For `|c| < 1` and integral scaled coefficients, a flow translate of a ball point is a ball point, since the sum of a summable family is at most its largest term.
 -/
