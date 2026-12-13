@@ -123,7 +123,7 @@ theorem exists_isAlgClosed_superset [IsAlgClosed κ] (T : Set κ) (hT : #T ≤ m
   let K := IntermediateField.adjoin k T
   let E := algebraicClosure K κ
   refine ⟨E.restrictScalars k, ?_, fun x hx => ?_, ?_⟩
-  · have : IsAlgClosed E := IsAlgClosure.isAlgClosed K
+  · have : IsAlgClosed E := IsAlgClosure.isAlgClosed (R := K)
     exact IsAlgClosed.of_ringEquiv _ (RingEquiv.refl E)
   · rw [IntermediateField.mem_restrictScalars, mem_algebraicClosure_iff]
     exact isAlgebraic_algebraMap (⟨x, IntermediateField.subset_adjoin k T hx⟩ : K)
@@ -172,23 +172,25 @@ theorem exists_coeffBase_of_point_of_countable [IsAlgClosed κ] (h0 : ℵ₀ < A
   have hmem : ∀ z ∈ C ∪ X, z ∈ κ₀ := fun z hz => hT hz
   -- The elements of `L` whose value under `P` has coefficients in `κ₀`.
   let W : Subfield L := (coeffSubfield κ₀.toSubfield).comap P.1
-  let M : IntermediateField k Ω := (W.map L.toSubfield.subtype).toIntermediateField fun x => by
-    refine Subfield.mem_map.2 ⟨algebraMap k L x, ?_, rfl⟩
-    exact mem_coeffSubfield.2 fun r => hmem _ (Or.inr (Set.mem_iUnion.2 ⟨x, r, rfl⟩))
+  have hW : ∀ f : L, f ∈ W ↔ ∀ r, (P.1 f).coeff r ∈ κ₀ := fun _ =>
+    Subfield.mem_comap.trans mem_coeffSubfield
+  let M : IntermediateField k Ω := (W.map (L.val : L →+* Ω)).toIntermediateField fun x =>
+    Subfield.mem_map.2 ⟨algebraMap k L x, (hW _).2 fun r =>
+      hmem _ (Or.inr (Set.mem_iUnion.2 ⟨x, r, rfl⟩)), rfl⟩
+  have hM : ∀ g, g ∈ M ↔ g ∈ W.map (L.val : L →+* Ω) := fun _ => Iff.rfl
   have hLM : L ≤ M := by
     rw [← ht, IntermediateField.adjoin_le_iff]
     intro g hg
     have hgL : g ∈ L := ht ▸ IntermediateField.subset_adjoin k _ hg
-    refine Subfield.mem_map.2 ⟨⟨g, hgL⟩, ?_, rfl⟩
-    refine mem_coeffSubfield.2 fun r => hmem _ (Or.inl (Or.inl (Or.inr ?_)))
-    refine Set.mem_iUnion.2 ⟨⟨g, hg⟩, r, ?_⟩
+    refine (hM g).2 (Subfield.mem_map.2 ⟨⟨g, hgL⟩, (hW _).2 fun r => ?_, rfl⟩)
+    refine hmem _ (Or.inl (Or.inl (Or.inr (Set.mem_iUnion.2 ⟨⟨g, hg⟩, r, ?_⟩))))
     change (P.1 (ofAmbient L g)).coeff r = (P.1 ⟨g, hgL⟩).coeff r
     rw [ofAmbient_of_mem hgL]
   have hP : ∀ f : L, ∀ r, (P.1 f).coeff r ∈ κ₀ := by
     intro f
-    obtain ⟨f', hf', hff'⟩ := Subfield.mem_map.1 (hLM f.2)
+    obtain ⟨f', hf', hff'⟩ := Subfield.mem_map.1 ((hM _).1 (hLM f.2))
     obtain rfl : f' = f := Subtype.ext hff'
-    exact mem_coeffSubfield.1 hf'
+    exact (hW f').1 hf'
   exact ⟨κ₀, hκ₀, fun z hz => hmem z (Or.inl (Or.inl (Or.inl hz))), hP,
     fun i r => hmem _ (Or.inl (Or.inr (Set.mem_iUnion.2 ⟨i, r, rfl⟩))),
     aleph0_le_trdeg_of_trdeg_le h0 h1 κ₀ htr⟩
