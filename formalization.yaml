@@ -6811,6 +6811,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F15 of the plan for the proof of Statement F. Over a perfect field k, under the hypothesis rr(v) + s(v) < trdeg_k K of Statement F, there is an initial-form p-basis with fewer than trdeg_k K elements.'
+    - name: Singularity.Model.IsGradedPBasis.pow_pDegree_le_card_filter
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 (Lemma CK) of the plan for the proof of Statement F. For a graded p-basis t_0, ..., t_(s-1) and z nonzero, at least p^(pdeg of the residue field) monomials t^I have a value in the class of v(z) in Gamma_v / p Gamma_v.'
+    - name: Singularity.Model.IsGradedPBasis.frobeniusValueNumber_add_pDegree_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 (Lemma CK) of the plan for the proof of Statement F. For a function field over an F-finite field and a valuation trivial on the constants, a graded p-basis t_0, ..., t_(s-1) has e''(v) + pdeg of the residue field at most s.'
     - name: Singularity.RatFuncTranslation.derivY_algebraMap
       kind: theorem
       status: proved
