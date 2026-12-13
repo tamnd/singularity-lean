@@ -108038,6 +108038,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F28-2, assembly: if generators h_0 = 1, ..., h_r of K over k have the residue input FlagFrameInput (the open hypothesis hR), then the tangent setting has an orthonormal flag frame, from the Gram-Schmidt flag, the multipliers of its span and one degree bound for its relations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.FlagFrameInputAtLevels
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28-2, open hypothesis stated as a definition: the open hard problem hR (TangentSetting.FlagFrameInput) at every level, with the binders of ExistsOrthonormalFrame: a separating flow, or some family h_0 = 1, ..., h_r generating K over k with the residue input.'
+    - name: Singularity.Model.existsOrthonormalFrame_of_flagFrameInputAtLevels
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28-2: ExistsOrthonormalFrame (input F28) from FlagFrameInputAtLevels: the flow is passed on, and nonempty_orthonormalFlagFrame turns the generating family with the residue input into an orthonormal flag frame. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hull.isValuedClosed_image
       kind: theorem
       status: proved
