@@ -114182,6 +114182,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step SEP-AI: a finite family whose monomials with exponents below p are linearly independent over the p-th powers is algebraically independent over every perfect subfield. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isPIndependent_of_det_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step SEP-Z: additive maps satisfying the Leibniz rule over a ring map whose matrix on z_0, ..., z_(m-1) has nonzero determinant show that the z_a are distinct and p-independent. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.res_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step SEP-Z: a square matrix with entries of absolute value at most 1 has a determinant of absolute value at most 1 whose residue is the determinant of the residues. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.isOrthonormalPBasis_of_det_res_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step SEP-Z: if [L : L^p] = p^j, |z_a| <= 1 and the residues of the coefficients of Y_b in tay(z_a) have nonzero determinant for a Taylor map tay of L, then z is an orthonormal p-basis of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.isOrthonormalPBasis_of_valuation_det_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step SEP-Z: if [L : L^p] = p^j, |z_a| <= 1 and the determinant of the coefficients of Y_b in tay(z_a) has absolute value 1 for a Taylor map tay of L, then z is an orthonormal p-basis of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.taylor_eq_C_of_mem_perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step SEP-Z: a ring map from L to power series with constant terms the identity is the constant series on a subfield of L closed under p-th roots. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Dimension.relRank
       kind: definition
       status: proved
