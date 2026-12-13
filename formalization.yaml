@@ -111821,3 +111821,19 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii c). Θ6 as a statement: on every finite set of non-zero elements of the chart ring of the start flow there are 1 < ρ_S ≤ T.ρ and ϑ_S < 1 such that the chart tower along its first coordinate at σ is the realization of the start flow at σ u₀ up to ϑ_S, for |σ| ≤ ρ_S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.BallCorrespondence
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii d). The ball correspondence of a push: every ball point π of a chart ring H(C₀, a) has a ball point π₁ of the later chart ring fixing a′ and a parameter s with |s| ≤ ρ such that π is within ϑ′ |f| of the chart tower over lift π₁ at s, through a ring hom Q̃ into the chart ring of the tower. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.newTuple
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii d). The new tuple (u, S′.u) of the descended solution. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsDescentChart
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii d). A descent chart of a datum X for a push and a solution of the later datum: a monomial chart of X(v) with monomial denominators over A[v], with Ψ and v adapted, the isometric extensions of the flows of X fixing a and v stable, the isometric torus flows of v fixing a stable, and the ball correspondence for some Q̃ and lift. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.DescentStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii d). Θ5 as a statement: a flat solution of the later datum of a push gives a flat solution of the datum, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound.'
