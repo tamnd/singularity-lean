@@ -21,11 +21,15 @@ The pieces are proved in their own files. Only what crosses their boundaries is 
 * `Charts.IsStartFamily`: the start family of a formal flow.
 * `Charts.Datum.withStart`: the start datum `D₁`, with the new variables `u` joining `T`.
 * `Charts.IsStartData`: the output of Θ1.
-* `Charts.StartFamilyStep`, `Charts.StartReductionStep`: Θ1 and the Θ1 reduction, as statements.
+* `Charts.StartFamilyStep`, `Charts.StartReductionStep`: Θ1 and the Θ1 reduction, as statements. Θ1 asks `G` to contain the isometric automorphisms of `Ω` that fix `k`.
 * `Charts.IsTwistSystem`: a twist system of additive `p`-polynomials.
 * `Charts.IsACompatible`: points of `L` that are restrictions of isometric automorphisms of `Ω` fixing `a`.
 * `Charts.IsNormalActionθ`: the output of Θ2, the normal action in the correspondence form.
 * `Charts.NormalActionStep`: Θ2, as a statement.
+
+## Main statements
+
+* `Charts.nearIdentityFlows_of_groundFixingFlows`: an isometric automorphism of `Ω` fixing `k` is near the identity on `k`.
 
 ## The choices
 
@@ -118,10 +122,19 @@ structure IsStartData (G : (Ω ≃+* Ω) → Prop) (n : ℕ) (D : Datum k κ) (h
   /-- The radius of `F` is below its cap, so it is the radius of Definition 18.3.2 and `F` is not norm nonincreasing beyond it. -/
   radius_lt_cap : F.radius < F.cap
 
+/-- An isometric automorphism of `Ω` that fixes `k` is near the identity on `k`, with `ϑ = 0`. -/
+theorem nearIdentityFlows_of_groundFixingFlows {g : Ω ≃+* Ω} (hg : groundFixingFlows k κ g) :
+    nearIdentityFlows k κ g := by
+  obtain ⟨hgi, hgk⟩ := hg
+  exact ⟨hgi, 0, zero_lt_one, fun c => by simp [hgk c]⟩
+
 variable (k) in
-/-- **Θ1.** Every flat datum with no translations and positive corank has start data. -/
-def StartFamilyStep (n : ℕ) (G : ∀ (κ : Type u) [Field κ] [Algebra k κ],
+/-- **Θ1.** Over a ground field `k` of characteristic `p`, if the class `G` contains every isometric automorphism of `Ω` that fixes `k`, then every flat datum with no translations and positive corank has start data. The hypothesis on `G` is needed: with `G = {id}` the conclusion fails. -/
+def StartFamilyStep (p n : ℕ) (G : ∀ (κ : Type u) [Field κ] [Algebra k κ],
     (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) : Prop :=
+  ∀ [Fact p.Prime] [CharP k p],
+  (∀ (κ : Type u) [Field κ] [Algebra k κ] (g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ),
+    groundFixingFlows k κ g → G κ g) →
   ∀ (κ : Type u) [Field κ] [IsAlgClosed κ] [Algebra k κ],
     Cardinal.aleph0 < Algebra.trdeg k κ → Cardinal.mk k < Algebra.trdeg k κ →
       ∀ D : Datum k κ, ∀ hD : D.IsFlatDatum (G κ) n, D.m = 0 →
@@ -130,6 +143,16 @@ def StartFamilyStep (n : ℕ) (G : ∀ (κ : Type u) [Field κ] [Algebra k κ],
           (C : Chart k κ) (F : FormalFlow D.field)
           (φ : HahnSeries ℝ κ → (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ)) (κ₀ : IntermediateField k κ),
           IsStartData (G κ) n D hD.N_pos u g₁ C F φ κ₀
+
+/-- The class `groundFixingFlows` meets the hypothesis of `StartFamilyStep` on `G`. -/
+example : ∀ (κ : Type u) [Field κ] [Algebra k κ] (g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ),
+    groundFixingFlows k κ g → groundFixingFlows k κ g :=
+  fun _ _ _ _ h => h
+
+/-- The class `nearIdentityFlows` meets the hypothesis of `StartFamilyStep` on `G`. -/
+example : ∀ (κ : Type u) [Field κ] [Algebra k κ] (g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ),
+    groundFixingFlows k κ g → nearIdentityFlows k κ g :=
+  fun _ _ _ _ h => nearIdentityFlows_of_groundFixingFlows h
 
 variable (k) in
 /-- **The Θ1 reduction.** A flat solution of the start datum `D₁` gives a flat solution of `D`: `u` becomes three new variables, the flows restrict by `IsStartData.extend`, and the torus flows of `u` come from `D₁`. -/
