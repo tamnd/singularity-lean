@@ -21,7 +21,7 @@ This file defines the class of link frames on which the proof of the restated St
 
 * `LinkFrame.isTorusExpansion_C`: for a frame of torus rank `0` the constant map is the torus expansion.
 * `LinkFrame.isGaussOne_C`: a germ of norm `1` at the centre of `w` has Gauss norm `1` at `w`.
-* `LinkFrame.codimLE_trdeg`: every frame has codimension at most `trdeg_k K` at every point of its link.
+* `LinkFrame.codimLE_trdeg`: a frame with a torus expansion has codimension at most `trdeg_k K` at every point of its link.
 * `LinkFrame.IsScaledIntegral.mono`: integrality after scaling by `π^N` passes to every `N' ≥ N`.
 * `LinkFrame.chainConditions_of_isTrivial`: the trivial frames satisfy the chain conditions.
 * `LinkFrame.ChainConditions.exists_codimLE`: every frame with the chain conditions has a codimension bound.
@@ -121,8 +121,9 @@ theorem isGaussOne_C (w : A.Link) (a : A.X.presheaf.stalk w.centre) (ha : w.semi
     rw [← hab, map_mul, ha] at hle
     exact absurd (le_of_mul_le_mul_right hle hb) (not_le.mpr hc)
 
-/-- Every frame has codimension at most `trdeg_k K` at every point of its link: the codimension `trdeg_k K - ω_c(z)` at the centre `z` is at most `trdeg_k K`. -/
-theorem codimLE_trdeg :
+/-- A frame with a torus expansion `τ` has codimension at most `trdeg_k K` at every point of its link: the codimension `trdeg_k K - ω_c(z)` at the centre `z` is at most `trdeg_k K`. The torus expansion is not used; the hypothesis is kept for the callers. -/
+theorem codimLE_trdeg {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField}
+    (_hτ : A.IsTorusExpansion τ) :
     A.CodimLE (letI := A.algebraFunctionField; (Algebra.trdeg k A.X.functionField).toNat) :=
   fun _ => Nat.sub_le _ _
 
@@ -132,9 +133,10 @@ theorem chainConditions_of_isTrivial (h : A.IsTrivial) : A.ChainConditions := by
   exact ⟨⟨_, A.isTorusExpansion_C h.1⟩, isEmptyElim, isEmptyElim⟩
 
 /-- Every frame with the chain conditions has codimension at most some `m` at every point of its link, namely `m = trdeg_k K` (`codimLE_trdeg`). -/
-theorem ChainConditions.exists_codimLE {A : LinkFrame.{u} k} (_h : A.ChainConditions) :
-    ∃ m, A.CodimLE m :=
-  ⟨_, A.codimLE_trdeg⟩
+theorem ChainConditions.exists_codimLE {A : LinkFrame.{u} k} (h : A.ChainConditions) :
+    ∃ m, A.CodimLE m := by
+  obtain ⟨τ, hτ⟩ := h.exists_torusExpansion
+  exact ⟨_, A.codimLE_trdeg hτ⟩
 
 end LinkFrame
 
