@@ -49,7 +49,10 @@ variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k
 
 /-- The residue field of `K'` has characteristic `p`. -/
 instance charP_residueField : CharP (LargeField.ResidueField (w.comap T.K'.subtype)) p := by
-  have : CharP P p := charP_of_expChar_prime (R := P) (Fact.out : p.Prime)
+  have : CharP P p := by
+    cases ‹ExpChar P p› with
+    | zero => exact absurd Fact.out Nat.not_prime_one
+    | prime _ => assumption
   refine (CharP.charP_iff_prime_eq_zero Fact.out).2 ?_
   rw [← map_natCast (IsLocalRing.residue (w.comap T.K'.subtype).valuationSubring)]
   convert map_zero (IsLocalRing.residue (w.comap T.K'.subtype).valuationSubring)
