@@ -59,12 +59,12 @@ theorem IsConnectedSubgroup.sup (hH : IsConnectedSubgroup Γ M H)
   set C := M.closure (B ∪ leastSupport Γ M y)
   set D := M.closure (B ∪ leastSupport Γ M x)
   have eH : orbitSubgroup Γ C x = orbitSubgroup Γ A g := by
-    rw [orbitSubgroup_eq_of_indepOver hB (isFinFlat_closure (hB.2.union (fs y)))
+    rw [orbitSubgroup_eq_of_indepOver hG hF hB (isFinFlat_closure (hB.2.union (fs y)))
       (cl subset_union_left) (mem_typeOrbit_self B x)
       (i.symm.mono_right_of_subset_closure subset_rfl (((fs x).union hB.2).union (fs y))),
       hx.orbitSubgroup_eq hG hF hA hB hAB]
   have eK : orbitSubgroup Γ D y = orbitSubgroup Γ A' g' := by
-    rw [orbitSubgroup_eq_of_indepOver hB (isFinFlat_closure (hB.2.union (fs x)))
+    rw [orbitSubgroup_eq_of_indepOver hG hF hB (isFinFlat_closure (hB.2.union (fs x)))
       (cl subset_union_left) hy
       (i.mono_right_of_subset_closure subset_rfl (((fs y).union hB.2).union (fs x))),
       hy₀.orbitSubgroup_eq hG hF hA' hB hA'B]
