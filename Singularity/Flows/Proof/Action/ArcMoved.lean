@@ -11,7 +11,8 @@ This file is part of item F36 of the plan for Statement F (issue #1434), the mov
 invisible branch. It proves the direction "near implies movedLe": the bound
 `Singularity.Arc.CurveSetting.LiftArcMovedLe` on the arc of a lift follows from nearness of the
 arc coefficients to the image of `K`, or from equivariance of a lift that is rational at its
-scale. Only this direction is proved here; no converse is claimed.
+scale. Only this direction is proved here; no converse is claimed. It also records the residue
+condition that the bound forces on the lift `D` of the action (Lemma R).
 
 * Lemma N. If an isometry `h` fixes `η(K)` and a set `M` pointwise, and every higher coefficient
   of an arc lies within `c |η(g)| / Λ^m` of a point of `M`, then `h` moves every coefficient by at
@@ -27,6 +28,11 @@ scale. Only this direction is proved here; no converse is claimed.
 * Lemma T. For the arc of a lift at scale `λ`, the bound `|h(φ_m(g)) - φ_m(g)| |λ|^m ≤ c |η(g)|`
   is the twisted bound `|h(a_m) - (h(λ)/λ)^m a_m| ≤ c |η(g)|` on the coefficients `a_m` of the
   lift, since `h(λ^(-m) a) - λ^(-m) a = h(λ)^(-m) (h(a) - (h(λ)/λ)^m a)` and `|h(λ)| = |λ|`.
+* Lemma R. The moved bound for one lift of `D` at scale `λ` forces the residue condition
+  `|h(D_m(η(g))) - (h(λ)/λ)^m D_m(η(g))| < 1` on the unit ball, which does not mention the lift,
+  since the coefficients of a lift of `D` on the unit ball agree with the values of `D` modulo the
+  open unit ball. So the moved bound is an obstruction on the lift `D` of the action and the
+  scale, and no choice of lift removes it.
 
 ## Main definitions
 
@@ -43,6 +49,7 @@ scale. Only this direction is proved here; no converse is claimed.
 * `Singularity.Arc.CurveSetting.liftArcMovedLe_of_arcCoeffsNear`,
   `Singularity.Arc.CurveSetting.liftArcMovedLe_of_coeff_mem` and
   `Singularity.Arc.CurveSetting.liftArcMovedLe_of_twist`.
+* `Singularity.Arc.CurveSetting.residue_moved_of_liftArcMovedLe` (Lemma R).
 -/
 
 open PowerSeries NNReal
@@ -266,6 +273,45 @@ theorem liftArcMovedLe_of_twist {ι : Type*} {t : ι → K}
   rw [coeff_map, coeff_arc, map_mul, map_pow, map_inv₀]
   simp only [RingHom.coe_coe] at hm ⊢
   rw [hm, ← mul_assoc, ← mul_pow, div_eq_mul_inv, ← mul_assoc, inv_mul_cancel₀ hhl, one_mul]
+
+/-- **The residue condition of the moved bound** (Lemma R). If the arc of one restricted series
+lift of `D` at the scale `λ` satisfies the moved bound, then every isometry `h` fixing `η(K)`
+moves the values of `D` on the unit ball of `η(K)` by the twist `ρ = h(λ)/λ` modulo the open unit
+ball: `|h(D_m(η(g))) - ρ^m D_m(η(g))| < 1`. The conclusion mentions only `D` and `λ`, not the
+lift. So if it fails for some `h`, then no restricted series lift of `D` satisfies the moved bound
+at scale `λ`. A different lift changes the coefficients only by elements of the open unit ball,
+and a different scale changes `ρ` only by the scalar `h(c)/c`. In such a case it is `D` that has
+to be chosen differently. -/
+theorem residue_moved_of_liftArcMovedLe (hmv : S.LiftArcMovedLe hφ₀) {h : S.P ≃ₐ[k] S.P}
+    (hh : IsIsometryFixing S.w (S.η.fieldRange : Set S.P) h) {g : K} (hg : S.w (S.η g) ≤ 1)
+    (m : ℕ) :
+    S.w (h (S.D m ⟨S.η g, S.mem_A g⟩ : S.P) -
+      (h S.lam / S.lam) ^ m * (S.D m ⟨S.η g, S.mem_A g⟩ : S.P)) < 1 := by
+  obtain ⟨c, hc, hmc⟩ := hmv h hh
+  have h1 : S.w (h (coeff m (φ₀ ⟨S.η g, S.mem_A g⟩)) -
+      (h S.lam / S.lam) ^ m * coeff m (φ₀ ⟨S.η g, S.mem_A g⟩)) < 1 :=
+    ((arcCoeffsMovedLe_arc_iff hφ₀ hh.1 c).1 hmc g m).trans_lt
+      ((mul_le_of_le_one_right (by positivity) hg).trans_lt hc)
+  have h2 : S.w (coeff m (φ₀ ⟨S.η g, S.mem_A g⟩) - (S.D m ⟨S.η g, S.mem_A g⟩ : S.P)) < 1 :=
+    hφ₀.2.1 ⟨S.η g, S.mem_A g⟩ hg m
+  have hρ : S.w (h S.lam / S.lam) = 1 := by
+    rw [map_div₀, hh.1, div_self ((Valuation.ne_zero_iff _).2 S.lam_ne)]
+  have e : h (S.D m ⟨S.η g, S.mem_A g⟩ : S.P) -
+      (h S.lam / S.lam) ^ m * (S.D m ⟨S.η g, S.mem_A g⟩ : S.P) =
+      (h (coeff m (φ₀ ⟨S.η g, S.mem_A g⟩)) -
+        (h S.lam / S.lam) ^ m * coeff m (φ₀ ⟨S.η g, S.mem_A g⟩)) -
+      h (coeff m (φ₀ ⟨S.η g, S.mem_A g⟩) - (S.D m ⟨S.η g, S.mem_A g⟩ : S.P)) +
+      (h S.lam / S.lam) ^ m *
+        (coeff m (φ₀ ⟨S.η g, S.mem_A g⟩) - (S.D m ⟨S.η g, S.mem_A g⟩ : S.P)) := by
+    rw [map_sub]
+    ring
+  rw [e]
+  refine (Valuation.map_add _ _ _).trans_lt
+    (max_lt ((Valuation.map_sub _ _ _).trans_lt (max_lt h1 ?_)) ?_)
+  · rw [hh.1]
+    exact h2
+  · rw [map_mul, map_pow, hρ, one_pow, one_mul]
+    exact h2
 
 end CurveSetting
 

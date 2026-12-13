@@ -1719,6 +1719,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F36 (movedLe PR3): LiftArcMovedLe holds, with factor 0, when K is separable over k(t) and every isometry fixing the image of K moves the lift at each t_i by the twist h(lam)/lam (Lemma H). The construction of such a lift is not part of this item.'
+    - name: Singularity.Arc.CurveSetting.residue_moved_of_liftArcMovedLe
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): Lemma R, the residue condition of the moved bound. If the arc of one restricted series lift of D at scale lam satisfies LiftArcMovedLe, then every isometry h fixing the image of K moves the values of D on the unit ball by the twist (h(lam)/lam)^m modulo the open unit ball. The condition does not mention the lift, so a lift D that fails it has no lift with the moved bound.'
     - name: Singularity.Arc.preArcWithLargeResidueField_of_lift
       kind: theorem
       status: proved
