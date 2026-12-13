@@ -113401,3 +113401,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E2) of the plan for the proof of Statement F. In characteristic p, with F of relative p-degree at most n over k and a separating transcendence basis y with n members, virtual coordinates are a universal fibre over k for y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.coeff_mul_pow_lt_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-R, route E1 of Statement C). The strict bound passes to quotients: if b f = a with b and f nonzero, and the Hasse-Schmidt coefficients of a and b of order m ≥ 1 satisfy v(θ_m x) Λ^m < v(x), then so do those of f. The proof is strong induction on m through the Leibniz formula. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_seriesCoeff_aeval_mul_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-R, route E1 of Statement C). For a Gauss tuple u over L and an extension α′ of α that fixes u, if α satisfies the strict bound at s on L then α′ satisfies it on every nonzero polynomial P(u), since the Gauss norm is a maximum over the finitely many terms of P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNormNonincreasingAt.absVal_seriesCoeff_mul_lt_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-R, route E1 of Statement C). If α is norm-nonincreasing at s but not tight there, then its extension α′ to L(u) that fixes the Gauss tuple u satisfies |coeff_e α′(f)| s^e < |f| for every nonzero f and every e ≥ 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNormNonincreasingAt.not_isTightAt_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-R, route E1 of Statement C). Tightness does not appear on extension: if α is norm-nonincreasing but not tight at s, its extension to L(u) fixing the Gauss tuple u is not tight at s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsFlatSolution.lt_c_of_visible
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-R, route E1 of Statement C). A flat solution in which a translation α_l is visible, with α_l norm-nonincreasing but not tight at ρ, has ρ < c, where c is the radius of the new variable of α_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsSolution.lt_c_of_lt_cap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-R, route E1 of Statement C). A solution whose radius at the new variable of α_l is below the cap has ρ < c whenever α_l is norm-nonincreasing but not tight at ρ. Axioms: propext, Classical.choice, Quot.sound.'
