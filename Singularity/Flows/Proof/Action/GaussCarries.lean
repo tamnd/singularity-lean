@@ -202,7 +202,7 @@ theorem linearSubst_twist_mem_map_reductionIdeal (hh : IsIsometryFixing S.w (Set
       MvPolynomial.map ((LargeField.gaussTwist hτσ.2.2.1 hτσ.2.2.2.1 h.toRingEquiv
         hh.1).toRingHom.comp (S.gaussTaylorK' hK'))
         (MvPolynomial.map (IsLocalRing.residue (S.w.comap T.K'.subtype).valuationSubring) GO) := by
-    ext u
+    refine MvPolynomial.ext _ _ fun u => ?_
     simp only [MvPolynomial.coeff_map]
     rw [← LargeField.gaussReduce_map_subtype, hPVc u, hφ]
     exact (LargeField.gaussTwist_gaussReduce hτσ.2.2.1 hτσ.2.2.2.1 h.toRingEquiv hh.1
@@ -229,7 +229,7 @@ theorem linearSubst_twist_mem_map_reductionIdeal (hh : IsIsometryFixing S.w (Set
           rw [MvPolynomial.eval₂_map, ← RingHom.comp_apply Ψ G.taylor,
             MvPolynomial.eval₂_comp_left]
           congr 1
-          ext c
+          refine RingHom.ext fun c => ?_
           simp only [RingHom.comp_apply]
           rw [hSb, hφ, hΨ]
           exact (subst_map_taylor_K' hτσ (ι c)).symm
