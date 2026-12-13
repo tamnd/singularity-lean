@@ -122491,6 +122491,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(b) of Volume 10, the homogeneous components of an invariant ideal of a cube frame): the support of J_d lies in the support of the boundary of A when the support of Xi lies in the support of the boundary of the cube frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_iSup_degreeIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(b) of Volume 10, the homogeneous components of an invariant ideal of a cube frame): an invariant ideal Xi of the cube frame is the sum of the J_d t^d over the box of exponents {0, ..., K}^S for some K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_homogeneousComponents
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(b) of Volume 10, the homogeneous components of an invariant ideal of a cube frame): a stable ideal of the cube frame is the sum of the J_d t^d over a nonempty finite set of exponents, with each J_d invariant under the torus and with support in the boundary, in the form of the cell data. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.GradedNakayama.fibreClass
       kind: definition
       status: proved
