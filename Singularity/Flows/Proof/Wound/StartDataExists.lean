@@ -31,6 +31,8 @@ Section 19.3, subsection "The descent on levels"): every line flow of level data
   `-X` has sup norm `|x|`.
 * `Singularity.Model.LineFlow.nonempty_startData`: every line flow has start data.
 * `Singularity.Model.existsStartData`: the statement `ExistsStartData`.
+* `Singularity.Model.woundDichotomy_of_curveOfInvisible`: the wound dichotomy from the open
+  hypothesis `CurveOfInvisible`, a fibre system, line flows and the visible case.
 
 ## Construction
 
@@ -389,6 +391,15 @@ theorem existsStartData : ExistsStartData k p := by
       exact absurd h one_ne_zero
     · exact ⟨hp⟩
   exact L.nonempty_startData
+
+variable {k p}
+
+/-- The wound dichotomy from the named open hypothesis `CurveOfInvisible`, a fibre system, line
+flows and the visible case. -/
+theorem woundDichotomy_of_curveOfInvisible (hLF : ExistsLineFlow k p) (hVis : ModelOfVisible k p)
+    (hFS : ExistsFibreSystem k p) (hC : ∀ _ : Fact p.Prime, CurveOfInvisible k p) :
+    WoundDichotomy k p :=
+  woundDichotomy_of_split hLF hVis (flowOfInvisible_of_split (existsStartData k p) hFS hC)
 
 end Exists
 

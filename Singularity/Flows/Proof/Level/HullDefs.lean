@@ -464,9 +464,13 @@ distance `c` of `η`, `|φ(h) - η(h)| ≤ c |η(h)|` for every `h`, and equal t
 an automorphism `g` of `Q` trivial on the graded ring with `g ∘ η ∈ S`, a point `z` of the open unit
 polydisc of the hull: `φ(h) = g(ex(h)(z))`.
 
-The radius is not asked to be every `c < 1`. Already for `K = k(x)` with `B₀ = k` and a one
-variable hull of `x`, an embedding `φ` with `|φ(x) - η(x)|` close to `|η(x)|` need not be a point
-of the open unit polydisc of the hull. -/
+The radius is not asked to be every `c < 1`. For `K = k(x)` with `B₀ = k` and a one variable hull
+of `x`, the form with every `c < 1` fails: an embedding `φ` with `|φ(x) - η(x)|` close to `|η(x)|`
+need not be a point of the open unit polydisc of the hull. That example lies outside the level
+setting, since with `B₀ = k` the field `exists_approx` of `TangentSetting` fails for `k(x)`. Inside
+the level setting the open question is a weaker covering statement on good points only: up to
+countably many base translates, an embedding within relative distance `c < 1` of `η`, once
+untwisted to fix `K'`, moves each frame vector by less than `1`. -/
 def HasCountableHullParametrization (T : HullSetting p w η n n' j m) : Prop :=
   ∃ c : ℝ≥0, 0 < c ∧ ∀ E : BigIsometricExtension k w, ∃ S : Set (K →ₐ[k] E.Q), S.Countable ∧
     ∀ φ : K →ₐ[k] E.Q, (∀ h, E.val (φ h - E.i (η h)) ≤ c * E.val (E.i (η h))) →
