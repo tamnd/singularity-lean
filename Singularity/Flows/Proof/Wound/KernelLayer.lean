@@ -23,6 +23,11 @@ A family `(X_0, Φ_1, ..., Φ_r)` with integral coefficients and constant terms 
 On the kernel `B_k` of level `k`, `θ_(p^k)` satisfies the chain rule `θ_(p^k)(G(c)) = Σ_l (∂_l G)(c) θ_(p^k)(c_l)` for series `c_l` in `B_k` with constant terms `0`.
 For `g` and `y` in `B_k` with `g θ_(p^k)(y) = 1`, put `E = g θ_(p^k)`. The projection `Σ_(i<p) (-y)^i E^i f / i!` of a series `f` in `B_k` lies in `B_k` and is killed by `θ_(p^k)`, since `E` is a derivation with `E y = 1` and `E^p = 0`.
 
+One layer: let `c_0, ..., c_r` be coordinates of `B_k` and `θ_(p^k)(c_0) = λ e` with `e` a unit, and take `y = c_0` and `g = (λ e)⁻¹`.
+Each `E^i c_l` is `H_(l,i)(c)` for an integral `H_(l,i)`, so the projection `F_l` of `c_l` is `Φ_l(c)` for `Φ_l = Σ_(i<p) (-X_0)^i H_(l,i) / i!`.
+The family `(X_0, Φ)` is an automorphism of the closed unit polydisc, so `c_0, F_1, ..., F_r` are again coordinates of `B_k`, and the chain rule reads `θ_(p^k)(G(c_0, F)) = (∂_0 G)(c_0, F) λ e`.
+Hence `G(c_0, F)` lies in `B_(k+1)` exactly when `∂_0 G = 0`, that is when `G = H(X_0^p)`, and `c_0^p, F_1, ..., F_r` are coordinates of `B_(k+1)`.
+
 ## Main results
 
 * `Singularity.Polydisc.pderiv_subst_powSubst`: `∂_a H(X_a^p) = 0` in characteristic `p`.
@@ -33,6 +38,7 @@ For `g` and `y` in `B_k` with `g θ_(p^k)(y) = 1`, put `E = g θ_(p^k)`. The pro
 * `Singularity.Model.LineFlow.flowMap_coeff_subst`: the chain rule for `θ_(p^k)` on the kernel of level `k`.
 * `Singularity.Model.LineFlow.layerProj`: the projection `Σ_(i<p) (-y)^i E^i f / i!`.
 * `Singularity.Model.LineFlow.flowMap_coeff_layerProj`: `θ_(p^k)` kills the projection.
+* `Singularity.Model.LineFlow.exists_layer_succ`: coordinates `c_0^p, F_1, ..., F_r` of `B_(k+1)` from coordinates `c_0, ..., c_r` of `B_k`.
 -/
 
 open MvPowerSeries NNReal
@@ -172,6 +178,46 @@ theorem isUnitPolydiscAutomorphism_cons_X_zero {r : ℕ}
         exact lt_irrefl _ hab
 
 end Automorphism
+
+section Integral
+
+/-- A finite sum of series with integral coefficients has integral coefficients. -/
+theorem HasIntegralCoeffs.sum {σ ι : Type*} (s : Finset ι) {f : ι → MvPowerSeries σ P}
+    (hf : ∀ i ∈ s, HasIntegralCoeffs w (f i)) : HasIntegralCoeffs w (∑ i ∈ s, f i) :=
+  Finset.sum_induction f (HasIntegralCoeffs w) (fun _ _ => HasIntegralCoeffs.add)
+    (fun u => by simp) hf
+
+/-- An integer has valuation at most `1`. -/
+private theorem valuation_natCast_le_one' (m : ℕ) : w (m : P) ≤ 1 := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [Nat.cast_succ]
+    exact (w.map_add _ _).trans (max_le ih w.map_one.le)
+
+/-- In characteristic `p`, the inverse of `i!` for `i < p` has valuation at most `1`: it is a
+power of `i!`. -/
+private theorem valuation_inv_factorial_le_one [Fact p.Prime] [CharP P p] {i : ℕ} (hi : i < p) :
+    w ((i.factorial : P)⁻¹) ≤ 1 := by
+  have hp : p.Prime := Fact.out
+  have hne : ((i.factorial : ℕ) : ZMod p) ≠ 0 := by
+    rw [Ne, ZMod.natCast_eq_zero_iff, hp.dvd_factorial]
+    omega
+  have hpow := congrArg (ZMod.castHom (dvd_refl p) P) (ZMod.pow_card_sub_one_eq_one hne)
+  rw [map_pow, map_natCast, map_one] at hpow
+  obtain ⟨q, hq⟩ : ∃ q, p - 1 = q + 1 := ⟨p - 2, by have := hp.two_le; omega⟩
+  rw [hq, pow_succ'] at hpow
+  rw [inv_eq_of_mul_eq_one_right hpow, map_pow]
+  exact pow_le_one₀ zero_le (valuation_natCast_le_one' _)
+
+/-- A partial derivative has coefficients of valuation at most those of the series. -/
+private theorem valuation_coeff_pderiv_le {σ : Type*} (G : MvPowerSeries σ P) (l : σ)
+    (u : σ →₀ ℕ) : w (coeff u (pderiv l G)) ≤ w (coeff (u + Finsupp.single l 1) G) := by
+  rw [coeff_pderiv, map_mul]
+  exact mul_le_of_le_one_right zero_le
+    ((w.map_add _ _).trans (max_le (valuation_natCast_le_one' _) w.map_one.le))
+
+end Integral
 
 end Polydisc
 
@@ -408,6 +454,206 @@ theorem flowMap_coeff_layerProj [Fact p.Prime] {k : ℕ} {y g f : MvPowerSeries 
       _ = 0 := by rw [mul_comm g, mul_assoc, h0, mul_zero]
   rw [hF, ← L.coe_layerDerivation]
   exact congrArg Subtype.val hDF
+
+section Layer
+
+open Polydisc
+
+/-- **One layer of the kernel coordinates.** Let `c_0, ..., c_r` be coordinates of the kernel of
+level `k`: integral series with constant terms `0` such that `G ↦ G(c)` keeps the sup norm of
+bounded series and the bounded series of the kernel are the `G(c)` with `G` bounded. Let
+`θ_(p^k)(c_0) = λ e` with `λ ≠ 0` and `e e' = 1` for an integral `e'`, and let the coefficients of
+every `θ_(p^k)(c_l)` have valuation at most that of `λ`. Then `c_0^p, F_1, ..., F_r` are coordinates
+of the kernel of level `k + 1`, where `F_l` is the projection of `c_l` for `y = c_0` and
+`E = λ⁻¹ e' θ_(p^k)`. -/
+theorem exists_layer_succ [Fact p.Prime] {k r : ℕ}
+    (c : Fin (r + 1) → MvPowerSeries (Fin (j + 1)) P) (hc0 : ∀ l, constantCoeff (c l) = 0)
+    (hc1 : ∀ l u, w (coeff u (c l)) ≤ 1)
+    (hiso : ∀ g, IsUnitBounded w g → unitNorm w (subst c g) = unitNorm w g)
+    (hker : ∀ f, IsUnitBounded w f → (L.IsKernel k f ↔ ∃ g, IsUnitBounded w g ∧ f = subst c g))
+    {lam : P} (hlam : lam ≠ 0) {e e' : MvPowerSeries (Fin (j + 1)) P}
+    (he' : ∀ u, w (coeff u e') ≤ 1) (hee : e * e' = 1)
+    (hD0 : L.flowMap.coeff (p ^ k) (c 0) = C lam * e)
+    (hDl : ∀ l u, w (coeff u (L.flowMap.coeff (p ^ k) (c l))) ≤ w lam) :
+    ∃ F : Fin r → MvPowerSeries (Fin (j + 1)) P,
+      F = (fun l => L.layerProj k (c 0) (C lam⁻¹ * e') (c l.succ)) ∧
+      (∀ l, constantCoeff (F l) = 0) ∧ (∀ l u, w (coeff u (F l)) ≤ 1) ∧
+      (∀ g, IsUnitBounded w g → unitNorm w (subst (Fin.cons (c 0 ^ p) F) g) = unitNorm w g) ∧
+      ∀ f, IsUnitBounded w f →
+        (L.IsKernel (k + 1) f ↔ ∃ g, IsUnitBounded w g ∧ f = subst (Fin.cons (c 0 ^ p) F) g) := by
+  have hp : p.Prime := Fact.out
+  have : CharP P p := (expChar_prime_iff (R := P) hp).1 inferInstance
+  have hs : HasSubst c := hasSubst_of_constantCoeff_zero hc0
+  have hck (l) : L.IsKernel k (c l) := (hker _ (HasIntegralCoeffs.isUnitBounded (hc1 l))).2
+    ⟨X l, (hasIntegralCoeffs_X w l).isUnitBounded, (subst_X hs l).symm⟩
+  -- The operator `E = g θ_(p^k)` with `g = λ⁻¹ e'`, so that `E c_0 = 1`.
+  obtain ⟨g, hg⟩ : ∃ g, g = C lam⁻¹ * e' := ⟨_, rfl⟩
+  rw [← hg]
+  have hunit : C lam * e * g = 1 := by
+    rw [hg, mul_mul_mul_comm, ← map_mul, mul_inv_cancel₀ hlam, map_one, one_mul, hee]
+  have hgy : g * L.flowMap.coeff (p ^ k) (c 0) = 1 := by rw [hD0, mul_comm, hunit]
+  have hgk : L.IsKernel k g := IsKernel.of_mul_eq_one (by
+    rw [← hD0]
+    exact L.mem_kernelSubalgebra.1 (L.flowMap_coeff_pow_mem (L.mem_kernelSubalgebra.2 (hck 0))))
+    hunit
+  -- Integral series of `B_k` are the `G(c)` with `G` integral, and `E` keeps them integral.
+  have hpre (f) (hf : HasIntegralCoeffs w f) (hfk : L.IsKernel k f) :
+      ∃ G, HasIntegralCoeffs w G ∧ f = subst c G := by
+    obtain ⟨G, hG, rfl⟩ := (hker f hf.isUnitBounded).1 hfk
+    exact ⟨G, hG.hasIntegralCoeffs ((hiso G hG).symm.trans_le hf.unitNorm_le_one), rfl⟩
+  have hsubI (G : MvPowerSeries (Fin (r + 1)) P) (hG : HasIntegralCoeffs w G) :
+      HasIntegralCoeffs w (subst c G) := by
+    obtain ⟨hb, hle⟩ := unitNorm_subst_le (fun m => ⟨hc1 m, hc0 m⟩) hG.isUnitBounded
+    exact hb.hasIntegralCoeffs (hle.trans hG.unitNorm_le_one)
+  have hE (f) (hf : HasIntegralCoeffs w f) (hfk : L.IsKernel k f) :
+      HasIntegralCoeffs w (L.layerOp k g f) := by
+    obtain ⟨G, hG, rfl⟩ := hpre f hf hfk
+    rw [layerOp, L.flowMap_coeff_subst hc0 hck, Finset.mul_sum]
+    refine HasIntegralCoeffs.sum _ fun l _ => ?_
+    rw [mul_left_comm, hg, mul_right_comm (C lam⁻¹)]
+    refine (hsubI _ fun u => (valuation_coeff_pderiv_le G l u).trans (hG _)).mul
+      (HasIntegralCoeffs.mul (fun u => ?_) he')
+    rw [coeff_C_mul, map_mul]
+    calc w lam⁻¹ * w (coeff u (L.flowMap.coeff (p ^ k) (c l))) ≤ w lam⁻¹ * w lam :=
+          mul_le_mul_of_nonneg_left (hDl l u) zero_le
+      _ = 1 := by rw [← map_mul, inv_mul_cancel₀ hlam, map_one]
+  have hit (f) (hf : HasIntegralCoeffs w f) (hfk : L.IsKernel k f) (i : ℕ) :
+      HasIntegralCoeffs w ((L.layerOp k g)^[i] f) := by
+    induction i with
+    | zero => exact hf
+    | succ i ih =>
+      rw [Function.iterate_succ_apply']
+      exact hE _ ih (L.isKernel_layerOp_iterate hgk hfk i)
+  have hHex (l : Fin r) (i : ℕ) : ∃ G, HasIntegralCoeffs w G ∧
+      (L.layerOp k g)^[i] (c l.succ) = subst c G ∧ (i = 0 → G = X l.succ) := by
+    rcases i with _ | i
+    · exact ⟨X l.succ, hasIntegralCoeffs_X w _, (subst_X hs _).symm, fun _ => rfl⟩
+    · obtain ⟨G, hG, hGe⟩ := hpre _ (hit _ (hc1 l.succ) (hck l.succ) (i + 1))
+        (L.isKernel_layerOp_iterate hgk (hck l.succ) (i + 1))
+      exact ⟨G, hG, hGe, fun h => absurd h (Nat.succ_ne_zero i)⟩
+  choose H hHI hHc hH0 using hHex
+  -- The series `Φ_l = Σ_(i<p) (-X_0)^i H_(l,i) / i!` with `Φ_l(c) = F_l`.
+  obtain ⟨Φ, hΦ⟩ : ∃ Φ : Fin r → MvPowerSeries (Fin (r + 1)) P,
+      ∀ l, Φ l = ∑ i ∈ Finset.range p, ((i.factorial : P)⁻¹) • ((-X 0) ^ i * H l i) :=
+    ⟨_, fun _ => rfl⟩
+  obtain ⟨F, hF⟩ : ∃ F : Fin r → MvPowerSeries (Fin (j + 1)) P,
+      F = fun l => L.layerProj k (c 0) g (c l.succ) := ⟨_, rfl⟩
+  have hFl (l) : F l = L.layerProj k (c 0) g (c l.succ) := by rw [hF]
+  have hsubΦ (l) : subst c (Φ l) = F l := by
+    rw [hΦ, hFl, layerProj, ← coe_substAlgHom hs, map_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [map_smul, map_mul, map_pow, map_neg, coe_substAlgHom, subst_X hs, hHc l i]
+  have hXn : HasIntegralCoeffs w (-X 0 : MvPowerSeries (Fin (r + 1)) P) := fun u => by
+    rw [map_neg, Valuation.map_neg]
+    exact hasIntegralCoeffs_X w 0 u
+  have hΦI (l) : HasIntegralCoeffs w (Φ l) := by
+    rw [hΦ]
+    refine HasIntegralCoeffs.sum _ fun i hi => ?_
+    rw [smul_eq_C_mul]
+    exact (hasIntegralCoeffs_C (valuation_inv_factorial_le_one (Finset.mem_range.1 hi))).mul
+      ((hXn.pow i).mul (hHI l i))
+  have hΦ0 (l) : constantCoeff (Φ l) = 0 := by
+    rw [hΦ, map_sum]
+    refine Finset.sum_eq_zero fun i _ => ?_
+    rcases i with _ | i
+    · simp [hH0 l 0 rfl]
+    · simp [smul_eq_C_mul]
+  have hlin (l) (b : Fin (r + 1)) (hb : b ≠ 0) :
+      coeff (Finsupp.single b 1) (Φ l) = if b = l.succ then 1 else 0 := by
+    rw [hΦ, map_sum, Finset.sum_eq_single 0 (fun i _ hi => ?_)
+      (fun h => absurd (Finset.mem_range.2 hp.pos) h)]
+    · rw [hH0 l 0 rfl, pow_zero, one_mul, Nat.factorial_zero, Nat.cast_one, inv_one, one_smul,
+        coeff_X]
+      simp only [Finsupp.single_left_inj one_ne_zero]
+    · have hX : (X 0 : MvPowerSeries (Fin (r + 1)) P) ∣ (-X 0) ^ i * H l i :=
+        (dvd_pow (dvd_neg.2 dvd_rfl) hi).mul_right _
+      rw [map_smul, X_dvd_iff.1 hX _ (by simp [hb]), smul_zero]
+  -- `Ψ = (X_0, Φ)` is an automorphism of the closed unit polydisc, and `G(Ψ)(c) = G(c')` for
+  -- `c' = (c_0, F)`.
+  obtain ⟨Ψ, hΨdef⟩ : ∃ Ψ : Fin (r + 1) → MvPowerSeries (Fin (r + 1)) P, Ψ = Fin.cons (X 0) Φ :=
+    ⟨_, rfl⟩
+  have hΨ : IsUnitPolydiscAutomorphism w Ψ := by
+    rw [hΨdef]
+    exact isUnitPolydiscAutomorphism_cons_X_zero hΦI hΦ0 hlin
+  have hΨ0 (m) : constantCoeff (Ψ m) = 0 := by
+    rw [hΨdef]
+    refine Fin.cases ?_ (fun l => ?_) m
+    · simp
+    · simpa using hΦ0 l
+  obtain ⟨c', hc'⟩ : ∃ c' : Fin (r + 1) → MvPowerSeries (Fin (j + 1)) P, c' = Fin.cons (c 0) F :=
+    ⟨_, rfl⟩
+  have hc'0 : c' 0 = c 0 := by rw [hc', Fin.cons_zero]
+  have hc's (l : Fin r) : c' l.succ = F l := by rw [hc', Fin.cons_succ]
+  have hcomp (G : MvPowerSeries (Fin (r + 1)) P) : subst c (subst Ψ G) = subst c' G := by
+    rw [subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hΨ0) hs]
+    congr 1
+    funext m
+    refine Fin.cases ?_ (fun l => ?_) m
+    · rw [hΨdef, Fin.cons_zero, subst_X hs, hc'0]
+    · rw [hΨdef, Fin.cons_succ, hsubΦ, hc's]
+  have hsubΨ (G : MvPowerSeries (Fin (r + 1)) P) (hG : IsUnitBounded w G) :
+      IsUnitBounded w (subst Ψ G) := (unitNorm_subst_le (fun m => ⟨hΨ.1 m, hΨ0 m⟩) hG).1
+  have hiso' (G) (hG : IsUnitBounded w G) : unitNorm w (subst c' G) = unitNorm w G := by
+    rw [← hcomp, hiso _ (hsubΨ G hG), unitNorm_subst_of_isUnitPolydiscAutomorphism hΨ hΨ0 hG]
+  obtain ⟨d, hdI, hd0, -, hΨd⟩ := hΨ.exists_inverse hΨ0
+  have hker' (f) (hf : IsUnitBounded w f) :
+      L.IsKernel k f ↔ ∃ G, IsUnitBounded w G ∧ f = subst c' G := by
+    rw [hker f hf]
+    constructor
+    · rintro ⟨G, hG, rfl⟩
+      refine ⟨subst d G, (unitNorm_subst_le (fun m => ⟨hdI m, hd0 m⟩) hG).1, ?_⟩
+      rw [← hcomp, subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hd0)
+        (hasSubst_of_constantCoeff_zero hΨ0)]
+      simp only [hΨd, subst_X_self]
+    · rintro ⟨G, hG, rfl⟩
+      exact ⟨subst Ψ G, hsubΨ G hG, (hcomp G).symm⟩
+  -- The chain rule for `c'`: `θ_(p^k)(G(c')) = (∂_0 G)(c') λ e`, since `θ_(p^k)` kills `F`.
+  have hc0' (m) : constantCoeff (c' m) = 0 := by
+    refine Fin.cases ?_ (fun l => ?_) m
+    · rw [hc'0, hc0]
+    · rw [hc's, hFl, L.constantCoeff_layerProj k (hc0 0), hc0]
+  have hck' (m) : L.IsKernel k (c' m) := by
+    refine Fin.cases ?_ (fun l => ?_) m
+    · rw [hc'0]
+      exact hck 0
+    · rw [hc's, hFl]
+      exact L.isKernel_layerProj (hck 0) hgk (hck l.succ)
+  have hD' (G : MvPowerSeries (Fin (r + 1)) P) :
+      L.flowMap.coeff (p ^ k) (subst c' G) = subst c' (pderiv 0 G) * (C lam * e) := by
+    rw [L.flowMap_coeff_subst hc0' hck', Fin.sum_univ_succ, hc'0, hD0,
+      Finset.sum_eq_zero fun l _ => ?_, add_zero]
+    rw [hc's, hFl, L.flowMap_coeff_layerProj (hck 0) hgk (hck l.succ) hgy, mul_zero]
+  have hpow (G : MvPowerSeries (Fin (r + 1)) P) :
+      subst (Fin.cons (c 0 ^ p) F) G = subst c' (subst (powSubst P p 0) G) := by
+    rw [subst_subst_powSubst_zero hc0' hp.ne_zero, hc'0]
+    simp only [hc's]
+  refine ⟨F, hF, fun l => ?_, fun l => ?_, fun G hG => ?_, fun f hf => ?_⟩
+  · rw [← hc's, hc0']
+  · rw [← hsubΦ l]
+    exact hsubI _ (hΦI l)
+  · obtain ⟨hb, hn⟩ := unitNorm_subst_powSubst hp.ne_zero 0 hG
+    rw [hpow, hiso' _ hb, hn]
+  · rw [isKernel_succ_iff, hker' f hf]
+    constructor
+    · rintro ⟨⟨G, hG, rfl⟩, h0⟩
+      rw [hD', mul_eq_zero, or_iff_left (left_ne_zero_of_mul_eq_one hunit)] at h0
+      have hpb : IsUnitBounded w (pderiv 0 G) := isUnitBounded_of_forall fun u =>
+        (NNReal.coe_le_coe.2 (valuation_coeff_pderiv_le G 0 u)).trans (hG.coeff_le _)
+      have hz : pderiv 0 G = 0 := by
+        refine hpb.eq_zero_of_unitNorm_eq_zero (le_antisymm ?_ (unitNorm_nonneg _))
+        rw [← hiso' _ hpb, h0]
+        exact unitNorm_le_of_forall le_rfl fun t => by simp
+      refine ⟨residuePart p 0 0 G, isUnitBounded_of_forall (M := unitNorm w G) fun u => ?_, ?_⟩
+      · rw [coeff_residuePart]
+        exact hG.coeff_le _
+      · rw [hpow, ← eq_subst_powSubst_of_pderiv_eq_zero hp.ne_zero 0 hz]
+    · rintro ⟨G, hG, rfl⟩
+      rw [hpow]
+      refine ⟨⟨_, (unitNorm_subst_powSubst hp.ne_zero 0 hG).1, rfl⟩, ?_⟩
+      rw [hD', pderiv_subst_powSubst hp.ne_zero, ← coe_substAlgHom
+        (hasSubst_of_constantCoeff_zero hc0'), map_zero, zero_mul]
+
+end Layer
 
 end LineFlow
 
