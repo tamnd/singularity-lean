@@ -110857,7 +110857,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (tight C flat, item RT-1). C flat tight gives C flat, through the empty marking. A proof-side strengthening of C flat for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
-
     - name: Singularity.Charts.ChainDom
       kind: definition
       status: proved
