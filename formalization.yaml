@@ -106805,6 +106805,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. If gamma is an orthonormal p-basis of M_k and gamma_l0 has the largest speed, which is not zero, then the value of a_0 + a_1 gamma_l0 + ... + a_(p-1) gamma_l0^(p-1) with a_i in M_(k+1) is the largest value of the a_i: W = D / D(gamma_l0) is contractive, and W^n of the partial sum up to n is n! a_n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.IsLayer.of_isOrthonormalPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. If gamma is a layer of level k and gamma prime is another orthonormal p-basis of M_k, then gamma prime is a layer of level k: the coordinates of gamma prime are the coordinates of gamma substituted into a family V with integral coefficients and no constant terms, and V is an automorphism of the closed unit polydisc because its linear part times the matrix of the dual derivations of gamma prime at gamma is the identity. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.WallQuotient.residue_algebraMap_eq_component_zero
       kind: theorem
       status: proved
