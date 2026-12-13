@@ -115990,3 +115990,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.1 (the scaled flow of the boundary generator): under the chain conditions, if a generates the boundary at z, then every coefficient of the flow of a, scaled by a to the power of the level, lies in the ideal (a) of the local ring at z. Off the boundary (a) is the unit ideal; on it the bound of the frame on the boundary gives the norm bound exp(N m) for the coefficient divided by a at every link point centred at z, and the integral closure of the stalk gives the element of the stalk. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.map_germ_le_of_mem_colon
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5e (pre-scaling charts): a section that is a unit at a point and multiplies the ideal J into the ideal I gives J at that point inside I at that point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.toFunctionField_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5e (pre-scaling charts): restricting a section to a smaller torus stable open set does not change its image in the function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.restrict
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5e (pre-scaling charts): the restriction of a pre-scaling chart to a smaller torus stable open set, with the same levels and the restricted sections. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.restrict_V
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5e (pre-scaling charts): the open set of the restricted chart is the smaller torus stable open set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.restrict_level
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5e (pre-scaling charts): the restricted chart has the same levels. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.PreScaleChart.exists_restrict_stalkIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5e (pre-scaling charts): at a point of a pre-scaling chart where the stalk of one invariant ideal sheaf lies in the stalk of another, a pre-scaling chart inside it around the point, with the same levels, on which this inclusion holds at every point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FixesBoundaryPow.exists_basicOpen_level
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5e (pre-scaling charts): for a frame that fixes the powers of its boundary, a torus stable open set, a point of it and a level N, a homogeneous section of the chart that is a unit at the point and a homogeneous rational function fixed by the flows of radius exp(-N) such that on every torus stable open set inside the basic open set of the section some section with that image generates the N-th power of the boundary at every point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FixesBoundaryPow.exists_preScaleChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5e (pre-scaling charts): if a frame fixes the powers of its boundary and has the chain conditions, every point lies in a pre-scaling chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fixesBoundaryPow_preScale
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5e (pre-scaling charts): the pre-scaled frame fixes the powers of its boundary, since all its radii are 1. Axioms: propext, Classical.choice, Quot.sound.'

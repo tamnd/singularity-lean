@@ -497,6 +497,7 @@ import Singularity.Frames.FixedBoundaryPow
 import Singularity.Frames.FixedBoundaryPowFrames
 import Singularity.Frames.GradedDenominator
 import Singularity.Frames.PreScale
+import Singularity.Frames.PreScaleCharts
 import Singularity.Frames.MaximalExtension
 import Singularity.Frames.BoundaryComponentStable
 import Singularity.Frames.BoundaryBlowup
