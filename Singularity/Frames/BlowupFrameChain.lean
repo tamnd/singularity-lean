@@ -58,7 +58,9 @@ theorem isIntegralFlow_blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegralFlow i N)
   have ha' : algebraMap _ Y.functionField a = algebraMap _ Y.functionField
       ((f.stalkMap y).hom g) * algebraMap _ Y.functionField (↑u⁻¹ : Y.presheaf.stalk y) := by
     rw [← hu, map_mul, mul_assoc, ← map_mul, Units.mul_inv, map_one, mul_one]
-  change _ = _ * coeff m (liftSeries e (A.flow i) (algebraMap _ Y.functionField F))
+  change algebraMap (Y.presheaf.stalk y) Y.functionField ((↑u⁻¹ : Y.presheaf.stalk y) ^ (N * m) * t) =
+    algebraMap (Y.presheaf.stalk y) Y.functionField a ^ (N * m) *
+      coeff m (liftSeries e (A.flow i) (algebraMap _ Y.functionField F))
   rw [map_mul, map_pow, ht, coeff_rescale, ha', mul_pow, ← pow_mul]
   ring
 
