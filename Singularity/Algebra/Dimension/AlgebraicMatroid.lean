@@ -20,7 +20,8 @@ This file starts the field theory track of the dimension theory of connected sub
 
 namespace Singularity.Dimension
 
-open Set Algebra Cardinal Matroid
+open Set Algebra Matroid
+open scoped Cardinal
 
 /-- If the closure of every set `s` in `N` is the closure in `M` of `A ∪ s`, then the rank in `M` of `A ∪ s` is the rank of `A` plus the rank of `s` in `N`. -/
 theorem eRk_union_eq_add_of_closure_eq {α : Type*} {M N : Matroid α} (hM : M.E = univ)
@@ -42,12 +43,12 @@ theorem eRk_union_eq_add_of_closure_eq {α : Type*} {M N : Matroid α} (hM : M.E
   have hbasis : N.IsBasis (J \ I) s := by
     refine hind.isBasis_of_subset_of_subset_closure
       (fun x hx => (hJ.subset hx.1).resolve_left hx.2) ?_
-    rw [hcl, union_diff_cancel hIJ]
+    rw [hcl, union_sdiff_cancel hIJ]
     exact subset_union_right.trans hJ.subset_closure
   have hrk : M.eRk (A ∪ s) = M.eRk (I ∪ s) := by
     rw [← eRk_closure_eq, ← h, hcl, eRk_closure_eq]
   rw [hrk, ← hJ.encard_eq_eRk, ← hI.encard_eq_eRk, ← hbasis.encard_eq_eRk,
-    ← encard_union_eq disjoint_sdiff_right, union_diff_cancel hIJ]
+    ← encard_union_eq disjoint_sdiff_right, union_sdiff_cancel hIJ]
 
 section Domain
 
@@ -90,7 +91,7 @@ theorem closure_algebraicMatroid_tower {L : Type*} [Field L] [Algebra K L] [Alge
     [IsScalarTower K L P] (s : Set P) :
     (AlgebraicIndependent.matroid L P).closure s =
       (AlgebraicIndependent.matroid K P).closure (range (algebraMap L P) ∪ s) := by
-  have h := Algebra.adjoin_eq_adjoin_union (R := K) (A := L) (B := P) univ s Algebra.adjoin_univ
+  have h := Algebra.adjoin_eq_adjoin_union (R := K) (A := L) (B := P) univ s (Algebra.adjoin_univ K L)
   rw [image_univ] at h
   ext x
   rw [mem_closure_algebraicMatroid_iff, mem_closure_algebraicMatroid_iff, ← h]
@@ -105,14 +106,14 @@ local notation "𝔸" => AlgebraicIndependent.matroid κ₀ κ
 /-- An injective algebra map between fields keeps the rank in the algebraic matroid. -/
 theorem eRk_image_of_injective {S : Type*} [Field S] [Algebra κ₀ S] (φ : κ →ₐ[κ₀] S)
     (hφ : Function.Injective φ) (s : Set κ) :
-    (AlgebraicIndependent.matroid κ₀ S).eRk (φ '' s) = 𝔸.eRk s := by
-  obtain ⟨I, hI⟩ := 𝔸.exists_isBasis s
+    (AlgebraicIndependent.matroid κ₀ S).eRk (φ '' s) = (𝔸).eRk s := by
+  obtain ⟨I, hI⟩ := (𝔸).exists_isBasis s
   rw [← hI.encard_eq_eRk, ← (isBasis_image_algebraicMatroid φ hφ hI).encard_eq_eRk,
     hφ.encard_image]
 
 /-- An automorphism commutes with the closure of the algebraic matroid. -/
 theorem closure_image_algEquiv (σ : κ ≃ₐ[κ₀] κ) (s : Set κ) :
-    𝔸.closure (σ '' s) = σ '' 𝔸.closure s := by
+    (𝔸).closure (σ '' s) = σ '' (𝔸).closure s := by
   refine subset_antisymm (fun x hx => ⟨σ.symm x, ?_, σ.apply_symm_apply x⟩) ?_
   · have := map_mem_closure_algebraicMatroid σ.symm.toAlgHom σ.symm.injective hx
     simpa [image_image] using this
@@ -128,33 +129,33 @@ noncomputable def closureField (A : Set κ) : IntermediateField κ₀ κ :=
       change IsAlgebraic (adjoin κ₀ A) x⁻¹
       exact IsAlgebraic.inv_iff.2 hx
 
-theorem coe_closureField (A : Set κ) : (closureField κ₀ A : Set κ) = 𝔸.closure A := by
+theorem coe_closureField (A : Set κ) : (closureField κ₀ A : Set κ) = (𝔸).closure A := by
   rw [AlgebraicIndependent.matroid_closure_eq]
   rfl
 
 theorem range_algebraMap_closureField (A : Set κ) :
-    range (algebraMap (closureField κ₀ A) κ) = 𝔸.closure A :=
+    range (algebraMap (closureField κ₀ A) κ) = (𝔸).closure A :=
   Subtype.range_coe.trans (coe_closureField A)
 
 /-- The closure over the closure field of `A` is the closure over `κ₀` of the union with `A`. -/
 theorem closure_closureField (A s : Set κ) :
-    (AlgebraicIndependent.matroid (closureField κ₀ A) κ).closure s = 𝔸.closure (A ∪ s) := by
+    (AlgebraicIndependent.matroid (closureField κ₀ A) κ).closure s = (𝔸).closure (A ∪ s) := by
   rw [closure_algebraicMatroid_tower (K := κ₀), range_algebraMap_closureField,
     closure_union_closure_left_eq]
 
 /-- The rank of `A ∪ s` over `κ₀` is the rank of `A` plus the rank of `s` over the closure field of `A`. -/
 theorem eRk_union_eq_add_closureField (A s : Set κ) :
-    𝔸.eRk (A ∪ s) = 𝔸.eRk A + (AlgebraicIndependent.matroid (closureField κ₀ A) κ).eRk s :=
+    (𝔸).eRk (A ∪ s) = (𝔸).eRk A + (AlgebraicIndependent.matroid (closureField κ₀ A) κ).eRk s :=
   eRk_union_eq_add_of_closure_eq rfl rfl (closure_closureField A) s
 
-theorem isRkFinite_closureField_iff {A s : Set κ} (hA : 𝔸.IsRkFinite A) :
-    (AlgebraicIndependent.matroid (closureField κ₀ A) κ).IsRkFinite s ↔ 𝔸.IsRkFinite (A ∪ s) := by
+theorem isRkFinite_closureField_iff {A s : Set κ} (hA : (𝔸).IsRkFinite A) :
+    (AlgebraicIndependent.matroid (closureField κ₀ A) κ).IsRkFinite s ↔ (𝔸).IsRkFinite (A ∪ s) := by
   rw [← eRk_ne_top_iff] at hA
   rw [← eRk_ne_top_iff, ← eRk_ne_top_iff, eRk_union_eq_add_closureField]
   simp [hA]
 
 /-- Over a set `A` of finite rank, `C` is independent of `B` exactly when the ranks of `C` and `B` over the closure field of `A` add up. -/
-theorem indepOver_iff_eRk_union_eq_add {A B C : Set κ} (hA : 𝔸.IsRkFinite A) :
+theorem indepOver_iff_eRk_union_eq_add {A B C : Set κ} (hA : (𝔸).IsRkFinite A) :
     IndepOver 𝔸 C A B ↔ (AlgebraicIndependent.matroid (closureField κ₀ A) κ).eRk (C ∪ B) =
       (AlgebraicIndependent.matroid (closureField κ₀ A) κ).eRk C +
       (AlgebraicIndependent.matroid (closureField κ₀ A) κ).eRk B := by
@@ -162,7 +163,7 @@ theorem indepOver_iff_eRk_union_eq_add {A B C : Set κ} (hA : 𝔸.IsRkFinite A)
   have e : C ∪ A ∪ B = A ∪ (C ∪ B) := by rw [union_comm C A, union_assoc]
   rw [IndepOver, e, union_comm C A, eRk_union_eq_add_closureField A,
     eRk_union_eq_add_closureField A, eRk_union_eq_add_closureField A]
-  generalize 𝔸.eRk A = a at hA ⊢
+  generalize (𝔸).eRk A = a at hA ⊢
   generalize (AlgebraicIndependent.matroid (closureField κ₀ A) κ).eRk (C ∪ B) = x
   generalize (AlgebraicIndependent.matroid (closureField κ₀ A) κ).eRk C = y
   generalize (AlgebraicIndependent.matroid (closureField κ₀ A) κ).eRk B = z
@@ -207,15 +208,18 @@ theorem exists_algEquiv_comp_eq_of_injective [IsAlgClosed κ] {R : Type v} [Comm
     let _ : Algebra R κ := φ.toRingHom.toAlgebra
     have : IsScalarTower κ₀ R κ := IsScalarTower.of_algebraMap_eq fun c => (φ.commutes c).symm
     have : FaithfulSMul R κ := (faithfulSMul_iff_algebraMap_injective R κ).2 hφ
-    exact trdeg_add_eq κ₀ R κ
+    exact trdeg_add_eq κ₀ R (A := κ)
   have h : @trdeg R κ _ _ f.toRingHom.toAlgebra = @trdeg R κ _ _ g.toRingHom.toAlgebra := by
     have := (hrel f hf).trans (hrel g hg).symm
     rwa [add_comm, add_comm (trdeg κ₀ R), Cardinal.add_right_inj_of_lt_aleph0 hR] at this
   obtain ⟨e⟩ := nonempty_algEquiv_of_trdeg_eq (iL := f.toRingHom.toAlgebra)
     (iL' := g.toRingHom.toAlgebra) hf hg h
-  have he : ∀ r, e (f r) = g r := fun r => e.commutes r
-  refine ⟨AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun c => ?_, he⟩
-  change e (algebraMap κ₀ κ c) = algebraMap κ₀ κ c
+  let e' : κ ≃+* κ :=
+    @AlgEquiv.toRingEquiv R κ κ _ _ _ f.toRingHom.toAlgebra g.toRingHom.toAlgebra e
+  have he : ∀ r, e' (f r) = g r :=
+    @AlgEquiv.commutes R κ κ _ _ _ f.toRingHom.toAlgebra g.toRingHom.toAlgebra e
+  refine ⟨AlgEquiv.ofRingEquiv (f := e') fun c => ?_, he⟩
+  change e' (algebraMap κ₀ κ c) = algebraMap κ₀ κ c
   rw [← f.commutes, ← g.commutes]
   exact he _
 
