@@ -116062,3 +116062,55 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5e (pre-scaling charts): the pre-scaled frame fixes the powers of its boundary, since all its radii are 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.maxSet
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: The maximal ideal of a local subring z of K, as a set of K. Axioms: propext, Quot.sound.'
+    - name: Singularity.Hartogs.mem_of_mem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: An element of the maximal ideal of z lies in z. Axioms: propext, Quot.sound.'
+    - name: Singularity.Hartogs.zero_mem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: Zero lies in the maximal ideal of z. Axioms: propext, Quot.sound.'
+    - name: Singularity.Hartogs.add_mem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: The maximal ideal of z, as a set of K, is closed under addition. Axioms: propext, Quot.sound.'
+    - name: Singularity.Hartogs.sub_mem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: The maximal ideal of z, as a set of K, is closed under subtraction. Axioms: propext, Quot.sound.'
+    - name: Singularity.Hartogs.mul_mem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: An element of z times an element of the maximal ideal of z lies in that ideal. Axioms: propext, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_mul_mem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: A series over z times a series over the maximal ideal of z is a series over that ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.rescaleFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: The flow tau rescaled by c: f maps to tau f (c X). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_rescaleFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: The coefficient of X^d in the flow rescaled by c is c^|d| times the coefficient of X^d in tau f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.constantCoeff_rescaleFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: Rescaling keeps the constant term the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.rescaleFlow_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: Rescaling fixes an element that the flow fixes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.sumFlatten_map_C_eq_rename
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: A series in Y read in K[[Y, X]] through its coefficients in K[[X]] is the same series renamed into the first block. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.commuteSubst_eq_X_of_commute
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: If the double expansion of alpha then phi is that of phi then alpha with the two blocks of variables swapped (an explicit Equiv.sumComm rename), then the commutation substitution is g_i = X_i. Axioms: propext, Classical.choice, Quot.sound.'
