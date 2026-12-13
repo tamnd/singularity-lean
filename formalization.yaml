@@ -119379,3 +119379,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (flows at the local rings of stable centres, Definition 14.4 of Volume 10): every axis of a torus expansion keeps the local ring at every point of the normalized blowup along a stable ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.mem_map_stalkRing_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the kept clause at a stable centre, Definition 14.4 of Volume 10): an element of the function field lies in the local ring at a point of the normalized blowup, carried back along the identification of function fields, exactly when its image is a germ at that point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.stalkRing_le_map_blowupFieldEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the kept clause at a stable centre, Definition 14.4 of Volume 10): the local ring at a point of the normalized blowup along a stable ideal, carried back to the function field, dominates the local ring at the image point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsBoundaryGenAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the kept clause at a stable centre, Definition 14.4 of Volume 10): an element g of the function field is the image of a generator of the boundary at a point whose local ring is dominated by the given local subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsKeptRing
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the kept clause at a stable centre, Definition 14.4 of Volume 10): a local subring R is kept by the flows and the torus with a nonzero boundary generator g: the scaled flows keep R, the rescaled flow of x is x times a unit series over R whenever a power of g is a multiple of x in R, and the torus axes keep R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsStableCentre.isKeptRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the kept clause at a stable centre, Definition 14.4 of Volume 10): a stable centre is kept, with the image of a generator of the boundary at the point below as the boundary generator. For N = 0 this is the clause for the members of the chain of unit radius. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.DirectionData.isKeptRing_sharp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the kept clause at a stable centre, Definition 14.4 of Volume 10): the ring of the chart C sharp of direction data is kept. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.DirectionData.isKeptRing_cell
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the kept clause at a stable centre, Definition 14.4 of Volume 10): the rings of the cell charts of direction data are kept. Axioms: propext, Classical.choice, Quot.sound.'
