@@ -11,11 +11,9 @@ This file is part of item PC.9 of Statement P on issue #1432 (Volume 10, Proposi
 
   `J_d = (Ξ : t^d) ∩ 𝒪_X`
 
-of `A`: the push forward along the projection of the colon ideal (`CubeFrame.degreeIdeal`). Then `Σ_d J_d t^d = Ξ`, where `d` runs over the box `{0, ..., K}^S` for some `K`. Each `J_d` is invariant under the torus of `A`, and its support lies in the support of the boundary when the support of `Ξ` does.
+of `A`: the push forward along the projection of the colon ideal (`CubeFrame.degreeIdeal`). Each `J_d` is invariant under the torus of `A`, and its support lies in the support of the boundary when the support of `Ξ` does.
 
 ## The proof
-
-On the torus stable affine open set `U_x × 𝔸^S` a section of `Ξ` is a polynomial `Σ_d b_d t^d` with `b_d` in the graded ring of `U_x`. The monomial `b_d t^d` lies in the sum of the weights `(ℓ, d)` of the torus of `C`, so it is a section of `Ξ` as `Ξ` is graded, and `b_d` is a section of `J_d`. The sums of the `J_d t^d` over the boxes `{0, ..., N}^S` increase with `N`, so they are constant from some `K` on, as `X × 𝔸^S` is noetherian.
 
 For the grading of `J_d`, write a section `g` of `J_d` on `U_x` as a sum of homogeneous `g_ℓ` of weight `ℓ`. The `ι(g_ℓ) t^d` have the distinct weights `(ℓ, d)` and sum to the section `g t^d` of `Ξ`, so each is a section of `Ξ`, and `g_ℓ` is a section of `J_d`.
 
@@ -27,8 +25,6 @@ For the grading of `J_d`, write a section `g` of `J_d` on `U_x` as a sum of homo
 
 * `Singularity.LinkFrame.CubeFrame.isInvariant_degreeIdeal`: `J_d` is invariant when `Ξ` is.
 * `Singularity.LinkFrame.CubeFrame.support_degreeIdeal_subset`: the support of `J_d` lies in the boundary when the support of `Ξ` does.
-* `Singularity.LinkFrame.CubeFrame.exists_iSup_degreeIdeal_eq`: `Σ_d J_d t^d = Ξ` over a box of exponents.
-* `Singularity.LinkFrame.CubeFrame.exists_homogeneousComponents`: the homogeneous components of a stable ideal of `C` (Proposition 7.11(b)).
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -146,21 +142,6 @@ private theorem ι_mul_mem_weight {ℓ : Fin A.rank → ℤ} {y : A.X.functionFi
         C.frame.weight (C.weightEquiv.symm (ℓ, fun v => (d v : ℤ))) :=
   (C.mem_weight_iff ℓ _ _).2 ⟨y, hy, by simp only [zpow_natCast]⟩
 
-/-- `ι(y) t^d` lies in the sum of the weights `(ℓ, d)` for `y` in the sum of the weights of `A`. -/
-private theorem ι_mul_mem_biSup {y : A.X.functionField} (hy : y ∈ ⨆ ℓ, A.weight ℓ) (d : S → ℕ) :
-    C.ι y * ∏ v, (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial (C.coord v) :
-      C.frame.X.functionField) ^ d v ∈
-        ⨆ μ ∈ {μ | (C.weightEquiv μ).2 = fun v => (d v : ℤ)}, C.frame.weight μ := by
-  refine AddSubgroup.iSup_induction _ (C := fun y => C.ι y * ∏ v,
-      (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial (C.coord v) :
-        C.frame.X.functionField) ^ d v ∈
-          ⨆ μ ∈ {μ | (C.weightEquiv μ).2 = fun v => (d v : ℤ)}, C.frame.weight μ) hy
-    (fun ℓ y hy => ?_) (by simp only [map_zero, zero_mul, zero_mem]) fun y y' hy hy' => by
-      rw [map_add, add_mul]
-      exact add_mem hy hy'
-  exact AddSubgroup.mem_iSup_of_mem (C.weightEquiv.symm (ℓ, fun v => (d v : ℤ)))
-    (AddSubgroup.mem_iSup_of_mem (by simp) (C.ι_mul_mem_weight hy d))
-
 /-- The component `J_d` of an invariant ideal `Ξ` of `C` is invariant under the torus of `A`. -/
 theorem isInvariant_degreeIdeal {Ξ : C.frame.X.IdealSheafData} (hΞ : C.frame.IsInvariant Ξ)
     (d : S → ℕ) : A.IsInvariant (C.degreeIdeal Ξ d) := by
@@ -210,95 +191,6 @@ theorem support_degreeIdeal_subset {Ξ : C.frame.X.IdealSheafData}
   have h := C.stalkIdeal_boundary z
   rw [pullbackIdealAt, stalkIdeal_eq_top_of_notMem hzx, Ideal.map_top] at h
   exact stalkIdeal_ne_top_iff.2 (hΞ hz) h
-
-/-- `Σ_d J_d t^d = Ξ` for an invariant ideal `Ξ` of `C`, where `d` runs over the box `{0, ..., K}^S` for some `K`. -/
-theorem exists_iSup_degreeIdeal_eq {Ξ : C.frame.X.IdealSheafData} (hΞ : C.frame.IsInvariant Ξ) :
-    ∃ K, (⨆ d ∈ Fintype.piFinset fun _ : S => Finset.range (K + 1),
-      (C.degreeIdeal Ξ d).comap C.proj *
-        Scheme.IdealSheafData.ofIdealTop (Ideal.span {∏ v, C.coord v ^ d v})) = Ξ := by
-  classical
-  set F : (S → ℕ) → C.frame.X.IdealSheafData := fun d => (C.degreeIdeal Ξ d).comap C.proj *
-    Scheme.IdealSheafData.ofIdealTop (Ideal.span {∏ v, C.coord v ^ d v})
-  set G : ℕ → C.frame.X.IdealSheafData := fun N =>
-    ⨆ d ∈ Fintype.piFinset fun _ : S => Finset.range (N + 1), F d
-  have hG : Monotone G := fun N M h => biSup_mono fun d hd => by
-    simp only [Fintype.mem_piFinset, Finset.mem_range] at hd ⊢
-    exact fun v => (hd v).trans_le (by omega)
-  obtain ⟨K, hK⟩ := exists_forall_le_of_monotone hG
-  refine ⟨K, le_antisymm (iSup₂_le fun d _ => C.comap_degreeIdeal_mul_le Ξ d)
-    (le_of_stalkIdeal_le fun z => ?_)⟩
-  rw [stalkIdeal_eq_map_germ _ (C.frame.stableOpen z) (C.frame.mem_stableOpen z),
-    stalkIdeal_eq_map_germ _ (C.frame.stableOpen z) (C.frame.mem_stableOpen z)]
-  refine Ideal.map_mono fun s hs => ?_
-  have hVA := C.stableOpen_eq z
-  have hz := C.frame.mem_stableOpen z
-  set φ := sectionsToFunctionField (C.frame.stableOpen z : C.frame.X.Opens) z hz
-  obtain ⟨Q, rfl⟩ := C.exists_eq_eval₂ (A.stableOpen (C.proj z)).2 hVA s
-  rw [MvPolynomial.eval₂_eq'] at hs ⊢
-  set e : (ULift.{u} S →₀ ℕ) → S → ℕ := fun d v => d ⟨v⟩
-  set m : (ULift.{u} S →₀ ℕ) → Γ(C.frame.X, C.frame.stableOpen z) := fun d =>
-    (C.proj.appLE _ _ hVA.le).hom (Q.coeff d) *
-      ∏ i, C.frame.X.presheaf.map (homOfLE le_top).op (C.coord i.down) ^ d i
-  change ∑ d ∈ Q.support, m d ∈ _ at hs
-  change ∑ d ∈ Q.support, m d ∈ _
-  have hm (d : ULift.{u} S →₀ ℕ) : m d = (C.proj.appLE _ _ hVA.le).hom (Q.coeff d) *
-      C.frame.X.presheaf.map (homOfLE le_top).op (∏ v, C.coord v ^ e d v) := by
-    simp only [m, map_prod, map_pow]
-    exact congrArg _ (Fintype.prod_equiv Equiv.ulift _ _ fun i => rfl)
-  -- each monomial of a section of `Ξ` is a section of `Ξ`, as `Ξ` is graded
-  have hφ (d : ULift.{u} S →₀ ℕ) : φ (m d) ∈
-      ⨆ μ ∈ {μ | (C.weightEquiv μ).2 = fun v => (e d v : ℤ)}, C.frame.weight μ := by
-    rw [hm, C.sectionsToFunctionField_mul_coord z hVA hz]
-    have h := (A.graded (C.proj z)).le ⟨Q.coeff d, rfl⟩
-    exact C.ι_mul_mem_biSup
-      ((iSup_mono fun ℓ => (inf_le_right : _ ⊓ A.weight ℓ ≤ A.weight ℓ)) h) _
-  refine Ideal.sum_mem _ fun d hd => ?_
-  have hrest : φ (∑ d' ∈ Q.support.erase d, m d') ∈
-      ⨆ μ ∈ {μ | (C.weightEquiv μ).2 ≠ fun v => (e d v : ℤ)}, C.frame.weight μ := by
-    rw [map_sum]
-    refine sum_mem fun d' hd' => ?_
-    have hmono : (⨆ μ ∈ {μ | (C.weightEquiv μ).2 = fun v => (e d' v : ℤ)}, C.frame.weight μ) ≤
-        ⨆ μ ∈ {μ | (C.weightEquiv μ).2 ≠ fun v => (e d v : ℤ)}, C.frame.weight μ := by
-      refine biSup_mono fun μ (hμ : (C.weightEquiv μ).2 = fun v => (e d' v : ℤ)) => ?_
-      change (C.weightEquiv μ).2 ≠ fun v => (e d v : ℤ)
-      rw [hμ]
-      intro h
-      exact Finset.ne_of_mem_erase hd' (Finsupp.ext fun i => by exact_mod_cast congrFun h i.down)
-    exact hmono (hφ d')
-  have hmΞ : m d ∈ Ξ.ideal (C.frame.stableOpen z) := by
-    obtain ⟨y, hy, hyx⟩ := mem_of_isGradedBy_fibre C.frame.independent (hΞ z)
-      (fun μ => (C.weightEquiv μ).2) _ (hφ d) hrest
-      (by rw [← map_add, Finset.add_sum_erase _ _ hd]; exact ⟨_, hs, rfl⟩)
-    rwa [← sectionsToFunctionField_injective _ z hz hyx]
-  -- its coefficient is a section of `J_d`
-  have hc : Q.coeff d ∈ (C.degreeIdeal Ξ (e d)).ideal (A.stableOpen (C.proj z)) :=
-    (C.mem_degreeIdeal Ξ (e d) hVA).2 (hm d ▸ hmΞ)
-  have hF : m d ∈ (F (e d)).ideal (C.frame.stableOpen z) := by
-    rw [hm, Scheme.IdealSheafData.ideal_mul, Pi.mul_apply, Scheme.IdealSheafData.ofIdealTop_ideal,
-      ideal_comap _ C.proj _ _ hVA.le]
-    exact Ideal.mul_mem_mul (Ideal.mem_map_of_mem _ hc)
-      (Ideal.mem_map_of_mem _ (Ideal.mem_span_singleton_self _))
-  have hmem : e d ∈ Fintype.piFinset fun _ : S => Finset.range (Finset.univ.sup (e d) + 1) := by
-    simp only [Fintype.mem_piFinset, Finset.mem_range]
-    exact fun v => Nat.lt_succ_of_le (Finset.le_sup (f := e d) (Finset.mem_univ v))
-  exact Scheme.IdealSheafData.le_def.1
-    ((le_iSup₂ (f := fun d _ => F d) (e d) hmem).trans (hK _)) _ hF
-
-/-- **Proposition 7.11(b)** of Volume 10: a stable ideal `Ξ` of the cube frame `C` is `Σ_{d ∈ E} J_d t^d` for a nonempty finite set `E` of exponents and ideals `J_d` of `A` that are invariant under the torus with support in the boundary. Here `Ξ = Ξ (∏_v t_v)^0`; the exponent `n` is kept to match the cell data. -/
-theorem exists_homogeneousComponents {Ξ : C.frame.X.IdealSheafData} (hΞ : C.frame.IsStable Ξ) :
-    ∃ (E : Finset (S → ℕ)) (J : (S → ℕ) → A.X.IdealSheafData) (n : ℕ), E.Nonempty ∧
-      (∀ d ∈ E, A.IsInvariant (J d)) ∧
-      (∀ d ∈ E, ((J d).support : Set A.X) ⊆ A.boundary.support) ∧
-      (⨆ d ∈ E, (J d).comap C.proj *
-        Scheme.IdealSheafData.ofIdealTop (Ideal.span {∏ v, C.coord v ^ d v})) =
-        Ξ * Scheme.IdealSheafData.ofIdealTop (Ideal.span {∏ v, C.coord v}) ^ n := by
-  obtain ⟨K, hK⟩ := C.exists_iSup_degreeIdeal_eq hΞ.1
-  refine ⟨Fintype.piFinset fun _ : S => Finset.range (K + 1), C.degreeIdeal Ξ, 0,
-    Fintype.piFinset_nonempty.2 fun _ => Finset.nonempty_range_add_one,
-    fun d _ => C.isInvariant_degreeIdeal hΞ.1 d,
-    fun d _ => C.support_degreeIdeal_subset hΞ.2.1 d, ?_⟩
-  rw [pow_zero, Scheme.IdealSheafData.one_eq_top, Scheme.IdealSheafData.mul_top]
-  exact hK
 
 end LinkFrame.CubeFrame
 
