@@ -174,7 +174,6 @@ theorem exists_pow_pow_eq_of_mem_P₀ (e : ℕ) : ∀ a ∈ T.P₀, ∃ b ∈ T.
 
 variable [Fact p.Prime]
 
-variable (T) in
 /-- **Orthogonality over `P₀`.** For an orthonormal `p`-basis `z` of `K'` and a polynomial `f` over
 `P₀`, the value of `f(z)` is the largest value of a coefficient of `f`. -/
 theorem valuation_eval₂_eq_sup {σ : Type*} [Fintype σ] [DecidableEq σ] {z : σ → T.K'}
