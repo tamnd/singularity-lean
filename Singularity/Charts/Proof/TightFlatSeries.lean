@@ -39,7 +39,7 @@ local notation "Ω" => HahnSeries ℝ κ
 
 section Small
 
-variable {α β : Type*} {x : α → Ω} {y : α → Ω}
+variable {α β : Type*} {x : α → HahnSeries ℝ κ} {y : α → HahnSeries ℝ κ}
 
 /-- A family that vanishes outside a finite set is small. -/
 theorem isSmall_of_eq_zero {s : Finset α} (hs : ∀ i ∉ s, x i = 0) : IsSmall x :=
@@ -121,7 +121,8 @@ end Small
 
 section Axis
 
-variable {L : IntermediateField k Ω} (β : L →ₐ[k] PowerSeries L) (b : Ω)
+variable {L : IntermediateField k (HahnSeries ℝ κ)} (β : L →ₐ[k] PowerSeries L)
+  (b : HahnSeries ℝ κ)
 
 /-- The terms of `β` at a sum are the sums of the terms. -/
 theorem axisTerm_add (f g : L) (e : ℕ) :
@@ -161,8 +162,9 @@ end Axis
 
 section Closure
 
-variable {L : IntermediateField k Ω} {β : L →ₐ[k] PowerSeries L} {z : Ω} {N : ℕ}
-  {a : Fin N → Ω} {i₀ : Fin N} {Φ : Ω ≃+* Ω}
+variable {L : IntermediateField k (HahnSeries ℝ κ)} {β : L →ₐ[k] PowerSeries L}
+  {z : HahnSeries ℝ κ} {N : ℕ} {a : Fin N → HahnSeries ℝ κ} {i₀ : Fin N}
+  {Φ : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
 
 /-- The series of `β` at `f` sums to `Φ(f)`: the elements of `L` on which an automorphism is given
 by the series of `β` at the parameter `b`. -/
