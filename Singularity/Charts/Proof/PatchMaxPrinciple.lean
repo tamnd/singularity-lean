@@ -14,10 +14,15 @@ This file proves the maximum principle for the patch rings of route Θ for State
 * `Charts.PatchMax.absVal_map_evalR_le`: the Gauss estimate `|σ p(τ)| ≤ ρ^N |p(τ)|` for a polynomial `p` over `S` of total degree `N`.
 * `Charts.PatchMax.approxRing`: the elements of `R` that are uniformly approximated by the fractions `p(τ)/δ(τ)^n`, a subring of `R`.
 * `Charts.PatchMax.exists_forall_absVal_map_le`: the uniform bound. For `y` in `approxRing` with `|y| < c` there are `c' < c` and `ρ > 1` with `|σ y| ≤ c'` for every admissible `σ` of radius `ρ`.
+* `Charts.PatchMax.mem_approxRing`: every element of `R` lies in `approxRing`.
+* `Charts.exists_absVal_specialize_lt`: the outward form of the maximum principle.
+* `Charts.absVal_specialize_le`: the maximum principle.
 
 ## The proofs
 
 A fraction `q = p(τ)/δ(τ)^n` satisfies `|σ q| ≤ ρ^N |q|` for every admissible `σ` of radius `ρ ≥ 1`: expand `σ p(τ)` in monomials, bound each term by `ρ^N |p_d| r^d`, and read `|p(τ)| = max_d |p_d| r^d` off the Gauss tuple. The denominator has `|σ δ(τ)| = 1` since `δ(τ)⁻¹` lies in `R`. An element `y` is uniformly approximated when for each `ε > 0` there are a fraction `q` and `ρ > 1` with `|σ y - σ q| ≤ ε` for all admissible `σ` of radius `ρ`. The inclusion of `R` is admissible, so this also gives `|y - q| ≤ ε`. The uniform bound follows: take `|y| < ε < c`, so `|q| ≤ ε`, and then `ρ` with `ρ^N ε < c`.
+
+It remains to show that `approxRing` is all of `R`. It contains `S` and `τ`, so it is enough that its image in `Ω` is `δ(τ)`-Hensel closed. For a `δ(τ)`-unit `u` with `|u w - δ(τ)^n| < 1`, put `x = (u w - δ(τ)^n) δ(τ)^{-n}`, so that `u w δ(τ)^{-n} = 1 + x` and `u⁻¹ = w δ(τ)^{-n} ∑_j (-x)^j`. The uniform bound gives `c < 1` and `ρ > 1` with `|σ x| ≤ c` for all admissible `σ` of radius `ρ`, so the partial sums approximate `u⁻¹` within `c^J`, uniformly. For a root `ϑ` of `P` near `ϑ₀` with `P'(ϑ₀)` a `δ(τ)`-unit, the Newton iterates `ϑ_{J+1} = ϑ_J - v P(ϑ_J)` with the fixed slope `v = P'(ϑ₀)⁻¹` satisfy `|σ(ϑ_J - ϑ)| ≤ |σ(ϑ₀ - ϑ)|^{J+1}`, and `|σ(ϑ₀ - ϑ)| = |σ P(ϑ₀)|`, which the uniform bound makes at most some `c < 1`. The maximum principle follows from the outward form for every `c > |y|`.
 
 ## The choices
 
@@ -293,6 +298,261 @@ theorem exists_forall_absVal_map_le (hS : S ≤ (absVal (κ := κ)).integer)
   calc absVal (ψ q) ≤ min ρ₁ ρ₂ ^ N * absVal (q : Ω) := hN _ hρ ψ hψ
     _ ≤ ρ₂ ^ N * ε := mul_le_mul' (pow_le_pow_left' (min_le_right _ _) _) hqε
 
+/-! ### Inverses and Hensel roots -/
+
+theorem evalR_C (a : S) : evalR τ δ (MvPolynomial.C a) = ⟨a, patchRing.left_le a.2⟩ :=
+  MvPolynomial.eval₂Hom_C _ _ _
+
+theorem evalR_X (i : Fin e) : evalR τ δ (MvPolynomial.X i) = ⟨τ i, patchRing.τ_mem i⟩ :=
+  MvPolynomial.eval₂Hom_X' _ _ _
+
+/-- An element approximated to within `c^J` by elements of `approxRing`, for every `J` and uniformly in the admissible maps of a radius `ρ > 1`, lies in `approxRing`. -/
+theorem mem_approxRing_of_pow {y : patchRing S τ δ} {c ρ : ℝ≥0} (hc : c < 1) (hρ : 1 < ρ)
+    (h : ∀ J : ℕ, ∃ z ∈ approxRing r, ∀ ψ : patchRing S τ δ →+* HahnSeries ℝ κ, IsAdm r ρ ψ →
+      absVal (ψ y - ψ z) ≤ c ^ J) : y ∈ approxRing r := by
+  refine IsUnifApprox.of_approx fun ε hε => ?_
+  obtain ⟨J, hJ⟩ := _root_.exists_pow_lt_of_lt_one hε hc
+  obtain ⟨z, hz, hyz⟩ := h J
+  exact ⟨z, hz, ρ, hρ, fun ψ hψ => (hyz ψ hψ).trans hJ.le⟩
+
+/-- `approxRing` holds the inverse `v` of its elements `u` with `|u w - δ(τ)^n| < 1` for some `w` in `approxRing`: `v` is the sum of the series `w δ(τ)^{-n} ∑_j (-x)^j` with `x = (u w - δ(τ)^n) δ(τ)^{-n}`. -/
+theorem mem_approxRing_of_mul_eq_one (hS : S ≤ (absVal (κ := κ)).integer)
+    (hSF : (S : Set (HahnSeries ℝ κ)) ⊆ F) (hτ : IsGaussTuple F τ r) (hr : ∀ i, r i ≤ 1)
+    (hδ : absVal (MvPolynomial.eval₂ S.subtype τ δ) = 1) {u v w : patchRing S τ δ}
+    (hu : u ∈ approxRing r) (huv : u * v = 1) (hw : w ∈ approxRing r) {n : ℕ}
+    (hn : absVal ((u : Ω) * (w : Ω) - (evalR τ δ δ : Ω) ^ n) < 1) : v ∈ approxRing r := by
+  set D := deltaInv hδ ^ n with hDdef
+  set x := (u * w - evalR τ δ δ ^ n) * D with hxdef
+  have hD : evalR τ δ δ ^ n * D = 1 := by rw [hDdef, ← mul_pow, evalR_mul_deltaInv, one_pow]
+  have hDA : D ∈ approxRing r := pow_mem (fracRing_le_approxRing (deltaInv_mem_fracRing hδ)) n
+  have hxA : x ∈ approxRing r := mul_mem (sub_mem (mul_mem hu hw)
+    (pow_mem (fracRing_le_approxRing (evalR_mem_fracRing δ)) n)) hDA
+  have hx1 : absVal (x : Ω) < 1 := by
+    rw [hxdef, Subring.coe_mul, AddSubgroupClass.coe_sub, Subring.coe_mul, Subring.coe_pow, map_mul,
+      hDdef, Subring.coe_pow, map_pow, absVal_deltaInv, one_pow, mul_one]
+    exact hn
+  obtain ⟨c, hc, ρ, hρ, hxc⟩ := exists_forall_absVal_map_le hS hSF hτ hr hδ hxA hx1
+  have huw : u * (w * D) = 1 + x := by
+    rw [hxdef]
+    linear_combination hD
+  have hvs : ∀ J, v - w * D * ∑ j ∈ Finset.range J, (-x) ^ j = v * (-x) ^ J := fun J => by
+    linear_combination (-v) * mul_neg_geom_sum (-x) J -
+      (v * ∑ j ∈ Finset.range J, (-x) ^ j) * huw + (w * D * ∑ j ∈ Finset.range J, (-x) ^ j) * huv
+  refine mem_approxRing_of_pow hc hρ fun J => ⟨w * D * ∑ j ∈ Finset.range J, (-x) ^ j,
+    mul_mem (mul_mem hw hDA) (sum_mem fun j _ => pow_mem (neg_mem hxA) j), fun ψ hψ => ?_⟩
+  rw [← map_sub, hvs J, map_mul, map_pow, map_neg, map_mul, map_pow, Valuation.map_neg]
+  exact (mul_le_of_le_one_left zero_le (hψ.1.1 v)).trans (pow_le_pow_left' (hxc ψ hψ) J)
+
+/-- Newton's iteration with the fixed slope `v = P'(ϑ₀)⁻¹` converges to the root `ϑ` at the rate `|ψ(ϑ₀ - ϑ)|^(n+1)` under every ring hom `ψ` into the closed unit ball. -/
+private theorem absVal_newton_le {A : Type*} [CommRing A] (ψ : A →+* HahnSeries ℝ κ)
+    (hψ : ∀ x, absVal (ψ x) ≤ 1) (P : A[X]) {ϑ ϑ₀ v : A} (h0 : P.eval ϑ = 0)
+    (hv : v * P.derivative.eval ϑ₀ = 1) (n : ℕ) :
+    absVal (ψ ((fun s => s - v * P.eval s)^[n] ϑ₀ - ϑ)) ≤ absVal (ψ (ϑ₀ - ϑ)) ^ (n + 1) := by
+  obtain ⟨g, hg⟩ := Polynomial.evalSubFactor P.derivative ϑ₀ ϑ
+  have hA : absVal (ψ (ϑ₀ - ϑ)) ≤ 1 := hψ _
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Function.iterate_succ_apply']
+    generalize (fun s => s - v * P.eval s)^[n] ϑ₀ = t at ih ⊢
+    show absVal (ψ (t - v * P.eval t - ϑ)) ≤ _
+    obtain ⟨h, hh⟩ := Polynomial.binomExpansion P ϑ (t - ϑ)
+    rw [show ϑ + (t - ϑ) = t by ring] at hh
+    have hstep : t - v * P.eval t - ϑ = (t - ϑ) * v * (g * (ϑ₀ - ϑ) - h * (t - ϑ)) := by
+      linear_combination (-v) * hh - v * h0 - (t - ϑ) * hv + (t - ϑ) * v * hg
+    have hB : absVal (ψ (t - ϑ)) ≤ absVal (ψ (ϑ₀ - ϑ)) :=
+      ih.trans (pow_le_of_le_one zero_le hA n.succ_ne_zero)
+    have hC : absVal (ψ (g * (ϑ₀ - ϑ) - h * (t - ϑ))) ≤ absVal (ψ (ϑ₀ - ϑ)) := by
+      rw [map_sub]
+      refine (Valuation.map_sub _ _ _).trans (max_le ?_ ?_) <;> rw [map_mul, map_mul]
+      · exact mul_le_of_le_one_left zero_le (hψ g)
+      · exact (mul_le_of_le_one_left zero_le (hψ h)).trans hB
+    rw [hstep]
+    simp only [map_mul]
+    calc absVal (ψ (t - ϑ)) * absVal (ψ v) * absVal (ψ (g * (ϑ₀ - ϑ) - h * (t - ϑ)))
+        ≤ absVal (ψ (ϑ₀ - ϑ)) ^ (n + 1) * 1 * absVal (ψ (ϑ₀ - ϑ)) :=
+          mul_le_mul' (mul_le_mul' ih (hψ v)) hC
+      _ = absVal (ψ (ϑ₀ - ϑ)) ^ (n + 1 + 1) := by ring
+
+/-- Near a root `ϑ` of `P` with `P'(ϑ₀)` invertible, `|ψ(ϑ₀ - ϑ)| = |ψ P(ϑ₀)|` under every ring hom `ψ` into the closed unit ball with `|ψ(ϑ₀ - ϑ)| < 1`. -/
+private theorem absVal_map_sub_eq {A : Type*} [CommRing A] (ψ : A →+* HahnSeries ℝ κ)
+    (hψ : ∀ x, absVal (ψ x) ≤ 1) (P : A[X]) {ϑ ϑ₀ v : A} (h0 : P.eval ϑ = 0)
+    (hv : v * P.derivative.eval ϑ₀ = 1) (hlt : absVal (ψ (ϑ₀ - ϑ)) < 1) :
+    absVal (ψ (ϑ₀ - ϑ)) = absVal (ψ (P.eval ϑ₀)) := by
+  obtain ⟨g, hg⟩ := Polynomial.evalSubFactor P.derivative ϑ₀ ϑ
+  obtain ⟨h, hh⟩ := Polynomial.binomExpansion P ϑ (ϑ₀ - ϑ)
+  rw [show ϑ + (ϑ₀ - ϑ) = ϑ₀ by ring] at hh
+  have hP : P.eval ϑ₀ = (ϑ₀ - ϑ) * (P.derivative.eval ϑ₀ + (h - g) * (ϑ₀ - ϑ)) := by
+    linear_combination hh + h0 - (ϑ₀ - ϑ) * hg
+  have hu : absVal (ψ (P.derivative.eval ϑ₀)) = 1 := by
+    refine le_antisymm (hψ _) ?_
+    calc (1 : ℝ≥0) = absVal (ψ v) * absVal (ψ (P.derivative.eval ϑ₀)) := by
+          rw [← map_mul absVal, ← map_mul ψ, hv, map_one, map_one]
+      _ ≤ absVal (ψ (P.derivative.eval ϑ₀)) := mul_le_of_le_one_left zero_le (hψ v)
+  have hsmall : absVal (ψ ((h - g) * (ϑ₀ - ϑ))) < absVal (ψ (P.derivative.eval ϑ₀)) := by
+    rw [hu, map_mul, map_mul]
+    exact (mul_le_of_le_one_left zero_le (hψ _)).trans_lt hlt
+  have h2 : absVal (ψ (P.derivative.eval ϑ₀ + (h - g) * (ϑ₀ - ϑ))) = 1 := by
+    rw [map_add, Valuation.map_add_eq_of_lt_left _ hsmall, hu]
+  rw [hP, map_mul ψ, map_mul absVal, h2, mul_one]
+
+/-- `approxRing` holds the root `ϑ` of a polynomial `P` over `approxRing` within `|ϑ₀ - ϑ| < 1` of a point `ϑ₀ ∈ approxRing` at which `P'` has an inverse `v ∈ approxRing`. The fixed-slope Newton iterates converge to `ϑ` uniformly in the admissible maps. -/
+theorem mem_approxRing_of_isRoot (hS : S ≤ (absVal (κ := κ)).integer)
+    (hSF : (S : Set (HahnSeries ℝ κ)) ⊆ F) (hτ : IsGaussTuple F τ r) (hr : ∀ i, r i ≤ 1)
+    (hδ : absVal (MvPolynomial.eval₂ S.subtype τ δ) = 1) {P : (patchRing S τ δ)[X]}
+    (hc : ∀ i, P.coeff i ∈ approxRing r) {ϑ ϑ₀ v : patchRing S τ δ} (h0 : P.eval ϑ = 0)
+    (hϑ₀ : ϑ₀ ∈ approxRing r) (hv : v * P.derivative.eval ϑ₀ = 1) (hvA : v ∈ approxRing r)
+    (hlt : absVal ((ϑ₀ - ϑ : patchRing S τ δ) : Ω) < 1) : ϑ ∈ approxRing r := by
+  have heval : ∀ x ∈ approxRing r, P.eval x ∈ approxRing r := fun x hx => by
+    rw [Polynomial.eval_eq_sum_range]
+    exact sum_mem fun i _ => mul_mem (hc i) (pow_mem hx i)
+  have hiter : ∀ J, (fun s => s - v * P.eval s)^[J] ϑ₀ ∈ approxRing r := fun J => by
+    induction J with
+    | zero => exact hϑ₀
+    | succ J ih =>
+      rw [Function.iterate_succ_apply']
+      exact sub_mem ih (mul_mem hvA (heval _ ih))
+  have hR := patchRing_le_integer (δ := δ) hS hτ hr
+  have hsub : ∀ x : patchRing S τ δ, absVal ((patchRing S τ δ).subtype x) ≤ 1 := fun x =>
+    (Valuation.mem_integer_iff _ _).1 (hR x.2)
+  have hP1 : absVal ((P.eval ϑ₀ : patchRing S τ δ) : Ω) < 1 :=
+    (absVal_map_sub_eq _ hsub P h0 hv hlt).symm.trans_lt hlt
+  obtain ⟨c, hc1, ρ, hρ, hbound⟩ := exists_forall_absVal_map_le hS hSF hτ hr hδ (heval _ hϑ₀) hP1
+  refine mem_approxRing_of_pow hc1 hρ fun J => ⟨_, hiter J, fun ψ hψ => ?_⟩
+  have hA : absVal (ψ (ϑ₀ - ϑ)) ≤ c := by
+    rw [absVal_map_sub_eq ψ hψ.1.1 P h0 hv (hψ.1.2 _ hlt)]
+    exact hbound ψ hψ
+  rw [Valuation.map_sub_swap, ← map_sub]
+  calc absVal (ψ ((fun s => s - v * P.eval s)^[J] ϑ₀ - ϑ)) ≤ absVal (ψ (ϑ₀ - ϑ)) ^ (J + 1) :=
+        absVal_newton_le ψ hψ.1.1 P h0 hv J
+    _ ≤ c ^ (J + 1) := pow_le_pow_left' hA _
+    _ ≤ c ^ J := pow_le_pow_of_le_one zero_le hc1.le J.le_succ
+
+/-! ### The maximum principle -/
+
+theorem coe_mem_map_iff {T : Subring (patchRing S τ δ)} {x : patchRing S τ δ} :
+    (x : Ω) ∈ T.map (patchRing S τ δ).subtype ↔ x ∈ T :=
+  ⟨fun h => by
+    obtain ⟨y, hy, hyx⟩ := Subring.mem_map.1 h
+    exact (Subtype.ext hyx : y = x) ▸ hy, fun hx => Subring.mem_map.2 ⟨x, hx, rfl⟩⟩
+
+/-- `approxRing`, read in `Ω`, is `δ(τ)`-Hensel closed. -/
+theorem isDeltaHenselClosed_map_approxRing (hS : S ≤ (absVal (κ := κ)).integer)
+    (hSF : (S : Set (HahnSeries ℝ κ)) ⊆ F) (hτ : IsGaussTuple F τ r) (hr : ∀ i, r i ≤ 1)
+    (hδ : absVal (MvPolynomial.eval₂ S.subtype τ δ) = 1) :
+    IsDeltaHenselClosed (MvPolynomial.eval₂ S.subtype τ δ)
+      ((approxRing (S := S) (τ := τ) (δ := δ) r).map (patchRing S τ δ).subtype) := by
+  set M := (approxRing (S := S) (τ := τ) (δ := δ) r).map (patchRing S τ δ).subtype
+  have hR := isDeltaHenselClosed_deltaHens (adjoinRing S τ) (MvPolynomial.eval₂ S.subtype τ δ)
+  have hle : M ≤ patchRing S τ δ := fun x hx => by
+    obtain ⟨y, -, rfl⟩ := Subring.mem_map.1 hx
+    exact y.2
+  have hne : ∀ {u : HahnSeries ℝ κ}, absVal u = 1 → u ≠ 0 := fun h h0 => by simp [h0] at h
+  have hinv : ∀ u ∈ M, IsDeltaUnit M (MvPolynomial.eval₂ S.subtype τ δ) u → u⁻¹ ∈ M := by
+    intro u hu hδu
+    obtain ⟨u, huA, rfl⟩ := Subring.mem_map.1 hu
+    have hv : ((u : Ω))⁻¹ ∈ patchRing S τ δ := hR.1 _ u.2 (hδu.mono hle)
+    obtain ⟨h1, w, hw, n, hn⟩ := hδu
+    obtain ⟨w, hwA, rfl⟩ := Subring.mem_map.1 hw
+    refine Subring.mem_map.2 ⟨⟨_, hv⟩, mem_approxRing_of_mul_eq_one hS hSF hτ hr hδ huA
+      (Subtype.ext (mul_inv_cancel₀ (hne h1))) hwA (n := n) ?_, rfl⟩
+    rw [coe_evalR]
+    exact hn
+  refine ⟨hinv, fun P hP hc ϑ h0 ϑ₀ hϑ₀ hlt hδu => ?_⟩
+  have hcR : ∀ i, P.coeff i ∈ patchRing S τ δ := fun i => hle (hc i)
+  have hϑ : ϑ ∈ patchRing S τ δ := hR.2 P hP hcR ϑ h0 ϑ₀ (hle hϑ₀) hlt (hδu.mono hle)
+  obtain ⟨ϑ₀, hϑ₀A, rfl⟩ := Subring.mem_map.1 hϑ₀
+  have hcs : (P.coeffs : Set (HahnSeries ℝ κ)) ⊆ patchRing S τ δ := fun x hx => by
+    obtain ⟨n, -, rfl⟩ := Polynomial.mem_coeffs_iff.1 hx
+    exact hcR n
+  set P₀ := P.toSubring (patchRing S τ δ) hcs
+  have hmap : P₀.map (patchRing S τ δ).subtype = P := Polynomial.map_toSubring _ _ _
+  have hcoeff : ∀ n, P₀.coeff n = ⟨P.coeff n, hcR n⟩ := fun n =>
+    Subtype.ext (Polynomial.coeff_toSubring P (patchRing S τ δ) hcs)
+  have heval : ∀ x : patchRing S τ δ, P.eval (x : Ω) = ((P₀.eval x : patchRing S τ δ) : Ω) :=
+    fun x => by
+      rw [← hmap]
+      exact Polynomial.eval_map_apply (f := (patchRing S τ δ).subtype) x
+  have heval' : ∀ x : patchRing S τ δ,
+      P.derivative.eval (x : Ω) = ((P₀.derivative.eval x : patchRing S τ δ) : Ω) := fun x => by
+    rw [← hmap, Polynomial.derivative_map]
+    exact Polynomial.eval_map_apply (f := (patchRing S τ δ).subtype) x
+  have hcA : ∀ i, P₀.coeff i ∈ approxRing r := fun i => by
+    rw [hcoeff]
+    exact coe_mem_map_iff.1 (hc i)
+  have hu'A : P₀.derivative.eval ϑ₀ ∈ approxRing r := by
+    rw [Polynomial.eval_eq_sum_range]
+    refine sum_mem fun i _ => mul_mem ?_ (pow_mem hϑ₀A i)
+    rw [Polynomial.coeff_derivative]
+    exact mul_mem (hcA _) (add_mem (natCast_mem _ i) (one_mem _))
+  have hu'δ : IsDeltaUnit M (MvPolynomial.eval₂ S.subtype τ δ)
+      ((P₀.derivative.eval ϑ₀ : patchRing S τ δ) : Ω) := by
+    rw [← heval']
+    exact hδu
+  obtain ⟨v, hvA, hvv⟩ := Subring.mem_map.1 (hinv _ (Subring.mem_map.2 ⟨_, hu'A, rfl⟩) hu'δ)
+  have hv : v * P₀.derivative.eval ϑ₀ = 1 := Subtype.ext <| by
+    change (v : Ω) * ((P₀.derivative.eval ϑ₀ : patchRing S τ δ) : Ω) = 1
+    rw [show (v : Ω) = _ from hvv]
+    exact inv_mul_cancel₀ (hne hu'δ.1)
+  have h0R : P₀.eval ⟨ϑ, hϑ⟩ = 0 := Subtype.ext <| by
+    rw [← heval]
+    exact h0
+  have hlt' : absVal ((ϑ₀ - ⟨ϑ, hϑ⟩ : patchRing S τ δ) : Ω) < 1 := by
+    rw [Valuation.map_sub_swap] at hlt
+    exact hlt
+  exact Subring.mem_map.2 ⟨⟨ϑ, hϑ⟩,
+    mem_approxRing_of_isRoot hS hSF hτ hr hδ hcA h0R hϑ₀A hv hvA hlt', rfl⟩
+
+/-- Every element of the patch ring is uniformly approximated by fractions. -/
+theorem mem_approxRing (hS : S ≤ (absVal (κ := κ)).integer)
+    (hSF : (S : Set (HahnSeries ℝ κ)) ⊆ F) (hτ : IsGaussTuple F τ r) (hr : ∀ i, r i ≤ 1)
+    (hδ : absVal (MvPolynomial.eval₂ S.subtype τ δ) = 1) (y : patchRing S τ δ) :
+    y ∈ approxRing r := by
+  refine coe_mem_map_iff.1 (deltaHens_le ?_ (isDeltaHenselClosed_map_approxRing hS hSF hτ hr hδ) y.2)
+  refine Subring.closure_le.2 (Set.union_subset (fun x hx => ?_) (Set.range_subset_iff.2 fun i => ?_))
+  · refine Subring.mem_map.2 ⟨⟨x, patchRing.left_le hx⟩, fracRing_le_approxRing ?_, rfl⟩
+    have h := evalR_mem_fracRing (τ := τ) (δ := δ) (MvPolynomial.C ⟨x, hx⟩)
+    rwa [evalR_C] at h
+  · refine Subring.mem_map.2 ⟨⟨τ i, patchRing.τ_mem i⟩, fracRing_le_approxRing ?_, rfl⟩
+    have h := evalR_mem_fracRing (τ := τ) (δ := δ) (MvPolynomial.X i)
+    rwa [evalR_X] at h
+
 end PatchMax
+
+open PatchMax in
+/-- **The maximum principle on a patch ring, outward form.** Let `τ` be a Gauss tuple of radii `r ≤ 1` over `F ⊇ S` with `|δ(τ)| = 1`, and `y` an element of the patch ring with `|y| < c`. There is `ρ > 1` such that `|σ y| < c` for every local contraction `σ` of the patch ring that restricts to an isometric `π` on `S` and has `|σ τ_i| ≤ ρ r_i`. -/
+theorem exists_absVal_specialize_lt {F : IntermediateField k (HahnSeries ℝ κ)}
+    {S : Subring (HahnSeries ℝ κ)} (hS : S ≤ (absVal (κ := κ)).integer)
+    (hSF : (S : Set (HahnSeries ℝ κ)) ⊆ F) {e : ℕ} {τ : Fin e → HahnSeries ℝ κ}
+    {r : Fin e → ℝ≥0} (hτ : IsGaussTuple F τ r) (hr : ∀ i, r i ≤ 1)
+    {δ : MvPolynomial (Fin e) S} (hδ : absVal (MvPolynomial.eval₂ S.subtype τ δ) = 1)
+    (y : patchRing S τ δ) {c : ℝ≥0} (hy : absVal (y : Ω) < c) :
+    ∃ ρ : ℝ≥0, 1 < ρ ∧ ∀ π : S →+* HahnSeries ℝ κ, (∀ x : S, absVal (π x) = absVal (x : Ω)) →
+      ∀ σ : patchRing S τ δ →+* HahnSeries ℝ κ, IsLocalContraction σ →
+        (∀ x : S, σ ⟨x, patchRing.left_le x.2⟩ = π x) →
+        (∀ i, absVal (σ ⟨τ i, patchRing.τ_mem i⟩) ≤ ρ * r i) → absVal (σ y) < c := by
+  obtain ⟨c', hc', ρ, hρ, h⟩ :=
+    exists_forall_absVal_map_le hS hSF hτ hr hδ (mem_approxRing hS hSF hτ hr hδ y) hy
+  refine ⟨ρ, hρ, fun π hπ σ hσ hσS hστ => (h σ ⟨hσ, fun x => ?_, hστ⟩).trans_lt hc'⟩
+  rw [hσS]
+  exact (hπ x).le
+
+/-- **The maximum principle on a patch ring.** Under the hypotheses of `exists_absVal_specialize_lt`, a local contraction `σ` of the patch ring that restricts to an isometric `π` on `S` and sends `τ_i` to `t_i` with `|t_i| ≤ r_i` does not increase absolute values. -/
+theorem absVal_specialize_le {F : IntermediateField k (HahnSeries ℝ κ)}
+    {S : Subring (HahnSeries ℝ κ)} (hS : S ≤ (absVal (κ := κ)).integer)
+    (hSF : (S : Set (HahnSeries ℝ κ)) ⊆ F) {e : ℕ} {τ : Fin e → HahnSeries ℝ κ}
+    {r : Fin e → ℝ≥0} (hτ : IsGaussTuple F τ r) (hr : ∀ i, r i ≤ 1)
+    {δ : MvPolynomial (Fin e) S} (hδ : absVal (MvPolynomial.eval₂ S.subtype τ δ) = 1)
+    {π : S →+* HahnSeries ℝ κ} (hπ : ∀ x : S, absVal (π x) = absVal (x : Ω))
+    {t : Fin e → HahnSeries ℝ κ} (ht : ∀ i, absVal (t i) ≤ r i)
+    {σ : patchRing S τ δ →+* HahnSeries ℝ κ} (hσ : IsLocalContraction σ)
+    (hσS : ∀ x : S, σ ⟨x, patchRing.left_le x.2⟩ = π x)
+    (hστ : ∀ i, σ ⟨τ i, patchRing.τ_mem i⟩ = t i) :
+    ∀ y, absVal (σ y) ≤ absVal (y : Ω) := fun y =>
+  le_of_forall_gt_imp_ge_of_dense fun c hc => by
+    obtain ⟨ρ, hρ, h⟩ := exists_absVal_specialize_lt hS hSF hτ hr hδ y hc
+    refine (h π hπ σ hσ hσS fun i => ?_).le
+    rw [hστ]
+    exact (ht i).trans (le_mul_of_one_le_left zero_le hρ.le)
 
 end Singularity.Charts

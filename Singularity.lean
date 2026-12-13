@@ -104,6 +104,7 @@ import Singularity.Frames.BlowupFrameCharts
 import Singularity.Frames.BlowupFrameChain
 import Singularity.Frames.BlowupFrameStable
 import Singularity.Frames.FixedBoundaryPow
+import Singularity.Frames.StableLogResolution
 import Singularity.Frames.FixedBoundaryPowFrames
 import Singularity.Frames.GradedDenominator
 import Singularity.Frames.PreScale
@@ -137,6 +138,7 @@ import Singularity.Frames.OneNormalizedBlowup
 import Singularity.Frames.OneBlowupGlue
 import Singularity.Frames.ToricModel
 import Singularity.Frames.Toric
+import Singularity.Frames.Hartogs
 import Singularity.Link.Gauss
 import Singularity.Link.GaussRestricted
 import Singularity.Scheme.StalkIdeal
@@ -868,6 +870,7 @@ import Singularity.Algebra.CohenStructure
 import Singularity.Algebra.LocalPolynomialCompletion
 import Singularity.Algebra.DifferentialOperator
 import Singularity.Algebra.MvHasseDiffOp
+import Singularity.Algebra.MvPowerSeriesSum
 import Singularity.Surface.Examples
 import Singularity.Surface.Lipman
 import Singularity.Surface.Embedded
@@ -1515,3 +1518,4 @@ import Singularity.Frames.CubeCriterionBRadius
 import Singularity.Algebra.GenericTranslate
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
+import Singularity.Frames.CodimWitnessPER

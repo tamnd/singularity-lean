@@ -201,6 +201,7 @@ import Singularity.Frames.NormalizedDescent
 import Singularity.Frames.PrincipalizationStep
 import Singularity.Frames.ToricModel
 import Singularity.Frames.Toric
+import Singularity.Frames.Hartogs
 import Singularity.Reduction.StrongResolution
 import Singularity.Reduction.Principalization
 import Singularity.Reduction.BoundaryPair
@@ -588,6 +589,8 @@ import Singularity.Frames.PBasisAdjoin
 import Singularity.Frames.CubeCriterionBRadius
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
+import Singularity.Frames.CodimWitnessPER
+import Singularity.Frames.StableLogResolution
 
 /-!
 # The main line
