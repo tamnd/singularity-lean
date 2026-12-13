@@ -103265,6 +103265,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): if Q is the push of pi and h^n c lies in R, then Q(h^n c) is Q(h)^n times the push of the fraction c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.lawPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the law of the ball as a polynomial with integer coefficients in the variables X = X_inl and Y = X_inr. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.lawPolyPow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the g-th power of the law, the product of the powers lawPoly_i^(g_i). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.VanishesBelow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): a polynomial with integer coefficients vanishes below degree n: its coefficients of total degree less than n are 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.VanishesBelow.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the product of polynomials vanishing below degrees n and n2 vanishes below degree n + n2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.vanishesBelow_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the polynomial 1 vanishes below degree 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.VanishesBelow.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the j-th power of a polynomial vanishing below degree n vanishes below degree j n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.vanishesBelow_lawPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): each component of the law has no constant term. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.vanishesBelow_lawPolyPow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the g-th power of the law vanishes below degree |g|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.lawVars_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the law as power series is the image of the integer polynomial law. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.prod_lawVars_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the g-th power of the law as power series is the image of lawPolyPow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeff_subst_lawVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the coefficient of X^E of a series at the law is the finite sum over |g| at most |E| of coeff_g F times the integer coefficient n_(g,E). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.isBallFraction_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): on a separable chart the coefficient of X^y in q(f), for f in R, is a fraction with the power |y| of h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.map_isBallFraction_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the image under pi of the cleared coefficient h^(|x|+|y|) coeff_x q(coeff_y q(f)) is the sum over g of pi(h^|g| coeff_g q(f)) pi(h)^(|E|-|g|) n_(g,E). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.sumFinsuppEquivProdFinsupp_add
       kind: theorem
       status: proved
