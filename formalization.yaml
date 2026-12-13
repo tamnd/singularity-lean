@@ -112481,6 +112481,110 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). Two local contractions of the δ-Hensel closure of D that agree on D are equal. The proof shows that their equalizer is δ-Hensel closed, using the uniqueness of Hensel roots. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.evalR
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). Evaluation at τ of a polynomial over S, as a ring hom into the patch ring.'
+    - name: Singularity.Charts.PatchMax.map_evalR
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). A ring hom ψ out of the patch ring sends p(τ) to the evaluation of p at ψ τ over ψ restricted to S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.coe_evalR
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The evaluation p(τ) in the patch ring, read in Ω, is the evaluation of p at τ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.deltaInv
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The inverse of δ(τ) in the patch ring, for |δ(τ)| = 1.'
+    - name: Singularity.Charts.PatchMax.evalR_mul_deltaInv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). δ(τ) times its inverse is 1 in the patch ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.absVal_deltaInv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The inverse of δ(τ) has absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.absVal_map_evalR_delta
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). A local contraction of the patch ring keeps the absolute value 1 of δ(τ). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.absVal_tau
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The entries of a Gauss tuple of radii r have absolute values r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.patchRing_le_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). For S in the closed unit ball and a Gauss tuple of radii at most 1, the patch ring lies in the closed unit ball. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.IsAdm
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). A ring hom out of the patch ring is admissible for the radius ρ when it is a local contraction, does not increase absolute values on S and sends τ_i into the ball of radius ρ r_i.'
+    - name: Singularity.Charts.PatchMax.IsAdm.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). Admissibility is monotone in the radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.isAdm_subtype
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The inclusion of the patch ring is admissible for every radius at least 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.toField
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The inclusion of S into an intermediate field F that contains it.'
+    - name: Singularity.Charts.PatchMax.absVal_map_evalR_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The Gauss estimate: an admissible map of radius ρ ≥ 1 scales |p(τ)| by at most ρ to the total degree of p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.fracRing
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The subring of fractions p(τ)/δ(τ)^n of the patch ring.'
+    - name: Singularity.Charts.PatchMax.evalR_mem_fracRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The evaluations p(τ) are fractions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.deltaInv_mem_fracRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The inverse of δ(τ) is a fraction. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.exists_absVal_map_le_of_mem_fracRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). A fraction q has a degree N with |ψ q| ≤ ρ^N |q| for every radius ρ ≥ 1 and every admissible ψ of radius ρ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.IsUnifApprox
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). An element y of the patch ring is uniformly approximated by fractions when for every ε > 0 there are a fraction q and a radius ρ > 1 with |ψ y - ψ q| ≤ ε for all admissible ψ of radius ρ.'
+    - name: Singularity.Charts.PatchMax.isUnifApprox_of_mem_fracRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). Fractions are uniformly approximated by fractions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.IsUnifApprox.of_approx
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). A uniform limit of uniformly approximated elements is uniformly approximated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.approxRing
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The subring of the patch ring of the elements uniformly approximated by fractions.'
+    - name: Singularity.Charts.PatchMax.mem_approxRing_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). Membership in approxRing is uniform approximation by fractions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.fracRing_le_approxRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). Fractions lie in approxRing. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.exists_one_lt_pow_mul_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). For a < b in ℝ≥0 and every N there is ρ > 1 with ρ^N a < b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.exists_forall_absVal_map_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The uniform bound: an element y of approxRing with |y| < c has c'' < c and a radius ρ > 1 with |ψ y| ≤ c'' for every admissible ψ of radius ρ. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsNormalActionθ.exists_lt_move
       kind: theorem
       status: proved
