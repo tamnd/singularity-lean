@@ -478,7 +478,7 @@ are limits of elements of `L(a)`. -/
 def ChartTowerθ.HasExpansion {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {e : ℕ}
     {ϑ : ℝ≥0} {Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)} (T : ChartTowerθ L a ϑ Θ) : Prop :=
   ∀ f : chartHenselSubring T.H.C a, ∃ b : (Fin e → ℕ) → Ω,
-    (∃ θ : ℝ≥0, θ < 1 ∧ absVal (b 0 - f) ≤ θ * absVal (f : Ω)) ∧
+    (∃ θ : ℝ≥0, θ < 1 ∧ absVal (b 0 - (f : Ω)) ≤ θ * absVal (f : Ω)) ∧
     (∀ n, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ adjoinTuple L a, absVal (b n - y) < ε) ∧
     ∀ s : Fin e → Ω, (∀ i, absVal (s i) ≤ T.ρ) → ∀ ε : ℝ≥0, 0 < ε →
       ∃ M : Finset (Fin e → ℕ), ∀ M' : Finset (Fin e → ℕ), M ⊆ M' →
