@@ -150,6 +150,7 @@ theorem valueAt_artinSchreierSubst_eq_iff (hsc : IsSphericallyComplete w)
   have hWb : ∀ m, IsUnitBounded w (subst V (artinSchreierSubst p a₀ π m)) := fun m => by
     rw [← comp_eq_subst (w := w) hV0]
     exact (hasIntegralCoeffs_artinSchreierSubst a₀ hπ1.le m).isUnitBounded.comp hV.1
+  have hVu : ∀ m, IsUnitBounded w (V m) := fun m => HasIntegralCoeffs.isUnitBounded (hV.1 m)
   constructor
   · intro h
     have hW := fun x hx m => valueAt_subst_artinSchreierSubst (p := p) hsc hV.1 hV0
@@ -164,11 +165,12 @@ theorem valueAt_artinSchreierSubst_eq_iff (hsc : IsSphericallyComplete w)
     refine ⟨k, hk, (hV.eq_of_valueAt_eq hsc hV0 (inOpenUnitPolydisc_valueAt_iterate hsc hτ
       ha k) ha' fun m => ?_).symm⟩
     have hT := comp_iterate hsc hτ k
-    rw [← valueAt_comp hsc hT.1.1 hT.1.2.1 (hV.1 m).isUnitBounded ha,
-      ← hT.2 _ (hV.1 m).isUnitBounded]
+    rw [← valueAt_comp hsc hT.1.1 hT.1.2.1 (hVu m) ha,
+      ← hT.2 _ (hVu m)]
     by_cases hm : m = a₀
-    · rw [hm, iterate_comp_eq_add_C hsc hτ (hV.1 a₀).isUnitBounded hVa,
-        (((hV.1 a₀).hasValueAt_valueAt hsc ha).add (hasValueAt_C a _)).valueAt_eq, ← hkv]
+    · rw [hm, iterate_comp_eq_add_C hsc hτ (hVu a₀) hVa,
+        ((HasIntegralCoeffs.hasValueAt_valueAt hsc (hV.1 a₀) ha).add
+          (hasValueAt_C a _)).valueAt_eq, ← hkv]
       ring
     · have hm' := h m
       rw [hW a ha, hW a' ha', if_neg hm, if_neg hm] at hm'
