@@ -111537,3 +111537,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2b, b5). Two ring homs η, φ of a field into Ω with |φ x - η x| < |η x| for x ≠ 0 differ by a graded-trivial automorphism: φ = g ∘ η. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1a of the ball-map descent, Statement C♭, route Θ). A ball point of a subring S of the Hahn field: a ring hom from S that moves every element by less than 1, each monomial coordinate z_i in S by less than |z_i|, and every element of k by at most a uniform bound η. A k-algebra hom that moves its domain by at most ε < 1 with ε < |z_i| is a ball point with η = 0 (IsBallPoint.ofAlgHom). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.absVal_map_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1a of the ball-map descent, Statement C♭, route Θ). A ball point of a subring containing the ring R of a regular local chart keeps the absolute value of every monomial e z^m of the chart. The unit e has |e| = 1 because e and its inverse lie in R, whose elements have absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.absVal_map_le_of_div_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1a of the ball-map descent, Statement C♭, route Θ). If μ is a monomial of a regular local chart and m / μ lies in the chart ring R, then a ball point π of a subring containing R has |π m| ≤ |μ|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.existsUnique_localRing_ballPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1a of the ball-map descent, Statement C♭, route Θ). A ball point of a k-subalgebra A with |a| ≤ 1 on A that contains the coordinates extends uniquely to a ball point of the local ring R_A with the same bound on k, by a / s ↦ π(a) / π(s) (localRingExtHom). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.existsUnique_ballPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1a of the ball-map descent, Statement C♭, route Θ). For a regular local chart whose monomial coordinates lie in its affine model, a ball point of the model extends uniquely to a ball point of the chart ring with the same bound on k. The hypothesis on the coordinates is not implied by the chart, which only puts them in the chart ring. The axioms are propext, Classical.choice and Quot.sound.'
