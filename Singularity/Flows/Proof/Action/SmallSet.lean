@@ -72,7 +72,7 @@ theorem cardinalMk_resSubfield_le (S : Subfield P) : #(resSubfield w S) ≤ #S :
     obtain ⟨e, he, -, hec⟩ := c.2
     exact ⟨⟨e, he⟩, hec⟩
   choose f hf using hc
-  exact Cardinal.mk_le_of_injective fun a b hab => Subtype.ext (by rw [← hf a, ← hf b, hab])
+  exact Cardinal.mk_le_of_injective (f := f) fun a b hab => Subtype.ext (by rw [← hf a, ← hf b, hab])
 
 /-- **Residually transcendental points over a small subfield.** If a subfield `L` of `P` has
 fewer elements than the uncountable residue field of `P`, there is an uncountable set of elements
@@ -129,7 +129,7 @@ theorem exists_residueTranscendental_of_cardinalMk_lt (L : Subfield P)
     by_cases hI : I ∈ G'.support
     · exact Finset.le_sup (f := fun d => w (σ (G'.coeff d))) hI
     · rw [MvPolynomial.notMem_support_iff.1 hI, map_zero, map_zero]
-      exact zero_le'
+      exact zero_le
 
 end Cardinal
 
@@ -137,12 +137,12 @@ section Trdeg
 
 variable {P : Type u} [Field P] {w : Valuation P ℝ≥0} {k : Type*} [Field k] [Algebra k P]
 
-/-- **Small intermediate fields have small transcendence degree.** In a large valued field, an
-intermediate field `M` over `k` with fewer elements than the residue field has transcendence
+/-- **Small intermediate fields have small transcendence degree.** An intermediate field `M`
+over `k` with fewer elements than the residue field, which is uncountable, has transcendence
 degree over `k` less than the transcendence degree of the residue field over the residues of
 `k`: the first is at most `#M`, and the residue field, of cardinality at most the maximum of
 `#M`, `ℵ₀` and the second, is larger than `#M` and `ℵ₀`. -/
-theorem trdeg_lt_of_isSmallSet (h : IsLargeValuedField k w) {M : IntermediateField k P}
+theorem trdeg_lt_of_isSmallSet {M : IntermediateField k P}
     (hM : Hull.IsSmallSet w (M : Set P)) :
     Algebra.trdeg k M < Algebra.trdeg (resBase w k) (ResidueField w) := by
   obtain ⟨ι, x, hx⟩ : ∃ (ι : Type u) (x : ι → M), IsTranscendenceBasis k x :=
@@ -180,7 +180,7 @@ theorem cardinalMk_adjoin_lt_of_isSmallSet {N : Set P} (hN : Hull.IsSmallSet w N
   have hr : #(Set.range (algebraMap k P)) ≤ #N := Cardinal.mk_le_mk_of_subset fun _ hz => by
     obtain ⟨c, rfl⟩ := hz
     exact hk c
-  have hu : #(Set.range (algebraMap k P) ∪ S) < #(ResidueField w) :=
+  have hu : #((Set.range (algebraMap k P) ∪ S : Set P)) < #(ResidueField w) :=
     (Cardinal.mk_union_le _ _).trans_lt (Cardinal.add_lt_of_lt hc (hr.trans_lt hN.1)
       (hS.trans_lt (Cardinal.add_lt_of_lt hc hN.1 hN.2)))
   change #(IntermediateField.adjoin k S).toSubfield < _
@@ -209,7 +209,7 @@ theorem hasGaussPoints_of_isSmallSet {N : Set P} (hN : Hull.IsSmallSet w N)
     rw [Finset.sum_eq_single i]
     · simp
     · intro n _ hn
-      rw [if_neg fun h => hn ((Finsupp.single_injective 0) h)]
+      exact ite_eq_right_iff.2 fun h => absurd ((Finsupp.single_injective 0) h) hn
     · intro hi
       rw [Polynomial.notMem_support_iff.1 hi]
       simp
@@ -221,7 +221,8 @@ theorem hasGaussPoints_of_isSmallSet {N : Set P} (hN : Hull.IsSmallSet w N)
   have hHe : MvPolynomial.eval (fun _ => z₀) H = G.eval z₀ := by
     rw [map_sum, Polynomial.eval_eq_sum, Polynomial.sum_def]
     refine Finset.sum_congr rfl fun n _ => ?_
-    rw [MvPolynomial.eval_monomial, Finsupp.prod_single_index (pow_zero _)]
+    rw [MvPolynomial.eval_monomial,
+      Finsupp.prod_single_index (h := fun (_ : Fin 1) (e : ℕ) => z₀ ^ e) (pow_zero z₀)]
   have h := hG 1 (fun _ => z₀) (Function.injective_of_subsingleton _) (fun _ => hz₀) H hHL
     (Finsupp.single 0 i)
   rwa [hHc, hHe] at h
@@ -247,7 +248,7 @@ theorem extendsIsometries_of_isSmallSet (p : ℕ) [Fact p.Prime] [CharP P p]
       commutes' := fun c => hxk c (hk c) }
   have hsmall : Hull.IsSmallSet w (M' : Set P) :=
     ⟨(Cardinal.mk_le_mk_of_subset fun _ hz => hMN hz).trans_lt hN.1, hN.2⟩
-  obtain ⟨g, hg, hgM⟩ := exists_algEquiv_of_trdeg_lt h h p rfl (trdeg_lt_of_isSmallSet h hsmall)
+  obtain ⟨g, hg, hgM⟩ := exists_algEquiv_of_trdeg_lt h h p rfl (trdeg_lt_of_isSmallSet hsmall)
     σ fun z => hx (e z)
   exact ⟨g, hg, fun z => hgM ⟨z.1, z.2⟩⟩
 

@@ -111033,6 +111033,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, the approximation condition of a level: if for every N the Frobenius images of eta(M) and KKj satisfy the tensor norm condition, then the approximation condition happrox of the curve setting of a level holds: an element eta(h) within s of Z^(p^e) for some Z in KK is within s of eta(b)^(p^e) for some b in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.cardinalMk_le_max_of_isTranscendenceBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: a field with a transcendence basis indexed by a type has cardinality at most the maximum of the cardinalities of the base field, the index type and aleph 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.le_cardinalMk_of_isTranscendenceBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: an uncountable field of larger cardinality than its base field has cardinality at most that of any transcendence basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.cardinalMk_resSubfield_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: the residue subfield of a subfield has cardinality at most that of the subfield. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.exists_residueTranscendental_of_cardinalMk_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: for a subfield of smaller cardinality than an uncountable residue field, there is an uncountable set of units whose residues are algebraically independent over the residues of the subfield, so that every polynomial with coefficients in the subfield has value at such distinct points at least the value of each coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.trdeg_lt_of_isSmallSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: an intermediate field that is a small set has transcendence degree over k smaller than the transcendence degree of the residue field over the residue field of k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Arc.cardinalMk_adjoin_lt_of_isSmallSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: the field generated over k by a set of cardinality at most that of a small set containing k plus aleph 0 has smaller cardinality than the residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Arc.hasGaussPoints_of_isSmallSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: a small set containing k has Gauss points. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Arc.extendsIsometries_of_isSmallSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: for a large valued field of characteristic p, isometries over k extend from intermediate fields contained in a small subfield. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.hasGaussPoints
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: the field KK of a tangent setting has Gauss points. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.HullSetting.extendsIsometries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: isometries over k extend from intermediate fields contained in the field KK of a hull setting. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.derivation_apply_sum_neg_pow_mul_eq_zero
       kind: theorem
       status: proved
