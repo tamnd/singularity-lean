@@ -113,7 +113,7 @@ private theorem qf_mem_later_of_mem_field {x : HahnSeries ℝ κ} (hx : x ∈ D.
     rcases hx with hx | ⟨i, rfl⟩
     · exact P.qf_mem_later_of_mem_K₀ hx
     · have h := mem_adjoinTuple P.later.K₀ P.later.T (Fin.castSucc i)
-      simpa [later] using h
+      simpa [later, Datum.field] using h
   | algebraMap c => exact P.qf_mem_later_of_mem_K₀ (IntermediateField.algebraMap_mem _ c)
   | add x y hx hy ihx ihy =>
     have hx' := mem_hensRing_of_mem_field hx
@@ -178,7 +178,7 @@ theorem later_field : P.later.field =
       exact P.qf_mem_later_of_mem_field hy
     · rintro _ ⟨i, rfl⟩
       have h := mem_adjoinTuple P.later.K₀ P.later.T (Fin.last D.j)
-      simpa [later, Fin.fin_one_eq_zero i] using h
+      simpa [later, Datum.field, Fin.fin_one_eq_zero i] using h
 
 /-- **(L3, L4).** The push point is `T.eval` over the inclusion at `s′ / u` and fixes `a`; `(u, s′, c)` is Gauss over `K(a)` with radii `(r, 1, …, 1)` and `0 < r < 1 < ρ r`, with `-log r` outside the divisible hull of the value group of `K`; `u` is Gauss over `Q(K)(a′)`, so its torus flow is isometric and fixes `K₀′`; the transported letters commute with `Q` and fix `u`; the coordinate flows of `Θ` move `c`; `X′` is a flat datum of smaller corank; and the model and `Ψ` are carried along. -/
 structure IsThetaPush (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) (n : ℕ) : Prop where
