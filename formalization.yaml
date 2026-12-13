@@ -112964,7 +112964,7 @@ status:
     - name: Singularity.Charts.exists_root_of_absVal_lt
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The lemma of Hensel in Ω: a polynomial P over 𝒪 with |P(a)| < 1 and |P''(a)| = 1 has a root ϑ in 𝒪 with |ϑ - a| < 1. The Newton points converge by spherical completeness of Ω. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The lemma of Hensel in Ω: a polynomial P over 𝒪 with |P(a)| < 1 and |P''(a)| = 1 has a root ϑ in 𝒪 with |ϑ - a| ≤ |P(a)|, so |ϑ - a| < 1. The Newton points converge by spherical completeness of Ω. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ballIdeal
       kind: definition
       status: proved
