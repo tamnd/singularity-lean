@@ -10243,6 +10243,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): control is unchanged by a boundary factor: if at every point over w the inverse image of K is r times that of J for a boundary section r, then a model with Noetherian local rings of characteristic p controls J at w if and only if it controls K. By Lemma CM both sides of |Tc(J)| <= |J| are multiplied by |r| > 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.stalkMap_id_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): the map of local rings of the identity of a scheme is the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.idealNorm_comap_compositeIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step X0 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): if the pull-back of K_d = p_*((J O_Y)^d J2) to every point z of Y is (J O_Y,z)^d J2_z, then at the image of every point w of Y^beth the norm of K_d is |J|^d |J2|_w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isNormalizedBlowup_id_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E1 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): the identity of X is the normalized blowup of a link frame along the unit ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.isIntegralFlow_restrictOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E1 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): a flow of level N of a link frame stays integral of level N on the restriction to a torus stable open set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.maxExt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E1 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): the maximal extension of an ideal sigma of a torus stable open set U to X, the push-forward along the inclusion of the integral closure of sigma.'
+    - name: Singularity.LinkFrame.StableOpen.stalkIdeal_maxExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E1 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): at a point of U the stalk of the maximal extension is the integral closure of the stalk of the push-forward of sigma. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.map_stalkIdeal_maxExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E1 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): at a point u of U the stalk of the maximal extension, carried to the local ring of U, is the integral closure of the stalk of sigma. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.support_maxExt_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E1 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): if the support of sigma lies in the support of the boundary on U, the support of the maximal extension lies in the support of the boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.coeffsIn_maxExt_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E1 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): at a point of U with boundary (g), the rescaled flow g^(N m) theta_m of an integral flow of level N preserves the stalk of the maximal extension of a stable ideal, by Lemma SS for the restricted frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.coeffsIn_maxExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E1 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): the same at every point of X, by the saturation argument for push-forwards along a quasi-compact open immersion. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.liftSeries_axis_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E1 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): the axes of a torus expansion, carried to the function field of U, satisfy the axis relation for the weights of the restricted frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.isInvariant_maxExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E1 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): the maximal extension of an invariant ideal of the restricted frame is invariant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.isStable_maxExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E1 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): if every flow of the frame is integral, the maximal extension of a stable ideal of the restricted frame is a stable ideal of the frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.idealNorm_comap_maxExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step X0 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): at the image in X of a point w of U^beth the maximal extension has norm |sigma|_w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_isStable_compositeIdeal_maxExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E2 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): for the frame of the normalized blowup f along a stable ideal J and a stable ideal sigma of its restriction to a torus stable open set, the ideal K_d = f_*((J O_Y)^d E) with E the maximal extension of sigma is stable for every large d, with pull-back (J O_Y)^d E (P1), and q then f is the normalized blowup along K_d for every normalized blowup q along E (P3). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.idealNorm_comap_compositeIdeal_maxExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step X0 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): in the setting of step E2, at the image u of a point w of U^beth the norm of K_d is |J|_u^d |sigma|_w. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.roundFlow
       kind: definition
       status: proved
