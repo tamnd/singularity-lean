@@ -13734,6 +13734,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b), item 2.2: for a monomial chart C of |.|_w with monomial denominators over the sections on the stable open set at the centre x, in which a generator h of the boundary at x is an adapted monomial, there are sections g and f_l whose chart ring R is the ring of C; R is integrally closed and log regular for h R, contains h^N / g, h R lies in the radical of o R for every nonzero monomial o, and the image of g in R is u prod z_i^(e_i) for pairwise non associated primes z_i (the monomial coordinates of C), a unit u and natural numbers e_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeffsIn_of_mem_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b), PR9c: let R -> K be injective and Theta : K -> K[[T]] a ring map with constant term the identity that sends R into R[[T]] and an ideal I into I[[T]]; then Theta sends every minimal prime over I into its power series. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.stalkIdeal_componentIdeal_mem_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b), PR9c: at a point x of a component D of the support of pi, the stalk of the reduced ideal of D is a minimal prime over the stalk of pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isInvariant_componentIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b), PR9c: the reduced ideal of a component of the boundary of a link frame is invariant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeffsIn_rescale_componentIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b), PR9c: if the flow theta_i is integral of level N and pi_x = (g), the rescaled flow sum g^(N m) theta_(i,m)(F) T^m has coefficients in the stalk at x of the reduced ideal of a component of the boundary, for every F in that stalk. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isStable_componentIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b), PR9c: if every flow is integral, the reduced ideal of a component of the boundary is stable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.boundaryComponentSet
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b), PR9c: the components of the boundary of a link frame, as a finite set.'
+    - name: Singularity.LinkFrame.mem_boundaryComponentSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b), PR9c: membership in the finite set of components of the boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.boundaryProduct
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b), PR9c: the product of the reduced ideals of the components of the boundary.'
+    - name: Singularity.LinkFrame.isStable_boundaryProduct
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b), PR9c: if every flow is integral, the product of the reduced ideals of the components of the boundary is stable. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.exists_isStable_controlsAt_of_hasLM
       kind: theorem
       status: proved
