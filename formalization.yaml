@@ -112501,6 +112501,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.2, P4 for G(A) (Proposition 11.4.1), Criterion B: Lemma 14.10 of the reference proof for the Taylor radius relation (Definition 11.1.8): if the rescaled ball psi at the centre over the normalized blowup along W moves the stalk visibly relative to the boundary factors, the relation holds with N = 1 and monomials m1, m2 with v m2 = c m1, c a unit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.mul_of_isInvertibleInverseImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.3, P4 for G(A) (Proposition 11.4.1), Criterion B: the normalized blowup along W is also the normalized blowup along Xi W when the inverse image of Xi on it is invertible (Proposition 6.2.5 of Volume 10). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.exists_factor_of_isInvertibleInverseImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.3, P4 for G(A) (Proposition 11.4.1), Criterion B: when the inverse image of Xi on the normalized blowup X_W is invertible, X_W maps to X_Xi over X by a unique g, which is the normalized blowup of X_Xi along W O_{X_Xi}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.taylorRadiusAt_cube_of_movesVisibly
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.3, P4 for G(A) (Proposition 11.4.1), Criterion B: Criterion B on a cube frame: the Taylor radius relation for pi_S at the rescaled point, over the rescaled link points with |pi_S| > 0 (the link of (X_S, pi_S)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.stableChartRel_of_movesVisibly
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.3, P4 for G(A) (Proposition 11.4.1), Criterion B: the stable chart relation rho(Xi, W; z) of Definition 11.1.8 on a cube frame from Criterion B (Lemma 14.10), with the data of taylorRadiusAt_cube_of_movesVisibly. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.isGaussTuple_gaussCoord
       kind: theorem
       status: proved
