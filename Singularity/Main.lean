@@ -435,6 +435,7 @@ import Singularity.Charts.Examples
 import Singularity.Charts.Proof
 import Singularity.Charts.Bridge
 import Singularity.Charts.Letter
+import Singularity.Charts.Tower
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.AutFixedField
