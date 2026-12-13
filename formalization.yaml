@@ -113085,6 +113085,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S13), the reduced relations of a flag frame are the members of degree at most N of its reduction ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.frameMatrix
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S13), the matrix of an orthonormal flag frame of a tangent setting with field K'', as a matrix over K''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.GaussResidue
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S13), the residue E of the Gauss norm: the fraction field of the power series over the residue field in the base variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.isDomain_gaussSeries
+      kind: instance
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S13), the power series over the residue field in the base variables form a domain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.eval₂_linearSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S13), evaluating a linear substitution of a polynomial evaluates the polynomial at the substituted values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.linearSubst_twist_mem_map_reductionIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S13), for an isometry h fixing eta(K) with induced pair (tau, sigma), the linear substitution of the reduction of the twist matrix of the frame maps the image of the reduction ideal under T2 = sigma h T1 into the extension of the reduction ideal along T1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.carries_twistMatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S13), for an isometry h fixing eta(K) with induced pair (tau, sigma), the reduction of the twist matrix of the frame carries the reduced relations from T2 = sigma h T1 to T1 on the residue E of the Gauss norm. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.isIntegrallyClosed_subalgebra_toSubring
       kind: theorem
       status: proved
