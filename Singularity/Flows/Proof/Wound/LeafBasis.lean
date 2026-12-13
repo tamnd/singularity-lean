@@ -67,7 +67,7 @@ theorem essFiniteType_of_pow_mem {k K : Type*} [Field k] [Field K] [Algebra k K]
         exact IntermediateField.subset_adjoin _ _ ⟨x, hx, rfl⟩
     have hg : g ∈ (IntermediateField.adjoin k (s : Set K)).toSubfield := by
       rw [hs]
-      exact IntermediateField.mem_top
+      exact (IntermediateField.mem_top : g ∈ (⊤ : IntermediateField k K))
     exact hle hg
   have : FiniteDimensional (IntermediateField.adjoin k ((· ^ p ^ a) '' (s : Set K))) K :=
     finiteDimensional_of_pow_mem ⟨s, hs⟩ _ hpow
@@ -112,7 +112,6 @@ variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k
   [Fact p.Prime] [CharP K p] [ExpChar P p] {v : Valuation K ℝ≥0} {w : Valuation P ℝ≥0}
   {η : K →ₐ[k] P} {n s j : ℕ} {t : Fin n → K}
 
-open IntermediateField.algebraAdjoinAdjoin in
 /-- **A separating leaf basis.** For a model `S` at level `j + 1` over a state frame, with `k`
 perfect, there are `y_0 = t_j, y_1, ..., y_{n-j-1}` in the subfield `M` of `S`, algebraically
 independent over `M ∩ k(t_0, ..., t_{j-1})`, such that `M` is separable over the field they generate
@@ -129,7 +128,7 @@ theorem exists_leafBasis [PerfectField k] (hS : StateFrame k p v t s) (hj : j + 
           (S.Φ (y₀ ⟨(a : ℕ) + 1, by have := a.2; omega⟩))).det ≠ 0 := by
   classical
   have hp : p.Prime := Fact.out
-  have : CharP P p := (expChar_prime_iff hp).1 inferInstance
+  have : CharP P p := (expChar_prime_iff P hp).1 inferInstance
   have : CharP S.M p :=
     (RingHom.charP_iff (algebraMap S.M K) (algebraMap S.M K).injective p).mpr ‹_›
   have hΦ := S.isVirtualCoordinates
@@ -146,8 +145,8 @@ theorem exists_leafBasis [PerfectField k] (hS : StateFrame k p v t s) (hj : j + 
   obtain ⟨zf, hzf⟩ := exists_det_ne_zero_of_span_eq_top hspan
   -- The full family `z = (t_0, ..., t_j, zf)`.
   obtain ⟨z, hz_base, hz_fib⟩ : ∃ z : Fin n → S.M,
-      (∀ i (h : (i : ℕ) < j + 1), z i = ⟨t i, S.base_mem ⟨i, h⟩⟩) ∧
-        ∀ i (h : ¬ (i : ℕ) < j + 1), z i = zf (leafFibreEquiv n j ⟨i, h⟩) :=
+      (∀ (i : Fin n) (h : (i : ℕ) < j + 1), z i = ⟨t i, S.base_mem ⟨i, h⟩⟩) ∧
+        ∀ (i : Fin n) (h : ¬ (i : ℕ) < j + 1), z i = zf (leafFibreEquiv n j ⟨i, h⟩) :=
     ⟨fun i => if h : (i : ℕ) < j + 1 then ⟨t i, S.base_mem ⟨i, h⟩⟩
       else zf (leafFibreEquiv n j ⟨i, h⟩), fun i h => dif_pos h, fun i h => dif_neg h⟩
   have hdet : (Matrix.of fun a b => coeff (Finsupp.single b 1) (S.Φ (z a))).det ≠ 0 := by
@@ -221,33 +220,34 @@ theorem exists_leafBasis [PerfectField k] (hS : StateFrame k p v t s) (hj : j + 
     have hAI : AlgebraicIndependent k (Sum.elim y₀ x) := by
       rw [h0]
       exact hT.1.comp _ ((Equiv.sumComm _ _).trans e₂).injective
+    open IntermediateField.algebraAdjoinAdjoin in
     exact (AlgebraicIndependent.sumElim_iff.1 hAI).2.extendScalars _
   · rw [hBM]
-    have hle : IntermediateField.adjoin k (Set.range z) ≤
-        (IntermediateField.adjoin (IntermediateField.adjoin k (Set.range x))
-          (Set.range y₀)).restrictScalars k := by
+    set E₂ := IntermediateField.adjoin (IntermediateField.adjoin k (Set.range x)) (Set.range y₀)
+    have hle : IntermediateField.adjoin k (Set.range z) ≤ E₂.restrictScalars k := by
       rw [IntermediateField.adjoin_le_iff]
       rintro _ ⟨i, rfl⟩
       obtain ⟨c, rfl⟩ := e₂.surjective i
       rcases c with b | a
       · rw [← hx]
-        exact IntermediateField.algebraMap_mem _
-          ⟨x b, IntermediateField.subset_adjoin _ _ ⟨b, rfl⟩⟩
+        refine IntermediateField.mem_restrictScalars.2 ?_
+        exact IntermediateField.algebraMap_mem E₂
+          (⟨x b, IntermediateField.subset_adjoin _ _ ⟨b, rfl⟩⟩ :
+            IntermediateField.adjoin k (Set.range x))
       · rw [← hy]
-        exact IntermediateField.subset_adjoin _ _ ⟨a, rfl⟩
-    let _ : Algebra (IntermediateField.adjoin k (Set.range z))
-        (IntermediateField.adjoin (IntermediateField.adjoin k (Set.range x)) (Set.range y₀)) :=
-      RingHom.toAlgebra
-        { toFun := fun a => ⟨a.1, hle a.2⟩
-          map_one' := rfl
-          map_mul' := fun _ _ => rfl
-          map_zero' := rfl
-          map_add' := fun _ _ => rfl }
-    have : IsScalarTower (IntermediateField.adjoin k (Set.range z))
-        (IntermediateField.adjoin (IntermediateField.adjoin k (Set.range x)) (Set.range y₀)) S.M :=
-      IsScalarTower.of_algebraMap_eq fun _ => rfl
-    exact Algebra.isSeparable_tower_top_of_isSeparable (IntermediateField.adjoin k (Set.range z))
-      _ S.M
+        exact IntermediateField.mem_restrictScalars.2 (IntermediateField.subset_adjoin _ _ ⟨a, rfl⟩)
+    -- `E₂` read as a field over `k(z)`
+    let M' := IntermediateField.extendScalars hle
+    have hM' : Algebra.IsSeparable M' S.M :=
+      Algebra.isSeparable_tower_top_of_isSeparable (IntermediateField.adjoin k (Set.range z)) M' S.M
+    let e₁ : M' ≃+* E₂ :=
+      { toFun := fun a => ⟨a.1, a.2⟩
+        invFun := fun a => ⟨a.1, a.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl
+        map_mul' := fun _ _ => rfl
+        map_add' := fun _ _ => rfl }
+    exact Algebra.IsSeparable.of_equiv_equiv e₁ (RingEquiv.refl S.M) (RingHom.ext fun _ => rfl)
   · have hsucc : ∀ (a : ℕ) (ha : a + 1 < n - j), y₀ ⟨a + 1, ha⟩ = zf ⟨a, by omega⟩ := by
       intro a ha
       have hn : ¬ (e₂ (.inr ⟨a + 1, ha⟩) : ℕ) < j + 1 := by
