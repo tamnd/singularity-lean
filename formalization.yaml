@@ -117274,3 +117274,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), commuting flows modulo the maximal ideal: Step (G19b), the unit multiples: if phi(m) and alpha(m) are unit multiples of m over z and the positive degree coefficients of alpha(m)/m lie in m_z, they lie in m_xi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coe_mem_maxSet_of_not_isUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19e), visibility descends from the generic translate: An element of z that is not a unit lies in maxSet z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coe_not_mem_maxSet_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19e), visibility descends from the generic translate: A unit of z does not lie in maxSet z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.rescaleFlow_eq_add_C_mul_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19e), visibility descends from the generic translate: The rescaled coordinate flow sends x_i to x_i + w_i X_i, with w_i = u x_i in the multiplicative case and u in the additive case. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.movesVisibly_of_movesVisibly_genericTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19e), visibility descends from the generic translate: Proposition 7.16(c): if alpha moves the generic translate xi visibly relative to M1 (units of xi times members of M), it moves z visibly relative to M. CriterionB.MovesVisibly takes its boundary set inside the ring, so this statement assumes M inside z. The paper reads visibility in K and allows m outside z; every use has M a set of boundary sections, inside z. Without M inside z the ring-level form fails: an m in xi outside z with alpha(m) = m U and some U_d a unit makes alpha move xi visibly while m is not in the boundary set of z. Axioms: propext, Classical.choice, Quot.sound.'
