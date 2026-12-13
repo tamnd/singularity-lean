@@ -118623,6 +118623,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a (normalized expansion of a cube coordinate): the normalized scaled expansion of t_v with respect to a is 1 + X_v + (a^N / t_v) Y_v, with X_v the torus variable of v, Y_v the chain variable of its translation and N the ceiling of the bound of v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.normalizedExpansion_coord_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a2 (unit series on the cube region frame): along a witness map from the cube frame, the normalized expansion of the image of t_v is 1 + X_v + (a^N / t_v) Y_v with the variables renamed by the witness map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isUnitSeriesAt_one_add_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a2 (unit series on the cube region frame): a series 1 + X_s + c X_r with c the image of a germ is a unit series. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.regionWitnessMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a2 (unit series on the cube region frame): the witness map from the cube frame to the cube region frame at a point: the witness map to the frame on the normalized blowup followed by the witness map to its restriction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.regionWitnessMap_φ_germ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a2 (unit series on the cube region frame): the witness map to the cube region frame sends the germ of t_v to the germ of its pullback. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isUnitSeriesAt_regionFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a2 (unit series on the cube region frame): on the cube region frame, the normalized expansion of t_v with respect to an element of the boundary of the cube frame is a unit series, since t_v generates an ideal containing a power of the boundary. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.maxSet
       kind: definition
       status: proved
