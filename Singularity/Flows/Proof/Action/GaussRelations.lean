@@ -47,6 +47,8 @@ universe u
 
 namespace Singularity
 
+open Polydisc
+
 namespace LargeField
 
 variable {P : Type*} [Field P] {w : Valuation P ℝ≥0} {ι σ : Type*}
@@ -109,6 +111,7 @@ theorem prod_pow_mem_span_eta {M : ℕ} {x : Fin M → S.P}
 
 variable (G : GenericFrameSetting S)
 
+include G in
 /-- **Orthonormal coordinates.** Finitely many elements `x_β`, `β ∈ B`, of the `K'`-span of `η(K)`
 lie in the `K'`-span of one family `z` of the ring of the curve with `|z_s| ≤ 1`, orthonormal over
 `K'`. -/
