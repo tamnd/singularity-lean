@@ -100810,6 +100810,30 @@ status:
       kind: statement
       status: open
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, proved in a later file of the block, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean.'
+    - name: Singularity.Charts.Letter.multiplicativePi_ext
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): two vectors of `Multiplicative (ι → κ)` with the same coordinates are equal. In Singularity/Charts/Letter/Additive/PiAction.lean. Axioms: Quot.sound.'
+    - name: Singularity.Charts.Letter.eRk_range_le_card
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in any matroid on `κ`, the coordinates of a vector with finitely many indices have rank at most the number of indices. In Singularity/Charts/Letter/Additive/PiAction.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.toAdd_algEquiv_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): an automorphism of `κ` over `L` acts on a vector through each coordinate. In Singularity/Charts/Letter/Additive/PiAction.lean. Axioms: propext, Quot.sound.'
+    - name: Singularity.Charts.Letter.supports_of_range_subset
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a set that holds every coordinate of a vector supports it for the action of the automorphisms. In Singularity/Charts/Letter/Additive/PiAction.lean. Axioms: propext, Quot.sound.'
+    - name: Singularity.Charts.Letter.hasBoundedSupport_pi
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the vector group `Multiplicative (ι → κ)` has supports of rank at most the number of indices in the algebraic matroid of `κ` over `L`. In Singularity/Charts/Letter/Additive/PiAction.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.leastSupport_pi_subset
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): when `κ` is algebraically closed of infinite rank over `L`, the least support of a vector lies in the closure of its coordinates. In Singularity/Charts/Letter/Additive/PiAction.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.algebraicIndependent_iff_forall_notMem_closure
       kind: theorem
       status: proved
