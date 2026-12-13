@@ -110581,3 +110581,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: if the constant term of F is a unit and every term of F is at most v(F_0), then F has an inverse of finite norm whose norm is the inverse of v(F_0), and the norm of F is v(F_0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isGaussTuple_gaussCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a part 8, the C flat chart at a torus Gauss point: for sigma isometric for the torus Gauss point of a valuative link point w, T = sigma(t) is a Gauss tuple over K_0 = sigma(K^T) with the radii |sigma(t_i)|, by Lemma 8.4.4(4) (LinkFrame.torusValuation_sum) and linear independence of the weights of the t_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.hasLM_gaussBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a part 8, the C flat chart at a torus Gauss point: over a perfect field, if local monomialization holds in every dimension from 1 to n and n(A) is at most n, then K_0 = sigma(K^T) has LM, since it is finitely generated of transcendence degree n(A) and so has LM at all embeddings. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_isFlatSolution_torusLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a part 8, the C flat chart at a torus Gauss point: over a perfect field of characteristic p, for a frame with the chain conditions, local monomialization in dimensions 1 to n with n(A) at most n, and a valuative link point w, there is a k-embedding sigma isometric for the torus Gauss point of w such that for every finite set Psi of non-zero elements of K the datum at sigma with the set sigma(Psi) has a solution of C flat. Every hypothesis of LinkFrame.exists_isFlatSolution_gaussDatum is discharged. Axioms: propext, Classical.choice, Quot.sound.'
