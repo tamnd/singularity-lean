@@ -111657,3 +111657,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): Lemma TW. For orthonormal flag vectors, the twist matrix is lower triangular with constant diagonal h(A_aa) / A_aa, has bounded entries of sup norm at most 1, and carries the Taylor series of the flag vectors to their twists.'
+    - name: Singularity.Charts.pointFun
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-i). A point P of a subfield L of the Hahn field, a ring hom from L, as a function on the Hahn field that is zero off L, the shape that Moves takes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PointNear
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-i). The point P'' of L is ϑ-near the point P: |P''(f) - P(f)| ≤ ϑ |P(f)| for every f in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.LetterMoves
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-i). The letter g sends the point P of L to the point P'' and fixes the tuple a, through Moves. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeffEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-i). The coefficientwise action of an automorphism σ of κ on the Hahn field over κ, as a ring automorphism, with inverse the action of σ⁻¹. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeffEquiv_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-i). The coefficient of coeffEquiv σ x at r is σ applied to the coefficient of x at r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoeffBase
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-i). A coefficient base of (L, a): an algebraically closed subfield κ₀ of κ that contains every coefficient of every element of L and of every a_i, with κ of infinite transcendence degree over κ₀. Axioms: propext, Classical.choice, Quot.sound.'
