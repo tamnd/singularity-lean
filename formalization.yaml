@@ -104562,6 +104562,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). With w = (x, a), the flow at the boundary is a generic flow over (L(x), a) for every class G holding the identity and closed under composing with isometric automorphisms fixing k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.prod_single_add_single_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). For the product μ^f = ∏_i f_i^{μ_i}, the exponent e_a + e_b gives f_a f_b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.exists_boundaryFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). The flow at the boundary of a coordinate translation: for α a coordinate translation of a regular local chart σ of L over an F-finite field, norm-nonincreasing at ρ_l ≤ cap, and (z, a) a finite Gauss tuple over L of radii (ρ, 1) with ρ > 0, some isometric automorphism Φ of Ω fixing k is a generic flow and has a group law over (L(z), a), fixes z, and on the ring of σ is the axis family sum of coeff_e α(f) (z_l a_{i₀})^e, at the boundary |z_l a_{i₀}| = ρ_l. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.exists_absVal_realize_eq
       kind: theorem
       status: proved
