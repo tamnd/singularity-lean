@@ -6843,6 +6843,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a bounded curve over a separable map to an infinite field whose coefficient of t vanishes is 1.'
+    - name: Singularity.Wound.CurveLevel.IsBounded.coeff_one_eq_zero_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10a of the canonical subgroup: the coefficient of t of a bounded curve vanishes on and above the diagonal.'
+    - name: Singularity.Wound.CurveLevel.IsBounded.exists_pivot
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10a of the canonical subgroup: a bounded curve other than 1 over a separable map to an infinite field has a pivot, a position below the diagonal where its coefficient of t is nonzero and before which in the key order it vanishes below the diagonal.'
+    - name: Singularity.Wound.CurveLevel.exists_maxPivot
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10a of the canonical subgroup: over a separably closed field there is a bounded curve whose pivot has the largest key, with coefficient of t equal to 1 at the pivot, such that every bounded curve over a separable map whose coefficient of t vanishes below the diagonal up to the pivot is 1.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
