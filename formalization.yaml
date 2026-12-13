@@ -7007,6 +7007,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): with an absolute p-basis, the canonical curve is a canonical curve at its pivot for the maps that keep the p-basis absolute.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.charP_residueField
+      kind: instance
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the residue field of K' of a tangent setting over a base field of characteristic p has characteristic p.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.canonicalCurve
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the canonical curve of an orthonormal flag frame that is not wound, the canonical curve of its reduced relations over the residue field of K'.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.canonicalPivot
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the pivot of the canonical curve of an orthonormal flag frame that is not wound.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.canonicalScale
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the canonical scale of an orthonormal flag frame that is not wound, the pivot ratio A_{l0 l0} / A_{a0 a0} of its triangular matrix at the pivot of the canonical curve.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.isCanonicalCurve_canonicalCurve
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): with an absolute p-basis of the residue field of K', the canonical curve of a frame that is not wound is canonical at its pivot for the maps that keep the p-basis absolute.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved

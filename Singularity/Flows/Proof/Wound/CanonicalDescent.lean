@@ -24,6 +24,8 @@ twist of `γ` off that of `γ'`.
 
 * `Singularity.Wound.SepDesc p`: the maps `T : κ → E` that extend to a separable map of the
   separable closures.
+* `Singularity.Wound.canonicalCurve p hJ hW`, `Singularity.Wound.canonicalPivot p hJ hW`: a chosen
+  canonical curve over `κ` and its pivot.
 
 ## Main results
 
@@ -35,6 +37,9 @@ twist of `γ` off that of `γ'`.
   of `κ`, the curve is canonical for the maps sending `u` to an absolute `p`-basis.
 * `Singularity.Wound.exists_isAdditiveCurve_of_not_isWound`: a set of bounded total degree that is
   not wound is stabilized by a lower unitriangular additive curve over `κ` other than `1`.
+* `Singularity.Wound.isCanonicalCurve_canonicalCurve`,
+  `Singularity.Wound.isCanonicalCurve_canonicalCurve_of_isAbsolutePBasis`: the chosen curve is
+  canonical at its pivot.
 -/
 
 open Polynomial
