@@ -1687,6 +1687,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F36: a ring map from the curve ring to power series is not uniformly small on the image of K: for every c < 1 some higher coefficient at some eta(g) exceeds c |eta(g)|. It replaces the field nn of CurveSetting, which fails when the flow is uniformly small on eta(K).'
+    - name: Singularity.Arc.CurveSetting.SmallLiftsAreSmallOnBall
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, open hypothesis stated as a definition: every ring map from the curve ring to restricted power series with coefficients in N, constant term the identity, and uniformly small on K'' and on eta(K) has higher coefficients of absolute value less than 1 on the unit ball. Open hypothesis: it fails on some curve settings, namely when the constants K'' approximate eta(K) strictly better than the closure of the base does. Whether it holds at CurveSetting.ofLevel is open; there it would follow from a covering statement for good points, which is also open. The weak parametrization HasCountableHullParametrization (some radius c > 0) is not known to suffice.'
+    - name: Singularity.Arc.CurveSetting.liftNotUniformlySmall_of_smallLiftsAreSmallOnBall
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41: under the open hypothesis SmallLiftsAreSmallOnBall, every restricted series lift of the lifted action D of a curve setting, for any D, is not uniformly small on eta(K) (LiftNotUniformlySmall), from the clauses of the lift and the clause ne of IsLiftOfGaAction. A use at CurveSetting.ofLevel carries an open hypothesis that may be false. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Arc.CurveSetting.LiftArcMovedLe
       kind: definition
       status: proved
