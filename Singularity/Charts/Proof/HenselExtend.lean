@@ -12,7 +12,7 @@ This file is part II-b (first half) of the patch base of route Θ for Statement 
 
 ## Main results
 
-* `Charts.exists_root_of_absVal_lt`: the lemma of Hensel in `Ω`. A polynomial `P` over `𝒪` with `|P(a)| < 1` and `|P'(a)| = 1` has a root `ϑ ∈ 𝒪` with `|ϑ - a| < 1`.
+* `Charts.exists_root_of_absVal_lt`: the lemma of Hensel in `Ω`. A polynomial `P` over `𝒪` with `|P(a)| < 1` and `|P'(a)| = 1` has a root `ϑ ∈ 𝒪` with `|ϑ - a| ≤ |P(a)|`.
 * `Charts.absVal_eval₂_le_one`, `Charts.absVal_eval₂_sub_lt`: a polynomial over a point `φ` with `|φ| ≤ 1` maps the closed unit polydisc into the closed unit ball, and two points at distance `< 1` to two values at distance `< 1`.
 * `Charts.ballIdeal`: the ideal `{x ∈ B : |x| < 1}` of a subring `B ≤ 𝒪`. It is prime (`Charts.isPrime_ballIdeal`), the inclusion is admissible for it (`Charts.isAdmissiblePoint_subtype`), and the admissible points for it are the local contractions (`Charts.isAdmissiblePoint_ballIdeal_iff`).
 * `Charts.jacobianDet_append`: the Jacobian determinant of a block lower triangular square system is the product of the Jacobian determinants of the diagonal blocks.
@@ -40,16 +40,16 @@ variable {κ : Type u} [Field κ]
 
 local notation "Ω" => HahnSeries ℝ κ
 
-local notation "𝒪" => (absVal (κ := κ)).integer
+local notation "𝒪" => Valuation.integer (absVal (κ := κ))
 
 /-! ### Evaluation bounds -/
 
 section Bounds
 
-variable {A : Type*} [CommRing A] {ι : Type*} {φ : A →+* Ω}
+variable {A : Type*} [CommRing A] {ι : Type*} {φ : A →+* HahnSeries ℝ κ}
 
 /-- A polynomial over a point `φ` with `|φ| ≤ 1` maps the closed unit polydisc into the closed unit ball. -/
-theorem absVal_eval₂_le_one (hφ : ∀ a, absVal (φ a) ≤ 1) {y : ι → Ω} (hy : ∀ i, absVal (y i) ≤ 1)
+theorem absVal_eval₂_le_one (hφ : ∀ a : A, absVal (κ := κ) (φ a) ≤ 1) {y : ι → Ω} (hy : ∀ i, absVal (y i) ≤ 1)
     (q : MvPolynomial ι A) : absVal (eval₂ φ y q) ≤ 1 := by
   induction q using MvPolynomial.induction_on with
   | C a => rw [eval₂_C]; exact hφ a
@@ -59,7 +59,7 @@ theorem absVal_eval₂_le_one (hφ : ∀ a, absVal (φ a) ≤ 1) {y : ι → Ω}
     exact mul_le_one' hp (hy i)
 
 /-- A polynomial over a point `φ` with `|φ| ≤ 1` maps two points of the closed unit polydisc at distance `< 1` to two values at distance `< 1`. -/
-theorem absVal_eval₂_sub_lt (hφ : ∀ a, absVal (φ a) ≤ 1) {y y' : ι → Ω}
+theorem absVal_eval₂_sub_lt (hφ : ∀ a : A, absVal (κ := κ) (φ a) ≤ 1) {y y' : ι → Ω}
     (hy : ∀ i, absVal (y i) ≤ 1) (hy' : ∀ i, absVal (y' i) ≤ 1)
     (h : ∀ i, absVal (y i - y' i) < 1) (q : MvPolynomial ι A) :
     absVal (eval₂ φ y q - eval₂ φ y' q) < 1 := by
@@ -92,7 +92,7 @@ theorem exists_newton_step_integer (P : Polynomial 𝒪) (x : 𝒪) (h1 : absVal
     (h2 : absVal ((P.derivative.eval x : 𝒪) : Ω) = 1) :
     ∃ y : 𝒪, absVal ((P.eval y : 𝒪) : Ω) ≤ absVal ((P.eval x : 𝒪) : Ω) ^ 2 ∧
       absVal ((P.derivative.eval y : 𝒪) : Ω) = 1 ∧
-      absVal ((y : Ω) - x) ≤ absVal ((P.eval x : 𝒪) : Ω) := by
+      absVal ((y : Ω) - (x : Ω)) ≤ absVal ((P.eval x : 𝒪) : Ω) := by
   have hne : ((P.derivative.eval x : 𝒪) : Ω) ≠ 0 := fun h0 => by
     rw [h0, map_zero] at h2; exact zero_ne_one h2
   let w : 𝒪 := ⟨((P.derivative.eval x : 𝒪) : Ω)⁻¹, by
@@ -113,18 +113,18 @@ theorem exists_newton_step_integer (P : Polynomial 𝒪) (x : 𝒪) (h1 : absVal
   refine ⟨x + h, ?_, ?_, ?_⟩
   · rw [hk, hlin, zero_add, Subring.coe_mul, map_mul, Subring.coe_pow, map_pow, hhv]
     exact mul_le_of_le_one_left' (absVal_coe_le_one k)
-  · have hd : absVal (((P.derivative.eval (x + h) : 𝒪) : Ω) - (P.derivative.eval x : 𝒪)) <
+  · have hd : absVal (((P.derivative.eval (x + h) : 𝒪) : Ω) - ((P.derivative.eval x : 𝒪) : Ω)) <
         absVal ((P.derivative.eval x : 𝒪) : Ω) := by
-      rw [← Subring.coe_sub, hz, add_sub_cancel_left, Subring.coe_mul, map_mul, hhv, h2]
+      rw [← AddSubgroupClass.coe_sub, hz, add_sub_cancel_left, Subring.coe_mul, map_mul, hhv, h2]
       exact lt_of_le_of_lt (mul_le_of_le_one_left' (absVal_coe_le_one z)) h1
     rw [Valuation.map_eq_of_sub_lt _ hd, h2]
   · rw [Subring.coe_add, add_sub_cancel_left, hhv]
 
 open Classical in
-/-- **The lemma of Hensel in `Ω`.** A polynomial `P` over `𝒪` with `|P(a)| < 1` and `|P'(a)| = 1` has a root `ϑ ∈ 𝒪` with `|ϑ - a| < 1`. -/
+/-- **The lemma of Hensel in `Ω`.** A polynomial `P` over `𝒪` with `|P(a)| < 1` and `|P'(a)| = 1` has a root `ϑ ∈ 𝒪` with `|ϑ - a| ≤ |P(a)|`, so `|ϑ - a| < 1`. -/
 theorem exists_root_of_absVal_lt (P : Polynomial 𝒪) (a : 𝒪) (h1 : absVal ((P.eval a : 𝒪) : Ω) < 1)
     (h2 : absVal ((P.derivative.eval a : 𝒪) : Ω) = 1) :
-    ∃ ϑ : 𝒪, P.eval ϑ = 0 ∧ absVal ((ϑ : Ω) - a) < 1 := by
+    ∃ ϑ : 𝒪, P.eval ϑ = 0 ∧ absVal ((ϑ : Ω) - (a : Ω)) ≤ absVal ((P.eval a : 𝒪) : Ω) := by
   set c := absVal ((P.eval a : 𝒪) : Ω) with hc
   let good : 𝒪 → Prop := fun x =>
     absVal ((P.eval x : 𝒪) : Ω) < 1 ∧ absVal ((P.derivative.eval x : 𝒪) : Ω) = 1
@@ -132,8 +132,8 @@ theorem exists_root_of_absVal_lt (P : Polynomial 𝒪) (a : 𝒪) (h1 : absVal (
     if hx : good x then Classical.choose (exists_newton_step_integer P x hx.1 hx.2) else x
   have hg : ∀ x (hx : good x), absVal ((P.eval (g x) : 𝒪) : Ω) ≤ absVal ((P.eval x : 𝒪) : Ω) ^ 2 ∧
       absVal ((P.derivative.eval (g x) : 𝒪) : Ω) = 1 ∧
-      absVal ((g x : Ω) - x) ≤ absVal ((P.eval x : 𝒪) : Ω) := fun x hx => by
-    simp only [g, dif_pos hx]
+      absVal ((g x : Ω) - (x : Ω)) ≤ absVal ((P.eval x : 𝒪) : Ω) := fun x hx => by
+    simp only [g, hx, dite_true]
     exact Classical.choose_spec (exists_newton_step_integer P x hx.1 hx.2)
   let s : ℕ → 𝒪 := fun n => g^[n] a
   have hs : ∀ n, s (n + 1) = g (s n) := fun n => Function.iterate_succ_apply' g n a
@@ -150,9 +150,9 @@ theorem exists_root_of_absVal_lt (P : Polynomial 𝒪) (a : 𝒪) (h1 : absVal (
       obtain ⟨e1, e2, -⟩ := hg (s n) ⟨hlt, ih.2⟩
       rw [hs]
       refine ⟨e1.trans ?_, e2⟩
-      rw [pow_succ, pow_mul]
+      rw [pow_succ 2 n, pow_mul]
       exact pow_le_pow_left₀ zero_le ih.1 2
-  have hstep : ∀ n, absVal ((s (n + 1) : Ω) - s n) ≤ c ^ (2 ^ n) := by
+  have hstep : ∀ n, absVal ((s (n + 1) : Ω) - (s n : Ω)) ≤ c ^ (2 ^ n) := by
     intro n
     have hlt : absVal ((P.eval (s n) : 𝒪) : Ω) < 1 :=
       lt_of_le_of_lt (inv n).1 (lt_of_le_of_lt (pow_le_of_le_one zero_le hc1
@@ -163,16 +163,16 @@ theorem exists_root_of_absVal_lt (P : Polynomial 𝒪) (a : 𝒪) (h1 : absVal (
     pow_le_pow_of_le_one zero_le hc1 (Nat.pow_le_pow_right two_pos hnm)
   obtain ⟨ϑ, hϑ⟩ := IsSphericallyComplete.exists_forall_of_seq isSphericallyComplete_absVal
     (fun n => (s n : Ω)) (fun n => c ^ (2 ^ n)) hanti hstep
-  have hϑa : absVal (ϑ - a) ≤ c := by simpa [s] using hϑ 0
+  have hϑa : absVal (ϑ - (a : Ω)) ≤ c := by simpa [s] using hϑ 0
   have hϑ1 : absVal ϑ ≤ 1 := by
-    rw [show ϑ = (ϑ - a) + a by ring]
+    rw [show ϑ = (ϑ - (a : Ω)) + (a : Ω) by ring]
     exact (Valuation.map_add _ _ _).trans (max_le (hϑa.trans hc1) (absVal_coe_le_one a))
-  refine ⟨⟨ϑ, hϑ1⟩, ?_, lt_of_le_of_lt hϑa h1⟩
+  refine ⟨⟨ϑ, hϑ1⟩, ?_, hϑa⟩
   have hP : ∀ n, absVal ((P.eval ⟨ϑ, hϑ1⟩ : 𝒪) : Ω) ≤ c ^ (2 ^ n) := by
     intro n
     obtain ⟨z, hz⟩ := Polynomial.evalSubFactor P ⟨ϑ, hϑ1⟩ (s n)
     have e : ((P.eval ⟨ϑ, hϑ1⟩ : 𝒪) : Ω) =
-        (z : Ω) * (ϑ - s n) + ((P.eval (s n) : 𝒪) : Ω) := by
+        (z : Ω) * (ϑ - (s n : Ω)) + ((P.eval (s n) : 𝒪) : Ω) := by
       rw [← sub_add_cancel (P.eval ⟨ϑ, hϑ1⟩) (P.eval (s n)), hz]
       rfl
     rw [e]
@@ -193,16 +193,17 @@ end HenselRoot
 
 section Ball
 
-variable {B : Subring Ω} (hB : B ≤ 𝒪)
+variable {B : Subring (HahnSeries ℝ κ)} (hB : B ≤ Valuation.integer (absVal (κ := κ)))
 
+include hB in
 /-- The ideal `{x ∈ B : |x| < 1}` of a subring `B ≤ 𝒪`. -/
 noncomputable def ballIdeal : Ideal B where
   carrier := {x | absVal (x : Ω) < 1}
   add_mem' {x y} (hx : absVal (x : Ω) < 1) (hy : absVal (y : Ω) < 1) :=
-    show absVal ((x : Ω) + y) < 1 from (Valuation.map_add _ _ _).trans_lt (max_lt hx hy)
+    show absVal ((x : Ω) + (y : Ω)) < 1 from (Valuation.map_add _ _ _).trans_lt (max_lt hx hy)
   zero_mem' := show absVal ((0 : B) : Ω) < 1 by simp
   smul_mem' c x (hx : absVal (x : Ω) < 1) :=
-    show absVal ((c : Ω) * x) < 1 by
+    show absVal ((c : Ω) * (x : Ω)) < 1 by
       rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left' (hB c.2)) hx
 
 variable {hB}
@@ -220,7 +221,7 @@ theorem isPrime_ballIdeal : (ballIdeal hB).IsPrime := by
   · rw [mem_ballIdeal, mem_ballIdeal]
     rw [mem_ballIdeal, Subring.coe_mul, map_mul] at hxy
     by_contra hc
-    push_neg at hc
+    simp only [not_or, not_lt] at hc
     have hx : absVal (x : Ω) = 1 := le_antisymm (hB x.2) hc.1
     have hy : absVal (y : Ω) = 1 := le_antisymm (hB y.2) hc.2
     rw [hx, hy, one_mul] at hxy
@@ -255,16 +256,16 @@ theorem append_comp_natAdd {α : Type*} (y : Fin m → α) (z : Fin n → α) :
 
 /-- An old variable is not a new variable. -/
 private theorem castAdd_ne_natAdd (i : Fin m) (j : Fin n) : Fin.castAdd n i ≠ Fin.natAdd m j :=
-  Fin.ne_of_val_ne (by rw [Fin.coe_castAdd, Fin.coe_natAdd]; have := i.isLt; omega)
+  Fin.ne_of_val_ne (by rw [Fin.val_castAdd, Fin.val_natAdd]; have := i.isLt; omega)
 
 /-- `pderiv` in a new variable kills a polynomial in the old variables. -/
 theorem pderiv_natAdd_rename_castAdd (j : Fin n) (p : MvPolynomial (Fin m) A) :
     pderiv (Fin.natAdd m j) (rename (Fin.castAdd n) p) = 0 := by
   induction p using MvPolynomial.induction_on with
-  | C a => rw [rename_C, Derivation.map_algebraMap]
+  | C a => rw [rename_C, pderiv_C]
   | add p q hp hq => rw [map_add, map_add, hp, hq, add_zero]
   | mul_X p i hp =>
-    rw [map_mul, rename_X, Derivation.leibniz, hp, pderiv_X_of_ne (castAdd_ne_natAdd i j).symm,
+    rw [map_mul, rename_X, Derivation.leibniz, hp, pderiv_X_of_ne (castAdd_ne_natAdd i j),
       smul_zero, smul_zero, add_zero]
 
 /-- **The Jacobian determinant of a block lower triangular system** `(G(Y), H(Y, Z))` is `J(G) · det (∂H / ∂Z)`. -/
@@ -274,13 +275,14 @@ theorem jacobianDet_append (G : Fin m → MvPolynomial (Fin m) A)
       rename (Fin.castAdd n) (jacobianDet G) *
         (Matrix.of fun i j : Fin n => pderiv (Fin.natAdd m j) (H i)).det := by
   let e : Fin (m + n) ≃ Fin m ⊕ Fin n := finSumFinEquiv.symm
-  rw [jacobianDet, ← Matrix.det_reindex_self e, jacobianDet, RingHom.map_det]
-  rw [← Matrix.det_fromBlocks_zero₁₂ _
-    (Matrix.of fun i j : Fin n => pderiv (Fin.castAdd n j) (H i))]
+  rw [jacobianDet, ← Matrix.det_reindex_self e, jacobianDet, AlgHom.map_det,
+    ← Matrix.det_fromBlocks_zero₁₂ _
+      (Matrix.of fun (i : Fin n) (j : Fin m) => pderiv (Fin.castAdd n j) (H i))]
   congr 1
   ext (i | i) (j | j) <;>
-    simp [e, Matrix.reindex_apply, Matrix.fromBlocks, Fin.append_left, Fin.append_right,
-      pderiv_rename (Fin.castAdd_injective m n), pderiv_natAdd_rename_castAdd, RingHom.mapMatrix_apply]
+    simp [e, Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.fromBlocks, Fin.append_left,
+      Fin.append_right, pderiv_rename (Fin.castAdd_injective m n), pderiv_natAdd_rename_castAdd,
+      AlgHom.mapMatrix_apply, Matrix.map_apply]
 
 namespace HenselSystem
 
@@ -297,7 +299,7 @@ def empty : HenselSystem A I where
 variable (p : HenselSystem A I)
 
 /-- **The extension** of a Hensel system `p` by `n` new variables `Z` and `n` new equations `H(Y, Z)`, with a root `z₀` modulo `I` of `H(y₀, Z)` at which `det (∂H / ∂Z)` is a unit modulo `I`. -/
-def extend (H : Fin n → MvPolynomial (Fin (p.m + n)) A) (z₀ : Fin n → A)
+noncomputable def extend (H : Fin n → MvPolynomial (Fin (p.m + n)) A) (z₀ : Fin n → A)
     (hH : ∀ j, aeval (Fin.append p.y₀ z₀) (H j) ∈ I)
     (hJ : ∃ w, aeval (Fin.append p.y₀ z₀)
       (Matrix.of fun i j : Fin n => pderiv (Fin.natAdd p.m j) (H i)).det * w - 1 ∈ I) :
@@ -334,7 +336,7 @@ theorem isSolution_extend (H : Fin n → MvPolynomial (Fin (p.m + n)) A) (z₀ :
   tauto
 
 /-- **Two Hensel systems side by side**: the variables and equations of `q` follow those of `p`. -/
-def append (q : HenselSystem A I) : HenselSystem A I :=
+noncomputable def append (q : HenselSystem A I) : HenselSystem A I :=
   p.extend (fun i => rename (Fin.natAdd p.m) (q.G i)) q.y₀
     (fun i => by rw [aeval_rename, append_comp_natAdd]; exact q.hG i)
     (by
@@ -354,17 +356,16 @@ def append (q : HenselSystem A I) : HenselSystem A I :=
 theorem isSolution_append (q : HenselSystem A I) {π : A →+* Ω} (y : Fin p.m → Ω)
     (z : Fin q.m → Ω) :
     (p.append q).IsSolution π (Fin.append y z) ↔ p.IsSolution π y ∧ q.IsSolution π z := by
-  rw [append, isSolution_extend]
+  show (p.extend (fun i => rename (Fin.natAdd p.m) (q.G i)) q.y₀ _ _).IsSolution π
+    (Fin.append y z) ↔ _
+  rw [isSolution_extend]
   simp only [IsSolution, eval₂_rename, append_comp_natAdd]
-  tauto
 
 /-- `π (aeval v f) = f^π (π ∘ v)`. -/
 theorem apply_aeval_eq_eval₂ (π : A →+* Ω) {ι : Type*} (v : ι → A) (f : MvPolynomial ι A) :
     π (aeval v f) = eval₂ π (π ∘ v) f := by
-  induction f using MvPolynomial.induction_on with
-  | C a => simp
-  | add f g hf hg => simp [hf, hg]
-  | mul_X f i hf => simp [hf]
+  rw [aeval_def, eval₂_comp_left]
+  rfl
 
 /-- A solution over an admissible point lies in the closed unit polydisc. -/
 theorem absVal_le_one_of_isSolution {π : A →+* Ω} (hπ : IsAdmissiblePoint I π)
@@ -386,8 +387,11 @@ theorem exists_isSolution_extend_one (H : Fin 1 → MvPolynomial (Fin (p.m + 1))
       (((Φ f).eval t : 𝒪) : Ω) = eval₂ π (Fin.append y fun _ => (t : Ω)) f := by
     intro f t
     induction f using MvPolynomial.induction_on with
-    | C a => simp [Φ, πO]
-    | add f g hf hg => simp only [map_add, Polynomial.eval_add, Subring.coe_add, hf, hg]
+    | C a =>
+      simp [Φ, πO]
+      rfl
+    | add f g hf hg =>
+      simp only [map_add, Polynomial.eval_add, Subring.coe_add, hf, hg, eval₂_add]
     | mul_X f i hf =>
       simp only [map_mul, Polynomial.eval_mul, Subring.coe_mul, hf, eval₂_mul, eval₂_X]
       congr 1
@@ -404,31 +408,34 @@ theorem exists_isSolution_extend_one (H : Fin 1 → MvPolynomial (Fin (p.m + 1))
       rw [map_mul, Polynomial.derivative_mul, hf, Derivation.leibniz, smul_eq_mul, smul_eq_mul,
         map_add, map_mul, map_mul]
       refine Fin.addCases (fun k => ?_) (fun k => ?_) i
-      · rw [pderiv_X_of_ne (castAdd_ne_natAdd k 0).symm]
+      · rw [pderiv_X_of_ne (castAdd_ne_natAdd k 0)]
         simp [Φ]
+        ring
       · rw [Subsingleton.elim k 0, pderiv_X_self]
         simp [Φ]
         ring
   set Q := Φ (H 0)
   let a : 𝒪 := πO (z₀ 0)
   have ha : (a : Ω) = π (z₀ 0) := rfl
-  have hya : ∀ i, absVal ((Fin.append y fun _ => (a : Ω)) i) ≤ 1 :=
-    Fin.addCases (fun i => by rw [Fin.append_left]; exact hy1 i)
-      (fun _ => by rw [Fin.append_right]; exact hπ.1 _)
+  have hya : ∀ i, absVal ((Fin.append y fun _ : Fin 1 => (a : Ω)) i) ≤ 1 := by
+    intro i
+    refine Fin.addCases (fun i => ?_) (fun j => ?_) i
+    · rw [Fin.append_left]; exact hy1 i
+    · rw [Fin.append_right]; exact hπ.1 _
   have hπv : ∀ i, absVal ((π ∘ Fin.append p.y₀ z₀) i) ≤ 1 := fun i => hπ.1 _
-  have hclose : ∀ i, absVal ((Fin.append y fun _ => (a : Ω)) i - (π ∘ Fin.append p.y₀ z₀) i) < 1 :=
-    Fin.addCases (fun i => by
-        simp only [Function.comp_apply, Fin.append_left]; exact hy.2 i)
-      (fun j => by
-        simp only [Function.comp_apply, Fin.append_right, ha, Subsingleton.elim j 0, sub_self,
-          map_zero]
-        exact zero_lt_one)
+  have hclose : ∀ i, absVal ((Fin.append y fun _ : Fin 1 => (a : Ω)) i - (π ∘ Fin.append p.y₀ z₀) i) < 1 := by
+    intro i
+    refine Fin.addCases (fun i => ?_) (fun j => ?_) i
+    · simp only [Function.comp_apply, Fin.append_left]; exact hy.2 i
+    · simp only [Function.comp_apply, Fin.append_right, ha, Subsingleton.elim j 0, sub_self,
+        map_zero]
+      exact zero_lt_one
   have h1 : absVal ((Q.eval a : 𝒪) : Ω) < 1 := by
     rw [hΦ]
     have hd := absVal_eval₂_sub_lt hπ.1 hya hπv hclose (H 0)
     rw [← apply_aeval_eq_eval₂] at hd
-    rw [show eval₂ π (Fin.append y fun _ => (a : Ω)) (H 0) =
-      (eval₂ π (Fin.append y fun _ => (a : Ω)) (H 0) - π (aeval (Fin.append p.y₀ z₀) (H 0))) +
+    rw [show eval₂ π (Fin.append y fun _ : Fin 1 => (a : Ω)) (H 0) =
+      (eval₂ π (Fin.append y fun _ : Fin 1 => (a : Ω)) (H 0) - π (aeval (Fin.append p.y₀ z₀) (H 0))) +
         π (aeval (Fin.append p.y₀ z₀) (H 0)) by ring]
     exact (Valuation.map_add _ _ _).trans_lt (max_lt hd (hπ.2 _ (hH 0)))
   have h2 : absVal ((Q.derivative.eval a : 𝒪) : Ω) = 1 := by
@@ -449,13 +456,13 @@ theorem exists_isSolution_extend_one (H : Fin 1 → MvPolynomial (Fin (p.m + 1))
     rw [hΦ', hΦ]
     have hd := absVal_eval₂_sub_lt hπ.1 hya hπv hclose (pderiv (Fin.natAdd p.m 0) (H 0))
     rw [← apply_aeval_eq_eval₂] at hd
-    have hd' : absVal (eval₂ π (Fin.append y fun _ => (a : Ω)) (pderiv (Fin.natAdd p.m 0) (H 0)) -
+    have hd' : absVal (eval₂ π (Fin.append y fun _ : Fin 1 => (a : Ω)) (pderiv (Fin.natAdd p.m 0) (H 0)) -
         π d) < absVal (π d) := by rw [hd1]; exact hd
     rw [Valuation.map_eq_of_sub_lt _ hd', hd1]
   obtain ⟨ϑ, hϑ, hϑa⟩ := exists_root_of_absVal_lt Q a h1 h2
   refine ⟨fun _ => (ϑ : Ω), (p.isSolution_extend H z₀ hH hJ _ _).2 ⟨hy, fun j => ?_, fun j => ?_⟩⟩
   · rw [Subsingleton.elim j 0, ← hΦ, hϑ, Subring.coe_zero]
-  · rw [Subsingleton.elim j 0]; exact hϑa
+  · rw [Subsingleton.elim j 0]; exact hϑa.trans_lt h1
 
 end HenselSystem
 
