@@ -112449,6 +112449,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item E1-L1). A move of the letter fixes z: Q′(z) = Q(z). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.nearOneSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L3). The elements x of the Hahn field with |x| ≤ 1 that the automorphism g moves by less than 1, as a subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_nearOneSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L3). Membership in nearOneSubring g: |x| ≤ 1 and |g x - x| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isHenselClosed_nearOneSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L3). For an isometric g, nearOneSubring g is Hensel closed; the root case uses only the isometry. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_map_sub_lt_one_of_mem_hensClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L3). An isometric g that moves the elements of D, with |D| ≤ 1, by less than 1 moves every element of Hens(D) by less than 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_map_sub_lt_one_of_mem_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L3). An isometric g that moves the ring R of a regular local chart C and each a_i, with |a_i| ≤ 1, by less than 1 moves every element of H(C, a) by less than 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.hensRestrict
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L3). A flow stable at C restricted to a ring endomorphism of H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.coe_hensRestrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L3). The restriction IsStableAt.hensRestrict acts as g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.comp_hensRestrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L3). Flows act on ball points: for g isometric, fixing k, stable at C, moving H(C, a) by less than 1 and each coordinate z_i by less than |z_i|, the composite of a ball point of H(C, a) with g is a ball point with the same bound on k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsAxisFamily.isBallPoint_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L3). Axis letters act on ball points: an isometric axis family of a non-tight family on the ring of a regular local chart C, fixing k, maps ball points of H(C, a′) to ball points by composition, for a′ in the closed unit ball moved by less than 1 at which C keeps the letter. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsBallPoint
       kind: definition
       status: proved
