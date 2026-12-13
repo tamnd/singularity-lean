@@ -12,6 +12,7 @@ Part (a) of item LC4b-iii of the proof of Statement C. Uniqueness of `Q`-adic di
 ## Main results
 
 * `Charts.qAdicDigit_sum_mul_pow`: an expansion with digits of degree below `deg Q` is the `Q`-adic expansion.
+* `Charts.IsKeyLink.natDegree_pos`, `Charts.IsKeyLink.absVal_digit_zero_eq`, `Charts.IsKeyLink.absVal_pow_eq`: the same facts for one key link.
 * `Charts.IsKeyChain.natDegree_pos`: every polynomial of a key chain has positive degree.
 * `Charts.IsKeyChain.absVal_digit_zero_eq`: the constant digit of `Q_{i+1}` along `Q_i` has the truncated value.
 * `Charts.IsKeyChain.absVal_pow_eq`: so has `Q_i(x)^d`.
@@ -138,30 +139,24 @@ theorem coeff_divByMonic_mem {A B : Polynomial (HahnSeries ℝ κ)} (hA : A.Moni
 
 end Coefficients
 
-namespace IsKeyChain
+namespace IsKeyLink
 
-variable {L : IntermediateField k (HahnSeries ℝ κ)} {x : HahnSeries ℝ κ} {n : ℕ}
-  {Q : Fin (n + 1) → Polynomial (HahnSeries ℝ κ)}
+variable {L : IntermediateField k (HahnSeries ℝ κ)} {x : HahnSeries ℝ κ}
+  {A B : Polynomial (HahnSeries ℝ κ)}
 
-/-- Every polynomial of a key chain has positive degree. -/
-theorem natDegree_pos (hQ : IsKeyChain L x n Q) (i : Fin (n + 1)) : 0 < (Q i).natDegree := by
-  induction i using Fin.induction with
-  | zero => rw [hQ.natDegree_zero]; exact one_pos
-  | succ i ih =>
-    refine Nat.pos_of_ne_zero fun h0 => ?_
-    have h := hQ.absVal_eval_lt i
-    rw [eq_one_of_monic_natDegree_zero (hQ.monic _) h0] at h
-    simp [qAdicAbs, qAdicDigit, one_modByMonic (hQ.monic _) ih] at h
+/-- The upper polynomial of a key link `A → B` of monic polynomials has positive degree: `B = 1` would have `|B(x)| = 1` equal to its truncated value. -/
+theorem natDegree_pos (hl : IsKeyLink L x A B) (hA : A.Monic) (hA1 : 0 < A.natDegree)
+    (hB : B.Monic) : 0 < B.natDegree := by
+  refine Nat.pos_of_ne_zero fun h0 => ?_
+  have h := hl.absVal_eval_lt
+  rw [eq_one_of_monic_natDegree_zero hB h0] at h
+  simp [qAdicAbs, qAdicDigit, one_modByMonic hA hA1] at h
 
-/-- The constant digit of `Q_{i+1}` along `Q_i` has the truncated value of `Q_{i+1}`. Otherwise the maximum sits at a digit `j + 1`, and dominance for `Q_{i+1} /ₘ Q_i` bounds it by `|Q_{i+1}(x) - digit_0(x)|`, which is below the truncated value by augmentation. -/
-theorem absVal_digit_zero_eq (hQ : IsKeyChain L x n Q) (i : Fin n) :
-    absVal ((qAdicDigit (Q i.castSucc) (Q i.succ) 0).eval x) =
-      qAdicAbs x (Q i.castSucc) (Q i.succ) := by
-  set A := Q i.castSucc
-  set B := Q i.succ
-  have hA : A.Monic := hQ.monic _
-  have hA1 : 0 < A.natDegree := hQ.natDegree_pos _
-  have hB1 : 0 < B.natDegree := hQ.natDegree_pos _
+/-- The constant digit of `B` along `A` has the truncated value of `B`, for a key link `A → B` of monic polynomials over `L`. Otherwise the maximum sits at a digit `j + 1`, and dominance for `B /ₘ A` bounds it by `|B(x) - digit_0(x)|`, which is below the truncated value by augmentation. -/
+theorem absVal_digit_zero_eq (hl : IsKeyLink L x A B) (hA : A.Monic) (hA1 : 0 < A.natDegree)
+    (hB : B.Monic) (hAL : ∀ j, A.coeff j ∈ L) (hBL : ∀ j, B.coeff j ∈ L) :
+    absVal ((qAdicDigit A B 0).eval x) = qAdicAbs x A B := by
+  have hB1 : 0 < B.natDegree := hl.natDegree_pos hA hA1 hB
   have hle := absVal_digit_mul_le_qAdicAbs (x := x) hA hA1 B 0
   rw [pow_zero, mul_one] at hle
   refine le_antisymm hle (not_lt.1 fun hlt => ?_)
@@ -172,15 +167,14 @@ theorem absVal_digit_zero_eq (hQ : IsKeyChain L x n Q) (i : Fin n) :
     exact lt_irrefl _ hlt
   | succ j =>
     have hRdeg : (B /ₘ A).natDegree < B.natDegree := by rw [natDegree_divByMonic _ hA]; omega
-    have hRdom := hQ.absVal_eval_eq i _
-      (coeff_divByMonic_mem hA (hQ.coeff_mem _) (hQ.coeff_mem _)) hRdeg
+    have hRdom := hl.absVal_eval_eq _ (coeff_divByMonic_mem hA hAL hBL) hRdeg
     have hle2 := absVal_digit_mul_le_qAdicAbs (x := x) hA hA1 (B /ₘ A) j
     have hAR : A * (B /ₘ A) = B - qAdicDigit A B 0 := by
       rw [qAdicDigit_zero]
       linear_combination modByMonic_add_div B A
     have hlt2 : absVal ((A * (B /ₘ A)).eval x) < qAdicAbs x A B := by
       rw [hAR, eval_sub]
-      exact absVal.map_sub_lt (hQ.absVal_eval_lt i) hlt
+      exact absVal.map_sub_lt (hl.absVal_eval_lt) hlt
     rw [eval_mul, map_mul, hRdom] at hlt2
     have h3 : qAdicAbs x A B ≤ absVal (A.eval x) * qAdicAbs x A (B /ₘ A) := by
       rw [hj, qAdicDigit_succ hA, pow_succ]
@@ -189,17 +183,12 @@ theorem absVal_digit_zero_eq (hQ : IsKeyChain L x n Q) (i : Fin n) :
         _ ≤ _ := by gcongr
     exact lt_irrefl _ (h3.trans_lt hlt2)
 
-/-- With `d = deg Q_{i+1} / deg Q_i`, the power `|Q_i(x)|^d` is the truncated value of `Q_{i+1}`. The top digit is `1`, digits past `d` vanish, and a maximum at a digit below `d` is bounded by `|Q_{i+1}(x) - Q_i(x)^d|` through dominance for `Q_{i+1} - Q_i^d`, whose digits are those of `Q_{i+1}` below `d`. -/
-theorem absVal_pow_eq (hQ : IsKeyChain L x n Q) (i : Fin n) :
-    absVal ((Q i.castSucc).eval x) ^ ((Q i.succ).natDegree / (Q i.castSucc).natDegree) =
-      qAdicAbs x (Q i.castSucc) (Q i.succ) := by
-  set A := Q i.castSucc
-  set B := Q i.succ
-  have hA : A.Monic := hQ.monic _
-  have hB : B.Monic := hQ.monic _
-  have hA1 : 0 < A.natDegree := hQ.natDegree_pos _
-  have hB1 : 0 < B.natDegree := hQ.natDegree_pos _
-  obtain ⟨d, hd⟩ := hQ.natDegree_dvd i
+/-- With `d = deg B / deg A`, the power `|A(x)|^d` is the truncated value of `B`, for a key link `A → B` of monic polynomials over `L`. The top digit is `1`, digits past `d` vanish, and a maximum at a digit below `d` is bounded by `|B(x) - A(x)^d|` through dominance for `B - A^d`, whose digits are those of `B` below `d`. -/
+theorem absVal_pow_eq (hl : IsKeyLink L x A B) (hA : A.Monic) (hA1 : 0 < A.natDegree)
+    (hB : B.Monic) (hAL : ∀ j, A.coeff j ∈ L) (hBL : ∀ j, B.coeff j ∈ L) :
+    absVal (A.eval x) ^ (B.natDegree / A.natDegree) = qAdicAbs x A B := by
+  have hB1 : 0 < B.natDegree := hl.natDegree_pos hA hA1 hB
+  obtain ⟨d, hd⟩ := hl.natDegree_dvd
   have hdA : d * A.natDegree = B.natDegree := by rw [hd, mul_comm]
   rw [show B.natDegree / A.natDegree = d by rw [hd, Nat.mul_div_cancel_left _ hA1]]
   have htop := qAdicDigit_eq_one hA hA1 hB hdA
@@ -224,17 +213,43 @@ theorem absVal_pow_eq (hQ : IsKeyChain L x n Q) (i : Fin n) :
         exact natDegree_lt_natDegree hS0 (degree_sub_pow_lt hA hB hdA)
     have hSL : ∀ t, (B - A ^ d).coeff t ∈ L := fun t => by
       rw [coeff_sub]
-      exact sub_mem (hQ.coeff_mem _ t)
-        (coeff_mem_of_lifts_algebraMap (pow_mem (lifts_algebraMap_of_coeff_mem (hQ.coeff_mem _)) d) t)
+      exact sub_mem (hBL t) (coeff_mem_of_lifts_algebraMap (pow_mem (lifts_algebraMap_of_coeff_mem hAL) d) t)
     have hle2 := absVal_digit_mul_le_qAdicAbs (x := x) hA hA1 (B - A ^ d) j
-    rw [hSdig, ← hj, ← hQ.absVal_eval_eq i _ hSL hSdeg, eval_sub, eval_pow] at hle2
+    rw [hSdig, ← hj, ← hl.absVal_eval_eq _ hSL hSdeg, eval_sub, eval_pow] at hle2
     exact lt_irrefl _ (hle2.trans_lt
-      (absVal.map_sub_lt (hQ.absVal_eval_lt i) (by rwa [map_pow])))
+      (absVal.map_sub_lt (hl.absVal_eval_lt) (by rwa [map_pow])))
   · rw [hj, htop, eval_one, map_one, one_mul] at hlt
     exact lt_irrefl _ hlt
   · have h0 : qAdicDigit A B j = 0 := qAdicDigit_eq_zero_of_lt hA (by rw [← hdA]; nlinarith)
     rw [hj, h0, eval_zero, map_zero, zero_mul] at hlt
     exact not_lt.2 zero_le hlt
+
+end IsKeyLink
+
+namespace IsKeyChain
+
+variable {L : IntermediateField k (HahnSeries ℝ κ)} {x : HahnSeries ℝ κ} {n : ℕ}
+  {Q : Fin (n + 1) → Polynomial (HahnSeries ℝ κ)}
+
+/-- Every polynomial of a key chain has positive degree. -/
+theorem natDegree_pos (hQ : IsKeyChain L x n Q) (i : Fin (n + 1)) : 0 < (Q i).natDegree := by
+  induction i using Fin.induction with
+  | zero => rw [hQ.natDegree_zero]; exact one_pos
+  | succ i ih => exact (hQ.isKeyLink i).natDegree_pos (hQ.monic _) ih (hQ.monic _)
+
+/-- The constant digit of `Q_{i+1}` along `Q_i` has the truncated value of `Q_{i+1}`. -/
+theorem absVal_digit_zero_eq (hQ : IsKeyChain L x n Q) (i : Fin n) :
+    absVal ((qAdicDigit (Q i.castSucc) (Q i.succ) 0).eval x) =
+      qAdicAbs x (Q i.castSucc) (Q i.succ) :=
+  (hQ.isKeyLink i).absVal_digit_zero_eq (hQ.monic _) (hQ.natDegree_pos _) (hQ.monic _)
+    (hQ.coeff_mem _) (hQ.coeff_mem _)
+
+/-- With `d = deg Q_{i+1} / deg Q_i`, the power `|Q_i(x)|^d` is the truncated value of `Q_{i+1}`. -/
+theorem absVal_pow_eq (hQ : IsKeyChain L x n Q) (i : Fin n) :
+    absVal ((Q i.castSucc).eval x) ^ ((Q i.succ).natDegree / (Q i.castSucc).natDegree) =
+      qAdicAbs x (Q i.castSucc) (Q i.succ) :=
+  (hQ.isKeyLink i).absVal_pow_eq (hQ.monic _) (hQ.natDegree_pos _) (hQ.monic _)
+    (hQ.coeff_mem _) (hQ.coeff_mem _)
 
 end IsKeyChain
 
