@@ -111737,3 +111737,15 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-i). A coefficient base of (L, a): an algebraically closed subfield κ₀ of κ that contains every coefficient of every element of L and of every a_i, with κ of infinite transcendence degree over κ₀. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isRingPBasis_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-2: over a perfect field of characteristic p the variables are a p-basis of the power series ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsAbsolutePBasis.add_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-2: a p-basis of a field stays a p-basis after adding p-th powers to its members. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isAbsolutePBasis_C_add_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-2: over a perfect field of characteristic p the elements c_i + X_i are a p-basis of the fraction field of the power series ring, for every c. Axioms: propext, Classical.choice, Quot.sound.'
