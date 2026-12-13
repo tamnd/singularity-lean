@@ -111585,6 +111585,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: if the constant term of F is a unit and every term of F is at most v(F_0), then F has an inverse of finite norm whose norm is the inverse of v(F_0), and the norm of F is v(F_0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussSeries.term_le_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1, P4 for G(A) (Proposition 11.4.1), Criterion B: Lemma 14.8 of the reference proof, division: if G F = H, every term of G at radius r is at most v(G_0) > 0 and every term of H is at most c, then every term of F is at most c / v(G_0), for a nonarchimedean seminorm. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.CriterionB.StalkData
+      kind: structure
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1, P4 for G(A) (Proposition 11.4.1), Criterion B: the stalk data of a normalized blowup along (z_i): some z_j divides every z_i, the stalk is birational over the base, and every element is e / u with u a unit and e, u integral over R[z_i / z_j]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.CriterionB.exists_pow_mul_eq_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1, P4 for G(A) (Proposition 11.4.1), Criterion B: an element of R[z_i / z_j] lies in R after multiplying by any large enough power of z_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.CriterionB.exists_eq_algebraMap_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1, P4 for G(A) (Proposition 11.4.1), Criterion B: an element integral over an integrally closed domain R that is a fraction of R lies in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.CriterionB.exists_pow_mul_eq_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1, P4 for G(A) (Proposition 11.4.1), Criterion B: the normality step: an element integral over R[z_i / z_j] lies in R after multiplying by a power of z_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.CriterionB.seminorm_isUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1, P4 for G(A) (Proposition 11.4.1), Criterion B: a seminorm at most 1 takes the value 1 at a unit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.CriterionB.term_le_one_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1, P4 for G(A) (Proposition 11.4.1), Criterion B: Lemma 14.8 of the reference proof: if the rescaled terms of psi are at most 1 on R and at most v(z_j) on the z_i, they are at most 1 on every element integral over R[z_i / z_j]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.CriterionB.term_le_one_of_stalkData
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1, P4 for G(A) (Proposition 11.4.1), Criterion B: Lemma 14.8 of the reference proof, local form: if the rescaled terms of psi are at most 1 on R and at most v(z_j) on the z_i, they are at most 1 on the whole stalk. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.isGaussTuple_gaussCoord
       kind: theorem
       status: proved
