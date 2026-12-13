@@ -106342,6 +106342,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball ratio of a principal stable ideal: if I is stable with I_z = (g) at the centre z of a point w of the link and an iterated coefficient of f in I_z of positive order along flows of radius 1 is not bounded at w by any c < |I|_w, then g is nonzero, the coefficients of g are multiples of g, f lies in (g), and the coefficient is g times a unit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.isBoundaryMonomialAt_of_algebraMap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, the cube coordinates as boundary monomials: being a boundary monomial at z depends only on the image of the germ in the function field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsBoundaryMonomialAt.blowupFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, the cube coordinates as boundary monomials: boundary monomials pull back to boundary monomials along the frame on a normalized blowup, through its witness map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsBoundaryMonomialAt.restrictOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, the cube coordinates as boundary monomials: boundary monomials pull back to boundary monomials on a torus stable open set, through the witness map of the restriction. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.regionCoord
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, the cube coordinates as boundary monomials: the coordinate t_v as an element of the function field of the cube region frame. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isBoundaryMonomialAt_regionFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, the cube coordinates as boundary monomials: on the cube region frame every germ whose image in the function field is t_v is a boundary monomial. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.sum_filter_mem_of_coeff
       kind: theorem
       status: proved
