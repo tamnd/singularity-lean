@@ -91,12 +91,12 @@ theorem joinFun_monomial (x : σ →₀ ℕ) (y : τ →₀ ℕ) (r : R) :
   rw [coeff_joinFun, coeff_monomial, coeff_monomial]
   by_cases hy : (sumFinsuppEquivProdFinsupp E).2 = y
   · by_cases hx : (sumFinsuppEquivProdFinsupp E).1 = x
-    · rw [if_pos hy, coeff_monomial, if_pos hx, if_pos]
+    · rw [ite_eq_left hy, coeff_monomial, ite_eq_left hx, ite_eq_left]
       rw [← hx, ← hy, Prod.mk.eta, Equiv.symm_apply_apply]
-    · rw [if_pos hy, coeff_monomial, if_neg hx, if_neg]
+    · rw [ite_eq_left hy, coeff_monomial, ite_eq_right hx, ite_eq_right]
       rintro rfl
       simp at hx
-  · rw [if_neg hy, map_zero, if_neg]
+  · rw [ite_eq_right hy, map_zero, ite_eq_right]
     rintro rfl
     simp at hy
 
@@ -154,11 +154,13 @@ theorem joinAlgHom_C (r : R) : joinAlgHom σ τ R (C (C r)) = C r := by
 theorem joinAlgHom_C_X (i : σ) : joinAlgHom σ τ R (C (X i)) = X (Sum.inl i) := by
   rw [← monomial_zero_eq_C_apply, X, joinAlgHom_monomial, X]
   congr 1
-  ext (j | j) <;> simp [Finsupp.single_apply]
+  ext (j | j)
+  simp
 
 theorem joinAlgHom_X (j : τ) : joinAlgHom σ τ R (X j) = X (Sum.inr j) := by
   rw [X, ← monomial_zero_one (σ := σ), joinAlgHom_monomial, X]
   congr 1
-  ext (i | i) <;> simp [Finsupp.single_apply]
+  ext (i | i)
+  simp
 
 end Singularity.Algebra
