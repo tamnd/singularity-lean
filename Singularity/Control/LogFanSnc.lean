@@ -42,6 +42,7 @@ theorem LogFanData.span_stalkMono_eq_span_singleton (z : W) {n : ℕ}
   refine le_antisymm (Ideal.span_le.2 ?_) (Ideal.span_mono (Set.singleton_subset_iff.2 ⟨i, rfl⟩))
   rintro _ ⟨j, rfl⟩
   obtain ⟨d, e⟩ : ∃ d, q j = q i + d := ⟨⟨_, hi j⟩, Subtype.ext (by simp)⟩
+  change D.stalkMono z (q j) ∈ Ideal.span {D.stalkMono z (q i)}
   rw [e]
   simp only [LogFanData.stalkMono, ofAdd_add, map_mul]
   exact Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _)
