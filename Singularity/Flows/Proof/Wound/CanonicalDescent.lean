@@ -70,7 +70,7 @@ theorem BoundedTotalDegree.image_map (T : κ →+* L) {J : Set (MvPolynomial (Fi
   obtain ⟨N, hN⟩ := hJ
   refine ⟨N, ?_⟩
   rintro _ ⟨G, hG, rfl⟩
-  exact (MvPolynomial.totalDegree_map_le T G).trans (hN G hG)
+  exact (totalDegree_map_le T G).trans (hN G hG)
 
 /-- A matrix stabilizes the image of `T(J)` under `T'` exactly when it stabilizes the image of `J`
 under `T' ∘ T`. -/
@@ -167,15 +167,15 @@ theorem exists_isCanonicalCurve_of_not_isWound {p : ℕ} [Fact p.Prime] [CharP �
   · intro h1
     apply hγ'.ne_one
     rw [← hγ, h1, Matrix.map_one _ (Polynomial.map_zero ι) (Polynomial.map_one ι)]
-  · rw [map_one, ← hco]
+  · rw [← hco, map_one ι]
     exact hγ'.pivot_coeff
-  · rw [map_zero, ← hco]
+  · rw [← hco, map_zero ι]
     exact hγ'.pivot_min a l h hk
   -- the twist, through an extension of `T₂` to the separable closures
   intro E _ T₁ T₂ A h₁ hA hd hc i
   obtain ⟨T₁', hT₁', hT₁ι⟩ := h₁
   set ιE := algebraMap E (SeparableClosure E)
-  letI : Algebra κ (SeparableClosure E) := (ιE.comp T₂).toAlgebra
+  let _ : Algebra κ (SeparableClosure E) := (ιE.comp T₂).toAlgebra
   set f : K →ₐ[κ] SeparableClosure E := IsSepClosed.lift
   have hT₂ι : ∀ x, (f : K →+* SeparableClosure E) (ι x) = ιE (T₂ x) := fun x => f.commutes x
   have hcK : Carries T₁' (f : K →+* SeparableClosure E) (MvPolynomial.map ι '' J) (A.map ιE) := by
@@ -218,7 +218,7 @@ theorem exists_isAdditiveCurve_of_not_isWound {p : ℕ} [Fact p.Prime] [CharP κ
     {J : Set (MvPolynomial (Fin m) κ)} (hJ : BoundedTotalDegree J) (hW : ¬ IsWound J) :
     ∃ δ : Matrix (Fin m) (Fin m) κ[X], IsLowerUnitriangular δ ∧ Stabilizes C J δ ∧
       IsAdditiveCurve δ ∧ δ.map constantCoeff = 1 ∧ δ ≠ 1 := by
-  obtain ⟨γ, -, -, hγ⟩ := exists_isCanonicalCurve_of_not_isWound (p := p) hJ hW
+  obtain ⟨γ, _, _, hγ⟩ := exists_isCanonicalCurve_of_not_isWound (p := p) hJ hW
   exact ⟨γ, hγ.lowerUnitriangular, hγ.stabilizes, hγ.additive,
     by rw [← coeffMatrix_zero_eq, hγ.constantCoeff], hγ.ne_one⟩
 
