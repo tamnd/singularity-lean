@@ -113729,3 +113729,83 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-1: for two restricted series lifts of the action of a curve setting, one is not uniformly small if and only if the other is not. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ambientMap
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). The isomorphism Q : L ≃ L'' of subfields over k read on Ω: x ↦ Q(x) for x ∈ L and 0 outside L.'
+    - name: Singularity.Charts.ambientMap_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). On an element f of L, ambientMap Q is Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ambientMap_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). For x ∈ L, ambientMap Q x is Q applied to x read in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ofAmbient_ambientMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). The value of ambientMap Q, read back in L'', is Q applied to the reading of x in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ambientMap_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). ambientMap Q sends 1 to 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ambientMap_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). For x ∈ L, ambientMap Q x = 0 exactly when x = 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ambientMap_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). ambientMap Q is multiplicative on quotients of elements of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ambientMap_val_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). On L, ambientMap Q agrees with the k-algebra map L → Ω induced by Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Chart.mapEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). The chart Q(C): its model is the image under Q of the part of the model of C in L, its coordinates are Q(z), Q(y), Q(w), and r, c, s are those of C.'
+    - name: Singularity.Charts.Chart.coord_mapEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). The coordinates of Q(C) are the images under Q of those of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Chart.normalizer_mapEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). The normalizers of Q(C) are the images under Q of those of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Chart.mem_model_mapEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). When the model of C lies in L, the model of Q(C) is the image of the model of C under Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Chart.ring_subset_of_model_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). When the model of C lies in L, so does the ring of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_ambientMap_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). If Q moves s by less than 1 and |s| = 1, then |Q(s)| = 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_ambientMap_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). If the model A of C lies in L with |a| ≤ 1 on A and Q moves each element of A by less than 1, then Q moves each element a/s of the ring of C by less than 1, from Q(a)/Q(s) - a/s = ((Q(a) - a)s - a(Q(s) - s))/(Q(s)s). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_ambientMap_lt_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). Under the same hypotheses, |Q(f)| < 1 exactly when |f| < 1, for f in the ring of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_ambientMap_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). Under the same hypotheses, |Q(f)| ≤ 1 for f in the ring of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.residue_ambientMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). Under the same hypotheses, Q keeps the residue of each element of the ring of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Chart.mem_ring_mapEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). Under the same hypotheses, the ring of Q(C) is the image of the ring of C under Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Chart.ambientMap_mem_ring_mapEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). Under the same hypotheses, Q maps the ring of C into the ring of Q(C). Axioms: propext, Classical.choice, Quot.sound.'
