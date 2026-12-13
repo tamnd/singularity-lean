@@ -123763,6 +123763,58 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the isometric k-automorphism made by ofSmulEq carries the first point over k to the second, `smulPt_ofSmulEq` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.toIsoPoint_isResOverK
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): a point over k, as a point of ring form, is residually over k, `toIsoPoint_isResOverK` in Singularity/Charts/Letter/System/ClassOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.PointClassOver.coe_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): an isometric k-automorphism acts on a class over k through its isometry, `PointClassOver.coe_smul` in Singularity/Charts/Letter/System/ClassOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.GradedEmbedding.coe_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): an isometric k-automorphism acts on a graded class over k through its isometry, `GradedEmbedding.coe_smul` in Singularity/Charts/Letter/System/ClassOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.PointClassOver.toKClass
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): a class over k as a class residually over k, `PointClassOver.toKClass` in Singularity/Charts/Letter/System/ClassOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.GradedEmbedding.toKGraded
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): a graded class over k as a graded class residually over k, `GradedEmbedding.toKGraded` in Singularity/Charts/Letter/System/ClassOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.PointClassOver.toKClass_injective
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the map from classes over k to classes residually over k is injective, `PointClassOver.toKClass_injective` in Singularity/Charts/Letter/System/ClassOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.GradedEmbedding.toKGraded_injective
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the map from graded classes over k to graded classes residually over k is injective, `GradedEmbedding.toKGraded_injective` in Singularity/Charts/Letter/System/ClassOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.PointClassOver.toKClass_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the map from classes over k to classes residually over k commutes with the actions, `PointClassOver.toKClass_smul` in Singularity/Charts/Letter/System/ClassOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.GradedEmbedding.toKGraded_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the map from graded classes over k to graded classes residually over k commutes with the actions, `GradedEmbedding.toKGraded_smul` in Singularity/Charts/Letter/System/ClassOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.residueFieldOver
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the residue field of a point P over k: the residues of the values of P of absolute value at most 1, an intermediate field of kappa / k, `residueFieldOver` in Singularity/Charts/Letter/System/ClassOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_residueFieldOver
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): membership in the residue field of a point over k, `mem_residueFieldOver` in Singularity/Charts/Letter/System/ClassOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coe_residueFieldOver
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the residue field of a point over k as a set, `coe_residueFieldOver` in Singularity/Charts/Letter/System/ClassOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.toSubfield_residueFieldOver
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the residue field of a point over k is the residue field of the point in ring form, `toSubfield_residueFieldOver` in Singularity/Charts/Letter/System/ClassOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.BallTube.noBall
       kind: definition
       status: proved
