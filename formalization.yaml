@@ -100026,6 +100026,194 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: given NagataBirationalLocalN1 n, for a normal Nagata domain R with n = 0, x = r / d in its field of fractions and a localization of R[x] at nonzero elements whose maximal ideals come from maximal ideals of R[x] containing some x - a with a in R, the localization is N-1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsoPoint.IsResOverK
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: A point of L is residually over k: residue (P c) = c for c in k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsoPoint.absVal_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: A point takes absolute value 1 on the nonzero elements of k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsoPoint.absVal_algebraMap_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: A point takes absolute value at most 1 on k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsoPoint.isResOverK_incl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The inclusion of L is residually over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HasSameLeadingTerms.isResOverK
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: A point with the leading terms of a point residually over k is residually over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HasSameLeadingTerms.isResOverK_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: Points with the same leading terms are residually over k together. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.kIso
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The isometries of Ω whose residue map fixes k, a subgroup of the isometry group. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_kIso
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: Membership in the isometries over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.gradedTrivialIso_le_kIso
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: Graded-trivial isometries are isometries over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.kRes
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The residue map of an isometry over k, a group hom to the automorphisms of κ over k (the res field of the move system). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.kRes_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The residue map over k is the residue map of the isometry. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsoPoint.IsResOverK.smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: An isometry over k keeps the points residually over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsoPoint.exists_mem_kIso_smul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: When Ω is large over k and trdeg_k L ≤ ℵ₀, two points residually over k differ by an isometry over k: extend both to isometric automorphisms and compose. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.KClass
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The classes of the points residually over k, a sub-action of the isometries over k on point classes (the classes of the move system). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_kClass
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: Membership in the classes residually over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.incl_cls_mem_kClass
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The class of the inclusion is residually over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.KClass.exists_smul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The classes residually over k form one orbit of the isometries over k (the trans field of the move system). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.gradedSetoid
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The relation of having the same leading terms on the points of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.GradedClass
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The graded classes of L: points modulo the same leading terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsoPoint.gcls
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The graded class of a point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsoPoint.gcls_eq_gcls
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: Two points have the same graded class iff they have the same leading terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.GradedClass.instMulAction
+      kind: instance
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The isometries act on graded classes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isometryGroup_smul_gcls
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The action on graded classes is by composition on representatives. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PointClass.grade
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The graded class of a point class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PointClass.grade_cls
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The graded class of the class of a point is its graded class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PointClass.grade_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The graded class map commutes with the isometries. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.KGraded
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The graded classes of the points residually over k (the graded data of the move system). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_kGraded
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: Membership in the graded classes residually over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.kGrade
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The grade of a class residually over k (the grade field of the move system). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coe_kGrade
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The grade of a class residually over k is its graded class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.kGrade_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The grade commutes with the isometries over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.pointResidueField_le_of_hasSameLeadingTerms
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: A point with the leading terms of P contains the residue field of P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.pointResidueField_eq_of_hasSameLeadingTerms
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: Points with the same leading terms have the same residue field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.residueAut_mem_pointResidueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: An isometry maps the residue field of P into the residue field of g • P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.residueAut_apply_of_hasSameLeadingTerms
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: An isometry keeping the leading terms of P fixes the residue field of P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.gradedResidueField
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The residue field of a graded class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.kDefField
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The defining field of a graded class residually over k: the residue field of a representative, a field over k (the defField field of the move system). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_kDefField_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The defining field of the graded class of P is the residue field of P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.kDefField_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The isometries over k move defining fields along their action. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.kRes_fix
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The stabilizer of a graded class fixes its defining field (the res_fix field of the move system). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.kGp
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The graded-trivial isometries over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_kGp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: Membership in the graded-trivial isometries over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.kGp_normal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: The graded-trivial isometries over k form a normal subgroup. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.kGp_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: Graded-trivial isometries have trivial residue map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.kGp_grade
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: Graded-trivial isometries fix every graded class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.kGp_trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: Two classes residually over k with the same grade differ by a graded-trivial isometry over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.kLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-5a). Points residually over k: An automorphism of κ over k fixing the defining field of the grade of y is the residue map of an isometry over k fixing y (the lift field of the move system). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.NagataBirationalLocalN1.module_finite_of_monic_aeval_mem
       kind: theorem
       status: proved
