@@ -114665,3 +114665,15 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P 21a (stable log resolutions and partial principalization): a stable log resolution of an ideal sheaf J on a frame, given by a normalized blowup along a stable ideal I on which the inverse image of J is invertible, whose boundary is snc above the points where J is a boundary ideal, and which is an isomorphism over every open set that misses J and where the boundary is snc.'
+    - name: Singularity.Polydisc.hasIntegralCoeffs_map_iff_of_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-0): an isometric embedding keeps and reflects integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.BigIsometricExtension.exists_ringHom_of_isometric
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-0): every valued field Q with an isometric embedding of P embeds isometrically over P into a big isometric extension of (P, w) containing a given one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.exists_bigIsometricExtension_ringHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-0): for a large valued field P, every valued field Q with an isometric embedding of P embeds isometrically over P into a big isometric extension of (P, w). The axioms are propext, Classical.choice and Quot.sound.'
