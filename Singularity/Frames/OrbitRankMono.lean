@@ -11,7 +11,7 @@ import Singularity.Statements.Codim
 
 Let `A` be a link frame and `θ`, `θ'` two families of flows such that every flow of `θ` is a flow of `θ'`. A closed subset that is invariant under `θ'` is invariant under `θ`, so the invariant hull `Y_z` for `θ` lies in the one for `θ'`. The orbit dimension and the orbit rank of Definition 11.1.10 of Volume 10 of the handbook can therefore only grow when flows are added, and the codimension can only drop. This is item PC.9c-1 of the plan for Statement P (issue #1432), the first step of the codimension drop in Question 11.4.6, step 3.
 
-The codimension `codimWith A θ z = max(0, trdeg_k K - ω_θ(z))` is the codimension of Definition 11.1.10 computed with the flows `θ` in place of the chain of `A`. For the chain of `A` it is `codim A z`, the quantity that the clause `CodimLEAt` bounds at the centre of a point of the link.
+The codimension `codimWith A θ z = max(0, trdeg_k K - ω_θ(z))` is the codimension of Definition 11.1.10 computed with the flows `θ` in place of the chain of `A`. For the chain of `A` it is `codim A z`, the codimension of Definition 11.1.10 at `z`. The clause `CodimLEAt` measures the codimension at a point of the link by scaled expansions at its centre (`Statements/LinkCodim.lean`), and is not this quantity.
 
 ## Main definitions
 

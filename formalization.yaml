@@ -101249,10 +101249,30 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, local codimension: the local codimension codLoc(z) = max(0, trdeg_k K - omega_loc(z)) for the chain of the frame. Statement change approved by the user.'
+    - name: Singularity.LinkFrame.level
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), definition W of the codimension at link points: the level N_i = ceiling of -log Lambda_i of the flow theta_i of the chain. Statement change approved by the user.'
+    - name: Singularity.LinkFrame.scaledExpansion
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), definition W of the codimension at link points: the scaled expansion of f along the torus and the chain, the chain variable i weighted by a^(N_i) and the torus variables unweighted. Statement change approved by the user.'
+    - name: Singularity.LinkFrame.normalizedExpansion
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), definition W of the codimension at link points: the normalized scaled expansion n^(-1) Theta(n u) of germs n and u at z. Statement change approved by the user.'
+    - name: Singularity.LinkFrame.IsUnitSeriesAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), definition W of the codimension at link points: every coefficient of a series lies in the local ring at z and some coefficient is a unit there. Statement change approved by the user.'
+    - name: Singularity.LinkFrame.ResidueIndep
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), definition W of the codimension at link points: the reductions modulo the maximal ideal at z of the quotients F_i / G_i are algebraically independent over the residue field, stated without residue fields. Statement change approved by the user.'
     - name: Singularity.LinkFrame.CodimLEAt
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.0: the codimension of a link frame at a point w of its link is at most m: the codimension cod_c(z) = max(0, trdeg_k K - omega_c(z)) of Definition 11.1.10 at the centre z of w is at most m. CodimLE asks it at every point of the link. Statement change approved by the user.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), definition W: the codimension of a link frame at a point w of its link is at most m: at the centre z of w there are rho with trdeg_k K <= rho + m and pairs of boundary monomials times germs whose normalized scaled expansions have coefficients in the local ring at z, one a unit, with quotients whose reductions are algebraically independent over the residue field. CodimLE asks it at every point of the link. Statement change approved by the user.'
     - name: Singularity.LinkFrame.CodimLE
       kind: definition
       status: proved
@@ -101336,7 +101356,7 @@ status:
     - name: Singularity.LinkFrame.codimLE_trdeg
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: a frame with a torus expansion has codimension at most trdeg_k K at every point of its link, since cod_c(z) <= trdeg_k K.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: a frame with a torus expansion has codimension at most trdeg_k K at every point of its link, with no witnesses at the centre.'
     - name: Singularity.LinkFrame.chainConditions_of_isTrivial
       kind: theorem
       status: proved
