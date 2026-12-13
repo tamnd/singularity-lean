@@ -109697,6 +109697,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (dense form of the Hensel frame residual, route A). Every z_i lies in the henselization of F if and only if every z_i is a limit of elements of F and z has a separating Jacobian over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Marking
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). A marking of a datum: a finite set of translation indices with a floor rho_l for each translation. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsMarkedFlatDatum
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). A marked datum: a datum of C flat with 0 < rho_l <= cap(alpha_l) and alpha_l norm-nonincreasing at rho_l for every marked l. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsMarkedFlatSolution
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). A marked solution: a solution of C flat with rho_l <= c_{l(l)} for every marked translation. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Marking.empty
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). The empty marking. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.isMarkedFlatDatum_empty_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). With the empty marking, a marked datum is exactly a datum of C flat. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.isMarkedFlatSolution_empty_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). With the empty marking, a marked solution is exactly a solution of C flat. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsSolution.isMarkedFlatSolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). A full solution, with visibility (3c), of a marked datum is a marked solution, by Lemma 21.1.8(a) below the cap. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.MarkedFlatUpToCorank
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). The marked induction statement (I_c): every marked datum of C flat whose field K(a) has corank at most c has a marked solution. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.MarkedFlatPushStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). The marked push step: marked (I_c) gives marked (I_{c+1}) for every c. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.stableChartFlatWith_of_markedFlatUpToCorank
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). Marked (I_c) for every c gives C flat, through the empty marking. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.markedFlatUpToCorank_of_pushStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). The base case (I_0) and the marked push step give (I_c) for every c. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ChainDom
       kind: definition
       status: proved
