@@ -112225,3 +112225,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the residue field of the large field of a curve setting is perfect. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.coeffKernel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3a: the polynomials over a field with support in a finite set B whose coefficients are killed by a coefficient matrix c, that is with sum over beta in B of G_beta c_beta,s = 0 for every s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.mem_spanMap_coeffKernel
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3a: the kernel of a coefficient matrix extends by scalars: a polynomial over a larger ring R with support in B whose coefficients are killed by the image of c lies in the R-span of the image of the kernel over the field. Axioms: propext, Classical.choice, Quot.sound.'
