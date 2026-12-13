@@ -112466,6 +112466,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). The descent from a pin shape: a solution of C flat for a pin shape of a marked datum D gives a tight-flat solution of D with new variables (z, u), once clauses (3b) and (3c) hold at each pin. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.visible_of_isMonomial_isTightWitness
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4c). Clause (3c) from a monomial witness: in a regular local chart, for a ring map with constant coefficient the identity, norm-nonincreasing at rho, a monomial witness of tightness at rho and a v with |v| = rho give e at least 1 with |v^e coeff_e(f)| = 1 for some f in R, or |v^e coeff_e(z_j) / z_j| = 1 for some j. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsTightFlatDatum.exists_isTightWitness
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4c). In a tight-flat datum, a marked translation whose floor is below its cap is tight at the floor, so it has a nonzero witness of tightness at the floor in K. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsPinShape.pin_visible
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4c). Clause (3c) at a pin: for a tight-flat datum D, a pin shape D2 of D and a solution of C flat for D2, if a witness of tightness of each marked translation below its cap at its floor lies in the set Psi of D2, then every extension of the translation to K(z, u) that fixes (z, u), rescaled by its own z_i, satisfies clause (3c). No condition c = 0 on the chart is needed. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ChainDom
       kind: definition
       status: proved
