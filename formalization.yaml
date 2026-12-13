@@ -112585,6 +112585,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 2 (C4-5): at the displacement of a point x bounded and close to the inclusion, the point on K'' is x on K''.'
+    - name: Singularity.Polydisc.hasValueAt_symm_of_subst_map_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 3 (C4-6): values of a right inverse: for series sigma and sigma'' with integral coefficients and no constant terms and an isometry phi with left inverse psi such that sigma(phi(sigma''(psi(F)))) = F, if sigma takes the value phi(delta) at delta'' then sigma'' takes the value psi(delta'') at delta.'
+    - name: Singularity.Arc.GenericFrameSetting.hasValueAt_inverse_point
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 3 (C4-6): the inverse point of a transport: for a pair (tau, sigma) induced by an isometry h and the right inverse sigma'' of exists_inverse_of_isInducedPair, sigma(delta'') = h(delta) gives sigma''(delta) = h^-1(delta'').'
+    - name: Singularity.Arc.GenericFrameSetting.valuation_sum_le_unitNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 3 (C4-6): the evaluation bound: for a point x bounded and close to the inclusion with displacement delta, bounded series c_beta with values e_beta at delta and g_beta in K, |sum_beta e_beta x(eta(g_beta))| is at most the sup norm of sum_beta base(c_beta) taylor(eta(g_beta)).'
     - name: Singularity.Charts.pointFun
       kind: definition
       status: proved
