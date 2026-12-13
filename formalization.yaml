@@ -110745,3 +110745,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item DL-1). Volume 10, Theorem 4.4.4 of the handbook (Ostrowski) over a henselization K^h in the big field: a finite extension M of K^h has [M : K^h] = p^nu e f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.keepTranslations
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (TR marked variant). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): the datum D with only the translations in a finite set Lambda kept, numbered in increasing order, and Psi enlarged by a finite set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsFlatDatum.keepTranslations
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (TR marked variant). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): keeping only some translations of a datum of C♭ and adding non-zero elements of K to Psi gives a datum of C♭. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.exists_isFlatSolution_of_keepTranslations_of_fields
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (TR marked variant). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): Lemma TR keeping the translations in a set Lambda. If D with only the translations in Lambda and Psi enlarged by integral models d_l of the other translations has a solution S_0 of C♭, then D has a solution of C♭ in which every kept translation sits at the variable of S_0 that carries it, with the same radius; the others sit at one new variable of tiny radius. Lemma TR with explicit hypotheses is the case Lambda empty. The axioms are propext, Classical.choice and Quot.sound.'
