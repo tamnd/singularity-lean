@@ -77,11 +77,11 @@ variable {F : FormalFlow L} {D : ℕ} {t : Fin D → HahnSeries ℝ κ} {θ : Ha
 theorem henselization_adjoinTuple_boundaryPush (hF : F.IsPolynomialModel t θ P) (hc : c < 1)
     (hu : IsGaussTuple L (fun _ : Fin 1 => u) fun _ => c) {μ : ι →₀ ℕ}
     (huw : MvPolynomial.aeval w (MvPolynomial.monomial μ (1 : L)) = u) :
-    henselization (adjoinTuple L w) =
-      henselization (adjoinTuple (hF.boundaryPush hc hu).fieldRange w) := by
+    henselization (Charts.adjoinTuple L w) =
+      henselization (Charts.adjoinTuple (hF.boundaryPush hc hu).fieldRange w) := by
   have hQ := hF.boundaryPush_spec hc hu
   have hle : ∀ M : IntermediateField k Ω,
-      adjoinTuple M (fun _ : Fin 1 => u) ≤ adjoinTuple M w := fun M =>
+      Charts.adjoinTuple M (fun _ : Fin 1 => u) ≤ Charts.adjoinTuple M w := fun M =>
     adjoinTuple_le_of (le_adjoinTuple M w) fun _ => huw ▸ aeval_monomial_mem_adjoinTuple M w μ
   exact henselization_adjoinTuple_eq_of_le
     ((le_henselizationField_push hF hc hu hQ).trans (henselizationField_mono (hle _)))
@@ -101,7 +101,7 @@ theorem exists_boundaryFlow {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ
     (huw : MvPolynomial.aeval w (MvPolynomial.monomial μ (1 : L)) = u) :
     ∃ g : Ω ≃+* Ω, IsIsometric g ∧ FixesGround k g ∧ (∀ f : L, g f = hF.boundaryPush hc hu f) ∧
       (∀ i, g (w i) = w i) ∧
-      g '' henselization (adjoinTuple L w) = henselization (adjoinTuple L w) := by
+      g '' henselization (Charts.adjoinTuple L w) = henselization (Charts.adjoinTuple L w) := by
   obtain ⟨g, hg, hgL, hgw⟩ := exists_isIsometric_of_isGaussTuple h0 h1 hL hw hr
     (hF.absVal_eval₂_boundaryPush hc hu hcr hw hμ huw)
   have hgL' : ∀ f : L, g f = hF.boundaryPush hc hu f := hgL
@@ -123,7 +123,7 @@ theorem exists_boundaryFlow_isGenericFlow {p : ℕ} [Fact p.Prime] [CharP k p] [
     {x : ι → Ω} {N : ℕ} {a : Fin N → Ω} {r : ι ⊕ Fin N → ℝ≥0}
     (hw : IsGaussTuple L (Sum.elim x a) r) (hr : ∀ i, 0 < r i) {μ : ι ⊕ Fin N →₀ ℕ}
     (hμ : μ ≠ 0) (huw : MvPolynomial.aeval (Sum.elim x a) (MvPolynomial.monomial μ (1 : L)) = u) :
-    ∃ g : Ω ≃+* Ω, IsIsometric g ∧ FixesGround k g ∧ IsGenericFlow G (adjoinTuple L x) a g ∧
+    ∃ g : Ω ≃+* Ω, IsIsometric g ∧ FixesGround k g ∧ IsGenericFlow G (Charts.adjoinTuple L x) a g ∧
       (∀ f : L, g f = hF.boundaryPush hc hu f) ∧ ∀ i, g (x i) = x i := by
   obtain ⟨g, hg, hgk, hgL, hgw, hH⟩ := hF.exists_boundaryFlow h0 h1 hL hc hu hcr hw hr hμ huw
   have hGg : G g := by
