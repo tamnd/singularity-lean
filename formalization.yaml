@@ -113021,3 +113021,55 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item L5-2). Generators: an isometric g that fixes a and maps A and v into H(C, a) maps the model of C into H(C, a) when the model lies in the Hensel closure of the local ring of k[A, v, a]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.abs_sum_mul_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.3, P4 for G(A) (Proposition 11.4.1): the pairing of an integer weight with a difference of radii is bounded by the sum of the absolute weights times the sup distance. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_finite_labelNet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.3, P4 for G(A) (Proposition 11.4.1): a bounded set of radii with a label of finitely many values has a finite net with the same labels, within a given bound for each weight of a finite set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_uniform_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.3, P4 for G(A) (Proposition 11.4.1): on a compact set, a property monotone in m < 1 that holds locally for some m < 1 holds everywhere for one m in (0, 1). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.boxRadii
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.3, P4 for G(A) (Proposition 11.4.1): the log radii given by r on the cube variables below i and by c on every other variable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.boxRadii_cube
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.3, P4 for G(A) (Proposition 11.4.1): the radii (r, c) are r on the cube variables below i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.boxRadii_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.3, P4 for G(A) (Proposition 11.4.1): the radii (r, c) are c off the cube variables below i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.boxRadii_bound
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.3, P4 for G(A) (Proposition 11.4.1): the radii (r, c) satisfy the bounds of a Gauss extension when r and c do. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.gaussExtOf
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.3, P4 for G(A) (Proposition 11.4.1): the Gauss extension of a point of the link of A to the link of a cube frame, with radii given on all variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.logCoordOf_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.3, P4 for G(A) (Proposition 11.4.1): the log coordinate of the Gauss extension at a variable of the frame is the given radius. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.cubeCoords_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.3, P4 for G(A) (Proposition 11.4.1): the cube coordinates of the Gauss extension with radii (r, c) are r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.gaussExtOf_mem_cubeLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.3, P4 for G(A) (Proposition 11.4.1): the Gauss extension lies in the cube link. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.gaussExtOf_isOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.3, P4 for G(A) (Proposition 11.4.1): the Gauss extension lies over the given point of the link of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.gaussExtOf_mem_interior
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.3, P4 for G(A) (Proposition 11.4.1): under the hypothesis of ChartsOverBoxesAtDepth, the Gauss extension with cube radii in Q lies in the given interior. Axioms: propext, Classical.choice, Quot.sound.'
