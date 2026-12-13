@@ -58,6 +58,7 @@ import Singularity.Frames.TorusInvariance
 import Singularity.Frames.StableDescent
 import Singularity.Frames.CubeFlowSaturation
 import Singularity.Frames.CubeClosureFlows
+import Singularity.Frames.CubeCriterionA
 import Singularity.Frames.StableStepConstruction
 import Singularity.Frames.FrameVis
 import Singularity.Frames.CubeGraded
