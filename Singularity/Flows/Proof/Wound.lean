@@ -40,6 +40,7 @@ import Singularity.Flows.Proof.Wound.GoodBasis
 import Singularity.Flows.Proof.Wound.GoodCoordinate
 import Singularity.Flows.Proof.Wound.InitialTransition
 import Singularity.Flows.Proof.Wound.IntegralNormalBasis
+import Singularity.Flows.Proof.Wound.InvarianceNear
 import Singularity.Flows.Proof.Wound.Kernel
 import Singularity.Flows.Proof.Wound.KernelCoordinates
 import Singularity.Flows.Proof.Wound.KernelLayer
@@ -153,4 +154,6 @@ The transition between two embeddings of a frame in step L5 of track T-B of item
 The frame over an étale extension of item F33 (step ET), that a wound triangular frame is approximated to within distance `1` over an unramified extension `Kc (θ)`, is stated with the inputs of its proof in `Proof/Wound/EtaleDefs.lean`. The input on clopen sets of the tensor spectrum containing a separable locus, used only by the tensor norm step, is stated in `Proof/Wound/SeparableLocus.lean`. Its input on limit frames, that in a spherically complete field a sequence of lower triangular matrices with a fixed diagonal that is Cauchy for the normalized distance has a limit, is proved in `Proof/Wound/LimitFrame.lean`.
 
 The distance of triangular matrices and the last step of the descent of a triangular frame from an immediate extension in track T-B of item F33, which turns a lower unitriangular correction over a subfield `K` that brings an approximation within less than `1` of the frame matrix into a lower triangular matrix over `K` with the same diagonal at distance at most `1`, are in `Proof/Wound/MatrixDistance.lean`.
+
+The invariance of woundness under a change of frame at distance at most `1` of item ET4 of item F33, that lower triangular matrices with the same nonzero diagonal at distance at most `1` have initial reductions that are wound together, since the initial reductions of one are the image of those of the other under a lower unitriangular substitution over the residue field, is in `Proof/Wound/InvarianceNear.lean`.
 -/
