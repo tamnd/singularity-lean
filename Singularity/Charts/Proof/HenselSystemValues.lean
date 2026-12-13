@@ -175,11 +175,10 @@ theorem IsSolution.sub_div_mem_of_isHenselClosed {p : HenselSystem A I} {π : A 
     have h2 := Valuation.map_eq_of_sub_lt absVal (by rwa [map_one] : absVal
       (π (aeval p.y₀ (jacobianDet p.G)) * π w - 1) < absVal 1)
     rw [map_one, map_mul] at h2
-    exact le_antisymm (hπ.1 _) (h2.symm.le.trans (mul_le_of_le_one_right (zero_le _) (hπ.1 w)))
+    exact le_antisymm (hπ.1 _) (h2.symm.le.trans (mul_le_of_le_one_right zero_le (hπ.1 w)))
   have hdet1 : absVal ((H.det : T) : Ω) = 1 := by
     have h1 := (hN _).1 hdetN
-    change absVal ((H.det : Ω) - (eval₂ πT y₀T (jacobianDet p.G) : Ω)) < 1 at h1
-    rw [hval₀] at h1
+    rw [AddSubgroupClass.coe_sub, hval₀] at h1
     rw [← hJ1]
     exact Valuation.map_eq_of_sub_lt _ (by rwa [hJ1])
   have hu : IsUnit H.det := by
@@ -215,8 +214,8 @@ theorem IsSolution.sub_div_mem_of_isHenselClosed {p : HenselSystem A I} {π : A 
     rw [hJ]
     exact hIμ _ hq
   rw [hJ] at hmem
-  change ((eval₂ πT yT q : Ω) - π a₀) / μ ∈ S at hmem
-  rwa [hcoe] at hmem
+  rw [AddSubgroupClass.coe_sub, hcoe] at hmem
+  exact hmem
 
 /-- **Relative values of a Hensel system**, at `a₀ = q(y₀)`: `(q(y) - π(q(y₀))) / μ ∈ S` whenever `π(a) / μ ∈ S` for all `a ∈ I`. -/
 theorem IsSolution.div_mem_of_isHenselClosed {p : HenselSystem A I} {π : A →+* Ω}
