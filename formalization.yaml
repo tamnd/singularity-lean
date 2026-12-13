@@ -109137,6 +109137,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): the Gauss extension lies in the cube L_S, since r_v is at least -N_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.toNat_unbotD_le_toNat_unbotD
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-1, codimension drop of Question 11.4.6, step 3: the natural number read off a dimension in WithBot ENat is monotone below a finite bound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsInvariantClosed.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-1, codimension drop of Question 11.4.6, step 3: a closed subset invariant under a family of flows is invariant under every subfamily. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.invariantHull_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-1, codimension drop of Question 11.4.6, step 3: the invariant hull Y_z of Definition 11.1.10 for a subfamily of flows lies in the hull for the whole family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.orbitDim_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-1, codimension drop of Question 11.4.6, step 3: the orbit dimension at z grows when flows are added, since the local rings of X are Noetherian. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.orbitRank_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-1, codimension drop of Question 11.4.6, step 3: the orbit rank at z of Definition 11.1.10 grows when flows are added. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.codimWith
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-1, codimension drop of Question 11.4.6, step 3: the codimension max(0, trdeg_k K - omega_theta(z)) of Definition 11.1.10 for the flows theta in place of the chain of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.codimWith_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-1, codimension drop of Question 11.4.6, step 3: for the chain of A the codimension with flows is the codimension of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.codimWith_antitone
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-1, codimension drop of Question 11.4.6, step 3: the codimension with flows drops when flows are added. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.codimWith_append_le_codim
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-1, codimension drop of Question 11.4.6, step 3: appending flows to the chain of A does not raise the codimension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.codimWith_snoc_le_codim
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-1, codimension drop of Question 11.4.6, step 3: adding one flow to the chain of A, as in clause (R3), does not raise the codimension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.codimWith_snoc_le_codim_sub_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-1, codimension drop of Question 11.4.6, step 3: if a new flow raises the orbit rank at z, the codimension at z for the extended chain is at most the codimension of A at z minus one. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.comp_eq_subst
       kind: theorem
       status: proved
