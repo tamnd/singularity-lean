@@ -606,6 +606,7 @@ import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
 import Singularity.Frames.CubeCells
 import Singularity.Frames.CubePolyannulus
+import Singularity.Frames.CubeRelabel
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.CodimWitnessPER
