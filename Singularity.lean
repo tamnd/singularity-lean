@@ -87,6 +87,7 @@ import Singularity.Frames.CubeRelabel
 import Singularity.Frames.CubeGaussExtension
 import Singularity.Frames.CubeGaussGraded
 import Singularity.Frames.CubeGaussNorm
+import Singularity.Frames.CubeGaussValuative
 import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
 import Singularity.Frames.InvariantGraded
