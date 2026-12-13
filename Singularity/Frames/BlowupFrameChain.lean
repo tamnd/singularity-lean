@@ -45,7 +45,8 @@ theorem isIntegralFlow_blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegralFlow i N)
   have hθ : ∀ q, liftSeries e (A.flow i) ((e : A.X.functionField →+* Y.functionField) q) =
       PowerSeries.map (e : A.X.functionField →+* Y.functionField) (A.flow i q) :=
     fun q => liftSeries_apply e _ q
-  refine ⟨hN.1, fun y a ha F m => ?_⟩
+  refine ⟨hN.1, fun (y : Y) (a : Y.presheaf.stalk y) ha (F : Y.presheaf.stalk y) m => ?_⟩
+  have ha : stalkIdeal (A.boundary.comap f) y = Ideal.span {a} := ha
   obtain ⟨g, -, hg⟩ := A.boundary_invertible (f y)
   have hY := stalkIdeal_boundary_comap y hg
   have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
@@ -173,7 +174,7 @@ theorem coeffsIn_rescale_comap (hJ : A.IsStable J) (hf : IsNormalizedBlowup f J)
     obtain ⟨a, ha, rfl⟩ := h
     intro j
     rcases j.eq_zero_or_pos with rfl | hj
-    · refine ⟨(f.stalkMap z).hom a, Algebra.le_integralClosurePow_one
+    · refine ⟨(f.stalkMap z).hom a, Algebra.le_integralClosurePow_one _
         (Ideal.subset_span ⟨a, ha, rfl⟩), ?_⟩
       rw [coeff_rescale, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply, hθ0]
     · obtain ⟨t, ht, hti⟩ := hN.exists_isIntegralOverIdeal_coeff hI hg ha hj
@@ -202,13 +203,15 @@ theorem isStable_comap_blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegralFlow i N)
     (C : GradedChartCover (blowupWeight hJ hf) (A.boundary.comap f)) {I : A.X.IdealSheafData}
     (hI : A.IsStable I) : (blowupFrameOf hint hJ hf C).IsStable (I.comap f) := by
   refine ⟨isInvariant_comap_blowupFrameOf hint hJ hf C hI.1, fun y hy => ?_,
-    fun i w F hF m hm => ?_⟩
+    fun i (w : LinkPoint Y (A.boundary.comap f)) (F : Y.presheaf.stalk w.centre) hF m hm =>
+      ?_⟩
   · exact (mem_support_comap f A.boundary y).2 (hI.2.1 ((mem_support_comap f I y).1 hy))
   obtain ⟨N, hN⟩ := hint i
   set θ := liftSeries (blowupFieldEquiv hJ hf) (A.flow i)
   obtain ⟨g, -, hg⟩ := A.boundary_invertible (f w.centre)
   have hgZ := stalkIdeal_boundary_comap w.centre hg
-  show w.NormLE (coeff m (θ (algebraMap _ _ F))) (w.idealNorm (I.comap f) / A.radius i ^ m)
+  show w.NormLE (coeff m (θ (algebraMap (Y.presheaf.stalk w.centre) Y.functionField F)))
+    (w.idealNorm (I.comap f) / A.radius i ^ m)
   rw [hN.1]
   refine IsIntegralFlow.normLE_coeff_lift_of_isIntegralOverIdeal (A := A) w hgZ θ (I.comap f)
     (fun F hF m _ => ?_) hF hm
