@@ -101126,6 +101126,166 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): when `κ` is algebraically closed of infinite rank over `L`, the least support of a vector lies in the closure of its coordinates. In Singularity/Charts/Letter/Additive/PiAction.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsPt
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). A point of K over k: a k-embedding P : K -> Ω with |P f| = |f| for all f (Charts.IsIsometricEmbedding of P). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.SameGraded
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). Q has the leading terms of P: Charts.HasSameLeadingTerms of the two k-embeddings, |Q f - P f| < |P f| for every nonzero f in K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsTranslate
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). Q is the translate of P by b along the coordinate y_j of a chart C: within distance 1 of P on the ring of C, adding b to y_j and agreeing with P on the other coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ClosedDiscShiftsSameGraded
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). For every point P and every b with |b| <= r, some translate of P by b along y_j has the leading terms of P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.pointsOver
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). The set of points of K over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_pointsOver
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). A k-embedding lies in pointsOver K exactly when it is a point (by definition). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.toIsoPoint
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). A point over k as a point of Charts.IsoPoint K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.residueFieldImage
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). The residues of the values of a k-embedding Q of absolute value at most 1, a subset of κ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.PointClassOver
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). The point classes of K (Charts.PointClass K) that contain a point over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.GradedEmbedding
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). The graded classes of K (Charts.GradedClass K) that contain a point over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mkPointClassOver
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). The class of a point over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mkGradedEmbedding
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). The graded class of a point over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_eq_mkPointClassOver
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). Every class in PointClassOver K is the class of a point over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_eq_mkGradedEmbedding
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). Every class in GradedEmbedding K is the graded class of a point over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mkPointClassOver_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). Two points over k have the same class exactly when they are near (Charts.IsNear). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.algAutToRingAut
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). The group hom from the k-automorphisms of Ω to its ring automorphisms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). The k-automorphisms of Ω that keep the absolute value: the preimage of Charts.isometryGroup. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.grTrivialAut
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). The k-automorphisms g of Ω with |g f - f| < |f| for every nonzero f: the preimage of Charts.gradedTrivial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_isometricAut
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). A k-automorphism lies in isometricAut k κ exactly when it keeps the absolute value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.grTrivialAut_le_isometricAut
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). Graded trivial k-automorphisms keep the absolute value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.toIso
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). The group hom from isometricAut k κ to Charts.isometryGroup. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.comp_mem_pointsOver
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). An automorphism in isometricAut k κ composed with a point over k is a point over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.smulPt
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). An automorphism in isometricAut k κ composed with a point over k, as a point over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.toIsoPoint_smulPt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). Composing a point over k with an automorphism agrees with the action of Charts.isometryGroup on Charts.IsoPoint K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.instMulActionPointClassOver
+      kind: instance
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). The action of isometricAut k κ on PointClassOver K, restricted from the action of Charts.isometryGroup on point classes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.instMulActionGradedEmbedding
+      kind: instance
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). The action of isometricAut k κ on GradedEmbedding K, restricted from the action of Charts.isometryGroup on graded classes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.smul_mkPointClassOver
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). The action on classes is composition on points: g acting on the class of P is the class of g composed with P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.smul_mkGradedEmbedding
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, the letter vocabulary, Singularity/Charts/Letter/Defs.lean). The action on graded classes is composition on points. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.GaussFamily
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Gauss families, Singularity/Charts/Letter/GaussFamily.lean). A Gauss family over K inside a subfield E of Ω: a k-embedding ι of K into E that keeps the absolute value, a Gauss point a over ι(K) of absolute value at most 1 such that ι(K) and a generate a dense subfield, and an isometric k-automorphism Φ of E that fixes each a_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.GaussFamily.baseField
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Gauss families, Singularity/Charts/Letter/GaussFamily.lean). The subfield k(ι(K), a) of E generated by the copy of K and the Gauss point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.GaussFamily.IsTransformedEmbedding
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Gauss families, Singularity/Charts/Letter/GaussFamily.lean). Q'' is the transformed embedding of the point Q by a'' in the direction b: an isometric k-embedding j of E extends Q on ι(K), sends a to a'', and Q'' is j composed with Φ (or its inverse) on ι(K). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.GaussFamily.IsHenselianGenerated
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Gauss families, Singularity/Charts/Letter/GaussFamily.lean). Every element of E of absolute value at most 1 is P1(θ)/P2(θ) with |P2(θ)| = 1, where θ is a simple root of G with |G''(θ)| = 1 near an element of the base field, and G, P1, P2 have coefficients in the base field of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAttachedSystem
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Gauss families, Singularity/Charts/Letter/GaussFamily.lean). A move system on the point classes of K over k is attached to Gauss families: its graded data, defining fields, graded-trivial subgroup and residue map are the ones of Ω, and its legal moves are classes of transformed embeddings. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ExtendsEquivariantly
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Gauss families, Singularity/Charts/Letter/GaussFamily.lean). A shape extends equivariantly through a nonzero polynomial u and fibre permutations h: h runs the shape at generic tuples, is equivariant where u does not vanish, and relations between value words specialize. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.unitBall
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). The closed unit ball of K: the subring of the f in K with |f| <= 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.HenselianPointAction
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). A Henselian point action with e parameters: a map from points of K and tuples of Ω to points of K such that, for each nonzero f, the value at f is P f times a Henselian function of (P, s) whose residue is a unit of the unit ball of K, for the ideal of small constants, at points over k and tuples of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.PreservesSameGraded
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). A Henselian point action keeps the leading terms of each point over k at each tuple of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsInverseAction
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). Two Henselian point actions undo each other with the same parameter, at points over k and tuples of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAutEquivariant
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). A Henselian point action commutes with the k-automorphisms of Ω that keep the absolute value, at points over k and tuples of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLipschitzWith
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). A Henselian point action is θ-Lipschitz: θ-close points relative to |P f| and θ-close parameters in the closed unit polydisc give θ-close values relative to |P f|. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.algebraicIndependent_iff_forall_notMem_closure
       kind: theorem
       status: proved
