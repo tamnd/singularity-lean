@@ -122451,3 +122451,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube chain words: the ball flows of C have level 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_stalkIdeal_eq_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.1 (the unit Taylor ball, Lemma GB1): on a Noetherian scheme every principal ideal (a) of the stalk at a point x is the stalk at x of an ideal sheaf, the push-forward of the ideal of a section with germ a on an affine neighbourhood. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.seminormIdeal_taylorCoeffIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.1 (the unit Taylor ball, Lemma GB1): if every Taylor coefficient of every element is bounded by the element at v, then the Taylor coefficient ideal of every ideal J has value at most that of J. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsUnitBallInvariantAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.1 (the unit Taylor ball, Lemma GB1): a point z of the link is invariant under the unit Taylor ball of Xi on a cube frame: Xi is good at z, and for every normalized blowup along Xi, point over the rescaled point and log Taylor map at its centre, every Taylor coefficient of every element of the local ring has value at most that of the element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.controlsAt_of_isUnitBallInvariantAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.1 (the unit Taylor ball, Lemma GB1, first direction): at a point invariant under the unit Taylor ball of Xi, Xi controls every ideal sheaf. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isUnitBallInvariantAt_of_forall_controlsAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.1 (the unit Taylor ball, Lemma GB1, second direction): over an F-finite field, if a stable Xi is good at a point of the cube link and controls every ideal sheaf there, the point is invariant under the unit Taylor ball of Xi. Stability is used only as a hypothesis, for admissibility and positivity of the norm of Xi. Axioms: propext, Classical.choice, Quot.sound.'
