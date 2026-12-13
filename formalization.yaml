@@ -102737,6 +102737,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: a summable family indexed by pairs and a family indexed by n with the antidiagonal sums as terms have the same sum. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isSmall_of_le_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): a family over the multi-indices bounded by C q^|e| with q < 1 is small. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall
+      kind: structure
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): the ball q on the coordinates ξ of a subfield L of Ω: q(f) has constant coefficient f, and q moves ξ_i to ξ_i (1 + X_i) on a monomial coordinate and to ξ_i + X_i otherwise.'
+    - name: Singularity.Charts.coordScale
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): the scale λ_i of the move of the coordinate ξ_i: ξ_i on a monomial coordinate and 1 otherwise.'
+    - name: Singularity.Charts.IsCoordinateBall.map_coord_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): a coordinate ball moves ξ_i to ξ_i + λ_i X_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.coeff_map_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): the coefficients of q(ξ_i) for a coordinate ball: ξ_i in degree 0, λ_i at X_i, and 0 elsewhere. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.coeff_map_coord_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): for a coordinate ball, q(ξ_i) has no terms of degree at least 2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.coeff_map_coord_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): the coefficients of q(ξ_i) for a coordinate ball lie in every subalgebra of Ω containing the coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsEtaleCoordModel
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): an étale coordinate model of L on the coordinates ξ: a primitive element θ and a monic P over k[T] with L = k(ξ, θ), L separable over k(ξ), |ξ_i| ≤ 1, |θ| ≤ 1, P(ξ, θ) = 0 and |∂_Y P(ξ, θ)| = 1.'
+    - name: Singularity.Charts.IsCoordinateBall.coeff_map_coord_mem_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): for a coordinate ball, the coefficients of q(ξ_i) lie in the local ring of k[ξ, θ] at its centre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallDenominator
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): h clears the denominators of the ball q on the subalgebra R: h^|e| coeff_e q(f) lies in R for f in R.'
+    - name: Singularity.Charts.ballPushTerm
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): the term π(h^|e| coeff_e q(f)) (X / π h)^e of the push of a base π along a ball q at a tuple X.'
+    - name: Singularity.Charts.IsBallPushOf
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): Q is the push of the base π along the ball q at the tuple X: Q(f) is the sum of a summable family over the multi-indices whose terms are the terms of the push.'
+    - name: Singularity.Charts.IsBallPushOf.unique
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): the push of a base along a ball at a tuple is unique. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isBallPushOf_iff_of_isSmall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): when the terms of the push form a small family, Q is the push exactly when Q(f) is the sum of their summable family. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.realizeTerm
       kind: definition
       status: proved
