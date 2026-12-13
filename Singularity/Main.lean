@@ -586,6 +586,7 @@ import Singularity.Frames.CubeGaussSeriesNorm
 import Singularity.Frames.CubeCriterionB
 import Singularity.Frames.PBasisAdjoin
 import Singularity.Frames.CubeCriterionBRadius
+import Singularity.Frames.CodimWitnessMap
 
 /-!
 # The main line
