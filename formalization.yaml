@@ -123391,3 +123391,35 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-0): Fact 3 of the move system under StandingHypotheses_1: GradedMoveFixingFlat kappa_0 for every intermediate field kappa_0 of kappa / k, `gradedMoveFixingFlat` in Singularity/Charts/Letter/System/FlatFact.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.noBall
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube without its ball: the frame C with the flows of its ball replaced by the constant embedding. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.noBall_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube without its ball: the flows of noBall are the constant embedding on the ball and the flows of C elsewhere. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.noBall_flow_oldIdx
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube without its ball: the old flows of noBall are those of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.noBall_flow_cubeIdx
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube without its ball: the cube translations of noBall are those of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.noBall_flow_ballIdx
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube without its ball: the ball flows of noBall are the constant embedding. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.eOld
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube without its ball: the torus and chain variables of A as variables of C, along eA and the old indices. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.witnessMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube without its ball: the witness map from A at the image of z to noBall at z, through the stalk map of the base, iota, eA and the old indices; the cube translations fix iota(K) and the ball of noBall is constant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.exists_iterCoeff_baseBall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube without its ball: the ball of amount 1 of A keeps divisibility by a boundary monomial n at the image of z: its iterated coefficients send n u to n g for a germ g. The ball is integral by locA, and maps the boundary generator a into a times the local ring by ball_boundary, so it preserves the ideal (n) since a lies in its radical. Axioms: propext, Classical.choice, Quot.sound.'
