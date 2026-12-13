@@ -42,8 +42,9 @@ def IsFlowTranslate (L : IntermediateField k Ω) (α : L → PowerSeries L) (S :
   ∀ f : S, (f : Ω) ∈ L → ∀ co : ℕ → S, (∀ e, (co e : Ω) = v ^ e * seriesCoeff L α e f) →
     ∃ h : IsSmall (fun e => π (co e) * c ^ e), π' f = h.family.hsum
 
-variable {L : IntermediateField k Ω} {α : L → PowerSeries L} {S : Subring Ω} {v c : Ω}
-  {Z : Set Ω} {π π' : S →+* Ω}
+variable {L : IntermediateField k (HahnSeries ℝ κ)} {α : L → PowerSeries L}
+  {S : Subring (HahnSeries ℝ κ)} {v c : HahnSeries ℝ κ} {Z : Set (HahnSeries ℝ κ)}
+  {π π' : S →+* HahnSeries ℝ κ}
 
 /-- The scaled coefficient of degree `0` is `f` itself, when `α` has constant coefficient the identity. -/
 theorem scaledCoeff_zero (hα0 : ∀ f : L, PowerSeries.constantCoeff (α f) = f) {f : Ω}
@@ -98,7 +99,7 @@ theorem absVal_sub_le_of_terms (ht : IsFlowTranslate L α S v c Z π π')
   · rw [Pi.single_eq_of_ne he, sub_zero]
     exact hM e (Nat.one_le_iff_ne_zero.2 he)
 
-variable {r : ℕ} {z : Fin r → Ω} {η : ℝ≥0}
+variable {r : ℕ} {z : Fin r → HahnSeries ℝ κ} {η : ℝ≥0}
 
 /-- For `|c| ≤ 1` the translate of a ball point moves each `f ∈ S ∩ L` by at most `|c|`, when the scaled coefficients lie in `S` and `|S| ≤ 1`. -/
 theorem absVal_sub_le (ht : IsFlowTranslate L α S v c Z π π')
