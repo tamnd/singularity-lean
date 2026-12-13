@@ -109969,6 +109969,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): the Gauss extension lies in the cube L_S, since r_v is at least -N_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.idealNorm_le_of_germ_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.2, P4 for G(A) (Proposition 11.4.1): if |f| at w1 is at most |f| at w2 for the sections f on an affine open set containing both centres, then |J| at w1 is at most |J| at w2 for every ideal sheaf J. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isAffineOpen_preimage_stableOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.2, P4 for G(A) (Proposition 11.4.1): the preimage in X_S of the torus stable affine open set U_x of X, for the centre x of a point of the link, is affine. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.mem_preimage_stableOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.2, P4 for G(A) (Proposition 11.4.1): a point of the link of a cube frame over w has its centre in the preimage of the torus stable affine open set at the centre of w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isIso_proj_of_isEmpty
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.2, P4 for G(A) (Proposition 11.4.1): the projection of a cube frame for no variables is an isomorphism. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.seminorm_germ_le_gaussLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.2, P4 for G(A) (Proposition 11.4.1): the step for one variable: on the preimage of an affine open set, the Gauss point of radius sigma over w2 has the largest norms among the points over w1 with |t_v| at most sigma, when w1 is dominated by w2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.seminorm_germ_le_gaussTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.2, P4 for G(A) (Proposition 11.4.1): the point built one Gauss point at a time has the largest norms, on the sections over the preimage of the torus stable affine open set, among the points over w with |t_x| at most the chosen radii. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.idealNorm_le_gaussTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.2, P4 for G(A) (Proposition 11.4.1): the point built one Gauss point at a time has the largest ideal norms among the points over w with |t_x| at most the chosen radii. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.idealNorm_le_gaussExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.2, P4 for G(A) (Proposition 11.4.1): |I|_z is at most |I| at the Gauss extension of w, for every ideal sheaf I and every point z of the link of the cube frame over w with |t_v|_z at most e^(r_v). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.toNat_unbotD_le_toNat_unbotD
       kind: theorem
       status: proved
