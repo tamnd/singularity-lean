@@ -109825,6 +109825,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5a) of the plan for the proof of Statement F. Over a spherically complete field, an automorphism tau of the closed unit polydisc keeps distances between points of the open unit polydisc: the coordinates of a and a prime are at distance at most c if and only if those of tau(a) and tau(a prime) are. No assumption on the constant terms of tau is needed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_valueAt_of_subst_eq_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''1) of the plan for the proof of Statement F. If integral families F and G, with G vanishing at the origin, satisfy F(G) = X, then F(G(z)) = z at every point z of the open unit polydisc over a spherically complete field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitPolydiscAutomorphism.exists_pointInverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''1) of the plan for the proof of Statement F. An automorphism tau of the closed unit polydisc has a pointwise inverse: an integral family c0 fixing the origin with tau(c0(y - tau(0))) = y and c0(tau(v) - tau(0)) = v on the open unit polydisc of a spherically complete field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitPolydiscAutomorphism.exists_valueAt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''1) of the plan for the proof of Statement F. Over a spherically complete field, an automorphism of the closed unit polydisc maps the open unit polydisc onto itself, even when it does not fix the origin. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitPolydiscAutomorphism.exists_valueAt_valueAt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''1) of the plan for the proof of Statement F. Over a spherically complete field, for an automorphism tau of the closed unit polydisc and an integral series k, some integral series f has f(tau(v)) = k(v) at every point v of the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.eq_of_forall_valueAt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''1) of the plan for the proof of Statement F. Over a large valued field, two series with integral coefficients with the same values at every point of the open unit polydisc are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_map_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''1) of the plan for the proof of Statement F. For an isometric ring automorphism g of a spherically complete valued field, the value of the image under g of an integral series at z is g of its value at g^-1(z). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.ExtendsIsometries
       kind: definition
       status: proved
