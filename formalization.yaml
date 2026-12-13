@@ -119623,6 +119623,38 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the frame over an étale extension: a wound frame mapped isometrically into a complete field is approximated within distance 1 by a lower triangular matrix over Kc(θ), θ a simple root of a monic integral polynomial over Kc with |g''(θ)| = 1 and θ₀ ∈ Kc(θ).'
+    - name: Singularity.Wound.MatrixDistLe.symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step B1: the distance of matrices is symmetric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.MatrixDistLe.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step B1: the distance bound may be raised. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.matrixDistLe_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step B1: an invertible matrix is at distance at most 1 from itself. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.MatrixDistLe.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step B1: the distance of matrices is submultiplicative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.IsLowerUnitriangular.inv_apply_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step B1: the inverse of a lower unitriangular matrix with entries in a subring has entries in that subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.IsLowerUnitriangular.valuation_inv_apply_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step B1: the inverse of a lower unitriangular matrix with integral entries has integral entries. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.isLowerUnitriangular_mul_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step B1: the quotient B A^-1 of lower triangular matrices with the same nonzero diagonal is lower unitriangular. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.exists_isLowerTriangularOver_matrixDistLe_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step B1: the last step of the descent of a frame: if N is lower triangular over K with the diagonal of M and h is lower unitriangular over K with M N^-1 h within less than 1 of the identity, then h^-1 N is lower triangular over K with the diagonal of M at distance at most 1 from M. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.IsIntegralFlow.blowupFieldEquiv_coeff_rescale_flow_mem
       kind: theorem
       status: proved

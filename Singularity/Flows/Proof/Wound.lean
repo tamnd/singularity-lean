@@ -48,6 +48,7 @@ import Singularity.Flows.Proof.Wound.LeafHomogeneous
 import Singularity.Flows.Proof.Wound.LeafTower
 import Singularity.Flows.Proof.Wound.Levels
 import Singularity.Flows.Proof.Wound.LineFlow
+import Singularity.Flows.Proof.Wound.MatrixDistance
 import Singularity.Flows.Proof.Wound.MaxPivot
 import Singularity.Flows.Proof.Wound.LineFlowExists
 import Singularity.Flows.Proof.Wound.MonicBasis
@@ -139,4 +140,6 @@ The descent of canonical curves of item F41 (S9), that a non-wound set of polyno
 The integral normal bases of step L5 of track T-B of item F33, normal bases whose members have coefficients of absolute value at most `1`, which exist for every finitely generated subspace and whose reductions form a normal basis of the initial reductions of a matrix and a set of polynomials, are in `Proof/Wound/IntegralNormalBasis.lean`.
 
 The frame over an étale extension of item F33 (step ET), that a wound triangular frame is approximated to within distance `1` over an unramified extension `Kc (θ)`, is stated with the inputs of its proof in `Proof/Wound/EtaleDefs.lean`. The input on clopen sets of the tensor spectrum containing a separable locus, used only by the tensor norm step, is stated in `Proof/Wound/SeparableLocus.lean`.
+
+The distance of triangular matrices and the last step of the descent of a triangular frame from an immediate extension in track T-B of item F33, which turns a lower unitriangular correction over a subfield `K` that brings an approximation within less than `1` of the frame matrix into a lower triangular matrix over `K` with the same diagonal at distance at most `1`, are in `Proof/Wound/MatrixDistance.lean`.
 -/
