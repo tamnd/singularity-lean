@@ -112117,3 +112117,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2c, c4). A finite connected subgroup is trivial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussTwist
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the residue of the twist f to sigma(h(f)), a ring automorphism of the power series over the residue field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussTwist_gaussReduce
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the residue of the twist reduces sigma(h(f)) to the twist of the reduction of f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.constantCoeff_gaussTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the constant term of the residue of the twist is moved by the residue map of h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussTaylor
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the residue of a Taylor map, a ring map from the residue field of a subfield to power series over the residue field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.constantCoeff_gaussTaylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the constant term of the residue of a Taylor map is the residue inclusion. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.CurveSetting.gaussTaylorK'
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the residue of the Taylor map of K'' of a curve setting, on the residue field of any subfield equal to K''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.CurveSetting.gaussTaylorK'_res_u
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the residue of the Taylor map of K'' sends the residue of u_i to its residue plus X_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.CurveSetting.perfectRing_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the residue field of the large field of a curve setting is perfect. Axioms: propext, Classical.choice, Quot.sound.'
