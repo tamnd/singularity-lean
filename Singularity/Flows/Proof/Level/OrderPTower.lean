@@ -51,8 +51,8 @@ theorem IsArtinSchreierTower.subst_aut (hsc : IsSphericallyComplete w) (hp : p �
     exact ⟨he ▸ hV₁.compFamily hsc hV,
       fun m => constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_zero hV₁0) hV₁0 (hV0 m)⟩
   cases h with
-  | base V₁ hV₁ hV₁0 =>
-    obtain ⟨h1, h2⟩ := hcomp V₁ hV₁ hV₁0
+  | base _ hV₁ hV₁0 =>
+    obtain ⟨h1, h2⟩ := hcomp _ hV₁ hV₁0
     exact .base _ h1 h2
   | step r W a π V₁ hW hπ hπ1 hV₁ hV₁0 =>
     obtain ⟨h1, h2⟩ := hcomp V₁ hV₁ hV₁0
