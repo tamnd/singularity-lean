@@ -113001,6 +113001,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ5-1). Statement C, route Θ, unit ball equality: if S is Hensel closed, iota(R) lies in S, E is étale over R and chi from E to Omega extends iota with |chi| at most 1 and every chi(e) within distance less than 1 of S, then every chi(e) lies in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_eq_add_eval_isHomogeneous
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-1). Statement C, route Θ, leading form: in a Noetherian local ring with (y) inside the maximal ideal m and m inside (x) + (y), every h not in (x) is a + P(y) with a in (x) and P homogeneous with a coefficient outside m. Proof by Krull''s intersection theorem on S/(x). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_eq_add_eval_isHomogeneous
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-1). Statement C, route Θ, leading form in a chart: for a regular local chart C, an element h of R that is not a combination of the monomial coordinates z over R is a combination of the z plus P(y), with P homogeneous over R and a coefficient of absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.frobeniusColon
       kind: definition
       status: proved
