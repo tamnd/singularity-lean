@@ -1,0 +1,13 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Charts.Letter.Additive.Defs
+
+/-!
+# Additive covers
+
+Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the values of a word family over an algebraically closed field, and the identity component of the graph of two of them.
+
+* `Singularity.Charts.Letter.Additive.Defs`: p-polynomials and characters, the identity component of a subgroup, the coordinatewise action of automorphisms on vectors, additive covers, value words, word families, and the two statements `ExistsAdditiveCover` and `ComponentOfCoverGraphZeroLocus`.
+-/
