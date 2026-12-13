@@ -85510,6 +85510,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item R1 B1, domination of product charts). Statement C, product charts: if a monomial chart C'' dominates C, then productChart C'' a dominates productChart C a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.toricChart_eq_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item R1 B1, product charts that see given monomials). Statement C: the toric chart of P for a basis b is P with monomial coordinates the monomials z^(b j) and model the model of P joined with the algebra they generate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsMonomialChart.exists_product_seeing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item R1 B1, product charts that see given monomials). Statement C: for a monomial chart C of L, a Gauss element a of radius 1 over L and a finite set S of exponents, there are Laurent monomials z_i = prod_j z_j^E_ij such that the product chart of C and a with these monomial coordinates and the joined model is a monomial chart of L(a) that dominates the product chart, and every a^n_0 z^n with n in S is an adapted monomial of it. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.hasLM_adjoinOne_of_isGaussTuple
       kind: theorem
       status: proved
