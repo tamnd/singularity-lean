@@ -33,8 +33,8 @@ variable {m : ℕ} {κ : Type*} [Field κ] {J : Set (MvPolynomial (Fin m) κ)}
 theorem Stabilizes.of_map {R S : Type*} [CommRing R] [CommRing S] {φ : κ →+* R} (ψ : R →+* S)
     (hψ : Function.Injective ψ) (hJ : BoundedTotalDegree J) {g : Matrix (Fin m) (Fin m) R}
     (hs : Stabilizes (ψ.comp φ) J (g.map ψ)) : Stabilizes φ J g := by
-  letI := φ.toAlgebra
-  letI := (ψ.comp φ).toAlgebra
+  let := φ.toAlgebra
+  let := (ψ.comp φ).toAlgebra
   let f : R →ₐ[κ] S := { ψ with commutes' := fun _ => rfl }
   obtain ⟨k, G, π, hE, hspan⟩ := exists_isReducedEchelon_of_boundedTotalDegree MonomialOrder.lex hJ
   have h1 := (hE.stabilizes_iff hspan (R := S) (g.map f)).mp hs
@@ -79,8 +79,8 @@ theorem IsReducedEchelon.linearIndependent_map {mo : MonomialOrder (Fin m)} {k :
     LinearIndependent E fun s => MvPolynomial.map T (G s) := by
   rw [Fintype.linearIndependent_iff]
   intro c hc t
-  have := congrArg (MvPolynomial.coeff (π t)) hc
-  simpa [MvPolynomial.coeff_sum, MvPolynomial.coeff_map, hE.coeff_eq] using this
+  have h := congrArg (fun P : MvPolynomial (Fin m) E => P.coeff (π t)) hc
+  simpa [coeff_sum, coeff_smul, coeff_map, hE.coeff_eq] using h
 
 /-- **Inverse carrying.** An invertible matrix that carries the span of `J` under `T₂` into the
 span under `T₁` carries it onto it, so its inverse carries the span under `T₁` into that under
@@ -96,33 +96,28 @@ theorem Carries.inv {E : Type*} [Field E] (hJ : BoundedTotalDegree J) {T₁ T₂
     rfl
   have hleft : ∀ P, linearSubst A⁻¹ (linearSubst A P) = P := fun P => by
     rw [← linearSubst_mul_apply, Matrix.mul_nonsing_inv A hA, linearSubst_one, AlgHom.id_apply]
-  have hinj : Function.Injective (linearSubst A).toLinearMap :=
-    Function.LeftInverse.injective (g := linearSubst A⁻¹) hleft
-  have hli : LinearIndependent E fun s => linearSubst A (MvPolynomial.map T₂ (G s)) :=
-    (hE.linearIndependent_map T₂).map' (linearSubst A).toLinearMap
-      (LinearMap.ker_eq_bot_of_injective hinj)
-  unfold Carries at hc ⊢
-  rw [hsp T₁] at hc ⊢
-  rw [hsp T₂] at hc ⊢
-  haveI := FiniteDimensional.span_of_finite E
-    (Set.finite_range fun s => MvPolynomial.map T₁ (G s))
-  have hW : Submodule.span E (Set.range fun s => linearSubst A (MvPolynomial.map T₂ (G s))) =
-      Submodule.span E (Set.range fun s => MvPolynomial.map T₁ (G s)) := by
-    apply Submodule.eq_of_le_of_finrank_eq
-    · rw [Submodule.span_le, Set.range_subset_iff]
-      exact fun s => hc _ (Submodule.subset_span ⟨s, rfl⟩)
-    · rw [finrank_span_eq_card hli, finrank_span_eq_card (hE.linearIndependent_map T₁)]
-  have hle : Submodule.span E (Set.range fun s => linearSubst A (MvPolynomial.map T₂ (G s))) ≤
-      (Submodule.span E (Set.range fun s => MvPolynomial.map T₂ (G s))).comap
-        (linearSubst A⁻¹).toLinearMap := by
-    rw [Submodule.span_le, Set.range_subset_iff]
-    intro s
-    change linearSubst A⁻¹ (linearSubst A (MvPolynomial.map T₂ (G s))) ∈ _
-    rw [hleft]
-    exact Submodule.subset_span ⟨s, rfl⟩
+  let f : MvPolynomial (Fin m) E →ₗ[E] MvPolynomial (Fin m) E := (linearSubst A).toLinearMap
+  have hf : ∀ P, f P = linearSubst A P := fun _ => rfl
+  have hinj : Function.Injective f := fun P Q h => by
+    rw [← hleft P, ← hleft Q, ← hf, ← hf, h]
+  set V₁ := Submodule.span E (Set.range fun s => MvPolynomial.map T₁ (G s)) with hV₁
+  set V₂ := Submodule.span E (Set.range fun s => MvPolynomial.map T₂ (G s)) with hV₂
+  have hc' : V₂.map f ≤ V₁ := by
+    rintro _ ⟨P, hP, rfl⟩
+    have h1 := hc P (by rw [hsp T₂]; exact hP)
+    rw [hsp T₁] at h1
+    exact h1
+  have : FiniteDimensional E V₁ := FiniteDimensional.span_of_finite E (Set.finite_range _)
+  have hW : V₂.map f = V₁ := by
+    apply Submodule.eq_of_le_of_finrank_eq hc'
+    rw [(Submodule.equivMapOfInjective f hinj V₂).symm.finrank_eq, hV₁, hV₂,
+      finrank_span_eq_card (hE.linearIndependent_map T₂),
+      finrank_span_eq_card (hE.linearIndependent_map T₁)]
   intro H hH
-  rw [← hW] at hH
-  exact hle hH
+  rw [hsp, ← hV₁, ← hW] at hH
+  obtain ⟨P, hP, rfl⟩ := hH
+  rw [hf, hleft, hsp]
+  exact hP
 
 end Wound
 
