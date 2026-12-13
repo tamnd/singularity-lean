@@ -144,6 +144,7 @@ theorem blowupFieldEquiv_toFunctionField (hJ : A.IsStable J) (hf : IsNormalizedB
   functionFieldMap_toFunctionField A.toBase hf.apply_genericPoint c
 
 /-- The boundary `π 𝒪_Y` is generated at `y` by the image of a generator of `π` at `f y`. -/
+omit [IsIntegral Y] in
 theorem stalkIdeal_boundary_comap (y : Y) {a : A.X.presheaf.stalk (f y)}
     (ha : stalkIdeal A.boundary (f y) = Ideal.span {a}) :
     stalkIdeal (A.boundary.comap f) y = Ideal.span {(f.stalkMap y).hom a} := by
