@@ -535,6 +535,7 @@ import Singularity.Frames.CoordIdealCentre
 import Singularity.Frames.ClassCorrection
 import Singularity.Frames.ClassCorrectionControl
 import Singularity.Frames.ClassCorrectionDS
+import Singularity.Frames.SliceIdealControl
 import Singularity.Frames.WallTranslationDichotomy
 import Singularity.Control.ChartEquivLifting
 import Singularity.Frames.WallTranslationCentre
