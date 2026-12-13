@@ -364,14 +364,15 @@ theorem exists_isStable_realizesChart (hint : ∀ i, ∃ N, A.IsIntegralFlow i N
     rw [map_eq_zero_iff _ (IsFractionRing.injective _ _)] at h0
     exact hg ((injective_iff_map_eq_zero _).1
       (germ_injective_of_isIntegral A.X w.centre (A.mem_stableOpen w.centre)) g h0)
-  obtain ⟨P, hPdef⟩ : ∃ P : Ideal (A.X.presheaf.stalk w.centre), P =
-      (Ideal.span {w.toChartRing hw (A.mem_stableOpen w.centre) g f hfg
-        (A.X.presheaf.germ (A.stableOpen w.centre).1 w.centre
-          (A.mem_stableOpen w.centre) g)}).comap
-        (w.toChartRing hw (A.mem_stableOpen w.centre) g f hfg) := ⟨_, rfl⟩
+  obtain ⟨G, hGdef⟩ : ∃ G, G = w.toChartRing hw (A.mem_stableOpen w.centre) g f hfg
+      (A.X.presheaf.germ (A.stableOpen w.centre).1 w.centre (A.mem_stableOpen w.centre) g) :=
+    ⟨_, rfl⟩
+  obtain ⟨P, hPdef⟩ : ∃ P : Ideal (A.X.presheaf.stalk w.centre),
+      P = (Ideal.span {G}).comap (w.toChartRing hw (A.mem_stableOpen w.centre) g f hfg) :=
+    ⟨_, rfl⟩
   have hP : P = ⨅ i, (Ideal.span {z i ^ e i}).comap
       (w.toChartRing hw (A.mem_stableOpen w.centre) g f hfg) := by
-    rw [hPdef, hge, span_mul_prod_pow_eq_iInf z hz hzz u e, Ideal.comap_iInf]
+    rw [hPdef, hGdef, hge, span_mul_prod_pow_eq_iInf z hz hzz u e, Ideal.comap_iInf]
   have hPf : A.IsFlowClosed w.centre P := by
     rw [hP]
     exact IsFlowClosed.iInf fun i => (hray i).1
@@ -382,11 +383,8 @@ theorem exists_isStable_realizesChart (hint : ∀ i, ∃ N, A.IsIntegralFlow i N
       A.boundary.ideal (A.stableOpen w.centre) ^ N).map
         (A.X.presheaf.germ (A.stableOpen w.centre).1 w.centre
           (A.mem_stableOpen w.centre)).hom).map
-        (w.toChartRing hw (A.mem_stableOpen w.centre) g f hfg) =
-      Ideal.span {w.toChartRing hw (A.mem_stableOpen w.centre) g f hfg
-        (A.X.presheaf.germ (A.stableOpen w.centre).1 w.centre
-          (A.mem_stableOpen w.centre) g)} := by
-    rw [Ideal.map_sup, Ideal.map_pow,
+        (w.toChartRing hw (A.mem_stableOpen w.centre) g f hfg) = Ideal.span {G} := by
+    rw [hGdef, Ideal.map_sup, Ideal.map_pow,
       ← stalkIdeal_eq_map_germ _ (A.stableOpen w.centre) (A.mem_stableOpen w.centre), hπ,
       Ideal.map_span, Set.image_insert_eq, ← Set.range_comp]
     exact map_span_sup_eq hG hN
@@ -403,7 +401,7 @@ theorem exists_isStable_realizesChart (hint : ∀ i, ∃ N, A.IsIntegralFlow i N
     (fun l => hle (Ideal.mem_sup_left (Ideal.subset_span (Set.mem_insert_of_mem _ ⟨l, rfl⟩))))
     fun t ht => ?_⟩
   have h := hIP t ht
-  rw [hPdef] at h
+  rw [hPdef, hGdef] at h
   exact h
 
 end LinkFrame
