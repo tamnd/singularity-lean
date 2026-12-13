@@ -113694,6 +113694,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 5 (C4-8): transports exist: the open step Singularity.Arc.GenericFrameSetting.ExistsTransport holds for every generic frame setting.'
+    - name: Singularity.Arc.exists_hasLiftedAct_of_frame
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, assembly (C4-9): from the action core at frame settings, for a curve setting built on a tangent setting that preserves orthonormality and an orthonormal flag frame that is not wound, some lift of an action of the additive group and some nonzero scale in P0 make isometries act on the points of the curve setting rebuilt with this lift and this scale, by the existence of transports.'
+    - name: Singularity.Arc.exists_liftArcMovedLe_ofLevel
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, assembly (C4-9): from the action core at frame settings, for level data whose tangent setting preserves orthonormality and an orthonormal flag frame that is not wound, the curve setting of the level rebuilt with some lift and some nonzero scale in P0 has the moved bound on the arc of every restricted series lift.'
     - name: Singularity.Charts.pointFun
       kind: definition
       status: proved
