@@ -4,6 +4,9 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.Additive.Defs
 import Singularity.Charts.Letter.Additive.PiAction
+import Singularity.Charts.Letter.Additive.IdentityComponent
+import Singularity.Charts.Letter.Additive.VectorConnected
+import Singularity.Charts.Letter.Additive.AutClosure
 
 /-!
 # Additive covers
@@ -12,4 +15,7 @@ Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the valu
 
 * `Singularity.Charts.Letter.Additive.Defs`: p-polynomials and characters, the identity component of a subgroup, the coordinatewise action of automorphisms on vectors, additive covers, value words, word families, and the two statements `ExistsAdditiveCover` and `ComponentOfCoverGraphZeroLocus`.
 * `Singularity.Charts.Letter.Additive.PiAction`: the coordinatewise action on vectors, its supports of bounded rank, and the least support of a vector inside the closure of its coordinates.
+* `Singularity.Charts.Letter.Additive.IdentityComponent`: the identity component of a subgroup is the largest connected subgroup inside it; its stability, the finite coset cover lemma, and images of connected subgroups with their dimension.
+* `Singularity.Charts.Letter.Additive.VectorConnected`: over an algebraically closed field of infinite rank, the whole vector group is connected, and so is the range of an equivariant homomorphism out of it.
+* `Singularity.Charts.Letter.Additive.AutClosure`: the flats of the algebraic matroid are the fixed sets of their fixing subgroups, and over a field of infinite rank the least support of a vector is the closure of its coordinates, which gives its relative rank and the dimension of the vector group.
 -/
