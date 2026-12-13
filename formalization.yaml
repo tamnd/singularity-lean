@@ -114481,3 +114481,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, PER-2 (persistence of the codimension witnesses): if the codimension of A at z is at most m, A'' satisfies the chain conditions and the transcendence degree grows by at most c, then the codimension of A'' at z'' is at most m + c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsSncPointOf
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P 21a (stable log resolutions and partial principalization): a point is an snc point of an ideal sheaf when the reduced ideal of its support is snc in the stalk at the point.'
+    - name: Singularity.isSncPointOf_comap_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P 21a (stable log resolutions and partial principalization): at a point where the stalk map of a morphism is bijective, the inverse image of an ideal sheaf has an snc point there exactly when the ideal sheaf has an snc point at the image. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution
+      kind: structure
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P 21a (stable log resolutions and partial principalization): a stable log resolution of an ideal sheaf J on a frame, given by a normalized blowup along a stable ideal I on which the inverse image of J is invertible, whose boundary is snc above the points where J is a boundary ideal, and which is an isomorphism over every open set that misses J and where the boundary is snc.'
