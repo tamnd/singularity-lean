@@ -277,6 +277,7 @@ theorem StableOpen.exists_isLocalPBasis_basicOpen (hk : IsFFiniteField k p) (W :
     rw [hg, map_sum]
     refine sum_congr rfl fun c _ => ?_
     simp only [map_mul, map_pow, taylorMonomial, map_prod]
+    rfl
 
 end LinkFrame
 
