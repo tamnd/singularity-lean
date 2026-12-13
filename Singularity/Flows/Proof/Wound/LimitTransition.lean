@@ -36,7 +36,7 @@ into the span of their image under the second
   second.
 -/
 
-open Filter Topology MvPolynomial LargeField.Rescaled
+open Filter Topology MvPolynomial Singularity.LargeField.Rescaled
 open scoped NNReal
 
 namespace Singularity
@@ -102,9 +102,9 @@ theorem linearSubst_matLim_eq_sum (ht : Tendsto t U (𝓝 0)) (hM : M * M' = 1)
   have h := congrArg (MvPolynomial.map (mk : growth w t U →+* Lim w t U))
     (linearSubst_growthMatrix_eq_sum hM B Gt hGt hT₁ hT₂ hI hτ s)
   rw [map_linearSubst, ← matLim_eq, map_mk_map_toGrowth ht, map_sum] at h
-  rw [reduction_G, h]
+  rw [NormalBasis.reduction_G, h]
   refine Finset.sum_congr rfl fun a _ => ?_
-  rw [map_smul_eq, map_mk_map_toGrowth ht, reduction_G]
+  rw [map_smul_eq, map_mk_map_toGrowth ht, NormalBasis.reduction_G]
 
 /-- **The limit transition carries the initial reductions.** When `t n` tends to `0` along `U`,
 the substitution of the limit transition carries the image of every initial reduction of `M` and
@@ -125,7 +125,7 @@ theorem linearSubst_matLim_mem_spanMap (ht : Tendsto t U (𝓝 0)) (hM : M * M' 
   classical
   have hexp := (B.reduction Gt hGt).eq_sum_of_eqn (R := LargeField.ResidueField v)
     ((B.reduction Gt hGt).eqn_of_mem hGb)
-  simp only [Algebra.algebraMap_self, map_id] at hexp
+  simp only [Algebra.algebraMap_self, MvPolynomial.map_id] at hexp
   rw [hexp, map_sum, map_sum]
   refine Submodule.sum_mem _ fun a _ => ?_
   rw [map_smul_eq, map_smul]
