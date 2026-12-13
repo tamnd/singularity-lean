@@ -103610,6 +103610,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: a generic family stays generic along an injective map of block indices. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsBalanced.append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Balanced shapes: the concatenation of two balanced shapes is balanced. Axioms: propext.'
+    - name: Singularity.Words.IsBalanced.of_perm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Balanced shapes: a permutation of a balanced shape is balanced. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.isBalanced_nil
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Balanced shapes: the empty shape is balanced. No axioms.'
+    - name: Singularity.Words.isBalanced_inr
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Balanced shapes: a single additive letter is balanced. No axioms.'
+    - name: Singularity.Words.isBalanced_inv_cons
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Balanced shapes: a shape letter next to its inverse letter is balanced. No axioms.'
+    - name: Singularity.Words.isBalanced_shapeInv_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Balanced shapes: the inverse of a shape followed by the shape is balanced. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.IsBalanced.sandwich
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Balanced shapes: a balanced shape between a shape and its inverse is balanced. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.ShapeLetter.flip_reindex
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Balanced shapes: flipping a shape letter commutes with renaming its block constant. No axioms.'
+    - name: Singularity.Words.IsBalanced.map_reindex
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Balanced shapes: renaming the block constants keeps a shape balanced. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.IsBalanced.conjugateShape
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Balanced shapes: the conjugate shape of a balanced shape is balanced. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.isBalanced_shapeInv_append_shapeInv_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Balanced shapes: the shape a⁻¹ b⁻¹ a b is balanced. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.isBalanced_commutatorShape
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Balanced shapes: every commutator shape is balanced. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.evalWord_eq_runWord_conjugatingWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Conjugate shapes: running a word of moves with tuples is running its conjugating word. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsCommutatorShape.grade_runWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Conjugate shapes: the runs of a commutator shape at generic block constants keep the grade. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.evalShape_conjugateShape_mv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Conjugate shapes: a legal move passes through the run of a conjugate shape, changing only the conjugating constants, when the move is absorbed by the conjugating word. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.conjugatingWord
       kind: definition
       status: proved
