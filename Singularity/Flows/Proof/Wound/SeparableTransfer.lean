@@ -82,7 +82,7 @@ theorem coeff_eval₂_single_neg_one {κ : Type*} [Field κ] (f : Polynomial κ)
     · have h' : -(n : ℝ) ≠ k • (-1 : ℝ) := by
         rw [nsmul_eq_mul, mul_neg_one, ne_eq, neg_inj, Nat.cast_inj]
         exact Ne.symm h
-      simp [h, h']
+      simp [h, h', Ne.symm h]
 
 /-- **A nonconstant curve is large at `t⁻¹`.** If a matrix `γ` over `κ[X]` has constant term `1`
 and `γ ≠ 1`, then some entry of `γ` has absolute value above `1` at `t⁻¹`. -/
@@ -111,7 +111,7 @@ theorem exists_one_lt_absVal_eval₂_inv {κ : Type*} [Field κ]
   refine ⟨a, l, lt_of_not_ge fun hle => ?_⟩
   have hle' : Charts.absVal ((γ a l).eval₂ HahnSeries.C (HahnSeries.single (-1 : ℝ) (1 : κ))) ≤
       Charts.absVal (1 : HahnSeries ℝ κ) := by
-    rwa [map_one]
+    rwa [Valuation.map_one]
   rw [Charts.absVal_le_iff, HahnSeries.orderTop_one] at hle'
   have h1 := HahnSeries.orderTop_le_of_coeff_ne_zero (g := -(n : ℝ))
     (x := (γ a l).eval₂ HahnSeries.C (HahnSeries.single (-1 : ℝ) (1 : κ)))
@@ -161,7 +161,7 @@ theorem IsWound.map_of_isAbsolutePBasis {k₀ k₁ : Type u} [Field k₀] [CharP
     convert (isOrthonormalPBasis_algebraMap (hK.comp_equiv finSumFinEquiv.symm)).comp_equiv
       finSumFinEquiv using 1
     funext s
-    rcases s with s | s <;> simp [ψ]
+    rcases s with s | s <;> simp [ψ] <;> rfl
   have hle := unitriangularNormLeOneOfWound (p := p) k₀ j m u J hu hJ hW E Charts.absVal
     exists_absVal_eq_forall_root ψ ψ e _ hone ho (γ.map ev) (hγ.map ev) hspan a l
   exact (not_le.2 hal) hle
