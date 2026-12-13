@@ -114539,6 +114539,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2b, b8). Under Fact 3, for a point P of a finitely generated L with the residues of k, a graded-trivial automorphism moves P so that every coefficient of every value lies in the closure of a finite set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isRkFinite_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b8). Under Fact 3, the residue field of a point P of a finitely generated L with the residues of k has finite rank in the algebraic matroid over κ₀, since graded-trivial automorphisms keep the residues of units. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.axisTerm
       kind: definition
       status: proved
