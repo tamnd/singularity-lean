@@ -111997,3 +111997,51 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii, the a-compatible amendment). A point P of L is a-compatible when it is the restriction to L of an isometric automorphism of the Hahn field that fixes every a_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsConnectedSubgroup
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A connected subgroup: the orbit subgroup of some element over a flat of finite rank.'
+    - name: Singularity.Dimension.IsConnectedSubgroup.exists_isGenericOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A connected subgroup has a flat A of finite rank such that it has a generic element over every flat B ⊇ A of finite rank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsGenericOver.mem_typeOrbit
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). Two generic elements over B of the orbit subgroup over A ⊆ B lie in one type orbit over B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsGenericOver.orbitSubgroup_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A generic element over B of the orbit subgroup over A ⊆ B has that same subgroup as its orbit subgroup over B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.exists_eq_mul_inv_isGenericOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). Every element of the orbit subgroup over A is y * z⁻¹ for two generic elements y, z over B ⊇ A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.orbitSubgroup_eq_of_indepOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A copy g′ of g over A whose least support is independent of B ⊇ A has the same orbit subgroup over B as g over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.dim_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). The dimension is monotone on connected subgroups. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.eq_of_le_of_dim_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A connected subgroup of a connected subgroup H whose dimension is at least that of H equals H. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.dim_lt_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). The dimension is strictly monotone on connected subgroups. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.exists_minimal_isConnectedSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A nonempty family of connected subgroups has a minimal element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.exists_maximal_isConnectedSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A nonempty family of connected subgroups has a maximal element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsConnectedSubgroup.eq_bot_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A finite connected subgroup is trivial. Axioms: propext, Classical.choice, Quot.sound.'
