@@ -31,7 +31,7 @@ That the stalk at `x` has a homogeneous `p`-basis `r` at a regular point is a se
 * `LinkFrame.StableOpen.exists_isLocalPBasis_basicOpen`: the same on a chart of a torus stable open set, as a local `p`-basis of the frame restricted to `D(t)`.
 -/
 
-open AlgebraicGeometry CategoryTheory Finset Singularity.Algebra
+open AlgebraicGeometry CategoryTheory Finset Singularity.Algebra Singularity.Algebra.FrobeniusPushforward
 
 universe u
 
@@ -79,7 +79,7 @@ private theorem mem_weight_taylorMonomial {ι : Type*} [Fintype ι] {y : ι → 
 theorem isGradedBy_frobeniusAdjoin {ι : Type*} [Fintype ι] [DecidableEq ι] {y : ι → R}
     (hy : ∀ i, ∃ m, ψ (y i) ∈ W m) :
     IsGradedBy W ((frobeniusAdjoin p y).toAddSubgroup.map ψ.toAddMonoidHom) := by
-  haveI := charP_of_injective_ringHom hψ p
+  have := charP_of_injective_ringHom hψ p
   choose m hm using hy
   refine le_antisymm ?_ (iSup_le fun _ => inf_le_left)
   rintro _ ⟨q, ⟨g, rfl⟩, rfl⟩
@@ -132,14 +132,19 @@ theorem isGradedBy_frobeniusColon (hind : iSupIndep W) {M : Subring R}
     rw [map_mul, map_pow]
     exact hW.mul_mem (hW.pow_mem (hb ℓ') p) (hd μ)
   have hp : (p : ℤ) ≠ 0 := Int.natCast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-  obtain ⟨q, hq, hqe⟩ := IsWeightFamily.mem_of_isGradedBy hind hM (hmem ℓ)
-    (v := -ψ (∑ ℓ' ∈ F.erase ℓ, b ℓ' ^ p * d μ)) (neg_mem ?_) ⟨_, hsd, ?_⟩
-  · rwa [← hψ hqe]
-  · rw [map_sum]
-    exact sum_mem fun ℓ' hℓ' => AddSubgroup.mem_iSup_of_mem _ (AddSubgroup.mem_iSup_of_mem
-      (fun h => ne_of_mem_erase hℓ' (smul_right_injective _ hp (add_right_cancel h))) (hmem ℓ'))
-  · change ψ _ = _
+  have hv : -ψ (∑ ℓ' ∈ F.erase ℓ, b ℓ' ^ p * d μ) ∈
+      ⨆ (ν) (_ : ν ≠ (p : ℤ) • ℓ + μ), W ν := by
+    rw [map_sum]
+    exact neg_mem (sum_mem fun ℓ' hℓ' => AddSubgroup.mem_iSup_of_mem _
+      (AddSubgroup.mem_iSup_of_mem (fun h => ne_of_mem_erase hℓ'
+        (smul_right_injective _ hp (add_right_cancel h))) (hmem ℓ')))
+  have huv : ψ (b ℓ ^ p * d μ) - -ψ (∑ ℓ' ∈ F.erase ℓ, b ℓ' ^ p * d μ) ∈
+      M.toAddSubgroup.map ψ.toAddMonoidHom := by
+    refine ⟨_, hsd, ?_⟩
+    change ψ _ = _
     rw [sub_neg_eq_add, map_add]
+  obtain ⟨q, hq, hqe⟩ := IsWeightFamily.mem_of_isGradedBy hind hM (hmem ℓ) hv huv
+  rwa [← hψ hqe]
 
 end Graded
 
@@ -161,7 +166,7 @@ theorem exists_basicOpen_frobeniusAdjoin_stalk (hk : IsFFiniteField k p) (V : A.
         ∃ g : (n → Fin p) → A.X.presheaf.stalk z, f = ∑ c, g c ^ p * taylorMonomial
           (fun i => (A.X.presheaf.germ _ z (A.X.basicOpen_le t hz)).hom (r i)) fun l => (c l : ℕ) := by
   classical
-  haveI : CharP Γ(A.X, V) p := charP_sections k A.toBase hx
+  have : CharP Γ(A.X, V) p := charP_sections k A.toBase hx
   have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
   have hψ := sectionsToFunctionField_injective (V : A.X.Opens) x hx
   have hgerm : ∀ z (hz : z ∈ (V : A.X.Opens)), Function.Injective (A.X.presheaf.germ _ z hz).hom :=
@@ -173,9 +178,9 @@ theorem exists_basicOpen_frobeniusAdjoin_stalk (hk : IsFFiniteField k p) (V : A.
         taylorMonomial (fun i => (A.X.presheaf.germ _ z hz).hom (r i)) fun l => (c l : ℕ) :=
     fun z hz c => by simp only [taylorMonomial, map_prod, map_pow]
   -- Step 1: a section `s` with `s^p R ⊆ R^p[r]` that is a unit at `x`.
-  letI : Algebra Γ(A.X, V) (A.X.presheaf.stalk x) :=
+  let : Algebra Γ(A.X, V) (A.X.presheaf.stalk x) :=
     TopCat.Presheaf.algebra_section_stalk A.X.presheaf ⟨x, hx⟩
-  haveI : IsLocalization.AtPrime (A.X.presheaf.stalk x) (V.2.primeIdealOf ⟨x, hx⟩).asIdeal :=
+  have : IsLocalization.AtPrime (A.X.presheaf.stalk x) (V.2.primeIdealOf ⟨x, hx⟩).asIdeal :=
     V.2.isLocalization_stalk ⟨x, hx⟩
   have hw : ∀ a : Γ(A.X, V), ∃ w ∈ (V.2.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl,
       w ^ p * a ∈ frobeniusAdjoin p r := fun a => by
@@ -190,7 +195,7 @@ theorem exists_basicOpen_frobeniusAdjoin_stalk (hk : IsFFiniteField k p) (V : A.
     refine sum_congr rfl fun c _ => ?_
     rw [map_mul, map_pow, hT, hh', mul_pow, mul_assoc]
   choose w hwI hwM using hw
-  haveI := finite_frobeniusPushforward_sections k hk A.toBase V.2 (p := p)
+  have := finite_frobeniusPushforward_sections k hk A.toBase V.2 (p := p)
   obtain ⟨S, hS⟩ := Module.Finite.fg_top (R := Γ(A.X, V)) (M := FrobeniusPushforward Γ(A.X, V) p)
   have hs : ∏ y ∈ S, w ((of _ p).symm y) ∈ frobeniusColon p (frobeniusAdjoin p r) := by
     refine mem_frobeniusColon.2 fun a => ?_
@@ -216,13 +221,13 @@ theorem exists_basicOpen_frobeniusAdjoin_stalk (hk : IsFFiniteField k p) (V : A.
   refine ⟨t, ht, hxt, fun z hz f => ?_⟩
   -- Step 3: a germ at a point of `D(t)`.
   have hzV : z ∈ (V : A.X.Opens) := A.X.basicOpen_le t hz
-  letI : Algebra Γ(A.X, V) (A.X.presheaf.stalk z) :=
+  let : Algebra Γ(A.X, V) (A.X.presheaf.stalk z) :=
     TopCat.Presheaf.algebra_section_stalk A.X.presheaf ⟨z, hzV⟩
-  haveI : IsLocalization.AtPrime (A.X.presheaf.stalk z) (V.2.primeIdealOf ⟨z, hzV⟩).asIdeal :=
+  have : IsLocalization.AtPrime (A.X.presheaf.stalk z) (V.2.primeIdealOf ⟨z, hzV⟩).asIdeal :=
     V.2.isLocalization_stalk ⟨z, hzV⟩
-  haveI : CharP (A.X.presheaf.stalk z) p := charP_of_injective_ringHom (hgerm z hzV) p
+  have : CharP (A.X.presheaf.stalk z) p := charP_of_injective_ringHom (hgerm z hzV) p
   set G := (A.X.presheaf.germ _ z hzV).hom
-  obtain ⟨a, v, rfl⟩ := IsLocalization.mk'_surjective
+  obtain ⟨⟨a, v⟩, rfl⟩ := IsLocalization.mk'_surjective
     (V.2.primeIdealOf ⟨z, hzV⟩).asIdeal.primeCompl f
   obtain ⟨u, hu⟩ := (IsLocalization.map_units (A.X.presheaf.stalk z) v).mul
     ((Scheme.mem_basicOpen _ _ _ hzV).1 hz)
@@ -256,18 +261,18 @@ theorem StableOpen.exists_isLocalPBasis_basicOpen (hk : IsFFiniteField k p) (W :
         (sectionsToFunctionField (W.chart x hx : A.X.Opens) x (W.mem_chart x hx) (r i)) := by
   obtain ⟨t, ht, hxt, hloc⟩ := exists_basicOpen_frobeniusAdjoin_stalk hk (W.chart x hx)
     (W.mem_chart x hx) (W.graded x hx) r hr hbasis
-  refine ⟨t, ht, hxt, ?_⟩
-  intro z
-  set W' := W.basicOpen hx t ht hxt
-  have hz : W'.U.ι z ∈ A.X.basicOpen t := W'.ι_mem z
+  refine ⟨t, ht, hxt, fun z => ?_⟩
+  have hz : (W.basicOpen hx t ht hxt).U.ι z ∈ A.X.basicOpen t := (W.basicOpen hx t ht hxt).ι_mem z
   have hzV := A.X.basicOpen_le t hz
-  refine ⟨fun i => (W'.U.ι.stalkMap z).hom ((A.X.presheaf.germ _ _ hzV).hom (r i)), fun i => ?_,
-    fun f => ?_⟩
-  · rw [← W'.fieldEquiv_algebraMap, sectionsToFunctionField_eq_of_mem _ (W.mem_chart x hx) hzV]
+  refine ⟨fun i => ((W.basicOpen hx t ht hxt).U.ι.stalkMap z).hom
+    ((A.X.presheaf.germ _ _ hzV).hom (r i)), fun i => ?_, fun f => ?_⟩
+  · rw [← (W.basicOpen hx t ht hxt).fieldEquiv_algebraMap,
+      sectionsToFunctionField_eq_of_mem _ (W.mem_chart x hx) hzV]
     rfl
-  · obtain ⟨f', rfl⟩ := (ConcreteCategory.bijective_of_isIso (W'.U.ι.stalkMap z)).2 f
+  · obtain ⟨f', rfl⟩ :=
+      (ConcreteCategory.bijective_of_isIso ((W.basicOpen hx t ht hxt).U.ι.stalkMap z)).2 f
     obtain ⟨g, hg⟩ := hloc _ hz f'
-    refine ⟨fun c => (W'.U.ι.stalkMap z).hom (g c), ?_⟩
+    refine ⟨fun c => ((W.basicOpen hx t ht hxt).U.ι.stalkMap z).hom (g c), ?_⟩
     rw [hg, map_sum]
     refine sum_congr rfl fun c _ => ?_
     simp only [map_mul, map_pow, taylorMonomial, map_prod]
