@@ -28,16 +28,16 @@ namespace Singularity.Charts
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
-local notation "Ω" => HahnSeries ℝ κ
-
 /-- The field of the start datum `D₁ = D.withStart u g₁` is `K(u)`, for `K = K₀(T)` the field of `D`. -/
-theorem Datum.withStart_field (D : Datum k κ) (u : Fin 3 → Ω) {q₁ : ℕ} (g₁ : Fin q₁ → Ω ≃+* Ω) :
+theorem Datum.withStart_field (D : Datum k κ) (u : Fin 3 → HahnSeries ℝ κ)
+    {q₁ : ℕ} (g₁ : Fin q₁ → HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) :
     (D.withStart u g₁).field = adjoinTuple D.field u :=
   (adjoinTuple_adjoinTuple_append D.K₀ D.T u).symm
 
-variable {G : (Ω ≃+* Ω) → Prop} {n : ℕ} {D : Datum k κ} {hN : 0 < D.N} {u : Fin 3 → Ω} {q₁ : ℕ}
-  {g₁ : Fin q₁ → Ω ≃+* Ω} {C : Chart k κ} {F : FormalFlow D.field} {φ : Ω → (Ω ≃+* Ω)}
-  {κ₀ : IntermediateField k κ}
+variable {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {n : ℕ} {D : Datum k κ} {hN : 0 < D.N}
+  {u : Fin 3 → HahnSeries ℝ κ} {q₁ : ℕ} {g₁ : Fin q₁ → HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
+  {C : Chart k κ} {F : FormalFlow D.field}
+  {φ : HahnSeries ℝ κ → (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ)} {κ₀ : IntermediateField k κ}
 
 /-- **The corank of the start datum.** For start data of a datum `D`, the start datum `D₁` has the same corank as `D`. The new variables `u` are Gauss over `K(a)` with the positive radii `r(F)`, `c`, `c`, so they are Gauss over `K` with the same radii. `K` is finitely generated over `k`, so Lemma 20.2.9(a) (`Charts.corank_adjoinTuple`) gives `corank K(u) = corank K`. -/
 theorem IsStartData.corank_eq (h : IsStartData G n D hN u g₁ C F φ κ₀) :
