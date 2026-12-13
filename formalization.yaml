@@ -114294,6 +114294,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step SEP-Z: a ring map from L to power series with constant terms the identity is the constant series on a subfield of L closed under p-th roots. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.residueTaylorK'
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (ii): the residue res(K'') -> kappa[[X]] of the Taylor map of a tangent setting restricted to the base field K''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.residueTaylorK'_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (ii): the residue of the Taylor map sends the residue of x in K'' with w x at most 1 to the reduction of taylor x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.constantCoeff_residueTaylorK'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (ii): the constant term of the residue of the Taylor map is the inclusion of residue fields. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.residueTaylorK'_res_u
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (ii): the residue of the Taylor map sends the residue of u_i to C of that residue plus the reduction of the base series base i. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Dimension.relRank
       kind: definition
       status: proved
