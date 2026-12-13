@@ -15,6 +15,7 @@ This file proves the maximum principle for the patch rings of route Θ for State
 * `Charts.PatchMax.approxRing`: the elements of `R` that are uniformly approximated by the fractions `p(τ)/δ(τ)^n`, a subring of `R`.
 * `Charts.PatchMax.exists_forall_absVal_map_le`: the uniform bound. For `y` in `approxRing` with `|y| < c` there are `c' < c` and `ρ > 1` with `|σ y| ≤ c'` for every admissible `σ` of radius `ρ`.
 * `Charts.PatchMax.mem_approxRing`: every element of `R` lies in `approxRing`.
+* `Charts.PatchMax.mem_approxRingOf`: the same for any admissible family `A ρ` of local contractions with the uniform bound, in place of the admissible maps of radius `ρ`.
 * `Charts.exists_absVal_specialize_lt`: the outward form of the maximum principle.
 * `Charts.absVal_specialize_le`: the maximum principle.
 
@@ -28,6 +29,7 @@ It remains to show that `approxRing` is all of `R`. It contains `S` and `τ`, so
 
 * The admissible maps `IsAdm r ρ σ` ask `|σ x| ≤ |x|` on `S`, not equality, so the inclusion of `R` and the specializations of the chart tower are both admissible.
 * `approxRing` is a subring of `R`, not of `Ω`, so that the maps `σ` apply to its elements without membership proofs.
+* The approximation argument runs over an abstract family `A ρ` (`IsAdmFamily`), growing in `ρ`, with the uniform bound for `|y| < 1` as a hypothesis (`HasUnifBound`). The admissible maps `IsAdm r ρ` are one instance. A fixed class of local contractions, constant in `ρ`, is another; the two-edge bound on the outer patch uses it.
 -/
 
 open NNReal Polynomial Filter Topology
@@ -205,51 +207,66 @@ theorem exists_absVal_map_le_of_mem_fracRing (hSF : (S : Set (HahnSeries ℝ κ)
 
 /-! ### Uniform approximation -/
 
-/-- `y` is **uniformly approximated** by fractions: for each `ε > 0` there are a fraction `q` and `ρ > 1` with `|σ y - σ q| ≤ ε` for every admissible `σ` of radius `ρ`. -/
-def IsUnifApprox (r : Fin e → ℝ≥0) (y : patchRing S τ δ) : Prop :=
-  ∀ ε : ℝ≥0, 0 < ε → ∃ q ∈ fracRing τ δ, ∃ ρ : ℝ≥0, 1 < ρ ∧
-    ∀ ψ : patchRing S τ δ →+* HahnSeries ℝ κ, IsAdm r ρ ψ → absVal (ψ y - ψ q) ≤ ε
+/-- A family `A ρ` of ring homs out of the patch ring, indexed by a radius `ρ`, is **admissible** when it grows with `ρ` and consists of local contractions. The maps `IsAdm r ρ` form such a family, and so does any fixed class of local contractions. -/
+structure IsAdmFamily (A : ℝ≥0 → (patchRing S τ δ →+* HahnSeries ℝ κ) → Prop) : Prop where
+  mono {ρ ρ' : ℝ≥0} {ψ : patchRing S τ δ →+* HahnSeries ℝ κ} : ρ ≤ ρ' → A ρ ψ → A ρ' ψ
+  isLocalContraction {ρ : ℝ≥0} {ψ : patchRing S τ δ →+* HahnSeries ℝ κ} :
+    A ρ ψ → IsLocalContraction ψ
 
-theorem isUnifApprox_of_mem_fracRing {q : patchRing S τ δ} (hq : q ∈ fracRing τ δ) :
-    IsUnifApprox r q := fun _ _ =>
+/-- The admissible maps of each radius form an admissible family. -/
+theorem isAdmFamily_isAdm (r : Fin e → ℝ≥0) :
+    IsAdmFamily fun ρ (ψ : patchRing S τ δ →+* HahnSeries ℝ κ) => IsAdm r ρ ψ :=
+  ⟨fun hρ h => h.mono hρ, fun h => h.1⟩
+
+variable {A : ℝ≥0 → (patchRing S τ δ →+* HahnSeries ℝ κ) → Prop}
+
+/-- `y` is **uniformly approximated** by fractions on the family `A`: for each `ε > 0` there are a fraction `q` and `ρ > 1` with `|σ y - σ q| ≤ ε` for every `σ` in `A ρ`. -/
+def IsUnifApproxOf (A : ℝ≥0 → (patchRing S τ δ →+* HahnSeries ℝ κ) → Prop)
+    (y : patchRing S τ δ) : Prop :=
+  ∀ ε : ℝ≥0, 0 < ε → ∃ q ∈ fracRing τ δ, ∃ ρ : ℝ≥0, 1 < ρ ∧
+    ∀ ψ : patchRing S τ δ →+* HahnSeries ℝ κ, A ρ ψ → absVal (ψ y - ψ q) ≤ ε
+
+theorem isUnifApproxOf_of_mem_fracRing {q : patchRing S τ δ} (hq : q ∈ fracRing τ δ) :
+    IsUnifApproxOf A q := fun _ _ =>
   ⟨q, hq, 2, one_lt_two, fun ψ _ => by rw [sub_self, map_zero]; exact zero_le⟩
 
-/-- A limit of uniformly approximated elements, uniformly in the admissible maps, is uniformly approximated. -/
-theorem IsUnifApprox.of_approx {y : patchRing S τ δ}
-    (h : ∀ ε : ℝ≥0, 0 < ε → ∃ z, IsUnifApprox r z ∧ ∃ ρ : ℝ≥0, 1 < ρ ∧
-      ∀ ψ : patchRing S τ δ →+* HahnSeries ℝ κ, IsAdm r ρ ψ → absVal (ψ y - ψ z) ≤ ε) :
-    IsUnifApprox r y := by
+/-- A limit of uniformly approximated elements, uniformly on the family, is uniformly approximated. -/
+theorem IsUnifApproxOf.of_approx (hA : IsAdmFamily A) {y : patchRing S τ δ}
+    (h : ∀ ε : ℝ≥0, 0 < ε → ∃ z, IsUnifApproxOf A z ∧ ∃ ρ : ℝ≥0, 1 < ρ ∧
+      ∀ ψ : patchRing S τ δ →+* HahnSeries ℝ κ, A ρ ψ → absVal (ψ y - ψ z) ≤ ε) :
+    IsUnifApproxOf A y := by
   intro ε hε
   obtain ⟨z, hz, ρ, hρ, hyz⟩ := h ε hε
   obtain ⟨q, hq, ρ', hρ', hzq⟩ := hz ε hε
   refine ⟨q, hq, min ρ ρ', lt_min hρ hρ', fun ψ hψ => ?_⟩
   rw [← sub_add_sub_cancel (ψ y) (ψ z) (ψ q)]
-  exact (Valuation.map_add _ _ _).trans (max_le (hyz ψ (hψ.mono (min_le_left _ _)))
-    (hzq ψ (hψ.mono (min_le_right _ _))))
+  exact (Valuation.map_add _ _ _).trans (max_le (hyz ψ (hA.mono (min_le_left _ _) hψ))
+    (hzq ψ (hA.mono (min_le_right _ _) hψ)))
 
-/-- The elements of the patch ring that are uniformly approximated by fractions. -/
-noncomputable def approxRing (r : Fin e → ℝ≥0) : Subring (patchRing S τ δ) where
-  carrier := {y | IsUnifApprox r y}
+/-- The elements of the patch ring that are uniformly approximated by fractions on the family `A`. -/
+noncomputable def approxRingOf (hA : IsAdmFamily A) : Subring (patchRing S τ δ) where
+  carrier := {y | IsUnifApproxOf A y}
   mul_mem' := by
     intro a b ha hb ε hε
     obtain ⟨q, hq, ρ, hρ, ha⟩ := ha ε hε
     obtain ⟨q', hq', ρ', hρ', hb⟩ := hb ε hε
     refine ⟨q * q', mul_mem hq hq', min ρ ρ', lt_min hρ hρ', fun ψ hψ => ?_⟩
+    have hψ1 := (hA.isLocalContraction hψ).1
     rw [map_mul, map_mul,
       show ψ a * ψ b - ψ q * ψ q' = ψ a * (ψ b - ψ q') + ψ q' * (ψ a - ψ q) by ring]
     refine (Valuation.map_add _ _ _).trans (max_le ?_ ?_) <;> rw [map_mul]
-    · exact (mul_le_of_le_one_left zero_le (hψ.1.1 a)).trans (hb ψ (hψ.mono (min_le_right _ _)))
-    · exact (mul_le_of_le_one_left zero_le (hψ.1.1 q')).trans (ha ψ (hψ.mono (min_le_left _ _)))
-  one_mem' := isUnifApprox_of_mem_fracRing (one_mem _)
+    · exact (mul_le_of_le_one_left zero_le (hψ1 a)).trans (hb ψ (hA.mono (min_le_right _ _) hψ))
+    · exact (mul_le_of_le_one_left zero_le (hψ1 q')).trans (ha ψ (hA.mono (min_le_left _ _) hψ))
+  one_mem' := isUnifApproxOf_of_mem_fracRing (one_mem _)
   add_mem' := by
     intro a b ha hb ε hε
     obtain ⟨q, hq, ρ, hρ, ha⟩ := ha ε hε
     obtain ⟨q', hq', ρ', hρ', hb⟩ := hb ε hε
     refine ⟨q + q', add_mem hq hq', min ρ ρ', lt_min hρ hρ', fun ψ hψ => ?_⟩
     rw [map_add, map_add, add_sub_add_comm]
-    exact (Valuation.map_add _ _ _).trans (max_le (ha ψ (hψ.mono (min_le_left _ _)))
-      (hb ψ (hψ.mono (min_le_right _ _))))
-  zero_mem' := isUnifApprox_of_mem_fracRing (zero_mem _)
+    exact (Valuation.map_add _ _ _).trans (max_le (ha ψ (hA.mono (min_le_left _ _) hψ))
+      (hb ψ (hA.mono (min_le_right _ _) hψ)))
+  zero_mem' := isUnifApproxOf_of_mem_fracRing (zero_mem _)
   neg_mem' := by
     intro a ha ε hε
     obtain ⟨q, hq, ρ, hρ, ha⟩ := ha ε hε
@@ -257,11 +274,42 @@ noncomputable def approxRing (r : Fin e → ℝ≥0) : Subring (patchRing S τ �
     rw [map_neg, map_neg, neg_sub_neg, Valuation.map_sub_swap]
     exact ha ψ hψ
 
+theorem mem_approxRingOf_iff (hA : IsAdmFamily A) {y : patchRing S τ δ} :
+    y ∈ approxRingOf hA ↔ IsUnifApproxOf A y :=
+  Iff.rfl
+
+theorem fracRing_le_approxRingOf (hA : IsAdmFamily A) : fracRing τ δ ≤ approxRingOf hA :=
+  fun _ hq => isUnifApproxOf_of_mem_fracRing hq
+
+/-- The family `A` has the **uniform bound** when every `y` in `approxRingOf` with `|y| < 1` has `|σ y| ≤ c` for some `c < 1`, uniformly for `σ` in `A ρ` for some `ρ > 1`. -/
+def HasUnifBound (hA : IsAdmFamily A) : Prop :=
+  ∀ y ∈ approxRingOf hA, absVal (y : Ω) < 1 → ∃ c < 1, ∃ ρ : ℝ≥0, 1 < ρ ∧
+    ∀ ψ : patchRing S τ δ →+* HahnSeries ℝ κ, A ρ ψ → absVal (ψ y) ≤ c
+
+/-- `y` is **uniformly approximated** by fractions: for each `ε > 0` there are a fraction `q` and `ρ > 1` with `|σ y - σ q| ≤ ε` for every admissible `σ` of radius `ρ`. -/
+def IsUnifApprox (r : Fin e → ℝ≥0) (y : patchRing S τ δ) : Prop :=
+  IsUnifApproxOf (fun ρ ψ => IsAdm r ρ ψ) y
+
+theorem isUnifApprox_of_mem_fracRing {q : patchRing S τ δ} (hq : q ∈ fracRing τ δ) :
+    IsUnifApprox r q :=
+  isUnifApproxOf_of_mem_fracRing hq
+
+/-- A limit of uniformly approximated elements, uniformly in the admissible maps, is uniformly approximated. -/
+theorem IsUnifApprox.of_approx {y : patchRing S τ δ}
+    (h : ∀ ε : ℝ≥0, 0 < ε → ∃ z, IsUnifApprox r z ∧ ∃ ρ : ℝ≥0, 1 < ρ ∧
+      ∀ ψ : patchRing S τ δ →+* HahnSeries ℝ κ, IsAdm r ρ ψ → absVal (ψ y - ψ z) ≤ ε) :
+    IsUnifApprox r y :=
+  IsUnifApproxOf.of_approx (isAdmFamily_isAdm r) h
+
+/-- The elements of the patch ring that are uniformly approximated by fractions. -/
+noncomputable def approxRing (r : Fin e → ℝ≥0) : Subring (patchRing S τ δ) :=
+  approxRingOf (isAdmFamily_isAdm r)
+
 theorem mem_approxRing_iff {y : patchRing S τ δ} : y ∈ approxRing r ↔ IsUnifApprox r y :=
   Iff.rfl
 
 theorem fracRing_le_approxRing : fracRing τ δ ≤ approxRing (S := S) r :=
-  fun _ hq => isUnifApprox_of_mem_fracRing hq
+  fracRing_le_approxRingOf (isAdmFamily_isAdm r)
 
 /-- For each `a < b` and `N` there is `ρ > 1` with `ρ^N a < b`. -/
 theorem exists_one_lt_pow_mul_lt {a b : ℝ≥0} (hab : a < b) (N : ℕ) :
@@ -298,6 +346,13 @@ theorem exists_forall_absVal_map_le (hS : S ≤ (absVal (κ := κ)).integer)
   calc absVal (ψ q) ≤ min ρ₁ ρ₂ ^ N * absVal (q : Ω) := hN _ hρ ψ hψ
     _ ≤ ρ₂ ^ N * ε := mul_le_mul' (pow_le_pow_left' (min_le_right _ _) _) hqε
 
+/-- The admissible maps of radius `ρ` have the uniform bound. -/
+theorem hasUnifBound_isAdm (hS : S ≤ (absVal (κ := κ)).integer)
+    (hSF : (S : Set (HahnSeries ℝ κ)) ⊆ F) (hτ : IsGaussTuple F τ r) (hr : ∀ i, r i ≤ 1)
+    (hδ : absVal (MvPolynomial.eval₂ S.subtype τ δ) = 1) :
+    HasUnifBound (isAdmFamily_isAdm (S := S) (τ := τ) (δ := δ) r) :=
+  fun _ hy hy1 => exists_forall_absVal_map_le hS hSF hτ hr hδ hy hy1
+
 /-! ### Inverses and Hensel roots -/
 
 theorem evalR_C (a : S) : evalR τ δ (MvPolynomial.C a) = ⟨a, patchRing.left_le a.2⟩ :=
@@ -306,42 +361,59 @@ theorem evalR_C (a : S) : evalR τ δ (MvPolynomial.C a) = ⟨a, patchRing.left_
 theorem evalR_X (i : Fin e) : evalR τ δ (MvPolynomial.X i) = ⟨τ i, patchRing.τ_mem i⟩ :=
   MvPolynomial.eval₂Hom_X' _ _ _
 
-/-- An element approximated to within `c^J` by elements of `approxRing`, for every `J` and uniformly in the admissible maps of a radius `ρ > 1`, lies in `approxRing`. -/
-theorem mem_approxRing_of_pow {y : patchRing S τ δ} {c ρ : ℝ≥0} (hc : c < 1) (hρ : 1 < ρ)
-    (h : ∀ J : ℕ, ∃ z ∈ approxRing r, ∀ ψ : patchRing S τ δ →+* HahnSeries ℝ κ, IsAdm r ρ ψ →
-      absVal (ψ y - ψ z) ≤ c ^ J) : y ∈ approxRing r := by
-  refine IsUnifApprox.of_approx fun ε hε => ?_
+/-- An element approximated to within `c^J` by elements of `approxRingOf`, for every `J` and uniformly on `A ρ` for a radius `ρ > 1`, lies in `approxRingOf`. -/
+theorem mem_approxRingOf_of_pow (hA : IsAdmFamily A) {y : patchRing S τ δ} {c ρ : ℝ≥0}
+    (hc : c < 1) (hρ : 1 < ρ)
+    (h : ∀ J : ℕ, ∃ z ∈ approxRingOf hA, ∀ ψ : patchRing S τ δ →+* HahnSeries ℝ κ, A ρ ψ →
+      absVal (ψ y - ψ z) ≤ c ^ J) : y ∈ approxRingOf hA := by
+  refine IsUnifApproxOf.of_approx hA fun ε hε => ?_
   obtain ⟨J, hJ⟩ := _root_.exists_pow_lt_of_lt_one hε hc
   obtain ⟨z, hz, hyz⟩ := h J
   exact ⟨z, hz, ρ, hρ, fun ψ hψ => (hyz ψ hψ).trans hJ.le⟩
 
-/-- `approxRing` holds the inverse `v` of its elements `u` with `|u w - δ(τ)^n| < 1` for some `w` in `approxRing`: `v` is the sum of the series `w δ(τ)^{-n} ∑_j (-x)^j` with `x = (u w - δ(τ)^n) δ(τ)^{-n}`. -/
-theorem mem_approxRing_of_mul_eq_one (hS : S ≤ (absVal (κ := κ)).integer)
-    (hSF : (S : Set (HahnSeries ℝ κ)) ⊆ F) (hτ : IsGaussTuple F τ r) (hr : ∀ i, r i ≤ 1)
+/-- An element approximated to within `c^J` by elements of `approxRing`, for every `J` and uniformly in the admissible maps of a radius `ρ > 1`, lies in `approxRing`. -/
+theorem mem_approxRing_of_pow {y : patchRing S τ δ} {c ρ : ℝ≥0} (hc : c < 1) (hρ : 1 < ρ)
+    (h : ∀ J : ℕ, ∃ z ∈ approxRing r, ∀ ψ : patchRing S τ δ →+* HahnSeries ℝ κ, IsAdm r ρ ψ →
+      absVal (ψ y - ψ z) ≤ c ^ J) : y ∈ approxRing r :=
+  mem_approxRingOf_of_pow (isAdmFamily_isAdm r) hc hρ h
+
+/-- `approxRingOf` holds the inverse `v` of its elements `u` with `|u w - δ(τ)^n| < 1` for some `w` in `approxRingOf`: `v` is the sum of the series `w δ(τ)^{-n} ∑_j (-x)^j` with `x = (u w - δ(τ)^n) δ(τ)^{-n}`. -/
+theorem mem_approxRingOf_of_mul_eq_one (hA : IsAdmFamily A) (hB : HasUnifBound hA)
     (hδ : absVal (MvPolynomial.eval₂ S.subtype τ δ) = 1) {u v w : patchRing S τ δ}
-    (hu : u ∈ approxRing r) (huv : u * v = 1) (hw : w ∈ approxRing r) {n : ℕ}
-    (hn : absVal ((u : Ω) * (w : Ω) - (evalR τ δ δ : Ω) ^ n) < 1) : v ∈ approxRing r := by
+    (hu : u ∈ approxRingOf hA) (huv : u * v = 1) (hw : w ∈ approxRingOf hA) {n : ℕ}
+    (hn : absVal ((u : Ω) * (w : Ω) - (evalR τ δ δ : Ω) ^ n) < 1) : v ∈ approxRingOf hA := by
   set D := deltaInv hδ ^ n with hDdef
   set x := (u * w - evalR τ δ δ ^ n) * D with hxdef
   have hD : evalR τ δ δ ^ n * D = 1 := by rw [hDdef, ← mul_pow, evalR_mul_deltaInv, one_pow]
-  have hDA : D ∈ approxRing r := pow_mem (fracRing_le_approxRing (deltaInv_mem_fracRing hδ)) n
-  have hxA : x ∈ approxRing r := mul_mem (sub_mem (mul_mem hu hw)
-    (pow_mem (fracRing_le_approxRing (evalR_mem_fracRing δ)) n)) hDA
+  have hDA : D ∈ approxRingOf hA :=
+    pow_mem (fracRing_le_approxRingOf hA (deltaInv_mem_fracRing hδ)) n
+  have hxA : x ∈ approxRingOf hA := mul_mem (sub_mem (mul_mem hu hw)
+    (pow_mem (fracRing_le_approxRingOf hA (evalR_mem_fracRing δ)) n)) hDA
   have hx1 : absVal (x : Ω) < 1 := by
     rw [hxdef, Subring.coe_mul, AddSubgroupClass.coe_sub, Subring.coe_mul, Subring.coe_pow, map_mul,
       hDdef, Subring.coe_pow, map_pow, absVal_deltaInv, one_pow, mul_one]
     exact hn
-  obtain ⟨c, hc, ρ, hρ, hxc⟩ := exists_forall_absVal_map_le hS hSF hτ hr hδ hxA hx1
+  obtain ⟨c, hc, ρ, hρ, hxc⟩ := hB x hxA hx1
   have huw : u * (w * D) = 1 + x := by
     rw [hxdef]
     linear_combination hD
   have hvs : ∀ J, v - w * D * ∑ j ∈ Finset.range J, (-x) ^ j = v * (-x) ^ J := fun J => by
     linear_combination (-v) * mul_neg_geom_sum (-x) J -
       (v * ∑ j ∈ Finset.range J, (-x) ^ j) * huw + (w * D * ∑ j ∈ Finset.range J, (-x) ^ j) * huv
-  refine mem_approxRing_of_pow hc hρ fun J => ⟨w * D * ∑ j ∈ Finset.range J, (-x) ^ j,
+  refine mem_approxRingOf_of_pow hA hc hρ fun J => ⟨w * D * ∑ j ∈ Finset.range J, (-x) ^ j,
     mul_mem (mul_mem hw hDA) (sum_mem fun j _ => pow_mem (neg_mem hxA) j), fun ψ hψ => ?_⟩
   rw [← map_sub, hvs J, map_mul, map_pow, map_neg, map_mul, map_pow, Valuation.map_neg]
-  exact (mul_le_of_le_one_left zero_le (hψ.1.1 v)).trans (pow_le_pow_left' (hxc ψ hψ) J)
+  exact (mul_le_of_le_one_left zero_le ((hA.isLocalContraction hψ).1 v)).trans
+    (pow_le_pow_left' (hxc ψ hψ) J)
+
+/-- `approxRing` holds the inverse `v` of its elements `u` with `|u w - δ(τ)^n| < 1` for some `w` in `approxRing`: `v` is the sum of the series `w δ(τ)^{-n} ∑_j (-x)^j` with `x = (u w - δ(τ)^n) δ(τ)^{-n}`. -/
+theorem mem_approxRing_of_mul_eq_one (hS : S ≤ (absVal (κ := κ)).integer)
+    (hSF : (S : Set (HahnSeries ℝ κ)) ⊆ F) (hτ : IsGaussTuple F τ r) (hr : ∀ i, r i ≤ 1)
+    (hδ : absVal (MvPolynomial.eval₂ S.subtype τ δ) = 1) {u v w : patchRing S τ δ}
+    (hu : u ∈ approxRing r) (huv : u * v = 1) (hw : w ∈ approxRing r) {n : ℕ}
+    (hn : absVal ((u : Ω) * (w : Ω) - (evalR τ δ δ : Ω) ^ n) < 1) : v ∈ approxRing r :=
+  mem_approxRingOf_of_mul_eq_one (isAdmFamily_isAdm r) (hasUnifBound_isAdm hS hSF hτ hr hδ) hδ hu
+    huv hw hn
 
 /-- Newton's iteration with the fixed slope `v = P'(ϑ₀)⁻¹` converges to the root `ϑ` at the rate `|ψ(ϑ₀ - ϑ)|^(n+1)` under every ring hom `ψ` into the closed unit ball. -/
 private theorem absVal_newton_le {A : Type*} [CommRing A] (ψ : A →+* HahnSeries ℝ κ)
@@ -396,37 +468,46 @@ private theorem absVal_map_sub_eq {A : Type*} [CommRing A] (ψ : A →+* HahnSer
     rw [map_add, Valuation.map_add_eq_of_lt_left _ hsmall, hu]
   rw [hP, map_mul ψ, map_mul absVal, h2, mul_one]
 
+/-- `approxRingOf` holds the root `ϑ` of a polynomial `P` over `approxRingOf` within `|ϑ₀ - ϑ| < 1` of a point `ϑ₀ ∈ approxRingOf` at which `P'` has an inverse `v ∈ approxRingOf`. The fixed-slope Newton iterates converge to `ϑ` uniformly on the family. -/
+theorem mem_approxRingOf_of_isRoot (hA : IsAdmFamily A) (hB : HasUnifBound hA)
+    (hR : patchRing S τ δ ≤ (absVal (κ := κ)).integer) {P : (patchRing S τ δ)[X]}
+    (hc : ∀ i, P.coeff i ∈ approxRingOf hA) {ϑ ϑ₀ v : patchRing S τ δ} (h0 : P.eval ϑ = 0)
+    (hϑ₀ : ϑ₀ ∈ approxRingOf hA) (hv : v * P.derivative.eval ϑ₀ = 1) (hvA : v ∈ approxRingOf hA)
+    (hlt : absVal ((ϑ₀ - ϑ : patchRing S τ δ) : Ω) < 1) : ϑ ∈ approxRingOf hA := by
+  have heval : ∀ x ∈ approxRingOf hA, P.eval x ∈ approxRingOf hA := fun x hx => by
+    rw [Polynomial.eval_eq_sum_range]
+    exact sum_mem fun i _ => mul_mem (hc i) (pow_mem hx i)
+  have hiter : ∀ J, (fun s => s - v * P.eval s)^[J] ϑ₀ ∈ approxRingOf hA := fun J => by
+    induction J with
+    | zero => exact hϑ₀
+    | succ J ih =>
+      rw [Function.iterate_succ_apply']
+      exact sub_mem ih (mul_mem hvA (heval _ ih))
+  have hsub : ∀ x : patchRing S τ δ, absVal ((patchRing S τ δ).subtype x) ≤ 1 := fun x =>
+    (Valuation.mem_integer_iff _ _).1 (hR x.2)
+  have hP1 : absVal ((P.eval ϑ₀ : patchRing S τ δ) : Ω) < 1 :=
+    (absVal_map_sub_eq _ hsub P h0 hv hlt).symm.trans_lt hlt
+  obtain ⟨c, hc1, ρ, hρ, hbound⟩ := hB _ (heval _ hϑ₀) hP1
+  refine mem_approxRingOf_of_pow hA hc1 hρ fun J => ⟨_, hiter J, fun ψ hψ => ?_⟩
+  have hψ := hA.isLocalContraction hψ
+  have hA' : absVal (ψ (ϑ₀ - ϑ)) ≤ c := by
+    rw [absVal_map_sub_eq ψ hψ.1 P h0 hv (hψ.2 _ hlt)]
+    exact hbound ψ ‹_›
+  rw [Valuation.map_sub_swap, ← map_sub]
+  calc absVal (ψ ((fun s => s - v * P.eval s)^[J] ϑ₀ - ϑ)) ≤ absVal (ψ (ϑ₀ - ϑ)) ^ (J + 1) :=
+        absVal_newton_le ψ hψ.1 P h0 hv J
+    _ ≤ c ^ (J + 1) := pow_le_pow_left' hA' _
+    _ ≤ c ^ J := pow_le_pow_of_le_one zero_le hc1.le J.le_succ
+
 /-- `approxRing` holds the root `ϑ` of a polynomial `P` over `approxRing` within `|ϑ₀ - ϑ| < 1` of a point `ϑ₀ ∈ approxRing` at which `P'` has an inverse `v ∈ approxRing`. The fixed-slope Newton iterates converge to `ϑ` uniformly in the admissible maps. -/
 theorem mem_approxRing_of_isRoot (hS : S ≤ (absVal (κ := κ)).integer)
     (hSF : (S : Set (HahnSeries ℝ κ)) ⊆ F) (hτ : IsGaussTuple F τ r) (hr : ∀ i, r i ≤ 1)
     (hδ : absVal (MvPolynomial.eval₂ S.subtype τ δ) = 1) {P : (patchRing S τ δ)[X]}
     (hc : ∀ i, P.coeff i ∈ approxRing r) {ϑ ϑ₀ v : patchRing S τ δ} (h0 : P.eval ϑ = 0)
     (hϑ₀ : ϑ₀ ∈ approxRing r) (hv : v * P.derivative.eval ϑ₀ = 1) (hvA : v ∈ approxRing r)
-    (hlt : absVal ((ϑ₀ - ϑ : patchRing S τ δ) : Ω) < 1) : ϑ ∈ approxRing r := by
-  have heval : ∀ x ∈ approxRing r, P.eval x ∈ approxRing r := fun x hx => by
-    rw [Polynomial.eval_eq_sum_range]
-    exact sum_mem fun i _ => mul_mem (hc i) (pow_mem hx i)
-  have hiter : ∀ J, (fun s => s - v * P.eval s)^[J] ϑ₀ ∈ approxRing r := fun J => by
-    induction J with
-    | zero => exact hϑ₀
-    | succ J ih =>
-      rw [Function.iterate_succ_apply']
-      exact sub_mem ih (mul_mem hvA (heval _ ih))
-  have hR := patchRing_le_integer (δ := δ) hS hτ hr
-  have hsub : ∀ x : patchRing S τ δ, absVal ((patchRing S τ δ).subtype x) ≤ 1 := fun x =>
-    (Valuation.mem_integer_iff _ _).1 (hR x.2)
-  have hP1 : absVal ((P.eval ϑ₀ : patchRing S τ δ) : Ω) < 1 :=
-    (absVal_map_sub_eq _ hsub P h0 hv hlt).symm.trans_lt hlt
-  obtain ⟨c, hc1, ρ, hρ, hbound⟩ := exists_forall_absVal_map_le hS hSF hτ hr hδ (heval _ hϑ₀) hP1
-  refine mem_approxRing_of_pow hc1 hρ fun J => ⟨_, hiter J, fun ψ hψ => ?_⟩
-  have hA : absVal (ψ (ϑ₀ - ϑ)) ≤ c := by
-    rw [absVal_map_sub_eq ψ hψ.1.1 P h0 hv (hψ.1.2 _ hlt)]
-    exact hbound ψ hψ
-  rw [Valuation.map_sub_swap, ← map_sub]
-  calc absVal (ψ ((fun s => s - v * P.eval s)^[J] ϑ₀ - ϑ)) ≤ absVal (ψ (ϑ₀ - ϑ)) ^ (J + 1) :=
-        absVal_newton_le ψ hψ.1.1 P h0 hv J
-    _ ≤ c ^ (J + 1) := pow_le_pow_left' hA _
-    _ ≤ c ^ J := pow_le_pow_of_le_one zero_le hc1.le J.le_succ
+    (hlt : absVal ((ϑ₀ - ϑ : patchRing S τ δ) : Ω) < 1) : ϑ ∈ approxRing r :=
+  mem_approxRingOf_of_isRoot (isAdmFamily_isAdm r) (hasUnifBound_isAdm hS hSF hτ hr hδ)
+    (patchRing_le_integer hS hτ hr) hc h0 hϑ₀ hv hvA hlt
 
 /-! ### The maximum principle -/
 
@@ -436,14 +517,14 @@ theorem coe_mem_map_iff {T : Subring (patchRing S τ δ)} {x : patchRing S τ δ
     obtain ⟨y, hy, hyx⟩ := Subring.mem_map.1 h
     exact (Subtype.ext hyx : y = x) ▸ hy, fun hx => Subring.mem_map.2 ⟨x, hx, rfl⟩⟩
 
-/-- `approxRing`, read in `Ω`, is `δ(τ)`-Hensel closed. -/
-theorem isDeltaHenselClosed_map_approxRing (hS : S ≤ (absVal (κ := κ)).integer)
-    (hSF : (S : Set (HahnSeries ℝ κ)) ⊆ F) (hτ : IsGaussTuple F τ r) (hr : ∀ i, r i ≤ 1)
+/-- `approxRingOf`, read in `Ω`, is `δ(τ)`-Hensel closed. -/
+theorem isDeltaHenselClosed_map_approxRingOf (hA : IsAdmFamily A) (hB : HasUnifBound hA)
+    (hR : patchRing S τ δ ≤ (absVal (κ := κ)).integer)
     (hδ : absVal (MvPolynomial.eval₂ S.subtype τ δ) = 1) :
     IsDeltaHenselClosed (MvPolynomial.eval₂ S.subtype τ δ)
-      ((approxRing (S := S) (τ := τ) (δ := δ) r).map (patchRing S τ δ).subtype) := by
-  set M := (approxRing (S := S) (τ := τ) (δ := δ) r).map (patchRing S τ δ).subtype
-  have hR := isDeltaHenselClosed_deltaHens (adjoinRing S τ) (MvPolynomial.eval₂ S.subtype τ δ)
+      ((approxRingOf hA).map (patchRing S τ δ).subtype) := by
+  set M := (approxRingOf hA).map (patchRing S τ δ).subtype
+  have hH := isDeltaHenselClosed_deltaHens (adjoinRing S τ) (MvPolynomial.eval₂ S.subtype τ δ)
   have hle : M ≤ patchRing S τ δ := fun x hx => by
     obtain ⟨y, -, rfl⟩ := Subring.mem_map.1 hx
     exact y.2
@@ -451,16 +532,16 @@ theorem isDeltaHenselClosed_map_approxRing (hS : S ≤ (absVal (κ := κ)).integ
   have hinv : ∀ u ∈ M, IsDeltaUnit M (MvPolynomial.eval₂ S.subtype τ δ) u → u⁻¹ ∈ M := by
     intro u hu hδu
     obtain ⟨u, huA, rfl⟩ := Subring.mem_map.1 hu
-    have hv : ((u : Ω))⁻¹ ∈ patchRing S τ δ := hR.1 _ u.2 (hδu.mono hle)
+    have hv : ((u : Ω))⁻¹ ∈ patchRing S τ δ := hH.1 _ u.2 (hδu.mono hle)
     obtain ⟨h1, w, hw, n, hn⟩ := hδu
     obtain ⟨w, hwA, rfl⟩ := Subring.mem_map.1 hw
-    refine Subring.mem_map.2 ⟨⟨_, hv⟩, mem_approxRing_of_mul_eq_one hS hSF hτ hr hδ huA
+    refine Subring.mem_map.2 ⟨⟨_, hv⟩, mem_approxRingOf_of_mul_eq_one hA hB hδ huA
       (Subtype.ext (mul_inv_cancel₀ (hne h1))) hwA (n := n) ?_, rfl⟩
     rw [coe_evalR]
     exact hn
   refine ⟨hinv, fun P hP hc ϑ h0 ϑ₀ hϑ₀ hlt hδu => ?_⟩
   have hcR : ∀ i, P.coeff i ∈ patchRing S τ δ := fun i => hle (hc i)
-  have hϑ : ϑ ∈ patchRing S τ δ := hR.2 P hP hcR ϑ h0 ϑ₀ (hle hϑ₀) hlt (hδu.mono hle)
+  have hϑ : ϑ ∈ patchRing S τ δ := hH.2 P hP hcR ϑ h0 ϑ₀ (hle hϑ₀) hlt (hδu.mono hle)
   obtain ⟨ϑ₀, hϑ₀A, rfl⟩ := Subring.mem_map.1 hϑ₀
   have hcs : (P.coeffs : Set (HahnSeries ℝ κ)) ⊆ patchRing S τ δ := fun x hx => by
     obtain ⟨n, -, rfl⟩ := Polynomial.mem_coeffs_iff.1 hx
@@ -477,10 +558,10 @@ theorem isDeltaHenselClosed_map_approxRing (hS : S ≤ (absVal (κ := κ)).integ
       P.derivative.eval (x : Ω) = ((P₀.derivative.eval x : patchRing S τ δ) : Ω) := fun x => by
     rw [← hmap, Polynomial.derivative_map]
     exact Polynomial.eval_map_apply (f := (patchRing S τ δ).subtype) x
-  have hcA : ∀ i, P₀.coeff i ∈ approxRing r := fun i => by
+  have hcA : ∀ i, P₀.coeff i ∈ approxRingOf hA := fun i => by
     rw [hcoeff]
     exact coe_mem_map_iff.1 (hc i)
-  have hu'A : P₀.derivative.eval ϑ₀ ∈ approxRing r := by
+  have hu'A : P₀.derivative.eval ϑ₀ ∈ approxRingOf hA := by
     rw [Polynomial.eval_eq_sum_range]
     refine sum_mem fun i _ => mul_mem ?_ (pow_mem hϑ₀A i)
     rw [Polynomial.coeff_derivative]
@@ -501,21 +582,38 @@ theorem isDeltaHenselClosed_map_approxRing (hS : S ≤ (absVal (κ := κ)).integ
     rw [Valuation.map_sub_swap] at hlt
     exact hlt
   exact Subring.mem_map.2 ⟨⟨ϑ, hϑ⟩,
-    mem_approxRing_of_isRoot hS hSF hτ hr hδ hcA h0R hϑ₀A hv hvA hlt', rfl⟩
+    mem_approxRingOf_of_isRoot hA hB hR hcA h0R hϑ₀A hv hvA hlt', rfl⟩
+
+/-- `approxRing`, read in `Ω`, is `δ(τ)`-Hensel closed. -/
+theorem isDeltaHenselClosed_map_approxRing (hS : S ≤ (absVal (κ := κ)).integer)
+    (hSF : (S : Set (HahnSeries ℝ κ)) ⊆ F) (hτ : IsGaussTuple F τ r) (hr : ∀ i, r i ≤ 1)
+    (hδ : absVal (MvPolynomial.eval₂ S.subtype τ δ) = 1) :
+    IsDeltaHenselClosed (MvPolynomial.eval₂ S.subtype τ δ)
+      ((approxRing (S := S) (τ := τ) (δ := δ) r).map (patchRing S τ δ).subtype) :=
+  isDeltaHenselClosed_map_approxRingOf (isAdmFamily_isAdm r) (hasUnifBound_isAdm hS hSF hτ hr hδ)
+    (patchRing_le_integer hS hτ hr) hδ
+
+/-- Every element of the patch ring is uniformly approximated by fractions on an admissible family with the uniform bound. -/
+theorem mem_approxRingOf (hA : IsAdmFamily A) (hB : HasUnifBound hA)
+    (hR : patchRing S τ δ ≤ (absVal (κ := κ)).integer)
+    (hδ : absVal (MvPolynomial.eval₂ S.subtype τ δ) = 1) (y : patchRing S τ δ) :
+    y ∈ approxRingOf hA := by
+  refine coe_mem_map_iff.1 (deltaHens_le ?_ (isDeltaHenselClosed_map_approxRingOf hA hB hR hδ) y.2)
+  refine Subring.closure_le.2 (Set.union_subset (fun x hx => ?_) (Set.range_subset_iff.2 fun i => ?_))
+  · refine Subring.mem_map.2 ⟨⟨x, patchRing.left_le hx⟩, fracRing_le_approxRingOf hA ?_, rfl⟩
+    have h := evalR_mem_fracRing (τ := τ) (δ := δ) (MvPolynomial.C ⟨x, hx⟩)
+    rwa [evalR_C] at h
+  · refine Subring.mem_map.2 ⟨⟨τ i, patchRing.τ_mem i⟩, fracRing_le_approxRingOf hA ?_, rfl⟩
+    have h := evalR_mem_fracRing (τ := τ) (δ := δ) (MvPolynomial.X i)
+    rwa [evalR_X] at h
 
 /-- Every element of the patch ring is uniformly approximated by fractions. -/
 theorem mem_approxRing (hS : S ≤ (absVal (κ := κ)).integer)
     (hSF : (S : Set (HahnSeries ℝ κ)) ⊆ F) (hτ : IsGaussTuple F τ r) (hr : ∀ i, r i ≤ 1)
     (hδ : absVal (MvPolynomial.eval₂ S.subtype τ δ) = 1) (y : patchRing S τ δ) :
-    y ∈ approxRing r := by
-  refine coe_mem_map_iff.1 (deltaHens_le ?_ (isDeltaHenselClosed_map_approxRing hS hSF hτ hr hδ) y.2)
-  refine Subring.closure_le.2 (Set.union_subset (fun x hx => ?_) (Set.range_subset_iff.2 fun i => ?_))
-  · refine Subring.mem_map.2 ⟨⟨x, patchRing.left_le hx⟩, fracRing_le_approxRing ?_, rfl⟩
-    have h := evalR_mem_fracRing (τ := τ) (δ := δ) (MvPolynomial.C ⟨x, hx⟩)
-    rwa [evalR_C] at h
-  · refine Subring.mem_map.2 ⟨⟨τ i, patchRing.τ_mem i⟩, fracRing_le_approxRing ?_, rfl⟩
-    have h := evalR_mem_fracRing (τ := τ) (δ := δ) (MvPolynomial.X i)
-    rwa [evalR_X] at h
+    y ∈ approxRing r :=
+  mem_approxRingOf (isAdmFamily_isAdm r) (hasUnifBound_isAdm hS hSF hτ hr hδ)
+    (patchRing_le_integer hS hτ hr) hδ y
 
 end PatchMax
 

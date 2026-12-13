@@ -115139,6 +115139,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ3, patch base part II). The uniform bound: an element y of approxRing with |y| < c has c'' < c and a radius ρ > 1 with |ψ y| ≤ c'' for every admissible ψ of radius ρ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.IsAdmFamily
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). An admissible family: a predicate A ρ ψ on ring homs of the patch ring, monotone in the radius ρ, whose members are local contractions. IsAdm r is one instance; the fixed class of the two-edge bound is another. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.isAdmFamily_isAdm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). The admissible maps IsAdm r of each radius form an admissible family. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.IsUnifApproxOf
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). y is approximated uniformly by fractions over the family A: for every ε > 0 there is a fraction q and a radius ρ > 1 with |ψ y − ψ q| ≤ ε for every ψ in A of radius ρ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.isUnifApproxOf_of_mem_fracRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). A fraction is uniformly approximated over any family. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.IsUnifApproxOf.of_approx
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). Uniform approximation over A is closed under uniform limits: if every ε has a uniformly approximated element within ε over some radius, then y is uniformly approximated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.approxRingOf
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). The subring of elements uniformly approximated by fractions over an admissible family A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.mem_approxRingOf_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). Membership in approxRingOf is IsUnifApproxOf. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.fracRing_le_approxRingOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). The fraction ring lies in approxRingOf for every admissible family. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.HasUnifBound
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). The uniform bound for a family A: an element of approxRingOf of absolute value below 1 has some c < 1 and a radius ρ > 1 with |ψ y| ≤ c for every ψ in A of radius ρ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.hasUnifBound_isAdm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). The admissible maps IsAdm r have the uniform bound (from exists_forall_absVal_map_le). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.mem_approxRingOf_of_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). Over an admissible family, an element approximated within c^J (c < 1) by elements of approxRingOf for every J, uniformly on the maps of one radius ρ > 1, lies in approxRingOf. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.mem_approxRingOf_of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). Over an admissible family with the uniform bound and |δ(τ)| = 1, the inverse v of u in approxRingOf lies in approxRingOf when |u w − δ(τ)^n| < 1 for some w in approxRingOf (geometric series). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.mem_approxRingOf_of_isRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). Over an admissible family with the uniform bound, a Hensel root of a polynomial over approxRingOf lies in approxRingOf, given the patch ring sits in the integers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.isDeltaHenselClosed_map_approxRingOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). Over an admissible family with the uniform bound, approxRingOf is δ-Hensel closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PatchMax.mem_approxRingOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2′-4a, abstract admissible family). Over an admissible family with the uniform bound, every element of the patch ring lies in approxRingOf. The merged mem_approxRing is its instance at IsAdm r. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsNormalActionθ.exists_lt_move
       kind: theorem
       status: proved
