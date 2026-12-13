@@ -127,7 +127,7 @@ theorem isUniversalFibre [Fact p.Prime] [CharP P p] (hΦ : IsVirtualCoordinates 
     (hsep : Algebra.IsSeparable (IntermediateField.adjoin k (Set.range y)) F) :
     IsUniversalFibre w ⊥ η y Φ where
   isContractiveFibre := hΦ.isContractiveFibre
-  det_ne_zero := hΦ.det_ne_zero hdeg hy
+  det_ne_zero := haveI := hsep; hΦ.det_ne_zero hdeg hy
   factor _ _ _ _ i hi _ _ hΨ' := hΦ.exists_subst_eq_of_isContractiveFibre hdeg i hi hΨ'
 
 end IsVirtualCoordinates
