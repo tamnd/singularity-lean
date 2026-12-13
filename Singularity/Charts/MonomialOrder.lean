@@ -19,6 +19,7 @@ This is step 9b-1a of Statement P, items PC.7f and PC.7g.
 
 * `Singularity.OrthantOrder.mem_monoSpan_iff`: `b ∈ (t^β : s·β ≥ d)` if and only if `d ≤ ord_s(b)`, for `s ≥ 0`.
 * `Singularity.OrthantOrder.monoOrd_add`, `Singularity.OrthantOrder.monoOrd_mul`, `Singularity.OrthantOrder.monoOrd_unit_mul_mono`: `ord_s(a + b) ≥ min` for `s ≥ 0`, and `ord_s(ab) = ord_s(a) + ord_s(b)` and `ord_s(v t^β) = s·β` for `s > 0`.
+* `Singularity.OrthantOrder.monoOrd_sum_unit_mul`: for `s > 0`, a sum of distinct monomials with unit coefficients has order the least `s·β` of its monomials.
 -/
 
 open IsLocalRing Ideal
@@ -215,6 +216,33 @@ theorem monoOrd_mul {s : Fin r → ℝ} (hs : ∀ i, 0 < s i) (a b : R) :
     show w β₁ + w γ₁ ≤ w (x.1 + x.2)
     rw [hwadd]
     exact add_le_add (hda _ hx1) (hdb _ hx2)
+
+/-- **Distinct monomials with unit coefficients**: for `s > 0`, distinct exponents `q_i` and units `u_i`, `ord_s(∑_{i ∈ S} t^(q_i) u_i)` is the least `s·q_i`. -/
+theorem monoOrd_sum_unit_mul {s : Fin r → ℝ} (hs : ∀ i, 0 < s i) {ι : Type*} (S : Finset ι)
+    (hS : S.Nonempty) (q : ι → Fin r → ℕ) (hq : Set.InjOn q S) {u : ι → R}
+    (hu : ∀ i ∈ S, IsUnit (u i)) :
+    monoOrd t s (∑ i ∈ S, mono t (q i) * u i) =
+      ((S.inf' hS fun i => ∑ j, s j * q i j : ℝ) : WithTop ℝ) := by
+  classical
+  have hs0 : ∀ i, 0 ≤ s i := fun i => (hs i).le
+  obtain ⟨i₀, hi₀, e⟩ := Finset.exists_mem_eq_inf' hS fun i => ∑ j, s j * q i j
+  rw [e]
+  have hle : ∀ i ∈ S, ∑ j, s j * q i₀ j ≤ ∑ j, s j * q i j := fun i hi =>
+    e ▸ Finset.inf'_le (fun i => ∑ j, s j * q i j) hi
+  refine le_antisymm (not_lt.mp fun hlt => ?_) ((mem_monoSpan_iff ht hmax hd 𝕜 hs0).mp
+    (sum_mem fun i hi => Ideal.mul_mem_right _ _ (mono_mem (Set.mem_ofPred.mpr (hle i hi)))))
+  rw [← mem_monoSpan_lt_iff ht hmax hd 𝕜 hs0, ← Finset.sum_filter_add_sum_filter_not S
+    (fun i => ∑ j, s j * q i j = ∑ j, s j * q i₀ j)] at hlt
+  have hrest : ∑ i ∈ S with ¬(∑ j, s j * q i j = ∑ j, s j * q i₀ j), mono t (q i) * u i ∈
+      monoSpan t {β | ∑ j, s j * q i₀ j < ∑ j, s j * β j} := by
+    refine sum_mem fun i hi => Ideal.mul_mem_right _ _ (mono_mem (Set.mem_ofPred.mpr ?_))
+    obtain ⟨hi, hne⟩ := Finset.mem_filter.mp hi
+    exact lt_of_le_of_ne (hle i hi) (Ne.symm hne)
+  have h := sum_mem_maximalIdeal ht hmax hd 𝕜 hs _ q u (fun i hi => (Finset.mem_filter.mp hi).2)
+    ((add_mem_cancel_right hrest).mp hlt) (q i₀)
+  rw [Finset.sum_eq_single_of_mem i₀ (by simp [hi₀]) fun i hi hne => (hne (hq
+    (Finset.mem_filter.mp (Finset.mem_filter.mp hi).1).1 hi₀ (Finset.mem_filter.mp hi).2)).elim] at h
+  exact (mem_maximalIdeal _).mp h (hu i₀ hi₀)
 
 end Chart
 
