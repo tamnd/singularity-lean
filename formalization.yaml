@@ -111837,3 +111837,31 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii d). Θ5 as a statement: a flat solution of the later datum of a push gives a flat solution of the datum, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FlatFlowsUpToCorank
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii e). Statement C♭ with no translations for data whose field has corank at most c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FlatFlowPushStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii e). The induction step on the corank: C♭ with no translations up to corank c gives it up to corank c + 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.flatFlowsUpToCorank_of_pushStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii e). The corank induction: the base case at corank 0 and the induction step give C♭ with no translations at every corank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.stableChartFlatNoTranslationsWith_of_flatFlowsUpToCorank
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii e). C♭ with no translations at every corank bound gives C♭ with no translations. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ThetaPieces
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii e). The pieces of route Θ at (k, n, G): the base case at corank 0, Θ1, the Θ1 reduction, Θ2, Θ3, Θ4 and Θ5, as statements. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.flatFlowPushStep_of_pieces
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii e). The pieces of route Θ give the induction step on the corank, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.stableChartFlatPerfectInDim_of_pieces
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii e). The pieces of route Θ at every perfect field of characteristic p, with the flows that fix k, give Statement C♭ over perfect fields (StableChartFlatPerfectInDim), by the corank induction and Lemma TR. Axioms: propext, Classical.choice, Quot.sound.'
