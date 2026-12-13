@@ -60,7 +60,7 @@ theorem exists_hasLiftedAct_of_frame {k : Type u} [Field k] {p : ℕ} [Fact p.Pr
   set G := GenericFrameSetting.ofTangentSetting S T hK' hA hu hT
   exact ⟨D, hga, lam, hlam, hne, (G.withLift D hga lam hlam hne).hasLiftedAct
     (G.withLift D hga lam hlam hne).existsTransport
-    (GenericFrameSetting.residueTransitionAt_withLift.2 htr)⟩
+    ((G.residueTransitionAt_withLift).2 htr)⟩
 
 variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k P] {p : ℕ}
   [Fact p.Prime] [ExpChar P p] {v : Valuation K ℝ≥0} {w : Valuation P ℝ≥0} {η : K →ₐ[k] P}
