@@ -109,11 +109,12 @@ theorem exists_lift_of_mem_reducedRelations {F : OrthonormalFlagFrame T}
         MvPolynomial.map (IsLocalRing.residue _) G = Gb := by
   classical
   obtain ⟨hdeg, G, hlt, rfl⟩ := hGb
-  set B := (MvPolynomial.map (IsLocalRing.residue _) G).support
-  let G1 := ∑ β ∈ B, MvPolynomial.monomial β (G.coeff β)
-  have hc : ∀ β, G1.coeff β = if β ∈ B then G.coeff β else 0 := fun β => by
-    simp only [G1, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial,
-      Finset.sum_ite_eq']
+  obtain ⟨B, hBdef⟩ : ∃ B : Finset (Fin F.M →₀ ℕ),
+      B = (MvPolynomial.map (IsLocalRing.residue _) G).support := ⟨_, rfl⟩
+  obtain ⟨G1, hc⟩ : ∃ G1 : MvPolynomial (Fin F.M) (w.comap T.K'.subtype).valuationSubring,
+      ∀ β, G1.coeff β = if β ∈ B then G.coeff β else 0 :=
+    ⟨∑ β ∈ B, MvPolynomial.monomial β (G.coeff β), fun β => by
+      simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq']⟩
   have hmap : MvPolynomial.map (IsLocalRing.residue _) G1 =
       MvPolynomial.map (IsLocalRing.residue _) G := by
     ext β
@@ -121,25 +122,33 @@ theorem exists_lift_of_mem_reducedRelations {F : OrthonormalFlagFrame T}
     split_ifs with hβ
     · rw [MvPolynomial.coeff_map]
     · rw [map_zero]
+      rw [hBdef] at hβ
       exact (MvPolynomial.notMem_support_iff.1 hβ).symm
-  refine ⟨G1, (MvPolynomial.totalDegree_le_of_support_subset fun β hβ => ?_).trans hdeg, ?_,
-    hmap⟩
-  · by_contra hB
-    rw [MvPolynomial.mem_support_iff, hc] at hβ
-    exact hβ (if_neg hB)
+  have hsub : G1.support ⊆ (MvPolynomial.map (IsLocalRing.residue _) G).support := by
+    rw [← hBdef]
+    intro β hβ
+    by_cases hB : β ∈ B
+    · exact hB
+    · rw [MvPolynomial.mem_support_iff, hc, if_neg hB] at hβ
+      exact absurd rfl hβ
+  have htd : G1.totalDegree ≤ (MvPolynomial.map (IsLocalRing.residue _) G).totalDegree := by
+    unfold MvPolynomial.totalDegree
+    exact Finset.sup_mono hsub
+  refine ⟨G1, htd.trans hdeg, ?_, hmap⟩
   have hprod : ∀ β : Fin F.M →₀ ℕ, w (∏ a, flagVec F.A η F.h a ^ β a) ≤ 1 := fun β => by
     rw [map_prod]
-    exact Finset.prod_le_one (fun _ _ => zero_le)
-      fun a _ => by rw [map_pow]; exact pow_le_one₀ zero_le (F.valuation_le_one a)
+    exact Finset.prod_le_one fun a _ => by
+      rw [map_pow]; exact pow_le_one₀ zero_le (F.valuation_le_one a)
   have hlt' : w (F.evalVec (G - G1)) < 1 := by
     rw [evalVec, MvPolynomial.eval₂_eq']
     refine Valuation.map_sum_lt _ one_ne_zero fun β _ => ?_
     have hres : IsLocalRing.residue _ ((G - G1).coeff β) = 0 := by
-      rw [← MvPolynomial.coeff_map, map_sub, hmap, sub_self]
-      simp
+      have hβm := MvPolynomial.ext_iff.1 hmap β
+      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_map] at hβm
+      rw [MvPolynomial.coeff_sub, map_sub, hβm, sub_self]
     rw [map_mul]
     exact (mul_le_of_le_one_right zero_le (hprod β)).trans_lt
-      ((Valuation.mem_maximalIdeal_iff).1 ((IsLocalRing.residue_eq_zero_iff _).1 hres))
+      ((Valuation.mem_maximalIdeal_iff _ _).1 ((IsLocalRing.residue_eq_zero_iff _).1 hres))
   have heq : F.evalVec G1 = F.evalVec G - F.evalVec (G - G1) := by
     simp only [evalVec, MvPolynomial.eval₂_sub, sub_sub_cancel]
   rw [heq]
@@ -231,7 +240,7 @@ theorem exists_gaussResidue (hP₀ : T.P₀ ≤ S.P₀) {h : S.P ≃ₐ[k] S.P}
   have hφr : ∀ x : O, LargeField.gaussReduce S.w (φ x) =
       LargeField.gaussTwist hσ hσ0 h.toRingEquiv hh.1
         (S.gaussTaylorK' hK' (IsLocalRing.residue O x)) := fun x => by
-    rw [LargeField.gaussTaylor_residue, hφ]
+    rw [hφ]
     exact (LargeField.gaussTwist_gaussReduce hσ hσ0 h.toRingEquiv hh.1 (htK x)).symm
   let ψ : O →+* S.A := (S.K'.subtype.comp incl).codRestrict S.A fun x =>
     S.mem_A_of_mem_K' (incl x).2
@@ -260,8 +269,7 @@ theorem exists_gaussResidue (hP₀ : T.P₀ ≤ S.P₀) {h : S.P ≃ₐ[k] S.P}
       (Wound.linearSubst (Matrix.of Θ') Gφ) = Wound.linearSubst tw (MvPolynomial.map φ G0) := by
     rw [Wound.map_linearSubst, hGφ]
     congr 2
-    ext a b
-    exact hΘ' a b
+    exact Matrix.ext fun a b => hΘ' a b
   have hred : MvPolynomial.map (MvPowerSeries.map (IsLocalRing.residue S.w.valuationSubring))
       (Wound.linearSubst (Matrix.of Θ') Gφ) =
       Wound.linearSubst (tw.map (LargeField.gaussReduce S.w))
@@ -269,26 +277,29 @@ theorem exists_gaussResidue (hP₀ : T.P₀ ≤ S.P₀) {h : S.P ≃ₐ[k] S.P}
           (S.gaussTaylorK' hK')) (MvPolynomial.map (IsLocalRing.residue O) G0)) := by
     have hΘρ : (Matrix.of Θ').map (MvPowerSeries.map (IsLocalRing.residue S.w.valuationSubring)) =
         tw.map (LargeField.gaussReduce S.w) := by
-      ext a b
+      refine Matrix.ext fun a b => ?_
       simp only [Matrix.map_apply, Matrix.of_apply]
       rw [← hΘ' a b, LargeField.gaussReduce_map_subtype]
     have hGρ : MvPolynomial.map (MvPowerSeries.map (IsLocalRing.residue S.w.valuationSubring)) Gφ =
         MvPolynomial.map ((LargeField.gaussTwist hσ hσ0 h.toRingEquiv hh.1).toRingHom.comp
           (S.gaussTaylorK' hK')) (MvPolynomial.map (IsLocalRing.residue O) G0) := by
-      ext β
+      refine MvPolynomial.ext _ _ fun β => ?_
+      have hβ := MvPolynomial.ext_iff.1 hGφ β
+      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_map] at hβ
       rw [MvPolynomial.coeff_map, MvPolynomial.coeff_map, MvPolynomial.coeff_map,
-        ← LargeField.gaussReduce_map_subtype, ← MvPolynomial.coeff_map, hGφ,
-        MvPolynomial.coeff_map, hφr]
+        ← LargeField.gaussReduce_map_subtype, hβ, hφr]
       rfl
     rw [Wound.map_linearSubst, hΘρ, hGρ]
-  refine G.mem_spanMap_reducedRelations hK' F (y := y) (fun a => rfl) _ (fun β => ?_) ?_ ?_
+  refine G.mem_spanMap_reducedRelations hK' F (y := y) (fun a => rfl)
+    (MvPolynomial.map (MvPowerSeries.map S.w.valuationSubring.subtype)
+      (Wound.linearSubst (Matrix.of Θ') Gφ)) (fun β => ?_) ?_ ?_
     fun β => ?_
   · rw [MvPolynomial.coeff_map]
     exact LargeField.hasIntegralCoeffs_map_subtype _
   · rw [hQ]
-    exact (Wound.totalDegree_linearSubst_le _ _).trans
-      ((MvPolynomial.totalDegree_le_of_support_subset (MvPolynomial.support_map_subset _ _)).trans
-        hdeg0)
+    refine (Wound.totalDegree_linearSubst_le _ _).trans (le_trans ?_ hdeg0)
+    unfold MvPolynomial.totalDegree
+    exact Finset.sup_mono (MvPolynomial.support_map_subset _ _)
   · -- The value is the twist of the Taylor series of `G(y)`.
     have hsum : ∀ Q : MvPolynomial (Fin F.M) (MvPowerSeries (Fin S.j) S.P),
         ∑ β ∈ Q.support, subst G.base (Q.coeff β) * G.taylor (∏ a, y a ^ β a) =
@@ -297,9 +308,10 @@ theorem exists_gaussResidue (hP₀ : T.P₀ ≤ S.P₀) {h : S.P ≃ₐ[k] S.P}
       simp only [hSb, map_prod, map_pow, Function.comp_apply]
     have hrow : (fun a => ∑ l, Sb (tw a l) * (G.taylor ∘ y) l) = Hτ ∘ (G.taylor ∘ y) :=
       funext fun a => by
-        rw [Function.comp_apply, hHτ, htw a]
-        simp only [hSb, Function.comp_apply]
-    have hval : (MvPolynomial.eval₂ ψ y G0 : S.P) = F.evalVec G0 := by
+        simp only [Function.comp_apply]
+        rw [hHτ, htw a]
+        simp only [hSb]
+    have hval : ((MvPolynomial.eval₂ ψ y G0 : S.A) : S.P) = F.evalVec G0 := by
       rw [show ((MvPolynomial.eval₂ ψ y G0 : S.A) : S.P) =
         S.A.subtype (MvPolynomial.eval₂ ψ y G0) from rfl, MvPolynomial.eval₂_comp_left]
       exact congrArg₂ (fun f g => MvPolynomial.eval₂ f g G0) (RingHom.ext fun _ => rfl)
@@ -309,7 +321,8 @@ theorem exists_gaussResidue (hP₀ : T.P₀ ≤ S.P₀) {h : S.P ≃ₐ[k] S.P}
       (unitNorm_subst_map_of_isUnitPolydiscAutomorphism hτσ.1 hτσ.2.1 (h : S.P →+* S.P) hh.1
         (G.isUnitBounded_taylor _).1).2]
     exact (G.isUnitBounded_taylor _).2.trans_lt (by rw [hval]; exact_mod_cast hlt0)
-  · rw [MvPolynomial.coeff_map, LargeField.gaussReduce_map_subtype, ← MvPolynomial.coeff_map, hred]
+  · rw [← hred]
+    simp only [MvPolynomial.coeff_map, LargeField.gaussReduce_map_subtype]
 
 end GenericFrameSetting
 
