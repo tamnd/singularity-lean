@@ -7048,10 +7048,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step T: in characteristic p a ring map into power series is constant on an element with a p^e-th root for every e.'
+    - name: Singularity.coeff_mul_pow_char_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step T: in characteristic p the coefficient of X^(p^a m) in f^(p^a) is the p^a-th power of the coefficient of X^m in f.'
     - name: Singularity.Model.LevelData.HasVirtualCoordinates
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution hypothesis T0: the series Phi of the tangent setting of the level are virtual coordinates over eta on all of K.'
+      note: 'Milestone M4, issue #1434. Statement F, item F36: the series Phi of the tangent setting of the level are virtual coordinates over eta on all of K. Step T no longer uses this hypothesis.'
     - name: Singularity.Model.StartData.i_mem_N
       kind: theorem
       status: proved
@@ -7059,7 +7063,7 @@ status:
     - name: Singularity.Model.StartData.exists_arcs_inl
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step T: under T0, an arc psi from K with constant terms eta and coefficients at most rho |eta| is the Taylor series of the start field at eta(h) with series tau (no constant terms, coefficients at most rho) substituted for the level variables and 0 for the last, for every h in K.'
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step T: an arc psi from K with constant terms eta and coefficients at most sigma^(p^a) |eta| on the subfield M of the model, with sigma at most 1 and a the exponent of the model, is the Taylor series of the start field at eta(h) with series tau (no constant terms, coefficients at most sigma) substituted for the level variables and 0 for the last, for every h in K.'
     - name: Singularity.Model.StartData.exists_arcs_inl_of_subring
       kind: theorem
       status: proved
