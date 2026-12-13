@@ -118571,3 +118571,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, MV-Gauss (the multivariable Gauss lemma): in the same setting, if g is nonzero and Theta(g) has coefficients in g R, then Theta(mu) has coefficients in mu R for every mu with g in the radical of mu R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsBoundaryMonomialAt.mem_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.3 (normalized expansions of boundary monomials): if a generates the boundary at z and n is a boundary monomial at z, then a lies in the radical of the ideal (n) of the local ring at z. A prime containing n but not a does not contain the boundary, so n is a unit of the localization at that prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ChainConditions.coeffsIn_normalizedExpansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.3 (normalized expansions of boundary monomials): under the chain conditions, for a torus expansion, a generator a of the boundary at z, a boundary monomial n at z and a germ u, every coefficient of the normalized scaled expansion of n and u is a germ at z. Since a lies in the radical of (n), the scaled flows and the torus expansion preserve (n), so the scaled expansion of n u has coefficients in (n). Axioms: propext, Classical.choice, Quot.sound.'
