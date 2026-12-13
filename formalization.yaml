@@ -114321,3 +114321,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, codimension witnesses at a scheme point: for series that are images of series over the local ring at z, residue independence at z is residue independence over the local ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.WitnessMap.torus_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, PER-1b (expansions along maps of frames): the torus expansion of iota(g) is the torus expansion of g mapped by iota, with the variables renamed along the torus coordinates. On a weight space this follows from the defining equations, and it extends to the function field by quotients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.WitnessMap.eTC
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, PER-1b (expansions along maps of frames): the torus and chain variables of A as variables of A''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.WitnessMap.scaledExpansion_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, PER-1b (expansions along maps of frames): the scaled expansion of iota(f) for the scale iota(a) is the scaled expansion of f mapped by iota, with the torus and chain variables renamed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.WitnessMap.normalizedExpansion_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, PER-1b (expansions along maps of frames): the normalized scaled expansion of the image of a germ is the image of its normalized scaled expansion, with the torus and chain variables renamed. Axioms: propext, Classical.choice, Quot.sound.'
