@@ -78,15 +78,6 @@ theorem hsum_eq_of_hasAntidiagonal {A : Type*} [AddCommMonoid A] [Finset.HasAnti
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [h e, HahnSeries.coeff_sum]
 
-/-- The sum of two small families is small. -/
-theorem IsSmall.add {α : Type*} {x y : α → HahnSeries ℝ κ} (hx : IsSmall x) (hy : IsSmall y) :
-    IsSmall (x + y) := by
-  intro ε hε
-  refine ((hx ε hε).union (hy ε hε)).subset fun i (hi : ε ≤ absVal (x i + y i)) => ?_
-  by_contra hni
-  simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_le] at hni
-  exact (hi.trans (absVal.map_add _ _)).not_gt (max_lt hni.1 hni.2)
-
 end Summable
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]

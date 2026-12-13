@@ -103141,10 +103141,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the Cauchy product of summable families over a monoid with antidiagonals: a family whose terms are the sums of a family on pairs along the antidiagonals has the same sum. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.IsSmall.add
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the sum of two small families of Hahn series is small. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.mvRealizeTerm
       kind: definition
       status: proved
