@@ -120323,6 +120323,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 2: in that setting, the image is the combination of the images under T2 of the members of a normal basis with its pivot coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.linearSubst_growthMatrix_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 3: for maps T1 n and T2 n carrying v to w n and agreeing on the coefficients of I, the substitution of the transitions T1 n (M) T2 n (M2) as a matrix over the growth subring sends the lift along T1 of a member of a normal basis with integral lifts to the combination of the lifts along T2 of the members with its pivot coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.linearSubst_matLim_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 3: when t n tends to 0 along U, the substitution of the limit transition sends the first residue lift of the reduction of a member of the normal basis to a combination of the second residue lifts of the reductions of the members. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.linearSubst_matLim_mem_spanMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 3: when t n tends to 0 along U, the substitution of the limit transition carries the image of every initial reduction of M and I under the first residue lift into the span of the image of the initial reductions under the second residue lift. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Wound.NormalBasis.IsIntegral
       kind: definition
       status: proved
