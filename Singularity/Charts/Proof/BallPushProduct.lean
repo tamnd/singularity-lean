@@ -162,9 +162,7 @@ theorem hsum_ballPushTerm_mul {hRL : R ≤ L.toSubalgebra} {hh : IsBallDenominat
       (isSmall_fracPushTerm hπ hm hX (hh.isBallFraction f)).family.hsum := fun f =>
     (isSmall_fracPushTerm hπ hm hX _).hsum_congr fun e => by
       rw [IsSmall.family_apply, ballPushTerm_eq_fracPushTerm]
-  rw [e, e, e, ← hsum_fracPushTerm_mul]
-  exact (isSmall_fracPushTerm hπ hm hX _).hsum_congr fun e => by
-    rw [IsSmall.family_apply]
+  rw [e, e, e, ← hsum_fracPushTerm_mul hπ hm hX]
 
 /-- **The push of a fraction.** If `Q` is the push of `π` and `h^n c ∈ R`, then `Q(h^n c)` is `Q(h)^n` times the sum of the terms of the push of the fraction `c`. -/
 theorem IsBallPushOf.map_pow_mul {hRL : R ≤ L.toSubalgebra} {hh : IsBallDenominator R hRL q h}
@@ -181,7 +179,7 @@ theorem IsBallPushOf.map_pow_mul {hRL : R ≤ L.toSubalgebra} {hh : IsBallDenomi
         rw [IsSmall.family_apply, ballPushTerm_eq_fracPushTerm]
   have hcR : (⟨_, hRL hR⟩ : L) = ⟨_, hRL (h ^ n).2⟩ * c :=
     Subtype.ext (by simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow])
-  rw [hs, ← map_pow, hs, ← hsum_fracPushTerm_mul]
+  rw [hs, ← map_pow, hs, ← hsum_fracPushTerm_mul hπ hm hX]
   refine (isSmall_fracPushTerm hπ hm hX _).hsum_congr ?_
   intro e
   rw [IsSmall.family_apply, ← fracPushTerm_add hπh (hh.isBallFraction _) n]
