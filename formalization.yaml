@@ -106510,6 +106510,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, the cube coordinates as boundary monomials: on the cube region frame every germ whose image in the function field is t_v is a boundary monomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the supremum over a ball is attained: the iterated coefficient of a sum along a word of flows is the sum of the iterated coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the supremum over a ball is attained: the Leibniz rule: the iterated coefficient of f g at the index a is the sum, over the splittings a = b + c entry by entry, of the iterated coefficient of f at b times that of g at c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BethPoint.normLE_iterCoeff_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the supremum over a ball is attained: if the iterated coefficients of germs have norm at most 1 and every generator h of J has iterated coefficients bounded by c / r^|e| with 0 < r <= 1, then so has every element of J, by the Leibniz rule. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BethPoint.exists_iterCoeff_attain
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the supremum over a ball is attained: let the flows have constant term the identity and iterated coefficients of germs of norm at most 1, let J be finitely generated with |J| <= c, and 0 < L < 1. If for every r in (L, 1] some iterated coefficient of some f in J exceeds c / r^|e|, then some iterated coefficient of positive order of some f in J is not bounded by d / L^|e| for any d < c. Only finitely many pairs of a generator and an index of small order matter, and each bound below c at L persists for r near L. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.sum_filter_mem_of_coeff
       kind: theorem
       status: proved
