@@ -111137,3 +111137,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6d) of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, an Artin-Schreier tower is a quotient polydisc: integral with constant terms 0, a Jacobian of constant absolute value, free with an orthonormal basis, and close to p^r-th powers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.DefectlessOver
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-4). For subfields B <= M of the big field, M is defectless over B when [M : B] = e f, with e the index of the value group of B in that of M and f the degree of the residue field of M over that of B.'
+    - name: Singularity.Monomialization.DefectlessOver.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-4). Degree, ramification index and inertia degree are multiplicative in towers, so defectless extensions compose. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isDefectlessIn_of_corank_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-4). The corank 0 case of Theorem 13.4.3 of Volume 10 of the handbook: over a perfect field k, a finitely generated subfield F of the big field with corank F = 0 is defectless. Proof by the defect induction for [M : B] = e f on henselizations of finitely generated subfields of corank 0, with heredity from Lemma H, cancellation and the prime to p case from Ostrowski, and the degree p case from Lemma A. Axioms: propext, Classical.choice, Quot.sound.'
