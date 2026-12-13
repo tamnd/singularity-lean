@@ -53,11 +53,12 @@ theorem exists_coeff_of_mul_unit (hinj : Function.Injective (algebraMap R K))
     rw [hinj h0]
     exact hb
   have e : Φ (algebraMap R K c) =
-      MvPowerSeries.map (algebraMap R K) (Y * ↑hBu.unit⁻¹) := by
+      MvPowerSeries.map (algebraMap R K) (Y * (↑hBu.unit⁻¹ : MvPowerSeries σ R)) := by
     have h1 : Φ (algebraMap R K c) * Φ (algebraMap R K b) = Φ (algebraMap R K a) := by
       rw [← map_mul, ← map_mul, hcb]
     rw [map_mul, ← eY, ← h1, eB, mul_assoc, ← map_mul, IsUnit.mul_val_inv, map_one, mul_one]
-  refine ⟨MvPowerSeries.coeff d (Y * ↑hBu.unit⁻¹), ?_, by rw [e, MvPowerSeries.coeff_map]⟩
+  refine ⟨MvPowerSeries.coeff d (Y * (↑hBu.unit⁻¹ : MvPowerSeries σ R)), ?_,
+    by rw [e, MvPowerSeries.coeff_map]⟩
   rw [MvPowerSeries.coeff_mul]
   exact Ideal.sum_mem _ fun p _ => Ideal.mul_mem_right _ _ (hYI p.1)
 
