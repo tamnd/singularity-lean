@@ -70,6 +70,10 @@ theorem resMap_res (φ : K →+* K') (hφ : ∀ x, v' (φ x) = v x) (x : K) :
   · have hx' : ¬ v' (φ x) ≤ 1 := by rwa [hφ]
     simp only [res, hx, hx', dite_false, map_zero]
 
+theorem valuation_subtype_apply (w : Valuation K ℝ≥0) (L : Subfield K) (x : L) :
+    w (L.subtype x) = w.comap L.subtype x :=
+  rfl
+
 end Map
 
 section Gauss
@@ -171,23 +175,24 @@ section Twist
 
 variable {P : Type*} [Field P] {w : Valuation P ℝ≥0} {ι : Type*} [Fintype ι] [DecidableEq ι]
   {σ : ι → MvPowerSeries ι P} (hσ : IsUnitPolydiscAutomorphism w σ)
-  (hσ0 : ∀ i, constantCoeff (σ i) = 0) (h : P ≃+* P) (hh : ∀ x, w (h x) = w x)
+  (hσ0 : ∀ i, constantCoeff (σ i) = 0) (h : P ≃+* P) (hh : ∀ x, w ((h : P →+* P) x) = w x)
 
-theorem resMap_resMap_symm (hh' : ∀ x, w (h.symm x) = w x) (c : ResidueField w) :
+theorem resMap_resMap_symm (hh' : ∀ x, w ((h.symm : P →+* P) x) = w x) (c : ResidueField w) :
     resMap (h : P →+* P) hh (resMap (h.symm : P →+* P) hh' c) = c := by
   obtain ⟨x, -, rfl⟩ := exists_res_eq (v := w) c
   rw [resMap_res, resMap_res]
   congr 1
   exact h.apply_symm_apply x
 
-theorem resMap_symm_resMap (hh' : ∀ x, w (h.symm x) = w x) (c : ResidueField w) :
+theorem resMap_symm_resMap (hh' : ∀ x, w ((h.symm : P →+* P) x) = w x) (c : ResidueField w) :
     resMap (h.symm : P →+* P) hh' (resMap (h : P →+* P) hh c) = c := by
   obtain ⟨x, -, rfl⟩ := exists_res_eq (v := w) c
   rw [resMap_res, resMap_res]
   congr 1
   exact h.symm_apply_apply x
 
-theorem map_resMap_map_resMap_symm (hh' : ∀ x, w (h.symm x) = w x)
+omit [Fintype ι] [DecidableEq ι] in
+theorem map_resMap_map_resMap_symm (hh' : ∀ x, w ((h.symm : P →+* P) x) = w x)
     (f : MvPowerSeries ι (ResidueField w)) :
     map (resMap (h : P →+* P) hh) (map (resMap (h.symm : P →+* P) hh') f) = f := by
   ext u
@@ -199,7 +204,9 @@ origin and an isometry `h`, the map `f ↦ σ̄(h̄(f))` of power series over th
 inverse `c` of `σ`. -/
 def gaussTwist : MvPowerSeries ι (ResidueField w) ≃+* MvPowerSeries ι (ResidueField w) :=
   have hc := hσ.exists_inverse hσ0
-  have hh' : ∀ x, w (h.symm x) = w x := fun x => by rw [← hh, h.apply_symm_apply]
+  have hh' : ∀ x, w ((h.symm : P →+* P) x) = w x := fun x => by
+    rw [← hh]
+    exact congrArg w (h.apply_symm_apply x)
   RingEquiv.ofRingHom
     ((substAlgHom (hasSubst_gaussReduce hσ0)).toRingHom.comp (map (resMap (h : P →+* P) hh)))
     ((map (resMap (h.symm : P →+* P) hh')).comp
@@ -233,7 +240,7 @@ def gaussTwist : MvPowerSeries ι (ResidueField w) ≃+* MvPowerSeries ι (Resid
 theorem gaussTwist_apply (f : MvPowerSeries ι (ResidueField w)) :
     gaussTwist hσ hσ0 h hh f =
       subst (fun i => gaussReduce w (σ i)) (map (resMap (h : P →+* P) hh) f) := by
-  exact substAlgHom_apply _ _
+  exact substAlgHom_apply (hasSubst_gaussReduce hσ0) _
 
 /-- **The twist on reductions.** The residue of the twist reduces `σ(h(f))` to `σ̄(h̄(f̄))`. -/
 theorem gaussTwist_gaussReduce {f : MvPowerSeries ι P} (hf : HasIntegralCoeffs w f) :
@@ -278,7 +285,7 @@ def gaussTaylor : ResidueField (w.comap L.subtype) →+* MvPowerSeries ι (Resid
       ext u
       change coeff u (gaussReduce w (tay (x : L))) = coeff u 0
       rw [coeff_gaussReduce, map_zero, res_eq_zero_iff (hasIntegralCoeffs_tay tay htay x u)]
-      exact (htay x u).trans_lt (Valuation.mem_maximalIdeal_iff.1 hx)
+      exact (htay x u).trans_lt ((Valuation.mem_maximalIdeal_iff _ _).1 hx)
 
 theorem gaussTaylor_residue (x : (w.comap L.subtype).valuationSubring) :
     gaussTaylor tay htay (residue _ x) = gaussReduce w (tay (x : L)) :=
@@ -293,7 +300,7 @@ theorem gaussTaylor_res {x : L} (hx : w x ≤ 1) :
 residue inclusion. -/
 theorem constantCoeff_gaussTaylor (htay0 : ∀ x, constantCoeff (tay x) = x)
     (e : ResidueField (w.comap L.subtype)) :
-    constantCoeff (gaussTaylor tay htay e) = resMap L.subtype (fun _ => rfl) e := by
+    constantCoeff (gaussTaylor tay htay e) = resMap L.subtype (valuation_subtype_apply w L) e := by
   obtain ⟨x, rfl⟩ := residue_surjective e
   rw [gaussTaylor_residue, constantCoeff_gaussReduce, htay0, ← res_coe, resMap_res]
   rfl
@@ -328,7 +335,7 @@ def gaussTaylorK' :
 
 /-- The constant term of the residue of the Taylor map of `K'` is the residue inclusion. -/
 theorem constantCoeff_gaussTaylorK' (e : LargeField.ResidueField (S.w.comap S.K'.subtype)) :
-    constantCoeff (S.gaussTaylorK' e) = LargeField.resMap S.K'.subtype (fun _ => rfl) e :=
+    constantCoeff (S.gaussTaylorK' e) = LargeField.resMap S.K'.subtype (LargeField.valuation_subtype_apply S.w S.K') e :=
   LargeField.constantCoeff_gaussTaylor _ _ S.constantCoeff_taylorK' e
 
 /-- **The residue of the Taylor map on the `p`-basis.** The residue of the Taylor map of `K'`
