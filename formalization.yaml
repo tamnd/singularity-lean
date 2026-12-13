@@ -110749,6 +110749,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Section 21.3 (map node SG0V10010K), with Proposition 17.2.12: a monomial chart of K with c >= 1 gives the tower L_0, ..., L_c inside K^h with L_(j+1) = L_j(y_(j+1)), cork(L_j) = j, L_c = k(theta_0, z) and K inside L_c^h, together with K = k(z)(theta), G the minimal polynomial of theta over k(z), the polynomial model (G_0, theta_0) of L_c with the derivative of G_0 a unit at theta_0, and theta the Hensel root of G near theta_0 (|G(theta_0)| < 1, the derivative of G a unit at theta_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_sub_aeval_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Route H, item H-2a). Volume 10, Section 21.3 (map node SG0V10010K): if |u_i| <= 1, |v_i| <= 1 and |u_i - v_i| <= c, then |P(u) - P(v)| <= c for every polynomial P over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_sub_eq_absVal_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Route H, item H-2a). Volume 10, Section 21.3 (map node SG0V10010K): a root theta_1 of G with |theta_1 - theta| < 1, where |theta| <= 1, the coefficients of G are integral and the derivative of G is a unit at theta, lies at distance |G(theta)| from theta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.corank_eq_of_le_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Route H, item H-2a). Volume 10, Section 21.3 (map node SG0V10010K): two subfields of Omega that lie in the henselizations of each other have the same corank. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_algHom_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Route H, item H-2a). Volume 10, Section 21.3 (map node SG0V10010K): a k-embedding phi of k(S) extends to k(S)(theta) by sending theta to a root of the image under phi of the minimal polynomial of theta over k(S). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.fieldRange_le_of_forall_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Route H, item H-2a). Volume 10, Section 21.3 (map node SG0V10010K): the image of k(S) under a k-embedding lies in a subfield H once the images of the elements of S do. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_sub_le_of_mem_localRing_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Route H, item H-2a). Volume 10, Section 21.3 (map node SG0V10010K): if |s| <= 1 on S and a k-embedding Q moves every element of S by at most c < 1, then Q moves every element of the local ring of k[S] by at most c. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.GaussSeries.gaussNorm_const
       kind: theorem
       status: proved
