@@ -113209,3 +113209,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (fixed generators of the powers of the boundary): transport to a frame whose chain is the old chain carried with the same radii followed by flows of radius 1, which are not constrained. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsRingPBasis.sumElim_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, piece R6 of item 4 over the region frame: if t_1, ..., t_n are algebraically independent over K and generate L over K, then for a finite p-basis x of K the family (t, x) is a p-basis of L. This is Theorem 3.2.4(a) of the handbook (isPBasis_union_of_algebraicIndependent) for finite families. Axioms: propext, Classical.choice, Quot.sound.'
