@@ -111845,6 +111845,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2b, b2). Conjugation by an element of the stabilizer keeps the equivariant permutations, since the graded-trivial automorphisms are normal among the isometries. This gives the MulDistribMulAction of the stabilizer on them. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isIsometric_coeffEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b3). The coefficientwise action of an automorphism of κ on Ω keeps the support of every series, so it is an isometry. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeffAction
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b3). The automorphisms of κ over an intermediate field κ₀ act on Ω coefficientwise, as a homomorphism into the isometries of Ω.'
+    - name: Singularity.Charts.coeffEquiv_eq_self_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b3). An automorphism of κ over κ₀ fixes every series whose coefficients lie in κ₀. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_gradedStabilizer_of_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b3). An isometry that fixes a point P maps the graded classes of P onto themselves. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeffActionRestrict
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b3). When every coefficient of every value of P lies in κ₀, the coefficient action fixes P and so lands in the stabilizer of the graded classes of P.'
+    - name: Singularity.Charts.coeffMulDistribMulAction
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b3). When every coefficient of every value of P lies in κ₀, the automorphisms of κ over κ₀ act on the equivariant permutations of the graded classes of P, by conjugation through the stabilizer.'
     - name: Singularity.Charts.IsBallPoint
       kind: definition
       status: proved
