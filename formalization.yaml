@@ -6263,6 +6263,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). A lower unitriangular matrix A over k1 that stabilizes the relations of degree at most D of x keeps every polynomial q of degree at most D with q(x) nonzero nonzero at A x.'
+    - name: Singularity.Wound.hahnMap_algebraMap_hahnMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The maps of Hahn series induced by kappa -> k1 and k1 -> L compose to the map induced by kappa -> L.'
+    - name: Singularity.Wound.aeval_algebraMap_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Evaluating the image over L of a polynomial over k1 at a point over kappa gives the image of its value in k1.'
+    - name: Singularity.Wound.aeval_aeval_sum_X_mul_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Evaluating Phi at the sums of X_bl x_l and X_il e_l, and then evaluating at v, is evaluating Phi at the sums of v_bl x_l and v_il e_l.'
+    - name: Singularity.Wound.aeval_lift_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Lifting relations to a generic transporter: if a relation Phi over k1 holds at (A(s) x, s e) for every s in a family S over kappa, where A(s) = a(s) / mu(s), then it holds at (A(y) x, z e) in L((t^R)), where z is a generic point of S over kappa((t^R)) and y is its image over k1 with mu(y) nonzero.'
+    - name: Singularity.Wound.absVal_sum_hahnMap_mul_C_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). A lifted coordinate, the sum of psi(w_l) C(c_l) with every w_l of absolute value at most 1, has absolute value at most 1.'
+    - name: Singularity.Wound.residue_sum_hahnMap_mul_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The residue of a lifted coordinate, the sum of psi(w_l) C(c_l) with every w_l of absolute value at most 1, is the sum of res(w_l) c_l.'
+    - name: Singularity.Wound.aeval_eval₂_rename
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). An equation of e_i whose coefficients are polynomials in x is a polynomial relation in (x, e).'
     - name: Singularity.Wound.revLex
       kind: definition
       status: proved
