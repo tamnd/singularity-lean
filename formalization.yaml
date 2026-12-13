@@ -114258,6 +114258,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (9b-1a). In a regular local ring with a regular system of parameters t and a prime coefficient field, for a weight s with positive entries, the monomial order of a product is the sum of the monomial orders. Proved with lexicographically largest leading vertices and flatness of the orthant chart. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.OrthantOrder.monoOrd_sum_unit_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (9b-1c). For positive weights, a sum of distinct monomials with unit coefficients has monomial order equal to the least weighted degree of its monomials. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ValuedField.IsRegularLocalChart.chartCoord
       kind: definition
       status: proved
@@ -114282,6 +114286,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (9b-1b). For a regular local chart with no non-monomial coordinates whose log absolute values of the coordinates are linearly independent over the integers, minus the log of the absolute value of a nonzero element of the ring is its monomial order for the weight of minus the log absolute values. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.exists_eq_pow_mul_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (9b-1c). The ray criterion: when the coordinates of a chart are monomials in the coordinates of a second chart whose ring contains the first ring, an element of the first ring is divisible by the n-th power of the j-th coordinate of the second chart exactly when its monomial order for the j-th column of the exponent matrix is at least n. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
       kind: theorem
       status: proved
