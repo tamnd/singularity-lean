@@ -201,6 +201,7 @@ import Singularity.Frames.NormalizedDescent
 import Singularity.Frames.PrincipalizationStep
 import Singularity.Frames.ToricModel
 import Singularity.Frames.Toric
+import Singularity.Frames.Hartogs
 import Singularity.Reduction.StrongResolution
 import Singularity.Reduction.Principalization
 import Singularity.Reduction.BoundaryPair

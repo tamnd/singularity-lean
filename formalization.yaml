@@ -114813,3 +114813,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-0): for a large valued field P, every valued field Q with an isometric embedding of P embeds isometrically over P into a big isometric extension of (P, w). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hartogs.PreservesSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: The flow tau preserves the subring A: every coefficient of tau(f), f in A, lies in A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.MapsToUnitMultiple
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: tau(b) = b U with U a series over A with constant term 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.IsBoundarySection
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: b is a boundary section of z for p: b lies in z and divides a power of p in z. Axioms: propext, Quot.sound.'
+    - name: Singularity.Hartogs.invPowSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: The subring z[1/p] of K: the f with p^n f in z for some n. Axioms: propext, Quot.sound.'
+    - name: Singularity.Hartogs.mem_invPowSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: Membership in z[1/p] unfolds to p^n f in z for some n. Axioms: propext, Quot.sound.'
+    - name: Singularity.Hartogs.le_invPowSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: z is contained in z[1/p]. Axioms: propext, Quot.sound.'
+    - name: Singularity.Hartogs.mem_range_map_subtype_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: A series has its coefficients in A exactly when it is the image of a series over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.exists_mul_eq_one_of_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: A series over A whose constant term is nonzero with inverse in A has an inverse over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.IsBoundarySection.inv_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: A boundary section b of z for a nonzero p is nonzero and its inverse lies in z[1/p]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.preserves_of_hartogs
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: If the intersection of xi and z[1/p] lies in z, every f in z has a boundary section b in S with f b in S, the coefficients of tau(f) lie in z[1/p] for f in S, and tau preserves xi and maps boundary sections to unit multiples over xi, then tau preserves z and maps boundary sections to unit multiples over z. Axioms: propext, Classical.choice, Quot.sound.'
