@@ -102885,6 +102885,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): when the terms of the push form a small family, Q is the push exactly when Q(f) is the sum of their summable family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.sumFinsuppEquivProdFinsupp_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): splitting an exponent on a sum of two index types into a pair is additive. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.joinFun
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the flat power series in the variables of a sum of two index types of a nested power series: the coefficient of X^E is the coefficient of X^(E.1) in the coefficient of X^(E.2). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.coeff_joinFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the coefficients of the flat series of a nested series. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.splitFun
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the nested power series of a flat power series in the variables of a sum of two index types, inverse to joinFun. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.coeff_coeff_splitFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the coefficients of the nested series of a flat series. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.joinFun_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): flattening is multiplicative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.joinFun_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): flattening sends a monomial with a monomial coefficient to the monomial of the joined exponent. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.joinAlgHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): flattening R[[sigma]][[tau]] to R[[sigma + tau]] as an R-algebra map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.joinAlgEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the R-algebra equivalence between nested power series R[[sigma]][[tau]] and flat power series R[[sigma + tau]]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.joinAlgEquiv_toAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the equivalence between nested and flat power series has flattening as its algebra map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.coeff_joinAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the coefficient of the joined exponent (x, y) in the flat series is the coefficient of X^x in the coefficient of X^y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.joinAlgHom_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): flattening on monomials. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.joinAlgHom_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): flattening fixes the constants. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.joinAlgHom_C_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): flattening sends the inner variable X_i to the variable of index inl i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.joinAlgHom_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): flattening sends the outer variable X_j to the variable of index inr j. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.realizeTerm
       kind: definition
       status: proved
