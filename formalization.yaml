@@ -10175,7 +10175,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Item PC.9a of Statement P, Definition 11.4.3 (node SG0V10110S): the bounded degree form of Lemma 9.1.6(1): the Taylor coefficient ideal of degree at most n does not depend on the log chart, the lifts of the p-basis or the log Taylor map.'
-    - name: Singularity.coeff_mul_mem_taylorCoeffIdeal
+    - name: Singularity.coeff_mul_map_mem_taylorCoeffIdeal
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): a coefficient of g tau(f) with f in J lies in the Taylor coefficient ideal Tc(J).'

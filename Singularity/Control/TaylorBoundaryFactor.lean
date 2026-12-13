@@ -33,7 +33,7 @@ section TaylorMap
 variable {R : Type*} [CommRing R] {σ : Type*} {τ : R →+* MvPowerSeries σ R}
 
 /-- A coefficient of `g τ(f)` with `f ∈ J` lies in `Tc(J)`. -/
-theorem coeff_mul_mem_taylorCoeffIdeal (g : MvPowerSeries σ R) {J : Ideal R} {f : R}
+theorem coeff_mul_map_mem_taylorCoeffIdeal (g : MvPowerSeries σ R) {J : Ideal R} {f : R}
     (hf : f ∈ J) (n : σ →₀ ℕ) : coeff n (g * τ f) ∈ taylorCoeffIdeal τ J := by
   classical
   rw [coeff_mul]
@@ -55,7 +55,7 @@ theorem taylorCoeffIdeal_span_mul_of_map_eq {r : R} {W : MvPowerSeries σ R} (hW
     obtain ⟨f, hf, rfl⟩ := Ideal.mem_span_singleton_mul.1 hg
     rw [map_mul, hr, mul_assoc, coeff_C_mul]
     exact Ideal.mul_mem_mul (Ideal.mem_span_singleton_self r)
-      (coeff_mul_mem_taylorCoeffIdeal W hf n)
+      (coeff_mul_map_mem_taylorCoeffIdeal W hf n)
   · obtain ⟨V, hV⟩ := hW.exists_left_inv
     unfold taylorCoeffIdeal at hz
     induction hz using Submodule.span_induction with
@@ -65,7 +65,7 @@ theorem taylorCoeffIdeal_span_mul_of_map_eq {r : R} {W : MvPowerSeries σ R} (hW
         rw [map_mul, hr]
         calc V * (C r * W * τ f) = C r * (V * W) * τ f := by ring
           _ = C r * τ f := by rw [hV, mul_one]
-      have h := coeff_mul_mem_taylorCoeffIdeal (τ := τ) V
+      have h := coeff_mul_map_mem_taylorCoeffIdeal (τ := τ) V
         (Ideal.mem_span_singleton_mul.2 ⟨f, hf, rfl⟩ : r * f ∈ Ideal.span {r} * J) n
       rwa [e, coeff_C_mul] at h
     | zero => rw [mul_zero]; exact zero_mem _
