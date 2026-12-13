@@ -256,11 +256,15 @@ theorem exists_iSup_degreeIdeal_eq {Ξ : C.frame.X.IdealSheafData} (hΞ : C.fram
   have hrest : φ (∑ d' ∈ Q.support.erase d, m d') ∈
       ⨆ μ ∈ {μ | (C.weightEquiv μ).2 ≠ fun v => (e d v : ℤ)}, C.frame.weight μ := by
     rw [map_sum]
-    refine sum_mem fun d' hd' => biSup_mono (fun μ (hμ : _ = _) => ?_) (hφ d')
-    change _ ≠ _
-    rw [hμ]
-    intro h
-    exact Finset.ne_of_mem_erase hd' (Finsupp.ext fun i => by exact_mod_cast congrFun h i.down)
+    refine sum_mem fun d' hd' => ?_
+    have hmono : (⨆ μ ∈ {μ | (C.weightEquiv μ).2 = fun v => (e d' v : ℤ)}, C.frame.weight μ) ≤
+        ⨆ μ ∈ {μ | (C.weightEquiv μ).2 ≠ fun v => (e d v : ℤ)}, C.frame.weight μ := by
+      refine biSup_mono fun μ (hμ : (C.weightEquiv μ).2 = fun v => (e d' v : ℤ)) => ?_
+      change (C.weightEquiv μ).2 ≠ fun v => (e d v : ℤ)
+      rw [hμ]
+      intro h
+      exact Finset.ne_of_mem_erase hd' (Finsupp.ext fun i => by exact_mod_cast congrFun h i.down)
+    exact hmono (hφ d')
   have hmΞ : m d ∈ Ξ.ideal (C.frame.stableOpen z) := by
     obtain ⟨y, hy, hyx⟩ := mem_of_isGradedBy_fibre C.frame.independent (hΞ z)
       (fun μ => (C.weightEquiv μ).2) _ (hφ d) hrest
