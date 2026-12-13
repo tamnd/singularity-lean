@@ -118010,3 +118010,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2a (the torus expansion at the stalks): if a generates the boundary at x, the torus expansion of a is a times a unit series with germ coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.mul_pow_eq_map_of_unit
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2b (integrality of the scaled expansion): if a ring map sends a to c M(V) with V a unit and g to M(G), and g = a^n h, then it sends h to c^(-n) M(G V^(-n)), stated as c^n Phi(h) = M(G V^(-n)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_isUnit_eq_C_mul_map_of_coeffsIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2b (integrality of the scaled expansion): a power series over K with coefficients in a R and constant term a is a times a unit power series over R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_induction
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2b (integrality of the scaled expansion): induction along a word of flows: if a property P n h of n and h in K passes from P n h to P (n + N_i m) of the coefficient m of theta_i(h), then P n h gives P (n + sum N_i alpha_i) of the iterated coefficient at alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ChainConditions.exists_scaledFlow_step
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2b (integrality of the scaled expansion): under the chain conditions, for a generator a of the boundary at z and an ideal I of the local ring whose elements the scaled flow of theta_i maps to series with coefficients in I, if a^n h lies in I then so does a^(n + N_i m) theta_(i,m)(h). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ChainConditions.exists_coeff_scaledExpansion_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2b (integrality of the scaled expansion): under the chain conditions, for a torus expansion, a generator a of the boundary at z and an ideal I of the local ring whose elements the scaled flows and the torus expansion map to series with coefficients in I, every coefficient of the scaled expansion of an element of I lies in I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ChainConditions.coeffsIn_scaledExpansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2b (integrality of the scaled expansion): under the chain conditions, for a torus expansion and a generator a of the boundary at z, every coefficient of the scaled expansion of a germ at z is a germ at z. Axioms: propext, Classical.choice, Quot.sound.'
