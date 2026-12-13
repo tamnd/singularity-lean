@@ -110777,3 +110777,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (TR marked variant). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): Lemma TR keeping the translations in a set Lambda. If D with only the translations in Lambda and Psi enlarged by integral models d_l of the other translations has a solution S_0 of C♭, then D has a solution of C♭ in which every kept translation sits at the variable of S_0 that carries it, with the same radius; the others sit at one new variable of tiny radius. Lemma TR with explicit hypotheses is the case Lambda empty. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Marking.keep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (TR marked variant). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): the marking of the datum keeping only the marked translations, all of them marked with their floors. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsMarkedFlatDatum.keepTranslations
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (TR marked variant). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): keeping only the marked translations of a marked datum of C♭, marked with their floors, and adding non-zero elements of K to Psi gives a marked datum of C♭. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.exists_isMarkedFlatSolution_of_dropUnmarked
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (TR marked variant). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): Lemma TR for a marked datum: with integral models d_l for the unmarked translations only, a marked solution S_0 of the datum keeping only the marked translations (with Psi enlarged by the d_l) gives a marked solution of D. The marked translations keep their variables and radii, so their floors carry over; only the unmarked ones are realized at tiny radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.exists_isFlatSolution_of_dropUnmarked_empty
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (TR marked variant). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): with the empty marking, the marked form of Lemma TR gives back Lemma TR for a datum of C♭. The axioms are propext, Classical.choice and Quot.sound.'

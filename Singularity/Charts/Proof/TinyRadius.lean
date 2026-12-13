@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Statements.LinkInputsFlat
+import Singularity.Charts.Proof.MarkedFlat
 import Singularity.Charts.Proof.TinyRadiusPrep
 
 /-!
@@ -10,7 +11,7 @@ import Singularity.Charts.Proof.TinyRadiusPrep
 
 Let `D` be a datum of Statement C♭ whose translations `α_l` have integral models `d_l` over `A`, and let `D₀` be `D` with its translations removed and `Ψ` enlarged by the `d_l` (`Charts.Datum.dropTranslations`). A solution of C♭ for `D₀` gives one for `D` (`Charts.Datum.exists_isFlatSolution_of_dropTranslations`): one new Gauss variable `v` of tiny radius, outside the divisible hull of the value group, is added as a monomial coordinate, and a toric refinement puts `v / (d_l b)` in the chart ring for finitely many monomial denominators `b ∈ A[u₀]`.
 
-The proof keeps any set `Λ` of translations in place: if `D` with only the translations in `Λ` (`Charts.Datum.keepTranslations`) has a solution `S₀`, the translations outside `Λ` are realized at the new variable of tiny radius and those in `Λ` stay at their variables of `S₀`, with the same radius (`Charts.Datum.exists_isFlatSolution_of_keepTranslations_of_fields`).
+The proof keeps any set `Λ` of translations in place: if `D` with only the translations in `Λ` (`Charts.Datum.keepTranslations`) has a solution `S₀`, the translations outside `Λ` are realized at the new variable of tiny radius and those in `Λ` stay at their variables of `S₀`, with the same radius (`Charts.Datum.exists_isFlatSolution_of_keepTranslations_of_fields`). For a marked datum (`Charts.Datum.IsMarkedFlatDatum`) with `Λ` the marked translations, the floors therefore carry over (`Charts.Datum.exists_isMarkedFlatSolution_of_dropUnmarked`).
 
 Since clauses (3a) to (3c) are vacuous when `m = 0`, Statement C gives C♭ (`Charts.stableChartFlatWith_of_stableChartWith`, `stableChartFlatOver_of_stableChartOver`, `stableChartFlatFFiniteInDim_of_stableChartFFiniteInDim` and `stableChartFlatPerfectInDim_of_stableChartPerfectInDim`).
 
@@ -705,6 +706,63 @@ theorem exists_isFlatSolution_of_dropTranslations {p : ℕ} [Fact p.Prime] [Char
     ∃ S : D.Solution, S.IsFlatSolution G :=
   exists_isFlatSolution_of_dropTranslations_of_fields h₀ h₁ hGiso hG hG1 hD.fg hD.N_pos hD.gauss
     hD.cap_pos hD.integralModel hD.model d hd hd0 hdα S₀ hS₀
+
+/-- The marking of `D` keeping only its marked translations, all of them marked with their floors. -/
+noncomputable def Marking.keep {D : Datum k κ} (M : D.Marking) (Ψ' : Finset (HahnSeries ℝ κ)) :
+    (D.keepTranslations M.Λ Ψ').Marking :=
+  ⟨Finset.univ, fun l => M.ρ (M.Λ.orderEmbOfFin rfl l)⟩
+
+/-- Keeping only the marked translations of a marked datum of C♭, all of them marked with their floors, and adding non-zero elements of `K` to `Ψ` gives a marked datum of C♭. -/
+theorem IsMarkedFlatDatum.keepTranslations {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+    {n : ℕ} {D : Datum k κ} {M : D.Marking} (hD : D.IsMarkedFlatDatum G n M)
+    {Ψ' : Finset (HahnSeries ℝ κ)} (hΨ' : ∀ ψ ∈ Ψ', ψ ∈ D.field ∧ ψ ≠ 0) :
+    (D.keepTranslations M.Λ Ψ').IsMarkedFlatDatum G n (M.keep Ψ') where
+  flat := hD.flat.keepTranslations M.Λ hΨ'
+  floor_pos l _ := hD.floor_pos _ (M.Λ.orderEmbOfFin_mem rfl l)
+  floor_le_cap l _ := hD.floor_le_cap _ (M.Λ.orderEmbOfFin_mem rfl l)
+  floor_norm l _ := hD.floor_norm _ (M.Λ.orderEmbOfFin_mem rfl l)
+
+/-- **Lemma TR for a marked datum.** Under the hypotheses of `Charts.Datum.exists_isFlatSolution_of_dropTranslations_of_fields` on `k`, `κ` and `G`, let `D` be a marked datum of C♭ with marking `M`, and let `d_l ≠ 0` in `R_A` with `d_l^e coeff_e α_l(f) ∈ R_A` for `f ∈ R_A`, for the unmarked translations `l` only. If `D` with only its marked translations, all of them marked with their floors, and with `Ψ ∪ {d_l}` has a marked solution `S₀`, then `D` has a marked solution: the marked translations keep their variables and radii from `S₀`, and only the unmarked ones are realized at tiny radius. -/
+theorem exists_isMarkedFlatSolution_of_dropUnmarked {p : ℕ} [Fact p.Prime] [CharP k p]
+    [IsAlgClosed κ] (h₀ : Cardinal.aleph0 < Algebra.trdeg k κ)
+    (h₁ : Cardinal.mk k < Algebra.trdeg k κ) {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+    (hGiso : ∀ g, G g → IsIsometric g)
+    (hG : ∀ g τ, G g → IsIsometric τ → FixesGround k τ → G (τ.trans g))
+    (hG1 : G (RingEquiv.refl _)) {n : ℕ} {D : Datum k κ} {M : D.Marking}
+    (hD : D.IsMarkedFlatDatum G n M) (d : Fin D.m → HahnSeries ℝ κ)
+    (hd : ∀ l ∉ M.Λ, d l ∈ localRing D.A) (hd0 : ∀ l ∉ M.Λ, d l ≠ 0)
+    (hdα : ∀ l ∉ M.Λ, ∀ f ∈ localRing D.A, ∀ e : ℕ,
+      d l ^ e * seriesCoeff D.field (D.α l) e f ∈ localRing D.A)
+    (S₀ : (D.keepTranslations M.Λ (M.Λᶜ.image d)).Solution)
+    (hS₀ : S₀.IsMarkedFlatSolution G (M.keep _)) :
+    ∃ S : D.Solution, S.IsMarkedFlatSolution G M := by
+  obtain ⟨S, hS, hc⟩ := exists_isFlatSolution_of_keepTranslations_of_fields h₀ h₁ hGiso hG hG1
+    hD.flat.fg hD.flat.N_pos hD.flat.gauss hD.flat.cap_pos hD.flat.integralModel hD.flat.model
+    M.Λ _ d hd hd0 hdα (fun l hl => Finset.mem_image_of_mem _ (Finset.mem_compl.2 hl)) S₀
+    hS₀.flat
+  refine ⟨S, hS, fun l hl => ?_⟩
+  obtain ⟨l', rfl⟩ : l ∈ Set.range (M.Λ.orderEmbOfFin rfl) := by
+    rw [Finset.range_orderEmbOfFin]; exact hl
+  rw [hc l']
+  exact hS₀.floor l' (Finset.mem_univ _)
+
+/-- With the empty marking, `Charts.Datum.exists_isMarkedFlatSolution_of_dropUnmarked` gives back Lemma TR for a datum of C♭ (`Charts.Datum.exists_isFlatSolution_of_dropTranslations`). -/
+theorem exists_isFlatSolution_of_dropUnmarked_empty {p : ℕ} [Fact p.Prime] [CharP k p]
+    [IsAlgClosed κ] (h₀ : Cardinal.aleph0 < Algebra.trdeg k κ)
+    (h₁ : Cardinal.mk k < Algebra.trdeg k κ) {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+    (hGiso : ∀ g, G g → IsIsometric g)
+    (hG : ∀ g τ, G g → IsIsometric τ → FixesGround k τ → G (τ.trans g))
+    (hG1 : G (RingEquiv.refl _)) {n : ℕ} {D : Datum k κ} (hD : D.IsFlatDatum G n)
+    (d : Fin D.m → HahnSeries ℝ κ) (hd : ∀ l, d l ∈ localRing D.A) (hd0 : ∀ l, d l ≠ 0)
+    (hdα : ∀ l, ∀ f ∈ localRing D.A, ∀ e : ℕ,
+      d l ^ e * seriesCoeff D.field (D.α l) e f ∈ localRing D.A)
+    (S₀ : (D.dropTranslations ((Marking.empty D).Λᶜ.image d)).Solution)
+    (hS₀ : S₀.IsFlatSolution G) : ∃ S : D.Solution, S.IsFlatSolution G :=
+  (exists_isMarkedFlatSolution_of_dropUnmarked h₀ h₁ hGiso hG hG1
+    (isMarkedFlatDatum_empty_iff.2 hD) d (fun l _ => hd l) (fun l _ => hd0 l)
+    (fun l _ => hdα l) S₀.keepEmpty
+    ⟨hS₀.keepEmpty, fun l => (Fin.cast (Finset.card_empty (α := Fin D.m)) l).elim0⟩).imp
+    fun _ h => Solution.isMarkedFlatSolution_empty_iff.1 h
 
 end Datum
 
