@@ -141,7 +141,7 @@ theorem integralDisplacement_of_arc (h : ArcOverconvergent k p) :
     hΨ'.constantCoeff_eq hΨ'.valuation_coeff_le
   have hbase := Y.subst_map_β_eq i Ψ' hτ0 hΨτ
   set a : Fin (j + 1) → MvPowerSeries (Fin m') Q := fun l =>
-    subst (fun b => τ (Fin.castLE hj b)) (MvPowerSeries.map (i : P →+* Q) (Y.W l)) with ha
+    subst (fun b => τ (Fin.castLE hj b)) (MvPowerSeries.map (i : P →+* Q) (Y.W l))
   have hτs : HasSubst fun b : Fin (j + 1) => τ (Fin.castLE hj b) :=
     hasSubst_of_constantCoeff_zero fun b => hτ0 _
   have hWi := Y.isQuotientCoordinates.isQuotientPolydisc.1
@@ -157,8 +157,10 @@ theorem integralDisplacement_of_arc (h : ArcOverconvergent k p) :
     have hmj : ((Fin.castLE hj m : Fin n) : ℕ) < j := by
       have h1 : (m : ℕ) ≠ j := fun h1 => hm (Fin.ext (by simpa using h1))
       simpa using lt_of_le_of_ne (Nat.lt_succ_iff.1 m.2) h1
-    exact (hbase m).symm.trans
-      (hΨ'.eq_C _ (IntermediateField.subset_adjoin k _ ⟨Fin.castLE hj m, hmj, rfl⟩))
+    have hmem : (⟨t (Fin.castLE hj m), Y.S.base_mem ⟨Fin.castLE hj m, m.2⟩⟩ : Y.S.M) ∈
+        (baseField k t j).comap Y.S.M.val :=
+      IntermediateField.subset_adjoin k _ ⟨Fin.castLE hj m, hmj, rfl⟩
+    exact (hbase m).symm.trans (hΨ'.eq_C _ hmem)
   have hmove : ∃ u, w' (i L.lam) < w' (coeff u (subst a (MvPowerSeries.map (i : P →+* Q)
       (Y.β (Fin.last j))) - C (i (η (lastBase t hj))))) := by
     have hl : Ψ' ⟨lastBase t hj, Y.lastBase_mem⟩ =
