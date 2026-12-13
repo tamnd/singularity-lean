@@ -157,8 +157,8 @@ theorem limitData [hne : Nonempty ι] (hx : Transcendental L x) :
   exact evalValuation_ne_zero hx hf0 hf
 
 /-- **Irreducibility over the henselization.** For `x` transcendental over `L`, each root `θ` of `φ` has degree `D = deg φ` over `L^h`. A smaller minimal polynomial would give a factorization of `φ` over `L^h` into factors of degree less than `D`, whose coefficients are limits of elements of `L`. -/
-theorem natDegree_minpoly [IsAlgClosed (HahnSeries ℝ κ)] [Nonempty ι] (hx : Transcendental L x) {θ : HahnSeries ℝ κ}
-    (hθ : aeval θ φ = 0) : (minpoly (henselizationIn L) θ).natDegree = φ.natDegree := by
+theorem natDegree_minpoly [IsAlgClosed (HahnSeries ℝ κ)] [Nonempty ι] (hx : Transcendental L x)
+    {θ : HahnSeries ℝ κ} (hθ : aeval θ φ = 0) : (minpoly (henselizationIn L) θ).natDegree = φ.natDegree := by
   classical
   set H := henselizationIn L
   have hLH : L ≤ H := le_henselizationIn L
