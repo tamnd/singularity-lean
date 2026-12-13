@@ -16,7 +16,7 @@ The last file of the field theory track of the dimension theory of connected sub
 
 namespace Singularity.Dimension
 
-open Set Algebra Matroid
+open Set Algebra Matroid Pointwise
 open scoped Cardinal TensorProduct
 
 /-- A ring with an injective algebra map into a field, whose image has finite rank in the algebraic matroid, has finite transcendence degree. -/
@@ -26,9 +26,9 @@ theorem trdeg_lt_aleph0_of_isRkFinite {K κ R : Type*} [Field K] [Field κ] [Alg
   have : IsDomain R := hφ.isDomain φ.toRingHom
   rw [← AlgebraicIndependent.matroid_cRank_eq, ← Matroid.rankFinite_iff_cRank_lt_aleph0]
   obtain ⟨I, hI⟩ := (AlgebraicIndependent.matroid K R).exists_isBase
-  exact hI.rankFinite_of_finite ((h.finite_of_indep_subset
-    (indep_image_algebraicMatroid φ hφ hI.indep) (image_subset_range _ _)).of_finite_image
-    hφ.injOn)
+  have h1 := indep_image_algebraicMatroid φ hφ hI.indep
+  have h2 : (φ '' I).Finite := h.finite_of_indep_subset h1 (image_subset_range _ _)
+  exact hI.rankFinite_of_finite (h2.of_finite_image hφ.injOn)
 
 universe v
 
@@ -59,15 +59,16 @@ theorem exists_algEquiv_eRk_image_union_eq_add [IsAlgClosed κ] (hinf : ¬ (𝕂
     rintro _ ⟨x, rfl⟩
     exact (hβi.natEmbedding _ (g x)).2
   have hind : (𝕂).Indep (range e ∪ u) :=
-    hβ.indep.subset (union_subset (heβ.trans diff_subset) huβ)
-  have hfi : AlgebraicIndependent K e :=
-    (algebraicIndependent_subtype_range he).1 (hind.subset subset_union_left)
-  have hwi : AlgebraicIndependent K ((↑) : w → κ) := hw.indep
+    hβ.indep.subset (union_subset (heβ.trans fun _ hx => hx.1) huβ)
+  have hfi : AlgebraicIndependent K e := (algebraicIndependent_subtype_range he).1
+    (AlgebraicIndependent.matroid_indep_iff.1 (hind.subset subset_union_left))
+  have hwi : AlgebraicIndependent K ((↑) : w → κ) :=
+    AlgebraicIndependent.matroid_indep_iff.1 hw.indep
   have hR : trdeg K (MvPolynomial w K) < ℵ₀ := by
     rw [MvPolynomial.trdeg_of_isDomain, Cardinal.lift_lt_aleph0]
     exact Cardinal.lt_aleph0_iff_set_finite.2 fw
-  obtain ⟨τ, hτ⟩ := exists_algEquiv_comp_eq_of_injective hR (MvPolynomial.aeval (↑))
-    (MvPolynomial.aeval e) hwi hfi
+  obtain ⟨τ, hτ⟩ := exists_algEquiv_comp_eq_of_injective hR
+    (MvPolynomial.aeval ((↑) : w → κ)) (MvPolynomial.aeval e) hwi hfi
   have himg : τ '' w = range e := by
     ext y
     constructor
@@ -92,10 +93,11 @@ theorem exists_algEquiv_eqOn_of_eRk_union_eq_add [IsAlgClosed K] [IsAlgClosed κ
   set Q := Algebra.adjoin K C
   have fin : ∀ s : Set κ, (𝕂).IsRkFinite s → (𝕂).IsRkFinite (adjoin K s : Set κ) := fun s hs =>
     hs.closure.subset (adjoin_subset_closure_algebraicMatroid s)
-  have hσC : (𝕂).IsRkFinite (σ '' C) := by
-    have e : (𝕂).eRk (σ '' C) = (𝕂).eRk C := eRk_image_of_injective (σ : κ →ₐ[K] κ) σ.injective C
-    rw [← eRk_lt_top_iff, e, eRk_lt_top_iff]
-    exact hC
+  have eσ : ∀ s : Set κ, (𝕂).eRk (σ '' s) = (𝕂).eRk s := fun s =>
+    eRk_image_of_injective (σ : κ →ₐ[K] κ) σ.injective s
+  have hσQ : (𝕂).IsRkFinite (σ '' (Q : Set κ)) := by
+    rw [← eRk_lt_top_iff, eσ, eRk_lt_top_iff]
+    exact fin C hC
   have r1 : range P.val = (P : Set κ) := Subtype.range_coe
   have r2 : range Q.val = (Q : Set κ) := Subtype.range_coe
   have r3 : range ((σ : κ →ₐ[K] κ).comp Q.val) = σ '' (Q : Set κ) := by
@@ -104,14 +106,21 @@ theorem exists_algEquiv_eqOn_of_eRk_union_eq_add [IsAlgClosed K] [IsAlgClosed κ
   have cP : (𝕂).closure (P : Set κ) = (𝕂).closure B := closure_adjoin_algebraicMatroid B
   have cQ : (𝕂).closure (σ '' (Q : Set κ)) = (𝕂).closure (σ '' C) := by
     rw [closure_image_algEquiv, closure_image_algEquiv, closure_adjoin_algebraicMatroid]
+  have e1 : (𝕂).eRk (range P.val ∪ range Q.val) =
+      (𝕂).eRk (range P.val) + (𝕂).eRk (range Q.val) := by
+    rw [r1, r2]
+    exact eRk_union_eq_add_of_closure_eq_closure cP (closure_adjoin_algebraicMatroid C) h₁
+  have e2 : (𝕂).eRk (range P.val ∪ range ((σ : κ →ₐ[K] κ).comp Q.val)) =
+      (𝕂).eRk (range P.val) + (𝕂).eRk (range ((σ : κ →ₐ[K] κ).comp Q.val)) := by
+    rw [r1, r3]
+    exact eRk_union_eq_add_of_closure_eq_closure cP cQ h₂
+  have fP : (𝕂).IsRkFinite (range P.val) := by
+    rw [r1]
+    exact fin B hB
   have i1 := productMap_injective_of_eRk_union_eq_add P.val Q.val Subtype.val_injective
-    Subtype.val_injective (by rw [r1]; exact fin B hB) (by rw [r2]; exact fin C hC)
-    (by rw [r1, r2]; exact eRk_union_eq_add_of_closure_eq_closure cP
-      (closure_adjoin_algebraicMatroid C) h₁)
+    Subtype.val_injective fP (by rw [r2]; exact fin C hC) e1
   have i2 := productMap_injective_of_eRk_union_eq_add P.val ((σ : κ →ₐ[K] κ).comp Q.val)
-    Subtype.val_injective (σ.injective.comp Subtype.val_injective) (by rw [r1]; exact fin B hB)
-    (by rw [r3]; exact hσC.closure.subset (cQ ▸ (𝕂).subset_closure _ (by simp)))
-    (by rw [r1, r3]; exact eRk_union_eq_add_of_closure_eq_closure cP cQ h₂)
+    Subtype.val_injective (σ.injective.comp Subtype.val_injective) fP (by rw [r3]; exact hσQ) e2
   have hR : trdeg K (P ⊗[K] Q) < ℵ₀ := by
     refine trdeg_lt_aleph0_of_isRkFinite _ i1 ((fin _ (hB.union hC)).subset ?_)
     rintro _ ⟨r, rfl⟩
@@ -140,16 +149,16 @@ theorem restrictScalars_mem_fixingSubgroup (A : Set κ) (τ : κ ≃ₐ[closureF
   refine (mem_fixingSubgroup_iff _).2 fun y hy => ?_
   have hy' : y ∈ closureField κ₀ A := by
     rw [← SetLike.mem_coe, coe_closureField]
-    exact (𝔸).subset_closure A (by simp) hy
+    exact (𝔸).subset_closure A (subset_univ _) hy
   exact τ.commutes ⟨y, hy'⟩
 
 /-- **Free.** If `κ` is algebraically closed of infinite rank over `κ₀`, a set of finite rank can be moved over `A` to be independent of `B` over `A`. -/
 theorem exists_algEquiv_indepOver [IsAlgClosed κ] (hinf : ¬ (𝔸).IsRkFinite univ) {A B C : Set κ}
     (hA : (𝔸).IsRkFinite A) (hB : (𝔸).IsRkFinite B) (hC : (𝔸).IsRkFinite C) :
     ∃ σ ∈ fixingSubgroup (κ ≃ₐ[κ₀] κ) A, IndepOver 𝔸 (σ • C) A B := by
-  have fin := isRkFinite_closureField_iff (κ₀ := κ₀) hA
+  have fin : ∀ s : Set κ, _ ↔ (𝔸).IsRkFinite (A ∪ s) := fun s => isRkFinite_closureField_iff hA
   obtain ⟨τ, hτ⟩ := exists_algEquiv_eRk_image_union_eq_add (K := closureField κ₀ A)
-    (by rwa [fin, union_univ]) (fin.2 (hA.union hB)) (fin.2 (hA.union hC))
+    (by rwa [fin univ, union_univ]) ((fin B).2 (hA.union hB)) ((fin C).2 (hA.union hC))
   exact ⟨τ.restrictScalars κ₀, restrictScalars_mem_fixingSubgroup A τ,
     (indepOver_iff_eRk_union_eq_add hA).2 hτ⟩
 
@@ -165,10 +174,11 @@ theorem exists_algEquiv_eqOn_of_indepOver [IsAlgClosed κ] {A B C : Set κ} (hA 
       exact f.2
     rw [hA.1.closure] at h
     exact (mem_fixingSubgroup_iff _).1 hσ _ h
-  have fin := isRkFinite_closureField_iff (κ₀ := κ₀) hA.2
+  have fin : ∀ s : Set κ, _ ↔ (𝔸).IsRkFinite (A ∪ s) := fun s =>
+    isRkFinite_closureField_iff hA.2
   rw [indepOver_iff_eRk_union_eq_add hA.2, union_comm, add_comm] at h₁ h₂
-  obtain ⟨τ, hτB, hτC⟩ := exists_algEquiv_eqOn_of_eRk_union_eq_add σ' (fin.2 (hA.2.union hB))
-    (fin.2 (hA.2.union hC)) h₁ h₂
+  obtain ⟨τ, hτB, hτC⟩ := exists_algEquiv_eqOn_of_eRk_union_eq_add σ' ((fin B).2 (hA.2.union hB))
+    ((fin C).2 (hA.2.union hC)) h₁ h₂
   refine ⟨τ.restrictScalars κ₀, (mem_fixingSubgroup_iff _).2 fun y hy => ?_, hτC⟩
   rcases hy with hy | hy
   · exact (mem_fixingSubgroup_iff _).1 (restrictScalars_mem_fixingSubgroup A τ) y hy
@@ -183,12 +193,13 @@ private theorem linIndepCoeffs_closure_of_indepOver [IsAlgClosed κ] {A C D w : 
     (h : IndepOver 𝔸 C A D) (J : Set (w →₀ ℕ))
     (hJ : LinIndepCoeffs ((𝔸).closure A) (monomials w) J) :
     LinIndepCoeffs ((𝔸).closure D) (monomials w) J := by
-  have fin := isRkFinite_closureField_iff (κ₀ := κ₀) hA
+  have fin : ∀ s : Set κ, _ ↔ (𝔸).IsRkFinite (A ∪ s) := fun s => isRkFinite_closureField_iff hA
   rw [indepOver_iff_eRk_union_eq_add hA, union_comm, add_comm] at h
   have h' := eRk_union_eq_add_of_closure_eq_closure (B' := (𝔸).closure D) (C' := C)
     (by rw [closure_closureField, closure_closureField, closure_union_closure_right_eq]) rfl h
-  refine LinIndepCoeffs.of_eRk_union_eq_add (K := closureField κ₀ A) (fin.2 (hA.union hC))
-    (fin.2 (hA.union hD.closure)) h' (fun s => ?_) (by rwa [range_algebraMap_closureField])
+  refine LinIndepCoeffs.of_eRk_union_eq_add (K := closureField κ₀ A) ((fin C).2 (hA.union hC))
+    ((fin _).2 (hA.union hD.closure)) h' (fun s => ?_) (by rwa [range_algebraMap_closureField])
+  show (∏ i ∈ s.support, (i : κ) ^ s i) ∈ _
   exact prod_mem fun i _ => pow_mem (subset_adjoin (hwC i.2)) _
 
 /-- **Canonical.** Independence over two flats of finite rank inside `D` gives independence over their intersection. -/
@@ -216,12 +227,12 @@ theorem indepOver_inter_of_isFinFlat [IsAlgClosed κ] {A B C D : Set κ} (hA : I
     (by
       rw [cs, cs, hA.1.closure, hB.1.closure]
       have := (algebraicIndependent_iff_linIndepCoeffs (K := closureField κ₀ (A ∩ B))
-        ((↑) : w → κ)).1 hw.indep
+        ((↑) : w → κ)).1 (AlgebraicIndependent.matroid_indep_iff.1 hw.indep)
       rw [range_algebraMap_closureField] at this
-      exact this.mono ((𝔸).subset_closure _ (by simp)) subset_rfl)
+      exact this.mono ((𝔸).subset_closure _ (subset_univ _)) subset_rfl)
   rw [cs, ← range_algebraMap_closureField] at key
   have hwD : (AlgebraicIndependent.matroid (closureField κ₀ D) κ).Indep w :=
-    (algebraicIndependent_iff_linIndepCoeffs ((↑) : w → κ)).2 key
+    AlgebraicIndependent.matroid_indep_iff.2 ((algebraicIndependent_iff_linIndepCoeffs _).2 key)
   have hle : (AlgebraicIndependent.matroid (closureField κ₀ (A ∩ B)) κ).eRk C ≤
       (AlgebraicIndependent.matroid (closureField κ₀ D) κ).eRk C := by
     rw [← hw.encard_eq_eRk]
@@ -229,8 +240,11 @@ theorem indepOver_inter_of_isFinFlat [IsAlgClosed κ] {A B C D : Set κ} (hA : I
   rw [indepOver_iff_le, union_eq_self_of_subset_left hXD, union_assoc,
     union_eq_self_of_subset_left hXD, union_comm C, union_comm C,
     eRk_union_eq_add_closureField, eRk_union_eq_add_closureField]
-  simpa only [add_comm, add_left_comm, add_assoc] using
-    add_le_add_left (add_le_add_left hle ((𝔸).eRk D)) ((𝔸).eRk (A ∩ B))
+  calc _ = (𝔸).eRk (A ∩ B) + (𝔸).eRk D +
+        (AlgebraicIndependent.matroid (closureField κ₀ (A ∩ B)) κ).eRk C := by ac_rfl
+    _ ≤ (𝔸).eRk (A ∩ B) + (𝔸).eRk D +
+        (AlgebraicIndependent.matroid (closureField κ₀ D) κ).eRk C := by gcongr
+    _ = _ := by ac_rfl
 
 /-- **Homogeneity.** If `κ` is algebraically closed of infinite rank over `κ₀`, the automorphisms of `κ` over `κ₀` act homogeneously on the algebraic matroid. -/
 theorem isHomogeneousAction_algebraicMatroid [IsAlgClosed κ] (hinf : ¬ (𝔸).IsRkFinite univ) :
