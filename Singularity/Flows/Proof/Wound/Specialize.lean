@@ -3,13 +3,13 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.FieldTheory.IsSepClosed
 import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.FieldTheory.PrimitiveElement
 import Mathlib.FieldTheory.SeparablyGenerated
 import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 import Mathlib.RingTheory.Polynomial.Tower
+import Singularity.Flows.Proof.Wound.SeparableHom
 
 /-!
 # Roots of separable polynomials under specialisation
@@ -119,11 +119,7 @@ theorem exists_eval_ne_zero_of_finite_separable {κ σ L K : Type*} [Field κ] [
     ∃ c : Fin n → κ, (∀ P : MvPolynomial (Fin n) κ, MvPolynomial.aeval x P = 0 →
       MvPolynomial.eval c P = 0) ∧ MvPolynomial.eval c Q ≠ 0 := by
   classical
-  have : Infinite κ := by
-    by_contra h
-    have : Finite κ := not_infinite_iff_finite.1 h
-    have : IsAlgClosed κ := inferInstance
-    exact h inferInstance
+  have := infinite_of_isSepClosed κ
   -- a primitive element `θ` and the coordinates of `x` and of `Q x⁻¹` as polynomials in `θ`
   obtain ⟨θ, hθ⟩ := Field.exists_primitive_element L K
   have hint : IsIntegral L θ := Algebra.IsIntegral.isIntegral θ
