@@ -9444,6 +9444,82 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435. Definition 20.2.3(b): the model HahnSeries ℝ κ is large over k. For every subfield F with trdeg_k F <= aleph_0, every isometric embedding F -> Omega extends to an isometric automorphism, and there are Gauss tuples of all radii over F. Proposition 20.2.4 is Singularity.Charts.isLarge_model, from Kaplansky uniqueness theorem (Appendix A.4.15, proved as kaplanskyUniqueness), with the conjugation theorem (Appendix A.4.8) proved.'
+    - name: Singularity.Charts.Bridge.StandingHypotheses
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). The standing hypotheses of the proof as a wrapper around a statement P k κ p: P holds for every ground field k perfect of characteristic p and every algebraically closed κ over k with trdeg_k κ larger than aleph_0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). An isometric family over (K, a): a ring automorphism g of Ω that keeps the absolute value, fixes k and each a_i, and maps the henselization of K(a) onto itself. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.toAlgEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). The automorphism of an isometric family as a k-algebra automorphism of Ω. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.flow
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). The automorphism g of an isometric family for the direction true, and its inverse for false. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.Moves
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). The family, in a direction, moves a k-embedding Q of K by a'' to Q'': Charts.Moves for g or its inverse, with Q and Q'' read on K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.IsGroupLaw
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). The family has a group law: Charts.HasGroupLaw for its automorphism. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.HasExactGroupLaw
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). The family has an exact additive group law: for every Gauss tuple (a'', a'''') of radius 1 over K, moving the inclusion of K by a'' and then by a'''' agrees on K with moving it by a'' + a''''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.IsGradedTrivial
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). The family is graded trivial on K: |g f - f| < |f| for every non-zero f in K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.IsTorus
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). The family is a torus flow for T_i over K_0: Charts.IsTorusFlow for its automorphism. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.MulByParameterField
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). The family multiplies z by a parameter: g z = z χ for some χ in the k-algebra k[a]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsTransformedEmbedding
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). Q'' is a transformed embedding of Q by a'' under an isometric family: some isometric k-embedding j of Ω agrees with Q on K, sends a to a'', and has Q'' = j ∘ g on K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.logJacInf
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). The chart constant of C in L: the infimum of |det M| over the logarithmic Jacobian matrices M of C with respect to the monomial charts of L that dominate C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.InSpanIn
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). f lies in the span of a finite tuple v over the ring R: f = sum of g_j v_j with each g_j in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsFullMultiple
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). f is a full multiple in the chart C: f = e (z_1 ⋯ z_r) z^n with e a unit of the ring of C and n in ℕ^r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsConjugateIsometric
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). Every root in Ω of the minimal polynomial over the subfield F of an element x integral over F has the absolute value of x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsResidueMinpolyLift
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). h lifts the minimal polynomial of the residue of x over R: h is monic with coefficients in R and |h(x)| < 1, and every H over R of smaller degree with |H(x)| < 1 has all coefficients of absolute value < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsHenselRoot
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). θ is a Hensel root of G near θ_0 over A: G monic over A, θ_0 in A, |G(θ_0)| < |G''(θ_0)|^2, G(θ) = 0 and |θ - θ_0| < |G''(θ_0)|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.coordEval
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). A polynomial over k[ξ] with its coefficients evaluated at the coordinates ξ of a chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsMonicPresentation
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). A monic presentation of the ring of a chart C: G monic over k[ξ], G(θ) = 0 and |G''(θ)| = 1 at the coordinates of C, and the ring of C is the local ring of k[θ, ξ]. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
