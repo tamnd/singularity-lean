@@ -105062,6 +105062,94 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): if Q is the push of pi and h^n c lies in R, then Q(h^n c) is Q(h)^n times the push of the fraction c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsSmall.bddAbove
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): the absolute values of a small family are bounded above. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsSmall.exists_absVal_eq_iSup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): a small family whose absolute values have a positive supremum attains it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.prod_const_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): the product of m^(e_i) over a multi-index e is m^|e|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_prod_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): at a Gauss tuple of radius m the monomial X^e has absolute value m^|e|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_hsum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): if the terms a_e X^e with a_e in K form a small family and X is a Gauss tuple over K, the sum has the absolute value of its largest term. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ballPushTerm_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): the terms of the push are additive in f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ballPushTerm_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): the terms of the push of a scalar c are c in degree 0 and 0 elsewhere. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ballPushTerm_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): the term of degree 0 of the push of f is pi(f). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_ballPushTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): if |X_i| = m then the term of degree e has absolute value |pi(h^|e| coeff_e q(f))| (m / |pi h|)^|e|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hsum_ballPushTerm_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): the sum of the terms of the push of a scalar c is c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ballPush
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): the push Q(f) = sum_e pi(h^|e| coeff_e q(f)) (X / pi h)^e as a k-algebra map R to Omega, for |pi| at most 1 and |X_i| at most m < |pi h|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ballPush_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): the push of f is the sum of its terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isBallPushOf_ballPush
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): the push is a push of pi along the ball at X. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_ballPush_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): the push has absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_ballPush_le_max
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): |Q f| is at most the larger of |pi f| and m / |pi h|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_ballPush_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): centring: if |pi f| < 1 then |Q f| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.prod_div_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): the product of (X_i / b)^(e_i) is X^e / b^|e|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_ballPush_eq_iSup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): at a Gauss tuple over the field generated by the image of pi, the push has the absolute value of its largest term. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_ballPush
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): the norm formula |Q(f)| = sup_e |pi(h^|e| coeff_e q(f))| (m / |pi h|)^|e|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_le_absVal_ballPush
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): |pi f| is at most |Q f|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_ballPush_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): |Q h| = |pi h| when m < |pi h|^2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_isBallPushOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a base along a ball): existence of the push at a Gauss tuple of radius m < |pi h|, with the norm formula, |Q| at most 1 and |pi h| at most |Q h|. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.lawPoly
       kind: definition
       status: proved
