@@ -108605,6 +108605,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, maximal points of a level fibre: P8 at every point of the link of the frame system from clause (R1) at every maximal point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.noetherianSpace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-2, finite covers for Question 11.4.6, step 3: the variety of a link frame is a Noetherian topological space. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isClosed_setOf_centre_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-2, finite covers for Question 11.4.6, step 3: the set of points of the link whose centre lies in an open set U of X is closed (Proposition 7.3.8(2)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_finite_subcover_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-2, finite covers for Question 11.4.6, step 3: a set of points of X, each in a given open set, is covered by finitely many of these open sets. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_compact_pieces
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c-2, finite covers for Question 11.4.6, step 3: a compact set of the link whose centres are covered by open sets is a finite union of compact pieces, each with its centres in one of the open sets. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.compLin
       kind: definition
       status: proved
