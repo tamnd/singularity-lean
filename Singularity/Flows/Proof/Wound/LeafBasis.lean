@@ -230,12 +230,13 @@ theorem exists_leafBasis [PerfectField k] (hS : StateFrame k p v t s) (hj : j + 
       obtain ⟨c, rfl⟩ := e₂.surjective i
       rcases c with b | a
       · rw [← hx]
-        refine IntermediateField.mem_restrictScalars.2 ?_
+        refine (IntermediateField.mem_restrictScalars k).2 ?_
         exact IntermediateField.algebraMap_mem E₂
           (⟨x b, IntermediateField.subset_adjoin _ _ ⟨b, rfl⟩⟩ :
             IntermediateField.adjoin k (Set.range x))
       · rw [← hy]
-        exact IntermediateField.mem_restrictScalars.2 (IntermediateField.subset_adjoin _ _ ⟨a, rfl⟩)
+        exact (IntermediateField.mem_restrictScalars k).2
+          (IntermediateField.subset_adjoin _ _ ⟨a, rfl⟩)
     -- `E₂` read as a field over `k(z)`
     let M' := IntermediateField.extendScalars hle
     have hM' : Algebra.IsSeparable M' S.M :=
