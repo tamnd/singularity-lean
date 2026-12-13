@@ -33,7 +33,7 @@ namespace Singularity.TaylorSplit
 
 section Ring
 
-variable {σ : Type*} [DecidableEq σ] {R : Type*} [CommRing R]
+variable {σ : Type*} {R : Type*} [CommRing R]
 
 /-- Keep the variable `X_l` of a power series and set the others to `0`. -/
 noncomputable def keepVar (l : σ) : MvPowerSeries σ R →+* PowerSeries R :=
@@ -42,6 +42,26 @@ noncomputable def keepVar (l : σ) : MvPowerSeries σ R →+* PowerSeries R :=
 /-- Set the variable `X_l` of a power series to `0`, as a series in the other variables. -/
 private noncomputable def dropVar (l : σ) : MvPowerSeries σ R →+* MvPowerSeries {j // j ≠ l} R :=
   (killCompl (R := R) (Function.Embedding.subtype _)).toRingHom
+
+theorem coeff_keepVar (l : σ) (F : MvPowerSeries σ R) (n : ℕ) :
+    PowerSeries.coeff n (keepVar l F) = coeff (Finsupp.single l n) F := by
+  change coeff (Finsupp.single () n) (killCompl _ F) = _
+  rw [coeff_killCompl, Finsupp.embDomain_single]
+  rfl
+
+theorem keepVar_C (l : σ) (r : R) : keepVar l (C r) = PowerSeries.C r :=
+  killCompl_C r
+
+private theorem dropVar_C (l : σ) (r : R) : dropVar l (C r) = C r :=
+  killCompl_C r
+
+private theorem dropVar_X_self (l : σ) : dropVar (R := R) l (X l) = 0 :=
+  killCompl_X_eq_zero fun ⟨j, hj⟩ => j.2 hj
+
+private theorem dropVar_X_of_ne {l v : σ} (h : v ≠ l) : dropVar (R := R) l (X v) = X ⟨v, h⟩ :=
+  killCompl_X (R := R) (e := Function.Embedding.subtype _) ⟨v, h⟩
+
+variable [DecidableEq σ]
 
 /-- The isomorphism `R⟦N \ l⟧⟦T⟧ ≅ R⟦N⟧` with `T ↦ X_l`. -/
 private noncomputable def mergeVar (l : σ) :
@@ -58,34 +78,11 @@ noncomputable def splitVar (φ : R →+* MvPowerSeries σ R) (l : σ) :
 noncomputable def zeroVar (l : σ) : MvPowerSeries σ R →+* MvPowerSeries σ R :=
   (mergeVar l).comp ((PowerSeries.C (R := MvPowerSeries {j // j ≠ l} R)).comp (dropVar l))
 
-omit [DecidableEq σ] in
-theorem coeff_keepVar (l : σ) (F : MvPowerSeries σ R) (n : ℕ) :
-    PowerSeries.coeff n (keepVar l F) = coeff (Finsupp.single l n) F := by
-  change coeff (Finsupp.single () n) (killCompl _ F) = _
-  rw [coeff_killCompl, Finsupp.embDomain_single]
-  rfl
-
-omit [DecidableEq σ] in
-theorem keepVar_C (l : σ) (r : R) : keepVar l (C r) = PowerSeries.C r :=
-  killCompl_C r
-
 theorem keepVar_X (l v : σ) : keepVar (R := R) l (X v) = if v = l then PowerSeries.X else 0 := by
   split_ifs with h
   · subst h
     exact killCompl_X (R := R) (e := ⟨fun _ : Unit => v, fun _ _ _ => rfl⟩) ()
   · exact killCompl_X_eq_zero fun ⟨_, h'⟩ => h h'.symm
-
-omit [DecidableEq σ] in
-private theorem dropVar_C (l : σ) (r : R) : dropVar l (C r) = C r :=
-  killCompl_C r
-
-omit [DecidableEq σ] in
-private theorem dropVar_X_self (l : σ) : dropVar (R := R) l (X l) = 0 :=
-  killCompl_X_eq_zero fun ⟨j, hj⟩ => j.2 hj
-
-omit [DecidableEq σ] in
-private theorem dropVar_X_of_ne {l v : σ} (h : v ≠ l) : dropVar (R := R) l (X v) = X ⟨v, h⟩ :=
-  killCompl_X (R := R) (e := Function.Embedding.subtype _) ⟨v, h⟩
 
 private theorem mergeVar_X (l : σ) : mergeVar (R := R) l PowerSeries.X = X l := by
   change rename _ ((optionEquivLeft {j // j ≠ l} R).symm PowerSeries.X) = _
@@ -175,9 +172,7 @@ private theorem prod_eq_splitVar_mul_zeroVar (φ : R →+* MvPowerSeries σ R) (
 private theorem splitVar_add_zeroVar (φ : R →+* MvPowerSeries σ R) (l v : σ) (r : R) :
     zeroVar l (C r + X v) + splitVar φ l (X v) = C r + X v := by
   rw [map_add, zeroVar_C, add_assoc, add_right_inj, zeroVar_X, splitVar_X]
-  split_ifs with h
-  · rw [h, zero_add]
-  · rw [add_zero]
+  split_ifs with h <;> simp [h]
 
 end Ring
 
@@ -216,9 +211,8 @@ theorem coeff_eq_coeff_coeff (hτ : IsLogTaylorMap C b τ)
     (huniq : ∀ τ', IsLogTaylorMap C b τ' → τ' = τ) (l : Fin C.rank ⊕ Fin C.dim ⊕ Fin s) (f : R)
     (d : Fin C.rank ⊕ Fin C.dim ⊕ Fin s →₀ ℕ) :
     coeff d (τ f) = coeff (d.erase l) (τ (coeff (Finsupp.single l (d l)) (τ f))) := by
-  have h := huniq _ (isLogTaylorMap_comp hτ l)
-  calc coeff d (τ f) = coeff d (((splitVar τ l).comp τ) f) := by rw [h]
-    _ = _ := coeff_splitVar τ l (τ f) d
+  exact (congrArg (fun φ => coeff d (φ f)) (huniq _ (isLogTaylorMap_comp hτ l))).symm.trans
+    (coeff_splitVar τ l (τ f) d)
 
 /-- **Proposition 7.11(a)**: if `τ` is the only log Taylor map for `C` and `b`, and every translation along a single variable is bounded at radius `m` for a function `v`, `v(coeff_{e l} τ(g)) m^e ≤ v(g)` for `e > 0`, then so is `τ`: `v(coeff_d τ(f)) m^|d| ≤ v(f)`. -/
 theorem le_of_forall_single (hτ : IsLogTaylorMap C b τ)
