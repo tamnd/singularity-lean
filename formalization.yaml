@@ -114786,6 +114786,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item L5-3a-1). Statement C, route Θ, leading form in a chart: for a regular local chart C, an element h of R that is not a combination of the monomial coordinates z over R is a combination of the z plus P(y), with P homogeneous over R and a coefficient of absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_eval_lt_one_of_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-2). Statement C, route Θ, polynomial values in the open unit ball: a polynomial over Omega whose coefficients have absolute value less than 1 takes values of absolute value less than 1 on the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_eval_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-2). Statement C, route Θ, a unit value of a polynomial: for kappa infinite, a polynomial over Omega with coefficients in the closed unit ball, one of absolute value 1, takes a value of absolute value 1 at a point of the closed unit polydisc with constant coordinates (a non-zero residue polynomial has a non-zero value). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_ballPoint_map_y
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-2). Statement C, route Θ, ball points with prescribed non-monomial coordinates: for a regular local chart C and |u_j| < 1 there is a k-algebra hom Q from R to Omega that is a ball point with bound 0 on k and has Q z = z, Q y = u, Q w = w. Proof by the presentation of R and the lemma of Hensel in Omega. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_ballPoint_absVal_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-2). Statement C, route Θ, ball points with a prescribed value: for kappa infinite and h in R outside (z) there is a degree d such that for every tau with |tau| < 1 and |z_i| < |tau|^d some ball point Q of R with bound 0 on k fixes z and has |Q h| = |tau|^d. Proof by the leading form of h and the ball points with y sent to tau v. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_eval₂_sub_eval₂_eq_sum
       kind: theorem
       status: proved
