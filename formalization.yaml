@@ -120791,6 +120791,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the input ExistsLimitFrame: in a spherically complete field a sequence of lower triangular matrices with a fixed nonzero diagonal, Cauchy for the normalized distance with bounds decreasing to 1, has a limit with the same diagonal.'
+    - name: Singularity.Wound.integralMatrix
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET4 part 2 (woundness is kept by a change of frame at distance at most 1): a matrix whose entries have absolute value at most 1, as a matrix over the valuation subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.integralMatrix_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET4 part 2 (woundness is kept by a change of frame at distance at most 1): the matrix integralMatrix h maps back to h in the field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.IsLowerUnitriangular.integralMatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET4 part 2 (woundness is kept by a change of frame at distance at most 1): the integral form of a lower unitriangular matrix is lower unitriangular. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.integralMatrix_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET4 part 2 (woundness is kept by a change of frame at distance at most 1): if h'' h = 1 for integral matrices h and h'', the same holds over the valuation subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.linearSubst_residue_mem_initialReductions
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET4 part 2 (woundness is kept by a change of frame at distance at most 1): if h M = M'' with h integral, the substitution of the reduction of h carries the initial reductions of M'' into those of M. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.initialReductions_eq_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET4 part 2 (woundness is kept by a change of frame at distance at most 1): if h M = M'' and h'' M'' = M with h and h'' integral and h'' h = 1, the initial reductions of M are the image of those of M'' under the substitution of the reduction of h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.woundInvarianceNear
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET4 part 2 (woundness is kept by a change of frame at distance at most 1): the input WoundInvarianceNear: lower triangular matrices with the same nonzero diagonal at distance at most 1 have initial reductions that are wound together. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.IsIntegralFlow.blowupFieldEquiv_coeff_rescale_flow_mem
       kind: theorem
       status: proved
