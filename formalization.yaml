@@ -112369,3 +112369,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3a: the kernel of a coefficient matrix extends by scalars: a polynomial over a larger ring R with support in B whose coefficients are killed by the image of c lies in the R-span of the image of the kernel over the field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b: the reduction of a finite sum of series with integral coefficients is the sum of the reductions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b: a series with integral coefficients and sup norm below 1 reduces to 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.CurveSetting.gaussTaylorK'_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b: the residue T1 of the Taylor map of K'' at the residue of an integral element x is the reduction of the Taylor series of x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.prod_pow_mem_span_eta
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b: products of powers of elements of the K''-span of eta(K) lie in that span. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.exists_orthonormal_coords
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b: finitely many elements of the K''-span of eta(K) of absolute value at most 1 lie in the K''-span of one family z of the ring of the curve, orthonormal over K'', with |z_s| <= 1 and coordinates of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.flagVec_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b: the flag vectors of an orthonormal flag frame of a tangent setting with field K'' lie in the K''-span of eta(K). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.mem_spanMap_reducedRelations
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b, steps 1 to 3 of Lemma RS: a polynomial Q of degree at most N in the flag variables with series coefficients that have integral coefficients, whose value sum_beta base(Q_beta) taylor(y^beta) has sup norm below 1, reduces into the span of the image of the reduced relations of the frame under the residue T1 of the Taylor map of K''. Axioms: propext, Classical.choice, Quot.sound.'
