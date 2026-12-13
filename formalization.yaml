@@ -78594,6 +78594,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook at the local rings of a scheme locally of finite type over an F-finite field that are domains: with a log chart and lifts of an absolute p-basis of the residue field there is exactly one log Taylor map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorSplit.keepVar
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), the ring map that keeps one variable X_l of a power series and sets the others to 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.splitVar
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), the ring map Psi_phi that keeps the variable X_l and applies phi, with X_l set to 0, to the coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.zeroVar
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), the ring map zeta that sets the variable X_l of a power series to 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.coeff_keepVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), the n-th coefficient of the series in X_l kept from F is the coefficient of F at n times the unit vector of l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.keepVar_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), keeping X_l maps a constant r to the constant r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.keepVar_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), keeping X_l maps X_v to the variable T if v = l and to 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.coeff_splitVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), the coefficient of Psi_phi(F) at d is the coefficient at d with the l entry removed of phi of the coefficient of F at d_l times the unit vector of l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.splitVar_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), Psi_phi of a constant r is zeta(phi r). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.splitVar_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), Psi_phi of X_v is X_l if v = l and 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.zeroVar_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), zeta of a constant r is r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.zeroVar_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), zeta of X_v is 0 if v = l and X_v otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.isLogTaylorMap_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), for a log Taylor map tau, Psi_tau composed with tau is a log Taylor map for the same chart and p-basis lifts. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.coeff_eq_coeff_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), if tau is the only log Taylor map, the coefficient of tau(f) at d is the coefficient at d with the l entry removed of tau of the coefficient of tau(f) at d_l times the unit vector of l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.le_of_forall_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), if tau is the only log Taylor map and every translation along a single variable is bounded at radius m for a function v, then v(coeff_d tau(f)) m^|d| <= v(f). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.exists_nat_mul_eq_intCast
       kind: theorem
       status: proved
