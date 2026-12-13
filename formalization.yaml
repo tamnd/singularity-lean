@@ -111733,3 +111733,35 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-i). A coefficient base of (L, a): an algebraically closed subfield κ₀ of κ that contains every coefficient of every element of L and of every a_i, with κ of infinite transcendence degree over κ₀. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStartFamily
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). The start family φ of a formal flow F of L: isometric automorphisms φ s of the Hahn field that realize F at s on the ring of a chart when |s| ≤ r(F), fix u, a and T, and are graded trivial on Hens(L(u)(a)) when |s| ≤ r(F); at s₀ it is a generic flow with a group law over (L(u), a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.withStart
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). The start datum D₁ of a datum D: three new variables u join T, the flows are g₁, the model is A[u], and there are no translations. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStartData
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). The output of Θ1 for a datum D: a formal flow F of positive radius; new variables u, Gauss over K(a) with radii r(F), c, c, where 0 < c < 1 and no positive power of c is an integer power of r(F); the start family at u₀ a₀; a flat start datum D₁ of corank at most that of D, whose flows include φ(u₀ a₀) and extensions of the flows of D fixing u; and a coefficient base. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.StartFamilyStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Θ1 as a statement: every flat datum with no translations and positive corank has start data. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.StartReductionStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). The Θ1 reduction as a statement: a flat solution of the start datum D₁ gives a flat solution of D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsTwistSystem
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). A twist system in 2e variables: additive p-polynomials with coefficients in E, whose linear part is the identity in the second half of the variables and has a determinant of absolute value 1 in the first half. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNormalActionθ
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Lemma L1 in the correspondence form: an action Θ with inverse Θi on the points of L by e parameters, up to ϑ-nearness, near the identity at 0, fixing k, graded trivial on the unit polydisc, with values in the closure of L(a)(s), fixing a semi-invariant w, and normalized by every letter along the zeros of a twist system. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.NormalActionStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Θ2 as a statement: start data give a normal action on the points of the field of the start datum, with its flows as letters, the semi-invariant u₁ / u₂, and the start family as the first coordinate of the action at s / u₀. Axioms: propext, Classical.choice, Quot.sound.'

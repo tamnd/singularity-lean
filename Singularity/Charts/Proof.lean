@@ -149,6 +149,7 @@ import Singularity.Charts.Proof.HenselRootExtend
 import Singularity.Charts.Proof.MoveExtend
 import Singularity.Charts.Proof.BallPoint
 import Singularity.Charts.Proof.ThetaInterface
+import Singularity.Charts.Proof.ThetaStart
 
 /-!
 # The proof of Statement C
@@ -302,4 +303,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.MoveExtend`: isometries and graded-trivial automorphisms of `Ω`, and the near-identity extension in ring form (Route Θ, item b5). The graded-trivial automorphisms form a normal subgroup of the isometries; `Ω` is a large valued field over the prime subfield of `κ`, so a ring hom `σ` of a subfield of `Ω` with `|σ a - a| < |a|` for `a ≠ 0` extends to a graded-trivial automorphism.
 * `Singularity.Charts.Proof.BallPoint`: ball points of chart rings (step S0 of the ball-map descent). A ball point of a subring `S` is a ring hom `π : S → Ω` that moves elements by less than `1`, each monomial coordinate `z_i` by less than `|z_i|`, and elements of `k` by at most `η`. Ball points keep the absolute values of the monomials of a regular local chart, and a ball point of the model extends uniquely to the local ring with the same bound on `k`.
 * `Singularity.Charts.Proof.ThetaInterface`: points and letters for route Θ. A point of `L` is a ring hom `L →+* Ω`; `PointNear` is relative nearness of two points with an explicit constant, `LetterMoves` is the action of a letter on points through `Moves`, `coeffEquiv` is the coefficientwise action of an automorphism of `κ` on `Ω`, and `IsCoeffBase` is an algebraically closed subfield of `κ` that holds every coefficient of `L` and of `a`.
+* `Singularity.Charts.Proof.ThetaStart`: start data and the normal action of route Θ. `IsStartData` is the output of Θ1: a formal flow `F` with positive radius, its start family, three new variables Gauss with radii `r(F)`, `c`, `c` where no positive power of `c` is an integer power of `r(F)`, and the start datum `Datum.withStart`. `IsNormalActionθ` is the output of Θ2, the normal action (L1) in the correspondence form. `StartFamilyStep`, `StartReductionStep` and `NormalActionStep` state the pieces.
 -/
