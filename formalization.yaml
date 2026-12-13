@@ -109229,3 +109229,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3b. If y, g and f are in the kernel of level k and g theta_(p^k)(y) = 1, then theta_(p^k) kills the projection of f, so the projection is in the kernel of level k + 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.HasIntegralCoeffs.sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3c. A finite sum of power series with integral coefficients has integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.exists_layer_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), part 3c, one layer of the kernel coordinates. Let c_0, ..., c_r be coordinates of the kernel of level k of the flow map of a line flow: integral series with constant terms 0 such that G maps to G(c) isometrically and the bounded series of the kernel are the G(c) with G bounded. If theta_(p^k)(c_0) = lambda e with lambda nonzero and e a unit with integral inverse e2, and the coefficients of every theta_(p^k)(c_l) have valuation at most that of lambda, then c_0^p, F_1, ..., F_r are coordinates of the kernel of level k + 1, where F_l is the projection of c_l for y = c_0 and E = lambda^(-1) e2 theta_(p^k). The proof writes (X_0, Phi) with Phi(c) = F as an automorphism of the closed unit polydisc and uses that theta_(p^k)(G(c_0, F)) = (d_0 G)(c_0, F) lambda e. The axioms are propext, Classical.choice and Quot.sound.'
