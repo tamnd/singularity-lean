@@ -104514,6 +104514,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T4 (the push keeps the henselization): for an étale coordinate model (ξ, θ, P) of L with k[ξ, θ] in R, the push of a coordinate ball along a Gauss tuple X keeps the henselization, L(X)^h = Q_X(L)(X)^h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.henselization_adjoinTuple_mvPush_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T4 (the flow of the push): for an étale coordinate model of L with k[ξ, θ] in R and any tuple a, the push of a coordinate ball along a Gauss tuple X keeps the henselization of L(X, a): L(X, a)^h = Q_X(L)(X, a)^h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.exists_mvPushFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T4 (the flow of the push): for a coordinate ball q on an étale coordinate model of L with trdeg_k L ≤ ℵ₀ and |coeff_e q(f)| r^e ≤ |f|, a Gauss tuple X of positive radii r_i ≤ m < 1 over L and a Gauss tuple a of radius 1 over L(X), some isometric automorphism of Ω fixing k agrees with the push Q_X on L, fixes X, and is a generic flow over (L(X), a). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.realizeTerm
       kind: definition
       status: proved
