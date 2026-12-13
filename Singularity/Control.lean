@@ -76,6 +76,7 @@ import Singularity.Control.TaylorLocus
 import Singularity.Control.TaylorSheaf
 import Singularity.Control.TaylorCoeff
 import Singularity.Control.TaylorCoeffDegree
+import Singularity.Control.TaylorBoundaryFactor
 import Singularity.Control.ToricMonoidNormal
 import Singularity.Control.ToricRetract
 import Singularity.Control.TaylorMonomialBasic
