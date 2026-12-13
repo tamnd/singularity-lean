@@ -61,6 +61,8 @@ the curve of a curve setting `S`, and the steps that remain open as named propos
 * `Singularity.Arc.GenericFrameSetting.ExistsTransport`,
   `Singularity.Arc.GenericFrameSetting.ExistsResidueTransition` and
   `Singularity.Arc.GenericFrameSetting.ResidueRigidity`: the open steps.
+* `Singularity.Arc.CurveSetting.withLift`, `Singularity.Arc.GenericFrameSetting.withLift`: the
+  curve setting with a given lift and scale in place of its own, and its generic frame setting.
 
 ## Main results
 
@@ -70,6 +72,9 @@ the curve of a curve setting `S`, and the steps that remain open as named propos
   over a spherically complete field `K'`.
 * `Singularity.Arc.GenericFrameSetting.exists_orthonormal_span`: orthonormal spans in the ring of
   the curve.
+* `Singularity.Arc.GenericFrameSetting.residueTransitionAt_withLift`,
+  `Singularity.Arc.GenericFrameSetting.existsTransport_withLift`: the residue transition and the
+  transports are unchanged by the rebuild.
 -/
 
 open MvPowerSeries NNReal
@@ -215,6 +220,13 @@ def CurveSetting.IsResidueCurve {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] 
   ∀ y z : S.A, S.w y ≤ 1 → S.w z ≤ 1 → ∃ F : MvPolynomial (Fin 2) S.P,
     (∀ I, F.coeff I ∈ S.K' ∧ S.w (F.coeff I) ≤ 1) ∧ (∃ I, S.w (F.coeff I) = 1) ∧
       S.w (MvPolynomial.eval ![(y : S.P), (z : S.P)] F) < 1
+
+/-- The curve setting `S` with the lift `D` and the scale `lam` in place of its own. -/
+def CurveSetting.withLift {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K : Type u} [Field K]
+    [Algebra k K] {v : Valuation K ℝ≥0} (S : CurveSetting k p v) (D : ℕ → S.A → S.A)
+    (hga : IsLiftOfGaAction S.w S.K' S.A D) (lam : S.P) (hlam : lam ∈ S.P₀) (hne : lam ≠ 0) :
+    CurveSetting k p v :=
+  { S with D := D, ga := hga, lam := lam, lam_mem := hlam, lam_ne := hne }
 
 /-- A generic frame setting of the curve setting `S`.
 
@@ -417,6 +429,26 @@ theorem exists_orthonormal_span (r : ℕ) (a : Fin r → K) :
       _ ≤ rowNorm (S.w.comap S.K'.subtype) fun b => (⟨d b, hd b⟩ : S.K') :=
         valuation_le_rowNorm (fun b => (⟨d b, hd b⟩ : S.K')) s'
       _ = S.w (∑ b, d b * e b) := (he _).symm
+
+section WithLift
+
+variable {D : ℕ → S.A → S.A} {hga : IsLiftOfGaAction S.w S.K' S.A D} {lam : S.P}
+  {hlam : lam ∈ S.P₀} {hne : lam ≠ 0}
+
+variable (D hga lam hlam hne) in
+/-- A generic frame setting carries over: none of its fields mention the lift or the scale. -/
+def withLift : GenericFrameSetting (S.withLift D hga lam hlam hne) :=
+  { G with }
+
+theorem residueTransitionAt_withLift :
+    (G.withLift D hga lam hlam hne).ResidueTransitionAt D lam ↔ G.ResidueTransitionAt D lam :=
+  Iff.rfl
+
+theorem existsTransport_withLift :
+    (G.withLift D hga lam hlam hne).ExistsTransport ↔ G.ExistsTransport :=
+  Iff.rfl
+
+end WithLift
 
 end GenericFrameSetting
 
