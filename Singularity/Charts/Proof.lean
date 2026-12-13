@@ -176,6 +176,7 @@ import Singularity.Charts.Proof.BottomPush
 import Singularity.Charts.Proof.HenselRootExtend
 import Singularity.Charts.Proof.MoveExtend
 import Singularity.Charts.Proof.MovePoint
+import Singularity.Charts.Proof.NearUnit
 import Singularity.Charts.Proof.MoveGraded
 import Singularity.Charts.Proof.MoveCoeff
 import Singularity.Charts.Proof.MoveCoeffBase
