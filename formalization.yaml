@@ -111341,3 +111341,15 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): the action core at frame settings, an open step: for a curve setting built on a tangent setting that preserves orthonormality and an orthonormal flag frame that is not wound, some lift of an action of the additive group and some nonzero scale in P0 satisfy the residue transition at the generic frame setting of the tangent setting.'
+    - name: Singularity.Arc.CurveSetting.hasValueAt_taylorK'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-2): a point of the curve bounded and close to the inclusion takes each element of K'' to the value of its Taylor series at the displacement x(u) - u of the orthonormal p-basis u of K''.'
+    - name: Singularity.Arc.CurveSetting.taylorK'_of_mem_P₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-2): the Taylor series of an element of the perfect field P0 is constant, since it is a p^e-th power in P0 for every e.'
+    - name: Singularity.Arc.GenericFrameSetting.taylor_of_mem_P₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-2): the Taylor map of the ring of the curve is constant on P0.'
