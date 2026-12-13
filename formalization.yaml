@@ -121055,7 +121055,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step G1 (Gauss point calculus): |G(s)| <= 1 when s and the coefficients of G have absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.LargeField.res_aeval
+    - name: Singularity.LargeField.res_aeval_eq_sum
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step G1 (Gauss point calculus): The residue of G(s), for s and the coefficients of G of absolute value at most 1, is the sum of res(G_d) times the product of the res(s_i)^(d_i). Axioms: propext, Classical.choice, Quot.sound.'

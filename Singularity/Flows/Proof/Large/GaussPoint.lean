@@ -30,8 +30,9 @@ fractions.
 
 * `Singularity.LargeField.valuation_aeval_le_one`: `|G(s)| ≤ 1` when `s` and the coefficients of `G`
   have absolute value at most `1`.
-* `Singularity.LargeField.res_aeval`: the residue of `G(s)` is `∑ res(G_d) ∏ res(s_i)^(d_i)`, the sum
-  taken over any finite set of multi-indices containing the support of `G`.
+* `Singularity.LargeField.res_aeval_eq_sum`: the residue of `G(s)` is
+  `∑ res(G_d) ∏ res(s_i)^(d_i)`, the sum taken over any finite set of multi-indices containing the
+  support of `G`.
 * `Singularity.LargeField.IsGaussPoint.valuation_aeval_eq_one`: if moreover some coefficient has
   absolute value `1`, then `|G(s)| = 1`.
 * `Singularity.LargeField.IsGaussPoint.algebraicIndependent_res`: at a Gauss point of absolute value
@@ -72,7 +73,7 @@ theorem valuation_aeval_le_one (hs : ∀ i, w (s i) ≤ 1) {G : MvPolynomial (Fi
 /-- **The residue of a polynomial expression.** For `s` and the coefficients of `G` of absolute
 value at most `1`, the residue of `G(s)` is `∑_d res(G_d) ∏ res(s_i)^(d_i)`, over any finite set of
 multi-indices containing the support of `G`. -/
-theorem res_aeval (hs : ∀ i, w (s i) ≤ 1) {G : MvPolynomial (Fin e) K'}
+theorem res_aeval_eq_sum (hs : ∀ i, w (s i) ≤ 1) {G : MvPolynomial (Fin e) K'}
     (hG : ∀ d, w (G.coeff d : P) ≤ 1) {S : Finset (Fin e →₀ ℕ)} (hS : G.support ⊆ S) :
     res w (aeval s G) = ∑ d ∈ S, res w (G.coeff d : P) * ∏ i, res w (s i) ^ d i := by
   have hp : ∀ d : Fin e →₀ ℕ, w (∏ i, s i ^ d i) ≤ 1 := fun d => by
@@ -117,7 +118,7 @@ theorem IsGaussPoint.algebraicIndependent_res (H : IsGaussPoint w K' s) (hs : �
     by_contra h
     exact (mem_support_iff.1 hd) (Subtype.ext (by rw [hGc]; simp only [h, ↓reduceIte]; rfl))
   have hres : res w (aeval s G) = 0 := by
-    rw [res_aeval hs hG1 hGS, ← hQ, aeval_def, eval₂_eq']
+    rw [res_aeval_eq_sum hs hG1 hGS, ← hQ, aeval_def, eval₂_eq']
     refine Finset.sum_congr rfl fun d hd => ?_
     rw [hGc]
     simp only [hd, ↓reduceIte]
