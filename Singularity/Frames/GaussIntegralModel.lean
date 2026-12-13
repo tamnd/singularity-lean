@@ -143,7 +143,7 @@ theorem exists_hasIntegralModel_transportFlowAlgHom (hA : A.FlowsFixBase) (w : A
   have hmem : σ (algebraMap _ K o) ∈ σ.fieldRange := AlgHom.mem_fieldRange.2 ⟨_, rfl⟩
   have hof : Charts.ofAmbient σ.fieldRange (σ (algebraMap _ K o)) =
       A.fieldRangeEquiv σ (algebraMap _ K o) := by
-    rw [Charts.ofAmbient, dif_pos hmem]
+    rw [Charts.ofAmbient, dite_cond_eq_true (eq_true hmem)]
     rfl
   rw [Charts.seriesCoeff, transportFlowAlgHom_apply, hof, coeff_transportFlow, hr, map_mul,
     map_pow, pow_mul]
