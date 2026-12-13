@@ -32,11 +32,13 @@ universe u
 
 namespace Singularity.Charts
 
+noncomputable section
+
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
 local notation "Ω" => HahnSeries ℝ κ
 
-variable (L : IntermediateField k Ω)
+variable (L : IntermediateField k (HahnSeries ℝ κ))
 
 /-- The points of `L`: isometric ring homs `L →+* Ω`. -/
 def IsoPoint := {P : L →+* Ω // IsIsometricEmbedding P}
@@ -78,8 +80,8 @@ theorem IsNear.trans {P Q R : L →+* Ω} (h : IsNear L P Q) (h' : IsNear L Q R)
   rw [e]
   refine ((absVal (κ := κ)).map_add _ _).trans (max_le ?_ ?_)
   · rw [← hPQ.absVal_eq hϑ f]
-    exact (hQR f).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (zero_le _))
-  · exact (hPQ f).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (zero_le _))
+    exact (hQR f).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) zero_le)
+  · exact (hPQ f).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) zero_le)
 
 variable (L)
 
@@ -135,5 +137,7 @@ instance : MulAction (isometryGroup (κ := κ)) (PointClass L) where
 
 theorem isometryGroup_smul_cls (g : isometryGroup (κ := κ)) (P : IsoPoint L) :
     g • P.cls = (g • P).cls := rfl
+
+end
 
 end Singularity.Charts

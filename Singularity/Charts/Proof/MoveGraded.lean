@@ -35,11 +35,13 @@ universe u
 
 namespace Singularity.Charts
 
+noncomputable section
+
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
 local notation "Ω" => HahnSeries ℝ κ
 
-variable (L : IntermediateField k Ω)
+variable (L : IntermediateField k (HahnSeries ℝ κ))
 
 /-- `Q` has the leading terms of `P`: `|Q f - P f| < |P f|` for every `f ≠ 0`. -/
 def HasSameLeadingTerms (P Q : L →+* Ω) : Prop :=
@@ -205,7 +207,8 @@ theorem conjPerm_mem {P : IsoPoint L} (s : gradedStabilizer L P)
   group
 
 /-- **The stabilizer acts on the equivariant permutations by conjugation.** -/
-instance (P : IsoPoint L) : MulDistribMulAction (gradedStabilizer L P) (equivariantPerms L P) where
+instance (P : IsoPoint L) :
+    MulDistribMulAction (gradedStabilizer L P) (equivariantPerms L P) where
   smul s π := ⟨conjPerm s π, conjPerm_mem s π.2⟩
   one_smul π := Subtype.ext <| by
     change conjPerm 1 π.1 = π.1
@@ -227,5 +230,7 @@ instance (P : IsoPoint L) : MulDistribMulAction (gradedStabilizer L P) (equivari
 theorem coe_gradedStabilizer_smul {P : IsoPoint L} (s : gradedStabilizer L P)
     (π : equivariantPerms L P) : ((s • π : equivariantPerms L P) : Equiv.Perm _) = conjPerm s π :=
   rfl
+
+end
 
 end Singularity.Charts
