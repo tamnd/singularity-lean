@@ -121259,6 +121259,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3c2 (the codimension of the cube region frame): under the same hypothesis on the cube frame, if the codimension of A is at most m then so is the codimension of the cube region frame, since a point of its link restricts to a point of the link of A with centre the image of its centre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.functionFieldValuation_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T2 (Lemma 7.10, continuity of the Gauss extensions on a normalized blowup): the valuation of a valuative point does not change when the point is rewritten by an equality. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.functionFieldValuation_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T2 (Lemma 7.10, continuity of the Gauss extensions on a normalized blowup): for a map f of integral schemes and a field map e extending the map of local rings at the centre of a point v, if the restriction of v is valuative and b in the local ring has image e q, then the valuation of q at the restriction is the seminorm of b at v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsModel.continuous_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T2 (Lemma 7.10, continuity of the Gauss extensions on a normalized blowup): the lift from the link of X to the link of a model is continuous, being the inverse of the homeomorphism of Theorem 7.3.5. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isModel_of_isStable
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T2 (Lemma 7.10, continuity of the Gauss extensions on a normalized blowup): the normalized blowup along a stable ideal is a model of the link of the frame; only the support clause of stability is used. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.centre_gaussExtOf_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T2 (Lemma 7.10, continuity of the Gauss extensions on a normalized blowup): the centre of every Gauss extension of w lies in the torus stable affine open set at any point over the centre of w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.continuous_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T2 (Lemma 7.10, continuity of the Gauss extensions on a normalized blowup): for a valuative point w the Gauss extension depends continuously on the log radii in the box: the norm of an ideal sheaf is a maximum of Gauss values of finitely many generators on one affine open set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.continuousOn_idealNorm_lift_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T2 (Lemma 7.10, continuity of the Gauss extensions on a normalized blowup): on the normalized blowup along a stable ideal the norm of any ideal sheaf at the lift of the Gauss extension is continuous in the log radii on the box. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isClosed_setOf_centre_lift_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T2 (Lemma 7.10, continuity of the Gauss extensions on a normalized blowup): the log radii in the box at which the lift of the Gauss extension is centred in a given open set of the blowup form a closed set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.seminorm_germ_lift_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T2 (Lemma 7.10, continuity of the Gauss extensions on a normalized blowup): where the lift is centred in an open set V of the blowup, the norm of a section over V is the Gauss value of its image under the inverse of the isomorphism of function fields. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.continuousOn_sectionValue_lift_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T2 (Lemma 7.10, continuity of the Gauss extensions on a normalized blowup): the norm at the lift of a section over an open set V of the blowup is continuous on the log radii at which the lift is centred in V. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.maxSet
       kind: definition
       status: proved
