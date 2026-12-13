@@ -107,6 +107,7 @@ theorem coe_mem_of_mem_coordAlgebra {C : Chart k κ} (hC : IsRegularLocalChart L
   induction hg using Algebra.adjoin_induction with
   | mem x hx =>
     obtain ⟨m, rfl⟩ := hx
+    change ((ofAmbient L (C.coord m) : L) : Ω) ∈ R
     rw [ofAmbient_of_mem (hC.coord_mem m)]
     exact hR m
   | algebraMap c => exact R.algebraMap_mem c
@@ -152,7 +153,7 @@ theorem IsGaussTuple.absVal_mul_pow_le_of_tendsto {K : IntermediateField k Ω} {
   simpa only [Fin.prod_univ_one] using h
 
 /-- **The coefficient on the inner axis.** Let `b ∈ L` with `|b| ≤ r(F)`, `r(F) > 0`, and let
-`|g| < |coeff_m α(g)| (ρ' |b|)^m` with `ρ' > 0`. Let `σ` be Gauss of radius `t₁ ∈ (0, 1)` over a
+`|g| < |coeff_m α(g)| (ρ' |b|)^m`. Let `σ` be Gauss of radius `t₁ ∈ (0, 1)` over a
 field `K ⊇ L`, and let `h = Σ_n β_n σ^n` with coefficients that are limits of elements of `K`. If
 `|h - Q_{σ b}(g)| ≤ ϑ₀ |g|` with `ϑ₀ ρ'^m ≤ t₁^m`, then `|g| < |β_m| ρ'^m`. The difference
 `h - Q_{σ b}(g)` is the power series with coefficients `β_n - coeff_n α(g) b^n` at `σ`, so
@@ -160,7 +161,7 @@ field `K ⊇ L`, and let `h = Σ_n β_n σ^n` with coefficients that are limits 
 `|β_m| = |coeff_m α(g) b^m|`. -/
 theorem FormalFlow.absVal_lt_mul_of_innerAxis (F : FormalFlow L) {K : IntermediateField k Ω}
     (hLK : L ≤ K) {b : Ω} (hbL : b ∈ L) (hb : absVal b ≤ F.radius) (hr : 0 < F.radius)
-    {ρ' : ℝ≥0} (hρ' : 0 < ρ') {g : L} {m : ℕ}
+    {ρ' : ℝ≥0} {g : L} {m : ℕ}
     (hm : absVal (g : Ω) <
       absVal ((PowerSeries.coeff m (F.toAlgHom g) : L) : Ω) * (ρ' * absVal b) ^ m)
     {t₁ : ℝ≥0} (ht₀ : 0 < t₁) (ht₁ : t₁ < 1) {σ : Ω}
@@ -289,7 +290,7 @@ theorem ChartTowerθ.isExpanding_of_innerAxis {T : ChartTowerθ L a ϑ Θ}
       b' (Pi.single i₀ (m : ℤ)) = β m) :
     T.IsExpanding :=
   T.isExpanding_of_seam hT h1ρ' hρ'ρ hgC i₀ m
-    (F.absVal_lt_mul_of_innerAxis hLK hbL hb hr (zero_lt_one.trans h1ρ') hm ht₀ ht₁ hσ hβ hh
+    (F.absVal_lt_mul_of_innerAxis hLK hbL hb hr hm ht₀ ht₁ hσ hβ hh
       hnear hϑ₀) hseam
 
 end Singularity.Charts
