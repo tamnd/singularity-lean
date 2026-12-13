@@ -114534,6 +114534,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2c, c4). A finite connected subgroup is trivial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsConnectedSubgroup.sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e, e-2a1). The join of two connected subgroups of a homogeneous action of finite dimension is connected. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.isConnectedSubgroup_sSup_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e, e-2a1). The join of a finite family of connected subgroups is connected. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.isConnectedSubgroup_sSup
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e, e-2a1). The join of any family of connected subgroups is connected and equals the join of a finite subfamily. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_henselRoot_of_etale
       kind: theorem
       status: proved
