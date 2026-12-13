@@ -113809,3 +113809,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). Under the same hypotheses, Q maps the ring of C into the ring of Q(C). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.eq_of_pow_sub_C_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-2): formal uniqueness of Artin-Schreier solutions: a^p - c a = b^p - c b with c ≠ 0, p ≥ 2 and no constant terms forces a = b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsFormallyInjective
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-2): a substitution W is injective on tuples of series without constant terms, after every change of coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.subst_map_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-2): the Artin-Schreier substitution evaluated at a tuple of series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.isFormallyInjective_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-2): the Artin-Schreier substitution with π ≠ 0 is formally injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.eq_of_subst_eq_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-2): A(θ) = A(θ'') for A with a nonzero linear coefficient and θ, θ'' without constant terms forces θ = θ''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsLeafDisc.of_integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-2): a leaf disc from the formal data and the integrality of θ = B(f), for a formally injective W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsArtinSchreierLeaf.of_integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-2): an Artin-Schreier leaf from the formal data and the integrality of θ. The axioms are propext, Classical.choice and Quot.sound.'
