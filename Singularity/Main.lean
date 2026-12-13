@@ -555,6 +555,7 @@ import Singularity.Frames.MaxGauss
 import Singularity.Frames.GaussEmbedding
 import Singularity.Frames.GaussIntegralModel
 import Singularity.Frames.GaussDatum
+import Singularity.Frames.GaussDatumFlat
 import Singularity.Frames.CriticalRadiusSpan
 import Singularity.Frames.CriticalRadiusFinite
 import Singularity.Frames.LaurentIntegral
