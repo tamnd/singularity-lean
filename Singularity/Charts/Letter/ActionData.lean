@@ -37,8 +37,6 @@ noncomputable section
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
-local notation "Ω" => HahnSeries ℝ κ
-
 variable {K : IntermediateField k (HahnSeries ℝ κ)} {N : ℕ} {a : Fin N → HahnSeries ℝ κ}
 
 /-- `ℓ` is a letter of the isometric family `Φ` along the axis `j`: `Φ` is graded trivial on
@@ -46,7 +44,8 @@ variable {K : IntermediateField k (HahnSeries ℝ κ)} {N : ℕ} {a : Fin N → 
 that agrees with `a` off `j`, in the direction of `Φ`, is `ℓ.act Q ![a' j]`. -/
 def IsLetterOfFamily (Φ : Bridge.IsometricFamily K a) (j : Fin N)
     (ℓ : HenselianPointAction K 1) : Prop :=
-  Φ.IsGradedTrivial ∧ PreservesSameGraded ℓ ∧ ∀ (a' : Fin N → Ω) (Q Q' : K →ₐ[k] Ω), IsPt Q →
+  Φ.IsGradedTrivial ∧ PreservesSameGraded ℓ ∧
+    ∀ (a' : Fin N → HahnSeries ℝ κ) (Q Q' : K →ₐ[k] HahnSeries ℝ κ), IsPt Q →
     (∀ i, i ≠ j → a' i = a i) → Φ.Moves true a' Q Q' → Q' = ℓ.act Q ![a' j]
 
 /-- Additive action data of the isometric family `Φ` at the axis `j₀`: one-parameter Henselian
@@ -61,13 +60,15 @@ structure AdditiveActionData (Φ : Bridge.IsometricFamily K a) (j₀ : Fin N) wh
   ℓ : HenselianPointAction K 1
   /-- The letter in the direction of `Φ⁻¹`. -/
   ℓi : HenselianPointAction K 1
-  act_eq : ∀ (b : Bool) (a' : Fin N → Ω) (Q Q' : K →ₐ[k] Ω), IsPt Q → Φ.Moves b a' Q Q' →
+  act_eq : ∀ (b : Bool) (a' : Fin N → HahnSeries ℝ κ) (Q Q' : K →ₐ[k] HahnSeries ℝ κ),
+    IsPt Q → Φ.Moves b a' Q Q' →
     Q' = (if b then ℓ else ℓi).act Q ![a' j₀]
   gr : PreservesSameGraded ℓ
   inv : IsInverseAction ℓ ℓi
-  add : ∀ (P : K →ₐ[k] Ω) (s t : Ω), IsPt P → absVal s ≤ 1 → absVal t ≤ 1 →
-    Charts.IsNear K (ℓ.act (ℓ.act P ![t]) ![s] : K →+* Ω) (ℓ.act P ![s + t])
-  ne : ¬ Charts.IsNear K (K.val : K →+* Ω) (ℓ.act K.val ![a j₀])
+  add : ∀ (P : K →ₐ[k] HahnSeries ℝ κ) (s t : HahnSeries ℝ κ), IsPt P → absVal s ≤ 1 →
+    absVal t ≤ 1 →
+    Charts.IsNear K (ℓ.act (ℓ.act P ![t]) ![s] : K →+* HahnSeries ℝ κ) (ℓ.act P ![s + t])
+  ne : ¬ Charts.IsNear K (K.val : K →+* HahnSeries ℝ κ) (ℓ.act K.val ![a j₀])
 
 /-- The letter `ℓ` of additive action data at `j₀` of a graded-trivial family is a letter of
 the family along `j₀`. -/
