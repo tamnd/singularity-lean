@@ -36,7 +36,7 @@ Control on a cube frame is measured against the boundary `π_S = π ∏_{v ∈ S
 The book defines `ρ(Ξ, W; z)` for stable ideals `Ξ` and `W` of `A_S` and `z ∈ L_S` (Definition 11.1.8). Let `y` and `x` be the centres of `ẑ` on the normalized blowups `X_Ξ` and `X_W`. The relation holds if `Ξ` and `W` are good at `z`, `Ξ 𝒪_{X_W, x}` is principal, and there are boundary monomials `m₁` and `m₂` of the chart at `x` and `N ≥ 1` such that every point `z'` of the link with `ẑ'` centred at `x` has `|m₁|_{z'} ≤ |m₂|_{z'}` and, for `r ∈ [0, 1]`, `Bs_Ξ(W, r)(z') ≤ |W|_{z'}` if and only if `r^N |m₂|_{z'} ≤ |m₁|_{z'}`. Here `Bs_Ξ(W, r)` is the supremum of `|coeff_d τ(f)| r^|d|` over `f ∈ W 𝒪_{X_Ξ, y}` and all multi-indices `d`, for the log Taylor map `τ` at `y`. This file states it as `TaylorRadiusAt` for the boundary `π_S` at the rescaled points, as follows.
 
 1. The supremum is stated as a bound: `BallSupLE τ J u hu r c` says that every term is at most `c`. The weight is `r^|d|`, with `|d|` the total degree over all the Taylor variables.
-2. The points `z'` are read on `X_S`: a point `u` of `X_S^beth` that is the rescaled point of a link point, with `|Ξ|_u > 0` and `|W|_u > 0`, and points `uΞ` and `uW` over it centred at `y` and `x`. The frame scheme is normal, so the normalized blowups are isomorphisms off `V(Ξ)` and `V(W)`, and these lifts are unique.
+2. The points `z'` are read on `X_S`: a point `u` of `X_S^beth` that is the rescaled point of a link point with `|π_S|_u > 0`, with `|Ξ|_u > 0` and `|W|_u > 0`, and points `uΞ` and `uW` over it centred at `y` and `x`. The condition `|π_S|_u > 0` says that `u` lies in the link of `(X_S, π_S)`, where then `|π_S|_u = e^(-1)`: a link point `z'` with `t_v = 0` for some `v ∈ S` has `|π_S|_ẑ' = 0`, and it is not a point of that link. The frame scheme is normal, so the normalized blowups are isomorphisms off `V(Ξ)` and `V(W)`, and these lifts are unique.
 3. The points `z'` range over the whole link, not only `L_S`: the relation is only asked at points of `L_S`, but the points it constrains may leave the cube.
 4. The goodness of `Ξ` and `W` is spelled out inside the relation, since the bound uses the Taylor map of the chart at `y` and the monomials of the chart at `x`.
 -/
@@ -229,10 +229,11 @@ namespace CubeFrame
 
 variable {A : LinkFrame.{u} k} {S : Finset Patching.Var}
 
-/-- The stable chart relation `ρ(Ξ, W; z)` for ideal sheaves `Ξ` and `W` on `X_S` and a point `z` of the link of the cube frame `A_S` (Definition 11.1.8): the Taylor radius relation for the boundary `π_S` at the rescaled point `ẑ`, over the rescaled points of the link (see the module docstring). -/
+/-- The stable chart relation `ρ(Ξ, W; z)` for ideal sheaves `Ξ` and `W` on `X_S` and a point `z` of the link of the cube frame `A_S` (Definition 11.1.8): the Taylor radius relation for the boundary `π_S` at the rescaled point `ẑ`, over the rescaled points of the link that lie in the link of `(X_S, π_S)`, that is with `|π_S| > 0` (see the module docstring). -/
 def StableChartRel (p : ℕ) (C : A.CubeFrame S) (Ξ W : C.frame.X.IdealSheafData)
     (z : C.frame.Link) : Prop :=
-  TaylorRadiusAt p C.cubeBoundary Ξ W (fun u => ∃ z' : C.frame.Link, u = C.rescale z') (C.rescale z)
+  TaylorRadiusAt p C.cubeBoundary Ξ W
+    (fun u => ∃ z' : C.frame.Link, u = C.rescale z' ∧ 0 < u.idealNorm C.cubeBoundary) (C.rescale z)
 
 end CubeFrame
 
