@@ -121551,3 +121551,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (relabelling the variables of a cube frame, Proposition 7.11(c) of Volume 10): the relabelling isomorphism pulls back t''_{e(v)} to t_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.oldIdx_ne_cubeIdx
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube cube witnesses: an old flow is not a cube translation in the chain old, cube, ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.ballIdx_ne_cubeIdx
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube cube witnesses: a ball flow is not a cube translation in the chain old, cube, ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.cubeIdx_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube cube witnesses: distinct cube coordinates have distinct translations in the chain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.idx_cases
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube cube witnesses: every index of the chain old, cube, ball is an old flow, a cube translation or a ball flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.normalizedExpansion_eq_of_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube cube witnesses: if one flow theta_j moves the germ n as n to n + T, the other flows fix n, and the torus expansion of n is n (1 + X_v), then the normalized expansion of n is 1 + X_v + (a^(N_j) / n) Y_j, with N_j the level of theta_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.t_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube cube witnesses: the new coordinate t_w is not zero, since its translation moves it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.torus_t
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube TOR on the new coordinates: the torus expansion of t_w is t_w (1 + X_w), with X_w the torus variable of the character of t_w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.ball_t
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube cube witnesses: the ball flows fix the new coordinates t_w, which are members of the p-basis of C other than the ball directions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.flow_t
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube cube witnesses: every flow of the chain of C fixes t_w, except the translation of w, which sends it to t_w + T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.cube_witness
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube cube witnesses: under the chain conditions on C, the normalized expansion of a germ of t_w at z is a unit series at z, with coefficient 1 at the torus variable of w, and 0 at every index with a positive entry at another torus variable or at a ball flow. Integrality comes from S2.3, since t_w is a boundary monomial. Axioms: propext, Classical.choice, Quot.sound.'
