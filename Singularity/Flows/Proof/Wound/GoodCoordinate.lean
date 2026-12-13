@@ -31,6 +31,9 @@ intermediate field `M` of `K / k` and an element `y` of `K`, such that the follo
 * `Singularity.Model.FlowOfNotWoundNoGood`: (F41) when there is no good coordinate.
 
 `Singularity.Model.flowOfNotWound_of_split` assembles (F41) from them.
+`Singularity.Model.FlowOfGoodCoordinate` is proved in `Proof/Wound/GoodFlow.lean`
+(`Singularity.Model.flowOfGoodCoordinate`), so (F41) now reduces to
+`Singularity.Model.FlowOfNotWoundNoGood` (`Singularity.Model.flowOfNotWound_of_noGood`).
 -/
 
 open NNReal

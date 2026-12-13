@@ -201,9 +201,9 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
   /-- The action law on the unit polydisc. -/
   law : ∀ P s s', (∀ i, absVal (s i) ≤ 1) → (∀ i, absVal (s' i) ≤ 1) →
     PointNear L ϑ (Θ P (s + s')) (Θ (Θ P s) s')
-  /-- The action moves every `a`-compatible point on the unit polydisc. -/
-  nontrivial : ∀ P, IsACompatible L a P →
-    ∃ s, (∀ i, absVal (s i) ≤ 1) ∧ ¬ PointNear L ϑ P (Θ P s)
+  /-- The action moves the inclusion of `L` qualitatively on the unit polydisc: at one parameter `s`, `Θ L s` is not `θ`-near the inclusion for any `θ < 1`. Only the inclusion is assumed to move, not the other points. -/
+  nontrivial : ∃ s, (∀ i, absVal (s i) ≤ 1) ∧ ∀ θ : ℝ≥0, θ < 1 →
+    ¬ PointNear L θ L.val.toRingHom (Θ L.val.toRingHom s)
   /-- On the unit polydisc, near identity flows that fix `a` commute strictly with the action. -/
   gradedTrivial : ∀ g, nearIdentityFlows k κ g → (∀ i, g (a i) = a i) → ∀ P s,
     (∀ i, absVal (s i) ≤ 1) → ∀ f : L, Θ (g.toRingHom.comp P) s f ≠ 0 →

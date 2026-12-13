@@ -55,6 +55,7 @@ import Singularity.Control.LogFanResolution
 import Singularity.Control.LogFanSnc
 import Singularity.Control.LogPBasis
 import Singularity.Control.LogPBasisStalk
+import Singularity.Control.LogTaylorSplit
 import Singularity.Control.LogRegular
 import Singularity.Control.LogRegularCohenMacaulay
 import Singularity.Control.LogRegularLocusOpen

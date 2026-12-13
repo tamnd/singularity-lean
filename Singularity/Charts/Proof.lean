@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Proof.AdditivePolynomial
 import Singularity.Charts.Proof.Bridges
+import Singularity.Charts.Proof.StandingLarge
 import Singularity.Charts.Proof.Configuration
 import Singularity.Charts.Proof.CorankStep
 import Singularity.Charts.Proof.Push
@@ -19,6 +20,7 @@ import Singularity.Charts.Proof.MvPushGauss
 import Singularity.Charts.Proof.MvPushHensel
 import Singularity.Charts.Proof.MvPushFlow
 import Singularity.Charts.Proof.BallPushProduct
+import Singularity.Charts.Proof.BallPush
 import Singularity.Charts.Proof.BallLawCoeff
 import Singularity.Charts.Proof.BallLawFamily
 import Singularity.Charts.Proof.BallRecentre
@@ -201,10 +203,12 @@ import Singularity.Charts.Proof.HenselExtend
 import Singularity.Charts.Proof.Presentable
 import Singularity.Charts.Proof.HenselSolution
 import Singularity.Charts.Proof.HenselFun
+import Singularity.Charts.Proof.HenselFunRing
 import Singularity.Charts.Proof.PatchSpec
 import Singularity.Charts.Proof.PatchCompose
 import Singularity.Charts.Proof.ThetaInterface
 import Singularity.Charts.Proof.ThetaStart
+import Singularity.Charts.Proof.StartIsometricFamily
 import Singularity.Charts.Proof.ThetaStartCorank
 import Singularity.Charts.Proof.ThetaTower
 import Singularity.Charts.Proof.ThetaExpansion
@@ -232,6 +236,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 
 * `Singularity.Charts.Proof.AdditivePolynomial`: additive polynomials in characteristic `p`. The root set of a separable `p`-polynomial is a finite subgroup, each finite subgroup `W` is the root set of exactly one monic separable `p`-polynomial `P_W`, such polynomials are surjective over an algebraically closed field, and the absolute values of `P_W` and of the roots.
 * `Singularity.Charts.Proof.Bridges`: equivalent forms of the definitions of fullness, group laws and the ring `H(C, a)` of a chart.
+* `Singularity.Charts.Proof.StandingLarge`: the model is large under the standing hypotheses with the cardinality bound (`Bridge.LargeModel`, `Bridge.largeModel`), from `Charts.isLarge_model`.
 * `Singularity.Charts.Proof.Configuration`: configurations, the data of Statement C with formal flows in place of coordinate translations, their conclusions and their corank, the reduction of Statement C to configurations, and the strong induction on the corank.
 * `Singularity.Charts.Proof.CoordinateBall`: coordinate balls for the push of Statement P. A ball on the coordinates of a chart moves each coordinate additively or multiplicatively, `q(ξ_i) = ξ_i + λ_i X_i`, with coefficients in every subalgebra containing the coordinates; the étale coordinate model; the push of a base along a ball as the sum of a summable family over the multi-indices, which is unique.
 * `Singularity.Charts.Proof.BallLaw`: the law of a coordinate ball. Moving twice, by `X′` and then by `X`, is moving once by `X_i + X′_i + [ε_i] X_i X′_i`; this law keeps a Gauss tuple of small radius a Gauss tuple, and on a separable chart it holds for every element of the field, in the flat series in the doubled variables.
@@ -431,6 +436,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PatchCompose`: uniqueness and composition of the specializations of patch rings (part III of the patch base of route Θ). Two local contractions of the patch ring of `δ` over `S` at `τ` that agree on `S` and on `τ` are equal, and two local contractions of `H(C, a)` that agree on the chart ring and on `a` are equal. A local contraction of `deltaHens D δ` that maps `D` into a `δ'`-Hensel closed `T ≤ 𝒪` and `δ` to a `δ'`-unit of `T` lands in `T`, so a composite of patches is a ring hom into a patch ring. The composition identity `σ' ∘ Φ = σ` and the equivariance `g ∘ σ = σ'` for an isometric `g` follow from uniqueness.
 * `Singularity.Charts.Proof.ThetaInterface`: points and letters for route Θ. A point of `L` is a ring hom `L →+* Ω`; `PointNear` is relative nearness of two points with an explicit constant, `LetterMoves` is the action of a letter on points through `Moves`, `coeffEquiv` is the coefficientwise action of an automorphism of `κ` on `Ω`, and `IsCoeffBase` is an algebraically closed subfield of `κ` that holds every coefficient of `L` and of `a`.
 * `Singularity.Charts.Proof.ThetaStart`: start data and the normal action of route Θ. `IsStartData` is the output of Θ1: a formal flow `F` with positive radius, its start family, three new variables Gauss with radii `r(F)`, `c`, `c` where no positive power of `c` is an integer power of `r(F)`, and the start datum `Datum.withStart`. `IsNormalActionθ` is the output of Θ2, the normal action (L1) in the correspondence form. `StartFamilyStep`, `StartReductionStep` and `NormalActionStep` state the pieces.
+* `Singularity.Charts.Proof.StartIsometricFamily`: the start family as an isometric family. A start family `φ` whose automorphisms fix `k` gives, at its letter `s₀`, the isometric family over `(L(u), a)` with automorphism `φ s₀` (`Bridge.IsometricFamily`), and it has a group law.
 * `Singularity.Charts.Proof.ThetaStartCorank`: the corank of the start datum of route Θ. The start datum `D₁ = D.withStart u g₁` has field `K(u)` and the same corank as `D`, since `u` is a Gauss tuple with positive radii over `K` (Lemma 20.2.9(a)); so positive corank passes from `D` to `D₁`.
 * `Singularity.Charts.Proof.ThetaTower`: Henselian formulas and the chart tower of route Θ. `HenselianFormθ` gives exact formulas of a normal action on patches, each a ring hom into the patch ring of its denominator, with good sets that cover the unit polydisc over local contractions and agree with the action over isometric points. `HenselianFormθ₁` adds the block constants and condition X1. `ChartTowerθ` evaluates the Henselian chart ring at parameters of norm up to `ρ > 1`. `ExactFormulasStep`, `DominatingChartExtension` and `ChartTowerStep` state the pieces.
 * `Singularity.Charts.Proof.ThetaExpansion`: expansions of the chart tower at Gauss points (item Θ4-b2 of route Θ). At a Gauss tuple `s` of common radius `t` over `F`, a convergent sum of terms `b_n s^n` with coefficients in the closure of `F` has every term at most its absolute value, and a nonzero sum has the absolute value of one term; when `|b_0|` is smaller and `-log t` is off the rational span of the values of `F`, its value is off that span. A Gauss tuple of radius `1` keeps the span. `ChartTowerθ.HasExpansion` asks for such an expansion of the tower values. The same holds for Laurent sums, `n ∈ ℤ^e`, with coefficients bounded below `|v|`; `ChartTowerθ.HasLaurentExpansion` asks for a Laurent expansion on the annulus `1 < |s| ≤ ρ`, the form of the split tower.

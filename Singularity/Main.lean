@@ -420,6 +420,8 @@ import Singularity.Charts.CorankZeroValues
 import Singularity.Charts.ValuedField
 import Singularity.Charts.ValuedFieldRegular
 import Singularity.Charts.ValuedFieldTransfer
+import Singularity.Charts.MonomialNewton
+import Singularity.Charts.MonomialOrder
 import Singularity.Charts.Translation
 import Singularity.Charts.HensClosure
 import Singularity.Charts.Henselization
@@ -435,6 +437,7 @@ import Singularity.Charts.Examples
 import Singularity.Charts.Proof
 import Singularity.Charts.Bridge
 import Singularity.Charts.Letter
+import Singularity.Charts.Tower
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.AutFixedField
@@ -526,6 +529,8 @@ import Singularity.Frames.CubeGaussExtension
 import Singularity.Frames.CubeGaussGraded
 import Singularity.Frames.CubeGaussNorm
 import Singularity.Frames.CubeGaussCover
+import Singularity.Frames.CubeCentreContinuity
+import Singularity.Frames.CubeCentreGenerators
 import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
 import Singularity.Frames.InvariantGraded
@@ -607,9 +612,11 @@ import Singularity.Frames.DirectionData
 import Singularity.Frames.DirectionConclusion
 import Singularity.Frames.CubeGaussValuative
 import Singularity.Frames.CubeGaussValue
+import Singularity.Frames.CubeGaussContinuity
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
 import Singularity.Frames.CubeCells
+import Singularity.Frames.CubeDegreeIdeal
 import Singularity.Frames.CubePolyannulus
 import Singularity.Frames.CubeRelabel
 import Singularity.Frames.CodimWitnessMap
@@ -631,6 +638,9 @@ import Singularity.Frames.BoundaryMonomialIntegral
 import Singularity.Frames.BallTube
 import Singularity.Frames.BallBoundary
 import Singularity.Frames.BallTubeWitness
+import Singularity.Frames.BallTubeChain
+import Singularity.Frames.CubeUnitBall
+import Singularity.Frames.BallRatio
 
 /-!
 # The main line

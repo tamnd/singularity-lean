@@ -10,7 +10,7 @@ import Singularity.Frames.StableCentre
 
 This file is part of item PC.9 of Statement P on issue #1432 (Volume 10, Definition 14.4 and Proposition 7.11). Let `C` be a cube frame and `R` a stable centre of `C` (`CubeFrame.IsStableCentre`): the local ring at a point `y` of the normalized blowup `f : Y ⟶ X` along a stable ideal, carried to `K(X)`. Its ring dominates the local ring at `f y` (`stalkRing_le_map_blowupFieldEquiv`), so the image `g` of a generator of the boundary at `f y` is a boundary generator at `R` (`CubeFrame.IsBoundaryGenAt`).
 
-`R` is kept by the flows with `g` (`CubeFrame.IsKeptRing`): `g ≠ 0`; every flow `θ_i` integral of level `N` sends `q ∈ R` to a series with `g^(N m) θ_{i,m}(q) ∈ R`; if `g^n = h x` with `h, x ∈ R`, the rescaled flow of `x` is `x u` with `u` a series over `R` of constant coefficient `1`; and the axes of every torus expansion keep `R`. These are the theorems of `Singularity.Frames.StableCentre`, carried back along `e : K(X) ≅ K(Y)`.
+`R` is kept by the flows with `g` (`CubeFrame.IsKeptRing`): `g ≠ 0`; every flow `θ_i` integral of level `N` sends `q ∈ R` to a series with `g^(N m) θ_{i,m}(q) ∈ R`; if `g^n = h x` with `h, x ∈ R`, the rescaled flow of `x` is `x u` with `u` a series over `R` of constant coefficient `1`; the axes of every torus expansion keep `R`; and for `x` as before every axis sends `x` to `x u` with `u` of the same kind. These are the theorems of `Singularity.Frames.StableCentre`, carried back along `e : K(X) ≅ K(Y)`.
 
 The generator `g` is part of the conclusion. To take any boundary generator at `R` as a hypothesis, one would need that a local subring of `K(X)` dominates the local ring of at most one point of the separated scheme `X`. For a monomial coordinate `x` of a kept chart, the hypothesis `g^n = h x` is the clause of `CubeFrame.IsKeptChart` at the point that comes with `g`.
 
@@ -84,7 +84,7 @@ def IsBoundaryGenAt (R : LocalSubring C.frame.X.functionField) (g : C.frame.X.fu
   ∃ (x : C.frame.X) (g₀ : C.frame.X.presheaf.stalk x), stalkRing x ≤ R ∧
     stalkIdeal C.frame.boundary x = Ideal.span {g₀} ∧ algebraMap _ _ g₀ = g
 
-/-- **`R` is kept by the flows of `C`** (item PC.9, Definition 14.4), with a boundary generator `g ≠ 0` at `R`: every flow `θ_i` integral of level `N` has `g^(N m) θ_{i,m}(q) ∈ R` for `q ∈ R`; if `g^n = h x` with `h, x ∈ R`, then `∑ g^(N m) θ_{i,m}(x) T^m = x u` with `u` a series over `R` of constant coefficient `1`; and the axes of every torus expansion keep `R`. -/
+/-- **`R` is kept by the flows of `C`** (item PC.9, Definition 14.4), with a boundary generator `g ≠ 0` at `R`: every flow `θ_i` integral of level `N` has `g^(N m) θ_{i,m}(q) ∈ R` for `q ∈ R`; if `g^n = h x` with `h, x ∈ R`, then `∑ g^(N m) θ_{i,m}(x) T^m = x u` with `u` a series over `R` of constant coefficient `1`; the axes of every torus expansion keep `R`; and if `g^n = h x` as before, every axis of every torus expansion sends `x` to `x u` with `u` a series over `R` of constant coefficient `1` (lemma (d) of the sub-ball form of 7.15(b)). -/
 def IsKeptRing (R : LocalSubring C.frame.X.functionField) : Prop :=
   ∃ g, C.IsBoundaryGenAt R g ∧ g ≠ 0 ∧
     (∀ i N, C.frame.IsIntegralFlow i N → ∀ q ∈ R.toSubring, ∀ m,
@@ -93,8 +93,12 @@ def IsKeptRing (R : LocalSubring C.frame.X.functionField) : Prop :=
       g ^ n = h * x → ∃ u : PowerSeries C.frame.X.functionField,
         (∀ m, coeff m u ∈ R.toSubring) ∧ constantCoeff u = 1 ∧
           PowerSeries.rescale (g ^ N) (C.frame.flow i x) = PowerSeries.C x * u) ∧
-    ∀ τ, C.frame.IsTorusExpansion τ → ∀ j, ∀ q ∈ R.toSubring, ∀ m,
-      coeff m ((torusAxis j).comp τ q) ∈ R.toSubring
+    (∀ τ, C.frame.IsTorusExpansion τ → ∀ j, ∀ q ∈ R.toSubring, ∀ m,
+      coeff m ((torusAxis j).comp τ q) ∈ R.toSubring) ∧
+    ∀ τ, C.frame.IsTorusExpansion τ → ∀ j, ∀ x ∈ R.toSubring, ∀ n, ∀ h ∈ R.toSubring,
+      g ^ n = h * x → ∃ u : PowerSeries C.frame.X.functionField,
+        (∀ m, coeff m u ∈ R.toSubring) ∧ constantCoeff u = 1 ∧
+          (torusAxis j).comp τ x = PowerSeries.C x * u
 
 variable {C}
 
@@ -113,21 +117,28 @@ theorem IsStableCentre.isKeptRing {R : LocalSubring C.frame.X.functionField}
     (hmem _).2 ⟨F, by rw [RingEquiv.apply_symm_apply]⟩
   obtain ⟨g₀, -, hg₀⟩ := C.frame.boundary_invertible (f y)
   have hg₀0 := ne_zero_of_stalkIdeal_boundary_eq hg₀
-  refine ⟨algebraMap _ _ g₀, ⟨f y, g₀, stalkRing_le_map_blowupFieldEquiv hJ hf y, hg₀, rfl⟩,
-    (map_ne_zero_iff _ (IsFractionRing.injective _ _)).2 hg₀0, ?_, ?_, ?_⟩
-  · intro i N hN q hq m
-    obtain ⟨F, rfl⟩ := hof q hq
-    exact (hmem _).2 (hN.blowupFieldEquiv_coeff_rescale_flow_mem hJ hf y hg₀ F m)
-  · intro i N hN q hq n h hh hgn
-    obtain ⟨x, rfl⟩ := hof q hq
-    obtain ⟨h', rfl⟩ := hof h hh
-    have hx : (f.stalkMap y).hom g₀ ∈ (Ideal.span {x}).radical := by
-      refine ⟨n, Ideal.mem_span_singleton'.2 ⟨h', hinj ?_⟩⟩
-      have := congrArg (blowupFieldEquiv hJ hf) hgn
-      rw [map_pow, map_mul, RingEquiv.apply_symm_apply, RingEquiv.apply_symm_apply,
-        blowupFieldEquiv_algebraMap] at this
-      rw [map_mul, map_pow, this]
-    obtain ⟨V, hV0, hV⟩ := hN.exists_map_rescale_flow_eq_mul hJ hf y hg₀ hx
+  -- `g^n = h x` puts the image of `g₀` in `√(x)`
+  have hrad : ∀ (x h' : Y.presheaf.stalk y) (n : ℕ),
+      algebraMap _ C.frame.X.functionField g₀ ^ n =
+        (blowupFieldEquiv hJ hf).symm (algebraMap _ Y.functionField h') *
+          (blowupFieldEquiv hJ hf).symm (algebraMap _ Y.functionField x) →
+      (f.stalkMap y).hom g₀ ∈ (Ideal.span {x}).radical := fun x h' n hgn => by
+    refine ⟨n, Ideal.mem_span_singleton'.2 ⟨h', hinj ?_⟩⟩
+    have := congrArg (blowupFieldEquiv hJ hf) hgn
+    rw [map_pow, map_mul, RingEquiv.apply_symm_apply, RingEquiv.apply_symm_apply,
+      blowupFieldEquiv_algebraMap] at this
+    rw [map_mul, map_pow, this]
+  -- a series `x V` with `V(0) = 1` over `𝒪_{Y,y}`, carried back to `K(X)`
+  have hunit : ∀ (x : Y.presheaf.stalk y) (V : PowerSeries (Y.presheaf.stalk y))
+      (s : PowerSeries C.frame.X.functionField), constantCoeff V = 1 →
+      PowerSeries.map (blowupFieldEquiv hJ hf : C.frame.X.functionField →+* Y.functionField) s =
+        PowerSeries.C (algebraMap _ Y.functionField x) *
+          PowerSeries.map (algebraMap (Y.presheaf.stalk y) Y.functionField) V →
+      ∃ u : PowerSeries C.frame.X.functionField,
+        (∀ m, coeff m u ∈ ((stalkRing y).map (blowupFieldEquiv hJ hf).symm.toRingHom).toSubring) ∧
+          constantCoeff u = 1 ∧
+          s = PowerSeries.C ((blowupFieldEquiv hJ hf).symm (algebraMap _ Y.functionField x)) * u :=
+      fun x V s hV0 hV => by
     refine ⟨PowerSeries.map ((blowupFieldEquiv hJ hf).symm : Y.functionField →+* _)
       (PowerSeries.map (algebraMap _ Y.functionField) V), fun m => ?_, ?_, ?_⟩
     · rw [coeff_map, coeff_map]
@@ -140,9 +151,28 @@ theorem IsStableCentre.isKeptRing {R : LocalSubring C.frame.X.functionField}
       simp only [coeff_map, coeff_C_mul, RingHom.coe_coe] at this
       rw [this]
       simp only [coeff_C_mul, coeff_map, map_mul, RingHom.coe_coe, RingEquiv.apply_symm_apply]
+  refine ⟨algebraMap _ _ g₀, ⟨f y, g₀, stalkRing_le_map_blowupFieldEquiv hJ hf y, hg₀, rfl⟩,
+    (map_ne_zero_iff _ (IsFractionRing.injective _ _)).2 hg₀0, ?_, ?_, ?_, ?_⟩
+  · intro i N hN q hq m
+    obtain ⟨F, rfl⟩ := hof q hq
+    exact (hmem _).2 (hN.blowupFieldEquiv_coeff_rescale_flow_mem hJ hf y hg₀ F m)
+  · intro i N hN q hq n h hh hgn
+    obtain ⟨x, rfl⟩ := hof q hq
+    obtain ⟨h', rfl⟩ := hof h hh
+    obtain ⟨V, hV0, hV⟩ := hN.exists_map_rescale_flow_eq_mul hJ hf y hg₀ (hrad x h' n hgn)
+    exact hunit x V _ hV0 hV
   · intro τ hτ j q hq m
     obtain ⟨F, rfl⟩ := hof q hq
     exact (hmem _).2 (hτ.blowupFieldEquiv_coeff_axis_mem j hJ hf y F m)
+  · intro τ hτ j q hq n h hh hgn
+    obtain ⟨x, rfl⟩ := hof q hq
+    obtain ⟨h', rfl⟩ := hof h hh
+    have hx : pullbackIdealAt f C.frame.boundary y ≤ (Ideal.span {x}).radical := by
+      rw [pullbackIdealAt, hg₀, Ideal.map_span, Set.image_singleton,
+        Ideal.span_singleton_le_iff_mem]
+      exact hrad x h' n hgn
+    obtain ⟨V, hV0, hV⟩ := hτ.exists_map_axis_eq_mul j hJ hf y hx
+    exact hunit x V _ hV0 hV
 
 /-- The ring of the chart `C♯` of direction data is kept. -/
 theorem DirectionData.isKeptRing_sharp {w : A.Link} {ρ : Patching.Var → ℝ}
