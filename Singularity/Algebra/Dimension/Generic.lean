@@ -87,7 +87,7 @@ variable (Γ M) {G : Type*} [Group G] [MulDistribMulAction Γ G]
 def orbitSubgroup (A : Set κ) (g : G) : Subgroup G :=
   Subgroup.closure (image2 (fun x y => x * y⁻¹) (typeOrbit Γ A g) (typeOrbit Γ A g))
 
-/-- The dimension of a subgroup: the least over flats `A` of finite rank of the largest relative rank over `A` of one of its elements. -/
+/-- The dimension of a subgroup: the least over flats `A` of finite rank of the largest relative rank over `A` of one of its elements. This is `Singularity.Dimension.dim`, unrelated to `Singularity.General.OpenPart.dim`. -/
 noncomputable def dim (H : Subgroup G) : ℕ∞ :=
   ⨅ (A : Set κ) (_ : IsFinFlat M A), ⨆ (h : G) (_ : h ∈ H), relRank Γ M A h
 
