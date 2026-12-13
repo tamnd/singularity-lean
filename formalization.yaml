@@ -1055,6 +1055,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F20: automorphisms trivial on the graded ring are closed under composition.'
+    - name: Singularity.Hull.isIntegral_coeff_of_isIntegral_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, part B2 (the coefficient field, abstract form): if y is algebraically independent over K and P(y) is integral over L[y], then every coefficient of P is integral over L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.isIntegral_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, part B2 (the coefficient field, abstract form): a monic polynomial over E with coefficients from R killing g makes g integral over R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.isIntegral_of_range_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, part B2 (the coefficient field, abstract form): integrality transfers to a larger ring of coefficients inside E. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.map_minpoly_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, part B2 (the coefficient field, abstract form): the minimal polynomial over a field L divides every polynomial over E with coefficients from L killing g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.natDegree_minpoly_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, part B2 (the coefficient field, abstract form): a nonzero polynomial over E with coefficients from L killing g has degree at least that of the minimal polynomial of g over L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.isSeparable_of_range_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, part B2 (the coefficient field, abstract form): separability passes to a larger field of coefficients inside E. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.exists_pow_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, part B2 (the coefficient field, abstract form): in exponential characteristic q, some q^n-th power of an integral element is separable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.IsSeparable.pow'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, part B2 (the coefficient field, abstract form): powers of a separable element are separable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.exists_aeval_eq_coeff_minpoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, part B2 (the coefficient field, abstract form): over an algebraically independent family y, the minimal polynomial of an integral element over K(y) has its coefficients in K[y]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.exists_natDegree_minpoly_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, part B2 (the coefficient field, abstract form): the degree of a separable element over K''(y) is already reached over B1(y) for a finite separable subextension B1 of K''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.eq_zero_of_sum_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, part B2 (the coefficient field, abstract form): over an algebraically independent family y over K'', members of K'' that are linearly independent over a subfield B1 of K'' stay linearly independent over B1(y). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.eq_zero_of_sum_mul_eq_zero_of_natDegree_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, part B2 (the coefficient field, abstract form): the coefficients from B1(y)(g) against members of K'' linearly independent over B1 vanish, when the minimal polynomial of g keeps its degree from B1(y) to K''(y). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.exists_primitive_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, part B2 (the coefficient field, abstract form): a finite family separable algebraic over F(y) lies in F(y)(g) for a single g integral over F[y] and separable over F(y). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.exists_coefficientField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, part B2 (the coefficient field, abstract form): for y algebraically independent over K'' and a finite family h separable algebraic over F(y), there is a finite separable extension B1 of F inside K'' such that members of K'' linearly independent over B1 stay linearly independent over B1(y, h). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.IsLargeValuedField.exists_uncountable_pairwise
       kind: theorem
       status: proved
