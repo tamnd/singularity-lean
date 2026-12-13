@@ -10,6 +10,7 @@ import Singularity.Charts.Proof.Push
 import Singularity.Charts.Proof.CorankZeroStable
 import Singularity.Charts.Proof.FlowFamily
 import Singularity.Charts.Proof.FlowFamilyLaw
+import Singularity.Charts.Proof.BoundaryFlowLaw
 import Singularity.Charts.Proof.CoordinateBall
 import Singularity.Charts.Proof.BallLaw
 import Singularity.Charts.Proof.FormalFlow
@@ -204,6 +205,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.DatumPolynomialModel`: the configuration of a datum of Statement C has polynomial models (hypothesis (H5'')). A formal flow whose images of the coordinates of a regular local chart are polynomials in `X` over its ring has the polynomial model given by the coordinates and the element `θ` of Lemma 13.3.3(c), and coordinate translations are such flows.
 * `Singularity.Charts.Proof.FlowFamily`: formal flows realized on a ball. For `|b| ≤ ρ` with `ρ` at most the cap and below the radius of Definition 18.3.2, the realization `Q_b(f) = Σ_e coeff_e α(f) b^e` is an isometric `k`-algebra map `L → Ω` with `|Q_b(f) - f| ≤ (ρ / radius) |f|`, and in the model, for `b` a Gauss element over `L`, it extends to an isometric automorphism of `Ω` that fixes `k` and `b`.
 * `Singularity.Charts.Proof.FlowFamilyLaw`: the group law of realized flows. For `|b'|, |b''| ≤ ρ` on a ball of realization, applying `Q_{b'}` coefficientwise to `Q_{b''}(f)`, or through an isometric automorphism of `Ω` that agrees with `Q_{b'}` on `L` and fixes `b''`, gives `Q_{b'' + b' + c b'' b'}(f)`.
+* `Singularity.Charts.Proof.BoundaryFlowLaw`: the group law of the flow at the boundary of the radius (item RT-2 of route Θ). On a subalgebra `R` with fraction field `L` where the coefficients of a formal flow lie in the unit ball, the realization at parameters of size at most `ρ < 1` follows the formal law, and an automorphism of `Ω` equal to `Q_{z_l a_0}` on `R` and fixing `z` has a group law over `(L(z), a)`.
 * `Singularity.Charts.Proof.FormalFlow`: formal flows, the class of maps `L → L⟦X⟧` that the induction carries in place of coordinate translations, and their radius.
 * `Singularity.Charts.Proof.FormalFlowExtension`: the unique extension of a formal flow of `L` to `L(a)` that fixes an algebraically independent tuple `a`, with the radius of the flow along a Gauss tuple, and the transport of formal flows along isometric isomorphisms.
 * `Singularity.Charts.Proof.EtaleHenselRoot`: the values of a ring hom of absolute value at most `1` from an étale algebra are rational functions of one Hensel root over the base (a standard étale presentation at the pullback of the open unit ball), so they lie in every Hensel closed ring that contains the base and meets each value modulo the open unit ball.
