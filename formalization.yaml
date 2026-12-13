@@ -114006,6 +114006,42 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Θ3 as a statement: start data and a normal action give, for some block constants α, a chart tower on (a, α) of radius ρ with ρ r(F) < 1, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.outerTuple
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer tuple of coordinate i: τ followed by ν / τ_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.outerPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer point of (π(ν), s) for coordinate i: τ goes to π(ν) s and ν / τ_i goes to 1 / s_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.goodOut
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). An outer patch j on coordinate c j is good at (π, s) when s_(c j) is a largest coordinate, of absolute value above 1, and the denominator δ_j has absolute value 1 at the outer point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselianFormθ.IsEvalAt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). A value of the formulas H at (π, s): the specialization over π, at τ going to π(ν₀) s, of a good patch. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsTowerEvalAux
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). A value of the split tower at (π, s): a value of H on the closed unit polydisc, and the specialization of a good outer patch at the outer point beyond it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.OuterTowerθ
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer tower of formulas H: a monomial chart C″ above H.C′, an adapted ν with |ν| < 1 and ρ|ν| < 1, a Gauss tuple τ of radius ρ|ν| standing for ν s, and outer patches at the outer tuples whose good sets cover 1 < max|s_i| ≤ ρ and specialize. The outer values are ball points over ball points, satisfy E1 against H across the seam |s| = 1, lie in the closure of L(a)(s), and are one Laurent series at Gauss tuples of radius in (1, ρ] and on the region of each outer patch. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselianFormθ.IsAxisTranslation
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The formulas translate coordinate l of a chart C₀ along the axis i₀: every patch fixes k, and at every specialization over the inclusion that sends τ_i to 0 for i ≠ i₀ it fixes the other coordinates of C₀ and moves y_l to y_l + β σ(τ_i₀). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.OuterTowerθ.IsAxisTranslation
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). Outer patch j translates coordinate l of C₀ on its axis: it fixes k, and at every specialization over the inclusion that sends τ_i to 0 for i ≠ coord j it fixes the other coordinates of C₀ and moves y_l to y_l + β σ(τ_(coord j)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.OuterExtension
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). H2′ as a statement: from HenselianFormθ₁ there is ρ₀ < 1 such that for every ν in L with ρ₀ < |ν| < 1 and every b in L with |b| ≤ |ν| there is an outer tower with normalizer ν and b / ν in its base, which continues, with β₀ b / ν, every translation by β₀ b of a coordinate of a chart inside H(C, a) along an axis. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.absVal_mul_prod
       kind: theorem
       status: proved
