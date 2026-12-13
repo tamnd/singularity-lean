@@ -7,6 +7,7 @@ import Singularity.Charts.Proof.HenselExtend
 import Singularity.Charts.Proof.LeadingForm
 import Singularity.Charts.Proof.NearLiftPoint
 import Singularity.Monomialization.OneVariable.Smallness
+import Mathlib.Algebra.MvPolynomial.Funext
 
 /-!
 # Ball points with prescribed non-monomial coordinates
@@ -49,7 +50,7 @@ theorem absVal_eval_lt_one_of_coeff {σ : Type*} {p : MvPolynomial σ (HahnSerie
   refine absVal.map_sum_lt one_ne_zero fun β _ => ?_
   rw [map_mul, map_prod]
   refine (mul_le_of_le_one_right zero_le
-    (Finset.prod_le_one (fun _ _ => zero_le) fun j _ => ?_)).trans_lt (hp β)
+    (Finset.prod_le_one fun j _ => ?_)).trans_lt (hp β)
   rw [map_pow]
   exact pow_le_one₀ zero_le (hv j)
 
@@ -74,13 +75,13 @@ theorem exists_absVal_eval_eq_one [Infinite κ] {σ : Type*} (p : MvPolynomial �
   set ρ := integerResidueHom (κ := κ)
   have hq0 : q.map ρ ≠ 0 := by
     intro h0
-    have h1 := congrArg (coeff β₀) h0
-    rw [coeff_map, coeff_zero] at h1
+    have h1 : (q.map ρ).coeff β₀ = 0 := by rw [h0]; rfl
+    rw [coeff_map] at h1
     rw [coeff_map] at hβ₀
     exact residue_ne_zero_of_absVal_eq_one hβ₀ h1
   obtain ⟨b, hb⟩ : ∃ b : σ → κ, eval b (q.map ρ) ≠ 0 := by
     by_contra! h
-    exact hq0 (MvPolynomial.funext fun b => by rw [h b, map_zero])
+    exact hq0 (MvPolynomial.funext fun b => by simp [h b])
   let a : σ → O := fun j => ⟨HahnSeries.C (b j), absVal_C_le_one _⟩
   have hρa : ρ ∘ a = b := funext fun j => residue_C (b j)
   have hres : residue ((eval a q : O) : HahnSeries ℝ κ) ≠ 0 := by
@@ -151,11 +152,11 @@ theorem exists_ballPoint_map_y (hC : IsRegularLocalChart L C) (u : Fin C.c → H
   set P : Polynomial O := H.toSubring O hsub
   have hPH : P.map O.subtype = H := Polynomial.map_toSubring (p := H) (T := O) (hp := hsub)
   have hPe : ∀ t : O, ((P.eval t : O) : Ω) = H.eval (t : Ω) := fun t => by
-    rw [← hPH, Polynomial.eval_map, Polynomial.eval₂_hom]
-    rfl
+    rw [← hPH, Polynomial.eval_map]
+    exact (Polynomial.eval₂_hom (p := P) O.subtype t).symm
   have hPd : ∀ t : O, ((P.derivative.eval t : O) : Ω) = H.derivative.eval (t : Ω) := fun t => by
-    rw [← hPH, Polynomial.derivative_map, Polynomial.eval_map, Polynomial.eval₂_hom]
-    rfl
+    rw [← hPH, Polynomial.derivative_map, Polynomial.eval_map]
+    exact (Polynomial.eval₂_hom (p := P.derivative) O.subtype t).symm
   -- the base point `(ξ', θ)` is within `η` of `(ξ, θ)`
   set x₀ : Option C.Idx → Ω := fun o => o.elim θ ξ with hx₀def
   have hx₀ : ∀ o, absVal (x₀ o - etalePoint C θ o) ≤ η := by
@@ -197,12 +198,16 @@ theorem exists_ballPoint_map_y (hC : IsRegularLocalChart L C) (u : Fin C.c → H
   obtain ⟨Q₀, hQ₀, hQ₀b⟩ := exists_algHom_of_root hpt hker hx1 hxG hη1 hxη
   set Q : C.ring →ₐ[k] Ω := Q₀.comp (Subalgebra.equivOfEq _ _ hReq).toAlgHom
   have hQc : ∀ l (hl : C.coord l ∈ C.ring), Q ⟨C.coord l, hl⟩ = ξ l := fun l hl => by
-    have e : (⟨C.coord l, hReq ▸ hl⟩ : localRing (aeval (R := k) (etalePoint C θ)).range) =
-        ⟨aeval (etalePoint C θ) (X (some l)), by rw [aeval_X]; exact hReq ▸ hl⟩ :=
-      Subtype.ext (aeval_X _ _).symm
-    change Q₀ ⟨C.coord l, hReq ▸ hl⟩ = ξ l
-    rw [e, hQ₀, aeval_X]
-    rfl
+    have hm : aeval (etalePoint C θ) (X (some l) : MvPolynomial (Option C.Idx) k) ∈
+        localRing (aeval (R := k) (etalePoint C θ)).range := by
+      rw [aeval_X]
+      exact hReq ▸ hl
+    calc Q ⟨C.coord l, hl⟩
+        = Q₀ ⟨aeval (etalePoint C θ) (X (some l) : MvPolynomial (Option C.Idx) k), hm⟩ :=
+          congrArg Q₀ (Subtype.ext (aeval_X (R := k) (etalePoint C θ) (some l)).symm)
+      _ = ξ l := by
+          rw [hQ₀, aeval_X]
+          exact rfl
   have hQz : ∀ i, Q ⟨C.z i, hC.z_mem i⟩ = C.z i := fun i => hQc (Sum.inl i) (hC.z_mem i)
   refine ⟨Q, ⟨fun f => ?_, fun i h => ?_, fun c _ => ?_⟩, hQz,
     fun j => hQc (Sum.inr (Sum.inl j)) (hC.y_mem j),
@@ -249,9 +254,9 @@ theorem exists_ballPoint_absVal_eq_pow [Infinite κ] (hC : IsRegularLocalChart L
   set zR : Fin C.r → C.ring := fun i => ⟨C.z i, hC.z_mem i⟩
   have hhR : (⟨h, hh⟩ : C.ring) = ∑ i, gR i * zR i + eval yR PR := by
     refine Subtype.ext ?_
-    rw [Subalgebra.coe_add, Subalgebra.coe_sum]
+    show h = ((∑ i, gR i * zR i + eval yR PR : C.ring) : Ω)
+    rw [he, Subalgebra.coe_add, AddSubmonoidClass.coe_finsetSum]
     simp only [Subalgebra.coe_mul]
-    rw [he]
     congr 1
     rw [← hPR]
     exact (key (algebraMap C.ring Ω) yR PR).symm
@@ -278,7 +283,10 @@ theorem exists_ballPoint_absVal_eq_pow [Infinite κ] (hC : IsRegularLocalChart L
     exact hQ.near (PR.coeff β)
   have hQP : Q (eval yR PR) = τ ^ d * eval v PQ := by
     rw [← hsc]
-    exact key (Q.toRingHom : C.ring →+* Ω) yR PR
+    have hQy' : (Q.toRingHom : C.ring →+* Ω) ∘ yR = fun j => τ * v j := funext fun j => hQy j
+    have hk := key (Q.toRingHom : C.ring →+* Ω) yR PR
+    rw [hQy'] at hk
+    exact hk
   rw [hhR, map_add, hQP, map_sum]
   simp only [map_mul]
   rcases eq_or_ne (absVal τ ^ d) 0 with h0 | h0
