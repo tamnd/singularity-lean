@@ -188,6 +188,17 @@ theorem eq_of_hensClosure (hD : D ≤ (absVal (κ := κ)).integer)
         π' (Subring.inclusion (le_hensClosure D) g) from RingHom.congr_fun h g, sub_self,
         map_zero]) f) zero_le
 
+/-- Two ball points of `Hens(D)`, for `|D| ≤ 1`, that agree on `D`, stated through the subring of
+`Ω` on which they agree. -/
+private theorem eq_of_le_map_eqLocus (hD : D ≤ (absVal (κ := κ)).integer)
+    (hπ : IsBallPoint k (hensClosure D) z η π) (hπ' : IsBallPoint k (hensClosure D) z η' π')
+    (hE : D ≤ (π.eqLocus π').map (hensClosure D).subtype) : π = π' := by
+  refine hπ.eq_of_hensClosure hD hπ' (RingHom.ext fun g => ?_)
+  obtain ⟨x, hx, hxg⟩ := Subring.mem_map.1 (hE g.2)
+  have hgx : Subring.inclusion (le_hensClosure D) g = x := Subtype.ext hxg.symm
+  rw [RingHom.comp_apply, RingHom.comp_apply, hgx]
+  exact hx
+
 end IsBallPoint
 
 section Chart
@@ -224,12 +235,7 @@ theorem IsBallPoint.eq_of_chartHensel {L : IntermediateField k Ω} (hC : IsRegul
       (by
         rintro _ ⟨i, rfl⟩
         exact Subring.mem_map.2 ⟨⟨a i, mem_chartHenselSubring_apply i⟩, hA i, rfl⟩))
-  refine hπ.eq_of_hensClosure hD hπ' (RingHom.ext fun g => ?_)
-  obtain ⟨x, hx, hxg⟩ := Subring.mem_map.1 (hE g.2)
-  have hgx : Subring.inclusion (le_hensClosure (Subring.closure ((C.ring : Set Ω) ∪ Set.range a)))
-      g = x := Subtype.ext hxg.symm
-  rw [RingHom.comp_apply, RingHom.comp_apply, hgx]
-  exact hx
+  exact hπ.eq_of_le_map_eqLocus hD hπ' hE
 
 end Chart
 
