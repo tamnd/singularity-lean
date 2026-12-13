@@ -114824,19 +114824,19 @@ status:
     - name: Singularity.Hartogs.IsBoundarySection
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: b is a boundary section of z for p: b lies in z and divides a power of p in z. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: b is a boundary section of z for p: b lies in z and divides a power of p in z. Axioms: propext, Quot.sound.'
     - name: Singularity.Hartogs.invPowSubring
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: The subring z[1/p] of K: the f with p^n f in z for some n. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: The subring z[1/p] of K: the f with p^n f in z for some n. Axioms: propext, Quot.sound.'
     - name: Singularity.Hartogs.mem_invPowSubring
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: Membership in z[1/p] unfolds to p^n f in z for some n. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: Membership in z[1/p] unfolds to p^n f in z for some n. Axioms: propext, Quot.sound.'
     - name: Singularity.Hartogs.le_invPowSubring
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: z is contained in z[1/p]. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: z is contained in z[1/p]. Axioms: propext, Quot.sound.'
     - name: Singularity.Hartogs.mem_range_map_subtype_iff
       kind: theorem
       status: proved
