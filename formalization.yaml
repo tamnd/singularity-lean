@@ -111029,3 +111029,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11 flat: framePatchingCodimFlatOver_of_codimClauses over a perfect field, the case used by resolution_of_perfect_of_codimPatchingFlat_charP, with the clauses stated for the patching systems built from isFFiniteField_of_perfectRing. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.pderiv_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6d) of the plan for the proof of Statement F. The chain rule for power series without constant terms over a commutative ring, moved unchanged from Singularity/Invariant/LogJacobianCompletion.lean to the main line module Singularity/Flows/Proof/Level/SeriesChainRule.lean so that the Jacobian of an Artin-Schreier tower can use it. The axioms are propext, Classical.choice and Quot.sound.'
