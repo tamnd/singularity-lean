@@ -115410,6 +115410,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-c). Lemma A, existence: for a normal D ≤ 𝒪 inside a subfield F, a Gauss tuple τ over F of radii 0 < r ≤ 1 and δ over S = Hens(D) with |δ(τ)| = 1, every local contraction π of S and every t with |t_i| ≤ r_i and |δ^π(t)| = 1 give a local contraction of the patch ring of δ over S that extends π and sends τ to t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.specialize_unique_deltaHens
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part III). Lemma A, uniqueness: two local contractions of the patch ring of δ over S at τ that agree on S and on τ are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.chartHensel_ringHom_ext
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part III). Two local contractions of H(C, a) that agree on the chart ring and on a are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsDeltaUnit.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part III). In a subring T of 𝒪, a δ₁-unit is a δ'-unit when δ₁ is a δ'-unit of T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_deltaHens_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part III). A local contraction of deltaHens D δ maps into a δ'-Hensel closed T ≤ 𝒪 when it maps D into T and δ to a δ'-unit of T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_hensClosure_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part III). A local contraction of Hens(D) maps into a Hensel closed T when it maps D into T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_comp_subtype_eq_deltaHens
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part III). A local contraction of deltaHens D δ that maps D into a δ'-Hensel closed T ≤ 𝒪 and δ to a δ'-unit of T factors through T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_comp_subtype_eq_patchRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part III). A local contraction of the patch ring of δ over S at τ that maps S and τ into a δ'-Hensel closed T ≤ 𝒪 and δ(τ) to a δ'-unit of T factors through T: the composite of two patches is a ring hom into a patch ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.specialize_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part III). Lemma B, composition identity: for a ring hom Φ from a patch ring to T that is a local contraction, and local contractions σ' of T and σ of the patch ring, σ' ∘ Φ = σ as soon as both sides agree on S and on τ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.specialize_comp_eq_hensClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part III). The composition identity σ' ∘ Φ = σ on Hens(D), as soon as both sides agree on D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isometric_comp_specialize_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part III). Equivariance: for an isometric automorphism g of Ω and local contractions σ, σ' of the patch ring of δ over S at τ, g ∘ σ = σ' as soon as both sides agree on S and on τ. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.PatchMax.evalR_C
       kind: theorem
       status: proved
