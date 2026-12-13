@@ -211,7 +211,7 @@ private theorem valuation_inv_factorial_le_one [Fact p.Prime] [CharP P p] {i : �
   exact pow_le_one₀ zero_le (valuation_natCast_le_one' _)
 
 /-- A partial derivative has coefficients of valuation at most those of the series. -/
-private theorem valuation_coeff_pderiv_le {σ : Type*} (G : MvPowerSeries σ P) (l : σ)
+private theorem valuation_coeff_pderiv_le_series {σ : Type*} (G : MvPowerSeries σ P) (l : σ)
     (u : σ →₀ ℕ) : w (coeff u (pderiv l G)) ≤ w (coeff (u + Finsupp.single l 1) G) := by
   rw [coeff_pderiv, map_mul]
   exact mul_le_of_le_one_right zero_le
@@ -511,7 +511,7 @@ theorem exists_layer_succ [Fact p.Prime] {k r : ℕ}
     rw [layerOp, L.flowMap_coeff_subst hc0 hck, Finset.mul_sum]
     refine HasIntegralCoeffs.sum _ fun l _ => ?_
     rw [mul_left_comm, hg, mul_right_comm (C lam⁻¹)]
-    refine (hsubI _ fun u => (valuation_coeff_pderiv_le G l u).trans (hG _)).mul
+    refine (hsubI _ fun u => (valuation_coeff_pderiv_le_series G l u).trans (hG _)).mul
       (HasIntegralCoeffs.mul (fun u => ?_) he')
     rw [coeff_C_mul, map_mul]
     calc w lam⁻¹ * w (coeff u (L.flowMap.coeff (p ^ k) (c l))) ≤ w lam⁻¹ * w lam :=
@@ -638,7 +638,7 @@ theorem exists_layer_succ [Fact p.Prime] {k r : ℕ}
     · rintro ⟨⟨G, hG, rfl⟩, h0⟩
       rw [hD', mul_eq_zero, or_iff_left (left_ne_zero_of_mul_eq_one hunit)] at h0
       have hpb : IsUnitBounded w (pderiv 0 G) := isUnitBounded_of_forall fun u =>
-        (NNReal.coe_le_coe.2 (valuation_coeff_pderiv_le G 0 u)).trans (hG.coeff_le _)
+        (NNReal.coe_le_coe.2 (valuation_coeff_pderiv_le_series G 0 u)).trans (hG.coeff_le _)
       have hz : pderiv 0 G = 0 := by
         refine hpb.eq_zero_of_unitNorm_eq_zero (le_antisymm ?_ (unitNorm_nonneg _))
         rw [← hiso' _ hpb, h0]
