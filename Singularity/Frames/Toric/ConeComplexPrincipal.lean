@@ -38,7 +38,7 @@ theorem isRegular_monoidDual_of_addEquiv {Q : AddSubmonoid (Fin r → ℤ)} (hQ 
   have hsym : ∀ x : Fin m → ℕ, ((e.symm x : Q) : Fin r → ℤ) = ∑ i, (x i : ℤ) • g i := by
     intro x
     conv_lhs => rw [hsum x]
-    rw [map_sum, AddSubmonoid.coe_finset_sum]
+    rw [map_sum, AddSubmonoid.coe_finsetSum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_nsmul, AddSubmonoidClass.coe_nsmul, natCast_zsmul]
   have hQsum : ∀ w (hw : w ∈ Q), w = ∑ i, (e ⟨w, hw⟩ i : ℤ) • g i := fun w hw => by
