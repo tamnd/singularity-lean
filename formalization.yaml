@@ -120067,6 +120067,54 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the rescaled ultralimit, the quotient of the growth subring by the rescaled infinitesimals, a field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.nu_le_of_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: nu is monotone modulo rescaled infinitesimals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.nu_eq_of_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: nu is constant modulo rescaled infinitesimals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.limValFun
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the valuation of the rescaled ultralimit as a function. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.limValFun_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the valuation function on a class is nu of a representative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.limVal
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the valuation of the rescaled ultralimit, the limit along U of the rescaled values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.limVal_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the valuation of a class is nu of the sequence. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.tendsto_limVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the rescaled values of a sequence tend along U to the valuation of its class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.eventually_scaled_lt_of_limVal_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: a class of valuation less than r has rescaled values less than r along U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.eventually_lt_one_of_limVal_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: a class of valuation less than 1 has values less than 1 along U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.eventuallyIn
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the sequences of the growth subring lying in subfields K n along U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.limitSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the limit subring of a sequence of subfields K n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.mk_mem_limitSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the class of a sequence lying in K n along U lies in the limit subring. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Wound.MatrixDistLe
       kind: definition
       status: proved
