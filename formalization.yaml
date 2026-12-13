@@ -118259,6 +118259,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, steps Lat2 and Lat3: proof of PolynomialSolutionLatticeFG, from the power spans of Lat1 with the monomials X^J for J below p^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.integerSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: the subring of the elements of a subfield E of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.mem_integerSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: membership in the integer subring of E is membership in E with absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.coeff_mul_mem_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: polynomials with coefficients in a subring have a product with coefficients in it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.coeff_derivative_mem_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: a polynomial with coefficients in a subring has a derivative with coefficients in it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_polynomial_map_subtype_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: a polynomial with coefficients in a subring A is the image of a polynomial over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.monic_of_map_subtype
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: a polynomial over a subring whose image is monic is monic. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.coeff_divByMonic_modByMonic_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: division by a monic polynomial with coefficients in a subring keeps the coefficients of quotient and remainder in it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_monic_eval_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: if theta is a root of a monic polynomial over a subring A, then f(theta) satisfies a monic relation over A for every polynomial f over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.valuation_eval_le_of_coeff_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: at a point of absolute value at most 1, the value of a polynomial is bounded by any bound of its coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_eq_C_mul_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: a polynomial over E is a f'' with a in E bounded by every bound of the coefficients and f'' integral over E. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_valuation_mul_eval_sub_one_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: monic-relation inverses: a unit y with an integral monic polynomial small at y has an integral U with |y U(y) - 1| < 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Arc.CurveSetting.gaussTaylorK'_res
       kind: theorem
       status: proved
