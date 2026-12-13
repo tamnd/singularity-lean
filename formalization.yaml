@@ -117563,6 +117563,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii, the window). The window: for start data of a datum D and ρ′ < 1, the field of the start datum has an element ν = u₀ ^ m u₁ ^ n with ρ′ < |ν| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.withStart_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ1, the start datum). The field of the start datum D₁ = D.withStart u g₁ is K(u), for K = K₀(T) the field of D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStartData.corank_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ1, the start datum). For start data of a datum D, the start datum D₁ has the same corank as D: u is Gauss over K with the positive radii r(F), c, c and K is finitely generated, so Volume 10, Lemma 20.2.9(a) (corank_adjoinTuple) gives cork(K(u)) = cork(K). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStartData.corank_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ1, the start datum). Positive corank passes from a datum D to its start datum D₁, by IsStartData.corank_eq. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Dimension.orbitSubgroup
       kind: definition
       status: proved
