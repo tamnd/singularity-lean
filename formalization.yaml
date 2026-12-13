@@ -110681,6 +110681,26 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, the curve setting of a level: the generic frame setting of the curve setting of a level, given by the tangent setting of the level when it preserves orthonormality.'
+    - name: Singularity.Model.LevelData.map_mem_KKj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the approximation condition of a level: for h in the subfield of the model of level data, eta(h) lies in the closed field KKj of the level. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.Φ_eq_tayj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the approximation condition of a level: for h in the subfield of the model of level data, the series Phi(h) of the model is the Taylor series of eta(h) in KKj. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.modelField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the approximation condition of a level: the image eta(M) of the subfield of the model of level data, as a subfield of P.'
+    - name: Singularity.Model.LevelData.modelField_le_KKj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the approximation condition of a level: the image eta(M) of the subfield of the model lies in the closed field KKj of the level. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.happrox_of_hasTensorNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the approximation condition of a level: if for every N the Frobenius images of eta(M) and KKj satisfy the tensor norm condition, then the approximation condition happrox of the curve setting of a level holds: an element eta(h) within s of Z^(p^e) for some Z in KK is within s of eta(b)^(p^e) for some b in K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.derivation_apply_sum_neg_pow_mul_eq_zero
       kind: theorem
       status: proved
