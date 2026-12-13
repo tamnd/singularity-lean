@@ -457,10 +457,9 @@ theorem exists_chartRing_of_isMonomialChart (w : A.Link) (hw : w.IsValuative)
       (hσ g).symm.trans hgm
     rw [IsUnit.unit_spec]
     apply Subtype.ext
-    show algebraMap _ K (A.X.presheaf.germ U.1 x hU g) = _
-    rw [hgm']
     simp only [MulMemClass.coe_mul, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow]
-    refine congrArg (e * ·) (Finset.prod_congr rfl fun i _ => ?_)
+    refine (show _ = algebraMap _ K (A.X.presheaf.germ U.1 x hU g) from rfl).trans
+      (hgm'.trans (congrArg (e * ·) (Finset.prod_congr rfl fun i _ => ?_)))
     rw [hzK i, ← zpow_natCast, Int.toNat_of_nonneg (hm0 i)]
 
 end ChartRing
