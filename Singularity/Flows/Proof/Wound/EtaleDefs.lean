@@ -7,6 +7,7 @@ import Singularity.Flows.Proof.Action.RestrictedLiftDefs
 import Singularity.Flows.Proof.Frame.Triangular
 import Singularity.Flows.Proof.Large.Defs
 import Singularity.Flows.Proof.Level.HullDefs
+import Singularity.Flows.Proof.Wound.SeparableLocus
 import Singularity.Valuation.StepByPthRoot
 
 /-!
@@ -103,14 +104,16 @@ def DistanceBoundOfWound : Prop :=
 
 /-- **ET1: the tensor norm from a separable element.** A frame with a linear distance bound,
 mapped isometrically into a complete field `Kb` with its fields of constants and definition
-inside a closed subfield `Kc`, is approximated to within every `ρ > 1` over `Kc (θ)` for some
-`θ` separable over `Kc`. -/
+inside a closed subfield `Kc` for which clopen sets contain a separable locus
+(`Singularity.Wound.ClopenContainsSeparableLocus w Kc`), is approximated to within every
+`ρ > 1` over `Kc (θ)` for some `θ` separable over `Kc`. -/
 def TensorNormFromSeparable : Prop :=
   ∀ (E : Type u) [Field E] [CharP E p] (v : Valuation E ℝ≥0) (Kb : Type u) [Field Kb] [CharP Kb p]
     (w : Valuation Kb ℝ≥0), IsSequentiallyComplete w →
   ∀ (F : TriangularFrame p v) (T : E →+* Kb) (Kc : Subfield Kb) (e n : ℕ) (b : Fin e → Kb)
     (z : Fin n → Kc), F.HasLinearDistanceBound e → (∀ x, w (T x) = v x) →
-    Polydisc.IsValuedClosed w (Kc : Set Kb) → (∀ x, x ∈ F.B ∨ x ∈ F.P₀ → T x ∈ Kc) →
+    Polydisc.IsValuedClosed w (Kc : Set Kb) → ClopenContainsSeparableLocus w Kc →
+    (∀ x, x ∈ F.B ∨ x ∈ F.P₀ → T x ∈ Kc) →
     IsOrthonormalPBasis p (w.comap Kc.subtype) z → IsOrthonormalPBasis p w (fun s => (z s : Kb)) →
     IsOrthonormalPBasis p w (Sum.elim (fun s => T (F.u s)) b) →
     ∃ (θ : Kb) (K1 : Subfield Kb), IsSeparable Kc θ ∧ K1 = Kc ⊔ Subfield.closure {θ} ∧
