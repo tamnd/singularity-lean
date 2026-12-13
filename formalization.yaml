@@ -111473,6 +111473,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2c, c8b). A family is algebraically independent over K exactly when its monomials have no linear relation with coefficients in K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.trdeg_lt_aleph0_of_isRkFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c9). A ring with an injective algebra map into a field, whose image has finite rank in the algebraic matroid, has finite transcendence degree. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.exists_algEquiv_eRk_image_union_eq_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c9). Freeness over a field. If the algebraically closed field has infinite rank over K, an automorphism over K moves a set of finite rank so that its rank adds up with that of a given set of finite rank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.exists_algEquiv_eqOn_of_eRk_union_eq_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c9). Stationarity over a field. Over an algebraically closed K, if the rank of B adds up with that of C and with that of its image under an automorphism, an automorphism over K fixes B and agrees with the given one on C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.exists_algEquiv_indepOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c9). Freeness axiom for the algebraic matroid: over a set A of finite rank, a set of finite rank can be moved by an automorphism fixing A to be independent of B over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.exists_algEquiv_eqOn_of_indepOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c9). Stationarity axiom for the algebraic matroid: over a flat of finite rank, two copies of C independent of B are related by an automorphism fixing A and B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.indepOver_inter_of_isFinFlat
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c9). Canonicity axiom for the algebraic matroid: independence over two flats of finite rank inside D gives independence over their intersection. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.isHomogeneousAction_algebraicMatroid
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c9). The automorphisms of an algebraically closed field of infinite rank over the base field act homogeneously on its algebraic matroid. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hull.isLowerTriangular_mul_inv
       kind: theorem
       status: proved
