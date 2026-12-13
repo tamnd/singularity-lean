@@ -81,6 +81,7 @@ import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
 import Singularity.Frames.InvariantGraded
 import Singularity.Frames.StableBasicOpen
+import Singularity.Frames.LocalPBasis
 import Singularity.Frames.AppendFlows
 import Singularity.Frames.Lex
 import Singularity.Frames.OneBlowup
