@@ -124,6 +124,7 @@ theorem exists_sub_lt [NoMaxOrder ι] (hx : Transcendental L x) (i : ι) {R : L[
     (hRd : R.natDegree < φ.natDegree) :
     ∃ S : L[X], S.degree < (F.key i).degree ∧
       evalValuation L x (R - S) < evalValuation L x R := by
+  have : Nonempty ι := ⟨i⟩
   obtain ⟨i₀, hi₀⟩ := (h.isLimitKey.isStable_of_degree_lt (degree_lt_degree hRd)).exists_forall_eq
   obtain ⟨j, hij⟩ := exists_gt i₀
   have hc : F.val i₀ R = F.val j R := (hi₀ i₀ le_rfl).trans (hi₀ j hij.le).symm
