@@ -6243,6 +6243,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The generic transporter: if at the points s of a family S over kappa, infinite in one coordinate, the matrix a(s) / mu(s) over k1 is lower unitriangular and stabilizes a wound span J of bounded degree, and k1 has a finite absolute p-basis, then a subfamily has a generic point z in kappa((t^R)) with that coordinate t^(-1), such that mu does not vanish at the image y of z in k1((t^R)) and a(y) / mu(y) is lower unitriangular with entries of absolute value at most 1.'
+    - name: Singularity.Wound.absVal_aeval_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). A polynomial over k1 evaluated at elements of absolute value at most 1 of L((t^R)) has absolute value at most 1.'
+    - name: Singularity.Wound.residue_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The residue of a polynomial over k1 evaluated at elements of absolute value at most 1 of L((t^R)) is the polynomial evaluated at their residues.'
+    - name: Singularity.Wound.absVal_le_one_of_eval_eq_zero_of_absVal_leadingCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). A root of a polynomial over L((t^R)) whose coefficients have absolute value at most 1 and whose leading coefficient has absolute value 1 has absolute value at most 1.'
+    - name: Singularity.Wound.absVal_hahnMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The map of Hahn series induced by a map of fields keeps the absolute value.'
+    - name: Singularity.Wound.aeval_mulVec_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). A lower unitriangular matrix A over k1 that stabilizes the relations of degree at most D of x keeps every polynomial q of degree at most D with q(x) nonzero nonzero at A x.'
     - name: Singularity.Wound.revLex
       kind: definition
       status: proved
