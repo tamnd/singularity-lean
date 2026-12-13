@@ -1517,6 +1517,7 @@ import Singularity.Frames.PBasisAdjoin
 import Singularity.Frames.CubeCriterionBRadius
 import Singularity.Algebra.GenericTranslate
 import Singularity.Algebra.GenericTranslateRegular
+import Singularity.Algebra.GenericTranslateOrbit
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.CodimWitnessPER
