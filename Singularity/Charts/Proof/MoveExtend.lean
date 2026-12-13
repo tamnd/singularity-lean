@@ -2,6 +2,8 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.FieldTheory.IsAlgClosed.Classification
+import Mathlib.SetTheory.Cardinal.Subfield
 import Singularity.Flows.Proof.Large.Graded
 import Singularity.Flows.Proof.Large.Hahn
 
@@ -128,8 +130,7 @@ theorem aleph0_lt_trdeg_bot {k : Type*} [Field k] [Algebra k κ] [IsAlgClosed κ
   by_contra! h
   have hB : #(⊥ : Subfield κ) ≤ ℵ₀ := by
     have := Subfield.cardinalMk_closure_le_max (∅ : Set κ)
-    rw [Subfield.closure_empty, mk_emptyCollection] at this
-    exact this.trans (max_le (zero_le _) le_rfl)
+    simpa [Subfield.closure_empty] using this
   have hκ : #κ ≤ ℵ₀ :=
     (IsAlgClosed.cardinal_le_max_transcendence_basis' _ hs).trans
       (max_le (max_le hB h) le_rfl)
@@ -149,7 +150,7 @@ theorem isLargeValuedField_bot {k : Type*} [Field k] [Algebra k κ] [IsAlgClosed
 `|σ a - a| < |a|` for `a ≠ 0` is the restriction of a graded-trivial automorphism of `Ω`. -/
 theorem exists_gradedTrivial_extend {k : Type*} [Field k] [Algebra k κ] {p : ℕ} [Fact p.Prime]
     [CharP κ p] [IsAlgClosed κ] (h0 : ℵ₀ < Algebra.trdeg k κ) (M : Subfield Ω) (σ : M →+* Ω)
-    (hσ : ∀ a : M, (a : Ω) ≠ 0 → absVal (σ a - a) < absVal (a : Ω)) :
+    (hσ : ∀ a : M, (a : Ω) ≠ 0 → absVal (σ a - (a : Ω)) < absVal (a : Ω)) :
     ∃ g ∈ gradedTrivial (κ := κ), ∀ a : M, g a = σ a := by
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap κ Ω).injective p
   let B := (⊥ : Subfield κ)
