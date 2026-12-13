@@ -13594,6 +13594,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 8.4.8 (node SG0V10080R): the absolute value |.|_w of the function field at a valuative point w of the link, trivial on k.'
+    - name: Singularity.LinkFrame.exists_chartRing_of_isMonomialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b), item 2.2: for a monomial chart C of |.|_w with monomial denominators over the sections on the stable open set at the centre x, in which a generator h of the boundary at x is an adapted monomial, there are sections g and f_l whose chart ring R is the ring of C; R is integrally closed and log regular for h R, contains h^N / g, h R lies in the radical of o R for every nonzero monomial o, and the image of g in R is u prod z_i^(e_i) for pairwise non associated primes z_i (the monomial coordinates of C), a unit u and natural numbers e_i. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.exists_isStable_controlsAt_of_hasLM
       kind: theorem
       status: proved

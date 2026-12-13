@@ -46,6 +46,8 @@ the blowup, which is of finite type over `k` (`isClosed_singleton_of_isAlgebraic
 * `isClosed_singleton_of_isAlgebraic`: a point of a scheme locally of finite type over a field
   `k` whose residue field embeds over `k` in an algebraic extension of `k` is closed.
 * `LinkFrame.absValue`: the absolute value `|·|_w` of the function field, trivial on `k`.
+* `LinkFrame.exists_chartRing_of_isMonomialChart`: the chart ring `R` of a monomial chart, with
+  the image of `g` a unit times a product of powers of the pairwise non associated primes `z_i`.
 * `LinkFrame.exists_isStable_controlsAt_of_hasLM`: the stable ideal `I` of the proof.
 * `LinkFrame.hasChartsAt_of_hasLM`, `LinkFrame.exists_controlsAt_of_hasLM`: Proposition 8.4.8,
   part 1.
