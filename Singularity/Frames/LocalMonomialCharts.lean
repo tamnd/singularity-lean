@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Algebra.CotangentHeight
 import Singularity.Algebra.RegularUFD
 import Singularity.Charts.ValuedFieldRegular
 import Singularity.Frames.ChartBlowup
@@ -161,94 +162,89 @@ noncomputable def absValue (w : A.Link) (hw : w.IsValuative) :
         (Scheme.ΓSpecIso (.of k)).inv.hom).map A.toBase.appTop.hom).map
           (A.X.presheaf.germ ⊤ w.centre trivial).hom) }
 
-/-- **Proposition 8.4.8**, the stable ideal of the proof. Let `A` be a frame with the trivial
-torus and the trivial chain, and `w` a valuative point of its link at which the function field
-has local monomialization for `|·|_w`. For every ideal sheaf `J` there are a stable ideal `I`,
-its normalized blowup `ρ : Y ⟶ X` and the centre `y₀` of the lift of `w` to `Y`, such that `I`
-controls `J` at every point of the tube of `y₀`. The point `y₀` is closed when the residue field
-of `|·|_w` is algebraic over `k`. -/
-theorem exists_isStable_controlsAt_of_hasLM {p : ℕ} [Fact p.Prime]
-    [CharP k p] (hk : IsFFiniteField k p) (hA : A.IsTrivial)
-    (w : A.Link) (hw : w.IsValuative)
-    (hLM : letI := A.algebraFunctionField; Charts.ValuedField.HasLM (A.absValue w hw))
-    (J : A.X.IdealSheafData) :
-    ∃ I : A.X.IdealSheafData, A.IsStable I ∧
-      ∃ (Y : Scheme.{u}) (ρ : Y ⟶ A.X) (y₀ : Y), IsNormalizedBlowup ρ I ∧
-        (letI := A.algebraFunctionField;
-          Algebra.IsAlgebraic k (A.absValue w hw).ResidueField → IsClosed ({y₀} : Set Y)) ∧
-        w ∈ A.tube ρ y₀ ∧ ∀ w' ∈ A.tube ρ y₀, ControlsAt p A.boundary I J w'.toBethPoint := by
+section ChartRing
+
+attribute [local instance] LinkFrame.algebraFunctionField
+
+/-- **The chart ring of a monomial chart** (Lemma 8.4.7 setting; PC.8 fix (b), item 2.2). Let `w`
+be a valuative point of the link with centre `x`, `U` the stable open set at `x`, and `C` a
+monomial chart of `|·|_w` with monomial denominators over the image of `Γ(X, U)` in which a
+generator `h` of the boundary at `x` is an adapted monomial. Then there are sections `g ≠ 0` and
+`f_l` over `U` with `|f_l|_w ≤ |g|_w` whose chart ring `R` is the ring of `C`, and
+
+* `R` is integrally closed, `h^N / g ∈ R` for some `N`, and `R` is log regular for `h R`;
+* `h R` lies in the radical of `o R` for every nonzero monomial `o` of the local ring at `x`;
+* the monomial coordinates `z_i` of `C` are pairwise non associated primes of `R`, and the image of
+  `g` in `R` is `u ∏ z_i^(e_i)` for a unit `u` and natural numbers `e_i`.
+
+The `z_i` are prime because `z, y` is a regular system of parameters of `R`
+(`isPrime_and_height_span_image`). Two of them are not associated because their absolute values
+are multiplicatively independent. The monomial `g = e z^m` has `m_i ≥ 0`: otherwise `z_i` divides
+`e ∏ z_j^(max(m_j, 0))`, so it is associated to some `z_j` with `j ≠ i`. -/
+theorem exists_chartRing_of_isMonomialChart (w : A.Link) (hw : w.IsValuative)
+    {C : Charts.ValuedField.Chart k A.X.functionField}
+    (hC : Charts.ValuedField.IsMonomialChart (A.absValue w hw) C)
+    (hden : Charts.ValuedField.HasMonomialDenominators (A.absValue w hw) C
+      (Set.range fun t : Γ(A.X, A.stableOpen w.centre) =>
+        algebraMap (A.X.presheaf.stalk w.centre) A.X.functionField
+          (A.X.presheaf.germ (A.stableOpen w.centre).1 w.centre (A.mem_stableOpen w.centre) t)))
+    {h : A.X.presheaf.stalk w.centre} (hπ : stalkIdeal A.boundary w.centre = Ideal.span {h})
+    (hh : Charts.ValuedField.IsAdapted (A.absValue w hw) C
+      (algebraMap (A.X.presheaf.stalk w.centre) A.X.functionField h)) :
+    ∃ (q : ℕ) (g : Γ(A.X, A.stableOpen w.centre)) (_ : g ≠ 0)
+      (f : Fin q → Γ(A.X, A.stableOpen w.centre))
+      (hfg : ∀ l, w.seminorm (A.X.presheaf.germ (A.stableOpen w.centre).1 w.centre
+          (A.mem_stableOpen w.centre) (f l)) ≤
+        w.seminorm (A.X.presheaf.germ (A.stableOpen w.centre).1 w.centre
+          (A.mem_stableOpen w.centre) g)),
+      ((w.chartRing hw (A.mem_stableOpen w.centre) g f hfg : Set A.X.functionField) =
+          Charts.ValuedField.chartRing (A.absValue w hw) C) ∧
+      IsIntegrallyClosed (w.chartRing hw (A.mem_stableOpen w.centre) g f hfg) ∧
+      (∃ N : ℕ, algebraMap _ A.X.functionField h ^ N /
+          algebraMap _ A.X.functionField (A.X.presheaf.germ (A.stableOpen w.centre).1
+            w.centre (A.mem_stableOpen w.centre) g) ∈
+        w.chartRing hw (A.mem_stableOpen w.centre) g f hfg) ∧
+      IsLogRegular (w.chartRing hw (A.mem_stableOpen w.centre) g f hfg)
+        ((stalkIdeal A.boundary w.centre).map
+          (w.toChartRing hw (A.mem_stableOpen w.centre) g f hfg)) ∧
+      (∀ o : A.X.presheaf.stalk w.centre,
+        Charts.ValuedField.IsMonomial (A.absValue w hw) C (algebraMap _ A.X.functionField o) →
+        algebraMap _ A.X.functionField o ≠ 0 →
+        (stalkIdeal A.boundary w.centre).map
+            (w.toChartRing hw (A.mem_stableOpen w.centre) g f hfg) ≤
+          (Ideal.span {w.toChartRing hw (A.mem_stableOpen w.centre) g f hfg o}).radical) ∧
+      ∃ (z : Fin C.r → w.chartRing hw (A.mem_stableOpen w.centre) g f hfg)
+        (u : (w.chartRing hw (A.mem_stableOpen w.centre) g f hfg)ˣ) (e : Fin C.r → ℕ),
+        (∀ i, (z i : A.X.functionField) = C.z i) ∧ (∀ i, Prime (z i)) ∧
+        (Pairwise fun i j => ¬Associated (z i) (z j)) ∧
+        w.toChartRing hw (A.mem_stableOpen w.centre) g f hfg
+            (A.X.presheaf.germ (A.stableOpen w.centre).1 w.centre (A.mem_stableOpen w.centre) g) =
+          u * ∏ i, z i ^ e i := by
   classical
-  let := A.algebraFunctionField
   have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
   have : IsLocallyNoetherian A.X := LocallyOfFiniteType.isLocallyNoetherian A.toBase
   set K := A.X.functionField
   set x := w.centre
   set v := A.absValue w hw
-  have hvx : ∀ o : A.X.presheaf.stalk x, v.val (algebraMap _ K o) ≤ 1 :=
-    w.functionFieldValuation_le_one hw
-  -- the affine open set `U ∋ x` and the model `B`
-  obtain ⟨U, hU⟩ : ∃ U : A.X.affineOpens, x ∈ U.1 := ⟨A.stableOpen x, A.mem_stableOpen x⟩
+  set U : A.X.affineOpens := A.stableOpen x with hUdef
+  have hU : x ∈ U.1 := A.mem_stableOpen x
   have : Nonempty U.1 := ⟨⟨x, hU⟩⟩
-  have hle : U.1 ≤ A.toBase ⁻¹ᵁ ⊤ := fun _ _ => trivial
-  let φU : k →+* Γ(A.X, U.1) :=
-    (A.toBase.appLE ⊤ U.1 hle).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom
-  have hφU : φU.FiniteType := by
-    refine RingHom.FiniteType.comp (HasRingHomProperty.appLE (P := @LocallyOfFiniteType) A.toBase
-      ‹_› ⟨⊤, isAffineOpen_top _⟩ U hle) ?_
-    exact RingHom.FiniteType.of_surjective _ fun y => ⟨(Scheme.ΓSpecIso (.of k)).hom y, by simp⟩
-  let : Algebra k Γ(A.X, U.1) := φU.toAlgebra
-  have : Algebra.FiniteType k Γ(A.X, U.1) := hφU
-  let σ : Γ(A.X, U.1) →ₐ[k] K :=
-    { sectionsToFunctionField U.1 x hU with
-      commutes' := fun c => by
-        change algebraMap _ K (A.X.presheaf.germ U.1 x hU (φU c)) = _
-        rw [show φU c = A.toBase.appLE ⊤ U.1 hle ((Scheme.ΓSpecIso (.of k)).inv c) from rfl,
-          germ_appLE_top]
-        exact A.algebraMap_germ_appTop x c }
+  let σ : Γ(A.X, U.1) →+* K := sectionsToFunctionField U.1 x hU
   have hσ : ∀ t, σ t = algebraMap _ K (A.X.presheaf.germ U.1 x hU t) := fun _ => rfl
-  have hσΓ : ∀ t, σ t = algebraMap Γ(A.X, U.1) K t := sectionsToFunctionField_apply U.1 x hU
-  have hσ0 : ∀ t, σ t = 0 → t = 0 := fun t ht => by
-    rw [hσ, map_eq_zero_iff _ (IsFractionRing.injective _ _)] at ht
-    exact (injective_iff_map_eq_zero _).1 (germ_injective_of_isIntegral A.X x hU) t ht
-  let B : Subalgebra k K := σ.range
-  have hB : Charts.ValuedField.IsAffineModel v B := by
-    refine ⟨⟨?_, ?_⟩, ?_⟩
-    · change σ.range.FG
-      rw [← Algebra.map_top]
-      exact Subalgebra.FG.map σ Algebra.FiniteType.out
-    · have := functionField_isFractionRing_of_isAffineOpen A.X U.1 U.2
-      have : FaithfulSMul B K :=
-        (faithfulSMul_iff_algebraMap_injective _ _).2 Subtype.val_injective
-      refine IsFractionRing.of_field B K fun z => ?_
-      obtain ⟨a, s, -, rfl⟩ := IsFractionRing.div_surjective (A := Γ(A.X, U.1)) z
-      exact ⟨⟨σ a, σ.mem_range_self a⟩, ⟨σ s, σ.mem_range_self s⟩, by
-        rw [← hσΓ, ← hσΓ]; rfl⟩
-    · rintro ⟨b, hb⟩
-      obtain ⟨t, rfl⟩ := (AlgHom.mem_range σ).1 hb
-      exact (Charts.ValuedField.AbsValue.mem_ring _).2 (hvx _)
+  have hBR : ∀ t, σ t ∈ Charts.ValuedField.chartRing v C := fun t => hden.1 ⟨t, rfl⟩
   -- the boundary generator `h`
-  obtain ⟨h, hh0, hπ⟩ := A.boundary_invertible x
   have hhm : h ∈ maximalIdeal (A.X.presheaf.stalk x) :=
     le_maximalIdeal (stalkIdeal_ne_top_iff.mpr (A.centre_mem_boundary_support w))
       (by rw [hπ]; exact Ideal.mem_span_singleton_self h)
-  have hhK : algebraMap _ K h ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hh0
   have hhv : v.val (algebraMap _ K h) < 1 := w.functionFieldValuation_lt_one hw hhm
-  -- the generators `φ_j` of `J` at `x`
-  obtain ⟨G, hG⟩ := (IsNoetherian.noetherian (stalkIdeal J x) :
-    (stalkIdeal J x : Submodule (A.X.presheaf.stalk x) (A.X.presheaf.stalk x)).FG)
-  -- local monomialization
-  let Ψ : Finset K := ((insert h G).filter (· ≠ 0)).image (algebraMap _ K)
-  have hΨ0 : ∀ ψ ∈ Ψ, ψ ≠ 0 := fun ψ hψ => by
-    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.1 hψ
-    exact (map_ne_zero_iff _ (IsFractionRing.injective _ K)).2 (Finset.mem_filter.1 ha).2
-  have hΨ : ∀ a ∈ insert h G, a ≠ 0 → algebraMap _ K a ∈ Ψ := fun a ha ha0 =>
-    Finset.mem_image_of_mem _ (Finset.mem_filter.2 ⟨ha, ha0⟩)
-  obtain ⟨C, hC, ⟨hBR, hden⟩, hadapt⟩ := hLM B hB Ψ hΨ0
   have hC' := hC.toIsRegularLocalChart
+  have hhK : algebraMap _ K h ≠ 0 := by
+    obtain ⟨e, ⟨-, he0, -⟩, m, hm⟩ := hh.1
+    rw [hm]
+    exact mul_ne_zero he0 (Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (hC'.z_ne_zero i))
   obtain ⟨R₀, hR₀⟩ := hC'.exists_subring
   have hmemR : ∀ z, z ∈ R₀ ↔ z ∈ Charts.ValuedField.chartRing v C := fun z => by
     rw [← hR₀]; rfl
-  have hσR : ∀ t, σ t ∈ Charts.ValuedField.chartRing v C := fun t => hBR (σ.mem_range_self t)
   -- the local ring at `x` lies in `R`
   have hO : ∀ o : A.X.presheaf.stalk x, algebraMap _ K o ∈ Charts.ValuedField.chartRing v C :=
     fun o => by
@@ -266,8 +262,8 @@ theorem exists_isStable_controlsAt_of_hasLM {p : ℕ} [Fact p.Prime]
         rw [eq_mul_inv_iff_mul_eq₀ hs0, hσ, hσ, ← map_mul]
         exact congrArg (algebraMap _ K) (IsLocalization.mk'_spec (A.X.presheaf.stalk x) a s)
       rw [key, ← hmemR]
-      exact R₀.mul_mem ((hmemR _).2 (hσR a))
-        ((hmemR _).2 (Charts.ValuedField.inv_mem_chartRing (hσR s) hsv))
+      exact R₀.mul_mem ((hmemR _).2 (hBR a))
+        ((hmemR _).2 (Charts.ValuedField.inv_mem_chartRing (hBR s) hsv))
   -- the generators `a_l` of the model of `C`, and `g`, `f_l` with `f_l / g = a_l`
   obtain ⟨T, hT⟩ := hC'.model.1.1
   let a : Fin T.card → K := fun l => (T.equivFin.symm l : K)
@@ -276,10 +272,8 @@ theorem exists_isStable_controlsAt_of_hasLM {p : ℕ} [Fact p.Prime]
     exact Algebra.subset_adjoin (Finset.mem_coe.2 (T.equivFin.symm l).2)
   have hex : ∀ l, ∃ tb tf : Γ(A.X, U.1), Charts.ValuedField.IsMonomial v C (σ tb) ∧
       σ tf = a l * σ tb := fun l => by
-    obtain ⟨b, hbB, hb, hab⟩ :=
-      hden (a l) (Charts.ValuedField.mem_chartRing_of_mem_model (haC l))
-    obtain ⟨tb, rfl⟩ := (AlgHom.mem_range σ).1 hbB
-    obtain ⟨tf, htf⟩ := (AlgHom.mem_range σ).1 hab
+    obtain ⟨b, ⟨tb, rfl⟩, hb, tf, htf⟩ :=
+      hden.2 (a l) (Charts.ValuedField.mem_chartRing_of_mem_model (haC l))
     exact ⟨tb, tf, hb, htf⟩
   choose tb tf hmono htf using hex
   let g : Γ(A.X, U.1) := ∏ l, tb l
@@ -355,22 +349,26 @@ theorem exists_isStable_controlsAt_of_hasLM {p : ℕ} [Fact p.Prime]
   -- `R` is regular, normal and log regular
   let R := w.chartRing hw hU g f hfg
   have hm : ∀ z : R, z ∈ maximalIdeal R ↔ v.val z < 1 := mem_maximalIdeal_chartRing_iff
+  have hunit : ∀ z : R, IsUnit z ↔ v.val z = 1 := isUnit_chartRing_iff
   have hmR := hC'.maximalIdeal_eq R hRC hm
   have hdR := hC'.ringKrullDim_eq R hRC
   let z : Fin C.r → R := fun i => ⟨C.z i, Charts.ValuedField.mem_of_coe_eq hRC (hC'.z_mem i)⟩
   let y : Fin C.c → R := fun j => ⟨C.y j, Charts.ValuedField.mem_of_coe_eq hRC (hC'.y_mem j)⟩
-  have : IsRegularLocalRing R := isRegularLocalRing_of_span_eq_maximalIdeal (g := Sum.elim z y)
-    (by rw [Set.Sum.elim_range, Ideal.span_union]; exact hmR.symm)
-    (by rw [hdR, Fintype.card_sum, Fintype.card_fin, Fintype.card_fin])
+  have hzK : ∀ i, (z i : K) = C.z i := fun _ => rfl
+  have hzy : Ideal.span (Set.range (Sum.elim z y)) = maximalIdeal R := by
+    rw [Set.Sum.elim_range, Ideal.span_union]
+    exact hmR.symm
+  have hcard : ringKrullDim R = Fintype.card (Fin C.r ⊕ Fin C.c) := by
+    rw [hdR, Fintype.card_sum, Fintype.card_fin, Fintype.card_fin]
+  have : IsRegularLocalRing R := isRegularLocalRing_of_span_eq_maximalIdeal hzy hcard
+  have := Singularity.Algebra.isDomain_of_isRegularLocalRing R
   have := Algebra.uniqueFactorizationMonoid_of_isRegularLocalRing R
   have hR : IsIntegrallyClosed R := UniqueFactorizationMonoid.instIsIntegrallyClosed
   let hR' : R := w.toChartRing hw hU g f hfg h
   have hπR : (stalkIdeal A.boundary x).map (w.toChartRing hw hU g f hfg) = Ideal.span {hR'} := by
     rw [hπ, Ideal.map_span, Set.image_singleton]
-  have hhad := hadapt _ (hΨ h (Finset.mem_insert_self h G) fun h0 => hhK (by rw [h0, map_zero]))
-  have hhz : algebraMap _ K h / ∏ i, C.z i ∈ Charts.ValuedField.chartRing v C :=
-    hhad.2.2 hhv
-  -- `h R` lies in the radical of `f R` for every monomial `f`
+  have hhz : algebraMap _ K h / ∏ i, C.z i ∈ Charts.ValuedField.chartRing v C := hh.2.2 hhv
+  -- `h R` lies in the radical of `o R` for every monomial `o`
   have hrad : ∀ (o : A.X.presheaf.stalk x), Charts.ValuedField.IsMonomial v C (algebraMap _ K o) →
       algebraMap _ K o ≠ 0 →
       Ideal.span {hR'} ≤ (Ideal.span {w.toChartRing hw hU g f hfg o}).radical := fun o ho ho0 => by
@@ -392,7 +390,7 @@ theorem exists_isStable_controlsAt_of_hasLM {p : ℕ} [Fact p.Prime]
       (Ideal.radical_le_radical_iff.2 ?_)
     · change algebraMap _ K h = ((∏ i, z i : R) : K) * (algebraMap _ K h / ∏ i, C.z i)
       rw [hZ, mul_div_cancel₀ _ (Finset.prod_ne_zero_iff.2 fun i _ => hC'.z_ne_zero i)]
-    · obtain ⟨N, hN⟩ := hC'.exists_prod_pow_div_mem hhad.1
+    · obtain ⟨N, hN⟩ := hC'.exists_prod_pow_div_mem hh.1
       rw [Ideal.span_singleton_le_iff_mem]
       refine ⟨N, Ideal.mem_span_singleton'.2 ⟨⟨_, Charts.ValuedField.mem_of_coe_eq hRC hN⟩,
         Subtype.ext ?_⟩⟩
@@ -403,6 +401,147 @@ theorem exists_isStable_controlsAt_of_hasLM {p : ℕ} [Fact p.Prime]
   obtain ⟨N, hN⟩ := hC'.exists_pow_div_mem hgmono hhz
   have hN' : algebraMap _ K h ^ N / algebraMap _ K (A.X.presheaf.germ U.1 x hU g) ∈ R :=
     Charts.ValuedField.mem_of_coe_eq hRC hN
+  -- the `z_i` are pairwise non associated primes
+  have hzp : ∀ i, Prime (z i) := fun i => by
+    have h1 := (Singularity.Algebra.isPrime_and_height_span_image (Sum.elim z y) hzy hcard
+      {Sum.inl i}).1
+    rw [Set.image_singleton, Sum.elim_inl] at h1
+    refine (Ideal.span_singleton_prime fun h0 => hC'.z_ne_zero i ?_).1 h1
+    rw [← hzK i, h0]
+    rfl
+  have hzz : Pairwise fun i j => ¬Associated (z i) (z j) := fun i j hij ⟨u, hu⟩ => by
+    have hu1 : v.val ((u : R) : K) = 1 := (hunit _).1 u.isUnit
+    have h1 : v.val (C.z i) = v.val (C.z j) := by
+      rw [← hzK i, ← hzK j, ← hu, MulMemClass.coe_mul, map_mul, hu1, mul_one]
+    exact hij (hC.log_linearIndependent.injective (show
+      Real.log (v.val (C.z i) : ℝ) = Real.log (v.val (C.z j) : ℝ) by rw [h1]))
+  -- the image of `g` in `R` is a unit times a monomial in the `z_i` with natural exponents
+  obtain ⟨e, ⟨he, he0, hei⟩, m, hgm⟩ := hgmono
+  let E : R := ⟨e, Charts.ValuedField.mem_of_coe_eq hRC he⟩
+  have hE : IsUnit E := isUnit_of_mul_eq_one E ⟨e⁻¹, Charts.ValuedField.mem_of_coe_eq hRC hei⟩
+    (Subtype.ext (show e * e⁻¹ = 1 from mul_inv_cancel₀ he0))
+  let G : R := w.toChartRing hw hU g f hfg (A.X.presheaf.germ U.1 x hU g)
+  have hm0 : ∀ i, 0 ≤ m i := fun i => by
+    by_contra hlt
+    push_neg at hlt
+    have key : σ g * ∏ j, C.z j ^ (-m j).toNat = e * ∏ j, C.z j ^ (m j).toNat := by
+      rw [hgm, mul_assoc, ← Finset.prod_mul_distrib]
+      refine congrArg (e * ·) (Finset.prod_congr rfl fun j _ => ?_)
+      rw [← zpow_natCast, ← zpow_natCast, ← zpow_add₀ (hC'.z_ne_zero j)]
+      congr 1
+      omega
+    have keyR : G * ∏ j, z j ^ (-m j).toNat = E * ∏ j, z j ^ (m j).toNat := by
+      apply Subtype.ext
+      simp only [MulMemClass.coe_mul, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow]
+      exact key
+    have hdvd : z i ∣ E * ∏ j, z j ^ (m j).toNat := by
+      rw [← keyR]
+      refine Dvd.dvd.mul_left ((dvd_pow_self (z i) (by omega)).trans
+        (Finset.dvd_prod_of_mem (fun j => z j ^ (-m j).toNat) (Finset.mem_univ i))) G
+    rcases (hzp i).dvd_or_dvd hdvd with hE' | hP
+    · exact (hzp i).not_unit (isUnit_of_dvd_unit hE' hE)
+    · obtain ⟨j, -, hj⟩ := ((hzp i).dvd_finset_prod_iff _).1 hP
+      by_cases hji : j = i
+      · rw [hji, Int.toNat_eq_zero.2 hlt.le, pow_zero] at hj
+        exact (hzp i).not_unit (isUnit_of_dvd_one hj)
+      · exact hzz (Ne.symm hji) ((hzp i).associated_of_dvd (hzp j) ((hzp i).dvd_of_dvd_pow hj))
+  refine ⟨T.card, g, hg, f, hfg, hRC, hR, ⟨N, hN'⟩, hLR, fun o ho ho0 => ?_, z, hE.unit,
+    fun i => (m i).toNat, hzK, hzp, hzz, ?_⟩
+  · rw [hπR]
+    exact hrad o ho ho0
+  · rw [IsUnit.unit_spec]
+    apply Subtype.ext
+    rw [MulMemClass.coe_mul, SubmonoidClass.coe_finsetProd]
+    refine hgm.trans (congrArg (e * ·) (Finset.prod_congr rfl fun i _ => ?_))
+    rw [SubmonoidClass.coe_pow, hzK i, ← zpow_natCast, Int.toNat_of_nonneg (hm0 i)]
+
+end ChartRing
+
+/-- **Proposition 8.4.8**, the stable ideal of the proof. Let `A` be a frame with the trivial
+torus and the trivial chain, and `w` a valuative point of its link at which the function field
+has local monomialization for `|·|_w`. For every ideal sheaf `J` there are a stable ideal `I`,
+its normalized blowup `ρ : Y ⟶ X` and the centre `y₀` of the lift of `w` to `Y`, such that `I`
+controls `J` at every point of the tube of `y₀`. The point `y₀` is closed when the residue field
+of `|·|_w` is algebraic over `k`. -/
+theorem exists_isStable_controlsAt_of_hasLM {p : ℕ} [Fact p.Prime]
+    [CharP k p] (hk : IsFFiniteField k p) (hA : A.IsTrivial)
+    (w : A.Link) (hw : w.IsValuative)
+    (hLM : letI := A.algebraFunctionField; Charts.ValuedField.HasLM (A.absValue w hw))
+    (J : A.X.IdealSheafData) :
+    ∃ I : A.X.IdealSheafData, A.IsStable I ∧
+      ∃ (Y : Scheme.{u}) (ρ : Y ⟶ A.X) (y₀ : Y), IsNormalizedBlowup ρ I ∧
+        (letI := A.algebraFunctionField;
+          Algebra.IsAlgebraic k (A.absValue w hw).ResidueField → IsClosed ({y₀} : Set Y)) ∧
+        w ∈ A.tube ρ y₀ ∧ ∀ w' ∈ A.tube ρ y₀, ControlsAt p A.boundary I J w'.toBethPoint := by
+  classical
+  let := A.algebraFunctionField
+  have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
+  have : IsLocallyNoetherian A.X := LocallyOfFiniteType.isLocallyNoetherian A.toBase
+  set K := A.X.functionField
+  set x := w.centre
+  set v := A.absValue w hw
+  have hvx : ∀ o : A.X.presheaf.stalk x, v.val (algebraMap _ K o) ≤ 1 :=
+    w.functionFieldValuation_le_one hw
+  -- the stable open set `U ∋ x` and the model `B`
+  set U : A.X.affineOpens := A.stableOpen x with hUdef
+  have hU : x ∈ U.1 := A.mem_stableOpen x
+  have : Nonempty U.1 := ⟨⟨x, hU⟩⟩
+  have hle : U.1 ≤ A.toBase ⁻¹ᵁ ⊤ := fun _ _ => trivial
+  let φU : k →+* Γ(A.X, U.1) :=
+    (A.toBase.appLE ⊤ U.1 hle).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom
+  have hφU : φU.FiniteType := by
+    refine RingHom.FiniteType.comp (HasRingHomProperty.appLE (P := @LocallyOfFiniteType) A.toBase
+      ‹_› ⟨⊤, isAffineOpen_top _⟩ U hle) ?_
+    exact RingHom.FiniteType.of_surjective _ fun y => ⟨(Scheme.ΓSpecIso (.of k)).hom y, by simp⟩
+  let : Algebra k Γ(A.X, U.1) := φU.toAlgebra
+  have : Algebra.FiniteType k Γ(A.X, U.1) := hφU
+  let σ : Γ(A.X, U.1) →ₐ[k] K :=
+    { sectionsToFunctionField U.1 x hU with
+      commutes' := fun c => by
+        change algebraMap _ K (A.X.presheaf.germ U.1 x hU (φU c)) = _
+        rw [show φU c = A.toBase.appLE ⊤ U.1 hle ((Scheme.ΓSpecIso (.of k)).inv c) from rfl,
+          germ_appLE_top]
+        exact A.algebraMap_germ_appTop x c }
+  have hσΓ : ∀ t, σ t = algebraMap Γ(A.X, U.1) K t := sectionsToFunctionField_apply U.1 x hU
+  let B : Subalgebra k K := σ.range
+  have hB : Charts.ValuedField.IsAffineModel v B := by
+    refine ⟨⟨?_, ?_⟩, ?_⟩
+    · change σ.range.FG
+      rw [← Algebra.map_top]
+      exact Subalgebra.FG.map σ Algebra.FiniteType.out
+    · have := functionField_isFractionRing_of_isAffineOpen A.X U.1 U.2
+      have : FaithfulSMul B K :=
+        (faithfulSMul_iff_algebraMap_injective _ _).2 Subtype.val_injective
+      refine IsFractionRing.of_field B K fun z => ?_
+      obtain ⟨a, s, -, rfl⟩ := IsFractionRing.div_surjective (A := Γ(A.X, U.1)) z
+      exact ⟨⟨σ a, σ.mem_range_self a⟩, ⟨σ s, σ.mem_range_self s⟩, by
+        rw [← hσΓ, ← hσΓ]; rfl⟩
+    · rintro ⟨b, hb⟩
+      obtain ⟨t, rfl⟩ := (AlgHom.mem_range σ).1 hb
+      exact (Charts.ValuedField.AbsValue.mem_ring _).2 (hvx _)
+  have hBK : (B : Set K) = Set.range fun t : Γ(A.X, U.1) =>
+      algebraMap _ K (A.X.presheaf.germ U.1 x hU t) := AlgHom.coe_range σ
+  -- the boundary generator `h`
+  obtain ⟨h, hh0, hπ⟩ := A.boundary_invertible x
+  have hhK : algebraMap _ K h ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hh0
+  -- the generators `φ_j` of `J` at `x`
+  obtain ⟨G, hG⟩ := (IsNoetherian.noetherian (stalkIdeal J x) :
+    (stalkIdeal J x : Submodule (A.X.presheaf.stalk x) (A.X.presheaf.stalk x)).FG)
+  -- local monomialization
+  let Ψ : Finset K := ((insert h G).filter (· ≠ 0)).image (algebraMap _ K)
+  have hΨ0 : ∀ ψ ∈ Ψ, ψ ≠ 0 := fun ψ hψ => by
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.1 hψ
+    exact (map_ne_zero_iff _ (IsFractionRing.injective _ K)).2 (Finset.mem_filter.1 ha).2
+  have hΨ : ∀ a ∈ insert h G, a ≠ 0 → algebraMap _ K a ∈ Ψ := fun a ha ha0 =>
+    Finset.mem_image_of_mem _ (Finset.mem_filter.2 ⟨ha, ha0⟩)
+  obtain ⟨C, hC, hden, hadapt⟩ := hLM B hB Ψ hΨ0
+  rw [hBK] at hden
+  have hhad := hadapt _ (hΨ h (Finset.mem_insert_self h G) fun h0 => hhK (by rw [h0, map_zero]))
+  -- the chart ring of `C`
+  obtain ⟨q, g, hg, f, hfg, -, hR, ⟨N, hN'⟩, hLR, hrad, -⟩ :=
+    A.exists_chartRing_of_isMonomialChart w hw hC hden hπ hhad
+  let R := w.chartRing hw hU g f hfg
+  have hm : ∀ z : R, z ∈ maximalIdeal R ↔ v.val z < 1 := mem_maximalIdeal_chartRing_iff
   -- the generators of `J R`
   let S : Set R := w.toChartRing hw hU g f hfg '' (G : Set (A.X.presheaf.stalk x)) \ {0}
   have hJ : (stalkIdeal J x).map (w.toChartRing hw hU g f hfg) = Ideal.span S := by
@@ -413,7 +552,6 @@ theorem exists_isStable_controlsAt_of_hasLM {p : ℕ} [Fact p.Prime]
     have ho0 : o ≠ 0 := fun h0 => hne (by rw [h0, map_zero]; rfl)
     have ho0' : algebraMap _ K o ≠ 0 :=
       (map_ne_zero_iff _ (IsFractionRing.injective _ K)).2 ho0
-    rw [hπR]
     exact hrad o (hadapt _ (hΨ o (Finset.mem_insert_of_mem ho) ho0)).1 ho0'
   obtain ⟨I, hIs, -, Y, ρ, y₀, hρ, hw₀, hc, e, he⟩ :=
     A.exists_isStable_controlsAt_chartRing hk hA w hw U hU g hg f hfg hπ N hR hN' hLR J S hJ hS
