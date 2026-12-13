@@ -52,7 +52,7 @@ theorem mem_spanMap_coeffKernel (φ : κ →+* R) {B : Finset (Fin m →₀ ℕ)
     (c : (Fin m →₀ ℕ) → Fin r → κ) {Q : MvPolynomial (Fin m) R} (hQ : Q.support ⊆ B)
     (h : ∀ s, ∑ β ∈ B, Q.coeff β * φ (c β s) = 0) : Q ∈ spanMap φ (coeffKernel B c) := by
   classical
-  letI := φ.toAlgebra
+  let _ : Algebra κ R := φ.toAlgebra
   let b := Module.Free.chooseBasis κ R
   let Qi : Module.Free.ChooseBasisIndex κ R → MvPolynomial (Fin m) κ := fun i =>
     ∑ β ∈ B, MvPolynomial.monomial β (b.repr (Q.coeff β) i)
@@ -63,13 +63,13 @@ theorem mem_spanMap_coeffKernel (φ : κ →+* R) {B : Finset (Fin m →₀ ℕ)
   have hker : ∀ i, Qi i ∈ coeffKernel B c := by
     refine fun i => ⟨fun β hβ => ?_, fun s => ?_⟩
     · by_contra hB
-      exact (MvPolynomial.mem_support_iff.1 hβ) (by rw [hcoeff, if_neg hB])
+      exact (MvPolynomial.mem_support_iff.1 hβ) (by rw [hcoeff, ite_eq_right hB])
     · have e := congrArg (fun x => b.repr x i) (h s)
-      simp only [map_sum, map_zero, Finsupp.coe_finset_sum, Finset.sum_apply,
+      simp only [map_sum, map_zero, Finsupp.coe_finsetSum, Finset.sum_apply,
         Finsupp.coe_zero, Pi.zero_apply] at e
       rw [← e]
       refine Finset.sum_congr rfl fun β hβ => ?_
-      rw [hcoeff, if_pos hβ, mul_comm (Q.coeff β),
+      rw [hcoeff, ite_eq_left hβ, mul_comm (Q.coeff β),
         show φ (c β s) * Q.coeff β = c β s • Q.coeff β from (Algebra.smul_def _ _).symm,
         map_smul, Finsupp.smul_apply, smul_eq_mul, mul_comm]
   have hQ' : Q = ∑ i ∈ B.biUnion fun β => (b.repr (Q.coeff β)).support,
@@ -78,14 +78,15 @@ theorem mem_spanMap_coeffKernel (φ : κ →+* R) {B : Finset (Fin m →₀ ℕ)
     simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_smul, MvPolynomial.coeff_map, hcoeff,
       smul_eq_mul]
     by_cases hβ : β ∈ B
-    · simp only [if_pos hβ]
+    · simp only [ite_eq_left hβ]
       conv_lhs => rw [← b.linearCombination_repr (Q.coeff β)]
-      rw [Finsupp.linearCombination_apply, Finsupp.sum_of_support_subset _
-        (Finset.subset_biUnion_of_mem _ hβ) _ fun _ _ => zero_smul _ _]
+      rw [Finsupp.linearCombination_apply, Finsupp.sum_of_support_subset (b.repr (Q.coeff β))
+        (Finset.subset_biUnion_of_mem (fun β => (b.repr (Q.coeff β)).support) hβ)
+        (fun i a => a • b i) fun _ _ => zero_smul _ _]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [Algebra.smul_def, mul_comm]
       rfl
-    · simp only [if_neg hβ, map_zero, mul_zero, Finset.sum_const_zero]
+    · simp only [ite_eq_right hβ, map_zero, mul_zero, Finset.sum_const_zero]
       exact MvPolynomial.notMem_support_iff.1 fun h => hβ (hQ h)
   rw [hQ']
   exact Submodule.sum_mem _ fun i _ =>
