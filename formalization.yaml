@@ -3876,6 +3876,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). The inputs of the descent over every perfect field of characteristic p give Statement F over perfect fields in every dimension.'
+    - name: Singularity.Model.NamedInputs
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open hypotheses). The open hypotheses of the proof of Statement F over k, bundled: TaylorDataPreservesState, FlagFrameInputAtLevels, FlowOfNotWoundNoGood, DeckPropertiesAtLevels, FlowOfInfiniteDecks, InvLevelOfDeckFiniteLt, FiniteZeroPairsOfWound, FlatLevelOfFinitePairs, CurveOfInvisible, ExistsFibreSystem, ModelOfVisibleFlow, FibreCoordinatesOfWound and NotWoundAtEnd. Each is open.'
+    - name: Singularity.Model.NamedInputs.descentInputs
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open hypotheses). The open hypotheses give the inputs of the descent, with the initial model, the top coordinates, the flows from a good coordinate, line flows and start data proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.approximateAdditiveFlowOver_of_namedInputs
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open hypotheses). The open hypotheses over a perfect field k of characteristic p give Statement F over k in every dimension, in the form ApproximateAdditiveFlowOver p k n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.approximateAdditiveFlowPerfectInDim_of_namedInputs
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open hypotheses). The open hypotheses over every perfect field of characteristic p give Statement F over perfect fields in every dimension. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.HasseSchmidtMap.IsIsometricAt
       kind: definition
       status: proved
@@ -110385,7 +110401,7 @@ status:
     - name: Singularity.Model.ModelOfVisible
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). (Vis): a visible line flow and a wound orthonormal flag frame give a model at level j with fibre coordinates. The parts are priced with a shared core (start data, fibre systems, universal fibres, independent reductions). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). (Vis): a visible line flow and a wound orthonormal flag frame give a model at level j with fibre coordinates, unless (K, v) has a separating flow. The parts are priced with a shared core (start data, fibre systems, universal fibres, independent reductions). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.FlowOfInvisible
       kind: definition
       status: proved
@@ -110393,15 +110409,15 @@ status:
     - name: Singularity.Model.ExistsFibreSystem
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis) and (Inv): every line flow has a fibre system. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis) and (Inv): every line flow has a fibre system, unless (K, v) has a separating flow. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.ModelOfVisibleFlow
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a visible line flow gives a power series model at level j over eta, with no wound frame. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a visible line flow gives a power series model at level j over eta, with no wound frame, unless (K, v) has a separating flow. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.FibreCoordinatesOfWound
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a wound orthonormal flag frame, start data and a fibre system turn a model at level j over eta into one with fibre coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a wound orthonormal flag frame, start data and a fibre system turn a model at level j over eta into one with fibre coordinates, unless (K, v) has a separating flow. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.ExistsStartData
       kind: definition
       status: proved
@@ -110409,7 +110425,7 @@ status:
     - name: Singularity.Model.CurveOfInvisible
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Inv): a line flow that is not visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve setting of (K, v) with a restricted series lift that is not uniformly small, and whose arc is moved by less than 1 by every isometry fixing the image of K (LiftArcMovedLe). Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Inv): a line flow that is not visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve setting of (K, v) with a restricted series lift that is not uniformly small, and whose arc is moved by less than 1 by every isometry fixing the image of K (LiftArcMovedLe), unless (K, v) has a separating flow. Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.woundDichotomy_of_split
       kind: theorem
       status: proved
