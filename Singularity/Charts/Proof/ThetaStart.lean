@@ -248,7 +248,7 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
     absVal (Θ L.val.toRingHom s f - x) < ε
 
 variable (k) in
-/-- **Θ2.** Start data give a normal action on the points of `L = D₁.field`, with the flows of `D₁` as letters, the semi-invariant `u₁ / u₂`, and the start family as its first coordinate: `φ(s)` is near `Θ` at `s / u₀` on `L`, with one constant below `1` for all `|s| ≤ r(F)`. This constant is its own, not the Close scale `ϑ` of the action. -/
+/-- **Θ2.** Start data give a normal action on the points of `L = D₁.field`, with the flows of `D₁` as letters, the semi-invariant `u₁ / u₂`, and the start family as its first coordinate: `φ(s)` is near `Θ` at `s / u₀` on `L`, with one constant below `1` for all `|s| ≤ r(F)`. This constant is its own, not the Close scale `ϑ` of the action. The start-tie constant `θs` is existential, with no bound in terms of the start flow. -/
 def NormalActionStep (p n : ℕ) (G : ∀ (κ : Type u) [Field κ] [Algebra k κ],
     (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) : Prop :=
   ∀ (κ : Type u) [Field κ] [IsAlgClosed κ] [Algebra k κ],
