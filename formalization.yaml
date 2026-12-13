@@ -113509,7 +113509,7 @@ status:
     - name: Singularity.Charts.ChartTowerθ
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). A chart tower of a normal action Θ: an evaluation of H(C, a) over each local contraction π of H(C′, a) with |π(ν₀)| ≤ |ν₀| and each parameter of norm at most ρ, with 1 < ρ and ρ |ν₀| < 1, given by a patch and its specialization; a ball point over ball points, exact at s = 0, with E1 up to one constant below 1, and values in the closure of L(a)(s). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). A chart tower of a normal action Θ: an evaluation of H(C, a) over each local contraction π of H(C′, a) and each parameter of norm at most ρ, with 1 < ρ, given on the closed unit polydisc, when |π(ν₀)| ≤ |ν₀|, by a good patch and its specialization; a ball point over ball points, exact at s = 0, with E1 up to one constant below 1, and values in the closure of L(a)(s). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.ChartTowerθ.shrink
       kind: definition
       status: proved
@@ -113558,6 +113558,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). For a chart tower with expansions and a Gauss tuple s of common radius t ≤ ρ over L(a) with -log t outside the rational span of the values of L(a), a tower value larger than |f| has its value outside that span. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_mul_zprod
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). At a Gauss tuple s of common radius t ≠ 0, a Laurent monomial x s^n with n in ℤ^e has absolute value |x| t^(Σ n). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_laurentSum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). At a Gauss tuple s of common radius t ≠ 0 over F, a finite Laurent sum of terms b_n s^n with coefficients that are limits of elements of F is at least each of its terms, and equals one of them when it has terms: multiplying by a monomial clears the negative exponents. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_of_tendsto_laurentSum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). If v is the limit of the finite Laurent sums of b_n s^n, with b_n limits of elements of F and s a Gauss tuple of common radius t ≠ 0 over F, then every term |b_n| t^(Σ n) is at most |v|, and a nonzero v has the absolute value of one of its terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.order_not_mem_span_of_tendsto_laurentSum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). In the same setting, if every |b_n| is at most some c < |v| and -log t is outside the rational span of the values of F, then the value of v is outside that span: |v| = |b_n| t^(Σ n) for some n with Σ n ≠ 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.HasLaurentExpansion
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). A chart tower has Laurent expansions when each element f of the Henselian chart ring has coefficients b_n, n in ℤ^e, bounded by |f| and in the closure of L(a), whose finite sums b_n s^n converge to the tower value at every Gauss tuple s of common radius t in (1, ρ] over L(a), and at every s with |s_i₀| = t and all |s_j| ≤ t, the region of the outer patch i₀, which contains the axis points. This is the form of the split tower. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.absVal_eval_of_hasLaurentExpansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). For a chart tower with Laurent expansions and a Gauss tuple s of common radius t in (1, ρ] over L(a), the coefficients of f are bounded by |f|, every term is at most the tower value at s, and a nonzero tower value has the absolute value of one of the terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.order_eval_not_mem_span_of_laurent
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). For a chart tower with Laurent expansions and a Gauss tuple s of common radius t in (1, ρ] over L(a) with -log t outside the rational span of the values of L(a), a tower value larger than |f| has its value outside that span. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.jacobianDet
       kind: definition
       status: proved
