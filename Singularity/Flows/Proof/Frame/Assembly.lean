@@ -15,8 +15,8 @@ a tangent setting (`Singularity.Hull.TangentSetting`) of an embedding `η : K �
 (`Singularity.Hull.TangentSetting.exists_flag`) gives a flag `x_a = ∑_l A_{al} η(h'_l)` over `K'`
 that is orthonormal and spans every `η(h_l)`. Such a flag is the frame part of an orthonormal flag
 frame (`Singularity.Hull.OrthonormalFlagFrame`) as soon as it has the residue input
-`Singularity.Hull.TangentSetting.FlagFrameInput`, an open hard problem: residue generation,
-exact relations and strict series.
+`Singularity.Hull.TangentSetting.FlagFrameInput`, an open hard problem: exact relations and
+strict series.
 
 * The field `exists_mul_mem` of the frame comes from the span of the flag
   (`Singularity.Hull.TangentSetting.exists_mul_mem_of_span`).
@@ -54,31 +54,26 @@ variable (T : TangentSetting p w η n n' j)
 subfamily `h'` of the `h_l` and every lower triangular matrix `A` over `K'` with nonzero diagonal
 entries in `P₀` whose vectors `x_a = ∑_l A_{al} η(h'_l)` are orthonormal over `K'` and span every
 `η(h_l)` over `K'`, as for the Gram-Schmidt flags of `Singularity.Hull.TangentSetting.exists_flag`,
-the following three statements hold. A polynomial over `P` is integral when its coefficients lie in
+the following two statements hold. A polynomial over `P` is integral when its coefficients lie in
 `K'` and have absolute value at most `1`.
 
-* (i) Residue generation: every element `y` of absolute value at most `1` of the closure of
-  `K'[η(K)]` has an integral polynomial `G` with `|y - G(x)| < 1`.
 * (ii) Exact relations, with no degree bound: every integral polynomial `G` with `|G(x)| < 1` is
   congruent, coefficientwise modulo the maximal ideal, to a combination `∑_s H_s R_s` of integral
   polynomials `H_s` and integral relations `R_s` of `x` (`R_s(x) = 0`).
 * (iii) Strict series: every element `y` of the closure of `K'[η(K)]` is the value at `x` of a
   restricted power series with coefficients in `K'` of absolute value at most `|y|`.
 
-The open content is residue generation, defectlessness (stability) and strictness. The Abhyankar
-equality itself holds at every level. Given (i), the parts (ii) and (iii) rest on the generalized
-stability theorem of valuation theory (the frame field is defectless over its Gauss subfield), a
-standard published theorem that is not yet formalized here. So (ii) and (iii) are not open
-mathematics; residue generation (i) is the real open content. -/
+Both statements are true at every level given two inputs. The first is residue generation: every
+element `y` of absolute value at most `1` of the closure of `K'[η(K)]` has an integral polynomial
+`G` with `|y - G(x)| < 1`. This is the open part. The second is the generalized stability theorem
+of valuation theory (the frame field is defectless over its Gauss subfield), a standard published
+theorem that is not yet formalized here. The Abhyankar equality itself holds at every level. -/
 def FlagFrameInput {r : ℕ} (h : Fin (r + 1) → K) : Prop :=
   ∀ (M : ℕ) (h' : Fin M → K) (A : Matrix (Fin M) (Fin M) P), (∀ a, ∃ l, h' a = h l) →
     (∀ a l, A a l ∈ T.K') → (∀ a, A a a ∈ T.P₀) → (∀ a, A a a ≠ 0) →
     (∀ a l, a < l → A a l = 0) →
     (∀ c : Fin M → P, (∀ a, c a ∈ T.K') → ∀ a, w (c a) ≤ w (∑ b, c b * flagVec A η h' b)) →
     (∀ l, ∃ c : Fin M → P, (∀ a, c a ∈ T.K') ∧ η (h l) = ∑ a, c a * flagVec A η h' a) →
-      (∀ y ∈ T.adjoinClosure, w y ≤ 1 → ∃ G : MvPolynomial (Fin M) P,
-          (∀ u, G.coeff u ∈ T.K' ∧ w (G.coeff u) ≤ 1) ∧
-            w (y - MvPolynomial.eval (flagVec A η h') G) < 1) ∧
       (∀ G : MvPolynomial (Fin M) P, (∀ u, G.coeff u ∈ T.K' ∧ w (G.coeff u) ≤ 1) →
         w (MvPolynomial.eval (flagVec A η h') G) < 1 →
           ∃ (s : ℕ) (R H : Fin s → MvPolynomial (Fin M) P),
@@ -97,7 +92,7 @@ theorem nonempty_orthonormalFlagFrame {r : ℕ} (h : Fin (r + 1) → K) (h0 : h 
     (hgen : IntermediateField.adjoin k (Set.range h) = ⊤) (hR : T.FlagFrameInput h) :
     Nonempty (OrthonormalFlagFrame T) := by
   obtain ⟨M, h', A, hsub, hone, hA, hdiag, hne, hlow, hval, horth, hspan⟩ := T.exists_flag h h0
-  obtain ⟨-, hrel, hser⟩ := hR M h' A hsub hA hdiag hne hlow horth hspan
+  obtain ⟨hrel, hser⟩ := hR M h' A hsub hA hdiag hne hlow horth hspan
   obtain ⟨N, hN⟩ := exists_relations_totalDegree_le w T.K' (flagVec A η h') hrel
   exact ⟨{
     M := M
