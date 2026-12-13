@@ -110893,6 +110893,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). The base case (I_0) and the marked push step give (I_c) for every c. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsTightFlatDatum
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-1). A tight-flat datum: a marked datum of C flat whose marked translations are coordinate translations of regular local charts, pinned at their floor (the floor is the cap, or the translation is tight there). A proof-side strengthening of C flat for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsTightFlatSolution
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-1). A tight-flat solution: a solution of C flat in which every marked translation sits exactly at its floor, c_{l(l)} = rho_l, and is visible there (clause (3c)). A proof-side strengthening of C flat for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsTightFlatSolution.radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-1). The strict clause (3a) for marked translations: alpha_l is norm-nonincreasing below its floor, so a failure at s forces c_{l(l)} = rho_l < s <= gamma s. A proof-side strengthening of C flat for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsTightFlatSolution.isMarkedFlatSolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-1). A tight-flat solution is a marked solution. A proof-side strengthening of C flat for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-1). With the empty marking, a tight-flat datum is exactly a datum of C flat. A proof-side strengthening of C flat for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.isTightFlatSolution_empty_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-1). With the empty marking, a tight-flat solution is exactly a solution of C flat. A proof-side strengthening of C flat for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.StableChartFlatTightWith
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-1). Statement C flat tight: every tight-flat datum has a tight-flat solution. A proof-side strengthening of C flat for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.stableChartFlatWith_of_stableChartFlatTightWith
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-1). C flat tight gives C flat, through the empty marking. A proof-side strengthening of C flat for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ChainDom
       kind: definition
       status: proved
