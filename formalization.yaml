@@ -113893,3 +113893,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-2): an Artin-Schreier leaf from the formal data and the integrality of θ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.translatePrime
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The generic translate of a flow theta on a local ring R, the kernel of R to kappa[[X]], f to theta(f) mod m.'
+    - name: Singularity.Algebra.isPrime_translatePrime
+      kind: instance
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The generic translate is a prime, since kappa[[X]] is a domain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.translatePrime_le_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The generic translate lies in the maximal ideal, since theta(f) has constant coefficient f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.flowExt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The extension Phi of a flow theta to R[[X]], linear in X: Phi(sum f_i X^i) = sum theta(f_i) X^i, as a ring map.'
+    - name: Singularity.Algebra.coeff_flowExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The coefficient n of Phi(f) is the sum over i at most n of the coefficient n - i of theta(f_i). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.bijective_flowExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The extension Phi of a flow is bijective, since it is the identity modulo X. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.flowExtEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The extension Phi of a flow as a ring automorphism of R[[X]].'
+    - name: Singularity.Algebra.mem_comap_flowExt_ker_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Phi(a) lies in the kernel of R[[X]] to kappa[[X]] if and only if a lies in the generic translate. Axioms: propext, Classical.choice, Quot.sound.'
