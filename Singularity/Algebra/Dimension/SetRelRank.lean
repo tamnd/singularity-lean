@@ -48,7 +48,7 @@ theorem relRkNat_empty_left (B : Set α) : relRkNat M ∅ B = 0 := by
 /-- In finite rank, `relRkNat` is the difference of the ranks. -/
 theorem cast_relRkNat (h : M.IsRkFinite (T ∪ B)) :
     (relRkNat M T B : ℕ∞) = M.eRk (T ∪ B) - M.eRk B :=
-  ENat.coe_toNat (ne_top_of_le_ne_top h.eRk_lt_top.ne tsub_le_self)
+  ENat.natCast_toNat (ne_top_of_le_ne_top h.eRk_lt_top.ne tsub_le_self)
 
 /-- In finite rank, the rank of `T ∪ B` is the rank of `T` over `B` plus the rank of `B`. -/
 theorem eRk_union_eq_relRkNat_add (h : M.IsRkFinite (T ∪ B)) :
@@ -75,9 +75,9 @@ theorem indepOver_iff_relRkNat_le (hC : M.IsRkFinite C) (hA : M.IsRkFinite A)
   have h3 : (cab : ℕ∞) + a ≤ ca + ab := by
     rw [ha, hca, hab, hcab]; exact eRk_union_add_eRk_le C A B
   have r1 : relRkNat M C A = ca - a := by
-    rw [relRkNat, ← hca, ← ha, ← ENat.coe_sub, ENat.toNat_coe]
+    rw [relRkNat, ← hca, ← ha, ← ENat.natCast_sub, ENat.toNat_natCast]
   have r2 : relRkNat M C (A ∪ B) = cab - ab := by
-    rw [relRkNat, ← union_assoc, ← hcab, ← hab, ← ENat.coe_sub, ENat.toNat_coe]
+    rw [relRkNat, ← union_assoc, ← hcab, ← hab, ← ENat.natCast_sub, ENat.toNat_natCast]
   rw [IndepOver, ← hcab, ← ha, ← hca, ← hab, r1, r2]
   norm_cast at h1 h2 h3 ⊢
   constructor <;> intro h <;> omega
@@ -94,8 +94,8 @@ theorem relRkNat_union_le (hC : M.IsRkFinite C) (hA : M.IsRkFinite A) (hB : M.Is
     exact M.eRk_mono (union_subset (subset_union_right.trans subset_union_left) subset_union_right)
   have h3 : (cab : ℕ∞) + a ≤ ca + ab := by
     rw [ha, hca, hab, hcab]; exact eRk_union_add_eRk_le C A B
-  rw [relRkNat, relRkNat, ← union_assoc, ← hcab, ← hab, ← hca, ← ha, ← ENat.coe_sub,
-    ← ENat.coe_sub, ENat.toNat_coe, ENat.toNat_coe]
+  rw [relRkNat, relRkNat, ← union_assoc, ← hcab, ← hab, ← hca, ← ha, ← ENat.natCast_sub,
+    ← ENat.natCast_sub, ENat.toNat_natCast, ENat.toNat_natCast]
   norm_cast at h2 h3
   omega
 
@@ -120,7 +120,7 @@ variable {F κ : Type*} [Field F] [Field κ] [Algebra F κ]
 theorem eRk_image_algEquiv (σ : κ ≃ₐ[F] κ) (s : Set κ) :
     (AlgebraicIndependent.matroid F κ).eRk (σ '' s) = (AlgebraicIndependent.matroid F κ).eRk s := by
   have := eRk_image_of_injective (σ : κ →ₐ[F] κ) σ.injective s
-  rwa [AlgEquiv.coe_algHom] at this
+  rwa [AlgEquiv.coe_toAlgHom] at this
 
 /-- An automorphism of `κ` over `F` keeps finite rank in the algebraic matroid. -/
 theorem isRkFinite_image_algEquiv (σ : κ ≃ₐ[F] κ) {s : Set κ}
@@ -169,7 +169,7 @@ theorem eRk_intermediateField_eq_relRkNat {K : IntermediateField F κ}
   obtain ⟨m, hm⟩ :=
     ENat.ne_top_iff_exists.1 ((isRkFinite_intermediateField_iff hK).2 hs).eRk_lt_top.ne
   rw [relRkNat, union_comm, eRk_union_eq_add_intermediateField, ← hk, ← hm, ← Nat.cast_add,
-    ← ENat.coe_sub, Nat.add_sub_cancel_left, ENat.toNat_coe]
+    ← ENat.natCast_sub, Nat.add_sub_cancel_left, ENat.toNat_natCast]
 
 end Field
 
