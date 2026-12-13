@@ -108973,6 +108973,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC4b-iii, part a). With d = deg Q_(i+1) / deg Q_i, the power |Q_i(x)|^d is the truncated value of Q_(i+1), by dominance for Q_(i+1) - Q_i^d and augmentation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.sum_range_mul_ite_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part b). Summing g(t / N) over the multiples t of N below M N is summing g below M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.zMonomial_mul_pow_eq_mul_exchangeUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part b). With w = u^N / z^nu, the product z^((M - s) nu) u^(s N) is z^(M nu) w^s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.coeff_divByMonic_modByMonic_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part b). Quotient and remainder by a monic polynomial over a subalgebra R stay over R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval_le_one_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part b). A polynomial with coefficients in the local ring has value of absolute value at most 1 at a point of absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_exchangeRelation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part b). The least relation N ord u = sum of nu_i ord z_i for u nonzero in a field of the same rational rank: N is positive, gcd(N, nu) = 1, u^N / z^nu has absolute value 1, and every relation |u|^t = |z^beta| with t at least 0 is m times it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyChain.absVal_coeff_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part b). With deg Q_1 = M N and w = u^N / z^nu of absolute value 1 for u = Q_0(x), a polynomial q over R of degree below M with |q(w)| < 1 has all coefficients of absolute value below 1, by dominance for Q_0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.coeff_rename_equiv
       kind: theorem
       status: proved
