@@ -111345,6 +111345,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item B3, the bottom push in the e = 1 case). Volume 10, Section 21.3 (map node SG0V10010K): on the top L = k(theta_0, z) of the Hensel tower, the k-embedding fixing theta_0 and the other coordinates and sending y_j to y_j + u, for u Gauss of radius c < 1 over E with -log c off the value span of K, moves the local ring of k[theta_0, z] by at most c, has its image in E(u)^h, has corank less than c(C) and sends p(y) / q(y) to p(y + u) / q(y + u); the corank drops because y + u - delta has size c for delta algebraic over the other coordinates with |y - delta| < c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_bottomPush
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3, the bottom push in the e = 1 case). Volume 10, Section 21.3 (map node SG0V10010K): the bottom push with the rebase, e = 1 case: for a monomial chart of K <= E, a non-monomial coordinate y_j, a rebase beta algebraic over the other coordinates with |y_j - beta - gamma| < c for some gamma algebraic over k(x, W), c < 1 with -log c off the value span of K and u Gauss of radius c over E, there is a k-embedding Q of K with Q(y_j) = y_j + u fixing the other coordinates, moving the chart ring by at most c, with image in E(u)^h, with cork Q(K) < cork K, and isometric on a finite set of quotients p(y) / q(y) whose roots are farther than c from y. It composes exists_shift_of_isMonomialChart with exists_extend_of_henselRoot. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.towerBase
       kind: definition
       status: proved
