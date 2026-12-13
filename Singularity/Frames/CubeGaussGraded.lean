@@ -64,18 +64,18 @@ noncomputable def germMonomial (C : A.CubeFrame S) (z : C.frame.X) (n : Patching
     C.frame.X.presheaf.stalk z :=
   ∏ x ∈ S, C.coordGerm z x ^ n x
 
-/-- The point `u` of the link of `A_S` is graded in the monomials `t^n`: for a finite sum `∑_n c_n t^n` with coefficients from the local ring of `X` at the image of the centre and with exponents that are distinct on `S`, the norm of each term is at most the norm of the sum. -/
+/-- The point `u` of the link of `A_S` is graded in the monomials `t^n`: for a finite sum `∑_i c_i t^(e_i)` with coefficients from the local ring of `X` at the image of the centre and with exponents `e_i` that are distinct on `S`, the norm of each term is at most the norm of the sum. -/
 def IsGaussGraded (C : A.CubeFrame S) (u : C.frame.Link) : Prop :=
-  ∀ (s : Finset (Patching.Var → ℕ)) (c : (Patching.Var → ℕ) → C.frame.X.presheaf.stalk u.centre),
-    (∀ n ∈ s, ∃ a, C.proj.stalkMap u.centre a = c n) →
-    (∀ n ∈ s, ∀ n' ∈ s, (∀ x ∈ S, n x = n' x) → n = n') →
-    ∀ m ∈ s, u.seminorm (c m * C.germMonomial u.centre m) ≤
-      u.seminorm (∑ n ∈ s, c n * C.germMonomial u.centre n)
+  ∀ (ι : Type) (s : Finset ι) (e : ι → Patching.Var → ℕ) (c : ι → C.frame.X.presheaf.stalk u.centre),
+    (∀ i ∈ s, ∃ a, C.proj.stalkMap u.centre a = c i) →
+    (∀ i ∈ s, ∀ j ∈ s, (∀ x ∈ S, e i x = e j x) → i = j) →
+    ∀ m ∈ s, u.seminorm (c m * C.germMonomial u.centre (e m)) ≤
+      u.seminorm (∑ i ∈ s, c i * C.germMonomial u.centre (e i))
 
 /-- With no variables every point is graded: a sum with distinct exponents has at most one term. -/
 theorem isGaussGraded_of_eq_empty (C : A.CubeFrame S) (hS : S = ∅) (u : C.frame.Link) :
     C.IsGaussGraded u := by
-  intro s c _ hinj m hm
+  intro ι s e c _ hinj m hm
   rw [Finset.sum_eq_single_of_mem m hm fun n hn hnm =>
     absurd (hinj n hn m hm fun x hx => by simp [hS] at hx) hnm]
 
@@ -106,7 +106,7 @@ theorem IsGaussGraded.of_isCoordGraded (hq : C'.Restricts C q) {v : T}
     (hS : T.erase (v : Patching.Var) = S) {u : C'.frame.Link} (hc : C'.IsCoordGraded C q v u)
     (h : C.IsGaussGraded (restrictLink hq u)) : C'.IsGaussGraded u := by
   classical
-  intro s c hcoef hinj m hm
+  intro ι s e c hcoef hinj m hm
   obtain ⟨-, hp, -, -⟩ := id hq
   have hb : ∀ n ∈ s, ∃ b : A.X.presheaf.stalk (C.proj (q u.centre)),
       c n = q.stalkMap u.centre (C.proj.stalkMap (q u.centre) b) := fun n hn => by
@@ -114,27 +114,28 @@ theorem IsGaussGraded.of_isCoordGraded (hq : C'.Restricts C q) {v : T}
     obtain ⟨b, hb⟩ := exists_stalkMap_comp_eq hp u.centre a
     exact ⟨b, ha ▸ hb⟩
   choose! b hb using hb
-  have he : ∀ n ∈ s, c n * C'.germMonomial u.centre n = q.stalkMap u.centre
-      (C.proj.stalkMap (q u.centre) (b n) * C.germMonomial (q u.centre) n) *
-        C'.frame.X.presheaf.germ ⊤ u.centre trivial (C'.coord v) ^ n v := fun n hn => by
+  have he : ∀ n ∈ s, c n * C'.germMonomial u.centre (e n) = q.stalkMap u.centre
+      (C.proj.stalkMap (q u.centre) (b n) * C.germMonomial (q u.centre) (e n)) *
+        C'.frame.X.presheaf.germ ⊤ u.centre trivial (C'.coord v) ^ e n v := fun n hn => by
     rw [germMonomial_eq_mul C' u.centre v hS, hb n hn, map_mul (q.stalkMap u.centre),
       hq.stalkMap_germMonomial, coordGerm_of_mem]
     ring
-  obtain ⟨N, hN⟩ : ∃ N, ∀ n ∈ s, n v < N :=
-    ⟨s.sup (fun n => n v) + 1, fun n hn => Nat.lt_succ_of_le (Finset.le_sup (f := fun n => n v) hn)⟩
-  let f : ℕ → C.frame.X.presheaf.stalk (q u.centre) := fun j => ∑ n ∈ s with n v = j,
-    C.proj.stalkMap (q u.centre) (b n) * C.germMonomial (q u.centre) n
-  have hsum : ∑ n ∈ s, c n * C'.germMonomial u.centre n = ∑ j ∈ Finset.range N,
+  obtain ⟨N, hN⟩ : ∃ N, ∀ n ∈ s, e n v < N :=
+    ⟨s.sup (fun n => e n v) + 1, fun n hn =>
+      Nat.lt_succ_of_le (Finset.le_sup (f := fun n => e n v) hn)⟩
+  let f : ℕ → C.frame.X.presheaf.stalk (q u.centre) := fun j => ∑ n ∈ s with e n v = j,
+    C.proj.stalkMap (q u.centre) (b n) * C.germMonomial (q u.centre) (e n)
+  have hsum : ∑ n ∈ s, c n * C'.germMonomial u.centre (e n) = ∑ j ∈ Finset.range N,
       q.stalkMap u.centre (f j) * C'.frame.X.presheaf.germ ⊤ u.centre trivial (C'.coord v) ^ j := by
-    rw [Finset.sum_congr rfl he, ← Finset.sum_fiberwise_of_maps_to (g := fun n => n v)
+    rw [Finset.sum_congr rfl he, ← Finset.sum_fiberwise_of_maps_to (g := fun n => e n v)
       (t := Finset.range N) fun n hn => Finset.mem_range.2 (hN n hn)]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [map_sum, Finset.sum_mul]
     exact Finset.sum_congr rfl fun n hn => by rw [(Finset.mem_filter.1 hn).2]
   have hfib : u.seminorm (q.stalkMap u.centre
-      (C.proj.stalkMap (q u.centre) (b m) * C.germMonomial (q u.centre) m)) ≤
-        u.seminorm (q.stalkMap u.centre (f (m v))) :=
-    h (s.filter fun n => n v = m v) (fun n => C.proj.stalkMap (q u.centre) (b n))
+      (C.proj.stalkMap (q u.centre) (b m) * C.germMonomial (q u.centre) (e m))) ≤
+        u.seminorm (q.stalkMap u.centre (f (e m v))) :=
+    h ι (s.filter fun n => e n v = e m v) e (fun n => C.proj.stalkMap (q u.centre) (b n))
       (fun n _ => ⟨b n, rfl⟩) (fun n hn n' hn' hnn' => hinj n (Finset.mem_filter.1 hn).1 n'
         (Finset.mem_filter.1 hn').1 fun x hx => by
           by_cases hxv : x = v
@@ -143,21 +144,21 @@ theorem IsGaussGraded.of_isCoordGraded (hq : C'.Restricts C q) {v : T}
   rw [he m hm, hsum, map_mul u.seminorm, map_pow u.seminorm]
   refine (mul_le_mul_of_nonneg_right hfib (pow_nonneg (apply_nonneg _ _) _)).trans ?_
   rw [← map_pow u.seminorm, ← map_mul u.seminorm]
-  exact hc N f (m v) (hN m hm)
+  exact hc N f (e m v) (hN m hm)
 
 /-- Restricting along `q : X_T ⟶ X_S` with `T ⊆ S`, hence `T = S`, keeps the grading, since `q` pulls back the coordinates to the coordinates. -/
 theorem IsGaussGraded.restrictLink (hq : C'.Restricts C q) (hTS : T ⊆ S) {u : C'.frame.Link}
     (h : C'.IsGaussGraded u) : C.IsGaussGraded (restrictLink hq u) := by
-  intro s c hcoef hinj m hm
+  intro ι s e c hcoef hinj m hm
   obtain ⟨hST, hp, -, -⟩ := id hq
   have key (n : Patching.Var → ℕ) :
       q.stalkMap u.centre (C.germMonomial (q u.centre) n) = C'.germMonomial u.centre n := by
     rw [hq.stalkMap_germMonomial, germMonomial]
     exact Finset.prod_subset hST fun x hx hxS => absurd (hTS hx) hxS
-  change u.seminorm (q.stalkMap u.centre (c m * C.germMonomial _ m)) ≤
-    u.seminorm (q.stalkMap u.centre (∑ n ∈ s, c n * C.germMonomial _ n))
+  change u.seminorm (q.stalkMap u.centre (c m * C.germMonomial _ (e m))) ≤
+    u.seminorm (q.stalkMap u.centre (∑ n ∈ s, c n * C.germMonomial _ (e n)))
   simp only [map_sum, map_mul, key]
-  refine h s (fun n => q.stalkMap u.centre (c n)) (fun n hn => ?_)
+  refine h ι s e (fun n => q.stalkMap u.centre (c n)) (fun n hn => ?_)
     (fun n hn n' hn' hnn' => hinj n hn n' hn' fun x hx => hnn' x (hST hx)) m hm
   obtain ⟨a, ha⟩ := hcoef n hn
   obtain ⟨a', ha'⟩ := exists_eq_stalkMap_comp hp u.centre a
