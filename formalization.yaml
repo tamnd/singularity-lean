@@ -123883,3 +123883,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS, the ratio of a chain: for a chain of flows with constant term the identity whose iterated coefficients at nonzero indices of elements of R are images of elements of P, and g with theta_(i, m)(g) = g s, s in P for m at least 1, the iterated coefficient of g x at a nonzero index is g y with y in P, by induction on the length of the chain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.BallVisible
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS: the ball of a ball tube C is visible at z if some germ at z has a pure ball iterated coefficient at a nonzero index that is the image of a unit of the local ring at z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.exists_isGroupLawCoaction_ball
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS: if T lies in the maximal ideal at z, every ball flow of C is a coaction of X + Y + c X Y with c the image of an element of the maximal ideal: c = 0 for a translation and c = T for a log translation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.exists_iterCoeff_ball
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS: under the chain conditions on C, the ball flows have radius 1, so level 0, and every pure ball iterated coefficient of a germ at z is a germ at z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.ballVisible_of_ratio
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS: under the chain conditions on C, let T lie in the maximal ideal at z, let g be a nonzero germ whose pure ball iterated coefficients are g times germs, and let f in (g) have a pure ball iterated coefficient g s at a nonzero index with s a unit. Then the ball is visible at z. Otherwise every pure ball coefficient of positive degree of a germ lies in the maximal ideal, the ratios of g lie in it by mem_of_isGroupLawCoaction, and exists_mem_iterCoeff_mul puts s in it. Axioms: propext, Classical.choice, Quot.sound.'

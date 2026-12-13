@@ -1574,6 +1574,7 @@ import Singularity.Frames.BallBoundary
 import Singularity.Frames.BallTubeWitness
 import Singularity.Frames.BallTubeNoBall
 import Singularity.Frames.FlowRatio
+import Singularity.Frames.BallTubeVisible
 import Singularity.Frames.BallTubeChain
 import Singularity.Frames.CubeUnitBall
 import Singularity.Frames.BallRatio
