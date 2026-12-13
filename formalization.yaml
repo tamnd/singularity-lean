@@ -124223,6 +124223,70 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the residue field of a point over k is the residue field of the point in ring form, `toSubfield_residueFieldOver` in Singularity/Charts/Letter/System/ClassOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.grade
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): the grade of a class over k, its graded class (the field grade of the move system), `grade` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.grade_mkPointClassOver
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): the grade of the class of a point over k is the graded class of the point, `grade_mkPointClassOver` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.grade_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): the grade commutes with the isometric k-automorphisms (axiom grade_smul), `grade_smul` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.toKGraded_grade
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): the grade over k agrees with the grade of the class residually over k, `toKGraded_grade` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.defField
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): the defining field of a graded class over k, the residue field of a representative (the field defField of the move system), `defField` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_defField_mk
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): membership in the defining field of the graded class of a point P over k is membership in the residue field of P, `mem_defField_mk` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coe_defField_mk
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): the defining field of the graded class of P is the set of residues of the values of P of absolute value at most 1, `coe_defField_mk` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.defField_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): the residue map of g sends the defining field of a graded class into that of its image (axiom defField_smul), `defField_smul` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.res_fix
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): the stabilizer of a graded class over k fixes its defining field (axiom res_fix), `res_fix` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.Gp
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): the graded-trivial isometric k-automorphisms (the field Gp of the move system), `Gp` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_Gp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): g is graded trivial if and only if it is graded trivial as an isometry over k, `mem_Gp` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.Gp_eq_comap
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): Gp is the preimage of the graded-trivial isometries over k, `Gp_eq_comap` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.Gp_normal
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): Gp is normal (axiom Gp_normal), `Gp_normal` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.Gp_res
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): the residue map of an element of Gp is trivial (axiom Gp_res), `Gp_res` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.Gp_grade
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): an element of Gp fixes every graded class over k (axiom Gp_grade), `Gp_grade` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.Gp_trans
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): under the standing hypotheses, two classes over k with the same grade differ by an element of Gp (axiom Gp_trans), `Gp_trans` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.BallTube.noBall
       kind: definition
       status: proved
