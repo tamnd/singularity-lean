@@ -114310,6 +114310,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (ii): the residue of the Taylor map sends the residue of u_i to C of that residue plus the reduction of the base series base i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.taylor_of_mem_P₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (ii): the Taylor map of a tangent setting is constant on the perfect field P0. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Dimension.relRank
       kind: definition
       status: proved
