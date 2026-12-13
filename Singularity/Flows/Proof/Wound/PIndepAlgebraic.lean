@@ -81,12 +81,12 @@ theorem algebraicIndependent_of_linearIndependent_frobenius (k₀ : Subfield K)
       rw [mul_left_comm, ← Finset.prod_pow, ← Finset.prod_mul_distrib]
       congr 1
       refine Finset.prod_congr rfl fun i _ => ?_
-      rw [← pow_mul, ← pow_add, mul_comm (quot p m i) p, quot_digit]
+      rw [← pow_mul, ← pow_add, mul_comm (quot p m i) p, add_comm, quot_digit]
     conv_lhs => rw [f.as_sum, map_sum]
     rw [← Finset.sum_fiberwise f.support (digit p)]
     refine Finset.sum_congr rfl fun α _ => ?_
     simp only [g, map_sum]
-    rw [← sum_pow_char, Finset.mul_sum]
+    rw [sum_pow_char, Finset.mul_sum]
     refine Finset.sum_congr rfl fun m hm => ?_
     rw [← (Finset.mem_filter.1 hm).2, hterm]
   have hg : ∀ α, aeval u (g α) = 0 := fun α =>
@@ -113,9 +113,10 @@ theorem algebraicIndependent_of_linearIndependent_frobenius (k₀ : Subfield K)
     rw [hg0 (digit p m)]
     rfl
   simp only [g, coeff_sum, coeff_monomial] at hc
-  rw [Finset.sum_eq_single m (fun m' hm' hne => if_neg fun h =>
-      hne (eq_of_quot_digit h ((Finset.mem_filter.1 hm').2.trans rfl)))
-    (fun h => (h (Finset.mem_filter.2 ⟨mem_support_iff.2 hm, rfl⟩)).elim), if_pos rfl] at hc
+  have hmem : m ∈ f.support.filter fun x => digit p x = digit p m :=
+    Finset.mem_filter.2 ⟨mem_support_iff.2 hm, rfl⟩
+  rw [Finset.sum_eq_single_of_mem m hmem fun m' hm' hne => ite_eq_right_iff.2 fun h =>
+      (hne (eq_of_quot_digit h (Finset.mem_filter.1 hm').2)).elim, if_pos rfl] at hc
   exact hm ((frobeniusEquiv k₀ p).symm.map_eq_zero_iff.1 hc)
 
 end Singularity
