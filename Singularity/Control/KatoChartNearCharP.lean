@@ -26,6 +26,7 @@ hypothesis. This file states them with no such hypothesis, by passing `katoChart
   Proposition 9.3.5(1) near a log regular point, and on a scheme that is log regular everywhere.
 * `exists_taylorIdeal_logRegularLocus_charP`: Proposition 9.3.5(1), the Taylor ideal sheaf on
   the log regular locus.
+* `exists_taylorIdealLE_logRegularLocus_charP`: the same in degree at most `N`.
 * `taylorIdealSheaf_of_finiteType_charP`: Proposition 9.3.5(1) with the extension from the proof
   of Proposition 9.3.5(2), on every normalized blowup.
 * `exists_isStepAt_of_finiteType_charP`: Proposition 9.3.5(1) and (2), the step.
@@ -109,6 +110,26 @@ theorem exists_taylorIdeal_logRegularLocus_charP {p : ℕ} [Fact p.Prime] (k : T
         ∀ τ, IsLogTaylorMap C b τ →
           stalkIdeal T z = taylorCoeffIdeal τ (stalkIdeal (J.comap U.ι) z) :=
   exists_taylorIdeal_logRegularLocus (katoChartNear p) k hk f hd hn π J
+
+/-- **Proposition 9.3.5(1)** of Volume 10 in degree at most `N`, with no hypothesis. Let `Z` be
+a Noetherian normal scheme of finite type over an F-finite field `k` of characteristic `p`, `π`
+an ideal sheaf on `Z` and `U` the log regular locus of `Z` for `π`. For every ideal sheaf `J`
+there is an ideal sheaf on `U` whose stalk at every `z ∈ U` is `Tc^{≤N}_{𝒪_{Z,z}}(J)`, for every
+log chart, every choice of lifts of an absolute `p`-basis of the residue field and every log
+Taylor map. This is `exists_taylorIdealLE_logRegularLocus` with Appendix A.3.2 proved
+(`katoChartNear`). -/
+theorem exists_taylorIdealLE_logRegularLocus_charP {p : ℕ} [Fact p.Prime] (k : Type u)
+    [Field k] [CharP k p] (hk : IsFFiniteField k p) {Z : Scheme.{u}} [IsNoetherian Z]
+    (f : Z ⟶ Spec (.of k)) [LocallyOfFiniteType f] (hd : ∀ x : Z, IsDomain (Z.presheaf.stalk x))
+    (hn : ∀ x : Z, IsIntegrallyClosed (Z.presheaf.stalk x)) (π J : Z.IdealSheafData) (N : ℕ) :
+    ∃ U : Z.Opens, (U : Set Z) = logRegularLocus π ∧ ∃ T : U.toScheme.IdealSheafData,
+      ∀ (z : U.toScheme) (C : LogChart (U.toScheme.presheaf.stalk z) (stalkIdeal (π.comap U.ι) z))
+        (n : ℕ) (b : Fin n → U.toScheme.presheaf.stalk z),
+        (∃ _ : ExpChar (ResidueField (U.toScheme.presheaf.stalk z)) p,
+          IsAbsolutePBasis p (fun m => residue _ (b m))) →
+        ∀ τ, IsLogTaylorMap C b τ →
+          stalkIdeal T z = taylorCoeffIdealLE τ (stalkIdeal (J.comap U.ι) z) N :=
+  exists_taylorIdealLE_logRegularLocus (katoChartNear p) k hk f hd hn π J N
 
 /-- **Proposition 9.3.5(1)** of Volume 10 with the extension `𝔗₀` from the proof of
 Proposition 9.3.5(2), with no hypothesis: for a Noetherian scheme `X` of finite type over an
