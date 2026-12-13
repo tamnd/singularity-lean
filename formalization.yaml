@@ -111041,6 +111041,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q4b) of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, for a unit polydisc automorphism tau and coordinates V vanishing at the origin with tau* V a0 = V a0 + pi, 0 < |pi| < 1, and tau* V b = V b for b different from a0, a bounded series f is fixed by tau if and only if f = g(W) for the Artin-Schreier family W and a bounded series g, and then g has the sup norm of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_det_linear_compFamily_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6a) of the plan for the proof of Statement F. For integral families delta and delta prime over a spherically complete field, with the constant terms of delta in the open unit disc, the determinant of the linear part of delta prime o delta differs from the product of the determinants of the linear parts of delta prime and delta by an element of absolute value less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.subst_artinSchreierSubst_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6a) of the plan for the proof of Statement F. For coordinates V of the closed unit polydisc vanishing at the origin and |pi| < 1, substitution into the Artin-Schreier family W is injective on bounded series, since it keeps sup norms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.comp_compFamily_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6a) of the plan for the proof of Statement F. If the automorphisms delta 1 and delta 2 of the closed unit polydisc descend through the Artin-Schreier family W to delta bar 1 and delta bar 2, so W o delta i = delta bar i (W), then delta 2 o delta 1 descends to delta bar 2 o delta bar 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_descend
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6a) of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, with tau, V, a0 and pi as in invariant_iff_of_orderP and the Artin-Schreier family W, an automorphism delta of the closed unit polydisc that has an inverse automorphism and commutes with tau descends through W: there is an automorphism delta bar of the closed unit polydisc with W o delta = delta bar (W). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.valuation_prod_sub_prod_le
       kind: theorem
       status: proved
