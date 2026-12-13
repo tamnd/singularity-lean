@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.FieldTheory.Separable
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Topology.Clopen
-import Mathlib.Topology.Instances.NNReal.Defs
+import Mathlib.Topology.Instances.NNReal.Lemmas
 
 /-!
 # The separable locus of a tensor spectrum
