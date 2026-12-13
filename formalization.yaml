@@ -104250,6 +104250,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): the push is isometric: if the constant coefficient of ψ is the identity and |coeff_e ψ(f)| r^e ≤ |f| for all f and e, then |Q_X(f)| = |f| for every f in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_mvPush_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T3 (a Gauss tuple over the push): for a Gauss tuple w of radii s over L, the value Σ_d Q_X(G_d) w^d of a polynomial G over L under the push is at most the Gauss norm ‖G‖_s, since the push is isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.gaussNorm_le_absVal_eval₂_mvPush_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T3 (a Gauss tuple over the push): for a Gauss tuple w of radii s over L with X_i = w_{j(i)} and s_{j(i)} = r_i, and a polynomial G with coefficients in R, ‖G‖_s ≤ |Σ_d Q_X(G_d) w^d|; the realizations are truncated to a finite set of multi-indices, the head is the value at w of a polynomial H, and the coefficient of H at a maximizer of least total degree has the absolute value of G there. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_mvPush
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T3 (a Gauss tuple over the push): a Gauss tuple w of radii s over L with X_i = w_{j(i)} and s_{j(i)} = r_i stays a Gauss tuple over the image of the push, |Σ_d Q_X(G_d) w^d| = ‖G‖_s for every polynomial G over L; the denominators of G are cleared into R. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.realizeTerm
       kind: definition
       status: proved
