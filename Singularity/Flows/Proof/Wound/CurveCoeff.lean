@@ -57,7 +57,7 @@ theorem coeffMatrix_injective {γ δ : Matrix (Fin m) (Fin m) R[X]}
 theorem coeffMatrix_zero_eq (γ : Matrix (Fin m) (Fin m) R[X]) :
     coeffMatrix γ 0 = γ.map constantCoeff := by
   ext a l
-  simp [coeff_zero_eq_constantCoeff]
+  simp
 
 theorem coeffMatrix_one_zero : coeffMatrix (1 : Matrix (Fin m) (Fin m) R[X]) 0 = 1 := by
   ext a l
@@ -66,7 +66,7 @@ theorem coeffMatrix_one_zero : coeffMatrix (1 : Matrix (Fin m) (Fin m) R[X]) 0 =
 theorem coeffMatrix_one_of_ne_zero {i : ℕ} (hi : i ≠ 0) :
     coeffMatrix (1 : Matrix (Fin m) (Fin m) R[X]) i = 0 := by
   ext a l
-  by_cases h : a = l <;> simp [Matrix.one_apply, h, coeff_one, hi, Ne.symm hi]
+  by_cases h : a = l <;> simp [h, coeff_one, hi]
 
 theorem coeffMatrix_add (γ δ : Matrix (Fin m) (Fin m) R[X]) (i : ℕ) :
     coeffMatrix (γ + δ) i = coeffMatrix γ i + coeffMatrix δ i := by
@@ -209,7 +209,7 @@ theorem eq_map_expand_of_coeffMatrix {p : ℕ} (hp : p ≠ 0) {γ : Matrix (Fin 
     coeff_contract hp]
   split_ifs with hn
   · rw [Nat.div_mul_cancel hn]
-  · simpa using (congrArg (fun M => M a l) (h n hn)).symm
+  · simpa using congrArg (fun M => M a l) (h n hn)
 
 theorem coeffMatrix_contract {p : ℕ} (hp : p ≠ 0) (γ : Matrix (Fin m) (Fin m) R[X]) (n : ℕ) :
     coeffMatrix (γ.map (contract p)) n = coeffMatrix γ (n * p) := by
