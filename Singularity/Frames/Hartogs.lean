@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Frames.Hartogs.Defs
 import Singularity.Frames.Hartogs.Preserve
+import Singularity.Frames.Hartogs.Substitution
 
 /-!
 # Hartogs descent for flows
@@ -13,4 +14,5 @@ This folder proves step (G19) of item PC.7f of the plan for Statement P (issue #
 ## Main results
 
 * `Singularity.Hartogs.preserves_of_hartogs`: step (G19a), Hartogs preservation.
+* `Singularity.Hartogs.doubleExpand_eq_subst_commuteSubst`: step (G19c), the double expansion of `α` then `φ` is that of `φ` then `α` after an explicit substitution of the variables of `φ`.
 -/
