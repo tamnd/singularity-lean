@@ -6247,6 +6247,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. Proof of the input TowersAndMonicBases of the bound on wound transporters.'
+    - name: Singularity.Wound.IsBand
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the matrix N has band r: its entry at (a, l) vanishes whenever a < l + r.'
+    - name: Singularity.Wound.IsBand.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the product of matrices of bands r and s has band r + s.'
+    - name: Singularity.Wound.HasLevel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the matrix g has level r: g - 1 has band r. Level 1 is lower unitriangularity.'
+    - name: Singularity.Wound.hasLevel_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a matrix has level 1 exactly when it is lower unitriangular.'
+    - name: Singularity.Wound.HasLevel.mul_sub_one_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for g and h of level r, the entries of gh - 1 agree with those of (g - 1) + (h - 1) at positions (a, l) with a < l + 2r.'
+    - name: Singularity.Wound.HasLevel.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the product of matrices of level r has level r.'
+    - name: Singularity.Wound.HasLevel.inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for r at least 1, the inverse of a matrix of level r has level r.'
+    - name: Singularity.Wound.HasLevel.inv_sub_one_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for g of level r at least 1, the entries of the inverse of g minus 1 are the negatives of those of g - 1 at positions (a, l) with a < l + 2r.'
+    - name: Singularity.Wound.HasLevel.conj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): conjugation by lower triangular matrices B and A with BA = 1 preserves level r.'
+    - name: Singularity.Wound.levelKey_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the key order on positions: if b is at most a, l is at most c and (b, c) differs from (a, l), then the key of (b, c) is below the key of (a, l).'
+    - name: Singularity.Wound.lowerTriangular_mul_mul_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for lower triangular A and B and a matrix N that vanishes at positions below (a, l) in the key order, the entry of A N B at (a, l) is A(a, a) N(a, l) B(l, l). This is the source of the twist factor of the canonical curve.'
+    - name: Singularity.Wound.Carries
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the matrix A carries the span of J under T2 into the span of J under T1: the linear substitution by A sends every element of spanMap T2 J into spanMap T1 J.'
+    - name: Singularity.Wound.carries_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a matrix carries the span of J when it carries the generators.'
+    - name: Singularity.Wound.Carries.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): carrying composes: if A carries from T2 to T1 and B from T3 to T2, then B A carries from T3 to T1.'
+    - name: Singularity.Wound.Stabilizes.conj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): conjugating a stabiliser of the span of J under T2 by carrying matrices gives a stabiliser of the span of J under T1.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
