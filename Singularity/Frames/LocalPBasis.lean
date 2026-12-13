@@ -243,6 +243,7 @@ theorem exists_basicOpen_frobeniusAdjoin_stalk (hk : IsFFiniteField k p) (V : A.
   have hf : IsLocalization.mk' (A.X.presheaf.stalk z) a v =
       (↑u⁻¹ : A.X.presheaf.stalk z) ^ p * G (t ^ p * (a * (v : Γ(A.X, V)) ^ (p - 1))) := by
     rw [← he, ← mul_assoc, ← mul_pow, Units.inv_mul, one_pow, one_mul]
+  dsimp only
   rw [hf]
   exact mem_frobeniusAdjoin.1 (pow_mul_mem_frobeniusAdjoin p _
     (map_mem_frobeniusAdjoin p G (mem_frobeniusColon.1 htI _)))
@@ -261,13 +262,13 @@ theorem StableOpen.exists_isLocalPBasis_basicOpen (hk : IsFFiniteField k p) (W :
         (sectionsToFunctionField (W.chart x hx : A.X.Opens) x (W.mem_chart x hx) (r i)) := by
   obtain ⟨t, ht, hxt, hloc⟩ := exists_basicOpen_frobeniusAdjoin_stalk hk (W.chart x hx)
     (W.mem_chart x hx) (W.graded x hx) r hr hbasis
-  refine ⟨t, ht, hxt, fun z => ?_⟩
+  refine ⟨t, ht, hxt, fun (z : (W.basicOpen hx t ht hxt).U.toScheme) => ?_⟩
   have hz : (W.basicOpen hx t ht hxt).U.ι z ∈ A.X.basicOpen t := (W.basicOpen hx t ht hxt).ι_mem z
   have hzV := A.X.basicOpen_le t hz
   refine ⟨fun i => ((W.basicOpen hx t ht hxt).U.ι.stalkMap z).hom
     ((A.X.presheaf.germ _ _ hzV).hom (r i)), fun i => ?_, fun f => ?_⟩
-  · rw [← (W.basicOpen hx t ht hxt).fieldEquiv_algebraMap,
-      sectionsToFunctionField_eq_of_mem _ (W.mem_chart x hx) hzV]
+  · refine ((W.basicOpen hx t ht hxt).fieldEquiv_algebraMap z _).symm.trans ?_
+    rw [sectionsToFunctionField_eq_of_mem _ (W.mem_chart x hx) hzV]
     rfl
   · obtain ⟨f', rfl⟩ :=
       (ConcreteCategory.bijective_of_isIso ((W.basicOpen hx t ht hxt).U.ι.stalkMap z)).2 f
