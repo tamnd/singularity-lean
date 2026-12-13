@@ -583,6 +583,7 @@ import Singularity.Frames.ClassChartDS
 import Singularity.Frames.CubeGaussSeriesNorm
 import Singularity.Frames.CubeCriterionB
 import Singularity.Frames.PBasisAdjoin
+import Singularity.Frames.CubeCriterionBRadius
 
 /-!
 # The main line
