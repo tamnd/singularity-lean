@@ -100698,6 +100698,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2e-2). Membership in the generic conjugate subgroup: for some length, the iterated commutators of the generic conjugate subgroup of the additive move with the one of the moves that keep the graded data are central and additive in the first slot, at every class, and the first subgroup is not inside that term of the upper central series. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.genericConjugateSubgroup_singleton_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Commutator shapes: the generic conjugate subgroup of the additive move lies in the one of all the moves that keep the graded data. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsCommutatorShape
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Commutator shapes: a commutator shape of depth `j`: at every class and for generic block constants, the loop of the instantiated shape is an iterated commutator of an additive family in the generic conjugate subgroup of the additive move with `j` elements of the one of the moves that keep the graded data. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.HasNontrivialLoop
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Commutator shapes: at every class and for generic block constants, some value of the parameter gives a nontrivial loop. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalLoop.commutator
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Commutator shapes: the commutator of two legal loops is the legal loop of the inverses of the two words followed by the two words. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.isLegalLoop_commutatorShape
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Commutator shapes: the commutator shape along a move, instantiated, gives the commutator of the loop of the shape with a generic conjugate loop of the move. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.isCommutatorShape_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Commutator shapes: the conjugate shape of the additive letter is a commutator shape of depth `0`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.isCommutatorShape_commutatorShape_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Commutator shapes: the commutator shape along a move that keeps the graded data raises the depth by one. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.isCommutatorShape_conjugateShape
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Commutator shapes: conjugating a commutator shape with nontrivial loops keeps its depth and its nontrivial loops. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.hasNontrivialLoop_of_ne_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Commutator shapes: one nontrivial loop at one class, for generic block constants, gives nontrivial loops at every class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.isCommutatorShape_and_hasNontrivialLoop_reindex
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Commutator shapes: renaming the block constants along a bijection keeps the depth and the nontrivial loops. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.coe_adjoin_subset_closure
       kind: theorem
       status: proved
