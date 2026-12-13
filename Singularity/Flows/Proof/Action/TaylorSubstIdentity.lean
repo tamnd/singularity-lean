@@ -46,6 +46,7 @@ absolute value at most `ρ |y|`.
   with the same constant terms agree on elements with all `p^e`-th roots.
 * `Singularity.Model.StartData.valuation_coeff_taylorSubst_le`: the bound B2.
 * `Singularity.Model.StartData.κ_lastBase`: `κ(η(t_j)) = η(t_j) - λ b₀`.
+* `Singularity.Model.StartData.exists_taylorSubst_eq`: the identity R with the bound.
 -/
 
 open MvPowerSeries NNReal
@@ -207,6 +208,141 @@ theorem κ_lastBase (x : Y.T.K') (hx : (x : P) = η (lastBase t hj)) :
   rw [PowerSeries.coeff_mk, L.ψ_last x hx]
   rcases m with _ | _ | m <;>
     simp [PowerSeries.coeff_C, PowerSeries.coeff_X, PowerSeries.coeff_C_mul, pow_succ]
+
+variable (Z)
+
+/-- **(R) The Taylor substitution identity, with the bound B2.** Let `ψ : A₀ → E[[T]]` be a ring
+map on a subring `A₀ ⊆ N` containing `κ(K')` and `η(K)`, in which the ring they generate is dense,
+with constant terms the identity and coefficients of absolute value at most that of the argument.
+If on the model field `M` it is the substitution of arcs `τ_l` in the first `n` variables, with
+coefficients of absolute value at most `ρ ≤ 1`, and the coefficients of positive index of `ψ(b₀)`
+are at most `ρ`, then `ψ` is the Taylor substitution of arcs `a` extending `τ`, with coefficients
+at most `ρ`, and the coefficients of positive index of `ψ(y)` are at most `ρ |y|`. -/
+theorem exists_taylorSubst_eq [hp : Fact p.Prime] [CharP K p] [CharP P p] [CharP Y.P₀ p]
+    [PerfectRing Y.P₀ p] {v : Valuation K ℝ≥0} {s : ℕ} (hS : StateFrame k p v t s)
+    {A₀ : Subring Z.E.Q} (hA₀ : ∀ y ∈ A₀, y ∈ Z.N) (hκ : ∀ x, Z.κ x ∈ A₀)
+    (hη : ∀ h, Z.E.i (η h) ∈ A₀)
+    (hd : ∀ y : A₀, ∀ ε : ℝ≥0, 0 < ε → ∃ z ∈ Subring.closure (Set.range (fun x =>
+      (⟨Z.κ x, hκ x⟩ : A₀)) ∪ Set.range (fun h => (⟨Z.E.i (η h), hη h⟩ : A₀))),
+      Z.E.val ((y : Z.E.Q) - z) < ε)
+    (ψ : A₀ →+* PowerSeries Z.E.Q) (hψ0 : ∀ y, PowerSeries.constantCoeff (ψ y) = y)
+    (hψ1 : ∀ y m, Z.E.val (PowerSeries.coeff m (ψ y)) ≤ Z.E.val (y : Z.E.Q))
+    {τ : Fin n → PowerSeries Z.E.Q} (hτ0 : ∀ l, PowerSeries.constantCoeff (τ l) = 0)
+    {ρ : ℝ≥0} (hρ : ρ ≤ 1) (hτρ : ∀ l m, Z.E.val (PowerSeries.coeff m (τ l)) ≤ ρ)
+    (hT : ∀ h ∈ Y.S.M, ψ ⟨Z.E.i (η h), hη h⟩ =
+      subst (Sum.elim τ 0) (Z.taylor ⟨Z.E.i (η h), hA₀ _ (hη h)⟩))
+    (hb : ∀ y : A₀, (y : Z.E.Q) = Z.b₀ → ∀ m, 0 < m → Z.E.val (PowerSeries.coeff m (ψ y)) ≤ ρ) :
+    ∃ (a : Fin n ⊕ Fin 1 → PowerSeries Z.E.Q) (ha : ∀ r, PowerSeries.constantCoeff (a r) = 0),
+      (∀ l, a (Sum.inl l) = τ l) ∧ (∀ r m, Z.E.val (PowerSeries.coeff m (a r)) ≤ ρ) ∧
+      (∀ y : A₀, ψ y = Z.taylorSubst a ha ⟨y, hA₀ _ y.2⟩) ∧
+      ∀ y : A₀, ∀ m, 0 < m → Z.E.val (PowerSeries.coeff m (ψ y)) ≤ ρ * Z.E.val (y : Z.E.Q) := by
+  haveI : CharP Z.E.Q p := charP_of_injective_ringHom (Z.E.i : P →+* Z.E.Q).injective p
+  haveI : CharP Y.T.K' p := Subfield.charP Y.T.K' p
+  haveI : CharP (PowerSeries Z.E.Q) p :=
+    charP_of_injective_ringHom (PowerSeries.C_injective (R := Z.E.Q)) p
+  let κA : Y.T.K' →+* A₀ := Z.κ.codRestrict A₀ hκ
+  let lam : Y.T.K' := ⟨L.lam, Y.T.P₀_le L.lam_mem⟩
+  have hκl : Z.κ lam = Z.E.i L.lam := κ_eq_of_ψ_eq_C (L.ψ_P₀ lam L.lam_mem)
+  have hne : Z.E.i L.lam ≠ 0 := (map_ne_zero _).mpr L.lam_ne
+  have hb₀ : Z.b₀ ∈ A₀ := by
+    have h : Z.b₀ = (Z.E.i (η (lastBase t hj)) - Z.κ (Y.baseK' (Fin.last j))) * Z.κ lam⁻¹ := by
+      rw [Z.κ_lastBase _ rfl, map_inv₀, hκl, sub_sub_cancel, mul_comm (Z.E.i L.lam),
+        mul_inv_cancel_right₀ hne]
+    rw [h]
+    exact A₀.mul_mem (A₀.sub_mem (hη _) (hκ _)) (hκ _)
+  set a : Fin n ⊕ Fin 1 → PowerSeries Z.E.Q :=
+    Sum.elim τ fun _ => ψ ⟨Z.b₀, hb₀⟩ - PowerSeries.C Z.b₀ with ha_def
+  have ha : ∀ r, PowerSeries.constantCoeff (a r) = 0 := by
+    rintro (l | i)
+    · exact hτ0 l
+    · rw [ha_def, Sum.elim_inr, map_sub, hψ0, PowerSeries.constantCoeff_C, sub_self]
+  have haρ : ∀ r m, Z.E.val (PowerSeries.coeff m (a r)) ≤ ρ := by
+    rintro (l | i) m
+    · exact hτρ l m
+    · rcases Nat.eq_zero_or_pos m with rfl | hm
+      · rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, ha, map_zero]
+        exact zero_le'
+      · rw [ha_def, Sum.elim_inr, map_sub, PowerSeries.coeff_C, if_neg hm.ne', sub_zero]
+        exact hb _ rfl m hm
+  let β : A₀ →+* PowerSeries Z.E.Q :=
+    (Z.taylorSubst a ha).comp (A₀.subtype.codRestrict Z.N fun y => hA₀ _ y.2)
+  have hβ : ∀ y, β y = Z.taylorSubst a ha ⟨y, hA₀ _ y.2⟩ := fun _ => rfl
+  have hτ0' : ∀ r, PowerSeries.constantCoeff (Sum.elim τ (0 : Fin 1 → PowerSeries Z.E.Q) r) = 0 := by
+    rintro (l | i)
+    exacts [hτ0 l, map_zero _]
+  -- R1: the identity on `η(K)`, from `M` by Frobenius.
+  have R1 : ∀ h, ψ ⟨Z.E.i (η h), hη h⟩ = β ⟨Z.E.i (η h), hη h⟩ := by
+    intro h
+    have hpow : (⟨Z.E.i (η h), hη h⟩ : A₀) ^ p ^ Y.S.a =
+        ⟨Z.E.i (η (h ^ p ^ Y.S.a)), hη _⟩ := Subtype.ext (by simp only [SubmonoidClass.coe_pow,
+          map_pow])
+    have h1 : ψ (⟨Z.E.i (η h), hη h⟩ ^ p ^ Y.S.a) = subst (Sum.elim τ 0)
+        (Z.taylor ⟨Z.E.i (η (h ^ p ^ Y.S.a)), hA₀ _ (hη _)⟩) := by
+      rw [hpow]
+      exact hT _ (Y.S.pow_mem h)
+    have h2 : β (⟨Z.E.i (η h), hη h⟩ ^ p ^ Y.S.a) =
+        subst a (Z.taylor ⟨Z.E.i (η (h ^ p ^ Y.S.a)), hA₀ _ (hη _)⟩) := by
+      rw [hpow]
+      exact Z.taylorSubst_apply ha _
+    have h3 := Z.subst_taylor_KK_congr hτ0' ha (fun _ => rfl)
+      ⟨η (h ^ p ^ Y.S.a), Y.T.map_mem_KK _⟩ (hA₀ _ (hη _))
+    have key : (ψ ⟨Z.E.i (η h), hη h⟩ - β ⟨Z.E.i (η h), hη h⟩) ^ p ^ Y.S.a = 0 := by
+      rw [sub_pow_char_pow, ← map_pow, ← map_pow, h1, h2]
+      exact sub_eq_zero.mpr h3
+    exact sub_eq_zero.mp (IsNilpotent.eq_zero ⟨_, key⟩)
+  -- R1': the identity at the start point.
+  have R1' : ψ ⟨Z.b₀, hb₀⟩ = β ⟨Z.b₀, hb₀⟩ := by
+    have hs := hasSubst_of_constantCoeff_zero (a := a) ha
+    rw [hβ, taylorSubst_apply]
+    change _ = subst a (Z.taylor ⟨Z.b₀, hA₀ _ hb₀⟩)
+    rw [Z.taylor_b₀, subst_add hs, subst_C, subst_X hs, ha_def, Sum.elim_inr]
+    exact (add_sub_cancel _ _).symm
+  -- R2: the identity on `κ(K')`, from the `p`-basis `η(t_m)`, `m ≤ j`.
+  have h0 : ∀ x, PowerSeries.constantCoeff (ψ (κA x)) =
+      PowerSeries.constantCoeff (β (κA x)) := fun x => by
+    rw [hψ0, hβ, constantCoeff_taylorSubst]
+  have hlam : ψ (κA lam) = β (κA lam) := by
+    refine ringHom_apply_eq_of_forall_exists_pow_eq (α := ψ.comp κA) (β := β.comp κA) h0
+      fun e => ?_
+    obtain ⟨μ, hμ, hμe⟩ : ∃ μ ∈ Y.T.P₀, μ ^ p ^ e = L.lam := by
+      induction e with
+      | zero => exact ⟨L.lam, L.lam_mem, by rw [pow_zero, pow_one]⟩
+      | succ e ih =>
+        obtain ⟨μ, hμ, hμe⟩ := ih
+        obtain ⟨ν, hν, hνp⟩ := Y.T.exists_pow_eq μ hμ
+        exact ⟨ν, hν, by rw [pow_succ', pow_mul, hνp, hμe]⟩
+    exact ⟨⟨μ, Y.T.P₀_le hμ⟩, Subtype.ext (by simp only [SubmonoidClass.coe_pow, hμe]; rfl)⟩
+  have R2 : ψ.comp κA = β.comp κA := by
+    refine (Y.isRingPBasis_baseK' hS).ringHom_powerSeries_ext h0 fun m => ?_
+    refine Fin.lastCases ?_ (fun m => ?_) m
+    · have hx : κA (Y.baseK' (Fin.last j)) =
+          ⟨Z.E.i (η (lastBase t hj)), hη _⟩ - κA lam * ⟨Z.b₀, hb₀⟩ := Subtype.ext (by
+        change Z.κ _ = Z.E.i (η (lastBase t hj)) - Z.κ lam * Z.b₀
+        rw [hκl]
+        exact Z.κ_lastBase _ rfl)
+      change ψ (κA _) = β (κA _)
+      rw [hx, map_sub, map_sub, map_mul, map_mul, R1, R1', hlam]
+    · have hmem : t (Fin.castLE hj m.castSucc) ∈ baseField k t j :=
+        IntermediateField.subset_adjoin _ _ ⟨_, m.isLt, rfl⟩
+      have hx : κA (Y.baseK' m.castSucc) = ⟨Z.E.i (η (t (Fin.castLE hj m.castSucc))), hη _⟩ :=
+        Subtype.ext (κ_eq_of_ψ_eq_C (L.ψ_base _ hmem _ rfl))
+      change ψ (κA _) = β (κA _)
+      rw [hx]
+      exact R1 _
+  -- R3: the identity on `A₀`, by continuity.
+  have hβ1 : ∀ y m, Z.E.val (PowerSeries.coeff m (β y)) ≤ Z.E.val (y : Z.E.Q) := fun y m => by
+    rcases Nat.eq_zero_or_pos m with rfl | hm
+    · exact le_of_eq (by rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, hβ,
+        constantCoeff_taylorSubst])
+    · exact (Z.valuation_coeff_taylorSubst_le ha hρ haρ _ hm).trans
+        (mul_le_of_le_one_left zero_le' hρ)
+  have R3 : ψ = β := ringHom_eq_of_eqOn_closure hψ1 hβ1 (by
+    rintro _ (⟨x, rfl⟩ | ⟨h, rfl⟩)
+    · exact RingHom.congr_fun R2 x
+    · exact R1 h) hd
+  refine ⟨a, ha, fun _ => rfl, haρ, fun y => RingHom.congr_fun R3 y, fun y m hm => ?_⟩
+  rw [RingHom.congr_fun R3 y]
+  exact Z.valuation_coeff_taylorSubst_le ha hρ haρ _ hm
 
 end StartData
 
