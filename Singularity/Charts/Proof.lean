@@ -13,6 +13,7 @@ import Singularity.Charts.Proof.FlowFamilyLaw
 import Singularity.Charts.Proof.FormalFlow
 import Singularity.Charts.Proof.FormalFlowExtension
 import Singularity.Charts.Proof.HenselRoots
+import Singularity.Charts.Proof.EtaleHenselRoot
 import Singularity.Charts.Proof.RadiusProperties
 import Singularity.Charts.Proof.Visibility
 import Singularity.Charts.Proof.RescaledIntegral
@@ -158,9 +159,11 @@ import Singularity.Charts.Proof.EtaleIdentity
 import Singularity.Charts.Proof.ThetaInterface
 import Singularity.Charts.Proof.ThetaStart
 import Singularity.Charts.Proof.ThetaTower
+import Singularity.Charts.Proof.ThetaExpansion
 import Singularity.Charts.Proof.ThetaWindow
 import Singularity.Charts.Proof.ChartNormal
 import Singularity.Charts.Proof.BallStable
+import Singularity.Charts.Proof.LooseRadius
 
 /-!
 # The proof of Statement C
@@ -178,6 +181,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.FlowFamilyLaw`: the group law of realized flows. For `|b'|, |b''| ≤ ρ` on a ball of realization, applying `Q_{b'}` coefficientwise to `Q_{b''}(f)`, or through an isometric automorphism of `Ω` that agrees with `Q_{b'}` on `L` and fixes `b''`, gives `Q_{b'' + b' + c b'' b'}(f)`.
 * `Singularity.Charts.Proof.FormalFlow`: formal flows, the class of maps `L → L⟦X⟧` that the induction carries in place of coordinate translations, and their radius.
 * `Singularity.Charts.Proof.FormalFlowExtension`: the unique extension of a formal flow of `L` to `L(a)` that fixes an algebraically independent tuple `a`, with the radius of the flow along a Gauss tuple, and the transport of formal flows along isometric isomorphisms.
+* `Singularity.Charts.Proof.EtaleHenselRoot`: the values of a ring hom of absolute value at most `1` from an étale algebra are rational functions of one Hensel root over the base (a standard étale presentation at the pullback of the open unit ball), so they lie in every Hensel closed ring that contains the base and meets each value modulo the open unit ball.
 * `Singularity.Charts.Proof.HenselRoots`: Hensel closed rings contain the roots of absolute value at most `1` of polynomials with a simple root over them, each element of the henselization of a field `F` lies in the Hensel closure of finitely many elements of `F ∩ O`, and the Hensel closure of `F ∩ O` is `F^h ∩ O`.
 * `Singularity.Charts.Proof.RadiusProperties`: the radius of a formal flow as a maximum, its invariance under isometric transport, its semicontinuity under transport that keeps finitely many absolute values, and its behaviour under a Gauss extension.
 * `Singularity.Charts.Proof.Visibility`: clause (3c) of a solution of Statement C from a witness of tightness in the chart ring of absolute value `1` or among the monomial coordinates, the reduction of an arbitrary witness to one of these for a monomial chart with no non-monomial coordinates, and the passage of tightness to the extension that fixes the new variables.
@@ -323,7 +327,9 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.ThetaInterface`: points and letters for route Θ. A point of `L` is a ring hom `L →+* Ω`; `PointNear` is relative nearness of two points with an explicit constant, `LetterMoves` is the action of a letter on points through `Moves`, `coeffEquiv` is the coefficientwise action of an automorphism of `κ` on `Ω`, and `IsCoeffBase` is an algebraically closed subfield of `κ` that holds every coefficient of `L` and of `a`.
 * `Singularity.Charts.Proof.ThetaStart`: start data and the normal action of route Θ. `IsStartData` is the output of Θ1: a formal flow `F` with positive radius, its start family, three new variables Gauss with radii `r(F)`, `c`, `c` where no positive power of `c` is an integer power of `r(F)`, and the start datum `Datum.withStart`. `IsNormalActionθ` is the output of Θ2, the normal action (L1) in the correspondence form. `StartFamilyStep`, `StartReductionStep` and `NormalActionStep` state the pieces.
 * `Singularity.Charts.Proof.ThetaTower`: Henselian formulas and the chart tower of route Θ. `HenselianFormθ` gives exact formulas of a normal action on patches, each a ring hom into the patch ring of its denominator, with good sets that cover the unit polydisc over local contractions and agree with the action over isometric points. `HenselianFormθ₁` adds the block constants and condition X1. `ChartTowerθ` evaluates the Henselian chart ring at parameters of norm up to `ρ > 1`. `ExactFormulasStep`, `DominatingChartExtension` and `ChartTowerStep` state the pieces.
+* `Singularity.Charts.Proof.ThetaExpansion`: expansions of the chart tower at Gauss points (item Θ4-b2 of route Θ). At a Gauss tuple `s` of common radius `t` over `F`, a convergent sum of terms `b_n s^n` with coefficients in the closure of `F` has every term at most its absolute value, and a nonzero sum has the absolute value of one term; when `|b_0|` is smaller and `-log t` is off the rational span of the values of `F`, its value is off that span. A Gauss tuple of radius `1` keeps the span. `ChartTowerθ.HasExpansion` asks for such an expansion of the tower values.
 * `Singularity.Charts.Proof.ThetaWindow`: the window of the start datum of route Θ. For `0 < r < 1` some `c ∈ (0, 1)` has no positive power equal to an integer power of `r`; then the values `r ^ m c ^ n` meet every interval `(ρ', 1)`, so the field of the start datum has an element `ν` with `ρ' < |ν| < 1`.
 * `Singularity.Charts.Proof.ChartNormal`: normality of chart rings (item R1b of route Θ). The ring `R` of a regular local or monomial chart of `L` is integrally closed, also as a subring of `Ω`; `L` is its field of fractions, so an element of `L` integral over `R` lies in `R`; and for a finite Gauss tuple `a` over `L` the ring `R[a]` is integrally closed, as a polynomial ring over `R` once the entries of radius `0` are dropped.
 * `Singularity.Charts.Proof.BallStable`: ball points and stable flows (item L5-2 of the ball-map descent). A flow stable at a chart moves each monomial `μ` by a unit `g(μ) / μ` of `H(C, a)`, so a ball point `π` of `H(C, a)` has `|π(g μ)| = |μ|` and `|π(g m)| ≤ |μ|` when `m / μ ∈ R`. Ball points pass to monomial coordinate changes and restrict from a toric refinement, and an isometric flow that fixes `a` and maps the generators into `H(C, a)` maps the model of `C` into `H(C, a)`.
+* `Singularity.Charts.Proof.LooseRadius`: the radius of a visible loose translation (item E1-R of Statement C). A translation that is norm-nonincreasing but not tight at `ρ` stays so after extension to `L(u)` along a Gauss tuple `u` that it fixes, since the strict bound holds on polynomials in `u` by the Gauss maximum and passes to quotients by the Leibniz formula. So a solution in which it is visible has `ρ < c`.
 -/

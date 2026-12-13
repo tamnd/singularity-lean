@@ -158,6 +158,7 @@ import Singularity.Frames.TorusInvariance
 import Singularity.Frames.StableDescent
 import Singularity.Frames.CubeFlowSaturation
 import Singularity.Frames.CubeClosureFlows
+import Singularity.Frames.CubeCriterionA
 import Singularity.Frames.StableStepConstruction
 import Singularity.Frames.FramePatching
 import Singularity.Frames.RationalRank
@@ -491,6 +492,8 @@ import Singularity.Frames.BlowupFrame
 import Singularity.Frames.BlowupFrameCharts
 import Singularity.Frames.BlowupFrameChain
 import Singularity.Frames.BlowupFrameStable
+import Singularity.Frames.FixedBoundaryPow
+import Singularity.Frames.FixedBoundaryPowFrames
 import Singularity.Frames.MaximalExtension
 import Singularity.Frames.MaximalExtensionControl
 import Singularity.Frames.BlowupFrameGraded
@@ -579,6 +582,7 @@ import Singularity.Frames.ClassChartFrac
 import Singularity.Frames.ClassChartDS
 import Singularity.Frames.CubeGaussSeriesNorm
 import Singularity.Frames.CubeCriterionB
+import Singularity.Frames.PBasisAdjoin
 
 /-!
 # The main line
