@@ -3,9 +3,11 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.Additive
+import Singularity.Charts.Letter.ChartShift
 import Singularity.Charts.Letter.Defs
 import Singularity.Charts.Letter.GaussFamily
 import Singularity.Charts.Letter.PointAction
+import Singularity.Charts.Letter.System
 
 /-!
 # The letter layer
@@ -13,6 +15,7 @@ import Singularity.Charts.Letter.PointAction
 Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and the algebra behind them.
 
 * `Singularity.Charts.Letter.Additive`: additive covers of the values of a word family, block B3.3.
+* `Singularity.Charts.Letter.ChartShift`: the chart shift that fixes an adjoined tuple, item B3.1c.
 * `Singularity.Charts.Letter.Defs`: points of a subfield over `k`, their classes and graded
   classes, and the `k`-automorphisms of `Ω` that keep the absolute value, acting on them,
   block B3.0.
@@ -20,4 +23,5 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
   move systems and equivariant extensions of shapes, block B3.0.
 * `Singularity.Charts.Letter.PointAction`: Henselian point actions and their clause predicates,
   block B3.0.
+* `Singularity.Charts.Letter.System`: the move system on the points over a field, block B3.2b.
 -/

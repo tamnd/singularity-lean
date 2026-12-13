@@ -23,7 +23,7 @@ The pieces are proved in their own files. Only what crosses their boundaries is 
 * `Charts.IsStartData`: the output of Θ1.
 * `Charts.StartFamilyStep`, `Charts.StartReductionStep`: Θ1 and the Θ1 reduction, as statements. Θ1 asks `G` to contain the isometric automorphisms of `Ω` that fix `k`.
 * `Charts.IsTwistSystem`: a twist system of additive `p`-polynomials.
-* `Charts.IsACompatible`: points of `L` that are restrictions of isometric automorphisms of `Ω` fixing `a`.
+* `Charts.IsACompatible`: points of `L` that are restrictions of isometric automorphisms of `Ω` fixing `k` and `a`.
 * `Charts.IsNormalActionθ`: the output of Θ2, the normal action in the correspondence form.
 * `Charts.NormalActionStep`: Θ2, as a statement.
 
@@ -178,9 +178,9 @@ def IsTwistSystem (p e D : ℕ) (E : Set Ω) (ψ : Fin e → MvPolynomial (Fin e
     (∀ i j, c i (Sum.inr j) 0 = if i = j then 1 else 0) ∧
     absVal (Matrix.det (Matrix.of fun i j => c i (Sum.inl j) 0)) = 1
 
-/-- The point `P` of `L` is `a`-compatible: it is the restriction of an isometric automorphism of `Ω` that fixes `a`. -/
+/-- The point `P` of `L` is `a`-compatible: it is the restriction of an isometric automorphism of `Ω` that fixes `k` and `a`. -/
 def IsACompatible (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) (P : L →+* Ω) : Prop :=
-  ∃ j : Ω ≃+* Ω, IsIsometric j ∧ (∀ f : L, j f = P f) ∧ ∀ i, j (a i) = a i
+  ∃ j : Ω ≃+* Ω, IsIsometric j ∧ FixesGround k j ∧ (∀ f : L, j f = P f) ∧ ∀ i, j (a i) = a i
 
 /-- **(L1), the correspondence form.** `Θ` acts on the points of `L` by `e` parameters and `Θi` is its inverse, both up to `ϑ`-nearness. The action is near the identity at `0`, fixes `k`, is graded trivial on the unit polydisc, and takes values in the closure of `L(a)(s)`. The element `w` is a semi-invariant, and every letter normalizes the action on points along the zeros of a twist system. Three clauses are strict rather than `ϑ`-near: nearby parameters, near identity flows and letters move each non-zero value by less than its absolute value. A fixed `ϑ` there would bound every move of the action by `ϑ`, by the maximum principle, and contradict `nontrivial`. -/
 structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω)
@@ -192,8 +192,8 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
   ϑ_lt_one : ϑ < 1
   /-- `Θi` inverts `Θ`. -/
   inverse : ∀ P s, PointNear L ϑ P (Θi (Θ P s) s)
-  /-- Exact for every isometric `g` that fixes `a`: `Θ P s` is built from formulas whose coefficients are the values of `P`, so applying `g` to `P` and to `s` applies `g` to the result. -/
-  equivariant : ∀ g : Ω ≃+* Ω, IsIsometric g → (∀ i, g (a i) = a i) → ∀ P s,
+  /-- Exact for every isometric `g` that fixes `k` and `a`: `Θ P s` is built from formulas whose coefficients are the values of `P`, so applying `g` to `P` and to `s` applies `g` to the result. -/
+  equivariant : ∀ g : Ω ≃+* Ω, IsIsometric g → FixesGround k g → (∀ i, g (a i) = a i) → ∀ P s,
     PointNear L ϑ (g.toRingHom.comp (Θ P s)) (Θ (g.toRingHom.comp P) (g ∘ s))
   /-- Nearby parameters move every value `Θ P s f ≠ 0` by less than its absolute value. -/
   near : ∀ P s s', (∀ i, absVal (s' i - s i) < 1) → ∀ f : L, Θ P s f ≠ 0 →

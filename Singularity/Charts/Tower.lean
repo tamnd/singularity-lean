@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Tower.Defs
+import Singularity.Charts.Tower.HensCharts
 import Singularity.Charts.Tower.Point
 import Singularity.Charts.Tower.Maps
 import Singularity.Charts.Tower.ActionLift
@@ -15,6 +16,7 @@ import Singularity.Charts.Tower.LiftNearOne
 This file imports the tower part of the proof of Statement C in `Singularity/Charts/Tower`.
 
 * `Singularity.Charts.Tower.Defs`: transitivity of domination, properties of charts far enough up, chart subrings, centred points, and the evaluation of polynomial systems.
+* `Singularity.Charts.Tower.HensCharts`: an element of absolute value at most `1` of the henselization of `K(b)` lies in `H(C', b)` for every monomial chart far enough up.
 * `Singularity.Charts.Tower.Point`: points of product charts, their centring tuple, their restriction to smaller charts, and the inclusion into `H(C, a)`.
 * `Singularity.Charts.Tower.Maps`: inclusions of chart subrings, restriction of points of `K` to them, and the entries of `a` and the chart coordinates in the ring of a product chart.
 * `Singularity.Charts.Tower.ActionLift`: lifts of Henselian point actions of `K` to chart rings along a monomial.
