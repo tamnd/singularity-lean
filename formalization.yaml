@@ -111617,6 +111617,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1, P4 for G(A) (Proposition 11.4.1), Criterion B: Lemma 14.8 of the reference proof, local form: if the rescaled terms of psi are at most 1 on R and at most v(z_j) on the z_i, they are at most 1 on the whole stalk. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.CriterionB.seminorm_eq_of_stalkData
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1b, P4 for G(A) (Proposition 11.4.1), Criterion B: two seminorms at most 1 on the stalk that agree on R and are positive at z_j are equal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.CriterionB.coeffSelf
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1b, P4 for G(A) (Proposition 11.4.1), Criterion B: the submonoid of elements f whose rescaled coefficients psi(f)_d all lie in f S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.CriterionB.mem_coeffSelf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1b, P4 for G(A) (Proposition 11.4.1), Criterion B: membership in coeffSelf unfolded. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.CriterionB.isUnit_mem_coeffSelf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1b, P4 for G(A) (Proposition 11.4.1), Criterion B: units lie in coeffSelf. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.CriterionB.MovesVisibly
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1b, P4 for G(A) (Proposition 11.4.1), Criterion B: psi moves the stalk visibly relative to a set B of boundary factors: some rescaled coefficient of positive degree is a unit, or a unit times an element of B; the shape of clause (3c) of Statement C (IsSolution.visible). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.CriterionB.isUnit_of_seminorm_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1b, P4 for G(A) (Proposition 11.4.1), Criterion B: at a centred point an element of value 1 is a unit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.CriterionB.ballSup_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7c.1b, P4 for G(A) (Proposition 11.4.1), Criterion B: Lemma 14.10 of the reference proof, local form: if psi is tau rescaled by v, the coefficients of psi(z_j) lie in z_j S, and psi moves the stalk visibly relative to the factors of powers of a boundary section, then for r in [0, 1] the Taylor coefficients of J = (z_i) satisfy |tau(g)_d| r^|d| <= |z_j| if and only if r <= |v|. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.isGaussTuple_gaussCoord
       kind: theorem
       status: proved
