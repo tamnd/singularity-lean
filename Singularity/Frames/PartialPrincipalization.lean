@@ -159,7 +159,8 @@ theorem mem_support_closureProduct {l : Finset A.X} {ξ' : A.X} (h : ξ' ∈ l) 
   have hle : stalkIdeal (A.closureProduct l) ξ' ≤ stalkIdeal (componentIdeal {ξ'}) ξ' := by
     rw [closureProduct, stalkIdeal_prod]
     exact Ideal.prod_le_inf.trans (Finset.inf_le h)
-  exact stalkIdeal_ne_top_iff.2 ((mem_support_componentIdeal _ ξ').2 (subset_closure rfl))
+  exact stalkIdeal_ne_top_iff.2
+    ((mem_support_componentIdeal ({ξ'} : Set A.X) ξ').2 (subset_closure (Set.mem_singleton ξ')))
     (top_le_iff.1 (htop.ge.trans hle))
 
 /-- **Partial principalization** (item P 21a). Let `φ` be a stable ideal with principal stalks, off whose support the boundary is snc, let `l` satisfy the conditions on the deeper strata, and let `ξ` be a point outside the support of `φ` and outside the closures of the points of `l`. Then a stable log resolution `g` of `φ + σ` is a partial principalization. -/
@@ -186,7 +187,7 @@ theorem IsStableLogResolution.isPartialPrincipalization {φ : A.X.IdealSheafData
     have hxs := hl.snc ξ' hξ' (g y) hx
     obtain ⟨a, ha⟩ := exists_stalkIdeal_eq_span_of_isInvertibleInverseImage_id hφi (g y)
     have hφg : IsBoundaryGen (stalkIdeal A.boundary (g y)) (stalkIdeal φ (g y)) := by
-      have hrad := stalkIdeal_le_radical_of_support_subset (I := A.boundary) hφ.2.1 (g y)
+      have hrad := OneBlowup.stalkIdeal_le_radical_of_support_subset (I := A.boundary) hφ.2.1 (g y)
       rw [ha] at hrad ⊢
       exact isBoundaryGen_span_singleton hrad
     have hσg : IsBoundaryGen (stalkIdeal A.boundary (g y)) (stalkIdeal (A.closureProduct l) (g y)) := by
@@ -227,7 +228,7 @@ theorem IsStableLogResolution.isPartialPrincipalization {φ : A.X.IdealSheafData
 /-- The wall of `φ + σ` and `σ` in a torus stable open set `O` is the locus of `O` where `φ ≤ σ`. -/
 theorem mem_wallLocus_sup_iff (O : A.StableOpen) {φ σ : A.X.IdealSheafData} {y : A.X} :
     y ∈ wallLocus O (φ ⊔ σ) σ ↔ y ∈ O.U ∧ stalkIdeal φ y ≤ stalkIdeal σ y := by
-  simp only [wallLocus, Set.mem_setOf_eq, stalkIdeal_sup, sup_eq_right]
+  simp only [wallLocus, Set.mem_ofPred_eq, stalkIdeal_sup, sup_eq_right]
 
 /-- **The localization open** (item P 21a). Let `φ` and `σ` be invariant and `z` a point of the torus stable open set `O` with `φ_z ≤ σ_z`. Then there is a homogeneous section `t` on the chart of `O` at `z`, a unit at `z`, with `φ_y ≤ σ_y` at every point `y` of its basic open set. The locus where `φ ≤ σ` is the wall of `φ + σ` and `σ`. -/
 theorem StableOpen.exists_basicOpen_stalkIdeal_le (O : A.StableOpen) {φ σ : A.X.IdealSheafData}
