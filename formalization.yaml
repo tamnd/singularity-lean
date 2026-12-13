@@ -116847,6 +116847,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b: a series with integral coefficients and sup norm below 1 reduces to 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_monomial_eq_sum_X_pow_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step Lat1: over a perfect field of characteristic p, a monomial a X^s is X^J c^(p^d) for J = s mod p^d, with c of total degree at most deg s / p^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_eq_sum_X_pow_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step Lat1: over a perfect field of characteristic p, every polynomial r in e variables is the sum over the exponents J below p^d of X^J c_J^(p^d), with every c_J of total degree at most deg r / p^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.totalDegree_aeval_le_of_totalDegree_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step Lat1: substituting polynomials of total degree at most 1 does not raise the total degree. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.dehomogenize
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step Lat1: the algebra map from polynomials in the variables of Option sigma to polynomials in the variables of sigma sending the extra variable to 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.dehomogenize_X_none
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step Lat1: dehomogenization sends the extra variable to 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.dehomogenize_rename_some
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step Lat1: dehomogenization is a left inverse of renaming along some. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.totalDegree_dehomogenize_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step Lat1: dehomogenization does not raise the total degree. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_isHomogeneous_dehomogenize_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step Lat1: a polynomial of total degree at most n is the dehomogenization of a homogeneous polynomial of degree n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.homogeneousComponent_mul_of_isHomogeneous
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step Lat1: the homogeneous component of degree M of c g, for g homogeneous of degree k, is the component of degree M - k of c times g when k is at most M, and 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Arc.CurveSetting.gaussTaylorK'_res
       kind: theorem
       status: proved
