@@ -101445,7 +101445,7 @@ status:
     - name: Singularity.Words.MoveSystem.IsAdditiveMove
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: the move adds along a coordinate: moving at c then at c', jointly legal, is moving once at any legal tuple whose entry there is the sum of the entries of c and c'. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: the move adds along a coordinate: moving at c then at d, jointly legal, is moving once at any legal tuple whose entry there is the sum of the entries of c and d. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.isRkFinite_defField_union
       kind: theorem
       status: proved
