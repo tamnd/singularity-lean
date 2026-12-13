@@ -80,8 +80,7 @@ theorem isGaussTuple_aeval_monomial (hw : IsGaussTuple L w r) {μ : ι →₀ �
       hw.absVal_aeval_monomial]
   have h1 : ∀ (p : Polynomial L) (i : ℕ),
       absVal (p.coeff i : Ω) * absVal u ^ i ≤ absVal (Polynomial.aeval u p) := fun p i => by
-    rw [← hval, hw.absVal_aeval_eq_gaussNorm, hpow,
-      ← coeff_polynomialAeval_monomial hμ p i]
+    rw [hpow, ← hval, hw.absVal_aeval_eq_gaussNorm, ← coeff_polynomialAeval_monomial hμ p i]
     exact coeff_mul_le_gaussNorm _ r _
   have h2 : ∀ p : Polynomial L, p ≠ 0 →
       ∃ i, absVal (Polynomial.aeval u p) = absVal (p.coeff i : Ω) * absVal u ^ i := by
@@ -146,6 +145,7 @@ theorem gaussNorm_le_absVal_eval₂_of_mem (hF : F.IsPolynomialModel t θ P) (hc
       MvPolynomial.monomial m a * MvPolynomial.monomial μ 1 ^ e := fun m e a => by
     rw [MvPolynomial.monomial_pow, one_pow, MvPolynomial.monomial_mul_monomial, mul_one]
   have hρadd : ∀ m e, ρ (m + e • μ) = ρ m * c ^ e := fun m e => by
+    simp only [hρ]
     rw [← hw.absVal_aeval_monomial, ← hw.absVal_aeval_monomial, hmon, map_mul, map_pow, map_mul,
       map_pow, huw, huc]
   -- A maximizer `m*` with the least exponent at `i₀`.
@@ -166,11 +166,11 @@ theorem gaussNorm_le_absVal_eval₂_of_mem (hF : F.IsPolynomialModel t θ P) (hc
       (not_le.2 hmi) (hmin m (Finset.mem_filter.2 ⟨hm, h⟩))
   -- The truncation.
   set R := G.support.sup ρ
-  obtain ⟨E, hE⟩ := NNReal.exists_pow_lt_of_lt_one
-    (div_pos (pos_iff_ne_zero.2 hN0) (add_pos_of_nonneg_of_pos zero_le one_pos)) hc
+  have hR1 : (0 : ℝ≥0) < R + 1 := add_pos_of_nonneg_of_pos zero_le one_pos
+  obtain ⟨E, hE⟩ := NNReal.exists_pow_lt_of_lt_one (div_pos (pos_iff_ne_zero.2 hN0) hR1) hc
   have hEN : ∀ m ∈ G.support, c ^ E * ρ m < N := fun m hm =>
-    lt_of_le_of_lt (mul_le_mul_left ((Finset.le_sup hm).trans le_self_add) _)
-      ((lt_div_iff₀ (add_pos_of_nonneg_of_pos zero_le one_pos)).1 hE)
+    lt_of_le_of_lt (mul_le_mul_of_nonneg_left ((Finset.le_sup (f := ρ) hm).trans le_self_add)
+      zero_le) ((lt_div_iff₀ hR1).1 hE)
   have hdec : ∀ m, ∃ T : Ω, absVal T ≤ c ^ E ∧
       Q (G.coeff m) = ∑ e ∈ Finset.range (E + 1), F.realizeTerm u (G.coeff m) e + T := by
     intro m
@@ -201,12 +201,12 @@ theorem gaussNorm_le_absVal_eval₂_of_mem (hF : F.IsPolynomialModel t θ P) (hc
     refine Finset.sum_congr rfl fun e _ => ?_
     rw [hmon, map_mul, map_pow, huw, MvPolynomial.aeval_monomial, realizeTerm,
       IntermediateField.algebraMap_apply]
-    rfl
+    exact mul_right_comm _ _ _
   -- The tail is below `N`.
   have htail : absVal (∑ m ∈ G.support, T m * m.prod fun i e => w i ^ e) < N :=
     Valuation.map_sum_lt _ hN0 fun m hm => by
       rw [map_mul, hwr]
-      exact (mul_le_mul_right (hT m) _).trans_lt (hEN m hm)
+      exact (mul_le_mul_of_nonneg_right (hT m) zero_le).trans_lt (hEN m hm)
   -- The coefficient of `H` at `m*`.
   have hcoef : (H.coeff ms : Ω) = (G.coeff ms : Ω) +
       ∑ x ∈ (G.support ×ˢ Finset.range (E + 1)).erase (ms, 0),
@@ -217,7 +217,7 @@ theorem gaussNorm_le_absVal_eval₂_of_mem (hF : F.IsPolynomialModel t θ P) (hc
       simpa only [realizeTerm, pow_zero, mul_one] using F.realizeTerm_zero u (G.coeff ms)
     simp only [H, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
     rw [← Finset.sum_product', ← Finset.add_sum_erase _ _ hx, IntermediateField.coe_add,
-      AddSubmonoidClass.coe_finset_sum]
+      AddSubmonoidClass.coe_finsetSum]
     simp only [zero_smul, add_zero, ↓reduceIte, ha0]
   have hρms : 0 < ρ ms := pos_of_ne_zero fun h => hN0 (by rw [← hmsN, h, mul_zero])
   have hGms : absVal (G.coeff ms : Ω) * ρ ms = N := hmsN
@@ -236,7 +236,8 @@ theorem gaussNorm_le_absVal_eval₂_of_mem (hF : F.IsPolynomialModel t θ P) (hc
         omega
       refine lt_of_mul_lt_mul_right (a := ρ ms) ?_ zero_le
       rw [hGms, ← hxe, hρadd, ← mul_assoc, mul_right_comm]
-      exact (mul_le_mul_right (F.absVal_coeff_mul_le hnni _ _) _).trans_lt (hlt _ hx1 hxi)
+      exact (mul_le_mul_of_nonneg_right (F.absVal_coeff_mul_le hnni _ _) zero_le).trans_lt
+        (hlt _ hx1 hxi)
     · rw [ZeroMemClass.coe_zero, map_zero]
       exact pos_iff_ne_zero.2 hpos
   have hH : N ≤ absVal (MvPolynomial.aeval w H) := by
@@ -266,13 +267,13 @@ theorem absVal_eval₂_boundaryPush (hF : F.IsPolynomialModel t θ P) (hc : c < 
     rw [hab, mul_div_cancel₀ _ hb0]
     exact ha
   choose b hbA hb0 hbG using hden
-  set B : L := ∏ d ∈ G.support, b d
+  set B : L := ∏ d ∈ G.support, b d with hB
   have hB0 : B ≠ 0 := Finset.prod_ne_zero_iff.2 fun d _ => hb0 d
   have hBA : ∀ d, ((B * G.coeff d : L) : Ω) ∈ A := fun d => by
     by_cases hd : d ∈ G.support
-    · rw [← Finset.mul_prod_erase _ _ hd, mul_comm (b d), mul_assoc, MulMemClass.coe_mul]
+    · rw [hB, ← Finset.mul_prod_erase _ _ hd, mul_comm (b d), mul_assoc, MulMemClass.coe_mul]
       refine Subalgebra.mul_mem _ ?_ (hbG d)
-      rw [IntermediateField.coe_prod]
+      rw [SubmonoidClass.coe_finsetProd]
       exact Subalgebra.prod_mem _ fun e _ => hbA e
     · rw [MvPolynomial.notMem_support_iff.1 hd, mul_zero, ZeroMemClass.coe_zero]
       exact Subalgebra.zero_mem _
