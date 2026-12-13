@@ -42,9 +42,9 @@ theorem IsBallDenominator.isBallFraction {hRL : R ≤ L.toSubalgebra}
 theorem IsBallFraction.mul {c c' : L} {n n' : ℕ} (hc : IsBallFraction R q h c n)
     (hc' : IsBallFraction R q h c' n') : IsBallFraction R q h (c * c') (n + n') := by
   intro e
-  rw [map_mul, coeff_mul, AddSubmonoidClass.coe_finset_sum, Finset.mul_sum]
+  rw [map_mul, coeff_mul, AddSubmonoidClass.coe_finsetSum, Finset.mul_sum]
   refine Subalgebra.sum_mem _ fun p hp => ?_
-  rw [Finset.mem_antidiagonal] at hp
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
   have : (h : HahnSeries ℝ κ) ^ (e.degree + (n + n')) * ((coeff p.1 (q c) * coeff p.2 (q c') : L) :
       HahnSeries ℝ κ) = ((h : HahnSeries ℝ κ) ^ (p.1.degree + n) * ((coeff p.1 (q c) : L) :
       HahnSeries ℝ κ)) * ((h : HahnSeries ℝ κ) ^ (p.2.degree + n') * ((coeff p.2 (q c') : L) :
@@ -84,7 +84,7 @@ theorem fracPushTerm_add (hπh : π h ≠ 0) {c : L} {n : ℕ} (hc : IsBallFract
       rw [← add_assoc, pow_add]
       ring)
   simp only [fracPushTerm]
-  rw [key, map_mul, map_pow, pow_add]
+  rw [key, map_mul, map_pow, pow_add (π h) n j]
   field_simp
 
 /-- The terms of the push of `f ∈ R` are the terms of the push of the fraction `f` with `n = 0`. -/
@@ -99,8 +99,9 @@ theorem absVal_fracPushTerm_le (hπ : ∀ f, absVal (π f) ≤ 1) {m : ℝ≥0}
     (e : Fin d →₀ ℕ) :
     absVal (fracPushTerm π X hc e) ≤ (absVal (π h))⁻¹ ^ n * (m / absVal (π h)) ^ e.degree := by
   rw [fracPushTerm, map_mul, map_div₀, map_pow, div_eq_mul_inv, ← inv_pow, Finsupp.prod,
-    map_prod, Finsupp.degree_apply, ← Finset.prod_pow_eq_pow_sum]
-  refine mul_le_mul' (mul_le_of_le_one_left' (hπ _)) (Finset.prod_le_prod' fun i _ => ?_)
+    map_prod]
+  conv_rhs => rw [Finsupp.degree_apply, ← Finset.prod_pow_eq_pow_sum]
+  refine mul_le_mul' (mul_le_of_le_one_left' (hπ _)) (Finset.prod_le_prod fun i _ => ?_)
   rw [map_pow, map_div₀]
   exact pow_le_pow_left' (div_le_div_of_nonneg_right (hX i) zero_le) _
 
@@ -120,22 +121,22 @@ theorem isSmall_ballPushTerm {hRL : R ≤ L.toSubalgebra} {hh : IsBallDenominato
 theorem fracPushTerm_mul {c c' : L} {n n' : ℕ} (hc : IsBallFraction R q h c n)
     (hc' : IsBallFraction R q h c' n') (e : Fin d →₀ ℕ) :
     fracPushTerm π X (hc.mul hc') e =
-      ∑ p ∈ Finset.antidiagonal e, fracPushTerm π X hc p.1 * fracPushTerm π X hc' p.2 := by
+      ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, fracPushTerm π X hc p.1 * fracPushTerm π X hc' p.2 := by
   have key : (⟨_, (hc.mul hc') e⟩ : R) =
-      ∑ p ∈ Finset.antidiagonal e, (⟨_, hc p.1⟩ : R) * ⟨_, hc' p.2⟩ := by
+      ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e, (⟨_, hc p.1⟩ : R) * ⟨_, hc' p.2⟩ := by
     apply Subtype.ext
-    simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul]
-    rw [map_mul, coeff_mul, AddSubmonoidClass.coe_finset_sum, Finset.mul_sum]
+    simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul]
+    rw [map_mul, coeff_mul, AddSubmonoidClass.coe_finsetSum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun p hp => ?_
-    rw [Finset.mem_antidiagonal] at hp
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
     rw [MulMemClass.coe_mul, ← hp, map_add Finsupp.degree p.1 p.2]
     ring
   simp only [fracPushTerm]
   rw [key, map_sum, Finset.sum_div, Finset.sum_mul]
   refine Finset.sum_congr rfl fun p hp => ?_
-  rw [Finset.mem_antidiagonal] at hp
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
   rw [map_mul, ← hp, Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _),
-    pow_add]
+    pow_add (π h) n n']
   ring
 
 /-- **The push is multiplicative** on fractions. -/
@@ -164,7 +165,6 @@ theorem hsum_ballPushTerm_mul {hRL : R ≤ L.toSubalgebra} {hh : IsBallDenominat
   rw [e, e, e, ← hsum_fracPushTerm_mul]
   exact (isSmall_fracPushTerm hπ hm hX _).hsum_congr fun e => by
     rw [IsSmall.family_apply]
-    exact congrFun (fracPushTerm_congr _ _ rfl rfl) e
 
 /-- **The push of a fraction.** If `Q` is the push of `π` and `h^n c ∈ R`, then `Q(h^n c)` is `Q(h)^n` times the sum of the terms of the push of the fraction `c`. -/
 theorem IsBallPushOf.map_pow_mul {hRL : R ≤ L.toSubalgebra} {hh : IsBallDenominator R hRL q h}
@@ -182,8 +182,9 @@ theorem IsBallPushOf.map_pow_mul {hRL : R ≤ L.toSubalgebra} {hh : IsBallDenomi
   have hcR : (⟨_, hRL hR⟩ : L) = ⟨_, hRL (h ^ n).2⟩ * c :=
     Subtype.ext (by simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow])
   rw [hs, ← map_pow, hs, ← hsum_fracPushTerm_mul]
-  refine (isSmall_fracPushTerm hπ hm hX _).hsum_congr fun e => ?_
-  rw [IsSmall.family_apply, ← fracPushTerm_add hπh _ n]
-  exact congrFun (fracPushTerm_congr _ _ hcR (zero_add n).symm) e
+  refine (isSmall_fracPushTerm hπ hm hX _).hsum_congr ?_
+  intro e
+  rw [IsSmall.family_apply, ← fracPushTerm_add hπh (hh.isBallFraction _) n]
+  exact congrFun (fracPushTerm_congr _ _ hcR rfl) e
 
 end Singularity.Charts
