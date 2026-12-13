@@ -82,16 +82,18 @@ theorem exists_isAffineModel_localRing (w : A.Link) (hw : w.IsValuative) :
     exact ⟨⟨σ a, σ.mem_range_self a⟩, ⟨σ s, σ.mem_range_self s⟩, by
       rw [← hσΓ, ← hσΓ]; rfl⟩
   · rintro _ ⟨t, rfl⟩
-    rw [hσ]
     exact w.functionFieldValuation_le_one hw _
   · rintro ⟨_, ⟨a, rfl⟩, _, ⟨s, rfl⟩, hs, rfl⟩
     have hsu : IsUnit (A.X.presheaf.germ U.1 x hU s) := by
       by_contra hn
       have := w.functionFieldValuation_lt_one hw ((IsLocalRing.mem_maximalIdeal _).2 hn)
-      rw [← hσ, hs] at this
-      exact lt_irrefl _ this
-    have hs0 : σ s ≠ 0 := fun h0 => by rw [h0, map_zero] at hs; exact zero_ne_one hs
+      exact absurd hs this.ne
+    have hs0 : σ s ≠ 0 := fun h0 => by
+      change v (σ s) = 1 at hs
+      rw [h0, map_zero] at hs
+      exact zero_ne_one hs
     refine ⟨A.X.presheaf.germ U.1 x hU a * ↑hsu.unit⁻¹, ?_⟩
+    change _ = σ a / σ s
     rw [eq_div_iff hs0, hσ, hσ, ← map_mul, mul_assoc, IsUnit.val_inv_mul, mul_one]
   · rintro ⟨o, rfl⟩
     obtain ⟨⟨a, s⟩, rfl⟩ :=
@@ -123,7 +125,7 @@ theorem exists_hasIntegralModel_transportFlowAlgHom (hA : A.FlowsFixBase) (w : A
     refine ⟨?_, ?_⟩
     · rintro ⟨_, ⟨a, ha, rfl⟩, _, ⟨s, hs, rfl⟩, hs1, rfl⟩
       obtain ⟨o, ho⟩ := (hloc (a / s)).1 ⟨a, ha, s, hs, by rw [← hσ]; exact hs1, rfl⟩
-      exact ⟨o, by rw [ho, map_div₀]⟩
+      exact ⟨o, by rw [ho, map_div₀]; rfl⟩
     · rintro ⟨o, rfl⟩
       obtain ⟨a, ha, s, hs, hs1, he⟩ := (hloc _).2 ⟨o, rfl⟩
       exact ⟨σ a, ⟨a, ha, rfl⟩, σ s, ⟨s, hs, rfl⟩, by rw [hσ]; exact hs1, by
@@ -141,10 +143,10 @@ theorem exists_hasIntegralModel_transportFlowAlgHom (hA : A.FlowsFixBase) (w : A
   have hmem : σ (algebraMap _ K o) ∈ σ.fieldRange := AlgHom.mem_fieldRange.2 ⟨_, rfl⟩
   have hof : Charts.ofAmbient σ.fieldRange (σ (algebraMap _ K o)) =
       A.fieldRangeEquiv σ (algebraMap _ K o) := by
-    rw [Charts.ofAmbient_of_mem hmem]
+    rw [Charts.ofAmbient, dif_pos hmem]
     rfl
   rw [Charts.seriesCoeff, transportFlowAlgHom_apply, hof, coeff_transportFlow, hr, map_mul,
-    map_pow, map_pow, ← pow_mul]
+    map_pow, pow_mul]
 
 end LinkFrame
 
