@@ -46,7 +46,7 @@ theorem isGaussTuple_ballLaw {F : IntermediateField k (HahnSeries ℝ κ)} (ε :
   have hmem : ∀ i, (1 + if ε i then X i else 0 : HahnSeries ℝ κ) ∈ F := fun i => by
     split_ifs
     · exact F.add_mem F.one_mem (hX i).1
-    · simpa using F.one_mem
+    · simp
   have hu : ∀ i, absVal (1 + if ε i then X i else 0 : HahnSeries ℝ κ) = 1 := fun i => by
     split_ifs
     · have hlt : absVal (X i) < absVal (1 : HahnSeries ℝ κ) := by
@@ -127,7 +127,7 @@ theorem IsCoordinateBall.ballCompose_coord (hq : IsCoordinateBall ξ ε q) (i : 
     hq.map_coord_eq i, hs, Algebra.joinAlgHom_C, Algebra.joinAlgHom_C_X, Algebra.joinAlgHom_X,
     coe_substAlgHom, subst_C, subst_X hasSubst_lawVars, map_one]
   simp only [lawVars, ballLaw]
-  split_ifs <;> (try simp) <;> ring
+  split_ifs <;> (try simp only [Algebra.joinAlgHom_C_X]) <;> (try simp) <;> ring
 
 /-- **The law of the ball.** On a separable chart, `q` applied twice and flattened is `q` followed by the substitution `X_i ↦ X_i + X′_i + [ε_i] X_i X′_i`. -/
 theorem IsCoordinateBall.ballCompose_eq (hq : IsCoordinateBall ξ ε q)
