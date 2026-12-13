@@ -5643,6 +5643,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F10 of the plan for the proof of Statement F. A large valued field over k has uncountable transcendence degree over k.'
+    - name: Singularity.IsLargeValuedField.normedField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, the norm bridge of item F41 of the plan for the proof of Statement F. The normed field of a large valued field (P, w), with norm the absolute value w.'
+    - name: Singularity.IsLargeValuedField.norm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the norm bridge of item F41 of the plan for the proof of Statement F. The norm of a large valued field is its absolute value.'
+    - name: Singularity.IsLargeValuedField.dist_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the norm bridge of item F41 of the plan for the proof of Statement F. The distance of a large valued field is the absolute value of the difference.'
+    - name: Singularity.IsLargeValuedField.isUltrametricDist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the norm bridge of item F41 of the plan for the proof of Statement F. A large valued field is ultrametric.'
+    - name: Singularity.IsLargeValuedField.completeSpace
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the norm bridge of item F41 of the plan for the proof of Statement F. A large valued field is complete for its norm, since it is spherically complete.'
+    - name: Singularity.IsLargeValuedField.valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the norm bridge of item F41 of the plan for the proof of Statement F. The valuation of the normed field of a large valued field is its absolute value.'
+    - name: Singularity.IsLargeValuedField.valuedClosure_eq_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the norm bridge of item F41 of the plan for the proof of Statement F. In a large valued field the closure for the absolute value is the metric closure.'
+    - name: Singularity.IsLargeValuedField.exists_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the norm bridge of item F41 of the plan for the proof of Statement F. If a nonempty closed set C has no point nearest to z, the distance rho from z to C is positive and every c in C has |z - c| > rho.'
+    - name: Singularity.IsLargeValuedField.coe_closureAlgClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the norm bridge of item F41 of the plan for the proof of Statement F. The closure C of the algebraic closure of a subfield in Theorem 19.2.6 is its closure for the absolute value of a large valued field.'
+    - name: Singularity.IsLargeValuedField.coe_tameField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the norm bridge of item F41 of the plan for the proof of Statement F. The closure E of C(z) in Theorem 19.2.6 is its closure for the absolute value of a large valued field.'
+    - name: Singularity.IsLargeValuedField.exists_radius_closureAlgClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, the norm bridge of item F41 of the plan for the proof of Statement F. If no point of the closure C of the algebraic closure of a subfield is nearest to z, then hypotheses (a) and (b) of Theorem 19.2.6 hold with rho the distance from z to C.'
     - name: Singularity.Wound.IsLowerUnitriangular
       kind: definition
       status: proved
