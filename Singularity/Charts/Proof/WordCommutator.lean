@@ -70,7 +70,7 @@ theorem relativeLowerCentralSeries_succ (j : ℕ) :
 theorem le_normalizer_relativeLowerCentralSeries (hn : W ≤ Subgroup.normalizer (N : Set G)) :
     ∀ j, W ≤ Subgroup.normalizer (relativeLowerCentralSeries N W j : Set G)
   | 0 => hn
-  | _ + 1 => Subgroup.normalizer_commutator_ge_right
+  | _ + 1 => Subgroup.normalizer_commutator_ge_right _ _
 
 theorem relativeLowerCentralSeries_succ_le (hn : W ≤ Subgroup.normalizer (N : Set G)) (j : ℕ) :
     relativeLowerCentralSeries N W (j + 1) ≤ relativeLowerCentralSeries N W j :=
@@ -87,7 +87,8 @@ theorem relativeLowerCentralSeries_le (hNW : N ≤ W) (hn : W ≤ Subgroup.norma
 theorem relativeLowerCentralSeries_le_lowerCentralSeries (hNW : N ≤ W) :
     ∀ j, relativeLowerCentralSeries N W j ≤ W.lowerCentralSeries j
   | 0 => hNW
-  | j + 1 => Subgroup.commutator_mono (relativeLowerCentralSeries_le_lowerCentralSeries hNW j) le_rfl
+  | j + 1 =>
+    Subgroup.commutator_mono (relativeLowerCentralSeries_le_lowerCentralSeries hNW j) le_rfl
 
 theorem iterCommutator_mem {x : G} (hx : x ∈ N) {l : List G} (hl : ∀ y ∈ l, y ∈ W) :
     iterCommutator x l ∈ relativeLowerCentralSeries N W l.length := by
@@ -130,8 +131,10 @@ theorem iterCommutator_mul_mem (hNW : N ≤ W) (hn : W ≤ Subgroup.normalizer (
   | append_singleton l w ih =>
     have hlW : ∀ y ∈ l, y ∈ W := fun y hy => hl y (List.mem_append_left _ hy)
     simp only [iterCommutator_concat, List.length_append, List.length_singleton]
-    exact commutator_mul_mem_aux (relativeLowerCentralSeries_le hNW hn _)
-      (relativeLowerCentralSeries_le hNW hn _) le_rfl le_rfl
+    exact commutator_mul_mem_aux (A := relativeLowerCentralSeries N W l.length)
+      (B := relativeLowerCentralSeries N W (l.length + 1))
+      (K := relativeLowerCentralSeries N W (l.length + 1 + 1))
+      (relativeLowerCentralSeries_le hNW hn _) (relativeLowerCentralSeries_le hNW hn _) le_rfl le_rfl
       (le_normalizer_relativeLowerCentralSeries hn _) (iterCommutator_mem hx hlW)
       (iterCommutator_mem hx' hlW) (ih hlW) (hl w (by simp))
 
@@ -248,13 +251,17 @@ theorem exists_multilinearCommutator {X Y : Set G} (hN : N = Subgroup.closure X)
   have hex : ∃ j, relativeLowerCentralSeries N W j = ⊥ := by
     obtain ⟨n, hn'⟩ := (Subgroup.isNilpotent_iff_lowerCentralSeries W).1 hnil
     exact ⟨n, eq_bot_iff.2 (hn' ▸ relativeLowerCentralSeries_le_lowerCentralSeries hNW n)⟩
-  have h0 : Nat.find hex ≠ 0 := fun h => hN0 (h ▸ Nat.find_spec hex)
+  have h0 : Nat.find hex ≠ 0 := fun h => hN0 (by
+    have h' := Nat.find_spec hex
+    rwa [h] at h')
   obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero h0
-  have hbot : relativeLowerCentralSeries N W (m + 1) = ⊥ := hm ▸ Nat.find_spec hex
+  have hbot : relativeLowerCentralSeries N W (m + 1) = ⊥ := by
+    have h' := Nat.find_spec hex
+    rwa [hm] at h'
   have hne : relativeLowerCentralSeries N W m ≠ ⊥ := Nat.find_min hex (by omega)
   refine ⟨m, hne, hbot, ?_, fun l hl hlW => ⟨fun x hx => ⟨?_, fun w hw => ?_⟩, ?_⟩⟩
   · by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     refine hne (eq_bot_iff.2 ((relativeLowerCentralSeries_le_closure hN hW hNW hn m).trans
       ((Subgroup.closure_le _).2 ?_)))
     rintro g (⟨x, hx, l, hl, hlY, rfl⟩ | hg)
@@ -282,7 +289,7 @@ theorem exists_multilinearCommutator_of_normal {W : Type*} [Group W] (N : Subgro
   obtain ⟨m, -, -, ⟨x, hx, l, hl, -, hne⟩, h⟩ :=
     exists_multilinearCommutator (X := (N : Set W)) (Y := Set.univ) (W := ⊤)
       (Subgroup.closure_eq N).symm Subgroup.closure_univ.symm le_top
-      Subgroup.normalizer_eq_top.ge (Group.isNilpotent_top.2 hW) hN
+      (Subgroup.normalizer_eq_top (H := N)).ge (Group.isNilpotent_top.2 hW) hN
   obtain ⟨h1, h2⟩ := h l hl fun y _ => Subgroup.mem_top y
   exact ⟨l, h2, fun y hy => Subgroup.mem_center_iff.2 fun g =>
     ((h1 y hy).2 g (Subgroup.mem_top g)).eq.symm, x, hx, hne⟩
