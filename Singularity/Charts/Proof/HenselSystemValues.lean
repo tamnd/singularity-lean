@@ -29,6 +29,7 @@ For the relative form, work in `T = S ∩ 𝒪`, which contains `π(A)` and the 
 -/
 
 open MvPolynomial
+open scoped Matrix
 
 universe u
 
@@ -96,7 +97,7 @@ theorem IsSolution.mem_of_isHenselClosed {p : HenselSystem A I} {π : A →+* Ω
       rw [← (SystemEtale.ofPoly p.G).commutes, reduction_ofPoly, MvPolynomial.algebraMap_eq,
         aeval_C, Algebra.algebraMap_self, RingHom.id_apply]
     have h0 : Ideal.Quotient.mk openUnitBall (χ (e - algebraMap A (SystemEtale p.G) a)) = 0 := by
-      rw [h3, map_sub, hred, ha, sub_self]
+      rw [h3, map_sub, hred, ha, sub_self, map_zero]
     have h4 := mem_openUnitBall.1 (Ideal.Quotient.eq_zero_iff_mem.1 h0)
     rw [map_sub] at h4
     change absVal ((χ e : Ω) - (χ (algebraMap A (SystemEtale p.G) a) : Ω)) < 1 at h4
@@ -128,7 +129,7 @@ theorem IsSolution.sub_div_mem_of_isHenselClosed {p : HenselSystem A I} {π : A 
     eval₂_comp_left T.subtype πT x g
   have hval₀ : ∀ g : MvPolynomial (Fin p.m) A,
       ((eval₂ πT y₀T g : T) : Ω) = π (aeval p.y₀ g) := fun g => by
-    rw [hcoe, aeval_def, eval₂_comp_left, Algebra.id.map_eq_id, RingHom.comp_id]
+    rw [hcoe, aeval_def, eval₂_comp_left, Algebra.algebraMap_self, RingHom.comp_id]
     rfl
   -- The elements of absolute value `< 1`, and the elements `x` with `x / μ ∈ S`.
   let N : Ideal T :=
