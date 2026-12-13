@@ -116186,6 +116186,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E3a) of the plan for the proof of Statement F. Over a perfect field k, under the same hypotheses, z is an absolute p-basis of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.essFiniteType_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E3b) of the plan for the proof of Statement F. A subfield M of a finitely generated field K over k of characteristic p that contains the p^a-th powers is finitely generated over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_det_ne_zero_of_span_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E3b) of the plan for the proof of Statement F. If the rows f(x), x in X, span P^iota for a finite type iota, then some of them form a square matrix with nonzero determinant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.exists_leafBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E3b) of the plan for the proof of Statement F. For a model at level j + 1 over a state frame, with k perfect, there are y_0 = t_j, y_1, ..., y_{n-j-1} in the model field M, algebraically independent over M meet k(t_0, ..., t_{j-1}), with M separable over the field they generate, and with an invertible matrix of the coefficients of the fibre variables X_{j+1}, ..., X_{n-1} in Phi(y_1), ..., Phi(y_{n-j-1}). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.HasseSchmidtMap.coeff_mul_pow_lt_of_mul_eq
       kind: theorem
       status: proved
