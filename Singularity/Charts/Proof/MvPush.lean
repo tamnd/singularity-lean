@@ -65,7 +65,7 @@ theorem absVal_mvRealizeTerm_le_mvRealize (hX : IsGaussTuple L X r) {f : L}
     exact zero_le
   have hpos := pos_iff_ne_zero.2 h0
   set S := (hs _ hpos).toFinset
-  have heS : e ∈ S := (Set.Finite.mem_toFinset _).2 le_rfl
+  have heS : e ∈ S := (Set.Finite.mem_toFinset _).2 (Set.mem_ofPred.2 le_rfl)
   have htail : absVal (mvRealize ψ X f - ∑ d ∈ S, mvRealizeTerm ψ X f d) <
       absVal (mvRealizeTerm ψ X f e) := by
     rw [mvRealize_eq hs]
@@ -77,7 +77,7 @@ theorem absVal_mvRealizeTerm_le_mvRealize (hX : IsGaussTuple L X r) {f : L}
     simp only [hPdef, map_sum, MvPolynomial.aeval_monomial]
     rfl
   have hc : P.coeff e = MvPowerSeries.coeff e (ψ f) := by
-    simp [hPdef, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, heS]
+    simp [hPdef, MvPolynomial.coeff_monomial, heS]
   have hhead : absVal (mvRealizeTerm ψ X f e) ≤ absVal (∑ d ∈ S, mvRealizeTerm ψ X f d) := by
     rw [← hP, hX P, absVal_mvRealizeTerm hX, ← hc]
     exact coeff_mul_le_gaussNorm P r e
@@ -109,7 +109,7 @@ theorem mvSubalgebraRealize_injective
   have h' : MvPowerSeries.constantCoeff (ψ (x : L)) = 0 := Subtype.ext h
   refine Subtype.ext (RingHom.injective
     (MvPowerSeries.constantCoeff.comp (ψ : L →+* MvPowerSeries σ L)) ?_)
-  rw [map_zero]
+  rw [ZeroMemClass.coe_zero, map_zero]
   exact h'
 
 /-- **The push along a Gauss tuple.** Let `ψ : L → L⟦X⟧` be a `k`-algebra map, `R` a subalgebra
