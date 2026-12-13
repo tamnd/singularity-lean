@@ -6500,6 +6500,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Finite orbits over a field with a finite p-basis: let kappa be algebraically closed in k1 of characteristic p with a finite absolute p-basis, x in L^m independent over k1 with wound relations of degree at most D, and e in L^N independent over kappa, with every x_a in k1(e) and every e_i a root of a polynomial over k1[x] whose leading coefficient does not vanish at x. If every g in G acts on x by a lower unitriangular matrix over k1 and on e by a matrix over kappa, then every orbit G e_i is finite.'
+    - name: Singularity.Wound.finite_orbit_of_finiteIndex
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, the theta step (lifting a group of field automorphisms to an algebraic closure): if a subgroup of finite index has a finite orbit through a point, so does the whole group. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.finiteIndex_stabilizer_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, the theta step (lifting a group of field automorphisms to an algebraic closure): a point with a finite orbit has a stabilizer of finite index. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.liftSubgroup
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, the theta step (lifting a group of field automorphisms to an algebraic closure): for a subgroup S of the ring automorphisms of a field L and a field Omega over L, the subgroup of all ring automorphisms of Omega whose restriction to L is some element of S.'
+    - name: Singularity.Wound.mem_liftSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, the theta step (lifting a group of field automorphisms to an algebraic closure): membership in the subgroup of lifts of S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.exists_mem_liftSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, the theta step (lifting a group of field automorphisms to an algebraic closure): every element of S lifts to an automorphism of an algebraic closure of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.mem_rootSet_of_mem_liftSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, the theta step (lifting a group of field automorphisms to an algebraic closure): if S fixes the coefficients of a polynomial f over L, every lift of an element of S sends roots of f to roots of f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.finiteIndex_stabilizer_root
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, the theta step (lifting a group of field automorphisms to an algebraic closure): if S fixes the coefficients of a polynomial f, the stabilizer of a root of f in the subgroup of lifts has finite index. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.finite_image_of_finite_stabilizer_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, the theta step (lifting a group of field automorphisms to an algebraic closure): if S fixes the coefficients of f and theta is a root of f in an algebraic closure Omega of L, then finitely many images of a under the lifts fixing theta give a finite S-orbit of a. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Wound.revLex
       kind: definition
       status: proved
