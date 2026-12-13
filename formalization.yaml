@@ -118531,3 +118531,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2b (integrality of the scaled expansion): under the chain conditions, for a torus expansion and a generator a of the boundary at z, every coefficient of the scaled expansion of a germ at z is a germ at z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_forall_le_of_le_intWithZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, MV-Gauss (the multivariable Gauss lemma): a nonempty family of values in Z^m0 bounded above attains its largest value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.valuation_exists_coeff_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, MV-Gauss (the multivariable Gauss lemma): for a Z^m0 valued valuation v and power series F and G in several variables whose coefficients have value at most 1, each with a coefficient of value 1, some coefficient of F G has value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.valuation_coeff_mul_le_of_forall_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, MV-Gauss (the multivariable Gauss lemma): for a Z^m0 valued valuation v, if the values of the coefficients of F and G are bounded and those of F G are at most c, then v(F_d) v(G_e) is at most c for all indices d and e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvCoeffsIn
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, MV-Gauss (the multivariable Gauss lemma): a power series in several variables over K has all its coefficients in the image of the ideal I of R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvCoeffsIn.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, MV-Gauss (the multivariable Gauss lemma): having coefficients in I passes to every larger ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvCoeffsIn.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, MV-Gauss (the multivariable Gauss lemma): if S has coefficients in I and T in J, then S T has coefficients in I J. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mvCoeffsIn_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, MV-Gauss (the multivariable Gauss lemma): the series 1 has coefficients in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvCoeffsIn.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, MV-Gauss (the multivariable Gauss lemma): if S has coefficients in I, then S^n has coefficients in I^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mvCoeffsIn_span_of_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, MV-Gauss (the multivariable Gauss lemma): let R be a noetherian normal local domain with fraction field K and Theta a ring map from K to its power series in several variables, with constant term the identity and with coefficients in R on R. If mu mu'' is nonzero and Theta(mu mu'') has coefficients in mu mu'' R, then Theta(mu) has coefficients in mu R. This is the multivariable form of Frames/FlowDivisibility.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mvCoeffsIn_span_of_mem_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, MV-Gauss (the multivariable Gauss lemma): in the same setting, if g is nonzero and Theta(g) has coefficients in g R, then Theta(mu) has coefficients in mu R for every mu with g in the radical of mu R. Axioms: propext, Classical.choice, Quot.sound.'

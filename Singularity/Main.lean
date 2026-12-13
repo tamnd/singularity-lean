@@ -605,6 +605,7 @@ import Singularity.Frames.BadLocus
 import Singularity.Frames.PartialPrincipalization
 import Singularity.Frames.CodimWitnessIntegral
 import Singularity.Frames.TorusStalk
+import Singularity.Frames.MvFlowDivisibility
 
 /-!
 # The main line
