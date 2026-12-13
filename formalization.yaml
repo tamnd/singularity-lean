@@ -110885,6 +110885,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item B3, Lemma FIL). Volume 10, Section 21.3 (map node SG0V10010K): for polynomials p and q over an intermediate field M, if |u| <= c and every root of p q is farther than c from y, then |p(y + u) / q(y + u)| = |p(y) / q(y)|, so the bottom push keeps the size of finitely many given elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.towerBase
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Route H, item H-2b). Volume 10, Section 21.3 (map node SG0V10010K): the polynomial q(0, 0, W) over k[z], the coefficients of q with the monomial and non-monomial coordinates set to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_towerBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Route H, item H-2b). Volume 10, Section 21.3 (map node SG0V10010K): the image of towerBase q under z -> C.coord is the polynomial G_0 of exists_henselTower_of_isMonomialChart, q with x and y set to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_extend_of_henselRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Route H, item H-2b). Volume 10, Section 21.3 (map node SG0V10010K): extension through a unit Hensel root. Let theta be a root of G = q(z), the minimal polynomial of theta over k(z), K = k(z, theta), and let theta_0 satisfy |theta_0| <= 1, |theta - theta_0| < 1, the derivative of G a unit at theta_0, with theta_0 a simple unit root of G_0 = q_0(z), q_0 monic. A k-embedding Q of k(theta_0, z) that moves the local ring of k[theta_0, z] by at most c < 1 and has image in the henselization of M extends to a k-embedding of K that agrees with Q on k(z), moves the local ring of k[theta, z] by at most c, has image in the henselization of M, and has the corank of the image of Q. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.GaussSeries.gaussNorm_const
       kind: theorem
       status: proved
