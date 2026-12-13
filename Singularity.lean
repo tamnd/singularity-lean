@@ -80,6 +80,7 @@ import Singularity.Frames.CubeGaussCover
 import Singularity.Frames.CubeCentreContinuity
 import Singularity.Frames.CubeCentreGenerators
 import Singularity.Frames.CubeCentreLabel
+import Singularity.Frames.GradedMinimalPrime
 import Singularity.Frames.DirectionData
 import Singularity.Frames.TaylorAxis
 import Singularity.Frames.DirectionConclusion
