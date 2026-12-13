@@ -13,6 +13,7 @@ import Singularity.Flows.Proof.Wound.CanonicalDescent
 import Singularity.Flows.Proof.Wound.CarriedDegree
 import Singularity.Flows.Proof.Wound.ClassFractions
 import Singularity.Flows.Proof.Wound.BoundedCurve
+import Singularity.Flows.Proof.Wound.BoundedResidue
 import Singularity.Flows.Proof.Wound.Cocycle
 import Singularity.Flows.Proof.Wound.Cramer
 import Singularity.Flows.Proof.Wound.CurveCoeff
@@ -125,6 +126,8 @@ The tangent action of item F33, step E2 (i): an automorphism of `P` that preserv
 The substitution of a curve used for the lift of an additive curve in item F41, the ring map `X_a ↦ ∑_l δ_{al}(t) X_l` whose coefficients are the Hasse maps of the curve, with the ideals preserved by the Hasse maps of a stabilizing curve and the iteration rule of an additive curve, is in `Proof/Wound/CurveSubst.lean`.
 
 The criterion of step SEP-Z of item F33 that the linear parts of a Taylor map detect orthonormal `p`-bases, that is, a family `z` with `|z_a| ≤ 1` whose matrix of coefficients of `Y_b` in `tay(z_a)` has a determinant of absolute value `1` is an orthonormal `p`-basis, with `p`-independence from derivations with an invertible matrix and the fact that a Taylor map is constant on a perfect subfield, is in `Proof/Wound/TaylorDeterminant.lean`.
+
+The residues in `E_Y` of bounded series in item F33, step SEP-Z2a, with the orthogonality of the variables for the sup norm, the residue map on series of sup norm at most `1`, the `p`-independence of the residues of the variables over `E_Y^p` and the fact that adding `p`-th powers keeps `p`-independence, is in `Proof/Wound/BoundedResidue.lean`.
 
 The canonical curves of item F41 (S9), one-parameter subgroups of the stabilizer of `J` with a pivot below the diagonal that are normalised by lower triangular twists carrying the image of `J` under one map to its image under another, with the twist on coefficients and as polynomials, are in `Proof/Wound/Canonical.lean`.
 
