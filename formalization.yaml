@@ -117479,6 +117479,82 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: orthogonality over P_0: for an orthonormal p-basis z of K'' and f over P_0, the value of f(z) is the largest value of a coefficient of f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.tangentSpan_le_unitBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the combinations sum_a c_a Phi(h_a) are bounded on the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.spanVal
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the sup norm as a valuation of the combinations sum_a c_a Phi(h_a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.coe_spanVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the valuation of a combination is its sup norm. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.constSpan
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the constants C(c) as combinations. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.ΦSpan
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the expansion Phi(h) as a combination. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.normSpan
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the normalized series c^-1 Phi(h) - 1 as a combination. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.coe_constSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the combination of a constant c is C(c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.coe_ΦSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the combination of h is Phi(h). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.spanVal_constSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the sup norm of C(c) is |c|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.spanVal_ΦSpan_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the sup norm of Phi(h) is at most |eta(h)|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.spanVal_normSpan_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the normalized series c^-1 Phi(h) - 1 has sup norm at most 1 when |eta(h)| is at most |c|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.tangentAction_constSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the tangent action sends C(c) to C(g(c)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.tangentAction_ΦSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the tangent action fixes Phi(h). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.spanVal_tangentAction_constSpan_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: an automorphism trivial on the graded ring moves C(c) by less than |c| for c nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.spanVal_tangentAction_normSpan_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: an automorphism trivial on the graded ring moves c^-1 Phi(h) - 1 by less than 1 when |eta(h)| is at most |c|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.spanVal_eval₂_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the tangent action moves a polynomial f(y) in the normalized series by less than the largest value of a coefficient of f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.taylor_eval₂_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: for z_i = eta(h_i)/c_i - 1 in K'' with c_i in P_0, the Taylor series of f(z) for f over P_0 is f(y), y_i = c_i^-1 Phi(h_i) - 1, in the first n variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.exists_taylor_eval₂
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: for an orthonormal p-basis z of K'' with z_i = eta(h_i)/c_i - 1 and f nonzero over P_0, the Taylor series of f(z) is a combination that the tangent action of an automorphism trivial on the graded ring moves by less than |f(z)|; the hypothesis on z is carried as an assumption. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_taylor_eval₂
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: the same at a level, with c_i = i_0(eta_0(t_i)): the tangent action moves the Taylor series of f(z) by less than |f(z)|. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Dimension.relRank
       kind: definition
       status: proved
