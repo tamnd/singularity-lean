@@ -209,7 +209,8 @@ theorem constantCoeff_gaussTaylorK' {L : Subfield S.P} (hL : L = S.K')
     (e : LargeField.ResidueField (S.w.comap L.subtype)) :
     constantCoeff (S.gaussTaylorK' hL e) =
       LargeField.resMap L.subtype (LargeField.valuation_subtype_apply S.w L) e :=
-  LargeField.constantCoeff_gaussTaylor _ _ (fun x => S.constantCoeff_taylorK' _) e
+  LargeField.constantCoeff_gaussTaylor (S.taylorK'.comp (Subfield.inclusion hL.le)) _
+    (fun x => S.constantCoeff_taylorK' _) e
 
 /-- **The residue of the Taylor map on the `p`-basis.** The residue of the Taylor map of `K'`
 sends the residue of `u_i` to `ū_i + X_i`. -/
@@ -217,7 +218,8 @@ theorem gaussTaylorK'_res_u {L : Subfield S.P} (hL : L = S.K') (i : Fin S.j) :
     S.gaussTaylorK' hL (LargeField.res (S.w.comap L.subtype) ⟨S.u i, hL ▸ (S.u i).2⟩) =
       C (LargeField.res S.w (S.u i)) + X i := by
   have hu : S.w (S.u i) ≤ 1 := (S.isOrthonormalPBasis_u.2 i).le
-  rw [gaussTaylorK', LargeField.gaussTaylor_res (x := ⟨S.u i, hL ▸ (S.u i).2⟩) _ _ hu]
+  refine (LargeField.gaussTaylor_res (S.taylorK'.comp (Subfield.inclusion hL.le))
+    (fun x u => S.valuation_coeff_taylorK'_le _ u) (x := ⟨S.u i, hL ▸ (S.u i).2⟩) hu).trans ?_
   show LargeField.gaussReduce S.w (S.taylorK' (S.u i)) = _
   rw [taylorK', S.isOrthonormalPBasis_u.isRingPBasis.taylorMap_coord S.K'.subtype i]
   exact LargeField.gaussReduce_C_add_X hu i
