@@ -117995,6 +117995,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-4): (FIN1) in the same setting, K has only finitely many intermediate fields over K(W). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.isUnitBounded_pairPullback
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-5): the pullback of a bounded series by a translation pair is bounded. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.inOpenUnitPolydisc_neg_symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-5): the point of the inverse pair of a translation pair (g, c), minus the inverse of g applied to c, lies in the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.pairPullbackEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-5): (TP1) over a spherically complete field, the pullback by a translation pair is a ring automorphism of the bounded series, with the pullback by the inverse pair as inverse. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.coe_pairPullbackEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-5): the ring automorphism of a translation pair acts on bounded series as the pullback. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.coe_pairPullbackEquiv_symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-5): the inverse of the ring automorphism of a translation pair acts on bounded series as the pullback by the inverse pair. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.pairPullbackField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-5): (TP1) the automorphism of the field of fractions of the bounded series induced by the pullback by a translation pair. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.pairPullbackField_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-5): the field automorphism of a translation pair extends the pullback on bounded series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.pairPullbackField_symm_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-5): the inverse of the field automorphism of a translation pair extends the pullback by the inverse pair. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.preservesTower_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-5): if two translation pairs that fix the base map have the same preimages of the fields of all levels of an admissible tower, the composite of the inverse of the first pair with the second preserves the tower. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_pairPullback_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-5): for flat level data, the pullback by a translation pair that fixes the base map sends every bounded series in the quotient coordinates to a bounded series in the quotient coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.substField_le_comap_pairPullbackField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-5): for flat level data, the preimage under the field automorphism of a translation pair that fixes the base map of the field of every level contains the field of the quotient coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_finite_orbits
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-5): for flat level data whose quotient coordinates are the composite of an admissible tower with nonzero Artin-Schreier parameters, every set A of points of the open unit polydisc has a finite subset A0 such that every point of A is the image of a point of A0 under a pair that preserves the base map and the tower. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.towerFiniteOrbits
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-5): the input TowerFiniteOrbits of the leaf tower holds. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.RealizesChart
       kind: definition
       status: proved
