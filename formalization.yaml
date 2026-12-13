@@ -100974,6 +100974,66 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): when `κ` is algebraically closed of infinite rank over `L`, the least support of a vector lies in the closure of its coordinates. In Singularity/Charts/Letter/Additive/PiAction.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.identityComponent_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of a subgroup lies in it. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.le_identityComponent
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a connected subgroup of `K` lies in the identity component of `K`. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.identityComponent_mono
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component is monotone. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isConnectedSubgroup_identityComponent
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component is connected, for a homogeneous action with supports of bounded rank. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_orbitSubgroup_eq_of_superset
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a connected subgroup is the orbit subgroup of one of its elements over a flat of finite rank containing a given set of finite rank. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.orbitSubgroup_le_of_smul_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the orbit subgroup over `B` of an element of a subgroup stable under the elements fixing `B` lies in that subgroup. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.smul_mul_inv_mem_identityComponent
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): for `K` stable under the elements fixing a flat `B` of finite rank, `σ • g * g⁻¹` lies in the identity component of `K` when `g ∈ K` and `σ` fixes `B`. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.smul_mem_typeOrbit_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): moving the type orbit of `g` over `A` by `σ` lands in the type orbit of `σ • g` over `σ • A`. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext.'
+    - name: Singularity.Charts.Letter.smul_mem_orbitSubgroup_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): moving the orbit subgroup of `g` over `A` by `σ` lands in the orbit subgroup of `σ • g` over `σ • A`. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.smul_mem_identityComponent
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): an element `σ` with `σ • K ⊆ K` maps the identity component of `K` into itself. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.le_of_finite_cosets_cover
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a connected subgroup covered by finitely many right cosets of a subgroup stable under the elements fixing a set of finite rank lies in that subgroup. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.map_orbitSubgroup
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a homomorphism commuting with the elements fixing `B` maps the orbit subgroup over `B` of `g` onto that of its image. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isConnectedSubgroup_map
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the image of a connected subgroup under a homomorphism commuting with the elements fixing a set of finite rank is connected. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.relRank_le_of_equivariant
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a map commuting with the elements fixing `B` does not raise the relative rank over `B`. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.dim_map_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the image of a connected subgroup under such a homomorphism has no larger dimension. In Singularity/Charts/Letter/Additive/IdentityComponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.algebraicIndependent_iff_forall_notMem_closure
       kind: theorem
       status: proved
