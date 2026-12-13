@@ -27,7 +27,7 @@ variable {I J J' : Type*} {r : ℕ}
 theorem IsBalanced.append {a b : List (ShapeLetter I J)} (ha : IsBalanced a)
     (hb : IsBalanced b) : IsBalanced (a ++ b) := by
   rw [IsBalanced, List.map_append]
-  exact ha.append hb
+  exact List.Perm.append ha hb
 
 theorem IsBalanced.of_perm {a b : List (ShapeLetter I J)} (h : a.Perm b) (ha : IsBalanced a) :
     IsBalanced b :=
@@ -87,7 +87,8 @@ theorem IsBalanced.conjugateShape (ℓ : Fin r → I × Bool) {sh : List (ShapeL
 theorem isBalanced_shapeInv_append_shapeInv_append (a b : List (ShapeLetter I J)) :
     IsBalanced (shapeInv a ++ shapeInv b ++ a ++ b) := by
   refine ((isBalanced_shapeInv_append a).append (isBalanced_shapeInv_append b)).of_perm ?_
-  have := ((List.perm_append_comm (l₁ := a) (l₂ := shapeInv b)).append_left (shapeInv a)).append_right b
+  have := ((List.perm_append_comm (l₁ := a) (l₂ := shapeInv b)).append_left
+    (shapeInv a)).append_right b
   simpa only [List.append_assoc] using this
 
 /-- A commutator shape `c⁻¹ ⬝ sh⁻¹ ⬝ c ⬝ sh` is balanced, whatever `sh` is. -/
