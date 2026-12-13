@@ -217,10 +217,6 @@ theorem exists_isSeparableHom_separableClosure {p : ℕ} [ExpChar κ p] [ExpChar
       ∀ x, T' (algebraMap κ _ x) = algebraMap E _ (T x) := by
   let : Algebra κ (SeparableClosure E) := ((algebraMap E (SeparableClosure E)).comp T).toAlgebra
   let f : SeparableClosure κ →ₐ[κ] SeparableClosure E := IsSepClosed.lift
-  have : ExpChar (SeparableClosure κ) p :=
-    expChar_of_injective_algebraMap (algebraMap κ (SeparableClosure κ)).injective p
-  have : ExpChar (SeparableClosure E) p :=
-    expChar_of_injective_algebraMap (algebraMap E (SeparableClosure E)).injective p
   refine ⟨f.toRingHom, ?_, fun x => f.commutes x⟩
   have h1 : IsAbsolutePBasis p (algebraMap κ (SeparableClosure κ) ∘ u) :=
     hu.algebraMap_of_isSeparable
