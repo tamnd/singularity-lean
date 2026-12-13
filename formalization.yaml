@@ -113889,6 +113889,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item E1-R, route E1 of Statement C). A solution whose radius at the new variable of α_l is below the cap has ρ < c whenever α_l is norm-nonincreasing but not tight at ρ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). A ring hom π'' : S → Ω is a flow translate of π along the translation α, rescaled by v, at the parameter c, fixing Z, when π'' agrees with π on S ∩ Z and, for f ∈ S ∩ L whose scaled coefficients v^e coeff_e α(f) lie in S, the terms π(v^e coeff_e α(f)) c^e form a small family with sum π''(f).'
+    - name: Singularity.Charts.scaledCoeff_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). The scaled coefficient of degree 0 of f ∈ L is f, when α has constant coefficient the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isFlowTranslate_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). Every ring hom is a flow translate of itself at the parameter 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.absVal_sub_le_of_terms
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). A flow translate moves f ∈ S ∩ L by at most any bound on the terms of positive degree, since the sum of a summable family is at most its largest term. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.absVal_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). For |c| ≤ 1, a flow translate of a ball point moves each f ∈ S ∩ L by at most |c|, when |S| ≤ 1 and the scaled coefficients lie in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.absVal_sub_coord_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). For |c| ≤ 1, a flow translate of a ball point moves each coordinate z_i ∈ S ∩ L by at most |c| |z_i|, when the scaled coefficients of z_i divided by z_i lie in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.map_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). A flow translate fixes the elements of k when the translation has no terms of positive degree on k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.isBallPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). A translate is a ball move: for |c| < 1, a flow translate of a ball point of a ring S ⊆ L with |S| ≤ 1 is a ball point with the same bound on k, when the scaled coefficients of the elements of S, and those of the coordinates divided by the coordinates, lie in S. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.rescale_groupLawSeries
       kind: theorem
       status: proved
@@ -114337,35 +114369,3 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, PER-1b (expansions along maps of frames): the normalized scaled expansion of the image of a germ is the image of its normalized scaled expansion, with the torus and chain variables renamed. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.IsFlowTranslate
-      kind: definition
-      status: proved
-      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). A ring hom π'' : S → Ω is a flow translate of π along the translation α, rescaled by v, at the parameter c, fixing Z, when π'' agrees with π on S ∩ Z and, for f ∈ S ∩ L whose scaled coefficients v^e coeff_e α(f) lie in S, the terms π(v^e coeff_e α(f)) c^e form a small family with sum π''(f).'
-    - name: Singularity.Charts.scaledCoeff_zero
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). The scaled coefficient of degree 0 of f ∈ L is f, when α has constant coefficient the identity. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.isFlowTranslate_zero
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). Every ring hom is a flow translate of itself at the parameter 0. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.IsFlowTranslate.absVal_sub_le_of_terms
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). A flow translate moves f ∈ S ∩ L by at most any bound on the terms of positive degree, since the sum of a summable family is at most its largest term. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.IsFlowTranslate.absVal_sub_le
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). For |c| ≤ 1, a flow translate of a ball point moves each f ∈ S ∩ L by at most |c|, when |S| ≤ 1 and the scaled coefficients lie in S. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.IsFlowTranslate.absVal_sub_coord_le
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). For |c| ≤ 1, a flow translate of a ball point moves each coordinate z_i ∈ S ∩ L by at most |c| |z_i|, when the scaled coefficients of z_i divided by z_i lie in S. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.IsFlowTranslate.map_algebraMap
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). A flow translate fixes the elements of k when the translation has no terms of positive degree on k. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.IsFlowTranslate.isBallPoint
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). A translate is a ball move: for |c| < 1, a flow translate of a ball point of a ring S ⊆ L with |S| ≤ 1 is a ball point with the same bound on k, when the scaled coefficients of the elements of S, and those of the coordinates divided by the coordinates, lie in S. Axioms: propext, Classical.choice, Quot.sound.'
