@@ -117855,6 +117855,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item H7 of block B2, route R1). Over a normal domain with I prime, a Henselian function that vanishes at one injective admissible point vanishes at every admissible point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsAdmissiblePoint.comp_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). An isometry of Ω carries admissible points of (A, I) to admissible points. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.IsSolution.comp_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). An isometry ι of Ω carries a solution y of a Hensel system over π to the solution ι ∘ y over ι ∘ π. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.apply_comp_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Equivariance: a Henselian function commutes with an isometry ι of Ω at every admissible point, f (ι ∘ π) = ι (f π). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.apply_mem_of_isHenselClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The value of a Henselian function at an admissible point π lies in every Hensel closed subring of Ω that contains π(A). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.comp_evalPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Evaluation at s over P followed by a ring hom ι is evaluation at ι ∘ s over ι ∘ P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsIsometricPt.comp_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). An isometric point stays isometric after an isometry of Ω. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsGaussPt.comp_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A Gauss point stays a Gauss point after an isometry of Ω. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.PresentedSystem
       kind: structure
       status: proved
