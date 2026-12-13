@@ -238,7 +238,7 @@ theorem exists_regular_subdivision_faces : ∃ S : K.Subdivision, (∀ t, IsRegu
 variable (K) in
 /-- A finite complex of toric monoids has a projective subdivision by regular fans: fans `Σ_t` of regular cones subdividing the faces of the cones `σ_t`, compatible with the face maps, with support functions `φ_t` such that `φ_s = φ_t ∘ incl` on `σ_s` (`ConeComplex.exists_regular_subdivision_faces`). -/
 theorem exists_regular_subdivision : ∃ S : K.Subdivision, ∀ t, IsRegularFan (S.fan t) :=
-  let ⟨S, hS, -⟩ := K.exists_regular_subdivision_faces
+  let ⟨S, hS, _⟩ := K.exists_regular_subdivision_faces
   ⟨S, hS⟩
 
 variable (K) in

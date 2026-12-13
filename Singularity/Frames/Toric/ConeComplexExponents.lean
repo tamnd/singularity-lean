@@ -333,12 +333,15 @@ theorem exists_regularExponents_of_support {n : K.Cell → ℕ} {ℓ : ∀ t, Fi
     exact ⟨k, h0⟩
   · obtain ⟨k, hk⟩ := hIq t _ (hℓI t i)
     refine ⟨k, fun k' => ?_⟩
-    have hk' : (q t k' : Fin (K.rank t) → ℤ) - (ℓ t i : Fin (K.rank t) → ℤ) ∈ K.monoid t := by
+    have hmem : ∀ a : Fin (K.rank t) → ℤ, (∀ u ∈ K.cone t, 0 ≤ toReal a ⬝ᵥ u) →
+        a ∈ K.monoid t := fun a ha => by
       rw [K.monoid_eq t]
-      intro u hu
-      obtain ⟨j, hj⟩ := (hqI t k').2 u hu
-      rw [toReal_sub, sub_dotProduct, sub_nonneg]
-      exact (hi j u hu).trans hj
+      exact fun u hu => ha u hu
+    have hk' : (q t k' : Fin (K.rank t) → ℤ) - (ℓ t i : Fin (K.rank t) → ℤ) ∈ K.monoid t :=
+      hmem _ fun u hu => by
+        obtain ⟨j, hj⟩ := (hqI t k').2 u hu
+        rw [toReal_sub, sub_dotProduct, sub_nonneg]
+        exact (hi j u hu).trans hj
     simpa using add_mem hk' hk
 
 /-- **Regular exponents from a regular support function.** If a complex has a regular integral
@@ -348,7 +351,7 @@ support function `φ_t = min_i ℓ^t_i`, then the generators `q^t` of the comple
 theorem HasRegularSupport.hasRegularExponents (hK : K.HasRegularSupport) :
     K.HasRegularExponents :=
   let ⟨_, _, hn, hcomp, hreg⟩ := hK
-  let ⟨m, q, hm, hcompat, hreg', -⟩ := exists_regularExponents_of_support hn hcomp hreg
+  let ⟨m, q, hm, hcompat, hreg', _⟩ := exists_regularExponents_of_support hn hcomp hreg
   ⟨m, q, hm, hcompat, hreg'⟩
 
 end ConeComplex

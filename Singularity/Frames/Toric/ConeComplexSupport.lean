@@ -166,7 +166,7 @@ theorem exists_regularSupport (hS : ∀ t, IsRegularFan (S.fan t)) :
 subdivision into regular fans with a compatible support function, then it has a regular
 integral support function (`ConeComplex.Subdivision.exists_regularSupport`). -/
 theorem hasRegularSupport (hS : ∀ t, IsRegularFan (S.fan t)) : K.HasRegularSupport :=
-  let ⟨n, ℓ, hn, hcomp, hreg, -⟩ := S.exists_regularSupport hS
+  let ⟨n, ℓ, hn, hcomp, hreg, _⟩ := S.exists_regularSupport hS
   ⟨n, ℓ, hn, hcomp, hreg⟩
 
 end Subdivision
