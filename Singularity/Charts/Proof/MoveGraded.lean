@@ -29,7 +29,7 @@ action that the matroid bound of the `Θ` build is about.
 * `Charts.equivariantPerms` and its `MulDistribMulAction` by the stabilizer.
 -/
 
-open NNReal Cardinal
+open NNReal Cardinal Pointwise
 
 universe u
 
@@ -135,7 +135,7 @@ graded-trivial automorphism. -/
 theorem IsoPoint.exists_gradedTrivial_comp_eq {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClosed κ]
     (h0 : ℵ₀ < Algebra.trdeg k κ) {P Q : IsoPoint L} (h : HasSameLeadingTerms L P.1 Q.1) :
     ∃ g ∈ gradedTrivial (κ := κ), g.toRingHom.comp P.1 = Q.1 := by
-  obtain ⟨g, hg, hgP⟩ := exists_gradedTrivial_comp_eq h0 P.1 Q.1 h
+  obtain ⟨g, hg, hgP⟩ := Charts.exists_gradedTrivial_comp_eq h0 P.1 Q.1 h
   exact ⟨g, hg, RingHom.ext hgP⟩
 
 /-- The graded-trivial automorphisms act transitively on the graded classes of `P`. -/
