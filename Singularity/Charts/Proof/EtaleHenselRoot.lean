@@ -52,8 +52,7 @@ private theorem absVal_eq_one_of_mul_eq_one {a b : Ω} (ha : absVal a ≤ 1) (hb
     (hab : a * b = 1) : absVal a = 1 := by
   refine le_antisymm ha ?_
   calc (1 : ℝ≥0) = absVal a * absVal b := by rw [← map_mul, hab, map_one]
-    _ ≤ absVal a * 1 := mul_le_mul_left' hb _
-    _ = absVal a := mul_one _
+    _ ≤ absVal a := mul_le_of_le_one_right' hb
 
 /-- The open unit ball pulled back along a ring hom with values of absolute value at most `1`. -/
 private def ballIdeal {E : Type u} [CommRing E] (χ : E →+* Ω) (hχ1 : ∀ e, absVal (χ e) ≤ 1) :
@@ -75,7 +74,7 @@ private theorem ballIdeal_isPrime {E : Type u} [CommRing E] (χ : E →+* Ω)
   · have : absVal (χ 1) < 1 := (Ideal.eq_top_iff_one _).1 h
     simp at this
   · by_contra hn
-    push_neg at hn
+    push Not at hn
     have ha : absVal (χ a) = 1 := le_antisymm (hχ1 a) (not_lt.1 hn.1)
     have hb : absVal (χ b) = 1 := le_antisymm (hχ1 b) (not_lt.1 hn.2)
     have : absVal (χ (a * b)) < 1 := hab
@@ -95,8 +94,8 @@ theorem exists_henselRoot_of_etale {R E : Type u} [CommRing R] [CommRing E] [Alg
       ∀ e, ∃ (p : R[X]) (n : ℕ), χ e * (g.map ι).eval θ ^ n = (p.map ι).eval θ := by
   classical
   let Q := ballIdeal χ hχ1
-  haveI : Q.IsPrime := ballIdeal_isPrime χ hχ1
-  haveI : Algebra.IsEtaleAt R Q := inferInstanceAs (Algebra.FormallyEtale R (Localization.AtPrime Q))
+  have : Q.IsPrime := ballIdeal_isPrime χ hχ1
+  have : Algebra.IsEtaleAt R Q := inferInstanceAs (Algebra.FormallyEtale R (Localization.AtPrime Q))
   obtain ⟨f, hfQ, hst⟩ := Algebra.IsEtaleAt.exists_isStandardEtale (R := R) Q
   have hf1 : absVal (χ f) = 1 := le_antisymm (hχ1 f) (not_lt.1 hfQ)
   have hfu : IsUnit (χ f) := isUnit_iff_ne_zero.2 fun h => by simp [h] at hf1
@@ -129,7 +128,7 @@ theorem exists_henselRoot_of_etale {R E : Type u} [CommRing R] [CommRing E] [Alg
   · rw [← hev]
     exact hunit _ Pr.hasMap.2
   · obtain ⟨n, a, hx⟩ := IsLocalization.Away.surj f Pr.x
-    refine ⟨a, f ^ n, by rw [map_pow, hf1, one_pow], ?_⟩
+    refine ⟨a, f ^ n, by rw [map_pow, map_pow, hf1, one_pow], ?_⟩
     have h := congrArg χf hx
     rw [map_mul, map_pow, hχf, hχf] at h
     rw [map_pow]
