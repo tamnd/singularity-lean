@@ -122583,3 +122583,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.1 (the unit Taylor ball, Lemma GB1, second direction): over an F-finite field, if a stable Xi is good at a point of the cube link and controls every ideal sheaf there, the point is invariant under the unit Taylor ball of Xi. Stability is used only as a hypothesis, for admissibility and positivity of the norm of Xi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.valuation_prod_sub_prod_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-0): if each factor f i is closer to f'' i than to 0, the product of the f'' i is closer to the product of the f i than the latter is to 0, `valuation_prod_sub_prod_lt` in Singularity/Charts/Letter/System/FlatFact.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.valuation_aeval_sub_aeval_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-0): over an algebraically closed field F, if x'' is closer to x than x is to every element of F, then every nonzero polynomial over F is nonzero at x and its value at x'' is closer to its value at x than the latter is to 0, `valuation_aeval_sub_aeval_lt` in Singularity/Charts/Letter/System/FlatFact.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.seriesSubfield
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-0): the series with coefficients in an intermediate field K of kappa, the image of K((t^R)) in Omega = kappa((t^R)), `seriesSubfield` in Singularity/Charts/Letter/System/FlatFact.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_seriesSubfield
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-0): a series lies in seriesSubfield K exactly when all its coefficients lie in K, `mem_seriesSubfield` in Singularity/Charts/Letter/System/FlatFact.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isAlgClosed_seriesSubfield
+      kind: instance
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-0): seriesSubfield K is algebraically closed when K is, `isAlgClosed_seriesSubfield` in Singularity/Charts/Letter/System/FlatFact.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_single_le_absVal_sub
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-0): a series b with b_gamma not in K is at distance at least |t^gamma| from every series with coefficients in K, `absVal_single_le_absVal_sub` in Singularity/Charts/Letter/System/FlatFact.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_sub_lt_absVal_single
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-0): two series agreeing at every index up to gamma are at distance less than |t^gamma|, `absVal_sub_lt_absVal_single` in Singularity/Charts/Letter/System/FlatFact.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.gradedMoveFixingFlat_of_aleph0_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-0): Fact 3 of the move system: for kappa algebraically closed of characteristic p with trdeg_k kappa > aleph_0 and every intermediate field kappa_0, GradedMoveFixingFlat kappa_0 holds, `gradedMoveFixingFlat_of_aleph0_lt` in Singularity/Charts/Letter/System/FlatFact.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.gradedMoveFixingFlat
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-0): Fact 3 of the move system under StandingHypotheses_1: GradedMoveFixingFlat kappa_0 for every intermediate field kappa_0 of kappa / k, `gradedMoveFixingFlat` in Singularity/Charts/Letter/System/FlatFact.lean. Axioms: propext, Classical.choice, Quot.sound.'

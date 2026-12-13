@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.Additive
 import Singularity.Charts.Letter.ChartShift
+import Singularity.Charts.Letter.System
 
 /-!
 # The letter layer
@@ -12,4 +13,5 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
 
 * `Singularity.Charts.Letter.Additive`: additive covers of the values of a word family, block B3.3.
 * `Singularity.Charts.Letter.ChartShift`: the chart shift that fixes an adjoined tuple, item B3.1c.
+* `Singularity.Charts.Letter.System`: the move system on the points over a field, block B3.2b.
 -/
