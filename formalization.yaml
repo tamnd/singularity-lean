@@ -118091,6 +118091,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ5-1). Statement C, route Θ, unit ball equality: if S is Hensel closed, iota(R) lies in S, E is étale over R and chi from E to Omega extends iota with |chi| at most 1 and every chi(e) within distance less than 1 of S, then every chi(e) lies in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_henselRoot_of_finset_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, descent Θ5, item L5-4b, node: Statement C). Volume 10, Section 21.3: for a monomial chart C of L with affine model A and a Gauss tuple a of radii 1 over L, every finite subset of H(C, a) lies in the local ring of k[A, a, θ] at its centre for one Hensel root θ over the local ring R0 of k[A, a]: a root of a monic polynomial over R0 with |P′(θ)| = 1 and |θ − θ0| < 1 for some θ0 in R0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.exists_eq_add_eval_isHomogeneous
       kind: theorem
       status: proved
