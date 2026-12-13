@@ -76,7 +76,7 @@ theorem taylorK'_of_mem_P₀ (κ : S.K') (hκ : (κ : S.P) ∈ S.P₀) :
   have h1 : S.taylorK' ⟨y, S.P₀_le hy⟩ - C y ∈ orderIdeal (Fin S.j) S.P 1 := by
     rw [mem_orderIdeal_one, map_sub, constantCoeff_taylorK', constantCoeff_C, sub_self]
   have h2 := pow_mem_orderIdeal h1 (p ^ e)
-  rw [sub_pow_char_pow, ← map_pow, ← map_pow, hyκ, mul_one, ← hye] at h2
+  rw [sub_pow_char_pow, ← map_pow, ← map_pow, hyκ, mul_one, hye] at h2
   exact orderIdeal_anti (Nat.lt_pow_self (Fact.out : p.Prime).one_lt).le h2
 
 end CurveSetting
