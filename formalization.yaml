@@ -101354,6 +101354,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsLegal.smul` in Singularity/Charts/Proof/Words/FiberAction.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.add_of_range_subset_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: adding to a generic tuple a tuple in the closure of the base keeps it generic. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.neg_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: the closure of the algebraic matroid is closed under negation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.range_single_subset_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: a tuple with one entry in the closure of a set and zeros elsewhere lies in that closure. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.grade_mv_false
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: a move that keeps the graded data keeps it when undone. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.grade_mv_mv_false
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: undoing and redoing a move that keeps the graded data keeps it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsAdditiveMove
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: the move adds along a coordinate: moving at c then at c', jointly legal, is moving once at any legal tuple whose entry there is the sum of the entries of c and c'. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.isRkFinite_defField_union
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: the defining field together with a finite set has finite rank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.mv_sub_mv_mv_false
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: undoing an additive move at u, redoing it at x and moving at G minus s along the coordinate is moving at G, for G generic over everything in sight. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.translateAlong
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: the translate by s: undo the move at a tuple generic over the defining field and s, then redo it at that tuple plus s along the coordinate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.translateAlong_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: the translate is undoing and redoing the move at some tuple generic over the defining field and s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.isLegal_add_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: a generic tuple plus an element of the closure along the coordinate is legal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.mem_closure_union_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: an element lies in the closure of any set together with it. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.defField_move_subset_closure
       kind: theorem
       status: proved
