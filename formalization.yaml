@@ -112040,7 +112040,36 @@ status:
     - name: Singularity.Arc.ActionCoreAtFrameSettings
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): the action core at frame settings, an open step: for a curve setting built on a tangent setting that preserves orthonormality and an orthonormal flag frame that is not wound, some lift of an action of the additive group and some nonzero scale in P0 satisfy the residue transition at the generic frame setting of the tangent setting.'
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): the action core at frame settings, an open step: for a curve setting built on a tangent setting that preserves orthonormality and an orthonormal flag frame that is not wound, some lift of an action of the additive group and some nonzero scale in P0 satisfy the residue transition at the generic frame setting of the tangent setting. The field P0 of the tangent setting is asked to lie in that of the curve setting (C3c).'
+    - name: Singularity.Arc.liftCast
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-1: a family D_m : A'' -> A'' moved to A along an equality of subrings A = A''.'
+    - name: Singularity.Arc.coe_liftCast
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-1: the value of a moved family at x is the value of the family at x seen in A''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.liftCast_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-1: moving a family along an equality of a subring with itself does nothing, by definition. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.IsLiftOfGaAction.liftCast
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-1: a lift of an action of the additive group moved along an equality of subrings is again a lift of an action of the additive group. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.CurveSetting.eq_adjoinClosureSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-1: the ring of a curve setting whose ring is the closure of K''[eta(K)] of a tangent setting is that closure as a subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.diag_div_diag_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-1: the ratio of two diagonal entries of the matrix of an orthonormal flag frame lies in P0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.diag_div_diag_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-1: the ratio of two diagonal entries of the matrix of an orthonormal flag frame is nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+
     - name: Singularity.Arc.CurveSetting.hasValueAt_taylorK'
       kind: theorem
       status: proved

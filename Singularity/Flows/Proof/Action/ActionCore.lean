@@ -66,9 +66,9 @@ end GenericFrameSetting
 
 /-- **The action core at frame settings** (an open step). Let `S` be a curve setting built on a
 tangent setting `T`: `S` has the field `K'` and the `p`-basis of `T`, its ring is the closure of
-`K'[η(K)]`, and `T` preserves orthonormality. For every orthonormal flag frame `F` of `T` that is
-not wound, some lift `D` of an action of the additive group and some nonzero scale `λ ∈ P₀`
-satisfy the residue transition at the generic frame setting of `T`
+`K'[η(K)]`, `T` preserves orthonormality, and the field `P₀` of `T` lies in that of `S`. For every
+orthonormal flag frame `F` of `T` that is not wound, some lift `D` of an action of the additive
+group and some nonzero scale `λ ∈ P₀` satisfy the residue transition at the generic frame setting of `T`
 (`Singularity.Arc.GenericFrameSetting.ofTangentSetting`). The intended witnesses are the lift of
 the action on the canonical curve of the frame and the pivot ratio `A_{l₀l₀} / A_{a₀a₀}` of its
 matrix. -/
@@ -76,8 +76,8 @@ def ActionCoreAtFrameSettings (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] {K
     [Field K] [Algebra k K] (v : Valuation K ℝ≥0) : Prop :=
   ∀ (S : CurveSetting k p v) {n n' : ℕ} (T : TangentSetting p S.w S.η n n' S.j)
     (hK' : T.K' = S.K') (hA : (S.A : Set S.P) = T.adjoinClosure)
-    (hu : ∀ i, (T.u i : S.P) = S.u i) (hT : T.OrthonormalPreserved)
-    (F : OrthonormalFlagFrame T), ¬ F.IsWound →
+    (hu : ∀ i, (T.u i : S.P) = S.u i) (hT : T.OrthonormalPreserved), T.P₀ ≤ S.P₀ →
+    ∀ F : OrthonormalFlagFrame T, ¬ F.IsWound →
       ∃ (D : ℕ → S.A → S.A) (lam : S.P), IsLiftOfGaAction S.w S.K' S.A D ∧ lam ∈ S.P₀ ∧
         lam ≠ 0 ∧
           (GenericFrameSetting.ofTangentSetting S T hK' hA hu hT).ResidueTransitionAt D lam
