@@ -70,7 +70,7 @@ variable {μ : Valuation K[X] Γ₀} {φ : K[X]}
 theorem irreducible (hφ : KeyPolynomial μ φ) (h0 : μ φ ≠ 0) : Irreducible φ := by
   refine (hφ.monic.irreducible_iff_natDegree).2 ⟨hφ.ne_one, fun f g hf hg hfg => ?_⟩
   by_contra hne
-  push_neg at hne
+  push Not at hne
   obtain ⟨hf0, hg0⟩ := hne
   have hdeg : φ.natDegree = f.natDegree + g.natDegree := by
     rw [← hfg, hf.natDegree_mul hg]
