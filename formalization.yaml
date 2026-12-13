@@ -110269,6 +110269,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC-ex-3). Chain extraction, the supplier of key chains for the corank 0 base of the bottom push: for a in L with |x - a| < 1 and a finite set Psi of polynomials with coefficients in L, SepLim L x (max deg Psi) gives a key chain of x over L with Q_0 = X - a that dominates each polynomial of Psi. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsEssentialLimitStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4b, part 1). The hypotheses of SepLim on one continuous family F on L[X]: F lies below |.(x)|, agrees with |.(x)| below its degree, has a limit key polynomial phi of larger degree, and is essential. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.sepLim_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4b, part 1). SepLim L x D holds if and only if every essential limit step towards |.(x)| has D < deg phi. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsEssentialLimitStep.le_truncation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4b, part 1). The sandwich for the truncation lambda_i = [mu; Q_i, delta_i] at the true value delta_i = |Q_i(x)|: |.(x)| is at most lambda_i, and lambda_i is at most mu_i, in multiplicative notation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsEssentialLimitStep.exists_forall_le_truncation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4b, part 1). For all large j, mu_j is at most the truncation lambda_i in multiplicative notation. Essentiality gives gamma_j < delta_i, and then mu(Q_j - Q_i) is at most delta_i, so lambda_i = [mu; Q_j, delta_i]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsEssentialLimitStep.exists_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4b, part 1). Reduction to degree less than d: for x transcendental over L, a nonzero R of degree less than deg phi has a polynomial S of degree less than the degree of the family with |(R - S)(x)| < |R(x)|, namely the remainder of R modulo Q_j for j large. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsEssentialLimitStep.natDegree_minpoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4b, part 1). Irreducibility over the henselization: for x transcendental over L, each root of phi has degree deg phi over L^h, since phi has no factorization over L^h into factors of smaller degree whose coefficients are limits of elements of L. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isAdapted_mul_of_isUnitIn
       kind: theorem
       status: proved
