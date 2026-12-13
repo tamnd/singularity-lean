@@ -6735,6 +6735,10 @@ status:
       kind: def
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a curve over T bounded by the level data: it stabilizes the image of J, is 1 at t = 0, has level r, and its r-th subdiagonal has degree at most d.'
+    - name: Singularity.Wound.CurveLevel.isBounded_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the curve 1 is bounded by the level data.'
     - name: Singularity.Wound.CurveLevel.IsBounded.mul
       kind: theorem
       status: proved

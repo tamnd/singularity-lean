@@ -269,6 +269,13 @@ def IsBounded (L : CurveLevel p J) {E : Type u} [Field E] (T : κ →+* E)
 variable {L : CurveLevel p J} {E : Type u} [Field E] {T : κ →+* E}
   {c c' : Matrix (Fin m) (Fin m) E[X]}
 
+/-- The curve `1` is bounded. -/
+theorem isBounded_one : L.IsBounded T 1 := by
+  unfold IsBounded
+  refine ⟨stabilizes_one _ J, coeffMatrix_one_zero, hasLevel_one _, fun a l hal => ?_⟩
+  rw [Matrix.one_apply_ne (L.ne_of_eq_add_r hal), natDegree_zero]
+  exact Nat.zero_le _
+
 /-- Bounded curves are closed under products. -/
 theorem IsBounded.mul (hc : L.IsBounded T c) (hc' : L.IsBounded T c') :
     L.IsBounded T (c * c') := by
