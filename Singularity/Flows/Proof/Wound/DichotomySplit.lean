@@ -37,8 +37,8 @@ absolute value `1`.
 ## The three parts
 
 * (LF) `Singularity.Model.ExistsLineFlow`: every such `Y` has a line flow.
-* (Vis) `Singularity.Model.ModelOfVisible`: a visible line flow and a wound frame give a model at
-  level `j` with fibre coordinates.
+* (Vis) `Singularity.Model.ModelOfVisible`: a visible line flow and a wound frame give a
+  separating flow or a model at level `j` with fibre coordinates.
 * (Inv) `Singularity.Model.FlowOfInvisible`: a line flow that is not visible and a wound frame give
   a separating flow.
 
@@ -51,8 +51,8 @@ absolute value `1`.
   field, the start point `b₀`, the base field `κ(K')` moved back along the flow to time `-b₀`, and
   a Taylor map in `n + 1` variables.
 * (Vis) splits into `ModelOfVisibleFlow` (a visible line flow gives a model at level `j`),
-  `ExistsStartData`, `ExistsFibreSystem`, and `FibreCoordinatesOfWound` (a wound frame, start data
-  and a fibre system give fibre coordinates).
+  `ExistsStartData`, `ExistsFibreSystem`, and `FibreCoordinatesOfWound` (a visible line flow, a
+  wound frame, start data and a fibre system give a separating flow or fibre coordinates).
 * (Inv) splits into `ExistsStartData`, `ExistsFibreSystem`, and `CurveOfInvisible`: a line flow
   that is not visible, with start data and a fibre system, gives a valued curve setting
   (`Singularity.Arc.CurveSetting`) with a restricted series lift that is not uniformly small, and
@@ -242,8 +242,8 @@ def ExistsLineFlow : Prop :=
       (∀ g, w (η g) = v g) → ∀ Y : LevelData p w η t (j + 1) hj .flat,
         Y.T.toTangentSetting.OrthonormalPreserved → Nonempty (LineFlow Y)
 
-/-- **(Vis) Visible flows.** A visible line flow and a wound orthonormal flag frame give a model
-at level `j` with fibre coordinates. -/
+/-- **(Vis) Visible flows.** A visible line flow and a wound orthonormal flag frame give a
+separating flow or a model at level `j` with fibre coordinates. -/
 def ModelOfVisible : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), StateFrame k p v t s → s ≤ j →
@@ -251,7 +251,7 @@ def ModelOfVisible : Prop :=
       (∀ g, w (η g) = v g) → ∀ (Y : LevelData p w η t (j + 1) hj .flat)
         (F : OrthonormalFlagFrame Y.T.toTangentSetting),
         Y.T.toTangentSetting.OrthonormalPreserved → F.IsWound →
-        ∀ L : LineFlow Y, L.IsVisible → ExistsPowerSeriesModel k p v t j
+        ∀ L : LineFlow Y, L.IsVisible → HasSeparatingFlow k v ∨ ExistsPowerSeriesModel k p v t j
 
 /-- **(Inv) Flows that are not visible.** A line flow that is not visible and a wound
 orthonormal flag frame give a separating flow. -/
@@ -282,8 +282,9 @@ def ModelOfVisibleFlow : Prop :=
         Y.T.toTangentSetting.OrthonormalPreserved → ∀ L : LineFlow Y, L.IsVisible →
         Nonempty (PowerSeriesModel p w η t j)
 
-/-- **Fibre coordinates from a wound frame** (part of (Vis)). A wound orthonormal flag frame, start
-data and a fibre system turn a model at level `j` over `η` into one with fibre coordinates. -/
+/-- **Fibre coordinates from a wound frame** (part of (Vis)). A visible line flow, a wound
+orthonormal flag frame, start data and a fibre system turn a model at level `j` over `η` into a
+separating flow or a model with fibre coordinates. -/
 def FibreCoordinatesOfWound : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), StateFrame k p v t s → s ≤ j →
@@ -291,8 +292,9 @@ def FibreCoordinatesOfWound : Prop :=
       (∀ g, w (η g) = v g) → ∀ (Y : LevelData p w η t (j + 1) hj .flat)
         (F : OrthonormalFlagFrame Y.T.toTangentSetting),
         Y.T.toTangentSetting.OrthonormalPreserved → F.IsWound →
-        ∀ (L : LineFlow Y), StartData L → FibreSystem L → PowerSeriesModel p w η t j →
-          ∃ S : PowerSeriesModel p w η t j, S.HasFibreCoordinates
+        ∀ (L : LineFlow Y), L.IsVisible → StartData L → FibreSystem L →
+          PowerSeriesModel p w η t j →
+          HasSeparatingFlow k v ∨ ∃ S : PowerSeriesModel p w η t j, S.HasFibreCoordinates
 
 /-- **Start data** (part of (Vis) and (Inv)). Every line flow has start data. -/
 def ExistsStartData : Prop :=
@@ -351,7 +353,7 @@ theorem woundDichotomy_of_split (hLF : ExistsLineFlow k p) (hVis : ModelOfVisibl
   intro _ K _ _ _ v n t s j hj hs hsj P _ _ _ w η hη Y F hO hW
   obtain ⟨L⟩ := hLF K v t s j hj hs hsj P w η hη Y hO
   by_cases hL : L.IsVisible
-  · exact Or.inr (hVis K v t s j hj hs hsj P w η hη Y F hO hW L hL)
+  · exact hVis K v t s j hj hs hsj P w η hη Y F hO hW L hL
   · exact Or.inl (hInv K v t s j hj hs hsj P w η hη Y F hO hW L hL)
 
 /-- **(Vis) from its parts.** -/
@@ -361,8 +363,9 @@ theorem modelOfVisible_of_split (hM : ModelOfVisibleFlow k p) (hZ : ExistsStartD
   obtain ⟨S₁⟩ := hM K v t s j hj hs hsj P w η hη Y hO L hL
   obtain ⟨Z⟩ := hZ K v t s j hj hs hsj P w η hη Y hO L
   obtain ⟨Φ⟩ := hFS K v t s j hj hs hsj P w η hη Y hO L
-  obtain ⟨S, hS⟩ := hFC K v t s j hj hs hsj P w η hη Y F hO hW L Z Φ S₁
-  exact ⟨P, inferInstance, inferInstance, w, η, Y.T.isLarge, hη, S, hS⟩
+  obtain hF | ⟨S, hS⟩ := hFC K v t s j hj hs hsj P w η hη Y F hO hW L hL Z Φ S₁
+  · exact Or.inl hF
+  · exact Or.inr ⟨P, inferInstance, inferInstance, w, η, Y.T.isLarge, hη, S, hS⟩
 
 /-- In characteristic `p`, with a field of exponential characteristic `p`, `p` is prime. -/
 theorem prime_of_charP_expChar (K P : Type*) [Field K] [CharP K p] [Field P] [ExpChar P p] :

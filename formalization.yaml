@@ -105860,7 +105860,7 @@ status:
     - name: Singularity.Model.ModelOfVisible
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). (Vis): a visible line flow and a wound orthonormal flag frame give a model at level j with fibre coordinates. The parts are priced with a shared core (start data, fibre systems, universal fibres, independent reductions). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). (Vis): a visible line flow and a wound orthonormal flag frame give a separating flow or a model at level j with fibre coordinates. The parts are priced with a shared core (start data, fibre systems, universal fibres, independent reductions). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.FlowOfInvisible
       kind: definition
       status: proved
@@ -105876,7 +105876,7 @@ status:
     - name: Singularity.Model.FibreCoordinatesOfWound
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a wound orthonormal flag frame, start data and a fibre system turn a model at level j over eta into one with fibre coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a visible line flow, a wound orthonormal flag frame, start data and a fibre system turn a model at level j over eta into a separating flow or a model with fibre coordinates. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.ExistsStartData
       kind: definition
       status: proved
