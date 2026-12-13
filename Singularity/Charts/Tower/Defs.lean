@@ -92,7 +92,7 @@ theorem EventuallyDom.of_forall (hC : IsMonomialChart L C)
   ⟨C, hC, C.dominates_self, fun C' hC' _ => h C' hC'⟩
 
 /-- The elements of `K` that lie in the ring of the chart `C`, as a subring of `K`. -/
-def chartSub (K : IntermediateField k (HahnSeries ℝ κ)) (C : Chart k κ) : Subring K :=
+noncomputable def chartSub (K : IntermediateField k (HahnSeries ℝ κ)) (C : Chart k κ) : Subring K :=
   C.ring.toSubring.comap (K.val : K →+* HahnSeries ℝ κ)
 
 theorem mem_chartSub {K : IntermediateField k (HahnSeries ℝ κ)} {f : K} :
