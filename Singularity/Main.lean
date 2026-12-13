@@ -433,6 +433,7 @@ import Singularity.Charts.AxSenTate
 import Singularity.Charts.Known
 import Singularity.Charts.Examples
 import Singularity.Charts.Proof
+import Singularity.Charts.Bridge
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.AutFixedField
