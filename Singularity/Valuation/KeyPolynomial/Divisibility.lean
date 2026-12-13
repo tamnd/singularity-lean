@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Valuation.KeyPolynomial.MacLaneUnique
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Tactic.LinearCombination
+import Mathlib.RingTheory.PrincipalIdealDomain
 
 /-!
 # Degree divisibility of key polynomials of an augmentation
@@ -93,9 +94,10 @@ theorem exists_mul_modByMonic_eq_one (hφ : KeyPolynomial μ φ) (h0 : μ φ ≠
   have h1 : (1 : K[X]) %ₘ φ = 1 := (modByMonic_eq_self_iff hm).2 (by
     rw [degree_one]
     exact natDegree_pos_iff_degree_pos.1 hφ.natDegree_pos)
-  rw [modByMonic_eq_of_dvd_sub hm (p₂ := 1) ⟨-(u /ₘ φ * a + v), ?_⟩, h1]
-  rw [modByMonic_eq_sub_mul_div u hm]
-  linear_combination huv
+  have hdvd : φ ∣ u %ₘ φ * a - 1 := ⟨-(u /ₘ φ * a + v), by
+    rw [modByMonic_eq_sub_mul_div u hm]
+    linear_combination huv⟩
+  rw [modByMonic_eq_of_dvd_sub hm hdvd, h1]
 
 /-- MacLane's divisibility: let `φ` be a key polynomial for `μ`, let `γ < μ φ`, and let `μ' = [μ; φ, γ]`. Then the degree of `φ` divides the degree of each key polynomial `ψ` of `μ'` with `μ' ψ ≠ 0`. -/
 theorem natDegree_dvd_of_augmented {μ' : Valuation K[X] Γ₀} {ψ : K[X]} {γ : Γ₀}
