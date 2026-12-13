@@ -23,7 +23,7 @@ If `ρ_l < cap(α_l)`, the pinned clause of a tight-flat datum makes `α_l` tigh
 * `Charts.Datum.IsPinShape.pin_visible`: clause (3c) at a pin.
 -/
 
-open NNReal Monomialization
+open NNReal
 
 universe u
 
@@ -31,11 +31,13 @@ namespace Singularity
 
 namespace Charts
 
+open Monomialization
+
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
 /-- **Clause (3c) from a monomial witness.** Let `C` be a regular local chart of `L` and `β` a ring map with constant coefficient the identity, norm-nonincreasing at `ρ`. If a monomial of `C` witnesses tightness of `β` at `ρ` and `|v| = ρ`, then some `e ≥ 1` has `|v^e coeff_e β(f)| = 1` for some `f ∈ R`, or `|v^e coeff_e β(z_j) / z_j| = 1` for some `j`. -/
 theorem visible_of_isMonomial_isTightWitness {L : IntermediateField k (HahnSeries ℝ κ)}
-    {β : L → PowerSeries L} {ρ : ℝ≥0} {C : Chart k κ} (hC : IsRegularLocalChart L C)
+    {β : L →+* PowerSeries L} {ρ : ℝ≥0} {C : Chart k κ} (hC : IsRegularLocalChart L C)
     (hz : ∀ j, C.z j ≠ 0) (hβ0 : ∀ x, PowerSeries.constantCoeff (β x) = x)
     (hn : IsNormNonincreasingAt L β ρ) {f : HahnSeries ℝ κ} (hf : IsMonomial C f)
     (hw : IsTightWitness L β ρ f) {v : HahnSeries ℝ κ} (hv : absVal v = ρ) :
