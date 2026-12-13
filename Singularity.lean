@@ -1517,6 +1517,7 @@ import Singularity.Scheme.FiniteNormalizationNagata
 import Singularity.Scheme.QuasiExcellentCover
 import Singularity.Scheme.NormalizedBlowupQuasiExcellent
 import Singularity.Scheme.StalkGeneralization
+import Singularity.Scheme.StalkIdealGeneralization
 import Singularity.Frames.CubeGaussSeriesNorm
 import Singularity.Algebra.Dimension
 import Singularity.Frames.CubeCriterionB
