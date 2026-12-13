@@ -118359,6 +118359,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii a). An isometric automorphism of Ω fixing k is near the identity on k, with ϑ = 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStartFamily.toIsometricFamily
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0a). The start family at its letter s₀ as an isometric family over (L(u), a): the automorphism φ s₀ is isometric, fixes k when every φ s does, fixes each a_i, and maps the henselization of L(u)(a) onto itself as a generic flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStartFamily.toIsometricFamily_g
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0a). The automorphism of the isometric family of a start family is φ s₀. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStartFamily.isGroupLaw_toIsometricFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0a). The isometric family of a start family has a group law, the group law of φ s₀ over (L(u), a). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.StartFamilyStep
       kind: definition
       status: proved
