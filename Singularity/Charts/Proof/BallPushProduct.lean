@@ -79,7 +79,10 @@ theorem fracPushTerm_add (hπh : π h ≠ 0) {c : L} {n : ℕ} (hc : IsBallFract
     fracPushTerm π X (hc.add_right j) = fracPushTerm π X hc := by
   funext e
   have key : (⟨_, hc.add_right j e⟩ : R) = h ^ j * ⟨_, hc e⟩ :=
-    Subtype.ext (by rw [MulMemClass.coe_mul, SubmonoidClass.coe_pow, ← add_assoc, pow_add]; ring)
+    Subtype.ext (by
+      simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow]
+      rw [← add_assoc, pow_add]
+      ring)
   simp only [fracPushTerm]
   rw [key, map_mul, map_pow, pow_add]
   field_simp
@@ -89,9 +92,7 @@ theorem ballPushTerm_eq_fracPushTerm {hRL : R ≤ L.toSubalgebra}
     (hh : IsBallDenominator R hRL q h) (f : R) :
     ballPushTerm hh π X f = fracPushTerm π X (hh.isBallFraction f) := by
   funext e
-  simp only [ballPushTerm, fracPushTerm, pow_zero, div_one]
-  congr 2
-  exact Subtype.ext (by rw [add_zero])
+  simp only [ballPushTerm, fracPushTerm, pow_zero, div_one, add_zero]
 
 theorem absVal_fracPushTerm_le (hπ : ∀ f, absVal (π f) ≤ 1) {m : ℝ≥0}
     (hX : ∀ i, absVal (X i) ≤ m) {c : L} {n : ℕ} (hc : IsBallFraction R q h c n)
@@ -123,8 +124,8 @@ theorem fracPushTerm_mul {c c' : L} {n n' : ℕ} (hc : IsBallFraction R q h c n)
   have key : (⟨_, (hc.mul hc') e⟩ : R) =
       ∑ p ∈ Finset.antidiagonal e, (⟨_, hc p.1⟩ : R) * ⟨_, hc' p.2⟩ := by
     apply Subtype.ext
-    rw [AddSubmonoidClass.coe_finset_sum, map_mul, coeff_mul, AddSubmonoidClass.coe_finset_sum,
-      Finset.mul_sum]
+    simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul]
+    rw [map_mul, coeff_mul, AddSubmonoidClass.coe_finset_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun p hp => ?_
     rw [Finset.mem_antidiagonal] at hp
     rw [MulMemClass.coe_mul, MulMemClass.coe_mul, ← hp, map_add Finsupp.degree p.1 p.2]
@@ -179,7 +180,7 @@ theorem IsBallPushOf.map_pow_mul {hRL : R ≤ L.toSubalgebra} {hh : IsBallDenomi
       exact (isSmall_fracPushTerm hπ hm hX (hh.isBallFraction f)).hsum_congr fun e => by
         rw [IsSmall.family_apply, ballPushTerm_eq_fracPushTerm]
   have hcR : (⟨_, hRL hR⟩ : L) = ⟨_, hRL (h ^ n).2⟩ * c :=
-    Subtype.ext (by rw [MulMemClass.coe_mul, SubmonoidClass.coe_pow])
+    Subtype.ext (by simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow])
   rw [hs, ← map_pow, hs, ← hsum_fracPushTerm_mul]
   refine (isSmall_fracPushTerm hπ hm hX _).hsum_congr fun e => ?_
   rw [IsSmall.family_apply, ← fracPushTerm_add hπh _ n]
