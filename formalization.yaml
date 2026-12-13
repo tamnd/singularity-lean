@@ -115078,6 +115078,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (items SC9 and B3.1b). From Gauss elements of all radii in place of the transcendence degree bounds: a formal flow of L that is a translation along a coordinate y_j of a monomial chart of L, with |y_j| below the cap, has radius below the cap and is not tight at its radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.goodCap
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). The cap (1 + |y_j|)/2 of the good radius of a chart C along the coordinate y_j.'
+    - name: Singularity.Charts.Letter.absVal_y_lt_goodCap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). For a monomial chart, |y_j| lies below the cap (1 + |y_j|)/2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.goodCap_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). For a monomial chart, the cap (1 + |y_j|)/2 is below 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.goodCap_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). For a monomial chart, the cap (1 + |y_j|)/2 is positive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.yTranslation
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). The translation of K along the coordinate y_j of a monomial chart, the unique coordinate translation over an F-finite field k.'
+    - name: Singularity.Charts.Letter.isCoordinateTranslation_yTranslation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). The map yTranslation is a coordinate translation along y_j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.goodFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). The formal flow of the translation along y_j with the cap (1 + |y_j|)/2; its radius is the good radius.'
+    - name: Singularity.Charts.Letter.toAlgHom_eq_yTranslation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). Each formal flow whose map is a coordinate translation along y_j has the map yTranslation, by uniqueness over an F-finite field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.isNormNonincreasingAt_goodRadius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). The translation along y_j is norm-nonincreasing at the good radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.goodRadius_pos_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). Bounds on the good radius: if Omega has Gauss elements of all radii and K is full with local monomialization, the good radius is positive and below the cap, and the translation along y_j is not tight at it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_point_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). The strict move on the closed disc: if a coordinate translation is norm-nonincreasing and not tight at rho, and |b| is at most rho and below 1, the point Q_b moves each nonzero f of the chart ring by less than |f|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_eq_of_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). A k-algebra map of a subalgebra of Omega that moves each nonzero f by less than |f| keeps |f|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_algHom_extend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). Extension of a strict move: a k-algebra map of the ring of a regular local chart of K that moves each nonzero f by less than |f| extends to K, and the extension moves each nonzero f of K by less than |f|. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Chart.zwField
       kind: definition
       status: proved
