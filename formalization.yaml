@@ -100917,6 +100917,14 @@ status:
       kind: theorem
       status: proved
       note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), generizations and the primes of a local ring: generizationEquiv h sends the image of g in the localization to the image of g under the specialization map.'
+    - name: Singularity.stalkIdeal_le_generizationPrime_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C2a (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The stalk of an ideal sheaf D at t lies in the prime of a generization s of t if and only if s is in the support of D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.generizationPrime_mem_minimalPrimes_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C2a (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The prime of a generization s of t is a minimal prime over the stalk of D at t if and only if s is in the support of D and every generization of s in the support is s. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.toricInseparableStep_of_monomialInseparableStep
       kind: theorem
       status: proved
