@@ -23,6 +23,7 @@ import Singularity.Flows.Proof.Wound.KernelLayer
 import Singularity.Flows.Proof.Wound.LineFlow
 import Singularity.Flows.Proof.Wound.LineFlowExists
 import Singularity.Flows.Proof.Wound.MonicBasis
+import Singularity.Flows.Proof.Wound.NoJump
 import Singularity.Flows.Proof.Wound.NormalForm
 import Singularity.Flows.Proof.Wound.PthRootChart
 import Singularity.Flows.Proof.Wound.ReducedCoeff
