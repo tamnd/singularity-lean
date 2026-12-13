@@ -56,7 +56,7 @@ theorem IsRingPBasis.coeff_taylor_eq_coeff_taylor_coeff_filter (hx : IsRingPBasi
     refine Finset.prod_eq_one fun i _ => ?_
     rw [Finsupp.filter_apply, Finsupp.filter_apply]
     by_cases h : J i <;> simp [h]
-  rw [hx.coeff_taylor_coeff_taylor, hprod, one_mul, Finsupp.filter_pos_add_filter_neg]
+  rw [hx.coeff_taylor_coeff_taylor, hprod, one_mul, Finsupp.filter_add_filter_not]
 
 /-- Lemma H: for an orthonormal `p`-basis, deleting the exponents outside `J` does not decrease the
 absolute value of a coefficient of the Taylor map followed by `f`. -/
