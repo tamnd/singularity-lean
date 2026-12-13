@@ -113073,6 +113073,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b, steps 1 to 3 of Lemma RS: a polynomial Q of degree at most N in the flag variables with series coefficients that have integral coefficients, whose value sum_beta base(Q_beta) taylor(y^beta) has sup norm below 1, reduces into the span of the image of the reduced relations of the frame under the residue T1 of the Taylor map of K''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.mem_spanMap_reductions
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S13), Lemma RS without a degree bound: a polynomial Q in the flag variables with series coefficients that have integral coefficients, whose value sum_beta base(Q_beta) taylor(y^beta) has sup norm below 1, reduces into the span of the image under T1 of the reductions of approximate relations of degree at most that of Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.mem_map_reductionIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S13), Lemma RS without a degree bound: such a polynomial Q reduces into the extension of the reduction ideal of the frame along the residue T1 of the Taylor map of K''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.reducedRelations_eq_inter_totalDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S13), the reduced relations of a flag frame are the members of degree at most N of its reduction ideal. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.isIntegrallyClosed_subalgebra_toSubring
       kind: theorem
       status: proved

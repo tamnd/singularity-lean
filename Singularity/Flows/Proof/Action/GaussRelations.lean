@@ -21,8 +21,13 @@ Taylor map of `K'`.
 
 * `Singularity.Arc.GenericFrameSetting.exists_orthonormal_coords`: finitely many elements of the
   `K'`-span of `η(K)` lie in the `K'`-span of one orthonormal family of the ring of the curve.
+* `Singularity.Arc.GenericFrameSetting.mem_spanMap_reductions`: without a degree bound, the
+  reduction of `Q` lies in the span of the image under `T₁` of the reductions of approximate
+  relations of degree at most that of `Q`.
 * `Singularity.Arc.GenericFrameSetting.mem_spanMap_reducedRelations`: the reduction of `Q` lies in
   the span of the image of the reduced relations under `T₁`.
+* `Singularity.Arc.GenericFrameSetting.mem_map_reductionIdeal`: without a degree bound, the
+  reduction of `Q` lies in the extension of the reduction ideal along `T₁` (Lemma RS').
 
 ## Proof
 
@@ -160,20 +165,25 @@ theorem flagVec_mem_span (a : Fin F.M) :
     have hl : F.A a l ∈ S.K' := hK' ▸ F.A_mem a l
     exact Submodule.smul_mem _ (⟨F.A a l, hl⟩ : S.K') (Submodule.subset_span ⟨F.h l, rfl⟩)
 
-/-- **Series relations reduce into the reduced relations** (steps 1 to 3 of Lemma RS). Let `y` be
-the flag vectors of `F` in the ring of the curve, and let `Q` be a polynomial of degree at most `N`
-in the flag variables whose coefficients are series with integral coefficients. If the series
-`∑_β base(Q_β) taylor(y^β)` has sup norm below `1`, then the reduction `Q̄` of `Q` lies in the span
-of the image of the reduced relations of `F` under the residue `T₁` of the Taylor map of `K'`. -/
-theorem mem_spanMap_reducedRelations {y : Fin F.M → S.A}
+/-- **Series relations reduce into the reductions of relations** (steps 1 to 3 of Lemma RS, without
+a degree bound). Let `y` be the flag vectors of `F` in the ring of the curve, and let `Q` be a
+polynomial in the flag variables whose coefficients are series with integral coefficients. If the
+series `∑_β base(Q_β) taylor(y^β)` has sup norm below `1`, then the reduction `Q̄` of `Q` lies in
+the span of the image under the residue `T₁` of the Taylor map of `K'` of the reductions of
+degree at most that of `Q` of the polynomials `G` with coefficients in the valuation ring of `K'`
+and `|G(x)| < 1`. -/
+theorem mem_spanMap_reductions {y : Fin F.M → S.A}
     (hy : ∀ a, (y a : S.P) = Hull.flagVec F.A S.η F.h a)
     (Q : MvPolynomial (Fin F.M) (MvPowerSeries (Fin S.j) S.P))
-    (hQ : ∀ β, HasIntegralCoeffs S.w (Q.coeff β)) (hdeg : Q.totalDegree ≤ F.N)
+    (hQ : ∀ β, HasIntegralCoeffs S.w (Q.coeff β))
     (hlt : unitNorm S.w
       (∑ β ∈ Q.support, subst G.base (Q.coeff β) * G.taylor (∏ a, y a ^ β a)) < 1)
     {Qb : MvPolynomial (Fin F.M) (MvPowerSeries (Fin S.j) (LargeField.ResidueField S.w))}
     (hQb : ∀ β, Qb.coeff β = LargeField.gaussReduce S.w (Q.coeff β)) :
-    Qb ∈ Wound.spanMap (S.gaussTaylorK' hK') F.reducedRelations := by
+    Qb ∈ Wound.spanMap (S.gaussTaylorK' hK')
+      {Gb | Gb.totalDegree ≤ Q.totalDegree ∧
+        ∃ G : MvPolynomial (Fin F.M) (S.w.comap T.K'.subtype).valuationSubring,
+          S.w (F.evalVec G) < 1 ∧ MvPolynomial.map (IsLocalRing.residue _) G = Gb} := by
   classical
   set B := Q.support
   have hb : HasSubst G.base := hasSubst_of_constantCoeff_zero G.constantCoeff_base
@@ -229,7 +239,7 @@ theorem mem_spanMap_reducedRelations {y : Fin F.M → S.A}
   refine Submodule.span_mono (Set.image_mono ?_)
     (Wound.mem_spanMap_coeffKernel (S.gaussTaylorK' hK') cb hQbB hker)
   rintro Gb ⟨hGB, hGc⟩
-  refine ⟨(show Gb.totalDegree ≤ Q.totalDegree from Finset.sup_mono hGB).trans hdeg, ?_⟩
+  refine ⟨show Gb.totalDegree ≤ Q.totalDegree from Finset.sup_mono hGB, ?_⟩
   set O := (S.w.comap T.K'.subtype).valuationSubring
   have hsurj := IsLocalRing.residue_surjective (R := O)
   let lift := Function.surjInv hsurj
@@ -267,6 +277,49 @@ theorem mem_spanMap_reducedRelations {y : Fin F.M → S.A}
           rw [← Finset.sum_subset hGB fun β _ hβ => by
             rw [MvPolynomial.notMem_support_iff.1 hβ, MvPolynomial.monomial_zero]]
           exact (MvPolynomial.as_sum Gb).symm
+
+/-- **Series relations reduce into the reduced relations** (steps 1 to 3 of Lemma RS). Let `y` be
+the flag vectors of `F` in the ring of the curve, and let `Q` be a polynomial of degree at most `N`
+in the flag variables whose coefficients are series with integral coefficients. If the series
+`∑_β base(Q_β) taylor(y^β)` has sup norm below `1`, then the reduction `Q̄` of `Q` lies in the span
+of the image of the reduced relations of `F` under the residue `T₁` of the Taylor map of `K'`. -/
+theorem mem_spanMap_reducedRelations {y : Fin F.M → S.A}
+    (hy : ∀ a, (y a : S.P) = Hull.flagVec F.A S.η F.h a)
+    (Q : MvPolynomial (Fin F.M) (MvPowerSeries (Fin S.j) S.P))
+    (hQ : ∀ β, HasIntegralCoeffs S.w (Q.coeff β)) (hdeg : Q.totalDegree ≤ F.N)
+    (hlt : unitNorm S.w
+      (∑ β ∈ Q.support, subst G.base (Q.coeff β) * G.taylor (∏ a, y a ^ β a)) < 1)
+    {Qb : MvPolynomial (Fin F.M) (MvPowerSeries (Fin S.j) (LargeField.ResidueField S.w))}
+    (hQb : ∀ β, Qb.coeff β = LargeField.gaussReduce S.w (Q.coeff β)) :
+    Qb ∈ Wound.spanMap (S.gaussTaylorK' hK') F.reducedRelations :=
+  Submodule.span_mono (Set.image_mono fun _ hGb => ⟨hGb.1.trans hdeg, hGb.2⟩)
+    (G.mem_spanMap_reductions hK' F hy Q hQ hlt hQb)
+
+/-- **Lemma RS without a degree bound.** Under the hypotheses of
+`Singularity.Arc.GenericFrameSetting.mem_spanMap_reducedRelations` without the degree bound on
+`Q`, the reduction `Q̄` of `Q` lies in the extension of the reduction ideal of `F` along the
+residue `T₁` of the Taylor map of `K'`: by the span lemma
+(`Singularity.Hull.OrthonormalFlagFrame.mem_reductionIdeal_iff`), the reductions of all
+approximate relations lie in the reduction ideal. -/
+theorem mem_map_reductionIdeal {y : Fin F.M → S.A}
+    (hy : ∀ a, (y a : S.P) = Hull.flagVec F.A S.η F.h a)
+    (Q : MvPolynomial (Fin F.M) (MvPowerSeries (Fin S.j) S.P))
+    (hQ : ∀ β, HasIntegralCoeffs S.w (Q.coeff β))
+    (hlt : unitNorm S.w
+      (∑ β ∈ Q.support, subst G.base (Q.coeff β) * G.taylor (∏ a, y a ^ β a)) < 1)
+    {Qb : MvPolynomial (Fin F.M) (MvPowerSeries (Fin S.j) (LargeField.ResidueField S.w))}
+    (hQb : ∀ β, Qb.coeff β = LargeField.gaussReduce S.w (Q.coeff β)) :
+    Qb ∈ F.reductionIdeal.map (MvPolynomial.map (S.gaussTaylorK' hK')) := by
+  have h := G.mem_spanMap_reductions hK' F hy Q hQ hlt hQb
+  induction h using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨Gb, hGb, rfl⟩ := hx
+    exact Ideal.mem_map_of_mem _ (Hull.OrthonormalFlagFrame.mem_reductionIdeal_iff.2 hGb.2)
+  | zero => exact zero_mem _
+  | add a b _ _ ha hb => exact add_mem ha hb
+  | smul r x _ hx =>
+    rw [MvPolynomial.smul_eq_C_mul]
+    exact Ideal.mul_mem_left _ _ hx
 
 end GenericFrameSetting
 
