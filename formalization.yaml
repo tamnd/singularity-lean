@@ -10367,6 +10367,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step X0 of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): in the setting of step E2, at the image u of a point w of U^beth the norm of K_d is |J|_u^d |sigma|_w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_logTaylor_mapEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E3e of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): the data of control (log chart, lifts of a p-basis, log Taylor map and the inequality of norms) move along a ring isomorphism that carries the boundary, the ideal and the seminorm. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.map_pullbackIdealAt_of_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E3e of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): for a commutative square e then h equal to g then j, if the stalks of I1 are the pull-backs of I2 along j, the pull-back of I2 along h moved by e is the pull-back of I1 along g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.controls_of_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E3e of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): control moves forward along an open immersion e of models with e then h equal to g then j, when the pull-backs match and w1 lies over w2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.controls_of_forall_liesOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E3e of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): control moves back along an open immersion e of models when the pull-backs match and every point over w2 is the image of a point over w1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.controlsAt_iff_controls
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E3e of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): if a normalized blowup along I exists and every one is isomorphic over X to g, then I controls J at w if and only if g controls J at w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsAdmissible.pullbackIdealAt_le_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E3e of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): for an admissible ideal I the pull-back of the boundary to any point lies in the radical of the pull-back of I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.comap_maxExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E3e of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): the restriction of the maximal extension of sigma to the torus stable open set U is the integral closure of sigma. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_model_maxExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, steps E3e and E3f of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): for a normalized blowup q along the maximal extension, control by sigma at u is control by the restriction of q over U, which is control by q then f at u2 for ideals with matching pull-backs, and control by K_d at u2 is control by q then f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.controlsAt_compositeIdeal_maxExt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E3e, (X1) of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): in characteristic p, with K_d stable with (P3) and K2 = f_*((J O_Y)^d2 E2) with (P1), sigma controls sigma2 at a point u of the link of U if and only if K_d controls K2 at the point u2 of the link of X under u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.controlsAt_factor_of_isGoodAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, step E3f, (X2) of the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): if J = t t2 and sigma is good at u, then K_d controls t at the point u2 of the link of X under u. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.roundFlow
       kind: definition
       status: proved
