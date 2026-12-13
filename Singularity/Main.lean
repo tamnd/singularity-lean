@@ -186,6 +186,7 @@ import Singularity.Frames.TorusReduction
 import Singularity.Frames.TrivialFrames
 import Singularity.Frames.ChartBlowup
 import Singularity.Frames.LocalMonomialCharts
+import Singularity.Frames.GaussChartIdeal
 import Singularity.Frames.LogRegularModel
 import Singularity.Frames.NormalModel
 import Singularity.Frames.TrivialFrameIso

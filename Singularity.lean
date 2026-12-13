@@ -116,6 +116,7 @@ import Singularity.Frames.ReductionMain
 import Singularity.Frames.PropertyRCases
 import Singularity.Frames.ChartBlowup
 import Singularity.Frames.LocalMonomialCharts
+import Singularity.Frames.GaussChartIdeal
 import Singularity.Frames.TorusReduction
 import Singularity.Frames.TrivialFrames
 import Singularity.Frames.LogRegularModel
