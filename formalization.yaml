@@ -109641,3 +109641,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, valuative points in the Hahn field: for an isometric embedding of the function field there is an affine model of its image over which every flow of the chain that is integral after scaling by the boundary, moved to the image, has an integral model (hypothesis (H5 flat) of Statement C flat), with d a power of a boundary generator. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_classCorrection
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110N), item DS.4c PR 8f, the uniform class correction: if q : X_T to X_S restricts C to C_0 with T = S plus v, the link frame has the chain conditions and b is stable, then for every N > 0 there is a stable R'' such that at every point u of the cube link graded in t_v at which the centres of the normalized blowups along b c carry homogeneous charts, (W0) holds for b c R'', b c R'' is good, and b c controls R'' at u when b c has class zero at u. Axioms: propext, Classical.choice, Quot.sound.'
