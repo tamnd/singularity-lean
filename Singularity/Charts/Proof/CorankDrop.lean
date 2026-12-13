@@ -19,6 +19,8 @@ The proof of Statement C (Volume 10, Chapter 21) needs, in Section 21.3, Part 6,
 * `Charts.FormalFlow.corank_push_lt_of_model`: the corank drop for a formal flow with an explicit polynomial model, with `Q_u` given by the series on the local ring of the model and moving each of its elements by at most `c`.
 * `Charts.FormalFlow.corank_push_lt`: the corank drop for a formal flow with a polynomial model.
 * `Charts.exists_finset_corank_lt`: finitely many elements of a finitely generated `L` such that every embedding moving each of them by less than its size, with a value outside the `ℚ`-span of the values of `L`, lowers the corank.
+* `Charts.corank_lt_of_isMonomialChart`: the corank drops under an embedding that moves each monomial coordinate of a monomial chart by less than its size and each residue coordinate by less than `1`, with a value outside the `ℚ`-span of the values of `L`.
+* `Charts.isGaussTuple_div`: dividing a Gauss tuple `(u, s)` of radii `(r, 1, …, 1)` by `u` gives a Gauss tuple of radii `r⁻¹`.
 * `Charts.exists_finset_ratRank_lt`: finitely many elements of a finitely generated `L` whose approximations, together with a value outside the `ℚ`-span of the values of `L`, raise the rational rank and keep the residue transcendence degree.
 
 ## The choices
@@ -148,6 +150,70 @@ theorem IsGaussTuple.le_absVal_sum {u : HahnSeries ℝ κ} {c : ℝ≥0}
   rw [← hP, hu P]
   exact h
 
+/-- **Dividing a Gauss tuple by its first entry.** If `(u, s_1, …, s_e)` is a Gauss tuple of radii
+`(r, 1, …, 1)` over `F` with `r > 0`, then `(s_1 / u, …, s_e / u)` is a Gauss tuple of radii `r⁻¹`
+over `F`. For `P` of total degree at most `N`, `u^N P(s / u)` is the value at `(u, s)` of the
+polynomial with the coefficient `P_d` at the exponent `(N - |d|, d)`. -/
+theorem isGaussTuple_div {F : IntermediateField k (HahnSeries ℝ κ)} {e : ℕ} {u : HahnSeries ℝ κ}
+    {s : Fin e → HahnSeries ℝ κ} {r : ℝ≥0} (hr : 0 < r)
+    (h : IsGaussTuple F (Fin.cons (α := fun _ => HahnSeries ℝ κ) u s)
+      (Fin.cons (α := fun _ => ℝ≥0) r 1)) :
+    IsGaussTuple F (fun i => s i / u) fun _ => r⁻¹ := by
+  classical
+  have hu : absVal u = r := by simpa using h.absVal_eq 0
+  have hs (i : Fin e) : absVal (s i) = 1 := by simpa using h.absVal_eq i.succ
+  have hu0 : u ≠ 0 := fun h0 => hr.ne' (by rw [← hu, h0, map_zero])
+  intro P
+  refine le_antisymm (absVal_aeval_le_gaussNorm (fun i => le_of_eq (by
+    rw [map_div₀, hs, hu, one_div])) P) (Finset.sup_le fun d hd => ?_)
+  set N := P.totalDegree
+  have hdeg (d : Fin e →₀ ℕ) (hd : d ∈ P.support) : ∑ i, d i ≤ N := by
+    have := MvPolynomial.le_totalDegree hd
+    rwa [Finsupp.sum_fintype _ _ fun _ => rfl] at this
+  set H : MvPolynomial (Fin (e + 1)) F := ∑ d ∈ P.support,
+    MvPolynomial.monomial (Finsupp.cons (N - ∑ i, d i) d) (P.coeff d) with hH
+  have hval : MvPolynomial.aeval (Fin.cons (α := fun _ => HahnSeries ℝ κ) u s) H =
+      u ^ N * MvPolynomial.aeval (fun i => s i / u) P := by
+    conv_rhs => rw [P.as_sum]
+    rw [hH, map_sum, map_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun d hd => ?_
+    have hN : u ^ N = u ^ (N - ∑ i, d i) * u ^ (∑ i, d i) := by
+      rw [← pow_add, Nat.sub_add_cancel (hdeg d hd)]
+    rw [MvPolynomial.aeval_monomial, MvPolynomial.aeval_monomial, Finsupp.prod_pow,
+      Finsupp.prod_pow, Fin.prod_univ_succ, hN]
+    simp only [Fin.cons_zero, Fin.cons_succ, Finsupp.cons_zero, Finsupp.cons_succ, div_pow,
+      Finset.prod_div_distrib, Finset.prod_pow_eq_pow_sum]
+    have hu' : u ^ (∑ i, d i) ≠ 0 := pow_ne_zero _ hu0
+    field_simp
+  have hcoeff : H.coeff (Finsupp.cons (N - ∑ i, d i) d) = P.coeff d := by
+    rw [hH, MvPolynomial.coeff_sum, Finset.sum_eq_single d]
+    · simp [MvPolynomial.coeff_monomial]
+    · intro d' _ hd'
+      simp only [MvPolynomial.coeff_monomial, ite_eq_right_iff]
+      exact fun heq => absurd (Finsupp.cons_injective2 heq).2 hd'
+    · exact fun h' => absurd hd h'
+  have hG := coeff_mul_le_gaussNorm H (Fin.cons (α := fun _ => ℝ≥0) r 1)
+    (Finsupp.cons (N - ∑ i, d i) d)
+  rw [hcoeff, Finsupp.prod_pow, Fin.prod_univ_succ] at hG
+  simp only [Fin.cons_zero, Fin.cons_succ, Finsupp.cons_zero, Finsupp.cons_succ, Pi.one_apply,
+    one_pow, Finset.prod_const_one, mul_one] at hG
+  have hGH : gaussNorm H (Fin.cons (α := fun _ => ℝ≥0) r 1) =
+      absVal (MvPolynomial.aeval (Fin.cons (α := fun _ => HahnSeries ℝ κ) u s) H) := (h H).symm
+  have hrN : r ^ N = r ^ (∑ i, d i) * r ^ (N - ∑ i, d i) := by
+    rw [← pow_add, Nat.add_sub_of_le (hdeg d hd)]
+  rw [hGH, hval, map_mul, map_pow, hu, hrN] at hG
+  have h1 : absVal (P.coeff d : HahnSeries ℝ κ) * r ^ (N - ∑ i, d i) ≤
+      (r ^ (∑ i, d i) * absVal (MvPolynomial.aeval (fun i => s i / u) P)) *
+        r ^ (N - ∑ i, d i) :=
+    hG.trans_eq (by ring)
+  have h2 := le_of_mul_le_mul_right h1 (pow_pos hr _)
+  simp only [Finsupp.prod_pow, Finset.prod_pow_eq_pow_sum]
+  calc absVal (P.coeff d : HahnSeries ℝ κ) * r⁻¹ ^ (∑ i, d i)
+      ≤ (r ^ (∑ i, d i) * absVal (MvPolynomial.aeval (fun i => s i / u) P)) *
+          r⁻¹ ^ (∑ i, d i) := by gcongr
+    _ = absVal (MvPolynomial.aeval (fun i => s i / u) P) := by
+      rw [inv_pow, mul_comm (r ^ _), mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ hr.ne'), mul_one]
+
 /-- A variant of `Monomialization.exists_finset_determining_ranks_of_fg`. For `L` finitely
 generated over `k` there is a finite set `S` of nonzero elements of `L` such that every subfield
 `l` that has, for each `s ∈ S`, an element `t` with `|t - s| < |s|`, and an element `g ≠ 0` whose
@@ -199,6 +265,80 @@ theorem exists_finset_ratRank_lt {L : IntermediateField k (HahnSeries ℝ κ)} (
     calc absVal u = absVal (W t + (u - W t)) := by rw [add_sub_cancel]
       _ ≤ max (absVal (W t)) (absVal (u - W t)) := Valuation.map_add _ _ _
       _ ≤ 1 := max_le (hW t).2 hlt1.le
+
+/-- **The corank drops under an embedding that keeps a monomial chart.** Let `C` be a monomial
+chart of `L`, finitely generated over `k`, and `Q` a `k`-embedding of `L` that moves each monomial
+coordinate `z_i` by less than `|z_i|` and each residue coordinate `w_l` by less than `1`. If `Q`
+sends some `g` to an element whose value is not in the `ℚ`-span of the values of `L`, then
+`cork Q(L) < cork L`. The values of `Q(z)` are those of `z`, `ℚ`-independent and `rr(L)` in number,
+and together with the value of `Q(g)` they raise the rational rank; the residues of `Q(w)` are those
+of `w`, so the residue transcendence degree does not go down. -/
+theorem corank_lt_of_isMonomialChart {L : IntermediateField k (HahnSeries ℝ κ)} (hL : L.FG)
+    {C : Chart k κ} (hC : IsMonomialChart L C) (Q : L →ₐ[k] HahnSeries ℝ κ)
+    (hz : ∀ i (h : C.z i ∈ L), absVal (Q ⟨C.z i, h⟩ - C.z i) < absVal (C.z i))
+    (hw : ∀ l (h : C.w l ∈ L), absVal (Q ⟨C.w l, h⟩ - C.w l) < 1)
+    (g : L) (hg0 : Q g ≠ 0)
+    (hgo : (Q g).order ∉ Submodule.span ℚ {x : ℝ | ∃ f ∈ L, f ≠ 0 ∧ f.order = x}) :
+    corank Q.fieldRange < corank L := by
+  have hRL : ∀ f ∈ C.ring, f ∈ L := by
+    rintro _ ⟨a, ha, b, hb, -, rfl⟩
+    exact div_mem (hC.model.2.1 ha) (hC.model.2.1 hb)
+  have hzL (i : Fin C.r) : C.z i ∈ L := hRL _ (hC.z_mem i)
+  have hwL (l : Fin C.s) : C.w l ∈ L := hRL _ (hC.w_mem l)
+  have hQL (f : L) : Q f ∈ Q.fieldRange := AlgHom.mem_fieldRange.2 ⟨f, rfl⟩
+  -- The rational rank goes up by one.
+  have hv : LinearIndependent ℚ fun i => (C.z i).order :=
+    (LinearIndependent.iff_fractionRing ℤ ℚ).1 hC.order_linearIndependent
+  have hBsub : Set.range (fun i => (C.z i).order) ⊆ {x : ℝ | ∃ f ∈ L, f ≠ 0 ∧ f.order = x} := by
+    rintro _ ⟨i, rfl⟩
+    exact ⟨C.z i, hzL i, hC.z_ne_zero i, rfl⟩
+  have hgB : (Q g).order ∉ Set.range (fun i => (C.z i).order) := fun h =>
+    hgo (Submodule.subset_span (hBsub h))
+  have hBg : LinearIndepOn ℚ id (insert (Q g).order (Set.range fun i => (C.z i).order)) :=
+    LinearIndepOn.id_insert ((linearIndepOn_id_range_iff hv.injective).2 hv)
+      fun h => hgo (Submodule.span_mono hBsub h)
+  have hrr : ratRank L + 1 ≤ ratRank Q.fieldRange := by
+    rw [← hC.r_eq, ← Cardinal.mk_fin C.r,
+      ← Cardinal.mk_range_eq (fun i => (C.z i).order) hv.injective,
+      ← Cardinal.mk_insert hgB]
+    refine cardinalMk_le_ratRank hBg fun γ hγ => ?_
+    rcases hγ with rfl | ⟨i, rfl⟩
+    · exact ⟨Q g, hQL g, hg0, rfl⟩
+    have heq : absVal (Q ⟨C.z i, hzL i⟩) = absVal (C.z i) :=
+      absVal_eq_of_absVal_sub_lt (hz i (hzL i))
+    have h0 : Q ⟨C.z i, hzL i⟩ ≠ 0 := fun h0 => hC.z_ne_zero i
+      ((Valuation.zero_iff _).1 (by rw [← heq, h0, map_zero]))
+    exact ⟨_, hQL _, h0, order_eq_of_absVal_eq h0 (hC.z_ne_zero i) heq⟩
+  -- The residue transcendence degree does not go down.
+  have hres (l : Fin C.s) : residue (C.w l) ∈ residueSet Q.fieldRange := by
+    have hw1 : absVal (C.w l) ≤ 1 :=
+      absVal_le_one_of_mem_localRing hC.model.2.2.2 (hC.w_mem l)
+    have hlt := hw l (hwL l)
+    refine ⟨Q ⟨C.w l, hwL l⟩, ⟨hQL _, ?_⟩, residue_eq_of_absVal_sub_lt_one hlt⟩
+    calc absVal (Q ⟨C.w l, hwL l⟩) = absVal (C.w l + (Q ⟨C.w l, hwL l⟩ - C.w l)) := by
+          rw [add_sub_cancel]
+      _ ≤ max (absVal (C.w l)) (absVal (Q ⟨C.w l, hwL l⟩ - C.w l)) := Valuation.map_add _ _ _
+      _ ≤ 1 := max_le hw1 hlt.le
+  have hrt : residueTrdeg L ≤ residueTrdeg Q.fieldRange := by
+    rw [← hC.s_eq]
+    have hW : AlgebraicIndependent k fun l => (⟨residue (C.w l),
+        IntermediateField.subset_adjoin k _ (hres l)⟩ :
+          IntermediateField.adjoin k (residueSet Q.fieldRange)) :=
+      AlgebraicIndependent.of_comp (IntermediateField.adjoin k (residueSet Q.fieldRange)).val
+        hC.residue_algebraicIndependent
+    have h : (C.s : Cardinal) ≤
+        Algebra.trdeg k (IntermediateField.adjoin k (residueSet Q.fieldRange)) := by
+      simpa using hW.lift_cardinalMk_le_trdeg
+    exact h
+  obtain ⟨hr', hs', hle'⟩ := ratRank_add_residueTrdeg_le (fg_fieldRange hL Q)
+  obtain ⟨hr0, -, -⟩ := ratRank_add_residueTrdeg_le hL
+  have h1 : (ratRank L).toNat + 1 ≤ (ratRank Q.fieldRange).toNat := by
+    have := Cardinal.toNat_le_toNat hrr hr'
+    rwa [Cardinal.toNat_add hr0 Cardinal.one_lt_aleph0, Cardinal.one_toNat] at this
+  have h2 := Cardinal.toNat_le_toNat hrt hs'
+  unfold Monomialization.corank
+  rw [trdeg_fieldRange Q] at hle' ⊢
+  omega
 
 /-- **The corank drops under an embedding that keeps a finite set.** For `L` finitely generated
 over `k` there is a finite set `S` of nonzero elements of `L` such that every `k`-embedding

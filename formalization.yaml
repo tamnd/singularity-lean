@@ -102933,6 +102933,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Theta4-a). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): for a finitely generated L there are finitely many nonzero elements of L such that every k-embedding Q of L moving each of them by less than its size, and sending some element to one whose value is outside the rational span of the values of L, has cork Q(L) < cork L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.corank_lt_of_isMonomialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta4-b1). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): let C be a monomial chart of L, finitely generated over k, and Q a k-embedding of L that moves each monomial coordinate z_i by less than |z_i| and each residue coordinate w_l by less than 1. If Q sends some element to one whose value is outside the rational span of the values of L, then cork Q(L) < cork L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isGaussTuple_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta4-b1). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): if (u, s_1, ..., s_e) is a Gauss tuple of radii (r, 1, ..., 1) over F with r > 0, then (s_1 / u, ..., s_e / u) is a Gauss tuple of radii 1/r over F. For P of total degree at most N, u^N P(s / u) is the value at (u, s) of a polynomial with the same coefficients. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.FormalFlow.realize_add_of
       kind: theorem
       status: proved
@@ -112045,6 +112053,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item L5-1a of the ball-map descent, Statement C♭, route Θ). A ball point of a subring containing the ring R of a regular local chart keeps the absolute value of every monomial e z^m of the chart. The unit e has |e| = 1 because e and its inverse lie in R, whose elements have absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.subtype
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta4-b1). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): the inclusion of a subring S of the Hahn field is a ball point of S, with every bound on k, when the monomial coordinates are nonzero. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsBallPoint.absVal_map_le_of_div_mem
       kind: theorem
       status: proved
