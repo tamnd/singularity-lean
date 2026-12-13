@@ -301,7 +301,7 @@ include 𝕜 N in
 /-- **The log fan data from charts and chart neighbourhoods.** Given a log chart and a chart neighbourhood at every point, with local rings that are algebras over a base field `𝕜`, and finitely many generic points of log strata, the log fan data exist (`exists_logFanData_isRegular_cone`). -/
 theorem nonempty_logFanData_of_finite (hfin : {η : W | IsLogStratumPoint π η}.Finite) :
     Nonempty (LogFanData W π) :=
-  let ⟨D, -⟩ := exists_logFanData_isRegular_cone 𝕜 N hfin (P := fun _ => False) fun _ h => h.elim
+  let ⟨D, _⟩ := exists_logFanData_isRegular_cone 𝕜 N hfin (P := fun _ => False) fun _ h => h.elim
   ⟨D⟩
 
 include 𝕜 in
