@@ -93,7 +93,7 @@ theorem fractionPush_eq_realize {f : L} (hf : f ∈ R) : F.fractionPush hR hc hu
 
 /-- On `R` the push moves each element by at most `c`. -/
 theorem absVal_fractionPush_sub_le {f : L} (hf : f ∈ R) :
-    absVal (F.fractionPush hR hc hu f - f) ≤ c := by
+    absVal (F.fractionPush hR hc hu f - (f : Ω)) ≤ c := by
   have huc : absVal u = c := hu.absVal_eq 0
   have hconv := F.absValTendsToZero_realizeTerm_of_le_one le_rfl (huc.trans_lt hc) (hR f hf)
   have hsub : F.realize u f - f =
@@ -194,7 +194,9 @@ local ring of `k[t, θ]` is the realization `Q_u(f) = Σ_e coeff_e α(f) u^e`. -
 def boundaryPush (hF : F.IsPolynomialModel t θ P) (hc : c < 1)
     (hu : IsGaussTuple L (fun _ : Fin 1 => u) fun _ => c) : L →ₐ[k] Ω :=
   haveI := hF.isFractionRing
-  F.fractionPush (fun _ hf e => hF.absVal_coeff_le_one hf e) hc hu
+  F.fractionPush
+    (R := (localRing (Algebra.adjoin k (insert θ (Set.range t)))).comap L.val)
+    (fun _ hf e => hF.absVal_coeff_le_one hf e) hc hu
 
 /-- On the local ring of the model the push at the boundary is the realization. -/
 theorem boundaryPush_eq_realize (hF : F.IsPolynomialModel t θ P) (hc : c < 1)
@@ -202,17 +204,19 @@ theorem boundaryPush_eq_realize (hF : F.IsPolynomialModel t θ P) (hc : c < 1)
     (hf : (f : Ω) ∈ localRing (Algebra.adjoin k (insert θ (Set.range t)))) :
     hF.boundaryPush hc hu f = F.realize u f :=
   haveI := hF.isFractionRing
-  F.fractionPush_eq_realize (R := (localRing (Algebra.adjoin k (insert θ (Set.range t)))).comap
-    L.val) _ hc hu hf
+  F.fractionPush_eq_realize
+    (R := (localRing (Algebra.adjoin k (insert θ (Set.range t)))).comap L.val)
+    (fun _ hf e => hF.absVal_coeff_le_one hf e) hc hu hf
 
 /-- On the local ring of the model the push at the boundary moves each element by at most `c`. -/
 theorem absVal_boundaryPush_sub_le (hF : F.IsPolynomialModel t θ P) (hc : c < 1)
     (hu : IsGaussTuple L (fun _ : Fin 1 => u) fun _ => c) {f : L}
     (hf : (f : Ω) ∈ localRing (Algebra.adjoin k (insert θ (Set.range t)))) :
-    absVal (hF.boundaryPush hc hu f - f) ≤ c :=
+    absVal (hF.boundaryPush hc hu f - (f : Ω)) ≤ c :=
   haveI := hF.isFractionRing
-  F.absVal_fractionPush_sub_le (R := (localRing (Algebra.adjoin k (insert θ (Set.range t)))).comap
-    L.val) _ hc hu hf
+  F.absVal_fractionPush_sub_le
+    (R := (localRing (Algebra.adjoin k (insert θ (Set.range t)))).comap L.val)
+    (fun _ hf e => hF.absVal_coeff_le_one hf e) hc hu hf
 
 /-- The push at the boundary agrees with the realization on the local ring of the model and
 moves its elements by at most `c`: the hypothesis of the Hensel push
@@ -220,7 +224,7 @@ moves its elements by at most `c`: the hypothesis of the Hensel push
 theorem boundaryPush_spec (hF : F.IsPolynomialModel t θ P) (hc : c < 1)
     (hu : IsGaussTuple L (fun _ : Fin 1 => u) fun _ => c) (a : L)
     (ha : (a : Ω) ∈ localRing (Algebra.adjoin k (insert θ (Set.range t)))) :
-    hF.boundaryPush hc hu a = F.realize u a ∧ absVal (hF.boundaryPush hc hu a - a) ≤ c :=
+    hF.boundaryPush hc hu a = F.realize u a ∧ absVal (hF.boundaryPush hc hu a - (a : Ω)) ≤ c :=
   ⟨hF.boundaryPush_eq_realize hc hu ha, hF.absVal_boundaryPush_sub_le hc hu ha⟩
 
 /-- **The push at the boundary is isometric.** For a Gauss element `u` of radius `c` at most the
@@ -229,7 +233,10 @@ theorem absVal_boundaryPush (hF : F.IsPolynomialModel t θ P) (hc : c < 1)
     (hu : IsGaussTuple L (fun _ : Fin 1 => u) fun _ => c) (hcr : c ≤ F.radius) (f : L) :
     absVal (hF.boundaryPush hc hu f) = absVal (f : Ω) :=
   haveI := hF.isFractionRing
-  F.absVal_fractionPush _ hc hu ((F.isNormNonincreasingAt_iff (hcr.trans F.radius_le_cap)).2 hcr) f
+  F.absVal_fractionPush
+    (R := (localRing (Algebra.adjoin k (insert θ (Set.range t)))).comap L.val)
+    (fun _ hf e => hF.absVal_coeff_le_one hf e) hc hu
+    ((F.isNormNonincreasingAt_iff (hcr.trans F.radius_le_cap)).2 hcr) f
 
 end FormalFlow.IsPolynomialModel
 
