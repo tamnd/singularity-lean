@@ -108869,6 +108869,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, S3e: under the hypotheses of S3b, y is non-tight over E(z''_l : l != n, j)^alg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinOthers
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the other axes of the Krasner swap frame, node: Statement C). Volume 10, Section 21.3, E(z_l : l != i, n, j), the field of the axes outside i, n and j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTuple_ne_eq_adjoinOne_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the other axes of the Krasner swap frame, node: Statement C). Volume 10, Section 21.3, for i, n, j distinct, E(z_l : l != i) = H(z_n)(z_j) with H = E(z_l : l != i, n, j). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinOthers_swapFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the other axes of the Krasner swap frame, node: Statement C). Volume 10, Section 21.3, the swap frame and z'' have the same axes outside i, n and j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isNonTightAxis_swapFrame_other
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the other axes of the Krasner swap frame, node: Statement C). Volume 10, Section 21.3, S3c: if z'' is hull independent, z''_j has witness 0, the swap frame has the algebraic hull of z'' and omega has witness 0 in the frame, then a non-tight axis z''_i with i outside n and j stays non-tight in the frame when z''_n is non-tight over E(z''_l : l != i, n, j)^alg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.axisHull_swapFrame_of_pairLocal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the other axes of the Krasner swap frame, node: Statement C). Volume 10, Section 21.3, S3d: if E(y, omega)^alg = E(z''_n, z''_j)^alg, every axis of the swap frame outside n and j keeps its field F_i. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsTaylorAt
       kind: definition
       status: proved
