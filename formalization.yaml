@@ -113369,7 +113369,7 @@ status:
     - name: Singularity.Charts.ChartTowerθ.HasLaurentExpansion
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). A chart tower has Laurent expansions when each element f of the Henselian chart ring has coefficients b_n, n in ℤ^e, bounded by |f| and in the closure of L(a), whose finite sums b_n s^n converge to the tower value at every Gauss tuple s of common radius t in (1, ρ] over L(a). This is the form of the split tower. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). A chart tower has Laurent expansions when each element f of the Henselian chart ring has coefficients b_n, n in ℤ^e, bounded by |f| and in the closure of L(a), whose finite sums b_n s^n converge to the tower value at every Gauss tuple s of common radius t in (1, ρ] over L(a), and at every s with |s_i₀| = t and all |s_j| ≤ t, the region of the outer patch i₀, which contains the axis points. This is the form of the split tower. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.ChartTowerθ.absVal_eval_of_hasLaurentExpansion
       kind: theorem
       status: proved

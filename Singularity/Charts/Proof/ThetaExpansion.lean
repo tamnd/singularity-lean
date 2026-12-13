@@ -13,7 +13,7 @@ This file is item Θ4-b2 of route Θ for Statement C. The push of Θ4 evaluates 
 ## Main definitions
 
 * `Charts.ChartTowerθ.HasExpansion`: over the inclusion, the tower is a convergent power series in `s` on `|s| ≤ ρ`, with constant term `f` and coefficients in the closure of `L(a)`.
-* `Charts.ChartTowerθ.HasLaurentExpansion`: over the inclusion, at Gauss tuples of common radius `t ∈ (1, ρ]`, the tower is one convergent Laurent series in `s`, with coefficients bounded by `|f|` and in the closure of `L(a)`. This is the form that the split tower of Θ3 gives; `HasExpansion` is kept until its consumers move to it.
+* `Charts.ChartTowerθ.HasLaurentExpansion`: over the inclusion, at Gauss tuples of common radius `t ∈ (1, ρ]`, the tower is one convergent Laurent series in `s`, with coefficients bounded by `|f|` and in the closure of `L(a)`; the same series converges on the region `|s_{i₀}| = t ≥ |s_j|` of each outer patch, axis points included. This is the form that the split tower of Θ3 gives; `HasExpansion` is kept until its consumers move to it.
 
 ## Main statements
 
@@ -509,14 +509,21 @@ theorem ChartTowerθ.order_eval_not_mem_span {L : IntermediateField k Ω} {N : �
 /-- **The Laurent expansion of the chart tower.** Over the inclusion, at every Gauss tuple `s` of
 common radius `t ∈ (1, ρ]` over `L(a)`, the tower is the sum of one Laurent series
 `Σ_n b_n s^n`, `n ∈ ℤ^e`, whose coefficients are limits of elements of `L(a)` and are bounded by
-`|f|`. This is the form of the split tower: on the open annulus `1 < |s| ≤ ρ` the poles of the
-formulas on the unit polydisc give negative powers, and the constant term is only near `f`. -/
+`|f|`. The same series converges to the tower at every `s` with `|s_{i₀}| = t` and `|s_j| ≤ t` for
+all `j`, the region of the outer patch `i₀`; this region contains the axis points. This is the form
+of the split tower: on `1 < |s| ≤ ρ` the series is not linked to the formulas on the unit polydisc,
+and the constant term is only near `f`. -/
 def ChartTowerθ.HasLaurentExpansion {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {e : ℕ}
     {ϑ : ℝ≥0} {Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)} (T : ChartTowerθ L a ϑ Θ) : Prop :=
   ∀ f : chartHenselSubring T.H.C a, ∃ b : (Fin e → ℤ) → Ω,
     (∀ n, absVal (b n) ≤ absVal (f : Ω)) ∧
     (∀ n, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ adjoinTuple L a, absVal (b n - y) < ε) ∧
-    ∀ t : ℝ≥0, 1 < t → t ≤ T.ρ → ∀ s : Fin e → Ω, IsGaussTuple (adjoinTuple L a) s (fun _ => t) →
+    (∀ t : ℝ≥0, 1 < t → t ≤ T.ρ → ∀ s : Fin e → Ω, IsGaussTuple (adjoinTuple L a) s (fun _ => t) →
+      ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
+        absVal (T.eval (chartHenselSubring T.H.C' a).subtype s f -
+          ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε) ∧
+    ∀ t : ℝ≥0, 1 < t → t ≤ T.ρ → ∀ (i₀ : Fin e) (s : Fin e → Ω), absVal (s i₀) = t →
+      (∀ j, absVal (s j) ≤ t) →
       ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
         absVal (T.eval (chartHenselSubring T.H.C' a).subtype s f -
           ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε
@@ -535,7 +542,7 @@ theorem ChartTowerθ.absVal_eval_of_hasLaurentExpansion {L : IntermediateField k
         absVal (T.eval (chartHenselSubring T.H.C' a).subtype s f)) ∧
       (T.eval (chartHenselSubring T.H.C' a).subtype s f ≠ 0 → ∃ n,
         absVal (T.eval (chartHenselSubring T.H.C' a).subtype s f) = absVal (b n) * t ^ (∑ i, n i)) := by
-  obtain ⟨b, hbf, hcl, hsum⟩ := hT f
+  obtain ⟨b, hbf, hcl, hsum, -⟩ := hT f
   exact ⟨b, hbf, hs.absVal_of_tendsto_laurentSum (zero_lt_one.trans ht1).ne' hcl
     (hsum t ht1 ht s hs)⟩
 
@@ -553,7 +560,7 @@ theorem ChartTowerθ.order_eval_not_mem_span_of_laurent {L : IntermediateField k
     (hlt : absVal (f : Ω) < absVal (T.eval (chartHenselSubring T.H.C' a).subtype s f)) :
     (T.eval (chartHenselSubring T.H.C' a).subtype s f).order ∉
       Submodule.span ℚ {x : ℝ | ∃ g ∈ adjoinTuple L a, g ≠ 0 ∧ g.order = x} := by
-  obtain ⟨b, hbf, hcl, hsum⟩ := hT f
+  obtain ⟨b, hbf, hcl, hsum, -⟩ := hT f
   exact hs.order_not_mem_span_of_tendsto_laurentSum (zero_lt_one.trans ht1).ne' hcl
     (hsum t ht1 ht s hs) hbf hlt hlog
 
