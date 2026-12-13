@@ -13,6 +13,7 @@ import Singularity.Charts.Proof.FlowFamilyLaw
 import Singularity.Charts.Proof.FormalFlow
 import Singularity.Charts.Proof.FormalFlowExtension
 import Singularity.Charts.Proof.HenselRoots
+import Singularity.Charts.Proof.EtaleHenselRoot
 import Singularity.Charts.Proof.RadiusProperties
 import Singularity.Charts.Proof.Visibility
 import Singularity.Charts.Proof.RescaledIntegral
@@ -155,11 +156,13 @@ import Singularity.Charts.Proof.BallPoint
 import Singularity.Charts.Proof.BallPointHensel
 import Singularity.Charts.Proof.DeltaHensel
 import Singularity.Charts.Proof.PatchMaxPrinciple
+import Singularity.Charts.Proof.EtaleIdentity
 import Singularity.Charts.Proof.ThetaInterface
 import Singularity.Charts.Proof.ThetaStart
 import Singularity.Charts.Proof.ThetaTower
 import Singularity.Charts.Proof.ThetaWindow
 import Singularity.Charts.Proof.ChartNormal
+import Singularity.Charts.Proof.BallStable
 
 /-!
 # The proof of Statement C
@@ -177,6 +180,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.FlowFamilyLaw`: the group law of realized flows. For `|b'|, |b''| ≤ ρ` on a ball of realization, applying `Q_{b'}` coefficientwise to `Q_{b''}(f)`, or through an isometric automorphism of `Ω` that agrees with `Q_{b'}` on `L` and fixes `b''`, gives `Q_{b'' + b' + c b'' b'}(f)`.
 * `Singularity.Charts.Proof.FormalFlow`: formal flows, the class of maps `L → L⟦X⟧` that the induction carries in place of coordinate translations, and their radius.
 * `Singularity.Charts.Proof.FormalFlowExtension`: the unique extension of a formal flow of `L` to `L(a)` that fixes an algebraically independent tuple `a`, with the radius of the flow along a Gauss tuple, and the transport of formal flows along isometric isomorphisms.
+* `Singularity.Charts.Proof.EtaleHenselRoot`: the values of a ring hom of absolute value at most `1` from an étale algebra are rational functions of one Hensel root over the base (a standard étale presentation at the pullback of the open unit ball), so they lie in every Hensel closed ring that contains the base and meets each value modulo the open unit ball.
 * `Singularity.Charts.Proof.HenselRoots`: Hensel closed rings contain the roots of absolute value at most `1` of polynomials with a simple root over them, each element of the henselization of a field `F` lies in the Hensel closure of finitely many elements of `F ∩ O`, and the Hensel closure of `F ∩ O` is `F^h ∩ O`.
 * `Singularity.Charts.Proof.RadiusProperties`: the radius of a formal flow as a maximum, its invariance under isometric transport, its semicontinuity under transport that keeps finitely many absolute values, and its behaviour under a Gauss extension.
 * `Singularity.Charts.Proof.Visibility`: clause (3c) of a solution of Statement C from a witness of tightness in the chart ring of absolute value `1` or among the monomial coordinates, the reduction of an arbitrary witness to one of these for a monomial chart with no non-monomial coordinates, and the passage of tightness to the extension that fixes the new variables.
@@ -319,9 +323,11 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.BallPointHensel`: ball points of a Hensel closure (item L5-1b-i of the ball-map descent). Two ball points of `Hens(D)`, for `|D| ≤ 1`, that move the elements of `D` apart by at most `θ < 1` move all of `Hens(D)` apart by at most `θ`, so two that agree on `D` are equal. For `H(C, a)` it suffices that they agree on the chart ring and on each `a_i`.
 * `Singularity.Charts.Proof.DeltaHensel`: the `δ`-Hensel closure and local contractions (part I of the patch base of route Θ). A local contraction is a ring hom into `Ω` that keeps the closed and the open unit ball. The `δ`-Hensel closure of `D` holds the inverses of its `δ`-units and the Hensel roots with a `δ`-unit derivative at the approximate root; the patch ring is the `δ(τ)`-Hensel closure of `S[τ]`. Two local contractions out of a Hensel closure or a `δ`-Hensel closure that agree on `D` are equal.
 * `Singularity.Charts.Proof.PatchMaxPrinciple`: fractions and uniform approximation on a patch ring (part II of the patch base of route Θ). A ring hom out of the patch ring is admissible for a radius `ρ` when it is a local contraction that does not increase absolute values on `S` and sends `τ_i` into the ball of radius `ρ r_i`. The Gauss estimate bounds the image of a fraction `p(τ)/δ(τ)^n` by `ρ^N` times its absolute value; the elements uniformly approximated by fractions form a subring, and each of them with `|y| < c` is bounded by some `c' < c` under all admissible maps of some radius `ρ > 1`.
+* `Singularity.Charts.Proof.EtaleIdentity`: the identity principle for Hensel solutions (part II-a of the patch base of route Θ). A square system over a normal domain `A` with a root modulo a prime `I` and Jacobian a unit modulo `I` has the étale algebra `(A[Y] / (G))_J`. If a polynomial in the solution vanishes at one injective admissible point `A → Ω`, it vanishes at every solution over every admissible point. The key step is that an idempotent of an étale algebra over a normal domain is detected modulo `I`.
 * `Singularity.Charts.Proof.ThetaInterface`: points and letters for route Θ. A point of `L` is a ring hom `L →+* Ω`; `PointNear` is relative nearness of two points with an explicit constant, `LetterMoves` is the action of a letter on points through `Moves`, `coeffEquiv` is the coefficientwise action of an automorphism of `κ` on `Ω`, and `IsCoeffBase` is an algebraically closed subfield of `κ` that holds every coefficient of `L` and of `a`.
 * `Singularity.Charts.Proof.ThetaStart`: start data and the normal action of route Θ. `IsStartData` is the output of Θ1: a formal flow `F` with positive radius, its start family, three new variables Gauss with radii `r(F)`, `c`, `c` where no positive power of `c` is an integer power of `r(F)`, and the start datum `Datum.withStart`. `IsNormalActionθ` is the output of Θ2, the normal action (L1) in the correspondence form. `StartFamilyStep`, `StartReductionStep` and `NormalActionStep` state the pieces.
 * `Singularity.Charts.Proof.ThetaTower`: Henselian formulas and the chart tower of route Θ. `HenselianFormθ` gives exact formulas of a normal action on patches, each a ring hom into the patch ring of its denominator, with good sets that cover the unit polydisc over local contractions and agree with the action over isometric points. `HenselianFormθ₁` adds the block constants and condition X1. `ChartTowerθ` evaluates the Henselian chart ring at parameters of norm up to `ρ > 1`. `ExactFormulasStep`, `DominatingChartExtension` and `ChartTowerStep` state the pieces.
 * `Singularity.Charts.Proof.ThetaWindow`: the window of the start datum of route Θ. For `0 < r < 1` some `c ∈ (0, 1)` has no positive power equal to an integer power of `r`; then the values `r ^ m c ^ n` meet every interval `(ρ', 1)`, so the field of the start datum has an element `ν` with `ρ' < |ν| < 1`.
 * `Singularity.Charts.Proof.ChartNormal`: normality of chart rings (item R1b of route Θ). The ring `R` of a regular local or monomial chart of `L` is integrally closed, also as a subring of `Ω`; `L` is its field of fractions, so an element of `L` integral over `R` lies in `R`; and for a finite Gauss tuple `a` over `L` the ring `R[a]` is integrally closed, as a polynomial ring over `R` once the entries of radius `0` are dropped.
+* `Singularity.Charts.Proof.BallStable`: ball points and stable flows (item L5-2 of the ball-map descent). A flow stable at a chart moves each monomial `μ` by a unit `g(μ) / μ` of `H(C, a)`, so a ball point `π` of `H(C, a)` has `|π(g μ)| = |μ|` and `|π(g m)| ≤ |μ|` when `m / μ ∈ R`. Ball points pass to monomial coordinate changes and restrict from a toric refinement, and an isometric flow that fixes `a` and maps the generators into `H(C, a)` maps the model of `C` into `H(C, a)`.
 -/

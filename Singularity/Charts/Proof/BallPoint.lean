@@ -13,6 +13,7 @@ This file is step S0 of the ball-map descent (item L5-1a of Statement C, route �
 
 * `Charts.IsBallPoint`: the definition.
 * `Charts.IsBallPoint.absVal_map_of_absVal_eq_one`, `absVal_map_le_one`, `absVal_map_lt_one`, `absVal_map_coord`: a ball point keeps `|f| = 1`, `|f| ≤ 1`, `|f| < 1` and `|z_i|`.
+* `Charts.IsBallPoint.subtype`: the inclusion of a subring is a ball point when the coordinates are nonzero.
 * `Charts.IsBallPoint.absVal_map_of_isMonomial`: a ball point of a ring that contains the ring `R` of a regular local chart keeps the absolute value of every monomial of the chart, and `absVal_map_le_of_div_mem` bounds `|π m|` by `|μ|` when `m / μ ∈ R`.
 * `Charts.existsUnique_localRing_ballPoint`: a ball point of a model `A` with `|A| ≤ 1` that contains the coordinates extends uniquely to a ball point of the local ring `R_A`, with the same bound on `k`.
 * `Charts.IsRegularLocalChart.existsUnique_ballPoint`: the same for the model and the ring of a regular local chart.
@@ -93,6 +94,14 @@ theorem mono (hπ : IsBallPoint k S z η π) (h : η ≤ η') : IsBallPoint k S 
   near := hπ.near
   coord := hπ.coord
   ground c hc := (hπ.ground c hc).trans h
+
+/-- The inclusion of a subring `S` is a ball point with every bound on `k`, when the coordinates are nonzero: it moves nothing. -/
+theorem subtype (S : Subring Ω) (hz : ∀ i, z i ≠ 0) (η : ℝ≥0) : IsBallPoint k S z η S.subtype where
+  near f := by simp
+  coord i _ := by
+    rw [Subring.coe_subtype, sub_self, map_zero]
+    exact pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 (hz i))
+  ground c _ := by simp
 
 /-- A `k`-algebra hom `Q` of a subalgebra `A` with `|Q f - f| ≤ ε < 1` on `A` and `ε < |z_i|` is a ball point with bound `0` on `k`. -/
 theorem ofAlgHom {A : Subalgebra k Ω} (Q : A →ₐ[k] Ω) {ε : ℝ≥0} (hε : ε < 1)
