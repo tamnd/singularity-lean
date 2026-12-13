@@ -80,6 +80,7 @@ import Singularity.Frames.CubeGaussCover
 import Singularity.Frames.DirectionData
 import Singularity.Frames.DirectionConclusion
 import Singularity.Frames.NormalizedChartNoetherian
+import Singularity.Frames.NormalizedChartStableCentre
 import Singularity.Frames.CubeCells
 import Singularity.Frames.CubeGaussExtension
 import Singularity.Frames.CubeGaussNorm
