@@ -636,6 +636,7 @@ import Singularity.Frames.BallBoundary
 import Singularity.Frames.BallTubeWitness
 import Singularity.Frames.BallTubeChain
 import Singularity.Frames.CubeUnitBall
+import Singularity.Frames.BallRatio
 
 /-!
 # The main line

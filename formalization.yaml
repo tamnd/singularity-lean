@@ -106126,6 +106126,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball of amount one keeps the boundary: let x be a p-basis of the function field that lifts at z to germs y forming a local p-basis. If a monomial y^n in the log coordinates lies in the radical of (a), then the ball direction j of amount 1 (x_j to x_j (1 + X) for a log coordinate, x_j to x_j + X otherwise) maps a to a series with coefficients in a O_z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsBoundaryMonomialAt.boundary_le_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball ratio of a principal stable ideal: a boundary monomial at z that lies in the maximal ideal puts z on the boundary: otherwise the maximal ideal is a prime off the boundary, at which the monomial is a unit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsStable.ne_zero_of_stalkIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball ratio of a principal stable ideal: a generator of a principal stalk of a stable ideal is not zero, since a power of the boundary generator lies in the stalk. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsStable.iterCoeff_mem_of_radius_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball ratio of a principal stable ideal: if I is stable, x lies on the boundary and I_x = (g), then every iterated coefficient of a germ of I_x along flows of radius 1 is a germ of I_x, since it is integral over the principal ideal (g) of a normal domain. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsStable.exists_ballRatio
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball ratio of a principal stable ideal: if I is stable with I_z = (g) at the centre z of a point w of the link and an iterated coefficient of f in I_z of positive order along flows of radius 1 is not bounded at w by any c < |I|_w, then g is nonzero, the coefficients of g are multiples of g, f lies in (g), and the coefficient is g times a unit. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.sum_filter_mem_of_coeff
       kind: theorem
       status: proved
