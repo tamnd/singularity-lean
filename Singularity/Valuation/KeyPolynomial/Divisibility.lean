@@ -6,6 +6,7 @@ import Singularity.Valuation.KeyPolynomial.MacLaneUnique
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Tactic.LinearCombination
 import Mathlib.RingTheory.PrincipalIdealDomain
+import Mathlib.Algebra.Polynomial.FieldDivision
 
 /-!
 # Degree divisibility of key polynomials of an augmentation
