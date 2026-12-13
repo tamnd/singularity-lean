@@ -96550,6 +96550,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.4(a) of the handbook, ascent along the root of a unit Hensel datum: for a monomial chart C = (R; x; y; W) of K and a unit Hensel datum H over R with root Z, the chart C'' = (R''; x; y; W) with R'' the local ring at the centre of R[Z] is a monomial chart of K(Z), R to R'' is faithfully flat with m_R R'' = m_{R''} and κ(R'') = κ(R), R'' meets K in R, C and C'' have the same monomials, adapted monomials and multiples of the full monomial in K, and monomial denominators over A give monomial denominators over A[Z]. The book asks H in A[X] for the last claim, which the proof does not use. The conditions (C1) to (C4) for C'' come first, from (*), and the dimension count of the book then gives the faithful flatness.'
+    - name: Singularity.Charts.exists_isMonomialChart_adjoin_henselRoot_of_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, descent Θ5, item L5-4b, node: Statement C). Volume 10, Section 21.3: let C be a chart with affine model A, R0 the local ring of k[A, a] at its centre, and Ca a monomial chart of L(a) with ring R0 whose coordinates z and y contain those of C. For a root θ of a monic polynomial P over R0 with |P′(θ)| = 1 and |θ − θ0| < 1 for some θ0 in R0, some monomial chart Ĉ of L(a, θ) has a ring containing the local ring of k[A, a, θ], satisfies H(Ĉ) = H(C, a), and has the coordinates z and y of C. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_isMonomialChart_descent
       kind: theorem
       status: proved
