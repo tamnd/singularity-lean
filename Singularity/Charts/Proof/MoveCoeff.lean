@@ -26,7 +26,7 @@ the equivariant permutations by conjugation.
   in `κ₀`, `Aut(κ / κ₀)` acts on the equivariant permutations of the graded classes of `P`.
 -/
 
-open NNReal
+open NNReal Pointwise
 
 universe u
 
