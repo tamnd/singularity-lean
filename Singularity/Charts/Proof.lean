@@ -147,6 +147,7 @@ import Singularity.Charts.Proof.HenselRootLift
 import Singularity.Charts.Proof.BottomPush
 import Singularity.Charts.Proof.HenselRootExtend
 import Singularity.Charts.Proof.MoveExtend
+import Singularity.Charts.Proof.BallPoint
 
 /-!
 # The proof of Statement C
@@ -298,4 +299,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.BottomPush`: Lemma FIL for the bottom push (item B3). A shift `y ↦ y + u` with `|u| ≤ c` keeps `|p(y) / q(y)|` for polynomials `p, q` over an intermediate field when every root of `p q` is farther than `c` from `y`, by splitting `p q` over `Ω` and the ultrametric inequality on each factor. The shift `exists_shift_of_isMonomialChart` sends `y` to `y + u` on the top field `k(θ₀, z)` of the tower, fixing `θ₀` and the other coordinates, and drops the corank because `y + u - δ` has size `c`, off the value span of the other coordinates.
 * `Singularity.Charts.Proof.HenselRootExtend`: extending a local embedding through a unit Hensel root (Route H). A `k`-embedding `Q` of `L = k(θ₀, z)` that moves the local ring of `k[θ₀, z]` by at most `c < 1` extends to `K = k(z, θ)`, with `θ` the Hensel root near `θ₀` of its minimal polynomial over `k(z)`. The extension agrees with `Q` on `k(z)`, moves the local ring of `k[θ, z]` by at most `c`, keeps the image inside `M^h` and keeps the corank of the image. `towerBase` writes the polynomial `G₀` of the tower over `k[z]`, so the output of `exists_henselTower_of_isMonomialChart` can be passed in directly.
 * `Singularity.Charts.Proof.MoveExtend`: isometries and graded-trivial automorphisms of `Ω`, and the near-identity extension in ring form (Route Θ, item b5). The graded-trivial automorphisms form a normal subgroup of the isometries; `Ω` is a large valued field over the prime subfield of `κ`, so a ring hom `σ` of a subfield of `Ω` with `|σ a - a| < |a|` for `a ≠ 0` extends to a graded-trivial automorphism.
+* `Singularity.Charts.Proof.BallPoint`: ball points of chart rings (step S0 of the ball-map descent). A ball point of a subring `S` is a ring hom `π : S → Ω` that moves elements by less than `1`, each monomial coordinate `z_i` by less than `|z_i|`, and elements of `k` by at most `η`. Ball points keep the absolute values of the monomials of a regular local chart, and a ball point of the model extends uniquely to the local ring with the same bound on `k`.
 -/
