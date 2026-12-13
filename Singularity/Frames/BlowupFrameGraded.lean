@@ -90,7 +90,8 @@ theorem blowupAxis_weight (hJ : A.IsStable J) (hf : IsNormalizedBlowup f J)
     blowupAxis hJ hf τ i g * (1 + PowerSeries.X) ^ (-ℓ i).toNat =
       C g * (1 + PowerSeries.X) ^ (ℓ i).toNat := by
   obtain ⟨g, hg, rfl⟩ := hg
-  have h := congrArg (PowerSeries.map (blowupFieldEquiv hJ hf : A.X.functionField →+* _))
+  have h := congrArg
+    (PowerSeries.map (blowupFieldEquiv hJ hf : A.X.functionField →+* Y.functionField))
     (hτ.axis i ℓ g hg)
   simp only [map_mul, map_pow, map_add, map_one, map_X, map_C] at h
   exact (congrArg (· * _) (blowupAxis_apply hJ hf i g)).trans h

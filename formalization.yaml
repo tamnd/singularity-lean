@@ -11979,6 +11979,42 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432, checklist item PC.10d (P6, Question 11.4.9, node SG0V10110Y). A torus stable open set of a link frame from graded affine charts alone: invariant ideals are graded on such charts automatically.'
+    - name: Singularity.mem_range_sectionsToFunctionField_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10e (P6, Question 11.4.9, node SG0V10110Y). On an integral scheme, an element of the function field that comes from the stalk at every point of an affine open set V comes from a section on V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.blowupAxis
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10e (P6, Question 11.4.9, node SG0V10110Y). The axis theta_i of a torus expansion of a link frame carried to the function field of the normalized blowup Y along a stable ideal, through the isomorphism K(X) = K(Y).'
+    - name: Singularity.LinkFrame.blowupAxis_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10e (P6, Question 11.4.9, node SG0V10110Y). The carried axis on the normalized blowup is the original axis conjugated by the isomorphism K(X) = K(Y), applied coefficientwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.blowupAxis_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10e (P6, Question 11.4.9, node SG0V10110Y). The carried axes on the normalized blowup satisfy the axis relation for the carried weights: theta_i(f) (1 + T)^((-l_i)+) = f (1 + T)^((l_i)+) for f of carried weight l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.constantCoeff_blowupAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10e (P6, Question 11.4.9, node SG0V10110Y). The constant coefficient of a carried axis on the normalized blowup, applied to q in K(Y), is q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeffsIn_top_blowupAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10e (P6, Question 11.4.9, node SG0V10110Y). On the normalized blowup Y along a stable ideal, the carried axes send every germ of the structure sheaf of Y to a series with coefficients in that local ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeffsIn_boundary_blowupAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10e (P6, Question 11.4.9, node SG0V10110Y). On the normalized blowup Y along a stable ideal, the carried axes send every germ of the pulled back boundary to a series with coefficients in the stalk of the pulled back boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isGradedBy_blowup_of_le_iSup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10e (P6, Question 11.4.9, node SG0V10110Y). On an affine open set V of the normalized blowup whose sections lie in the sum of the carried weight spaces, the ring of sections and the sections of the pulled back boundary are graded for the carried weights. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.GradedChartCover.ofLeISup
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10e (P6, Question 11.4.9, node SG0V10110Y). A graded chart cover of the normalized blowup along a stable ideal from affine open sets around each point whose sections lie in the sum of the carried weight spaces.'
     - name: Singularity.BethPoint.eq_of_forall_mem_basicOpen_iff
       kind: theorem
       status: proved
