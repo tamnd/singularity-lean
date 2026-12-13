@@ -117918,3 +117918,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19e), visibility descends from the generic translate: Proposition 7.16(c): if alpha moves the generic translate xi visibly relative to M1 (units of xi times members of M), it moves z visibly relative to M. CriterionB.MovesVisibly takes its boundary set inside the ring, so this statement assumes M inside z. The paper reads visibility in K and allows m outside z; every use has M a set of boundary sections, inside z. Without M inside z the ring-level form fails: an m in xi outside z with alpha(m) = m U and some U_d a unit makes alpha move xi visibly while m is not in the boundary set of z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_coeff_of_mul_unit
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2a (the torus expansion at the stalks): division by a unit for a ring map K to K[[X_1, ..., X_r]] with constant term the identity: if c b = a with b a unit, the coefficients of the image of a lie in I and those of the image of b in R, then the coefficients of the image of c lie in I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.exists_eq_C_mul_map_int
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2a (the torus expansion at the stalks): for f in K_l, the torus expansion of f is f times a series with integer coefficients, the product of the (1 + X_i)^(l_i). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.coeff_mem_of_isGradedBy
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2a (the torus expansion at the stalks): an additive subgroup of K graded by the weight spaces is closed under the coefficients of the torus expansion. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.exists_coeff_map_germ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2a (the torus expansion at the stalks): if the torus expansion of every section of an ideal I on U_x has coefficients in the image of I at x, the same holds for every element of that image, since the stalk is a localization of the sections. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.exists_coeff_stalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2a (the torus expansion at the stalks): every coefficient of the torus expansion of a germ at x is a germ at x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.exists_coeff_stalkIdeal_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2a (the torus expansion at the stalks): every coefficient of the torus expansion of a germ of the boundary at x is a germ of the boundary at x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.exists_isUnit_eq_C_mul_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2a (the torus expansion at the stalks): if a generates the boundary at x, the torus expansion of a is a times a unit series with germ coefficients. Axioms: propext, Classical.choice, Quot.sound.'
