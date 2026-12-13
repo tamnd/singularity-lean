@@ -126,13 +126,16 @@ theorem absVal_map_sub_lt_one_of_mem_chartHensel {g : Ω ≃+* Ω} (hg : IsIsome
     (hf : f ∈ chartHensel C a) : absVal (g f - f) < 1 :=
   absVal_map_sub_lt_one_of_mem_hensClosure hg
     (D := Subring.closure ((C.ring : Set Ω) ∪ Set.range a))
-    (fun _ hx => Subring.closure_le.2 (Set.union_subset
-      (fun f hf => ⟨absVal_le_one_of_mem_localRing hC.model.2.2.2 hf, hR f hf⟩)
-      (by rintro _ ⟨i, rfl⟩; exact ha i)) hx) hf
+    (fun _ hx => mem_nearOneSubring.1 ((Subring.closure_le (t := nearOneSubring g)).2
+      (Set.union_subset
+        (fun f hf => mem_nearOneSubring.2
+          ⟨absVal_le_one_of_mem_localRing hC.model.2.2.2 hf, hR f hf⟩)
+        (by rintro _ ⟨i, rfl⟩; exact mem_nearOneSubring.2 (ha i))) hx)) hf
 
 /-! ## Composition with ball points -/
 
-variable {C : Chart k κ} {N : ℕ} {a : Fin N → Ω} {g : Ω ≃+* Ω}
+variable {C : Chart k κ} {N : ℕ} {a : Fin N → HahnSeries ℝ κ}
+  {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ}
 
 /-- A flow `g` stable at `C` restricts to a ring endomorphism of `H(C, a)`. -/
 def IsStableAt.hensRestrict (h : IsStableAt C a g) :
@@ -155,7 +158,7 @@ theorem IsBallPoint.comp_hensRestrict {η : ℝ≥0} {π : chartHenselSubring C 
     (hfix : FixesGround k g) (hst : IsStableAt C a g)
     (hnear : ∀ f ∈ chartHensel C a, absVal (g f - f) < 1) (hz : ∀ i, C.z i ≠ 0)
     (hcoord : ∀ i, absVal (g (C.z i) - C.z i) < absVal (C.z i)) :
-    IsBallPoint k (chartHenselSubring C a) C.z η (π.comp hst.hensRestrict) where
+    IsBallPoint k (chartHenselSubring C a) C.z η (π.comp (IsStableAt.hensRestrict hst)) where
   near f := by
     have h1 := hπ.near (hst.hensRestrict f)
     rw [IsStableAt.coe_hensRestrict] at h1
@@ -202,7 +205,7 @@ theorem IsAxisFamily.isBallPoint_comp {L : IntermediateField k Ω} {α : L → P
     (hfix : FixesGround k Φ) {M : ℕ} {a' : Fin M → Ω} (hst : IsStableAt C a' Φ)
     (ha' : ∀ i, absVal (a' i) ≤ 1 ∧ absVal (Φ (a' i) - a' i) < 1) {η : ℝ≥0}
     {π : chartHenselSubring C a' →+* Ω} (hπ : IsBallPoint k (chartHenselSubring C a') C.z η π) :
-    IsBallPoint k (chartHenselSubring C a') C.z η (π.comp hst.hensRestrict) := by
+    IsBallPoint k (chartHenselSubring C a') C.z η (π.comp (IsStableAt.hensRestrict hst)) := by
   have hsub : ∀ f ∈ C.ring, f ≠ 0 → absVal (Φ f - f) < absVal f := fun f hf hf0 =>
     hΦ.absVal_sub_lt hα hρ hnt hz ha hf (hC.model.localRing_subset hf) hf0
   have hR : ∀ f ∈ C.ring, absVal (Φ f - f) < 1 := fun f hf => by
