@@ -26,8 +26,8 @@ universe u
 namespace Singularity.Charts
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
-  {L : IntermediateField k (HahnSeries ℝ κ)} {d : ℕ} {q : L →ₐ[k] MvPowerSeries (Fin d) L}
-  {R : Subalgebra k (HahnSeries ℝ κ)} {h : R}
+  {L : IntermediateField k (HahnSeries ℝ κ)} {d : ℕ} {R : Subalgebra k (HahnSeries ℝ κ)}
+  {q : L →ₐ[k] MvPowerSeries (Fin d) L} {h : R}
 
 variable (R q h) in
 /-- `h^n` clears the denominators of `c` along `q`: `h^(|e|+n) coeff_e q(c) ∈ R` for every `e`. -/
