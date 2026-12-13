@@ -44,7 +44,7 @@ theorem isRegular_monoidDual_of_addEquiv {Q : AddSubmonoid (Fin r → ℤ)} (hQ 
     conv_lhs => rw [hsum x]
     rw [map_sum, AddSubmonoid.coe_finset_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [map_nsmul, AddSubmonoid.coe_nsmul, natCast_zsmul]
+    rw [map_nsmul, AddSubmonoidClass.coe_nsmul, natCast_zsmul]
   have hQsum : ∀ w (hw : w ∈ Q), w = ∑ i, (e ⟨w, hw⟩ i : ℤ) • g i := fun w hw => by
     simpa using hsym (e ⟨w, hw⟩)
   -- the `g_i` form a basis of `ℤ^r`
