@@ -119295,6 +119295,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2b (integrality of the scaled expansion): under the chain conditions, for a torus expansion and a generator a of the boundary at z, every coefficient of the scaled expansion of a germ at z is a germ at z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.NormalBasis.IsIntegral
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 1: a normal basis is integral when every coefficient of every member has absolute value at most 1.'
+    - name: Singularity.Wound.NormalBasis.exists_sup_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 1: adding one generator to a subspace with an integral normal basis keeps an integral normal basis, with a coefficient of largest absolute value as the new pivot. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.exists_isIntegral_normalBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 1: every finitely generated subspace of the polynomials over a valued field has an integral normal basis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.exists_map_eq_of_valuation_coeff_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 1: a polynomial whose coefficients have absolute value at most 1 comes from the valuation ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.fg_comap_linearSubst_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 1: for a matrix M with a left inverse and a set I of bounded total degree, the polynomials G with linearSubst M G in the span of I form a finitely generated subspace. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.NormalBasis.reduction
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 1: the reductions of lifts to the valuation ring of a normal basis of the polynomials carried into the span of I by linearSubst M form a normal basis of the initial reductions of M and I, with the same pivots.'
+    - name: Singularity.Wound.NormalBasis.reduction_G
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 1: the members of the reduction normal basis are the reductions of the lifts. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.NormalBasis.reduction_μ
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 1: the pivots of the reduction normal basis are those of the normal basis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.exists_normalBasis_initialReductions
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 1: for a matrix M with a left inverse and a set I of bounded total degree, the polynomials carried into the span of I by linearSubst M have an integral normal basis whose members lift to the valuation ring. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.exists_forall_le_of_le_intWithZero
       kind: theorem
       status: proved
