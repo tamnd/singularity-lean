@@ -114241,6 +114241,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item E1-Da α, route E1 of Statement C). A translate is a ball move: for |c| < 1, a flow translate of a ball point of a ring S ⊆ L with |S| ≤ 1 is a ball point with the same bound on k, when the scaled coefficients of the elements of S, and those of the coordinates divided by the coordinates, lie in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.seriesCoeff_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). For a ring hom α : L → L⟦X⟧ and f, g ∈ L, the coefficients of α(f + g) are the sums of those of α(f) and α(g). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.seriesCoeff_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). For a ring hom α : L → L⟦X⟧ and f, g ∈ L, the coefficient of X^e in α(f g) is the sum of coeff_i α(f) coeff_j α(g) over i + j = e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.seriesCoeff_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). For a ring hom α : L → L⟦X⟧, the coefficients of α(1) are those of 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.translateTerm
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). The terms π(v^e coeff_e α(f)) c^e of the flow translate of the ring hom π : S → Ω at the parameter c, for f ∈ S with integral scaled coefficients.'
+    - name: Singularity.Charts.absVal_translateTerm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). For a ball point π of a ring S with |S| ≤ 1, the term of degree e of the flow translate is at most |c|^e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isSmall_translateTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). For |c| < 1 and a ball point π of a ring S with |S| ≤ 1, the terms of the flow translate form a small family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.translateTerm_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). The terms of the flow translate are additive in f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.translateTerm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). The terms of the flow translate of f g are the sums of products of the terms of f and g along the antidiagonals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.translateTerm_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). The terms of the flow translate of 1 are 1 in degree 0 and 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.translateTerm_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). The terms of the flow translate of 0 vanish. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.translateHom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). The flow translate f ↦ Σ_e π(v^e coeff_e α(f)) c^e of a ring hom π : S → Ω, a ring hom S → Ω for S ⊆ L when the terms are small: additivity is additivity of the sum, multiplicativity the Cauchy product.'
+    - name: Singularity.Charts.translateHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). The flow translate at f is the sum of its terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isFlowTranslate_translateHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). The flow translate is a flow translate of π at c in the sense of IsFlowTranslate, fixing each f ∈ S ∩ Z whose coefficients of positive degree vanish. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_isFlowTranslate_isBallPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). A ball point has a translate in the ball: for |c| < 1, a ball point of a ring S ⊆ L with |S| ≤ 1 whose scaled coefficients are integral has a flow translate at c that is a ball point with the same bound on k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsAxisFamily.isFlowTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). An axis family Φ of α on R at the parameter z a_i₀ restricts on a subring S with S ∩ L ⊆ R to a flow translate of the inclusion of S, rescaled by z, at the parameter a_i₀, fixing every element of S ∩ Z that Φ fixes. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.rescale_groupLawSeries
       kind: theorem
       status: proved
