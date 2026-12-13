@@ -100001,6 +100001,230 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: CompleteLocalNagataOf n implies the birational case NagataBirationalN1 n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Words.Letter
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: a letter: the move `(i, ε)` with parameters `c : Fin N → κ` (`ε = false` is the inverse letter), or `inr t`, the additive letter `ρ t`. No axioms.'
+    - name: Singularity.Words.ShapeLetter
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: a shape letter: `inl ((i, ε), j)` is the move `(i, ε)` at the block constant `α j`, and `inr b` is `ρ s` (`b = true`) or `ρ (-s)`. No axioms.'
+    - name: Singularity.Words.instantiate
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the letter of a shape letter at the block constants `α` and the value `s`. No axioms.'
+    - name: Singularity.Words.Letter.inv
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the inverse letter: `(i, ε)` becomes `(i, !ε)` with the same parameters, and `ρ t` becomes `ρ (-t)`. No axioms.'
+    - name: Singularity.Words.wordInv
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the inverse word. Words run from left to right, so the inverse word reads the inverse letters from right to left. No axioms.'
+    - name: Singularity.Words.wordInv_nil
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `wordInv_nil` in Singularity/Charts/Proof/Words/Shape.lean. No axioms.'
+    - name: Singularity.Words.wordInv_cons
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `wordInv_cons` in Singularity/Charts/Proof/Words/Shape.lean. Axioms: propext.'
+    - name: Singularity.Words.wordInv_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `wordInv_append` in Singularity/Charts/Proof/Words/Shape.lean. Axioms: propext.'
+    - name: Singularity.Words.Letter.inv_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `Letter.inv_inv` in Singularity/Charts/Proof/Words/Shape.lean. Axioms: propext.'
+    - name: Singularity.Words.wordInv_wordInv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `wordInv_wordInv` in Singularity/Charts/Proof/Words/Shape.lean. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.ShapeLetter.flip
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the shape letter of the inverse move: `((i, ε), j)` becomes `((i, !ε), j)`. No axioms.'
+    - name: Singularity.Words.IsBalanced
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: a balanced shape: each move letter `((i, ε), j)` occurs as often as `((i, !ε), j)`. No axioms.'
+    - name: Singularity.Words.defectWord
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the defect word `D = sh(s + t)⁻¹ sh(s) sh(t)` of a shape, as a run: first `sh(t)`, then `sh(s)`, then the inverse of `sh(s + t)`. No axioms.'
+    - name: Singularity.Words.Letter.map
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the image of a letter under an automorphism `τ` of the parameter field. Axioms: Quot.sound.'
+    - name: Singularity.Words.Letter.map_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `Letter.map_inv` in Singularity/Charts/Proof/Words/Shape.lean. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.map_wordInv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `map_wordInv` in Singularity/Charts/Proof/Words/Shape.lean. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.Letter.map_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `Letter.map_one` in Singularity/Charts/Proof/Words/Shape.lean. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.Letter.map_instantiate
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `Letter.map_instantiate` in Singularity/Charts/Proof/Words/Shape.lean. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.MoveSystem
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: a move system over the base field `F`, with parameters in `κ`, group `𝒜`, classes `Y`, graded data `Ξ` and move indices `I`; a move has `N` parameters, and `n` bounds the rank of supports. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegal
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: a tuple of parameters is legal at `y` when it is algebraically independent over the defining field of `y`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.MovesCompose
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the moves `(i, true)` compose as a group law on jointly legal parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.MovePreservesIndex
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the move `(i, true)` keeps the graded data on the legal locus. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.AdditiveFamily
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the letter `(i₀, true)` acts through the coordinate `j₀` only, and exactly additively on `Y`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.res_inv_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `res_inv_apply` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.res_apply_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `res_apply_inv` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.coe_defField_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `coe_defField_smul` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.grade_smul_of_mem_Gp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `grade_smul_of_mem_Gp` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.res_eq_of_smul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `res_eq_of_smul_eq` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegal.move
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsLegal.move` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegal.of_grade_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsLegal.of_grade_eq` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.move_not_move
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `move_not_move` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.move_move_not
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `move_move_not` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.smul_move_of_res_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `smul_move_of_res_eq` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.smul_move_of_mem_Gp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `smul_move_of_mem_Gp` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.grade_move_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `grade_move_congr` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.move_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `move_injective` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.Stab
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the stabilizer of `y₀` in `𝒜`, as a type, so that it acts on `κ` through `res`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.instGroupStab
+      kind: instance
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `instGroupStab` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.Stab.val
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the underlying element of `𝒜`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.instMulActionStab
+      kind: instance
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `instMulActionStab` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.Fiber
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the fibre of `grade` through `y₀`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.Stab.val_smul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `Stab.val_smul_eq` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.instMulActionStabFiber
+      kind: instance
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `instMulActionStabFiber` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.Stab.mk
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the element of the stabilizer given by `g` with `g • y₀ = y₀`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.Stab.val_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `Stab.val_mk` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.Stab.val_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `Stab.val_one` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.Stab.val_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `Stab.val_mul` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.Stab.val_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `Stab.val_inv` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.Stab.smul_def
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `Stab.smul_def` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.Stab.coe_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `Stab.coe_smul` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.finiteRankSupportSubgroup
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the permutations of the fibre of `y₀` that commute with `Gp` and with the elements of the stabilizer whose action on `κ` fixes a set `T` of finite rank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.instMulDistribMulActionStab
+      kind: instance
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `instMulDistribMulActionStab` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.ConnectedNilpotent
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the abstract form of item Θ2d: at every class `y₀`, the connected subgroups of the finite-rank-support group, for the stabilizer acting on the algebraic matroid over the defining field of `y₀`, are nilpotent. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.evalWord
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the action of a word `u` of moves, with the parameters `a j` for its `j`-th letter. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.evalWord_nil
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `evalWord_nil` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.evalWord_cons
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `evalWord_cons` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.completeLocalNagataOf_holds
       kind: theorem
       status: proved
