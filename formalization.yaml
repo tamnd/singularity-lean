@@ -112624,7 +112624,7 @@ status:
     - name: Singularity.Charts.IsStartData
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii a). The output of Θ1 for a datum D: a formal flow F of positive radius; new variables u, Gauss over K(a) with radii r(F), c, c, where 0 < c < 1 and no positive power of c is an integer power of r(F); the start family at u₀ a₀; a flat start datum D₁ of corank at most that of D, whose flows include φ(u₀ a₀) and extensions of the flows of D fixing u; and a coefficient base. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). The output of Θ1 for a datum D: a formal flow F of positive radius; new variables u, Gauss over K(a) with radii r(F), c, c, where 0 < c < 1 and no positive power of c is an integer power of r(F); the start family at u₀ a₀; a flat start datum D₁ of corank at most that of D, whose flows include φ(u₀ a₀) and extensions of the flows of D fixing u; and a coefficient base; F is the translation along a non-monomial coordinate of a regular local chart, with the additive law (item Θ0-ii, the start-flow amendment). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.StartFamilyStep
       kind: definition
       status: proved
