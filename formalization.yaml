@@ -9512,7 +9512,7 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). θ is a Hensel root of G near θ_0 over A: G monic over A, θ_0 in A, |G(θ_0)| < |G''(θ_0)|^2, G(θ) = 0 and |θ - θ_0| < |G''(θ_0)|. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.Bridge.Chart.evalCoord
+    - name: Singularity.Charts.Bridge.coordEval
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). A polynomial over k[ξ] with its coefficients evaluated at the coordinates ξ of a chart. Axioms: propext, Classical.choice, Quot.sound.'

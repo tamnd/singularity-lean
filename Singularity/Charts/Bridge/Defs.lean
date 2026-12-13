@@ -40,9 +40,8 @@ def StandingHypotheses
   ∀ (k κ : Type u) (p : ℕ) [Field k] [Field κ] [Algebra k κ] [Fact p.Prime] [CharP k p]
     [PerfectRing k p] [IsAlgClosed κ], Cardinal.aleph0 < Algebra.trdeg k κ → P k κ p
 
-example : StandingHypotheses.{u} fun k _ p => CharP k p := by
-  intros
-  assumption
+example : StandingHypotheses.{u} fun k _ p => CharP k p :=
+  fun _ _ _ _ _ _ _ h _ _ _ => h
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
@@ -76,7 +75,7 @@ example (Φ : IsometricFamily K a) (i : Fin N) : Φ.toAlgEquiv (a i) = a i :=
   Φ.map_param i
 
 /-- `g` or its inverse: `g` for the direction `true` and `g⁻¹` for `false`. -/
-def flow (Φ : IsometricFamily K a) (b : Bool) : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ :=
+noncomputable def flow (Φ : IsometricFamily K a) (b : Bool) : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ :=
   if b then Φ.g else Φ.g.symm
 
 example (Φ : IsometricFamily K a) : Φ.flow false = Φ.g.symm :=
@@ -219,19 +218,19 @@ example {A : Subalgebra k (HahnSeries ℝ κ)} {G : (HahnSeries ℝ κ)[X]} {θ�
   h.eval_eq_zero
 
 /-- A polynomial over `k[ξ]` with its coefficients evaluated at the coordinates `ξ` of the chart `C`. -/
-noncomputable def Chart.evalCoord (C : Chart k κ) (G : (MvPolynomial C.Idx k)[X]) :
+noncomputable def coordEval (C : Chart k κ) (G : (MvPolynomial C.Idx k)[X]) :
     (HahnSeries ℝ κ)[X] :=
   G.map (MvPolynomial.eval₂Hom (algebraMap k (HahnSeries ℝ κ)) C.coord)
 
-example (C : Chart k κ) : C.evalCoord 1 = 1 :=
+example (C : Chart k κ) : coordEval C 1 = 1 :=
   Polynomial.map_one _
 
 /-- A monic presentation of the ring of the chart `C` by `θ` and `G`: `G` is monic over `k[ξ]`, `G(θ) = 0` and `|G'(θ)| = 1` with the coefficients evaluated at the coordinates `ξ` of `C`, and the ring of `C` is the local ring of `k[θ, ξ]`. -/
 structure IsMonicPresentation (C : Chart k κ) (θ : HahnSeries ℝ κ)
     (G : (MvPolynomial C.Idx k)[X]) : Prop where
   monic : G.Monic
-  eval_eq_zero : (C.evalCoord G).eval θ = 0
-  absVal_derivative : absVal ((C.evalCoord G).derivative.eval θ) = 1
+  eval_eq_zero : (coordEval C G).eval θ = 0
+  absVal_derivative : absVal ((coordEval C G).derivative.eval θ) = 1
   ring_eq : C.ring = localRing (Algebra.adjoin k (insert θ (Set.range C.coord)))
 
 example {C : Chart k κ} {θ : HahnSeries ℝ κ} {G : (MvPolynomial C.Idx k)[X]}
