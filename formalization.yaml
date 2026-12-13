@@ -117710,7 +117710,7 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P 21a (stable log resolutions and partial principalization): a stable log resolution of an ideal sheaf J on a frame, given by a normalized blowup along a stable ideal I on which the inverse image of J is invertible, whose boundary is snc above the points where J is a boundary ideal, and which is an isomorphism over every open set that misses J and where the boundary is snc.'
-    - name: Ideal.le_or_le_of_sup_eq_span_singleton
+    - name: Singularity.le_or_le_of_sup_eq_span_singleton
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P 21a (stable log resolutions and partial principalization): in a local ring, if the sum of two ideals is principal then one of them contains the other. Axioms: propext, Classical.choice, Quot.sound.'
