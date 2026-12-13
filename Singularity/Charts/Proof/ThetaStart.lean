@@ -155,7 +155,7 @@ def IsTwistSystem (p e D : ℕ) (E : Set Ω) (ψ : Fin e → MvPolynomial (Fin e
 def IsACompatible (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) (P : L →+* Ω) : Prop :=
   ∃ j : Ω ≃+* Ω, IsIsometric j ∧ (∀ f : L, j f = P f) ∧ ∀ i, j (a i) = a i
 
-/-- **(L1), the correspondence form.** `Θ` acts on the points of `L` by `e` parameters and `Θi` is its inverse, both up to `ϑ`-nearness. The action is near the identity at `0`, fixes `k`, is graded trivial on the unit polydisc, and takes values in the closure of `L(a)(s)`. The element `w` is a semi-invariant, and every letter normalizes the action on points along the zeros of a twist system. -/
+/-- **(L1), the correspondence form.** `Θ` acts on the points of `L` by `e` parameters and `Θi` is its inverse, both up to `ϑ`-nearness. The action is near the identity at `0`, fixes `k`, is graded trivial on the unit polydisc, and takes values in the closure of `L(a)(s)`. The element `w` is a semi-invariant, and every letter normalizes the action on points along the zeros of a twist system. Three clauses are strict rather than `ϑ`-near: nearby parameters, near identity flows and letters move each non-zero value by less than its absolute value. A fixed `ϑ` there would bound every move of the action by `ϑ`, by the maximum principle, and contradict `nontrivial`. -/
 structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω)
     (e D : ℕ) (ϑ : ℝ≥0) (Θ Θi : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)) (w : L)
     (letters : Set (Ω ≃+* Ω)) : Prop where
@@ -168,25 +168,28 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
   /-- Exact for every isometric `g` that fixes `a`: `Θ P s` is built from formulas whose coefficients are the values of `P`, so applying `g` to `P` and to `s` applies `g` to the result. -/
   equivariant : ∀ g : Ω ≃+* Ω, IsIsometric g → (∀ i, g (a i) = a i) → ∀ P s,
     PointNear L ϑ (g.toRingHom.comp (Θ P s)) (Θ (g.toRingHom.comp P) (g ∘ s))
-  /-- Nearby parameters give near points. -/
-  near : ∀ P s s', (∀ i, absVal (s' i - s i) < 1) → PointNear L ϑ (Θ P s) (Θ P s')
+  /-- Nearby parameters move every value `Θ P s f ≠ 0` by less than its absolute value. -/
+  near : ∀ P s s', (∀ i, absVal (s' i - s i) < 1) → ∀ f : L, Θ P s f ≠ 0 →
+    absVal (Θ P s' f - Θ P s f) < absVal (Θ P s f)
   /-- The action law on the unit polydisc. -/
   law : ∀ P s s', (∀ i, absVal (s i) ≤ 1) → (∀ i, absVal (s' i) ≤ 1) →
     PointNear L ϑ (Θ P (s + s')) (Θ (Θ P s) s')
   /-- The action moves every `a`-compatible point on the unit polydisc. -/
   nontrivial : ∀ P, IsACompatible L a P →
     ∃ s, (∀ i, absVal (s i) ≤ 1) ∧ ¬ PointNear L ϑ P (Θ P s)
-  /-- Near identity flows that fix `a` commute with the action. -/
+  /-- On the unit polydisc, near identity flows that fix `a` commute strictly with the action. -/
   gradedTrivial : ∀ g, nearIdentityFlows k κ g → (∀ i, g (a i) = a i) → ∀ P s,
-    PointNear L ϑ (g.toRingHom.comp (Θ P s)) (Θ (g.toRingHom.comp P) s)
+    (∀ i, absVal (s i) ≤ 1) → ∀ f : L, Θ (g.toRingHom.comp P) s f ≠ 0 →
+      absVal (g (Θ P s f) - Θ (g.toRingHom.comp P) s f) < absVal (Θ (g.toRingHom.comp P) s f)
   /-- The action fixes `w`. -/
   fixes_w : ∀ P s, Θ P s w = P w
-  /-- Every letter normalizes the action along the zeros of a twist system. -/
+  /-- Every letter strictly normalizes the action along the zeros of a twist system. -/
   normal : ∀ g ∈ letters, ∃ ψ, IsTwistSystem p e D (henselization (adjoinTuple L a)) ψ ∧
     ∀ z : Fin e ⊕ Fin e → Ω, (∀ i, absVal (z i) ≤ 1) →
       (∀ l, absVal (MvPolynomial.eval z (ψ l)) < 1) →
       ∀ P P₁ P' : L →+* Ω, LetterMoves L a g P P₁ → LetterMoves L a g (Θ P (z ∘ Sum.inr)) P' →
-        PointNear L ϑ P' (Θ P₁ (z ∘ Sum.inl))
+        ∀ f : L, Θ P₁ (z ∘ Sum.inl) f ≠ 0 →
+          absVal (P' f - Θ P₁ (z ∘ Sum.inl) f) < absVal (Θ P₁ (z ∘ Sum.inl) f)
   /-- At `s = 0` the action is near the identity. -/
   zero : ∀ P, PointNear L ϑ P (Θ P 0)
   /-- The action fixes `k`. -/
