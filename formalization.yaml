@@ -113865,6 +113865,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E2) of the plan for the proof of Statement F. In characteristic p, with F of relative p-degree at most n over k and a separating transcendence basis y with n members, virtual coordinates are a universal fibre over k for y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.span_range_linearCoeff_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E3a) of the plan for the proof of Statement F. The linear parts of virtual coordinates, the coefficients of X_0, ..., X_{n-1} in Phi(h) for h in F, span P^n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.isPBasis_image_of_det_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E3a) of the plan for the proof of Statement F. In characteristic p, with F of relative p-degree at most n over k, if the matrix of the coefficients of X_b in Phi(z_a) has nonzero determinant, then z_0, ..., z_{n-1} are distinct and form a p-basis of F over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.isAbsolutePBasis_of_det_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E3a) of the plan for the proof of Statement F. Over a perfect field k, under the same hypotheses, z is an absolute p-basis of F. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.HasseSchmidtMap.coeff_mul_pow_lt_of_mul_eq
       kind: theorem
       status: proved
