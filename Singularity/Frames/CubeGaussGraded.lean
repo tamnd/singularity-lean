@@ -57,7 +57,7 @@ noncomputable def coordGerm (C : A.CubeFrame S) (z : C.frame.X) (x : Patching.Va
 
 theorem coordGerm_of_mem (C : A.CubeFrame S) (z : C.frame.X) (x : S) :
     C.coordGerm z x = C.frame.X.presheaf.germ ⊤ z trivial (C.coord x) :=
-  dif_pos x.2
+  dite_eq_left x.2
 
 /-- The germ at `z` of the monomial `t^n = ∏_{x ∈ S} t_x^(n_x)`. -/
 noncomputable def germMonomial (C : A.CubeFrame S) (z : C.frame.X) (n : Patching.Var → ℕ) :
@@ -85,7 +85,7 @@ variable {C' : A.CubeFrame T} {C : A.CubeFrame S} {q : C'.frame.X ⟶ C.frame.X}
 theorem Restricts.stalkMap_coordGerm (hq : C'.Restricts C q) (z : C'.frame.X) {x : Patching.Var}
     (hx : x ∈ S) : q.stalkMap z (C.coordGerm (q z) x) = C'.coordGerm z x := by
   obtain ⟨h, -, hc, -⟩ := hq
-  rw [coordGerm, coordGerm, dif_pos hx, dif_pos (h hx), ← hc ⟨x, hx⟩]
+  rw [coordGerm, coordGerm, dite_eq_left hx, dite_eq_left (h hx), ← hc ⟨x, hx⟩]
   exact Scheme.Hom.germ_stalkMap_apply q ⊤ z trivial _
 
 /-- The map `q` pulls back the germ of `t^n` to the product of the germs of `t_x^(n_x)` for `x ∈ S`. -/
@@ -158,7 +158,14 @@ theorem IsGaussGraded.restrictLink (hq : C'.Restricts C q) (hTS : T ⊆ S) {u : 
     exact Finset.prod_subset hST fun x hx hxS => absurd (hTS hx) hxS
   change u.seminorm (q.stalkMap u.centre (c' m * C.germMonomial (q u.centre) (e m))) ≤
     u.seminorm (q.stalkMap u.centre (∑ n ∈ s, c' n * C.germMonomial (q u.centre) (e n)))
-  simp only [map_sum, map_mul, key]
+  have e₁ : q.stalkMap u.centre (c' m * C.germMonomial (q u.centre) (e m)) =
+      q.stalkMap u.centre (c' m) * C'.germMonomial u.centre (e m) := by
+    rw [map_mul, key]
+  have e₂ : q.stalkMap u.centre (∑ n ∈ s, c' n * C.germMonomial (q u.centre) (e n)) =
+      ∑ n ∈ s, q.stalkMap u.centre (c' n) * C'.germMonomial u.centre (e n) := by
+    rw [map_sum]
+    exact Finset.sum_congr rfl fun n _ => by rw [map_mul, key]
+  rw [e₁, e₂]
   refine h ι s e (fun n => q.stalkMap u.centre (c' n)) (fun n hn => ?_)
     (fun n hn n' hn' hnn' => hinj n hn n' hn' fun x hx => hnn' x (hST hx)) m hm
   obtain ⟨a, ha⟩ := hcoef n hn
