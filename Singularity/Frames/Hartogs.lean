@@ -7,6 +7,7 @@ import Singularity.Frames.Hartogs.Defs
 import Singularity.Frames.Hartogs.Preserve
 import Singularity.Frames.Hartogs.Separable
 import Singularity.Frames.Hartogs.Substitution
+import Singularity.Frames.Hartogs.Translate
 
 /-!
 # Hartogs descent for flows
@@ -19,5 +20,6 @@ This folder proves step (G19) of item PC.7f of the plan for Statement P (issue #
 * `Singularity.Hartogs.doubleExpand_eq_subst_commuteSubst`: step (G19c), the double expansion of `α` then `φ` is that of `φ` then `α` after an explicit substitution of the variables of `φ`.
 * `Singularity.Hartogs.coeff_commuteSubst_sub_X_mem`: step (G19d), for the rescaled flows every coefficient of `g_i - X_i` lies in the maximal ideal of `z`.
 * `Singularity.Hartogs.commuteSubst_eq_X_of_commute`: step (G19d), the substitution of step (G19c) is the identity when the two double expansions agree up to the swap of the variables.
+* `Singularity.Hartogs.genericTranslate`: the generic translate `ξ = z_P` of step (G19b), the localization of `z` at the translate prime `P` of `φ`, with `Singularity.Hartogs.mem_genericTranslate` and `Singularity.Hartogs.mem_maxSet_genericTranslate`.
 * `Singularity.Hartogs.isSeparable_adjoin_of_span_D`: the separability input of step (G19e), `K` is separable algebraic over `k(t)` when the differentials of the `t_i` span `Ω[K⁄k]`.
 -/

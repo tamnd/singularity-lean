@@ -116782,3 +116782,59 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: For the rescaled flows phi = q(u X) and alpha = alpha0(u1 Y) (u1 is the second scale), every coefficient of g_i - X_i lies in the maximal ideal of z. STRONGER than the reference bound: it assumes u1/h^3 in m_z in place of u1/h^4 in m_z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coe_mem_maxSet_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: An element of z lies in maxSet z exactly when it lies in the maximal ideal of z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.map_subtype_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: Series over a subring A of K embed into series over K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.restrictSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The coefficients of tau f, for f in A, read as a series over A, for a flow tau that preserves A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.map_restrictSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The series restrictSeries tau f, read over K, is tau f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.restrictFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: A flow that preserves a subring A, read as a ring map from A to A[[sigma]]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.map_restrictFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The image of f under restrictFlow, read over K, is tau f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.translateIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The translate prime P of z: the kernel of the map from z to kappa(z)[[sigma]] sending f to phi(f) modulo m_z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.translateIdeal.isPrime
+      kind: instance
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The translate ideal is prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.mem_translateIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: f lies in the translate prime exactly when every coefficient of phi(f) lies in m_z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.genericTranslate
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The generic phi-translate xi = z_P of z, the localization of z at the translate prime, as a local subring of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.le_genericTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: z is contained in its generic translate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.mem_genericTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: An element of K lies in the generic translate exactly when it is a / b with a, b in z and b outside the translate prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.inv_mem_genericTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: An element of z outside the translate prime is invertible in the generic translate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.mem_maxSet_genericTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The translate prime lies in the maximal ideal of the generic translate. Axioms: propext, Classical.choice, Quot.sound.'
