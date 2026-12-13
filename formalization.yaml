@@ -110037,6 +110037,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC-lim-1). In a key chain, a polynomial with coefficients in L of degree below deg Q_(i+1) is dominated from level i down. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.gaussValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4a). The Gauss norm of radius r on polynomials over the Hahn field, as a valuation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ballVal
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4a). The ball valuation omega_r at x in the Hahn field, a valuation on polynomials: the Gauss norm of radius r of the Taylor expansion of f at x. It bounds |f(y)| on the closed ball of radius r around x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ballVal_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4a). omega_r(X - eta) = max(r, |x - eta|). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval_le_ballVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4a). |f(y)| is at most omega_r(f) for |y - x| at most r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval_sub_lt_of_ballVal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4a). If omega_r(f) = |f(x)| for a nonzero f, then |f(y) - f(x)| < |f(x)| for |y - x| < r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ballVal_eq_prod_roots
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4a). The product formula over an algebraically closed Hahn field: omega_r(f) = |lc f| times the product of max(r, |x - eta|) over the roots eta of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ballVal_eq_absVal_eval_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4a). Over an algebraically closed Hahn field, omega_r(f) = |f(x)| for r > 0 and f nonzero if and only if every root of f is at distance at least r from x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ballVal_sum_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4a). (K0), orthogonality: if a has a root in the closed ball of radius r > 0 around x and no b_t has one, then omega_r of the sum of b_t a^t is the maximum of omega_r(b_t) omega_r(a)^t. The proof compares the indices of the Gauss norms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ballVal_eq_sup_qAdicDigit
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4a). Orthogonality of the expansion along a monic Q with a root in the closed ball of radius r around x, when no digit of f along Q has one: omega_r(f) is the maximum of |a_t(x)| omega_r(Q)^t over the digits a_t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.qAdicAbs_eq_ballVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-4a). (K), truncation is a ball valuation: for a monic Q over L whose nearest root is at distance r > 0 from x, such that every nonzero polynomial over L of smaller degree has its roots at distance above r, the truncated value along Q is omega_r on polynomials over L. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.absVal_eval_le_qAdicAbs
       kind: theorem
       status: proved
