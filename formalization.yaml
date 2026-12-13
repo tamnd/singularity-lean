@@ -115182,11 +115182,35 @@ status:
     - name: Singularity.Charts.outerTuple
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer tuple of coordinate i: τ followed by ν / τ_i. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer tuple of coordinate i in ratio form: τ, then ν / τ_i, then the ratios τ_l / τ_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.outerTuple_castAdd_castSucc
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer tuple at the l-th entry of τ is τ_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.outerTuple_castAdd_last
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer tuple at the entry after τ is ν / τ_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.outerTuple_natAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer tuple at the l-th ratio is τ_l / τ_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.outerPoint_castAdd_castSucc
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer point at the l-th entry of τ is π(ν) s_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.outerPoint_castAdd_last
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer point at the entry after τ is 1 / s_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.outerPoint_natAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer point at the l-th ratio is s_l / s_i. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.outerPoint
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer point of (π(ν), s) for coordinate i: τ goes to π(ν) s and ν / τ_i goes to 1 / s_i. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer point of (π(ν), s) for coordinate i: τ goes to π(ν) s, ν / τ_i goes to 1 / s_i and τ_l / τ_i goes to s_l / s_i. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.goodOut
       kind: definition
       status: proved
@@ -115202,7 +115226,7 @@ status:
     - name: Singularity.Charts.OuterTowerθ
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer tower of formulas H: a monomial chart C″ above H.C′, an adapted ν with |ν| < 1 and ρ|ν| < 1, Gauss tuples τ₁ and τ of radius |ν| and ρ|ν| standing for ν s at the inner and outer edges, and outer patches at the outer tuples of τ₁, with denominators that are units at both edges, whose good sets cover 1 < max|s_i| ≤ ρ and specialize. The outer values are ball points over ball points, satisfy E1 against H across the seam |s| = 1, lie in the closure of L(a)(s), and are one Laurent series at Gauss tuples of radius in (1, ρ] and on the region of each outer patch. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer tower of formulas H: a monomial chart C″ above H.C′, an adapted ν with |ν| < 1 and ρ|ν| < 1, Gauss tuples τ₁ and τ of radius |ν| and ρ|ν| standing for ν s at the inner and outer edges, and outer patches at the outer tuples of τ₁ in ratio form, with denominators that are units at both edges, whose good sets cover 1 < max|s_i| ≤ ρ and specialize. The outer values are ball points over ball points, satisfy E1 against H across the seam |s| = 1, lie in the closure of L(a)(s), and on the region of each outer patch of coordinate i are one Laurent series in s_i whose coefficients are functions of the ratios s / s_i, at most |f|, largest at Gauss ratios, with β_k(u) a limit of elements of L(a)(u). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.OuterExtension
       kind: definition
       status: proved
