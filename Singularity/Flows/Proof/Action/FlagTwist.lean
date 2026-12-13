@@ -27,6 +27,8 @@ at displaced points and the diagonal of the Gauss residue.
 * `Singularity.Hull.map_flagVec`: twisting flag vectors.
 -/
 
+universe u
+
 namespace Singularity
 
 namespace Hull
@@ -55,7 +57,7 @@ end Triangular
 
 section FlagVec
 
-variable {k K P : Type*} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k P] {M : ℕ}
+variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k P] {M : ℕ}
 
 /-- The flag vectors of `A` are `A` applied to the vector of the `η(g_l)`. -/
 theorem flagVec_eq_mulVec (A : Matrix (Fin M) (Fin M) P) (η : K →ₐ[k] P) (g : Fin M → K) :
