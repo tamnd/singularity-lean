@@ -120531,6 +120531,106 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the class of a sequence lying in K n along U lies in the limit subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.evalAt
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the value at n of a sequence of the growth subring, a ring map to H n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.evalAt_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: evalAt n x is the n-th term of x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.growth_ext
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: two sequences of the growth subring with the same value at every n are equal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.mk
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the quotient map from the growth subring onto the rescaled ultralimit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.mk_eq_of_eventually_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: two sequences that agree along U have the same class in the rescaled ultralimit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.eq_of_map_evalAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: two polynomials over the growth subring with the same images under every evalAt n are equal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.matrix_eq_of_map_evalAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: two matrices over the growth subring with the same images under every evalAt n are equal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.growthMatrix
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the matrix over the growth subring of a sequence of matrices A n with w n (A n a l) at most C ^ t n along U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.evalAt_growthMatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the value at n of an entry of growthMatrix A is the entry of A n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.map_evalAt_growthMatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the image of growthMatrix A under evalAt n is A n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.matLim
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the limit in the rescaled ultralimit of a bounded sequence of matrices, the image of growthMatrix under mk. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.matLim_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: matLim A is the image of growthMatrix A under mk. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.exists_bound_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the entries of the products of two bounded sequences of matrices are bounded. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.growthMatrix_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: growthMatrix of a product of sequences is the product of the growth matrices. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.matLim_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the limit of a product of bounded sequences of matrices is the product of the limits. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.isLowerUnitriangular_matLim
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the limit of a sequence of matrices that are lower unitriangular along U is lower unitriangular. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.exists_bound_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the inverses of a bounded sequence of lower unitriangular matrices are bounded, by the adjugate bound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.matLim_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the limit of the inverses of a bounded sequence of lower unitriangular matrices is the inverse of the limit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.toGrowth
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the ring map from the valuation ring of v to the growth subring given by maps T n from E to H n that carry v to w n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.evalAt_toGrowth
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the value at n of toGrowth T x is T n x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.toGrowth_mem_infinitesimal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: when t n tends to 0 along U, toGrowth carries the maximal ideal of the valuation ring into the rescaled infinitesimals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.residueLift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the ring map from the residue field of v to the rescaled ultralimit induced by toGrowth, when t n tends to 0 along U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.residueLift_residue
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: residueLift of the residue of x is the class of toGrowth x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.map_evalAt_map_toGrowth
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the image under evalAt n of a polynomial over the valuation ring moved to the growth subring is its image under T n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.map_mk_map_toGrowth
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), matrices and polynomials over the rescaled ultralimit: the image under mk of a polynomial over the valuation ring moved to the growth subring is the image of its residue under residueLift. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Wound.MatrixDistLe
       kind: definition
       status: proved
