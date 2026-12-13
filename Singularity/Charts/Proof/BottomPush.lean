@@ -14,7 +14,7 @@ import Singularity.Monomialization.Main.ChartTerminalPair
 import Singularity.Monomialization.OneVariable.AdjoinAlgebraic
 
 /-!
-# The shift of one coordinate in the bottom push
+# The bottom push in the e = 1 case
 
 The bottom push of the proof of Statement C (Volume 10, Chapter 21, Section 21.3, item B3 of the plan of #1435) moves one coordinate `y` of a monomial chart to `y + u` with `|u| ≤ c`. It must keep the size of finitely many given elements of the field. Each of them is a quotient `p(y) / q(y)` of polynomials over the field `M` of the other coordinates, and this file shows that the shift does not change its size when every root of `p q` is farther than `c` from `y` (Lemma FIL).
 
@@ -26,6 +26,7 @@ The bottom push of the proof of Statement C (Volume 10, Chapter 21, Section 21.3
 * `Charts.absVal_aeval_div_add_eq_of_lt`: the same for a quotient `p(y) / q(y)`, with the condition on the roots of `p q`.
 * `Charts.adjoinTupleHom`: for tuples `a` and `b` algebraically independent over `N`, the `k`-embedding of `N(a)` that fixes `N` and sends `a` to `b`.
 * `Charts.exists_shift_of_isMonomialChart`: on the top field `k(θ₀, z)` of the tower of a monomial chart, the embedding that sends `y` to `y + u` and fixes `θ₀` and the other coordinates moves the local ring by at most `c`, lands in `E(u)^h` and drops the corank, because `y + u - δ` has size `c`, a value off the span of the values of the other coordinates.
+* `Charts.exists_bottomPush`: the bottom push with the rebase in the e = 1 case. The shift is extended from `k(θ₀, z)` to `K` through the Hensel root `θ` by `Charts.exists_extend_of_henselRoot`, and Lemma FIL keeps the sizes of the given quotients `p(y) / q(y)`.
 -/
 
 open NNReal Polynomial
@@ -317,6 +318,88 @@ theorem exists_shift_of_isMonomialChart [IsAlgClosed (HahnSeries ℝ κ)]
   · have hML : M ≤ L := hMN.trans hNL
     rw [show a = ⟨_, polynomial_aeval_mem_of_le hML hyL p⟩ / ⟨_, polynomial_aeval_mem_of_le hML hyL q⟩ from Subtype.ext ha,
       map_div₀, hpoly _ p rfl, hpoly _ q rfl]
+
+/-- **The bottom push with the rebase**, the e = 1 case (Volume 10, Section 21.3, item B3 of the plan of #1435). Let `C` be a monomial chart of a function field `K ≤ E`, `y = y_j` a non-monomial coordinate, `M` the field of the other coordinates and `L₀ = k(x, W)`. Let `β ∈ M^alg` (the rebase `y' = y - β`) with `dist(y', L₀^alg) < c`, which is the hypothesis `hwin`, and let `F` be a finite set of rational functions of `y` over `M` whose numerator and denominator roots are all farther than `c` from `y`. For `c < 1` with `-log c` off the value span of `K` and `u` Gauss of radius `c` over `E`, there is a `k`-embedding `Q` of `K` with `Q(y) = y + u` fixing the other coordinates, moving the chart ring by at most `c`, with image in `E(u)^h`, with `cork Q(K) < cork K`, and isometric on `F`. This is the e = 1 case: a single Gauss element `u` moves the single coordinate `y`. -/
+theorem exists_bottomPush [IsAlgClosed (HahnSeries ℝ κ)]
+    {K E : IntermediateField k (HahnSeries ℝ κ)} {C : Chart k κ}
+    (hK : IsFunctionFieldIn K) (hC : IsMonomialChart K C) (hKE : K ≤ E) (j : Fin C.c)
+    {c : ℝ≥0} (hc1 : c < 1)
+    (hspan : -Real.log c ∉ Submodule.span ℚ {x : ℝ | ∃ f ∈ K, f ≠ 0 ∧ f.order = x})
+    {u : HahnSeries ℝ κ} (hu : IsGaussTuple E (fun _ : Fin 1 => u) fun _ => c)
+    {β : HahnSeries ℝ κ}
+    (hβ : IsAlgebraic (C.coordField {m | m ≠ Sum.inr (Sum.inl j)}) β)
+    (hwin : ∃ γ, IsAlgebraic (C.coordField {m | C.IsTowerIdx 0 m}) γ ∧
+      absVal (C.y j - β - γ) < c)
+    (F : Finset K)
+    (hF : ∀ f ∈ F, ∃ p q : Polynomial (C.coordField {m | m ≠ Sum.inr (Sum.inl j)}),
+      (f : HahnSeries ℝ κ) = Polynomial.aeval (C.y j) p / Polynomial.aeval (C.y j) q ∧
+      ∀ γ ∈ (p * q).rootSet (HahnSeries ℝ κ), c < absVal (C.y j - γ)) :
+    ∃ Q : K →ₐ[k] HahnSeries ℝ κ,
+      (∀ (a : K) (m : C.Idx), (a : HahnSeries ℝ κ) = C.coord m →
+        Q a = C.coord m + if m = Sum.inr (Sum.inl j) then u else 0) ∧
+      (∀ a : K, (a : HahnSeries ℝ κ) ∈ C.ring → absVal (Q a - (a : HahnSeries ℝ κ)) ≤ c) ∧
+      (Q.fieldRange : Set (HahnSeries ℝ κ)) ⊆ henselization (adjoinTuple E fun _ : Fin 1 => u) ∧
+      corank Q.fieldRange < corank K ∧
+      ∀ f ∈ F, absVal (Q f) = absVal (f : HahnSeries ℝ κ) := by
+  classical
+  have hR := hC.toIsRegularLocalChart
+  have hcoord1 : ∀ m, absVal (C.coord m) ≤ 1 := IsRegularLocalChart.absVal_coord_le_one hR
+  obtain ⟨θ, -, θ₀, hθ₀K, q, hq, hmin, hring, hKeq, hG₀, hG₀', hθ₀1, hθθ₀, -, hG', -, -, hcork,
+    hLc, -, -⟩ := exists_henselTower_of_isMonomialChart hK hC j.pos
+  set M := C.coordField {m | m ≠ Sum.inr (Sum.inl j)}
+  have hMcoord : ∀ m, m ≠ Sum.inr (Sum.inl j) → C.coord m ∈ M := fun m hm =>
+    IntermediateField.subset_adjoin k _ ⟨m, hm, rfl⟩
+  -- `θ₀` is algebraic over `k(x, W) ≤ M`.
+  set w' : C.Idx → HahnSeries ℝ κ := Sum.elim 0 (Sum.elim 0 C.w)
+  set G₀ := q.map (MvPolynomial.aeval w').toRingHom with hG₀def
+  have hwM : ∀ P : MvPolynomial C.Idx k, MvPolynomial.aeval w' P ∈ M := fun P => by
+    have hmem : MvPolynomial.aeval w' P ∈ Algebra.adjoin k (Set.range w') := by
+      rw [Algebra.adjoin_range_eq_range_aeval]
+      exact AlgHom.mem_range_self _ _
+    refine (Algebra.adjoin_le ?_ : Algebra.adjoin k (Set.range w') ≤ M.toSubalgebra) hmem
+    rintro _ ⟨i | i | i, rfl⟩
+    · exact zero_mem M
+    · exact zero_mem M
+    · exact hMcoord (Sum.inr (Sum.inr i)) (by simp)
+  have hθ₀M : IsAlgebraic M θ₀ := by
+    obtain ⟨p, hp⟩ := (mem_lifts G₀).1 ((lifts_iff_coeff_lifts (f := algebraMap M _) G₀).2
+      fun n => ⟨⟨G₀.coeff n, by rw [hG₀def, coeff_map]; exact hwM _⟩, rfl⟩)
+    refine ⟨p, fun h0 => (hq.map _).ne_zero (by rw [← hG₀def, ← hp, h0, Polynomial.map_zero]), ?_⟩
+    rw [aeval_def, ← eval_map, hp, hG₀]
+  -- The shift on `k(θ₀, z)`, with `δ = β + γ`.
+  obtain ⟨γ, hγ, hyγ⟩ := hwin
+  have hTM : C.coordField {m | C.IsTowerIdx 0 m} ≤ M :=
+    IntermediateField.adjoin.mono k _ _ (Set.image_mono fun m hm h => by
+      subst h
+      exact Nat.not_lt_zero _ hm)
+  have hδ : IsAlgebraic M (β + γ) :=
+    (hβ.isIntegral.add (Monomialization.isAlgebraic_of_le hTM hγ).isIntegral).isAlgebraic
+  obtain ⟨Q₀, hQ₀c, hQ₀loc, hQ₀M, hQ₀cork, hQ₀F⟩ := exists_shift_of_isMonomialChart hC hKE j hc1
+    hspan hu hδ (by rwa [sub_add_eq_sub_sub]) hθ₀K hθ₀M hθ₀1 (by rw [← hLc]; exact hcork C.c le_rfl)
+  -- The extension through the Hensel root `θ`.
+  obtain ⟨Q, hQagree, hQloc, hQM, hQcork⟩ := exists_extend_of_henselRoot hq (monic_towerBase hq)
+    hcoord1 hmin hKeq hθ₀1 hθθ₀ hG' (by rw [map_towerBase]; exact hG₀)
+    (by rw [map_towerBase]; exact hG₀') hc1 Q₀ hQ₀loc hQ₀M
+  have hzL : IntermediateField.adjoin k (Set.range C.coord) ≤
+      IntermediateField.adjoin k (insert θ₀ (Set.range C.coord)) :=
+    IntermediateField.adjoin.mono k _ _ (Set.subset_insert _ _)
+  refine ⟨Q, fun a m ha => ?_, fun a ha => hQloc a (hring ▸ ha), hQM, ?_, fun f hf => ?_⟩
+  · have hmz : C.coord m ∈ IntermediateField.adjoin k (Set.range C.coord) :=
+      IntermediateField.subset_adjoin k _ ⟨m, rfl⟩
+    rw [hQagree a ⟨_, hzL hmz⟩ ha (ha ▸ hmz)]
+    exact hQ₀c _ m rfl
+  · rw [hQcork, ← c_eq_corank_of_isMonomialChart hC]
+    exact hQ₀cork
+  · obtain ⟨p, q', hfpq, hroot⟩ := hF f hf
+    have hz : ∀ r : Polynomial M, Polynomial.aeval (C.y j) r ∈
+        IntermediateField.adjoin k (Set.range C.coord) := fun r =>
+      polynomial_aeval_mem_of_le (IntermediateField.adjoin.mono k _ _ (Set.image_subset_range _ _))
+        (IntermediateField.subset_adjoin k (Set.range C.coord) ⟨Sum.inr (Sum.inl j), rfl⟩) r
+    have hfz : (f : HahnSeries ℝ κ) ∈ IntermediateField.adjoin k (Set.range C.coord) := by
+      rw [hfpq]
+      exact div_mem (hz p) (hz q')
+    rw [hQagree f ⟨f, hzL hfz⟩ rfl hfz, hQ₀F p q' _ hfpq, hfpq]
+    exact absVal_aeval_div_add_eq_of_lt (hu.absVal_eq 0).le p q' hroot
 
 end
 
