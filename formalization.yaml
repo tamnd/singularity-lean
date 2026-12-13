@@ -121903,6 +121903,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT, triangular witnesses: the coefficient of the normalized expansion of n and u at (beta, alpha) is n^(-1) a^(sum N_i alpha_i) times the coefficient beta of the torus expansion of the iterated coefficient of n u at alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.iterCoeff_baseBall_xA
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT: the ball of amount 1 moves only its own coordinate: the iterated coefficient of x_j along the ball of amount 1 of A is 0 at every index with a positive entry off j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.coeff_normalizedExpansion_ball
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT: if n u is a germ of x_j, the normalized expansion of n and u has coefficient n^(-1) theta_(j,1)(x_j) at the ball variable of j, and 0 at every index with a positive entry at another ball variable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.ball_witness
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT: if T is a unit at z, the germ of x_j gives a boundary monomial n and a germ u (n = x_j, u = 1 for a log ball, n = 1, u = x_j otherwise) whose normalized expansion has coefficients in the local ring, the unit T at the ball variable of j, and coefficient 0 at every index with a positive entry at another ball variable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.trdeg_le_r
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT: for an F-finite field k, the p-basis x_1, ..., x_r of the function field of A gives trdeg_k K_A at most r, since r = pdeg K_A = trdeg_k K_A + pdeg k by Theorem 3.2.4(c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.codimLEAtPoint_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT: under the chain conditions on C and for an F-finite field k, at a point z of a ball tube where the amount T of the ball is a unit, the codimension of C is 0. The ball coordinates and the cube coordinates give r + q + 1 triangular witnesses, and trdeg_k K_C = trdeg_k K_A + q + 1 is at most r + q + 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.ConeComplex.Subdivision.exists_regularSupport
       kind: theorem
       status: proved

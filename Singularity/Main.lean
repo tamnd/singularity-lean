@@ -626,6 +626,7 @@ import Singularity.Frames.CubeRelabel
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.TriangularResidue
+import Singularity.Frames.BallTubeUnit
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.StableLogResolution
 import Singularity.Frames.StableLogLocus
