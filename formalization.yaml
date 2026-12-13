@@ -102698,6 +102698,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T1 (F implies T). Over a perfect field k of characteristic p, a subfield of Omega with bounded derivations is absolutely thick (Definition 17.6.1).'
+    - name: Singularity.Words.ShapeLetter.inv
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: the inverse shape letter, which flips the direction of a move letter and the sign of a translation. No axioms.'
+    - name: Singularity.Words.shapeInv
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: the inverse shape: the inverse letters from right to left. No axioms.'
+    - name: Singularity.Words.ShapeLetter.reindex
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: renaming the block constants of a shape letter along a map. No axioms.'
+    - name: Singularity.Words.blockWord
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: the shape of a conjugating word, with the moves `ℓ j` at the block constants `f j`. No axioms.'
+    - name: Singularity.Words.conjugateShape
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: the conjugate shape `C ⬝ sh ⬝ C⁻¹` for the conjugating word `C` of the moves `ℓ` at fresh block constants. No axioms.'
+    - name: Singularity.Words.commutatorShape
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: the commutator shape `c⁻¹ ⬝ sh⁻¹ ⬝ c ⬝ sh` of a shape `sh` with the conjugate shape `c` of the move `(i, true)`. No axioms.'
+    - name: Singularity.Words.instantiate_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: instantiating an inverse shape letter gives the inverse letter. Axioms: propext.'
+    - name: Singularity.Words.map_instantiate_shapeInv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: instantiating an inverse shape gives the inverse word. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.map_instantiate_reindex
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: instantiating a reindexed shape is instantiating the shape at the composed block constants. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.map_instantiate_blockWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: instantiating the block word gives the conjugating word at the block constants. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.map_instantiate_conjugateShape
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: instantiating a conjugate shape gives the conjugating word, the instantiated shape and the inverse conjugating word. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.blockCoordinateRange_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: the coordinates of a family over a sum are the union of the coordinates of its two parts. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.isGenericFamilyOver_sum_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: a family over a sum is generic over `B` exactly when its first part is generic over `B` and its second part is generic over `B` and the first part. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericFamilyOver.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Instantiated shapes: a generic family stays generic along an injective map of block indices. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.conjugatingWord
       kind: definition
       status: proved
