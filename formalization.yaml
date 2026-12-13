@@ -118011,6 +118011,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2a: rescaling T ↦ π T turns the Taylor curve of γ into the Taylor curve of the rescaled γ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.pow_mem_KKj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2b: the Frobenius power x^(p^a) of a member x of KK lies in KKj, for the exponent a of the model of a level. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_coeff_pow_le_of_taylorCurve
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2b, Theorem G: if a Taylor curve ψ_γ of a level, with γ integral and without constant terms, has |coeff_m ψ_γ(η h)| ≤ c |η h| for every h in the subfield M of the model and m > 0, then |coeff_m ψ_γ(x)|^(p^a) ≤ c |x|^(p^a) for every x in KK and m > 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_lt_coeff_of_taylorCurve
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2b: a Taylor curve of a level that is not uniformly small on KK is not uniformly small on η(M). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_lt_coeff_of_ringHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2b: a ring map KK → P[[T]] with constant terms the identity and coefficients at most |x| that is not uniformly small on KK is not uniformly small on η(M). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.isSeparable_adjoin_of_span_D
       kind: theorem
       status: proved
