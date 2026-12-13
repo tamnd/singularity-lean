@@ -100445,6 +100445,130 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: every element of the finite-rank-support group at `y₀` has a support of rank at most `n` for the stabilizer. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.movePreservesIndex_of_additiveFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the move `(i₀, true)` of an additive family keeps the graded data. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.applyLetter
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the action of a letter: a move letter acts by `mv`, and `ρ t` by the additive family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalLetter
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: a letter is legal at `y` when it is an additive letter, or a move letter with a legal tuple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.runWord
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the run of a word, from left to right. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalWord
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: a word is legal at `y` when each letter is legal at the class it acts on. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.runWord_nil
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `runWord_nil` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.runWord_cons
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `runWord_cons` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.runWord_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `runWord_append` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.isLegalWord_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `isLegalWord_append` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.applyLetter_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `applyLetter_smul` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalWord.smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the group moves legal words. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalWord.smul_of_mem_Gp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsLegalWord.smul_of_mem_Gp` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalWord.of_grade_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: a legal word is legal on the whole fibre of `grade`, and ends in one fibre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.applyLetter_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `applyLetter_inv` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalWord.wordInv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the inverse word undoes a legal word. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalWord.wordInv_of_grade_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsLegalWord.wordInv_of_grade_eq` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.AgreesOnFiber
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the permutation `P` is the run of `w` on the fibre of `grade` through `y₀`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_agreesOnFiber
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `exists_agreesOnFiber` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.AgreesOnFiber.wordInv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `AgreesOnFiber.wordInv` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalLoop
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: a legal loop at `x`: the run of the legal word `w` on the classes over `x`, and the identity on the other classes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalLoop.grade_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsLegalLoop.grade_apply` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_isLegalLoop
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: a legal word that returns to its fibre gives a legal loop. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalLoop.eq_of_runWord_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsLegalLoop.eq_of_runWord_eq` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalLoop.eq_of_runWord_base_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsLegalLoop.eq_of_runWord_base_eq` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalLoop.append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsLegalLoop.append` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalLoop.inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsLegalLoop.inv` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalLoop.conj
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsLegalLoop.conj` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.permConj
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: conjugation of permutations of the classes by an element of the group. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.permConj_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `permConj_apply` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.permConj_permConj_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `permConj_permConj_inv` in Singularity/Charts/Proof/Words/LegalWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsLegalLoop.smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the group moves legal loops. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.completeLocalNagataOf_holds
       kind: theorem
       status: proved

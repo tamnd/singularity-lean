@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Proof.Words.FiberAction
 import Singularity.Charts.Proof.Words.Generic
+import Singularity.Charts.Proof.Words.LegalWord
 import Singularity.Charts.Proof.Words.MoveSystem
 import Singularity.Charts.Proof.Words.Shape
 
@@ -16,4 +17,5 @@ Item Θ2e of issue #1435, the abstract part of the producer of Θ2: words of mov
 * `Singularity.Charts.Proof.Words.MoveSystem`: move systems, legal tuples, the stabilizer of a class and the fibre through it, the finite-rank-support group and its conjugation action, and words of moves.
 * `Singularity.Charts.Proof.Words.Generic`: generic tuples and families of tuples over a set, characterized by the closure of the algebraic matroid, with no condition of finite rank; their existence, and their uniqueness up to automorphisms over an algebraically closed field.
 * `Singularity.Charts.Proof.Words.FiberAction`: legal tuples are generic, the group acts on words with generic parameters, and the stabilizer of a class acts homogeneously on the algebraic matroid over the defining field, with supports of bounded rank for the finite-rank-support group.
+* `Singularity.Charts.Proof.Words.LegalWord`: the run of a word of letters on classes, legal words and their inverses, and legal loops, which compose, invert, conjugate and move under the group.
 -/
