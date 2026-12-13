@@ -146,6 +146,7 @@ import Singularity.Charts.Proof.HenselTower
 import Singularity.Charts.Proof.HenselRootLift
 import Singularity.Charts.Proof.BottomPush
 import Singularity.Charts.Proof.HenselRootExtend
+import Singularity.Charts.Proof.MoveExtend
 
 /-!
 # The proof of Statement C
@@ -296,4 +297,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.HenselRootLift`: tools for extending a `k`-embedding through a unit Hensel root (Route H). Polynomial estimates on the unit ball, equal coranks for two subfields that lie in the henselizations of each other, the extension of a `k`-embedding of `k(S)` to `k(S)(θ)` through a root of the image of the minimal polynomial, the image of `k(S)` inside a subfield once the images of `S` are, and the bound `c` on the local ring of `k[S]` from the bound on `S`.
 * `Singularity.Charts.Proof.BottomPush`: Lemma FIL for the bottom push (item B3). A shift `y ↦ y + u` with `|u| ≤ c` keeps `|p(y) / q(y)|` for polynomials `p, q` over an intermediate field when every root of `p q` is farther than `c` from `y`, by splitting `p q` over `Ω` and the ultrametric inequality on each factor.
 * `Singularity.Charts.Proof.HenselRootExtend`: extending a local embedding through a unit Hensel root (Route H). A `k`-embedding `Q` of `L = k(θ₀, z)` that moves the local ring of `k[θ₀, z]` by at most `c < 1` extends to `K = k(z, θ)`, with `θ` the Hensel root near `θ₀` of its minimal polynomial over `k(z)`. The extension agrees with `Q` on `k(z)`, moves the local ring of `k[θ, z]` by at most `c`, keeps the image inside `M^h` and keeps the corank of the image. `towerBase` writes the polynomial `G₀` of the tower over `k[z]`, so the output of `exists_henselTower_of_isMonomialChart` can be passed in directly.
+* `Singularity.Charts.Proof.MoveExtend`: isometries and graded-trivial automorphisms of `Ω`, and the near-identity extension in ring form (Route Θ, item b5). The graded-trivial automorphisms form a normal subgroup of the isometries; `Ω` is a large valued field over the prime subfield of `κ`, so a ring hom `σ` of a subfield of `Ω` with `|σ a - a| < |a|` for `a ≠ 0` extends to a graded-trivial automorphism.
 -/
