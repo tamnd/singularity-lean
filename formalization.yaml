@@ -100225,6 +100225,146 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `evalWord_cons` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the tuple `a` is generic over `B`: algebraically independent over the field `F(B)`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericFamilyOver
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the family of tuples `α` is generic over `B`: all its entries together form a generic tuple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.algebraicIndependent_iff_forall_notMem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: algebraic independence over a field `K` between `F` and `κ`, in terms of the closure of the algebraic matroid over `F`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.range_algebraMap_intermediateField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `range_algebraMap_intermediateField` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.coe_adjoin_subset_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `coe_adjoin_subset_closure` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.union_subset_closure_union
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: if `A` lies in the closure of `B`, then `A ∪ t` lies in the closure of `B ∪ t`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.closure_adjoin_union
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `closure_adjoin_union` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.isGenericTupleOver_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: **Genericity by the closure.** A tuple is generic over `B` exactly when it is injective and no entry lies in the closure of `B` together with the other entries. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.isGenericTupleOver_intermediateField_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `isGenericTupleOver_intermediateField_iff` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericTupleOver.injective` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.of_subset_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericTupleOver.of_subset_closure` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericTupleOver.mono` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.isGenericTupleOver_closure_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `isGenericTupleOver_closure_iff` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericTupleOver.comp` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.image
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericTupleOver.image` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.map_of_fixes
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericTupleOver.map_of_fixes` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.isGenericTupleOver_sumElim_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: a joined tuple is generic over `B` exactly when its first part is generic over `B` and its second part is generic over `B` and the first part. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.sumElim_swap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericTupleOver.sumElim_swap` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.exchange
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericTupleOver.exchange` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.isGenericTupleOver_iff_indep
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: a generic tuple over `B` is an independent family of the matroid over the closure field of `B`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.union_of_indepOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: a generic tuple over `A` that is independent of `B` over `A` is generic over `A ∪ B`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.exists_isGenericTupleOver_of_not_isRkFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: over a set of finite rank of a field of infinite rank, there are generic tuples of every finite length. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.exists_algEquiv_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: two generic tuples over a set in an algebraically closed field differ by an automorphism over `F` that fixes the closure of the set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.blockCoordinateRange
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the set of all entries of a family of tuples. No axioms.'
+    - name: Singularity.Words.range_subset_blockCoordinateRange
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `range_subset_blockCoordinateRange` in Singularity/Charts/Proof/Words/Generic.lean. No axioms.'
+    - name: Singularity.Words.isRkFinite_blockCoordinateRange
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `isRkFinite_blockCoordinateRange` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericFamilyOver.apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericFamilyOver.apply` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericFamilyOver.of_subset_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericFamilyOver.of_subset_closure` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericFamilyOver.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericFamilyOver.mono` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericFamilyOver.image
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericFamilyOver.image` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericFamilyOver.map_of_fixes
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericFamilyOver.map_of_fixes` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericFamilyOver.exchange
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericFamilyOver.exchange` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericFamilyOver.exists_algEquiv_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `IsGenericFamilyOver.exists_algEquiv_map_eq` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.exists_isGenericFamilyOver_of_not_isRkFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `exists_isGenericFamilyOver_of_not_isRkFinite` in Singularity/Charts/Proof/Words/Generic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.isGenericFamilyOver_succ_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: a family of `m + 1` tuples is generic over `B` exactly when its first tuple is generic over `B` and the others are generic over `B` and the first tuple. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.completeLocalNagataOf_holds
       kind: theorem
       status: proved
