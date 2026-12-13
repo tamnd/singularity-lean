@@ -106593,6 +106593,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), fibre systems from universal fibres. Universal fibres, (D) and (I) give ExistsFibreSystem: the coefficient from (D) moves into the universal fibre and has absolute value exactly |lambda| by (I). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.lastBase_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), inputs of the leaf route. The last base member t_j lies in the model field at level j + 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsLeafDisc
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), inputs of the leaf route. A leaf disc of W over the curve U: an integral disc u and an integral series A with a unit coefficient and a nonzero linear coefficient, with W(u) = U(A), through which every integral disc a with W(a) = U(f) factors, over every isometric extension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.ExistsLeafDisc
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), inputs of the leaf route. Leaf discs: for flat level data with a line flow, the quotient coordinates have a leaf disc over the orbit of the origin under the flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IntegralDisplacementOnModel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), inputs of the leaf route. Integral displacement on the model: every contractive fibre of the model field, in any isometric extension and any number of variables, moves t_j by at most |lambda|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.FibreExtendsToField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), inputs of the leaf route. Fibres extend to the field: a universal fibre of the model field for a separating basis extends to a universal fibre of K for t_j, ..., t_(n-1), by an integral substitution without constant terms that does not shrink coefficients. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HasTwistBL
       kind: definition
       status: proved
