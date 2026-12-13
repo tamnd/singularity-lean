@@ -106689,6 +106689,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The p-th power of the derivation theta_(p^k) of the kernel subalgebra of level k is zero, since D^a = a! theta_(p^k a) on the kernel. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.kernelField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The kernel field M_k of level k: the x in K'' with psi_m(x) = 0 for 0 < m < p^k, the image in P of the equaliser of psi and C modulo T^(p^k). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.mem_kernelField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. An element of P is in the kernel field of level k if and only if it is in K'' and psi_m of it vanishes for 0 < m < p^k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.kernelField_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The kernel field of level k is contained in K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.kernelField_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The kernel field of level 0 is K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.kernelField_succ_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The kernel field of level k + 1 is contained in the kernel field of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.layerCoord
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The coordinates c_l = tay''(gamma_l) - gamma_l of a family gamma in the kernel field of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.IsLayer
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. A layer of level k: an orthonormal p-basis gamma of the kernel field of level k whose coordinates c give an isometric substitution g -> g(c) on bounded series, and a bounded series is in the kernel of level k of the flow map exactly when it is g(c) with g bounded. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.isLayer_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The base coordinates u are a layer of level 0, with coordinates c = X. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.WallQuotient.residue_algebraMap_eq_component_zero
       kind: theorem
       status: proved
