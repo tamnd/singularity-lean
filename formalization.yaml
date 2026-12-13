@@ -116403,6 +116403,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Over an admissible point, a solution of a Hensel system extends to a solution of the system extended by one equation in one new variable, by the lemma of Hensel in Ω. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isUnit_of_notMem_openUnitBall
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item U1 of block B2, route R1). An element of 𝒪 outside the open unit ball is a unit of 𝒪. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eq_one_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item U1 of block B2, route R1). A unit of 𝒪 has absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isMaximal_openUnitBall
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item U1 of block B2, route R1). The open unit ball is a maximal ideal of 𝒪. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isUnit_of_ne_zero_residue
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item U1 of block B2, route R1). An element of 𝒪 with non-zero residue is a unit of 𝒪. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.exists_isSolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item U1 of block B2, route R1). Over an admissible point, every Hensel system has a solution in 𝒪 lifting its root modulo I, by a standard étale presentation at the residue prime and the lemma of Hensel in Ω. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.IsSolution.unique
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item U1 of block B2, route R1). Two solutions of a Hensel system over an admissible point agree, by divided differences and the unit Jacobian determinant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.existsUnique_isSolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item U1 of block B2, route R1). Over an admissible point, a Hensel system has exactly one solution. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PresentedSystem.exists_isSolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item U1 of block B2, route R1). The solution field of a presented system is derivable: over every local contraction the system has a solution. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PresentedSystem.ofHenselSystem
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item U1 of block B2, route R1). The presented system of a Hensel system over B modulo the open unit ball, every solution field supplied by existence.'
+    - name: Singularity.Charts.PresentedSystem.ofHenselSystem_sys
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item U1 of block B2, route R1). The system of the presented system built from a Hensel system is that system. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.PresentedSystem
       kind: structure
       status: proved
