@@ -120123,3 +120123,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): on the function field of A, the ball flow of C along x_j is the ball of amount 1 of A, mapped to C and rescaled by T. Both sides are ring maps with constant term iota that agree on the p-basis of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.IsCentredOn
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (cell data, Theorem 7.12 of Volume 10): a point is centred on a local subring of the function field: its absolute value is at most 1 on the ring and smaller than 1 on the maximal ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData
+      kind: structure
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (cell data, Theorem 7.12 of Volume 10): the cell decomposition at a point of the link over a set of log radii: a stable log refinement Xi_1 of the ideal, finitely many cells with log radii in the box and a kept chart centred at the Gauss point on the normalized blowup along Xi_1, weights of the coordinates, D at least 1 and m > 0 with m D^3 < 1, a coordinate translation moving the Gauss point at radius m for each cell, the cover of the set of radii, and the homogeneous components of Xi_1. Axioms: propext, Classical.choice, Quot.sound.'
