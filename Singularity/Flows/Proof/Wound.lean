@@ -8,6 +8,7 @@ import Singularity.Flows.Proof.Wound.ArcExpansion
 import Singularity.Flows.Proof.Wound.ArtinSchreierDisc
 import Singularity.Flows.Proof.Wound.ClassFractions
 import Singularity.Flows.Proof.Wound.Cocycle
+import Singularity.Flows.Proof.Wound.CurveCoeff
 import Singularity.Flows.Proof.Wound.Defs
 import Singularity.Flows.Proof.Wound.DichotomySplit
 import Singularity.Flows.Proof.Wound.EndSplit
@@ -59,4 +60,6 @@ The flow of a line flow from a point of the open unit polydisc, and the truncati
 The matrix calculus of the canonical subgroup of item F41 (S9), with bands and levels of unipotent matrices, the key order on positions and the spans carried by linear substitutions, is in `Proof/Wound/Levels.lean`.
 
 The separable ring maps of fields used to compare the canonical subgroup of item F41 (S9) across extensions of the residue field, with the separable algebraic and surjective cases and the infinitude of separably closed fields, are in `Proof/Wound/SeparableHom.lean`.
+
+The coefficient matrices of curves used for the canonical subgroup of item F41 (S9), with the coefficient of `t` of products and inverses, rescaling, conjugation by constant matrices, additive curves and the Frobenius lemma, are in `Proof/Wound/CurveCoeff.lean`.
 -/
