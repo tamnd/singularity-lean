@@ -186,6 +186,7 @@ theorem blowup_flow_boundary (hint : ∀ i, ∃ N, A.IsIntegralFlow i N) (hJ : A
     intro j
     obtain ⟨y, hy, hyeq⟩ := hN.exists_mem_span_coeff_lift_boundary ha _ hι θ hθ hθ0 j
     exact ⟨y, hy, by rw [hyeq, coeff_rescale, pow_mul]⟩
+  have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
   have hQ := hN.flow_lift (.of_field A.toBase) hJ hf w.centre ha _ hι θ hθ hθ0 u
   obtain ⟨y, hy, hyeq⟩ := exists_mem_coeff_mul_of_mem_ideal _ hP hQ m
   have hprod : rescale c (θ (algebraMap _ _ (u * (f.stalkMap w.centre).hom a))) =
