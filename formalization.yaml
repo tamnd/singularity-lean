@@ -3267,6 +3267,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: substituting two integral families without constant terms which differ by coefficients of absolute value at most c into a series with coefficients at most B gives series which differ by coefficients at most B c.'
+    - name: Singularity.Polydisc.rootSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: the coefficientwise p^N-th root of a power series over a perfect field of characteristic p, as a ring map.'
+    - name: Singularity.Polydisc.coeff_rootSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: the coefficients of the root are the p^N-th roots of the coefficients.'
+    - name: Singularity.Polydisc.rootSeries_coeff_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: the p^N-th powers of the coefficients of the root are the coefficients of the series.'
+    - name: Singularity.Polydisc.rootSeries_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: the root of a p^N-th power of a series is its expansion t to t^(p^N).'
+    - name: Singularity.Polydisc.powHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: the ring map y to y^(p^N) from a subring A0 to a subring A'' containing the p^N-th powers of A0.'
+    - name: Singularity.Polydisc.rootArc
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: the Frobenius root of an arc phi on A'': the ring map on A0 taking y to the coefficientwise p^N-th root of phi(y^(p^N)).'
+    - name: Singularity.Polydisc.rootArc_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: the value of the Frobenius root of an arc.'
+    - name: Singularity.Polydisc.constantCoeff_rootArc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: the constant terms of the Frobenius root are the identity if those of the arc are.'
+    - name: Singularity.Polydisc.valuation_coeff_rootArc_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: the p^N-th power of the absolute value of a coefficient of the root is that of the coefficient of the arc at y^(p^N).'
+    - name: Singularity.Polydisc.valuation_coeff_rootArc_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: if the m-th coefficients of the arc are at most C |x|, those of the Frobenius root are at most C^(1/p^N) |y|.'
+    - name: Singularity.Polydisc.valuation_coeff_rootArc_le_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: if the m-th coefficients of the arc are at most |x|, those of the Frobenius root are at most |y|.'
+    - name: Singularity.Polydisc.rootArc_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: on A'' the Frobenius root is the expansion t to t^(p^N) of the arc.'
+    - name: Singularity.Polydisc.coeff_rootArc_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: on A'' the coefficient of degree p^N m of the Frobenius root is the coefficient of degree m of the arc.'
+    - name: Singularity.Polydisc.coeff_rootArc_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: on A'' the coefficients of the Frobenius root of degree not divisible by p^N vanish.'
+    - name: Singularity.Polydisc.valuation_coeff_le_of_rootArc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: if A'' lies in A0, a bound rho |y| on the coefficients of positive degree of the Frobenius root on A0 gives the bound rho |x| for the arc on A''.'
+    - name: Singularity.Polydisc.valuation_coeff_subst_sub_C_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution, part A: substituting series with constant terms 0 and coefficients at most rho <= 1 into a series with coefficients at most B gives a series that differs from its constant term by coefficients at most B rho.'
     - name: Singularity.Polydisc.eq_sum_X_pow_mul_subst_powSubst
       kind: theorem
       status: proved
