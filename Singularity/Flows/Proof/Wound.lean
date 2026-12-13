@@ -22,6 +22,7 @@ import Singularity.Flows.Proof.Wound.CurveSubst
 import Singularity.Flows.Proof.Wound.Defs
 import Singularity.Flows.Proof.Wound.DichotomySplit
 import Singularity.Flows.Proof.Wound.EndSplit
+import Singularity.Flows.Proof.Wound.EtaleDefs
 import Singularity.Flows.Proof.Wound.FibreSplit
 import Singularity.Flows.Proof.Wound.FiniteOrbits
 import Singularity.Flows.Proof.Wound.FlowKernel
@@ -58,6 +59,7 @@ import Singularity.Flows.Proof.Wound.ResidueTaylor
 import Singularity.Flows.Proof.Wound.Sections
 import Singularity.Flows.Proof.Wound.SeparableClosureLift
 import Singularity.Flows.Proof.Wound.SeparableHom
+import Singularity.Flows.Proof.Wound.SeparableLocus
 import Singularity.Flows.Proof.Wound.SeparableTransfer
 import Singularity.Flows.Proof.Wound.SeriesPBasis
 import Singularity.Flows.Proof.Wound.SpanEquations
@@ -128,4 +130,6 @@ The criterion of step SEP-Z of item F33 that the linear parts of a Taylor map de
 The canonical curves of item F41 (S9), one-parameter subgroups of the stabilizer of `J` with a pivot below the diagonal that are normalised by lower triangular twists carrying the image of `J` under one map to its image under another, with the twist on coefficients and as polynomials, are in `Proof/Wound/Canonical.lean`.
 
 The descent of canonical curves of item F41 (S9), that a non-wound set of polynomials of bounded degree over a field of characteristic p has a canonical curve over the field itself, found over the separable closure and descended by Galois invariance, normalised along every map that lifts to a separable map of separable closures and along every map that keeps an absolute p-basis absolute, is in `Proof/Wound/CanonicalDescent.lean`.
+
+The frame over an étale extension of item F33 (step ET), that a wound triangular frame is approximated to within distance `1` over an unramified extension `Kc (θ)`, is stated with the inputs of its proof in `Proof/Wound/EtaleDefs.lean`. The input on clopen sets of the tensor spectrum containing a separable locus, used only by the tensor norm step, is stated in `Proof/Wound/SeparableLocus.lean`.
 -/
