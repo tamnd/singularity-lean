@@ -166,8 +166,10 @@ theorem IsArtinSchreierTower.exists_pow_sub_subst [Fact p.Prime] [CharP P p] {r 
       rw [hs, sub_pow_char, pow_succ, pow_mul]
       ring
     have hE : HasIntegralCoeffs w (f ^ p ^ r - subst W g₁) :=
-      HasIntegralCoeffs.sub (HasIntegralCoeffs.pow hf _)
-        fun u => LineFlows.coeff_subst_le w hW0 (fun l => hWi l) hg₁ u
+      fun u => by
+        rw [map_sub]
+        exact (w.map_sub _ _).trans (max_le (HasIntegralCoeffs.pow hf _ u)
+          (LineFlows.coeff_subst_le w hW0 (fun l => hWi l) hg₁ u))
     have hEp : ∀ u, w (coeff u ((f ^ p ^ r - subst W g₁) ^ p)) ≤ c := fun u => by
       have hpp : (f ^ p ^ r - subst W g₁) ^ p =
           (f ^ p ^ r - subst W g₁) * (f ^ p ^ r - subst W g₁) ^ (p - 1) := by
