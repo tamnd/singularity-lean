@@ -2639,6 +2639,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 1: for an orthonormal p-basis the coefficients of the Taylor map are at most the absolute value.'
+    - name: Singularity.IsRingPBasis.coeff_taylor_eq_coeff_taylor_coeff_filter
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F. Lemma H, step 1: for a p-basis x with Taylor map T and a set J of indices, the coefficient of T(g) at u is the coefficient at u restricted to the complement of J of T applied to the coefficient of T(g) at u restricted to J, by iterativity, since the binomial coefficient is 1 for exponents with disjoint supports. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.valuation_coeff_taylorMap_le_filter
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F. Lemma H: for an orthonormal p-basis, deleting the exponents outside a set J of indices does not decrease the absolute value of a coefficient of the Taylor map followed by f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.valuation_coeff_taylorMap_le_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F. Lemma H for a single index j: the coefficient of the Taylor map followed by f at u has absolute value at most the coefficient at u_j e_j. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsRingPBasis.hasValueAt_taylorMap_of_close
       kind: theorem
       status: proved
