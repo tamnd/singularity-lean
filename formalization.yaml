@@ -9636,6 +9636,26 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The value at (x, y) of a square system of one-variable polynomials in two blocks of variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ChartPt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The points of the product chart of a chart C and a tuple a: the k-algebra maps from its ring to the Hahn field. Axioms: none beyond propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.coord_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The coordinates of a regular local chart lie in its ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ptTuple
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The centring tuple of a product chart: the coordinates of a regular local chart C followed by the tuple a, as elements of the ring of the product chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.coe_ptTuple_inl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The entries of ptTuple on the left are the coordinates of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.coe_ptTuple_inr
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The entries of ptTuple on the right are the entries of a. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
