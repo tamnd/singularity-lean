@@ -113321,3 +113321,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, piece R6 of item 4 over the region frame: if t_1, ..., t_n are algebraically independent over K and generate L over K, then for a finite p-basis x of K the family (t, x) is a p-basis of L. This is Theorem 3.2.4(a) of the handbook (isPBasis_union_of_algebraicIndependent) for finite families. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.fixesBoundaryPow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5b (fixed generators of the powers of the boundary on the constructed frames): if a frame fixes the powers of its boundary then so does each of its cube frames: the old flows are carried and the translations fix the image of the old function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fixesBoundaryPow_restrictOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5b (fixed generators of the powers of the boundary on the constructed frames): if a frame fixes the powers of its boundary then so does its restriction to a torus stable open set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fixesBoundaryPow_blowupFrameOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5b (fixed generators of the powers of the boundary on the constructed frames): if a frame fixes the powers of its boundary then so does the frame on a normalized blowup along a stable ideal, for any cover by graded charts. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fixesBoundaryPow_blowupFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5b (fixed generators of the powers of the boundary on the constructed frames): if a frame fixes the powers of its boundary then so does the frame on a normalized blowup along a stable ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fixesBoundaryPow_roundFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5b (fixed generators of the powers of the boundary on the constructed frames): if a frame fixes the powers of its boundary, and when r = exp(-N) with N at least 1 the flow theta fixes every homogeneous generator of the N-th power of the boundary that the old flows of radius exp(-N) fix, then the round frame A(theta, r) fixes the powers of its boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fixesBoundaryPow_roundFrame_of_radius_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5b (fixed generators of the powers of the boundary on the constructed frames): if a frame fixes the powers of its boundary then so does the round frame A(theta, 1), with no condition on theta. Axioms: propext, Classical.choice, Quot.sound.'

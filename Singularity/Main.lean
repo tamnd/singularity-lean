@@ -493,6 +493,7 @@ import Singularity.Frames.BlowupFrameCharts
 import Singularity.Frames.BlowupFrameChain
 import Singularity.Frames.BlowupFrameStable
 import Singularity.Frames.FixedBoundaryPow
+import Singularity.Frames.FixedBoundaryPowFrames
 import Singularity.Frames.MaximalExtension
 import Singularity.Frames.MaximalExtensionControl
 import Singularity.Frames.BlowupFrameGraded
