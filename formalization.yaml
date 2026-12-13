@@ -119434,7 +119434,7 @@ status:
     - name: Singularity.Charts.IsNormalActionθ
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Lemma L1 in the correspondence form: an action Θ with inverse Θi on the points of L by e parameters, up to ϑ-nearness, near the identity at 0, fixing k, graded trivial on the unit polydisc, with values in the closure of L(a)(s), fixing a semi-invariant w, and normalized by every letter along the zeros of a twist system; equivariance and graded triviality are for automorphisms that fix a (item Θ0-ii, the a-compatible amendment); at one parameter of the unit polydisc the inclusion is moved by relative amounts arbitrarily close to 1, and only the inclusion is assumed to move (item K1-low, the qualitative nontriviality amendment); nearby parameters, near identity flows and letters move each non-zero value by less than its absolute value (item Θ0-ii, the strict-closeness amendment). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Lemma L1 in the correspondence form: an action Θ with inverse Θi on the points of L by e parameters, up to ϑ-nearness, near the identity at 0, fixing k, graded trivial on the unit polydisc, with values in the closure of L(a)(s), fixing a semi-invariant w, and normalized by every letter along the zeros of a twist system; equivariance and graded triviality are for automorphisms that fix a (item Θ0-ii, the a-compatible amendment), and equivariance also asks them to fix k (item K1-low, the ground-fixing amendment); at one parameter of the unit polydisc the inclusion is moved by relative amounts arbitrarily close to 1, and only the inclusion is assumed to move (item K1-low, the qualitative nontriviality amendment); nearby parameters, near identity flows and letters move each non-zero value by less than its absolute value (item Θ0-ii, the strict-closeness amendment). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.NormalActionStep
       kind: definition
       status: proved
@@ -119514,7 +119514,7 @@ status:
     - name: Singularity.Charts.IsACompatible
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii, the a-compatible amendment). A point P of L is a-compatible when it is the restriction to L of an isometric automorphism of the Hahn field that fixes every a_i. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, the a-compatible amendment). A point P of L is a-compatible when it is the restriction to L of an isometric automorphism of the Hahn field that fixes k and every a_i (item K1-low, the ground-fixing amendment). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Dimension.IsConnectedSubgroup
       kind: definition
       status: proved
