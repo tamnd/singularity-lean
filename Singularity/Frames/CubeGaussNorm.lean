@@ -232,12 +232,12 @@ theorem idealNorm_le_gaussExt (C : A.CubeFrame S) {w : A.Link} {r : S → ℝ}
     exact BethPoint.liesOver_comap _ _
   have hzσ (x : Patching.Var) (hx : x ∈ S.toList.toFinset) :
       (A.cubeFrame S.toList.toFinset).coordNorm ⟨x, hx⟩ (restrictLink hq₂ z) ≤ gaussRadius r x := by
-    rw [coordNorm_restrictLink hq₂ z ⟨x, hx⟩ (hS hx), gaussRadius, dif_pos (hS hx)]
+    rw [coordNorm_restrictLink hq₂ z ⟨x, hx⟩ (hS hx)]
+    simp only [gaussRadius, hS hx, dite_true]
     exact hzr _
   have e₁ : z.idealNorm I = (restrictLink hq₂ z).idealNorm (I.comap
       (restrictMap (A.cubeFrame S.toList.toFinset) C (subset_toList_toFinset S))) := by
     rw [idealNorm_restrictLink hq₁ _ (fun x => stalkIdeal_comap I _ x)]
-    change z.toBethPoint.idealNorm I = (restrictLink hq₁ (restrictLink hq₂ z)).toBethPoint.idealNorm I
     rw [hzz]
   rw [e₁, gaussExt, ← idealNorm_restrictLink hq₁ _ (fun x => stalkIdeal_comap I _ x)]
   exact idealNorm_le_gaussTower w (gaussRadius r) (gaussRadius_nonneg r)
