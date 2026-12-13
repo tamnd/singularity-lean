@@ -115774,6 +115774,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (points fixed by the Gauss points, for the Gauss extension of a point to a cube frame): on the preimage of an affine open set U, the germ of a section of a cube frame is a sum of b_d t^d with b_d pulled back from U and distinct exponents d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.normLE_coeff_flow_of_flowGaussLink_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by a flow is fixed by the extended flow): at a point w that is its own Gauss point along theta_i, the germ of a section b has |theta_(i,n)(b)|_w <= |b|_w / Lambda_i^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.flow_castAdd_coordFn
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by a flow is fixed by the extended flow): the flow of a cube frame that extends the flow theta_i of the base fixes the coordinates t_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.flow_castAdd_germMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by a flow is fixed by the extended flow): the flow of a cube frame that extends theta_i fixes the monomials t^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coeff_flow_castAdd_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by a flow is fixed by the extended flow): the coefficient of degree n of the extended flow on a sum of a_d t^d is the sum of theta_(i,n)(a_d) t^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.flowGaussLink_eq_of_liesOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by a flow is fixed by the extended flow): a point of the link of a cube frame that is graded in the monomials t^d and lies over a point fixed by theta_i is fixed by the extended flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.flowGaussLink_gaussExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by a flow is fixed by the extended flow): the Gauss extension of a point fixed by theta_i is fixed by the extended flow; no tower of one variable extensions is needed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.gaussExt
       kind: definition
       status: proved
