@@ -116,15 +116,21 @@ theorem pushAdjoin_apply (hP : P.IsPushCore) (x : adjoinTuple D.field D.a) :
 noncomputable abbrev imageAdjoin (hP : P.IsPushCore) : IntermediateField k (HahnSeries ℝ κ) :=
   (P.pushAdjoin hP).fieldRange
 
+/-- `Q(x) ∈ Q(K(a))` for `x ∈ K(a)`. -/
+theorem mem_imageAdjoin (hP : P.IsPushCore) (x : adjoinTuple D.field D.a) :
+    P.Qf x ∈ P.imageAdjoin hP :=
+  AlgHom.mem_fieldRange.2 ⟨x, P.pushAdjoin_apply hP x⟩
+
 /-- `Q(K(a)) = Q(K)(a)`, since `Q` fixes `a`. -/
 theorem imageAdjoin_eq (hP : P.IsPushCore) :
     P.imageAdjoin hP = adjoinTuple (IntermediateField.adjoin k (P.Qf '' D.field)) D.a := by
   have hK : ∀ f ∈ D.field, P.Qf f ∈ P.imageAdjoin hP := fun f hf =>
-    ⟨⟨f, le_adjoinTuple D.field D.a hf⟩, P.pushAdjoin_apply hP _⟩
+    P.mem_imageAdjoin hP ⟨f, le_adjoinTuple D.field D.a hf⟩
   have ha : ∀ i, D.a i ∈ P.imageAdjoin hP := fun i =>
-    ⟨⟨D.a i, mem_adjoinTuple D.field D.a i⟩, (P.pushAdjoin_apply hP _).trans (hP.Q_a i)⟩
+    hP.Q_a i ▸ P.mem_imageAdjoin hP ⟨D.a i, mem_adjoinTuple D.field D.a i⟩
   apply le_antisymm
-  · rintro _ ⟨⟨x, hx⟩, rfl⟩
+  · intro y hy
+    obtain ⟨⟨x, hx⟩, rfl⟩ := AlgHom.mem_fieldRange.1 hy
     induction hx using IntermediateField.adjoin_induction with
     | mem x hx =>
       rw [P.pushAdjoin_apply]
@@ -174,13 +180,13 @@ satisfies `g ∘ Q = Q ∘ g_t` on `K`. -/
 def IsCompatibleLetter (t : Fin D.q) (g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) : Prop :=
   IsIsometric g ∧ g P.u = P.u ∧ ∀ f ∈ D.field, g (P.Qf f) = P.Qf (D.g t f)
 
-/-- A generic flow of `D` maps `K` into `Hens(K(a))`. -/
+/-- A generic flow of `D` maps `K(a)` into `Hens(K(a))`. -/
 theorem mem_hensRing_of_isGenericFlow {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
     {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (hg : IsGenericFlow G D.field D.a g)
-    {f : HahnSeries ℝ κ} (hf : f ∈ D.field) : g f ∈ hensRing D := by
+    {f : HahnSeries ℝ κ} (hf : f ∈ adjoinTuple D.field D.a) : g f ∈ hensRing D := by
   obtain ⟨-, -, himg⟩ := hg
   have hh : g f ∈ g '' henselization (adjoinTuple D.field D.a) :=
-    ⟨f, subset_henselization _ (le_adjoinTuple D.field D.a hf), rfl⟩
+    ⟨f, subset_henselization _ hf, rfl⟩
   rw [himg] at hh
   exact Subring.subset_closure hh
 
@@ -191,7 +197,7 @@ theorem IsThetaPush.isCompatibleLetter_transport {G : (HahnSeries ℝ κ ≃+* H
   obtain ⟨hiso, -⟩ := (h.datum.flow (P.transport t)).1
   refine ⟨hiso, h.transport_u t, fun f hf => ?_⟩
   have hf' := adjoinTuple_le_hensRing D (le_adjoinTuple D.field D.a hf)
-  have hg := mem_hensRing_of_isGenericFlow (hD.flow t) hf
+  have hg := mem_hensRing_of_isGenericFlow (hD.flow t) (le_adjoinTuple D.field D.a hf)
   rw [P.Qf_apply_of_mem hf', P.Qf_apply_of_mem hg]
   exact h.transport t f hf' hg
 

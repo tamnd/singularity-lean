@@ -118419,6 +118419,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The image field Q(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.mem_imageAdjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Q(x) lies in Q(K(a)) for x in K(a). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.imageAdjoin_eq
       kind: theorem
       status: proved
@@ -118438,7 +118442,7 @@ status:
     - name: Singularity.Charts.ThetaPush.mem_hensRing_of_isGenericFlow
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A generic flow of the datum maps K into Hens(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A generic flow of the datum maps K(a) into Hens(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.IsThetaPush.isCompatibleLetter_transport
       kind: theorem
       status: proved
