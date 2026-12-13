@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Control.LogRefinement
-import Singularity.Frames.DirectionData
+import Singularity.Frames.DirectionConclusion
 
 /-!
 # Cell data of a cube frame
@@ -73,8 +73,7 @@ structure CellData (C : A.CubeFrame S) (w : A.Link) (Q : Set (Patching.Var → �
   weight : ∀ γ, Fin (chart γ).d → S → ℤ
   weight_monomial : ∀ γ l, (chart γ).monomial l → weight γ l = 0
   coord_eq : ∀ γ l, ¬ (chart γ).monomial l → ∃ g, (chart γ).coord l =
-    C.ι g * ∏ v, (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial (C.coord v) :
-      C.frame.X.functionField) ^ weight γ l v
+    C.ι g * ∏ v, C.coordFn v ^ weight γ l v
   /-- The constant `D` of the cover. -/
   D : ℝ
   one_le_D : 1 ≤ D
