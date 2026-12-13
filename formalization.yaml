@@ -121063,6 +121063,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, codimension witnesses at a scheme point: for series that are images of series over the local ring at z, residue independence at z is residue independence over the local ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.homResidueIndep_of_triangular
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT, triangular witnesses: over a local ring, let H_l have a unit coefficient at the variable v_l, and for l < l'' let the coefficients of H_l'' at the monomials in v_l lie in the maximal ideal. Then the quotients H_l / 1 are residue independent, by induction with HomResidueIndep.cons. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_mem_of_fixed
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT, triangular witnesses: let the flows theta_i, i not j, fix every element of a set S containing 0, and let x in S have theta_j(x) with coefficients in S. Then the iterated coefficients of x lie in S, and vanish at every index with a positive entry off j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.residueIndep_of_triangular
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT, triangular witnesses: at a point z of a link frame, series with coefficients in the local ring at z, a unit coefficient at their own variable v_l, and coefficient 0 at every monomial in the variable of an earlier series have residue independent quotients F_l / 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeff_normalizedExpansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT, triangular witnesses: the coefficient of the normalized expansion of n and u at (beta, alpha) is n^(-1) a^(sum N_i alpha_i) times the coefficient beta of the torus expansion of the iterated coefficient of n u at alpha. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.ConeComplex.Subdivision.exists_regularSupport
       kind: theorem
       status: proved
