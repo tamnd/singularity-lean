@@ -119443,3 +119443,63 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the kept clause at a stable centre, Definition 14.4 of Volume 10): the rings of the cell charts of direction data are kept. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.torus_rename_of_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube TOR (torus expansions along an embedding of tori): if a map iota of function fields sends each weight space K_l of A into the weight space of A'' of the character l extended by 0 along an embedding e of tori, the torus expansion of iota(g) is that of g, mapped by iota, with the variables renamed along e. WitnessMap.torus_map is now this statement for a witness map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.pBasisBall
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): the ball flow of amount T along a member x_j of a p-basis x: the log translation x_j to x_j (1 + T X) or the translation x_j to x_j + T X, fixing the other members. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.constantCoeff_pBasisBall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): the ball flow along a member of a p-basis has constant term the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.pBasisBall_coord_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): the ball flow of amount T along x_j sends x_j to x_j (1 + T X) for the log translation and to x_j + T X for the translation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.pBasisBall_coord_of_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): the ball flow along x_j fixes the other members x_i of the p-basis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.oldIdx
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): the index of an old flow in the chain old, cube, ball of a ball tube. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.cubeIdx
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): the index of the translation of a cube coordinate in the chain old, cube, ball of a ball tube. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.ballIdx
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): the index of a ball flow in the chain old, cube, ball of a ball tube. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube
+      kind: structure
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): a frame C over the frame A with new coordinates t_0, ..., t_q, regular boundary monomials of new torus characters, the torus of A along an embedding disjoint from the new characters, and the chain of C the chain of A, the translations t_w to t_w + T and the ball of amount T = t_(iT) along a p-basis of the function field of A, extended to a p-basis of the function field of C. The boundary of C is the pullback of that of A, boundary monomials pull back, and the transcendence degree grows by q + 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.baseBall
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): the ball of amount 1 of A along x_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.tGerm
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): a germ at z of the coordinate t_w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.TGerm
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): a germ at z of the amount T = t_(iT) of the ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.algebraMap_tGerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): the chosen germ of t_w at z maps to t_w in the function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.torus_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube TOR (ball tubes): the torus expansion of C on the image of the function field of A is the torus expansion of A, mapped and renamed along the old torus coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.ball_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): on the function field of A, the ball flow of C along x_j is the ball of amount 1 of A, mapped to C and rescaled by T. Both sides are ring maps with constant term iota that agree on the p-basis of A. Axioms: propext, Classical.choice, Quot.sound.'
