@@ -111021,3 +111021,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, PR P2e: P2 (slice gluing, Question 11.3.5) for the frame system frameSystemOf of a link frame with the chain conditions, for any choice of Gauss points. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.framePatchingCodimFlatOver_of_codimClauses
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11 flat: the restated Statement P_n(k) with Statement C flat (FramePatchingCodimFlatOver) with the class ChainConditions and the patching systems gaussFrameSystem, from P4, P5 and P7, P6 and P8 for G(A) under the induction hypothesis CodimSmallerR, each from LinkInputsFlatOver (Statements M, F and C flat), which are explicit hypotheses in the order of framePatchingCodimOver_of_codimClauses. P2 is discharged by cubeSliceGluing_of_chainConditions, so there is no hypothesis for it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.framePatchingCodimFlatOver_of_codimClauses_of_perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11 flat: framePatchingCodimFlatOver_of_codimClauses over a perfect field, the case used by resolution_of_perfect_of_codimPatchingFlat_charP, with the clauses stated for the patching systems built from isFFiniteField_of_perfectRing. Axioms: propext, Classical.choice, Quot.sound.'

@@ -555,6 +555,7 @@ import Singularity.Frames.WallTranslationPoint
 import Singularity.Frames.WallTranslationLocal
 import Singularity.Frames.WallTranslationDischarge
 import Singularity.Frames.FramePatchingCodimProof
+import Singularity.Frames.FramePatchingCodimFlatProof
 import Singularity.Frames.CubeProductControl
 import Singularity.Scheme.NormalizedBlowupFactor
 import Singularity.Frames.WallFracModel
