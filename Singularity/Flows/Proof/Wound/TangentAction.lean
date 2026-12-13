@@ -29,7 +29,7 @@ is `0`, and the action keeps the sup norm.
   sup norm.
 -/
 
-open MvPowerSeries NNReal
+open MvPowerSeries NNReal Singularity.Polydisc
 open scoped TensorProduct
 
 universe u
@@ -105,7 +105,7 @@ variable (T)
 
 /-- The subring `V` of combinations `∑_a c_a Φ(h_a)` with `c_a ∈ P` and `h_a ∈ K`. -/
 abbrev tangentSpan : Subring (MvPowerSeries (Fin n) P) :=
-  (T.tangentTensor : P ⊗[k] K →+* MvPowerSeries (Fin n) P).range
+  T.tangentTensor.toRingHom.range
 
 /-- Every image of `P ⊗_k K` lies in `V`. -/
 theorem tangentTensor_mem_tangentSpan (x : P ⊗[k] K) : T.tangentTensor x ∈ T.tangentSpan :=
@@ -117,18 +117,18 @@ variable {T}
 `∑_a c_a Φ(h_a)` by `∑_a g(c_a) Φ(h_a)`. -/
 def PreservesTangentNorm.tangentAction {g : P ≃ₐ[k] P} (hg : T.PreservesTangentNorm g) :
     T.tangentSpan →+* T.tangentSpan :=
-  (RingHom.quotientKerEquivRange (T.tangentTensor : P ⊗[k] K →+* _)).toRingHom.comp
-    ((Ideal.quotientMap (RingHom.ker (T.tangentTensor : P ⊗[k] K →+* _))
-      (tensorAut g : P ⊗[k] K →+* P ⊗[k] K) fun _ hx =>
+  (RingHom.quotientKerEquivRange T.tangentTensor.toRingHom).toRingHom.comp
+    ((Ideal.quotientMap (RingHom.ker T.tangentTensor.toRingHom)
+      (tensorAut g).toRingHom fun _ hx =>
         RingHom.mem_ker.2 (hg.tangentTensor_tensorAut_eq_zero (RingHom.mem_ker.1 hx))).comp
-      (RingHom.quotientKerEquivRange (T.tangentTensor : P ⊗[k] K →+* _)).symm.toRingHom)
+      (RingHom.quotientKerEquivRange T.tangentTensor.toRingHom).symm.toRingHom)
 
 /-- The tangent action on the image of `x ∈ P ⊗_k K` is the image of `g` applied to `x`. -/
 theorem PreservesTangentNorm.tangentAction_apply {g : P ≃ₐ[k] P} (hg : T.PreservesTangentNorm g)
     (x : P ⊗[k] K) :
     hg.tangentAction ⟨T.tangentTensor x, T.tangentTensor_mem_tangentSpan x⟩ =
       ⟨T.tangentTensor (tensorAut g x), T.tangentTensor_mem_tangentSpan _⟩ := by
-  set f : P ⊗[k] K →+* MvPowerSeries (Fin n) P := T.tangentTensor
+  set f : P ⊗[k] K →+* MvPowerSeries (Fin n) P := T.tangentTensor.toRingHom
   have hsymm : (RingHom.quotientKerEquivRange f).symm ⟨f x, x, rfl⟩ =
       Ideal.Quotient.mk (RingHom.ker f) x :=
     (RingHom.quotientKerEquivRange f).symm_apply_eq.2 rfl
