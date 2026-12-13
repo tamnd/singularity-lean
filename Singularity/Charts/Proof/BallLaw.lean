@@ -99,7 +99,7 @@ theorem IsCoordinateBall.constantCoeff_ballCompose (hq : IsCoordinateBall ξ ε 
     hq.constantCoeff_eq, coeff_zero_eq_constantCoeff_apply, hq.constantCoeff_eq]
 
 theorem IsCoordinateBall.constantCoeff_ballLawSubst (hq : IsCoordinateBall ξ ε q) (f : L) :
-    constantCoeff (ballLawSubst q ε f) = f := by
+    constantCoeff (ballLawSubst ε q f) = f := by
   have hsplit : q f = C f + (q f - C f) := by ring
   have hz : constantCoeff (q f - C f) = 0 := by
     rw [map_sub, hq.constantCoeff_eq, constantCoeff_C, sub_self]
@@ -115,11 +115,11 @@ theorem IsCoordinateBall.map_coordScale (hq : IsCoordinateBall ξ ε q) (i : Fin
   have h := hq.map_coord i
   unfold coordScale
   split_ifs with hi
-  · rw [h, if_pos hi]
+  · rw [h, ite_eq_left hi]
   · simp
 
 theorem IsCoordinateBall.ballCompose_coord (hq : IsCoordinateBall ξ ε q) (i : Fin d) :
-    ballCompose q (ξ i) = ballLawSubst q ε (ξ i) := by
+    ballCompose q (ξ i) = ballLawSubst ε q (ξ i) := by
   have hs := hq.map_coordScale i
   rw [ballCompose, ballLawSubst, AlgHom.comp_apply, AlgHom.comp_apply, AlgHom.comp_apply,
     AlgHom.restrictScalars_apply, AlgHom.restrictScalars_apply, hq.map_coord_eq i]
@@ -131,7 +131,7 @@ theorem IsCoordinateBall.ballCompose_coord (hq : IsCoordinateBall ξ ε q) (i : 
 /-- **The law of the ball.** On a separable chart, `q` applied twice and flattened is `q` followed by the substitution `X_i ↦ X_i + X′_i + [ε_i] X_i X′_i`. -/
 theorem IsCoordinateBall.ballCompose_eq (hq : IsCoordinateBall ξ ε q)
     [Algebra.IsSeparable (IntermediateField.adjoin k (Set.range ξ)) L] :
-    ballCompose q = ballLawSubst q ε :=
+    ballCompose q = ballLawSubst ε q :=
   Polydisc.algHom_ext_of_isSeparable ξ _ _
     (fun f => by rw [hq.constantCoeff_ballCompose, hq.constantCoeff_ballLawSubst])
     hq.ballCompose_coord
