@@ -25,7 +25,7 @@ open Monomialization Polynomial
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
   {L : IntermediateField k (HahnSeries ℝ κ)} {C : Chart k κ}
 
-/-- **The dominant part.** Let `C` be a monomial chart of `L`, `y ≠ 0`, `N ≥ 1` and `ν` with `|ϖ| = 1` for `ϖ = y^N / z^ν`, and let every `t ≥ 0` and `β` with `|y|^t = |z^β|` have `t = m N` and `β = m ν`. Let `c_0, …, c_D` be monomials of `C` (or `0`) with `|c_t y^t| ≤ μ`, `|c_0| = |c_D y^D| = μ` and `|Σ_{t ≤ D} c_t y^t| < μ`, and suppose that whenever `D = M N`, every polynomial `q` over `R` of degree below `M` with `|q(ϖ)| < 1` has all coefficients of absolute value below `1` (`hsmall`). Then `D = M N` for some `M` and `(Σ_{t ≤ D} c_t y^t) / (c_D z^{M ν}) = h(ϖ) + Σ_{t ∈ T} e_t z^{α_t} y^t`, with `h` a residue polynomial of `ϖ`, each `e_t` a unit of `R` and each term of the sum of absolute value below `1`.
+/-- **The dominant part.** Let `C` be a monomial chart of `L`, `y ≠ 0`, `N ≥ 1` and `ν` with `|ϖ| = 1` for `ϖ = y^N / z^ν`, and let every `t ≥ 0` and `β` with `|y|^t = |z^β|` have `t = m N` and `β = m ν`. Let `c_0, …, c_D` be monomials of `C` (or `0`) with `|c_t y^t| ≤ μ`, `|c_0| = |c_D y^D| = μ` and `|Σ_{t ≤ D} c_t y^t| < μ`, and suppose that whenever `D = M N`, every polynomial `q` over `R` of degree below `M` with `|q(ϖ)| < 1` has all coefficients of absolute value below `1` (`hsmall`). Then `D = M N` for some `M` and `(Σ_{t ≤ D} c_t y^t) / (c_D z^{M ν}) = h(ϖ) + Σ_{t ∈ T} e_t z^{α_t} y^t`, with `h` a residue polynomial of `ϖ` of degree `M`, each `e_t` a unit of `R` and each term of the sum of absolute value below `1`.
 
 Proof: write `c_t = e_t z^{β_t}`. A dominant term, `|c_t y^t| = μ = |c_D y^D|`, has `|y|^{D - t} = |z^{β_t - β_D}|`, so `D - t = m N` and `β_t - β_D = m ν`; at `t = 0` this gives `D = M N`. With `t = s N` the term is `(e_t / e_D) ϖ^s` after division, and these make `h = Σ (e_t / e_D) T^s`, monic of degree `M`. The other terms make the sum, and `|h(ϖ)| < 1` by the ultrametric inequality. For minimality, divide `f` by `h` and apply the hypothesis to the remainder. -/
 theorem IsMonomialChart.exists_div_eq_eval_add (hC : IsMonomialChart L C) {y : HahnSeries ℝ κ}
@@ -45,7 +45,8 @@ theorem IsMonomialChart.exists_div_eq_eval_add (hC : IsMonomialChart L C) {y : H
       IsResidueMinpoly C (exchangeUnit C y N ν) h ∧
       (∀ t ∈ T, IsUnitIn C.ring (e t) ∧ absVal (e t * zMonomial C (α t) * y ^ t) < 1) ∧
       (∑ t ∈ Finset.range (D + 1), c t * y ^ t) / (c D * zMonomial C ((M : ℤ) • ν)) =
-        h.eval (exchangeUnit C y N ν) + ∑ t ∈ T, e t * zMonomial C (α t) * y ^ t := by
+        h.eval (exchangeUnit C y N ν) + ∑ t ∈ T, e t * zMonomial C (α t) * y ^ t ∧
+      D = M * N ∧ h.natDegree = M := by
   classical
   have hz := hC.z_ne_zero
   have hA := hC.model.2.2.2
@@ -194,7 +195,7 @@ theorem IsMonomialChart.exists_div_eq_eval_add (hC : IsMonomialChart L C) {y : H
     rw [map_div₀, hdenabs, div_lt_one hμpos]
     exact hlt
   refine ⟨M, H, T, fun t => e t * (e D)⁻¹, fun t => β t - β D - (M : ℤ) • ν,
-    ⟨hmonic, hHR, hHlt, fun f hf hf1 => ?_⟩, hTlt, hid⟩
+    ⟨hmonic, hHR, hHlt, fun f hf hf1 => ?_⟩, hTlt, hid, hM, hdeg⟩
   have hgq := coeff_divByMonic_modByMonic_mem hmonic hHR hf
   refine ⟨f /ₘ H, f %ₘ H, fun i => (hgq i).1, fun i => ⟨(hgq i).2, ?_⟩,
     by rw [add_comm]; exact (modByMonic_add_div f H).symm⟩

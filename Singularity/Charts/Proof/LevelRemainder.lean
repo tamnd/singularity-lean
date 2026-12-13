@@ -15,6 +15,7 @@ Item LC4b of the proof of Statement C. The dictionary step writes `Q_{i+1}(x) / 
 * `Charts.IsResidueMinpoly.add_C`: adding a small constant of the ring to a residue minpoly lift.
 * `Charts.eval_eq_eval_of_comparable`: absorbing the remainder into `h` when each `z^{α_t}` lies in the ring.
 * `Charts.exists_eq_sum_mul_z_of_isAdapted`: an adapted monomial of absolute value `< 1` lies in the ideal `(z)`.
+* `Charts.IsMonomialChart.exists_isShiftAdmissible`: a toric refinement makes a small sum of monomials an admissible shift.
 * `Charts.IsLevelStepData.exists_isShiftAdmissible`: after the level step and a toric refinement, the remainder is an admissible shift of the level coordinate.
 -/
 
@@ -102,7 +103,31 @@ theorem exists_eq_sum_mul_z_of_isAdapted {D : Chart k κ} (hD : IsRegularLocalCh
     rw [mul_inv_cancel₀ he.2.1, map_one] at h1
     exact absurd h1 (lt_irrefl 1)
 
-/-- **Removing the remainder after the step.** In the level step `C''` of `C` the old `y_{j₀}` is a monomial, so each remainder term `e_t z^{α_t} y_{j₀}^t` is a monomial of `C''` with absolute value `< 1`. A toric refinement makes them adapted, which puts each in `(z'')`. So the remainder is an admissible shift of the new level coordinate, with no `y` part. -/
+/-- **Removing a small sum of monomials.** If each `ψ_t` is a monomial of a monomial chart `S` with `|ψ_t| < 1`, a toric refinement makes them adapted, which puts each in `(z'')`. So `Σ_t ψ_t` is an admissible shift of any level coordinate of the refined chart, with no `y` part. -/
+theorem IsMonomialChart.exists_isShiftAdmissible {L' : IntermediateField k (HahnSeries ℝ κ)}
+    {S : Chart k κ} (hS : IsMonomialChart L' S) (j₀ : Fin S.c) {T : Finset ℕ}
+    {ψ : ℕ → HahnSeries ℝ κ} (hψ : ∀ t ∈ T, IsMonomial S (ψ t) ∧ absVal (ψ t) < 1) :
+    ∃ (z'' : Fin S.r → HahnSeries ℝ κ) (w'' : Fin S.s → HahnSeries ℝ κ)
+      (M : Matrix (Fin S.r) (Fin S.r) ℕ), IsToricRefinement L' S z'' w'' M ∧
+      IsShiftAdmissible (S.refine z'' w'') j₀ (∑ t ∈ T, ψ t) := by
+  classical
+  obtain ⟨b, hT, -, hx, hα, -, -, had, -⟩ := exists_toricRefinement hS (T.image ψ)
+    fun φ hφ => by
+      obtain ⟨t, ht, rfl⟩ := Finset.mem_image.1 hφ
+      exact (hψ t ht).1
+  refine ⟨_, _, _, isToricRefinement_toricChart b hT hx hα, ?_⟩
+  have hterm : ∀ t ∈ T, ∃ g : Fin S.r → HahnSeries ℝ κ,
+      (∀ i, g i ∈ (toricChart S b).ring) ∧ ψ t = ∑ i, g i * (toricChart S b).z i := fun t ht =>
+    exists_eq_sum_mul_z_of_isAdapted hT.toIsRegularLocalChart
+      (had _ (Finset.mem_image_of_mem _ ht)) (hψ t ht).2
+  choose! G hG hGeq using hterm
+  refine ⟨fun i => ∑ t ∈ T, G t i, 0, fun i => sum_mem fun t ht => hG t ht i,
+    fun _ => zero_mem _, lt_of_eq_of_lt (map_zero absVal) zero_lt_one, ?_⟩
+  simp only [Pi.zero_apply, zero_mul, Finset.sum_const_zero, add_zero, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun t ht => hGeq t ht
+
+/-- **Removing the remainder after the step.** In the level step `C''` of `C` the old `y_{j₀}` is a monomial, so each remainder term `e_t z^{α_t} y_{j₀}^t` is a monomial of `C''` with absolute value `< 1`, and `IsMonomialChart.exists_isShiftAdmissible` applies. So after a toric refinement the remainder is an admissible shift of the new level coordinate, with no `y` part. -/
 theorem IsLevelStepData.exists_isShiftAdmissible {C : Chart k κ} {j₀ : Fin C.c} {N : ℕ}
     {ν : Fin C.r → ℤ} {h : Polynomial (HahnSeries ℝ κ)} {ζ : Fin C.r → HahnSeries ℝ κ}
     {w' : Fin C.s → HahnSeries ℝ κ} {x : HahnSeries ℝ κ}
@@ -114,29 +139,9 @@ theorem IsLevelStepData.exists_isShiftAdmissible {C : Chart k κ} {j₀ : Fin C.
       IsToricRefinement (adjoinTuple L ![x]) (levelChartStep C j₀ N ν h ζ w') z'' w'' M ∧
       IsShiftAdmissible ((levelChartStep C j₀ N ν h ζ w').refine z'' w'') j₀
         (∑ t ∈ T, e t * zMonomial C (α t) * C.y j₀ ^ t) := by
-  classical
   have hS := hX.isMonomialChart hC
-  have hz := hS.z_ne_zero
-  have hmon : ∀ t ∈ T, IsMonomial (levelChartStep C j₀ N ν h ζ w')
-      (e t * zMonomial C (α t) * C.y j₀ ^ t) := fun t ht =>
-    isMonomial_mul hz (hX.isMonomial_of_isMonomial ⟨e t, (he t ht).1, α t, by rw [zMonomial]⟩)
-      (isMonomial_pow hz hX.isMonomial_y t)
-  obtain ⟨b, hT, -, hx, hα, -, -, had, -⟩ := exists_toricRefinement hS
-    (T.image fun t => e t * zMonomial C (α t) * C.y j₀ ^ t) fun ψ hψ => by
-      obtain ⟨t, ht, rfl⟩ := Finset.mem_image.1 hψ
-      exact hmon t ht
-  refine ⟨_, _, _, isToricRefinement_toricChart b hT hx hα, ?_⟩
-  have hterm : ∀ t ∈ T, ∃ g : Fin C.r → HahnSeries ℝ κ,
-      (∀ i, g i ∈ (toricChart (levelChartStep C j₀ N ν h ζ w') b).ring) ∧
-      e t * zMonomial C (α t) * C.y j₀ ^ t =
-        ∑ i, g i * (toricChart (levelChartStep C j₀ N ν h ζ w') b).z i := fun t ht =>
-    exists_eq_sum_mul_z_of_isAdapted hT.toIsRegularLocalChart
-      (had _ (Finset.mem_image_of_mem _ ht)) (he t ht).2
-  choose! G hG hGeq using hterm
-  refine ⟨fun i => ∑ t ∈ T, G t i, 0, fun i => sum_mem fun t ht => hG t ht i,
-    fun _ => zero_mem _, lt_of_eq_of_lt (map_zero absVal) zero_lt_one, ?_⟩
-  simp only [Pi.zero_apply, zero_mul, Finset.sum_const_zero, add_zero, Finset.sum_mul]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun t ht => hGeq t ht
+  exact hS.exists_isShiftAdmissible j₀ fun t ht =>
+    ⟨isMonomial_mul hS.z_ne_zero (hX.isMonomial_of_isMonomial ⟨e t, (he t ht).1, α t,
+      by rw [zMonomial]⟩) (isMonomial_pow hS.z_ne_zero hX.isMonomial_y t), (he t ht).2⟩
 
 end Singularity.Charts

@@ -150,7 +150,7 @@ theorem absVal_coeff_lt_one (hl : IsKeyLink L x P Q) (hP : P.Monic) (hP0 : 0 < P
   rw [hdig, hGj, ← hl.absVal_eval_eq F hFL hFdeg, hterm j hj] at hle
   exact lt_irrefl _ (hle.trans_lt hFlt)
 
-/-- **The dictionary step along a key link.** Let `P → Q` be a key link of `x` over `L` with `P`, `Q` monic over `L` and `deg P ≥ 1`, and `C'` a monomial chart of `L(x)` with `y_{j₀} = P(x) / m` for a nonzero monomial `m`. Suppose the nonzero digits of `Q` along `P` evaluate to adapted monomials of `C'`, and `C'` has the residue bound for `deg P`. Then `Q(x)` has a level expansion: `Q(x) / m' = h(ϖ) + Σ_{t ∈ T} e_t z^{α_t} y_{j₀}^t` with `ϖ = y_{j₀}^N / z^ν`, `h` a residue polynomial of `ϖ`, each `e_t` a unit and each term of absolute value below `1`.
+/-- **The dictionary step along a key link.** Let `P → Q` be a key link of `x` over `L` with `P`, `Q` monic over `L` and `deg P ≥ 1`, and `C'` a monomial chart of `L(x)` with `y_{j₀} = P(x) / m` for a nonzero monomial `m`. Suppose the nonzero digits of `Q` along `P` evaluate to adapted monomials of `C'`, and `C'` has the residue bound for `deg P`. Then `Q(x)` has a level expansion: `Q(x) / m' = h(ϖ) + Σ_{t ∈ T} e_t z^{α_t} y_{j₀}^t` with `ϖ = y_{j₀}^N / z^ν`, `h` a residue polynomial of `ϖ`, each `e_t` a unit and each term of absolute value below `1`. The degrees match: `N deg h deg P = deg Q`.
 
 Proof: `N`, `ν` is the least relation of `y_{j₀}`. Expand `Q = Σ_{t ≤ D} a_t P^t` with `D = deg Q / deg P`, so that `Q(x) = Σ_{t ≤ D} c_t y_{j₀}^t` with `c_t = a_t(x) m^t`. The dominant `t` are multiples of `N` because of `hdig`: the digits are adapted to `C'`, so each `c_t` is a monomial and its value lies in the `z`-span, and a dominant `t` then gives a relation `|y_{j₀}|^{D - t} = |z^β|`, which is a multiple of the least relation. Both `t = 0` and `t = D` are dominant (`IsKeyLink.absVal_digit_zero_eq`, `IsKeyLink.absVal_pow_eq`, with `a_D = 1`), and `|Q(x)|` is below the truncated value. So `IsMonomialChart.exists_div_eq_eval_add` applies, with its minimality hypothesis from `IsKeyLink.absVal_coeff_lt_one` for `W = m^N z^ν`. -/
 theorem exists_isLevelExpansion (hl : IsKeyLink L x P Q) (hP : P.Monic) (hP0 : 0 < P.natDegree)
@@ -161,7 +161,8 @@ theorem exists_isLevelExpansion (hl : IsKeyLink L x P Q) (hP : P.Monic) (hP0 : 0
     (hres : HasResidueBound L x C' P.natDegree) :
     ∃ (N : ℕ) (ν : Fin C'.r → ℤ) (h : Polynomial (HahnSeries ℝ κ)) (m' : HahnSeries ℝ κ)
       (T : Finset ℕ) (e : ℕ → HahnSeries ℝ κ) (α : ℕ → Fin C'.r → ℤ),
-      IsLevelExpansion C' j₀ (Q.eval x) N ν h m' T e α := by
+      IsLevelExpansion C' j₀ (Q.eval x) N ν h m' T e α ∧
+        N * h.natDegree * P.natDegree = Q.natDegree := by
   have hz := hC'.z_ne_zero
   have hdig0 := hl.absVal_digit_zero_eq hP hP0 hQm hPL hQL
   have hpow := hl.absVal_pow_eq hP hP0 hQm hPL hQL
@@ -210,7 +211,8 @@ theorem exists_isLevelExpansion (hl : IsKeyLink L x P Q) (hP : P.Monic) (hP0 : 0
   have hϖ : exchangeUnit C' (C'.y j₀) N ν * (m ^ N * zMonomial C' ν) = P.eval x ^ N := by
     rw [exchangeUnit, hAy, mul_pow, div_mul_eq_mul_div, div_eq_iff (zMonomial_ne_zero hz ν)]
     ring
-  obtain ⟨M, h, T, e, α, hh, hT, heq⟩ := hC'.exists_div_eq_eval_add hy0 hN h1 hmin hcm
+  obtain ⟨M, h, T, e, α, hh, hT, heq, hDM, hhM⟩ :=
+    hC'.exists_div_eq_eval_add hy0 hN h1 hmin hcm
     (fun t _ => (hcabs t).trans_le (absVal_digit_mul_le_qAdicAbs hP hP0 Q t))
     (by simpa [hc] using hdig0)
     (by rw [hcabs, qAdicDigit_eq_one hP hP0 hQm hDA, eval_one, map_one, one_mul, hpow])
@@ -218,9 +220,10 @@ theorem exists_isLevelExpansion (hl : IsKeyLink L x P Q) (hP : P.Monic) (hP0 : 0
     fun M hM q hq hqM hq1 i => hl.absVal_coeff_lt_one hP hP0 hPL hC' hres hW hW0 hN
       (by rw [← hDA, hM]) hϖ h1 hq hqM hq1 i
   rw [heval, hcD] at heq
-  exact ⟨N, ν, h, m ^ D * zMonomial C' ((M : ℤ) • ν), T, e, α, hN, hgcd, h1, hh,
+  exact ⟨N, ν, h, m ^ D * zMonomial C' ((M : ℤ) • ν), T, e, α, ⟨hN, hgcd, h1, hh,
     ⟨isMonomial_mul hz (isMonomial_pow hz hm D) (hzm _),
-      mul_ne_zero (pow_ne_zero _ hm0) (zMonomial_ne_zero hz _)⟩, hT, heq⟩
+      mul_ne_zero (pow_ne_zero _ hm0) (zMonomial_ne_zero hz _)⟩, hT, heq⟩,
+    by rw [hhM, ← hDA, hDM, Nat.mul_comm N M]⟩
 
 end IsKeyLink
 
