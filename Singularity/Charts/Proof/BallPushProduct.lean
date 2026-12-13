@@ -170,19 +170,12 @@ theorem IsBallPushOf.map_pow_mul {hRL : R ≤ L.toSubalgebra} {hh : IsBallDenomi
     {m : ℝ≥0} (hm : m < absVal (π h)) (hX : ∀ i, absVal (X i) ≤ m) {c : L} {n : ℕ}
     (hc : IsBallFraction R q h c n) (hR : (h : HahnSeries ℝ κ) ^ n * (c : HahnSeries ℝ κ) ∈ R) :
     Q ⟨_, hR⟩ = Q h ^ n * (isSmall_fracPushTerm hπ hm hX hc).family.hsum := by
-  have hπh : π h ≠ 0 := absVal.ne_zero_iff.1 (zero_le.trans_lt hm).ne'
   have hQ' := (isBallPushOf_iff_of_isSmall (isSmall_ballPushTerm (hh := hh) hπ hm hX)).1 hQ
   have hs : ∀ f : R, Q f = (isSmall_fracPushTerm hπ hm hX (hh.isBallFraction f)).family.hsum :=
     fun f => by
       rw [← hQ' f]
       exact (isSmall_fracPushTerm hπ hm hX (hh.isBallFraction f)).hsum_congr fun e => by
         rw [IsSmall.family_apply, ballPushTerm_eq_fracPushTerm]
-  have hcR : (⟨_, hRL hR⟩ : L) = ⟨_, hRL (h ^ n).2⟩ * c :=
-    Subtype.ext (by simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow])
   rw [hs, ← map_pow, hs, ← hsum_fracPushTerm_mul hπ hm hX]
-  refine (isSmall_fracPushTerm hπ hm hX _).hsum_congr ?_
-  intro e
-  rw [IsSmall.family_apply, ← fracPushTerm_add hπh (hh.isBallFraction _) n]
-  exact congrFun (fracPushTerm_congr _ _ hcR rfl) e
 
 end Singularity.Charts
