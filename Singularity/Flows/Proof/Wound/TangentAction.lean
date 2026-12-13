@@ -62,7 +62,7 @@ theorem isUnitBounded_tangentTensor (x : P ⊗[k] K) : IsUnitBounded w (T.tangen
   | tmul c h =>
     refine isUnitBounded_of_le (C := w c * w (η h)) fun u => ?_
     rw [tangentTensor_tmul, coeff_smul, map_mul]
-    exact mul_le_mul_left' (T.valuation_coeff_Φ_le h u) _
+    exact mul_le_mul_of_nonneg_left (T.valuation_coeff_Φ_le h u) (zero_le _)
   | add x y hx hy =>
     rw [map_add]
     exact IsGaussBounded.add (isNonarchimedean_seminormOfValuation w) (fun _ => one_pos) hx hy
@@ -132,10 +132,13 @@ theorem PreservesTangentNorm.tangentAction_apply {g : P ≃ₐ[k] P} (hg : T.Pre
       ⟨T.tangentTensor x, T.tangentTensor_mem_tangentSpan x⟩ =
         Ideal.Quotient.mk (RingHom.ker T.tangentTensor.toRingHom) x :=
     (RingHom.quotientKerEquivRange _).symm_apply_eq.2 rfl
-  show RingHom.quotientKerEquivRange T.tangentTensor.toRingHom
-      (Ideal.quotientMap (RingHom.ker T.tangentTensor.toRingHom) (tensorAut g).toRingHom _
+  apply Subtype.ext
+  change ((RingHom.quotientKerEquivRange T.tangentTensor.toRingHom
+      (Ideal.quotientMap (RingHom.ker T.tangentTensor.toRingHom) (tensorAut g).toRingHom
+        (fun _ hx => RingHom.mem_ker.2 (hg.tangentTensor_tensorAut_eq_zero (RingHom.mem_ker.1 hx)))
         ((RingHom.quotientKerEquivRange T.tangentTensor.toRingHom).symm
-          ⟨T.tangentTensor x, T.tangentTensor_mem_tangentSpan x⟩)) = _
+          ⟨T.tangentTensor x, T.tangentTensor_mem_tangentSpan x⟩)) :
+        T.tangentTensor.toRingHom.range) : MvPowerSeries (Fin n) P) = _
   rw [hsymm, Ideal.quotientMap_mk]
   rfl
 
