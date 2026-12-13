@@ -505,6 +505,8 @@ import Singularity.Frames.WitnessMapFrames
 import Singularity.Frames.CubeRegionCount
 import Singularity.Frames.CubeRegionExpansion
 import Singularity.Frames.CubeRegionUnit
+import Singularity.Frames.CubeRegionResidue
+import Singularity.Frames.CubeRegionCodim
 import Singularity.Frames.MaximalExtension
 import Singularity.Frames.BoundaryComponentStable
 import Singularity.Frames.BoundaryBlowup
@@ -600,6 +602,8 @@ import Singularity.Frames.CubeCriterionBRadius
 import Singularity.Frames.CubeCriterionBCube
 import Singularity.Frames.DirectionData
 import Singularity.Frames.DirectionConclusion
+import Singularity.Frames.NormalizedChartNoetherian
+import Singularity.Frames.CubeCells
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.CodimWitnessPER
@@ -615,6 +619,7 @@ import Singularity.Frames.CodimWitnessIntegral
 import Singularity.Frames.TorusStalk
 import Singularity.Frames.MvFlowDivisibility
 import Singularity.Frames.BoundaryMonomialIntegral
+import Singularity.Frames.BallTube
 
 /-!
 # The main line

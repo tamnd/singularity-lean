@@ -19,7 +19,7 @@ A witness map from `A` at `z` to `A'` at `z'` (`Singularity.LinkFrame.WitnessMap
 
 * `Singularity.LinkFrame.WitnessMap.comp`: witness maps compose.
 * `Singularity.LinkFrame.WitnessMap.iterCoeff_map`: the iterated chain coefficients of `ι(g)` are those of `g`, renamed along `eC`, and vanish at exponents off the image of `eC`. The order of the chain matters here, since flows of a chain need not commute.
-* `Singularity.LinkFrame.WitnessMap.torus_map`: the torus expansion of `ι(g)` is the torus expansion of `g` with the variables renamed along `eT`.
+* `Singularity.LinkFrame.torus_rename_of_weight`, `Singularity.LinkFrame.WitnessMap.torus_map`: the torus expansion of `ι(g)` is the torus expansion of `g` with the variables renamed along `eT`, for any map `ι` of function fields that respects the weights along `eT`.
 * `Singularity.LinkFrame.WitnessMap.normalizedExpansion_map`: the normalized scaled expansion of the images of germs is the image of the normalized scaled expansion, with the variables renamed along `eT` and `eC`.
 -/
 
@@ -233,32 +233,35 @@ private theorem prod_extend {R : Type*} [CommMonoid R] {r r' : ℕ} (e : Fin r �
   rw [← hsub, Finset.prod_map]
   exact Finset.prod_congr rfl fun i _ => by rw [e.injective.extend_apply]
 
-/-- **The torus expansion of `ι(g)`** is the torus expansion of `g`, mapped by `ι`, with the variables renamed along `eT`. On a weight space this is read off from the defining equations, since `∏ (1 + X_j)^(e_j)` is a unit; it extends to the function field since every element is a quotient of elements of the sum of the weight spaces. -/
-theorem torus_map {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField}
+/-- **The torus expansion along an embedding of tori.** Let `ι` map each weight space `K_ℓ` of `A` into the weight space of `A'` of the character `ℓ` extended by `0` along `e`. Then the torus expansion of `ι(g)` is the torus expansion of `g`, mapped by `ι`, with the variables renamed along `e`. On a weight space this is read off from the defining equations, since `∏ (1 + X_j)^(e_j)` is a unit; it extends to the function field since every element is a quotient of elements of the sum of the weight spaces. -/
+theorem _root_.Singularity.LinkFrame.torus_rename_of_weight
+    (ι : A.X.functionField →+* A'.X.functionField) (e : Fin A.rank ↪ Fin A'.rank)
+    (hw : ∀ ℓ g, g ∈ A.weight ℓ → ι g ∈ A'.weight (Function.extend e ℓ 0))
+    {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField}
     {τ' : A'.X.functionField →+* MvPowerSeries (Fin A'.rank) A'.X.functionField}
     (hτ : A.IsTorusExpansion τ) (hτ' : A'.IsTorusExpansion τ') (g : A.X.functionField) :
-    τ' (M.ι g) = MvPowerSeries.rename M.eT (MvPowerSeries.map M.ι (τ g)) := by
+    τ' (ι g) = MvPowerSeries.rename e (MvPowerSeries.map ι (τ g)) := by
   let Φ : A.X.functionField →+* MvPowerSeries (Fin A'.rank) A'.X.functionField :=
-    (MvPowerSeries.rename M.eT).toRingHom.comp ((MvPowerSeries.map M.ι).comp τ)
-  have hB : ∀ f ∈ ⨆ ℓ, A.weight ℓ, τ' (M.ι f) = Φ f := by
+    (MvPowerSeries.rename e).toRingHom.comp ((MvPowerSeries.map ι).comp τ)
+  have hB : ∀ f ∈ ⨆ ℓ, A.weight ℓ, τ' (ι f) = Φ f := by
     intro f hf
-    refine AddSubgroup.iSup_induction _ hf (C := fun f => τ' (M.ι f) = Φ f) (fun ℓ g hg => ?_)
+    refine AddSubgroup.iSup_induction _ hf (C := fun f => τ' (ι f) = Φ f) (fun ℓ g hg => ?_)
       (by simp) fun g g' h h' => by simp only [map_add, h, h']
-    have h1 := hτ' _ _ (M.weight_map ℓ g hg)
+    have h1 := hτ' _ _ (hw ℓ g hg)
     have e1 : ∏ j, (1 + MvPowerSeries.X j : MvPowerSeries (Fin A'.rank) A'.X.functionField) ^
-        (-Function.extend M.eT ℓ 0 j).toNat =
-        ∏ i, (1 + MvPowerSeries.X (M.eT i)) ^ (-ℓ i).toNat :=
-      prod_extend M.eT _ ℓ (fun x => (-x).toNat) rfl
+        (-Function.extend e ℓ 0 j).toNat =
+        ∏ i, (1 + MvPowerSeries.X (e i)) ^ (-ℓ i).toNat :=
+      prod_extend e _ ℓ (fun x => (-x).toNat) rfl
     have e2 : ∏ j, (1 + MvPowerSeries.X j : MvPowerSeries (Fin A'.rank) A'.X.functionField) ^
-        (Function.extend M.eT ℓ 0 j).toNat =
-        ∏ i, (1 + MvPowerSeries.X (M.eT i)) ^ (ℓ i).toNat :=
-      prod_extend M.eT _ ℓ (fun x => x.toNat) rfl
+        (Function.extend e ℓ 0 j).toNat =
+        ∏ i, (1 + MvPowerSeries.X (e i)) ^ (ℓ i).toNat :=
+      prod_extend e _ ℓ (fun x => x.toNat) rfl
     rw [e1, e2] at h1
-    have h2 := congrArg (fun F => MvPowerSeries.rename M.eT (MvPowerSeries.map M.ι F))
+    have h2 := congrArg (fun F => MvPowerSeries.rename e (MvPowerSeries.map ι F))
       (hτ ℓ g hg)
     simp only [map_mul, map_prod, map_pow, map_add, map_one, MvPowerSeries.map_X,
       MvPowerSeries.rename_X, MvPowerSeries.map_C, MvPowerSeries.rename_C] at h2
-    have hU : IsUnit (∏ i, (1 + MvPowerSeries.X (M.eT i) :
+    have hU : IsUnit (∏ i, (1 + MvPowerSeries.X (e i) :
         MvPowerSeries (Fin A'.rank) A'.X.functionField) ^ (-ℓ i).toNat) := by
       rw [MvPowerSeries.isUnit_iff_constantCoeff]
       simp
@@ -267,6 +270,13 @@ theorem torus_map {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.f
   have h := hB _ hys
   rw [map_mul, map_mul, map_mul, hB s hs] at h
   exact mul_right_cancel₀ ((map_ne_zero Φ).2 hs0) h
+
+/-- **The torus expansion of `ι(g)`** is the torus expansion of `g`, mapped by `ι`, with the variables renamed along `eT`. -/
+theorem torus_map {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField}
+    {τ' : A'.X.functionField →+* MvPowerSeries (Fin A'.rank) A'.X.functionField}
+    (hτ : A.IsTorusExpansion τ) (hτ' : A'.IsTorusExpansion τ') (g : A.X.functionField) :
+    τ' (M.ι g) = MvPowerSeries.rename M.eT (MvPowerSeries.map M.ι (τ g)) :=
+  torus_rename_of_weight M.ι M.eT M.weight_map hτ hτ' g
 
 /-- The torus and chain variables of `A` as variables of `A'`. -/
 def eTC : Fin A.rank ⊕ Fin A.chainLength ↪ Fin A'.rank ⊕ Fin A'.chainLength :=

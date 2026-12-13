@@ -25,7 +25,7 @@ Charts are given by their rings, a local subring of the function field with expl
 
 The charts `C♯` and `σ_γ` live on normalized blowups of the cube frame along stable ideals, so their rings dominate the local ring `R` of the centre of `η₁`, and `IsStableCentre` records the blowup with the data of `blowupFrameOf`. The rings of `IsStableCentre` are the rings `IsLocalRingOfNormalizedBlowup` at a stalk, for generators of the stable ideal there; this is the lemma of step (G0c).
 
-The word `P` of flows is not part of the data: it is the whole chain of the cube frame, with the torus and the coordinate tori (option O1 of the plan). The clause that these flows keep the chart `C♯` is a theorem of item PC.7e, not a field. In (D3) the torus enters through the generators of the ideal, which are semi-invariant.
+The word `P` of flows is not part of the data: it is the whole chain of the cube frame, with the torus and the coordinate tori (option O1 of the plan). The clause that these flows keep the chart `C♯` is a theorem of item PC.7e, not a field. In (D3) the torus enters through the generators of the ideal, which are semi-invariant. The coordinates of a kept chart are only asked to be homogeneous for `G_m^S` (7.12(i)), of the form `ι g · ∏_v t_v ^ n_v`, and not semi-invariant for the whole torus: a chart centred off the torus fixed locus of the base has no semi-invariant coordinates in general.
 
 The direction data is indexed by the base point `w` and the log radii `ρ`, with `η₁ = C.gaussExtOf w ρ hρ`, so that a Gauss extension of `η₁` along new variables is again `C'.gaussExtOf w ρ'` with `ρ'` extending `ρ`. The centre at which (D2) to (D5) are asked is the local ring of the cube frame at the centre of that point.
 -/
@@ -116,13 +116,15 @@ def IsStableCentre (C : A.CubeFrame S) (R : LocalSubring C.frame.X.functionField
     (f : Y ⟶ C.frame.X) (hf : IsNormalizedBlowup f J) (y : Y),
     R = (stalkRing y).map (blowupFieldEquiv hJ hf).symm.toRingHom
 
-/-- The chart `Ch` is kept by the chain of `C` (the three facts read by item PC.7e): its ring is a stable centre, every monomial coordinate `x` is nonzero and divides in the ring a power of the image of every element of the boundary ideal `π` at a point whose local ring it dominates, and every coordinate is semi-invariant. -/
+/-- The chart `Ch` is kept by the chain of `C` (the three facts read by item PC.7e): its ring is a stable centre, every monomial coordinate `x` is nonzero and divides in the ring a power of the image of every element of the boundary ideal `π` at a point whose local ring it dominates, and every coordinate is homogeneous for `G_m^S` (7.12(i)): it is `ι g · ∏_v t_v ^ n_v` with `g` in the function field of the base and `n ∈ ℤ^S`. -/
 def IsKeptChart (C : A.CubeFrame S) (Ch : RingChart C.frame.X.functionField) : Prop :=
   C.IsStableCentre Ch.ring ∧
     (∀ i, Ch.monomial i → Ch.coord i ≠ 0 ∧ ∀ x : C.frame.X, stalkRing x ≤ Ch.ring →
       ∀ a ∈ stalkIdeal C.frame.boundary x, ∃ n : ℕ, ∃ h ∈ Ch.ring.toSubring,
         algebraMap _ C.frame.X.functionField a ^ n = h * Ch.coord i) ∧
-    ∀ i, ∃ ℓ, Ch.coord i ∈ C.frame.weight ℓ
+    ∀ i, ∃ (g : A.X.functionField) (n : S → ℤ), Ch.coord i = C.ι g *
+      ∏ v, (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial (C.coord v) :
+        C.frame.X.functionField) ^ n v
 
 /-- Direction data at the Gauss point `η₁ = γ(w, ρ)` of the cube frame `C`: a boundary section `ϖ` at the centre `R` of `η₁`, the chart `C♯` and the cell charts `σ_γ`, kept by the chain of `C` and with rings that dominate `R`, the coordinate translations `α_{γ,l}` and the genuine ones among them, constants `D ≥ 1` and `m > 0` with `m D³ < 1`, and for each cell a genuine translation that moves `η₁` at radius `m`. -/
 structure DirectionData (C : A.CubeFrame S) (w : A.Link) (ρ : Patching.Var → ℝ)

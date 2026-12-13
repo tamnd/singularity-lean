@@ -40,8 +40,6 @@ on all of `K` is not needed for this, and no longer has a use here.
 
 * `Singularity.map_eq_C_constantCoeff_of_forall_exists_pow_eq`: in characteristic `p`, a ring map
   into power series is constant on an element with a `p^e`-th root for every `e`.
-* `Singularity.coeff_mul_pow_char_pow`: in characteristic `p`, the coefficient of `X^(p^a m)` in
-  `f^(p^a)` is the `p^a`-th power of the coefficient of `X^m` in `f`.
 * `Singularity.Model.LevelData.HasVirtualCoordinates`: the series `Φ` of the tangent setting are
   virtual coordinates on all of `K`.
 * `Singularity.Model.StartData.i_mem_N`: the tangent field lies in the start field.
@@ -76,14 +74,6 @@ theorem map_eq_C_constantCoeff_of_forall_exists_pow_eq {R Q σ : Type*} [CommRin
   rw [sub_pow_char_pow, mul_one] at h
   simp only [map_pow]
   exact orderIdeal_anti (Nat.lt_pow_self hp.out.one_lt).le h
-
-/-- In characteristic `p`, the coefficient of `X^(p^a m)` in `f^(p^a)` is the `p^a`-th power of
-the coefficient of `X^m` in `f`. -/
-theorem coeff_mul_pow_char_pow {R : Type*} [CommRing R] {p : ℕ} [ExpChar R p] (hp : p ≠ 0)
-    (f : PowerSeries R) (a m : ℕ) :
-    PowerSeries.coeff (p ^ a * m) (f ^ p ^ a) = PowerSeries.coeff m f ^ p ^ a := by
-  rw [← PowerSeries.map_iterateFrobenius_expand p hp f a, PowerSeries.coeff_map,
-    PowerSeries.coeff_expand_mul, iterateFrobenius_def]
 
 namespace Model
 
@@ -386,7 +376,7 @@ theorem exists_arcs_inl [Fact p.Prime] [CharP K p] [CharP P p] [PerfectField k]
       rw [map_pow, show w (Y.T.ε (Sum.inl l) : P) = 1 from Y.T.isOrthonormalPBasis_ε.2 _,
         one_pow]
     refine le_of_pow_le_pow_left₀ hq0 zero_le ?_
-    rw [← map_pow, e1, ← coeff_mul_pow_char_pow (Fact.out : p.Prime).ne_zero, ← hgε l,
+    rw [← map_pow, e1, ← Singularity.Arc.coeff_pow_char_pow_mul p, ← hgε l,
       ← Finsupp.single_eq_same (a := ()) (b := p ^ Y.S.a * m), ← mvCoeff_eq_coeff]
     refine (hψjρ _ _ ?_).trans (le_of_eq ?_)
     · exact Finsupp.single_ne_zero.2 (mul_ne_zero hq0 hm.ne')
