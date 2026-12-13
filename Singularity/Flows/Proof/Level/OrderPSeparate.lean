@@ -78,9 +78,9 @@ theorem inOpenUnitPolydisc_valueAt_iterate (hsc : IsSphericallyComplete w)
   have h := (comp_iterate hsc hτ k).1
   inOpenUnitPolydisc_valueAt hsc h.1 h.2.1 ha
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 /-- The value of the Artin-Schreier family `W` at a point `x` of the open unit polydisc is the
 Artin-Schreier substitution evaluated at `V(x)`. -/
-omit [Fact (Nat.Prime p)] [CharP P p] in
 theorem valueAt_subst_artinSchreierSubst (hsc : IsSphericallyComplete w)
     {V : Fin j → MvPowerSeries (Fin j) P} (hV : ∀ m, HasIntegralCoeffs w (V m))
     (hV0 : ∀ m, constantCoeff (V m) = 0) {a₀ : Fin j} {π : P} (hπ1 : w π < 1)
