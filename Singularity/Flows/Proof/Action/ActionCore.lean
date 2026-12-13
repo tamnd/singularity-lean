@@ -9,8 +9,8 @@ import Singularity.Flows.Proof.Frame.Reduced
 # The action core at frame settings
 
 This file is a step of item F41 of the plan for Statement F (issue #1434). It assembles the action
-of isometries on the points of a curve from transports and the residue transition, and names the
-open step that remains at the frame settings of a level.
+of isometries on the points of a curve from transports and the residue transition, and states the
+action core at the frame settings of a level, which `Action/CanonicalTransition.lean` proves.
 
 * Assembly. If a generic frame setting `G` of a curve setting `S` has transports
   (`Singularity.Arc.GenericFrameSetting.ExistsTransport`) and satisfies the residue transition at
@@ -21,9 +21,10 @@ open step that remains at the frame settings of a level.
 * The action core. For a curve setting `S` built on a tangent setting `T` that preserves
   orthonormality, and an orthonormal flag frame of `T` that is not wound, some lift of an action
   of the additive group and some nonzero scale in `P₀` satisfy the residue transition at the
-  generic frame setting of `T` (`Singularity.Arc.ActionCoreAtFrameSettings`, an open step). The
-  consumer rebuilds the curve setting with this lift and this scale; the generic frame setting
-  carries over, since none of its fields mention the lift or the scale.
+  generic frame setting of `T` (`Singularity.Arc.ActionCoreAtFrameSettings`, proved as
+  `Singularity.Arc.actionCoreAtFrameSettings` in `Action/CanonicalTransition.lean`). The consumer
+  rebuilds the curve setting with this lift and this scale; the generic frame setting carries
+  over, since none of its fields mention the lift or the scale.
 
 ## Main definitions
 
@@ -64,14 +65,14 @@ theorem hasLiftedAct (G : GenericFrameSetting S) (hT : G.ExistsTransport)
 
 end GenericFrameSetting
 
-/-- **The action core at frame settings** (an open step). Let `S` be a curve setting built on a
+/-- **The action core at frame settings.** Let `S` be a curve setting built on a
 tangent setting `T`: `S` has the field `K'` and the `p`-basis of `T`, its ring is the closure of
 `K'[η(K)]`, `T` preserves orthonormality, and the field `P₀` of `T` lies in that of `S`. For every
 orthonormal flag frame `F` of `T` that is not wound, some lift `D` of an action of the additive
 group and some nonzero scale `λ ∈ P₀` satisfy the residue transition at the generic frame setting of `T`
-(`Singularity.Arc.GenericFrameSetting.ofTangentSetting`). The intended witnesses are the lift of
-the action on the canonical curve of the frame and the pivot ratio `A_{l₀l₀} / A_{a₀a₀}` of its
-matrix. -/
+(`Singularity.Arc.GenericFrameSetting.ofTangentSetting`). The witnesses are the lift of the action
+on the canonical curve of the frame and the pivot ratio `A_{l₀l₀} / A_{a₀a₀}` of its matrix
+(`Singularity.Arc.actionCoreAtFrameSettings`). -/
 def ActionCoreAtFrameSettings (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] {K : Type u}
     [Field K] [Algebra k K] (v : Valuation K ℝ≥0) : Prop :=
   ∀ (S : CurveSetting k p v) {n n' : ℕ} (T : TangentSetting p S.w S.η n n' S.j)
