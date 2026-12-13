@@ -118419,6 +118419,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2b: a ring map KK → P[[T]] with constant terms the identity and coefficients at most |x| that is not uniformly small on KK is not uniformly small on η(M). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.isSphericallyComplete_of_coe_eq_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step K'''': a subfield that is the image of an isometric ring map from a spherically complete field is spherically complete. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.isSphericallyComplete_P₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step K'''': the perfect field P₀ of level data is spherically complete, as the image of the isometric embedding i₀ of the second large field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.isSphericallyComplete_P₀_K'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step K'''': the perfect field P₀ of level data, seen as a subfield of the base field K'', is spherically complete. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_mem_P₀_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step K'''': every element of the perfect field P₀ of level data has a p^m-th root in P₀. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_mem_P₀_K'_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step K'''': the perfect field P₀ in the base field K'' takes every value r at an element with a p^m-th root in P₀ for every m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.isOrthonormalPBasis_P₀_K'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step K'''': the empty family is an orthonormal p-basis of the perfect field P₀, seen as a subfield of the base field K''. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.isSeparable_adjoin_of_span_D
       kind: theorem
       status: proved
