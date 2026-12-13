@@ -101266,6 +101266,134 @@ status:
       kind: definition
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the degree of a character, the largest index of a coefficient over all coordinates, `characterDegree` in Singularity/Charts/Letter/Additive/Defs.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the coefficient list of the composite of two p-polynomials with lists `a` and `b`: the sum of the `aᵢ bⱼ ^ p ^ i X ^ (i + j)`. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyToPolyAddHom
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the polynomial of a coefficient list, as an additive map. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyToPolyAddHom_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the additive map `additivePolyToPolyAddHom` evaluates. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyToPoly_monomial
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the polynomial of the coefficient list `c X ^ n` is `c X ^ p ^ n`. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyToPoly_comp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): substituting `P` into the polynomial of `a` gives the sum of the `aᵢ P ^ p ^ i`. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp_zero_left
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): composing the zero list with any list gives zero. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp_zero_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): composing any list with the zero list gives zero. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyToPoly_injective
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): for `p` prime, a coefficient list is determined by its polynomial. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyToPoly_additiveComp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the polynomial of the composite list is the composite of the two polynomials. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyEval_additiveComp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the value of the composite list is the composite of the values. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp_assoc
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, composition of coefficient lists is associative. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp_add_left
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, composition of coefficient lists is additive on the left. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyToPoly_comp_add
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, substitution into the polynomial of a coefficient list is additive. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp_add_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, composition of coefficient lists is additive on the right. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.leadingCoeff_additiveComp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the leading coefficient of the composite of `a` and `b` is that of `a` times that of `b` to the power `p ^ deg a`. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the composite of two nonzero lists is nonzero. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.natDegree_additiveComp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the composite of two nonzero lists has degree the sum of their degrees. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.natDegree_additiveComp_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the composite of two lists has degree at most the sum of their degrees. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_zero_left
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the zero character vanishes. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_add_left
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the value of a character is additive in the character. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_smul_left
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the value of a character is homogeneous in the character. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_single_left
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the character with one nonzero coordinate `a` at `i` takes the value of `a` at the coordinate `i`. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_map
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a ring homomorphism applied to the character and the point is applied to the value. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterDegree_C
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a character with constant coordinates has degree zero. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_zero_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): for `p` prime, every character vanishes at zero. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_single_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): for `p` prime, a character at the vector with one nonzero coordinate `t` at `i` is its `i`-th coordinate at `t`. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_add_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, a character is additive in the point. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterAddHom
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, a character as an additive map. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterAddHom_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the additive map `characterAddHom` evaluates. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_neg_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, a character commutes with negation. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_sub_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, a character respects differences of points. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_additiveComp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, composing every coordinate of a character with `a` composes its value with `a`. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.CoeffsMem
       kind: definition
       status: proved
