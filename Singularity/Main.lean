@@ -502,6 +502,7 @@ import Singularity.Frames.CubeRegionFrame
 import Singularity.Frames.CubeRegionMonomial
 import Singularity.Frames.CubeWitnessMap
 import Singularity.Frames.WitnessMapFrames
+import Singularity.Frames.CubeRegionCount
 import Singularity.Frames.MaximalExtension
 import Singularity.Frames.BoundaryComponentStable
 import Singularity.Frames.BoundaryBlowup
@@ -599,7 +600,9 @@ import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.StableLogResolution
+import Singularity.Frames.BadLocus
 import Singularity.Frames.CodimWitnessIntegral
+import Singularity.Frames.TorusStalk
 
 /-!
 # The main line
