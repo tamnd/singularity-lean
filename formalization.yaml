@@ -111893,6 +111893,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (tight C flat, item RT-1). C flat tight gives C flat, through the empty marking. A proof-side strengthening of C flat for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.finAppend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). A Gauss tuple a over F and a Gauss tuple b over F(a) give the appended Gauss tuple (a, b) over F. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_ofAmbient_eq_C_of_seriesCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). A ring map into power series fixes an element whose series coefficients are those of a constant. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_mul_pow_mem_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). If a power of s in R multiplies each generator of an algebra into R, then a power of s multiplies each of its elements into R. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsPinScaled
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). Clauses (3b) and (3c) at a pin, for a ring map rescaled by a given element. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Marking.pin
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). The marked translations of a marking, listed in increasing order. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Marking.pin_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). Each listed pin is a marked translation. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Marking.pin_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). The listing of the marked translations is injective. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Marking.pinIndex
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). The position of a marked translation in the listing of the pins. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Marking.pin_pinIndex
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). The pin at the position of a marked translation is that translation. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Marking.pinIndex_pin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). The position of the i-th pin is i. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsPinShape
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). The shape of a pinned extension of a marked datum D, a datum with field K(z) for a Gauss tuple z with the floors as radii, the same a, a model containing A[z] up to powers of one s in A, the flows of D and a torus flow for each z_i, all fixing z, and the unmarked translations. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ChainDom
       kind: definition
       status: proved
