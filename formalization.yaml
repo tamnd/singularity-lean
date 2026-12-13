@@ -111073,6 +111073,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q4b) of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, for a unit polydisc automorphism tau and coordinates V vanishing at the origin with tau* V a0 = V a0 + pi, 0 < |pi| < 1, and tau* V b = V b for b different from a0, a bounded series f is fixed by tau if and only if f = g(W) for the Artin-Schreier family W and a bounded series g, and then g has the sup norm of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_det_linear_compFamily_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6a) of the plan for the proof of Statement F. For integral families delta and delta prime over a spherically complete field, with the constant terms of delta in the open unit disc, the determinant of the linear part of delta prime o delta differs from the product of the determinants of the linear parts of delta prime and delta by an element of absolute value less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.subst_artinSchreierSubst_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6a) of the plan for the proof of Statement F. For coordinates V of the closed unit polydisc vanishing at the origin and |pi| < 1, substitution into the Artin-Schreier family W is injective on bounded series, since it keeps sup norms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.comp_compFamily_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6a) of the plan for the proof of Statement F. If the automorphisms delta 1 and delta 2 of the closed unit polydisc descend through the Artin-Schreier family W to delta bar 1 and delta bar 2, so W o delta i = delta bar i (W), then delta 2 o delta 1 descends to delta bar 2 o delta bar 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_descend
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6a) of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, with tau, V, a0 and pi as in invariant_iff_of_orderP and the Artin-Schreier family W, an automorphism delta of the closed unit polydisc that has an inverse automorphism and commutes with tau descends through W: there is an automorphism delta bar of the closed unit polydisc with W o delta = delta bar (W). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.valuation_prod_sub_prod_le
       kind: theorem
       status: proved
@@ -112434,6 +112450,46 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Θ3 as a statement: start data and a normal action give, for some block constants α, a chart tower on (a, α) of radius ρ with ρ r(F) < 1, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). At a Gauss tuple s of common radius t, a monomial x s^n has absolute value |x| t^|n|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_sum_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). At a Gauss tuple s of common radius t over F, a finite sum of terms y_n s^n with y_n in F has the largest absolute value of its terms, |y_n| t^|n|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_sum_eq_of_approx
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). The same for coefficients b_n that are limits of elements of F: each b_n is replaced by a close element of F, which changes no term and moves the sum by less than its largest term. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_of_tendsto_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). If v is the limit of the finite sums of b_n s^n, with b_n limits of elements of F and s a Gauss tuple of common radius t over F, then every term |b_n| t^|n| is at most |v|, and a nonzero v has the absolute value of one of its terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.order_not_mem_span_of_tendsto_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). In the same setting, if |b_0| < |v| and -log t is outside the rational span of the values of F, then the value of v is outside that span: |v| = |b_n| t^|n| for some n with |n| > 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.order_mem_span_of_mem_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). For a Gauss tuple a of radius 1 over L, the value of every nonzero element of L(a) lies in the rational span of the values of L: it is a quotient of values of polynomials in a, each the value of a coefficient. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.span_orders_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). For a Gauss tuple a of radius 1 over L, the values of L(a) and of L span the same rational subspace. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.HasExpansion
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). A chart tower has expansions when each element f of the Henselian chart ring has coefficients b_n in the closure of L(a), with b_0 = f, whose finite sums b_n s^n converge to the tower value at s for every s in the polydisc of radius ρ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.absVal_eval_of_hasExpansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). For a chart tower with expansions and a Gauss tuple s of common radius t ≤ ρ over L(a), every term of the expansion of f is at most the tower value at s, and a nonzero tower value has the absolute value of one of the terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.order_eval_not_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). For a chart tower with expansions and a Gauss tuple s of common radius t ≤ ρ over L(a) with -log t outside the rational span of the values of L(a), a tower value larger than |f| has its value outside that span. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.jacobianDet
       kind: definition
       status: proved
@@ -112614,6 +112670,110 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 2 (C4-5): at the displacement of a point x bounded and close to the inclusion, the point on K'' is x on K''.'
+    - name: Singularity.Polydisc.hasValueAt_symm_of_subst_map_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 3 (C4-6): values of a right inverse: for series sigma and sigma'' with integral coefficients and no constant terms and an isometry phi with left inverse psi such that sigma(phi(sigma''(psi(F)))) = F, if sigma takes the value phi(delta) at delta'' then sigma'' takes the value psi(delta'') at delta.'
+    - name: Singularity.Arc.GenericFrameSetting.hasValueAt_inverse_point
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 3 (C4-6): the inverse point of a transport: for a pair (tau, sigma) induced by an isometry h and the right inverse sigma'' of exists_inverse_of_isInducedPair, sigma(delta'') = h(delta) gives sigma''(delta) = h^-1(delta'').'
+    - name: Singularity.Arc.GenericFrameSetting.valuation_sum_le_unitNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 3 (C4-6): the evaluation bound: for a point x bounded and close to the inclusion with displacement delta, bounded series c_beta with values e_beta at delta and g_beta in K, |sum_beta e_beta x(eta(g_beta))| is at most the sup norm of sum_beta base(c_beta) taylor(eta(g_beta)).'
+    - name: Singularity.Arc.sum_mul_sum_eq_sum_finProd
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): a product of two sums of products is the sum over the pairs, numbered by Fin (m * m''), of the products.'
+    - name: Singularity.Arc.CurveSetting.transportBase
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): the base ring R0, the subring of P generated by K'' and eta(K).'
+    - name: Singularity.Arc.CurveSetting.coe_mem_transportBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): K'' lies in the base ring.'
+    - name: Singularity.Arc.CurveSetting.eta_mem_transportBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): eta(K) lies in the base ring.'
+    - name: Singularity.Arc.CurveSetting.baseSum
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): the sum sum_beta kappa_beta eta(g_beta) of a representation.'
+    - name: Singularity.Arc.CurveSetting.baseSum_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): the sum of an appended representation is the sum of the sums.'
+    - name: Singularity.Arc.CurveSetting.baseSum_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): negating the kappa_beta negates the sum.'
+    - name: Singularity.Arc.CurveSetting.baseSum_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): the representation by pairs of products has the product of the sums as its sum.'
+    - name: Singularity.Arc.CurveSetting.exists_sum_of_mem_transportBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): every element of the base ring is a finite sum sum_beta kappa_beta eta(g_beta) with kappa_beta in K'' and g_beta in K.'
+    - name: Singularity.Arc.CurveSetting.exists_baseRep
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): every element of the base ring has a representation.'
+    - name: Singularity.Arc.CurveSetting.baseRep
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): a chosen representation of an element of the base ring.'
+    - name: Singularity.Arc.CurveSetting.baseSum_baseRep
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): the chosen representation has the element as its sum.'
+    - name: Singularity.Arc.CurveSetting.transportSum
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): the sum sum_beta x''(kappa_beta) h(x(eta(g_beta))) of a representation, with x'' the point on K'' at delta''.'
+    - name: Singularity.Arc.CurveSetting.transportSum_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): the transported sum of an appended representation is the sum of the transported sums.'
+    - name: Singularity.Arc.CurveSetting.transportSum_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): negating the kappa_beta negates the transported sum.'
+    - name: Singularity.Arc.CurveSetting.transportSum_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): the representation by pairs of products has the product of the transported sums as its transported sum.'
+    - name: Singularity.Arc.GenericFrameSetting.valuation_transportSum_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): the representation bound: for an isometry h with an induced pair (tau, sigma), a point x bounded and close to the inclusion and delta'' in the open unit polydisc with sigma(delta'') = h(x(u) - u), |sum_beta x''(kappa_beta) h(x(eta(g_beta)))| <= |sum_beta kappa_beta eta(g_beta)|.'
+    - name: Singularity.Arc.GenericFrameSetting.transportSum_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): two representations of the same element of the base ring have the same transported sum.'
+    - name: Singularity.Arc.GenericFrameSetting.transportR0
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): the transport on the base ring, the ring map R0 -> P taking sum_beta kappa_beta eta(g_beta) to sum_beta x''(kappa_beta) h(x(eta(g_beta))).'
+    - name: Singularity.Arc.GenericFrameSetting.transportR0_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): the transport on the base ring is given by any representation.'
+    - name: Singularity.Arc.GenericFrameSetting.valuation_transportR0_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): the transport on the base ring does not increase absolute values.'
+    - name: Singularity.Arc.GenericFrameSetting.transportR0_K'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): the transport on the base ring is the point on K'' on K''.'
+    - name: Singularity.Arc.GenericFrameSetting.transportR0_eta
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, transports, part 4 (C4-7): the transport on the base ring is h o x on eta(K).'
     - name: Singularity.Charts.pointFun
       kind: definition
       status: proved
@@ -112673,7 +112833,7 @@ status:
     - name: Singularity.Charts.IsStartData
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii a). The output of Θ1 for a datum D: a formal flow F of positive radius; new variables u, Gauss over K(a) with radii r(F), c, c, where 0 < c < 1 and no positive power of c is an integer power of r(F); the start family at u₀ a₀; a flat start datum D₁ of corank at most that of D, whose flows include φ(u₀ a₀) and extensions of the flows of D fixing u; and a coefficient base. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). The output of Θ1 for a datum D: a formal flow F of positive radius; new variables u, Gauss over K(a) with radii r(F), c, c, where 0 < c < 1 and no positive power of c is an integer power of r(F); the start family at u₀ a₀; a flat start datum D₁ of corank at most that of D, whose flows include φ(u₀ a₀) and extensions of the flows of D fixing u; and a coefficient base; F is the translation along a non-monomial coordinate of a regular local chart, with the additive law (item Θ0-ii, the start-flow amendment); the chart of the start family is a regular local chart of K, and the radius of F is below its cap (item Θ0-ii, the axis amendment). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.StartFamilyStep
       kind: definition
       status: proved
@@ -112689,7 +112849,7 @@ status:
     - name: Singularity.Charts.IsNormalActionθ
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Lemma L1 in the correspondence form: an action Θ with inverse Θi on the points of L by e parameters, up to ϑ-nearness, near the identity at 0, fixing k, graded trivial on the unit polydisc, with values in the closure of L(a)(s), fixing a semi-invariant w, and normalized by every letter along the zeros of a twist system; equivariance and graded triviality are for automorphisms that fix a, and every a-compatible point is moved (item Θ0-ii, the a-compatible amendment). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Lemma L1 in the correspondence form: an action Θ with inverse Θi on the points of L by e parameters, up to ϑ-nearness, near the identity at 0, fixing k, graded trivial on the unit polydisc, with values in the closure of L(a)(s), fixing a semi-invariant w, and normalized by every letter along the zeros of a twist system; equivariance and graded triviality are for automorphisms that fix a, and every a-compatible point is moved (item Θ0-ii, the a-compatible amendment); nearby parameters, near identity flows and letters move each non-zero value by less than its absolute value (item Θ0-ii, the strict-closeness amendment). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.NormalActionStep
       kind: definition
       status: proved
@@ -112806,6 +112966,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2c, c4). A finite connected subgroup is trivial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_henselRoot_of_etale
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ5-1). Statement C, route Θ, unit ball equality and primitive Hensel root: for an étale R-algebra E and a ring hom chi from E to Omega extending iota on R with |chi| at most 1, there are a monic P, a g over R and theta = chi(e0)/chi(u) with |chi(u)| = 1, P(theta) = 0, |P''(theta)| = 1 and |g(theta)| = 1, such that each chi(e) times a power of g(theta) is a polynomial in theta over iota(R). Proof by a standard étale presentation at the prime chi^-1 of the open unit ball (Stacks 00UE). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsHenselClosed.map_mem_of_etale
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ5-1). Statement C, route Θ, unit ball equality: if S is Hensel closed, iota(R) lies in S, E is étale over R and chi from E to Omega extends iota with |chi| at most 1 and every chi(e) within distance less than 1 of S, then every chi(e) lies in S. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.frobeniusColon
       kind: definition
       status: proved
@@ -113150,3 +113318,139 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.2, P4 for G(A) (Proposition 11.4.1): Criterion A: the Taylor radius relation follows from the expansion of the ball condition in derivative norms when the derivative ideals are generated by monomials and every c_nm is principal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.coeff_residueForm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3 (local p-basis and tube): the coefficient at d of the form of q is the sum over the support of q of q_alpha times the coefficient at d of the product of F_i^(alpha_i) G_i^(D - alpha_i). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.map_residueForm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3 (local p-basis and tube): a change of coefficients along a ring hom maps the form of q for the families F, G to the same sum with the coefficients of q and the series F_i, G_i mapped. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.HomResidueIndep.rename
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3 (local p-basis and tube): residue independence survives a renaming of the variables along an embedding, since the renaming commutes with the form and keeps each coefficient at the image monomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.HomResidueIndep.of_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3 (local p-basis and tube): residue independence depends only on the series modulo the maximal ideal: if all coefficients of F'' - F and G'' - G lie in the maximal ideal, independence of (F, G) gives independence of (F'', G''). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.HomResidueIndep.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3 (local p-basis and tube): residue independence survives a local homomorphism of local rings. A linear form on the residue field of the target over that of the source, not vanishing at the residue of a unit coefficient of q, turns q into a polynomial over the source with a unit coefficient, whose form controls a coefficient of the new form. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.HomResidueIndep.map_rename
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3 (local p-basis and tube): persistence, residue independence survives a local homomorphism of local rings followed by a renaming of the variables along an embedding. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_mem_span_singleton_eq_of_span_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (fixed generators of the powers of the boundary): in a local ring, if a principal ideal (a) with a a nonzerodivisor is generated by a finite set, then one member of the set generates it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exp_neg_natCast_ne_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (fixed generators of the powers of the boundary): exp(-N) is not 1 for N at least 1, so a flow of radius 1 has no positive level. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FixesBoundaryPow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (fixed generators of the powers of the boundary): a link frame fixes the powers of its boundary if at every point z and every level N at least 1 some homogeneous germ T generates the N-th power of the boundary at z and is fixed by every flow of the chain of radius exp(-N). Flows of radius 1 are not constrained. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_homogeneous_boundary_generator
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (fixed generators of the powers of the boundary): every link frame has, at every point, a germ generating the boundary whose image in the function field is homogeneous. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FixesBoundaryPow.flow_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (fixed generators of the powers of the boundary): under the condition, the homogeneous generator of the N-th power of the boundary is fixed by every flow that is integral of level N, since such a flow has radius exp(-N). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fixesBoundaryPow_of_generator
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (fixed generators of the powers of the boundary): if at every point a homogeneous generator a of the boundary is fixed by every flow of radius exp(-N), N at least 1, then the frame fixes the powers of its boundary, with T = a^N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fixesBoundaryPow_of_forall_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (fixed generators of the powers of the boundary): a frame with no flow of radius exp(-N), N at least 1, fixes the powers of its boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fixesBoundaryPow_of_isTrivial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (fixed generators of the powers of the boundary): a trivial frame fixes the powers of its boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FixesBoundaryPow.of_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (fixed generators of the powers of the boundary): transport along a morphism h and a map of function fields extending the maps of local rings, with the boundary of the new frame the pullback and homogeneous elements carried to homogeneous elements: if every new flow of radius exp(-N) fixes the image of every old witness at level N, the new frame fixes the powers of its boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FixesBoundaryPow.of_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (fixed generators of the powers of the boundary): transport to a frame whose chain is the old chain carried with the same radii followed by new flows, each new flow of radius exp(-N), N at least 1, fixing the image of every old witness at level N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FixesBoundaryPow.of_ballFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (fixed generators of the powers of the boundary): transport to a frame whose chain is the old chain carried with the same radii followed by flows of radius 1, which are not constrained. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsRingPBasis.sumElim_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, piece R6 of item 4 over the region frame: if t_1, ..., t_n are algebraically independent over K and generate L over K, then for a finite p-basis x of K the family (t, x) is a p-basis of L. This is Theorem 3.2.4(a) of the handbook (isPBasis_union_of_algebraicIndependent) for finite families. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.fixesBoundaryPow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5b (fixed generators of the powers of the boundary on the constructed frames): if a frame fixes the powers of its boundary then so does each of its cube frames: the old flows are carried and the translations fix the image of the old function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fixesBoundaryPow_restrictOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5b (fixed generators of the powers of the boundary on the constructed frames): if a frame fixes the powers of its boundary then so does its restriction to a torus stable open set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fixesBoundaryPow_blowupFrameOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5b (fixed generators of the powers of the boundary on the constructed frames): if a frame fixes the powers of its boundary then so does the frame on a normalized blowup along a stable ideal, for any cover by graded charts. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fixesBoundaryPow_blowupFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5b (fixed generators of the powers of the boundary on the constructed frames): if a frame fixes the powers of its boundary then so does the frame on a normalized blowup along a stable ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fixesBoundaryPow_roundFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5b (fixed generators of the powers of the boundary on the constructed frames): if a frame fixes the powers of its boundary, and when r = exp(-N) with N at least 1 the flow theta fixes every homogeneous generator of the N-th power of the boundary that the old flows of radius exp(-N) fix, then the round frame A(theta, r) fixes the powers of its boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fixesBoundaryPow_roundFrame_of_radius_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5b (fixed generators of the powers of the boundary on the constructed frames): if a frame fixes the powers of its boundary then so does the round frame A(theta, 1), with no condition on theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.isContractiveFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E2) of the plan for the proof of Statement F. Virtual coordinates over eta are a contractive fibre over k: constant terms eta, coefficients at most the absolute value, and constant on k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.exists_subst_eq_of_isContractiveFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E2) of the plan for the proof of Statement F. In characteristic p, with F of relative p-degree at most n over k, every contractive fibre over a subfield B, in an isometric extension Q of P and in any number of variables, is a substitution of the virtual coordinates mapped to Q by integral series without constant terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.det_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E2) of the plan for the proof of Statement F. For a separating transcendence basis y of F over k with n members, the matrix of the coefficients of X_b in the virtual coordinates of y_a has nonzero determinant: the p-basis derivations dual to y give a left inverse of its transpose. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.isUniversalFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E2) of the plan for the proof of Statement F. In characteristic p, with F of relative p-degree at most n over k and a separating transcendence basis y with n members, virtual coordinates are a universal fibre over k for y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.coeff_mul_pow_lt_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-R, route E1 of Statement C). The strict bound passes to quotients: if b f = a with b and f nonzero, and the Hasse-Schmidt coefficients of a and b of order m ≥ 1 satisfy v(θ_m x) Λ^m < v(x), then so do those of f. The proof is strong induction on m through the Leibniz formula. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_seriesCoeff_aeval_mul_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-R, route E1 of Statement C). For a Gauss tuple u over L and an extension α′ of α that fixes u, if α satisfies the strict bound at s on L then α′ satisfies it on every nonzero polynomial P(u), since the Gauss norm is a maximum over the finitely many terms of P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNormNonincreasingAt.absVal_seriesCoeff_mul_lt_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-R, route E1 of Statement C). If α is norm-nonincreasing at s but not tight there, then its extension α′ to L(u) that fixes the Gauss tuple u satisfies |coeff_e α′(f)| s^e < |f| for every nonzero f and every e ≥ 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNormNonincreasingAt.not_isTightAt_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-R, route E1 of Statement C). Tightness does not appear on extension: if α is norm-nonincreasing but not tight at s, its extension to L(u) fixing the Gauss tuple u is not tight at s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsFlatSolution.lt_c_of_visible
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-R, route E1 of Statement C). A flat solution in which a translation α_l is visible, with α_l norm-nonincreasing but not tight at ρ, has ρ < c, where c is the radius of the new variable of α_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsSolution.lt_c_of_lt_cap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-R, route E1 of Statement C). A solution whose radius at the new variable of α_l is below the cap has ρ < c whenever α_l is norm-nonincreasing but not tight at ρ. Axioms: propext, Classical.choice, Quot.sound.'
