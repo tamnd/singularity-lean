@@ -104313,6 +104313,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). A Gauss tuple w of radii r over L stays a Gauss tuple of radii r over the image of the push at the boundary along u = w^μ, for μ ≠ 0 and r^μ < 1 at most the radius of the flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.aeval_monomial_mem_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). A monomial w^μ lies in M(w) for every intermediate field M. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.image_adjoinTuple_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). An automorphism of Ω that agrees with a k-embedding Q on L and fixes w maps L(w) onto Q(L)(w). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.henselization_adjoinTuple_boundaryPush
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). For u = w^μ the push at the boundary keeps the henselization: L(w)^h = Q_u(L)(w)^h, by the Hensel push inclusions L ⊆ Q_u(L)(u)^h and Q_u(L) ⊆ L(u)^h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.exists_boundaryFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). The flow at the boundary: an isometric automorphism of Ω fixing k and w, equal to the push at the boundary Q_u on L, that maps L(w)^h onto itself, for u = w^μ Gauss of radius c < 1 at most the radius. No perfect ground field is needed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.exists_boundaryFlow_isGenericFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). With w = (x, a), the flow at the boundary is a generic flow over (L(x), a) for every class G holding the identity and closed under composing with isometric automorphisms fixing k. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.exists_absVal_realize_eq
       kind: theorem
       status: proved
