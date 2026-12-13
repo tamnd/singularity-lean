@@ -100130,6 +100130,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: `res_eq_of_smul_eq` in Singularity/Charts/Proof/Words/MoveSystem.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.of_range_subset_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Products of generic conjugate loops: exchange of generic tuples: a generic tuple over `B` in the closure of `B` and a tuple with no more entries makes that tuple generic over `B`, with the same closure over `B`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_eq_mul_inv_of_mem_genericConjugateLoops
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Products of generic conjugate loops: when the moves `(i, true)` compose as a group law, a generic conjugate loop over a set of finite rank is a quotient of two generic conjugate loops over it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.Stab.smul_grade
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Products of generic conjugate loops: an element of the stabilizer of `y₀` fixes the graded data of `y₀`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.permExtendHom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Products of generic conjugate loops: a permutation of the fibre through `y₀` in the finite-rank-support group, extended by the identity off the fibre, as a group homomorphism. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.permExtendHom_apply_of_grade_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Products of generic conjugate loops: the extension acts on the fibre as the permutation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.permExtendHom_apply_of_grade_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Products of generic conjugate loops: the extension is the identity off the fibre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.permExtendHom_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Products of generic conjugate loops: the extension is injective. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.permExtendHom_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Products of generic conjugate loops: the extension turns the action of the stabilizer of `y₀` into conjugation. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.IsLegal.move
       kind: theorem
       status: proved
