@@ -81,7 +81,8 @@ end Arc
 namespace Hull.OrthonormalFlagFrame
 
 variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k P] {p : ℕ}
-  {w : Valuation P ℝ≥0} {η : K →ₐ[k] P} {n n' j : ℕ} {T : TangentSetting p w η n n' j}
+  [ExpChar P p] {w : Valuation P ℝ≥0} {η : K →ₐ[k] P} {n n' j : ℕ}
+  {T : TangentSetting p w η n n' j}
 
 /-- The ratio of two diagonal entries of the matrix of an orthonormal flag frame lies in `P₀`. -/
 theorem diag_div_diag_mem (F : OrthonormalFlagFrame T) (a b : Fin F.M) :
