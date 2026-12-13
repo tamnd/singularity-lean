@@ -6483,6 +6483,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a separably closed field is infinite: over a finite field with q elements the polynomial X^q - X - 1 is separable and has no root.'
+    - name: Singularity.eq_zero_of_sum_prod_mul_pow_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-6 of the canonical subgroup: if the monomials u^alpha with exponents below p are linearly independent over K^p, then a sum of u^alpha a_alpha^p is zero only when every a_alpha is zero.'
+    - name: Singularity.IsAbsolutePBasis.exists_eq_sum_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-6 of the canonical subgroup: every element of K is a sum of u^alpha a_alpha^p for an absolute p-basis u.'
+    - name: Singularity.isAbsolutePBasis_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-6 of the canonical subgroup: a family u is an absolute p-basis when sums of u^alpha a_alpha^p vanish only for a = 0 and every element of K is such a sum.'
+    - name: Singularity.IsAbsolutePBasis.algebraMap_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-6 of the canonical subgroup: a finite absolute p-basis of K stays an absolute p-basis in a separable algebraic extension of K.'
+    - name: Singularity.Wound.isSeparableHom_of_isAbsolutePBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-6 of the canonical subgroup: a ring map T from kappa to E is separable when u is a finite absolute p-basis of kappa and the monomials of T(u) are linearly independent over E^p.'
+    - name: Singularity.Wound.exists_isSeparableHom_separableClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-6 of the canonical subgroup: a ring map from kappa to E that sends a finite absolute p-basis of kappa to an absolute p-basis of E extends to a separable ring map of the separable closures.'
     - name: Singularity.Wound.coeffMatrix
       kind: definition
       status: proved
