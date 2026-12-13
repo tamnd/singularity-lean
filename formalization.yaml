@@ -113302,6 +113302,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). With the model A[z] and the set pinΨ, the pinned datum is a pin shape of D with the unmarked translations in increasing order, once its flows extend those of D and fix z and its torus flows act on z as a pin shape requires. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_sub_aeval_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2b). Two automorphisms of Omega that fix a Gauss tuple z over L and are theta-near on L are theta-near at every P(z), P a polynomial over L. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_sub_le_of_mem_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2b). Two isometric automorphisms of Omega that fix a Gauss tuple z over L and are theta-near on L are theta-near on L(z). A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HasGroupLaw.adjoinTuple_of_eqOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2b). A group law of g over (L, a) passes to an isometric automorphism that agrees with g on L and fixes a Gauss tuple z over L, over (L(z), a), with the same constants. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.exists_pinFlows
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2b). In the model, for a class G of isometric automorphisms that holds the identity and is closed under composition with isometric automorphisms fixing k: the flows of D extended to K(z) fixing z and one torus flow per z_i over K, all generic flows with a group law over (K(z), a), with a torus flow for each entry of (T, z) over K0. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.exists_isFlatDatum_pinExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2b). Under the hypotheses of exists_pinFlows, if K(z) is full, the pinned datum with these flows, the model A[z] and the set pinΨ is a datum of C flat and a pin shape of D. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ChainDom
       kind: definition
       status: proved
