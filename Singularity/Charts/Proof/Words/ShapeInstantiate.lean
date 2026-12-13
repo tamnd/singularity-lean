@@ -48,9 +48,9 @@ def shapeInv (sh : List (ShapeLetter I J)) : List (ShapeLetter I J) :=
 def ShapeLetter.reindex (f : J → J') : ShapeLetter I J → ShapeLetter I J' :=
   Sum.map (fun p => (p.1, f p.2)) id
 
-/-- The shape of a conjugating word: the moves `ℓ j` at the block constants `f j`. -/
-def blockWord (ℓ : Fin r → I × Bool) (f : Fin r → J) : List (ShapeLetter I J) :=
-  List.ofFn fun j => .inl (ℓ j, f j)
+/-- The shape of a conjugating word: the moves `ℓ k` at the block constants `c k`. -/
+def blockWord (ℓ : Fin r → I × Bool) (c : Fin r → J) : List (ShapeLetter I J) :=
+  List.ofFn fun k => .inl (ℓ k, c k)
 
 /-- The conjugate shape `C ⬝ sh ⬝ C⁻¹`, where `C` is the conjugating word of the moves `ℓ` at the
 new block constants `Sum.inl`, and `sh` keeps its block constants under `Sum.inr`. -/
@@ -81,7 +81,7 @@ theorem instantiate_inv (α : J → Fin N → κ) (s : κ) (t : ShapeLetter I J)
   · cases b <;> simp [instantiate, ShapeLetter.inv, Letter.inv]
 
 theorem map_instantiate_shapeInv (α : J → Fin N → κ) (s : κ) (sh : List (ShapeLetter I J)) :
-    (shapeInv sh).map (instantiate α s) = wordInv (sh.map (instantiate α s)) := by
+    List.map (instantiate α s) (shapeInv sh) = wordInv (List.map (instantiate α s) sh) := by
   simp [shapeInv, wordInv, List.map_reverse, Function.comp_def, instantiate_inv]
 
 theorem map_instantiate_reindex (α : J' → Fin N → κ) (s : κ) (f : J → J')
@@ -89,20 +89,22 @@ theorem map_instantiate_reindex (α : J' → Fin N → κ) (s : κ) (f : J → J
     (sh.map (ShapeLetter.reindex f)).map (instantiate α s) =
       sh.map (instantiate (fun j => α (f j)) s) := by
   rw [List.map_map]
-  congr 1
-  funext t
-  rcases t with ⟨l, j⟩ | b <;> rfl
+  refine List.map_congr_left fun t _ => ?_
+  obtain ⟨⟨_, _⟩, _⟩ | _ := t <;> rfl
 
 theorem map_instantiate_blockWord (α : J → Fin N → κ) (s : κ) (ℓ : Fin r → I × Bool)
-    (f : Fin r → J) :
-    (blockWord ℓ f).map (instantiate α s) = conjugatingWord ℓ fun j => α (f j) := by
-  simp [blockWord, conjugatingWord, List.map_ofFn, Function.comp_def, instantiate]
+    (c : Fin r → J) :
+    List.map (instantiate α s) (blockWord ℓ c) = conjugatingWord ℓ fun k => α (c k) := by
+  unfold blockWord conjugatingWord
+  rw [List.map_ofFn]
+  rfl
 
 theorem map_instantiate_conjugateShape (α : Fin r ⊕ J → Fin N → κ) (s : κ)
     (ℓ : Fin r → I × Bool) (sh : List (ShapeLetter I J)) :
-    (conjugateShape ℓ sh).map (instantiate α s) = conjugatingWord ℓ (fun j => α (.inl j)) ++
-      (sh.map (instantiate (fun j => α (.inr j)) s) ++
-        wordInv (conjugatingWord ℓ fun j => α (.inl j))) := by
+    List.map (instantiate α s) (conjugateShape ℓ sh) =
+      conjugatingWord ℓ (fun k => α (.inl k)) ++
+        (List.map (instantiate (fun k => α (.inr k)) s) sh ++
+          wordInv (conjugatingWord ℓ fun k => α (.inl k))) := by
   simp only [conjugateShape, List.map_append, map_instantiate_shapeInv, map_instantiate_reindex,
     map_instantiate_blockWord]
 
@@ -111,11 +113,14 @@ end Instantiate
 theorem blockCoordinateRange_sum (α : J ⊕ J' → Fin N → κ) :
     blockCoordinateRange α = blockCoordinateRange (fun j => α (.inl j)) ∪
       blockCoordinateRange fun j => α (.inr j) := by
-  apply subset_antisymm
-  · rintro _ ⟨⟨j | j, m⟩, rfl⟩
-    exacts [.inl ⟨(j, m), rfl⟩, .inr ⟨(j, m), rfl⟩]
-  · rintro _ (⟨⟨j, m⟩, rfl⟩ | ⟨⟨j, m⟩, rfl⟩)
-    exacts [⟨(.inl j, m), rfl⟩, ⟨(.inr j, m), rfl⟩]
+  ext z
+  constructor
+  · rintro ⟨⟨k | k, n⟩, rfl⟩
+    · exact Or.inl ⟨(k, n), rfl⟩
+    · exact Or.inr ⟨(k, n), rfl⟩
+  · rintro (⟨⟨k, n⟩, rfl⟩ | ⟨⟨k, n⟩, rfl⟩)
+    · exact ⟨(Sum.inl k, n), rfl⟩
+    · exact ⟨(Sum.inr k, n), rfl⟩
 
 section Family
 
@@ -135,7 +140,7 @@ theorem isGenericFamilyOver_sum_iff {α : J ⊕ J' → Fin N → κ} :
 
 theorem IsGenericFamilyOver.comp {α : J' → Fin N → κ} (h : IsGenericFamilyOver F B α) {f : J → J'}
     (hf : Function.Injective f) : IsGenericFamilyOver F B fun j => α (f j) :=
-  AlgebraicIndependent.comp h (Prod.map f id) (hf.prodMap Function.injective_id)
+  AlgebraicIndependent.comp h (Prod.map f id) (hf.prodMap fun _ _ e => e)
 
 end Family
 
