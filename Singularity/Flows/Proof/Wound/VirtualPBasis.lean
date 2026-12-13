@@ -68,6 +68,7 @@ theorem span_range_linearCoeff_eq_top [Fact p.Prime] (hΦ : IsVirtualCoordinates
       ∑ s, a s • fun i : Fin n => coeff (Finsupp.single i 1) (Φ (h s)) := by
     funext i
     have hi := hsum (Finsupp.single i 1) fun l => by
+      have := hp.two_le
       rw [pow_one, Finsupp.single_apply]
       split_ifs <;> omega
     rw [map_sum, coeff_X] at hi
@@ -84,7 +85,7 @@ theorem span_range_linearCoeff_eq_top [Fact p.Prime] (hΦ : IsVirtualCoordinates
 /-- **An invertible linear part gives a `p`-basis over `k`.** If the matrix of the coefficients of
 `X_b` in the `Φ(z_a)` has nonzero determinant, then the `z_a` are distinct and form a `p`-basis of
 `F` over `k`. -/
-theorem isPBasis_image_of_det_ne_zero [Fact p.Prime] [CharP P p]
+theorem isPBasis_image_of_det_ne_zero [Fact p.Prime] [CharP P p] [DecidableEq F]
     (hΦ : IsVirtualCoordinates p w η Φ) (hdeg : PDegreeLE k F p n) {z : Fin n → F}
     (hz : (Matrix.of fun a b => coeff (Finsupp.single b 1) (Φ (z a))).det ≠ 0) :
     Function.Injective z ∧ IsPBasis k p (Finset.univ.image z) := by
@@ -116,7 +117,10 @@ theorem isPBasis_image_of_det_ne_zero [Fact p.Prime] [CharP P p]
   obtain ⟨m, hm⟩ : ∃ m, p = m + 1 := ⟨p - 1, (Nat.sub_add_cancel hp.one_lt.le).symm⟩
   have hP : ∀ b (g : F), coeff (Finsupp.single b 1) (Φ (g ^ p)) = 0 := by
     intro b g
-    have h0 : ((m : P) + 1) = 0 := by rw [← Nat.cast_succ, ← hm, CharP.cast_eq_zero]
+    have h0 : ((m + 1 : ℕ) : P) = 0 := by
+      rw [← hm]
+      exact CharP.cast_eq_zero P p
+    push_cast at h0
     rw [hm, hpow, h0, zero_mul, zero_mul]
   -- the derivations `E_c` dual to `z`
   let G := (Matrix.of fun a b => coeff (Finsupp.single b 1) (Φ (z a)))⁻¹
@@ -215,6 +219,8 @@ theorem isAbsolutePBasis_of_det_ne_zero [Fact p.Prime] [CharP F p] [CharP P p] [
     ⟨fun a b hab => hinj (congrArg Subtype.val hab), fun x => by
       obtain ⟨a, -, ha⟩ := Finset.mem_image.1 x.2
       exact ⟨a, Subtype.ext ha⟩⟩
+  have hze : ((↑) : Finset.univ.image z → F) ∘ e = z := funext fun _ => rfl
+  rw [← hze]
   exact h.comp_equiv e
 
 end IsVirtualCoordinates
