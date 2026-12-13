@@ -108453,6 +108453,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), items R1(a) to R1(d), node: Statement C). Volume 10, Section 21.3, discharge of (H0) by re-centring: independent axes over E of finite transcendence degree can be re-centred, one tight axis at a time, so that every axis is non-tight or has witness 0, without changing E(z)^alg or any non-tight axis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_root_absVal_sub_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, separable re-centring of the tight axes, node: Statement C). Volume 10, Section 21.3, a monic polynomial g of degree d >= 1 over Omega has a root rho with |a - rho|^d <= |g(a)|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isClosest_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, separable re-centring of the tight axes, node: Statement C). Volume 10, Section 21.3, if K has an element pi with 0 < |pi| < 1, a closest point of K^alg to w not in K^alg can be taken separable over K, as a root of mu + pi^n X for the minimal polynomial mu of a closest point and a suitable n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.not_forall_distance_lt_of_trivial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, separable re-centring of the tight axes, node: Statement C). Volume 10, Section 21.3, no element of Omega is non-tight over a trivially valued subfield. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_lt_one_of_isNonTightAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, separable re-centring of the tight axes, node: Statement C). Volume 10, Section 21.3, with a non-tight axis z_m and a closest point of F_j to z_j, j != m, the field E(z_l : l != j) has an element pi with 0 < |pi| < 1, by R0(a) and the trivially valued case. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isSeparable_of_forall_mem_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, separable re-centring of the tight axes, node: Statement C). Volume 10, Section 21.3, separability is transitive along subfields of Omega: if every element of F_1 is separable over F_2, every element separable over F_1 is separable over F_2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isSeparable_adjoinTuple_update_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, separable re-centring of the tight axes, node: Statement C). Volume 10, Section 21.3, replacing z_j by z_j - b with b separable over E(z_l : l != j) keeps separability: every element separable over E(z) is separable over the new E(z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_recentred_axes_sep
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, separable re-centring of the tight axes, node: Statement C). Volume 10, Section 21.3, separable re-centring: when some axis is non-tight, the axes can be re-centred as in exists_recentred_axes so that every original axis z_i is separable over E(z''), and so over L_n(z_n) with L_n = E(z''_l : l != n) for every non-tight axis z_n. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsExchangeCore
       kind: structure
       status: proved
