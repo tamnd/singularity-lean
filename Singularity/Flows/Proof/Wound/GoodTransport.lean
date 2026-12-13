@@ -28,7 +28,7 @@ namespace Singularity
 variable {K K' : Type*} [Field K] [Field K'] {v : Valuation K ℝ≥0} {v' : Valuation K' ℝ≥0}
 
 /-- The ring map `g ↦ σ⁻¹(θ'(σ g))` of `K` to `K⟦X⟧`, with `σ⁻¹` applied to the coefficients. -/
-def flowComap (σ : K ≃+* K') (θ' : K' →+* K'⟦X⟧) : K →+* K⟦X⟧ :=
+noncomputable def flowComap (σ : K ≃+* K') (θ' : K' →+* K'⟦X⟧) : K →+* K⟦X⟧ :=
   ((PowerSeries.map (σ.symm : K' →+* K)).comp θ').comp (σ : K →+* K')
 
 /-- The coefficients of `flowComap σ θ'` are those of `θ'` moved back by `σ⁻¹`. -/
