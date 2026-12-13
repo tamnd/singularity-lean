@@ -183,7 +183,7 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
       absVal (g (Θ P s f) - Θ (g.toRingHom.comp P) s f) < absVal (Θ (g.toRingHom.comp P) s f)
   /-- The action fixes `w`. -/
   fixes_w : ∀ P s, Θ P s w = P w
-  /-- Every letter strictly normalizes the action along the zeros of a twist system. -/
+  /-- Every letter strictly normalizes the action along the zeros of a twist system. The strict form only says that `P'` and `Θ P₁ (z ∘ inl)` have the same leading terms, so it holds for every `ψ`. The documented upgrade, to be adopted when a consumer of the action needs the content of the twist system, is the radius form: if `|ψ_l(z)| ≤ ϑ` for every `l`, then `P'` is `ϑ`-near `Θ P₁ (z ∘ inl)`. -/
   normal : ∀ g ∈ letters, ∃ ψ, IsTwistSystem p e D (henselization (adjoinTuple L a)) ψ ∧
     ∀ z : Fin e ⊕ Fin e → Ω, (∀ i, absVal (z i) ≤ 1) →
       (∀ l, absVal (MvPolynomial.eval z (ψ l)) < 1) →
