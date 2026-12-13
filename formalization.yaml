@@ -109457,6 +109457,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC4b-ii). The dictionary step along a key link P to Q of monic polynomials over L: for a monomial chart C prime of L(x) with y_j0 = P(x) / m, adapted digits of Q along P and the residue bound for deg P, the value Q(x) has a level expansion in C prime at y_j0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelStepData.exists_absVal_sub_eval_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iv). Residues of a level step: every f in the ring of the level step chart is within less than 1 of q(w) for some q over the ring of C of degree below deg h, where w = y_j0^N / z^nu. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HasResidueBound.step
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iv). The residue bound across one level step: if C has the residue bound d, with y_j0 = P(x) / m for a nonzero monomial m and P over L of degree at most d, then the level step chart with N at least 1 has the residue bound N deg h d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HasResidueBound.refine
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iv). Toric refinements keep the residue bound: if C has the residue bound d, so does every toric refinement of C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hasResidueBound_shiftY_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iv). Shifts keep the residue bound: a shift of y_j0 changes neither the ring nor the monomials of the chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HasResidueBound.levelStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iv). The residue bound for the next chart: if C has the residue bound d, with y_j0 = P(x) / m for a nonzero monomial m and P over L of degree at most d, then any toric refinement of the level step chart with N at least 1, shifted at y_j0, has the residue bound N deg h d. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ChainDom
       kind: definition
       status: proved
