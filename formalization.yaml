@@ -100558,6 +100558,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2e-2). Nilpotence of the generic conjugate subgroup: the generic conjugate subgroup is nilpotent when the connected subgroups are. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.AllMoves
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Invariance of the generic conjugate subgroup: a word with only move letters, no additive letter. No axioms.'
+    - name: Singularity.Words.allMoves_conjugatingWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Invariance of the generic conjugate subgroup: a conjugating word has only move letters. Axioms: propext.'
+    - name: Singularity.Words.AllMoves.wordInv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Invariance of the generic conjugate subgroup: the inverse of a word with only move letters has only move letters. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.allMoves_conjugateWord_inl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Invariance of the generic conjugate subgroup: the conjugate word of a move letter has only move letters. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.genericConjugateSubgroup_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Invariance of the generic conjugate subgroup: the generic conjugate subgroup grows with the set of moves. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.permConj_mem_genericConjugateSubgroup_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Invariance of the generic conjugate subgroup: the group moves generic conjugate subgroups: conjugation by the action of `g` sends the subgroup at `x` into the subgroup at `g • x`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.mem_genericConjugateSubgroup_iff_permConj_mem_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Invariance of the generic conjugate subgroup: a permutation lies in the generic conjugate subgroup at `x` exactly when its conjugate by the action of `g` lies in the one at `g • x`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.inv_mul_mul_mem_genericConjugateSubgroup_nil
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Invariance of the generic conjugate subgroup: conjugating by a permutation that agrees with the identity on the fibre keeps the generic conjugate subgroup. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.inv_mul_mul_mem_genericConjugateSubgroup_move
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Invariance of the generic conjugate subgroup: conjugating by the run of one legal move keeps the generic conjugate subgroup, when the moves in `T` keep the graded data and compose. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.inv_mul_mul_mem_genericConjugateSubgroup_of_isLegalWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Invariance of the generic conjugate subgroup: conjugating by the run of a legal word of moves keeps the generic conjugate subgroup. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.mul_mul_inv_mem_genericConjugateSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Invariance of the generic conjugate subgroup: the generic conjugate subgroup of the moves in `T''` normalizes the one of the moves in `T`. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.coe_adjoin_subset_closure
       kind: theorem
       status: proved
