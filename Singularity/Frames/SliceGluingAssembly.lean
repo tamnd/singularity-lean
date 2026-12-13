@@ -161,15 +161,17 @@ theorem Restricts.exists_sliceGluing [Fact p.Prime] [CharP k p] (hk : IsFFiniteF
     controlsAt_of_isGoodAt_of_isBoundaryGen hk C (isGoodAt_of_controlsAt hsΞ)
       (C.isBoundaryGen_coordIdeal v)
   have sL := G.controlsAt_sup (w := wγ) as
-    ((G.controlsAt_mul_iff as (adm (hc.pow N)) (adm ((st hab).pow M))).2
-      ⟨(G.controlsAt_pow_iff as hN.ne').2 sc, (G.controlsAt_pow_iff as hM.ne').2 sab⟩)
-    ((G.controlsAt_pow_iff as hM.ne').2 sa)
+    ((G.controlsAt_mul_iff (w := wγ) as (adm (hc.pow N)) (adm ((st hab).pow M))).2
+      ⟨(G.controlsAt_pow_iff (w := wγ) as hN.ne').2 sc,
+        (G.controlsAt_pow_iff (w := wγ) as hM.ne').2 sab⟩)
+    ((G.controlsAt_pow_iff (w := wγ) as hM.ne').2 sa)
   have sK : C.ControlsAt p (s.comap q) (a.comap q * (a ⊔ b).comap q *
       (C.coordIdeal v ^ N * (a ⊔ b).comap q ^ M ⊔ a.comap q ^ M) * C.coordIdeal v)
       (hq.gaussLink w hσ₀ hσ₁) :=
-    (G.controlsAt_mul_iff as (adm hK₁) (adm hc)).2
-      ⟨(G.controlsAt_mul_iff as (adm ((st ha).mul (st hab))) (adm hL)).2
-        ⟨(G.controlsAt_mul_iff as (adm (st ha)) (adm (st hab))).2 ⟨sa, sab⟩, sL⟩, sc⟩
+    (G.controlsAt_mul_iff (w := wγ) as (adm hK₁) (adm hc)).2
+      ⟨(G.controlsAt_mul_iff (w := wγ) as (adm ((st ha).mul (st hab))) (adm hL)).2
+        ⟨(G.controlsAt_mul_iff (w := wγ) as (adm (st ha)) (adm (st hab))).2 ⟨sa, sab⟩, sL⟩,
+        sc⟩
   -- (W0) for `𝔟 c` at `γ` (P2c), and `q^* s ▷_γ 𝔟 c`.
   have hW0 := hq.classZeroAt_mul_of_isStepAt hk hκ hv hT hΞ hΞ'' (hK₁.mul hc) hl hs hsteps hγ
     (by rw [hq.restrictLink_gaussLink]; exact isGoodAt_of_controlsAt hsa)
