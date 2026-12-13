@@ -105,6 +105,7 @@ import Singularity.Frames.BlowupFrameChain
 import Singularity.Frames.BlowupFrameStable
 import Singularity.Frames.FixedBoundaryPow
 import Singularity.Frames.StableLogResolution
+import Singularity.Frames.StableLogLocus
 import Singularity.Frames.BadLocus
 import Singularity.Frames.FixedBoundaryPowFrames
 import Singularity.Frames.GradedDenominator
