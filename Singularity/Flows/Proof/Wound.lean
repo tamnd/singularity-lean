@@ -9,6 +9,7 @@ import Singularity.Flows.Proof.Wound.ArcExpansion
 import Singularity.Flows.Proof.Wound.ArtinSchreierDisc
 import Singularity.Flows.Proof.Wound.BaseBound
 import Singularity.Flows.Proof.Wound.Canonical
+import Singularity.Flows.Proof.Wound.CanonicalDescent
 import Singularity.Flows.Proof.Wound.CarriedDegree
 import Singularity.Flows.Proof.Wound.ClassFractions
 import Singularity.Flows.Proof.Wound.BoundedCurve
@@ -120,4 +121,6 @@ The substitution of a curve used for the lift of an additive curve in item F41, 
 The criterion of step SEP-Z of item F33 that the linear parts of a Taylor map detect orthonormal `p`-bases, that is, a family `z` with `|z_a| ≤ 1` whose matrix of coefficients of `Y_b` in `tay(z_a)` has a determinant of absolute value `1` is an orthonormal `p`-basis, with `p`-independence from derivations with an invertible matrix and the fact that a Taylor map is constant on a perfect subfield, is in `Proof/Wound/TaylorDeterminant.lean`.
 
 The canonical curves of item F41 (S9), one-parameter subgroups of the stabilizer of `J` with a pivot below the diagonal that are normalised by lower triangular twists carrying the image of `J` under one map to its image under another, with the twist on coefficients and as polynomials, are in `Proof/Wound/Canonical.lean`.
+
+The descent of canonical curves of item F41 (S9), that a non-wound set of polynomials of bounded degree over a field of characteristic p has a canonical curve over the field itself, found over the separable closure and descended by Galois invariance, normalised along every map that lifts to a separable map of separable closures and along every map that keeps an absolute p-basis absolute, is in `Proof/Wound/CanonicalDescent.lean`.
 -/

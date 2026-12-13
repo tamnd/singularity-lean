@@ -6955,6 +6955,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10b of the canonical subgroup: over a separably closed field, if a lower unitriangular curve through 1 other than 1 stabilizes J, then J has a canonical curve for the separable maps.'
+    - name: Singularity.Wound.spanMap_image_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the span of the image of an image of J is the span of the image of J under the composite.'
+    - name: Singularity.Wound.BoundedTotalDegree.image_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the image of a set of polynomials of bounded total degree under a ring map has bounded total degree.'
+    - name: Singularity.Wound.stabilizes_image_map_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a matrix stabilizes the image of the image of J exactly when it stabilizes the image of J under the composite.'
+    - name: Singularity.Wound.carries_image_map_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a matrix carries one image of the image of J to another exactly when it carries the images under the composites.'
+    - name: Singularity.Wound.exists_map_eq_of_coeff_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a polynomial matrix whose coefficients all lie in the range of a ring map is the image of a polynomial matrix.'
+    - name: Singularity.Wound.SepDesc
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the maps out of κ that lift to a separable map between the separable closures.'
+    - name: Singularity.Wound.exists_isCanonicalCurve_of_not_isWound
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a non-wound set of polynomials of bounded degree over a field of characteristic p has a canonical curve over the field itself, normalised along every map that lifts to a separable map of separable closures.'
+    - name: Singularity.Wound.exists_isCanonicalCurve_of_isAbsolutePBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): with an absolute p-basis, the canonical curve is normalised along every map that keeps the p-basis absolute.'
+    - name: Singularity.Wound.exists_isAdditiveCurve_of_not_isWound
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a non-wound set of polynomials of bounded degree has an additive curve other than 1 in its stabilizer, lower unitriangular with constant term 1.'
+    - name: Singularity.Wound.canonicalCurve
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the canonical curve of a set of bounded total degree that is not wound, a chosen canonical curve over the field for the maps that extend to a separable map of separable closures.'
+    - name: Singularity.Wound.canonicalPivot
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the pivot below the diagonal of the canonical curve.'
+    - name: Singularity.Wound.isCanonicalCurve_canonicalCurve
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the canonical curve is a canonical curve at its pivot for the maps that extend to a separable map of separable closures.'
+    - name: Singularity.Wound.isCanonicalCurve_canonicalCurve_of_isAbsolutePBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): with an absolute p-basis, the canonical curve is a canonical curve at its pivot for the maps that keep the p-basis absolute.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.charP_residueField
+      kind: instance
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the residue field of K'' of a tangent setting over a base field of characteristic p has characteristic p.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.canonicalCurve
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the canonical curve of an orthonormal flag frame that is not wound, the canonical curve of its reduced relations over the residue field of K''.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.canonicalPivot
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the pivot of the canonical curve of an orthonormal flag frame that is not wound.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.canonicalScale
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the canonical scale of an orthonormal flag frame that is not wound, the pivot ratio A_{l0 l0} / A_{a0 a0} of its triangular matrix at the pivot of the canonical curve.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.isCanonicalCurve_canonicalCurve
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): with an absolute p-basis of the residue field of K'', the canonical curve of a frame that is not wound is canonical at its pivot for the maps that keep the p-basis absolute.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
