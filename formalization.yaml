@@ -6687,6 +6687,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a specialisation keeps the degree bounds of the entries.'
+    - name: Singularity.Wound.HasLevel.eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a matrix of level at least m is 1.'
+    - name: Singularity.Wound.HasLevel.exists_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a matrix of level r at least 1 but not of level r + 1 has a nonzero entry on the r-th subdiagonal.'
+    - name: Singularity.Wound.HasLevel.exists_coeff_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a polynomial matrix of level at least 1 other than 1 has a nonzero coefficient off the diagonal.'
+    - name: Singularity.Wound.ne_one_of_coeff_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a polynomial matrix with a nonzero coefficient off the diagonal is not 1.'
+    - name: Singularity.Wound.CurveLevel
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the level data of the curves stabilizing J: the largest level r at least 1 of a nontrivial curve over kappa, the least degree d of the r-th subdiagonal at that level, a curve attaining both, and the bounds G1 (a curve of level r + 1 over a separable map is 1) and G2 (a curve of level r over a separable map whose r-th subdiagonal has degree below d is 1).'
+    - name: Singularity.Wound.exists_curveLevel
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): over a separably closed kappa of exponential characteristic p, for J of bounded total degree with a lower unitriangular curve other than 1 stabilizing J, the level data exist, with G1 and G2 over every separable map (step C1-8 of the canonical subgroup).'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
