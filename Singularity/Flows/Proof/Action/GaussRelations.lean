@@ -291,9 +291,10 @@ theorem mem_spanMap_reducedRelations {y : Fin F.M → S.A}
       (∑ β ∈ Q.support, subst G.base (Q.coeff β) * G.taylor (∏ a, y a ^ β a)) < 1)
     {Qb : MvPolynomial (Fin F.M) (MvPowerSeries (Fin S.j) (LargeField.ResidueField S.w))}
     (hQb : ∀ β, Qb.coeff β = LargeField.gaussReduce S.w (Q.coeff β)) :
-    Qb ∈ Wound.spanMap (S.gaussTaylorK' hK') F.reducedRelations :=
-  Submodule.span_mono (Set.image_mono fun _ hGb => ⟨hGb.1.trans hdeg, hGb.2⟩)
-    (G.mem_spanMap_reductions hK' F hy Q hQ hlt hQb)
+    Qb ∈ Wound.spanMap (S.gaussTaylorK' hK') F.reducedRelations := by
+  refine Submodule.span_mono (Set.image_mono ?_) (G.mem_spanMap_reductions hK' F hy Q hQ hlt hQb)
+  intro Gb hGb
+  exact ⟨hGb.1.trans hdeg, hGb.2⟩
 
 /-- **Lemma RS without a degree bound.** Under the hypotheses of
 `Singularity.Arc.GenericFrameSetting.mem_spanMap_reducedRelations` without the degree bound on
@@ -311,6 +312,7 @@ theorem mem_map_reductionIdeal {y : Fin F.M → S.A}
     (hQb : ∀ β, Qb.coeff β = LargeField.gaussReduce S.w (Q.coeff β)) :
     Qb ∈ F.reductionIdeal.map (MvPolynomial.map (S.gaussTaylorK' hK')) := by
   have h := G.mem_spanMap_reductions hK' F hy Q hQ hlt hQb
+  clear hQb
   induction h using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨Gb, hGb, rfl⟩ := hx
