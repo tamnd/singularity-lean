@@ -94,7 +94,7 @@ theorem exists_boundaryFlow {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ
     exacts [hρ i, one_pos]
   obtain ⟨Φ, hΦ, hΦk, hgen, hΦL, hΦz⟩ :=
     hF.exists_boundaryFlow_isGenericFlow h0 h1 hL hG hG1 hc hu hcr hw hr hμ huw
-  haveI := hF.isFractionRing
+  have := hF.isFractionRing
   have hR : ∀ f ∈ (localRing (Algebra.adjoin k (insert θ (Set.range t)))).comap L.val, ∀ e,
       absVal ((PowerSeries.coeff e (F.toAlgHom f) : L) : Ω) ≤ 1 := fun f hf e =>
     hF.absVal_coeff_le_one hf e
@@ -114,7 +114,8 @@ theorem exists_boundaryFlow {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ
   set x : L := ⟨f, hRL hf⟩
   have hx1 : ∀ e, absVal ((PowerSeries.coeff e (F.toAlgHom x) : L) : Ω) ≤ 1 := fun e => by
     have h' := hC.model.absVal_le_one (seriesCoeff_mem_ring hC h hf e)
-    simpa only [seriesCoeff, ofAmbient_coe] using h'
+    rw [seriesCoeff, ofAmbient_of_mem (hRL hf)] at h'
+    exact h'
   have hconv := F.absValTendsToZero_realizeTerm_of_le_one hb hc hx1
   have hterm : axisTerm L α (z l₀ * a i₀) f = F.realizeTerm (z l₀ * a i₀) x := by
     funext e
