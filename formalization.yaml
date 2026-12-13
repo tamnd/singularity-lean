@@ -115638,3 +115638,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19e), separability input: If K is essentially of finite type over k and the differentials of t_i form a basis of the Kaehler differentials of K over k, then K is separable algebraic over k(t). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ChainConditions.coeffsIn_span_scaledFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.1 (the scaled flow of the boundary generator): under the chain conditions, if a generates the boundary at z, then every coefficient of the flow of a, scaled by a to the power of the level, lies in the ideal (a) of the local ring at z. Off the boundary (a) is the unit ideal; on it the bound of the frame on the boundary gives the norm bound exp(N m) for the coefficient divided by a at every link point centred at z, and the integral closure of the stalk gives the element of the stalk. Axioms: propext, Classical.choice, Quot.sound.'

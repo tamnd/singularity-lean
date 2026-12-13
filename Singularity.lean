@@ -1521,3 +1521,4 @@ import Singularity.Algebra.GenericTranslateRegular
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.CodimWitnessPER
+import Singularity.Frames.CodimWitnessIntegral
