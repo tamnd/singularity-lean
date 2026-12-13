@@ -6,6 +6,7 @@ import Singularity.Charts.Tower.Defs
 import Singularity.Charts.Tower.Point
 import Singularity.Charts.Tower.Maps
 import Singularity.Charts.Tower.ActionLift
+import Singularity.Charts.Tower.LiftInputs
 
 /-!
 # The tower over monomial charts
@@ -16,4 +17,5 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.Point`: points of product charts, their centring tuple, their restriction to smaller charts, and the inclusion into `H(C, a)`.
 * `Singularity.Charts.Tower.Maps`: inclusions of chart subrings, restriction of points of `K` to them, and the entries of `a` and the chart coordinates in the ring of a product chart.
 * `Singularity.Charts.Tower.ActionLift`: lifts of Henselian point actions of `K` to chart rings along a monomial.
+* `Singularity.Charts.Tower.LiftInputs`: overconvergent evaluation as a statement, the polynomial ring over a chart subring as a setting for the identity principle, injectivity of scaled Gauss points, and finitely many generators of a chart subring.
 -/
