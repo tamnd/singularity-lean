@@ -6571,6 +6571,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for kappa separably closed and E an extension of kappa in which p-th powers of linearly independent families stay linearly independent, every point v of E with Q v nonzero specialises to a point of kappa at which the relations of v vanish and Q does not (step C1-5 of the canonical subgroup).'
+    - name: Singularity.Wound.genericCurve
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the generic curve of degree below N, whose entry (a, l) is the sum of Y (a, l, i) t ^ i over i below N in the coordinates of a polynomial ring over kappa.'
+    - name: Singularity.Wound.coeff_genericCurve_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficient of t ^ i of an entry of a value of the generic curve is the value of the coordinate, or zero from degree N on.'
+    - name: Singularity.Wound.coeff_coeff_reducedSubst_genericCurve
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficients of the reduced substitutions of a value of the generic curve are the values of those of the generic curve.'
+    - name: Singularity.Wound.Stabilizes.exists_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for kappa separably closed, T separable and J of bounded total degree, a curve over E[t] that stabilizes the image of J under T specialises to a curve over kappa[t] that stabilizes J, keeps a chosen nonzero coefficient nonzero, and has the coefficient z wherever the curve has T z (step C1-7 of the canonical subgroup).'
+    - name: Singularity.Wound.coeffMatrix_eq_of_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a specialisation keeps the coefficient matrices of the curve that are defined over kappa.'
+    - name: Singularity.Wound.coeff_eq_zero_of_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a specialisation has a zero coefficient wherever the curve has one.'
+    - name: Singularity.Wound.coeffMatrix_zero_eq_one_of_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a specialisation keeps the constant term 1.'
+    - name: Singularity.Wound.eq_of_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a specialisation keeps the entries of the curve that are defined over kappa.'
+    - name: Singularity.Wound.HasLevel.of_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a specialisation keeps the level.'
+    - name: Singularity.Wound.natDegree_le_of_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a specialisation keeps the degree bounds of the entries.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
