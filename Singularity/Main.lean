@@ -593,6 +593,7 @@ import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.StableLogResolution
+import Singularity.Frames.CodimWitnessIntegral
 
 /-!
 # The main line
