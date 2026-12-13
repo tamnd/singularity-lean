@@ -100950,10 +100950,6 @@ status:
       kind: definition
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). The closed unit ball of K: the subring of the f in K with |f| <= 1. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.Letter.mem_unitBall
-      kind: theorem
-      status: proved
-      note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). f lies in the closed unit ball of K exactly when |f| <= 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.HenselianPointAction
       kind: definition
       status: proved

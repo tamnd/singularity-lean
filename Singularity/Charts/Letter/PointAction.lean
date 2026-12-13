@@ -41,16 +41,11 @@ variable (K : IntermediateField k (HahnSeries ℝ κ))
 def unitBall : Subring K :=
   (absVal.comap (algebraMap K (HahnSeries ℝ κ))).integer
 
-variable {K}
-
-theorem mem_unitBall {f : K} : f ∈ unitBall K ↔ absVal (f : Ω) ≤ 1 :=
-  Iff.rfl
-
-variable (K) in
 /-- A Henselian point action on `K` with `e` parameters: a map `act` from points and tuples to
-points such that, for each nonzero `f : K`, there are a unit `c` of the closed unit ball of `K`
-and a Henselian function `g` with residue `c` for the small constants of `𝒪_K[X₁, …, X_e]` with
-`(act P s) f = P f · g (P, s)` at every point `P` over `k` and every `s` with `|s_i| ≤ 1`. -/
+points such that, for each nonzero `f : K`, there are a unit `c` of `unitBall K` and a
+Henselian function `g` with residue `c` for the small constants of `(unitBall K)[X₁, …, X_e]`
+with `(act P s) f = P f · g (P, s)` at every point `P` over `k` and every `s` with
+`|s_i| ≤ 1`. -/
 structure HenselianPointAction (e : ℕ) where
   /-- The action on points. -/
   act : (K →ₐ[k] Ω) → (Fin e → Ω) → (K →ₐ[k] Ω)
@@ -60,7 +55,7 @@ structure HenselianPointAction (e : ℕ) where
       ∀ (P : K →ₐ[k] Ω) (s : Fin e → Ω), IsPt P → (∀ i, absVal (s i) ≤ 1) →
         act P s f = P f * g (HenselFun.evalPt ((P : K →+* Ω).comp (unitBall K).subtype) s)
 
-variable {e : ℕ}
+variable {K} {e : ℕ}
 
 /-- The action keeps the graded data: `ℓ.act P s` has the leading terms of `P` at every point
 over `k` and every tuple of the closed unit polydisc. -/
