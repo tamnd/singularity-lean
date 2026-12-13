@@ -156,6 +156,7 @@ import Singularity.Charts.Proof.DeltaHensel
 import Singularity.Charts.Proof.ThetaInterface
 import Singularity.Charts.Proof.ThetaStart
 import Singularity.Charts.Proof.ThetaWindow
+import Singularity.Charts.Proof.ChartNormal
 
 /-!
 # The proof of Statement C
@@ -316,4 +317,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.ThetaInterface`: points and letters for route Θ. A point of `L` is a ring hom `L →+* Ω`; `PointNear` is relative nearness of two points with an explicit constant, `LetterMoves` is the action of a letter on points through `Moves`, `coeffEquiv` is the coefficientwise action of an automorphism of `κ` on `Ω`, and `IsCoeffBase` is an algebraically closed subfield of `κ` that holds every coefficient of `L` and of `a`.
 * `Singularity.Charts.Proof.ThetaStart`: start data and the normal action of route Θ. `IsStartData` is the output of Θ1: a formal flow `F` with positive radius, its start family, three new variables Gauss with radii `r(F)`, `c`, `c` where no positive power of `c` is an integer power of `r(F)`, and the start datum `Datum.withStart`. `IsNormalActionθ` is the output of Θ2, the normal action (L1) in the correspondence form. `StartFamilyStep`, `StartReductionStep` and `NormalActionStep` state the pieces.
 * `Singularity.Charts.Proof.ThetaWindow`: the window of the start datum of route Θ. For `0 < r < 1` some `c ∈ (0, 1)` has no positive power equal to an integer power of `r`; then the values `r ^ m c ^ n` meet every interval `(ρ', 1)`, so the field of the start datum has an element `ν` with `ρ' < |ν| < 1`.
+* `Singularity.Charts.Proof.ChartNormal`: normality of chart rings (item R1b of route Θ). The ring `R` of a regular local or monomial chart of `L` is integrally closed, also as a subring of `Ω`; `L` is its field of fractions, so an element of `L` integral over `R` lies in `R`; and for a finite Gauss tuple `a` over `L` the ring `R[a]` is integrally closed, as a polynomial ring over `R` once the entries of radius `0` are dropped.
 -/
