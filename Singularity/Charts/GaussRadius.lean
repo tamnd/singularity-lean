@@ -234,9 +234,8 @@ theorem IsAffineModelIn.fg {L : IntermediateField k (HahnSeries ℝ κ)}
   · obtain ⟨a, ha, b, hb, -, rfl⟩ := hA.2.2.1 f hf
     exact div_mem (hAs ha) (hAs hb)
 
-variable (k κ) in
 /-- **Gauss elements of all radii.** Over every subfield `F ⊆ Ω` finitely generated over `k` and for every `ρ > 0` there is a Gauss element `b` of radius `ρ` over `F`. Theorem 5.2.6 gives them when `trdeg_k κ` exceeds `ℵ₀` and `#k` (`Charts.hasGaussElements_of_trdeg`). -/
-def HasGaussElements : Prop :=
+def HasGaussElements (k : Type u) [Field k] (κ : Type u) [Field κ] [Algebra k κ] : Prop :=
   ∀ F : IntermediateField k (HahnSeries ℝ κ), F.FG → ∀ ρ : ℝ≥0, 0 < ρ →
     ∃ b : HahnSeries ℝ κ, IsGaussTuple F (fun _ : Fin 1 => b) fun _ => ρ
 
