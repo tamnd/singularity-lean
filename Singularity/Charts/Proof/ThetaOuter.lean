@@ -10,9 +10,11 @@ import Singularity.Charts.Proof.ThetaTower
 This file states H2′ of route Θ for Statement C♭ (item Θ3). The formulas `H₁` of H3 have
 normalizer `ν₀ = 1` and radius `r₀ = 1`, and they may have poles on the unit circle. They carry the
 chart tower on the closed unit polydisc. The open annulus `1 < max_i |s_i| ≤ ρ` is carried by an
-outer tower: patch rings at the outer tuple `(τ, ν / τ_i)`, with `τ` Gauss of radius `ρ |ν|` and
-standing for `ν s`. There `ν / τ_i` goes to `1 / s_i`, of absolute value below `1`, so a pole
-factor `1 - c / s_i` of `H₁` becomes the unit `1 - (ν / τ_i) c`.
+outer tower: patch rings at the outer tuple `(τ₁, ν / τ₁_i)`, with `τ₁` Gauss of radius `|ν|` and
+standing for `ν s` at the seam `|s| = 1`. There `ν / τ₁_i` goes to `1 / s_i`, of absolute value at
+most `1`, so a pole factor `1 - c / s_i` of `H₁` becomes the unit `1 - (ν / τ₁_i) c`. A second
+tuple `τ`, Gauss of radius `ρ |ν|`, is the outer edge `|s| = ρ`. The denominators are units at both
+edges.
 
 A single patch ring at radius `r₀ < 1` cannot do this. If `|δ(τ)| = 1` and `τ` is Gauss of radius
 `r₀ < 1`, then `|δ(0)| = 1`, so the patch has no pole on the whole disc of radius `ρ`. This is
@@ -85,8 +87,10 @@ def IsTowerEvalAux {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {e 
         g = σ.comp (gen j))
 
 /-- **The outer tower of `H`**, the output of H2′. It has a chart `C''` above `H.C'` and an adapted
-`ν` with `ρ |ν| < 1`, and `τ` is Gauss of radius `ρ |ν|` and stands for `ν s`. Outer patch `j` sits on
-coordinate `coord j`, on the patch ring of `δ_j` at `outerTuple τ ν (coord j)`. The good sets cover
+`ν` with `ρ |ν| < 1`. The tuples `τ₁` and `τ` are Gauss of radius `|ν|` and `ρ |ν|`, and stand for `ν s`
+at the inner edge `|s| = 1` and the outer edge `|s| = ρ`. Outer patch `j` sits on coordinate
+`coord j`, on the patch ring of `δ_j` at `outerTuple τ₁ ν (coord j)`, and `δ_j` is a unit at both
+edges. The good sets cover
 `1 < max |s_i| ≤ ρ` over local contractions with `|π(ν)| ≤ |ν|`, and good patches specialize. Over
 ball points the outer values are ball points. E1 holds against `H` across the seam `|s| = 1`. Over
 the inclusion, the outer values lie in the closure of `L(a)(s)` and are one Laurent series at Gauss
@@ -110,23 +114,32 @@ structure OuterTowerθ {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
   ϑ' : ℝ≥0
   ϑ'_lt_one : ϑ' < 1
   ϑ_le : ϑ ≤ ϑ'
+  /-- The outer-edge tuple. -/
   τ : Fin e → Ω
   /-- `τ` is a Gauss tuple of radius `ρ |ν|` over `L(a)`. -/
   gauss : IsGaussTuple (adjoinTuple L a) τ fun _ => ρ * absVal ν
+  /-- The inner-edge tuple, which carries the patch rings. -/
+  τ₁ : Fin e → Ω
+  /-- `τ₁` is a Gauss tuple of radius `|ν|` over `L(a)`. -/
+  gauss₁ : IsGaussTuple (adjoinTuple L a) τ₁ fun _ => absVal ν
   m : ℕ
   /-- The coordinate of each outer patch, the one that is largest on its good set. -/
   coord : Fin m → Fin e
   /-- The denominator of each outer patch. -/
   δ : Fin m → MvPolynomial (Fin (e + 1)) (chartHenselSubring C'' a)
   gen : ∀ j, chartHenselSubring H.C a →+*
-    patchRing (chartHenselSubring C'' a) (outerTuple τ ν (coord j)) (δ j)
+    patchRing (chartHenselSubring C'' a) (outerTuple τ₁ ν (coord j)) (δ j)
+  /-- `δ_j` is a unit at the outer edge. -/
   δ_abs : ∀ j, absVal (MvPolynomial.eval₂ (chartHenselSubring C'' a).subtype
     (outerTuple τ ν (coord j)) (δ j)) = 1
+  /-- `δ_j` is a unit at the inner edge. -/
+  δ_abs₁ : ∀ j, absVal (MvPolynomial.eval₂ (chartHenselSubring C'' a).subtype
+    (outerTuple τ₁ ν (coord j)) (δ j)) = 1
   gen_a : ∀ j i (h : a i ∈ chartHenselSubring H.C a), (gen j ⟨a i, h⟩ : Ω) = a i
   gen_near : ∀ j (f : chartHenselSubring H.C a), absVal ((gen j f : Ω) - (f : Ω)) < 1
   gen_unit : ∀ j i (h : H.C.z i ∈ chartHenselSubring H.C a),
     (gen j ⟨H.C.z i, h⟩ : Ω) / H.C.z i ∈
-        patchRing (chartHenselSubring C'' a) (outerTuple τ ν (coord j)) (δ j) ∧
+        patchRing (chartHenselSubring C'' a) (outerTuple τ₁ ν (coord j)) (δ j) ∧
       absVal ((gen j ⟨H.C.z i, h⟩ : Ω) / H.C.z i - 1) < 1
   /-- **Outer covering.** Over a local contraction `π` with `|π(ν)| ≤ |ν|`, every `s` with
   `1 < max |s_i| ≤ ρ` has a good outer patch. -/
@@ -137,16 +150,16 @@ structure OuterTowerθ {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
   good_spec : ∀ j (π : chartHenselSubring C'' a →+* Ω), IsLocalContraction π →
     absVal (π ⟨ν, ν_mem⟩) ≤ absVal ν → ∀ s : Fin e → Ω, (∀ i, absVal (s i) ≤ ρ) →
       goodOut δ coord ν_mem j π s →
-      ∃ σ : patchRing (chartHenselSubring C'' a) (outerTuple τ ν (coord j)) (δ j) →+* Ω,
+      ∃ σ : patchRing (chartHenselSubring C'' a) (outerTuple τ₁ ν (coord j)) (δ j) →+* Ω,
         IsLocalContraction σ ∧
         (∀ f : chartHenselSubring C'' a, σ ⟨f, patchRing.left_le f.2⟩ = π f) ∧
-        ∀ l, σ ⟨outerTuple τ ν (coord j) l, patchRing.τ_mem l⟩ =
+        ∀ l, σ ⟨outerTuple τ₁ ν (coord j) l, patchRing.τ_mem l⟩ =
           outerPoint (π ⟨ν, ν_mem⟩) s (coord j) l
   /-- Over a ball point, every outer value is a ball point of `H(C, a)`. -/
   ballPoint : ∀ π : chartHenselSubring C'' a →+* Ω,
     IsBallPoint k (chartHenselSubring C'' a) C''.z 0 π → ∀ s : Fin e → Ω,
       (∀ i, absVal (s i) ≤ ρ) → (∃ i, 1 < absVal (s i)) → ∀ g : chartHenselSubring H.C a →+* Ω,
-      IsTowerEvalAux H C'' le'' ν ν_mem τ coord δ gen π s g →
+      IsTowerEvalAux H C'' le'' ν ν_mem τ₁ coord δ gen π s g →
       IsBallPoint k (chartHenselSubring H.C a) H.C.z 0 g
   /-- **E1 across the seam.** For ball points `π, π₂` of `H(C'', a)` that fix `a`, with `π₂`
   extending the tower value at `(π, s)`, the tower value at `(π₂, s')` is `ϑ'`-near the tower value
@@ -160,15 +173,15 @@ structure OuterTowerθ {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
     (∀ i, absVal (s i + s' i) ≤ ρ) →
     ((∃ i, 1 < absVal (s i)) ∨ (∃ i, 1 < absVal (s' i)) ∨ (∃ i, 1 < absVal (s i + s' i))) →
     ∀ g g₂ g₃ : chartHenselSubring H.C a →+* Ω,
-      IsTowerEvalAux H C'' le'' ν ν_mem τ coord δ gen π s g →
+      IsTowerEvalAux H C'' le'' ν ν_mem τ₁ coord δ gen π s g →
       (∀ f : chartHenselSubring H.C a, π₂ ⟨f, le'' (H.le f.2)⟩ = g f) →
-      IsTowerEvalAux H C'' le'' ν ν_mem τ coord δ gen π₂ s' g₂ →
-      IsTowerEvalAux H C'' le'' ν ν_mem τ coord δ gen π (s + s') g₃ →
+      IsTowerEvalAux H C'' le'' ν ν_mem τ₁ coord δ gen π₂ s' g₂ →
+      IsTowerEvalAux H C'' le'' ν ν_mem τ₁ coord δ gen π (s + s') g₃ →
       ∀ f : chartHenselSubring H.C a, absVal (g₂ f - g₃ f) ≤ ϑ' * absVal (f : Ω)
   /-- Over the inclusion, the outer values at `s` lie in the closure of `L(a)(s)`. -/
   closure : ∀ s : Fin e → Ω, (∀ i, absVal (s i) ≤ ρ) → (∃ i, 1 < absVal (s i)) →
     ∀ g : chartHenselSubring H.C a →+* Ω,
-      IsTowerEvalAux H C'' le'' ν ν_mem τ coord δ gen (chartHenselSubring C'' a).subtype s g →
+      IsTowerEvalAux H C'' le'' ν ν_mem τ₁ coord δ gen (chartHenselSubring C'' a).subtype s g →
       ∀ f, ∀ ε : ℝ≥0, 0 < ε → ∃ x ∈ adjoinTuple (adjoinTuple L a) s, absVal (g f - x) < ε
   /-- **Laurent.** Over the inclusion, at Gauss tuples of common radius `t ∈ (1, ρ]` over `L(a)`, and
   at every `s` with `|s_{i₀}| = t` and `|s_j| ≤ t` (the region of the outer patch `i₀`, axis points
@@ -179,12 +192,12 @@ structure OuterTowerθ {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
     (∀ n, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ adjoinTuple L a, absVal (b n - y) < ε) ∧
     (∀ t : ℝ≥0, 1 < t → t ≤ ρ → ∀ s : Fin e → Ω, IsGaussTuple (adjoinTuple L a) s (fun _ => t) →
     ∀ g : chartHenselSubring H.C a →+* Ω,
-      IsTowerEvalAux H C'' le'' ν ν_mem τ coord δ gen (chartHenselSubring C'' a).subtype s g →
+      IsTowerEvalAux H C'' le'' ν ν_mem τ₁ coord δ gen (chartHenselSubring C'' a).subtype s g →
       ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
         absVal (g f - ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε) ∧
     (∀ t : ℝ≥0, 1 < t → t ≤ ρ → ∀ (i₀ : Fin e) (s : Fin e → Ω), absVal (s i₀) = t →
     (∀ j, absVal (s j) ≤ t) → ∀ g : chartHenselSubring H.C a →+* Ω,
-      IsTowerEvalAux H C'' le'' ν ν_mem τ coord δ gen (chartHenselSubring C'' a).subtype s g →
+      IsTowerEvalAux H C'' le'' ν ν_mem τ₁ coord δ gen (chartHenselSubring C'' a).subtype s g →
       ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
         absVal (g f - ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε)
 
