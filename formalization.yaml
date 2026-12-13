@@ -20595,6 +20595,22 @@ status:
       kind: theorem
       status: proved
       note: Theorem 3.3.5 (3) of MacLane-Vaquié, the transcendence of in(φ) in elementwise form. The value of a sum of terms cⱼφ^j with deg cⱼ < deg φ is the least value of a term in additive notation.
+    - name: Singularity.expansionCoeff_eq_zero_of_lt_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-2). For a monic φ, the coefficient a_j of the φ-expansion of f is 0 when deg f < j deg φ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.KeyPolynomial.irreducible
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-2). A key polynomial φ for μ with μ φ ≠ 0 is irreducible. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.KeyPolynomial.exists_mul_modByMonic_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-2). A nonzero polynomial of degree less than the degree of a key polynomial φ with μ φ ≠ 0 has an inverse modulo φ of degree less than the degree of φ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.KeyPolynomial.natDegree_dvd_of_augmented
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-2). MacLane: for a key polynomial φ of μ and γ < μ φ, the degree of φ divides the degree of each key polynomial ψ of [μ; φ, γ] with a nonzero value. The condition on the value excludes the vacuous key polynomials in the support. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.coeff_pow_expChar_pow_eq_zero
       kind: theorem
       status: proved

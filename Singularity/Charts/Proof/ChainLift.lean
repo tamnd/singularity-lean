@@ -35,7 +35,7 @@ theorem absVal_eval_le_qAdicAbs {Q : Polynomial (HahnSeries ℝ κ)} (hQ : Q.Mon
     (hQ1 : 0 < Q.natDegree) (x : HahnSeries ℝ κ) (P : Polynomial (HahnSeries ℝ κ)) :
     absVal (P.eval x) ≤ qAdicAbs x Q P := by
   conv_lhs => rw [sum_qAdicDigit hQ hQ1 P]
-  rw [eval_finset_sum]
+  rw [eval_finsetSum]
   refine Valuation.map_sum_le _ fun j _ => ?_
   rw [eval_mul, eval_pow, map_mul, map_pow]
   exact absVal_digit_mul_le_qAdicAbs hQ hQ1 P j
