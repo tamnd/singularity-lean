@@ -111273,3 +111273,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2c, c1). A homogeneous action keeps independence over a base: σ C is independent of σ B over σ A exactly when C is independent of B over A. The file also shows that the action keeps finite rank and flats. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.isLowerTriangular_mul_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): for lower triangular matrices A and B over a commutative ring, with the diagonal entries of A units, B times the inverse of A is lower triangular with diagonal entries B_aa / A_aa.'
+    - name: Singularity.Hull.flagVec_eq_mulVec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): the flag vectors of a matrix A are A applied to the vector of the images of the elements of the frame.'
+    - name: Singularity.Hull.map_flagVec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): a ring map fixing the images of the elements of the frame moves the flag vectors of an invertible matrix A by the matrix of its image times the inverse of A.'
+    - name: Singularity.Arc.GenericFrameSetting.hasLiftedAct
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): transports and the residue transition at the lift and the scale of a curve setting give the action of isometries on the points of the curve, with the factor 0.'
+    - name: Singularity.Arc.ActionCoreAtFrameSettings
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): the action core at frame settings, an open step: for a curve setting built on a tangent setting that preserves orthonormality and an orthonormal flag frame that is not wound, some lift of an action of the additive group and some nonzero scale in P0 satisfy the residue transition at the generic frame setting of the tangent setting.'
