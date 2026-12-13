@@ -40,6 +40,7 @@ import Singularity.Flows.Proof.Wound.ReducedCoeff
 import Singularity.Flows.Proof.Wound.Sections
 import Singularity.Flows.Proof.Wound.SeparableHom
 import Singularity.Flows.Proof.Wound.SpanEquations
+import Singularity.Flows.Proof.Wound.Specialize
 import Singularity.Flows.Proof.Wound.Splitting
 import Singularity.Flows.Proof.Wound.SplittingCore
 import Singularity.Flows.Proof.Wound.SplittingRadii
@@ -69,4 +70,6 @@ The separable ring maps of fields used to compare the canonical subgroup of item
 The coefficient matrices of curves used for the canonical subgroup of item F41 (S9), with the coefficient of `t` of products and inverses, rescaling, conjugation by constant matrices, additive curves and the Frobenius lemma, are in `Proof/Wound/CurveCoeff.lean`.
 
 The descent of stabilizers of the canonical subgroup of item F41 (S9) along injective ring maps, with the inverses of lower unitriangular stabilizers over a domain and the inverse of an invertible carrying matrix, is in `Proof/Wound/StabilizerDescent.lean`.
+
+The roots of separable polynomials under specialisation used for the canonical subgroup of item F41 (S9), an extension of a ring map into a separably closed field to polynomials that kills the relations of a primitive element, is in `Proof/Wound/Specialize.lean`.
 -/
