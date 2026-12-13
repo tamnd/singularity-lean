@@ -39,7 +39,7 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 /-! ## Θ4: the push and the later datum (L3, L4) -/
 
 /-- The ring `Hens(K(a))` on which the push point is defined. Generic flows preserve it. -/
-noncomputable abbrev hensRing (D : Datum k κ) : Subring HahnSeries ℝ κ :=
+noncomputable abbrev hensRing (D : Datum k κ) : Subring (HahnSeries ℝ κ) :=
   Subring.closure (henselization (adjoinTuple D.field D.a))
 
 /-- Push data over the tower `T` of `D`, where `D` plays the role of `D₁`. `Q` is `T.eval` at `s′ / u`; `u` is the new Gauss variable of radius `r`; `c` are the `e` new coordinates of the tuple; and `g` are the later flows: the transported letters, the coordinate flows of `Θ` and the torus flow of `u`. -/
@@ -67,9 +67,9 @@ structure ThetaPush (D : Datum k κ) {e : ℕ} {ϑ : ℝ≥0}
   /-- The index of the torus flow of `u`. -/
   torusU : Fin q
   /-- The later model. -/
-  A : Subalgebra k HahnSeries ℝ κ
+  A : Subalgebra k (HahnSeries ℝ κ)
   /-- The later finite set. -/
-  Ψ : Finset HahnSeries ℝ κ
+  Ψ : Finset (HahnSeries ℝ κ)
 
 namespace ThetaPush
 
@@ -204,8 +204,8 @@ structure IsThetaPush (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop)
   theta_c : ∀ i, P.g (P.theta i) (P.c i) ≠ P.c i
   datum : P.later.IsFlatDatum G n
   corank_lt : Monomialization.corank P.later.field < Monomialization.corank D.field
-  A_le : P.Qf '' (D.A : Set HahnSeries ℝ κ) ⊆ P.A
-  Ψ_le : P.Qf '' (D.Ψ : Set HahnSeries ℝ κ) ⊆ P.Ψ
+  A_le : P.Qf '' (D.A : Set (HahnSeries ℝ κ)) ⊆ P.A
+  Ψ_le : P.Qf '' (D.Ψ : Set (HahnSeries ℝ κ)) ⊆ P.Ψ
 
 end ThetaPush
 
