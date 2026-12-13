@@ -1647,6 +1647,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F37: two ring maps bounded and close to the inclusion at which the flow has the same value are uniformly close.'
+    - name: Singularity.Arc.flowSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-e: the series of the flow D at y, with coefficients D_m(y).'
+    - name: Singularity.Arc.coeff_flowSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-e: the coefficient of index m of the series of the flow D at y is D_m(y). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.partialSum_flowSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-e: the partial sum of the series of the flow D at y at t is the sum of D_m(y) t^m over m < M. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.HasResidueFlowAtElem
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-e: the flow D has the value t at x on the element y: x(y) is congruent to the partial sums of D_m(y) t^m for large M, modulo the open unit ball.'
+    - name: Singularity.Arc.hasResidueFlowAt_iff_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-e: the flow D has the value t at x if and only if it has this value on every element of the closed unit ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.valuation_mul_pow_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-e: a term a t^m with |a| < 1 and |t| <= 1 has absolute value less than 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.hasResidueFlowAtElem_of_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-e: the flow has every value at a ring map that does not increase absolute values on the elements of the open unit ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.hasResidueFlowAtElem_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-e: the flow has the value t at a ring map bounded and close to the inclusion on the elements of K in the closed unit ball, since D_0 is the identity and D_m is small on K for m > 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.HasResidueFlowAtElem.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-e: the flow has the value t at x on a sum of elements of the closed unit ball on which it has this value, since D_m is additive modulo the open unit ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.HasResidueFlowAtElem.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-e: the flow has the value t at x on a product of elements of the closed unit ball on which it has this value: by the Leibniz rule the series of y y is congruent termwise to the product of the series, and the product of the partial sums differs from the partial sum of the product by terms with a small factor. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.hasResidueFlowAt_of_gen
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3c-e: the value of a flow from the generators. If the flow D lifting an action of the additive group has the value t at a ring map x bounded and close to the inclusion on every generator of an affinoid presentation, and |t| <= 1, then D has the value t at x: the elements of the closed unit ball where it has this value form a subsemiring containing K and the generators, and every element is congruent to a finite sum of monomials in the generators. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Arc.hasResidueFlowAt_comp
       kind: theorem
       status: proved
