@@ -268,14 +268,9 @@ theorem exists_isTorusExpansion : ∃ τ, A.IsTorusExpansion τ := by
   refine ⟨τ, fun ℓ f hf => ?_⟩
   rw [hτ ℓ f hf, mul_assoc, IsWeightFamily.torusChar_mul_prod]
 
-/-- Every link frame has codimension at most `trdeg_k K` at every point of its link. -/
-theorem codimLE_trdeg' :
-    A.CodimLE (letI := A.algebraFunctionField; (Algebra.trdeg k A.X.functionField).toNat) :=
-  A.codimLE_trdeg A.exists_isTorusExpansion.choose_spec
-
 /-- Every link frame has codimension at most `n(A) + j(A)` at every point of its link (Lemma 11.1.2(4), `trdeg_k K = n(A) + j(A)`). -/
 theorem codimLE_n_add_j : A.CodimLE (A.n + A.j) := by
-  have h := A.codimLE_trdeg'
+  have h := A.codimLE_trdeg
   rwa [A.trdeg_eq, ← Nat.cast_add, Cardinal.toNat_natCast] at h
 
 end LinkFrame
