@@ -1532,6 +1532,7 @@ import Singularity.Algebra.GenericTranslate
 import Singularity.Algebra.GenericTranslateRegular
 import Singularity.Algebra.GenericTranslateOrbit
 import Singularity.Algebra.GenericTranslateLocalize
+import Singularity.Algebra.GenericTranslateQuotient
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.CodimWitnessPER
