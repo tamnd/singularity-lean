@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Action.GaussRelations
 import Singularity.Flows.Proof.Action.Rigidity
+import Singularity.Flows.Proof.Wound.CurveLevel
 import Singularity.Flows.Proof.Wound.Levels
 
 /-!
@@ -20,7 +21,6 @@ reduced relations of `F` under `σR ∘ T₁` into the span of their image under
 
 ## Main results
 
-* `Singularity.Wound.Carries.map`: carrying passes along a change of coefficients.
 * `Singularity.Hull.OrthonormalFlagFrame.exists_lift_of_mem_reducedRelations`: a reduced relation
   has a lift of total degree at most the degree bound.
 * `Singularity.Arc.GenericFrameSetting.exists_gaussResidue`: the residue maps `T₁` and `σR` and
@@ -65,14 +65,6 @@ theorem eval₂_linearSubst (f : R →+* S) (g : Fin m → S) (A : Matrix (Fin m
   | mul_X p a hp =>
     simp only [map_mul, MvPolynomial.eval₂_mul, hp, linearSubst_X, MvPolynomial.eval₂_sum,
       MvPolynomial.eval₂_C, MvPolynomial.eval₂_X]
-
-/-- Carrying passes along a change of coefficients. -/
-theorem Carries.map {κ : Type*} [CommRing κ] {T₁ T₂ : κ →+* R}
-    {J : Set (MvPolynomial (Fin m) κ)} {A : Matrix (Fin m) (Fin m) R} (hA : Carries T₁ T₂ J A)
-    (ψ : R →+* S) : Carries (ψ.comp T₁) (ψ.comp T₂) J (A.map ψ) :=
-  carries_iff.2 fun G hG => by
-    rw [← MvPolynomial.map_map, ← map_linearSubst]
-    exact map_mem_spanMap T₁ ψ (hA _ (Submodule.subset_span ⟨G, hG, rfl⟩))
 
 end Wound
 

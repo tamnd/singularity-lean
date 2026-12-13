@@ -64,6 +64,9 @@ MAIN_MODULES |= MAIN_MODULES_LIMITSTEP
 # Residue independence over a local ring (`Singularity.Algebra.HomResidueIndep`) and its persistence under local maps and renamings (`Singularity.Algebra.HomResidueIndepMap`), used by the codimension witnesses at a scheme point (`Singularity.Frames.CodimWitness`, item PC.9 step 3 of the plan for Statement P).
 MAIN_MODULES_RESIDUEINDEP = {"Singularity.Algebra.HomResidueIndep", "Singularity.Algebra.HomResidueIndepMap"}
 MAIN_MODULES |= MAIN_MODULES_RESIDUEINDEP
+# The dimension theory of the algebraic matroid (issue #1435, items Θ2b and Θ2c), used by the words of moves of item Θ2e (`Singularity.Charts.Proof.Words`): generic tuples, the homogeneous action of the stabilizer of a class and supports of bounded rank.
+MAIN_MODULES_DIMENSION = {"Singularity.Algebra.Dimension.AlgebraicDisjoint", "Singularity.Algebra.Dimension.AlgebraicHomogeneous", "Singularity.Algebra.Dimension.AlgebraicMatroid", "Singularity.Algebra.Dimension.Connected", "Singularity.Algebra.Dimension.ConnectedSup", "Singularity.Algebra.Dimension.Generic", "Singularity.Algebra.Dimension.IndepOver", "Singularity.Algebra.Dimension.LeastSupport", "Singularity.Algebra.Dimension.LinIndepCoeffs", "Singularity.Algebra.Dimension.RelRank", "Singularity.Algebra.Dimension.SetRelRank"}
+MAIN_MODULES |= MAIN_MODULES_DIMENSION
 MAIN_ROOT = "Singularity.Main"
 # Rule 6: the folder of the patching theorem, its statement file, and what they may import.
 PATCHING = "Patching"

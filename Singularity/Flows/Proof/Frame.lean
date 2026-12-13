@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Frame.CanonicalCurve
 import Singularity.Flows.Proof.Frame.CoeffKernel
 import Singularity.Flows.Proof.Frame.Flag
 import Singularity.Flows.Proof.Frame.FlagExclusion
@@ -12,5 +13,5 @@ import Singularity.Flows.Proof.Frame.Wound
 /-!
 # Frames
 
-The frames of the proof of Statement F: wound spaces of polynomials, whose stabilizing unitriangular polynomial curves are constant (`Frame/Wound.lean`), the triangular frames and their initial reductions (`Frame/Triangular.lean`), the reduced relations of an orthonormal flag frame, whose woundness the descent uses (`Frame/Reduced.lean`), kernels of coefficient matrices, which extend by scalars (`Frame/CoeffKernel.lean`), and the Gram-Schmidt flags of a tangent setting, which give the orthonormal part of a flag frame (`Frame/Flag.lean`). The flag `(1, u + c u^p, u^2)` of case (I-b) of the descent on levels does not occur (`Frame/FlagExclusion.lean`).
+The frames of the proof of Statement F: wound spaces of polynomials, whose stabilizing unitriangular polynomial curves are constant (`Frame/Wound.lean`), the triangular frames and their initial reductions (`Frame/Triangular.lean`), the reduced relations of an orthonormal flag frame, whose woundness the descent uses (`Frame/Reduced.lean`), kernels of coefficient matrices, which extend by scalars (`Frame/CoeffKernel.lean`), and the Gram-Schmidt flags of a tangent setting, which give the orthonormal part of a flag frame (`Frame/Flag.lean`). The flag `(1, u + c u^p, u^2)` of case (I-b) of the descent on levels does not occur (`Frame/FlagExclusion.lean`). A frame that is not wound has a canonical curve over the residue field of `K'`, with a pivot and the pivot ratio of its triangular matrix as canonical scale (`Frame/CanonicalCurve.lean`).
 -/
