@@ -85,7 +85,7 @@ theorem exists_sup_isIntegral (B : NormalBasis W) (hB : B.IsIntegral v)
     by_cases hα : α ∈ h'.support
     · exact hνmax α hα
     · rw [notMem_support_iff.1 hα, map_zero]
-      exact zero_le'
+      exact zero_le
   set k := (h'.coeff ν)⁻¹ • h' with hk
   have hkν : k.coeff ν = 1 := by rw [hk, coeff_smul, smul_eq_mul, inv_mul_cancel₀ hν]
   have hkμ : ∀ a, k.coeff (B.μ a) = 0 := fun a => by rw [hk, coeff_smul, hh'μ, smul_zero]
@@ -160,7 +160,8 @@ theorem exists_map_eq_of_valuation_coeff_le_one {G : MvPolynomial (Fin m) E}
     (hG : ∀ α, v (G.coeff α) ≤ 1) :
     ∃ Gt : MvPolynomial (Fin m) v.valuationSubring,
       MvPolynomial.map (algebraMap v.valuationSubring E) Gt = G := by
-  obtain ⟨Gt, hGt⟩ := mem_range_map_iff_coeffs_subset.2 fun x hx => by
+  obtain ⟨Gt, hGt⟩ := (mem_range_map_iff_coeffs_subset (f := algebraMap v.valuationSubring E)
+      (x := G)).2 fun x hx => by
     obtain ⟨α, -, rfl⟩ := mem_coeffs_iff.1 hx
     exact ⟨⟨_, (Valuation.mem_valuationSubring_iff v _).2 (hG α)⟩, rfl⟩
   exact ⟨Gt, hGt⟩
@@ -221,7 +222,8 @@ noncomputable def reduction
     show (MvPolynomial.map (IsLocalRing.residue v.valuationSubring) (Gt b)).coeff (B.μ a) = _
     rw [coeff_map]
     split_ifs with hab
-    · rw [show (Gt b).coeff (B.μ a) = 1 from Subtype.ext (by simp [h, hab]), map_one]
+    · subst hab
+      rw [show (Gt a).coeff (B.μ a) = 1 from Subtype.ext (by simp [h]), map_one]
     · rw [show (Gt b).coeff (B.μ a) = 0 from Subtype.ext (by simp [h, hab]), map_zero]
 
 theorem reduction_G (B : NormalBasis ((Submodule.span E I).comap (linearSubst M).toLinearMap))
@@ -246,7 +248,7 @@ theorem exists_normalBasis_initialReductions {M M' : Matrix (Fin m) (Fin m) E} (
     {I : Set (MvPolynomial (Fin m) E)} (hI : BoundedTotalDegree I) :
     ∃ (B : NormalBasis ((Submodule.span E I).comap (linearSubst M).toLinearMap))
       (Gt : Fin B.d → MvPolynomial (Fin m) v.valuationSubring)
-      (hGt : ∀ a, MvPolynomial.map (algebraMap v.valuationSubring E) (Gt a) = B.G a),
+      (_ : ∀ a, MvPolynomial.map (algebraMap v.valuationSubring E) (Gt a) = B.G a),
       B.IsIntegral v := by
   obtain ⟨B, hB⟩ := exists_isIntegral_normalBasis (v := v) (fg_comap_linearSubst_span hM hI)
   choose Gt hGt using fun a => exists_map_eq_of_valuation_coeff_le_one (hB a)
