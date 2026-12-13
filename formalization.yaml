@@ -114029,15 +114029,11 @@ status:
     - name: Singularity.Charts.OuterTowerθ
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer tower of formulas H: a monomial chart C″ above H.C′, an adapted ν with |ν| < 1 and ρ|ν| < 1, a Gauss tuple τ of radius ρ|ν| standing for ν s, and outer patches at the outer tuples whose good sets cover 1 < max|s_i| ≤ ρ and specialize. The outer values are ball points over ball points, satisfy E1 against H across the seam |s| = 1, lie in the closure of L(a)(s), and are one Laurent series at Gauss tuples of radius in (1, ρ] and on the region of each outer patch; the same series gives the inner values on each axis at Gauss points of radius 1 (the seam). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer tower of formulas H: a monomial chart C″ above H.C′, an adapted ν with |ν| < 1 and ρ|ν| < 1, a Gauss tuple τ of radius ρ|ν| standing for ν s, and outer patches at the outer tuples whose good sets cover 1 < max|s_i| ≤ ρ and specialize. The outer values are ball points over ball points, satisfy E1 against H across the seam |s| = 1, lie in the closure of L(a)(s), and are one Laurent series at Gauss tuples of radius in (1, ρ] and on the region of each outer patch. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.OuterExtension
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). H2′ as a statement: from HenselianFormθ₁ there is ρ₀ < 1 such that for every ν in L with ρ₀ < |ν| < 1 and every b in L with |b| ≤ |ν| there is an outer tower with normalizer ν and b / ν in its base. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.ChartTowerθ.HasUnitExpansion
-      kind: definition
-      status: proved
-      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The chart tower has expansions on the closed unit polydisc: each f in H(C, a) has one power series, with constant term f and coefficients that are limits of elements of L(a), whose sums tend to the tower values at every s with |s_i| ≤ 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.absVal_mul_prod
       kind: theorem
       status: proved

@@ -26,8 +26,6 @@ why the outer tower has its own tuple.
 * `Charts.HenselianFormθ.IsEvalAt`: a value of the formulas at `(π, s)`, from a good patch.
 * `Charts.IsTowerEvalAux`: a value of the split tower at `(π, s)`, inner or outer.
 * `Charts.OuterTowerθ`: the outer tower of formulas `H`.
-* `Charts.ChartTowerθ.HasUnitExpansion`: power series expansions of the chart tower on the closed
-  unit polydisc.
 * `Charts.OuterExtension`: H2′, an outer tower of `H₁` for every normalizer in a window.
 -/
 
@@ -175,8 +173,7 @@ structure OuterTowerθ {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
   /-- **Laurent.** Over the inclusion, at Gauss tuples of common radius `t ∈ (1, ρ]` over `L(a)`, and
   at every `s` with `|s_{i₀}| = t` and `|s_j| ≤ t` (the region of the outer patch `i₀`, axis points
   included), the outer values of `f` are the sum of one Laurent series, with coefficients bounded by
-  `|f|` that are limits of elements of `L(a)`. **Seam:** the same series gives the inner values on
-  each axis at Gauss points `σ` of radius `1`, where only the terms of index `m e_{i₀}` survive. -/
+  `|f|` that are limits of elements of `L(a)`. -/
   laurent : ∀ f : chartHenselSubring H.C a, ∃ b : (Fin e → ℤ) → Ω,
     (∀ n, absVal (b n) ≤ absVal (f : Ω)) ∧
     (∀ n, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ adjoinTuple L a, absVal (b n - y) < ε) ∧
@@ -189,34 +186,13 @@ structure OuterTowerθ {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω}
     (∀ j, absVal (s j) ≤ t) → ∀ g : chartHenselSubring H.C a →+* Ω,
       IsTowerEvalAux H C'' le'' ν ν_mem τ coord δ gen (chartHenselSubring C'' a).subtype s g →
       ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
-        absVal (g f - ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε) ∧
-    ∀ (i₀ : Fin e) (σ : Ω), IsGaussTuple (adjoinTuple L a) (fun _ : Fin 1 => σ) (fun _ => 1) →
-    ∀ g : chartHenselSubring H.C a →+* Ω,
-      IsTowerEvalAux H C'' le'' ν ν_mem τ coord δ gen (chartHenselSubring C'' a).subtype
-        (Pi.single i₀ σ) g →
-      ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
-        absVal (g f - ∑ n ∈ M', b n * ∏ i, (Pi.single i₀ σ : Fin e → Ω) i ^ n i) < ε
-
-/-- **Expansions on the closed unit polydisc.** Every `f ∈ H(C, a)` has one power series, with
-constant term `f` and coefficients that are limits of elements of `L(a)`, whose finite sums tend to
-the tower values at every `s` with `|s_i| ≤ 1`. This is the inner half of the split tower; with the
-seam clause of `OuterTowerθ.laurent` it identifies the axis coefficients on both sides of `|s| = 1`. -/
-def ChartTowerθ.HasUnitExpansion {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {e : ℕ}
-    {ϑ : ℝ≥0} {Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)} (T : ChartTowerθ L a ϑ Θ) : Prop :=
-  ∀ f : chartHenselSubring T.H.C a, ∃ b : (Fin e → ℕ) → Ω, b 0 = f ∧
-    (∀ n, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ adjoinTuple L a, absVal (b n - y) < ε) ∧
-    ∀ s : Fin e → Ω, (∀ i, absVal (s i) ≤ 1) → ∀ ε : ℝ≥0, 0 < ε →
-      ∃ M : Finset (Fin e → ℕ), ∀ M' : Finset (Fin e → ℕ), M ⊆ M' →
-        absVal (T.eval (chartHenselSubring T.H.C' a).subtype s f -
-          ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε
+        absVal (g f - ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε)
 
 variable (k) in
 /-- **H2′.** From the formulas `H₁` there is `ρ₀ < 1` such that every `ν ∈ L` with
 `ρ₀ < |ν| < 1` is the normalizer of an outer tower of `H₁`, and for each `b ∈ L` with `|b| ≤ |ν|`
 the tower can be taken with `b / ν` in its outer base. The consumer picks `ν` above `max(ρ₀, r(F))`
-and `b = u₀`, so that the start letter fits the outer patches. Along each axis the Laurent series
-of the outer tower also gives the inner values on the unit circle (the seam clause of `laurent`), so
-the axis coefficients on the two sides of the unit circle are the same. -/
+and `b = u₀`, so that the start letter fits the outer patches. -/
 def OuterExtension : Prop :=
   ∀ (κ : Type u) [Field κ] [IsAlgClosed κ] [Algebra k κ],
     ∀ (L : IntermediateField k (HahnSeries ℝ κ)) {N M : ℕ} (a : Fin N → HahnSeries ℝ κ)
