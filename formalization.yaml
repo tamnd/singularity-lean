@@ -110533,3 +110533,47 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Section 21.3 (map node SG0V10010K), with Proposition 17.2.12: a monomial chart of K with c >= 1 gives the tower L_0, ..., L_c inside K^h with L_(j+1) = L_j(y_(j+1)), cork(L_j) = j, L_c = k(theta_0, z) and K inside L_c^h, together with K = k(z)(theta), G the minimal polynomial of theta over k(z), the polynomial model (G_0, theta_0) of L_c with the derivative of G_0 a unit at theta_0, and theta the Hensel root of G near theta_0 (|G(theta_0)| < 1, the derivative of G a unit at theta_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussSeries.gaussNorm_const
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: the Gauss norm of radius r in every variable is the supremum of the terms v(F_d) r^|d|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussSeries.term_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: for a nonarchimedean v, termwise bounds a for F and b for G at radius r give the termwise bound a b for F G. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussSeries.hasGaussNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: the product of two series with finite Gauss norm of radius r has finite Gauss norm. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussSeries.finite_setOf_le_term
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: at a radius s with 0 at most s < r, only finitely many terms of a series with finite norm at r are at least a given epsilon > 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussSeries.exists_least_achieves
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: at a radius s with 0 at most s < r, the Gauss norm of a series with finite norm at r is attained, and for a monomial order there is a least monomial where it is attained. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussSeries.gaussNorm_mul_le_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: multiplicativity of the Gauss norm at a radius 0 < s < r for series with finite norm at r, by the least monomials where the norms are attained. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussSeries.gaussNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: for a multiplicative nonarchimedean seminorm v and r > 0, the Gauss norm of radius r is multiplicative on series with finite norm in finitely many variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussSeries.gaussNorm_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: the Gauss norm of radius r > 0 of F^n is the n-th power of the Gauss norm of F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussSeries.gaussNorm_le_one_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: the unit ball of the Gauss norm is integrally closed among the series with finite norm: a root of a monic equation whose other coefficients have norm at most 1 has norm at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussSeries.term_le_of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: if F H = 1 and every term of F is at most v(F_0), then every term of H is at most the inverse of v(F_0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussSeries.gaussNorm_eq_inv_of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7b.1, P4 for G(A) (Proposition 11.4.1), Lemma 14.7 of the reference proof: if F H = 1 and every term of F is at most v(F_0), then H has finite norm, the norm of F is v(F_0) and the norm of H is its inverse. Axioms: propext, Classical.choice, Quot.sound.'

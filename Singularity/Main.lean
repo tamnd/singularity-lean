@@ -566,6 +566,7 @@ import Singularity.Frames.CriticalRadiusFinite
 import Singularity.Frames.LaurentIntegral
 import Singularity.Frames.ClassChartFrac
 import Singularity.Frames.ClassChartDS
+import Singularity.Frames.CubeGaussSeriesNorm
 
 /-!
 # The main line
