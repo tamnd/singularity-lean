@@ -46,8 +46,8 @@ theorem isGaussTuple_gaussCoord {w : A.Link} (hw : w.IsValuative)
   intro P
   set e := IntermediateField.equivMap A.invariantSubfield σ
   let c : (Fin A.j →₀ ℕ) → A.X.functionField := fun d => (e.symm (P.coeff d) : A.X.functionField)
-  have hc : ∀ d, σ (c d) = (P.coeff d : HahnSeries ℝ κ) := fun d => by
-    rw [← IntermediateField.coe_equivMap_apply, AlgEquiv.apply_symm_apply]
+  have hc : ∀ d, σ (c d) = (P.coeff d : HahnSeries ℝ κ) := fun d =>
+    congrArg Subtype.val (e.apply_symm_apply (P.coeff d))
   have hc0 : ∀ d, c d ∈ A.weight 0 := fun d => (e.symm (P.coeff d)).2
   have hmem : ∀ d : Fin A.j →₀ ℕ, c d * ∏ i, A.torusCoord i ^ d i ∈
       A.weight (∑ i, ((d i : ℤ)) • (A.weightBasis i : Fin A.rank → ℤ)) := fun d => by
@@ -71,7 +71,7 @@ theorem isGaussTuple_gaussCoord {w : A.Link} (hw : w.IsValuative)
     fun i => by rw [gaussCoord, hσ, torusValuation_of_mem hw (A.torusCoord_mem i)]
   have hP : MvPolynomial.aeval (A.gaussCoord σ) P =
       σ (∑ d ∈ P.support, c d * ∏ i, A.torusCoord i ^ d i) := by
-    rw [MvPolynomial.aeval_eq_eval₂Hom, MvPolynomial.eval₂Hom_apply, MvPolynomial.eval₂_eq', map_sum]
+    rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq', map_sum]
     refine Finset.sum_congr rfl fun d _ => ?_
     rw [map_mul, map_prod, hc]
     simp only [map_pow, gaussCoord]
@@ -89,6 +89,7 @@ theorem hasLM_gaussBase [PerfectField k] {n : ℕ}
   rw [gaussBase, ← (IntermediateField.equivMap A.invariantSubfield σ).trdeg_eq]
   exact (A.trdeg_invariantField : Algebra.trdeg k A.invariantSubfield = A.n) ▸ Nat.cast_le.2 hn
 
+open Classical in
 /-- **The C♭ chart at a torus Gauss point.** Let `k` be perfect of characteristic `p`, let `A` have the chain conditions, and let local monomialization hold in every dimension from `1` to `n ≥ n(A)`. For a valuative point `w` of the link there is a `k`-embedding `σ : K → Ω` isometric for `ŵ = w^T`, and for every finite set `Ψ` of non-zero elements of `K` the datum at `σ` with the set `σ(Ψ)` has a solution of C♭: a monomial chart of a Gauss extension `σ(K)(u)` with monomial denominators over the model, in which every `σ(ψ)` is adapted, with the flows stable and the moved chain flows integral after rescaling by the `u_b`. -/
 theorem exists_isFlatSolution_torusLink {p n : ℕ} [Fact p.Prime] [CharP k p] [PerfectField k]
     [IsAlgClosed κ] (h₀ : Cardinal.aleph0 < Algebra.trdeg k κ)
@@ -103,7 +104,6 @@ theorem exists_isFlatSolution_torusLink {p n : ℕ} [Fact p.Prime] [CharP k p] [
         ∀ Ψ : Finset A.X.functionField, 0 ∉ Ψ →
           ∃ S : (A.gaussDatum σ (A.flowsFixBase_of_perfectField p) G (Ψ.image σ)).Solution,
             S.IsFlatSolution G := by
-  classical
   obtain ⟨σ, hσ⟩ := A.exists_algHom_absVal_eq_functionFieldValuation p h₀.le (torusLink w)
     (isValuative_torusLink hw)
   refine ⟨σ, hσ, fun Ψ hΨ => ?_⟩
