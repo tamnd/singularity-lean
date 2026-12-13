@@ -112001,6 +112001,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2c, c1). A homogeneous action keeps independence over a base: σ C is independent of σ B over σ A exactly when C is independent of B over A. The file also shows that the action keeps finite rank and flats. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.eRk_image_of_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c7). An injective algebra map between fields over κ₀ keeps the rank of every set in the algebraic matroid. The file also shows that an automorphism commutes with the closure. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.closureField
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c7). The closure of a set A in the algebraic matroid of κ over κ₀, as an intermediate field: the elements of κ algebraic over κ₀(A). Its underlying set is the matroid closure of A.'
+    - name: Singularity.Dimension.eRk_union_eq_add_closureField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c7). The rank of A ∪ s over κ₀ is the rank of A plus the rank of s over the closure field of A. The file also shows that s has finite rank over the closure field exactly when A ∪ s has finite rank over κ₀. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.indepOver_iff_eRk_union_eq_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c7). Over a set A of finite rank, C is independent of B over A in the algebraic matroid exactly when the ranks of C and B over the closure field of A add up to the rank of C ∪ B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.exists_algEquiv_comp_eq_of_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c7). Two injective embeddings over κ₀ of a ring of finite transcendence degree over κ₀ into an algebraically closed field κ differ by an automorphism of κ over κ₀. The proof compares transcendence degrees of κ over the two images and extends an isomorphism of transcendence bases to the algebraic closures. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hull.isLowerTriangular_mul_inv
       kind: theorem
       status: proved
