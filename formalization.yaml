@@ -1315,6 +1315,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), for c > 1 every monomial X^J agrees in the box p^N with Phi(y) for some y in the monoid algebra of weight at most c^|J|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.valuation_det_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), a determinant with entries of absolute value at most 1 has absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.valuation_adjugate_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), the adjugate of a matrix with entries of absolute value at most 1 has entries of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.valuation_det_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), Cramer bound: if M has entries at most 1 and every entry of the row vector Z M is at most B, then |det M| |Z_J| is at most B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.exists_one_le_pow_mul_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), selection of rows: if the unit vectors are combinations of vectors u_t with coefficients at most C, some choice of rows has 1 at most C^|beta| |det|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.exists_det_ne_zero_valuation_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), some choice of rows u_(f J) is independent and every Z_J is at most C^|beta| times the largest entry of the combination of the rows with coefficients Z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.boxExp_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), distinct exponents in a box give distinct monomials. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.mul_coeff_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), eta(h) times coeff_u Phi(h) / eta(h) is coeff_u Phi(h), also when eta(h) is 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.exists_boxOrthogonal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), for c0 > 1 there are g_J in F with eta(g_J) nonzero, one for each exponent J in the box p^D, such that |Z_J| |eta(g_J)| is at most c0 times the largest |sum_J Z_J coeff_I Phi(g_J)| over I in the box. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Model.coeff_subst_base
       kind: theorem
       status: proved
