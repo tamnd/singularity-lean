@@ -108809,6 +108809,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, S1e, (Col-h) from (Sep_h): if L lies in the henselization of E(z''''), every frame axis lies in the henselization of L, E is contained in C and g maps the henselization of L onto itself, then g(z''''_i) lies in the henselization of C(z'''') for every i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinRest
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, E(z_l : l != n, j), the field of the axes outside n and j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTuple_subtype_eq_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, E(z_l : q l) = E(z_l : p l)(z_a) when q l holds exactly for l = a or p l. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.trdeg_adjoinTuple_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, the transcendence degree of E(x) is at most that of E plus the number of entries of the finite tuple x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.le_trdeg_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, for a finite tuple x with no entry algebraic over the others, the transcendence degree of E(x) is at least that of E plus the number of entries. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isHullIndependent_of_algHull_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, S3a: a tuple with the same algebraic hull as a hull independent tuple is hull independent, by counting transcendence degrees. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTuple_eq_adjoinOne_pair
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, for n != j and G = E(z_l : l != n, j): F_n = G(z_j)^alg, F_j = G(z_n)^alg and E(z) = G(z_j)(z_n). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinRest_swapFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, the swap frame and z'' have the same axes outside n and j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.swapFrame_eq_adjoinOne_pair
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, the swap frame in pair form over G = E(z''_l : l != n, j): F_n'''' = G(omega)^alg, F_j'''' = G(y)^alg and E(z'''') = G(omega)(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta_algHull_adjoinOne_eq_one_of_witness_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, a step of witness 0 has delta 1: if w is not in G^alg and has witness 0 over G^alg, then delta(G(w)^alg / G^alg) = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta_algHull_adjoinOne_eq_zero_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, a non-tight step has delta 0: if x is non-tight over G^alg, then delta(G(x)^alg / G^alg) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta_algHull_adjoinOne_eq_one_of_not_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, a tight step has delta 1: if x is not in G^alg and not non-tight over G^alg, then delta(G(x)^alg / G^alg) = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.delta_algHull_adjoinOne_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, delta(G(u)^alg / F) = delta(G^alg / F) + delta(G(u)^alg / G^alg) for F contained in G^alg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.forall_distance_lt_of_delta_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, two steps of total delta 1: if a is not in G^alg, b is not in G(a)^alg and delta(G(a)(b)^alg / G^alg) = 1, then b is non-tight over G(a)^alg when a has witness 0 over G^alg, and a is non-tight over G^alg when b has witness 0 over G(a)^alg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isNonTightAxis_swapFrame_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, S3b: if z'' is hull independent, z''_n is non-tight, z''_j has witness 0, the swap frame has the algebraic hull of z'' and omega has witness 0 in the frame, then the axis y in slot n of the frame is non-tight. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.forall_distance_lt_of_swapFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the frame change of the Krasner swap, node: Statement C). Volume 10, Section 21.3, S3e: under the hypotheses of S3b, y is non-tight over E(z''_l : l != n, j)^alg. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsTaylorAt
       kind: definition
       status: proved
