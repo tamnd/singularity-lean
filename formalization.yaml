@@ -113489,6 +113489,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item R1b of route Θ). The ring R of a monomial chart is integrally closed as a subring of Ω. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.shiftTaylor
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F23, step H1: the translate x ↦ ι θ(x)(X + b) of a Taylor map θ by a point b of the open unit polydisc, a ring map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.valuation_shiftValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F23, step H1: the value of a Taylor map at a point of the open unit polydisc is isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.shiftTaylor_eq_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F23, step H1: the translated Taylor map is the Taylor map followed by any ring map that agrees with its value on the field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.translateAt_of_mem_P₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F23, step H1: the value of the Taylor map of the base field at a point of the open unit polydisc fixes the perfect field P₀. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.translateTay'_eq_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F23, step H1: the translated Taylor map of the base field is the Taylor map followed by any ring map that agrees with its value. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.RealizesChart
       kind: definition
       status: proved
