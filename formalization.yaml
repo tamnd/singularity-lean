@@ -100970,6 +100970,18 @@ status:
       kind: definition
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). A Henselian point action is θ-Lipschitz: θ-close points relative to |P f| and θ-close parameters in the closed unit polydisc give θ-close values relative to |P f|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLetterOfFamily
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, additive action data, Singularity/Charts/Letter/ActionData.lean). A one-parameter Henselian point action is a letter of an isometric family along an axis j: the family is graded trivial on K, the action keeps the graded data, and at each point over k the move by a tuple that agrees with a off j, in the direction of the family, is the action at its j-th entry. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AdditiveActionData
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, additive action data, Singularity/Charts/Letter/ActionData.lean). Additive action data of an isometric family at an axis: two inverse one-parameter Henselian point actions that realize the moves in the two directions at points over k, keep the graded data, are additive up to nearness on the closed unit disc, and move the inclusion of K by a at the axis to a point not near it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AdditiveActionData.isLetterOfFamily
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, additive action data, Singularity/Charts/Letter/ActionData.lean). The first action of additive action data of a graded-trivial isometric family at an axis is a letter of the family along that axis. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.algebraicIndependent_iff_forall_notMem_closure
       kind: theorem
       status: proved
