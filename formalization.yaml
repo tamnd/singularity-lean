@@ -112974,6 +112974,126 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (tight C flat, item RT-4c). Clause (3c) at a pin: for a tight-flat datum D, a pin shape D2 of D and a solution of C flat for D2, if a witness of tightness of each marked translation below its cap at its floor lies in the set Psi of D2, then every extension of the translation to K(z, u) that fixes (z, u), rescaled by its own z_i, satisfies clause (3c). No condition c = 0 on the chart is needed. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.extendTupleAlgHom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). The extension of a k-algebra map alpha from L to L[[X]] to L(a) that fixes a, when alpha has constant coefficient the identity and a is algebraically independent over L; otherwise the constant map. A proof-side definition for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.coe_extendTupleAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). Under its two hypotheses, the extension of alpha to L(a) as a k-algebra map is the ring map extendTupleHom. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.castAlgHom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). A k-algebra map from L2 to L2[[X]], read on L along an equality L = L2 of subfields. A proof-side definition for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.seriesCoeff_castAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). Moving a map along L = L2 does not change its coefficients, read in Omega. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hasIntegralModel_castAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). Moving a map along L = L2 keeps its integral model. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hasIntegralModel_extendTupleAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). If alpha has an integral model over the affine model A of L and a is algebraically independent over L, the extension of alpha to L(a) that fixes a has an integral model over A[a], with the same constant d. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Marking.unpin
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). The i-th unmarked translation of a marked datum, in increasing order. A proof-side definition for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Marking.unpin_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). The translation unpin i is not marked. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Marking.unpinIndex
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). The position of an unmarked translation among the unmarked translations. A proof-side definition for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Marking.unpin_unpinIndex
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). unpin is a left inverse of unpinIndex. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.pinExtend
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). The pinned datum: the field K0 and the tuple a of D, the elements (T, z), and as translations the unmarked translations of D, each extended to K(z) so that it fixes z, with given flows, model and finite set. A proof-side definition for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.field_pinExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). The field of the pinned datum is K(z). A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.seriesCoeff_pinExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). On K, the i-th translation of the pinned datum has the coefficients of the i-th unmarked translation of D. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.seriesCoeff_pinExtend_z
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). The translations of the pinned datum fix each z_i. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.algebraicIndependent_pinExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). (T, z) is algebraically independent over K0 when T is over K0 and z is over K. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.gauss_pinExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). a is a Gauss tuple of radius 1 over K(z) when it is over K and z is a Gauss tuple over K(a). A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.model_pinExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). A[z] is an affine model of K(z) when the z_i have absolute value at most 1. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.integralModel_pinExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). Each translation of the pinned datum has an integral model over A[z]. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.pinWitness
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). A witness of tightness of the i-th marked translation at its floor, if one exists, and 1 otherwise. A proof-side definition for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.pinΨ
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). The finite set Psi, the z_i, the witnesses pinWitness and 1 of the pinned datum. A proof-side definition for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.subset_pinΨ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). Psi is contained in pinΨ. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.mem_pinΨ_z
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). Each z_i lies in pinΨ. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.one_mem_pinΨ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). 1 lies in pinΨ. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.pinWitness_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). Each pinWitness lies in pinΨ. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.pinWitness_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). Each pinWitness is a nonzero element of K. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.mem_pinΨ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). The elements of pinΨ are nonzero elements of K(z), when those of Psi are nonzero elements of K and the z_i are nonzero. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.exists_mem_pinΨ_isTightWitness
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). In a tight-flat datum, each pin below its cap has a witness of tightness at its floor in pinΨ, the hypothesis of IsPinShape.pin_visible. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.algebraicIndependent_of_gauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). In a marked datum of C flat, a Gauss tuple over K(a) of the floors is algebraically independent over K. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.isFlatDatum_pinExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). With the model A[z] and the set pinΨ, the pinned datum satisfies the hypotheses of C flat, once its flows are generic flows with group laws over (K(z), a), some flow is a torus flow for each of (T, z) over K0, and K(z) is full. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.isPinShape_pinExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-2a). With the model A[z] and the set pinΨ, the pinned datum is a pin shape of D with the unmarked translations in increasing order, once its flows extend those of D and fix z and its torus flows act on z as a pin shape requires. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ChainDom
       kind: definition
       status: proved
