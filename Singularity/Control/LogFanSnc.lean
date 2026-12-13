@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Control.LogFanResolution
-import Singularity.Scheme.SncLogRegular
+import Singularity.Scheme.SncLogRegularScheme
 
 /-!
 # Log fans at snc points
@@ -41,8 +41,9 @@ theorem LogFanData.span_stalkMono_eq_span_singleton (z : W) {n : ℕ}
     Ideal.span (Set.range fun j => D.stalkMono z (q j)) = Ideal.span {D.stalkMono z (q i)} := by
   refine le_antisymm (Ideal.span_le.2 ?_) (Ideal.span_mono (Set.singleton_subset_iff.2 ⟨i, rfl⟩))
   rintro _ ⟨j, rfl⟩
-  have e : q j = q i + ⟨_, hi j⟩ := Subtype.ext (by simp)
-  simp only [e, LogFanData.stalkMono, ofAdd_add, map_mul]
+  obtain ⟨d, e⟩ : ∃ d, q j = q i + d := ⟨⟨_, hi j⟩, Subtype.ext (by simp)⟩
+  rw [e]
+  simp only [LogFanData.stalkMono, ofAdd_add, map_mul]
   exact Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _)
 
 end LogFan
@@ -61,7 +62,7 @@ variable {X : Scheme.{u}} [IsLocallyNoetherian X] (π : X.IdealSheafData) (x : X
 theorem isSncAt_stalkIdeal_vanishingIdeal_support_iff :
     IsSncAt (stalkIdeal (Scheme.IdealSheafData.vanishingIdeal π.support) x) ↔
       IsRegularLocalRing (X.presheaf.stalk x) ∧ IsSncAt (stalkIdeal π x).radical := by
-  rw [Scheme.IdealSheafData.vanishingIdeal_support, stalkIdeal_radical]
+  rw [Scheme.IdealSheafData.vanishingIdeal_support, Fan.stalkIdeal_radical]
   refine ⟨fun h => ⟨?_, h⟩, fun h => h.2⟩
   obtain ⟨s, hs, -⟩ := h
   exact isRegularLocalRing_of_isRegularSystemOfParameters hs
