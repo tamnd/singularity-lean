@@ -112669,6 +112669,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item L5-1b-i of the ball-map descent, Statement C♭, route Θ). For a regular local chart C and |a| ≤ 1, two ball points of H(C, a) that agree on the chart ring R and on each a_i are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsPoleDivisible
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4b-5). Pole divisibility of a chart and a tuple: for v and coefficients d_e in the ring R of C with a small sum s of the terms d_e (v a_i)^e, and a monomial mu of C, if each tail of s over the matching power of v and the quotient s / mu lie in H(C, a), then each v^e d_e / mu lies in R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.pow_mul_div_one_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4b-5). At mu = 1 the conclusion of pole divisibility holds for every chart, since v and d_e lie in R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.z_mul_div_z_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4b-5). For s = z_i times an element of R and mu = z_i, the conclusion s / mu in R of pole divisibility holds, so the hypothesis is not empty on such sums. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.inv_z_not_mem_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4b-5). For a regular local chart and a tuple of absolute value at most 1, 1 / z_i does not lie in H(C, a), so pole divisibility does not allow a pole of s / mu. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ne_zero_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4b-5). A monomial of a chart whose monomial coordinates are nonzero is nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_div_mem_chartHensel_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4b-5). For an isometric automorphism stable at a chart C, the quotient of its value at a monomial of C by the monomial lies in H(C, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.scaled_mem_ring_of_isPoleDivisible
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4b-5). Clauses (3b) at a pin of the tight descent: under pole divisibility, for an isometric stable automorphism that is an axis family of a ring map alpha on a set P with coefficients in R, tails in H(C, a) and monomial denominators in P, the scaled coefficients v^e coeff_e alpha(f) lie in R for f in R, and v^e coeff_e alpha(z_i) / z_i lies in R. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsLocalContraction
       kind: definition
       status: proved
