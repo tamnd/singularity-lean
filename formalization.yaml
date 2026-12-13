@@ -115318,3 +115318,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2a: rescaling T ↦ π T turns the Taylor curve of γ into the Taylor curve of the rescaled γ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.isSeparable_adjoin_of_span_D
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19e), separability input: If K is essentially of finite type over k and the differentials of t_i span the Kaehler differentials of K over k, then K is separable algebraic over k(t); no perfectness of k is needed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.isSeparable_adjoin_of_basis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19e), separability input: If K is essentially of finite type over k and the differentials of t_i form a basis of the Kaehler differentials of K over k, then K is separable algebraic over k(t). Axioms: propext, Classical.choice, Quot.sound.'
