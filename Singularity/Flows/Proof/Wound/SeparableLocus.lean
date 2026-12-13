@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.FieldTheory.Separable
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.Topology.Clopen
 import Mathlib.Topology.Instances.NNReal.Lemmas
 
