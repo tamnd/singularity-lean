@@ -280,6 +280,185 @@ theorem IsGaussTuple.span_orders_adjoinTuple {L : IntermediateField k Ω} {ι : 
   · rintro x ⟨f, hf, hf0, rfl⟩
     exact ⟨f, le_adjoinTuple L a hf, hf0, rfl⟩
 
+/-! ## Laurent sums
+
+On the split tower of Θ3, the unit polydisc carries the formulas `H` and the open annulus
+`1 < max |s_i| ≤ ρ` carries outer patch rings. There the tower is a Laurent series in `s`. Its
+constant term is not `f`, but every coefficient is bounded by `|f|`. -/
+
+/-- At a Gauss tuple `s` of common radius `t ≠ 0`, `|x s^n| = |x| t^{Σ n}` for `n ∈ ℤ^e`. -/
+theorem IsGaussTuple.absVal_mul_zprod {F : IntermediateField k Ω} {e : ℕ} {s : Fin e → Ω}
+    {t : ℝ≥0} (hs : IsGaussTuple F s fun _ => t) (ht : t ≠ 0) (x : Ω) (n : Fin e → ℤ) :
+    absVal (x * ∏ i, s i ^ n i) = absVal x * t ^ (∑ i, n i) := by
+  have hsum (S : Finset (Fin e)) : ∏ i ∈ S, t ^ n i = t ^ (∑ i ∈ S, n i) := by
+    induction S using Finset.induction_on with
+    | empty => simp
+    | insert j S hj ih => rw [Finset.prod_insert hj, Finset.sum_insert hj, zpow_add₀ ht, ih]
+  rw [map_mul, map_prod, ← hsum]
+  congr 1
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rw [map_zpow₀, hs.absVal_eq]
+
+/-- **Finite Laurent sums at a Gauss tuple.** At a Gauss tuple `s` of common radius `t ≠ 0` over
+`F`, a finite sum `Σ_{n ∈ M} b_n s^n`, `n ∈ ℤ^e`, with coefficients that are limits of elements of
+`F`, is at least each of its terms, and equal to one of them when `M` is non-empty: multiply by
+`s^N` to clear the negative exponents. -/
+theorem IsGaussTuple.absVal_laurentSum {F : IntermediateField k Ω} {e : ℕ} {s : Fin e → Ω}
+    {t : ℝ≥0} (hs : IsGaussTuple F s fun _ => t) (ht : t ≠ 0) {b : (Fin e → ℤ) → Ω}
+    (hb : ∀ n, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ F, absVal (b n - y) < ε) (M : Finset (Fin e → ℤ)) :
+    (∀ n ∈ M, absVal (b n) * t ^ (∑ i, n i) ≤ absVal (∑ n ∈ M, b n * ∏ i, s i ^ n i)) ∧
+      (M.Nonempty → ∃ n ∈ M,
+        absVal (∑ n ∈ M, b n * ∏ i, s i ^ n i) = absVal (b n) * t ^ (∑ i, n i)) := by
+  classical
+  set N : Fin e → ℕ := fun i => M.sup fun n => (-(n i)).toNat with hNdef
+  have hN (n : Fin e → ℤ) (hn : n ∈ M) (i : Fin e) : 0 ≤ n i + N i := by
+    have h1 : (-(n i)).toNat ≤ N i := Finset.le_sup (f := fun n => (-(n i)).toNat) hn
+    have h2 : -(n i) ≤ ((-(n i)).toNat : ℤ) := Int.self_le_toNat _
+    omega
+  set sh : (Fin e → ℤ) → (Fin e → ℕ) := fun n i => (n i + N i).toNat with hshdef
+  have hsh (n : Fin e → ℤ) (hn : n ∈ M) (i : Fin e) : ((sh n i : ℕ) : ℤ) = n i + N i :=
+    Int.toNat_of_nonneg (hN n hn i)
+  have hinj : Set.InjOn sh M := by
+    intro n hn n' hn' h
+    funext i
+    have := congrArg (fun m : Fin e → ℕ => ((m i : ℕ) : ℤ)) h
+    simp only [hsh n hn, hsh n' hn'] at this
+    omega
+  set b' : (Fin e → ℕ) → Ω := fun m => b fun i => (m i : ℤ) - N i with hb'def
+  have hb'sh (n : Fin e → ℤ) (hn : n ∈ M) : b' (sh n) = b n := by
+    simp only [hb'def]
+    congr 1
+    funext i
+    rw [hsh n hn i]
+    ring
+  have hb' (m : Fin e → ℕ) (ε : ℝ≥0) (hε : 0 < ε) : ∃ y ∈ F, absVal (b' m - y) < ε :=
+    hb _ ε hε
+  have hs0 (i : Fin e) : s i ≠ 0 := by
+    intro h
+    have := hs.absVal_eq i
+    rw [h, map_zero] at this
+    exact ht this.symm
+  set u : Ω := ∏ i, s i ^ N i with hudef
+  have hu0 : u ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (hs0 i)
+  have hmono (n : Fin e → ℤ) (hn : n ∈ M) :
+      b n * ∏ i, s i ^ n i = (b' (sh n) * ∏ i, s i ^ sh n i) * u⁻¹ := by
+    rw [hb'sh n hn, mul_assoc, hudef, ← Finset.prod_inv_distrib, ← Finset.prod_mul_distrib]
+    congr 1
+    refine Finset.prod_congr rfl fun i _ => ?_
+    rw [← zpow_natCast, ← zpow_natCast, ← zpow_neg, ← zpow_add₀ (hs0 i), hsh n hn i]
+    congr 1
+    ring
+  have hsum : ∑ n ∈ M, b n * ∏ i, s i ^ n i =
+      (∑ m ∈ M.image sh, b' m * ∏ i, s i ^ m i) * u⁻¹ := by
+    rw [Finset.sum_image fun n hn n' hn' h => hinj hn hn' h, Finset.sum_mul]
+    exact Finset.sum_congr rfl hmono
+  have hterm (n : Fin e → ℤ) (hn : n ∈ M) :
+      absVal (b n) * t ^ (∑ i, n i) =
+        absVal (b' (sh n)) * t ^ (∑ i, sh n i) * absVal u⁻¹ := by
+    rw [← hs.absVal_mul_zprod ht, hmono n hn, map_mul (absVal (κ := κ)), hs.absVal_mul_prod]
+  have hS := hs.absVal_sum_eq_of_approx hb' (M.image sh)
+  rw [hsum, map_mul (absVal (κ := κ)), hS]
+  refine ⟨fun n hn => ?_, fun hM => ?_⟩
+  · rw [hterm n hn]
+    gcongr
+    exact Finset.le_sup (f := fun m => absVal (b' m) * t ^ (∑ i, m i))
+      (Finset.mem_image_of_mem sh hn)
+  · obtain ⟨m, hm, hmax⟩ := Finset.exists_mem_eq_sup (M.image sh) (hM.image sh)
+      fun m => absVal (b' m) * t ^ (∑ i, m i)
+    obtain ⟨n, hn, rfl⟩ := Finset.mem_image.1 hm
+    exact ⟨n, hn, by rw [hmax, hterm n hn]⟩
+
+/-- **Convergent Laurent sums at a Gauss tuple.** Let `s` be a Gauss tuple of common radius
+`t ≠ 0` over `F`, let each `b_n`, `n ∈ ℤ^e`, be a limit of elements of `F`, and let `v` be the limit
+of the finite sums `Σ_{n ∈ M} b_n s^n`. Then every term has `|b_n| t^{Σ n} ≤ |v|`, and if `v ≠ 0`
+some term has `|b_n| t^{Σ n} = |v|`. -/
+theorem IsGaussTuple.absVal_of_tendsto_laurentSum {F : IntermediateField k Ω} {e : ℕ}
+    {s : Fin e → Ω} {t : ℝ≥0} (hs : IsGaussTuple F s fun _ => t) (ht : t ≠ 0)
+    {b : (Fin e → ℤ) → Ω} (hb : ∀ n, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ F, absVal (b n - y) < ε) {v : Ω}
+    (hv : ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
+      absVal (v - ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε) :
+    (∀ n, absVal (b n) * t ^ (∑ i, n i) ≤ absVal v) ∧
+      (v ≠ 0 → ∃ n, absVal v = absVal (b n) * t ^ (∑ i, n i)) := by
+  classical
+  refine ⟨fun n => ?_, fun hv0 => ?_⟩
+  · by_contra hlt
+    rw [not_le] at hlt
+    have hc : 0 < absVal (b n) * t ^ (∑ i, n i) := lt_of_le_of_lt zero_le hlt
+    obtain ⟨M, hM⟩ := hv _ hc
+    have h1 := hM (insert n M) (Finset.subset_insert _ _)
+    have h2 := (hs.absVal_laurentSum ht hb (insert n M)).1 n (Finset.mem_insert_self _ _)
+    have h3 : absVal (∑ m ∈ insert n M, b m * ∏ i, s i ^ m i) < absVal (b n) * t ^ (∑ i, n i) := by
+      calc absVal (∑ m ∈ insert n M, b m * ∏ i, s i ^ m i)
+          = absVal (v - (v - ∑ m ∈ insert n M, b m * ∏ i, s i ^ m i)) := by rw [sub_sub_cancel]
+        _ ≤ max (absVal v) (absVal (v - ∑ m ∈ insert n M, b m * ∏ i, s i ^ m i)) :=
+          Valuation.map_sub _ _ _
+        _ < _ := max_lt hlt h1
+    exact lt_irrefl _ (h2.trans_lt h3)
+  · have hpos : 0 < absVal v := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hv0)
+    obtain ⟨M, hM⟩ := hv _ hpos
+    have hS : absVal (∑ m ∈ M, b m * ∏ i, s i ^ m i) = absVal v := by
+      refine Valuation.map_eq_of_sub_lt absVal ?_
+      rw [← neg_sub, Valuation.map_neg]
+      exact hM M subset_rfl
+    have hMne : M.Nonempty := by
+      by_contra h
+      rw [Finset.not_nonempty_iff_eq_empty] at h
+      rw [h, Finset.sum_empty, map_zero] at hS
+      exact hpos.ne' hS.symm
+    obtain ⟨n, -, hn⟩ := (hs.absVal_laurentSum ht hb M).2 hMne
+    exact ⟨n, by rw [← hS, hn]⟩
+
+/-- **The dominant term of a convergent Laurent sum.** Let `s` be a Gauss tuple of common radius
+`t ≠ 0` over `F`, with `-log t` outside the `ℚ`-span of the orders of `F`, and let `v` be the limit
+of the sums `Σ_n b_n s^n`, `n ∈ ℤ^e`, with coefficients that are limits of elements of `F`. If every
+`|b_n|` is at most some `c < |v|`, the order of `v` is outside that span: `|v| = |b_n| t^{Σ n}` for
+some `n` with `Σ n ≠ 0`, so `ord v = ord b_n - (Σ n) log t`. -/
+theorem IsGaussTuple.order_not_mem_span_of_tendsto_laurentSum {F : IntermediateField k Ω}
+    {e : ℕ} {s : Fin e → Ω} {t : ℝ≥0} (hs : IsGaussTuple F s fun _ => t) (ht : t ≠ 0)
+    {b : (Fin e → ℤ) → Ω} (hb : ∀ n, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ F, absVal (b n - y) < ε) {v : Ω}
+    (hv : ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
+      absVal (v - ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε)
+    {c : ℝ≥0} (hbc : ∀ n, absVal (b n) ≤ c) (hcv : c < absVal v)
+    (hlog : -Real.log t ∉ Submodule.span ℚ {x : ℝ | ∃ f ∈ F, f ≠ 0 ∧ f.order = x}) :
+    v.order ∉ Submodule.span ℚ {x : ℝ | ∃ f ∈ F, f ≠ 0 ∧ f.order = x} := by
+  set S := Submodule.span ℚ {x : ℝ | ∃ f ∈ F, f ≠ 0 ∧ f.order = x}
+  have hpos : 0 < absVal v := lt_of_le_of_lt zero_le hcv
+  have hv0 : v ≠ 0 := (Valuation.ne_zero_iff _).1 hpos.ne'
+  obtain ⟨n, hn⟩ := (hs.absVal_of_tendsto_laurentSum ht hb hv).2 hv0
+  have hm : (∑ i, n i) ≠ 0 := by
+    intro h
+    rw [h, zpow_zero, mul_one] at hn
+    exact (hbc n).not_lt (hn ▸ hcv)
+  have hbn : b n ≠ 0 := by
+    intro h
+    rw [h, map_zero, zero_mul] at hn
+    exact hpos.ne' hn
+  obtain ⟨y, hyF, hy⟩ := hb n (absVal (b n)) (pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hbn))
+  have hyb : absVal y = absVal (b n) := by
+    refine Valuation.map_eq_of_sub_lt absVal ?_
+    rwa [← neg_sub, Valuation.map_neg]
+  have hy0 : y ≠ 0 := by
+    intro h
+    rw [h, map_zero] at hyb
+    exact hbn ((Valuation.zero_iff _).1 hyb.symm)
+  rw [← hyb, absVal_of_ne_zero hv0, absVal_of_ne_zero hy0] at hn
+  have hreal := congrArg ((↑) : ℝ≥0 → ℝ) hn
+  rw [NNReal.coe_mul, NNReal.coe_zpow, Real.coe_toNNReal _ (Real.exp_pos _).le,
+    Real.coe_toNNReal _ (Real.exp_pos _).le] at hreal
+  have hlogeq := congrArg Real.log hreal
+  rw [Real.log_exp, Real.log_mul (Real.exp_pos _).ne' (zpow_ne_zero _ (NNReal.coe_ne_zero.2 ht)),
+    Real.log_exp, Real.log_zpow] at hlogeq
+  intro hmem
+  apply hlog
+  have hd : v.order - y.order ∈ S := S.sub_mem hmem (Submodule.subset_span ⟨y, hyF, hy0, rfl⟩)
+  have hm' : ((∑ i, n i : ℤ) : ℝ) ≠ 0 := Int.cast_ne_zero.2 hm
+  have heq : -Real.log t = ((∑ i, n i : ℤ) : ℚ)⁻¹ • (v.order - y.order) := by
+    rw [Rat.smul_def, Rat.cast_inv, Rat.cast_intCast,
+      show v.order - y.order = ((∑ i, n i : ℤ) : ℝ) * -Real.log t by linarith,
+      inv_mul_cancel_left₀ hm']
+  rw [heq]
+  exact S.smul_mem _ hd
+
 /-- **The expansion of the chart tower.** Over the inclusion, the tower is a convergent power
 series in `s` on `|s| ≤ ρ`, with constant term `f` and coefficients that are limits of elements of
 `L(a)`. -/
@@ -323,5 +502,56 @@ theorem ChartTowerθ.order_eval_not_mem_span {L : IntermediateField k Ω} {N : �
   obtain ⟨b, hb0, hcl, hsum⟩ := hT f
   exact hs.order_not_mem_span_of_tendsto_sum hcl (hsum s fun i => (hs.absVal_eq i).trans_le ht)
     (by rwa [hb0]) hlog
+
+/-- **The Laurent expansion of the chart tower.** Over the inclusion, at every Gauss tuple `s` of
+common radius `t ∈ (1, ρ]` over `L(a)`, the tower is the sum of one Laurent series
+`Σ_n b_n s^n`, `n ∈ ℤ^e`, whose coefficients are limits of elements of `L(a)` and are bounded by
+`|f|`. This is the form of the split tower: on the open annulus `1 < |s| ≤ ρ` the poles of the
+formulas on the unit polydisc give negative powers, and the constant term is only near `f`. -/
+def ChartTowerθ.HasLaurentExpansion {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {e : ℕ}
+    {ϑ : ℝ≥0} {Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)} (T : ChartTowerθ L a ϑ Θ) : Prop :=
+  ∀ f : chartHenselSubring T.H.C a, ∃ b : (Fin e → ℤ) → Ω,
+    (∀ n, absVal (b n) ≤ absVal (f : Ω)) ∧
+    (∀ n, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ adjoinTuple L a, absVal (b n - y) < ε) ∧
+    ∀ t : ℝ≥0, 1 < t → t ≤ T.ρ → ∀ s : Fin e → Ω, IsGaussTuple (adjoinTuple L a) s (fun _ => t) →
+      ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
+        absVal (T.eval (chartHenselSubring T.H.C' a).subtype s f -
+          ∑ n ∈ M', b n * ∏ i, s i ^ n i) < ε
+
+/-- **The value of the tower at a Gauss point, Laurent form.** If the tower has a Laurent
+expansion, then at a Gauss tuple `s` of common radius `t ∈ (1, ρ]` over `L(a)` the coefficients
+`b` of `f` satisfy `|b_n| ≤ |f|` and `|b_n| t^{Σ n} ≤ |eval s f|`, with equality for some `n` when
+the value is non-zero. -/
+theorem ChartTowerθ.absVal_eval_of_hasLaurentExpansion {L : IntermediateField k Ω} {N : ℕ}
+    {a : Fin N → Ω} {e : ℕ} {ϑ : ℝ≥0} {Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)}
+    {T : ChartTowerθ L a ϑ Θ} (hT : T.HasLaurentExpansion) (f : chartHenselSubring T.H.C a)
+    {t : ℝ≥0} {s : Fin e → Ω} (hs : IsGaussTuple (adjoinTuple L a) s fun _ => t) (ht1 : 1 < t)
+    (ht : t ≤ T.ρ) :
+    ∃ b : (Fin e → ℤ) → Ω, (∀ n, absVal (b n) ≤ absVal (f : Ω)) ∧
+      (∀ n, absVal (b n) * t ^ (∑ i, n i) ≤
+        absVal (T.eval (chartHenselSubring T.H.C' a).subtype s f)) ∧
+      (T.eval (chartHenselSubring T.H.C' a).subtype s f ≠ 0 → ∃ n,
+        absVal (T.eval (chartHenselSubring T.H.C' a).subtype s f) = absVal (b n) * t ^ (∑ i, n i)) := by
+  obtain ⟨b, hbf, hcl, hsum⟩ := hT f
+  exact ⟨b, hbf, hs.absVal_of_tendsto_laurentSum (zero_lt_one.trans ht1).ne' hcl
+    (hsum t ht1 ht s hs)⟩
+
+/-- **The witness order of the push, Laurent form.** If the tower has a Laurent expansion and its
+value at a Gauss tuple `s` of common radius `t ∈ (1, ρ]` over `L(a)` is larger than `|f|`, with
+`-log t` outside the `ℚ`-span of the orders of `L(a)`, then the order of the value is outside that
+span: the dominant term has `|b_n| t^{Σ n} > |f| ≥ |b_n|`, so `Σ n ≠ 0`. -/
+theorem ChartTowerθ.order_eval_not_mem_span_of_laurent {L : IntermediateField k Ω} {N : ℕ}
+    {a : Fin N → Ω} {e : ℕ} {ϑ : ℝ≥0} {Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)}
+    {T : ChartTowerθ L a ϑ Θ} (hT : T.HasLaurentExpansion) (f : chartHenselSubring T.H.C a)
+    {t : ℝ≥0} {s : Fin e → Ω} (hs : IsGaussTuple (adjoinTuple L a) s fun _ => t) (ht1 : 1 < t)
+    (ht : t ≤ T.ρ)
+    (hlog : -Real.log t ∉
+      Submodule.span ℚ {x : ℝ | ∃ g ∈ adjoinTuple L a, g ≠ 0 ∧ g.order = x})
+    (hlt : absVal (f : Ω) < absVal (T.eval (chartHenselSubring T.H.C' a).subtype s f)) :
+    (T.eval (chartHenselSubring T.H.C' a).subtype s f).order ∉
+      Submodule.span ℚ {x : ℝ | ∃ g ∈ adjoinTuple L a, g ≠ 0 ∧ g.order = x} := by
+  obtain ⟨b, hbf, hcl, hsum⟩ := hT f
+  exact hs.order_not_mem_span_of_tendsto_laurentSum (zero_lt_one.trans ht1).ne' hcl
+    (hsum t ht1 ht s hs) hbf hlt hlog
 
 end Singularity.Charts
