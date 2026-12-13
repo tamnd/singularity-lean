@@ -38,6 +38,7 @@ import Singularity.Flows.Proof.Wound.OrbitLift
 import Singularity.Flows.Proof.Wound.FiniteOrbitsPBasis
 import Singularity.Flows.Proof.Wound.GoodBasis
 import Singularity.Flows.Proof.Wound.GoodCoordinate
+import Singularity.Flows.Proof.Wound.InitialTransition
 import Singularity.Flows.Proof.Wound.IntegralNormalBasis
 import Singularity.Flows.Proof.Wound.Kernel
 import Singularity.Flows.Proof.Wound.KernelCoordinates
@@ -143,6 +144,8 @@ The canonical curves of item F41 (S9), one-parameter subgroups of the stabilizer
 The descent of canonical curves of item F41 (S9), that a non-wound set of polynomials of bounded degree over a field of characteristic p has a canonical curve over the field itself, found over the separable closure and descended by Galois invariance, normalised along every map that lifts to a separable map of separable closures and along every map that keeps an absolute p-basis absolute, is in `Proof/Wound/CanonicalDescent.lean`.
 
 The integral normal bases of step L5 of track T-B of item F33, normal bases whose members have coefficients of absolute value at most `1`, which exist for every finitely generated subspace and whose reductions form a normal basis of the initial reductions of a matrix and a set of polynomials, are in `Proof/Wound/IntegralNormalBasis.lean`.
+
+The transition between two embeddings of a frame in step L5 of track T-B of item F33, that the substitution of `T₁(M) T₂(M)⁻¹` carries the image under `T₁` of the polynomials sent into the span of `I` by `M` into their image under `T₂` when `T₁` and `T₂` agree on the coefficients of `I`, with the base change of that subspace, is in `Proof/Wound/InitialTransition.lean`.
 
 The frame over an étale extension of item F33 (step ET), that a wound triangular frame is approximated to within distance `1` over an unramified extension `Kc (θ)`, is stated with the inputs of its proof in `Proof/Wound/EtaleDefs.lean`. The input on clopen sets of the tensor spectrum containing a separable locus, used only by the tensor norm step, is stated in `Proof/Wound/SeparableLocus.lean`. Its input on limit frames, that in a spherically complete field a sequence of lower triangular matrices with a fixed diagonal that is Cauchy for the normalized distance has a limit, is proved in `Proof/Wound/LimitFrame.lean`.
 

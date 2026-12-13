@@ -120295,6 +120295,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, S2.2b (integrality of the scaled expansion): under the chain conditions, for a torus expansion and a generator a of the boundary at z, every coefficient of the scaled expansion of a germ at z is a germ at z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.map_mul_map_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 2: a ring map sends a pair of inverse matrices to a pair of inverse matrices. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.comap_linearSubst_span_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 2: for M M'' = 1, the polynomials carried into the span of I by linearSubst M are the image of the span of I under linearSubst M''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.spanMap_comap_linearSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 2: the span of the image under a ring map phi of the polynomials carried into the span of I by linearSubst M is the image of the span of the image of I under linearSubst phi(M''). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.mem_spanMap_comap_linearSubst_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 2: base change of the substitution condition: a polynomial lies in the span of the image under phi of the polynomials carried into the span of I by linearSubst M exactly when linearSubst phi(M) carries it into the span of the image of I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.NormalBasis.eq_sum_of_mem_spanMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 2: a member of the span of the image of W under a ring map is the combination of the images of the members of a normal basis of W with its pivot coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.linearSubst_transition_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 2: for two ring maps T1, T2 agreeing on the coefficients of I and M M'' = 1, the substitution of T1(M) T2(M'') sends the image under T1 of a polynomial carried into the span of I by linearSubst M into the span of the image under T2 of all such polynomials. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.linearSubst_transition_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 2: in that setting, the image is the combination of the images under T2 of the members of a normal basis with its pivot coefficients. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Wound.NormalBasis.IsIntegral
       kind: definition
       status: proved
