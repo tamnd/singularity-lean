@@ -103249,6 +103249,90 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the law of the ball in coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hsum_eq_of_hasAntidiagonal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the Cauchy product of summable families over a monoid with antidiagonals: a family whose terms are the sums of a family on pairs along the antidiagonals has the same sum. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvRealizeTerm
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the terms coeff_e ψ(f) X^e of the realization of ψ : L → L⟦X⟧ at the tuple X, indexed by the multi-indices e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvRealize
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the realization Q_X(f) = Σ_e coeff_e ψ(f) X^e, the sum of the small family of its terms, and 0 when the family is not small. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvRealize_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): where the family of terms is small, the realization is its sum. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvRealizeTerm_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the term of degree 0 is the constant coefficient. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvRealizeTerm_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the terms of the realization of a sum are the sums of the terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvRealizeTerm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the terms of the realization of a product are the sums of products of terms along the antidiagonals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvRealizeTerm_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the terms of the realization of a scalar: the scalar in degree 0 and 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isSmall_mvRealizeTerm_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the terms of the realization of a scalar form a small family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvRealize_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the realization fixes the scalars. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvRealize_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the realization of 0 is 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvRealize_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the realization of 1 is 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvRealize_add_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the realization is additive where the families are small. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvRealize_mul_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the realization is multiplicative where the families are small: the Cauchy product along the antidiagonals of the multi-indices. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_prod_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): a monomial X^e in a tuple of size at most m has size at most m^|e|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_mvRealizeTerm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): with coefficients of size at most C and |X_i| ≤ m, the terms are at most C m^|e|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isSmall_mvRealizeTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): with bounded coefficients and |X_i| ≤ m < 1, the terms form a small family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvSubalgebraRealize
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the realization as a k-algebra map on a subalgebra R on which the coefficients of ψ have size at most 1, at a tuple with |X_i| ≤ m < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mvSubalgebraRealize_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): the realization on R is the realization. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_mvRealize_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): if ψ has constant coefficient the identity, |X_i| ≤ m < 1 and the coefficients of ψ(f) have size at most 1, then |Q_X(f) - f| ≤ m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_mvRealize_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T1 (the realization of a map into multivariable power series): where |coeff_e ψ(f)| m^|e| ≤ |f| and |X_i| ≤ m, the realization does not increase the absolute value: |Q_X(f)| ≤ |f|. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.realizeTerm
       kind: definition
       status: proved
