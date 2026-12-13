@@ -216,7 +216,7 @@ variable (k) in
 the tower can be taken with `b / ν` in its outer base. The consumer picks `ν` above `max(ρ₀, r(F))`
 and `b = u₀`, so that the start letter fits the outer patches. Along each axis the Laurent series
 of the outer tower also gives the inner values on the unit circle (the seam clause of `laurent`), so
-the consumer reads the axis coefficients off the nearness of `H₁` to the start family there. -/
+the axis coefficients on the two sides of the unit circle are the same. -/
 def OuterExtension : Prop :=
   ∀ (κ : Type u) [Field κ] [IsAlgClosed κ] [Algebra k κ],
     ∀ (L : IntermediateField k (HahnSeries ℝ κ)) {N M : ℕ} (a : Fin N → HahnSeries ℝ κ)
