@@ -112597,3 +112597,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b), Lemma 8.4.7 first part for any frame with integral flows: if the chart ring R is integrally closed, contains h^N / g, and g R = (u prod z_i^(e_i)) with the inverse images of the (z_i^(e_i)) flow closed and torus closed, then a stable ideal realizes R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.residueForm
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3 (local p-basis and tube): for power series F_i, G_i and a polynomial q in rho variables, the form sum over alpha of q_alpha times the product of F_i^(alpha_i) G_i^(D - alpha_i), a homogenised substitution of the F_i / G_i into q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.HomResidueIndep
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3 (local p-basis and tube): residue independence of the pairs (F_i, G_i) over a local ring: for every D and every q with a unit coefficient and degree at most D in each variable, the form residueForm F G D q has a unit coefficient. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.exists_isUnit_coeff_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3 (local p-basis and tube): over a local ring, a power series has a unit coefficient if and only if its image over the residue field is not zero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.HomResidueIndep.zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3 (local p-basis and tube): the empty family is residue independent, since with no variables the form is the constant coefficient of q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.HomResidueIndep.cons
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3 (local p-basis and tube): the fresh variable lemma. If (F_i, G_i) is residue independent, every coefficient of F_i and G_i at a monomial involving a variable in V lies in the maximal ideal, and h has a unit coefficient at such a monomial, then the family with (h, 1) added in front is residue independent. Over the residue field h = h_0 + g with h_0 free of V and g a nonzero series all of whose monomials involve V, and a nonzero polynomial over the series free of V does not vanish at h, by induction on the degree; power series over a field form a domain. Axioms: propext, Classical.choice, Quot.sound.'

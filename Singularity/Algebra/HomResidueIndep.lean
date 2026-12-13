@@ -160,7 +160,7 @@ private theorem coeff_eq_zero_of_dvd {V : σ → Prop} {g x : _root_.MvPowerSeri
   omega
 
 /-- A series with a nonzero coefficient at a monomial that involves `V` is not a root of a nonzero polynomial over the subring of series with no monomial that involves `V`. -/
-private theorem eval₂_ne_zero (V : σ → Prop) (h : _root_.MvPowerSeries σ K)
+private theorem eval₂_avoid_ne_zero (V : σ → Prop) (h : _root_.MvPowerSeries σ K)
     (hh : ∃ d : σ →₀ ℕ, (∃ s, V s ∧ d s ≠ 0) ∧ _root_.MvPowerSeries.coeff d h ≠ 0) :
     ∀ (n : ℕ) (P : Polynomial (avoidSubring V)), P.natDegree = n → P ≠ 0 →
       P.eval₂ (avoidSubring V).subtype h ≠ 0 := by
@@ -237,7 +237,7 @@ private theorem sum_mul_pow_ne_zero (V : σ → Prop) (h : _root_.MvPowerSeries 
     have := congrArg (fun p : Polynomial (avoidSubring V) =>
       ((p.coeff j₀ : avoidSubring V) : _root_.MvPowerSeries σ K)) hP0
     simpa [P, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, hj₀] using this
-  have := eval₂_ne_zero V h hh _ P rfl hP
+  have := eval₂_avoid_ne_zero V h hh _ P rfl hP
   simpa [P, Polynomial.eval₂_finsetSum, Polynomial.eval₂_monomial] using this
 
 end Fresh
