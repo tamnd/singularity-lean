@@ -40,7 +40,7 @@ the curve of a curve setting `S`, and the steps that remain open as named propos
 * Residue rigidity. For a lower triangular matrix `A` over `K'` with nonzero diagonal in `P₀`
   whose flag vectors are orthonormal, the values of a transport at the flag vectors are congruent
   to `Θ⁻¹ h(x(y))` modulo the maximal ideal, with `Θ = h(A) A⁻¹` integral with integral inverse
-  (`Singularity.Arc.GenericFrameSetting.ResidueRigidity`, an open step).
+  (`Singularity.Arc.GenericFrameSetting.ResidueRigidity`, proved in `Action/Rigidity.lean`).
 * Orthonormal spans. Since the absolute value of `K'` takes all values and the elements of `η(K)`
   have best approximations, every finite family of `η(K)` lies in the `K'`-span of a family of
   `A` that is orthonormal over `K'` with members of absolute value `1`
@@ -58,9 +58,9 @@ the curve of a curve setting `S`, and the steps that remain open as named propos
 * `Singularity.Arc.GenericFrameSetting.IsTransport`: a transport of a point of the curve.
 * `Singularity.Arc.GenericFrameSetting.ResidueTransitionAt`: the residue transition for a lift
   and a scale.
-* `Singularity.Arc.GenericFrameSetting.ExistsTransport`,
-  `Singularity.Arc.GenericFrameSetting.ExistsResidueTransition` and
-  `Singularity.Arc.GenericFrameSetting.ResidueRigidity`: the open steps.
+* `Singularity.Arc.GenericFrameSetting.ExistsTransport` and
+  `Singularity.Arc.GenericFrameSetting.ExistsResidueTransition`: the open steps.
+* `Singularity.Arc.GenericFrameSetting.ResidueRigidity`: residue rigidity at displaced points.
 * `Singularity.Arc.CurveSetting.withLift`, `Singularity.Arc.GenericFrameSetting.withLift`: the
   curve setting with a given lift and scale in place of its own, and its generic frame setting.
 
@@ -334,7 +334,7 @@ def ExistsResidueTransition : Prop :=
     ∃ (D : ℕ → S.A → S.A) (lam : S.P), IsLiftOfGaAction S.w S.K' S.A D ∧ lam ∈ S.P₀ ∧
       lam ≠ 0 ∧ G.ResidueTransitionAt D lam
 
-/-- **Residue rigidity at displaced points** (an open step). Let `h` be an isometry of `P` fixing
+/-- **Residue rigidity at displaced points.** Let `h` be an isometry of `P` fixing
 `η(K)`, and let `x'` be a transport of `x` along `h` and a pair `(τ, σ)` induced by `h`, with `x`
 and `x'` bounded and close to the inclusion. Let `A` be a lower triangular matrix over `K'` whose
 diagonal entries are nonzero and lie in `P₀`, and let `y_a ∈ A` be the flag vectors
