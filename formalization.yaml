@@ -109126,6 +109126,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, the existence of start data for Statement F (Handbook Section 19.3, The descent on levels). Proof of ExistsStartData: start data exist for every line flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.woundDichotomy_of_curveOfInvisible
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36: the wound dichotomy from the named open hypothesis CurveOfInvisible, a fibre system (ExistsFibreSystem), line flows (ExistsLineFlow) and the visible case (ModelOfVisible), through existsStartData and flowOfInvisible_of_split. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.powerSeries_coeff_pow_char
       kind: theorem
       status: proved
