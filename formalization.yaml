@@ -6191,6 +6191,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F32c of the plan for the proof of Statement F. Finite orbits of wound stabilisers for algebra maps: if the relations of degree at most D of x are wound, w_i = Q_i(x) are independent over kappa, and every sigma in G acts on x by a lower unitriangular matrix and on w by a matrix over kappa, then each orbit G w_i is finite.'
+    - name: Singularity.Wound.exists_generic_point_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Generic points avoiding a hypersurface: in the setting of exists_generic_point, if a polynomial f0 vanishes at no point of S, the generic point can be chosen with f0(z) nonzero.'
+    - name: Singularity.Wound.exists_sum_C_mul_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). A polynomial over an extension field K1 of kappa is a finite sum of b_beta Q_beta with the b_beta in K1 linearly independent over kappa and the Q_beta polynomials over kappa.'
+    - name: Singularity.Wound.aeval_eq_zero_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Transfer of identities to a larger field of coefficients: a polynomial over K1 vanishing on a set S of points over kappa vanishes at every point y of a K1-algebra at which the polynomials over kappa vanishing on S vanish.'
+    - name: Singularity.Wound.aeval_div_eq_zero_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Transfer of identities through a division: with mu nonzero on S and at y, a polynomial over K1 vanishing at (a(s)/mu(s), s) for every s in S vanishes at (a(y)/mu(y), y). Proved in the localization away from mu.'
+    - name: Singularity.Wound.sum_C_mul_hahnMap_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). If b_beta in K1 are linearly independent over kappa and some Hahn series v_beta over kappa is nonzero, then the sum of b_beta v_beta is nonzero; the coefficients of the sum are the sums of b_beta times the coefficients of v_beta.'
+    - name: Singularity.Wound.constResidueEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The residue field of the Hahn field k1((t^R)) is k1, through the residues of the constants.'
+    - name: Singularity.Wound.isOrthonormalPBasis_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The constants u_s of a finite p-basis u of k1 form an orthonormal p-basis of the Hahn field k1((t^R)), by the lifting theorem for spherically complete fields.'
+    - name: Singularity.Wound.absVal_le_one_of_isWound_pBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The bound on wound transporters over the Hahn field k1((t^R)) of a field k1 with a finite p-basis: a lower unitriangular matrix whose substitution maps the span of a wound J of bounded degree over k1 onto itself has integral entries, from the proved bound unitriangularNormLeOneOfWound.'
+    - name: Singularity.Wound.exists_det_submatrix_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). A matrix with linearly independent columns has a nonzero maximal minor.'
+    - name: Singularity.Wound.exists_cramer
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The matrix of an automorphism on generators of a subfield is a rational function of its matrix on generators of the field: for x in K1(e) independent over K1 and K1-algebra maps g acting on x by A and on e by B over kappa, finitely many pairs (mu, a) of polynomials in the entries of B cover all g, with mu(B) nonzero and mu(B) A = a(B).'
     - name: Singularity.Wound.revLex
       kind: definition
       status: proved
