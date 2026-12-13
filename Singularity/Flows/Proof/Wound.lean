@@ -38,6 +38,7 @@ import Singularity.Flows.Proof.Wound.GoodCoordinate
 import Singularity.Flows.Proof.Wound.Kernel
 import Singularity.Flows.Proof.Wound.KernelCoordinates
 import Singularity.Flows.Proof.Wound.KernelLayer
+import Singularity.Flows.Proof.Wound.LeafBasis
 import Singularity.Flows.Proof.Wound.LeafDisc
 import Singularity.Flows.Proof.Wound.LeafFactor
 import Singularity.Flows.Proof.Wound.LeafHomogeneous
@@ -76,7 +77,6 @@ import Singularity.Flows.Proof.Wound.UnitGaussPoint
 import Singularity.Flows.Proof.Wound.UnitSubstitution
 import Singularity.Flows.Proof.Wound.VirtualFibre
 import Singularity.Flows.Proof.Wound.VirtualPBasis
-import Singularity.Flows.Proof.Wound.LeafBasis
 
 /-!
 # Wound frames in the proof of Statement F
