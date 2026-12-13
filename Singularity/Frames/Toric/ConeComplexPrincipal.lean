@@ -13,11 +13,7 @@ import Singularity.Scheme.ToricRegular
 * `ConeComplex.exists_regularExponents_principal`: a finite complex of toric monoids has compatible exponents `q_t` with regular normal fans such that, on every cell `t` all of whose faces `s ≤ t` have regular cones, one exponent `q_{t,i}` divides all the others: `q_{t,j} - q_{t,i} ∈ M_t` for all `j`.
 * `Toric.isRegular_monoidDual_of_addEquiv`: a toric monoid `Q ⊆ ℤ^r` isomorphic to `ℕ^m` has a regular dual cone `Q^∨`.
 
-## The proofs
-
-For the first, take a regular projective subdivision that keeps the faces of the cells all of whose faces are regular (`ConeComplex.exists_regular_subdivision_faces`). On such a cell `t` the cone `σ_t` is a cone of `Σ_t`, so some linear piece `ℓ_{t,i}` of the support function is least on all of `σ_t` (`ConeComplex.Subdivision.exists_regularSupport`), and the exponents built from the support function are then all multiples of one of them (`ConeComplex.exists_regularExponents_of_support`).
-
-For the second, the images `g_i ∈ Q` of the unit vectors of `ℕ^m` are linearly independent and span `ℤ^r`, since `Q` spans `ℤ^r` as a group, so they form a basis and `m = r`. The dual basis `b_i` generates `Q^∨`: an integer vector on which all `b_i` are nonnegative is a nonnegative combination of the `g_i`, so it lies in `Q`, and every `a ∈ Q` is a nonnegative combination of the `g_i`, so it is nonnegative on every `b_i`.
+For the first, take a regular projective subdivision that keeps the faces of the cells all of whose faces are regular (`ConeComplex.exists_regular_subdivision_faces`). On such a cell `t` the cone `σ_t` is a cone of `Σ_t`, so some linear piece `ℓ_{t,i}` of the support function is least on all of `σ_t` (`ConeComplex.Subdivision.exists_regularSupport`), and the exponents built from the support function are then all multiples of one of them (`ConeComplex.exists_regularExponents_of_support`). For the second, the images `g_i ∈ Q` of the unit vectors of `ℕ^m` are linearly independent and span `ℤ^r`, since `Q` spans `ℤ^r` as a group, so they form a basis and `m = r`. The dual basis `b_i` generates `Q^∨`: an integer vector on which all `b_i` are nonnegative is a nonnegative combination of the `g_i`, so it lies in `Q`, and every `a ∈ Q` is a nonnegative combination of the `g_i`, so it is nonnegative on every `b_i`.
 -/
 
 open scoped Matrix
@@ -47,7 +43,6 @@ theorem isRegular_monoidDual_of_addEquiv {Q : AddSubmonoid (Fin r → ℤ)} (hQ 
     rw [map_nsmul, AddSubmonoidClass.coe_nsmul, natCast_zsmul]
   have hQsum : ∀ w (hw : w ∈ Q), w = ∑ i, (e ⟨w, hw⟩ i : ℤ) • g i := fun w hw => by
     simpa using hsym (e ⟨w, hw⟩)
-  -- the `g_i` form a basis of `ℤ^r`
   have hli : LinearIndependent ℤ g := by
     rw [Fintype.linearIndependent_iff]
     intro c hc i
@@ -80,7 +75,6 @@ theorem isRegular_monoidDual_of_addEquiv {Q : AddSubmonoid (Fin r → ℤ)} (hQ 
     exact h.symm
   have hcard : Fintype.card (Fin m) ≤ Module.finrank ℤ (Fin r → ℤ) := by
     rw [Module.finrank_fin_fun, Fintype.card_fin, hmr]
-  -- the dual basis
   let b' : Fin m → Fin r → ℤ := fun i j => cb.coord i (basisVec j)
   have hdot : ∀ x i, x ⬝ᵥ b' i = cb.repr x i := fun x i => by
     rw [dotProduct_comm]
