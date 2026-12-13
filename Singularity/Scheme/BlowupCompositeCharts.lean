@@ -25,6 +25,7 @@ The blowup `p` restricted to `p⁻¹ U` is isomorphic over `X` to the blowup `Pr
 ## Main results
 
 * `Singularity.exists_pow_mul_eq_algebraMap_idealChart`: the elements of `A[I/f]` are `a / f^n` with `a ∈ I^n`.
+* `Singularity.IsBlowup.exists_blowupChartData_of_span`: the charts of a blowup over an affine open set, for given generators.
 * `Singularity.IsBlowup.nonempty_blowupChartData`: the charts of a blowup over an affine open set.
 * `Singularity.IsBlowup.exists_comap_compositeIdeal_eq`: Proposition 6.1.7(1), `K_d 𝒪_{X₁} = J^d J'` for `d ≥ d₀`, on a Noetherian scheme.
 -/
@@ -111,15 +112,15 @@ variable [IsLocallyNoetherian X] {p : Y ⟶ X} {J : X.IdealSheafData}
 /-- Proposition 6.1.7 of Volume 10, the charts. Let `X` be locally Noetherian and let `p` be the
 blowup of `X` along `J`. Over each affine open set `U` of `X`, the charts `Spec Γ(X, U)[J/g_i]`
 of `p⁻¹ U`, for generators `g_i` of `J(U)`, have the properties of
-`Singularity.BlowupChartData`. -/
-theorem IsBlowup.nonempty_blowupChartData (hp : IsBlowup p J) (U : X.affineOpens) :
-    Nonempty (BlowupChartData p J U) := by
+`Singularity.BlowupChartData`. Here the generators may be any finite set `s` spanning `J(U)`. -/
+theorem IsBlowup.exists_blowupChartData_of_span (hp : IsBlowup p J) (U : X.affineOpens)
+    (s : Finset Γ(X, U)) (hs : Ideal.span (s : Set Γ(X, U)) = J.ideal U) :
+    ∃ C : BlowupChartData p J U, ∀ i, C.g i ∈ s := by
   have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian U
   have hU : IsAffineOpen U.1 := U.2
   have hB : IsBlowupOver (Algebra.blowupSchemeToSpec (J.ideal U) ≫ hU.fromSpec) J U.1 :=
     isBlowupOver_blowupScheme J hU
   obtain ⟨e, he⟩ := (hp.restrict U.1).exists_iso hB
-  obtain ⟨s, hs⟩ := (IsNoetherian.noetherian (J.ideal U) : (J.ideal U).FG)
   have hg : ∀ i : s, (i : Γ(X, U)) ∈ (J.ideal U) := fun i => hs ▸ Ideal.subset_span i.2
   let φ : ∀ i : s, Spec (CommRingCat.of (idealChart (J.ideal U) i)) ⟶ Y := fun i =>
     Algebra.blowupSchemeChartι (hg i) ≫ e.inv ≫ (p ⁻¹ᵁ U.1).ι
@@ -168,7 +169,7 @@ theorem IsBlowup.nonempty_blowupChartData (hp : IsBlowup p J) (U : X.affineOpens
     exists_pow_mul_eq := fun i c => ?_
     overlap := fun i l => ?_
     chartEquiv := ψ
-    chartEquiv_appLE := hψ }⟩
+    chartEquiv_appLE := hψ }, fun i => i.2⟩
   · -- The charts cover `p⁻¹ U`.
     have hy' : y ∈ Set.range (p ⁻¹ᵁ U.1).ι := by
       rw [Scheme.Opens.range_ι]
@@ -216,6 +217,13 @@ theorem IsBlowup.nonempty_blowupChartData (hp : IsBlowup p J) (U : X.affineOpens
       change (p ⁻¹ᵁ U.1).ι (e.inv (Algebra.blowupSchemeChartι (hg i) Q)) =
         (p ⁻¹ᵁ U.1).ι (e.inv (Algebra.blowupSchemeChartι (hg l) P))
       rw [hQ]
+
+/-- Proposition 6.1.7 of Volume 10, the charts. Let `X` be locally Noetherian and let `p` be the blowup of `X` along `J`. Over each affine open set `U` of `X` there are charts with the properties of `Singularity.BlowupChartData`, for any finite set of generators of `J(U)`. -/
+theorem IsBlowup.nonempty_blowupChartData (hp : IsBlowup p J) (U : X.affineOpens) :
+    Nonempty (BlowupChartData p J U) := by
+  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian U
+  obtain ⟨s, hs⟩ := (IsNoetherian.noetherian (J.ideal U) : (J.ideal U).FG)
+  exact ⟨(hp.exists_blowupChartData_of_span U s hs).choose⟩
 
 /-- Proposition 6.1.7(1) of Volume 10. Let `X` be a Noetherian scheme, let `p : X₁ ⟶ X` be the
 blowup of `X` along `J` and let `J'` be an ideal sheaf on `X₁`. Then there is `d₀` such that
