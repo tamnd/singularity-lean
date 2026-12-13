@@ -186,6 +186,7 @@ import Singularity.Frames.TorusReduction
 import Singularity.Frames.TrivialFrames
 import Singularity.Frames.ChartBlowup
 import Singularity.Frames.LocalMonomialCharts
+import Singularity.Frames.GaussChartIdeal
 import Singularity.Frames.LogRegularModel
 import Singularity.Frames.NormalModel
 import Singularity.Frames.TrivialFrameIso
@@ -507,6 +508,7 @@ import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
 import Singularity.Frames.InvariantGraded
 import Singularity.Frames.StableBasicOpen
+import Singularity.Frames.LocalPBasis
 import Singularity.Frames.AppendFlows
 import Singularity.Frames.WallQuotient
 import Singularity.Frames.WallResidue
@@ -574,6 +576,7 @@ import Singularity.Frames.LaurentIntegral
 import Singularity.Frames.ClassChartFrac
 import Singularity.Frames.ClassChartDS
 import Singularity.Frames.CubeGaussSeriesNorm
+import Singularity.Frames.CubeCriterionB
 
 /-!
 # The main line

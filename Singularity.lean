@@ -81,6 +81,7 @@ import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
 import Singularity.Frames.InvariantGraded
 import Singularity.Frames.StableBasicOpen
+import Singularity.Frames.LocalPBasis
 import Singularity.Frames.AppendFlows
 import Singularity.Frames.Lex
 import Singularity.Frames.OneBlowup
@@ -116,6 +117,7 @@ import Singularity.Frames.ReductionMain
 import Singularity.Frames.PropertyRCases
 import Singularity.Frames.ChartBlowup
 import Singularity.Frames.LocalMonomialCharts
+import Singularity.Frames.GaussChartIdeal
 import Singularity.Frames.TorusReduction
 import Singularity.Frames.TrivialFrames
 import Singularity.Frames.LogRegularModel
@@ -1498,3 +1500,5 @@ import Singularity.Scheme.NormalizedBlowupQuasiExcellent
 import Singularity.Scheme.StalkGeneralization
 import Singularity.Frames.CubeGaussSeriesNorm
 import Singularity.Algebra.Dimension
+import Singularity.Frames.CubeCriterionB
+import Singularity.Algebra.HomResidueIndep
