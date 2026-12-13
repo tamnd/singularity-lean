@@ -7,6 +7,7 @@ import Singularity.Charts.Tower.HensCharts
 import Singularity.Charts.Tower.Point
 import Singularity.Charts.Tower.Maps
 import Singularity.Charts.Tower.ValueBetween
+import Singularity.Charts.Tower.ActionLift
 
 /-!
 # The tower over monomial charts
@@ -18,4 +19,5 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.Point`: points of product charts, their centring tuple, their restriction to smaller charts, and the inclusion into `H(C, a)`.
 * `Singularity.Charts.Tower.Maps`: inclusions of chart subrings, restriction of points of `K` to them, and the entries of `a` and the chart coordinates in the ring of a product chart.
 * `Singularity.Charts.Tower.ValueBetween`: a subfield of rational rank at least `2` has the absolute value of one of its elements between any two radii.
+* `Singularity.Charts.Tower.ActionLift`: lifts of Henselian point actions of `K` to chart rings along a monomial.
 -/
