@@ -114673,6 +114673,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Phi(a) lies in the kernel of R[[X]] to kappa[[X]] if and only if a lies in the generic translate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_logFanData_isRegular_cone
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 1 (stable log resolution): a log scheme with finitely many log strata has a log fan whose cell at a point has regular cones on all its faces whenever every log stratum point specializing to that point has a chart of a chosen kind with regular dual cone. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogFanData.exists_stalkIdeal_eq_span_stalkMono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 1 (stable log resolution): compatible monomial exponents on a log fan of a noetherian scheme glue to an ideal sheaf whose stalk at each point is spanned by the stalk monomials of the exponents of its cell. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogFanData.stalkMono_mem_nonZeroDivisors
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 1 (stable log resolution): a stalk monomial of a log fan is a non zero divisor of the local ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogFanData.span_stalkMono_eq_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 1 (stable log resolution): if one exponent divides all the others in the monoid of a cell, the stalk monomials of the exponents span the principal ideal of that one monomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isIso_morphismRestrict_of_not_nonempty
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 1 (stable log resolution): the restriction of a morphism of schemes over an empty open subscheme is an isomorphism. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isSncAt_stalkIdeal_vanishingIdeal_support_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 1 (stable log resolution): on a locally noetherian scheme the stalk of the vanishing ideal of the support of an ideal sheaf is simple normal crossings at a point exactly when the local ring is regular and the radical of the stalk is simple normal crossings. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_logChart_free_iff_isSncAt_vanishingIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 1 (stable log resolution): a point has a free log chart exactly when the stalk of the vanishing ideal of the support is simple normal crossings there. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.iterCoeff_map_of_strictMono
       kind: theorem
       status: proved
