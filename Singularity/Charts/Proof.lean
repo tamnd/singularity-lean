@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Proof.AdditivePolynomial
 import Singularity.Charts.Proof.Bridges
+import Singularity.Charts.Proof.StandingLarge
 import Singularity.Charts.Proof.Configuration
 import Singularity.Charts.Proof.CorankStep
 import Singularity.Charts.Proof.Push
@@ -19,6 +20,7 @@ import Singularity.Charts.Proof.MvPushGauss
 import Singularity.Charts.Proof.MvPushHensel
 import Singularity.Charts.Proof.MvPushFlow
 import Singularity.Charts.Proof.BallPushProduct
+import Singularity.Charts.Proof.BallPush
 import Singularity.Charts.Proof.BallLawCoeff
 import Singularity.Charts.Proof.BallLawFamily
 import Singularity.Charts.Proof.BallRecentre
@@ -200,6 +202,8 @@ import Singularity.Charts.Proof.AdjoinHenselRootChart
 import Singularity.Charts.Proof.HenselExtend
 import Singularity.Charts.Proof.Presentable
 import Singularity.Charts.Proof.HenselSolution
+import Singularity.Charts.Proof.HenselFun
+import Singularity.Charts.Proof.HenselFunRing
 import Singularity.Charts.Proof.PatchSpec
 import Singularity.Charts.Proof.PatchCompose
 import Singularity.Charts.Proof.ThetaInterface
@@ -231,6 +235,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 
 * `Singularity.Charts.Proof.AdditivePolynomial`: additive polynomials in characteristic `p`. The root set of a separable `p`-polynomial is a finite subgroup, each finite subgroup `W` is the root set of exactly one monic separable `p`-polynomial `P_W`, such polynomials are surjective over an algebraically closed field, and the absolute values of `P_W` and of the roots.
 * `Singularity.Charts.Proof.Bridges`: equivalent forms of the definitions of fullness, group laws and the ring `H(C, a)` of a chart.
+* `Singularity.Charts.Proof.StandingLarge`: the model is large under the standing hypotheses with the cardinality bound (`Bridge.LargeModel`, `Bridge.largeModel`), from `Charts.isLarge_model`.
 * `Singularity.Charts.Proof.Configuration`: configurations, the data of Statement C with formal flows in place of coordinate translations, their conclusions and their corank, the reduction of Statement C to configurations, and the strong induction on the corank.
 * `Singularity.Charts.Proof.CoordinateBall`: coordinate balls for the push of Statement P. A ball on the coordinates of a chart moves each coordinate additively or multiplicatively, `q(ξ_i) = ξ_i + λ_i X_i`, with coefficients in every subalgebra containing the coordinates; the étale coordinate model; the push of a base along a ball as the sum of a summable family over the multi-indices, which is unique.
 * `Singularity.Charts.Proof.BallLaw`: the law of a coordinate ball. Moving twice, by `X′` and then by `X`, is moving once by `X_i + X′_i + [ε_i] X_i X′_i`; this law keeps a Gauss tuple of small radius a Gauss tuple, and on a separable chart it holds for every element of the field, in the flat series in the doubled variables.

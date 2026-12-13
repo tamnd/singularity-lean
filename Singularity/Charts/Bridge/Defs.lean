@@ -13,6 +13,7 @@ This file collects the definitions that several parts of the proof of Statement 
 ## Main definitions
 
 * `Bridge.StandingHypotheses`: the standing assumptions of the proof. The ground field `k` is perfect of characteristic `p`, the residue field `κ` is algebraically closed, and `trdeg_k κ` is uncountable.
+* `Bridge.StandingHypotheses₁`: the standing assumptions with the cardinality bound `#k < trdeg_k κ`, the hypotheses on `κ` of Statement `C♭`.
 * `Bridge.IsometricFamily`: an isometric ring automorphism `g` of `Ω` that fixes `k` and each `a_i` and maps the henselization of `K(a)` onto itself, with its moves, group laws, graded triviality, torus condition and parameter multipliers.
 * `Bridge.IsTransformedEmbedding`: the embedding `Q' = j ∘ g` on `K` for an isometric `k`-embedding `j` of `Ω` that extends `Q` and sends `a` to `a'`.
 * `Bridge.logJacInf`: the infimum of `|det M|` over the logarithmic Jacobian matrices of `C` with respect to the monomial charts that dominate `C`.
@@ -42,6 +43,24 @@ def StandingHypotheses
 
 example : StandingHypotheses.{u} fun k _ p => CharP k p :=
   fun _ _ _ _ _ _ _ h _ _ _ => h
+
+/-- The standing hypotheses with the cardinality bound: `StandingHypotheses` with the extra assumption that `trdeg_k κ` is also larger than the cardinality of `k`. These are the hypotheses on `κ` of Statement `C♭` (`StableChartFlatWith`), so a statement under this wrapper can be used in its proof. -/
+def StandingHypotheses₁
+    (P : ∀ (k κ : Type u) (_p : ℕ) [Field k] [Field κ] [Algebra k κ] [Fact _p.Prime] [CharP k _p]
+      [PerfectRing k _p] [IsAlgClosed κ], Prop) : Prop :=
+  ∀ (k κ : Type u) (p : ℕ) [Field k] [Field κ] [Algebra k κ] [Fact p.Prime] [CharP k p]
+    [PerfectRing k p] [IsAlgClosed κ], Cardinal.aleph0 < Algebra.trdeg k κ →
+      Cardinal.mk k < Algebra.trdeg k κ → P k κ p
+
+/-- A statement under the standing hypotheses also holds under the standing hypotheses with the cardinality bound. -/
+theorem StandingHypotheses.toStandingHypotheses₁
+    {P : ∀ (k κ : Type u) (_p : ℕ) [Field k] [Field κ] [Algebra k κ] [Fact _p.Prime] [CharP k _p]
+      [PerfectRing k _p] [IsAlgClosed κ], Prop}
+    (h : StandingHypotheses P) : StandingHypotheses₁ P :=
+  fun k κ p _ _ _ _ _ _ _ h₀ _ => h k κ p h₀
+
+example : StandingHypotheses₁.{u} fun k κ _ => Cardinal.mk k < Algebra.trdeg k κ :=
+  fun _ _ _ _ _ _ _ _ _ _ _ h => h
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 

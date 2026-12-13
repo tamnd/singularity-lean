@@ -77,6 +77,7 @@ import Singularity.Frames.NonValuativePatching
 import Singularity.Frames.StableClosedSubset
 import Singularity.Frames.LocalBox
 import Singularity.Frames.CubeGaussCover
+import Singularity.Frames.CubeCentreContinuity
 import Singularity.Frames.DirectionData
 import Singularity.Frames.DirectionConclusion
 import Singularity.Frames.NormalizedChartNoetherian
@@ -88,6 +89,8 @@ import Singularity.Frames.CubeGaussExtension
 import Singularity.Frames.CubeGaussGraded
 import Singularity.Frames.CubeGaussNorm
 import Singularity.Frames.CubeGaussValuative
+import Singularity.Frames.CubeGaussValue
+import Singularity.Frames.CubeGaussContinuity
 import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
 import Singularity.Frames.InvariantGraded
@@ -1564,3 +1567,5 @@ import Singularity.Frames.BoundaryMonomialIntegral
 import Singularity.Frames.BallTube
 import Singularity.Frames.BallBoundary
 import Singularity.Frames.BallTubeWitness
+import Singularity.Frames.BallTubeChain
+import Singularity.Frames.CubeUnitBall
