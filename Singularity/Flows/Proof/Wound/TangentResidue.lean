@@ -27,7 +27,7 @@ Its constant terms are the residue inclusion, and it sends the residue of a memb
 * `Singularity.Hull.TangentSetting.taylor_of_mem_P₀`: the Taylor map is constant on `P₀`.
 -/
 
-open MvPowerSeries NNReal Singularity.Polydisc
+open MvPowerSeries NNReal
 
 universe u
 
@@ -72,14 +72,14 @@ theorem residueTaylorK'_res_u (i : Fin j) :
       C (res w (T.u i : P)) + gaussReduce w (T.base i) := by
   have hu : w (T.u i : P) ≤ 1 :=
     (T.isOrthonormalPBasis_u.2 i).le
-  have hb : HasIntegralCoeffs w (T.base i) := fun m => by
+  have hb : Polydisc.HasIntegralCoeffs w (T.base i) := fun m => by
     rw [T.base_eq, map_sub, coeff_C]
     split_ifs
     · refine (Valuation.map_sub _ _ _).trans (max_le ?_ hu)
       exact (T.valuation_coeff_taylor_le _ m).trans hu
     · rw [sub_zero]
       exact (T.valuation_coeff_taylor_le _ m).trans hu
-  have hC : HasIntegralCoeffs w (C (T.u i : P) : MvPowerSeries (Fin n ⊕ Fin n') P) := fun m => by
+  have hC : Polydisc.HasIntegralCoeffs w (C (T.u i : P) : MvPowerSeries (Fin n ⊕ Fin n') P) := fun m => by
     rw [coeff_C]
     split_ifs
     · exact hu
