@@ -8,6 +8,8 @@ import Singularity.Charts.Letter.Additive.IdentityComponent
 import Singularity.Charts.Letter.Additive.VectorConnected
 import Singularity.Charts.Letter.Additive.AutClosure
 import Singularity.Charts.Letter.Additive.PolyEval
+import Singularity.Charts.Letter.Additive.Invariant
+import Singularity.Charts.Letter.Additive.Composition
 
 /-!
 # Additive covers
@@ -20,4 +22,6 @@ Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the valu
 * `Singularity.Charts.Letter.Additive.VectorConnected`: over an algebraically closed field of infinite rank, the whole vector group is connected, and so is the range of an equivariant homomorphism out of it.
 * `Singularity.Charts.Letter.Additive.AutClosure`: the flats of the algebraic matroid are the fixed sets of their fixing subgroups, and over a field of infinite rank the least support of a vector is the closure of its coordinates, which gives its relative rank and the dimension of the vector group.
 * `Singularity.Charts.Letter.Additive.PolyEval`: the value of a p-polynomial, linear in the coefficient list and additive in the point in characteristic `p`; the polynomial of a coefficient list and the bridge to `Singularity.IsPPolynomial`; finite fibres and surjectivity.
+* `Singularity.Charts.Letter.Additive.Invariant`: a submodule of vectors of polynomials that a group of automorphisms maps into itself is spanned by its members with fixed coefficients; for the automorphisms fixing a flat, by members with coefficients in the flat.
+* `Singularity.Charts.Letter.Additive.Composition`: the coefficient list of the composite of two p-polynomials, its value, degree and leading coefficient, and the algebra of a character: linear in the character, additive in the point, and compatible with composition on the left.
 -/

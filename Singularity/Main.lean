@@ -616,6 +616,7 @@ import Singularity.Frames.DirectionConclusion
 import Singularity.Frames.CubeGaussValuative
 import Singularity.Frames.CubeGaussValue
 import Singularity.Frames.CubeGaussContinuity
+import Singularity.Frames.GaussExtFlowFixed
 import Singularity.Frames.GaussFixed
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
@@ -626,6 +627,7 @@ import Singularity.Frames.CubeRelabel
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.TriangularResidue
+import Singularity.Frames.BallTubeUnit
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.StableLogResolution
 import Singularity.Frames.StableLogLocus
@@ -645,6 +647,7 @@ import Singularity.Frames.BallBoundary
 import Singularity.Frames.BallTubeWitness
 import Singularity.Frames.BallTubeNoBall
 import Singularity.Frames.FlowRatio
+import Singularity.Frames.BallTubeVisible
 import Singularity.Frames.BallTubeChain
 import Singularity.Frames.CubeUnitBall
 import Singularity.Frames.BallRatio

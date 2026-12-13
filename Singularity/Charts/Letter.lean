@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.Letter.ActionData
 import Singularity.Charts.Letter.Additive
 import Singularity.Charts.Letter.ChartShift
 import Singularity.Charts.Letter.Defs
@@ -23,5 +24,7 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
   move systems and equivariant extensions of shapes, block B3.0.
 * `Singularity.Charts.Letter.PointAction`: Henselian point actions and their clause predicates,
   block B3.0.
+* `Singularity.Charts.Letter.ActionData`: letters and additive action data of isometric
+  families, block B3.0.
 * `Singularity.Charts.Letter.System`: the move system on the points over a field, block B3.2b.
 -/

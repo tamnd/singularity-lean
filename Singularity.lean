@@ -1564,6 +1564,7 @@ import Singularity.Algebra.GenericTranslateSnc
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.TriangularResidue
+import Singularity.Frames.BallTubeUnit
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.CodimWitnessIntegral
 import Singularity.Frames.TorusStalk
@@ -1574,6 +1575,7 @@ import Singularity.Frames.BallBoundary
 import Singularity.Frames.BallTubeWitness
 import Singularity.Frames.BallTubeNoBall
 import Singularity.Frames.FlowRatio
+import Singularity.Frames.BallTubeVisible
 import Singularity.Frames.BallTubeChain
 import Singularity.Frames.CubeUnitBall
 import Singularity.Frames.BallRatio
