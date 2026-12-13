@@ -114301,6 +114301,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item E1-Da β1, route E1 of Statement C). An axis family Φ of α on R at the parameter z a_i₀ restricts on a subring S with S ∩ L ⊆ R to a flow translate of the inclusion of S, rescaled by z, at the parameter a_i₀, fixing every element of S ∩ Z that Φ fixes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.scaledCoeff_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da, rescale and transfer, route E1 of Statement C). A scaled coefficient v^e coeff_e α(f) in S stays in S at the scale v w, for w in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.scaledCoeff_div_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da, rescale and transfer, route E1 of Statement C). A scaled coefficient divided by an element g, v^e coeff_e α(f) / g, in S stays in S at the scale v w, for w in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hint_mul_scale
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da, rescale and transfer, route E1 of Statement C). The integrality hypothesis of IsFlowTranslate.isBallPoint (scaled coefficients of the elements of S in S) holds at the scale v w when it holds at the scale v, for w in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hint_z_mul_scale
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da, rescale and transfer, route E1 of Statement C). The coordinate integrality hypothesis of IsFlowTranslate.isBallPoint (scaled coefficients of the coordinates divided by the coordinates in S) holds at the scale v w when it holds at the scale v, for w in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_div_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da, rescale and transfer, route E1 of Statement C). For |c| < |b| the unit parameter c / b has |c / b| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mul_div_of_absVal_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da, rescale and transfer, route E1 of Statement C). For |c| < |b| the unit parameter recovers c: b (c / b) = c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.of_mul_scale
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da, rescale and transfer, route E1 of Statement C). Rescaling a translate: a flow translate at the scale v w and the parameter c is a flow translate at the scale v and the parameter π(w) c, for w in S, with no integrality hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.mul_scale
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da, rescale and transfer, route E1 of Statement C). Rescaling back: a flow translate at the scale v and the parameter π(w) c is a flow translate at the scale v w and the parameter c, when the scaled coefficients at the scale v of the elements of S ∩ L lie in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.rescale_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da, rescale and transfer, route E1 of Statement C). A flow translate at the scale v and the parameter π(w) c is the same as a flow translate at the scale v w and the parameter c, when the scaled coefficients at the scale v lie in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.of_unit_scale
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da, rescale and transfer, route E1 of Statement C). The radius step: for |c| < |π(w)|, a flow translate at the scale v w and the unit parameter c / π(w) is a flow translate at the scale v and the parameter c. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.rescale_groupLawSeries
       kind: theorem
       status: proved
