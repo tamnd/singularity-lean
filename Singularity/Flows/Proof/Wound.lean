@@ -13,6 +13,7 @@ import Singularity.Flows.Proof.Wound.Cocycle
 import Singularity.Flows.Proof.Wound.Cramer
 import Singularity.Flows.Proof.Wound.CurveCoeff
 import Singularity.Flows.Proof.Wound.CurveSpecialize
+import Singularity.Flows.Proof.Wound.CurveSubst
 import Singularity.Flows.Proof.Wound.Defs
 import Singularity.Flows.Proof.Wound.DichotomySplit
 import Singularity.Flows.Proof.Wound.EndSplit
@@ -82,4 +83,6 @@ The roots of separable polynomials under specialisation used for the canonical s
 The specialisation of stabilizing curves for the canonical subgroup of item F41 (S9), from a curve over `E[t]` stabilizing the image of `J` under a separable map of a separably closed field `κ` to a curve over `κ[t]` stabilizing `J` that keeps a nonzero coefficient, the zero coefficients, the constant term `1`, the level and the degree bounds, is in `Proof/Wound/CurveSpecialize.lean`.
 
 The `p`-basis of the residue of a Gauss frame in item F41 (S9), that over a perfect field `κ` of characteristic `p` the variables are a `p`-basis of `κ[[X]]` and the elements `c_i + X_i` are a `p`-basis of its fraction field, is in `Proof/Wound/SeriesPBasis.lean`.
+
+The substitution of a curve used for the lift of an additive curve in item F41, the ring map `X_a ↦ ∑_l δ_{al}(t) X_l` whose coefficients are the Hasse maps of the curve, with the ideals preserved by the Hasse maps of a stabilizing curve and the iteration rule of an additive curve, is in `Proof/Wound/CurveSubst.lean`.
 -/
