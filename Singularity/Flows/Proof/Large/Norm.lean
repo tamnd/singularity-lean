@@ -130,7 +130,7 @@ theorem exists_radius {C : Set P} (hC0 : C.Nonempty) (hC : IsValuedClosed w C) {
   have hzC : z ∉ C := fun hz => by
     obtain ⟨c', -, hc'⟩ := hna z hz
     rw [sub_self, map_zero] at hc'
-    exact not_lt_zero' hc'
+    exact not_lt_zero hc'
   have hclosed : IsClosed C := by
     rw [← closure_subset_iff_isClosed, ← h.valuedClosure_eq_closure]
     exact hC
