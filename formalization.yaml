@@ -113381,6 +113381,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item A1 of the axis clause, route Θ). For a Gauss tuple u over L that is algebraically independent over L, φ s is the realization at s of the extension F.extendTuple of F to L(u) that fixes u, for |s| < r(F): both are ring maps of L(u) that agree on L and fix u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.eq_zero_of_tendsto_sum_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item A2 of the axis clause, route Θ). The identity principle in one variable: if for every σ ≠ 0 with |σ| < 1 the finite sums of Δ_m σ^m tend to 0, then every Δ_m is 0. At a radius c off the countable set where two terms can tie, a finite sum with a nonzero term has a unique largest term. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.tendsto_sum_realizeTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item A2 of the axis clause, route Θ). On a ball of realization, the finite sums of the terms coeff_e α(f) b^e tend to the realization Q_b(f). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_mem_ring_lt_of_not_isNormNonincreasingAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item A2 of the axis clause, route Θ). If a formal flow is not norm-nonincreasing at c, an element g of the ring of a regular local chart witnesses it: |g| < |coeff_m α(g)| c^m for some m, since the bound passes to quotients of elements of the affine model. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.prod_single_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item A2 of the axis clause, route Θ). The monomials of s = σ e_i: s^n is σ^(n_i) when n is a multiple of e_i, and 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.sum_mul_prod_single_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item A2 of the axis clause, route Θ). A finite sum of terms β_n s^n at s = σ e_i, over a set containing the multiples m e_i for m in M'' and otherwise only indices with n_i in M'', is the sum of β_(m e_i) σ^m over M''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.IsExactOnAxis
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item A2 of the axis clause, route Θ). The exact axis clause: over the inclusion, along the coordinate axis i, the chart tower is the realization of the formal flow F of L at σ b, for every |σ| < 1 and every f in L in the Henselian chart ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.axis_coeff_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item A2 of the axis clause, route Θ). If the chart tower is exact on the axis i with F at b, |b| ≤ r(F) and r(F) > 0, the coefficients of an expansion of f along the axis are those of the flow: β_(m e_i) = coeff_m α(f) b^m, by the identity principle. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.IsExpanding
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item A2 of the axis clause, route Θ). The chart tower is expanding: for some ρ'' in (1, ρ) an element f of the chart ring is smaller than its tower value at every Gauss tuple over L(a) of common radius t in (ρ'', ρ]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.isExpanding_of_isExactOnAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item A2 of the axis clause, route Θ). A chart tower with expansions that is exact on an axis with F at b, |b| = r(F) > 0 and r(F) below the cap, is expanding: F is not norm-nonincreasing at ρ'' r(F), and the axis term of the expansion of a witness f bounds the tower value. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Datum.withStart
       kind: definition
       status: proved
