@@ -6551,6 +6551,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): under the Bezout identity and if the polynomials vanishing at theta are the multiples of f, a ring map from O to a separably closed field extends to O[X] killing every polynomial that vanishes at theta and nonzero on every P with P R - 1 vanishing at theta.'
+    - name: Singularity.Wound.exists_eval_ne_zero_of_finite_separable
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for kappa separably closed, L a field of fractions of a polynomial ring over kappa and K finite separable over L, every point x of K with Q x nonzero specialises to a point of kappa at which the relations of x vanish and Q does not.'
+    - name: Singularity.Wound.exists_eval_ne_zero_of_isSepClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for kappa separably closed and E an extension of kappa in which p-th powers of linearly independent families stay linearly independent, every point v of E with Q v nonzero specialises to a point of kappa at which the relations of v vanish and Q does not (step C1-5 of the canonical subgroup).'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved

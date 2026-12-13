@@ -72,7 +72,7 @@ The coefficient matrices of curves used for the canonical subgroup of item F41 (
 
 The descent of stabilizers of the canonical subgroup of item F41 (S9) along injective ring maps, with the inverses of lower unitriangular stabilizers over a domain and the inverse of an invertible carrying matrix, is in `Proof/Wound/StabilizerDescent.lean`.
 
-The roots of separable polynomials under specialisation used for the canonical subgroup of item F41 (S9), an extension of a ring map into a separably closed field to polynomials that kills the relations of a primitive element, is in `Proof/Wound/Specialize.lean`.
+The roots of separable polynomials under specialisation used for the canonical subgroup of item F41 (S9), an extension of a ring map into a separably closed field to polynomials that kills the relations of a primitive element, is in `Proof/Wound/Specialize.lean`. The same file specialises a point with coordinates in a separable extension of a separably closed field `κ` to a point of `κ` that keeps its relations and a given nonvanishing.
 
 The `p`-basis of the residue of a Gauss frame in item F41 (S9), that over a perfect field `κ` of characteristic `p` the variables are a `p`-basis of `κ[[X]]` and the elements `c_i + X_i` are a `p`-basis of its fraction field, is in `Proof/Wound/SeriesPBasis.lean`.
 -/
