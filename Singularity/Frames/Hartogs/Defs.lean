@@ -2,7 +2,9 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.RingTheory.LocalRing.LocalSubring
 import Mathlib.RingTheory.MvPowerSeries.Inverse
+import Mathlib.RingTheory.MvPowerSeries.Substitution
 
 /-!
 # Flows that preserve a subring
@@ -13,6 +15,8 @@ This file holds the definitions of step (G19) of item PC.7f of the plan for Stat
 * `Singularity.Hartogs.MapsToUnitMultiple τ A b`: `τ b = b U` for a series `U` over `A` with constant term `1`.
 * `Singularity.Hartogs.IsBoundarySection z p b`: `b ∈ z` divides a power of `p` in `z`.
 * `Singularity.Hartogs.invPowSubring z p`: the subring `z[1/p]` of `K`, the `f` with `p^n f ∈ z` for some `n`.
+* `Singularity.Hartogs.maxSet z`: the maximal ideal of a local subring `z` of `K`, as a set of `K`.
+* `Singularity.Hartogs.rescaleFlow c τ`: the flow `f ↦ τ f (c X)`, whose coefficient of `X^d` is `c^|d|` times that of `τ f` (`Singularity.Hartogs.coeff_rescaleFlow`).
 
 A series has all its coefficients in a subring `A` exactly when it is the image of a series over `A` (`Singularity.Hartogs.mem_range_map_subtype_iff`), and such a series whose constant term is a unit of `A` has an inverse over `A` (`Singularity.Hartogs.exists_mul_eq_one_of_mem_range`).
 -/
@@ -81,5 +85,65 @@ theorem exists_mul_eq_one_of_mem_range {A : Subring K} {F : MvPowerSeries σ K}
     ⟨⟨_, hinv⟩, Subtype.ext (by exact mul_inv_cancel₀ h0)⟩
   obtain ⟨H, hGH⟩ := isUnit_iff_exists_inv.mp (isUnit_iff_constantCoeff.mpr hc)
   exact ⟨MvPowerSeries.map A.subtype H, ⟨H, rfl⟩, by rw [← map_mul, hGH, map_one]⟩
+
+/-- The maximal ideal of a local subring `z` of `K`, as a set of `K`. -/
+def maxSet (z : LocalSubring K) : Set K :=
+  Subtype.val '' (IsLocalRing.maximalIdeal z.toSubring : Set z.toSubring)
+
+theorem mem_of_mem_maxSet {z : LocalSubring K} {a : K} (ha : a ∈ maxSet z) : a ∈ z.toSubring := by
+  obtain ⟨b, -, rfl⟩ := ha
+  exact b.2
+
+theorem zero_mem_maxSet (z : LocalSubring K) : (0 : K) ∈ maxSet z :=
+  ⟨0, Ideal.zero_mem _, rfl⟩
+
+theorem add_mem_maxSet {z : LocalSubring K} {a b : K} (ha : a ∈ maxSet z) (hb : b ∈ maxSet z) :
+    a + b ∈ maxSet z := by
+  obtain ⟨a, ha, rfl⟩ := ha
+  obtain ⟨b, hb, rfl⟩ := hb
+  exact ⟨a + b, Ideal.add_mem _ ha hb, rfl⟩
+
+theorem sub_mem_maxSet {z : LocalSubring K} {a b : K} (ha : a ∈ maxSet z) (hb : b ∈ maxSet z) :
+    a - b ∈ maxSet z := by
+  obtain ⟨a, ha, rfl⟩ := ha
+  obtain ⟨b, hb, rfl⟩ := hb
+  exact ⟨a - b, Ideal.sub_mem _ ha hb, rfl⟩
+
+theorem mul_mem_maxSet {z : LocalSubring K} {a b : K} (ha : a ∈ z.toSubring) (hb : b ∈ maxSet z) :
+    a * b ∈ maxSet z := by
+  obtain ⟨b, hb, rfl⟩ := hb
+  exact ⟨⟨a, ha⟩ * b, Ideal.mul_mem_left _ _ hb, rfl⟩
+
+/-- A series over `z` times a series over the maximal ideal of `z` is a series over that ideal. -/
+theorem coeff_mul_mem_maxSet {z : LocalSubring K} {F G : MvPowerSeries σ K}
+    (hF : ∀ d, coeff d F ∈ z.toSubring) (hG : ∀ d, coeff d G ∈ maxSet z) (d : σ →₀ ℕ) :
+    coeff d (F * G) ∈ maxSet z := by
+  classical
+  rw [coeff_mul]
+  exact Finset.sum_induction _ (· ∈ maxSet z) (fun _ _ => add_mem_maxSet) (zero_mem_maxSet z)
+    fun p _ => mul_mem_maxSet (hF p.1) (hG p.2)
+
+/-- The flow `τ` rescaled by `c`: `f ↦ τ f (c X)`. -/
+noncomputable def rescaleFlow (c : K) (τ : K →ₐ[k] MvPowerSeries σ K) : K →ₐ[k] MvPowerSeries σ K :=
+  ((rescaleAlgHom fun _ => c).restrictScalars k).comp τ
+
+theorem coeff_rescaleFlow (c : K) (τ : K →ₐ[k] MvPowerSeries σ K) (f : K) (d : σ →₀ ℕ) :
+    coeff d (rescaleFlow c τ f) = c ^ d.degree * coeff d (τ f) := by
+  rw [rescaleFlow, AlgHom.comp_apply, AlgHom.restrictScalars_apply, rescaleAlgHom_apply,
+    coeff_rescale, Finsupp.prod, Finset.prod_pow_eq_pow_sum, Finsupp.degree_apply]
+
+theorem constantCoeff_rescaleFlow (c : K) {τ : K →ₐ[k] MvPowerSeries σ K}
+    (hτ0 : ∀ f, constantCoeff (τ f) = f) (f : K) : constantCoeff (rescaleFlow c τ f) = f := by
+  rw [← coeff_zero_eq_constantCoeff_apply, coeff_rescaleFlow, map_zero, pow_zero, one_mul,
+    coeff_zero_eq_constantCoeff_apply, hτ0]
+
+theorem rescaleFlow_eq_C (c : K) {τ : K →ₐ[k] MvPowerSeries σ K} {f : K} (hf : τ f = C f) :
+    rescaleFlow c τ f = C f := by
+  classical
+  ext d
+  rw [coeff_rescaleFlow, hf, coeff_C]
+  split_ifs with hd
+  · rw [hd, map_zero, pow_zero, one_mul]
+  · rw [mul_zero]
 
 end Singularity.Hartogs
