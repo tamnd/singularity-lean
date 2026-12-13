@@ -13,6 +13,7 @@ This file is item Θ4-b2 of route Θ for Statement C. The push of Θ4 evaluates 
 ## Main definitions
 
 * `Charts.ChartTowerθ.HasExpansion`: over the inclusion, the tower is a convergent power series in `s` on `|s| ≤ ρ`, with constant term `f` and coefficients in the closure of `L(a)`.
+* `Charts.ChartTowerθ.HasLaurentExpansion`: over the inclusion, at Gauss tuples of common radius `t ∈ (1, ρ]`, the tower is one convergent Laurent series in `s`, with coefficients bounded by `|f|` and in the closure of `L(a)`. This is the form that the split tower of Θ3 gives; `HasExpansion` is kept until its consumers move to it.
 
 ## Main statements
 
@@ -21,6 +22,8 @@ This file is item Θ4-b2 of route Θ for Statement C. The push of Θ4 evaluates 
 * `Charts.IsGaussTuple.order_not_mem_span_of_tendsto_sum`: if the value of the sum is larger than its constant term and `-log t` is outside the `ℚ`-span of the orders of `F`, the order of the value is outside that span.
 * `Charts.IsGaussTuple.span_orders_adjoinTuple`: adjoining a Gauss tuple of radius `1` keeps the `ℚ`-span of the orders.
 * `Charts.ChartTowerθ.absVal_eval_of_hasExpansion` and `Charts.ChartTowerθ.order_eval_not_mem_span`: the two statements for the chart tower.
+* `Charts.IsGaussTuple.absVal_laurentSum`, `Charts.IsGaussTuple.absVal_of_tendsto_laurentSum`, `Charts.IsGaussTuple.order_not_mem_span_of_tendsto_laurentSum`: the same for Laurent sums, `n ∈ ℤ^e`. The dominant term now needs `|b_n| ≤ c < |v|` to have `Σ n ≠ 0`.
+* `Charts.ChartTowerθ.absVal_eval_of_hasLaurentExpansion` and `Charts.ChartTowerθ.order_eval_not_mem_span_of_laurent`: the two statements for a chart tower with a Laurent expansion.
 -/
 
 open NNReal
@@ -428,7 +431,7 @@ theorem IsGaussTuple.order_not_mem_span_of_tendsto_laurentSum {F : IntermediateF
   have hm : (∑ i, n i) ≠ 0 := by
     intro h
     rw [h, zpow_zero, mul_one] at hn
-    exact (hbc n).not_lt (hn ▸ hcv)
+    exact lt_irrefl _ ((hbc n).trans_lt (hcv.trans_eq hn))
   have hbn : b n ≠ 0 := by
     intro h
     rw [h, map_zero, zero_mul] at hn
