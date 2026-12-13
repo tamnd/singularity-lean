@@ -104330,6 +104330,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T3 (a Gauss tuple over the push): a Gauss tuple w of radii s over L with X_i = w_{j(i)} and s_{j(i)} = r_i stays a Gauss tuple over the image of the push, |Σ_d Q_X(G_d) w^d| = ‖G‖_s for every polynomial G over L; the denominators of G are cleared into R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.mvRealize_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T4 (the push keeps the henselization): the realization of a coordinate ball at a coordinate is Σ_e coeff_e q(ξ_i) X^e = ξ_i + λ_i X_i, since the terms vanish outside the degrees 0 and e_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.one_add_ne_zero_of_absVal_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T4 (the push keeps the henselization): 1 + x is not 0 when |x| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.mvPush_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T4 (the push keeps the henselization): the push of a coordinate ball along a Gauss tuple X moves a coordinate in R to Q_X(ξ_i) = ξ_i + λ_i X_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.coord_mem_adjoinTuple_mvPush
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T4 (the push keeps the henselization): each coordinate ξ_i in R lies in Q_X(L)(X), as ξ_i = Q_X(ξ_i) - X_i when λ_i = 1 and ξ_i = Q_X(ξ_i) / (1 + X_i) when λ_i = ξ_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.absVal_mvPush_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T4 (the push keeps the henselization): the push of a coordinate ball maps an element of R of absolute value at most 1 to one of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.mvPush_fieldRange_le_henselizationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T4 (the push keeps the henselization): for an étale coordinate model (ξ, θ, P) of L with k[ξ, θ] in R, Q_X(L) lies in L(X)^h; Q_X(ξ_i) lies in L(X) and Q_X(θ) is a Hensel root of the image of P near θ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.le_henselizationField_mvPush
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T4 (the push keeps the henselization): for an étale coordinate model (ξ, θ, P) of L with k[ξ, θ] in R, L lies in Q_X(L)(X)^h; each ξ_i lies in Q_X(L)(X) and θ is a Hensel root of P(ξ, Y) near Q_X(θ). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.henselization_mvPush_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T4 (the push keeps the henselization): for an étale coordinate model (ξ, θ, P) of L with k[ξ, θ] in R, the push of a coordinate ball along a Gauss tuple X keeps the henselization, L(X)^h = Q_X(L)(X)^h. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.realizeTerm
       kind: definition
       status: proved

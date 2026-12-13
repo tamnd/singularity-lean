@@ -16,6 +16,7 @@ import Singularity.Charts.Proof.BallLaw
 import Singularity.Charts.Proof.MvRealize
 import Singularity.Charts.Proof.MvPush
 import Singularity.Charts.Proof.MvPushGauss
+import Singularity.Charts.Proof.MvPushHensel
 import Singularity.Charts.Proof.BallPushProduct
 import Singularity.Charts.Proof.BallLawCoeff
 import Singularity.Charts.Proof.BallLawFamily
@@ -222,6 +223,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.MvRealize`: the realization `Q_X(f) = Σ_e coeff_e ψ(f) X^e` of a map `ψ : L → L⟦X⟧` into multivariable power series at a tuple `X` (device A tuple, item T1). It is additive and multiplicative where the families are small, a `k`-algebra map on a subalgebra on which the coefficients have size at most `1` when `|X_i| ≤ m < 1`, and it moves elements by at most `m`.
 * `Singularity.Charts.Proof.MvPush`: the push `Q_X : L → Ω` along a Gauss tuple `X` of radii `r_i ≤ m < 1` (device A tuple, item T2), extending the realization from a subalgebra `R` with fraction field `L` on which the coefficients have size at most `1`. Each term is at most the sum at a Gauss tuple, so the realization is injective on `R`; the push moves `R` by at most `m` and is isometric where `|coeff_e ψ(f)| r^e ≤ |f|`.
 * `Singularity.Charts.Proof.MvPushGauss`: a Gauss tuple over the push along a Gauss tuple (device A tuple, item T3). A Gauss tuple `w` of radii `s` over `L` of which `X` is a part stays Gauss over the image of the push `Q_X`, when the constant coefficient of `ψ` is the identity and `|coeff_e ψ(f)| r^e ≤ |f|`: the realizations are truncated, and the coefficient of the head at a maximizer of least total degree has the absolute value of the Gauss norm.
+* `Singularity.Charts.Proof.MvPushHensel`: the push along a coordinate ball keeps the henselization (device A tuple, item T4). For an étale coordinate model `(ξ, θ, P)` of `L` with `k[ξ, θ]` in the subalgebra of the push, the push moves `ξ_i` to `ξ_i + λ_i X_i`, the Hensel property carries `θ` and `Q_X(θ)` across, and `L(X)` and `Q_X(L)(X)` have the same henselization.
 * `Singularity.Charts.Proof.BallPushProduct`: products of pushes along a ball. The push along a ball is multiplicative, and it extends to the fractions of `L` whose denominators a power of `h` clears; the push of `h^n c` is `Q(h)^n` times the push of the fraction `c`.
 * `Singularity.Charts.Proof.BallLawCoeff`: the coefficients of the law of a ball. The law is a polynomial with integer coefficients and no constant term, so the coefficients of a series at the law are finite integer combinations of its coefficients, and the coefficients of `q(f)` for `f ∈ R` are fractions whose denominators a power of `h` clears.
 * `Singularity.Charts.Proof.BallLawFamily`: the family of the push of a push. One small family on triples of multi-indices, built from the integer coefficients of the powers of the law, sums along one index to the terms of the push at the law and along the other to the terms of the push of the push.
