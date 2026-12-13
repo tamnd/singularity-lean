@@ -107,8 +107,8 @@ theorem IsCoordinateBall.coeff_map_coord_mem (hq : IsCoordinateBall ξ ε q)
     · exact hξ i
     · simp
   rw [hq.coeff_map_coord i e]
-  split_ifs <;> simp only [IntermediateField.coe_add, IntermediateField.coe_mul,
-    IntermediateField.coe_zero, IntermediateField.coe_one, mul_one, mul_zero, add_zero, zero_add]
+  split_ifs <;> simp only [IntermediateField.coe_add, IntermediateField.coe_zero, mul_one, mul_zero,
+    add_zero, zero_add]
   · exact A.add_mem (hξ i) hs
   · exact hξ i
   · exact hs
@@ -129,7 +129,7 @@ theorem IsCoordinateBall.coeff_map_coord_mem_localRing (hq : IsCoordinateBall ξ
     ((MvPowerSeries.coeff e (q (ξ i)) : L) : HahnSeries ℝ κ) ∈
       localRing (Algebra.adjoin k (insert θ (Set.range fun i => (ξ i : HahnSeries ℝ κ)))) :=
   Monomialization.mem_localRing_of_mem (hq.coeff_map_coord_mem
-    (fun j => Algebra.subset_adjoin (Set.mem_insert_of_mem _ ⟨j, rfl⟩)) i e)
+    (fun j => Algebra.subset_adjoin (Set.mem_insert_of_mem _ (Set.mem_range_self j))) i e)
 
 section Push
 
