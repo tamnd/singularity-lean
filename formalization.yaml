@@ -101686,6 +101686,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C2b (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): For a link frame over an F-finite field of characteristic p and a flow on the local ring at x that moves the boundary into its radical, the stalk of the bad ideal at x is invariant under the flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeffsIn_stalkIdeal_badIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C2c (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): For a link frame over an F-finite field of characteristic p, a map from the function field to power series over it with constant term the identity that preserves the local ring and the stalk of the boundary at x preserves the stalk of the bad ideal at x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isInvariant_badIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C2c (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): For a link frame over an F-finite field of characteristic p, the bad ideal, the reduced ideal of the points where the boundary is not snc, is invariant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeffsIn_rescale_badIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C2c (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): For a link frame over an F-finite field of characteristic p, an integral flow of level N and a generator g of the boundary at x, the rescaled flow with coefficients g^(N m) times those of the flow preserves the stalk of the bad ideal at x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isStable_badIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C2c (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): For a link frame over an F-finite field of characteristic p whose flows are all integral, the bad ideal is a stable ideal. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.toricInseparableStep_of_monomialInseparableStep
       kind: theorem
       status: proved
