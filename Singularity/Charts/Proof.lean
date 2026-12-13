@@ -134,6 +134,7 @@ import Singularity.Charts.Proof.SkewCoords
 import Singularity.Charts.Proof.ColumnMatrix
 import Singularity.Charts.Proof.ColumnLetter
 import Singularity.Charts.Proof.ColumnGeneric
+import Singularity.Charts.Proof.HenselTower
 
 /-!
 # The proof of Statement C
@@ -272,4 +273,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.ColumnMatrix`: column matrices of affine `p`-additive maps `κ^e → κ^e`, for item P3 of Lemma AB. Entry `(i, k)` is `Σ_j a_{ikj} τ^j`, with `a_{ikj}` the coefficient of `u_k^{p^j}` in component `i`. Substitution of affine `p`-additive tuples becomes the product of column matrices, outer map on the left, and a character twist becomes conjugation by a diagonal unit.
 * `Singularity.Charts.Proof.ColumnLetter`: the column of a letter, item CA2 of the column API for item P3 of Lemma AB, on the non-tight block II. Reduction of polynomials over `Ω` commutes with substitution of integral polynomials and kills strict errors. The column of a letter is the column matrix of the reduction of its normalized linearization, and its coordinates are the residues of the entries. Under the hypotheses of `IsColumnFamily` the residue chain rule `col (g h) = χ_g col h χ_g⁻¹ col g` holds, and the columns are units forming a cocycle in the pull-back order for the conjugation action of the diagonal units.
 * `Singularity.Charts.Proof.ColumnGeneric`: columns at generic points, items CA3-1 and CA3-2 of the column API for item P3 of Lemma AB, on the non-tight block II. The pull-back cocycle of the columns, conjugated by the diagonal units, is a cocycle on `Gᵐᵒᵖ` in the order the word argument uses. An element of absolute value at most `1` at distance `0` from `E(a)^alg`, with `E ≤ M` and `a` algebraic over `M`, has residue algebraic over the residue field of `M`.
+* `Singularity.Charts.Proof.HenselTower`: a tower inside the henselization from a monomial chart (Proposition 17.2.12, repackaged). The fields `L_j = k(θ₀, x, y_1, …, y_j, W)` have `L_{j+1} = L_j(y_{j+1})` and `cork(L_j) = j`, with `L_c ⊆ K^h` and `K ⊆ L_c^h`. The top field `L_c` has the polynomial model `(G₀, θ₀)`, and `K = k(z)(θ)` with `θ` the Hensel root near `θ₀` of the minimal polynomial `G` of `θ` over `k(z)`.
 -/

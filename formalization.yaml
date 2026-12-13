@@ -110257,3 +110257,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item DL-3). If S <= M, every element of M has a p^n-th power in S, p the prime characteristic exponent, and M is not inside S, then some E with S <= E <= M has [E : S] = p: E = S(c) with c not in S and c^p in S, since X^p - c^p is irreducible over S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Chart.IsTowerIdx
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 21.3 (map node SG0V10010K), with Proposition 17.2.12: the coordinates kept at level j of the tower of a chart: every x and W, and y_i for i < j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.towerField
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 21.3 (map node SG0V10010K), with Proposition 17.2.12: the field L_j = k(theta_0, x, y_1, ..., y_j, W) of the tower of a monomial chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.towerField_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 21.3 (map node SG0V10010K), with Proposition 17.2.12: the steps of the tower, L_(j+1) = L_j(y_(j+1)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ratRank_eq_and_residueTrdeg_eq_of_le_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 21.3 (map node SG0V10010K), with Proposition 17.2.12: a subfield of K^h containing the monomial and residue coordinates of a monomial chart of K has rational rank r and residue transcendence degree s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_henselTower_of_isMonomialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 21.3 (map node SG0V10010K), with Proposition 17.2.12: a monomial chart of K with c >= 1 gives the tower L_0, ..., L_c inside K^h with L_(j+1) = L_j(y_(j+1)), cork(L_j) = j, L_c = k(theta_0, z) and K inside L_c^h, together with K = k(z)(theta), G the minimal polynomial of theta over k(z), the polynomial model (G_0, theta_0) of L_c with the derivative of G_0 a unit at theta_0, and theta the Hensel root of G near theta_0 (|G(theta_0)| < 1, the derivative of G a unit at theta_0). The axioms are propext, Classical.choice and Quot.sound.'
