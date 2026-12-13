@@ -30,9 +30,10 @@ theorem algebraMap_hahnSeries_eq_C {R A : Type*} [CommRing R] [CommRing A] [Alge
     algebraMap R (HahnSeries ℝ A) r = HahnSeries.C (algebraMap R A r) := by
   rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_apply, HahnSeries.ofPowerSeries_C]
 
-/-- A tower of algebras `R → A → B` makes `B((t^ℝ))` a tower over `R → A`. -/
-instance isScalarTower_hahnSeries {R A B : Type*} [CommRing R] [CommRing A] [CommRing B]
-    [Algebra R A] [Algebra A B] [Algebra R B] [IsScalarTower R A B] :
+/-- A tower of algebras `R → A → B` makes `B((t^ℝ))` a tower over `R → A`, for the algebra
+structures used by polynomial evaluation. The instance is scoped to `Singularity.Wound`. -/
+scoped instance isScalarTower_hahnSeries {R A B : Type*} [CommRing R] [CommRing A]
+    [CommRing B] [Algebra R A] [Algebra A B] [Algebra R B] [IsScalarTower R A B] :
     @IsScalarTower R A (HahnSeries ℝ B) Algebra.toSMul Algebra.toSMul Algebra.toSMul :=
   IsScalarTower.of_algebraMap_eq (R := R) (S := A) (A := HahnSeries ℝ B) fun c => by
     rw [algebraMap_hahnSeries_eq_C, algebraMap_hahnSeries_eq_C (R := A),
