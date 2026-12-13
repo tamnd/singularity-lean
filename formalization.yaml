@@ -113185,6 +113185,18 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii a). The start family φ of a formal flow F of L: isometric automorphisms φ s of the Hahn field that realize F at s on the ring of a chart when |s| ≤ r(F), fix u, a and T, and are graded trivial on Hens(L(u)(a)) when |s| ≤ r(F); at s₀ it is a generic flow with a group law over (L(u), a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.ExtendsTo.realize_eq_realize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item A1 of the axis clause, route Θ). An extension F'' of a formal flow F has the realizations of F on the smaller field: Q''_b(f) = Q_b(f) for f in L, since the coefficients of the two series agree. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStartFamily.apply_eq_realize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item A1 of the axis clause, route Θ). On L, the start family is the realization of F: φ s (f) = Q_s(f) for f in L and |s| < r(F), when the chart is a regular local chart of L. Every f in L is a quotient of two elements of the affine model, where φ s realizes F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStartFamily.apply_eq_realize_extendTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item A1 of the axis clause, route Θ). For a Gauss tuple u over L that is algebraically independent over L, φ s is the realization at s of the extension F.extendTuple of F to L(u) that fixes u, for |s| < r(F): both are ring maps of L(u) that agree on L and fix u. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Datum.withStart
       kind: definition
       status: proved
