@@ -90,7 +90,7 @@ theorem exists_pow_sub_subst_artinSchreierSubst [Fact p.Prime] [CharP P p] {π :
   set h := MvPowerSeries.map (frobenius P p) g with hh
   have hhi : HasIntegralCoeffs w h := fun u => by
     rw [hh, coeff_map, frobenius_def, map_pow]
-    exact pow_le_one₀ zero_le' (hg u)
+    exact pow_le_one₀ zero_le (hg u)
   have hgp : g ^ p = subst (fun m => X m ^ p) h := by
     rw [← map_frobenius_expand p hp0, map_expand, expand, coe_substAlgHom]
   -- the two families `X^p` and `Y(AS)`
@@ -112,7 +112,7 @@ theorem exists_pow_sub_subst_artinSchreierSubst [Fact p.Prime] [CharP P p] {π :
     · have e : (X m : MvPowerSeries (Fin j) P) ^ p - subst (artinSchreierSubst p a π) (Y m) = 0 := by
         simp only [hY, hm, ite_false, subst_pow hAs, subst_X hAs, artinSchreierSubst, sub_self]
       rw [e, map_zero, map_zero]
-      exact zero_le'
+      exact zero_le
   refine ⟨subst Y h, fun u => LineFlows.coeff_subst_le w hY0 (fun l => hYi l) hhi u, fun u => ?_⟩
   rw [hgp, subst_comp_subst_apply hYs hAs]
   simpa using valuation_coeff_subst_sub_le hU0 hV0 (fun m => (hX m).pow p) hVi hUV hhi u
@@ -145,7 +145,7 @@ theorem IsArtinSchreierTower.exists_pow_sub_subst [Fact p.Prime] [CharP P p] {r 
       hasSubst_of_constantCoeff_zero fun m => by
         rw [constantCoeff_subst_of_constantCoeff_zero hAs hA0, hV0 m]
     obtain ⟨vi, hvii, hvi0, -, hVvi⟩ := IsUnitPolydiscAutomorphism.exists_inverse hV hV0
-    refine ⟨max c (w π ^ (p - 1)), max_lt hc1 (pow_lt_one₀ zero_le' hπ
+    refine ⟨max c (w π ^ (p - 1)), max_lt hc1 (pow_lt_one₀ zero_le hπ
       (Nat.sub_ne_zero_of_lt hp.one_lt)), fun f hf => ?_⟩
     obtain ⟨g₁, hg₁, hfg₁⟩ := hc f hf
     obtain ⟨k, hk, hgk⟩ := exists_pow_sub_subst_artinSchreierSubst hπ a hg₁
@@ -166,9 +166,13 @@ theorem IsArtinSchreierTower.exists_pow_sub_subst [Fact p.Prime] [CharP P p] {r 
       rw [hs, sub_pow_char, pow_succ, pow_mul]
       ring
     have hE : HasIntegralCoeffs w (f ^ p ^ r - subst W g₁) :=
-      (hf.pow _).sub fun u => LineFlows.coeff_subst_le w hW0 (fun l => hWi l) hg₁ u
+      HasIntegralCoeffs.sub (HasIntegralCoeffs.pow hf _)
+        fun u => LineFlows.coeff_subst_le w hW0 (fun l => hWi l) hg₁ u
     have hEp : ∀ u, w (coeff u ((f ^ p ^ r - subst W g₁) ^ p)) ≤ c := fun u => by
-      rw [← Nat.sub_add_cancel hp.one_le, pow_succ']
+      have hpp : (f ^ p ^ r - subst W g₁) ^ p =
+          (f ^ p ^ r - subst W g₁) * (f ^ p ^ r - subst W g₁) ^ (p - 1) := by
+        rw [← pow_succ', Nat.sub_add_cancel hp.one_le]
+      rw [hpp]
       simpa using valuation_coeff_mul_le hfg₁ (hE.pow (p - 1)) u
     have hD : ∀ u, w (coeff u (subst W (g₁ ^ p - subst (artinSchreierSubst p a π) k))) ≤
         w π ^ (p - 1) := fun u => LineFlows.coeff_subst_le w hW0 (fun l => hWi l) hgk u
