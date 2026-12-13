@@ -68,8 +68,9 @@ theorem IsOrthonormalPBasis.residueTaylor_res
     hz.residueTaylor (LargeField.res (w.comap K'.subtype) (z i)) =
       C (LargeField.res w (z i : P)) + X i := by
   have hu : w (z i : P) ≤ 1 := (hz.2 i).le
-  rw [IsOrthonormalPBasis.residueTaylor, LargeField.gaussTaylor_res _ _ hu,
-    hz.isRingPBasis.taylorMap_coord K'.subtype i]
+  unfold IsOrthonormalPBasis.residueTaylor
+  refine (LargeField.gaussTaylor_res _ _ hu).trans ?_
+  rw [hz.isRingPBasis.taylorMap_coord K'.subtype i]
   exact LargeField.gaussReduce_C_add_X hu i
 
 /-- **The residue of the Taylor map keeps the `p`-basis.** If the residue field `κ` of `P` is
@@ -147,8 +148,7 @@ theorem isAbsolutePBasis_of_closure_eq_top {κ F k₁ E : Type*} [Field κ] [Fie
         · rw [hx0, inv_zero]
           exact M.zero_mem
         have key : x⁻¹ ^ (p - 1 + 1) * x ^ (p - 1) = x⁻¹ := by
-          field_simp
-          ring
+          rw [pow_succ', mul_assoc, ← mul_pow, inv_mul_cancel₀ hx0, one_pow, mul_one]
         rw [Nat.sub_add_cancel hp.one_le] at key
         change x⁻¹ ∈ M
         rw [← key]
@@ -176,8 +176,8 @@ theorem isAbsolutePBasis_of_closure_eq_top {κ F k₁ E : Type*} [Field κ] [Fie
       rw [map_sum, map_zero] at h0
       rw [← h0]
       refine Finset.sum_congr rfl fun β _ => ?_
-      rw [Subfield.smul_def, ← hb' β, map_mul, map_pow, mul_comm]
-      simp [map_prod])) α
+      rw [Subfield.smul_def, ← hb' β]
+      simp [map_prod, mul_comm])) α
     have hb0 : b α = 0 := j.injective (by rw [map_zero]; exact h)
     apply Subtype.ext
     rw [← hb' α, hb0, zero_pow hp.ne_zero, ZeroMemClass.coe_zero]
