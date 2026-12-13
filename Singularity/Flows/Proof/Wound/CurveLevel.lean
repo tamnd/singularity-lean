@@ -136,7 +136,8 @@ theorem exists_curveLevel [IsSepClosed κ] (p : ℕ) [ExpChar κ p] (hp : p.Prim
     intro γ hγs hγ0 hγl
     by_contra hγ
     rcases le_or_gt (r + 1) m with h | h
-    · exact Nat.findGreatest_is_greatest (by rw [hr]; omega) h ⟨γ, hγs, hγ0, hγl, hγ⟩
+    · have hlt : Nat.findGreatest P m < r + 1 := by rw [hr]; omega
+      exact Nat.findGreatest_is_greatest hlt h ⟨γ, hγs, hγ0, hγl, hγ⟩
     · exact hγ (hγl.eq_one h.le)
   have hG1 : ∀ (E : Type u) [Field E] (T : κ →+* E), IsSeparableHom p T →
       ∀ c : Matrix (Fin m) (Fin m) E[X], Stabilizes (C.comp T) J c → coeffMatrix c 0 = 1 →
@@ -175,8 +176,7 @@ theorem exists_curveLevel [IsSepClosed κ] (p : ℕ) [ExpChar κ p] (hp : p.Prim
       coeffMatrix_zero_eq_one_of_specialize h hc0, HasLevel.of_specialize h hcl,
       fun a' l' hal' => natDegree_le_of_specialize h (Nat.le_sub_one_of_lt (hcd a' l' hal')),
       ne_one_of_coeff_ne_zero (fun h' => by subst h'; omega) hk₀⟩
-  exact ⟨{ r := r, d := Nat.find hQ, one_le := hr1, exists_curve := Nat.find_spec hQ,
-    eq_one_of_hasLevel := hG1, eq_one_of_natDegree_lt := hG2 }⟩
+  exact ⟨⟨r, Nat.find hQ, hr1, Nat.find_spec hQ, hG1, hG2⟩⟩
 
 end Wound
 
