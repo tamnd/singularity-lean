@@ -87,7 +87,7 @@ noncomputable def Datum.withStart (D : Datum k κ) (u : Fin 3 → Ω) {q₁ : �
   A := Algebra.adjoin k ((D.A : Set Ω) ∪ Set.range u)
   Ψ := D.Ψ
 
-/-- The output of Θ1 for `D`. The radius of `F` is positive. The new variables `u` are Gauss over `K(a)` with radii `r(F)`, `c` and `c`, for some `c ∈ (0, 1)` with `c ^ n ≠ r(F) ^ m` whenever `n > 0`. The start family is taken at `u₀ a₀`. The start datum `D₁` is flat, with corank at most that of `D`. Its flows include `φ(u₀ a₀)` and extensions of the flows of `D` that fix `u`. Finally `κ₀` is a coefficient base of `D₁`. -/
+/-- The output of Θ1 for `D`. The radius of `F` is positive. The new variables `u` are Gauss over `K(a)` with radii `r(F)`, `c` and `c`, for some `c ∈ (0, 1)` with `c ^ n ≠ r(F) ^ m` whenever `n > 0`. The start family is taken at `u₀ a₀`. The start datum `D₁` is flat, with corank at most that of `D`. Its flows include `φ(u₀ a₀)` and extensions of the flows of `D` that fix `u`. Finally `κ₀` is a coefficient base of `D₁`, and `F` is the translation along a non-monomial coordinate of a regular local chart, so its law is additive. The chart `C` of the family is a regular local chart of `K`, and the radius of `F` is below its cap. -/
 structure IsStartData (G : (Ω ≃+* Ω) → Prop) (n : ℕ) (D : Datum k κ) (hN : 0 < D.N)
     (u : Fin 3 → Ω) {q₁ : ℕ} (g₁ : Fin q₁ → Ω ≃+* Ω) (C : Chart k κ) (F : FormalFlow D.field)
     (φ : Ω → (Ω ≃+* Ω)) (κ₀ : IntermediateField k κ) : Prop where
@@ -108,6 +108,15 @@ structure IsStartData (G : (Ω ≃+* Ω) → Prop) (n : ℕ) (D : Datum k κ) (h
   extend : ∀ t, ∃ t₁, (∀ f ∈ D.field, g₁ t₁ f = D.g t f) ∧ ∀ b, g₁ t₁ (u b) = u b
   /-- A coefficient base of `D₁`. -/
   coeffBase : IsCoeffBase (D.withStart u g₁).field D.a κ₀
+  /-- `F` has the additive law `s + t`. -/
+  additive : F.lawConst = 0
+  /-- `F` is the translation along a non-monomial coordinate `y_j` of a regular local chart. -/
+  translation : ∃ (C₀ : Chart k κ) (j : Fin C₀.c), IsRegularLocalChart D.field C₀ ∧
+    IsCoordinateTranslation D.field C₀ (Sum.inr (Sum.inl j)) F.toAlgHom
+  /-- The chart `C` of the start family is a regular local chart of `K`, so `K` is the field of fractions of `C.ring`. -/
+  chart : IsRegularLocalChart D.field C
+  /-- The radius of `F` is below its cap, so it is the radius of Definition 18.3.2 and `F` is not norm nonincreasing beyond it. -/
+  radius_lt_cap : F.radius < F.cap
 
 variable (k) in
 /-- **Θ1.** Every flat datum with no translations and positive corank has start data. -/
@@ -150,7 +159,7 @@ def IsTwistSystem (p e D : ℕ) (E : Set Ω) (ψ : Fin e → MvPolynomial (Fin e
 def IsACompatible (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) (P : L →+* Ω) : Prop :=
   ∃ j : Ω ≃+* Ω, IsIsometric j ∧ (∀ f : L, j f = P f) ∧ ∀ i, j (a i) = a i
 
-/-- **(L1), the correspondence form.** `Θ` acts on the points of `L` by `e` parameters and `Θi` is its inverse, both up to `ϑ`-nearness. The action is near the identity at `0`, fixes `k`, is graded trivial on the unit polydisc, and takes values in the closure of `L(a)(s)`. The element `w` is a semi-invariant, and every letter normalizes the action on points along the zeros of a twist system. -/
+/-- **(L1), the correspondence form.** `Θ` acts on the points of `L` by `e` parameters and `Θi` is its inverse, both up to `ϑ`-nearness. The action is near the identity at `0`, fixes `k`, is graded trivial on the unit polydisc, and takes values in the closure of `L(a)(s)`. The element `w` is a semi-invariant, and every letter normalizes the action on points along the zeros of a twist system. Three clauses are strict rather than `ϑ`-near: nearby parameters, near identity flows and letters move each non-zero value by less than its absolute value. A fixed `ϑ` there would bound every move of the action by `ϑ`, by the maximum principle, and contradict `nontrivial`. -/
 structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω)
     (e D : ℕ) (ϑ : ℝ≥0) (Θ Θi : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)) (w : L)
     (letters : Set (Ω ≃+* Ω)) : Prop where
@@ -163,25 +172,28 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
   /-- Exact for every isometric `g` that fixes `a`: `Θ P s` is built from formulas whose coefficients are the values of `P`, so applying `g` to `P` and to `s` applies `g` to the result. -/
   equivariant : ∀ g : Ω ≃+* Ω, IsIsometric g → (∀ i, g (a i) = a i) → ∀ P s,
     PointNear L ϑ (g.toRingHom.comp (Θ P s)) (Θ (g.toRingHom.comp P) (g ∘ s))
-  /-- Nearby parameters give near points. -/
-  near : ∀ P s s', (∀ i, absVal (s' i - s i) < 1) → PointNear L ϑ (Θ P s) (Θ P s')
+  /-- Nearby parameters move every value `Θ P s f ≠ 0` by less than its absolute value. -/
+  near : ∀ P s s', (∀ i, absVal (s' i - s i) < 1) → ∀ f : L, Θ P s f ≠ 0 →
+    absVal (Θ P s' f - Θ P s f) < absVal (Θ P s f)
   /-- The action law on the unit polydisc. -/
   law : ∀ P s s', (∀ i, absVal (s i) ≤ 1) → (∀ i, absVal (s' i) ≤ 1) →
     PointNear L ϑ (Θ P (s + s')) (Θ (Θ P s) s')
   /-- The action moves every `a`-compatible point on the unit polydisc. -/
   nontrivial : ∀ P, IsACompatible L a P →
     ∃ s, (∀ i, absVal (s i) ≤ 1) ∧ ¬ PointNear L ϑ P (Θ P s)
-  /-- Near identity flows that fix `a` commute with the action. -/
+  /-- On the unit polydisc, near identity flows that fix `a` commute strictly with the action. -/
   gradedTrivial : ∀ g, nearIdentityFlows k κ g → (∀ i, g (a i) = a i) → ∀ P s,
-    PointNear L ϑ (g.toRingHom.comp (Θ P s)) (Θ (g.toRingHom.comp P) s)
+    (∀ i, absVal (s i) ≤ 1) → ∀ f : L, Θ (g.toRingHom.comp P) s f ≠ 0 →
+      absVal (g (Θ P s f) - Θ (g.toRingHom.comp P) s f) < absVal (Θ (g.toRingHom.comp P) s f)
   /-- The action fixes `w`. -/
   fixes_w : ∀ P s, Θ P s w = P w
-  /-- Every letter normalizes the action along the zeros of a twist system. -/
+  /-- Every letter strictly normalizes the action along the zeros of a twist system. The strict form only says that `P'` and `Θ P₁ (z ∘ inl)` have the same leading terms, so it holds for every `ψ`. The documented upgrade, to be adopted when a consumer of the action needs the content of the twist system, is the radius form: if `|ψ_l(z)| ≤ ϑ` for every `l`, then `P'` is `ϑ`-near `Θ P₁ (z ∘ inl)`. -/
   normal : ∀ g ∈ letters, ∃ ψ, IsTwistSystem p e D (henselization (adjoinTuple L a)) ψ ∧
     ∀ z : Fin e ⊕ Fin e → Ω, (∀ i, absVal (z i) ≤ 1) →
       (∀ l, absVal (MvPolynomial.eval z (ψ l)) < 1) →
       ∀ P P₁ P' : L →+* Ω, LetterMoves L a g P P₁ → LetterMoves L a g (Θ P (z ∘ Sum.inr)) P' →
-        PointNear L ϑ P' (Θ P₁ (z ∘ Sum.inl))
+        ∀ f : L, Θ P₁ (z ∘ Sum.inl) f ≠ 0 →
+          absVal (P' f - Θ P₁ (z ∘ Sum.inl) f) < absVal (Θ P₁ (z ∘ Sum.inl) f)
   /-- At `s = 0` the action is near the identity. -/
   zero : ∀ P, PointNear L ϑ P (Θ P 0)
   /-- The action fixes `k`. -/

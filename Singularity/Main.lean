@@ -492,6 +492,9 @@ import Singularity.Frames.BlowupFrame
 import Singularity.Frames.BlowupFrameCharts
 import Singularity.Frames.BlowupFrameChain
 import Singularity.Frames.BlowupFrameStable
+import Singularity.Frames.FixedBoundaryPow
+import Singularity.Frames.FixedBoundaryPowFrames
+import Singularity.Frames.PreScale
 import Singularity.Frames.MaximalExtension
 import Singularity.Frames.MaximalExtensionControl
 import Singularity.Frames.BlowupFrameGraded
@@ -580,6 +583,8 @@ import Singularity.Frames.ClassChartFrac
 import Singularity.Frames.ClassChartDS
 import Singularity.Frames.CubeGaussSeriesNorm
 import Singularity.Frames.CubeCriterionB
+import Singularity.Frames.PBasisAdjoin
+import Singularity.Frames.CubeCriterionBRadius
 
 /-!
 # The main line
