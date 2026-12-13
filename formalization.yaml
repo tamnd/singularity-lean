@@ -10219,6 +10219,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): a factor of a nonzero principal ideal of a local domain is principal.'
+    - name: Singularity.BethPoint.LiesOver.seminorm_pos_of_le_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): at a point v over a point w of the link, a boundary section r has |r|_v > 0, since some power of the boundary lies in (r) and |pi|_v = |pi|_w = e^-1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.controls_iff_of_pullbackIdealAt_eq_span_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): control is unchanged by a boundary factor: if at every point over w the inverse image of K is r times that of J for a boundary section r, then a model with Noetherian local rings of characteristic p controls J at w if and only if it controls K. By Lemma CM both sides of |Tc(J)| <= |J| are multiplied by |r| > 0. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.roundFlow
       kind: definition
       status: proved
