@@ -115086,3 +115086,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The terms of g_i in X alone are those of X_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.taylorCurve
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2a: the Taylor curve ψ_γ = subst γ ∘ taylor : KK → P[[T]] of a tangent setting, for power series γ_b without constant terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.taylorCurve_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2a: ψ_γ(x) is the substitution of γ into the Taylor series of x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.taylorCurve_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2a: Taylor curves of equal families of series are equal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.constantCoeff_taylorCurve
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2a: the constant term of ψ_γ(x) is x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.taylorCurve_ε
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2a: ψ_γ sends the p-basis element ε_b to ε_b + γ_b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.valuation_coeff_taylorCurve_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2a: when every coefficient of every γ_b has absolute value at most 1, every coefficient of ψ_γ(x) has absolute value at most |x|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.eq_taylorCurve
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2a: every ring map Ψ : KK → P[[T]] with constant terms the identity is the Taylor curve of γ_b = Ψ(ε_b) - ε_b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.taylorCurve_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, step P7-2a: rescaling T ↦ π T turns the Taylor curve of γ into the Taylor curve of the rescaled γ. Axioms: propext, Classical.choice, Quot.sound.'
