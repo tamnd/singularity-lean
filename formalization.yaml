@@ -108541,6 +108541,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, separable re-centring of the tight axes, node: Statement C). Volume 10, Section 21.3, separable re-centring: when some axis is non-tight, the axes can be re-centred as in exists_recentred_axes so that every original axis z_i is separable over E(z''), and so over L_n(z_n) with L_n = E(z''_l : l != n) for every non-tight axis z_n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_henselization_of_simple_root
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, S1a, the Krasner swap: if E is contained in F, x is a simple root of Q over F and the distance of x from E is below |x - y| for every other root y of Q, then x lies in the henselization of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_of_aeval_eq_zero_of_natDegree_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, S1b: a root of a relation of degree one over F lies in F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.swapFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, the swap frame z'''': the re-centred axes z'' with y in slot n and omega in slot j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.swapFrame_apply_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, slot j of the swap frame is omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.swapFrame_apply_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, slot n of the swap frame is y when n != j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.swapFrame_apply_of_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, every other slot of the swap frame is z''_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.swapFrame_apply_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, when j is the only tight axis and the re-centring fixes the non-tight axes, every slot of the swap frame other than n and j is the original axis z_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.sepH_swapFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, S1c, (Sep_h) in the swap frame: when j is the only tight axis and z_n lies in the henselization of E(z''''), every original axis does. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.swapFrame_mem_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, S1d: when j is the only tight axis and omega lies in E(z), every axis of the swap frame lies in E(z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTuple_le_of_forall_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, E(x) is contained in E(x'') when every x_i lies in E(x''). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.henselization_adjoinTuple_swapFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, S1d: under (Sep_h) and omega in E(z), the swap frame field E(z'''') and E(z) have the same henselization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.henselization_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, the henselization is monotone in the field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.colH_of_sepH
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, the Krasner swap in the tight block, node: Statement C). Volume 10, Section 21.3, S1e, (Col-h) from (Sep_h): if L lies in the henselization of E(z''''), every frame axis lies in the henselization of L, E is contained in C and g maps the henselization of L onto itself, then g(z''''_i) lies in the henselization of C(z'''') for every i. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsExchangeCore
       kind: structure
       status: proved
