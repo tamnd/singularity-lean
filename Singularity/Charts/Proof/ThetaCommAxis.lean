@@ -115,8 +115,9 @@ theorem isGaussTuple_of_strict_perturbation {ι : Type*} {F : IntermediateField 
     rw [← mul_sub, map_mul]
     have hm : absVal (∏ i ∈ d.support, c₀ i ^ d i - ∏ i ∈ d.support, a i ^ d i) ≤
         θm * d.prod fun i e => c i ^ e := by
-      refine (absVal_prod_sub_prod_le _ hθ.le fun i _ =>
-        absVal_pow_sub_pow_le_mul hθ.le (hc₀ i) _).trans (le_of_eq ?_)
+      refine (absVal_prod_sub_prod_le _ hθ.le fun i _ => by
+        rw [map_pow]
+        exact absVal_pow_sub_pow_le_mul hθ.le (hc₀ i) _).trans (le_of_eq ?_)
       simp only [map_pow, ha.absVal_eq]
       rfl
     have hle : absVal (P.coeff d : Ω) * (d.prod fun i e => c i ^ e) ≤ G :=
