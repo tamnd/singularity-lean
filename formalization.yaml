@@ -6307,6 +6307,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): conjugating a stabiliser of the span of J under T2 by carrying matrices gives a stabiliser of the span of J under T1.'
+    - name: Singularity.Wound.IsSeparableHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the ring map T from kappa to E is separable: for the kappa-algebra structure on E given by T, every finite kappa-linearly independent subset of E stays independent under x to x^p.'
+    - name: Singularity.Wound.isSeparableHom_algebraMap_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for the algebra map of a kappa-algebra, separability is the condition for that algebra structure.'
+    - name: Singularity.Wound.isSeparableHom_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a separable algebraic extension gives a separable map, for p the exponential characteristic.'
+    - name: Singularity.Wound.isSeparableHom_of_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a surjective ring map of fields is separable.'
+    - name: Singularity.Wound.isSeparableHom_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a ring isomorphism of fields is separable.'
+    - name: Singularity.Wound.IsSeparableHom.of_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): if the composite of T with a ring map i is separable, then T is separable.'
+    - name: Singularity.Wound.infinite_of_isSepClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a separably closed field is infinite: over a finite field with q elements the polynomial X^q - X - 1 is separable and has no root.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
