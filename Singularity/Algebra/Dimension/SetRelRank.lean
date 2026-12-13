@@ -14,11 +14,13 @@ the absorbing word of the proof of Statement C (issue #1435, item Θ2e) needs.
 
 * `Singularity.Dimension.relRkNat`, with `cast_relRkNat` and `eRk_union_eq_relRkNat_add` in finite
   rank, and `relRkNat_closure_right`: the base may be replaced by its closure.
-* `Singularity.Dimension.indepOver_iff_relRkNat_le`: in finite rank, `C` is independent of `B`
-  over `A` exactly when adding `B` to the base does not lower the rank of `C`.
+* `Singularity.Dimension.indepOver_iff_relRkNat_le` and `indepOver_iff_relRkNat_union_eq`: in
+  finite rank, `C` is independent of `B` over `A` exactly when adding `B` to the base does not lower
+  the rank of `C`; it never raises it (`relRkNat_union_le`).
 * `Singularity.Dimension.IsHomogeneousAction.relRkNat_smul` and
   `Singularity.Dimension.relRkNat_image_algEquiv`: the rank over a set is invariant under a
-  homogeneous action and under automorphisms of a field in its algebraic matroid.
+  homogeneous action and under automorphisms of a field in its algebraic matroid
+  (`eRk_image_algEquiv`, `isRkFinite_image_algEquiv`).
 * `Singularity.Dimension.eRk_union_eq_add_intermediateField`,
   `Singularity.Dimension.isRkFinite_intermediateField_iff` and
   `Singularity.Dimension.eRk_intermediateField_eq_relRkNat`: for an intermediate field `K` of
@@ -80,6 +82,30 @@ theorem indepOver_iff_relRkNat_le (hC : M.IsRkFinite C) (hA : M.IsRkFinite A)
   norm_cast at h1 h2 h3 ⊢
   constructor <;> intro h <;> omega
 
+/-- Submodularity: in finite rank, enlarging the base does not raise the rank of `C`. -/
+theorem relRkNat_union_le (hC : M.IsRkFinite C) (hA : M.IsRkFinite A) (hB : M.IsRkFinite B) :
+    relRkNat M C (A ∪ B) ≤ relRkNat M C A := by
+  obtain ⟨a, ha⟩ := ENat.ne_top_iff_exists.1 hA.eRk_lt_top.ne
+  obtain ⟨ca, hca⟩ := ENat.ne_top_iff_exists.1 (hC.union hA).eRk_lt_top.ne
+  obtain ⟨ab, hab⟩ := ENat.ne_top_iff_exists.1 (hA.union hB).eRk_lt_top.ne
+  obtain ⟨cab, hcab⟩ := ENat.ne_top_iff_exists.1 ((hC.union hA).union hB).eRk_lt_top.ne
+  have h2 : (ab : ℕ∞) ≤ cab := by
+    rw [hab, hcab]
+    exact M.eRk_mono (union_subset (subset_union_right.trans subset_union_left) subset_union_right)
+  have h3 : (cab : ℕ∞) + a ≤ ca + ab := by
+    rw [ha, hca, hab, hcab]; exact eRk_union_add_eRk_le C A B
+  rw [relRkNat, relRkNat, ← union_assoc, ← hcab, ← hab, ← hca, ← ha, ← ENat.coe_sub,
+    ← ENat.coe_sub, ENat.toNat_coe, ENat.toNat_coe]
+  norm_cast at h2 h3
+  omega
+
+/-- In finite rank, `C` is independent of `B` over `A` exactly when adding `B` to the base keeps
+the rank of `C`. -/
+theorem indepOver_iff_relRkNat_union_eq (hC : M.IsRkFinite C) (hA : M.IsRkFinite A)
+    (hB : M.IsRkFinite B) : IndepOver M C A B ↔ relRkNat M C (A ∪ B) = relRkNat M C A := by
+  rw [indepOver_iff_relRkNat_le hC hA hB]
+  exact ⟨fun h => (relRkNat_union_le hC hA hB).antisymm h, fun h => h.ge⟩
+
 /-- A homogeneous action keeps the rank of a set over another set. -/
 theorem IsHomogeneousAction.relRkNat_smul {κ Γ : Type*} [Group Γ] [MulAction Γ κ]
     {M : Matroid κ} (hM : IsHomogeneousAction Γ M) (σ : Γ) (T B : Set κ) :
@@ -90,16 +116,25 @@ section Field
 
 variable {F κ : Type*} [Field F] [Field κ] [Algebra F κ]
 
+/-- An automorphism of `κ` over `F` keeps the rank in the algebraic matroid. -/
+theorem eRk_image_algEquiv (σ : κ ≃ₐ[F] κ) (s : Set κ) :
+    (AlgebraicIndependent.matroid F κ).eRk (σ '' s) = (AlgebraicIndependent.matroid F κ).eRk s := by
+  have := eRk_image_of_injective (σ : κ →ₐ[F] κ) σ.injective s
+  rwa [AlgEquiv.coe_algHom] at this
+
+/-- An automorphism of `κ` over `F` keeps finite rank in the algebraic matroid. -/
+theorem isRkFinite_image_algEquiv (σ : κ ≃ₐ[F] κ) {s : Set κ}
+    (hs : (AlgebraicIndependent.matroid F κ).IsRkFinite s) :
+    (AlgebraicIndependent.matroid F κ).IsRkFinite (σ '' s) := by
+  rw [← eRk_ne_top_iff] at hs ⊢
+  rwa [eRk_image_algEquiv]
+
 /-- An automorphism of `κ` over `F` keeps the rank of a set over another set in the algebraic
 matroid. -/
 theorem relRkNat_image_algEquiv (σ : κ ≃ₐ[F] κ) (T B : Set κ) :
     relRkNat (AlgebraicIndependent.matroid F κ) (σ '' T) (σ '' B) =
       relRkNat (AlgebraicIndependent.matroid F κ) T B := by
-  have h (s : Set κ) : (AlgebraicIndependent.matroid F κ).eRk (σ '' s) =
-      (AlgebraicIndependent.matroid F κ).eRk s := by
-    have := eRk_image_of_injective (σ : κ →ₐ[F] κ) σ.injective s
-    rwa [AlgEquiv.coe_algHom] at this
-  rw [relRkNat, relRkNat, ← image_union, h, h]
+  rw [relRkNat, relRkNat, ← image_union, eRk_image_algEquiv, eRk_image_algEquiv]
 
 /-- For an intermediate field `K` of `κ / F`, the rank over `F` of `K ∪ s` is the rank of `K`
 plus the rank of `s` over `K`. -/
