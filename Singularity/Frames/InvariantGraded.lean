@@ -16,6 +16,7 @@ Let `τ` be a torus expansion of `A` and `θ_i` its axes. The image `S` of `J(V)
 ## Main results
 
 * `Singularity.sectionsToFunctionField_eq_of_mem`: the map from sections to `K` does not depend on the point.
+* `Singularity.isGradedBy_ideal_of_coeffsIn`: an ideal sheaf whose stalks are preserved by the axes is graded on every graded affine open set.
 * `Singularity.LinkFrame.IsInvariant.isGradedBy_of_isAffineOpen`: invariant ideals are graded on every graded affine open set.
 * `Singularity.LinkFrame.StableOpen.ofGraded`: a torus stable open set from graded affine charts alone.
 -/
@@ -34,11 +35,48 @@ theorem sectionsToFunctionField_eq_of_mem {X : Scheme.{u}} [IsIntegral X] (U : X
   ext r
   rw [sectionsToFunctionField_apply, sectionsToFunctionField_apply]
 
+/-- **Ideals preserved by the axes are graded on graded affine open sets** (item PC.10d). Let `X` be an integral scheme with additive subgroups `W_ℓ` of its function field `K`, and let `θ_i : K → K⟦T⟧` satisfy `θ_i(f) (1 + T)^((-ℓ_i)⁺) = f (1 + T)^((ℓ_i)⁺)` for `f ∈ W_ℓ`. Let `D` be an ideal sheaf such that `θ_i(F)` has coefficients in the stalk of `D` at `z` for every `F` in that stalk. Then on every affine open set `V` whose ring of sections has graded image in `K`, the image of the sections of `D` is graded. -/
+theorem isGradedBy_ideal_of_coeffsIn {X : Scheme.{u}} [IsIntegral X] {r : ℕ}
+    {W : (Fin r → ℤ) → AddSubgroup X.functionField}
+    (θ : Fin r → X.functionField →+* PowerSeries X.functionField)
+    (hθ : ∀ i ℓ f, f ∈ W ℓ → θ i f * (1 + PowerSeries.X) ^ (-ℓ i).toNat =
+      C f * (1 + PowerSeries.X) ^ (ℓ i).toNat)
+    {D : X.IdealSheafData} (hD : ∀ i z, ∀ F ∈ stalkIdeal D z,
+      CoeffsIn (stalkIdeal D z) (θ i (algebraMap _ X.functionField F)))
+    (V : X.affineOpens) {x : X} (hx : x ∈ (V : X.Opens))
+    (hV : IsGradedBy W (sectionsToFunctionField (V : X.Opens) x hx).range.toAddSubgroup) :
+    IsGradedBy W ((D.ideal V).toAddSubgroup.map
+      (sectionsToFunctionField (V : X.Opens) x hx).toAddMonoidHom) := by
+  refine isGradedBy_of_forall_coeff θ hθ ?_ ?_
+  · rintro _ ⟨a, -, rfl⟩
+    have ha : sectionsToFunctionField (V : X.Opens) x hx a ∈
+        (sectionsToFunctionField (V : X.Opens) x hx).range.toAddSubgroup := ⟨a, rfl⟩
+    rw [hV] at ha
+    exact (iSup_mono fun _ => inf_le_right : (⨆ ℓ, _ ⊓ W ℓ) ≤ ⨆ ℓ, W ℓ) ha
+  · rintro i _ ⟨a, ha, rfl⟩ n
+    obtain ⟨t, ht⟩ := coeff_mem_of_isGradedBy (θ i) i (hθ i) hV ⟨a, rfl⟩ n
+    refine ⟨t, ?_, ht⟩
+    have hle : Ideal.span {t} ≤ D.ideal V := ideal_le_of_map_germ_le V.2 fun z hz => by
+      rw [Ideal.map_span, Set.image_singleton, Ideal.span_singleton_le_iff_mem,
+        ← stalkIdeal_eq_map_germ D V hz]
+      have hF : (X.presheaf.germ V z hz).hom a ∈ stalkIdeal D z := by
+        rw [stalkIdeal_eq_map_germ D V hz]
+        exact Ideal.mem_map_of_mem _ ha
+      obtain ⟨y, hy, e⟩ := hD i z _ hF n
+      convert hy using 1
+      refine IsFractionRing.injective (X.presheaf.stalk z) X.functionField ?_
+      rw [e]
+      change sectionsToFunctionField (V : X.Opens) z hz t =
+        coeff n (θ i (sectionsToFunctionField (V : X.Opens) z hz a))
+      rw [← sectionsToFunctionField_eq_of_mem (V : X.Opens) hx hz]
+      exact ht
+    exact hle (Ideal.subset_span rfl)
+
 namespace LinkFrame
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
 
-/-- **Invariant ideals are graded on every graded affine open set** (item PC.10d). Let `J` be an invariant ideal sheaf of `A` and `V` an affine open set containing `x` whose ring of sections has graded image in `K`. Then the image in `K` of the sections of `J` on `V` is graded. -/
+/-- **Invariant ideals are graded on every graded affine open set** (item PC.10d). Let `J` be an invariant ideal sheaf of `A` and `V` an affine open set containing `x` whose ring of sections has graded image in `K`. Then the image in `K` of the sections of `J` on `V` is graded: the axes of a torus expansion preserve the stalks of `J` (`IsTorusExpansion.coeffsIn_stalkIdeal`). -/
 theorem IsInvariant.isGradedBy_of_isAffineOpen {J : A.X.IdealSheafData} (hJ : A.IsInvariant J)
     (V : A.X.affineOpens) {x : A.X} (hx : x ∈ (V : A.X.Opens))
     (hV : IsGradedBy A.weight
@@ -46,31 +84,8 @@ theorem IsInvariant.isGradedBy_of_isAffineOpen {J : A.X.IdealSheafData} (hJ : A.
     IsGradedBy A.weight ((J.ideal V).toAddSubgroup.map
       (sectionsToFunctionField (V : A.X.Opens) x hx).toAddMonoidHom) := by
   obtain ⟨τ, hτ⟩ := A.exists_isTorusExpansion
-  refine isGradedBy_of_forall_coeff (fun i => (torusAxis i).comp τ) (fun i => hτ.axis i) ?_ ?_
-  · rintro _ ⟨a, -, rfl⟩
-    have ha : sectionsToFunctionField (V : A.X.Opens) x hx a ∈
-        (sectionsToFunctionField (V : A.X.Opens) x hx).range.toAddSubgroup := ⟨a, rfl⟩
-    rw [hV] at ha
-    exact (iSup_mono fun _ => inf_le_right : (⨆ ℓ, _ ⊓ A.weight ℓ) ≤ ⨆ ℓ, A.weight ℓ) ha
-  · rintro i _ ⟨a, ha, rfl⟩ n
-    obtain ⟨t, ht⟩ := coeff_mem_of_isGradedBy ((torusAxis i).comp τ) i (hτ.axis i) hV
-      ⟨a, rfl⟩ n
-    refine ⟨t, ?_, ht⟩
-    have hle : Ideal.span {t} ≤ J.ideal V := ideal_le_of_map_germ_le V.2 fun z hz => by
-      rw [Ideal.map_span, Set.image_singleton, Ideal.span_singleton_le_iff_mem,
-        ← stalkIdeal_eq_map_germ J V hz]
-      have hF : (A.X.presheaf.germ V z hz).hom a ∈ stalkIdeal J z := by
-        rw [stalkIdeal_eq_map_germ J V hz]
-        exact Ideal.mem_map_of_mem _ ha
-      obtain ⟨y, hy, e⟩ := hτ.coeffsIn_stalkIdeal hJ i z hF n
-      convert hy using 1
-      refine IsFractionRing.injective (A.X.presheaf.stalk z) A.X.functionField ?_
-      rw [e]
-      change sectionsToFunctionField (V : A.X.Opens) z hz t =
-        coeff n ((torusAxis i).comp τ (sectionsToFunctionField (V : A.X.Opens) z hz a))
-      rw [← sectionsToFunctionField_eq_of_mem (V : A.X.Opens) hx hz]
-      exact ht
-    exact hle (Ideal.subset_span rfl)
+  exact isGradedBy_ideal_of_coeffsIn (fun i => (torusAxis i).comp τ) (fun i => hτ.axis i)
+    (fun i z _ hF => hτ.coeffsIn_stalkIdeal hJ i z hF) V hx hV
 
 /-- **A torus stable open set from graded charts** (item PC.10d). A nonempty open set `U` with, around each of its points, an affine open set inside `U` whose ring of sections is graded, is a torus stable open set: invariant ideals are graded on these charts by `IsInvariant.isGradedBy_of_isAffineOpen`. -/
 def StableOpen.ofGraded (U : A.X.Opens) (hne : (U : Set A.X).Nonempty)
