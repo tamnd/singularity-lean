@@ -124119,6 +124119,58 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-0): Fact 3 of the move system under StandingHypotheses_1: GradedMoveFixingFlat kappa_0 for every intermediate field kappa_0 of kappa / k, `gradedMoveFixingFlat` in Singularity/Charts/Letter/System/FlatFact.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.toIso_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the isometry of an isometric k-automorphism g acts as g, `isometricAut.toIso_apply` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.toIso_mem_kIso
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the isometry of an isometric k-automorphism is an isometry over k: its residue map fixes k, `isometricAut.toIso_mem_kIso` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.toKIso
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): an isometric k-automorphism of Omega as an isometry over k, a group hom, `isometricAut.toKIso` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.res
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the residue map of an isometric k-automorphism of Omega, a group hom to the k-automorphisms of kappa, `isometricAut.res` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.res_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the residue map of g sends c in kappa to the residue of g applied to the constant c, `isometricAut.res_apply` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.res_residue
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): on the closed unit ball, the residue map of g sends the residue of z to the residue of g z, `isometricAut.res_residue` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.ofIso
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): an isometry of Omega that fixes the image of k, as an isometric k-automorphism, `isometricAut.ofIso` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.ofIso_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the isometric k-automorphism made from an isometry g acts as g, `isometricAut.ofIso_apply` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.toIso_ofIso
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the isometry of the isometric k-automorphism made from g is g, `isometricAut.toIso_ofIso` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.algebraMap_fix_of_smul_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): an isometry that carries a point over k to a point over k fixes the image of k, `algebraMap_fix_of_smul_eq` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.ofSmulEq
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): an isometry that carries a point over k to a point over k, as an isometric k-automorphism, `isometricAut.ofSmulEq` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.toIso_ofSmulEq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the isometry of the isometric k-automorphism made from g by ofSmulEq is g, `isometricAut.toIso_ofSmulEq` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.smulPt_ofSmulEq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the isometric k-automorphism made by ofSmulEq carries the first point over k to the second, `smulPt_ofSmulEq` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.BallTube.noBall
       kind: definition
       status: proved
