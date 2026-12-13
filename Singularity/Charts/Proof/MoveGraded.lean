@@ -23,10 +23,13 @@ action that the matroid bound of the `Θ` build is about.
 * `Charts.HasSameLeadingTerms`, an equivalence relation implied by nearness.
 * `Charts.gradedClasses`, `Charts.mem_gradedClasses`.
 * `Charts.gradedStabilizer`, `Charts.gradedTrivial_subgroupOf_le_gradedStabilizer`.
+* `Charts.IsoPoint.exists_gradedTrivial_comp_eq`, `Charts.exists_gradedTrivial_smul_eq`: two
+  points with the same leading terms differ by a graded-trivial automorphism, so these act
+  transitively on the graded classes.
 * `Charts.equivariantPerms` and its `MulDistribMulAction` by the stabilizer.
 -/
 
-open NNReal
+open NNReal Cardinal
 
 universe u
 
@@ -124,6 +127,27 @@ theorem gradedTrivial_subgroupOf_le_gradedStabilizer (P : IsoPoint L) :
   rw [Set.mem_smul_set_iff_inv_smul_mem]
   refine ⟨fun hy => ?_, smul_mem_gradedClasses (inv_mem hg)⟩
   simpa using smul_mem_gradedClasses hg hy
+
+/-- **Graded-trivial transitivity, points.** Two points with the same leading terms differ by a
+graded-trivial automorphism. -/
+theorem IsoPoint.exists_gradedTrivial_comp_eq {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClosed κ]
+    (h0 : ℵ₀ < Algebra.trdeg k κ) {P Q : IsoPoint L} (h : HasSameLeadingTerms L P.1 Q.1) :
+    ∃ g ∈ gradedTrivial (κ := κ), g.toRingHom.comp P.1 = Q.1 := by
+  obtain ⟨g, hg, hgP⟩ := exists_gradedTrivial_comp_eq h0 P.1 Q.1 h
+  exact ⟨g, hg, RingHom.ext hgP⟩
+
+/-- The graded-trivial automorphisms act transitively on the graded classes of `P`. -/
+theorem exists_gradedTrivial_smul_eq {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClosed κ]
+    (h0 : ℵ₀ < Algebra.trdeg k κ) (P : IsoPoint L) {x y : PointClass L}
+    (hx : x ∈ gradedClasses L P) (hy : y ∈ gradedClasses L P) :
+    ∃ g ∈ gradedTrivialIso (κ := κ), g • x = y := by
+  obtain ⟨Q, hQ, rfl⟩ := hx
+  obtain ⟨R, hR, rfl⟩ := hy
+  obtain ⟨g, hg, hgQ⟩ := IsoPoint.exists_gradedTrivial_comp_eq h0 (hQ.symm.trans hR)
+  refine ⟨⟨g, gradedTrivial_le_isometryGroup hg⟩, Subgroup.mem_subgroupOf.2 hg, ?_⟩
+  rw [isometryGroup_smul_cls]
+  congr 1
+  exact Subtype.ext hgQ
 
 /-- The stabilizer acts on the graded classes. -/
 instance (P : IsoPoint L) : MulAction (gradedStabilizer L P) (gradedClasses L P) where
