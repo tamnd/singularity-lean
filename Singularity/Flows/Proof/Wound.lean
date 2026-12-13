@@ -44,6 +44,7 @@ import Singularity.Flows.Proof.Wound.Splitting
 import Singularity.Flows.Proof.Wound.SplittingCore
 import Singularity.Flows.Proof.Wound.SplittingRadii
 import Singularity.Flows.Proof.Wound.Stabilizer
+import Singularity.Flows.Proof.Wound.StabilizerDescent
 import Singularity.Flows.Proof.Wound.StartDataExists
 import Singularity.Flows.Proof.Wound.StartPin
 import Singularity.Flows.Proof.Wound.Towers
@@ -66,4 +67,6 @@ The matrix calculus of the canonical subgroup of item F41 (S9), with bands and l
 The separable ring maps of fields used to compare the canonical subgroup of item F41 (S9) across extensions of the residue field, with the separable algebraic and surjective cases and the infinitude of separably closed fields, are in `Proof/Wound/SeparableHom.lean`.
 
 The coefficient matrices of curves used for the canonical subgroup of item F41 (S9), with the coefficient of `t` of products and inverses, rescaling, conjugation by constant matrices, additive curves and the Frobenius lemma, are in `Proof/Wound/CurveCoeff.lean`.
+
+The descent of stabilizers of the canonical subgroup of item F41 (S9) along injective ring maps, with the inverses of lower unitriangular stabilizers over a domain and the inverse of an invertible carrying matrix, is in `Proof/Wound/StabilizerDescent.lean`.
 -/

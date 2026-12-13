@@ -6519,6 +6519,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficient matrices of the contraction of a curve by p are its coefficient matrices at the multiples of p.'
+    - name: Singularity.Wound.Stabilizes.of_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for J of bounded total degree, a matrix whose image under an injective ring map stabilizes the image of J stabilizes J.'
+    - name: Singularity.Wound.Stabilizes.of_map_polynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for J of bounded total degree and a ring map T of fields, a curve over kappa[t] whose image over E[t] stabilizes the image of J stabilizes J.'
+    - name: Singularity.Wound.Stabilizes.inv_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for J of bounded total degree over a domain, the inverse of a lower unitriangular stabilizer of J stabilizes J.'
+    - name: Singularity.Wound.IsReducedEchelon.linearIndependent_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the images of a reduced echelon family under a ring map into a field are linearly independent.'
+    - name: Singularity.Wound.Carries.inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for J of bounded total degree, an invertible matrix carrying the span of J under T2 into the span under T1 carries it onto it, and its inverse carries the span under T1 into the span under T2.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
