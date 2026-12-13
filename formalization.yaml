@@ -105933,6 +105933,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the split of F41 by a good coordinate). Flows from a good coordinate and FlowOfNotWoundNoGood give FlowOfNotWound, by cases on whether (K, v) has a good coordinate. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_forall_mul_pow_mem_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the residue degree bound for kill rows, Handbook Section 19.3, The descent on levels). For a domain R over a field kappa, a finite-dimensional kappa-subspace V of R and y in R transcendental over kappa, there is n0 such that for n >= n0 and w in V, w y^n in V implies w = 0. The proof uses the coordinates in a basis of the free kappa[X]-span of V, through y, and their degrees. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.one_tmul_mul_lTensor_subtype
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the residue degree bound for kill rows, Handbook Section 19.3, The descent on levels). Multiplication by 1 tensor r on the image of L tensor V in L tensor R is the base change of the map w to w r from V to R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mul_pow_mem_baseChange_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the residue degree bound for kill rows, Handbook Section 19.3, The descent on levels). If w y^n in V forces w = 0 for w in V, then for every kappa-algebra L, (1 tensor y^n) w in the base change of V forces w = 0 for w in the base change of V in L tensor R, by right exactness of the tensor product and flatness over a field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_forall_mul_pow_mem_baseChange_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the residue degree bound for kill rows, Handbook Section 19.3, The descent on levels). The residue degree bound after base change: one n0 works for every kappa-algebra L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_forall_mul_pow_prime_pow_mem_baseChange_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the residue degree bound for kill rows, Handbook Section 19.3, The descent on levels). The residue degree bound after base change for the exponents p^e with e >= e0, for p > 1, with one e0 for every kappa-algebra L. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.lineSubst
       kind: definition
       status: proved

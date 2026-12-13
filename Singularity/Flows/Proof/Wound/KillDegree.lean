@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.Algebraic.Basic
@@ -121,6 +122,7 @@ theorem exists_forall_mul_pow_mem_eq_zero (V : Submodule κ R) [FiniteDimensiona
   rw [hval, natDegree_mul (pow_ne_zero _ X_ne_zero) hj, natDegree_X_pow] at hdeg
   omega
 
+omit [IsDomain R] in
 /-- Multiplication by `1 ⊗ y ^ n` on the base change, as the base change of multiplication by
 `y ^ n` on `V`. -/
 theorem one_tmul_mul_lTensor_subtype (V : Submodule κ R) (L : Type*) [CommRing L] [Algebra κ L]
@@ -128,10 +130,11 @@ theorem one_tmul_mul_lTensor_subtype (V : Submodule κ R) (L : Type*) [CommRing 
     ((1 : L) ⊗ₜ[κ] r) * V.subtype.lTensor L x =
       ((LinearMap.mulRight κ r).comp V.subtype).lTensor L x := by
   induction x using TensorProduct.induction_on with
-  | zero => simp
+  | zero => simp only [map_zero, mul_zero]
   | tmul a w => simp [Algebra.TensorProduct.tmul_mul_tmul, mul_comm]
   | add x z hx hz => rw [map_add, mul_add, hx, hz, map_add]
 
+omit [IsDomain R] in
 /-- The bound for one exponent `n` passes to the base change `L ⊗[κ] R` over every `κ`-algebra
 `L`: if `w * y ^ n ∈ V` forces `w = 0` for `w ∈ V`, then `(1 ⊗ y ^ n) * w ∈ V.baseChange L`
 forces `w = 0` for `w ∈ V.baseChange L`. -/
@@ -144,15 +147,17 @@ theorem mul_pow_mem_baseChange_eq_zero (V : Submodule κ R) {y : R} {n : ℕ}
     intro w hw
     have hw' : (w : R) * y ^ n ∈ V := (Submodule.Quotient.mk_eq_zero V).1 hw
     exact Subtype.ext (h w w.2 hw')
+  haveI : Module.Flat κ L := Module.Flat.of_free
   have hfL := Module.Flat.lTensor_preserves_injective_linearMap (M := L) f hf
   have hex := lTensor_exact L (LinearMap.exact_subtype_mkQ V) (Submodule.mkQ_surjective V)
   have e1 : ∀ t, V.subtype.baseChange L t = V.subtype.lTensor L t := fun t => by
-    rw [LinearMap.baseChange_eq_ltensor]
+    rw [LinearMap.baseChange_eq_lTensor]
   rintro _ ⟨x, rfl⟩ ⟨z, hz⟩
   rw [e1] at hz ⊢
   rw [e1] at hz
-  have h0 := (hex (((1 : L) ⊗ₜ[κ] y ^ n) * V.subtype.lTensor L x)).2 ⟨z, hz⟩
-  rw [one_tmul_mul_lTensor_subtype, ← LinearMap.lTensor_comp_apply] at h0
+  have h0 := (hex (((LinearMap.mulRight κ (y ^ n)).comp V.subtype).lTensor L x)).2
+    ⟨z, hz.trans (one_tmul_mul_lTensor_subtype V L (y ^ n) x)⟩
+  rw [← LinearMap.lTensor_comp_apply] at h0
   change f.lTensor L x = 0 at h0
   rw [hfL (h0.trans (map_zero _).symm), map_zero]
 
