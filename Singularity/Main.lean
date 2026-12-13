@@ -631,6 +631,7 @@ import Singularity.Frames.BoundaryMonomialIntegral
 import Singularity.Frames.BallTube
 import Singularity.Frames.BallBoundary
 import Singularity.Frames.BallTubeWitness
+import Singularity.Frames.BallTubeChain
 
 /-!
 # The main line
