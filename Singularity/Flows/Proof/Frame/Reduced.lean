@@ -129,7 +129,7 @@ theorem valuation_evalVec_le_one
     rw [evalVec_mul, map_mul]
     have ha : w (F.evalVec (X a)) ≤ 1 := by
       simpa [evalVec] using F.valuation_le_one a
-    exact mul_le_one₀ hG (zero_le _) ha
+    exact mul_le_one' hG ha
 
 /-- A polynomial over `P` with coefficients of absolute value at most `1` in `K'` has coefficients
 in the valuation ring of `K'`. -/
@@ -150,7 +150,7 @@ variable (F) in
 relations. By the span lemma (`Singularity.Hull.OrthonormalFlagFrame.mem_reductionIdeal_iff`) it
 is the set of reductions of all polynomials `G` with coefficients in the valuation ring of `K'`
 and `|G(x)| < 1`. -/
-def reductionIdeal :
+noncomputable def reductionIdeal :
     Ideal (MvPolynomial (Fin F.M) (LargeField.ResidueField (w.comap T.K'.subtype))) :=
   Ideal.span F.reducedRelations
 
@@ -169,6 +169,7 @@ theorem mem_reductionIdeal_iff
   constructor
   · intro hGb
     have hGb' : Gb ∈ Submodule.span _ F.reducedRelations := hGb
+    clear hGb
     induction hGb' using Submodule.span_induction with
     | mem x hx => exact hx.2
     | zero => exact ⟨0, by simp [evalVec], by simp⟩
@@ -183,7 +184,7 @@ theorem mem_reductionIdeal_iff
       obtain ⟨C, rfl⟩ := MvPolynomial.map_surjective _ IsLocalRing.residue_surjective c
       refine ⟨C * G, ?_, by rw [smul_eq_mul, map_mul]⟩
       rw [evalVec_mul, map_mul]
-      exact (mul_le_of_le_one_left (zero_le _) (valuation_evalVec_le_one C)).trans_lt h
+      exact (mul_le_of_le_one_left zero_le (valuation_evalVec_le_one C)).trans_lt h
   · rintro ⟨GO, hGO, rfl⟩
     set f : (w.comap T.K'.subtype).valuationSubring →+* P :=
       T.K'.subtype.comp (algebraMap _ T.K') with hf
@@ -215,11 +216,15 @@ theorem mem_reductionIdeal_iff
         simp only [map_sub, map_sum, map_mul]
       have e2 : MvPolynomial.map f (GO - ∑ s, HO s * RO s) =
           MvPolynomial.map f GO - ∑ s, H s * R s := by
-        simp only [map_sub, map_sum, map_mul, hRO, hHO]
+        simp only [map_sub, map_sum, map_mul, show ∀ s, MvPolynomial.map f (RO s) = R s from hRO,
+          show ∀ s, MvPolynomial.map f (HO s) = H s from hHO]
       rw [e1]
       ext u
-      rw [coeff_map, coeff_zero, ← LargeField.res_coe,
-        LargeField.res_eq_zero_iff ((Valuation.mem_valuationSubring_iff _ _).1 (coeff u _).2)]
+      rw [coeff_map]
+      show _ = 0
+      rw [← LargeField.res_coe,
+        LargeField.res_eq_zero_iff
+          ((Valuation.mem_valuationSubring_iff _ _).1 ((GO - ∑ s, HO s * RO s).coeff u).2)]
       have h3 := hsub u
       rw [← e2, coeff_map] at h3
       exact h3
