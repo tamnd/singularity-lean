@@ -229,9 +229,9 @@ theorem exists_gradedTrivial_coeff_mem_closure_finite {p : ℕ} [Fact p.Prime] [
           (AlgebraicIndependent.matroid κ₀ κ).closure S' :=
         (AlgebraicIndependent.matroid κ₀ κ).closure_subset_closure (by exact_mod_cast hSS')
       refine ⟨ρ' * ρ, mul_mem hρ' hρ, S', fun c r => ?_, fun y hy r => ?_⟩
-      · rw [RingEquiv.mul_apply, hρ'A _ (hSk c)]
+      · rw [RingAut.mul_apply, hρ'A _ (hSk c)]
         exact hmono (hSk c r)
-      · rw [RingEquiv.mul_apply]
+      · rw [RingAut.mul_apply]
         rcases Finset.mem_insert.1 hy with rfl | hy
         · exact hρ'x r
         · rw [hρ'A _ (hST y hy)]
@@ -241,6 +241,32 @@ theorem exists_gradedTrivial_coeff_mem_closure_finite {p : ℕ} [Fact p.Prime] [
   set Q : L →+* HahnSeries ℝ κ := (ρ : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ).toRingHom.comp Q₀
   have hQk : ∀ c : k, ∀ r, (Q (algebraMap k L c)).coeff r ∈
       (AlgebraicIndependent.matroid κ₀ κ).closure S := hSk
+  -- Sums, products and inverses of good elements are algebraic over them, hence good.
+  have hG2 : ∀ a b : L, (∀ r, (Q a).coeff r ∈ (AlgebraicIndependent.matroid κ₀ κ).closure S) →
+      (∀ r, (Q b).coeff r ∈ (AlgebraicIndependent.matroid κ₀ κ).closure S) →
+      ∀ f ∈ Algebra.adjoin k ({a, b} : Set L),
+        ∀ r, (Q f).coeff r ∈ (AlgebraicIndependent.matroid κ₀ κ).closure S := by
+    intro a b ha hb f hf
+    refine coeff_mem_closure_of_isAlgebraic hfact3 (s := {a, b}) (f := f) ?_ Q hQk ?_
+    · exact isAlgebraic_algebraMap (⟨f, hf⟩ : Algebra.adjoin k ({a, b} : Set L))
+    · rintro u (rfl | rfl)
+      exacts [ha, hb]
+  have hGinv : ∀ a : L, (∀ r, (Q a).coeff r ∈ (AlgebraicIndependent.matroid κ₀ κ).closure S) →
+      ∀ r, (Q a⁻¹).coeff r ∈ (AlgebraicIndependent.matroid κ₀ κ).closure S := by
+    intro a ha
+    refine coeff_mem_closure_of_isAlgebraic hfact3 (s := {a}) (f := a⁻¹) ?_ Q hQk ?_
+    · by_cases ha0 : a = 0
+      · rw [ha0, inv_zero]
+        exact isAlgebraic_zero
+      let a' : Algebra.adjoin k ({a} : Set L) := ⟨a, Algebra.subset_adjoin rfl⟩
+      refine ⟨C a' * X - C 1, fun h => ?_, ?_⟩
+      · have h1 : a' = 0 := by simpa using congrArg (fun q => coeff q 1) h
+        exact ha0 (congrArg Subtype.val h1)
+      · simp only [map_sub, map_mul, aeval_C, aeval_X, map_one]
+        change a * a⁻¹ - 1 = 0
+        rw [mul_inv_cancel₀ ha0, sub_self]
+    · rintro u rfl
+      exact ha
   -- Every element of `L` is built from the generators by field operations.
   have hgood : ∀ x (hx : x ∈ IntermediateField.adjoin k (t : Set (HahnSeries ℝ κ))),
       ∀ r, (Q ⟨x, ht ▸ hx⟩).coeff r ∈ (AlgebraicIndependent.matroid κ₀ κ).closure S := by
@@ -250,41 +276,24 @@ theorem exists_gradedTrivial_coeff_mem_closure_finite {p : ℕ} [Fact p.Prime] [
       exact hST ⟨x, ht ▸ IntermediateField.subset_adjoin k _ hx⟩ (Finset.mem_subtype.2 hx)
     | algebraMap c => exact hQk c
     | add x y hx hy ihx ihy =>
-      refine coeff_mem_closure_of_isAlgebraic hfact3
-        (s := {⟨x, ht ▸ hx⟩, ⟨y, ht ▸ hy⟩}) ?_ Q hQk ?_
-      · exact isAlgebraic_algebraMap (⟨(⟨x, ht ▸ hx⟩ : L) + ⟨y, ht ▸ hy⟩,
-          add_mem (Algebra.subset_adjoin (Set.mem_insert _ _))
-            (Algebra.subset_adjoin (Set.mem_insert_of_mem _ rfl))⟩ : Algebra.adjoin k _)
-      · rintro u (rfl | rfl)
-        exacts [ihx, ihy]
+      have e : (⟨x + y, ht ▸ add_mem hx hy⟩ : L) = ⟨x, ht ▸ hx⟩ + ⟨y, ht ▸ hy⟩ :=
+        Subtype.ext (by rw [IntermediateField.coe_add])
+      rw [e]
+      exact hG2 _ _ ihx ihy _ (add_mem (Algebra.subset_adjoin (Set.mem_insert _ _))
+        (Algebra.subset_adjoin (Set.mem_insert_of_mem _ rfl)))
     | mul x y hx hy ihx ihy =>
-      refine coeff_mem_closure_of_isAlgebraic hfact3
-        (s := {⟨x, ht ▸ hx⟩, ⟨y, ht ▸ hy⟩}) ?_ Q hQk ?_
-      · exact isAlgebraic_algebraMap (⟨(⟨x, ht ▸ hx⟩ : L) * ⟨y, ht ▸ hy⟩,
-          mul_mem (Algebra.subset_adjoin (Set.mem_insert _ _))
-            (Algebra.subset_adjoin (Set.mem_insert_of_mem _ rfl))⟩ : Algebra.adjoin k _)
-      · rintro u (rfl | rfl)
-        exacts [ihx, ihy]
+      have e : (⟨x * y, ht ▸ mul_mem hx hy⟩ : L) = ⟨x, ht ▸ hx⟩ * ⟨y, ht ▸ hy⟩ :=
+        Subtype.ext (by rw [IntermediateField.coe_mul])
+      rw [e]
+      exact hG2 _ _ ihx ihy _ (mul_mem (Algebra.subset_adjoin (Set.mem_insert _ _))
+        (Algebra.subset_adjoin (Set.mem_insert_of_mem _ rfl)))
     | inv x hx ihx =>
-      refine coeff_mem_closure_of_isAlgebraic hfact3 (s := {⟨x, ht ▸ hx⟩}) ?_ Q hQk ?_
-      · set a : Algebra.adjoin k ({⟨x, ht ▸ hx⟩} : Set L) :=
-          ⟨⟨x, ht ▸ hx⟩, Algebra.subset_adjoin rfl⟩
-        by_cases hx0 : x = 0
-        · refine ⟨X, X_ne_zero, ?_⟩
-          rw [aeval_X]
-          subst hx0
-          exact Subtype.ext inv_zero
-        refine ⟨C a * X - C 1, fun h => ?_, ?_⟩
-        · have h1 : a = 0 := by simpa using congrArg (fun q => coeff q 1) h
-          exact hx0 (congrArg Subtype.val (congrArg Subtype.val h1))
-        · have hx0' : (⟨x, ht ▸ hx⟩ : L) ≠ 0 := fun h => hx0 (congrArg Subtype.val h)
-          simp only [map_sub, map_mul, aeval_C, aeval_X, map_one]
-          change (⟨x, ht ▸ hx⟩ : L) * (⟨x, ht ▸ hx⟩ : L)⁻¹ - 1 = 0
-          rw [mul_inv_cancel₀ hx0', sub_self]
-      · rintro u rfl
-        exact ihx
+      have e : (⟨x⁻¹, ht ▸ inv_mem hx⟩ : L) = (⟨x, ht ▸ hx⟩ : L)⁻¹ :=
+        Subtype.ext (by rw [IntermediateField.coe_inv])
+      rw [e]
+      exact hGinv _ ihx
   intro f r
-  rw [RingEquiv.mul_apply]
+  rw [RingAut.mul_apply]
   exact hgood f (ht ▸ f.2) r
 
 end
