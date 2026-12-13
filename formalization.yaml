@@ -114461,3 +114461,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, PER-1b (expansions along maps of frames): the normalized scaled expansion of the image of a germ is the image of its normalized scaled expansion, with the torus and chain variables renamed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.WitnessMap.isBoundaryMonomialAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, PER-2 (persistence of the codimension witnesses): boundary monomials at z go to boundary monomials at z'' along a witness map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.WitnessMap.isUnitSeriesAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, PER-2 (persistence of the codimension witnesses): unit series at z go to unit series at z'' after mapping by iota and renaming the torus and chain variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.WitnessMap.residueIndep
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, PER-2 (persistence of the codimension witnesses): residue independence at z of unit series persists at z'' along a witness map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.WitnessMap.witness
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, PER-2 (persistence of the codimension witnesses): a witness of the codimension of A at z gives a witness of the codimension of A'' at z'' with the same rho, through the images of the boundary generator, the boundary monomials and the germs. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.WitnessMap.codimLEAtPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, PER-2 (persistence of the codimension witnesses): if the codimension of A at z is at most m, A'' satisfies the chain conditions and the transcendence degree grows by at most c, then the codimension of A'' at z'' is at most m + c. Axioms: propext, Classical.choice, Quot.sound.'

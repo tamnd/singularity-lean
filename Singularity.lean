@@ -1515,3 +1515,4 @@ import Singularity.Frames.CubeCriterionBRadius
 import Singularity.Algebra.GenericTranslate
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
+import Singularity.Frames.CodimWitnessPER
