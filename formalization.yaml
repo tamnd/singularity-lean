@@ -111217,6 +111217,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item B3, Lemma FIL). Volume 10, Section 21.3 (map node SG0V10010K): for polynomials p and q over an intermediate field M, if |u| <= c and every root of p q is farther than c from y, then |p(y + u) / q(y + u)| = |p(y) / q(y)|, so the bottom push keeps the size of finitely many given elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Chart.coordField
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3, the bottom push in the e = 1 case). Volume 10, Section 21.3 (map node SG0V10010K): the field k(z_m : m in S) generated over k by the coordinates of a chart with index in S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTupleHom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3, the bottom push in the e = 1 case). Volume 10, Section 21.3 (map node SG0V10010K): for tuples a and b algebraically independent over N, the k-embedding of N(a) that fixes N and sends a to b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTupleHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3, the bottom push in the e = 1 case). Volume 10, Section 21.3 (map node SG0V10010K): the embedding adjoinTupleHom sends P(a) to P(b) for every polynomial P over N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_shift_of_isMonomialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3, the bottom push in the e = 1 case). Volume 10, Section 21.3 (map node SG0V10010K): on the top L = k(theta_0, z) of the Hensel tower, the k-embedding fixing theta_0 and the other coordinates and sending y_j to y_j + u, for u Gauss of radius c < 1 over E with -log c off the value span of K, moves the local ring of k[theta_0, z] by at most c, has its image in E(u)^h, has corank less than c(C) and sends p(y) / q(y) to p(y + u) / q(y + u); the corank drops because y + u - delta has size c for delta algebraic over the other coordinates with |y - delta| < c. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.towerBase
       kind: definition
       status: proved
