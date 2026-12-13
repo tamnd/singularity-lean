@@ -1,0 +1,16 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Frames.Hartogs.Defs
+import Singularity.Frames.Hartogs.Preserve
+
+/-!
+# Hartogs descent for flows
+
+This folder proves step (G19) of item PC.7f of the plan for Statement P (issue #1432): the descent of the positivity of a flow from a generic translate of a local ring to the ring itself.
+
+## Main results
+
+* `Singularity.Hartogs.preserves_of_hartogs`: step (G19a), Hartogs preservation.
+-/
