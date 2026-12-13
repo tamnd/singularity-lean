@@ -100586,6 +100586,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2e-1). Words of moves: the group moves legal loops. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.union_of_indepOver_of_subset_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: a tuple generic over A stays generic over A ∪ B₀ when B₀ is independent of E over a base L₀ inside the closure of A, and A and the tuple lie in the closure of L₀ ∪ E. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.SupportsUnderStabilizer
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: the class z is fixed by every element of the stabilizer of y whose action on κ fixes D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.HasWordSupportOfRelRank
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: the word u has at y a support of rank r over a base B of finite rank containing the defining field of y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.minWordSupportRelRank
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: the least rank of a support of a word over its base. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsAbsorbingWord
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: a word that absorbs every legal start move, with generic parameters, on the whole fibre of grade. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.SupportsUnderStabilizer.smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: the group moves supports. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.SupportsUnderStabilizer.union_image_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: an element of the stabilizer fixing the closure of B moves a support B ∪ T to B ∪ g(T), of the same rank over B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.HasWordSupportOfRelRank.smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: the group moves supports of words. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.minWordSupportRelRank_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: the least support rank is at most the rank of every support. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_hasWordSupportOfRelRank_defField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: by the axiom bound, every word has a support of rank at most n over the defining field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_forall_minWordSupportRelRank_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: some word has the largest least support rank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_hasWordSupportOfRelRank_indepOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: the least support rank is attained at every class, with a base independent of a given set of finite rank over the defining field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_smul_evalWord_eq_of_isGenericFamilyOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: two generic families of parameters are matched on the classes reached by a word by an element of the stabilizer fixing the closure of the base. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.smul_eq_of_smul_move_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: an element fixing the parameters of a legal move and the class it reaches fixes the class it starts from. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_smul_evalWord_eq_evalWord_move
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: the key lemma: for a word of largest least support rank, generic parameters before and after a legal start move are matched by an element of the stabilizer fixing a larger base. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.evalWord_eq_evalWord_move_of_grade_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: an equality of words before and after a legal move spreads to the fibre of grade. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_isAbsorbingWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3). The absorbing word: absorbing words exist when κ is algebraically closed of infinite rank and the moves compose. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape
       kind: definition
       status: proved
