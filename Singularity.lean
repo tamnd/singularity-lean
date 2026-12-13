@@ -84,6 +84,7 @@ import Singularity.Frames.NormalizedChartStableCentre
 import Singularity.Frames.CubeCells
 import Singularity.Frames.CubePolyannulus
 import Singularity.Frames.CubeGaussExtension
+import Singularity.Frames.CubeGaussGraded
 import Singularity.Frames.CubeGaussNorm
 import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
