@@ -112182,6 +112182,14 @@ status:
       kind: theorem
       status: proved
       note: 'R1 port, block B3, item B3.1c, issue #1435 (the chart shift that fixes an adjoined tuple). A k-algebra map from K to the Hahn field that agrees with P on every coordinate of a monomial chart of K except the non-monomial coordinate y_j, which it moves by b, agrees with P on every element of K in the field k(z, w). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.ExistsChartShiftFixingAdjoinedTuple
+      kind: statement
+      status: proved
+      note: 'R1 port, block B3, item B3.1c, issue #1435 (the chart shift that fixes an adjoined tuple). Under the standing hypotheses with the cardinality bound: on K = K0(T), for a Gauss tuple T of nonzero elements over K0 with K0 essentially of finite type and LM at all embeddings, and K a full function field with LM and cork K > 0, there is a monomial chart C of K and a non-monomial coordinate y_j of C such that every translate Q of a point P along y_j by b with |b| < 1 and the leading terms of P fixes every T i. This is a definition of a proposition, proved by Singularity.Charts.Letter.existsChartShiftFixingAdjoinedTuple in Singularity/Charts/Letter/ChartShift/Fix.lean.'
+    - name: Singularity.Charts.Letter.existsChartShiftFixingAdjoinedTuple
+      kind: theorem
+      status: proved
+      note: 'R1 port, block B3, item B3.1c, issue #1435 (the chart shift that fixes an adjoined tuple). Proof of Singularity.Charts.Letter.ExistsChartShiftFixingAdjoinedTuple: the chart of exists_chart_covers has a non-monomial coordinate y_j, and a translate along y_j agrees with the point on k(z, w), which contains every T i (eq_of_coord_eq_add). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.map_ofAmbient_eq_C_of_mem_adjoin
       kind: theorem
       status: proved
