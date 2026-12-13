@@ -119302,11 +119302,11 @@ status:
     - name: Singularity.Wound.comap_linearSubst_span_eq
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 2: for M M' = 1, the polynomials carried into the span of I by linearSubst M are the image of the span of I under linearSubst M'. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 2: for M M'' = 1, the polynomials carried into the span of I by linearSubst M are the image of the span of I under linearSubst M''. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Wound.spanMap_comap_linearSubst
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 2: the span of the image under a ring map phi of the polynomials carried into the span of I by linearSubst M is the image of the span of the image of I under linearSubst phi(M'). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 2: the span of the image under a ring map phi of the polynomials carried into the span of I by linearSubst M is the image of the span of the image of I under linearSubst phi(M''). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Wound.mem_spanMap_comap_linearSubst_iff
       kind: theorem
       status: proved
@@ -119318,7 +119318,7 @@ status:
     - name: Singularity.Wound.linearSubst_transition_mem
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 2: for two ring maps T1, T2 agreeing on the coefficients of I and M M' = 1, the substitution of T1(M) T2(M') sends the image under T1 of a polynomial carried into the span of I by linearSubst M into the span of the image under T2 of all such polynomials. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step L5 part 2: for two ring maps T1, T2 agreeing on the coefficients of I and M M'' = 1, the substitution of T1(M) T2(M'') sends the image under T1 of a polynomial carried into the span of I by linearSubst M into the span of the image under T2 of all such polynomials. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Wound.linearSubst_transition_eq_sum
       kind: theorem
       status: proved
