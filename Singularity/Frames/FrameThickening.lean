@@ -96,7 +96,7 @@ theorem cubeThickening_of_framePatchingSystemOf
       refine ⟨fun l z => ((1 : ℚ) : ℝ) * Real.log (z.1.idealNorm (a l)),
         fun l => ⟨1, a l, one_pos, ha l, rfl⟩, fun l => (mem_frameVis_iff G one_pos (ha l)).2 (hc l),
         ?_⟩
-      simpa only [Rat.cast_one, one_mul] using hlin
+      exact (linearIndependent_rat_mul_iff (q := fun _ => 1) fun _ => one_ne_zero).2 hlin
   refine ⟨Z'.1, Z'.2, hint.trans (interior_mono fun z hz => (mem_frameVis_iff G one_pos hΨ).1 hz),
     fun z hz => (mem_frameMt_iff G hk hB).1 (hmt ((mem_frameVis_iff G one_pos hΨ).2 hz))⟩
 
