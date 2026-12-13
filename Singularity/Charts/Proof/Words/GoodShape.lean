@@ -105,7 +105,8 @@ theorem IsGoodShape.isGoodShapeAt (h : IsGoodShape S R sh)
 /-- At a good class, a run of the shape lands in the fibre of `grade`, so legality at its end is
 legality at `y`. -/
 theorem IsGoodShapeAt.isLegal_evalShape_iff (h : IsGoodShapeAt S R sh y α) (s : κ)
-    (c : Fin N → κ) : S.IsLegal (evalShape R sh α s y) c ↔ S.IsLegal y c := by
-  simp only [IsLegal, h.grade_evalShape s]
+    (c : Fin N → κ) : S.IsLegal (evalShape R sh α s y) c ↔ S.IsLegal y c :=
+  ⟨fun hc => hc.of_grade_eq (h.grade_evalShape s).symm,
+    fun hc => hc.of_grade_eq (h.grade_evalShape s)⟩
 
 end Singularity.Words

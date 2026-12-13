@@ -100850,6 +100850,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2e-2). Commutator shapes: renaming the block constants along a bijection keeps the depth and the nontrivial loops. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.Shape
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Shapes of words with block constants indexed by `Fin M`. No axioms.'
+    - name: Singularity.Words.IsGoodShapeAt
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). A good shape at a class and a block-constant family: its runs are legal, keep the grade, are additive, move the class for some value, commute across generic families and with the moves that keep the graded data. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGoodShape
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). A good shape: good at every class and every block-constant family generic over its defining field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.ShapeConjugates
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). The legal move `(i, c)` carries the runs of a shape at one family to its runs at another, on the fibre of `grade`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsConjugationStable
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). A conjugation-stable shape: over a base of finite rank, every legal move changes each generic family into some generic family, in both directions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGoodShape.isGoodShapeAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). A good shape is good at every generic family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGoodShapeAt.isLegal_evalShape_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Legal tuples at the run of a good shape are the legal tuples at the start class. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.coe_adjoin_subset_closure
       kind: theorem
       status: proved
