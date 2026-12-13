@@ -17,6 +17,7 @@ Item RT-2 of the proof of Statement C (Volume 10, Section 21.3, Part 7). Let `α
 
 ## Main results
 
+* `Charts.IsCoordinateTranslation.exists_boundaryFlow_of_formalFlow`: the flow at the boundary of a formal flow that is a coordinate translation, equal to the realization on the ring of the chart.
 * `Charts.IsCoordinateTranslation.exists_boundaryFlow`: the flow at the boundary of a coordinate translation.
 -/
 
@@ -49,32 +50,32 @@ namespace IsCoordinateTranslation
 
 variable {C : Chart k κ} {l : C.Idx} {α : L →ₐ[k] PowerSeries L}
 
-/-- **The flow at the boundary of a coordinate translation.** Let `k` be F-finite of
-characteristic `p` and `κ ⊇ k` algebraically closed with transcendence degree over `k` larger than
-`ℵ₀` and than `#k`, with `trdeg_k L ≤ ℵ₀`. Let `α` be a coordinate translation along a coordinate
-of a regular local chart `σ` of `L`, with cap `cap`, norm-nonincreasing at `ρ_{l₀} ≤ cap`, and
-`(z, a)` a finite Gauss tuple over `L` of radii `(ρ, 1)` with `ρ > 0`. Then there is an isometric
-automorphism `Φ` of `Ω` fixing `k` that is a generic flow over `(L(z), a)` for every class `G`
-holding the identity and closed under composing with isometric automorphisms fixing `k`, has a
-group law over `(L(z), a)`, is the sum `Σ_e coeff_e α(f) (z_{l₀} a_{i₀})^e` on the ring of `σ`,
-and fixes every `z_l`. -/
-theorem exists_boundaryFlow {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
-    (hk : IsFFiniteField k p) (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ)
+/-- **The flow at the boundary of a coordinate translation, for a given formal flow.** Let `k` have
+characteristic `p` and `κ ⊇ k` be algebraically closed with transcendence degree over `k` larger
+than `ℵ₀` and than `#k`, with `trdeg_k L ≤ ℵ₀`. Let `F` be a formal flow of `L` that is a coordinate
+translation along a coordinate of a regular local chart `σ` of `L`, norm-nonincreasing at
+`ρ_{l₀} ≤ cap`, and `(z, a)` a finite Gauss tuple over `L` of radii `(ρ, 1)` with `ρ > 0`. Then there
+is an isometric automorphism `Φ` of `Ω` fixing `k` that is a generic flow over `(L(z), a)` for every
+class `G` holding the identity and closed under composing with isometric automorphisms fixing `k`,
+has a group law over `(L(z), a)`, is the realization `Q_{z_{l₀} a_{i₀}}` of `F` on the ring of `σ`,
+and fixes every `z_l`. No hypothesis on `k` is needed beyond its characteristic: F-finiteness only
+serves to build a formal flow from a coordinate translation. -/
+theorem exists_boundaryFlow_of_formalFlow {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
+    (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ)
     (hL : Algebra.trdeg k L ≤ ℵ₀) {G : (Ω ≃+* Ω) → Prop}
     (hG : ∀ g τ, G g → IsIsometric τ → FixesGround k τ → G (τ.trans g))
-    (hG1 : G (RingEquiv.refl _)) (hC : IsRegularLocalChart L C)
-    (h : IsCoordinateTranslation L C l α) {cap : ℝ≥0} (cap_pos : 0 < cap) (cap_lt_one : cap < 1)
+    (hG1 : G (RingEquiv.refl _)) (hC : IsRegularLocalChart L C) (F : FormalFlow L)
+    (h : IsCoordinateTranslation L C l F.toAlgHom)
     {ι : Type*} [Finite ι] {z : ι → Ω} {ρ : ι → ℝ≥0} {N : ℕ} {a : Fin N → Ω}
     (hw : IsGaussTuple L (Sum.elim z a) (Sum.elim ρ 1)) (hρ : ∀ i, 0 < ρ i) (l₀ : ι)
-    (i₀ : Fin N) (hcap : ρ l₀ ≤ cap) (hnni : IsNormNonincreasingAt L α (ρ l₀)) :
+    (i₀ : Fin N) (hcap : ρ l₀ ≤ F.cap) (hnni : IsNormNonincreasingAt L F.toAlgHom (ρ l₀)) :
     ∃ Φ : Ω ≃+* Ω, IsIsometric Φ ∧ FixesGround k Φ ∧ IsGenericFlow G (adjoinTuple L z) a Φ ∧
-      HasGroupLaw (adjoinTuple L z) a Φ ∧ IsAxisFamily L α C.ring (z l₀) a i₀ Φ ∧
-      ∀ i, Φ (z i) = z i := by
+      HasGroupLaw (adjoinTuple L z) a Φ ∧ IsAxisFamily L F.toAlgHom C.ring (z l₀) a i₀ Φ ∧
+      (∀ f ∈ C.ring, Φ f = F.realize (z l₀ * a i₀) (ofAmbient L f)) ∧ ∀ i, Φ (z i) = z i := by
   classical
-  set F := h.toFormalFlow hk hC cap cap_pos cap_lt_one
   obtain ⟨D, t, θ, P, hF⟩ :=
     hC.hasPolynomialModel_of_coord F fun m => h.seriesCoeff_coord_mem hC m
-  have hc : ρ l₀ < 1 := hcap.trans_lt cap_lt_one
+  have hc : ρ l₀ < 1 := hcap.trans_lt F.cap_lt_one
   have hcr : ρ l₀ ≤ F.radius := (F.isNormNonincreasingAt_iff hcap).1 hnni
   set μ : ι ⊕ Fin N →₀ ℕ := Finsupp.single (Sum.inl l₀) 1 + Finsupp.single (Sum.inr i₀) 1
     with hμdef
@@ -106,29 +107,59 @@ theorem exists_boundaryFlow {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ
   have hb : absVal (z l₀ * a i₀) ≤ ρ l₀ := by
     rw [map_mul]
     exact (mul_le_mul' hz ha).trans_eq (mul_one _)
-  refine ⟨Φ, hΦ, hΦk, hgen, FormalFlow.hasGroupLaw_of_eq_realize hR l₀ hz hc i₀ ha hΦR hΦz,
-    ?_, hΦz⟩
-  unfold IsAxisFamily
-  refine ⟨fun f hf => ?_, hΦz l₀⟩
   have hRL : (C.ring : Set Ω) ⊆ L := hC.model.localRing_subset
-  set x : L := ⟨f, hRL hf⟩
-  have hx1 : ∀ e, absVal ((PowerSeries.coeff e (F.toAlgHom x) : L) : Ω) ≤ 1 := fun e => by
+  have hx1 : ∀ f (hf : f ∈ C.ring) e,
+      absVal ((PowerSeries.coeff e (F.toAlgHom ⟨f, hRL hf⟩) : L) : Ω) ≤ 1 := fun f hf e => by
     have h' := hC.model.absVal_le_one (seriesCoeff_mem_ring hC h hf e)
     rw [seriesCoeff, ofAmbient_of_mem (hRL hf)] at h'
     exact h'
-  have hconv := F.absValTendsToZero_realizeTerm_of_le_one hb hc hx1
-  have hterm : axisTerm L α (z l₀ * a i₀) f = F.realizeTerm (z l₀ * a i₀) x := by
+  have hreal : ∀ f ∈ C.ring, Φ f = F.realize (z l₀ * a i₀) (ofAmbient L f) := fun f hf => by
+    rw [ofAmbient_of_mem (hRL hf)]
+    exact FormalFlow.eq_realize_of_isFractionRing hR hb hc
+      (((Φ : Ω ≃+* Ω) : Ω →+* Ω).comp (algebraMap L Ω)) hΦR
+      (F.absValTendsToZero_realizeTerm_of_le_one hb hc (hx1 f hf))
+  refine ⟨Φ, hΦ, hΦk, hgen, FormalFlow.hasGroupLaw_of_eq_realize hR l₀ hz hc i₀ ha hΦR hΦz,
+    ?_, hreal, hΦz⟩
+  unfold IsAxisFamily
+  refine ⟨fun f hf => ?_, hΦz l₀⟩
+  set x : L := ⟨f, hRL hf⟩
+  have hconv := F.absValTendsToZero_realizeTerm_of_le_one hb hc (hx1 f hf)
+  have hterm : axisTerm L F.toAlgHom (z l₀ * a i₀) f = F.realizeTerm (z l₀ * a i₀) x := by
     funext e
-    show seriesCoeff L α e (x : Ω) * _ = ((PowerSeries.coeff e (α x) : L) : Ω) * _
+    show seriesCoeff L F.toAlgHom e (x : Ω) * _ =
+      ((PowerSeries.coeff e (F.toAlgHom x) : L) : Ω) * _
     rw [seriesCoeff, ofAmbient_coe]
-  have hsmall : IsSmall (axisTerm L α (z l₀ * a i₀) f) := hterm ▸ hconv.isSmall
+  have hsmall : IsSmall (axisTerm L F.toAlgHom (z l₀ * a i₀) f) := hterm ▸ hconv.isSmall
   refine ⟨hsmall, ?_⟩
-  have hΦx : Φ f = F.realize (z l₀ * a i₀) x :=
-    FormalFlow.eq_realize_of_isFractionRing hR hb hc
-      (((Φ : Ω ≃+* Ω) : Ω →+* Ω).comp (algebraMap L Ω)) hΦR hconv
-  rw [hΦx, FormalFlow.realize_eq hconv]
+  rw [hreal f hf, ofAmbient_of_mem (hRL hf), FormalFlow.realize_eq hconv]
   exact hsmall.hsum_congr fun e => by
     rw [AbsValTendsToZero.family_apply, hterm]
+
+/-- **The flow at the boundary of a coordinate translation.** Let `k` be F-finite of
+characteristic `p` and `κ ⊇ k` algebraically closed with transcendence degree over `k` larger than
+`ℵ₀` and than `#k`, with `trdeg_k L ≤ ℵ₀`. Let `α` be a coordinate translation along a coordinate
+of a regular local chart `σ` of `L`, with cap `cap`, norm-nonincreasing at `ρ_{l₀} ≤ cap`, and
+`(z, a)` a finite Gauss tuple over `L` of radii `(ρ, 1)` with `ρ > 0`. Then there is an isometric
+automorphism `Φ` of `Ω` fixing `k` that is a generic flow over `(L(z), a)` for every class `G`
+holding the identity and closed under composing with isometric automorphisms fixing `k`, has a
+group law over `(L(z), a)`, is the sum `Σ_e coeff_e α(f) (z_{l₀} a_{i₀})^e` on the ring of `σ`,
+and fixes every `z_l`. -/
+theorem exists_boundaryFlow {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
+    (hk : IsFFiniteField k p) (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ)
+    (hL : Algebra.trdeg k L ≤ ℵ₀) {G : (Ω ≃+* Ω) → Prop}
+    (hG : ∀ g τ, G g → IsIsometric τ → FixesGround k τ → G (τ.trans g))
+    (hG1 : G (RingEquiv.refl _)) (hC : IsRegularLocalChart L C)
+    (h : IsCoordinateTranslation L C l α) {cap : ℝ≥0} (cap_pos : 0 < cap) (cap_lt_one : cap < 1)
+    {ι : Type*} [Finite ι] {z : ι → Ω} {ρ : ι → ℝ≥0} {N : ℕ} {a : Fin N → Ω}
+    (hw : IsGaussTuple L (Sum.elim z a) (Sum.elim ρ 1)) (hρ : ∀ i, 0 < ρ i) (l₀ : ι)
+    (i₀ : Fin N) (hcap : ρ l₀ ≤ cap) (hnni : IsNormNonincreasingAt L α (ρ l₀)) :
+    ∃ Φ : Ω ≃+* Ω, IsIsometric Φ ∧ FixesGround k Φ ∧ IsGenericFlow G (adjoinTuple L z) a Φ ∧
+      HasGroupLaw (adjoinTuple L z) a Φ ∧ IsAxisFamily L α C.ring (z l₀) a i₀ Φ ∧
+      ∀ i, Φ (z i) = z i := by
+  obtain ⟨Φ, hΦ, hΦk, hgen, hlaw, hax, -, hΦz⟩ :=
+    exists_boundaryFlow_of_formalFlow h0 h1 hL hG hG1 hC
+      (h.toFormalFlow hk hC cap cap_pos cap_lt_one) h hw hρ l₀ i₀ hcap hnni
+  exact ⟨Φ, hΦ, hΦk, hgen, hlaw, hax, hΦz⟩
 
 end IsCoordinateTranslation
 
