@@ -108817,6 +108817,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, Taylor maps at a non-tight axis, node: Statement C). Volume 10, Section 21.3, T1a: if x is not in G^alg there is a Taylor map on G(x), q(x) going to q(x + Y), and its constant term is the identity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isSeparable_of_mem_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, separable non-tight entries, node: Statement C). Volume 10, Section 21.3, T2a: if every axis z_j is separable over K(x), every f in C(z) is separable over L(x) for every L containing K and C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_coeff_taylor_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, separable non-tight entries, node: Statement C). Volume 10, Section 21.3, T2b: an automorphism sigma with sigma(x) = x, sigma(f) = f, sigma(L) inside G, L inside G and x not in G^alg fixes every coefficient of tau(f), for f separable over L(x) and a Taylor map tau at x over L with constant term f at f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_mem_algHull_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, separable non-tight entries, node: Statement C). Volume 10, Section 21.3, W(K) lies in B(W x)^alg when K is algebraic over k(x) and the ring automorphism W fixes k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isAlgebraic_residue_of_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, separable non-tight entries, node: Statement C). Volume 10, Section 21.3, T2c: the residue of a scaled Taylor coefficient of a separable entry, of absolute value at most 1, is algebraic over the residue field of B(W x), by T2b, P2a and P2b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.rank_le_of_nonTight_separable
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, separable non-tight entries, node: Statement C). Volume 10, Section 21.3, T2d: Theorem NT (a) and (b) for separable entries: r scaled Taylor coefficients with residues algebraically independent over the residue field of B number at most n. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsExchangeCore
       kind: structure
       status: proved
