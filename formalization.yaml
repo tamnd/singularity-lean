@@ -109330,6 +109330,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the split of F41 by a good coordinate). Flows from a good coordinate and FlowOfNotWoundNoGood give FlowOfNotWound, by cases on whether (K, v) has a good coordinate. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.flowComap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the flows from a good coordinate, moved back from the image of K in the large field). The ring map g to sigma^-1(theta''(sigma g)) of K to K[[X]] for a ring isomorphism sigma of K onto K'', with sigma^-1 applied to the coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.coeff_flowComap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the flows from a good coordinate, moved back from the image of K in the large field). The coefficients of flowComap sigma theta'' are those of theta'' moved back by sigma^-1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsApproximateFlow.flowComap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the flows from a good coordinate, moved back from the image of K in the large field). If sigma carries v to v'' and theta'' is an approximate flow of radius Lambda for v'', then flowComap sigma theta'' is an approximate flow of radius Lambda for v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.hasSeparatingFlow_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the flows from a good coordinate, moved back from the image of K in the large field). If sigma carries v to v'', theta'' is an approximate flow for v'' with |theta''_m g| Lambda^m tending to 0, fixes the image of k and is polynomial on the image of a separating transcendence basis of K over k, then (K, v) has a separating flow. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.lineSubst
       kind: definition
       status: proved
