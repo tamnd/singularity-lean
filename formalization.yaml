@@ -111629,3 +111629,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2c, c2a). For a homogeneous action, the intersection of two supporting flats of finite rank supports y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.CurveSetting.det_map_taylorK'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): the determinant of the Taylor matrix of a lower triangular matrix over K'' with diagonal in P0 is the constant product of its diagonal.'
+    - name: Singularity.Arc.CurveSetting.isUnit_det_map_taylorK'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): the Taylor matrix of a lower triangular matrix over K'' with nonzero diagonal in P0 is invertible.'
+    - name: Singularity.Arc.GenericFrameSetting.twistMatrix
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): the twist matrix sigma(h(T(A))) T(A)^-1 of a matrix A over K'', for an automorphism h of P and a family sigma of series in the base variables.'
+    - name: Singularity.Arc.GenericFrameSetting.constantCoeff_twistMatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): for a family sigma without constant terms, the constant term of the twist matrix of A is h(A) A^-1 over P.'
+    - name: Singularity.Arc.GenericFrameSetting.isUnitBounded_twistMatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): the twist matrix of a lower triangular matrix over K'' with nonzero diagonal in P0 has bounded entries, for an isometry h and an automorphism sigma of the closed unit polydisc.'
+    - name: Singularity.Arc.GenericFrameSetting.subst_map_taylor_flagVec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): moving the Taylor series of the flag vectors of A by h and substituting tau multiplies them by the twist matrix of A in the base series.'
+    - name: Singularity.Arc.GenericFrameSetting.twistMatrix_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): Lemma TW. For orthonormal flag vectors, the twist matrix is lower triangular with constant diagonal h(A_aa) / A_aa, has bounded entries of sup norm at most 1, and carries the Taylor series of the flag vectors to their twists.'
