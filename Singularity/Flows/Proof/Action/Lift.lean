@@ -16,7 +16,7 @@ Let `(P, w)` be the large field of the pre-arc, `η : K → P` the embedding, `�
 
 1. *Countable transcendence degree.* `F` is algebraic over `η(K)`, so `trdeg_k F` is finite.
 2. *Uniform stabilisation.* There is one `c₀ < 1` such that every isometric automorphism fixing `F` moves each coefficient `φ_m(g)` by at most `c₀ |g| / Λ^m`. Otherwise pick isometries `H_n` fixing `F` whose moves are not bounded by `1 / C_n`, with `C_n = 1 + 1/(n + 1)`. For every `r` take a `p`-basis `τ_r` of `K` whose Taylor coefficients satisfy the Hasse bound with constant `C_r`. The coefficients of the series `φ(τ_{r,i})` form a countable family, and the limit isometry gives one isometry `h` fixing `F` whose moves on it are the limits of those of the `H_n` along an ultrafilter finer than the cofinite filter. By the pre-arc `h` moves the coefficients by at most `c₀ < 1`. Take `c₀ < c' < 1` and `r` with `C_r^2 c' < 1`. The moves of the coefficients of `φ(τ_{r,i})` by `H_n` are at most `c'` for large `m`, since the terms of a convergent arc tend to `0`, and for the finitely many other `m` they are below `c'` for `n` in a member of the ultrafilter. For such `n ≥ r` the Taylor perturbation bound gives that `H_n` moves all coefficients by at most `C_r c' ≤ 1 / C_n`, a contradiction.
-3. *Coefficients near `η(K)`.* Let `τ = φ_m(g)`. By the stabilisation and Theorem 5.3.7, `τ` is close to some `α` with `α^(p^e) ∈ F`. By the pre-arc, `τ` is close to some `y = ∑_s l_s m_s^(p^a)` with `l_s ∈ η(K)` and `m_s ∈ N`. Raising `α - y` to the power `q = p^e` gives `∑_s x_s z_s` with `x = (α^q, l_s^q)` in `F` and `z = (1, -m_s^(p^(a + e)))` in `N^(p^(a + e))`. The tensor norm condition for `F^(p^(a + e)) ⊆ F` and `N^(p^(a + e))` rewrites this sum. Either `|α^q|` is already small, or some coefficient `A_{0 j} = b_0^(p^(a + e))` has `|A_{0 j}| |z'_j| ≥ 1`, and then `x₀ = -(∑_s b_(s + 1)^(p^a) l_s) / b_0^(p^a)`, which lies in `η(K)` because `F^(p^a) ⊆ η(K)`, has `(α - x₀)^q = (∑_s A_{s j} x_s) / A_{0 j}`. In both cases `α`, hence `τ`, is close to `η(K)`.
+3. *Coefficients near `η(K)`.* Let `τ = φ_m(g)`. By the stabilisation and Theorem 5.3.7, `τ` is close to some `α` with `α^(p^e) ∈ F`. By the pre-arc, `τ` is close to some `y ∈ η(K) ⊔ N^(p^a)`, hence so is `α`, and the approximation clause of the pre-arc gives `x₀ ∈ η(K)` as close to `α`, so `τ` is close to `η(K)`. The tensor norm condition implies that clause. Write `y = ∑_s l_s m_s^(p^a)` with `l_s ∈ η(K)` and `m_s ∈ N`. Raising `α - y` to the power `q = p^e` gives `∑_s x_s z_s` with `x = (α^q, l_s^q)` in `F` and `z = (1, -m_s^(p^(a + e)))` in `N^(p^(a + e))`. The tensor norm condition for `F^(p^(a + e)) ⊆ F` and `N^(p^(a + e))` rewrites this sum. Either `|α^q|` is already small, or some coefficient `A_{0 j} = b_0^(p^(a + e))` has `|A_{0 j}| |z'_j| ≥ 1`, and then `x₀ = -(∑_s b_(s + 1)^(p^a) l_s) / b_0^(p^a)`, which lies in `η(K)` because `F^(p^a) ⊆ η(K)`, has `(α - x₀)^q = (∑_s A_{s j} x_s) / A_{0 j}`. In both cases `α` is close to `η(K)`.
 4. The arc is then convergent, non-null, has the group law at a generic pair and coefficients near `η(K)`, and part 3 (`Singularity.Arc.hasSeparatingFlow_of_arc`) gives the flow.
 
 ## Main results
@@ -368,9 +368,7 @@ theorem arcCoeffsNear_range (hv : IsThick k v) (hL : ExistsLimitIsometry k p)
     have e : α - y = (coeff m (S.φ g) - y) - (coeff m (S.φ g) - α) := by ring
     rw [e]
     exact (Valuation.map_sub _ _ _).trans_lt (max_lt hτy' hτα)
-  obtain ⟨x, hx, hαx⟩ := exists_mem_sub_lt_of_hasTensorNorm S.w
-    (L := S.η.fieldRange.toSubfield) (F := S.F.toSubfield) (N := S.N)
-    (fun z hz => S.fieldRange_le hz) S.le_N S.frobenius_le S.tens hα hy hαy
+  obtain ⟨x, hx, hαx⟩ := S.approx α y e _ hα hy hαy
   obtain ⟨g', rfl⟩ := AlgHom.mem_fieldRange.1 hx
   refine ⟨S.η g', ⟨g', rfl⟩, ?_⟩
   have e : coeff m (S.φ g) - S.η g' = (coeff m (S.φ g) - α) + (α - S.η g') := by ring

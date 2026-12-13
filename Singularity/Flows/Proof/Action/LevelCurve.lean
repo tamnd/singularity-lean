@@ -12,14 +12,14 @@ This file is a step of item F41 of the plan for Statement F (issue #1434). Level
 (`Singularity.Model.LevelData`) and an orthonormal flag frame of its tangent setting give a curve
 setting (`Singularity.Arc.CurveSetting`) whose fields `K'`, `N`, `P₀` and `p`-basis `u` are those
 of the hull setting of the level, and whose ring is the closure of `K'[η(K)]`, with the vectors of
-the frame as generators. The scale is `1`. The tensor norm condition, the Gauss points, the
-extension of isometries, the approximation of powers by `K'` and the lifted action are kept as
-hypotheses. The generic frame setting of this curve setting is the one given by the tangent
-setting of the level (`Singularity.Arc.GenericFrameSetting.ofTangentSetting`).
+the frame as generators. The scale is `1`. The approximation of `η(K)` by `p^e`-th powers, the
+Gauss points, the extension of isometries, the approximation of powers by `K'` and the lifted
+action are kept as hypotheses. The generic frame setting of this curve setting is the one given
+by the tangent setting of the level (`Singularity.Arc.GenericFrameSetting.ofTangentSetting`).
 
 The field `k` is asked to be perfect. The field `P₀` contains `k` and is perfect, so for `k`
-not perfect an element `c ∈ k` that is not a `p`-th power in `K` has `η(c)` in `N^p` but not in
-`η(K)^p`, and the tensor norm condition fails.
+not perfect an element `c ∈ k` that is not a `p`-th power in `K` has `η(c)` in `N^p`, and the
+approximation condition asks `c` to be a limit of `p`-th powers of elements of `K`.
 
 ## Main results
 
@@ -113,16 +113,16 @@ variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k
 /-- **The curve setting of a level.** Level data `Y` over an isometric embedding `η` and an
 orthonormal flag frame `F` of its tangent setting give a curve setting. Its fields `P₀`, `K'`, `N`
 and `p`-basis `u` are those of the hull setting of `Y`, its ring is the closure of `K'[η(K)]`
-with the vectors of `F` as generators, and its scale is `1`. The tensor norm condition, the Gauss
-points of `N`, the extension of isometries, the approximation of powers by `K'` and the lifted
-action `D` are hypotheses.
+with the vectors of `F` as generators, and its scale is `1`. The approximation condition, the
+Gauss points of `N`, the extension of isometries, the approximation of powers by `K'` and the
+lifted action `D` are hypotheses.
 
-The field `k` is perfect: `P₀` is perfect and contains `k`, so for `k` not perfect the tensor
-norm condition fails. -/
+The field `k` is perfect: `P₀` is perfect and contains `k`, so for `k` not perfect the
+approximation condition asks each element of `k` to be a limit of `p`-th powers in `K`. -/
 def CurveSetting.ofLevel [PerfectField k] (hη : ∀ g, w (η g) = v g)
     (Y : LevelData p w η t j hj κ) (F : OrthonormalFlagFrame Y.T.toTangentSetting)
-    (htens : ∀ e, HasTensorNorm w (iterateFrobeniusImage p e η.fieldRange.toSubfield)
-      η.fieldRange.toSubfield (iterateFrobeniusImage p e Y.T.KK))
+    (happrox : ∀ (h : K) (e : ℕ) (Z : P), Z ∈ Y.T.KK → ∀ s : ℝ≥0, w (η h - Z ^ p ^ e) < s →
+      ∃ a : K, w (η (h - a ^ p ^ e)) < s)
     (hgauss : HasGaussPoints (k := k) w (Y.T.KK : Set P))
     (hext : ExtendsIsometries k w Y.T.KK)
     (hconst : ∀ g : K, g ≠ 0 → ∃ e : ℕ, ∃ c ∈ Y.T.K', w (η g ^ p ^ e - c) < w (η g) ^ p ^ e)
@@ -145,7 +145,7 @@ def CurveSetting.ofLevel [PerfectField k] (hη : ∀ g, w (η g) = v g)
   mem_A := Y.T.map_mem_adjoinClosureSubring
   isValuedClosed_N := Y.T.isValuedClosed
   isValuedClosed_K' := Y.T.isValuedClosed_K'
-  tens := htens
+  approx := happrox
   j := j
   u := Y.T.u
   isOrthonormalPBasis_u := Y.T.isOrthonormalPBasis_u
@@ -167,15 +167,15 @@ level preserves orthonormality, its Taylor map and base series form a generic fr
 the curve setting of the level in `n + 0` variables. -/
 def GenericFrameSetting.ofLevel [PerfectField k] (hη : ∀ g, w (η g) = v g)
     (Y : LevelData p w η t j hj κ) (F : OrthonormalFlagFrame Y.T.toTangentSetting)
-    (htens : ∀ e, HasTensorNorm w (iterateFrobeniusImage p e η.fieldRange.toSubfield)
-      η.fieldRange.toSubfield (iterateFrobeniusImage p e Y.T.KK))
+    (happrox : ∀ (h : K) (e : ℕ) (Z : P), Z ∈ Y.T.KK → ∀ s : ℝ≥0, w (η h - Z ^ p ^ e) < s →
+      ∃ a : K, w (η (h - a ^ p ^ e)) < s)
     (hgauss : HasGaussPoints (k := k) w (Y.T.KK : Set P))
     (hext : ExtendsIsometries k w Y.T.KK)
     (hconst : ∀ g : K, g ≠ 0 → ∃ e : ℕ, ∃ c ∈ Y.T.K', w (η g ^ p ^ e - c) < w (η g) ^ p ^ e)
     (D : ℕ → Y.T.adjoinClosureSubring → Y.T.adjoinClosureSubring)
     (hga : IsLiftOfGaAction w Y.T.K' Y.T.adjoinClosureSubring D)
     (hO : Y.T.OrthonormalPreserved) :
-    GenericFrameSetting (CurveSetting.ofLevel hη Y F htens hgauss hext hconst D hga) :=
+    GenericFrameSetting (CurveSetting.ofLevel hη Y F happrox hgauss hext hconst D hga) :=
   ofTangentSetting _ Y.T.toTangentSetting rfl rfl (fun _ => rfl) hO
 
 end Arc
