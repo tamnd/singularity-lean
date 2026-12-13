@@ -11963,6 +11963,22 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432, checklist item PC.10c (P6, Question 11.4.9, node SG0V10110Y). The frame A_Y on the normalized blowup Y along a stable ideal J of a link frame A whose flows are all integral, given a graded chart cover: Y with the boundary pi O_Y, the grading and the chain of A carried along K(X) = K(Y), and the same radii.'
+    - name: Singularity.sectionsToFunctionField_eq_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10d (P6, Question 11.4.9, node SG0V10110Y). The map from the sections on an open set U of an integral scheme to the function field, through the stalk at a point of U, does not depend on the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isGradedBy_ideal_of_coeffsIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10d (P6, Question 11.4.9, node SG0V10110Y). On an integral scheme with weights W in its function field and maps theta_i satisfying the axis relation, an ideal sheaf whose stalks are preserved by the coefficients of every theta_i has graded sections on every affine open set whose ring of sections is graded. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsInvariant.isGradedBy_of_isAffineOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10d (P6, Question 11.4.9, node SG0V10110Y). An invariant ideal sheaf J of a link frame has graded sections on every affine open set V whose ring of sections is graded, not only on the charts of the frame: the image of J(V) is closed under the coefficients of the axes of a torus expansion, checked on the stalks of J. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.ofGraded
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10d (P6, Question 11.4.9, node SG0V10110Y). A torus stable open set of a link frame from graded affine charts alone: invariant ideals are graded on such charts automatically.'
     - name: Singularity.BethPoint.eq_of_forall_mem_basicOpen_iff
       kind: theorem
       status: proved
