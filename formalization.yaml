@@ -111249,3 +111249,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item DL-4). The corank 0 case of Theorem 13.4.3 of Volume 10 of the handbook: over a perfect field k, a finitely generated subfield F of the big field with corank F = 0 is defectless. Proof by the defect induction for [M : B] = e f on henselizations of finitely generated subfields of corank 0, with heredity from Lemma H, cancellation and the prime to p case from Ostrowski, and the degree p case from Lemma A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IndepOver
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c1). For a matroid M and sets C, A, B, C is independent of B over A when the rank is additive over A: r(C ∪ A ∪ B) + r(A) = r(C ∪ A) + r(A ∪ B), the equality case of submodularity. In the algebraic matroid of a field this is algebraic independence over A.'
+    - name: Singularity.Dimension.IndepOver.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c1). Transitivity of independence over a base: if C is independent of B over A and of D over A ∪ B, and C ∪ A ∪ B ∪ D has finite rank, then C is independent of B ∪ D over A. The file also proves symmetry, monotonicity on both sides and in the base, and invariance under closure of the base. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IndepOver.subset_closure_of_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c1). A set C inside the ground set with C ∪ A of finite rank that is independent of itself over A lies in the closure of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsFinFlat.inter
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c1). The intersection of two flats of finite rank is a flat of finite rank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsHomogeneousAction
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c1). The axioms on the action of a group Γ on a set κ with a matroid M that the dimension theory of connected subgroups uses: the ground set is κ, the action keeps the rank and commutes with the closure, a set of finite rank can be moved over A to be independent of B (free), two copies of C independent of B over a flat A of finite rank are moved into each other by an element fixing A ∪ B (stationary), and independence over two flats of finite rank gives independence over their intersection (canonical).'
+    - name: Singularity.Dimension.IsHomogeneousAction.indepOver_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c1). A homogeneous action keeps independence over a base: σ C is independent of σ B over σ A exactly when C is independent of B over A. The file also shows that the action keeps finite rank and flats. Axioms: propext, Classical.choice, Quot.sound.'
