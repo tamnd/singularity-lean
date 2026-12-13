@@ -103129,6 +103129,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): for a Gauss element u over L, each term coeff_e alpha(f) u^e is at most Q_u(f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.absVal_le_one_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). The local ring of the polynomial model k[t, θ] lies in the unit ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.absVal_coeff_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). On the local ring of the polynomial model k[t, θ] the coefficients of the formal flow have absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.absValTendsToZero_realizeTerm_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). On the local ring of the polynomial model the realization sum_e coeff_e α(f) u^e at u with |u| < 1 converges. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.exists_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). Every element of L = k(t, θ) is a quotient of two elements of k[t, θ], with nonzero denominator. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.isFractionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). L is the fraction field of the local ring of k[t, θ]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.boundaryPush
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). The push at the boundary: for a Gauss element u of radius c < 1 over L, the k-embedding of L which on the local ring of the model is the realization Q_u(f) = sum_e coeff_e α(f) u^e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.boundaryPush_eq_realize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). On the local ring of the model the push at the boundary is the realization. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.absVal_boundaryPush_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). On the local ring of the model the push at the boundary moves each element by at most c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.boundaryPush_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). The push at the boundary agrees with the realization on the local ring of the model and moves its elements by at most c, the hypothesis of the Hensel push. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.absVal_boundaryPush
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). The push at the boundary is isometric: for c at most the radius of the flow, |Q_u(f)| = |f| for every f in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.subalgebraPush
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). The realization Q_u(f) = sum_e coeff_e α(f) u^e at |u| < 1, as a k-algebra map on a subalgebra R of L on which the coefficients of the flow have size at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.subalgebraPush_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). At a Gauss element u of radius c < 1 the realization on R is injective, since its value is at least its constant term. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.fractionPush
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). The push along a Gauss element u of radius c < 1, for a subalgebra R of L with fraction field L on which the coefficients of the flow have size at most 1: the k-embedding of L which on R is the realization, so Q_u(n / d) = Q_u(n) / Q_u(d). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.fractionPush_eq_realize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). On R the push along u is the realization. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_fractionPush_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). On R the push along u moves each element by at most c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_fractionPush_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). On R the push along u keeps absolute values when the flow is norm-nonincreasing at c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_fractionPush
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). The push along u is isometric when the flow is norm-nonincreasing at c: |Q_u(f)| = |f| for every f in L. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.exists_absVal_realize_eq
       kind: theorem
       status: proved
