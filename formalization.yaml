@@ -113134,6 +113134,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (tight C flat, item RT-1). A tight-flat solution is a marked solution. A proof-side strengthening of C flat for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsTightFlatSolution.exists_toricRefine
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (FG-1). For a tight-flat solution and finitely many monomials of its chart, a toric refinement of the chart makes the monomials adapted and keeps the solution tight-flat for the same marking, with the old ring inside the new one. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
       kind: theorem
       status: proved
