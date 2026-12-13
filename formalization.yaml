@@ -112421,6 +112421,46 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Θ3 as a statement: start data and a normal action give, for some block constants α, a chart tower on (a, α) of radius ρ with ρ r(F) < 1, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). At a Gauss tuple s of common radius t, a monomial x s^n has absolute value |x| t^|n|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_sum_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). At a Gauss tuple s of common radius t over F, a finite sum of terms y_n s^n with y_n in F has the largest absolute value of its terms, |y_n| t^|n|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_sum_eq_of_approx
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). The same for coefficients b_n that are limits of elements of F: each b_n is replaced by a close element of F, which changes no term and moves the sum by less than its largest term. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_of_tendsto_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). If v is the limit of the finite sums of b_n s^n, with b_n limits of elements of F and s a Gauss tuple of common radius t over F, then every term |b_n| t^|n| is at most |v|, and a nonzero v has the absolute value of one of its terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.order_not_mem_span_of_tendsto_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). In the same setting, if |b_0| < |v| and -log t is outside the rational span of the values of F, then the value of v is outside that span: |v| = |b_n| t^|n| for some n with |n| > 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.order_mem_span_of_mem_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). For a Gauss tuple a of radius 1 over L, the value of every nonzero element of L(a) lies in the rational span of the values of L: it is a quotient of values of polynomials in a, each the value of a coefficient. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.span_orders_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). For a Gauss tuple a of radius 1 over L, the values of L(a) and of L span the same rational subspace. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.HasExpansion
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). A chart tower has expansions when each element f of the Henselian chart ring has coefficients b_n in the closure of L(a), with b_0 = f, whose finite sums b_n s^n converge to the tower value at s for every s in the polydisc of radius ρ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.absVal_eval_of_hasExpansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). For a chart tower with expansions and a Gauss tuple s of common radius t ≤ ρ over L(a), every term of the expansion of f is at most the tower value at s, and a nonzero tower value has the absolute value of one of the terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.order_eval_not_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). For a chart tower with expansions and a Gauss tuple s of common radius t ≤ ρ over L(a) with -log t outside the rational span of the values of L(a), a tower value larger than |f| has its value outside that span. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.jacobianDet
       kind: definition
       status: proved
