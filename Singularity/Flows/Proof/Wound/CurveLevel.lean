@@ -72,7 +72,7 @@ theorem HasLevel.exists_coeff_ne_zero {s : ℕ} (hs : 1 ≤ s) {g : Matrix (Fin 
   by_contra h
   push_neg at h
   apply hne
-  ext a l : 2
+  refine Matrix.ext fun a l => ?_
   by_cases hal : a = l
   · subst hal
     have := hg a a (by omega)
@@ -127,16 +127,16 @@ theorem exists_curveLevel [IsSepClosed κ] (p : ℕ) [ExpChar κ p] (hp : p.Prim
   have hP1 : P 1 := ⟨γ₀, hs, h0, hasLevel_one_iff.2 hu, hne⟩
   have hm : 1 ≤ m := by
     by_contra h
-    exact hne (by ext a; exact absurd a.isLt (by omega))
+    exact hne (Matrix.ext fun a _ => absurd a.isLt (by omega))
   obtain ⟨r, hr⟩ : ∃ r, Nat.findGreatest P m = r := ⟨_, rfl⟩
-  have hr1 : 1 ≤ r := hr ▸ Nat.le_findGreatest hm hP1
-  have hPr : P r := hr ▸ Nat.findGreatest_spec hm hP1
+  have hr1 : 1 ≤ r := by rw [← hr]; exact Nat.le_findGreatest hm hP1
+  have hPr : P r := by rw [← hr]; exact Nat.findGreatest_spec hm hP1
   have hG1κ : ∀ γ : Matrix (Fin m) (Fin m) κ[X], Stabilizes C J γ → coeffMatrix γ 0 = 1 →
       HasLevel (r + 1) γ → γ = 1 := by
     intro γ hγs hγ0 hγl
     by_contra hγ
     rcases le_or_gt (r + 1) m with h | h
-    · exact Nat.findGreatest_is_greatest (hr ▸ Nat.lt_succ_self r) h ⟨γ, hγs, hγ0, hγl, hγ⟩
+    · exact Nat.findGreatest_is_greatest (by rw [hr]; omega) h ⟨γ, hγs, hγ0, hγl, hγ⟩
     · exact hγ (hγl.eq_one h.le)
   have hG1 : ∀ (E : Type u) [Field E] (T : κ →+* E), IsSeparableHom p T →
       ∀ c : Matrix (Fin m) (Fin m) E[X], Stabilizes (C.comp T) J c → coeffMatrix c 0 = 1 →
