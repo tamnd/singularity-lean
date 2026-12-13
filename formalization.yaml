@@ -103049,6 +103049,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): flattening sends the outer variable X_j to the variable of index inr j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ballLaw
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the law of a coordinate ball, X_i + Y_i + X_i Y_i on a monomial coordinate and X_i + Y_i otherwise, in two tuples X and Y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ballLaw_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the law of the ball is (1 + [eps_i] X_i) Y_i + X_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isGaussTuple_ballLaw
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the law of the ball keeps a Gauss tuple Y of radius m < 1 a Gauss tuple when X lies in the field and has absolute values at most m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.lawVars
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the law of the ball in the doubled variables X and Y of a flat power series ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hasSubst_lawVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the law of the ball can be substituted, since it has no constant term. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ballCompose
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the ball applied to the coefficients of its own values, flattened to a series in the doubled variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ballLawSubst
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the ball followed by the substitution of its law for its variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeff_ballCompose
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the coefficient of X^x Y^y in the composite is the coefficient of X^x in the ball at the coefficient of X^y of q(f). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.constantCoeff_ballCompose
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the composite of a coordinate ball with itself has constant coefficient the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.constantCoeff_ballLawSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): a coordinate ball followed by the substitution of its law has constant coefficient the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.map_coordScale
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): a coordinate ball sends the scale lambda_i to lambda_i (1 + X_i) on a monomial coordinate and fixes it otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.ballCompose_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the composite and the substitution of the law agree on the coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.ballCompose_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the law of the ball: on a separable chart the ball applied twice and flattened is the ball followed by the substitution of its law, by uniqueness of algebra maps on a separating transcendence basis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.coeff_coeff_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the law of the ball in coefficients. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.realizeTerm
       kind: definition
       status: proved
