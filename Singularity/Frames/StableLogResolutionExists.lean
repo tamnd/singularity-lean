@@ -64,8 +64,9 @@ theorem exists_isStableLogResolution [Fact p.Prime] [CharP k p] (hk : IsFFiniteF
   have hπ : IsNowhereDense ((A.boundary.comap g₀).support : Set Z₀) :=
     (hg₀.preservesGenericPoints.isNowhereDense_preimage_of_isClosed A.boundary.support.isClosed
       hπN).mono fun z hz => (mem_support_comap g₀ A.boundary z).1 hz
+  have hnZ := LocallyUniversallyFiniteNormalization.of_field (g₀ ≫ A.toBase)
   obtain ⟨U, 𝔞, hgen, hsupp, hprin, hlog⟩ := exists_monomialIdeal_logRegularLocus k hk
-    (g₀ ≫ A.toBase) (.of_field _) (fun z => (hg₀.isNormal z).1) (fun z => (hg₀.isNormal z).2) hπ
+    (g₀ ≫ A.toBase) hnZ (fun z => (hg₀.isNormal z).1) (fun z => (hg₀.isNormal z).2) hπ
   have hTN : IsNowhereDense ((𝔞.map U.ι).support : Set Z₀) := hπ.mono hsupp
   have hI : ∀ u : U.toScheme, ∃ M : Set (Z₀.presheaf.stalk (U.ι u)),
       (∀ μ ∈ M, pullbackIdealAt g₀ A.boundary (U.ι u) ≤ (Ideal.span {μ}).radical) ∧
