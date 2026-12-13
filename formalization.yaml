@@ -110689,6 +110689,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item DL-3). If S <= M, every element of M has a p^n-th power in S, p the prime characteristic exponent, and M is not inside S, then some E with S <= E <= M has [E : S] = p: E = S(c) with c not in S and c^p in S, since X^p - c^p is irreducible over S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isAlgebraic_of_mem_of_relfinrank_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-2). For subfields F and E of Omega with F^h <= E and E finite over F^h, every element of E is algebraic over F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_henselizationIn_eq_of_corank_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-2), Lemma H of the proof of Theorem 13.4.5 in the corank 0 case: if F is a finitely generated subfield of Omega of corank 0 and E is a finite extension of F^h in Omega, then E = K^h for a finitely generated subfield K containing F of corank 0. K is F with a basis of E over F^h adjoined; it is algebraic over F, so Abhyankar''s inequality for K and the monotonicity of the rational rank and the residue transcendence degree give corank K = 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_henselizationIn_of_corank_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-2), Lemma A of the proof of Theorem 13.4.5 in the corank 0 case: for k perfect and K a finitely generated subfield of Omega of corank 0, K^h has no proper finite immediate extension in Omega: if a is algebraic over K^h and K^h(a) has the value group and the residue field of K^h, then a lies in K^h. By Corollary 13.4.4, K^h is the henselization of kappa_0(x_1, ..., x_r) for a normal form of K, and that case is mem_henselizationIn_gaussTower. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Chart.IsTowerIdx
       kind: definition
       status: proved
