@@ -40,7 +40,11 @@ theorem absVal_aeval_add_eq_of_lt [IsAlgClosed (HahnSeries ℝ κ)]
   congr 1
   refine congrArg _ (Multiset.map_congr rfl fun β hβ => ?_)
   have hβ' : β ∈ p.rootSet (HahnSeries ℝ κ) := by
-    rwa [rootSet_def, Multiset.mem_toFinset, aroots_def]
+    have h0 := ne_zero_of_mem_roots hβ
+    rw [mem_rootSet]
+    refine ⟨fun h => h0 (by simp [h]), ?_⟩
+    rw [aeval_def, eval₂_eq_eval_map]
+    exact ((mem_roots h0).mp hβ).eq_zero
   change absVal (y + u - β) = absVal (y - β)
   rw [show y + u - β = (y - β) + u by ring]
   exact Valuation.map_add_eq_of_lt_left _ (hu.trans_lt (hp β hβ'))
