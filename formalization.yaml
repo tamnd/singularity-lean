@@ -111617,6 +111617,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item L5-1a of the ball-map descent, Statement C♭, route Θ). For a regular local chart whose monomial coordinates lie in its affine model, a ball point of the model extends uniquely to a ball point of the chart ring with the same bound on k. The hypothesis on the coordinates is not implied by the chart, which only puts them in the chart ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.absVal_map_sub_map_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1b-i of the ball-map descent, Statement C♭, route Θ). If two ball points of the Hensel closure Hens(D) of a subring D with |D| ≤ 1 move the elements of D apart by at most θ < 1, they move all of Hens(D) apart by at most θ. The elements they move apart by at most θ form a Hensel closed subring containing D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.eq_of_hensClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1b-i of the ball-map descent, Statement C♭, route Θ). Two ball points of the Hensel closure Hens(D) of a subring D with |D| ≤ 1 that agree on D are equal (the case θ = 0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_chartHenselSubring_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1b-i of the ball-map descent, Statement C♭, route Θ). The ring R of a chart C lies in H(C, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_chartHenselSubring_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1b-i of the ball-map descent, Statement C♭, route Θ). Each a_i lies in H(C, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.eq_of_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1b-i of the ball-map descent, Statement C♭, route Θ). For a regular local chart C and |a| ≤ 1, two ball points of H(C, a) that agree on the chart ring R and on each a_i are equal. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Dimension.leastSupport
       kind: definition
       status: proved

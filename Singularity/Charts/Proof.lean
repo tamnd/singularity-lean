@@ -148,6 +148,7 @@ import Singularity.Charts.Proof.BottomPush
 import Singularity.Charts.Proof.HenselRootExtend
 import Singularity.Charts.Proof.MoveExtend
 import Singularity.Charts.Proof.BallPoint
+import Singularity.Charts.Proof.BallPointHensel
 import Singularity.Charts.Proof.ThetaInterface
 
 /-!
@@ -301,5 +302,6 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.HenselRootExtend`: extending a local embedding through a unit Hensel root (Route H). A `k`-embedding `Q` of `L = k(θ₀, z)` that moves the local ring of `k[θ₀, z]` by at most `c < 1` extends to `K = k(z, θ)`, with `θ` the Hensel root near `θ₀` of its minimal polynomial over `k(z)`. The extension agrees with `Q` on `k(z)`, moves the local ring of `k[θ, z]` by at most `c`, keeps the image inside `M^h` and keeps the corank of the image. `towerBase` writes the polynomial `G₀` of the tower over `k[z]`, so the output of `exists_henselTower_of_isMonomialChart` can be passed in directly.
 * `Singularity.Charts.Proof.MoveExtend`: isometries and graded-trivial automorphisms of `Ω`, and the near-identity extension in ring form (Route Θ, item b5). The graded-trivial automorphisms form a normal subgroup of the isometries; `Ω` is a large valued field over the prime subfield of `κ`, so a ring hom `σ` of a subfield of `Ω` with `|σ a - a| < |a|` for `a ≠ 0` extends to a graded-trivial automorphism.
 * `Singularity.Charts.Proof.BallPoint`: ball points of chart rings (step S0 of the ball-map descent). A ball point of a subring `S` is a ring hom `π : S → Ω` that moves elements by less than `1`, each monomial coordinate `z_i` by less than `|z_i|`, and elements of `k` by at most `η`. Ball points keep the absolute values of the monomials of a regular local chart, and a ball point of the model extends uniquely to the local ring with the same bound on `k`.
+* `Singularity.Charts.Proof.BallPointHensel`: ball points of a Hensel closure (item L5-1b-i of the ball-map descent). Two ball points of `Hens(D)`, for `|D| ≤ 1`, that move the elements of `D` apart by at most `θ < 1` move all of `Hens(D)` apart by at most `θ`, so two that agree on `D` are equal. For `H(C, a)` it suffices that they agree on the chart ring and on each `a_i`.
 * `Singularity.Charts.Proof.ThetaInterface`: points and letters for route Θ. A point of `L` is a ring hom `L →+* Ω`; `PointNear` is relative nearness of two points with an explicit constant, `LetterMoves` is the action of a letter on points through `Moves`, `coeffEquiv` is the coefficientwise action of an automorphism of `κ` on `Ω`, and `IsCoeffBase` is an algebraically closed subfield of `κ` that holds every coefficient of `L` and of `a`.
 -/
