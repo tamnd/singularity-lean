@@ -233,6 +233,56 @@ theorem exists_eval_div_eq (hC : IsMonomialChart L C) (hQ : IsKeyChain L x (n + 
   exact (mul_le_of_le_one_right' (absVal_eval_le_one_of_coeff_mem hA (fun i => (hgq i).1)
     h1.le)).trans_lt hHlt
 
+/-- **The first level from the chain.** Let `C` be a monomial chart of `L`, `Q_0, …, Q_{n+1}` a key chain of `x` over `L` whose chain constants along `Q_0` are adapted, and `x` transcendental over `L` with `rr` and `s` unchanged in `L(x)` and residues separable. Then `u = Q_0(x)` carries the exchange data of Lemma V, with `h` read off from `Q_1`, and `Q_1(x) / m₁ = h(ϖ) + Σ_{t ∈ T} e_t z^{α_t} u^t` for a monomial `m₁ ≠ 0` of the exchanged chart.
+
+Proof: `u = x + a` with `a ∈ L`, so `u` is transcendental and `L(u) = L(x)`. `N` and `ν` are the least relation of `u` (`IsMonomialChart.exists_exchangeRelation`), `h` and the expansion come from `exists_eval_div_eq`, and the rest of the Lemma V data from `IsMonomialChart.exists_isExchangeData`; `m₁ = z^γ` is a monomial of `C`, hence of the exchanged chart. -/
+theorem exists_isExchangeData_zero (hC : IsMonomialChart L C) (hQ : IsKeyChain L x (n + 1) Q)
+    (hx : Transcendental L x) (hrr : ratRank (adjoinTuple L ![x]) = ratRank L)
+    (hs : residueTrdeg (adjoinTuple L ![x]) = residueTrdeg L)
+    (hsep : ∀ f ∈ adjoinTuple L ![x], absVal f ≤ 1 →
+      IsSeparable (IntermediateField.adjoin k (Set.range fun l => residue (C.w l))) (residue f))
+    (hconst : ∀ c ∈ chainConstants Q 0 (Q 1), c ≠ 0 → IsAdapted C c) :
+    ∃ (N : ℕ) (ν : Fin C.r → ℤ) (h : Polynomial (HahnSeries ℝ κ)) (ζ : Fin C.r → HahnSeries ℝ κ)
+      (w' : Fin C.s → HahnSeries ℝ κ) (m₁ : HahnSeries ℝ κ) (T : Finset ℕ)
+      (e : ℕ → HahnSeries ℝ κ) (α : ℕ → Fin C.r → ℤ),
+      IsExchangeData L C ((Q 0).eval x) N ν h ζ w' ∧
+      IsMonomial (exchangeChart C ((Q 0).eval x) N ν h ζ w') m₁ ∧ m₁ ≠ 0 ∧
+      (∀ t ∈ T, IsUnitIn C.ring (e t) ∧
+        absVal (e t * zMonomial C (α t) * (Q 0).eval x ^ t) < 1) ∧
+      (Q 1).eval x / m₁ = h.eval (exchangeUnit C ((Q 0).eval x) N ν) +
+        ∑ t ∈ T, e t * zMonomial C (α t) * (Q 0).eval x ^ t := by
+  have hcL : (Q 0).coeff 0 ∈ L := hQ.coeff_mem 0 0
+  have hu : (Q 0).eval x = x + (Q 0).coeff 0 := by
+    conv_lhs => rw [(hQ.monic 0).eq_X_add_C hQ.natDegree_zero]
+    rw [eval_add, eval_X, eval_C]
+  have hut : Transcendental L ((Q 0).eval x) := by
+    have h := hx.aeval (X + Polynomial.C (⟨_, hcL⟩ : L))
+      (by rw [natDegree_X_add_C]; exact one_ne_zero)
+      (by rw [leadingCoeff_X_add_C]; exact one_mem _)
+    rw [hu]
+    convert h using 1
+    rw [map_add, aeval_X, aeval_C, IntermediateField.algebraMap_apply]
+  have hfield : adjoinTuple L ![(Q 0).eval x] = adjoinTuple L ![x] := by
+    rw [hu]
+    refine le_antisymm (adjoinTuple_add_le hcL) ?_
+    have h := adjoinTuple_add_le (L := L) (y := x + (Q 0).coeff 0) (neg_mem hcL)
+    rwa [add_neg_cancel_right] at h
+  have huL : (Q 0).eval x ∈ adjoinTuple L ![x] := by
+    rw [← hfield]
+    exact mem_adjoinTuple L ![_] 0
+  obtain ⟨N, ν, hN, hgcd, h1, hmin⟩ :=
+    hC.exists_exchangeRelation (le_adjoinTuple L _) hrr huL hut.ne_zero
+  obtain ⟨h, γ, T, e, α, hh, hT, heq⟩ := hQ.exists_eval_div_eq hC hN h1 hmin hconst
+  have hϖ : exchangeUnit C ((Q 0).eval x) N ν ∈ adjoinTuple L ![x] :=
+    div_mem (pow_mem huL N) (le_adjoinTuple L _
+      (prod_mem fun j _ => zpow_mem (hC.model.localRing_subset (hC.z_mem j)) _))
+  obtain ⟨ζ, hX, -⟩ := hC.exists_isExchangeData hut (by rw [hfield]; exact hrr)
+    (by rw [hfield]; exact hs)
+    hQ.absVal_eval_zero_lt_one hN hgcd h1 hh (hsep _ hϖ h1.le)
+  exact ⟨N, ν, h, ζ, C.w, zMonomial C γ, T, e, α, hX,
+    hX.isMonomial_of_isMonomial ⟨1, isUnitIn_one, γ, by rw [one_mul, zMonomial]⟩,
+    zMonomial_ne_zero hC.z_ne_zero γ, hT, heq⟩
+
 end IsKeyChain
 
 end Singularity.Charts
