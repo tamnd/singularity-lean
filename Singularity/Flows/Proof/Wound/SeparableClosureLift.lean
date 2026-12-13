@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Singularity.Statements.Flow
 import Singularity.Flows.Proof.Wound.SeparableHom
 
@@ -110,7 +111,7 @@ private theorem exists_linearIndependent_eq_sum_smul (K : Type*) {L β : Type*} 
     ∃ (n : ℕ) (e : Fin n → L) (b : β → Fin n → K),
       LinearIndependent K e ∧ ∀ x, c x = ∑ k, b x k • e k := by
   let W := Submodule.span K (Set.range c)
-  haveI : Module.Finite K W := Module.Finite.span_of_finite K (Set.finite_range c)
+  have : Module.Finite K W := Module.Finite.span_of_finite K (Set.finite_range c)
   let B := Module.finBasis K W
   refine ⟨_, fun k => (B k : L), fun x => B.repr ⟨c x, Submodule.subset_span ⟨x, rfl⟩⟩,
     B.linearIndependent.map' W.subtype (Submodule.ker_subtype W), fun x => ?_⟩
@@ -183,7 +184,7 @@ theorem isSeparableHom_of_isAbsolutePBasis {p : ℕ} [ExpChar κ p] [ExpChar E p
       (fun α : ι → Fin p => ∏ i, (T ∘ u) i ^ (α i : ℕ))) :
     IsSeparableHom p T := by
   classical
-  letI := T.toAlgebra
+  let := T.toAlgebra
   intro s hs
   rw [linearIndepOn_finset_iff] at hs ⊢
   intro g hg x hx
@@ -213,11 +214,11 @@ theorem exists_isSeparableHom_separableClosure {p : ℕ} [ExpChar κ p] [ExpChar
     (hTu : IsAbsolutePBasis p (T ∘ u)) :
     ∃ T' : SeparableClosure κ →+* SeparableClosure E, IsSeparableHom p T' ∧
       ∀ x, T' (algebraMap κ _ x) = algebraMap E _ (T x) := by
-  letI : Algebra κ (SeparableClosure E) := ((algebraMap E (SeparableClosure E)).comp T).toAlgebra
+  let : Algebra κ (SeparableClosure E) := ((algebraMap E (SeparableClosure E)).comp T).toAlgebra
   let f : SeparableClosure κ →ₐ[κ] SeparableClosure E := IsSepClosed.lift
-  haveI : ExpChar (SeparableClosure κ) p :=
+  have : ExpChar (SeparableClosure κ) p :=
     expChar_of_injective_algebraMap (algebraMap κ (SeparableClosure κ)).injective p
-  haveI : ExpChar (SeparableClosure E) p :=
+  have : ExpChar (SeparableClosure E) p :=
     expChar_of_injective_algebraMap (algebraMap E (SeparableClosure E)).injective p
   refine ⟨f.toRingHom, ?_, fun x => f.commutes x⟩
   have h1 : IsAbsolutePBasis p (algebraMap κ (SeparableClosure κ) ∘ u) :=
