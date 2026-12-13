@@ -111617,3 +111617,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item L5-1a of the ball-map descent, Statement C♭, route Θ). For a regular local chart whose monomial coordinates lie in its affine model, a ball point of the model extends uniquely to a ball point of the chart ring with the same bound on k. The hypothesis on the coordinates is not implied by the chart, which only puts them in the chart ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Dimension.leastSupport
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c2a). The least support of an element y of a set with an action of Γ: the intersection of all flats of finite rank that support y, that is whose fixing subgroup fixes y.'
+    - name: Singularity.Dimension.isFinFlat_leastSupport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c2a). For a homogeneous action and a set whose elements have supporting flats of bounded rank, the least support is a flat of finite rank; with supports_leastSupport it supports y, and by leastSupport_subset_closure it lies in the closure of every support of finite rank. The proof is extremal: among the supporting flats of least rank, a pair with the largest relative rank has relative rank zero, by freeness, canonicity and stationarity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.supports_inter
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c2a). For a homogeneous action, the intersection of two supporting flats of finite rank supports y. Axioms: propext, Classical.choice, Quot.sound.'

@@ -3,9 +3,10 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Algebra.Dimension.IndepOver
+import Singularity.Algebra.Dimension.LeastSupport
 
 /-!
 # Dimension theory of connected subgroups
 
-The abstract dimension theory of connected subgroups for a group acting on a matroid, used in the proof of Statement C (issue #1435): independence over a base, flats of finite rank and the axioms on the action (`Dimension/IndepOver.lean`).
+The abstract dimension theory of connected subgroups for a group acting on a matroid, used in the proof of Statement C (issue #1435): independence over a base, flats of finite rank and the axioms on the action (`Dimension/IndepOver.lean`); least supports (`Dimension/LeastSupport.lean`).
 -/
