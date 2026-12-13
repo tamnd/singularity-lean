@@ -117263,6 +117263,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the tangent action keeps the sup norm on the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsOrthonormalPBasis.valuation_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: for an orthonormal p-basis tau and a polynomial f whose coefficients are p^N-th powers for every N, the value of f(tau) is the largest value of a coefficient. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.valuation_mul_sub_mul_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: two pairs of elements of value at most 1 at distance less than 1 have products at distance less than 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.valuation_prod_pow_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: products of powers of pairs of elements of value at most 1 at distance less than 1 are at distance less than 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.valuation_eval₂_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: near fixed points of a ring map: if phi moves the y_i of value at most 1 by less than 1 and each coefficient a of f by less than B with nu(a) at most B, then phi moves f(y) by less than B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.exists_pow_pow_eq_of_mem_P₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: every element of P_0 is a p^e-th power in P_0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.valuation_eval₂_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step TRF-a: orthogonality over P_0: for an orthonormal p-basis z of K'' and f over P_0, the value of f(z) is the largest value of a coefficient of f. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Dimension.relRank
       kind: definition
       status: proved
