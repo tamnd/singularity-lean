@@ -90,14 +90,14 @@ omit hsc in
 theorem IsUnitPolydiscAutomorphism.comp_compFamily (hsc : IsSphericallyComplete w)
     {δ' : Fin j → MvPowerSeries (Fin j) P} (hδ : IsUnitPolydiscAutomorphism w δ)
     (hδ' : IsUnitPolydiscAutomorphism w δ') {f : MvPowerSeries (Fin j) P}
-    (hf : IsUnitBounded w f) : comp w (compFamily w δ δ') f = comp w δ (comp w δ' f) :=
+    (hf : IsUnitBounded w f) : comp w (Polydisc.compFamily w δ δ') f = comp w δ (comp w δ' f) :=
   Polydisc.comp_compFamily hsc (fun m => hδ.1 m) hδ.2.1 (fun m => hδ'.1 m) hδ'.2.1 hf
 
 omit hsc in
 /-- The iterates of an automorphism of the closed unit polydisc are automorphisms. -/
 theorem IsUnitPolydiscAutomorphism.iterate (hsc : IsSphericallyComplete w)
     (hδ : IsUnitPolydiscAutomorphism w δ) (k : ℕ) :
-    IsUnitPolydiscAutomorphism w ((compFamily w δ)^[k] fun m => X m) := by
+    IsUnitPolydiscAutomorphism w ((Polydisc.compFamily w δ)^[k] fun m => X m) := by
   induction k with
   | zero => exact isUnitPolydiscAutomorphism_X w
   | succ k ih =>
@@ -143,12 +143,14 @@ theorem exists_coords_of_orderP_at (hsc : IsSphericallyComplete w)
   have hτ' : IsUnitPolydiscAutomorphism w τ' := hT.compFamily hsc (hτ.compFamily hsc hT')
   have hτT' : compFamily w τ T' = fun m => τ m + C (-b m) := by
     rw [hT'def, compFamily_pointShift hsc hτ.1 hτ.2.1]
+    rfl
   have hτ'm : ∀ m, τ' m = comp w T (τ m) + C (-b m) := fun m => by
     rw [hτ'def, compFamily, hτT', comp_add hsc hT.1 hT.2.1 (hτi m).isUnitBounded
       (isUnitBounded_of_le (C := w (-b m)) fun u => by rw [coeff_C]; split_ifs <;> simp),
       comp_C hsc hT.1 hT.2.1]
   have hTX : ∀ m, comp w T (X m) = X m + C (b m) := fun m => by
     rw [comp_X_apply]
+    rfl
   -- `τ'` is centred: `τ'(0)_(a₀) = π`
   have hπ' : constantCoeff (τ' a₀) = π := by
     rw [hτ'm, map_add, constantCoeff_comp hsc hT.1 hT.2.1 (hτi a₀).isUnitBounded, constantCoeff_C,
@@ -170,39 +172,46 @@ theorem exists_coords_of_orderP_at (hsc : IsSphericallyComplete w)
   have hconj : compFamily w τ T' = compFamily w T' τ' := by
     ext1 m
     change comp w τ (T' m) = comp w T' (comp w T (comp w τ (T' m)))
-    rw [← hT'.comp_compFamily hsc hT (HasIntegralCoeffs.comp hτi (hT'.1 m)).isUnitBounded, hT'T,
+    rw [← IsUnitPolydiscAutomorphism.comp_compFamily hsc hT' hT
+        (HasIntegralCoeffs.comp hτi (hT'.1 m)).isUnitBounded, hT'T,
       comp_X]
   -- `T⁻¹ ∘ τ^k = τ'^k ∘ T⁻¹`
   have hiter : ∀ k, compFamily w ((compFamily w τ)^[k] fun m => X m) T' =
       compFamily w T' ((compFamily w τ')^[k] fun m => X m) := by
     intro k
     induction k with
-    | zero => rw [Function.iterate_zero, id, compFamily_X_left, compFamily_X_right]
+    | zero =>
+      simp only [Function.iterate_zero, id_eq]
+      rw [compFamily_X_left, compFamily_X_right]
     | succ k ih =>
-      have hk := hτ.iterate hsc k
-      have hk' := hτ'.iterate hsc k
+      have hk := IsUnitPolydiscAutomorphism.iterate hsc hτ k
+      have hk' := IsUnitPolydiscAutomorphism.iterate hsc hτ' k
       ext1 m
       rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
       calc comp w (compFamily w τ ((compFamily w τ)^[k] fun m => X m)) (T' m)
           = comp w τ (comp w ((compFamily w τ)^[k] fun m => X m) (T' m)) :=
-            hτ.comp_compFamily hsc hk (hT'.1 m).isUnitBounded
+            IsUnitPolydiscAutomorphism.comp_compFamily hsc hτ hk
+              (HasIntegralCoeffs.isUnitBounded (hT'.1 m))
         _ = comp w τ (comp w T' (((compFamily w τ')^[k] fun m => X m) m)) := by
             rw [← compFamily, ih, compFamily]
         _ = comp w (compFamily w T' τ') (((compFamily w τ')^[k] fun m => X m) m) := by
-            rw [← hconj, hτ.comp_compFamily hsc hT' (hk'.1 m).isUnitBounded]
+            rw [← hconj, IsUnitPolydiscAutomorphism.comp_compFamily hsc hτ hT'
+              (HasIntegralCoeffs.isUnitBounded (hk'.1 m))]
         _ = comp w T' (comp w τ' (((compFamily w τ')^[k] fun m => X m) m)) :=
-            hT'.comp_compFamily hsc hτ' (hk'.1 m).isUnitBounded
+            IsUnitPolydiscAutomorphism.comp_compFamily hsc hT' hτ'
+              (HasIntegralCoeffs.isUnitBounded (hk'.1 m))
   -- `τ'` has order dividing `p`
   have hp' : (compFamily w τ')^[p] (fun m => X m) = fun m => X m := by
     have h := hiter p
     rw [hp, compFamily_X_left] at h
-    have hk' := hτ'.iterate hsc p
+    have hk' := IsUnitPolydiscAutomorphism.iterate hsc hτ' p
     ext1 m
     calc ((compFamily w τ')^[p] fun m => X m) m
         = comp w (compFamily w T T') (((compFamily w τ')^[p] fun m => X m) m) := by
           rw [hTT', comp_X]
       _ = comp w T (T' m) := by
-          rw [hT.comp_compFamily hsc hT' (hk'.1 m).isUnitBounded, h]
+          rw [IsUnitPolydiscAutomorphism.comp_compFamily hsc hT hT'
+            (HasIntegralCoeffs.isUnitBounded (hk'.1 m)), h]
           rfl
       _ = X m := by
           change compFamily w T T' m = X m
