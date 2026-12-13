@@ -77,6 +77,8 @@ import Singularity.Frames.NonValuativePatching
 import Singularity.Frames.StableClosedSubset
 import Singularity.Frames.LocalBox
 import Singularity.Frames.CubeGaussCover
+import Singularity.Frames.DirectionData
+import Singularity.Frames.DirectionConclusion
 import Singularity.Frames.CubeGaussExtension
 import Singularity.Frames.CubeGaussNorm
 import Singularity.Frames.OrbitRankMono
@@ -102,10 +104,12 @@ import Singularity.Frames.Twist
 import Singularity.Frames.BlowupFrame
 import Singularity.Frames.BlowupFrameCharts
 import Singularity.Frames.BlowupFrameChain
+import Singularity.Frames.StableCentre
 import Singularity.Frames.BlowupFrameStable
 import Singularity.Frames.FixedBoundaryPow
 import Singularity.Frames.StableLogResolution
 import Singularity.Frames.StableLogLocus
+import Singularity.Frames.StableLogResolutionExists
 import Singularity.Frames.BadLocus
 import Singularity.Frames.PartialPrincipalization
 import Singularity.Frames.FixedBoundaryPowFrames
@@ -117,6 +121,8 @@ import Singularity.Frames.CubeRegionMonomial
 import Singularity.Frames.CubeWitnessMap
 import Singularity.Frames.WitnessMapFrames
 import Singularity.Frames.CubeRegionCount
+import Singularity.Frames.CubeRegionExpansion
+import Singularity.Frames.CubeRegionUnit
 import Singularity.Frames.MaximalExtension
 import Singularity.Frames.BoundaryComponentStable
 import Singularity.Frames.BoundaryBlowup
@@ -1532,8 +1538,13 @@ import Singularity.Algebra.GenericTranslate
 import Singularity.Algebra.GenericTranslateRegular
 import Singularity.Algebra.GenericTranslateOrbit
 import Singularity.Algebra.GenericTranslateLocalize
+import Singularity.Algebra.GenericTranslateQuotient
+import Singularity.Algebra.GenericTranslateFactor
+import Singularity.Algebra.GenericTranslateSnc
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.CodimWitnessIntegral
 import Singularity.Frames.TorusStalk
+import Singularity.Frames.MvFlowDivisibility
+import Singularity.Frames.BoundaryMonomialIntegral
