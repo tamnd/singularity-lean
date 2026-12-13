@@ -55,7 +55,8 @@ theorem IsSmall.exists_le (h : IsSmall x) : ∃ M : ℝ≥0, 1 ≤ M ∧ ∀ i, 
   refine ⟨1 + ∑ i ∈ hS.toFinset, absVal (x i), le_self_add, fun i => ?_⟩
   by_cases hi : 1 ≤ absVal (x i)
   · have him : i ∈ hS.toFinset := (Set.Finite.mem_toFinset _).2 hi
-    exact (Finset.single_le_sum (fun j _ => by positivity) him).trans le_add_self
+    exact (Finset.single_le_sum (f := fun j => absVal (x j)) (fun j _ => zero_le) him).trans
+      le_add_self
   · exact (not_le.1 hi).le.trans le_self_add
 
 /-- The products `x_i y_j` of two small families form a small family. -/
@@ -72,10 +73,10 @@ theorem IsSmall.prod {y : β → Ω} (hx : IsSmall x) (hy : IsSmall y) :
   refine ⟨?_, ?_⟩
   · change ε / My ≤ absVal (x i)
     rw [div_le_iff₀ hMy0]
-    exact hij.trans (mul_le_mul_left' (hMy j) _)
+    exact hij.trans (mul_le_mul_of_nonneg_left (hMy j) zero_le)
   · change ε / Mx ≤ absVal (y j)
     rw [div_le_iff₀ hMx0]
-    exact hij.trans ((mul_le_mul_right' (hMx i) _).trans_eq (mul_comm _ _))
+    exact hij.trans ((mul_le_mul_of_nonneg_right (hMx i) zero_le).trans_eq (mul_comm _ _))
 
 /-- The sum of two small families is small. -/
 theorem IsSmall.add (hx : IsSmall x) (hy : IsSmall y) : IsSmall fun i => x i + y i :=
@@ -112,7 +113,7 @@ theorem IsSmall.antidiagonal {x y : ℕ → Ω} (hx : IsSmall x) (hy : IsSmall y
     refine ((hxy ε hε).image fun p => p.1 + p.2).subset fun e he => ?_
     by_contra hne
     refine not_lt.2 he (Valuation.map_sum_lt _ hε.ne' fun p hp => not_le.1 fun hle => hne ?_)
-    exact ⟨p, hle, Finset.mem_antidiagonal.1 hp⟩
+    exact ⟨p, hle, Finset.HasAntidiagonal.mem_antidiagonal.1 hp⟩
   refine ⟨h, ?_⟩
   rw [← HahnSeries.SummableFamily.hsum_mul]
   exact hsum_eq_of_antidiagonal _ _ fun e => rfl
@@ -145,8 +146,8 @@ theorem axisTerm_mul (f g : L) (e : ℕ) :
   rw [← IntermediateField.coe_mul, axisTerm, seriesCoeff, ofAmbient_coe, map_mul,
     PowerSeries.coeff_mul, AddSubmonoidClass.coe_finsetSum, Finset.sum_mul]
   refine Finset.sum_congr rfl fun p hp => ?_
-  rw [← Finset.mem_antidiagonal.1 hp, axisTerm, axisTerm, seriesCoeff, seriesCoeff, ofAmbient_coe,
-    ofAmbient_coe, MulMemClass.coe_mul, pow_add]
+  rw [← Finset.HasAntidiagonal.mem_antidiagonal.1 hp, axisTerm, axisTerm, seriesCoeff, seriesCoeff,
+    ofAmbient_coe, ofAmbient_coe, MulMemClass.coe_mul, pow_add]
   ring
 
 /-- The terms of `β` at an element `f` of `L` with `β(f) = f` are `f` in degree `0` and `0` in
