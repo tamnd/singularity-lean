@@ -27,7 +27,7 @@ namespace Singularity.Monomialization
 
 open Charts
 
-variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ] [IsAlgClosed (HahnSeries ℝ κ)]
+variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
 /-- The elements of a finite extension `E` of `F^h` in `Ω` are algebraic over `F`. -/
 theorem isAlgebraic_of_mem_of_relfinrank_ne_zero {F E : IntermediateField k (HahnSeries ℝ κ)}
@@ -46,6 +46,8 @@ theorem isAlgebraic_of_mem_of_relfinrank_ne_zero {F E : IntermediateField k (Hah
     (isAlgebraic_algHom_iff (IsScalarTower.toAlgHom F H (HahnSeries ℝ κ))
       Subtype.val_injective).1 (isAlgebraic_of_mem_henselizationIn z.2)⟩
   exact hyH.restrictScalars F
+
+variable [IsAlgClosed (HahnSeries ℝ κ)]
 
 /-- **Lemma H**, heredity: let `F` be a finitely generated subfield of `Ω` of corank `0`, and `E ⊇ F^h` finite over `F^h`. Then `E = K^h` for a finitely generated subfield `K ⊇ F` of corank `0`: `K` is `F` with a basis of `E` over `F^h` adjoined. -/
 theorem exists_henselizationIn_eq_of_corank_eq_zero {F E : IntermediateField k (HahnSeries ℝ κ)}
