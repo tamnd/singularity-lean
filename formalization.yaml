@@ -107374,6 +107374,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F28-1 of the plan for the proof of Statement F. Gram-Schmidt flags: for h_0 = 1, ..., h_r in K there are a subfamily h'' with h''_0 = 1 and a lower triangular matrix A over K'' with nonzero diagonal in P0 whose vectors x_a = sum_l A_al eta(h''_l) have absolute value 1, are orthonormal over K'' and span every eta(h_l) over K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pow_mem_adjoin_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28-2, separable residues (a4-D, algebra): in characteristic p, the p^N-th power of an element of F[x] lies in F[x^(p^N)]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isSeparable_of_forall_mem_adjoin_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28-2, separable residues (a4-D, algebra): for a field L of characteristic p > 0 over F and finitely many x_i in L, an element of F[x^(p^N)] for every N is separable over F, by the theorem of Zariski, the intersection theorem of Krull and the separable closure of F in an algebraic closure. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Hull.isValuedClosed_image
       kind: theorem
       status: proved
