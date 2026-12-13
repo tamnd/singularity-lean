@@ -50,7 +50,7 @@ theorem seriesCoeff_add (α : L →+* PowerSeries L) {f g : Ω} (hf : f ∈ L) (
 
 /-- The coefficient of `X^e` in `α(f g)` is the sum of `coeff_i α(f) coeff_j α(g)` over `i + j = e`. -/
 theorem seriesCoeff_mul (α : L →+* PowerSeries L) {f g : Ω} (hf : f ∈ L) (hg : g ∈ L)
-    (e : ℕ) : seriesCoeff L α e (f * g) = ∑ p ∈ Finset.antidiagonal e,
+    (e : ℕ) : seriesCoeff L α e (f * g) = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e,
       seriesCoeff L α p.1 f * seriesCoeff L α p.2 g := by
   have hfg : ofAmbient L (f * g) = ofAmbient L f * ofAmbient L g := by
     rw [ofAmbient_of_mem (mul_mem hf hg), ofAmbient_of_mem hf, ofAmbient_of_mem hg]
@@ -101,21 +101,23 @@ theorem translateTerm_add (hSL : ∀ f ∈ S, f ∈ L) (f g : S) (e : ℕ) :
   rfl
 
 theorem translateTerm_mul (hSL : ∀ f ∈ S, f ∈ L) (f g : S) (e : ℕ) :
-    translateTerm α π hint c (f * g) e = ∑ p ∈ Finset.antidiagonal e,
+    translateTerm α π hint c (f * g) e = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e,
       translateTerm α π hint c f p.1 * translateTerm α π hint c g p.2 := by
   have h : (⟨_, hint ((f * g : S) : Ω) (f * g).2 e⟩ : S) =
-      ∑ p ∈ Finset.antidiagonal e, ⟨_, hint f f.2 p.1⟩ * ⟨_, hint g g.2 p.2⟩ := by
+      ∑ p ∈ Finset.HasAntidiagonal.antidiagonal e,
+        ⟨_, hint f f.2 p.1⟩ * ⟨_, hint g g.2 p.2⟩ := by
     apply Subtype.ext
     show v ^ e * seriesCoeff L α e ((f * g : S) : Ω) = _
     rw [MulMemClass.coe_mul, seriesCoeff_mul α (hSL f f.2) (hSL g g.2), Finset.mul_sum,
       AddSubmonoidClass.coe_finsetSum]
     refine Finset.sum_congr rfl fun p hp => ?_
     show _ = v ^ p.1 * seriesCoeff L α p.1 f * (v ^ p.2 * seriesCoeff L α p.2 g)
-    rw [← Finset.mem_antidiagonal.1 hp, pow_add]
+    rw [← Finset.HasAntidiagonal.mem_antidiagonal.1 hp, pow_add]
     ring
   rw [translateTerm, h, map_sum, Finset.sum_mul]
   refine Finset.sum_congr rfl fun p hp => ?_
-  rw [map_mul, translateTerm, translateTerm, ← Finset.mem_antidiagonal.1 hp, pow_add]
+  rw [map_mul, translateTerm, translateTerm, ← Finset.HasAntidiagonal.mem_antidiagonal.1 hp,
+    pow_add]
   ring
 
 theorem translateTerm_one (e : ℕ) :
