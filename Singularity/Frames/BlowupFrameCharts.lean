@@ -97,6 +97,7 @@ theorem le_iSup_blowupWeight_of_blowupChartData (hJ : A.IsStable J) (hf : IsNorm
     rw [A.graded x] at ha
     exact (iSup_mono fun _ => inf_le_right : (⨆ ℓ, _ ⊓ A.weight ℓ) ≤ ⨆ ℓ, A.weight ℓ) ha
   obtain ⟨n, a, -, hca⟩ := C.exists_pow_mul_eq i c
+  have : Nonempty (C.V i : Y.Opens) := ⟨⟨y, hy⟩⟩
   have hne : blowupFieldEquiv hJ hf (ψ (C.g i)) ≠ 0 := fun h0 => by
     rw [← hcomp, ← map_zero (sectionsToFunctionField (C.V i : Y.Opens) y hy)] at h0
     exact nonZeroDivisors.ne_zero (C.mem_nonZeroDivisors i)
