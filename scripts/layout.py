@@ -61,6 +61,9 @@ MAIN_MODULES |= MAIN_MODULES_KEYPOL
 # The limit steps of the chain of MacLane and Vaquié (`Singularity.Valuation.T3LimitStepRF`), used by the irreducibility of the limit key polynomial over the henselization (`Singularity.Charts.Proof.LimitReduce`, item LC-ex-4b of the plan for Statement C), and the older modules it imports.
 MAIN_MODULES_LIMITSTEP = {"Singularity.Valuation.Extension.Defect", "Singularity.Valuation.Extension.EtaleLemma", "Singularity.Valuation.Extension.HenselizationCompositum", "Singularity.Valuation.T2ChainCharts", "Singularity.Valuation.T2ChainM", "Singularity.Valuation.T2ChartStep", "Singularity.Valuation.T2KeyChain", "Singularity.Valuation.T2MonomialTransform", "Singularity.Valuation.T2RationalSubfield", "Singularity.Valuation.T3AdmissibleSequence", "Singularity.Valuation.T3Assembly", "Singularity.Valuation.T3CaseAInfinite", "Singularity.Valuation.T3FrobeniusLink", "Singularity.Valuation.T3InseparableBase", "Singularity.Valuation.T3KeyPolynomials", "Singularity.Valuation.T3LimitStepRF", "Singularity.Valuation.T3QuotedInputs", "Singularity.Valuation.T3RFChain", "Singularity.Valuation.T3RFKeyChain", "Singularity.Valuation.T3RationalMProof", "Singularity.Valuation.T3SeparableTower", "Singularity.Valuation.T5Bridge", "Singularity.Valuation.TranscendenceDefectTwo"}
 MAIN_MODULES |= MAIN_MODULES_LIMITSTEP
+# Residue independence over a local ring (`Singularity.Algebra.HomResidueIndep`) and its persistence under local maps and renamings (`Singularity.Algebra.HomResidueIndepMap`), used by the codimension witnesses at a scheme point (`Singularity.Frames.CodimWitness`, item PC.9 step 3 of the plan for Statement P).
+MAIN_MODULES_RESIDUEINDEP = {"Singularity.Algebra.HomResidueIndep", "Singularity.Algebra.HomResidueIndepMap"}
+MAIN_MODULES |= MAIN_MODULES_RESIDUEINDEP
 MAIN_ROOT = "Singularity.Main"
 # Rule 6: the folder of the patching theorem, its statement file, and what they may import.
 PATCHING = "Patching"

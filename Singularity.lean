@@ -105,6 +105,7 @@ import Singularity.Frames.BlowupFrameChain
 import Singularity.Frames.BlowupFrameStable
 import Singularity.Frames.FixedBoundaryPow
 import Singularity.Frames.FixedBoundaryPowFrames
+import Singularity.Frames.GradedDenominator
 import Singularity.Frames.PreScale
 import Singularity.Frames.MaximalExtension
 import Singularity.Frames.MaximalExtensionControl
@@ -1511,3 +1512,6 @@ import Singularity.Algebra.HomResidueIndep
 import Singularity.Algebra.HomResidueIndepMap
 import Singularity.Frames.PBasisAdjoin
 import Singularity.Frames.CubeCriterionBRadius
+import Singularity.Algebra.GenericTranslate
+import Singularity.Frames.CodimWitnessMap
+import Singularity.Frames.CodimWitness
