@@ -114830,6 +114830,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), Lemma 7.10 for a single rational function: its value at the Gauss extension is continuous in the log radii on the box, as a quotient of finite maxima of exponentials of linear functions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.LiesOver.seminorm_stalkMap_germ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (points fixed by the Gauss points, for the Gauss extension of a point to a cube frame): if a point lies over w along f, the pull back of the germ of a section b has norm |b|_w there. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.eq_of_toBethPoint_eq_ofSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (points fixed by the Gauss points, for the Gauss extension of a point to a cube frame): a point of the link given by a seminorm v on the sections over U_x is w when v is the seminorm of w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.flowGaussLink_eq_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (points fixed by the Gauss points, for the Gauss extension of a point to a cube frame): w is its own Gauss point along a flow if |theta_(i,n)(f)|_w Lambda_i^n <= |f|_w for every section f over U_x and every n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.flowGaussLink_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (points fixed by the Gauss points, for the Gauss extension of a point to a cube frame): w is its own Gauss point along a flow exactly when |theta_(i,n)(g)|_w Lambda_i^n <= |g|_w for every germ g and every n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.torusLink_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (points fixed by the Gauss points, for the Gauss extension of a point to a cube frame): w is its own Gauss point along the torus exactly when |f_l|_w <= |f|_w for every section f over U_x and every weight l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_germ_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (points fixed by the Gauss points, for the Gauss extension of a point to a cube frame): on the preimage of an affine open set U, the germ of a section of a cube frame is a sum of b_d t^d with b_d pulled back from U and distinct exponents d. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.gaussExt
       kind: definition
       status: proved
