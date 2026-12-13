@@ -80,24 +80,22 @@ theorem ring_le_stepChart : S.ring ≤ (stepChart S b).ring := by
 theorem absVal_le_one_stepChart (hA : ∀ x ∈ S.model, absVal x ≤ 1) (hb : absVal b ≤ 1)
     {x : HahnSeries ℝ κ} (hx : x ∈ (stepChart S b).model) : absVal x ≤ 1 := by
   induction hx using Algebra.adjoin_induction with
-  | mem x hx =>
-    rcases hx with rfl | hx
+  | mem u hu =>
+    obtain rfl | hu := hu
     · exact hb
-    · exact hA x hx
+    · exact hA u hu
   | algebraMap c => exact hA _ (S.model.algebraMap_mem c)
-  | add x y _ _ hx hy => exact absVal.map_add_le hx hy
-  | mul x y _ _ hx hy =>
-    rw [map_mul]
-    exact mul_le_one' hx hy
+  | add u v _ _ hu hv => exact absVal.map_add_le hu hv
+  | mul u v _ _ hu hv => simpa only [map_mul] using mul_le_one' hu hv
 
 /-- Every element of the model `B[b]` of `stepChart S b` is `ψ(b)` for a polynomial `ψ` over the model `B` of `S`. -/
 theorem exists_aeval_eq_of_mem_stepChart {x : HahnSeries ℝ κ}
     (hx : x ∈ (stepChart S b).model) : ∃ ψ : Polynomial S.model, aeval b ψ = x := by
   induction hx using Algebra.adjoin_induction with
-  | mem x hx =>
-    rcases hx with hx | hx
-    · exact ⟨X, by rw [aeval_X, hx]⟩
-    · exact ⟨C ⟨x, hx⟩, by rw [aeval_C]; rfl⟩
+  | mem u hu =>
+    obtain hu | hu := hu
+    · exact ⟨X, by rw [aeval_X, hu]⟩
+    · exact ⟨C ⟨u, hu⟩, by rw [aeval_C]; rfl⟩
   | algebraMap c => exact ⟨C (algebraMap k S.model c), by rw [aeval_C]; rfl⟩
   | add x y _ _ hx hy =>
     obtain ⟨ψ, rfl⟩ := hx
@@ -214,13 +212,13 @@ theorem isSeparable_residue_stepChart {f : HahnSeries ℝ κ} (hf : f ∈ (stepC
   have hA' : ∀ x ∈ (stepChart S b).model, absVal x ≤ 1 := fun x hx =>
     absVal_le_one_stepChart hS.model.2.2.2 (absVal_eq_one_of_isGaussTuple hG).le hx
   have hmodel : ∀ x ∈ (stepChart S b).model, residue x ∈ separableClosure K κ := by
-    intro x hx
-    induction hx using Algebra.adjoin_induction with
-    | mem x hx =>
-      rcases hx with hx | hx
-      · rw [hx]
+    intro u hu
+    induction hu using Algebra.adjoin_induction with
+    | mem u hu =>
+      obtain hu | hu := hu
+      · rw [hu]
         exact hbK
-      · exact hSK x (mem_localRing_of_mem hx)
+      · exact hSK u (mem_localRing_of_mem hu)
     | algebraMap c => exact hSK _ (mem_localRing_of_mem (S.model.algebraMap_mem c))
     | add x y _ _ hx hy =>
       rw [residue_add]
@@ -368,8 +366,7 @@ theorem productChart_snoc (b : HahnSeries ℝ κ) :
     apply le_antisymm
     · refine Algebra.adjoin_le (Set.union_subset (fun x hx => ?_) (Set.range_subset_iff.2 ?_))
       · exact model_le_stepChart (model_le_productChart hx)
-      · intro i
-        refine Fin.lastCases ?_ (fun i => ?_) i
+      · refine fun i => Fin.lastCases ?_ (fun i => ?_) i
         · rw [Fin.snoc_last]
           exact mem_stepChart_model
         · rw [Fin.snoc_castSucc]
