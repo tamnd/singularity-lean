@@ -119103,6 +119103,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the push and the chart rings). If the push point is a second evaluation E at s′ / u on a larger ring H(C₂, a), and the chart tower at s′ / u over the inclusion is the restriction of E at s′ / u, then the push point is the chart tower at s′ / u on H(C, a), the field Q_eq of IsThetaPush. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.adjoinTuple_le_adjoin_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). For an affine model A of L, the field L(a) lies in the field generated over k by A and a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.model_le_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). An affine model lies in its local ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.letterPush
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push point after a generic flow of the datum, on K(a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.letterPush_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push point after a generic flow g on K(a) is Qf ∘ g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.absVal_letterPush
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If the letters keep |Q| on k[R, a] for the ring R of a monomial chart of K, then |Q(g_t x)| = |Q(x)| on K(a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.exists_isometric_conjugate
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If the letters keep |Q| on k[R, a] for the ring R of a monomial chart of K, then the conjugate Q ∘ g_t ∘ Q⁻¹ is an isometric embedding of Q(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.outerTuple
       kind: definition
       status: proved
