@@ -511,6 +511,7 @@ import Singularity.Frames.StableBasicOpen
 import Singularity.Frames.LocalPBasis
 import Singularity.Frames.AppendFlows
 import Singularity.Frames.WallQuotient
+import Singularity.Frames.TubeFrame
 import Singularity.Frames.WallResidue
 import Singularity.Frames.WallStalkModel
 import Singularity.Frames.WallStalks

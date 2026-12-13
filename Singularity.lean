@@ -84,6 +84,7 @@ import Singularity.Frames.StableBasicOpen
 import Singularity.Frames.LocalPBasis
 import Singularity.Frames.AppendFlows
 import Singularity.Frames.Lex
+import Singularity.Frames.TubeFrame
 import Singularity.Frames.OneBlowup
 import Singularity.Frames.LinkPatching
 import Singularity.Frames.Reduction
