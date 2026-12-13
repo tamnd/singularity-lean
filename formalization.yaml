@@ -6542,7 +6542,7 @@ status:
     - name: Singularity.Wound.exists_ringHom_polynomial_eq_zero
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a monic polynomial f of positive degree over O with a Bezout identity a f + b f' = 1 has, under a ring map ev from O to a separably closed field, an extension of ev to O[X] that kills f.'
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a monic polynomial f of positive degree over O with a Bezout identity a f + b g = 1, with g the derivative of f, has, under a ring map ev from O to a separably closed field, an extension of ev to O[X] that kills f.'
     - name: Singularity.Wound.dvd_of_aeval_eq_zero_of_map_eq_minpoly
       kind: theorem
       status: proved
