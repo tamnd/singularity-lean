@@ -114054,6 +114054,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the Gauss extension of a valuative point with log radii in the box is valuative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_ι
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the valuation of a valuative point of the link of a cube frame on the image of the function field of X is the valuation of its image in the link of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsGaussGraded.functionFieldValuation_le_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), at a graded valuative point, the value of each term of a Laurent polynomial in the coordinates with distinct exponents is at most the value of the sum, by clearing denominators and negative exponents. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_ι
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the value of iota(g) at the Gauss extension of w is the value of g at w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_coordFn
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the value of the coordinate t_v at the Gauss extension with log radii rho is e^(rho_v). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coordFn_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the coordinate t_v is a nonzero rational function. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the value of iota(g) t^n at the Gauss extension is |g|_w e^(n . rho). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_sum_of_injOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the value of a Laurent polynomial in the coordinates, indexed by any finite family with distinct exponents, at the Gauss extension is the maximum over its terms of |g_i|_w e^(e_i . rho). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the value of a Laurent polynomial sum over n of iota(g_n) t^n at the Gauss extension is the maximum over n of |g_n|_w e^(n . rho). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.gaussExt
       kind: definition
       status: proved
