@@ -443,11 +443,11 @@ theorem exists_chartRing_of_isMonomialChart (w : A.Link) (hw : w.IsValuative)
       refine Dvd.dvd.mul_left ((dvd_pow_self (z i) (by omega)).trans
         (Finset.dvd_prod_of_mem (fun j => z j ^ (-m j).toNat) (Finset.mem_univ i))) G
     rcases (hzp i).dvd_or_dvd hdvd with hE' | hP
-    · exact (hzp i).not_unit (isUnit_of_dvd_unit hE' hE)
-    · obtain ⟨j, -, hj⟩ := ((hzp i).dvd_finset_prod_iff _).1 hP
+    · exact (hzp i).not_isUnit (isUnit_of_dvd_unit hE' hE)
+    · obtain ⟨j, -, hj⟩ := ((hzp i).dvd_finsetProd_iff _).1 hP
       by_cases hji : j = i
       · rw [hji, Int.toNat_eq_zero.2 hlt.le, pow_zero] at hj
-        exact (hzp i).not_unit (isUnit_of_dvd_one hj)
+        exact (hzp i).not_isUnit (isUnit_of_dvd_one hj)
       · exact hzz (Ne.symm hji) ((hzp i).associated_of_dvd (hzp j) ((hzp i).dvd_of_dvd_pow hj))
   refine ⟨T.card, g, hg, f, hfg, hRC, hR, ⟨N, hN'⟩, hLR, fun o ho ho0 => ?_, z, hE.unit,
     fun i => (m i).toNat, hzK, hzp, hzz, ?_⟩
