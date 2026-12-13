@@ -3522,7 +3522,15 @@ status:
     - name: Singularity.Model.FlowOfNotWound
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F41: an orthonormal flag frame of level data that is not wound gives a separating flow. Restated (R0): over perfect k and for s < n, which every call site in the descent provides; true over perfect k whenever Statement F is.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F41: an orthonormal flag frame of level data that is not wound gives a separating flow. Restated (R0): over perfect k and for s < n, which every call site in the descent provides; true over perfect k whenever Statement F is. No longer a field of DescentInputs: it gives the field WoundFrameOfFrame through woundFrameOfFrame_of_flowOfNotWound.'
+    - name: Singularity.Model.WoundFrameOfFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the inputs of the descent, Route W re-cut). The form of input F41 that the descent uses: over perfect k and for s < n, if level data preserving orthonormality have an orthonormal flag frame, there is a separating flow or they have a wound orthonormal flag frame. It follows from FlowOfNotWound, so it is no stronger; true over perfect k whenever Statement F is.'
+    - name: Singularity.Model.woundFrameOfFrame_of_flowOfNotWound
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (Route W re-cut). FlowOfNotWound gives WoundFrameOfFrame: a wound frame is its own wound frame, and a frame that is not wound gives a separating flow. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.DeckPropertiesAtLevels
       kind: definition
       status: proved
@@ -3554,7 +3562,7 @@ status:
     - name: Singularity.Model.DescentInputs
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). The initial model and the eleven inputs at one level, bundled.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). The initial model and the eleven inputs at one level, bundled. The input for F41 is WoundFrameOfFrame, the weak form that the descent uses.'
     - name: Singularity.Model.DescentInputs.modelStep
       kind: theorem
       status: proved

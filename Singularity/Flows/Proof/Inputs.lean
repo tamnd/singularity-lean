@@ -18,7 +18,7 @@ Throughout, `t : Fin n → K`, `s` is a state frame of `(K, v)` (`Singularity.Mo
 * `ExistsTopCoordinates`: over a large field, a model at level `j` with fibre coordinates has quotient coordinates of the kind `top`.
 * `ExistsIsometricLevel`: over a large field, a model with fibre coordinates and quotient coordinates of the kind `κ` (with the deck properties when `κ = inv`) gives level data of the kind `κ` (`Singularity.Model.LevelData`) whose tangent setting preserves orthonormality. The deck properties pass from the model to the model `S₀` of the level data, and finiteness of the deck transformations comes back.
 * `ExistsOrthonormalFrame`: such level data have an orthonormal flag frame (`Singularity.Hull.OrthonormalFlagFrame`).
-* `FlowOfNotWound`: a frame that is not wound (`Singularity.Hull.OrthonormalFlagFrame.IsWound`) gives a separating flow.
+* `WoundFrameOfFrame`: there is a separating flow or level data with a frame have a wound frame (`Singularity.Hull.OrthonormalFlagFrame.IsWound`). It follows from `FlowOfNotWound`, which says that a frame that is not wound gives a separating flow (`woundFrameOfFrame_of_flowOfNotWound`).
 * `DeckPropertiesAtLevels`: over a perfect field and for `s < n`, there is a separating flow or the model `S` of level data of the kind `top` has the deck properties.
 * `FlowOfInfiniteDecks`: infinitely many deck transformations at a level of the kind `top` give a separating flow.
 * `InvLevelOfDeckFinite`: over a perfect field and for `s < n`, there is a separating flow or a model with the deck properties and finitely many deck transformations has quotient coordinates of the kind `inv`.
@@ -95,6 +95,18 @@ def FlowOfNotWound : Prop :=
       (∀ g, w (η g) = v g) → ∀ (κ : QuotientKind) (Y : LevelData p w η t j hj κ)
         (F : OrthonormalFlagFrame Y.T.toTangentSetting),
         Y.T.toTangentSetting.OrthonormalPreserved → ¬ F.IsWound → HasSeparatingFlow k v
+
+/-- **Wound frames from frames** (item F41, the form the descent uses). Over a perfect field `k`,
+for a state frame with `s < n`, if level data have an orthonormal flag frame, there is a separating
+flow or the level data have a wound orthonormal flag frame. -/
+def WoundFrameOfFrame : Prop :=
+  ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
+    {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j ≤ n), StateFrame k p v t s → s ≤ j → s < n →
+    ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
+      (∀ g, w (η g) = v g) → ∀ (κ : QuotientKind) (Y : LevelData p w η t j hj κ)
+        (_ : OrthonormalFlagFrame Y.T.toTangentSetting),
+        Y.T.toTangentSetting.OrthonormalPreserved →
+          HasSeparatingFlow k v ∨ ∃ F' : OrthonormalFlagFrame Y.T.toTangentSetting, F'.IsWound
 
 /-- **Deck properties at the levels** (item F23). Over a perfect field `k`, for a state frame with
 `s < n`, there is a separating flow or the model `S` of level data of the kind `top` has the deck
@@ -190,7 +202,7 @@ structure DescentInputs : Prop where
   existsTopCoordinates : ExistsTopCoordinates k p
   existsIsometricLevel : ExistsIsometricLevel k p
   existsOrthonormalFrame : ExistsOrthonormalFrame k p
-  flowOfNotWound : FlowOfNotWound k p
+  woundFrameOfFrame : WoundFrameOfFrame k p
   deckPropertiesAtLevels : DeckPropertiesAtLevels k p
   flowOfInfiniteDecks : FlowOfInfiniteDecks k p
   invLevelOfDeckFinite : InvLevelOfDeckFinite k p
@@ -200,6 +212,14 @@ structure DescentInputs : Prop where
   notWoundAtEnd : NotWoundAtEnd k p
 
 variable {k p}
+
+/-- **Wound frames from frames that are not wound.** `FlowOfNotWound` gives `WoundFrameOfFrame`: a
+wound frame is its own wound frame, and a frame that is not wound gives a separating flow. -/
+theorem woundFrameOfFrame_of_flowOfNotWound (h : FlowOfNotWound k p) : WoundFrameOfFrame k p := by
+  intro _ K _ _ _ v n t s j hj hfr hsj hsn P _ _ _ w η hη κ Y F hY
+  by_cases hF : F.IsWound
+  · exact .inr ⟨F, hF⟩
+  · exact .inl (h K v t s j hj hfr hsj hsn P w η hη κ Y F hY hF)
 
 namespace DescentInputs
 
@@ -216,8 +236,7 @@ theorem exists_isWound [PerfectField k] {K : Type u} [Field K] [CharP K p] [Alge
     ∃ F : OrthonormalFlagFrame Y.T.toTangentSetting, F.IsWound := by
   obtain ⟨F⟩ :=
     (h.existsOrthonormalFrame K v t s j hj hfr hsj hsn P w η hη κ Y hY).resolve_left hb
-  exact ⟨F, by_contra fun hF =>
-    hb (h.flowOfNotWound K v t s j hj hfr hsj hsn P w η hη κ Y F hY hF)⟩
+  exact (h.woundFrameOfFrame K v t s j hj hfr hsj hsn P w η hη κ Y F hY).resolve_left hb
 
 /-- Without a separating flow, a model at level `j` gives a generic model at level `j` with the
 deck properties. -/
