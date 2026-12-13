@@ -109521,6 +109521,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC4b-iv). The residue bound for the next chart: if C has the residue bound d, with y_j0 = P(x) / m for a nonzero monomial m and P over L of degree at most d, then any toric refinement of the level step chart with N at least 1, shifted at y_j0, has the residue bound N deg h d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HasSeparatingJacobian
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (dense form of the Hensel frame residual, route A). A tuple z of the model field has a separating Jacobian over a subfield F: there are polynomials P_1, ..., P_e over F with P_i(z) = 0 and det (dP_i/dZ_j (z)) nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isSeparable_of_hasSeparatingJacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (dense form of the Hensel frame residual, route A). The Jacobian criterion: a tuple with a separating Jacobian over F is separable over F, by Monomialization.isSeparable_of_det_ne_zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hasSeparatingJacobian_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (dense form of the Hensel frame residual, route A). The converse of the Jacobian criterion: a tuple separable over F has a separating Jacobian over F, given by the minimal polynomials. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_henselization_iff_mem_limitClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (dense form of the Hensel frame residual, route A). The henselization of F is the set of elements separable over F that lie in the closure of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.forall_mem_henselization_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (dense form of the Hensel frame residual, route A). Every z_i lies in the henselization of F if and only if every z_i is a limit of elements of F and z has a separating Jacobian over F. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ChainDom
       kind: definition
       status: proved
