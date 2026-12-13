@@ -8,7 +8,7 @@ import Singularity.Frames.TorusLift
 /-!
 # Flows at the local rings of stable centres
 
-This file is part of item PC.9 of Statement P on issue #1432 (Volume 10, Definition 14.4 and Proposition 7.11). Let `A` be a link frame, `J` a stable ideal, `f : Y ⟶ X` the normalized blowup along `J`, `e : K(X) ≅ K(Y)` the isomorphism of function fields and `y ∈ Y`. The local ring `𝒪_{Y,y}`, carried back to `K(X)` along `e`, is a local ring of a stable centre. The cube charts of Definition 14.4 are kept at such local rings, and this file proves the three facts about the flows that the kept clause uses.
+This file is part of item PC.9 of Statement P on issue #1432 (Volume 10, Definition 14.4 and Proposition 7.11). Let `A` be a link frame, `J` a stable ideal, `f : Y ⟶ X` the normalized blowup along `J`, `e : K(X) ≅ K(Y)` the isomorphism of function fields and `y ∈ Y`. The local ring `𝒪_{Y,y}`, carried back to `K(X)` along `e`, is a local ring of a stable centre. The cube charts of Definition 14.4 are kept at such local rings, and this file proves the four facts about the flows and the torus that the kept clause uses.
 
 Let `g` generate the boundary `π` at `f y` and let `θ_i` be a flow of `A`, integral of level `N`.
 
@@ -18,11 +18,14 @@ Let `g` generate the boundary `π` at `f y` and let `θ_i` be a flow of `A`, int
 
 **The torus keeps the local ring** (`IsTorusExpansion.blowupFieldEquiv_coeff_axis_mem`). For a torus expansion `τ`, every axis of `τ` sends `e⁻¹ F` to a series whose coefficients are carried by `e` into `𝒪_{Y,y}`. This is `IsTorusExpansion.lift_mem_range_map`.
 
+**The torus keeps monomial parts up to a unit** (`IsTorusExpansion.exists_map_axis_eq_mul`). Let `x` be a germ at `y` with `π 𝒪_{Y,y} ⊆ √(x)`. Then every axis of `τ` at `e⁻¹ x`, carried by `e`, is `x V` with `V` a series over `𝒪_{Y,y}` of constant coefficient `1`. The proof is that of the flows, with `IsTorusExpansion.coeffsIn_span_lift` in place of `IsIntegralFlow.coeffsIn_span_lift` and no rescaling.
+
 ## Main results
 
 * `Singularity.LinkFrame.IsIntegralFlow.blowupFieldEquiv_coeff_rescale_flow_mem`: the rescaled flow keeps `𝒪_{Y,y}`.
 * `Singularity.LinkFrame.IsIntegralFlow.exists_map_rescale_flow_eq_mul`: the rescaled flow of a germ `x` with `G ∈ √(x)` is `x V` with `V(0) = 1`.
 * `Singularity.LinkFrame.IsTorusExpansion.blowupFieldEquiv_coeff_axis_mem`: the axes of the torus keep `𝒪_{Y,y}`.
+* `Singularity.LinkFrame.IsTorusExpansion.exists_map_axis_eq_mul`: an axis of the torus sends a germ `x` with `π 𝒪_{Y,y} ⊆ √(x)` to `x V` with `V(0) = 1`.
 -/
 
 open AlgebraicGeometry PowerSeries
@@ -142,6 +145,44 @@ theorem IsTorusExpansion.blowupFieldEquiv_coeff_axis_mem (hτ : A.IsTorusExpansi
     (liftSeries e ((torusAxis j).comp τ)) (fun q => liftSeries_apply e _ q)
     (constantCoeff_liftSeries e (hτ.constantCoeff_axis j)) F) m
   rwa [liftSeries_blowupFieldEquiv_apply, coeff_map] at h
+
+/-- **The torus axes send a monomial part to the monomial part times a one-unit** (item PC.9, Definition 14.4, lemma (d) of the sub-ball form of 7.15(b)). In the setting of `IsTorusExpansion.blowupFieldEquiv_coeff_axis_mem`, let `x` be a germ at `y` such that the boundary `π 𝒪_{Y,y}` lies in `√(x)`. Then the axis `θ_j` of `τ` at `e⁻¹ x`, carried by `e`, is `x V` with `V` a series over `𝒪_{Y,y}` of constant coefficient `1`. The carried axis keeps `(x)` by `IsTorusExpansion.coeffsIn_span_lift`, so its coefficients are `x c_m`, and `c_0 = 1` as the constant coefficient is `x`. -/
+theorem IsTorusExpansion.exists_map_axis_eq_mul (hτ : A.IsTorusExpansion τ) (j : Fin A.rank)
+    (hJ : A.IsStable J) (hf : IsNormalizedBlowup f J) (y : Y) {x : Y.presheaf.stalk y}
+    (hx : pullbackIdealAt f A.boundary y ≤ (Ideal.span {x}).radical) :
+    ∃ V : PowerSeries (Y.presheaf.stalk y), constantCoeff V = 1 ∧
+      PowerSeries.map (blowupFieldEquiv hJ hf : A.X.functionField →+* Y.functionField)
+        ((torusAxis j).comp τ ((blowupFieldEquiv hJ hf).symm (algebraMap _ Y.functionField x))) =
+        PowerSeries.C (algebraMap _ Y.functionField x) *
+          PowerSeries.map (algebraMap (Y.presheaf.stalk y) Y.functionField) V := by
+  rw [← liftSeries_blowupFieldEquiv_apply hJ hf]
+  have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
+  have hθ0 := constantCoeff_liftSeries (blowupFieldEquiv hJ hf) (hτ.constantCoeff_axis j)
+  have hM := hτ.coeffsIn_span_lift j (.of_field A.toBase) hJ hf y
+    (blowupFieldEquiv hJ hf : A.X.functionField →+* Y.functionField)
+    (blowupFieldEquiv_algebraMap hJ hf y)
+    (liftSeries (blowupFieldEquiv hJ hf) ((torusAxis j).comp τ))
+    (fun q => liftSeries_apply _ _ q) hθ0 (M := {x}) (fun μ hμ => hμ ▸ hx)
+    (Ideal.mem_span_singleton_self x)
+  by_cases hx0 : x = 0
+  · subst hx0
+    exact ⟨1, map_one _, by simp⟩
+  choose y' hy' hc using hM
+  choose c hc' using fun m => Ideal.mem_span_singleton'.1 (hy' m)
+  have hinj := IsFractionRing.injective (Y.presheaf.stalk y) Y.functionField
+  have hcoeff : ∀ m, coeff m (liftSeries (blowupFieldEquiv hJ hf) ((torusAxis j).comp τ)
+      (algebraMap _ Y.functionField x)) =
+        algebraMap _ Y.functionField x * algebraMap _ Y.functionField (c m) := fun m => by
+    rw [← hc, ← hc', map_mul, mul_comm]
+  have hc0 : c 0 = 1 := by
+    have h := hcoeff 0
+    rw [coeff_zero_eq_constantCoeff_apply, hθ0] at h
+    refine hinj ?_
+    rw [map_one]
+    exact (mul_eq_left₀ ((map_ne_zero_iff _ hinj).2 hx0)).1 h.symm
+  refine ⟨PowerSeries.mk c, by rw [← coeff_zero_eq_constantCoeff_apply, coeff_mk, hc0], ?_⟩
+  ext m
+  rw [hcoeff, coeff_C_mul, coeff_map, coeff_mk]
 
 end LinkFrame
 
