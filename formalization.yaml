@@ -109229,6 +109229,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC4b-iii, part c). The first level from a key chain: for a monomial chart C and a key chain Q of x with no new rational rank or residue transcendence degree, separable residues and adapted chain constants, there are exchange data for u = Q_0(x) with a least relation N, nu and residue polynomial h, giving the chart C prime, together with a nonzero monomial m_1 of C prime with Q_1(x) / m_1 = h(w) + sum over T of e_t z^(alpha_t) u^t, each e_t a unit of R and each term of absolute value below 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyLink
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-ii). One step P to Q of a key chain of x over L: deg P divides deg Q, dominance for P below deg Q, and |Q(x)| below the truncated value of Q along P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyChain.isKeyLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-ii). Each step Q_i to Q_(i+1) of a key chain is a key link. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyLink.natDegree_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-ii). The upper polynomial of a key link of monic polynomials with deg P at least 1 has positive degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyLink.absVal_digit_zero_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-ii). For a key link P to Q of monic polynomials over L, the constant digit of Q along P has the truncated value of Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyLink.absVal_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-ii). For a key link P to Q of monic polynomials over L, |P(x)| to the power deg Q / deg P is the truncated value of Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HasResidueBound
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-ii). The residue bound for d: every f M with f in the ring of the chart C prime and M a nonzero monomial is within less than |M| of F(x) for some F over L of degree below d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLevelExpansion
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-ii). A level expansion of v in the chart C prime at y_j0: N and nu with gcd 1 making w = y_j0^N / z^nu a unit, h a residue polynomial of w, a nonzero monomial m prime, and v / m prime = h(w) + sum over T of e_t z^(alpha_t) y_j0^t with unit e_t and terms of absolute value below 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyLink.absVal_coeff_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-ii). Minimality along a key link P to Q: with the residue bound for deg P, w W = P(x)^N for a nonzero monomial W, |w| = 1 and deg Q = M N deg P, a polynomial q over the ring of C prime of degree below M with |q(w)| < 1 has all coefficients of absolute value below 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyLink.exists_isLevelExpansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-ii). The dictionary step along a key link P to Q of monic polynomials over L: for a monomial chart C prime of L(x) with y_j0 = P(x) / m, adapted digits of Q along P and the residue bound for deg P, the value Q(x) has a level expansion in C prime at y_j0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.coeff_rename_equiv
       kind: theorem
       status: proved

@@ -15,6 +15,7 @@ Item LC4a of the proof of Statement C. The `Q`-adic expansion of a polynomial `P
 * `Charts.qAdicAbs`: the truncated value `max_j |digit_j(x)| |Q(x)|^j`.
 * `Charts.chainConstants`: the constants of the full expansion along a chain.
 * `Charts.IsKeyChain`: a MacLane chain of key polynomials of `x` over `L`.
+* `Charts.IsKeyLink`: one step of a key chain, with `IsKeyChain.isKeyLink`.
 -/
 
 universe u
@@ -95,5 +96,19 @@ structure IsKeyChain (L : IntermediateField k (HahnSeries ℝ κ)) (x : HahnSeri
   absVal_eval_eq : ∀ i : Fin n, ∀ P : Polynomial (HahnSeries ℝ κ), (∀ j, P.coeff j ∈ L) →
     P.natDegree < (Q i.succ).natDegree → absVal (P.eval x) = qAdicAbs x (Q i.castSucc) P
   absVal_eval_lt : ∀ i : Fin n, absVal ((Q i.succ).eval x) < qAdicAbs x (Q i.castSucc) (Q i.succ)
+
+/-- One link `P → Q` of a key chain of `x` over `L`: the degrees divide, every `F` over `L` of degree below `deg Q` has `|F(x)|` equal to its truncated value along `P` (dominance), and `Q(x)` is strictly smaller than its truncated value (augmentation). This is the content of `IsKeyChain` at one step. -/
+structure IsKeyLink (L : IntermediateField k (HahnSeries ℝ κ)) (x : HahnSeries ℝ κ)
+    (P Q : Polynomial (HahnSeries ℝ κ)) : Prop where
+  natDegree_dvd : P.natDegree ∣ Q.natDegree
+  absVal_eval_eq : ∀ F : Polynomial (HahnSeries ℝ κ), (∀ j, F.coeff j ∈ L) →
+    F.natDegree < Q.natDegree → absVal (F.eval x) = qAdicAbs x P F
+  absVal_eval_lt : absVal (Q.eval x) < qAdicAbs x P Q
+
+/-- Each step `Q_i → Q_{i+1}` of a key chain is a key link. -/
+theorem IsKeyChain.isKeyLink {L : IntermediateField k (HahnSeries ℝ κ)} {x : HahnSeries ℝ κ}
+    {n : ℕ} {Q : Fin (n + 1) → Polynomial (HahnSeries ℝ κ)} (hQ : IsKeyChain L x n Q)
+    (i : Fin n) : IsKeyLink L x (Q i.castSucc) (Q i.succ) :=
+  ⟨hQ.natDegree_dvd i, hQ.absVal_eval_eq i, hQ.absVal_eval_lt i⟩
 
 end Singularity.Charts
