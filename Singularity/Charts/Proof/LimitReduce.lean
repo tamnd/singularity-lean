@@ -98,7 +98,7 @@ theorem le_truncation_of_value_lt {i j : ι} (hj : F.value j < evalValuation L x
   have hij : i < j := lt_of_not_ge fun hji =>
     absurd ((F.value_strictAnti.antitone hji).trans_lt hj) (not_lt.2 hδ)
   have hlt : (F.key i - F.key j).degree < (F.key j).degree := by
-    have := degree_sub_lt (F.degree_key_eq i j) hi.monic.ne_zero
+    have := degree_sub_lt_left (F.degree_key_eq i j) hi.monic.ne_zero
       (by rw [hi.monic.leadingCoeff, hj'.monic.leadingCoeff])
     rwa [F.degree_key_eq i j] at this
   have hsub : μ (F.key j - F.key i) ≤ evalValuation L x (F.key i) := by
@@ -146,21 +146,17 @@ theorem exists_sub_lt [NoMaxOrder ι] (hx : Transcendental L x) (i : ι) {R : L[
   exact hsub
 
 /-- For `x` transcendental over `L`, an essential limit step gives the setting `T3LimitStepRF.LimitData` of the limit step in rank one. -/
-theorem limitData [Nonempty ι] (hx : Transcendental L x) :
-    T3LimitStepRF.LimitData (evalValuation L x) F φ where
-  map_C c := by
-    obtain ⟨i⟩ := ‹Nonempty ι›
-    exact h.low i (C c) (degree_C_le.trans_lt
-      (natDegree_pos_iff_degree_pos.1 (F.keyPolynomial i).natDegree_pos))
-  le := h.le
-  low := h.low
-  isLimitKey := h.isLimitKey
-  supp f hf := by
-    by_contra hf0
-    exact evalValuation_ne_zero hx hf0 hf
+theorem limitData [hne : Nonempty ι] (hx : Transcendental L x) :
+    T3LimitStepRF.LimitData (evalValuation L x) F φ := by
+  obtain ⟨i⟩ := hne
+  refine ⟨fun c => h.low i (C c) (degree_C_le.trans_lt
+    (natDegree_pos_iff_degree_pos.1 (F.keyPolynomial i).natDegree_pos)), h.le, h.low,
+    h.isLimitKey, fun f hf => ?_⟩
+  by_contra hf0
+  exact evalValuation_ne_zero hx hf0 hf
 
 /-- **Irreducibility over the henselization.** For `x` transcendental over `L`, each root `θ` of `φ` has degree `D = deg φ` over `L^h`. A smaller minimal polynomial would give a factorization of `φ` over `L^h` into factors of degree less than `D`, whose coefficients are limits of elements of `L`. -/
-theorem natDegree_minpoly [Nonempty ι] (hx : Transcendental L x) {θ : HahnSeries ℝ κ}
+theorem natDegree_minpoly [IsAlgClosed (HahnSeries ℝ κ)] [Nonempty ι] (hx : Transcendental L x) {θ : HahnSeries ℝ κ}
     (hθ : aeval θ φ = 0) : (minpoly (henselizationIn L) θ).natDegree = φ.natDegree := by
   classical
   set H := henselizationIn L
@@ -199,8 +195,8 @@ theorem natDegree_minpoly [Nonempty ι] (hx : Transcendental L x) {θ : HahnSeri
     henselizationOver_le_valuationClosure (F := L) W harch
       ((IntermediateField.mem_restrictScalars k).1 c.2)
   refine (h.limitData hx).false_of_map_eq_mul W (fun a b hab => ?_)
-    (T3LimitStepRF.exists_const_lt fun a δ ha hδ =>
-      exists_pow_lt_of_lt_one (pos_iff_ne_zero.2 hδ) ha)
+    (fun δ hδ => T3LimitStepRF.exists_const_lt (ν := evalValuation L x)
+      (fun a δ' ha hδ' => exists_pow_lt_of_lt_one (pos_iff_ne_zero.2 hδ') ha) hδ)
     (A := (minpoly H θ).map (algebraMap H (HahnSeries ℝ κ)))
     (B := B.map (algebraMap H (HahnSeries ℝ κ)))
     (fun n => by rw [coeff_map]; exact hlim _) (fun n => by rw [coeff_map]; exact hlim _)
