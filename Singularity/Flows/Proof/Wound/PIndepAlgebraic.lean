@@ -34,7 +34,6 @@ noncomputable section
 namespace Singularity
 
 variable {K : Type*} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p] {ι : Type*} [Fintype ι]
-  [DecidableEq ι]
 
 /-- The digits of an exponent below `p`. -/
 private def digit (p : ℕ) [Fact p.Prime] (m : ι →₀ ℕ) : ι → Fin p :=
@@ -70,15 +69,15 @@ theorem algebraicIndependent_of_linearIndependent_frobenius (k₀ : Subfield K)
   | _ d ih =>
   let r : k₀ → k₀ := (frobeniusEquiv k₀ p).symm
   let g : (ι → Fin p) → MvPolynomial ι k₀ := fun α =>
-    ∑ m ∈ f.support with digit p m = α, monomial (quot p m) (r (coeff m f))
+    ∑ m ∈ f.support with digit p m = α, monomial (quot p m) (r (f.coeff m))
   -- The value of `f` is the sum of `u^α g_α(u)^p`.
   have hsum : aeval u f = ∑ α, (∏ i, u i ^ (α i : ℕ)) * aeval u (g α) ^ p := by
     have hterm : ∀ m : ι →₀ ℕ, (∏ i, u i ^ (digit p m i : ℕ)) *
-        aeval u (monomial (quot p m) (r (coeff m f))) ^ p = aeval u (monomial m (coeff m f)) := by
+        aeval u (monomial (quot p m) (r (f.coeff m))) ^ p = aeval u (monomial m (f.coeff m)) := by
       intro m
       simp only [aeval_monomial, Finsupp.prod_fintype _ _ (fun i => pow_zero _), mul_pow,
         ← map_pow]
-      rw [show r (coeff m f) ^ p = coeff m f from (frobeniusEquiv k₀ p).apply_symm_apply _]
+      rw [show r (f.coeff m) ^ p = f.coeff m from (frobeniusEquiv k₀ p).apply_symm_apply _]
       rw [mul_left_comm, ← Finset.prod_pow, ← Finset.prod_mul_distrib]
       congr 1
       refine Finset.prod_congr rfl fun i _ => ?_
@@ -93,27 +92,26 @@ theorem algebraicIndependent_of_linearIndependent_frobenius (k₀ : Subfield K)
   have hg : ∀ α, aeval u (g α) = 0 := fun α =>
     congrFun (eq_zero_of_sum_prod_mul_pow_eq_zero hu (fun α => aeval u (g α)) (hsum ▸ hf)) α
   rcases Nat.eq_zero_or_pos d with h0 | hpos
-  · obtain ⟨c, rfl⟩ := totalDegree_eq_zero_iff_eq_C.1 (hd.trans h0)
-    rw [aeval_C, map_eq_zero] at hf
-    rw [hf, map_zero]
+  · have hf0 := totalDegree_eq_zero_iff_eq_C.1 (hd.trans h0)
+    rw [hf0, aeval_C, map_eq_zero] at hf
+    rw [hf0, hf, map_zero]
   have hdeg : ∀ α, (g α).totalDegree < d := fun α => by
-    refine lt_of_le_of_lt (totalDegree_finset_sum _ _) ?_
+    refine lt_of_le_of_lt (totalDegree_finsetSum _ _) ?_
     refine lt_of_le_of_lt (Finset.sup_le fun m hm => ?_) (Nat.div_lt_self hpos hp.one_lt)
     refine (totalDegree_monomial_le _ _).trans ?_
     rw [← hd, Nat.le_div_iff_mul_le hp.pos]
     refine le_trans ?_ (le_totalDegree (Finset.mem_filter.1 hm).1)
-    rw [Finsupp.degree, Finsupp.degree, Finset.sum_mul]
-    refine (Finset.sum_subset (Finsupp.support_mapRange) fun i _ hi => ?_).symm.trans_le ?_
-    · rw [Finsupp.notMem_support_iff.1 hi, zero_mul]
-    · refine Finset.sum_le_sum fun i _ => ?_
-      rw [mul_comm, ← quot_digit (p := p) m i]
-      exact Nat.le_add_right _ _
+    rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Finsupp.sum_fintype _ _ (fun _ => rfl),
+      Finset.sum_mul]
+    exact Finset.sum_le_sum fun i _ =>
+      (mul_comm _ _).trans_le ((Nat.le_add_right _ _).trans_eq (quot_digit (p := p) m i))
   have hg0 : ∀ α, g α = 0 := fun α => ih _ (hdeg α) (g α) (hg α) rfl
-  ext m
-  rw [coeff_zero]
+  refine MvPolynomial.ext _ _ fun m => ?_
+  show f.coeff m = 0
   by_contra hm
-  have hc := congrArg (coeff (quot p m)) (hg0 (digit p m))
-  rw [coeff_zero] at hc
+  have hc : (g (digit p m)).coeff (quot p m) = 0 := by
+    rw [hg0 (digit p m)]
+    rfl
   simp only [g, coeff_sum, coeff_monomial] at hc
   rw [Finset.sum_eq_single m (fun m' hm' hne => if_neg fun h =>
       hne (eq_of_quot_digit h ((Finset.mem_filter.1 hm').2.trans rfl)))
