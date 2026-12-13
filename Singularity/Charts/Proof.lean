@@ -14,6 +14,7 @@ import Singularity.Charts.Proof.BoundaryFlowLaw
 import Singularity.Charts.Proof.CoordinateBall
 import Singularity.Charts.Proof.BallLaw
 import Singularity.Charts.Proof.MvRealize
+import Singularity.Charts.Proof.MvPush
 import Singularity.Charts.Proof.BallPushProduct
 import Singularity.Charts.Proof.BallLawCoeff
 import Singularity.Charts.Proof.BallLawFamily
@@ -212,6 +213,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.CoordinateBall`: coordinate balls for the push of Statement P. A ball on the coordinates of a chart moves each coordinate additively or multiplicatively, `q(ξ_i) = ξ_i + λ_i X_i`, with coefficients in every subalgebra containing the coordinates; the étale coordinate model; the push of a base along a ball as the sum of a summable family over the multi-indices, which is unique.
 * `Singularity.Charts.Proof.BallLaw`: the law of a coordinate ball. Moving twice, by `X′` and then by `X`, is moving once by `X_i + X′_i + [ε_i] X_i X′_i`; this law keeps a Gauss tuple of small radius a Gauss tuple, and on a separable chart it holds for every element of the field, in the flat series in the doubled variables.
 * `Singularity.Charts.Proof.MvRealize`: the realization `Q_X(f) = Σ_e coeff_e ψ(f) X^e` of a map `ψ : L → L⟦X⟧` into multivariable power series at a tuple `X` (device A tuple, item T1). It is additive and multiplicative where the families are small, a `k`-algebra map on a subalgebra on which the coefficients have size at most `1` when `|X_i| ≤ m < 1`, and it moves elements by at most `m`.
+* `Singularity.Charts.Proof.MvPush`: the push `Q_X : L → Ω` along a Gauss tuple `X` of radii `r_i ≤ m < 1` (device A tuple, item T2), extending the realization from a subalgebra `R` with fraction field `L` on which the coefficients have size at most `1`. Each term is at most the sum at a Gauss tuple, so the realization is injective on `R`; the push moves `R` by at most `m` and is isometric where `|coeff_e ψ(f)| r^e ≤ |f|`.
 * `Singularity.Charts.Proof.BallPushProduct`: products of pushes along a ball. The push along a ball is multiplicative, and it extends to the fractions of `L` whose denominators a power of `h` clears; the push of `h^n c` is `Q(h)^n` times the push of the fraction `c`.
 * `Singularity.Charts.Proof.BallLawCoeff`: the coefficients of the law of a ball. The law is a polynomial with integer coefficients and no constant term, so the coefficients of a series at the law are finite integer combinations of its coefficients, and the coefficients of `q(f)` for `f ∈ R` are fractions whose denominators a power of `h` clears.
 * `Singularity.Charts.Proof.BallLawFamily`: the family of the push of a push. One small family on triples of multi-indices, built from the integer coefficients of the powers of the law, sums along one index to the terms of the push at the law and along the other to the terms of the push of the push.
