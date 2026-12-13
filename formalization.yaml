@@ -111045,6 +111045,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''1) of the plan for the proof of Statement F. For an isometric ring automorphism g of a spherically complete valued field, the value of the image under g of an integral series at z is g of its value at g^-1(z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.sup_valuation_sub_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''2) of the plan for the proof of Statement F. Let W be an integral family with constant terms 0, fixed by every member of a set H, such that every integral series fixed by H is g(W) with integral g. Over a spherically complete field, max_m |W_m(y) - W_m(x)| <= rho for points x, y of the open unit polydisc if and only if |f(y) - f(x)| <= rho for every integral series f fixed by H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_valueAt_of_comp_eq_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''2) of the plan for the proof of Statement F. If the families delta'' and delta and the automorphism tau of the closed unit polydisc satisfy delta'' o tau = tau o g(delta) for an isometric ring automorphism g, then delta''(tau(v)) = tau(g(delta(g^-1(v)))) at every point v of the open unit polydisc of a spherically complete field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.forall_valuation_sub_le_iff_of_comp_eq_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''2) of the plan for the proof of Statement F. Over a large valued field, let tau be an automorphism of the closed unit polydisc with tau(0) = a and g an isometric ring automorphism matching the sets H and H'' of automorphisms and the automorphisms c and c'' by delta'' o tau = tau o g(delta). Every integral series fixed by H moves from a to c(a) by at most rho if and only if every integral series fixed by H'' moves from 0 to c''(0) by at most rho. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.ExtendsIsometries
       kind: definition
       status: proved
