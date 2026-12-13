@@ -157,8 +157,7 @@ theorem exists_gradedTrivial_smul_eq {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAl
 instance (P : IsoPoint L) : MulAction (gradedStabilizer L P) (gradedClasses L P) where
   smul s x := ⟨(s : isometryGroup (κ := κ)) • (x : PointClass L), by
     have hs : (s : isometryGroup (κ := κ)) • gradedClasses L P = gradedClasses L P := s.2
-    rw [← hs]
-    exact Set.smul_mem_smul_set x.2⟩
+    exact hs.subset (Set.smul_mem_smul_set x.2)⟩
   one_smul x := Subtype.ext (one_smul _ (x : PointClass L))
   mul_smul s s' x := Subtype.ext (mul_smul (s : isometryGroup (κ := κ)) s' (x : PointClass L))
 
