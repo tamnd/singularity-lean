@@ -113385,3 +113385,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5b (fixed generators of the powers of the boundary on the constructed frames): if a frame fixes the powers of its boundary then so does the round frame A(theta, 1), with no condition on theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.isContractiveFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E2) of the plan for the proof of Statement F. Virtual coordinates over eta are a contractive fibre over k: constant terms eta, coefficients at most the absolute value, and constant on k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.exists_subst_eq_of_isContractiveFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E2) of the plan for the proof of Statement F. In characteristic p, with F of relative p-degree at most n over k, every contractive fibre over a subfield B, in an isometric extension Q of P and in any number of variables, is a substitution of the virtual coordinates mapped to Q by integral series without constant terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.det_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E2) of the plan for the proof of Statement F. For a separating transcendence basis y of F over k with n members, the matrix of the coefficients of X_b in the virtual coordinates of y_a has nonzero determinant: the p-basis derivations dual to y give a left inverse of its transpose. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.isUniversalFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (leaf route to ExistsFibreSystem, step E2) of the plan for the proof of Statement F. In characteristic p, with F of relative p-degree at most n over k and a separating transcendence basis y with n members, virtual coordinates are a universal fibre over k for y. The axioms are propext, Classical.choice and Quot.sound.'
