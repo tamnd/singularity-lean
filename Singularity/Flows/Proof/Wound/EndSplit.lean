@@ -28,7 +28,10 @@ norms.
 
 ## The three parts
 
-* `Singularity.Model.IntegralClassOfWound`: a wound frame gives a combination
+The three parts are open hypotheses. The first and the third are asked at the level `s < n` of a
+state frame, as `Singularity.Model.NotWoundAtEnd` is.
+
+* `Singularity.Model.IntegralClassOfWound`: a wound frame gives a separating flow or a combination
   `f = ∑_a c_a ex(h_a)` whose tangent norm is at most `1`, whose coefficients are integral, and
   which has a coefficient of absolute value `1` at a nonzero exponent.
 * `Singularity.Model.FiniteOrbitResidues`: for a group `Γ` of automorphisms of `P` that are
@@ -43,7 +46,8 @@ norms.
 ## Main result
 
 * `Singularity.Model.notWoundAtEnd_of_split`: the three parts give `NotWoundAtEnd`. If a frame is
-  wound, the first part gives `f`, the second part gives a finite set `S` for the group of
+  wound, the first part gives a separating flow, the first alternative of `NotWoundAtEnd`, or `f`;
+  in the second case the second part gives a finite set `S` for the group of
   automorphisms that are trivial on the graded ring, preserve tangent norms and fix the images of
   `t_m`, and the third part gives `z` and `g`. The automorphism `g` fixes `η(t_m)`, since
   `ex(t_m)` is the constant `η(t_m)`, so `g⁻¹` lies in the group. The value `y = f(z)` is
@@ -104,15 +108,19 @@ open Hull Polydisc PowerSeriesModel
 
 variable (k : Type u) [Field k] (p : ℕ)
 
-/-- **A nonconstant integral class** (item F33, first part). Over a perfect field `k`, at the level
-`s < n` of the state frame, a wound frame of level data of the kind `top` gives coefficients
-`c_a ∈ P` and `h_a ∈ K` such that `∑_a c_a Φ(h_a)` has tangent norm at most `1` and the
-combination `f = ∑_a c_a ex(h_a)` of the hull has integral coefficients and a coefficient of
-absolute value `1` at a nonzero exponent.
+/-- **A nonconstant integral class** (item F33, first part; an open hypothesis). Over a perfect
+field `k`, at the level `s < n` of the state frame, a wound frame of level data of the kind `top`
+gives a separating flow of `(K, v)` or coefficients `c_a ∈ P` and `h_a ∈ K` such that
+`∑_a c_a Φ(h_a)` has tangent norm at most `1` and the combination `f = ∑_a c_a ex(h_a)` of the
+hull has integral coefficients and a coefficient of absolute value `1` at a nonzero exponent.
+The separating flow is the first alternative of `Singularity.Model.NotWoundAtEnd`, so the
+hypothesis is asked only where that input is.
 
-Not vacuous: the conclusion fails for the empty combination and for every combination whose
-hull series is constant, so it says that wound frames produce a class that moves on the unit
-polydisc while staying integral. -/
+Not vacuous: the second alternative fails for the empty combination and for every combination
+whose hull series is constant, so it says that wound frames produce a class that moves on the unit
+polydisc while staying integral. The class depends on the scale of the hull: substituting `π X`
+for the hull variables, with `|π| < 1`, keeps the fields of the hull setting and leaves every
+such combination with nonconstant coefficients below `1`. -/
 def IntegralClassOfWound : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s : ℕ) (hs : s ≤ n), StateFrame k p v t s → s < n →
@@ -120,7 +128,7 @@ def IntegralClassOfWound : Prop :=
       (∀ g, w (η g) = v g) → ∀ Y : LevelData p w η t s hs .top,
         Y.T.toTangentSetting.OrthonormalPreserved →
         ∀ F : OrthonormalFlagFrame Y.T.toTangentSetting, F.IsWound →
-          ∃ (r : ℕ) (c : Fin r → P) (h : Fin r → K),
+          HasSeparatingFlow k v ∨ ∃ (r : ℕ) (c : Fin r → P) (h : Fin r → K),
             unitNorm w (∑ a, c a • Y.T.Φ (h a)) ≤ 1 ∧
             (∀ u, w (coeff u (∑ a, c a • Y.T.H.ex ⟨h a, trivial⟩)) ≤ 1) ∧
             ∃ u ≠ 0, w (coeff u (∑ a, c a • Y.T.H.ex ⟨h a, trivial⟩)) = 1
@@ -149,8 +157,9 @@ def FiniteOrbitResidues : Prop :=
         ∀ {r : ℕ} (c : Fin r → P) (h : Fin r → K), unitNorm w (∑ a, c a • Y.T.Φ (h a)) ≤ 1 →
           ∃ S : Finset P, ∀ g ∈ Γ, ∃ x ∈ S, w (∑ a, g (c a) * η (h a) - x) < 1
 
-/-- **Reachable generic points** (item F33, third part). Let `Y` be level data of the kind `top`
-at level `s` whose tangent setting preserves orthonormality, and `f` a restricted series in the
+/-- **Reachable generic points** (item F33, third part; an open hypothesis). Let `Y` be level data
+of the kind `top` at the level `s < n` of the state frame whose tangent setting preserves
+orthonormality, and `f` a restricted series in the
 `n - s` hull variables with integral coefficients and a coefficient of absolute value `1` at a
 nonzero exponent. For every finite set `S ⊆ P` there are a point `z` of the closed unit polydisc
 and an automorphism `g` of `P`, trivial on the graded ring and preserving tangent norms, with
@@ -162,8 +171,9 @@ finitely many residue classes of values; the content is that such a `z` is reach
 automorphism that also preserves tangent norms. For a constant `f` the conclusion fails as soon as
 `S` contains the constant. -/
 def ReachableGenericPoint : Prop :=
-  ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] {n : ℕ} (t : Fin n → K) (s : ℕ)
-    (hs : s ≤ n) (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0)
+  ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
+    (t : Fin n → K) (s : ℕ) (hs : s ≤ n), StateFrame k p v t s → s < n →
+    ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0)
     (η : K →ₐ[k] P) (Y : LevelData p w η t s hs .top), Y.T.toTangentSetting.OrthonormalPreserved →
     ∀ f : MvPowerSeries (Fin (n - s)) P, IsUnitRestricted w f → (∀ u, w (coeff u f) ≤ 1) →
       (∃ u ≠ 0, w (coeff u f) = 1) → ∀ S : Finset P,
@@ -197,8 +207,9 @@ finitely many residues on orbits and reachable generic points give `NotWoundAtEn
 theorem notWoundAtEnd_of_split (h₁ : IntegralClassOfWound k p) (h₂ : FiniteOrbitResidues k p)
     (h₃ : ReachableGenericPoint k p) : NotWoundAtEnd k p := by
   intro _ K _ _ _ v n t s hs hfr hsn P _ _ _ w η hη Y hD hO F
-  refine Or.inr fun hW => ?_
-  obtain ⟨r, c, h, hc, hf1, hf0⟩ := h₁ K v t s hs hfr hsn P w η hη Y hO F hW
+  refine (em F.IsWound).elim (fun hW => ?_) Or.inr
+  obtain hsep | ⟨r, c, h, hc, hf1, hf0⟩ := h₁ K v t s hs hfr hsn P w η hη Y hO F hW
+  · exact Or.inl hsep
   -- The group of automorphisms trivial on the graded ring, preserving tangent norms and fixing
   -- the images of the base members.
   let Γ : Subgroup (P ≃ₐ[k] P) :=
@@ -215,7 +226,7 @@ theorem notWoundAtEnd_of_split (h₁ : IntegralClassOfWound k p) (h₂ : FiniteO
   obtain ⟨S, hS⟩ := h₂ K v t s hs hfr P w η hη Y hD hO F hW Γ (fun _ hg => hg) c h hc
   set f := ∑ a, c a • Y.T.H.ex ⟨h a, trivial⟩ with hf
   obtain ⟨z, g, hz, hg, hgT, hval, hfar⟩ :=
-    h₃ K t s hs P w η Y hO f (isUnitRestricted_sum_smul_ex Y.T.H c _) hf1 hf0 S
+    h₃ K v t s hs hfr hsn P w η Y hO f (isUnitRestricted_sum_smul_ex Y.T.H c _) hf1 hf0 S
   -- `g` fixes the images of the base members, whose expansions are constant.
   have hfix : ∀ m : Fin s, g (η (t (Fin.castLE hs m))) = η (t (Fin.castLE hs m)) := by
     intro m
