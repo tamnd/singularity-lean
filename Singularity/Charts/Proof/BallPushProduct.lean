@@ -128,7 +128,7 @@ theorem fracPushTerm_mul {c c' : L} {n n' : ℕ} (hc : IsBallFraction R q h c n)
     rw [map_mul, coeff_mul, AddSubmonoidClass.coe_finset_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun p hp => ?_
     rw [Finset.mem_antidiagonal] at hp
-    rw [MulMemClass.coe_mul, MulMemClass.coe_mul, ← hp, map_add Finsupp.degree p.1 p.2]
+    rw [MulMemClass.coe_mul, ← hp, map_add Finsupp.degree p.1 p.2]
     ring
   simp only [fracPushTerm]
   rw [key, map_sum, Finset.sum_div, Finset.sum_mul]
