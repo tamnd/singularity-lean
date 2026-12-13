@@ -111801,3 +111801,15 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii a). Θ2 as a statement: start data give a normal action on the points of the field of the start datum, with its flows as letters, the semi-invariant u₁ / u₂, and the start family as the first coordinate of the action at s / u₀. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_radius_avoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, the window). For every r, some c in (0, 1) has c ^ n ≠ r ^ m for all n > 0 and integers m: the bad values form a countable set and (0, 1) is not countable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_pow_mul_pow_mem_Ioo
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, the window). For 0 < r, c < 1 with no positive power of c an integer power of r, every interval (ρ′, 1) contains some r ^ m c ^ n with integers m, n: the logarithms generate a dense subgroup of the reals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStartData.window
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, the window). The window: for start data of a datum D and ρ′ < 1, the field of the start datum has an element ν = u₀ ^ m u₁ ^ n with ρ′ < |ν| < 1. Axioms: propext, Classical.choice, Quot.sound.'
