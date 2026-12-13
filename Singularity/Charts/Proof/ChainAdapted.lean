@@ -67,7 +67,7 @@ theorem exists_isAdapted_sum {L' : IntermediateField k (HahnSeries ℝ κ)} {C' 
   have hσ0 : absVal σ ≠ 0 := (Valuation.ne_zero_iff _).2 hσ
   obtain ⟨t₀, ht₀, h₀⟩ : ∃ t₀ ∈ T s, absVal (a s t₀) = absVal σ := by
     by_contra hne
-    push_neg at hne
+    push Not at hne
     exact lt_irrefl _ (absVal.map_sum_lt hσ0 fun t ht =>
       lt_of_le_of_ne (hle s hs t ht) (hne t ht))
   have ha₀ : a s t₀ ≠ 0 := (Valuation.ne_zero_iff _).1 (h₀ ▸ hσ0)
@@ -101,7 +101,7 @@ theorem exists_isAdapted_of_qAdicAbs {L' : IntermediateField k (HahnSeries ℝ �
   have hsum : ∀ F : Polynomial (HahnSeries ℝ κ), F.eval x = ∑ t ∈ Finset.range (F.natDegree + 1),
       (qAdicDigit q F t).eval x * q.eval x ^ t := fun F => by
     conv_lhs => rw [sum_qAdicDigit hq hq1 F]
-    simp only [eval_finset_sum, eval_mul, eval_pow]
+    simp only [eval_finsetSum, eval_mul, eval_pow]
   obtain ⟨z', w', M, hT, had⟩ := exists_isAdapted_sum hC' Ψ (fun F => Finset.range (F.natDegree + 1))
     (fun F t => (qAdicDigit q F t).eval x * q.eval x ^ t)
     (fun F hF t ht h0 => isMonomial_mul hC'.z_ne_zero (hdig F hF t ht (left_ne_zero_of_mul h0))
@@ -183,7 +183,7 @@ theorem ChainDom.exists_isAdapted {C' : Chart k κ}
       (hQ.natDegree_pos m) (hT₁.isMonomial hC' (hmono m (min_le_left _ _))) Ψ
       (fun F hF => (hΨ' F hF).1)
       fun F hF t ht h0 => (had₁ _ (hDmem F hF t ht) h0).1
-    exact ⟨z₂, w₂, M₁ * M₂, hT₁.trans hT₂, fun F hF h0 =>
+    exact ⟨z₂, w₂, _, hT₁.trans hT₂, fun F hF h0 =>
       isAdapted_refine_refine hT₂ (had₂ F hF h0)⟩
 
 end Singularity.Charts
