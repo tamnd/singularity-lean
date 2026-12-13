@@ -31,7 +31,7 @@ The witness at `y` is the restriction of the point at `x` along `g`. A point ove
 * `Singularity.taylorRadiusAt_of_movesVisibly`: Criterion B (Lemma 14.10) for the Taylor radius relation.
 -/
 
-open AlgebraicGeometry MvPowerSeries IsLocalRing
+open AlgebraicGeometry CategoryTheory MvPowerSeries IsLocalRing
 
 universe u
 
@@ -77,7 +77,7 @@ theorem IsNormalizedBlowup.exists_stalkData [IsIntegral W] [IsNoetherian W]
       stalkIdeal 𝔞 (ρ x') = Ideal.span (Set.range z) ∧
       Function.Injective (algebraMap (W.presheaf.stalk (ρ x')) (W'.presheaf.stalk x')) ∧
       Nonempty (CriterionB.StalkData (W.presheaf.stalk (ρ x')) (W'.presheaf.stalk x') z) := by
-  letI := (ρ.stalkMap x').hom.toAlgebra
+  let := (ρ.stalkMap x').hom.toAlgebra
   obtain ⟨k, z, hz⟩ := Submodule.fg_iff_exists_fin_generating_family.1
     (IsNoetherian.noetherian (stalkIdeal 𝔞 (ρ x')))
   obtain ⟨j, -, hinj, w, h1, h2, h3⟩ := hρ.exists_stalk_data hN hW h𝔞 x' z hz.symm
@@ -99,11 +99,13 @@ theorem IsNormalizedBlowup.eq_of_liesOver [IsIntegral X] [IsNoetherian X]
   obtain ⟨c', n₂, a₂, b₂⟩ := u₂
   dsimp only at hc hn
   subst hc
-  letI := (f.stalkMap c).hom.toAlgebra
+  let := (f.stalkMap c).hom.toAlgebra
   have := hX (f c)
   have := (hf.isDomain_isIntegrallyClosed c).1
   obtain ⟨k, z, hz, hinj, ⟨D⟩⟩ := hf.exists_stalkData hN hX hΞ c
-  have hR : ∀ a, n₁ (algebraMap _ _ a) = n₂ (algebraMap _ _ a) := fun a => by
+  have hR : ∀ a : X.presheaf.stalk (f c),
+      n₁ (algebraMap _ (Y.presheaf.stalk c) a) = n₂ (algebraMap _ (Y.presheaf.stalk c) a) := by
+    intro a
     obtain ⟨hc₁, hs₁⟩ := h₁
     obtain ⟨hc₂, hs₂⟩ := h₂
     obtain ⟨U, hU, s, rfl⟩ := TopCat.Presheaf.exists_germ_eq X.presheaf a
@@ -159,7 +161,7 @@ theorem taylorRadiusAt_of_movesVisibly (p : ℕ) [IsIntegral X] [IsNoetherian X]
   have hcomp : ∀ J : X.IdealSheafData, pullbackIdealAt fW J wW.centre =
       (pullbackIdealAt fΞ J (g wW.centre)).map (g.stalkMap wW.centre).hom := fun J => by
     rw [← hgf, pullbackIdealAt_comp]
-  letI := (g.stalkMap wW.centre).hom.toAlgebra
+  let := (g.stalkMap wW.centre).hom.toAlgebra
   have := (hfΞ.isDomain_isIntegrallyClosed (g wW.centre)).1
   have := (hfW.isDomain_isIntegrallyClosed wW.centre).1
   obtain ⟨k, z, hz, hinj, ⟨D⟩⟩ :=
@@ -207,7 +209,7 @@ theorem taylorRadiusAt_of_movesVisibly (p : ℕ) [IsIntegral X] [IsNoetherian X]
   have heq : uΞ = uW.comap g := hfΞ.eq_of_liesOver hN hX hΞ huΞ
     (show uW.LiesOver (g ≫ fΞ) u by rw [hgf]; exact huW).comap_of_comp
     (hcΞ.trans (congrArg g hcW.symm)) hΞu
-  have hna := uW.isNonarchimedean
+  have hna : IsNonarchimedean uW.seminorm := fun a b => seminorm_add_le_max _ uW.le_one a b
   have hπΞ := huΞ.norm_pullbackIdealAt π
   have hπW := huW.norm_pullbackIdealAt π
   have hWW := huW.norm_pullbackIdealAt W
@@ -217,8 +219,9 @@ theorem taylorRadiusAt_of_movesVisibly (p : ℕ) [IsIntegral X] [IsNoetherian X]
   subst hcΞ hcW
   simp only [BallSupLE, TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.stalkSpecializes_refl,
     CommRingCat.id_apply, pow_one]
-  have hA : ∀ f, nΞ f = nW ((g.stalkMap wW.centre).hom f) :=
-    fun f => DFunLike.congr_fun (eq_of_heq (congr_arg_heq BethPoint.seminorm heq)) f
+  have hA : ∀ f, nΞ f = nW ((g.stalkMap wW.centre).hom f) := fun f => by
+    cases heq
+    rfl
   -- values: `|ϖ| > 0`, `|m₂| > 0`, `|z_j| = |W|_u` and `|v| |m₂| = |m₁|`
   have hϖ : 0 < nW (algebraMap _ _ (CΞ.mono ⟨a₀, h₀.1⟩)) := by
     change 0 < nW ((g.stalkMap wW.centre).hom _)
