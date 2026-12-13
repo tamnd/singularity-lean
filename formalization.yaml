@@ -11883,6 +11883,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432, checklist item PC.10a (P6, Question 11.4.9, node SG0V10110Y). P6, (frameSystemOf hk hB).sys.Thickening, from CubeThickening. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.card_le_rank_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10b (P6, Question 11.4.9, node SG0V10110Y). n monomials of a log chart with positive values whose logarithms are linearly independent over Q satisfy n <= rank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussPointOnLink.exists_logChart_mono_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10b (P6, Question 11.4.9, node SG0V10110Y). Lemma 9.3.1(ii) with one chart for all ideals: at a point w where I is good, a normalized blowup along I, a point over w and a log chart at its centre give |J|_w as the value of a monomial for every admissible J controlled by I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_logChart_card_le_rank
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10b (P6, Question 11.4.9, node SG0V10110Y). The rank count on a cube frame: stable ideals controlled by a good stable Z at z with log values independent over Q number at most the rank of a log chart at the centre over the rescaled point on a normalized blowup along Z. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.BethPoint.eq_of_forall_mem_basicOpen_iff
       kind: theorem
       status: proved
