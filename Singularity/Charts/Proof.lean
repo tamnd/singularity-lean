@@ -195,6 +195,7 @@ import Singularity.Charts.Proof.EtaleIdentity
 import Singularity.Charts.Proof.HenselSystemValues
 import Singularity.Charts.Proof.HenselExtend
 import Singularity.Charts.Proof.Presentable
+import Singularity.Charts.Proof.HenselSolution
 import Singularity.Charts.Proof.PatchSpec
 import Singularity.Charts.Proof.PatchCompose
 import Singularity.Charts.Proof.ThetaInterface
