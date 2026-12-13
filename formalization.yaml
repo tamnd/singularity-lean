@@ -111797,6 +111797,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2b, b5). Two ring homs η, φ of a field into Ω with |φ x - η x| < |η x| for x ≠ 0 differ by a graded-trivial automorphism: φ = g ∘ η. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsoPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b1). The points of a subfield L of Ω: isometric ring homs L → Ω, which need not fix the ground field k.'
+    - name: Singularity.Charts.IsNear
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b1). Two ring homs P, Q of L are near: |Q f - P f| ≤ ϑ |P f| on L for some ϑ < 1 (PointNear).'
+    - name: Singularity.Charts.IsNear.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b1). Nearness is transitive, by the ultrametric inequality; with IsNear.refl and IsNear.symm it is an equivalence relation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PointClass
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b1). The point classes of L: points up to nearness. The letters of the move system act on these.'
+    - name: Singularity.Charts.isometryGroup_smul_cls
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b1). The isometries of Ω act on point classes by composition, g • [P] = [g ∘ P]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HasSameLeadingTerms
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b2). Q has the leading terms of P: |Q f - P f| < |P f| for f ≠ 0. An equivalence relation implied by nearness.'
+    - name: Singularity.Charts.gradedClasses
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b2). The graded classes of a point P: the point classes with the leading terms of P.'
+    - name: Singularity.Charts.gradedStabilizer
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b2). The isometries of Ω mapping the graded classes of P onto themselves.'
+    - name: Singularity.Charts.gradedTrivial_subgroupOf_le_gradedStabilizer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b2). The graded-trivial automorphisms lie in the stabilizer of the graded classes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_gradedTrivial_smul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b2). The graded-trivial automorphisms act transitively on the graded classes of a point, when κ is algebraically closed of uncountable transcendence degree over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.equivariantPerms
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b2). The permutations of the graded classes of P that commute with the action of the graded-trivial automorphisms.'
+    - name: Singularity.Charts.conjPerm_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b2). Conjugation by an element of the stabilizer keeps the equivariant permutations, since the graded-trivial automorphisms are normal among the isometries. This gives the MulDistribMulAction of the stabilizer on them. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsBallPoint
       kind: definition
       status: proved
