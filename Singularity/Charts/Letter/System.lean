@@ -1,0 +1,14 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Charts.Letter.System.FlatFact
+
+/-!
+# The move system
+
+Block B3.2b of round R1 of Statement C (issue #1435): the move system on the points over a field.
+
+* `Singularity.Charts.Letter.System.FlatFact`: Fact 3 of the move system, graded-trivial moves that
+  fix the series with coefficients in a flat.
+-/
