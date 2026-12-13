@@ -118587,6 +118587,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19e), visibility descends from the generic translate: Proposition 7.16(c): if alpha moves the generic translate xi visibly relative to M1 (units of xi times members of M), it moves z visibly relative to M. CriterionB.MovesVisibly takes its boundary set inside the ring, so this statement assumes M inside z. The paper reads visibility in K and allows m outside z; every use has M a set of boundary sections, inside z. Without M inside z the ring-level form fails: an m in xi outside z with alpha(m) = m U and some U_d a unit makes alpha move xi visibly while m is not in the boundary set of z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.RingChart
+      kind: structure
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: A chart of a field given by its ring: a local subring with coordinates xi in it and flags epsilon, epsilon_i true for a monomial coordinate as in the law c_i = [epsilon_i] X_i of the coordinate ball. Axioms: propext, Quot.sound.'
+    - name: Singularity.RingChart.normalizer
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The unit of size n_i of the coordinate xi_i: xi_i if it is monomial, 1 otherwise. Axioms: propext, Quot.sound.'
+    - name: Singularity.RingChart.mono
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The monomial x^a in the monomial coordinates of a ring chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.RingChart.IsTranslation
+      kind: structure
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: beta is the coordinate translation of the chart along xi_i: constant coefficient the identity, xi_i to xi_i + n_i X, the other coordinates fixed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.blowupChartRing
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The subring R0[F/j] of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.normalizedBlowupChartRing
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The integral closure of R0[F/j] in K, the ring of the chart j of the normalized blowup of R0 along (F). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsLocalRingOfNormalizedBlowup
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The shape of (D2): z is the localization at a prime of the integral closure of R0[F/j], with j in F nonzero, and z dominates R0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.stalkRing
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The image of the local ring at x in the function field, as a local subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.MovesAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: beta moves the point w at radius r: some f at the centre and e at least 1 have |coeff_e beta(f)|_w r^e > |f|_w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsStableCentre
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: R is the image in K of the local ring at a point of a normalized blowup of the cube frame along a stable ideal, through the isomorphism of function fields, the data of blowupFrameOf. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsKeptChart
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: A chart kept by the chain of the cube frame: its ring is a stable centre, each monomial coordinate is nonzero and divides a power of the boundary at the point below, and every coordinate is semi-invariant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.DirectionData
+      kind: structure
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: Direction data at the Gauss point eta_1 = gaussExtOf w rho: a boundary section, the chart C sharp and the kept cell charts dominating the centre, coordinate translations and the genuine ones, D at least 1 and m > 0 with m D^3 < 1, and a genuine translation moving eta_1 at radius m for each cell. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.exists_coeff_of_mul_unit
       kind: theorem
       status: proved
