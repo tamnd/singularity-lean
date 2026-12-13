@@ -114,19 +114,20 @@ theorem coeff_splitVar (φ : R →+* MvPowerSeries σ R) (l : σ) (F : MvPowerSe
     · subst ha
       rw [Finsupp.erase_same, Finsupp.embDomain_of_notMem_range]
       exact fun ⟨j, hj⟩ => j.2 hj
-    · rw [Finsupp.erase_ne ha, ← Function.Embedding.subtype_apply (p := (· ≠ l)) ⟨a, ha⟩,
-        Finsupp.embDomain_apply_self, Finsupp.some_apply, Finsupp.equivMapDomain_apply,
-        Equiv.symm_symm]
+    · have h' : a = Function.Embedding.subtype (· ≠ l) ⟨a, ha⟩ := rfl
+      rw [Finsupp.erase_ne ha, h', Finsupp.embDomain_apply_self, Finsupp.some_apply,
+        Finsupp.equivMapDomain_apply, Equiv.symm_symm]
       rfl
   have hn : x none = d l := by
     rw [Finsupp.equivMapDomain_apply, Equiv.symm_symm]
     rfl
-  change coeff d (rename e ((optionEquivLeft {j // j ≠ l} R).symm _)) = _
-  rw [← hd, ← Equiv.coe_toEmbedding, coeff_embDomain_rename, ← Finsupp.optionElim_some x,
-    ← coeff_coeff_optionEquivLeft, AlgEquiv.apply_symm_apply, PowerSeries.coeff_map,
-    RingHom.comp_apply, coeff_keepVar, hn]
-  change coeff (Finsupp.embDomain _ x.some) _ = _
-  rw [hx]
+  have key := coeff_embDomain_rename (R := R) e.toEmbedding ((optionEquivLeft {j // j ≠ l} R).symm
+    (((PowerSeries.map ((dropVar l).comp φ)).comp (keepVar l)) F)) x
+  rw [hd] at key
+  refine key.trans ?_
+  rw [← Finsupp.optionElim_some x, ← coeff_coeff_optionEquivLeft, AlgEquiv.apply_symm_apply,
+    RingHom.comp_apply, PowerSeries.coeff_map, RingHom.comp_apply, coeff_keepVar, hn, ← hx]
+  exact coeff_killCompl ..
 
 theorem splitVar_C (φ : R →+* MvPowerSeries σ R) (l : σ) (r : R) :
     splitVar φ l (C r) = zeroVar l (φ r) := by
@@ -222,8 +223,8 @@ theorem le_of_forall_single (hτ : IsLogTaylorMap C b τ)
   induction hn : d.support.card using Nat.strong_induction_on generalizing d with
   | _ n ih =>
     intro f
-    obtain rfl | ⟨l, hl⟩ := d.support.eq_empty_or_nonempty
-    · rw [Finsupp.support_eq_empty.1 rfl, coeff_zero_eq_constantCoeff_apply, hτ.constantCoeff_eq,
+    obtain h0 | ⟨l, hl⟩ := d.support.eq_empty_or_nonempty
+    · rw [Finsupp.support_eq_empty.1 h0, coeff_zero_eq_constantCoeff_apply, hτ.constantCoeff_eq,
         map_zero, pow_zero, mul_one]
     · have hlt : (d.erase l).support.card < n := by
         rw [Finsupp.support_erase, ← hn]
