@@ -263,20 +263,14 @@ theorem exists_stage (h : IsLargeValuedField k w) [IsAlgClosed Q] (K : Intermedi
   obtain ⟨τL, hcomp, hiso⟩ := Charts.exists_ringHom_valuation_eq (K := K) (L := L) (M := P)
     (τK : K →+* P) w (μ.comap (algebraMap L Q)) fun c => hτK c
   have hKL : K ≤ L.restrictScalars k := fun x hx => L.algebraMap_mem ⟨x, hx⟩
+  -- `L` and its restriction of scalars to `k` have the same elements.
   let e : L ≃+* L.restrictScalars k :=
-    { toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl }
+    { Equiv.subtypeEquivRight fun _ => Iff.rfl with
+      map_add' := fun _ _ => rfl
+      map_mul' := fun _ _ => rfl }
   have hAc : IsAlgClosed (L.restrictScalars k) := IsAlgClosed.of_ringEquiv _ _ e
   let τ' : L.restrictScalars k →ₐ[k] P :=
-    { toFun := fun x => τL ⟨x.1, x.2⟩
-      map_one' := τL.map_one
-      map_mul' := fun x y => τL.map_mul ⟨x.1, x.2⟩ ⟨y.1, y.2⟩
-      map_zero' := τL.map_zero
-      map_add' := fun x y => τL.map_add ⟨x.1, x.2⟩ ⟨y.1, y.2⟩
+    { τL.comp e.symm.toRingHom with
       commutes' := fun c => (RingHom.congr_fun hcomp (algebraMap k K c)).trans (τK.commutes c) }
   refine ⟨⟨L.restrictScalars k, hAc, ?_, τ', fun x => hiso ⟨x.1, x.2⟩⟩, hKL,
     fun x => RingHom.congr_fun hcomp x⟩
