@@ -6307,6 +6307,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): conjugating a stabiliser of the span of J under T2 by carrying matrices gives a stabiliser of the span of J under T1.'
+    - name: Singularity.Wound.basisCoordPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the polynomial over kappa whose coefficients are the i-th coordinates, in a basis b of E over kappa, of the coefficients of a polynomial G over E.'
+    - name: Singularity.Wound.coeff_basisCoordPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the coefficients of the coordinate polynomial are the coordinates of the coefficients.'
+    - name: Singularity.Wound.basisCoordPoly_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the coordinate polynomial of zero is zero.'
+    - name: Singularity.Wound.basisCoordPoly_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the coordinate polynomial is additive.'
+    - name: Singularity.Wound.basisCoordPoly_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the coordinate polynomial of a finite sum is the sum of the coordinate polynomials.'
+    - name: Singularity.Wound.totalDegree_basisCoordPoly_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the coordinate polynomial has total degree at most that of the polynomial.'
+    - name: Singularity.Wound.basisCoordPoly_monomial_mul_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the coordinate polynomial of a monomial times the image of a polynomial F over kappa is the monomial of the coordinate times F.'
+    - name: Singularity.Wound.basisCoordPoly_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the coordinate polynomials of a member of the extension of an ideal I of polynomials over kappa to E lie in I.'
+    - name: Singularity.Wound.sum_smul_map_basisCoordPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: a polynomial over E is the sum of the basis vectors times the images of its coordinate polynomials.'
+    - name: Singularity.Wound.spanMap_inter_totalDegree_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: over fields, the span of the image of the members of total degree at most N of an ideal I is the set of members of total degree at most N of the extension of I.'
+    - name: Singularity.Wound.carries_inter_totalDegree_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: a matrix whose linear substitution carries the image of an ideal I under T2 into its extension under T1 carries the members of I of total degree at most N from T2 to T1; no triangularity is needed.'
     - name: Singularity.Wound.IsSeparableHom
       kind: definition
       status: proved
