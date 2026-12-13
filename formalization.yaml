@@ -109129,6 +109129,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Lemma AB, the omega-free centre, node: Statement C). Volume 10, Section 21.3, S2d: in the gap band one of the two swap orders has an omega-free centre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.axisHull_fin_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Cremona criterion, node: Statement C). Volume 10, Section 21.3, for two axes, F_0 = E(z_1)^alg, F_1 = E(z_0)^alg and E(z) = E(z_1)(z_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.witness_zero_of_delta_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Cremona criterion, node: Statement C). Volume 10, Section 21.3, witness 0 over G^alg persists over F^alg when G <= F have finite transcendence degree and delta(F^alg / G^alg) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isHenselFrame_of_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Lemma AB, the Cremona criterion, node: Statement C). Volume 10, Section 21.3, Lemma Cr, the Cremona criterion: for two hull independent axes z with z_0 non-tight, if E(v, t) = E(z) and t is of transcendental type over E (t not in E^alg, of witness 0 over E^alg), then (v, t) is a Hensel frame of z. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsTaylorAt
       kind: definition
       status: proved
