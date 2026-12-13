@@ -128,9 +128,12 @@ theorem absVal_sub_coord_le (ht : IsFlowTranslate L α S v c Z π π')
   have hmem : ∀ e, v ^ e * seriesCoeff L α e (z i) ∈ S := fun e => by
     rw [← div_mul_cancel₀ (v ^ e * seriesCoeff L α e (z i)) hz0]
     exact S.mul_mem (hint_z e) hz
-  have hsplit : ∀ e, (⟨_, hmem e⟩ : S) = ⟨_, hint_z e⟩ * ⟨z i, hz⟩ := fun e =>
-    Subtype.ext (div_mul_cancel₀ _ hz0).symm
-  refine ht.absVal_sub_le_of_terms hα0 hzL (fun e => ⟨_, hmem e⟩) (fun _ => rfl) fun e he => ?_
+  have hsplit : ∀ e, (⟨_, hmem e⟩ : S) = ⟨_, hint_z e⟩ * ⟨z i, hz⟩ := fun e => by
+    ext
+    rw [Subring.coe_mul]
+    exact (div_mul_cancel₀ _ hz0).symm
+  refine ht.absVal_sub_le_of_terms (f := ⟨z i, hz⟩) (M := absVal c * absVal (z i)) hα0 hzL
+    (fun e => ⟨_, hmem e⟩) (fun _ => rfl) fun e he => ?_
   show absVal (π ⟨_, hmem e⟩ * c ^ e) ≤ absVal c * absVal (z i)
   rw [hsplit e, map_mul, map_mul, map_mul, map_pow, hπ.absVal_map_coord i hz]
   calc absVal (π ⟨_, hint_z e⟩) * absVal (z i) * absVal c ^ e
