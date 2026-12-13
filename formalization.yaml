@@ -115098,7 +115098,7 @@ status:
     - name: Singularity.Charts.OuterTowerθ
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer tower of formulas H: a monomial chart C″ above H.C′, an adapted ν with |ν| < 1 and ρ|ν| < 1, a Gauss tuple τ of radius ρ|ν| standing for ν s, and outer patches at the outer tuples whose good sets cover 1 < max|s_i| ≤ ρ and specialize. The outer values are ball points over ball points, satisfy E1 against H across the seam |s| = 1, lie in the closure of L(a)(s), and are one Laurent series at Gauss tuples of radius in (1, ρ] and on the region of each outer patch. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). The outer tower of formulas H: a monomial chart C″ above H.C′, an adapted ν with |ν| < 1 and ρ|ν| < 1, Gauss tuples τ₁ and τ of radius |ν| and ρ|ν| standing for ν s at the inner and outer edges, and outer patches at the outer tuples of τ₁, with denominators that are units at both edges, whose good sets cover 1 < max|s_i| ≤ ρ and specialize. The outer values are ball points over ball points, satisfy E1 against H across the seam |s| = 1, lie in the closure of L(a)(s), and are one Laurent series at Gauss tuples of radius in (1, ρ] and on the region of each outer patch. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.OuterExtension
       kind: definition
       status: proved
