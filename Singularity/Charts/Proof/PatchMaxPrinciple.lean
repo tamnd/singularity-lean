@@ -51,8 +51,7 @@ noncomputable def evalR (τ : Fin e → HahnSeries ℝ κ) (δ : MvPolynomial (F
 theorem map_evalR (ψ : patchRing S τ δ →+* HahnSeries ℝ κ) (p : MvPolynomial (Fin e) S) :
     ψ (evalR τ δ p) = MvPolynomial.eval₂ (ψ.comp (Subring.inclusion patchRing.left_le))
       (fun i => ψ ⟨τ i, patchRing.τ_mem i⟩) p :=
-  RingHom.congr_fun (MvPolynomial.comp_eval₂Hom (Subring.inclusion patchRing.left_le)
-    (fun i => (⟨τ i, patchRing.τ_mem i⟩ : patchRing S τ δ)) ψ) p
+  by rw [evalR, MvPolynomial.coe_eval₂Hom]; exact MvPolynomial.eval₂_comp_left ψ _ _ p
 
 /-- In `Ω`, `evalR τ δ p` is `p(τ)`. -/
 theorem coe_evalR (p : MvPolynomial (Fin e) S) :
@@ -90,7 +89,8 @@ variable {F : IntermediateField k (HahnSeries ℝ κ)}
 
 /-- `|τ_i| = r_i` for a Gauss tuple. -/
 theorem absVal_tau (hτ : IsGaussTuple F τ r) (i : Fin e) : absVal (τ i) = r i := by
-  simpa [MvPolynomial.support_X, Finsupp.prod_single_index] using hτ (MvPolynomial.X i)
+  simpa [MvPolynomial.support_X, Finsupp.prod_single_index, Finsupp.single_apply, pow_ite,
+    Finset.prod_ite_eq, Finset.prod_ite_eq'] using hτ (MvPolynomial.X i)
 
 /-- The patch ring lies in `𝒪` when `S` does and `r ≤ 1`. -/
 theorem patchRing_le_integer (hS : S ≤ (absVal (κ := κ)).integer) (hτ : IsGaussTuple F τ r)
@@ -106,7 +106,7 @@ def IsAdm (r : Fin e → ℝ≥0) (ρ : ℝ≥0) (σ : patchRing S τ δ →+* H
 
 theorem IsAdm.mono {ρ ρ' : ℝ≥0} (hρ : ρ ≤ ρ') {σ : patchRing S τ δ →+* HahnSeries ℝ κ}
     (h : IsAdm r ρ σ) : IsAdm r ρ' σ :=
-  ⟨h.1, h.2.1, fun i => (h.2.2 i).trans (mul_le_mul_right' hρ _)⟩
+  ⟨h.1, h.2.1, fun i => (h.2.2 i).trans (mul_le_mul' hρ le_rfl)⟩
 
 /-- The inclusion of the patch ring is admissible of every radius `ρ ≥ 1`. -/
 theorem isAdm_subtype (hS : S ≤ (absVal (κ := κ)).integer) (hτ : IsGaussTuple F τ r)
@@ -142,14 +142,13 @@ theorem absVal_map_evalR_le (hSF : (S : Set (HahnSeries ℝ κ)) ⊆ F) (hτ : I
     rw [hG]
     refine le_trans (le_of_eq ?_) (Finset.le_sup (f := fun d =>
       absVal (((p.map (toField hSF)).coeff d : F) : Ω) * d.prod fun i e => r i ^ e) hd)
-    beta_reduce
     rw [MvPolynomial.coeff_map, Finsupp.prod_pow]
     rfl
   rw [map_mul, map_prod]
   calc absVal ((ψ.comp (Subring.inclusion patchRing.left_le)) (p.coeff d)) *
         ∏ i, absVal (ψ ⟨τ i, patchRing.τ_mem i⟩ ^ d i)
       ≤ absVal (p.coeff d : Ω) * ∏ i, (ρ * r i) ^ d i := by
-        refine mul_le_mul' (hψ.2.1 (p.coeff d)) (Finset.prod_le_prod (fun _ _ => zero_le) fun i _ => ?_)
+        refine mul_le_mul' (hψ.2.1 (p.coeff d)) (Finset.prod_le_prod fun i _ => ?_)
         rw [map_pow]
         exact pow_le_pow_left' (hψ.2.2 i) _
     _ = ρ ^ (∑ i, d i) * (absVal (p.coeff d : Ω) * ∏ i, r i ^ d i) := by
@@ -266,7 +265,8 @@ theorem exists_one_lt_pow_mul_lt {a b : ℝ≥0} (hab : a < b) (N : ℕ) :
   have h1 : ∀ᶠ ρ in 𝓝 (1 : ℝ≥0), ρ ^ N * a < b :=
     hc.continuousAt.eventually_lt continuousAt_const (by simpa using hab)
   obtain ⟨ρ, hρ, h1ρ⟩ :=
-    ((nhdsWithin_le_nhds (s := Set.Ioi (1 : ℝ≥0)) h1).and self_mem_nhdsWithin).exists
+    ((h1.filter_mono (nhdsWithin_le_nhds (s := Set.Ioi (1 : ℝ≥0)))).and
+      (self_mem_nhdsWithin : Set.Ioi (1 : ℝ≥0) ∈ 𝓝[Set.Ioi 1] 1)).exists
   exact ⟨ρ, h1ρ, hρ⟩
 
 /-- The **uniform bound**: if `y` is uniformly approximated and `|y| < c`, then there are `c' < c` and `ρ > 1` with `|σ y| ≤ c'` for every admissible `σ` of radius `ρ`. -/
@@ -280,9 +280,9 @@ theorem exists_forall_absVal_map_le (hS : S ≤ (absVal (κ := κ)).integer)
   obtain ⟨q, hq, ρ₁, hρ₁, hyq⟩ := hy ε (zero_le.trans_lt hyε)
   obtain ⟨N, hN⟩ := exists_absVal_map_le_of_mem_fracRing hSF hτ hδ hq
   have hqε : absVal (q : Ω) ≤ ε := by
-    have h : absVal ((y : Ω) - q) ≤ ε := hyq _ (isAdm_subtype hS hτ hr hρ₁.le)
-    calc absVal (q : Ω) = absVal ((y : Ω) - ((y : Ω) - q)) := by rw [sub_sub_cancel]
-      _ ≤ max (absVal (y : Ω)) (absVal ((y : Ω) - q)) := Valuation.map_sub _ _ _
+    have h : absVal ((y : Ω) - (q : Ω)) ≤ ε := hyq _ (isAdm_subtype hS hτ hr hρ₁.le)
+    calc absVal (q : Ω) = absVal ((y : Ω) - ((y : Ω) - (q : Ω))) := by rw [sub_sub_cancel]
+      _ ≤ max (absVal (y : Ω)) (absVal ((y : Ω) - (q : Ω))) := Valuation.map_sub _ _ _
       _ ≤ ε := max_le hyε.le h
   obtain ⟨ρ₂, hρ₂, hρ₂c⟩ := exists_one_lt_pow_mul_lt hεc N
   refine ⟨ρ₂ ^ N * ε, hρ₂c, min ρ₁ ρ₂, lt_min hρ₁ hρ₂, fun ψ hψ => ?_⟩
