@@ -118574,7 +118574,7 @@ status:
     - name: Singularity.Charts.HenselianFormθ
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Exact Henselian formulas of a normal action Θ: patches gen j from H(C, a) into the patch ring of δ_j over H(C′, a) at a Gauss tuple τ, with patch 0 the inclusion, good sets that cover the closed unit polydisc over local contractions, specializations on good patches, and agreement with Θ up to ϑ over isometric points. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Exact Henselian formulas of a normal action Θ: patches gen j from H(C, a) into the patch ring of δ_j over H(C′, a) at a Gauss tuple τ, with patch 0 the inclusion, good sets that cover the closed unit polydisc over local contractions, specializations on good patches, and agreement with Θ up to ϑ over isometric points; the normalizer ν₀ is a monomial of the chart C′. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.HenselianFormθ.good
       kind: definition
       status: proved
@@ -118594,7 +118594,7 @@ status:
     - name: Singularity.Charts.ChartTowerθ
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). A chart tower of a normal action Θ: an evaluation of H(C, a) over each local contraction π of H(C′, a) and each parameter of norm at most ρ, with 1 < ρ, given on the closed unit polydisc, when |π(ν₀)| ≤ |ν₀|, by a good patch and its specialization; a ball point over ball points, exact at s = 0, with E1 up to one constant below 1, and values in the closure of L(a)(s). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). A chart tower of a normal action Θ: an evaluation of H(C, a) over each local contraction π of H(C′, a) and each parameter of norm at most ρ, with 1 < ρ, given on the closed unit polydisc, when |π(ν₀)| ≤ |ν₀|, by a good patch and its specialization; a ball point over ball points, near π at s = 0 over isometric π, with E1 in the Close form on the chart of L at one scale ϑ′ below the fourth power of a log Jacobian bound, and values in the closure of L(a)(s). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.ChartTowerθ.shrink
       kind: definition
       status: proved
@@ -118715,14 +118715,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). For a Gauss tuple a of radius 1 over L, the values of L(a) and of L span the same rational subspace. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_eq_of_sub_le_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Z(W), route Θ). An element of the Hahn field within θ|y| of y, for some θ < 1, has the absolute value of y. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.ChartTowerθ.HasExpansion
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). A chart tower has expansions when each element f of the Henselian chart ring has coefficients b_n in the closure of L(a), with b_0 = f, whose finite sums b_n s^n converge to the tower value at s for every s in the polydisc of radius ρ. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). A chart tower has expansions when each element f of the Henselian chart ring has coefficients b_n in the closure of L(a), with b_0 within θ|f| of f for some θ < 1, whose finite sums b_n s^n converge to the tower value at s for every s in the polydisc of radius ρ. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.ChartTowerθ.absVal_eval_of_hasExpansion
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). For a chart tower with expansions and a Gauss tuple s of common radius t ≤ ρ over L(a), every term of the expansion of f is at most the tower value at s, and a nonzero tower value has the absolute value of one of the terms. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). For a chart tower with expansions and a Gauss tuple s of common radius t ≤ ρ over L(a), every term of the expansion of f is at most the tower value at s, a nonzero tower value has the absolute value of one of the terms, and the constant term has the absolute value of f. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.ChartTowerθ.order_eval_not_mem_span
       kind: theorem
       status: proved
@@ -120270,7 +120274,7 @@ status:
     - name: Singularity.Charts.IsAxisCommuting
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item B1 of commAxis, route Θ). The letters commute with the action up to the axis: for every letter g, θm < 1 and tuple a'' relatively θm-near a, if g moves the henselization of L(a) by at most θm, then moving an a-compatible point Q and Θ Q s by g to Q₁ and Q₂ gives Θ Q₁ s and Q₂ near up to max ϑ'' θm, for |s| ≤ 1. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item B1 of commAxis, route Θ). The letters commute with the action up to the axis: for every letter g, θm < 1 and tuple a'' relatively θm-near a, if g moves the henselization of L(a) by at most θm, then moving an a-compatible point Q and Θ Q s by g to Q₁ and Q₂ gives Θ Q₁ s and Q₂ near with a constant below 1 for each pair, for |s| ≤ 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.prod_single_zpow
       kind: theorem
       status: proved
@@ -120343,10 +120347,22 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii a). A twist system in 2e variables: additive p-polynomials with coefficients in E, whose linear part is the identity in the second half of the variables and has a determinant of absolute value 1 in the first half. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsLogJacLowerBound
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item U, the Close-form ruling). ε bounds the log Jacobians of a chart σ of L from below: for every finite set of non-zero elements of L some monomial chart of L dominates σ, has them as adapted monomials, and has log Jacobian of absolute value at least ε over σ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCloseScale
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item U, the Close-form ruling). The scale of the Close form: C is a regular local chart of L and θ < ε^4 for a lower bound ε in (0, 1] of its log Jacobians. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCloseOn
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item U, the Close-form ruling). Two maps on a ring in the Hahn field are θ-close on a chart C: they differ by at most some θu < 1 on the ring of C and by at most θ |n_l| on each coordinate ξ_l. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsNormalActionθ
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Lemma L1 in the correspondence form: an action Θ with inverse Θi on the points of L by e parameters, up to ϑ-nearness, near the identity at 0, fixing k, graded trivial on the unit polydisc, with values in the closure of L(a)(s), fixing a semi-invariant w, and normalized by every letter along the zeros of a twist system; equivariance and graded triviality are for automorphisms that fix a (item Θ0-ii, the a-compatible amendment), and equivariance also asks them to fix k (item K1-low, the ground-fixing amendment); at one parameter of the unit polydisc the inclusion is moved by relative amounts arbitrarily close to 1, and only the inclusion is assumed to move (item K1-low, the qualitative nontriviality amendment); nearby parameters, near identity flows and letters move each non-zero value by less than its absolute value (item Θ0-ii, the strict-closeness amendment). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Lemma L1 in the correspondence form: an action Θ with inverse Θi on the points of L by e parameters, with the inverse and the action law in the Close form at the scale ϑ on a chart of L (item U, the Close-form ruling), equivariant up to ϑ-nearness, near the identity at 0 with a constant below 1 for each point, fixing k, graded trivial on the unit polydisc, with values in the closure of L(a)(s), fixing a semi-invariant w, and normalized by every letter along the zeros of a twist system; equivariance and graded triviality are for automorphisms that fix a (item Θ0-ii, the a-compatible amendment), and equivariance also asks them to fix k (item K1-low, the ground-fixing amendment); at one parameter of the unit polydisc the inclusion is moved by relative amounts arbitrarily close to 1, and only the inclusion is assumed to move (item K1-low, the qualitative nontriviality amendment); nearby parameters, near identity flows and letters move each non-zero value by less than its absolute value (item Θ0-ii, the strict-closeness amendment). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.NormalActionStep
       kind: definition
       status: proved
