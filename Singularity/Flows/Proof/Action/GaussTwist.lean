@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Action.GaussRelations
+import Singularity.Flows.Proof.Action.Rigidity
 import Singularity.Flows.Proof.Wound.Levels
 
 /-!
@@ -47,7 +48,7 @@ universe u
 
 namespace Singularity
 
-open Polydisc
+open Polydisc Hull
 
 namespace Wound
 
@@ -111,7 +112,7 @@ theorem exists_lift_of_mem_reducedRelations {F : OrthonormalFlagFrame T}
   set B := (MvPolynomial.map (IsLocalRing.residue _) G).support
   let G1 := ∑ β ∈ B, MvPolynomial.monomial β (G.coeff β)
   have hc : ∀ β, G1.coeff β = if β ∈ B then G.coeff β else 0 := fun β => by
-    simp only [G1, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq,
+    simp only [G1, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial,
       Finset.sum_ite_eq']
   have hmap : MvPolynomial.map (IsLocalRing.residue _) G1 =
       MvPolynomial.map (IsLocalRing.residue _) G := by
@@ -119,24 +120,25 @@ theorem exists_lift_of_mem_reducedRelations {F : OrthonormalFlagFrame T}
     rw [MvPolynomial.coeff_map, hc]
     split_ifs with hβ
     · rw [MvPolynomial.coeff_map]
-    · rw [map_zero, ← MvPolynomial.coeff_map]
+    · rw [map_zero]
       exact (MvPolynomial.notMem_support_iff.1 hβ).symm
   refine ⟨G1, (MvPolynomial.totalDegree_le_of_support_subset fun β hβ => ?_).trans hdeg, ?_,
     hmap⟩
   · by_contra hB
-    rw [MvPolynomial.mem_support_iff, hc, ite_eq_right hB] at hβ
-    exact hβ rfl
+    rw [MvPolynomial.mem_support_iff, hc] at hβ
+    exact hβ (if_neg hB)
   have hprod : ∀ β : Fin F.M →₀ ℕ, w (∏ a, flagVec F.A η F.h a ^ β a) ≤ 1 := fun β => by
     rw [map_prod]
-    exact Finset.prod_le_one (fun _ _ => zero_le _)
-      fun a _ => by rw [map_pow]; exact pow_le_one₀ (zero_le _) (F.valuation_le_one a)
+    exact Finset.prod_le_one (fun _ _ => zero_le)
+      fun a _ => by rw [map_pow]; exact pow_le_one₀ zero_le (F.valuation_le_one a)
   have hlt' : w (F.evalVec (G - G1)) < 1 := by
     rw [evalVec, MvPolynomial.eval₂_eq']
     refine Valuation.map_sum_lt _ one_ne_zero fun β _ => ?_
     have hres : IsLocalRing.residue _ ((G - G1).coeff β) = 0 := by
-      rw [← MvPolynomial.coeff_map, map_sub, hmap, sub_self, MvPolynomial.coeff_zero]
+      rw [← MvPolynomial.coeff_map, map_sub, hmap, sub_self]
+      simp
     rw [map_mul]
-    exact (mul_le_of_le_one_right (zero_le _) (hprod β)).trans_lt
+    exact (mul_le_of_le_one_right zero_le (hprod β)).trans_lt
       ((Valuation.mem_maximalIdeal_iff).1 ((IsLocalRing.residue_eq_zero_iff _).1 hres))
   have heq : F.evalVec G1 = F.evalVec G - F.evalVec (G - G1) := by
     simp only [evalVec, MvPolynomial.eval₂_sub, sub_sub_cancel]
@@ -178,7 +180,7 @@ theorem exists_gaussResidue (hP₀ : T.P₀ ≤ S.P₀) {h : S.P ≃ₐ[k] S.P}
       (Θ : Matrix (Fin F.M) (Fin F.M) (MvPowerSeries (Fin S.j) (LargeField.ResidueField S.w))),
       (∀ e, constantCoeff (T₁ e) =
         LargeField.resMap T.K'.subtype (LargeField.valuation_subtype_apply S.w T.K') e) ∧
-      (∀ i, T₁ (LargeField.res (S.w.comap T.K'.subtype) ⟨S.u i, hK' ▸ (S.u i).2⟩) =
+      (∀ i, T₁ (LargeField.res (S.w.comap T.K'.subtype) ⟨S.u i, by rw [hK']; exact (S.u i).2⟩) =
         C (LargeField.res S.w (S.u i)) + X i) ∧
       (∀ f, constantCoeff (σR f) = LargeField.resMap (h : S.P →+* S.P) hh.1 (constantCoeff f)) ∧
       Θ.IsLowerTriangular ∧ (∀ a, Θ a a = C (LargeField.res S.w (h (F.A a a) / F.A a a))) ∧
