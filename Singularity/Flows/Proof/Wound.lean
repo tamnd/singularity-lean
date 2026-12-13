@@ -32,6 +32,7 @@ import Singularity.Flows.Proof.Wound.NormalForm
 import Singularity.Flows.Proof.Wound.PthRootChart
 import Singularity.Flows.Proof.Wound.ReducedCoeff
 import Singularity.Flows.Proof.Wound.Sections
+import Singularity.Flows.Proof.Wound.SeparableHom
 import Singularity.Flows.Proof.Wound.SpanEquations
 import Singularity.Flows.Proof.Wound.Splitting
 import Singularity.Flows.Proof.Wound.SplittingCore
@@ -55,4 +56,6 @@ The partial fractions over the residue classes of the closed unit disc used for 
 The flow of a line flow from a point of the open unit polydisc, and the truncations in each variable with cleared denominators with their values and their distance to the value of the series, used for the removal of the poles in (O'), are in `Proof/Wound/FlowPoint.lean`. The solutions on an annulus near a unit Gauss point, obtained from the cleared truncations by continuity of the Gauss norm in the radius and Newton's method at a generic point of a circle, are in `Proof/Wound/AnnulusNewton.lean`.
 
 The matrix calculus of the canonical subgroup of item F41 (S9), with bands and levels of unipotent matrices, the key order on positions and the spans carried by linear substitutions, is in `Proof/Wound/Levels.lean`.
+
+The separable ring maps of fields used to compare the canonical subgroup of item F41 (S9) across extensions of the residue field, with the separable algebraic and surjective cases and the infinitude of separably closed fields, are in `Proof/Wound/SeparableHom.lean`.
 -/
