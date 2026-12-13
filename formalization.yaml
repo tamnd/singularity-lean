@@ -101642,6 +101642,86 @@ status:
       kind: statement
       status: open
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, proved in a later file of the block, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean.'
+    - name: Singularity.Charts.Letter.map_additivePolyEval_of_forall_coeff
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a ring endomorphism of `κ` fixing every coefficient of `a` commutes with evaluation of the p-polynomial with coefficient list `a`. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.finite_range_coeff
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the coefficients of a polynomial form a finite set. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.CoeffsMem.apply_additivePolyEval
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): an automorphism of `κ` over `L` fixing a set `B` that holds the coefficients of `a` commutes with evaluation of the p-polynomial with coefficient list `a`. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.map_characterEval_of_coeffsMem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): an automorphism of `κ` over `L` fixing a set `B` that holds the coefficients of a character commutes with the character. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.charAnnihilator
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the characters vanishing on a set of vectors, a `κ`-submodule of the coefficient lists. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_charAnnihilator
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a character lies in the annihilator of a set of vectors when it vanishes at each of them. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.charAnnihilator_anti
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the annihilator of a larger set of vectors is smaller. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eq_zero_of_forall_characterEval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an infinite field and for `p` prime, a character that vanishes at every vector is zero. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_ext
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an infinite field and for `p` prime, a character is determined by its values. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.charAnnihilator_univ
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an infinite field and for `p` prime, the annihilator of all vectors is zero. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyMatrixAddHom
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the additive map of a matrix `Φ` of p-polynomials in characteristic `p`: coordinate `j` of the image of `z` is the character `Φ j` at `z`. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyMatrixAddHom_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): coordinate `j` of the additive map of a matrix `Φ` at `z` is the character `Φ j` at `z`. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyMatrixHom
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the homomorphism of vector groups `Multiplicative (ι → κ) →* Multiplicative (ι'' → κ)` of a matrix of p-polynomials in characteristic `p`. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.toAdd_additivePolyMatrixHom
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): coordinate `j` of the homomorphism of a matrix `Φ` at `z` is the character `Φ j` at `z`. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_additivePolyMatrixAddHom
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a character after the map of a matrix `Φ` is the character whose coordinate `i` is the sum over `j` of the composites of `χ j` with `Φ j i`. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyMatrixHom_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the homomorphism of a matrix of p-polynomials commutes with the automorphisms fixing a set that holds its coefficients. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isConnectedSubgroup_range_additivePolyMatrixHom
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): when `κ` is algebraically closed of infinite rank over `L`, the range of the homomorphism of a matrix of p-polynomials is connected. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_additivePolyToPoly_eq_of_eval_add
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an infinite field of characteristic `p`, a polynomial that is additive as a function is the polynomial of a coefficient list. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_additivePolyEval_of_eval_add
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an infinite field of characteristic `p`, a polynomial that is additive as a function has the values of a p-polynomial. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_characterEval_of_eval_add
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an infinite field of characteristic `p`, a polynomial in the coordinates that is additive as a function of the vector has the values of a character. In Singularity/Charts/Letter/Additive/Character.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.finite_support_coeff
       kind: theorem
       status: proved
