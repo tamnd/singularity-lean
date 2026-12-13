@@ -84,7 +84,7 @@ theorem gaussTaylorK'_res (S : CurveSetting k p v) {L : Subfield S.P} (hL : L = 
     S.gaussTaylorK' hL (LargeField.res (S.w.comap L.subtype) x) =
       LargeField.gaussReduce S.w (S.taylorK' (Subfield.inclusion hL.le x)) :=
   LargeField.gaussTaylor_res (S.taylorK'.comp (Subfield.inclusion hL.le))
-    (fun x u => S.valuation_coeff_taylorK'_le _ u) hx
+    (fun _ u => S.valuation_coeff_taylorK'_le _ u) hx
 
 end CurveSetting
 
@@ -133,8 +133,10 @@ theorem exists_orthonormal_coords {ι : Type*} (B : Finset ι) {x : ι → S.P}
   set c : ι → Fin r → S.P := fun β s => ∑ l, (f β (U.equivFin.symm l) : S.P) * c₀ l s
   have hc : ∀ β s, c β s ∈ S.K' := fun β s => sum_mem fun l _ => mul_mem (f β _).2 (hc₀ l s)
   have key : ∀ β ∈ B, x β = ∑ s, c β s * z s := fun β hβ => by
-    rw [← hf β hβ, Finsupp.sum_of_support_subset _ (Finset.subset_biUnion_of_mem _ hβ) _
-      fun _ _ => zero_smul _ _, ← Finset.sum_coe_sort U, ← Equiv.sum_comp U.equivFin.symm]
+    rw [← hf β hβ, Finsupp.sum_of_support_subset (f β)
+      (Finset.subset_biUnion_of_mem (fun β => (f β).support) hβ)
+      (fun g a => a • S.η g) fun _ _ => zero_smul _ _, ← Finset.sum_coe_sort U,
+      ← Equiv.sum_comp U.equivFin.symm]
     simp only [c, Finset.sum_mul, mul_assoc]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun l _ => ?_
@@ -142,6 +144,7 @@ theorem exists_orthonormal_coords {ι : Type*} (B : Finset ι) {x : ι → S.P}
     rfl
   refine ⟨r, z, fun β s => if β ∈ B then c β s else 0, hz1, fun β s => ?_,
     fun β hβ => by simp only [ite_eq_left hβ]; exact key β hβ, horth⟩
+  dsimp only
   split_ifs with hβ
   · exact ⟨hc β s, (horth (c β) (hc β) s).trans (by rw [← key β hβ]; exact hx1 β hβ)⟩
   · exact ⟨zero_mem _, by simp⟩
@@ -168,7 +171,7 @@ theorem mem_spanMap_reducedRelations {y : Fin F.M → S.A}
     (hQ : ∀ β, HasIntegralCoeffs S.w (Q.coeff β)) (hdeg : Q.totalDegree ≤ F.N)
     (hlt : unitNorm S.w
       (∑ β ∈ Q.support, subst G.base (Q.coeff β) * G.taylor (∏ a, y a ^ β a)) < 1)
-    {Qb : MvPolynomial (Fin F.M) (LargeField.ResidueField S.w)}
+    {Qb : MvPolynomial (Fin F.M) (MvPowerSeries (Fin S.j) (LargeField.ResidueField S.w))}
     (hQb : ∀ β, Qb.coeff β = LargeField.gaussReduce S.w (Q.coeff β)) :
     Qb ∈ Wound.spanMap (S.gaussTaylorK' hK') F.reducedRelations := by
   classical
@@ -183,8 +186,8 @@ theorem mem_spanMap_reducedRelations {y : Fin F.M → S.A}
     (fun β _ => prod_pow_mem_span_eta (fun a => hy a ▸ flagVec_mem_span hK' F a) β)
     fun β _ => by
       rw [map_prod]
-      exact Finset.prod_le_one (fun _ _ => zero_le _)
-        fun a _ => by rw [map_pow]; exact pow_le_one₀ (zero_le _) (hy1 a)
+      exact Finset.prod_le_one₀ (fun _ _ => zero_le)
+        fun a _ => by rw [map_pow]; exact pow_le_one₀ (zero_le) (hy1 a)
   let cK : (Fin F.M →₀ ℕ) → Fin r → S.K' := fun β s => ⟨c β s, (hcK β s).1⟩
   have hcT : ∀ β s, c β s ∈ T.K' := fun β s => hK' ▸ (hcK β s).1
   let cb : (Fin F.M →₀ ℕ) → Fin r → LargeField.ResidueField (S.w.comap T.K'.subtype) :=
@@ -206,7 +209,7 @@ theorem mem_spanMap_reducedRelations {y : Fin F.M → S.A}
     refine Finset.sum_congr rfl fun β hβ => ?_
     rw [hmono β hβ, map_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun s _ => ?_
-    rw [map_mul, G.taylor_K', hSb, mul_assoc]
+    rw [map_mul, G.taylor_K', hSb, mul_assoc, hSb]
   have hker : ∀ s, ∑ β ∈ B, Qb.coeff β * S.gaussTaylorK' hK' (cb β s) = 0 := fun s => by
     have h0 := LargeField.gaussReduce_eq_zero (hΨi s)
       ((G.orthonormal r z hz1 horth Ψ (fun s => (hΨi s).isUnitBounded) s).trans_lt
@@ -226,20 +229,22 @@ theorem mem_spanMap_reducedRelations {y : Fin F.M → S.A}
   refine Submodule.span_mono (Set.image_mono ?_)
     (Wound.mem_spanMap_coeffKernel (S.gaussTaylorK' hK') cb hQbB hker)
   rintro Gb ⟨hGB, hGc⟩
-  refine ⟨(MvPolynomial.totalDegree_le_of_support_subset hGB).trans hdeg, ?_⟩
+  refine ⟨(show Gb.totalDegree ≤ Q.totalDegree from Finset.sup_mono hGB).trans hdeg, ?_⟩
   set O := (S.w.comap T.K'.subtype).valuationSubring
   have hsurj := IsLocalRing.residue_surjective (R := O)
   let lift := Function.surjInv hsurj
+  have hlift : ∀ b, IsLocalRing.residue O (lift b) = b := Function.surjInv_eq hsurj
   refine ⟨∑ β ∈ B, MvPolynomial.monomial β (lift (Gb.coeff β)), ?_, ?_⟩
   · have hcO : ∀ β s, (⟨c β s, hcT β s⟩ : T.K') ∈ O := fun β s => (hcK β s).2
     let d : Fin r → O := fun s => ∑ β ∈ B, lift (Gb.coeff β) * ⟨⟨c β s, hcT β s⟩, hcO β s⟩
     have hd : ∀ s, S.w ((d s : T.K') : S.P) < 1 := fun s => by
       have hres : IsLocalRing.residue O (d s) = 0 := by
-        simp only [d, map_sum, map_mul, Function.surjInv_eq hsurj]
+        simp only [d, map_sum, map_mul, hlift]
         rw [← hGc s]
-        refine Finset.sum_congr rfl fun β _ => ?_
-        rw [LargeField.res_of_le_one (hcK β s).2]
-      exact (Valuation.mem_maximalIdeal_iff).1 ((IsLocalRing.residue_eq_zero_iff _).1 hres)
+        refine Finset.sum_congr rfl fun β _ => congrArg (Gb.coeff β * ·) ?_
+        exact (LargeField.res_of_le_one (v := S.w.comap T.K'.subtype)
+          (x := ⟨c β s, hcT β s⟩) (hcK β s).2).symm
+      exact (Valuation.mem_maximalIdeal_iff _ _).1 ((IsLocalRing.residue_eq_zero_iff _).1 hres)
     have heval : F.evalVec (∑ β ∈ B, MvPolynomial.monomial β (lift (Gb.coeff β))) =
         ∑ s, ((d s : T.K') : S.P) * z s := by
       simp only [Hull.OrthonormalFlagFrame.evalVec, MvPolynomial.eval₂_sum,
@@ -253,12 +258,15 @@ theorem mem_spanMap_reducedRelations {y : Fin F.M → S.A}
     rw [heval]
     exact Valuation.map_sum_lt _ one_ne_zero fun s _ => by
       rw [map_mul]
-      exact (mul_le_of_le_one_right (zero_le _) (hz1 s)).trans_lt (hd s)
+      exact (mul_le_of_le_one_right (zero_le) (hz1 s)).trans_lt (hd s)
   · rw [map_sum]
-    simp only [MvPolynomial.map_monomial, Function.surjInv_eq hsurj]
-    rw [← Finset.sum_subset hGB fun β _ hβ => by
-      rw [MvPolynomial.notMem_support_iff.1 hβ, MvPolynomial.monomial_zero]]
-    exact (MvPolynomial.as_sum Gb).symm
+    simp only [MvPolynomial.map_monomial]
+    calc _ = ∑ β ∈ B, MvPolynomial.monomial β (Gb.coeff β) :=
+          Finset.sum_congr rfl fun β _ => congrArg _ (hlift _)
+      _ = Gb := by
+          rw [← Finset.sum_subset hGB fun β _ hβ => by
+            rw [MvPolynomial.notMem_support_iff.1 hβ, MvPolynomial.monomial_zero]]
+          exact (MvPolynomial.as_sum Gb).symm
 
 end GenericFrameSetting
 
