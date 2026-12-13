@@ -125,7 +125,8 @@ theorem IsRegularLocalChart.exists_eq_add_eval_isHomogeneous {L : IntermediateFi
       exacts [Or.inl ⟨i, rfl⟩, Or.inr ⟨j, rfl⟩]
     · rintro (⟨i, rfl⟩ | ⟨j, rfl⟩)
       exacts [⟨_, rfl⟩, ⟨_, rfl⟩]
-  have hspan : maximalIdeal C.ring = Ideal.span (Set.range x) ⊔ Ideal.span (Set.range y) := by
+  have hspan :
+      IsLocalRing.maximalIdeal C.ring = Ideal.span (Set.range x) ⊔ Ideal.span (Set.range y) := by
     rw [← IsRegularLocalChart.span_coords hC, hrange, Ideal.span_union]
   have hh' : (⟨h, hh⟩ : C.ring) ∉ Ideal.span (Set.range x) := by
     intro hmem
@@ -133,8 +134,8 @@ theorem IsRegularLocalChart.exists_eq_add_eval_isHomogeneous {L : IntermediateFi
     refine hz ⟨fun i => c i, fun i => (c i).2, ?_⟩
     have := congrArg Subtype.val hc
     simpa [x, IsRegularLocalChart.coords] using this.symm
-  obtain ⟨d, a, P, ha, hP, ⟨β, hβ⟩, hPh⟩ := exists_eq_add_eval_isHomogeneous x y
-    (hspan ▸ le_sup_right) hspan.le hh'
+  obtain ⟨d, a, P, ha, hP, ⟨β, hβ⟩, hPh⟩ := Charts.exists_eq_add_eval_isHomogeneous x y
+    (le_sup_right.trans hspan.ge) hspan.le hh'
   obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.mp ha
   let φ : C.ring →+* Ω := C.ring.val.toRingHom
   refine ⟨d, fun i => c i, P.map φ, fun i => (c i).2, fun β => ?_, hP.map φ, ⟨β, ?_⟩, ?_⟩
@@ -155,7 +156,8 @@ theorem IsRegularLocalChart.exists_eq_add_eval_isHomogeneous {L : IntermediateFi
 /-- A test of the leading form in a field, where `𝔪 = 0`: with no coordinates, a nonzero `h` is
 the constant polynomial `h`, of degree `0`. -/
 example (h : ℚ) (hh : h ≠ 0) :
-    ∃ (d : ℕ) (a : ℚ) (P : MvPolynomial (Fin 0) ℚ), a ∈ Ideal.span (Set.range (Fin.elim0 : Fin 0 → ℚ)) ∧
+    ∃ (d : ℕ) (a : ℚ) (P : MvPolynomial (Fin 0) ℚ),
+      a ∈ Ideal.span (Set.range (Fin.elim0 : Fin 0 → ℚ)) ∧
       P.IsHomogeneous d ∧ (∃ β, P.coeff β ∉ maximalIdeal ℚ) ∧ h = a + eval Fin.elim0 P :=
   exists_eq_add_eval_isHomogeneous Fin.elim0 Fin.elim0 (by simp)
     (by simp [IsLocalRing.maximalIdeal_eq_bot])
