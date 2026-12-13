@@ -29,15 +29,15 @@ namespace Singularity
 /-- **Sections as an intersection of local rings.** Let `V` be an affine open set of an integral scheme. An element `q` of the function field that is the image of a germ at every point of `V` is the image of a section on `V`. The sections `b` with `b q` a section form an ideal; at a point `z` of `V`, writing the germ as `a / b` with `b` a unit at `z` shows that this ideal is not in the maximal ideal at `z`, so it is the unit ideal. -/
 theorem mem_range_sectionsToFunctionField_of_forall {X : Scheme.{u}} [IsIntegral X]
     (V : X.affineOpens) {x : X} (hx : x ∈ (V : X.Opens)) {q : X.functionField}
-    (h : ∀ z (hz : z ∈ (V : X.Opens)), ∃ F : X.presheaf.stalk z, algebraMap _ _ F = q) :
+    (h : ∀ z, z ∈ (V : X.Opens) → ∃ F : X.presheaf.stalk z, algebraMap _ _ F = q) :
     q ∈ (sectionsToFunctionField (V : X.Opens) x hx).range := by
   set φ := sectionsToFunctionField (V : X.Opens) x hx
   let I : Ideal Γ(X, V) :=
     { carrier := {r | φ r * q ∈ φ.range}
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, map_add, add_mul] at ha hb ⊢
+        simp only [Set.mem_ofPred_eq, map_add, add_mul] at ha hb ⊢
         exact add_mem ha hb
-      zero_mem' := by simp only [Set.mem_setOf_eq, map_zero, zero_mul]; exact zero_mem _
+      zero_mem' := by simp only [Set.mem_ofPred_eq, map_zero, zero_mul]; exact zero_mem _
       smul_mem' := fun c {a} ha => by
         obtain ⟨t, ht⟩ := ha
         exact ⟨c * t, by rw [smul_eq_mul, map_mul, map_mul, ht, mul_assoc]⟩ }
