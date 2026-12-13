@@ -310,6 +310,7 @@ import Singularity.Algebra.CuspFrobeniusLocal
 import Singularity.Algebra.InverseLimitExact
 import Singularity.Algebra.PBasis
 import Singularity.Algebra.PIndependence
+import Singularity.Algebra.GradedNakayama
 import Singularity.Algebra.PBasisDifferentials
 import Singularity.Algebra.PBasisExistence
 import Singularity.Algebra.PBasisRing
