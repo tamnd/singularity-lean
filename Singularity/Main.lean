@@ -201,6 +201,7 @@ import Singularity.Frames.NormalizedDescent
 import Singularity.Frames.PrincipalizationStep
 import Singularity.Frames.ToricModel
 import Singularity.Frames.Toric
+import Singularity.Frames.Hartogs
 import Singularity.Reduction.StrongResolution
 import Singularity.Reduction.Principalization
 import Singularity.Reduction.BoundaryPair
@@ -497,6 +498,8 @@ import Singularity.Frames.FixedBoundaryPowFrames
 import Singularity.Frames.GradedDenominator
 import Singularity.Frames.PreScale
 import Singularity.Frames.MaximalExtension
+import Singularity.Frames.BoundaryComponentStable
+import Singularity.Frames.BoundaryBlowup
 import Singularity.Frames.MaximalExtensionControl
 import Singularity.Frames.BlowupFrameGraded
 import Singularity.Frames.WallChart
