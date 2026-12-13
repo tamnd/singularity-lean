@@ -36,6 +36,7 @@ variable {σ : Type*} {R : Type*} [CommRing R] [IsDomain R] {K : Type*} [Field K
 noncomputable def axisAux (τ : R →+* MvPowerSeries σ R) (l : σ) : R →+* PowerSeries K :=
   (PowerSeries.map (algebraMap R K)).comp ((keepVar l).comp τ)
 
+omit [IsDomain R] [IsFractionRing R K] in
 theorem coeff_axisAux (τ : R →+* MvPowerSeries σ R) (l : σ) (f : R) (n : ℕ) :
     PowerSeries.coeff n (axisAux (K := K) τ l f) =
       algebraMap R K (coeff (Finsupp.single l n) (τ f)) := by
@@ -80,11 +81,11 @@ theorem isTranslation_axis [DecidableEq σ] (D : RingChart K) (v : Fin D.d → �
   constantCoeff_eq := constantCoeff_axis hτ (v i)
   map_self := by
     rw [hc, hn, axis_algebraMap, axisAux, RingHom.comp_apply, RingHom.comp_apply, hτc, map_add,
-      map_mul, keepVar_C, keepVar_C, keepVar_X, if_pos rfl, map_add, map_mul, PowerSeries.map_C,
+      map_mul, keepVar_C, keepVar_C, keepVar_X, ite_eq_left rfl, map_add, map_mul, PowerSeries.map_C,
       PowerSeries.map_C, PowerSeries.map_X]
   map_other j hj := by
     rw [hc, axis_algebraMap, axisAux, RingHom.comp_apply, RingHom.comp_apply, hτc, map_add,
-      map_mul, keepVar_C, keepVar_C, keepVar_X, if_neg (hv.ne hj), mul_zero, add_zero,
+      map_mul, keepVar_C, keepVar_C, keepVar_X, ite_eq_right (hv.ne hj), mul_zero, add_zero,
       PowerSeries.map_C]
 
 end Axis
@@ -111,8 +112,10 @@ theorem exists_axis_movesAt {u : BethPoint X} {y : X} (hu : u.centre = y)
     f).trans (hc f hf)
   have hl : ¬ u.MovesAt (axis (K := X.functionField) τ hτ.constantCoeff_eq l) m := fun hl =>
     hno ⟨l, hl⟩
-  simp only [BethPoint.MovesAt, BethPoint.NormLE, not_exists, not_and, not_not] at hl
-  obtain ⟨a, b', hb, hab, hle⟩ := hl g e he
+  simp only [BethPoint.MovesAt, not_exists, not_and, not_not] at hl
+  have hn := hl g e he
+  unfold BethPoint.NormLE at hn
+  obtain ⟨a, b', hb, hab, hle⟩ := hn
   rw [coeff_axis_algebraMap, ← map_mul] at hab
   rw [← IsFractionRing.injective _ X.functionField hab, map_mul] at hle
   rw [← le_div_iff₀ (pow_pos hm e)]
