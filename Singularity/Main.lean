@@ -653,6 +653,7 @@ import Singularity.Frames.CubeUnitBall
 import Singularity.Frames.BallRatio
 import Singularity.Frames.RegionCoordMonomial
 import Singularity.Frames.BallSupAttain
+import Singularity.Frames.ChartDescent
 
 /-!
 # The main line
