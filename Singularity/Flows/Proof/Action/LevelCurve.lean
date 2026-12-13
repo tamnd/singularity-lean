@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Action.FrameOfTangent
+import Singularity.Flows.Proof.Action.OrthonormalLocalization
 
 /-!
 # The curve setting of a level
@@ -51,6 +52,8 @@ def ExtendsIsometries (N : Subfield P) : Prop :=
 end Arc
 
 namespace Hull.TangentSetting
+
+open Polydisc
 
 variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k P] {p : ℕ}
   [ExpChar P p] {w : Valuation P ℝ≥0} {η : K →ₐ[k] P} {n n' j : ℕ}
@@ -101,7 +104,7 @@ end Hull.TangentSetting
 
 namespace Arc
 
-open Hull Model
+open Polydisc Hull Model
 
 variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k P] {p : ℕ}
   [Fact p.Prime] [ExpChar P p] {v : Valuation K ℝ≥0} {w : Valuation P ℝ≥0} {η : K →ₐ[k] P}
@@ -126,7 +129,7 @@ def CurveSetting.ofLevel [PerfectField k] (hη : ∀ g, w (η g) = v g)
     (D : ℕ → Y.T.adjoinClosureSubring → Y.T.adjoinClosureSubring)
     (hga : IsLiftOfGaAction w Y.T.K' Y.T.adjoinClosureSubring D) : CurveSetting k p v where
   P := P
-  instCharP := (expChar_prime_iff Fact.out).1 inferInstance
+  instCharP := (expChar_prime_iff P Fact.out).1 inferInstance
   w := w
   isLarge := Y.T.isLarge
   η := η
