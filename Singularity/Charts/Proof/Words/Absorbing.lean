@@ -141,7 +141,7 @@ theorem exists_hasWordSupportOfRelRank_defField (hinf : ¬ (𝔸).IsRkFinite uni
       rw [S.smul_evalWord_of_res_eq u ha fun i j =>
         hc _ (range_subset_blockCoordinateRange a i ⟨j, rfl⟩), hg]
   have fT' : (AlgebraicIndependent.matroid (S.defField (S.grade y)) κ).IsRkFinite T :=
-    Matroid.eRk_lt_top_iff.1 (h2.trans_lt (ENat.coe_lt_top n))
+    Matroid.eRk_lt_top_iff.1 (h2.trans_lt (ENat.natCast_lt_top n))
   have fT := (isRkFinite_intermediateField_iff (S.defField_fin _)).1 fT'
   refine ⟨_, ?_, S.defField_fin _, subset_rfl, a, T, ha, fT,
     fun g hg hc => h3 g hg fun c h => hc c (Or.inr h), rfl⟩
