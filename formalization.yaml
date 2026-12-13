@@ -8488,6 +8488,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). If S contains the inverses of its elements of absolute value 1, then the quotient x / y of two elements near S, with |y| = 1, is near S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isGaussTuple_fieldRange_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, Gauss tuples over the image of an embedding). For a k-embedding psi of a field L into the Hahn field, a is a Gauss tuple of radii c over psi(L) exactly when |p^psi(a)| = max_d |psi(p_d)| c^d for every polynomial p over L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_le_of_isGaussTuple_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, Gauss tuples over the image of an embedding). For a Gauss tuple a of radii c over psi(L) and a point z with |z_i| <= c_i, |p^psi(z)| <= |p^psi(a)| for every polynomial p over L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isGaussTuple_fieldRange_of_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, Gauss tuples and near embeddings). If two k-embeddings psi_1, psi_2 of L satisfy |psi_2 x - psi_1 x| <= theta |psi_1 x| for all x, with theta < 1, a Gauss tuple of radii c over psi_1(L) is a Gauss tuple of radii c over psi_2(L). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.of_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, Gauss tuples and near embeddings). A Gauss tuple of radii c over a subfield F is a Gauss tuple of radii c over phi(F), for a k-embedding phi of F with |phi x - x| <= theta |x| for all x, theta < 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.algebraicIndependent
       kind: lemma
       status: proved
