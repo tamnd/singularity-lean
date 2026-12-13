@@ -13,5 +13,5 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 
 * `Singularity.Charts.Tower.Defs`: transitivity of domination, properties of charts far enough up, chart subrings, centred points, and the evaluation of polynomial systems.
 * `Singularity.Charts.Tower.HensCharts`: an element of absolute value at most `1` of the henselization of `K(b)` lies in `H(C', b)` for every monomial chart far enough up.
-* `Singularity.Charts.Tower.Point`: points of product charts and their centring tuple.
+* `Singularity.Charts.Tower.Point`: points of product charts, their centring tuple, their restriction to smaller charts, and the inclusion into `H(C, a)`.
 -/
