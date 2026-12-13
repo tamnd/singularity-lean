@@ -28,7 +28,7 @@ This file defines the class of link frames on which the proof of the restated St
 
 ## The choices
 
-The chain of a `LinkFrame` is a list of ring maps `θ_i : K → K⟦T⟧` with no group law (see `Singularity/Statements/Frame.lean`). The argument for Statement P uses chains of coactions of formal group laws, as they come from ball families of a given radius: the translation `y ↦ y + T X` is a coaction of the additive law `X + Y`, and `e ↦ e (1 + T X)` in log coordinates is a coaction of the law `X + Y + T X Y`. The coaction is stated coefficientwise, as a finite sum: `θ_a(θ_b(f)) = ∑_m θ_m(f) [S^a T^b] (S + T + c S T)^m`. The constant `c` is asked to be zero or regular at every point, and zero is regular. A boundary monomial would be too strong: the constant `T` of a log translation is a coordinate of the chart, which need not be a boundary monomial. The codimension bounds below use the torus expansion only.
+The chain of a `LinkFrame` is a list of ring maps `θ_i : K → K⟦T⟧` with no group law (see `Singularity/Statements/Frame.lean`). The argument for Statement P uses chains of coactions of formal group laws, as they come from ball families of a given radius: the translation `y ↦ y + T X` is a coaction of the additive law `X + Y`, and `e ↦ e (1 + T X)` in log coordinates is a coaction of the law `X + Y + T X Y`. The coaction is stated coefficientwise, as a finite sum: `θ_a(θ_b(f)) = ∑_m θ_m(f) [S^a T^b] (S + T + c S T)^m`. The constant `c` is asked to be zero or regular at every point, and zero is regular. A boundary monomial would be too strong: the constant `T` of a log translation is a coordinate of the chart, which need not be a boundary monomial. The codimension bound below needs none of these conditions.
 
 The integrality field is the fallback of item PC.4s.1 on issue #1432. For every flow `θ_i` there is `N_i` with `Λ_i = e^(-N_i)` such that, at every point `x` and for a generator `a` of `π` at `x`, the series `∑_m a^(N_i m) θ_{i,m}(f) T^m` has coefficients in `𝒪_{X,x}` for every germ `f` at `x`. Since `|π|_w = e^(-1)` on the link, this is condition (C2) in algebraic form. It is stated for every generator `a`, as two generators differ by a unit. It passes to a larger `N_i` (`LinkFrame.IsScaledIntegral.mono`), with the radius lowered to `e^(-N_i)` (`LinkFrame.ChainConditions.withRadius`), which is how frames with other radii are brought into the class.
 
@@ -121,20 +121,11 @@ theorem isGaussOne_C (w : A.Link) (a : A.X.presheaf.stalk w.centre) (ha : w.semi
     rw [← hab, map_mul, ha] at hle
     exact absurd (le_of_mul_le_mul_right hle hb) (not_le.mpr hc)
 
-/-- A frame with a torus expansion `τ` has codimension at most `trdeg_k K` at every point of its link: take no pairs of boundary monomials (`ρ = 0`). -/
+/-- A frame with a torus expansion `τ` has codimension at most `trdeg_k K` at every point of its link: the codimension `trdeg_k K - ω_c(z)` at the centre `z` is at most `trdeg_k K`. The torus expansion is not used; the hypothesis is kept for the callers. -/
 theorem codimLE_trdeg {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField}
-    (hτ : A.IsTorusExpansion τ) :
-    A.CodimLE (letI := A.algebraFunctionField; (Algebra.trdeg k A.X.functionField).toNat) := by
-  intro w
-  simp only [CodimLEAt]
-  refine ⟨τ, hτ, 0, Fin.elim0, Fin.elim0, Fin.elim0, Fin.elim0, by simp, fun i => i.elim0, fun i => i.elim0,
-    fun D q ⟨α, hα⟩ _ => ?_⟩
-  have hα0 : α = 0 := Subsingleton.elim _ _
-  subst hα0
-  rw [Finset.sum_subset (s₂ := {0}) (by intro β _; simp [Subsingleton.elim β 0]) fun β _ hβ => by
-    simp only [MvPolynomial.mem_support_iff, not_not] at hβ
-    simp [hβ]]
-  simpa using A.isGaussOne_C w _ hα
+    (_hτ : A.IsTorusExpansion τ) :
+    A.CodimLE (letI := A.algebraFunctionField; (Algebra.trdeg k A.X.functionField).toNat) :=
+  fun _ => Nat.sub_le _ _
 
 /-- The trivial frames satisfy the chain conditions: the torus expansion is the constant map, and the chain is empty. -/
 theorem chainConditions_of_isTrivial (h : A.IsTrivial) : A.ChainConditions := by

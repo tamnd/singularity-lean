@@ -11403,14 +11403,18 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. The convention of Section 11.3: I is good at z on a cube frame when it controls the unit ideal there.'
-    - name: Singularity.flowCoeff
+    - name: Singularity.BallSupLE
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 11.1.8. The coefficients of the composite of finitely many flows, each in its own variable.'
+      note: 'Milestone M2, issue #1432. Definition 11.1.8. The ball bound: for a Taylor map tau at y and a point u centred at y, |tau_d(f)|_u r^|d| <= c for every f in J and every index d.'
+    - name: Singularity.TaylorRadiusAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.8. The Taylor radius relation at w: on the normalized blowups of Xi and W, with a log chart, a p-basis and a Taylor map at points over w, Xi O is principal at the point over w on the blowup of W, and there are monomials a_1, a_2 of a chart there and N > 0 such that at every point u of the tube with |Xi|_u > 0 and |W|_u > 0, |a_1| <= |a_2| and the ball bound for the Taylor coefficients of W at radius r in [0, 1] holds exactly when r^N |a_2| <= |a_1|.'
     - name: Singularity.LinkFrame.CubeFrame.StableChartRel
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 11.1.8. The stable chart relation rho(Xi, W; z) on a cube frame: Xi is good at z on the cube, and in the local ring R of X_S at the centre of z the ideal W is obtained from Xi by substituting elements of the maximal ideal of absolute value less than the radii into finitely many flows of the chain that map R into its power series, compared modulo every power of the maximal ideal. The substituted elements lie in R, not in its completion.'
+      note: 'Milestone M2, issue #1432. Definition 11.1.8. The stable chart relation rho(Xi, W; z) on a cube frame: the Taylor radius relation (TaylorRadiusAt) for pi_S, Xi and W at the rescaled point z-hat, with the tube read on the rescaled points of the whole link. Statement change approved by the user.'
     - name: Singularity.LinkFrame.toStalk
       kind: definition
       status: proved
@@ -12762,14 +12766,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Definition 9.2.3: an ideal that controls some ideal at a point is good there.'
-    - name: Singularity.flowSubst_zero
+    - name: Singularity.BethPoint.seminorm_stalkCongr_le_norm
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. The flow substitution with no flows is the identity.'
+      note: 'Milestone M2, issue #1432. An element of an ideal at the centre of a point u, read at u through the identification of stalks, has absolute value at most |I|_u.'
     - name: Singularity.LinkFrame.CubeFrame.stableChartRel_self
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. The remark after Definition 11.1.8: the stable chart relation rho(Xi, Xi; z) holds with no flows when Xi is good at z.'
+      note: 'Milestone M2, issue #1432. The remark after Definition 11.1.8: the stable chart relation rho(Xi, Xi; z) holds when Xi is good at z and admissible for pi_S, with a_1 = a_2 = 1 and N = 1, since the Taylor coefficients of Xi on the blowup of Xi lie in Xi O.'
     - name: Singularity.LinkFrame.ChartsOverBoxesAtDepth
       kind: definition
       status: proved
@@ -100572,7 +100576,7 @@ status:
     - name: Singularity.LinkFrame.CodimLEAt
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.0: the codimension of a link frame at a point w of its link is at most m, measured by the algebraic independence of leading coefficients of boundary monomials at the Gauss point over w of the expansion along the torus and the chain. CodimLE asks it at every point of the link.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.0: the codimension of a link frame at a point w of its link is at most m: the codimension cod_c(z) = max(0, trdeg_k K - omega_c(z)) of Definition 11.1.10 at the centre z of w is at most m. CodimLE asks it at every point of the link. Statement change approved by the user.'
     - name: Singularity.LinkFrame.CodimLE
       kind: definition
       status: proved
@@ -100656,7 +100660,7 @@ status:
     - name: Singularity.LinkFrame.codimLE_trdeg
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: a frame with a torus expansion has codimension at most trdeg_k K at every point of its link.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: a frame with a torus expansion has codimension at most trdeg_k K at every point of its link, since cod_c(z) <= trdeg_k K.'
     - name: Singularity.LinkFrame.chainConditions_of_isTrivial
       kind: theorem
       status: proved

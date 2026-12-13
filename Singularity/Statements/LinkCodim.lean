@@ -9,7 +9,7 @@ import Singularity.Statements.Codim
 /-!
 # The codimension of a link frame at a point of its link
 
-This file states the codimension of a link frame at a point `w` of its link, measured at the Gauss point over `w` of the expansion along the torus and the chain. It is the induction invariant of the restated Statement P (`FramePatchingCodimOver` in `Singularity/Statements/FramePatchingCodim.lean`).
+This file states the codimension of a link frame at a point `w` of its link: the codimension `cod_c` of Definition 11.1.10 at the centre of `w`. It is the induction invariant of the restated Statement P (`FramePatchingCodimOver` in `Singularity/Statements/FramePatchingCodim.lean`). The file also defines the expansion of a germ along the torus and the chain and its Gauss norm at a point of the link, the tools with which the proofs compare norms along the chain.
 
 ## Main definitions
 
@@ -19,18 +19,18 @@ This file states the codimension of a link frame at a point `w` of its link, mea
 * `LinkFrame.GaussLE A w F c`: the Gauss norm of the expansion `F` at `w`, with the radii of the chain as weights, is at most `c`.
 * `LinkFrame.IsGaussOne A w F`: that Gauss norm is `1`.
 * `LinkFrame.LeadingCoeffsIndep A w F G`: the leading coefficients of the quotients `F_i / G_i` at the Gauss point over `w` are algebraically independent.
-* `LinkFrame.CodimLEAt A w m`: the codimension of `A` at the point `w` of the link is at most `m`.
+* `LinkFrame.CodimLEAt A w m`: the codimension of `A` at the centre of the point `w` of the link is at most `m`.
 * `LinkFrame.CodimLE A m`: the codimension of `A` at every point of the link is at most `m`.
 
 ## The choices
 
-The codimension `m(A)` of Definition 11.1.10 is one number for the whole frame, a supremum over the scheme points of the boundary. The induction of Theorem 11.2.4 needs a codimension that drops where control fails, on a region of the link (see the route change on issue #1432). So the codimension is measured at points of the link.
+The codimension `m(A)` of Definition 11.1.10 is one number for the whole frame, a supremum over the scheme points of the boundary. The induction of Theorem 11.2.4 needs a codimension that drops where control fails, on a region of the link (see the route change on issue #1432). So the codimension is measured at points of the link: `CodimLEAt A w m` says `cod_c(z) ≤ m` for the centre `z` of `w`, with `cod_c(z) = max(0, trdeg_k K - ω_c(z))` the codimension at a scheme point (`LinkFrame.codim`). As `cod_c(z) ≤ trdeg_k K`, every frame has codimension at most `trdeg_k K = n(A) + j(A)` at every point of its link.
 
-Let `w` be a point of the link and `Θ(f)` the expansion of `f ∈ K` along the torus and the chain: the torus expansion `τ`, applied last, after the flows `θ_0, ..., θ_{r-1}` of the chain, `θ_0` outermost. The Gauss point over `w` is the seminorm `f ↦ sup_α |Θ_α(f)|_w Λ^α`, where `Λ^α = ∏ Λ_i^(α_i)` weights the chain variables by the radii and the torus variables by `1`. The codimension of `A` at `w` is at most `m` when there are `ρ` pairs `(n_i, d_i)` of boundary monomials at the centre of `w`, with `trdeg_k K ≤ ρ + m`, such that after scaling `Θ(n_i)` and `Θ(d_i)` to Gauss norm `1` the leading coefficients of the quotients `Θ(n_i) / Θ(d_i)` are algebraically independent over the residue field of `w`. The last condition is stated without residue fields: every homogeneous form `∑ q_α ∏ F_i^(α_i) G_i^(D - α_i)` with coefficients of norm at most `1`, one of them of norm `1`, has Gauss norm `1`.
+Let `w` be a point of the link and `Θ(f)` the expansion of `f ∈ K` along the torus and the chain: the torus expansion `τ`, applied last, after the flows `θ_0, ..., θ_{r-1}` of the chain, `θ_0` outermost. The Gauss point over `w` is the seminorm `f ↦ sup_α |Θ_α(f)|_w Λ^α`, where `Λ^α = ∏ Λ_i^(α_i)` weights the chain variables by the radii and the torus variables by `1`. Algebraic independence of leading coefficients at the Gauss point is stated without residue fields: every homogeneous form `∑ q_α ∏ F_i^(α_i) G_i^(D - α_i)` with coefficients of norm at most `1`, one of them of norm `1`, has Gauss norm `1`. Norms of rational functions at `w` are compared through `BethPoint.NormLE`, as in the stability condition of `LinkFrame`.
 
-A boundary monomial at a point `z` is an element of the local ring at `z` that is a unit off the boundary, an element of `LinkFrame.boundaryUnits A z`. Norms of rational functions at `w` are compared through `BethPoint.NormLE`, as in the stability condition of `LinkFrame`.
+A boundary monomial at a point `z` is an element of the local ring at `z` that is a unit off the boundary, an element of `LinkFrame.boundaryUnits A z`.
 
-The torus expansion is not part of the data of a link frame, whose torus is given by the weight decomposition of `K`. It is unique when it exists, since `K` is the field of fractions of the graded ring of a torus stable affine open set. `CodimLEAt` asks for one. With `ρ = 0` the condition says `trdeg_k K ≤ m`, so a frame with a torus expansion has codimension at most `trdeg_k K = n(A) + j(A)` at every point; for a trivial frame the torus expansion is the constant map.
+The torus expansion is not part of the data of a link frame, whose torus is given by the weight decomposition of `K`. It is unique when it exists, since `K` is the field of fractions of the graded ring of a torus stable affine open set.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -88,17 +88,9 @@ def LeadingCoeffsIndep (w : A.Link) {ρ : ℕ}
 def IsBoundaryMonomialAt (z : A.X) (a : A.X.presheaf.stalk z) : Prop :=
   ∃ u : A.X.functionFieldˣ, u ∈ A.boundaryUnits z ∧ (u : A.X.functionField) = algebraMap _ _ a
 
-/-- The codimension of the frame `A` at the point `w` of its link is at most `m`. There are a torus expansion `τ`, boundary monomials `n_i` and `d_i` at the centre of `w` for `i < ρ` with `trdeg_k K ≤ ρ + m`, and scalars `a_i` and `b_i` such that `a_i⁻¹ Θ(n_i)` and `b_i⁻¹ Θ(d_i)` have Gauss norm `1` and the leading coefficients of their quotients are algebraically independent (`LeadingCoeffsIndep`). -/
+/-- The codimension of the frame `A` at the point `w` of its link is at most `m`: the codimension `cod_c(z) = max(0, trdeg_k K - ω_c(z))` of Definition 11.1.10 at the centre `z` of `w` (`LinkFrame.codim`) is at most `m`. -/
 def CodimLEAt (w : A.Link) (m : ℕ) : Prop :=
-  ∃ τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField, A.IsTorusExpansion τ ∧
-    ∃ (ρ : ℕ) (num den : Fin ρ → A.X.presheaf.stalk w.centre) (a b : Fin ρ → A.X.functionField),
-      (letI := A.algebraFunctionField; (Algebra.trdeg k A.X.functionField).toNat) ≤ ρ + m ∧
-      (∀ i, A.IsBoundaryMonomialAt w.centre (num i) ∧ A.IsBoundaryMonomialAt w.centre (den i)) ∧
-      (∀ i, A.IsGaussOne w (MvPowerSeries.C (a i)⁻¹ * A.expansion τ (algebraMap _ _ (num i))) ∧
-        A.IsGaussOne w (MvPowerSeries.C (b i)⁻¹ * A.expansion τ (algebraMap _ _ (den i)))) ∧
-      A.LeadingCoeffsIndep w
-        (fun i => MvPowerSeries.C (a i)⁻¹ * A.expansion τ (algebraMap _ _ (num i)))
-        (fun i => MvPowerSeries.C (b i)⁻¹ * A.expansion τ (algebraMap _ _ (den i)))
+  A.codim w.centre ≤ m
 
 /-- The codimension of the frame `A` is at most `m` at every point of its link (`CodimLEAt`). -/
 def CodimLE (m : ℕ) : Prop :=
