@@ -4,11 +4,12 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.PBasis.AlmostOrthogonal
 import Singularity.Flows.Proof.PBasis.Graded
+import Singularity.Flows.Proof.PBasis.GradedCount
 import Singularity.Flows.Proof.PBasis.Orthonormal
 import Singularity.Flows.Proof.PBasis.TaylorBound
 
 /-!
 # `p`-bases in the proof of Statement F
 
-Orthogonal and orthonormal `p`-bases of spherically complete fields (`PBasis/Orthonormal.lean`), almost orthogonal `p`-bases of absolutely thick fields (`PBasis/AlmostOrthogonal.lean`), the Hasse derivative bounds along them (`PBasis/TaylorBound.lean`), and the count of a `p`-basis graded by the value group and the residue field under the hypothesis of Statement F (`PBasis/Graded.lean`).
+Orthogonal and orthonormal `p`-bases of spherically complete fields (`PBasis/Orthonormal.lean`), almost orthogonal `p`-bases of absolutely thick fields (`PBasis/AlmostOrthogonal.lean`), the Hasse derivative bounds along them (`PBasis/TaylorBound.lean`), the count of a `p`-basis graded by the value group and the residue field under the hypothesis of Statement F (`PBasis/Graded.lean`), and the lower bound `e'(v) + s'(v) ≤ s` for a graded `p`-basis with `s` members (`PBasis/GradedCount.lean`).
 -/
