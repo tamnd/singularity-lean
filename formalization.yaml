@@ -6955,6 +6955,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10b of the canonical subgroup: over a separably closed field, if a lower unitriangular curve through 1 other than 1 stabilizes J, then J has a canonical curve for the separable maps.'
+    - name: Singularity.Wound.spanMap_image_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the span of the image of an image of J is the span of the image of J under the composite.'
+    - name: Singularity.Wound.BoundedTotalDegree.image_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the image of a set of polynomials of bounded total degree under a ring map has bounded total degree.'
+    - name: Singularity.Wound.stabilizes_image_map_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a matrix stabilizes the image of the image of J exactly when it stabilizes the image of J under the composite.'
+    - name: Singularity.Wound.carries_image_map_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a matrix carries one image of the image of J to another exactly when it carries the images under the composites.'
+    - name: Singularity.Wound.exists_map_eq_of_coeff_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a polynomial matrix whose coefficients all lie in the range of a ring map is the image of a polynomial matrix.'
+    - name: Singularity.Wound.SepDesc
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the maps out of κ that lift to a separable map between the separable closures.'
+    - name: Singularity.Wound.exists_isCanonicalCurve_of_not_isWound
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a non-wound set of polynomials of bounded degree over a field of characteristic p has a canonical curve over the field itself, normalised along every map that lifts to a separable map of separable closures.'
+    - name: Singularity.Wound.exists_isCanonicalCurve_of_isAbsolutePBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): with an absolute p-basis, the canonical curve is normalised along every map that keeps the p-basis absolute.'
+    - name: Singularity.Wound.exists_isAdditiveCurve_of_not_isWound
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a non-wound set of polynomials of bounded degree has an additive curve other than 1 in its stabilizer, lower unitriangular with constant term 1.'
+    - name: Singularity.Wound.canonicalCurve
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the canonical curve of a set of bounded total degree that is not wound, a chosen canonical curve over the field for the maps that extend to a separable map of separable closures.'
+    - name: Singularity.Wound.canonicalPivot
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the pivot below the diagonal of the canonical curve.'
+    - name: Singularity.Wound.isCanonicalCurve_canonicalCurve
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the canonical curve is a canonical curve at its pivot for the maps that extend to a separable map of separable closures.'
+    - name: Singularity.Wound.isCanonicalCurve_canonicalCurve_of_isAbsolutePBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): with an absolute p-basis, the canonical curve is a canonical curve at its pivot for the maps that keep the p-basis absolute.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.charP_residueField
+      kind: instance
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the residue field of K'' of a tangent setting over a base field of characteristic p has characteristic p.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.canonicalCurve
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the canonical curve of an orthonormal flag frame that is not wound, the canonical curve of its reduced relations over the residue field of K''.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.canonicalPivot
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the pivot of the canonical curve of an orthonormal flag frame that is not wound.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.canonicalScale
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the canonical scale of an orthonormal flag frame that is not wound, the pivot ratio A_{l0 l0} / A_{a0 a0} of its triangular matrix at the pivot of the canonical curve.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.isCanonicalCurve_canonicalCurve
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): with an absolute p-basis of the residue field of K'', the canonical curve of a frame that is not wound is canonical at its pivot for the maps that keep the p-basis absolute.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
@@ -103076,7 +103148,7 @@ status:
     - name: Singularity.Charts.hsum_eq_of_antidiagonal
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: a summable family indexed by pairs and a family indexed by n with the antidiagonal sums as terms have the same sum. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: a summable family indexed by pairs and a family indexed by n with the antidiagonal sums as terms have the same sum; also for the pairs of any additive monoid with antidiagonals, such as the multi-indices. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isSmall_of_le_mul_pow
       kind: theorem
       status: proved
@@ -103133,6 +103205,158 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): when the terms of the push form a small family, Q is the push exactly when Q(f) is the sum of their summable family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallFraction
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): h^n clears the denominators of a fraction c of L along the ball q, that is h^(|e|+n) coeff_e q(c) lies in R for every multi-index e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallDenominator.isBallFraction
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): an element of R is a fraction with the power 0 of h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallFraction.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the product of fractions with the powers n and n2 of h is a fraction with the power n + n2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallFraction.add_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): a fraction with the power n of h is a fraction with every larger power. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.fracPushTerm
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the terms pi(h^(|e|+n) coeff_e q(c)) / pi(h)^n (X / pi h)^e of the push of a fraction c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.fracPushTerm_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the terms of the push of a fraction depend only on the fraction and the power of h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.fracPushTerm_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the terms of the push of a fraction do not depend on the power of h chosen, when pi(h) is not 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ballPushTerm_eq_fracPushTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the terms of the push of an element of R are the terms of the push of the fraction with the power 0 of h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_fracPushTerm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): a term of the push of a fraction with the power n of h is at most |pi h|^(-n) (m / |pi h|)^|e| when |pi| is at most 1 on R and |X_i| is at most m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isSmall_fracPushTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the terms of the push of a fraction form a small family when |pi| is at most 1 on R and |X_i| is at most m < |pi h|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isSmall_ballPushTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the terms of the push of an element of R form a small family under the same bounds. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.fracPushTerm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the terms of the push of a product of fractions are the sums of the products of terms along the antidiagonals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hsum_fracPushTerm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the push of a product of fractions is the product of the pushes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hsum_ballPushTerm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the push along a ball is multiplicative on R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPushOf.map_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): if Q is the push of pi and h^n c lies in R, then Q(h^n c) is Q(h)^n times the push of the fraction c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.lawPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the law of the ball as a polynomial with integer coefficients in the variables X = X_inl and Y = X_inr. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.lawPolyPow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the g-th power of the law, the product of the powers lawPoly_i^(g_i). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.VanishesBelow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): a polynomial with integer coefficients vanishes below degree n: its coefficients of total degree less than n are 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.VanishesBelow.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the product of polynomials vanishing below degrees n and n2 vanishes below degree n + n2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.vanishesBelow_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the polynomial 1 vanishes below degree 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.VanishesBelow.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the j-th power of a polynomial vanishing below degree n vanishes below degree j n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.vanishesBelow_lawPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): each component of the law has no constant term. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.vanishesBelow_lawPolyPow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the g-th power of the law vanishes below degree |g|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.lawVars_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the law as power series is the image of the integer polynomial law. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.prod_lawVars_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the g-th power of the law as power series is the image of lawPolyPow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeff_subst_lawVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the coefficient of X^E of a series at the law is the finite sum over |g| at most |E| of coeff_g F times the integer coefficient n_(g,E). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.isBallFraction_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): on a separable chart the coefficient of X^y in q(f), for f in R, is a fraction with the power |y| of h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.map_isBallFraction_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the coefficients of the law of a ball): the image under pi of the cleared coefficient h^(|x|+|y|) coeff_x q(coeff_y q(f)) is the sum over g of pi(h^|g| coeff_g q(f)) pi(h)^(|E|-|g|) n_(g,E). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isSmall_of_le_mul_pow_of_degree_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): a family on pairs (g, E) of multi-indices bounded by C q^|E| with q < 1, that vanishes unless |g| is at most |E|, is small. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.prod_sumElim_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): a monomial in the variables X and Y is the product of its X part and its Y part. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.sum_lawPolyPow_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): the g-th power of the law at (X, Y) is the finite sum of its monomials. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.prod_div_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): the monomial (Y / c)^e is Y^e / c^|e|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.recentreTerm
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): the terms pi(h^|g| coeff_g q(f)) / pi(h)^|g| n_(g,E) (X, Y)^E of the push of a push. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.recentreTerm_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): the terms vanish unless |g| is at most |E|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_recentreTerm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): the terms are at most (m / |pi h|)^|E| when |pi| is at most 1 on R and |X_i|, |Y_i| are at most m < |pi h|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isSmall_recentreTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): under these bounds the terms form a small family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.fiberSum_fst_recentreTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): summing the terms along g gives the terms of the push at the law. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.fiberSum_snd_recentreTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): on a separable chart, summing the terms along g at E = (x, y) gives the term of the push at X of the coefficient of Y^y in q(f), times Y^y. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.sumFinsuppEquivProdFinsupp_add
       kind: theorem
       status: proved
@@ -112909,6 +113133,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2c, c7). Over a set A of finite rank, C is independent of B over A in the algebraic matroid exactly when the ranks of C and B over the closure field of A add up to the rank of C ∪ B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.relRkNat
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). For a matroid M and sets T, B, the rank of T over B as a natural number: r(T ∪ B) - r(B), truncated to 0 when T ∪ B has infinite rank. It measures supports of words in the absorbing word construction of item Θ2e.'
+    - name: Singularity.Dimension.relRkNat_empty_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). The empty set has rank 0 over every set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.cast_relRkNat
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). When T ∪ B has finite rank, relRkNat M T B is the difference r(T ∪ B) - r(B) of ranks in ℕ∞. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.eRk_union_eq_relRkNat_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). When T ∪ B has finite rank, r(T ∪ B) is the rank of T over B plus r(B). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.relRkNat_closure_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). The rank of T over B equals the rank of T over the closure of B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.indepOver_iff_relRkNat_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). For C, A, B of finite rank, C is independent of B over A (IndepOver) exactly when the rank of C over A is at most its rank over A ∪ B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.relRkNat_union_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). Submodularity: for C, A, B of finite rank, the rank of C over A ∪ B is at most its rank over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.indepOver_iff_relRkNat_union_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). For C, A, B of finite rank, C is independent of B over A exactly when the rank of C over A ∪ B equals its rank over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsHomogeneousAction.relRkNat_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). A homogeneous action keeps the rank of a set over another set: relRkNat M (σ T) (σ B) = relRkNat M T B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.eRk_image_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). An automorphism of κ over F keeps the rank of every set in the algebraic matroid of κ over F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.isRkFinite_image_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). An automorphism of κ over F keeps finite rank in the algebraic matroid of κ over F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.relRkNat_image_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). An automorphism σ of κ over F keeps the rank of a set over another set in the algebraic matroid: relRkNat (σ T) (σ B) = relRkNat T B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.eRk_union_eq_add_intermediateField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). For an intermediate field K of κ over F, the rank over F of K ∪ s is the rank of K plus the rank of s in the algebraic matroid of κ over K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.isRkFinite_intermediateField_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). Over an intermediate field K of finite rank over F, a set has finite rank over K exactly when it has finite rank over F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.eRk_intermediateField_eq_relRkNat
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). Over an intermediate field K of finite rank over F, the rank of a set s of finite rank in the algebraic matroid over K is relRkNat s K in the algebraic matroid over F. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Dimension.exists_algEquiv_comp_eq_of_injective
       kind: theorem
       status: proved
@@ -114554,6 +114838,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (ii): the Taylor map of a tangent setting is constant on the perfect field P0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.tangentTensor
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the map P tensor_k K -> P[[X]], c tensor h to c Phi(h), of a tangent setting. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.tangentTensor_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the map P tensor_k K -> P[[X]] sends c tensor h to c Phi(h). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.isUnitBounded_tangentTensor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the images of P tensor_k K in P[[X]] are bounded on the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.tensorAut
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the action c tensor h to g(c) tensor h of an automorphism g of P on P tensor_k K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.tensorAut_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the action of g on P tensor_k K sends c tensor h to g(c) tensor h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.unitNorm_tangentTensor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): an automorphism preserving tangent norms keeps the sup norm of every image of P tensor_k K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.tangentTensor_tensorAut_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): an automorphism preserving tangent norms keeps the kernel of P tensor_k K -> P[[X]]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.tangentSpan
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the subring of P[[X]] of the combinations sum_a c_a Phi(h_a) with c_a in P and h_a in K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.tangentTensor_mem_tangentSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): every image of P tensor_k K lies in the subring of combinations sum_a c_a Phi(h_a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.tangentAction
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the tangent action: an automorphism g preserving tangent norms acts on the combinations sum_a c_a Phi(h_a) by sum_a g(c_a) Phi(h_a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.tangentAction_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the tangent action on the image of x in P tensor_k K is the image of g applied to x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.tangentAction_smul_Φ
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the tangent action sends c Phi(h) to g(c) Phi(h). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm.unitNorm_tangentAction
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step E2 (i): the tangent action keeps the sup norm on the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Dimension.relRank
       kind: definition
       status: proved
@@ -114654,6 +114990,42 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item B1 of commAxis, route Θ). The letters commute with the action up to the axis: for every letter g, θm < 1 and tuple a'' relatively θm-near a, if g moves the henselization of L(a) by at most θm, then moving an a-compatible point Q and Θ Q s by g to Q₁ and Q₂ gives Θ Q₁ s and Q₂ near up to max ϑ'' θm, for |s| ≤ 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.prod_single_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-c of the axis clause, route Θ). The Laurent monomials of σ e_i: (σ e_i)^n is σ^(n_i) when n is a multiple of e_i, and 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mul_prod_single_zpow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-c of the axis clause, route Θ). A term β_n (σ e_i)^n with σ = s_i is the term of index n at s of the series with the coefficients of β on the multiples of e_i and 0 elsewhere. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coordAlgebra
+      kind: def
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-c of the axis clause, route Θ). The k-algebra generated by the coordinates of a chart, inside L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coe_mem_of_mem_coordAlgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-c of the axis clause, route Θ). The coordinate algebra of a regular local chart C of L lies in every k-subalgebra of Ω that contains the coordinates of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_witness_of_lt_cap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-c of the axis clause, route Θ). If r(F) > 0, 1 < ρ'' and ρ'' r(F) is below the cap, an element g of the ring of a regular local chart has |g| < |coeff_m α(g)| (ρ'' r(F))^m for some m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_mul_pow_le_of_tendsto
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-c of the axis clause, route Θ). At a Gauss element σ of radius t over K, a convergent power series with coefficients that are limits of elements of K has |γ_m| t^m bounded by its value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_lt_mul_of_innerAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-c of the axis clause, route Θ). The coefficient on the inner axis: if h = Σ β_n σ^n at a Gauss element σ of radius t₁ < 1 is within ϑ₀ |g| of Q_(σb)(g), with ϑ₀ ρ''^m ≤ t₁^m and |g| < |coeff_m α(g)| (ρ'' |b|)^m, then |g| < |β_m| ρ''^m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.isExpanding_of_seam
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-c of the axis clause, route Θ). A chart tower with a Laurent expansion is expanding when every family of Laurent coefficients of an element g of the chart ring has the coefficient c at m e_i, with |g| < |c| ρ''^m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.isExpanding_of_innerAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-c of the axis clause, route Θ). Item Θ4-c from the inner axis: a witness g, an inner axis value within ϑ₀ |g| of Q_(σb)(g) at a Gauss element of radius t₁ < 1 with ϑ₀ ρ''^m ≤ t₁^m, and the seam for the coefficient β_m make the chart tower expanding. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Datum.withStart
       kind: definition
       status: proved
@@ -114822,6 +115194,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item L5-3a-1). Statement C, route Θ, leading form in a chart: for a regular local chart C, an element h of R that is not a combination of the monomial coordinates z over R is a combination of the z plus P(y), with P homogeneous over R and a coefficient of absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_eval_lt_one_of_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-2). Statement C, route Θ, polynomial values in the open unit ball: a polynomial over Omega whose coefficients have absolute value less than 1 takes values of absolute value less than 1 on the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_eval_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-2). Statement C, route Θ, a unit value of a polynomial: for kappa infinite, a polynomial over Omega with coefficients in the closed unit ball, one of absolute value 1, takes a value of absolute value 1 at a point of the closed unit polydisc with constant coordinates (a non-zero residue polynomial has a non-zero value). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_ballPoint_map_y
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-2). Statement C, route Θ, ball points with prescribed non-monomial coordinates: for a regular local chart C and |u_j| < 1 there is a k-algebra hom Q from R to Omega that is a ball point with bound 0 on k and has Q z = z, Q y = u, Q w = w. Proof by the presentation of R and the lemma of Hensel in Omega. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_ballPoint_absVal_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-3a-2). Statement C, route Θ, ball points with a prescribed value: for kappa infinite and h in R outside (z) there is a degree d such that for every tau with |tau| < 1 and |z_i| < |tau|^d some ball point Q of R with bound 0 on k fixes z and has |Q h| = |tau|^d. Proof by the leading form of h and the ball points with y sent to tau v. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_eval₂_sub_eval₂_eq_sum
       kind: theorem
       status: proved
@@ -114946,6 +115334,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b, steps 1 to 3 of Lemma RS: a polynomial Q of degree at most N in the flag variables with series coefficients that have integral coefficients, whose value sum_beta base(Q_beta) taylor(y^beta) has sup norm below 1, reduces into the span of the image of the reduced relations of the frame under the residue T1 of the Taylor map of K''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.mem_spanMap_reductions
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S13), Lemma RS without a degree bound: a polynomial Q in the flag variables with series coefficients that have integral coefficients, whose value sum_beta base(Q_beta) taylor(y^beta) has sup norm below 1, reduces into the span of the image under T1 of the reductions of approximate relations of degree at most that of Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.mem_map_reductionIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S13), Lemma RS without a degree bound: such a polynomial Q reduces into the extension of the reduction ideal of the frame along the residue T1 of the Taylor map of K''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.reducedRelations_eq_inter_totalDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S13), the reduced relations of a flag frame are the members of degree at most N of its reduction ideal. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.IsArtinSchreierTower.subst_aut
       kind: theorem
       status: proved
@@ -115034,6 +115434,94 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base factor (H2): Theorem H, the factorisation of the base map at a level is homogeneous everywhere with no families: a translation and an isometric automorphism conjugate it to itself at every point of the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasValuedSum_comp_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): for an injective reindexing e and a family g vanishing off the range of e, g o e has the valued sum y if and only if g has. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuedSum_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): for an injective reindexing e and a family g vanishing off the range of e, the valued sums of g o e and of g are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.extendPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the point (a, 0) of n coordinates made from a point a of j coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.extendPoint_castLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the first j coordinates of the point (a, 0) are those of a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.inOpenUnitPolydisc_extendPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the point (a, 0) lies in the open unit polydisc when a does. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.prod_pointShift_extendPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the monomial of the translation X + (a, 0) at a multi-index from the first j variables is the image of the monomial of X + a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_fibre_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): a multi-index outside the image of the first j variables has a nonzero entry at a fibre variable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.comp_pointShift_extendVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): composing a series in the first j variables, extended to n variables, with X + (a, 0) is the extension of its composition with X + a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.P₀_le_KKj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the perfect field P_0 lies in the closed field KKj. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.translateTayj
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the Taylor map tayj of the closed field, pushed to a big extension and translated by the point (a, 0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.translateTayj_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the translate of tayj at x is the composition of the pushed series tayj(x) with X + (a, 0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.translateAtj
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the value of the Taylor map tayj at the point (a, 0) of a big extension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.translateAtj_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the value of tayj at (a, 0) is the value of the pushed series tayj(x) at (a, 0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_translateAtj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the value of tayj at (a, 0) is isometric. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.translateAtj_of_mem_P₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the value of tayj at (a, 0) fixes the perfect field P_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_algEquiv_translateAtj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the value of tayj at a point (a, 0) of a big extension E extends to an isometric k-automorphism of E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.translateTayj_eq_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): for a ring map g of E extending the value of tayj at (a, 0), the translate of tayj is tayj followed by g on coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.comp_pointShift_tayj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): for such a g, the composition of the pushed series tayj(x) with X + (a, 0) is g of that series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.map_Φ_comp_pointShift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): for such a g, the expansion of every member of the model, translated by (a, 0), is g of the expansion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.comp_pointShift_baseMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): for such a g, the base map translated by a is g of the base map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.isHomogeneousEverywhere_baseMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the base map of level data is homogeneous everywhere with no families. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.baseMapHomogeneousAtLevels
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the input BaseMapHomogeneousAtLevels of the leaf tower holds. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.RealizesChart
       kind: definition
       status: proved
@@ -115978,6 +116466,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Regularity descends from the generic translate: an F-finite Noetherian local ring R of characteristic p with a flow theta is regular if it is regular at the generic translate of theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): An ideal I is invariant under a flow theta if every coefficient of theta(f) lies in I for every f in I.'
+    - name: Singularity.Algebra.isFlowInvariant_iff_coeffsIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Invariance of I under theta is CoeffsIn I (theta f) for every f in I, with K = R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.isFlowInvariant_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The unit ideal is invariant under every flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.isFlowInvariant_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The zero ideal is invariant under every flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant.sInf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): An intersection of invariant ideals is invariant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.isFlowInvariant_inf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The intersection of two invariant ideals is invariant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant.of_mem_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The minimal primes of an invariant ideal are invariant (orbit lemma, Lemma 4.11): the elements f such that every coefficient of theta(f) lies in q form a prime between I and q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant.radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The radical of an invariant ideal is invariant, as the intersection of its minimal primes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant.le_translatePrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Over a local ring an invariant proper ideal lies in the generic translate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant.le_translatePrime_of_mem_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Over a local ring the minimal primes of an invariant ideal lie in the generic translate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.mem_translatePrime_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): f lies in the generic translate if and only if every coefficient of theta(f) lies in the maximal ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.flowExt_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The extension Phi of theta applied to a series, as the sum of the truncated evaluations. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.flowExt_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Phi(C a) = theta(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.flowExt_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Phi(X) = X. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.coeff_flowExt_eq_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The coefficient n of Phi(f) is f_n plus terms in the coefficients f_i with i < n, when theta has constant coefficient the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.flowExtEquiv_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-A1 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): The automorphism flowExtEquiv is the extension Phi. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.iterCoeff_map_of_strictMono
       kind: theorem
       status: proved
@@ -116298,6 +116850,82 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5e (pre-scaling charts): the pre-scaled frame fixes the powers of its boundary, since all its radii are 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.ofLocal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): a nonempty open set in which every point has a torus stable open neighbourhood inside it is a torus stable open set, with the charts of the neighbourhoods. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.exists_le_forall_stalkIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): if finitely many pairs of invariant ideal sheaves have the same stalks at a point of a torus stable open set O, the point has a torus stable open neighbourhood inside O on which every pair has the same stalks; it is built from walls, one pair at a time. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.regionIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): the region ideal of a cube frame, the product over v in S of the coordinate ideals (t_v) + pi^(N_v). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isStable_regionIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): the region ideal is stable, as a product of stable ideals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isInvariant_comap_coordIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): the inverse images of (t_v) + pi^(N_v) and of (t_v) along the normalized blowup along the region ideal are invariant for the frame on the blowup. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.stalkIdeal_comap_ofIdealTop_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): at every point of the blowup, the stalk of the inverse image of (t_v) is generated by the germ of t_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_stableOpen_regionOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): a point of the blowup at which t_v generates the inverse image of (t_v) + pi^(N_v) for every v has a torus stable open neighbourhood on which this holds at every point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.regionOpenSet
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): the open set of the cube region: the points of the normalized blowup along the region ideal at which every t_v generates the inverse image of its factor (t_v) + pi^(N_v). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.mem_regionOpenSet_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): a point lies in the open set of the cube region exactly when, for every v, the stalk of the inverse image of (t_v) + pi^(N_v) is generated by the germ of t_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.germ_appTop_coord_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): at every point of the normalized blowup the germ of t_v is nonzero, since at the generic point it is the image of a coordinate under the isomorphism of function fields. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.genericPoint_mem_regionOpenSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): the generic point of the blowup lies in the open set of the cube region, since there every t_v is a unit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.regionOpen
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): the open set of the cube region as a torus stable open set of the frame on the normalized blowup. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.regionOpen_U
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): the open set of the torus stable open set regionOpen is regionOpenSet. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.regionFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): the cube region frame: the frame on the normalized blowup along the region ideal, restricted to the open set of the cube region. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.fixesBoundaryPow_regionFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1 (the cube region frame): if A fixes the powers of its boundary then so does the cube region frame (INV(ii'')). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isBoundaryMonomialAt_of_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1b (boundary monomials on the cube region frame): a nonzero germ at z whose ideal contains a power of the boundary is a boundary monomial, since it lies outside every prime off the boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isBoundaryMonomialAt_restrictOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1b (boundary monomials on the cube region frame): if the germ at a point of a torus stable open set W of a global section is nonzero and its ideal contains a power of the boundary, its germ on the restriction A|W is a boundary monomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.pow_boundary_le_span_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1b (boundary monomials on the cube region frame): at a point of the open set of the cube region, the ideal generated by the germ of t_v contains pi^(N_v). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isBoundaryMonomialAt_coord_regionFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R1b (boundary monomials on the cube region frame): on the cube region frame every coordinate t_v is a boundary monomial. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.maxSet
       kind: definition
       status: proved
@@ -116350,3 +116978,75 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: If the double expansion of alpha then phi is that of phi then alpha with the two blocks of variables swapped (an explicit Equiv.sumComm rename), then the commutation substitution is g_i = X_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_commuteSubst_sub_X_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: For the rescaled flows phi = q(u X) and alpha = alpha0(u1 Y) (u1 is the second scale), every coefficient of g_i - X_i lies in the maximal ideal of z. STRONGER than the reference bound: it assumes u1/h^3 in m_z in place of u1/h^4 in m_z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coe_mem_maxSet_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: An element of z lies in maxSet z exactly when it lies in the maximal ideal of z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.map_subtype_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: Series over a subring A of K embed into series over K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.restrictSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The coefficients of tau f, for f in A, read as a series over A, for a flow tau that preserves A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.map_restrictSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The series restrictSeries tau f, read over K, is tau f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.restrictFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: A flow that preserves a subring A, read as a ring map from A to A[[sigma]]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.map_restrictFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The image of f under restrictFlow, read over K, is tau f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.translateIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The translate prime P of z: the kernel of the map from z to kappa(z)[[sigma]] sending f to phi(f) modulo m_z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.translateIdeal.isPrime
+      kind: instance
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The translate ideal is prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.mem_translateIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: f lies in the translate prime exactly when every coefficient of phi(f) lies in m_z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.genericTranslate
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The generic phi-translate xi = z_P of z, the localization of z at the translate prime, as a local subring of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.le_genericTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: z is contained in its generic translate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.mem_genericTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: An element of K lies in the generic translate exactly when it is a / b with a, b in z and b outside the translate prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.inv_mem_genericTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: An element of z outside the translate prime is invertible in the generic translate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.mem_maxSet_genericTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The translate prime lies in the maximal ideal of the generic translate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_rename_sumComm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), commuting flows modulo the maximal ideal: The coefficient of Y^a X^e after the swap of the two blocks of variables is the coefficient of X^e Y^a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_subst_substFamily_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), commuting flows modulo the maximal ideal: If g is congruent to X modulo m_z, the substitution X to g keeps series over z over z, and modulo m_z it is the swap of the two blocks of variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_mem_translateIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), commuting flows modulo the maximal ideal: Under the commutation of step (G19c) with g congruent to X modulo m_z, the positive degree coefficients of alpha(f), f in z, lie in the translate prime of phi, not only in m_z. Axioms: propext, Classical.choice, Quot.sound.'
