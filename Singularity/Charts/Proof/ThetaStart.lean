@@ -209,7 +209,7 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
   ϑ_lt_one : ϑ < 1
   /-- `Θi` inverts `Θ`, in the Close form on a chart of `L` at the scale `ϑ`. -/
   inverse : ∃ C : Chart k κ, IsCloseScale L C ϑ ∧
-    ∀ P s, IsCloseOn ((↑) : L → Ω) C ϑ P (Θi (Θ P s) s)
+    ∀ (P : L →+* Ω) s, IsCloseOn ((↑) : L → Ω) C ϑ P (Θi (Θ P s) s)
   /-- Exact for every isometric `g` that fixes `k` and `a`: `Θ P s` is built from formulas whose coefficients are the values of `P`, so applying `g` to `P` and to `s` applies `g` to the result. -/
   equivariant : ∀ g : Ω ≃+* Ω, IsIsometric g → FixesGround k g → (∀ i, g (a i) = a i) → ∀ P s,
     PointNear L ϑ (g.toRingHom.comp (Θ P s)) (Θ (g.toRingHom.comp P) (g ∘ s))
@@ -218,7 +218,7 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
     absVal (Θ P s' f - Θ P s f) < absVal (Θ P s f)
   /-- The action law on the unit polydisc, in the Close form on a chart of `L` at the scale `ϑ`. -/
   law : ∃ C : Chart k κ, IsCloseScale L C ϑ ∧
-    ∀ P s s', (∀ i, absVal (s i) ≤ 1) → (∀ i, absVal (s' i) ≤ 1) →
+    ∀ (P : L →+* Ω) s s', (∀ i, absVal (s i) ≤ 1) → (∀ i, absVal (s' i) ≤ 1) →
       IsCloseOn ((↑) : L → Ω) C ϑ (Θ P (s + s')) (Θ (Θ P s) s')
   /-- The action moves the inclusion of `L` qualitatively on the unit polydisc: at one parameter `s`, `Θ L s` is not `θ`-near the inclusion for any `θ < 1`. Only the inclusion is assumed to move, not the other points. -/
   nontrivial : ∃ s, (∀ i, absVal (s i) ≤ 1) ∧ ∀ θ : ℝ≥0, θ < 1 →
