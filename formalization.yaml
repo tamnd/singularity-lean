@@ -6919,6 +6919,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10a of the canonical subgroup: over a separably closed field there is a bounded curve whose pivot has the largest key, with coefficient of t equal to 1 at the pivot, such that every bounded curve over a separable map whose coefficient of t vanishes below the diagonal up to the pivot is 1.'
+    - name: Singularity.Wound.inv_apply_self_of_isLowerTriangular
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10b of the canonical subgroup: the diagonal of the inverse of a lower triangular matrix with nonzero diagonal is the inverse of its diagonal.'
+    - name: Singularity.Wound.eq_of_levelKey_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10b of the canonical subgroup: positions with the same key are equal.'
+    - name: Singularity.Wound.map_mul_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10b of the canonical subgroup: the twist gamma^{T2}(t) A = A gamma^{T1}(rho t) holds as polynomials exactly when it holds on the coefficients of every t^i.'
+    - name: Singularity.Wound.IsTwistNormal
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10b of the canonical subgroup: the twist normalisation of gamma with pivot (a0, l0): for T1 admitted by S, any T2, and a lower triangular A with nonzero diagonal carrying the image of J under T2 to its image under T1, gamma^{T2}_i A = rho^i A gamma^{T1}_i with rho = A l0 l0 / A a0 a0.'
+    - name: Singularity.Wound.IsCanonicalCurve
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10b of the canonical subgroup: a lower unitriangular additive curve through 1, other than 1, stabilizing J, with coefficient of t equal to 1 at the pivot (a0, l0) and 0 at every earlier position below the diagonal, which is twist normal.'
+    - name: Singularity.Wound.IsCanonicalCurve.twist_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10b of the canonical subgroup: the twist of a canonical curve on the coefficients of t^i.'
+    - name: Singularity.Wound.IsCanonicalCurve.map_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10b of the canonical subgroup: the twist of a canonical curve as polynomials, gamma^{T2}(t) A = A gamma^{T1}(rho t) with rho = A l0 l0 / A a0 a0.'
+    - name: Singularity.Wound.IsCanonicalCurve.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10b of the canonical subgroup: a canonical curve for a class of maps is canonical for every smaller class.'
+    - name: Singularity.Wound.exists_isCanonicalCurve_of_isSepClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C1-10b of the canonical subgroup: over a separably closed field, if a lower unitriangular curve through 1 other than 1 stabilizes J, then J has a canonical curve for the separable maps.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
