@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Abhyankar.ConstantField
+import Singularity.Monomialization.Abhyankar.DefectInduction
 import Singularity.Monomialization.Abhyankar.Defectless
 import Singularity.Monomialization.Abhyankar.Gauss
 import Singularity.Monomialization.Abhyankar.Henselization
