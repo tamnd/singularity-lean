@@ -109213,6 +109213,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC4b-iii, part b). With deg Q_1 = M N and w = u^N / z^nu of absolute value 1 for u = Q_0(x), a polynomial q over R of degree below M with |q(w)| < 1 has all coefficients of absolute value below 1, by dominance for Q_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_div_eq_eval_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-ii). For y nonzero in a monomial chart with least relation N, nu and w = y^N / z^nu, a sum of monomials c_t y^t for t up to D whose bound mu is attained at t = 0 and t = D and whose total is below mu has D = M N and the sum divided by c_D z^(M nu) equal to h(w) + sum over T of e_t z^(alpha_t) y^t, with h a residue polynomial of w when the small polynomials of degree below M at w have small coefficients, each e_t a unit of R and each term of absolute value below 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsKeyChain.exists_eval_div_eq
       kind: theorem
       status: proved
