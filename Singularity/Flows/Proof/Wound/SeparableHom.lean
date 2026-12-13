@@ -59,7 +59,7 @@ theorem isSeparableHom_algebraMap [Algebra κ E] (p : ℕ) [ExpChar κ p] [Algeb
 /-- A surjective map is separable. -/
 theorem isSeparableHom_of_surjective (p : ℕ) [ExpChar κ p] {T : κ →+* E}
     (hT : Function.Surjective T) : IsSeparableHom p T := by
-  letI := T.toAlgebra
+  let := T.toAlgebra
   have : Algebra.IsSeparable κ E := ⟨fun x => by
     obtain ⟨c, rfl⟩ := hT x
     exact isSeparable_algebraMap c⟩
@@ -74,8 +74,8 @@ theorem isSeparableHom_ringEquiv (p : ℕ) [ExpChar κ p] (σ : κ ≃+* E) :
 theorem IsSeparableHom.of_comp {K : Type*} [Field K] {p : ℕ} {T : κ →+* K} {i : K →+* E}
     (h : IsSeparableHom p (i.comp T)) : IsSeparableHom p T := by
   classical
-  letI := T.toAlgebra
-  letI := (i.comp T).toAlgebra
+  let := T.toAlgebra
+  let := (i.comp T).toAlgebra
   let f : K →ₗ[κ] E :=
     { toFun := i
       map_add' := map_add i
