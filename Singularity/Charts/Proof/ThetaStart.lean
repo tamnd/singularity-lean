@@ -35,7 +35,7 @@ The pieces are proved in their own files. Only what crosses their boundaries is 
 ## The choices
 
 * The new variables `u₁` and `u₂` have the same radius `c`, so that the semi-invariant `u₁ / u₂` has absolute value `1`. The radius `c` avoids every rational power of `F.radius`, so that the monomials in `u₀` and `u₁` have values dense in `(0, ∞)`. This gives the window for the chart tower of Θ3 without a hypothesis on the value group of `K`.
-* Start parameters are normalized by `u₀`, whose absolute value is the radius of `F`: the start family at `s` is the first coordinate of `Θ` at `s / u₀`.
+* The start family is tied to the start letter, not to the action: the moves of the start family at `s` are the start letter at `s / u₀`, where `u₀` has absolute value the radius of `F`. `NormalActionStep` carries no tie between the start family and `Θ`.
 * (L1) is in the correspondence form: `IsNormalActionθ.normal` relates the two halves of a zero of a twist system, not a parameter and a polynomial function of it.
 -/
 
@@ -248,7 +248,7 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
     absVal (Θ L.val.toRingHom s f - x) < ε
 
 variable (k) in
-/-- **Θ2.** Start data give a normal action on the points of `L = D₁.field`, with the flows of `D₁` as letters, the semi-invariant `u₁ / u₂`, and the start family as its first coordinate: `φ(s)` is near `Θ` at `s / u₀` on `L`, with one constant below `1` for all `|s| ≤ r(F)`. This constant is its own, not the Close scale `ϑ` of the action. The start-tie constant `θs` is existential, with no bound in terms of the start flow. -/
+/-- **Θ2.** Start data give a normal action on the points of `L = D₁.field`, with the flows of `D₁` as letters and the semi-invariant `u₁ / u₂`. The start tie lives at the level of the start letter: the moves of the start family equal the start letter at `s / u₀`. The tower that carries `Θ` does not carry it, so this step states no tie between `φ` and `Θ`. -/
 def NormalActionStep (p n : ℕ) (G : ∀ (κ : Type u) [Field κ] [Algebra k κ],
     (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) : Prop :=
   ∀ (κ : Type u) [Field κ] [IsAlgClosed κ] [Algebra k κ],
@@ -260,10 +260,6 @@ def NormalActionStep (p n : ℕ) (G : ∀ (κ : Type u) [Field κ] [Algebra k κ
         ∃ (e Dg : ℕ) (ϑ : ℝ≥0) (Θ Θi : ((D.withStart u g₁).field →+* HahnSeries ℝ κ) →
             (Fin e → HahnSeries ℝ κ) → ((D.withStart u g₁).field →+* HahnSeries ℝ κ)),
           1 ≤ e ∧ (e : Cardinal) ≤ Algebra.trdeg k (D.withStart u g₁).field ∧
-          (∃ θs : ℝ≥0, θs < 1 ∧ ∀ s, absVal s ≤ F.radius → PointNear (D.withStart u g₁).field θs
-            ((φ s).toRingHom.comp (D.withStart u g₁).field.val.toRingHom)
-            (Θ (D.withStart u g₁).field.val.toRingHom
-              (fun i => if (i : ℕ) = 0 then s / u 0 else 0))) ∧
           IsNormalActionθ p (D.withStart u g₁).field D.a e Dg ϑ Θ Θi
             (ofAmbient _ (u 1 / u 2)) (Set.range g₁)
 

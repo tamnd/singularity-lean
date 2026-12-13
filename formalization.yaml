@@ -120366,7 +120366,7 @@ status:
     - name: Singularity.Charts.NormalActionStep
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Θ2 as a statement: start data give a normal action on the points of the field of the start datum, with its flows as letters, the semi-invariant u₁ / u₂, and the start family near the first coordinate of the action at s / u₀, with one constant below 1 for all |s| ≤ r(F). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Θ2 as a statement: start data give a normal action on the points of the field of the start datum, with its flows as letters and the semi-invariant u₁ / u₂. The start tie is carried by the start letter (the moves of the start family equal the start letter at s / u₀), not by the action, so the step states no tie between the start family and the action. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_radius_avoid
       kind: theorem
       status: proved
