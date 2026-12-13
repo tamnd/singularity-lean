@@ -100946,6 +100946,34 @@ status:
       kind: definition
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.0, Gauss families, Singularity/Charts/Letter/GaussFamily.lean). A shape extends equivariantly through a nonzero polynomial u and fibre permutations h: h runs the shape at generic tuples, is equivariant where u does not vanish, and relations between value words specialize. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.unitBall
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). The closed unit ball of K: the subring of the f in K with |f| <= 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_unitBall
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). f lies in the closed unit ball of K exactly when |f| <= 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.HenselianPointAction
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). A Henselian point action with e parameters: a map from points of K and tuples of Ω to points of K such that, for each nonzero f, the value at f is P f times a Henselian function of (P, s) whose residue is a unit of the unit ball of K, for the ideal of small constants, at points over k and tuples of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.PreservesSameGraded
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). A Henselian point action keeps the leading terms of each point over k at each tuple of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsInverseAction
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). Two Henselian point actions undo each other with the same parameter, at points over k and tuples of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAutEquivariant
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). A Henselian point action commutes with the k-automorphisms of Ω that keep the absolute value, at points over k and tuples of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLipschitzWith
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). A Henselian point action is θ-Lipschitz: θ-close points relative to |P f| and θ-close parameters in the closed unit polydisc give θ-close values relative to |P f|. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.algebraicIndependent_iff_forall_notMem_closure
       kind: theorem
       status: proved

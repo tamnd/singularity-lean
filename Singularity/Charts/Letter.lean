@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Charts.Letter.Additive
 import Singularity.Charts.Letter.Defs
 import Singularity.Charts.Letter.GaussFamily
+import Singularity.Charts.Letter.PointAction
 
 /-!
 # The letter layer
@@ -17,4 +18,6 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
   block B3.0.
 * `Singularity.Charts.Letter.GaussFamily`: Gauss families, transformed embeddings, attached
   move systems and equivariant extensions of shapes, block B3.0.
+* `Singularity.Charts.Letter.PointAction`: Henselian point actions and their clause predicates,
+  block B3.0.
 -/
