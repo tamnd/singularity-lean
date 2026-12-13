@@ -9747,11 +9747,11 @@ status:
     - name: Singularity.Charts.Tower.IsActionLift
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). T lifts a Henselian point action of K from a chart C to a dominating chart C' along a monomial nu of chartSub K C': Henselian with residue f on chartSub K C, the image of k and monomials at admissible points, and the action at points of K. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). T lifts a Henselian point action of K from a chart C to a dominating chart D along a monomial nu of chartSub K D: Henselian with residue f on chartSub K C, the image of k and monomials at admissible points, and the action at points of K. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.IsActionLift.ring_le
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The ring of C lies in the ring of C' for an action lift. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The ring of C lies in the ring of the dominating chart D for an action lift from C to D. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.IsActionLift.act_chartSubOfK
       kind: theorem
       status: proved
