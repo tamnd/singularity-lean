@@ -102370,6 +102370,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T1 (F implies T). Over a perfect field k of characteristic p, a subfield of Omega with bounded derivations is absolutely thick (Definition 17.6.1).'
+    - name: Singularity.Words.conjugatingWord
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: the conjugating word: the moves `ℓ j` with the parameter tuples `a j`, from `j = 0` on. No axioms.'
+    - name: Singularity.Words.conjugatingWord_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: the conjugating word of no moves is empty. No axioms.'
+    - name: Singularity.Words.conjugatingWord_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: the conjugating word of `r + 1` moves starts with the first move. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.conjugateWord
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: the conjugate word of a letter `t`: the conjugating word, then `t`, then the inverse of the conjugating word. No axioms.'
+    - name: Singularity.Words.map_conjugatingWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: an automorphism of the parameter field maps a conjugating word to the conjugating word of the mapped parameters. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.map_conjugateWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: an automorphism of the parameter field maps a conjugate word to the conjugate word of the mapped parameters and letter. Axioms: propext, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.isLegalWord_conjugatingWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: a conjugating word with parameters generic over the defining field of `y` is legal at `y`, and the defining field at its end lies in the closure of the defining field of `y` and the parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.runWord_conjugateWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: the run of a conjugate word. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_isLegalLoop_conjugateWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: a conjugate word with generic conjugating parameters whose middle letter is legal and keeps the graded data gives a legal loop. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.mul_eq_of_isLegalLoop_conjugateWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: legal loops of conjugate words with one conjugating word multiply as their middle letters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.genericConjugateLoops
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: the generic conjugate loops at `x` over `B`: legal loops of conjugate words of the move `(i, true)` with conjugating parameters generic over `B` and middle parameters generic over `B` and the conjugating parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.genericConjugateLoops_subset_of_subset_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: generic conjugate loops over `B` are generic conjugate loops over every subset of the closure of `B`. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.permConj_mem_genericConjugateLoops_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: the group moves generic conjugate loops. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.algebraicIndependent_defField_runWord_conjugatingWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: a tuple generic over `B` and the conjugating parameters is algebraically independent over the defining field at the end of the conjugating word. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_isLegalLoop_conjugateWord_of_isGenericOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: a conjugate word of a move that keeps the graded data, with generic parameters, gives a legal loop. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.genericConjugateLoops_nonempty
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: generic conjugate loops exist over a set of finite rank of a field of infinite rank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_smul_eq_permConj_of_mem_genericConjugateLoops
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-2). Conjugate words: over an algebraically closed field, two generic conjugate loops at the graded data of `y₀` over `B` are conjugate by an element of the group fixing `y₀` and the closure of `B`. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.rank_valueGroup_absValIn
       kind: theorem
       status: proved
