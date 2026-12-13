@@ -1679,6 +1679,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F37: given the action HasLiftedAct, every isometry of P fixing the image of K moves the coefficients of the arc of a lift by a factor less than 1 (LiftArcMovedLe). The action only gives closeness on the image of K, and the ultrametric inequality gives the factor max c c1. Formerly arcCoeffsMovedLe_arc, from the field act. Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement.'
+    - name: Singularity.Arc.arcCoeffsMovedLe_of_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (movedLe PR3): Lemma N. An isometry of P fixing the image of K and a set M pointwise moves each coefficient of an arc by at most its nearness bound to M, by the ultrametric inequality: |h(x) - x| = |h(x - a) - (x - a)| <= |x - a| for a in M.'
+    - name: Singularity.Arc.exists_arcCoeffsMovedLe_of_arcCoeffsNear
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (movedLe PR3): Lemma N with the nearness predicate ArcCoeffsNear: near implies movedLe with the same factor below 1. No converse is claimed.'
+    - name: Singularity.Arc.perfectHullSet
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (movedLe PR3): the perfect hull of the image of K in P, the elements with a p^e-th power in the image.'
+    - name: Singularity.Hull.IsIsometryFixing.union_perfectHullSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (movedLe PR3): an isometry fixing the image of K fixes its perfect hull, since Frobenius is injective.'
+    - name: Singularity.Arc.ringHom_powerSeries_ext
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (movedLe PR3): Lemma H, uniqueness. Two ring maps from K to P[[X]] that agree on k and on a family t, with K separable over k(t), and have the same constant terms are equal (Hensel uniqueness through the derivative of the minimal polynomial).'
+    - name: Singularity.Arc.arcCoeffsMovedLe_zero_of_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (movedLe PR3): Lemma H, equivariance. An automorphism of P fixing the image of K and the values of an arc on t fixes every coefficient of the arc, so the moved bound holds with factor 0.'
+    - name: Singularity.Arc.CurveSetting.arcCoeffsMovedLe_arc_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (movedLe PR3): Lemma T. For the arc of a lift at scale lam, the moved bound on the arc is the bound on the coefficients of the lift moved by the twist h(lam)/lam.'
+    - name: Singularity.Arc.CurveSetting.liftArcMovedLe_of_arcCoeffsNear
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (movedLe PR3): LiftArcMovedLe holds when the arc coefficients lie near the perfect hull of the image of K (Lemma N).'
+    - name: Singularity.Arc.CurveSetting.liftArcMovedLe_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (movedLe PR3): LiftArcMovedLe holds, with factor 0, when the arc coefficients lie in the image of K.'
+    - name: Singularity.Arc.CurveSetting.liftArcMovedLe_of_twist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36 (movedLe PR3): LiftArcMovedLe holds, with factor 0, when K is separable over k(t) and every isometry fixing the image of K moves the lift at each t_i by the twist h(lam)/lam (Lemma H). The construction of such a lift is not part of this item.'
     - name: Singularity.Arc.preArcWithLargeResidueField_of_lift
       kind: theorem
       status: proved
