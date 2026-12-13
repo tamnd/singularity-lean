@@ -10183,6 +10183,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Item PC.9a of Statement P, Definition 11.4.3 (node SG0V10110S): the bounded degree form of Lemma 9.1.6(1): the Taylor coefficient ideal of degree at most n does not depend on the log chart, the lifts of the p-basis or the log Taylor map.'
+    - name: Singularity.coeff_mul_map_mem_taylorCoeffIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): a coefficient of g tau(f) with f in J lies in the Taylor coefficient ideal Tc(J).'
+    - name: Singularity.exists_map_eq_C_mul_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): a unit v has tau(v) = v W with W a unit power series.'
+    - name: Singularity.taylorCoeffIdeal_span_mul_of_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): Lemma CM: if tau(r) = r W with W a unit power series, then Tc(r J) = r Tc(J) for every ideal J.'
+    - name: Singularity.map_mul_eq_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): the elements r with tau(r) = r W for a unit W are closed under products.'
+    - name: Singularity.IsLogTaylorMap.exists_map_mono_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): for a log Taylor map, tau(e^a) = e^a W with W a unit power series.'
+    - name: Singularity.IsLogTaylorMap.taylorCoeffIdeal_span_unit_mul_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): for a log Taylor map, Tc(u e^a J) = u e^a Tc(J) for a unit u and a monomial e^a.'
+    - name: Singularity.IsLogTaylorMap.taylorCoeffIdeal_span_mul_of_le_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): Lemma CM for a boundary section: in prime characteristic, if P is in the radical of (r), then Tc(r J) = r Tc(J), through Lemma 9.1.8. The boundary hypothesis is needed, as x squared over k[x] localized at x shows.'
+    - name: Singularity.IsLogTaylorMap.taylorCoeffIdeal_span_of_le_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): Tc((r)) = (r) for a boundary section r, in prime characteristic.'
+    - name: Singularity.exists_eq_span_singleton_of_mul_eq_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9c of Statement P, the extension lemma for round frames next to Question 11.4.6 (node SG0V10110G): a factor of a nonzero principal ideal of a local domain is principal.'
     - name: Singularity.LinkFrame.roundFlow
       kind: definition
       status: proved
