@@ -23,6 +23,7 @@ The pieces are proved in their own files. Only what crosses their boundaries is 
 * `Charts.IsStartData`: the output of Θ1.
 * `Charts.StartFamilyStep`, `Charts.StartReductionStep`: Θ1 and the Θ1 reduction, as statements.
 * `Charts.IsTwistSystem`: a twist system of additive `p`-polynomials.
+* `Charts.IsACompatible`: points of `L` that are restrictions of isometric automorphisms of `Ω` fixing `a`.
 * `Charts.IsNormalActionθ`: the output of Θ2, the normal action in the correspondence form.
 * `Charts.NormalActionStep`: Θ2, as a statement.
 
@@ -145,6 +146,10 @@ def IsTwistSystem (p e D : ℕ) (E : Set Ω) (ψ : Fin e → MvPolynomial (Fin e
     (∀ i j, c i (Sum.inr j) 0 = if i = j then 1 else 0) ∧
     absVal (Matrix.det (Matrix.of fun i j => c i (Sum.inl j) 0)) = 1
 
+/-- The point `P` of `L` is `a`-compatible: it is the restriction of an isometric automorphism of `Ω` that fixes `a`. -/
+def IsACompatible (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) (P : L →+* Ω) : Prop :=
+  ∃ j : Ω ≃+* Ω, IsIsometric j ∧ (∀ f : L, j f = P f) ∧ ∀ i, j (a i) = a i
+
 /-- **(L1), the correspondence form.** `Θ` acts on the points of `L` by `e` parameters and `Θi` is its inverse, both up to `ϑ`-nearness. The action is near the identity at `0`, fixes `k`, is graded trivial on the unit polydisc, and takes values in the closure of `L(a)(s)`. The element `w` is a semi-invariant, and every letter normalizes the action on points along the zeros of a twist system. -/
 structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω)
     (e D : ℕ) (ϑ : ℝ≥0) (Θ Θi : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)) (w : L)
@@ -155,18 +160,19 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
   ϑ_lt_one : ϑ < 1
   /-- `Θi` inverts `Θ`. -/
   inverse : ∀ P s, PointNear L ϑ P (Θi (Θ P s) s)
-  /-- Exact for every isometric `g`: `Θ P s` is built from formulas whose coefficients are the values of `P`, so applying `g` to `P` and to `s` applies `g` to the result. -/
-  equivariant : ∀ g : Ω ≃+* Ω, IsIsometric g → ∀ P s,
+  /-- Exact for every isometric `g` that fixes `a`: `Θ P s` is built from formulas whose coefficients are the values of `P`, so applying `g` to `P` and to `s` applies `g` to the result. -/
+  equivariant : ∀ g : Ω ≃+* Ω, IsIsometric g → (∀ i, g (a i) = a i) → ∀ P s,
     PointNear L ϑ (g.toRingHom.comp (Θ P s)) (Θ (g.toRingHom.comp P) (g ∘ s))
   /-- Nearby parameters give near points. -/
   near : ∀ P s s', (∀ i, absVal (s' i - s i) < 1) → PointNear L ϑ (Θ P s) (Θ P s')
   /-- The action law on the unit polydisc. -/
   law : ∀ P s s', (∀ i, absVal (s i) ≤ 1) → (∀ i, absVal (s' i) ≤ 1) →
     PointNear L ϑ (Θ P (s + s')) (Θ (Θ P s) s')
-  /-- The action moves every point on the unit polydisc. -/
-  nontrivial : ∀ P, ∃ s, (∀ i, absVal (s i) ≤ 1) ∧ ¬ PointNear L ϑ P (Θ P s)
-  /-- Near identity flows commute with the action. -/
-  gradedTrivial : ∀ g, nearIdentityFlows k κ g → ∀ P s,
+  /-- The action moves every `a`-compatible point on the unit polydisc. -/
+  nontrivial : ∀ P, IsACompatible L a P →
+    ∃ s, (∀ i, absVal (s i) ≤ 1) ∧ ¬ PointNear L ϑ P (Θ P s)
+  /-- Near identity flows that fix `a` commute with the action. -/
+  gradedTrivial : ∀ g, nearIdentityFlows k κ g → (∀ i, g (a i) = a i) → ∀ P s,
     PointNear L ϑ (g.toRingHom.comp (Θ P s)) (Θ (g.toRingHom.comp P) s)
   /-- The action fixes `w`. -/
   fixes_w : ∀ P s, Θ P s w = P w
