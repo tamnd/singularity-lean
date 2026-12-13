@@ -15,6 +15,9 @@ This file is item PC.7c of Statement P (P4 for `G(A)`, Proposition 11.4.1 of Vol
 * `GaussSeries.term_le_of_mul_eq`: if `G F = H`, every term of `G` at radius `r` is at most `|G_0| > 0` and every term of `H` is at most `c`, then every term of `F` is at most `c / |G_0|`.
 * `CriterionB.exists_pow_mul_eq_algebraMap`: an element of `S` integral over `R[z_i / z_j]` lies in `R` after multiplying by a power of `z_j`.
 * `CriterionB.term_le_one_of_stalkData`: if `ψ` has terms at most `1` at radius `r` on `R` and at most `|z_j|` on the `z_i`, then it has terms at most `1` on all of `S`.
+* `CriterionB.ballSup_le_iff`: if `ψ` moves `S` visibly, then for `r ∈ [0, 1]` every Taylor coefficient of degree `d` of an element of `J` has `|τ(g)_d| r^|d| ≤ |z_j|` if and only if `r ≤ |v|`.
+
+Visibility (`CriterionB.MovesVisibly`) asks for a coefficient of positive degree that is a unit, or a unit times a boundary factor `m`, an element some power of a boundary section `ϖ` of `R` falls into.
 -/
 
 open MvPowerSeries Polynomial
@@ -210,6 +213,25 @@ theorem seminorm_isUnit {w : MulRingSeminorm S} (hw1 : ∀ s, w s ≤ 1) {u : S}
   have h1 := hw1 ↑u⁻¹
   exact le_antisymm (hw1 _) (by nlinarith)
 
+/-- **Uniqueness on stalk data.** Two seminorms at most `1` on `S` that agree on `R` and are positive at `z j` are equal. Positivity at `z j` is needed: for `R` the local ring of the plane at the origin, `z = (x, y)` and `S` the local ring of the blowup at `(x, y / x)`, the seminorms `c ^ ord_t (f mod x)` with `t = y / x` and `c = 1/2` or `c = 1/3` both kill `x` and `y`, so they agree on `R`, but they differ at `t`. -/
+theorem seminorm_eq_of_stalkData [IsDomain R] [IsIntegrallyClosed R] [IsDomain S]
+    (hinj : Function.Injective (algebraMap R S)) (D : StalkData R S z) {v₁ v₂ : MulRingSeminorm S}
+    (h₁ : ∀ s, v₁ s ≤ 1) (h₂ : ∀ s, v₂ s ≤ 1)
+    (hR : ∀ a, v₁ (algebraMap R S a) = v₂ (algebraMap R S a))
+    (hz : 0 < v₁ (algebraMap R S (z D.j))) : v₁ = v₂ := by
+  ext s
+  obtain ⟨e, u, hu, hsu, he, -⟩ := D.exists_frac s
+  obtain ⟨M, a, ha⟩ := exists_pow_mul_eq_algebraMap hinj D he
+  have hs₁ : v₁ s = v₁ e := by rw [← hsu, map_mul, seminorm_isUnit h₁ hu, mul_one]
+  have hs₂ : v₂ s = v₂ e := by rw [← hsu, map_mul, seminorm_isUnit h₂ hu, mul_one]
+  have hk : v₁ (algebraMap R S (z D.j)) ^ M * v₁ e = v₁ (algebraMap R S (z D.j)) ^ M * v₂ e := by
+    have e₁ := congrArg v₁ ha
+    have e₂ := congrArg v₂ ha
+    rw [map_mul, map_pow] at e₁ e₂
+    rw [e₁, hR, ← e₂, ← hR]
+  rw [hs₁, hs₂]
+  exact mul_left_cancel₀ (pow_pos hz M).ne' hk
+
 section Ball
 
 variable {σ : Type*} [Finite σ] {w : MulRingSeminorm S} (hna : IsNonarchimedean (w : S → ℝ))
@@ -301,6 +323,145 @@ theorem term_le_one_of_stalkData [IsDomain R] [IsIntegrallyClosed R] [IsDomain S
   rwa [h0u, div_one] at h
 
 end Ball
+
+section Visible
+
+variable {σ : Type*}
+
+/-- The elements `f` of `S` whose rescaled coefficients `ψ(f)_d` all lie in `f S`. They form a submonoid that contains the units. -/
+def coeffSelf (ψ : S →+* MvPowerSeries σ S) : Submonoid S where
+  carrier := {f | ∀ d, coeff d (ψ f) ∈ Ideal.span {f}}
+  one_mem' d := by rw [Ideal.span_singleton_one]; trivial
+  mul_mem' {f g} hf hg d := by
+    classical
+    rw [map_mul, MvPowerSeries.coeff_mul]
+    refine Submodule.sum_mem _ fun p _ => ?_
+    obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.1 (hf p.1)
+    obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 (hg p.2)
+    rw [← ha, ← hb, show a * f * (b * g) = (a * b) * (f * g) by ring]
+    exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
+
+theorem mem_coeffSelf {ψ : S →+* MvPowerSeries σ S} {f : S} :
+    f ∈ coeffSelf ψ ↔ ∀ d, coeff d (ψ f) ∈ Ideal.span {f} :=
+  Iff.rfl
+
+theorem isUnit_mem_coeffSelf (ψ : S →+* MvPowerSeries σ S) {u : S} (hu : IsUnit u) :
+    u ∈ coeffSelf ψ := fun d => by
+  rw [Ideal.span_singleton_eq_top.2 hu]
+  trivial
+
+/-- `ψ` moves `S` visibly relative to the set `B` of boundary factors: some rescaled coefficient of positive degree is a unit, or is a unit times an element of `B`. This is the shape of clause (3c) of Statement C, `IsSolution.visible`, with the rescaling already in `ψ`. -/
+def MovesVisibly (ψ : S →+* MvPowerSeries σ S) (B : Set S) : Prop :=
+  ∃ d : σ →₀ ℕ, d ≠ 0 ∧ ((∃ f, IsUnit (coeff d (ψ f))) ∨
+    ∃ m ∈ B, ∃ c, IsUnit c ∧ coeff d (ψ m) = c * m)
+
+/-- At a centred point, an element of value `1` is a unit. -/
+theorem isUnit_of_seminorm_eq_one [IsLocalRing S] {w₀ : MulRingSeminorm S}
+    (hm : ∀ s ∈ IsLocalRing.maximalIdeal S, w₀ s < 1) {c : S} (hc : w₀ c = 1) : IsUnit c := by
+  by_contra h
+  exact (hm c ((IsLocalRing.mem_maximalIdeal c).2 h)).ne hc
+
+end Visible
+
+section Criterion
+
+variable {σ : Type*} [Finite σ] {w : MulRingSeminorm S} (hna : IsNonarchimedean (w : S → ℝ))
+  (hw1 : ∀ s, w s ≤ 1) {ψ : S →+* MvPowerSeries σ S} (hψ0 : ∀ f, constantCoeff (ψ f) = f)
+  {τ : R →+* MvPowerSeries σ R} {v : S}
+
+include hna hw1 hψ0 in
+/-- **Criterion B (Lemma 14.10), local form.** Let `ψ` be `τ` rescaled by `v`, let the coefficients of `ψ(z_j)` lie in `z_j S`, and let `ϖ ∈ R` be a boundary section, with the Taylor coefficients of `ϖ` in `ϖ R` and `w(ϖ) > 0`. If `ψ` moves `S` visibly relative to the elements some power of `ϖ` falls into, then for `r ∈ [0, 1]` every Taylor coefficient of degree `d` of an element `g` of `J = (z_i)` has `w(τ(g)_d) r^|d| ≤ w(z_j)` if and only if `r ≤ w(v)`. -/
+theorem ballSup_le_iff [IsDomain R] [IsIntegrallyClosed R] [IsDomain S]
+    (hinj : Function.Injective (algebraMap R S)) [Fintype ι] (D : StalkData R S z)
+    (hψ : ∀ g d, coeff d (ψ (algebraMap R S g)) = v ^ d.degree * algebraMap R S (coeff d (τ g)))
+    (hs : algebraMap R S (z D.j) ∈ coeffSelf ψ) (hz : 0 < w (algebraMap R S (z D.j)))
+    {ϖ : R} (hϖτ : ∀ d, coeff d (τ ϖ) ∈ Ideal.span {ϖ}) (hϖ : 0 < w (algebraMap R S ϖ))
+    (hvis : MovesVisibly ψ {m | ∃ (n : ℕ) (a : S), algebraMap R S ϖ ^ n = a * m})
+    {r : ℝ} (hr : r ∈ Set.Icc (0 : ℝ) 1) :
+    (∀ g ∈ Ideal.span (Set.range z), ∀ d : σ →₀ ℕ,
+        w (algebraMap R S (coeff d (τ g))) * r ^ d.degree ≤ w (algebraMap R S (z D.j))) ↔
+      r ≤ w v := by
+  classical
+  set zj := algebraMap R S (z D.j)
+  constructor
+  · intro hB
+    by_contra hlt
+    rw [not_le] at hlt
+    -- the radius `r' > 1` with `w(v) r' ≤ r`
+    obtain ⟨r', h1r', hvr'⟩ : ∃ r' : ℝ, 1 < r' ∧ w v * r' ≤ r := by
+      rcases (apply_nonneg w v).eq_or_lt with hv0 | hv0
+      · exact ⟨2, one_lt_two, by rw [← hv0, zero_mul]; exact hr.1⟩
+      · exact ⟨r / w v, (one_lt_div hv0).2 hlt, (mul_div_cancel₀ _ hv0.ne').le⟩
+    have hr' : 0 < r' := zero_lt_one.trans h1r'
+    have hkey : ∀ g d, w (coeff d (ψ (algebraMap R S g))) * r' ^ d.degree ≤
+        w (algebraMap R S (coeff d (τ g))) * r ^ d.degree := fun g d => by
+      rw [hψ, map_mul, map_pow, mul_comm (w v ^ _), mul_assoc, ← mul_pow]
+      exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (mul_nonneg (apply_nonneg w v) hr'.le)
+        hvr' _) (apply_nonneg w _)
+    have hR : ∀ g d, w (coeff d (ψ (algebraMap R S g))) * r' ^ d.degree ≤ 1 := fun g d =>
+      (hkey g d).trans ((mul_le_mul (hw1 _) (pow_le_one₀ hr.1 hr.2) (pow_nonneg hr.1 _)
+        zero_le_one).trans_eq (one_mul 1))
+    have hJ : ∀ i d, w (coeff d (ψ (algebraMap R S (z i)))) * r' ^ d.degree ≤ w zj := fun i d =>
+      (hkey _ d).trans (hB _ (Ideal.subset_span ⟨i, rfl⟩) d)
+    have hall := term_le_one_of_stalkData hna hw1 hψ0 hinj D hr' hz hR hJ
+    obtain ⟨d, hd, hv⟩ := hvis
+    have hdeg : d.degree ≠ 0 := fun h => hd ((Finsupp.degree_eq_zero_iff _).1 h)
+    have hpow : 1 < r' ^ d.degree := one_lt_pow₀ h1r' hdeg
+    rcases hv with ⟨f, hf⟩ | ⟨m, ⟨n, a, ha⟩, c, hc, hcm⟩
+    · have h := hall f d
+      rw [seminorm_isUnit hw1 hf, one_mul] at h
+      exact absurd h (not_le.2 hpow)
+    · have hN : ∀ f, HasGaussNorm w (fun _ => r') (ψ f) := fun f =>
+        GaussSeries.hasGaussNorm_of_le w (hall f)
+      have hϖN : gaussNorm w (fun _ => r') (ψ (algebraMap R S ϖ)) ≤ w (algebraMap R S ϖ) := by
+        refine GaussSeries.gaussNorm_le w (apply_nonneg w _) fun d => (hkey ϖ d).trans ?_
+        obtain ⟨t, ht⟩ := Ideal.mem_span_singleton'.1 (hϖτ d)
+        rw [← ht, map_mul, map_mul]
+        calc w (algebraMap R S t) * w (algebraMap R S ϖ) * r ^ d.degree ≤
+              1 * w (algebraMap R S ϖ) * 1 :=
+              mul_le_mul (mul_le_mul_of_nonneg_right (hw1 _) (apply_nonneg w _))
+                (pow_le_one₀ hr.1 hr.2) (pow_nonneg hr.1 _) (by positivity)
+          _ = w (algebraMap R S ϖ) := by ring
+      have hpowN : gaussNorm w (fun _ => r') (ψ (algebraMap R S ϖ ^ n)) ≤ w (algebraMap R S ϖ) ^ n := by
+        rw [map_pow, GaussSeries.gaussNorm_pow hna hr' (hN _)]
+        exact pow_le_pow_left₀ (GaussSeries.gaussNorm_nonneg' w r' _) hϖN n
+      have hmul : gaussNorm w (fun _ => r') (ψ (algebraMap R S ϖ ^ n)) = gaussNorm w (fun _ => r') (ψ a) * gaussNorm w (fun _ => r') (ψ m) := by
+        rw [ha, map_mul, GaussSeries.gaussNorm_mul hna hr' (hN a) (hN m)]
+      have ha0 : w a ≤ gaussNorm w (fun _ => r') (ψ a) := by
+        simpa [coeff_zero_eq_constantCoeff_apply, hψ0] using
+          GaussSeries.term_le_gaussNorm w (hN a) 0
+      have hm0 : w m * r' ^ d.degree ≤ gaussNorm w (fun _ => r') (ψ m) := by
+        have h := GaussSeries.term_le_gaussNorm w (hN m) d
+        rwa [hcm, map_mul, seminorm_isUnit hw1 hc, one_mul] at h
+      have hϖn : w (algebraMap R S ϖ) ^ n = w a * w m := by rw [← map_pow, ha, map_mul]
+      have hpos : 0 < w (algebraMap R S ϖ) ^ n := pow_pos hϖ n
+      have h1 : w a * w m * r' ^ d.degree ≤ w (algebraMap R S ϖ) ^ n :=
+        calc w a * w m * r' ^ d.degree = w a * (w m * r' ^ d.degree) := by ring
+          _ ≤ gaussNorm w (fun _ => r') (ψ a) * gaussNorm w (fun _ => r') (ψ m) := mul_le_mul ha0 hm0 (by positivity)
+              (GaussSeries.gaussNorm_nonneg' w r' _)
+          _ ≤ _ := hmul ▸ hpowN
+      rw [← hϖn] at h1
+      nlinarith
+  · intro hrv g hg d
+    obtain ⟨c, rfl⟩ := (Ideal.mem_span_range_iff_exists_fun).1 hg
+    have hdiv : algebraMap R S (∑ i, c i * z i) = zj * ∑ i, algebraMap R S (c i) * D.w i := by
+      rw [map_sum, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [map_mul, ← D.mul_w i]
+      ring
+    have hmem : coeff d (ψ (algebraMap R S (∑ i, c i * z i))) ∈ Ideal.span {zj} := by
+      rw [hdiv, map_mul, MvPowerSeries.coeff_mul]
+      exact Submodule.sum_mem _ fun p _ => Ideal.mul_mem_right _ _ (hs p.1)
+    obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 hmem
+    have hv : w v ^ d.degree * w (algebraMap R S (coeff d (τ (∑ i, c i * z i)))) ≤ w zj := by
+      rw [← map_pow, ← map_mul, ← hψ, ← hb, map_mul]
+      exact mul_le_of_le_one_left (apply_nonneg w _) (hw1 _)
+    calc w (algebraMap R S (coeff d (τ (∑ i, c i * z i)))) * r ^ d.degree ≤
+          w (algebraMap R S (coeff d (τ (∑ i, c i * z i)))) * w v ^ d.degree :=
+          mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr.1 hrv _) (apply_nonneg w _)
+      _ ≤ w zj := by rw [mul_comm]; exact hv
+
+end Criterion
 
 end CriterionB
 
