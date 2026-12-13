@@ -103348,7 +103348,7 @@ status:
     - name: Singularity.Charts.mvSubalgebraRealize_injective
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): at a Gauss tuple of radii r_i ≤ m < 1, when the constant coefficient of ψ is the identity, the realization on a subalgebra R with coefficients of size at most 1 is injective, since |Q_X(f)| ≥ |f|. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): at a Gauss tuple of radii r_i ≤ m < 1 the realization on a subalgebra R with coefficients of size at most 1 is injective, since |Q_X(f)| is at least the absolute value of the constant coefficient of ψ(f), a ring map of the field L. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.mvPush
       kind: definition
       status: proved
@@ -103360,15 +103360,15 @@ status:
     - name: Singularity.Charts.absVal_mvPush_sub_le
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): on R the push moves each element by at most m: |Q_X(f) - f| ≤ m. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): when the constant coefficient of ψ is the identity, on R the push moves each element by at most m: |Q_X(f) - f| ≤ m. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.absVal_mvPush_of_mem
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): on R the push keeps absolute values where |coeff_e ψ(f)| r^e ≤ |f| for all f and e. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): on R the push keeps absolute values when the constant coefficient of ψ is the identity and |coeff_e ψ(f)| r^e ≤ |f| for all f and e. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.absVal_mvPush
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): the push is isometric: if |coeff_e ψ(f)| r^e ≤ |f| for all f and e, then |Q_X(f)| = |f| for every f in L. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, device A tuple T2 (the push along a Gauss tuple): the push is isometric: if the constant coefficient of ψ is the identity and |coeff_e ψ(f)| r^e ≤ |f| for all f and e, then |Q_X(f)| = |f| for every f in L. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.realizeTerm
       kind: definition
       status: proved
