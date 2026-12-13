@@ -214,7 +214,7 @@ theorem eq_bot_of_le_commutator_top_of_exponent {K : Type*} [Group K] [Group.IsS
         (Subgroup.map_eq_bot_iff _).2 fun g hg =>
           MonoidHom.mem_ker.2 (hker g (Subgroup.mem_sup_right hg))
       obtain ⟨s, hs, hsD, hle⟩ := hfin (derivedSeries K i)
-      haveI : (N.map f).Normal := Subgroup.Normal.map inferInstance f hf
+      have : (N.map f).Normal := Subgroup.Normal.map inferInstance f hf
       suffices hA : N.map f = ⊥ from
         ((Subgroup.map_eq_bot_iff _).1 hA).trans (QuotientGroup.ker_mk' M).le
       refine eq_bot_of_commute_of_le_closure (m := m) hp (fun q => ?_) (N.map f) ?_
