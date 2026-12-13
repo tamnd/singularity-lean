@@ -117511,6 +117511,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item O1 of block B2, route R1). An isometric point at a tuple of the closed unit polydisc is admissible for the ideal of small constants, when R lies in the closed unit ball. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.exists_common
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2 of block B2, route R1). Two Henselian functions are represented over one Hensel system, the two systems side by side. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2 of block B2, route R1). The sum of two Henselian functions is Henselian, with the sum of the residues. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2 of block B2, route R1). The product of two Henselian functions is Henselian, with the product of the residues. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H2 of block B2, route R1). The negative of a Henselian function is Henselian, with the negative residue. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H5 of block B2, route R1). If u a - 1 lies in I, the inverse of a Henselian function with residue a is Henselian with residue u, by one new variable t and the equation t z(Y) = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.eval₂
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H6 of block B2, route R1). A polynomial expression in Henselian coordinates, with coefficients mapped by a Henselian family of ring homs, is Henselian, with any residue that reduces to the expression at the residues. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item H7 of block B2, route R1). Over a normal domain with I prime, a Henselian function that vanishes at one injective admissible point vanishes at every admissible point. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.PresentedSystem
       kind: structure
       status: proved

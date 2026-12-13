@@ -203,6 +203,7 @@ import Singularity.Charts.Proof.HenselExtend
 import Singularity.Charts.Proof.Presentable
 import Singularity.Charts.Proof.HenselSolution
 import Singularity.Charts.Proof.HenselFun
+import Singularity.Charts.Proof.HenselFunRing
 import Singularity.Charts.Proof.PatchSpec
 import Singularity.Charts.Proof.PatchCompose
 import Singularity.Charts.Proof.ThetaInterface
