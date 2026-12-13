@@ -112945,6 +112945,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2c, c7). Over a set A of finite rank, C is independent of B over A in the algebraic matroid exactly when the ranks of C and B over the closure field of A add up to the rank of C ∪ B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.relRkNat
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). For a matroid M and sets T, B, the rank of T over B as a natural number: r(T ∪ B) - r(B), truncated to 0 when T ∪ B has infinite rank. It measures supports of words in the absorbing word construction of item Θ2e.'
+    - name: Singularity.Dimension.relRkNat_empty_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). The empty set has rank 0 over every set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.cast_relRkNat
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). When T ∪ B has finite rank, relRkNat M T B is the difference r(T ∪ B) - r(B) of ranks in ℕ∞. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.eRk_union_eq_relRkNat_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). When T ∪ B has finite rank, r(T ∪ B) is the rank of T over B plus r(B). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.relRkNat_closure_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). The rank of T over B equals the rank of T over the closure of B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.indepOver_iff_relRkNat_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). For C, A, B of finite rank, C is independent of B over A (IndepOver) exactly when the rank of C over A is at most its rank over A ∪ B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.relRkNat_union_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). Submodularity: for C, A, B of finite rank, the rank of C over A ∪ B is at most its rank over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.indepOver_iff_relRkNat_union_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). For C, A, B of finite rank, C is independent of B over A exactly when the rank of C over A ∪ B equals its rank over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsHomogeneousAction.relRkNat_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). A homogeneous action keeps the rank of a set over another set: relRkNat M (σ T) (σ B) = relRkNat M T B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.eRk_image_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). An automorphism of κ over F keeps the rank of every set in the algebraic matroid of κ over F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.isRkFinite_image_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). An automorphism of κ over F keeps finite rank in the algebraic matroid of κ over F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.relRkNat_image_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). An automorphism σ of κ over F keeps the rank of a set over another set in the algebraic matroid: relRkNat (σ T) (σ B) = relRkNat T B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.eRk_union_eq_add_intermediateField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). For an intermediate field K of κ over F, the rank over F of K ∪ s is the rank of K plus the rank of s in the algebraic matroid of κ over K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.isRkFinite_intermediateField_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). Over an intermediate field K of finite rank over F, a set has finite rank over K exactly when it has finite rank over F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.eRk_intermediateField_eq_relRkNat
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2e-3, the rank of a set over another set). Over an intermediate field K of finite rank over F, the rank of a set s of finite rank in the algebraic matroid over K is relRkNat s K in the algebraic matroid over F. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Dimension.exists_algEquiv_comp_eq_of_injective
       kind: theorem
       status: proved
