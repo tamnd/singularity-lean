@@ -118263,6 +118263,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item P4 of block B2, route R1). Finitely many Henselian functions have representations over one common Hensel system. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_algHom_extend_of_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Let A be an affine model of L and P a k-algebra map from L to Ω. A k-algebra map φ from R_A to Ω with |φ b - P b| ≤ θ |P b| on R_A, for some θ < 1, extends to a k-algebra map ϑ from L to Ω with |ϑ f - P f| ≤ θ |P f| on L. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.PresentedSystem
       kind: structure
       status: proved
