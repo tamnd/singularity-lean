@@ -119447,6 +119447,74 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the input (f) of the tensor norm step, stated in the weakest form it consumes, as a predicate on the one pair of a valued field and its subfield: a set clopen in the tensor spectrum that contains the diagonal point contains the locus where a ⊗ 1 - 1 ⊗ a vanishes for a finite set of separable elements a.'
+    - name: Singularity.LargeField.Rescaled.scaled
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the value of x n rescaled by the exponent 1 / t n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.scaled_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the rescaled value is multiplicative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.scaled_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the rescaled value of 1 is 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.scaled_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the rescaled value of -x is that of x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.scaled_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the rescaled value of the inverse is the inverse. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.scaled_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the rescaled value of 0 is 0 when t n > 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.scaled_add_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the rescaled value is ultrametric when t n > 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.scaled_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the rescaled value is at most C if and only if the value is at most C ^ t n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.growth
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the growth subring: the sequences whose rescaled values are bounded along U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.mem_growth
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: membership in the growth subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.mem_growth_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: a sequence with w n (x n) at most C ^ t n along U lies in the growth subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.nu
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the limit along U of the rescaled values of a sequence. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.tendsto_nu
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the rescaled values of a sequence of the growth subring tend to nu along U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.nu_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: nu is the limit of the rescaled values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.infinitesimal
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the maximal ideal of rescaled infinitesimals of the growth subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.mem_infinitesimal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: membership in the ideal of rescaled infinitesimals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.Lim
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the rescaled ultralimit, the quotient of the growth subring by the rescaled infinitesimals, a field. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Wound.MatrixDistLe
       kind: definition
       status: proved
