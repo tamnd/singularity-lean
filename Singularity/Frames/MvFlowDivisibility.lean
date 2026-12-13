@@ -39,8 +39,7 @@ theorem exists_forall_le_of_le_intWithZero [Nonempty ι] (g : ι → ℤᵐ⁰) 
     ⟨⟨g (Classical.arbitrary ι), hB _⟩, Set.mem_range_self _⟩
   refine ⟨i₀, fun i => not_lt.1 fun hlt => hm ⟨g i, hB i⟩ (Set.mem_range_self i) ?_⟩
   show m < g i
-  rw [← hi₀]
-  exact hlt
+  exact lt_of_eq_of_lt hi₀.symm hlt
 
 /-- **Gauss lemma, residue form.** Let `F` and `G` be series over `K` whose coefficients have value at most `1` for the valuation `v`, each with a coefficient of value `1`. Then some coefficient of `F G` has value `1`: over the residue field of `v`, the images of `F` and `G` are nonzero, and so is their product. -/
 theorem valuation_exists_coeff_mul_eq_one (v : Valuation K ℤᵐ⁰) {F G : MvPowerSeries σ K}
