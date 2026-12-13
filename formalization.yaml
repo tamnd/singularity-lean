@@ -85518,6 +85518,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item R1 B1, piece A). Statement C, product charts: the ring of C lies in the ring of productChart C a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.localRing_algHom_ext
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Two k-algebra maps out of the local ring R_B of B that agree on B are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.productChart_algHom_ext
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Two k-algebra maps out of the ring of the product chart C × a that agree on the model of C and on the a_i are equal. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.mem_productChart_model
       kind: theorem
       status: proved
