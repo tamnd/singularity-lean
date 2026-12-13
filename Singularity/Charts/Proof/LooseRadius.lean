@@ -134,26 +134,27 @@ theorem absVal_seriesCoeff_aeval_mul_lt {c : ι → ℝ≥0} (hu : IsGaussTuple 
 /-- **Item E1-R.** Let `u` be a Gauss tuple over `L`, `α` a map `L → L[[X]]` with constant coefficient the identity, and `α'` a ring map of `L(u)` that agrees with `α` on `L` and fixes `u`. If `α` is norm-nonincreasing at `s` and not tight there, then `|coeff_e α'(f)| s^e < |f|` for every `f ≠ 0` of `L(u)` and `e ≥ 1`. -/
 theorem IsNormNonincreasingAt.absVal_seriesCoeff_mul_lt_adjoinTuple {c : ι → ℝ≥0}
     (hu : IsGaussTuple L u c) (hα0 : ∀ f, PowerSeries.constantCoeff (α f) = f)
-    (hext : ∀ f ∈ L, ∀ e, seriesCoeff (adjoinTuple L u) α' e f = seriesCoeff L α e f)
+    (hext : ∀ f ∈ L, ∀ e, seriesCoeff (Charts.adjoinTuple L u) α' e f = seriesCoeff L α e f)
     (hfix : ∀ i, α' (ofAmbient _ (u i)) = PowerSeries.C (ofAmbient _ (u i))) {s : ℝ≥0}
-    (h : IsNormNonincreasingAt L α s) (ht : ¬ IsTightAt L α s) (f : adjoinTuple L u)
+    (h : IsNormNonincreasingAt L α s) (ht : ¬ IsTightAt L α s) (f : Charts.adjoinTuple L u)
     (hf : f ≠ 0) (e : ℕ) (he : 1 ≤ e) :
-    absVal (seriesCoeff (adjoinTuple L u) α' e f) * s ^ e < absVal (f : HahnSeries ℝ κ) := by
+    absVal (seriesCoeff (Charts.adjoinTuple L u) α' e f) * s ^ e < absVal (f : HahnSeries ℝ κ) := by
   classical
   have hL : ∀ g : L, g ≠ 0 → ∀ e, 1 ≤ e →
       absVal (seriesCoeff L α e g) * s ^ e < absVal (g : HahnSeries ℝ κ) :=
     fun g hg e he => lt_of_le_of_ne (h g e) fun heq => ht ⟨h, g, hg, e, he, heq⟩
-  have hmem : ∀ P : MvPolynomial ι L, MvPolynomial.aeval u P ∈ adjoinTuple L u :=
+  have hmem : ∀ P : MvPolynomial ι L, MvPolynomial.aeval u P ∈ Charts.adjoinTuple L u :=
     aeval_mem_of_le (le_adjoinTuple L u) (mem_adjoinTuple L u)
   have hP0 : ∀ P : MvPolynomial ι L,
-      seriesCoeff (adjoinTuple L u) α' 0 (MvPolynomial.aeval u P) = MvPolynomial.aeval u P := by
+      seriesCoeff (Charts.adjoinTuple L u) α' 0 (MvPolynomial.aeval u P) =
+        MvPolynomial.aeval u P := by
     intro P
     rw [seriesCoeff_aeval_of_extension hext hfix]
     simp only [PowerSeries.coeff_zero_eq_constantCoeff_apply, hα0]
     rw [← P.as_sum]
   obtain ⟨P, Q, hQ, hfPQ⟩ := exists_eq_div_of_mem_adjoinTuple f.2
-  have hQ' : (⟨_, hmem Q⟩ : adjoinTuple L u) ≠ 0 := fun h0 => hQ (congrArg Subtype.val h0)
-  have hmul : (⟨_, hmem Q⟩ : adjoinTuple L u) * f = ⟨_, hmem P⟩ := by
+  have hQ' : (⟨_, hmem Q⟩ : Charts.adjoinTuple L u) ≠ 0 := fun h0 => hQ (congrArg Subtype.val h0)
+  have hmul : (⟨_, hmem Q⟩ : Charts.adjoinTuple L u) * f = ⟨_, hmem P⟩ := by
     refine Subtype.ext ?_
     change MvPolynomial.aeval u Q * (f : HahnSeries ℝ κ) = MvPolynomial.aeval u P
     rw [hfPQ, mul_div_cancel₀ _ hQ]
@@ -163,26 +164,26 @@ theorem IsNormNonincreasingAt.absVal_seriesCoeff_mul_lt_adjoinTuple {c : ι → 
     rw [seriesCoeff, ofAmbient_of_mem (hmem R), PowerSeries.coeff_zero_eq_constantCoeff_apply]
       at this
     exact Subtype.ext this
-  have hcc : ∀ g : adjoinTuple L u, PowerSeries.constantCoeff (α' g) = g := by
+  have hcc : ∀ g : Charts.adjoinTuple L u, PowerSeries.constantCoeff (α' g) = g := by
     intro g
     obtain ⟨P', Q', hQ'0, hg⟩ := exists_eq_div_of_mem_adjoinTuple g.2
-    have hQg : (⟨_, hmem Q'⟩ : adjoinTuple L u) * g = ⟨_, hmem P'⟩ := by
+    have hQg : (⟨_, hmem Q'⟩ : Charts.adjoinTuple L u) * g = ⟨_, hmem P'⟩ := by
       refine Subtype.ext ?_
       change MvPolynomial.aeval u Q' * (g : HahnSeries ℝ κ) = MvPolynomial.aeval u P'
       rw [hg, mul_div_cancel₀ _ hQ'0]
     have := congrArg (fun x => PowerSeries.constantCoeff (α' x)) hQg
     simp only [map_mul, hR0] at this
     exact mul_left_cancel₀ (fun h0 => hQ'0 (congrArg Subtype.val h0)) (this.trans hQg.symm)
-  let θ : HasseSchmidtMap (adjoinTuple L u) := ⟨α', hcc⟩
-  have hb : ∀ R : MvPolynomial ι L, (⟨_, hmem R⟩ : adjoinTuple L u) ≠ 0 → ∀ m, 1 ≤ m →
-      absVal.comap (algebraMap (adjoinTuple L u) (HahnSeries ℝ κ)) (θ.coeff m ⟨_, hmem R⟩) *
-        s ^ m < absVal.comap (algebraMap (adjoinTuple L u) (HahnSeries ℝ κ)) ⟨_, hmem R⟩ :=
+  let θ : HasseSchmidtMap (Charts.adjoinTuple L u) := ⟨α', hcc⟩
+  have hb : ∀ R : MvPolynomial ι L, (⟨_, hmem R⟩ : Charts.adjoinTuple L u) ≠ 0 → ∀ m, 1 ≤ m →
+      absVal.comap (algebraMap (Charts.adjoinTuple L u) (HahnSeries ℝ κ)) (θ.coeff m ⟨_, hmem R⟩) *
+        s ^ m < absVal.comap (algebraMap (Charts.adjoinTuple L u) (HahnSeries ℝ κ)) ⟨_, hmem R⟩ :=
     fun R hR m hm => by
       have := absVal_seriesCoeff_aeval_mul_lt hu hext hfix hL R
         (fun h0 => hR (Subtype.ext h0)) hm
       rw [seriesCoeff, ofAmbient_of_mem (hmem R)] at this
       exact this
-  have hPne : (⟨_, hmem P⟩ : adjoinTuple L u) ≠ 0 := hmul ▸ mul_ne_zero hQ' hf
+  have hPne : (⟨_, hmem P⟩ : Charts.adjoinTuple L u) ≠ 0 := hmul ▸ mul_ne_zero hQ' hf
   have := θ.coeff_mul_pow_lt_of_mul_eq hQ' hf hmul (hb P hPne) (hb Q hQ') e he
   rw [seriesCoeff, ofAmbient_coe]
   exact this
@@ -190,11 +191,12 @@ theorem IsNormNonincreasingAt.absVal_seriesCoeff_mul_lt_adjoinTuple {c : ι → 
 /-- **Item E1-R.** Under the hypotheses of `absVal_seriesCoeff_mul_lt_adjoinTuple`, the extension `α'` is not tight at `s`. -/
 theorem IsNormNonincreasingAt.not_isTightAt_adjoinTuple {c : ι → ℝ≥0} (hu : IsGaussTuple L u c)
     (hα0 : ∀ f, PowerSeries.constantCoeff (α f) = f)
-    (hext : ∀ f ∈ L, ∀ e, seriesCoeff (adjoinTuple L u) α' e f = seriesCoeff L α e f)
+    (hext : ∀ f ∈ L, ∀ e, seriesCoeff (Charts.adjoinTuple L u) α' e f = seriesCoeff L α e f)
     (hfix : ∀ i, α' (ofAmbient _ (u i)) = PowerSeries.C (ofAmbient _ (u i))) {s : ℝ≥0}
     (h : IsNormNonincreasingAt L α s) (ht : ¬ IsTightAt L α s) :
-    ¬ IsTightAt (adjoinTuple L u) α' s := fun ⟨_, f, hf, e, he, heq⟩ =>
-  (h.absVal_seriesCoeff_mul_lt_adjoinTuple hu hα0 hext hfix ht f hf e he).ne heq
+    ¬ IsTightAt (Charts.adjoinTuple L u) α' s := fun ⟨_, f, hf, e, he, heq⟩ =>
+  (IsNormNonincreasingAt.absVal_seriesCoeff_mul_lt_adjoinTuple hu hα0 hext hfix h ht f hf e
+    he).ne heq
 
 /-- **Item E1-R** (Statement C, loose translations). Let `α_l` be norm-nonincreasing at `ρ` and not tight there, with constant coefficient the identity. If `α_l` is visible in a flat solution, in the form of clause (3c), then `ρ < c_{ℓ(l)}`. Otherwise `c_{ℓ(l)} ≤ ρ`, and every rescaled coefficient `v^e coeff_e α'_l(f)` with `e ≥ 1` and `f ≠ 0` has absolute value at most `|coeff_e α'_l(f)| ρ^e < |f|`, by `absVal_seriesCoeff_mul_lt_adjoinTuple`. -/
 theorem Datum.Solution.IsFlatSolution.lt_c_of_visible
@@ -208,7 +210,7 @@ theorem Datum.Solution.IsFlatSolution.lt_c_of_visible
     ρ < S.c (S.ℓ l) := by
   refine not_le.1 fun hcρ => ?_
   have hu := hS.gauss.mono (le_adjoinTuple D.field D.a)
-  have hN := h.adjoinTuple hu hα0 (hS.extension l) (hS.extension_fix l)
+  have hN := IsNormNonincreasingAt.adjoinTuple hu hα0 (hS.extension l) (hS.extension_fix l) h
   have hv : absVal (S.u (S.ℓ l)) = S.c (S.ℓ l) := hS.gauss.absVal_eq _
   have hle : ∀ g e, absVal (S.u (S.ℓ l) ^ e * seriesCoeff S.field (S.α' l) e g) ≤
       absVal (seriesCoeff S.field (S.α' l) e g) * ρ ^ e := fun g e => by
@@ -217,14 +219,15 @@ theorem Datum.Solution.IsFlatSolution.lt_c_of_visible
   have hlt : ∀ g ∈ S.field, g ≠ 0 → ∀ e, 1 ≤ e →
       absVal (S.u (S.ℓ l) ^ e * seriesCoeff S.field (S.α' l) e g) < absVal g :=
     fun g hg hg0 e he => (hle g e).trans_lt
-      (h.absVal_seriesCoeff_mul_lt_adjoinTuple hu hα0 (hS.extension l) (hS.extension_fix l) ht
+      (IsNormNonincreasingAt.absVal_seriesCoeff_mul_lt_adjoinTuple hu hα0 (hS.extension l)
+        (hS.extension_fix l) h ht
         ⟨g, hg⟩ (fun h0 => hg0 (congrArg Subtype.val h0)) e he)
   have hmem : ∀ f ∈ S.C.ring, f ∈ S.field := fun f hf => hS.chart.model.localRing_subset hf
   obtain ⟨e, he, ⟨f, hf, hf1⟩ | ⟨i, hi⟩⟩ := hvis
   · rcases eq_or_ne f 0 with rfl | hf0
     · have := (hle 0 e).trans (hN ⟨0, hmem 0 hf⟩ e)
       rw [hf1] at this
-      exact zero_lt_one.not_ge (by simpa using this)
+      simp at this
     · have := (hlt f (hmem f hf) hf0 e he).trans_le (hS.chart.model.absVal_le_one hf)
       rw [hf1] at this
       exact lt_irrefl _ this
