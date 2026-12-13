@@ -10,6 +10,8 @@ import Singularity.Charts.Proof.TinyRadiusPrep
 
 Let `D` be a datum of Statement C♭ whose translations `α_l` have integral models `d_l` over `A`, and let `D₀` be `D` with its translations removed and `Ψ` enlarged by the `d_l` (`Charts.Datum.dropTranslations`). A solution of C♭ for `D₀` gives one for `D` (`Charts.Datum.exists_isFlatSolution_of_dropTranslations`): one new Gauss variable `v` of tiny radius, outside the divisible hull of the value group, is added as a monomial coordinate, and a toric refinement puts `v / (d_l b)` in the chart ring for finitely many monomial denominators `b ∈ A[u₀]`.
 
+The proof keeps any set `Λ` of translations in place: if `D` with only the translations in `Λ` (`Charts.Datum.keepTranslations`) has a solution `S₀`, the translations outside `Λ` are realized at the new variable of tiny radius and those in `Λ` stay at their variables of `S₀`, with the same radius (`Charts.Datum.exists_isFlatSolution_of_keepTranslations_of_fields`).
+
 Since clauses (3a) to (3c) are vacuous when `m = 0`, Statement C gives C♭ (`Charts.stableChartFlatWith_of_stableChartWith`, `stableChartFlatOver_of_stableChartOver`, `stableChartFlatFFiniteInDim_of_stableChartFFiniteInDim` and `stableChartFlatPerfectInDim_of_stableChartPerfectInDim`).
 
 ## The proof
@@ -78,6 +80,83 @@ theorem IsFlatDatum.dropTranslations {G : (HahnSeries ℝ κ ≃+* HahnSeries �
   model := hD.model
   Ψ_mem ψ hψ := (Finset.mem_union.1 hψ).elim (hD.Ψ_mem ψ) (hΨ' ψ)
 
+/-- The datum `D` with only the translations in `Λ` kept, numbered in increasing order by `Fin Λ.card` (`Finset.orderEmbOfFin`), and `Ψ` enlarged by the finite set `Ψ'`. -/
+noncomputable def keepTranslations (D : Datum k κ) (Λ : Finset (Fin D.m))
+    (Ψ' : Finset (HahnSeries ℝ κ)) : Datum k κ where
+  K₀ := D.K₀
+  j := D.j
+  T := D.T
+  N := D.N
+  a := D.a
+  q := D.q
+  g := D.g
+  m := Λ.card
+  σ l := D.σ (Λ.orderEmbOfFin rfl l)
+  dir l := D.dir (Λ.orderEmbOfFin rfl l)
+  α l := D.α (Λ.orderEmbOfFin rfl l)
+  cap l := D.cap (Λ.orderEmbOfFin rfl l)
+  γ := D.γ
+  A := D.A
+  Ψ := D.Ψ ∪ Ψ'
+
+/-- Keeping only some translations of a datum of C♭ and adding non-zero elements of `K` to `Ψ` gives a datum of C♭. -/
+theorem IsFlatDatum.keepTranslations {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {n : ℕ}
+    {D : Datum k κ} (hD : D.IsFlatDatum G n) (Λ : Finset (Fin D.m))
+    {Ψ' : Finset (HahnSeries ℝ κ)} (hΨ' : ∀ ψ ∈ Ψ', ψ ∈ D.field ∧ ψ ≠ 0) :
+    (D.keepTranslations Λ Ψ').IsFlatDatum G n where
+  fg := hD.fg
+  trdeg_le := hD.trdeg_le
+  lm := hD.lm
+  algebraicIndependent := hD.algebraicIndependent
+  full := hD.full
+  N_pos := hD.N_pos
+  gauss := hD.gauss
+  flow := hD.flow
+  groupLaw := hD.groupLaw
+  torus := hD.torus
+  integralModel _ := hD.integralModel _
+  cap_pos _ := hD.cap_pos _
+  cap_lt_one _ := hD.cap_lt_one _
+  one_lt_γ := hD.one_lt_γ
+  model := hD.model
+  Ψ_mem ψ hψ := (Finset.mem_union.1 hψ).elim (hD.Ψ_mem ψ) (hΨ' ψ)
+
+/-- A solution of `D` with its translations removed, read as a solution of `D` keeping no translation. -/
+def Solution.keepEmpty {D : Datum k κ} {Ψ' : Finset (HahnSeries ℝ κ)}
+    (S : (D.dropTranslations Ψ').Solution) : (D.keepTranslations ∅ Ψ').Solution where
+  d := S.d
+  u := S.u
+  c := S.c
+  ℓ l := (Fin.cast (Finset.card_empty (α := Fin D.m)) l).elim0
+  C := S.C
+  g' := S.g'
+  θ := S.θ
+  α' l := (Fin.cast (Finset.card_empty (α := Fin D.m)) l).elim0
+
+/-- A solution of C♭ of `D` with its translations removed is one of `D` keeping no translation. -/
+theorem Solution.IsFlatSolution.keepEmpty {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+    {D : Datum k κ} {Ψ' : Finset (HahnSeries ℝ κ)} {S : (D.dropTranslations Ψ').Solution}
+    (hS : S.IsFlatSolution G) : S.keepEmpty.IsFlatSolution G where
+  radius_pos := hS.radius_pos
+  radius_lt_one := hS.radius_lt_one
+  gauss := hS.gauss
+  chart := hS.chart
+  denominators := hS.denominators
+  adapted_Ψ := hS.adapted_Ψ
+  adapted_u := hS.adapted_u
+  flow := hS.flow
+  flow_eq := hS.flow_eq
+  flow_fix := hS.flow_fix
+  flow_stable := hS.flow_stable
+  torus := hS.torus
+  torus_isTorusFlow := hS.torus_isTorusFlow
+  torus_stable := hS.torus_stable
+  extension l := (Fin.cast (Finset.card_empty (α := Fin D.m)) l).elim0
+  extension_fix l := (Fin.cast (Finset.card_empty (α := Fin D.m)) l).elim0
+  cap l := (Fin.cast (Finset.card_empty (α := Fin D.m)) l).elim0
+  integral l := (Fin.cast (Finset.card_empty (α := Fin D.m)) l).elim0
+  integral_z l := (Fin.cast (Finset.card_empty (α := Fin D.m)) l).elim0
+
 /-- A datum of C♭ with no translations is a datum of Statement C: (H5) is vacuous. -/
 theorem IsFlatDatum.isDatum_of_m_eq_zero {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
     {n : ℕ} {D : Datum k κ} (hD : D.IsFlatDatum G n) (hm : D.m = 0) : D.IsDatum G n where
@@ -100,8 +179,8 @@ theorem IsFlatDatum.isDatum_of_m_eq_zero {G : (HahnSeries ℝ κ ≃+* HahnSerie
   Ψ_mem := hD.Ψ_mem
 
 set_option maxHeartbeats 1000000 in
-/-- **Lemma TR (tiny radius).** Let `k` have characteristic `p`, `κ ⊇ k` algebraically closed of transcendence degree over `k` larger than `ℵ₀` and than `#k`, and `G` a class of isometric automorphisms of `Ω` that contains the identity and is closed under composition on the right with isometric automorphisms fixing `k`. Let `D` be a datum in which `K₀` is finitely generated, `N > 0`, `a` is a Gauss tuple of radius `1` over `K`, the caps are positive, and `A` is an affine model of `K` over which the translations `α_l` have integral models, and let `d_l ≠ 0` in `R_A` with `d_l^e coeff_e α_l(f) ∈ R_A` for `f ∈ R_A`. If `D` with no translations and with `Ψ ∪ {d_l}` has a solution of C♭, then `D` has one. No other hypothesis of C♭ is used, and `D` need not be full; `Charts.Datum.exists_isFlatSolution_of_dropTranslations` is the form for a datum of C♭. -/
-theorem exists_isFlatSolution_of_dropTranslations_of_fields {p : ℕ} [Fact p.Prime] [CharP k p]
+/-- **Lemma TR (tiny radius), keeping some translations.** Let `k`, `κ`, `G` and `D` be as in `Charts.Datum.exists_isFlatSolution_of_dropTranslations_of_fields`, let `Λ` be a set of translations, and let `d_l ≠ 0` in `R_A` with `d_l^e coeff_e α_l(f) ∈ R_A` for `f ∈ R_A` and `l ∉ Λ`. If `D` with only the translations in `Λ` and with `Ψ ∪ Ψ'`, where `Ψ'` contains every `d_l` with `l ∉ Λ`, has a solution `S₀` of C♭, then `D` has a solution `S` of C♭ in which every kept translation sits at the variable of `S₀` that carries it, with the same radius. The translations outside `Λ` sit at one new variable of tiny radius. So a lower bound on the radius of a kept translation, such as the floor of a marked translation, survives: the tiny radius is used only for the translations outside `Λ`. -/
+theorem exists_isFlatSolution_of_keepTranslations_of_fields {p : ℕ} [Fact p.Prime] [CharP k p]
     [IsAlgClosed κ] (h₀ : Cardinal.aleph0 < Algebra.trdeg k κ)
     (h₁ : Cardinal.mk k < Algebra.trdeg k κ) {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
     (hGiso : ∀ g, G g → IsIsometric g)
@@ -109,11 +188,14 @@ theorem exists_isFlatSolution_of_dropTranslations_of_fields {p : ℕ} [Fact p.Pr
     (hG1 : G (RingEquiv.refl _)) {D : Datum k κ} (hDfg : D.K₀.FG) (hDN : 0 < D.N)
     (hDgauss : IsGaussTuple D.field D.a fun _ => 1) (hDcap : ∀ l, 0 < D.cap l)
     (hDint : ∀ l, HasIntegralModel D.field D.A (D.α l)) (hDmodel : IsAffineModelIn D.field D.A)
-    (d : Fin D.m → HahnSeries ℝ κ) (hd : ∀ l, d l ∈ localRing D.A) (hd0 : ∀ l, d l ≠ 0)
-    (hdα : ∀ l, ∀ f ∈ localRing D.A, ∀ e : ℕ,
+    (Λ : Finset (Fin D.m)) (Ψ' : Finset (HahnSeries ℝ κ)) (d : Fin D.m → HahnSeries ℝ κ)
+    (hd : ∀ l ∉ Λ, d l ∈ localRing D.A) (hd0 : ∀ l ∉ Λ, d l ≠ 0)
+    (hdα : ∀ l ∉ Λ, ∀ f ∈ localRing D.A, ∀ e : ℕ,
       d l ^ e * seriesCoeff D.field (D.α l) e f ∈ localRing D.A)
-    (S₀ : (D.dropTranslations (Finset.univ.image d)).Solution) (hS₀ : S₀.IsFlatSolution G) :
-    ∃ S : D.Solution, S.IsFlatSolution G := by
+    (hΨ' : ∀ l ∉ Λ, d l ∈ Ψ') (S₀ : (D.keepTranslations Λ Ψ').Solution)
+    (hS₀ : S₀.IsFlatSolution G) :
+    ∃ S : D.Solution, S.IsFlatSolution G ∧
+      ∀ l', S.c (S.ℓ (Λ.orderEmbOfFin rfl l')) = S₀.c (S₀.ℓ l') := by
   classical
   obtain ⟨d₀, u₀, c₀, ℓ₀, C₀, g₀, θ₀, α₀⟩ := S₀
   have hc₀ : ∀ b, 0 < c₀ b := hS₀.radius_pos
@@ -122,7 +204,7 @@ theorem exists_isFlatSolution_of_dropTranslations_of_fields {p : ℕ} [Fact p.Pr
   have hC₀ : IsMonomialChart (adjoinTuple D.field u₀) C₀ := hS₀.chart
   have hden₀ : HasMonomialDenominators C₀
       (Algebra.adjoin k ((D.A : Set (HahnSeries ℝ κ)) ∪ Set.range u₀)) := hS₀.denominators
-  have hΨ₀ : ∀ ψ ∈ D.Ψ ∪ Finset.univ.image d, IsAdapted C₀ ψ := hS₀.adapted_Ψ
+  have hΨ₀ : ∀ ψ ∈ D.Ψ ∪ Ψ', IsAdapted C₀ ψ := hS₀.adapted_Ψ
   have hu₀ : ∀ b, IsAdapted C₀ (u₀ b) := hS₀.adapted_u
   have hflow₀ : ∀ t : Fin D.q, IsGenericFlow G (adjoinTuple D.field u₀) D.a (g₀ t) := hS₀.flow
   have hflow_eq₀ : ∀ t : Fin D.q, ∀ f ∈ D.field, g₀ t f = D.g t f := hS₀.flow_eq
@@ -131,6 +213,11 @@ theorem exists_isFlatSolution_of_dropTranslations_of_fields {p : ℕ} [Fact p.Pr
   have hθ₀ : ∀ b, IsGenericFlow G (adjoinTuple D.field u₀) D.a (θ₀ b) := hS₀.torus
   have hθT₀ : ∀ b, IsTorusFlow D.field u₀ b D.a (θ₀ b) := hS₀.torus_isTorusFlow
   have hθst₀ : ∀ b, IsStableAt C₀ D.a (θ₀ b) := hS₀.torus_stable
+  have hext₀ := hS₀.extension
+  have hfix₀ := hS₀.extension_fix
+  have hcap₀ := hS₀.cap
+  have hint₀ := hS₀.integral
+  have hintz₀ := hS₀.integral_z
   clear hS₀
   set F := adjoinTuple D.field u₀ with hF
   have hKfg : D.field.FG := fg_adjoinTuple hDfg D.T
@@ -182,17 +269,26 @@ theorem exists_isFlatSolution_of_dropTranslations_of_fields {p : ℕ} [Fact p.Pr
     rw [hBdef]
     exact Finset.mem_insert_of_mem (Finset.mem_union_right _
       (Finset.mem_image.2 ⟨i, Finset.mem_univ i, rfl⟩))
-  have hdm : ∀ l, IsMonomial C₀ (d l) := fun l =>
-    (hΨ₀ (d l) (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ l)))).1
+  -- the denominators `d'_l`, equal to `d_l` for `l ∉ Λ` and to `1` for `l ∈ Λ`
+  obtain ⟨d', hd'def⟩ : ∃ d' : Fin D.m → HahnSeries ℝ κ, d' = fun l => if l ∈ Λ then 1 else d l :=
+    ⟨_, rfl⟩
+  have hd'out : ∀ l ∉ Λ, d' l = d l := fun l hl => by rw [hd'def]; simp [hl]
+  have hd0' : ∀ l, d' l ≠ 0 := fun l => by
+    rw [hd'def]; dsimp only; split_ifs with hl
+    exacts [one_ne_zero, hd0 l hl]
+  have hdm : ∀ l, IsMonomial C₀ (d' l) := fun l => by
+    rw [hd'def]; dsimp only; split_ifs with hl
+    · exact Monomialization.isMonomial_one
+    · exact (hΨ₀ (d l) (Finset.mem_union_right _ (hΨ' l hl))).1
   -- the radius `c`
   obtain ⟨c, hc0, hc1, hct, hlog⟩ := exists_tinyRadius hFfg
-    (Sum.elim D.cap fun p : Fin D.m × B => absVal (d p.1 * p.2.1)) (by
+    (Sum.elim D.cap fun p : Fin D.m × B => absVal (d' p.1 * p.2.1)) (by
       rintro (l | ⟨l, b, hb⟩)
       · exact hDcap l
-      · show 0 < absVal (d l * b)
-        exact (Valuation.pos_iff _).2 (mul_ne_zero (hd0 l) (hne (hB b hb).2)))
+      · show 0 < absVal (d' l * b)
+        exact (Valuation.pos_iff _).2 (mul_ne_zero (hd0' l) (hne (hB b hb).2)))
   have hccap : ∀ l, c < D.cap l := fun l => hct (Sum.inl l)
-  have hcdb : ∀ l, ∀ b ∈ B, c < absVal (d l * b) := fun l b hb => hct (Sum.inr (l, ⟨b, hb⟩))
+  have hcdb : ∀ l, ∀ b ∈ B, c < absVal (d' l * b) := fun l b hb => hct (Sum.inr (l, ⟨b, hb⟩))
   -- the Gauss element `v`
   obtain ⟨ω, hω⟩ := exists_isGaussTuple h₀ h₁ (F := adjoinTuple F D.a)
     (trdeg_lt_aleph0_of_fg (fg_adjoinTuple hFfg D.a)).le (fun _ : Fin 1 => c) fun _ => hc0
@@ -225,14 +321,14 @@ theorem exists_isFlatSolution_of_dropTranslations_of_fields {p : ℕ} [Fact p.Pr
     rw [hudef]; exact adjoinTuple_snoc _ _ _
   -- the toric refinement `C` of `C₁`
   obtain ⟨Ψ₁, hΨ₁def⟩ : ∃ Ψ₁ : Finset (HahnSeries ℝ κ), Ψ₁ = D.Ψ ∪ Finset.univ.image u ∪
-      (Finset.univ ×ˢ B).image (fun p => v / (d p.1 * p.2)) := ⟨_, rfl⟩
+      (Finset.univ ×ˢ B).image (fun p => v / (d' p.1 * p.2)) := ⟨_, rfl⟩
   have hΨΨ₁ : ∀ ψ ∈ D.Ψ, ψ ∈ Ψ₁ := fun ψ hψ => by
     rw [hΨ₁def]; exact Finset.mem_union_left _ (Finset.mem_union_left _ hψ)
   have huΨ₁ : ∀ b, u b ∈ Ψ₁ := fun b => by
     rw [hΨ₁def]
     exact Finset.mem_union_left _ (Finset.mem_union_right _
       (Finset.mem_image_of_mem _ (Finset.mem_univ b)))
-  have hφΨ₁ : ∀ l, ∀ b ∈ B, v / (d l * b) ∈ Ψ₁ := fun l b hb => by
+  have hφΨ₁ : ∀ l, ∀ b ∈ B, v / (d' l * b) ∈ Ψ₁ := fun l b hb => by
     rw [hΨ₁def]
     exact Finset.mem_union_right _
       (Finset.mem_image.2 ⟨(l, b), Finset.mem_product.2 ⟨Finset.mem_univ l, hb⟩, rfl⟩)
@@ -413,11 +509,49 @@ theorem exists_isFlatSolution_of_dropTranslations_of_fields {p : ℕ} [Fact p.Pr
     induction i using Fin.lastCases with
     | last => exact Or.inl hz₁last
     | cast i => exact Or.inr ⟨i, (hz₁cast i).symm⟩
+  -- the variables `u_{ℓ(l)}`: the kept ones from `S₀`, the others at `v`
+  have hmemΛ : ∀ l ∈ Λ, ∃ l', Λ.orderEmbOfFin rfl l' = l := fun l hl =>
+    ⟨(Λ.orderIsoOfFin rfl).symm ⟨l, hl⟩, by
+      rw [← Finset.coe_orderIsoOfFin_apply, OrderIso.apply_symm_apply]⟩
+  obtain ⟨ℓ, hℓdef⟩ : ∃ ℓ : Fin D.m → Fin (d₀ + 1), ℓ = fun l => if h : l ∈ Λ then
+      Fin.castSucc (ℓ₀ ((Λ.orderIsoOfFin rfl).symm ⟨l, h⟩)) else Fin.last d₀ := ⟨_, rfl⟩
+  have hℓout : ∀ l ∉ Λ, ℓ l = Fin.last d₀ := fun l hl => by rw [hℓdef]; simp [hl]
+  have hℓin : ∀ l', ℓ (Λ.orderEmbOfFin rfl l') = Fin.castSucc (ℓ₀ l') := fun l' => by
+    have hmem := Λ.orderEmbOfFin_mem rfl l'
+    have h : (⟨Λ.orderEmbOfFin rfl l', hmem⟩ : Λ) = Λ.orderIsoOfFin rfl l' :=
+      Subtype.ext (Finset.coe_orderIsoOfFin_apply _ _ _).symm
+    rw [hℓdef]; simp only [hmem, ↓reduceDIte]; rw [h, OrderIso.symm_apply_apply]
+  have hind₀ : AlgebraicIndependent D.field u₀ :=
+    (hgauss₀.mono (le_adjoinTuple _ _)).algebraicIndependent hc₀
   have hint : ∀ l, (∀ f ∈ C.ring, ∀ e,
-      v ^ e * seriesCoeff (adjoinTuple D.field u) (α' l) e f ∈ C.ring) ∧
-      ∀ j e, v ^ e * seriesCoeff (adjoinTuple D.field u) (α' l) e (C.z j) / C.z j ∈ C.ring := by
+      u (ℓ l) ^ e * seriesCoeff (adjoinTuple D.field u) (α' l) e f ∈ C.ring) ∧
+      ∀ j e, u (ℓ l) ^ e * seriesCoeff (adjoinTuple D.field u) (α' l) e (C.z j) / C.z j ∈
+        C.ring := by
     intro l
-    have hdL : d l ∈ adjoinTuple D.field u := hKu (hDmodel.localRing_subset (hd l))
+    have hfv : α' l (ofAmbient (adjoinTuple D.field u) v) =
+        PowerSeries.C (ofAmbient (adjoinTuple D.field u) v) := by
+      have := hfix l (Fin.last d₀)
+      rwa [hulast] at this
+    by_cases hl : l ∈ Λ
+    · -- a kept translation: (3b) passes from `C₀` to `C`
+      obtain ⟨l', rfl⟩ := hmemΛ l hl
+      rw [hℓin, hucast]
+      have hagree : ∀ x ∈ F, ∀ n, seriesCoeff (adjoinTuple D.field u)
+          (α' (Λ.orderEmbOfFin rfl l')) n x = seriesCoeff F (α₀ l') n x := fun x hx n =>
+        seriesCoeff_eq_of_adjoinTuple hind₀ hFL
+          (fun f hf n => (hext _ f hf n).trans (hext₀ l' f hf n).symm) (hfix₀ l')
+          (fun i => by have := hfix (Λ.orderEmbOfFin rfl l') (Fin.castSucc i); rwa [hucast] at this)
+          hx n
+      exact rescaled_integral_kept (hα0' _) (hk' _) hvL (hu₀L _) hfv hCL hSC
+        (fun x hx n => by
+          rw [hagree x (hR₀F x (hsR x hx)) n]; exact hR₀ _ (hint₀ l' x (hsR x hx) n))
+        (fun i => ⟨hR₀L _ (hC₀.z_mem i), hz₀ i, fun n => by
+          rw [hagree _ (hR₀F _ (hC₀.z_mem i)) n]; exact hR₀ _ (hintz₀ l' i n)⟩) hz₁or
+        (fun i => hR₁C _ (hC₁.z_mem i)) hz₁ (M := fun j i => bb j i) (fun _ => rfl) hT.z_mem
+        hT.z_ne_zero
+    -- a dropped translation: (3b) at the tiny radius
+    rw [hℓout l hl, hulast]
+    have hdL : d l ∈ adjoinTuple D.field u := hKu (hDmodel.localRing_subset (hd l hl))
     -- `d_l^e coeff_e α'_l(y) ∈ R` for `y ∈ A[u₀]`
     have hgen : ∀ x : adjoinTuple D.field u,
         (x : HahnSeries ℝ κ) ∈ (D.A : Set (HahnSeries ℝ κ)) ∪ Set.range u₀ →
@@ -425,14 +559,14 @@ theorem exists_isFlatSolution_of_dropTranslations_of_fields {p : ℕ} [Fact p.Pr
           seriesSubring (adjoinTuple D.field u) C.ring := by
       rintro x (hx | ⟨i, hi⟩) e
       · rw [coe_coeff_rescale, hext l _ (hDmodel.2.1 hx)]
-        exact hDA _ (hdα l _ (mem_localRing_of_mem hx) e)
+        exact hDA _ (hdα l hl _ (mem_localRing_of_mem hx) e)
       · have hfi : α' l (ofAmbient (adjoinTuple D.field u) (u₀ i)) =
             PowerSeries.C (ofAmbient (adjoinTuple D.field u) (u₀ i)) := by
           have := hfix l (Fin.castSucc i)
           rwa [hucast] at this
         rw [coe_coeff_rescale, ← hi, seriesCoeff_of_fixed (hu₀L i) hfi e]
         split_ifs
-        · exact mul_mem (pow_mem (hDA _ (hd l)) _)
+        · exact mul_mem (pow_mem (hDA _ (hd l hl)) _)
             (hA₁C _ (Algebra.subset_adjoin (Or.inr ⟨i, rfl⟩)))
         · rw [mul_zero]; exact zero_mem _
         · rw [mul_zero]; exact zero_mem _
@@ -444,21 +578,21 @@ theorem exists_isFlatSolution_of_dropTranslations_of_fields {p : ℕ} [Fact p.Pr
       rwa [coe_coeff_rescale] at h
     -- `v / (d_l b) ∈ R` for `b ∈ B`
     have hvdb : ∀ b ∈ B, v / (d l * b) ∈ C.ring := fun b hb => by
+      rw [← hd'out l hl]
       refine (had _ (hφΨ₁ l b hb)).2.1 ?_
       rw [map_div₀, hv1]
       exact div_le_one_of_le₀ (hcdb l b hb).le zero_le
-    have hfixv : α' l (ofAmbient (adjoinTuple D.field u) v) =
-        PowerSeries.C (ofAmbient (adjoinTuple D.field u) v) := by
-      have := hfix l (Fin.last d₀)
-      rwa [hulast] at this
-    exact rescaled_integral_tinyRadius (hα0' l) (hk' l) hvL (hd0 l) hfixv hCL hSC hA₁L hA
+    exact rescaled_integral_tinyRadius (hα0' l) (hk' l) hvL (hd0 l hl) hfv hCL hSC hA₁L hA
       (fun b hb => ⟨(hB b hb).1, hne (hB b hb).2⟩) hB1 hvdb
       (fun x hx => ⟨hR₀L x (hsR x hx), hR₀ x (hsR x hx), hBs x hx, hbfmul x (hsR x hx)⟩)
       (fun i => ⟨hR₀L _ (hC₀.z_mem i), hz₀ i, hBb i, hBg i⟩) hz₁or
       (fun i => hR₁C _ (hC₁.z_mem i)) hz₁ (M := fun j i => bb j i) (fun _ => rfl) hT.z_mem
       hT.z_ne_zero
   -- the solution
-  refine ⟨⟨d₀ + 1, u, c', fun _ => Fin.last d₀, C, ge, θ, α'⟩, ?_⟩
+  refine ⟨⟨d₀ + 1, u, c', ℓ, C, ge, θ, α'⟩, ?_, fun l' => ?_⟩
+  swap
+  · show c' (ℓ _) = c₀ (ℓ₀ l')
+    rw [hℓin, hc'cast]
   exact
   { radius_pos := hcpos
     radius_lt_one := fun b => by
@@ -530,14 +664,32 @@ theorem exists_isFlatSolution_of_dropTranslations_of_fields {p : ℕ} [Fact p.Pr
     extension := hext
     extension_fix := hfix
     cap := fun l => by
-      show c' (Fin.last d₀) ≤ D.cap l
-      rw [hc'last]; exact (hccap l).le
-    integral := fun l f hf e => by
-      show u (Fin.last d₀) ^ e * _ ∈ C.ring
-      rw [hulast]; exact (hint l).1 f hf e
-    integral_z := fun l j e => by
-      show u (Fin.last d₀) ^ e * _ / _ ∈ C.ring
-      rw [hulast]; exact (hint l).2 j e }
+      show c' (ℓ l) ≤ D.cap l
+      by_cases hl : l ∈ Λ
+      · obtain ⟨l', rfl⟩ := hmemΛ l hl
+        rw [hℓin, hc'cast]; exact hcap₀ l'
+      · rw [hℓout l hl, hc'last]; exact (hccap l).le
+    integral := fun l f hf e => (hint l).1 f hf e
+    integral_z := fun l j e => (hint l).2 j e }
+
+/-- **Lemma TR (tiny radius).** Let `k` have characteristic `p`, `κ ⊇ k` algebraically closed of transcendence degree over `k` larger than `ℵ₀` and than `#k`, and `G` a class of isometric automorphisms of `Ω` that contains the identity and is closed under composition on the right with isometric automorphisms fixing `k`. Let `D` be a datum in which `K₀` is finitely generated, `N > 0`, `a` is a Gauss tuple of radius `1` over `K`, the caps are positive, and `A` is an affine model of `K` over which the translations `α_l` have integral models, and let `d_l ≠ 0` in `R_A` with `d_l^e coeff_e α_l(f) ∈ R_A` for `f ∈ R_A`. If `D` with no translations and with `Ψ ∪ {d_l}` has a solution of C♭, then `D` has one. No other hypothesis of C♭ is used, and `D` need not be full; `Charts.Datum.exists_isFlatSolution_of_dropTranslations` is the form for a datum of C♭. -/
+theorem exists_isFlatSolution_of_dropTranslations_of_fields {p : ℕ} [Fact p.Prime] [CharP k p]
+    [IsAlgClosed κ] (h₀ : Cardinal.aleph0 < Algebra.trdeg k κ)
+    (h₁ : Cardinal.mk k < Algebra.trdeg k κ) {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+    (hGiso : ∀ g, G g → IsIsometric g)
+    (hG : ∀ g τ, G g → IsIsometric τ → FixesGround k τ → G (τ.trans g))
+    (hG1 : G (RingEquiv.refl _)) {D : Datum k κ} (hDfg : D.K₀.FG) (hDN : 0 < D.N)
+    (hDgauss : IsGaussTuple D.field D.a fun _ => 1) (hDcap : ∀ l, 0 < D.cap l)
+    (hDint : ∀ l, HasIntegralModel D.field D.A (D.α l)) (hDmodel : IsAffineModelIn D.field D.A)
+    (d : Fin D.m → HahnSeries ℝ κ) (hd : ∀ l, d l ∈ localRing D.A) (hd0 : ∀ l, d l ≠ 0)
+    (hdα : ∀ l, ∀ f ∈ localRing D.A, ∀ e : ℕ,
+      d l ^ e * seriesCoeff D.field (D.α l) e f ∈ localRing D.A)
+    (S₀ : (D.dropTranslations (Finset.univ.image d)).Solution) (hS₀ : S₀.IsFlatSolution G) :
+    ∃ S : D.Solution, S.IsFlatSolution G :=
+  (exists_isFlatSolution_of_keepTranslations_of_fields h₀ h₁ hGiso hG hG1 hDfg hDN hDgauss hDcap
+    hDint hDmodel ∅ _ d (fun l _ => hd l) (fun l _ => hd0 l) (fun l _ => hdα l)
+    (fun l _ => Finset.mem_image_of_mem _ (Finset.mem_univ l)) S₀.keepEmpty
+    hS₀.keepEmpty).imp fun _ h => h.1
 
 /-- **Lemma TR (tiny radius)** for a datum of C♭: under the hypotheses of `Charts.Datum.exists_isFlatSolution_of_dropTranslations_of_fields` on `k`, `κ` and `G`, let `D` be a datum of C♭ and `d_l ≠ 0` in `R_A` with `d_l^e coeff_e α_l(f) ∈ R_A` for `f ∈ R_A`. If `D` with no translations and with `Ψ ∪ {d_l}` has a solution of C♭, then `D` has one. -/
 theorem exists_isFlatSolution_of_dropTranslations {p : ℕ} [Fact p.Prime] [CharP k p]
