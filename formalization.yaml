@@ -103357,6 +103357,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the family of the push of a push): on a separable chart, summing the terms along g at E = (x, y) gives the term of the push at X of the coefficient of Y^y in q(f), times Y^y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsSmall.comp_equiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a push): a small family reindexed along an equivalence is small. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsSmall.hsum_comp_equiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a push): a small family reindexed along an equivalence has the same sum. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.fiberSum_recentreTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a push): summing the sums of the terms of the push of a push along g over x at y gives the term of the push of Q at Y, when Q is the push of pi at X and Q(h) is not 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.push_push
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a push): on a separable chart, if Q is the push of pi along a coordinate ball at X, with |pi| at most 1 on R, |X_i|, |Y_i| at most m < |pi h| and Q(h) not 0, then the push of Q at Y is the push of pi at the law X_i + Y_i + [eps_i] X_i Y_i. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.sumFinsuppEquivProdFinsupp_add
       kind: theorem
       status: proved
