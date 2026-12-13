@@ -521,6 +521,7 @@ import Singularity.Frames.WallHomChart
 import Singularity.Frames.WallTranslationClosure
 import Singularity.Frames.WallPoints
 import Singularity.Frames.CubeGaussExtension
+import Singularity.Frames.CubeGaussGraded
 import Singularity.Frames.CubeGaussNorm
 import Singularity.Frames.CubeGaussCover
 import Singularity.Frames.OrbitRankMono

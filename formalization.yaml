@@ -113662,6 +113662,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.1, P4 for G(A) (Proposition 11.4.1): for a list without repeats, |t_x| is the chosen radius at the point built one Gauss point at a time. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_stalkMap_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), if q composed with p is p'', the image of a germ under the map of stalks of p'' is its image under the maps of stalks of p and then q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_eq_stalkMap_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), if q composed with p is p'', the image of a germ under the maps of stalks of p and then q is an image under the map of stalks of p''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coordGerm
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the germ at a point of the cube coordinate t_x for x in S, and 1 for x outside S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coordGerm_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), for x in S the coordinate germ is the germ of t_x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.germMonomial
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the germ at a point of the monomial t^n in the cube coordinates on S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsGaussGraded
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), a point of the link of a cube frame is graded in the monomials t^n: for a finite sum of terms c_i t^(e_i) with coefficients from the local ring of X at the image of the centre and distinct exponents, each term has norm at most the norm of the sum. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isGaussGraded_of_eq_empty
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), with no variables every point is graded. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.stalkMap_coordGerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), a restriction map of cube frames pulls back the germ of t_x to the germ of t_x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.stalkMap_germMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), a restriction map of cube frames pulls back the germ of t^n to the product of the germs of t_x^(n_x) for x in the smaller set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.germMonomial_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), for T equal to S with v added, the monomial t^n on T is t_v^(n_v) times the monomial on S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsGaussGraded.of_isCoordGraded
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the step of the tower: a point graded in the new coordinate t_v whose restriction is graded in the monomials on S is graded in the monomials on S with v added, by grouping the terms by the exponent of t_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsGaussGraded.restrictLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), restricting along a map of cube frames onto a set containing the source variables keeps the grading. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isGaussGraded_gaussTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), for a list without repeats, the point built one Gauss point at a time is graded in the monomials on the variables of the list. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isGaussGraded_gaussExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the Gauss extension of a point w of the link of A is graded in the monomials in the cube coordinates. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.gaussExt
       kind: definition
       status: proved
