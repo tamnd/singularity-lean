@@ -109001,6 +109001,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC4b-iii, part b). With N, nu the least relation of u = Q_0(x) and w = u^N / z^nu, and adapted chain constants along Q_0, the dominant digits of Q_1 give Q_1(x) / z^gamma = h(w) + sum over T of e_t z^(alpha_t) u^t, with h a residue polynomial of w, each e_t a unit of R and each term of absolute value below 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyChain.exists_isExchangeData_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4b-iii, part c). The first level from a key chain: for a monomial chart C and a key chain Q of x with no new rational rank or residue transcendence degree, separable residues and adapted chain constants, there are exchange data for u = Q_0(x) with a least relation N, nu and residue polynomial h, giving the chart C prime, together with a nonzero monomial m_1 of C prime with Q_1(x) / m_1 = h(w) + sum over T of e_t z^(alpha_t) u^t, each e_t a unit of R and each term of absolute value below 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.coeff_rename_equiv
       kind: theorem
       status: proved
