@@ -3,6 +3,8 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.KeyPolynomial.MacLaneUnique
+import Mathlib.Algebra.Polynomial.BigOperators
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Degree divisibility of key polynomials of an augmentation

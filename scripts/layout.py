@@ -55,6 +55,9 @@ MAIN_MODULES |= MAIN_MODULES_HEIGHTONE
 # The p-th power scaling rule for derivations (`Singularity.derivation_smul_pow_char_eq_zero`), used by the kernel layer of a line flow (`Singularity.Flows.Proof.Wound.KernelLayer`, item F36 of the plan for Statement F), and the modules of the p-th power derivation (`Singularity.powCharDerivation`) it imports.
 MAIN_MODULES_KERNELPOW = {"Singularity.Algebra.DerivationPowChar", "Singularity.Invariant.LogJacobianCriterion", "Singularity.Invariant.LogDerivations", "Singularity.Invariant.LogJacobian", "Singularity.Invariant.LogJacobianBlowup", "Singularity.Invariant.LogJacobianCenter", "Singularity.Invariant.LogJacobianFirstIntegral"}
 MAIN_MODULES |= MAIN_MODULES_KERNELPOW
+# The key polynomials of MacLane and Vaquié (`Singularity.Valuation.KeyPolynomial`), used by the bridge from key polynomials over a subfield to the key chains of the charts (`Singularity.Charts.Proof.ChainLift`, items LC-ex-1 to LC-ex-5 of the plan for Statement C).
+MAIN_MODULES_KEYPOL = {"Singularity.Valuation.KeyPolynomial.Basic", "Singularity.Valuation.KeyPolynomial.Augmentation", "Singularity.Valuation.KeyPolynomial.MacLaneStep", "Singularity.Valuation.KeyPolynomial.MacLaneChain", "Singularity.Valuation.KeyPolynomial.MacLaneUnique", "Singularity.Valuation.KeyPolynomial.LimitAugmentation", "Singularity.Valuation.KeyPolynomial.LimitKeyPolynomial", "Singularity.Valuation.KeyPolynomial.MacLaneDiscrete", "Singularity.Valuation.KeyPolynomial.MacLaneVaquie", "Singularity.Valuation.KeyPolynomial.Divisibility"}
+MAIN_MODULES |= MAIN_MODULES_KEYPOL
 MAIN_ROOT = "Singularity.Main"
 # Rule 6: the folder of the patching theorem, its statement file, and what they may import.
 PATCHING = "Patching"
