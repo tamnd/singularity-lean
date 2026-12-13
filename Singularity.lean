@@ -75,6 +75,7 @@ import Singularity.Frames.ClosureFrame
 import Singularity.Frames.NonValuativePatching
 import Singularity.Frames.StableClosedSubset
 import Singularity.Frames.LocalBox
+import Singularity.Frames.CubeGaussCover
 import Singularity.Frames.CubeGaussExtension
 import Singularity.Frames.CubeGaussNorm
 import Singularity.Frames.OrbitRankMono

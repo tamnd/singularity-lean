@@ -504,6 +504,7 @@ import Singularity.Frames.WallTranslationClosure
 import Singularity.Frames.WallPoints
 import Singularity.Frames.CubeGaussExtension
 import Singularity.Frames.CubeGaussNorm
+import Singularity.Frames.CubeGaussCover
 import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
 import Singularity.Frames.InvariantGraded
