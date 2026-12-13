@@ -114874,7 +114874,7 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The coefficientwise extension of theta fixes the variables of the first block. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.doubleExpand
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The double expansion of alpha then phi: apply alpha, then phi to each coefficient, a k-algebra map K to K[[Y, X]]. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.doubleExpand_apply
@@ -114886,7 +114886,7 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The double expansion of two flows with constant term the identity has constant term the identity. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.substFamily
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The substitution that sends X_i to g_i and keeps Y. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.subst_substFamily_rename
@@ -114894,7 +114894,7 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: Substituting into a series in Y alone keeps it. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.commuteSubst
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The series g_i = (A_1(x_i) - alpha(x_i)) alpha(w_i)^(-1), read in K[[Y, X]], that carries the double expansion of phi then alpha to that of alpha then phi. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.constantCoeff_commuteSubst
