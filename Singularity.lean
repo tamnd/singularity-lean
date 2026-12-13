@@ -106,6 +106,7 @@ import Singularity.Frames.BlowupFrameStable
 import Singularity.Frames.FixedBoundaryPow
 import Singularity.Frames.StableLogResolution
 import Singularity.Frames.StableLogLocus
+import Singularity.Frames.BadLocus
 import Singularity.Frames.FixedBoundaryPowFrames
 import Singularity.Frames.GradedDenominator
 import Singularity.Frames.PreScale
@@ -1527,7 +1528,9 @@ import Singularity.Frames.CubeCriterionBCube
 import Singularity.Algebra.GenericTranslate
 import Singularity.Algebra.GenericTranslateRegular
 import Singularity.Algebra.GenericTranslateOrbit
+import Singularity.Algebra.GenericTranslateLocalize
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.CodimWitnessIntegral
+import Singularity.Frames.TorusStalk

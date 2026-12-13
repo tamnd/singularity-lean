@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Frames.Hartogs.CoeffBound
 import Singularity.Frames.Hartogs.CommuteModMax
 import Singularity.Frames.Hartogs.Defs
+import Singularity.Frames.Hartogs.Descent
 import Singularity.Frames.Hartogs.Preserve
 import Singularity.Frames.Hartogs.Separable
 import Singularity.Frames.Hartogs.Substitution
@@ -24,5 +25,6 @@ This folder proves step (G19) of item PC.7f of the plan for Statement P (issue #
 * `Singularity.Hartogs.genericTranslate`: the generic translate `ξ = z_P` of step (G19b), the localization of `z` at the translate prime `P` of `φ`, with `Singularity.Hartogs.mem_genericTranslate` and `Singularity.Hartogs.mem_maxSet_genericTranslate`.
 * `Singularity.Hartogs.coeff_mem_translateIdeal`: the key lemma of step (G19b), under the commutation of step (G19c) with `g ≡ X` modulo `m_z`, the positive degree coefficients of `α(f)`, `f ∈ z`, lie in the translate prime `P` of `φ`.
 * `Singularity.Hartogs.coeff_mem_maxSet_genericTranslate` and `Singularity.Hartogs.coeff_div_mem_maxSet_genericTranslate`: step (G19b), `α` preserves the generic translate `ξ`, the positive degree coefficients of `α(f)`, `f ∈ ξ`, lie in `m_ξ`, and so do those of `α(m)/m` for the unit multiples `m`.
+* `Singularity.Hartogs.movesVisibly_of_movesVisibly_genericTranslate`: step (G19e), 7.16(c), if `α` moves the generic translate `ξ` visibly through unit multiples of the elements of a boundary set `M ⊆ z`, then it moves `z` visibly through `M`.
 * `Singularity.Hartogs.isSeparable_adjoin_of_span_D`: the separability input of step (G19e), `K` is separable algebraic over `k(t)` when the differentials of the `t_i` span `Ω[K⁄k]`.
 -/
