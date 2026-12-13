@@ -119427,6 +119427,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3c1 (new residues on the cube region frame): when the torus of A and the cube variables use disjoint torus coordinates, the torus variable of a cube variable is not in the image of the variables of A along the witness map from A to the cube region frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.codimLEAtPoint_regionFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3c2 (the codimension of the cube region frame): if the torus of A and the cube variables use disjoint torus coordinates of the cube frame and the codimension of A at the image of a point is at most m, then the codimension of the cube region frame at the point is at most m: the witness of A moves along the witness map, and each cube coordinate t_v adds one residue with coefficient 1 at its own torus variable, which the count trdeg K(region frame) at most trdeg K + |S| absorbs. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.codimLE_regionFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3c2 (the codimension of the cube region frame): under the same hypothesis on the cube frame, if the codimension of A is at most m then so is the codimension of the cube region frame, since a point of its link restricts to a point of the link of A with centre the image of its centre. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.maxSet
       kind: definition
       status: proved
