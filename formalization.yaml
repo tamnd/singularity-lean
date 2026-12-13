@@ -121791,3 +121791,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube cube witnesses: under the chain conditions on C, the normalized expansion of a germ of t_w at z is a unit series at z, with coefficient 1 at the torus variable of w, and 0 at every index with a positive entry at another torus variable or at a ball flow. Integrality comes from S2.3, since t_w is a boundary monomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube chain words: along a chain of length m + n, the iterated coefficient is that of the first m flows applied to the iterated coefficient of the last n flows. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube chain words: the iterated coefficient of 0 is 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_mul_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube chain words: if a chain theta'' on L satisfies theta''_j after iota equal to rescale c_j after map iota after theta_j and fixes x, then the iterated coefficient of x iota(g) at e is x times the product of the c_j^(e_j) times iota of the iterated coefficient of g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube chain words: if every flow fixes c and T, except theta_j, which sends T to T + X, then the iterated coefficient of T^k c at beta is C(k, beta_j) T^(k - beta_j) c when beta vanishes off j, and 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube chain words: two chains that agree wherever alpha is positive, and have constant term the identity elsewhere, have the same iterated coefficient at alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_eq_zero_of_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube chain words: if the flow theta_j is the constant embedding and alpha_j is positive, the iterated coefficient at alpha is 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.sum_idx
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube chain words: a sum over the chain old, cube, ball splits into the three parts. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.iterCoeff_ι
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube chain words: the iterated coefficient of iota(F) along the chain of C at alpha is 0 if alpha is positive at the translation of a cube coordinate other than T, and otherwise C(E, s) T^(E - s) iota of the iterated coefficient of A at the old part applied to that of the ball of amount 1 at the ball part, with E the total ball exponent and s the exponent of the translation of T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.level_oldIdx
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube chain words: the old flows of C have the levels of the flows of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.level_ballIdx
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube chain words: the ball flows of C have level 0. Axioms: propext, Classical.choice, Quot.sound.'
