@@ -116898,3 +116898,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), the generic translate of a local subring: The translate prime lies in the maximal ideal of the generic translate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_rename_sumComm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), commuting flows modulo the maximal ideal: The coefficient of Y^a X^e after the swap of the two blocks of variables is the coefficient of X^e Y^a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_subst_substFamily_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), commuting flows modulo the maximal ideal: If g is congruent to X modulo m_z, the substitution X to g keeps series over z over z, and modulo m_z it is the swap of the two blocks of variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_mem_translateIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19b), commuting flows modulo the maximal ideal: Under the commutation of step (G19c) with g congruent to X modulo m_z, the positive degree coefficients of alpha(f), f in z, lie in the translate prime of phi, not only in m_z. Axioms: propext, Classical.choice, Quot.sound.'
