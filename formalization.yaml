@@ -109521,3 +109521,11 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, valuative points in the Hahn field: a flow of the chain that fixes the constants, moved to the image of the embedding, as a k-algebra map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_isAffineModel_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, valuative points in the Hahn field: an affine open set around the centre x of a valuative point w gives an affine model B of the function field with |b|_w at most 1 on B, whose quotients a / s with |s|_w = 1 are the elements of the local ring at x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_hasIntegralModel_transportFlowAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, valuative points in the Hahn field: for an isometric embedding of the function field there is an affine model of its image over which every flow of the chain that is integral after scaling by the boundary, moved to the image, has an integral model (hypothesis (H5 flat) of Statement C flat), with d a power of a boundary generator. Axioms: propext, Classical.choice, Quot.sound.'
