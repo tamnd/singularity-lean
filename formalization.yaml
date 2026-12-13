@@ -123423,3 +123423,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube without its ball: the ball of amount 1 of A keeps divisibility by a boundary monomial n at the image of z: its iterated coefficients send n u to n g for a germ g. The ball is integral by locA, and maps the boundary generator a into a times the local ring by ball_boundary, so it preserves the ideal (n) since a lies in its radical. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeff_X_add_X_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS, the ratio of a flow: the coefficient of X_0^a X_1^b in (X_0 + X_1)^m is binom(a + b, a) if m = a + b, and 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_eq_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS, the ratio of a flow: for flows with constant term the identity, the iterated coefficient at the index 0 is the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_cons_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS, the ratio of a flow: if the first flow has constant term the identity, the iterated coefficient with first index 0 is the iterated coefficient of the other flows. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_pi_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS, the ratio of a flow: for flows with constant term the identity, the iterated coefficient at the single index m at j is the coefficient m of the flow theta_j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.mem_of_isGroupLawCoaction
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS, the ratio of a flow: in characteristic p, let theta be a coaction of X + Y + c X Y with c in a prime P, whose coefficients of positive degree of elements of R are images of elements of P. If theta_m(g) = g psi_m for every m with g nonzero, then psi_m lies in P for m at least 1. Indeed psi_a psi_b = binom(a + b, a) psi_(a + b) modulo P, so psi_m^p = c psi_(p m) with binom(p m, m) dividing c, and p divides binom(p m, m). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_mem_iterCoeff_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS, the ratio of a chain: for a chain of flows with constant term the identity whose iterated coefficients at nonzero indices of elements of R are images of elements of P, and g with theta_(i, m)(g) = g s, s in P for m at least 1, the iterated coefficient of g x at a nonzero index is g y with y in P, by induction on the length of the chain. Axioms: propext, Classical.choice, Quot.sound.'
