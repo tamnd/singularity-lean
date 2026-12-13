@@ -110369,3 +110369,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Section 21.3 (map node SG0V10010K), with Proposition 17.2.12: a monomial chart of K with c >= 1 gives the tower L_0, ..., L_c inside K^h with L_(j+1) = L_j(y_(j+1)), cork(L_j) = j, L_c = k(theta_0, z) and K inside L_c^h, together with K = k(z)(theta), G the minimal polynomial of theta over k(z), the polynomial model (G_0, theta_0) of L_c with the derivative of G_0 a unit at theta_0, and theta the Hensel root of G near theta_0 (|G(theta_0)| < 1, the derivative of G a unit at theta_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasisSet.map_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (flows from a good coordinate, part 2b). A ring isomorphism sigma from K to K'' carries an absolute p-basis B of K to the absolute p-basis sigma(B) of K''. The proof shows that sigma maps K^p onto K''^p and K^p(T) onto K''^p(sigma T), so it keeps the degrees [K^p(T) : K^p]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsApproximateFlow.ofRingEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (flows from a good coordinate, part 2b). If sigma from K to K'' is an isometric ring isomorphism and theta'' is an approximate flow of K'' of radius Lambda, then g to sigma^(-1)(theta''(sigma g)) is an approximate flow of K of radius Lambda. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.tendsto_coeff_ofRingEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (flows from a good coordinate, part 2b). If sigma from K to K'' is an isometric ring isomorphism and the terms |theta''_m g| Lambda^m tend to zero for every g in K'', then the same holds for the flow g to sigma^(-1)(theta''(sigma g)) of K. The axioms are propext, Classical.choice and Quot.sound.'
