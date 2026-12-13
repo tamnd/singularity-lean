@@ -114590,6 +114590,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item E1-Da, rescale and transfer, route E1 of Statement C). The radius step: for |c| < |π(w)|, a flow translate at the scale v w and the unit parameter c / π(w) is a flow translate at the scale v and the parameter c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.scaledResiduePoly
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β2, route E1 of Statement C). The residue polynomial Σ_{e=1}^{N} res(v^e coeff_e α(f)) X^e of the scaled coefficients of f of degrees 1 to N.'
+    - name: Singularity.Charts.coeff_scaledResiduePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β2, route E1 of Statement C). The coefficient of degree 1 ≤ e ≤ N of the residue polynomial is the residue of the scaled coefficient of degree e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.scaledResiduePoly_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β2, route E1 of Statement C). The residue polynomial is nonzero when a scaled coefficient of degree 1 ≤ e ≤ N has absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.eval_scaledResiduePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β2, route E1 of Statement C). The value of the residue polynomial at x ∈ κ is Σ_{e=1}^{N} res(v^e coeff_e α(f)) x^e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.absVal_sub_lt_of_terms
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β2, route E1 of Statement C). A flow translate moves f ∈ S ∩ L by less than any M > 0 that bounds the terms of positive degree strictly, since a small family attains the absolute value of its sum at one of its terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.absVal_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β2, route E1 of Statement C). An invisible translate stays in the ball: for |c| ≤ 1, if the scaled coefficients of positive degree of f ∈ S ∩ L have absolute value less than 1, a flow translate of a ball point moves f by less than 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.absVal_sub_coord_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β2, route E1 of Statement C). For |c| ≤ 1, if the scaled coefficients of positive degree of a coordinate z_i, divided by z_i, lie in S and have absolute value less than 1, a flow translate of a ball point moves z_i by less than |z_i|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.absVal_sub_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β2, route E1 of Statement C). A visible translate leaves the ball: if |co e₀| = 1 for some 1 ≤ e₀ ≤ N and |co e| < 1 beyond N, a flow translate of a ball point of a ring S with |S| ≤ 1 at a parameter c with |c| = 1, whose residue is not a root of the residue polynomial, moves f by exactly 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.exists_tame
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β2, route E1 of Statement C). If a ball point has a flow translate at a parameter of absolute value 1, only finitely many scaled coefficients of f have absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.exists_finset_absVal_sub_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β2, route E1 of Statement C). Visible translates leave the ball off finitely many residue classes, given a bound N on the degrees of the scaled coefficients of absolute value 1: there is a finite set T of residues such that every flow translate at a unit parameter with residue outside T moves f by exactly 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsFlowTranslate.exists_finset_absVal_sub_eq_one_of_unit
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-Da β2, route E1 of Statement C). Visible translates leave the ball off finitely many residue classes, given one flow translate at a unit parameter: there is a finite set T of residues such that every flow translate at a unit parameter with residue outside T moves f by exactly 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.rescale_groupLawSeries
       kind: theorem
       status: proved
