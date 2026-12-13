@@ -118167,6 +118167,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A Gauss point stays a Gauss point after an isometry of Ω. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.exists_of_fintype
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P1 of block B2, route R1). A square system indexed by a finite type, with a root modulo I and a Jacobian determinant that is a unit modulo I, is a Hensel system after a numbering of the index type, with the same solutions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.Refines
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of block B2, route R1). A Hensel system q refines p: the variables of p embed in those of q, the root going along, and each solution of q at an admissible point restricts to a solution of p.'
+    - name: Singularity.Charts.HenselSystem.exists_common_refines
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P3 of block B2, route R1). Any two Hensel systems are refined by the two side by side. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.Represents
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P4 of block B2, route R1). A Hensel system p and a polynomial z represent a function f with residue a: z(y₀) is congruent to a modulo I and f is z at the solutions of p over the admissible points.'
+    - name: Singularity.Charts.HenselFun.Represents.of_refines
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P4 of block B2, route R1). A representation moves to every refinement of its system, by renaming the polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.exists_represents_finset
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item P4 of block B2, route R1). Finitely many Henselian functions have representations over one common Hensel system. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.PresentedSystem
       kind: structure
       status: proved
