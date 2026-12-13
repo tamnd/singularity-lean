@@ -101830,6 +101830,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Section 21.3, Part 2: extensions of formal flows compose. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.coeffWeight
+      kind: def
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: the weight |coeff_m α(y)| Λ^m of the coefficient of index m of α(y) at Λ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.gaussWeight
+      kind: def
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: the weighted Gauss norm N_Λ(y) = sup_m |coeff_m α(y)| Λ^m of a formal flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.coeffWeight_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: the weight of index 0 is |y|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.coeffWeight_zero_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: the weights of 0 vanish. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.coeffWeight_one_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: the weights of 1 are at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.coeffWeight_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: the weights are monotone in Λ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.coeffWeight_add_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: the weights of a sum are at most the maximum of the weights. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.coeffWeight_mul_coeffWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: the product of two weights at Λ is the weight of the product of the coefficients at index i + j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.coeffWeight_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: bounds A and B on the weights of y and z give the bound A B on the weights of y z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.coeffWeight_le_gaussWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: each weight is at most the weighted Gauss norm when the weights are bounded. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_le_gaussWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: N_Λ(y) ≥ |y| when the weights are bounded. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.gaussWeight_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: a bound on all weights bounds the weighted Gauss norm. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_coeffWeight_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: bounded weights at Λ'' > Λ make the weights at Λ eventually smaller than any positive bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_least_eq_gaussWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: bounded weights at Λ'' > Λ make the weighted Gauss norm at Λ a maximum, attained at a least index. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.gaussWeight_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: the weighted Gauss norm is multiplicative when the weights at a larger Λ'' are bounded. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.isNormNonincreasingAt_of_bounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-a of route (iii) of the axis clause). Volume 10, Section 21.3: the inverse trick: if the weights of every α(y) are bounded at Λ'', then the flow is norm-nonincreasing at every Λ < Λ''. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Chart.lawConst
       kind: definition
       status: proved

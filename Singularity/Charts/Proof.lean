@@ -23,6 +23,7 @@ import Singularity.Charts.Proof.BallLawFamily
 import Singularity.Charts.Proof.BallRecentre
 import Singularity.Charts.Proof.FormalFlow
 import Singularity.Charts.Proof.FormalFlowExtension
+import Singularity.Charts.Proof.GaussWeight
 import Singularity.Charts.Proof.HenselRoots
 import Singularity.Charts.Proof.EtaleHenselRoot
 import Singularity.Charts.Proof.RadiusProperties
@@ -239,6 +240,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.BoundaryFlowLaw`: the group law of the flow at the boundary of the radius (item RT-2 of route Θ). On a subalgebra `R` with fraction field `L` where the coefficients of a formal flow lie in the unit ball, the realization at parameters of size at most `ρ < 1` follows the formal law, and an automorphism of `Ω` equal to `Q_{z_l a_0}` on `R` and fixing `z` has a group law over `(L(z), a)`.
 * `Singularity.Charts.Proof.FormalFlow`: formal flows, the class of maps `L → L⟦X⟧` that the induction carries in place of coordinate translations, and their radius.
 * `Singularity.Charts.Proof.FormalFlowExtension`: the unique extension of a formal flow of `L` to `L(a)` that fixes an algebraically independent tuple `a`, with the radius of the flow along a Gauss tuple, and the transport of formal flows along isometric isomorphisms.
+* `Singularity.Charts.Proof.GaussWeight`: the weighted Gauss norm `N_Λ(y) = sup_m |coeff_m α(y)| Λ^m` of a formal flow (item K1-a of route (iii) of the axis clause). It is at least `|y|`, it is multiplicative when the weights at a larger `Λ'` are bounded, and the inverse trick: if the weights of every `α(y)` are bounded at `Λ'`, then the flow is norm-nonincreasing at every `Λ < Λ'`.
 * `Singularity.Charts.Proof.EtaleHenselRoot`: the values of a ring hom of absolute value at most `1` from an étale algebra are rational functions of one Hensel root over the base (a standard étale presentation at the pullback of the open unit ball), so they lie in every Hensel closed ring that contains the base and meets each value modulo the open unit ball.
 * `Singularity.Charts.Proof.HenselRoots`: Hensel closed rings contain the roots of absolute value at most `1` of polynomials with a simple root over them, each element of the henselization of a field `F` lies in the Hensel closure of finitely many elements of `F ∩ O`, and the Hensel closure of `F ∩ O` is `F^h ∩ O`.
 * `Singularity.Charts.Proof.RadiusProperties`: the radius of a formal flow as a maximum, its invariance under isometric transport, its semicontinuity under transport that keeps finitely many absolute values, and its behaviour under a Gauss extension.
