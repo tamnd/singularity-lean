@@ -103148,7 +103148,7 @@ status:
     - name: Singularity.Charts.hsum_eq_of_antidiagonal
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: a summable family indexed by pairs and a family indexed by n with the antidiagonal sums as terms have the same sum. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: a summable family indexed by pairs and a family indexed by n with the antidiagonal sums as terms have the same sum; also for the pairs of any additive monoid with antidiagonals, such as the multi-indices. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isSmall_of_le_mul_pow
       kind: theorem
       status: proved
@@ -103205,6 +103205,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a point along a ball): when the terms of the push form a small family, Q is the push exactly when Q(f) is the sum of their summable family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallFraction
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): h^n clears the denominators of a fraction c of L along the ball q, that is h^(|e|+n) coeff_e q(c) lies in R for every multi-index e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallDenominator.isBallFraction
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): an element of R is a fraction with the power 0 of h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallFraction.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the product of fractions with the powers n and n2 of h is a fraction with the power n + n2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallFraction.add_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): a fraction with the power n of h is a fraction with every larger power. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.fracPushTerm
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the terms pi(h^(|e|+n) coeff_e q(c)) / pi(h)^n (X / pi h)^e of the push of a fraction c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.fracPushTerm_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the terms of the push of a fraction depend only on the fraction and the power of h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.fracPushTerm_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the terms of the push of a fraction do not depend on the power of h chosen, when pi(h) is not 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ballPushTerm_eq_fracPushTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the terms of the push of an element of R are the terms of the push of the fraction with the power 0 of h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_fracPushTerm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): a term of the push of a fraction with the power n of h is at most |pi h|^(-n) (m / |pi h|)^|e| when |pi| is at most 1 on R and |X_i| is at most m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isSmall_fracPushTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the terms of the push of a fraction form a small family when |pi| is at most 1 on R and |X_i| is at most m < |pi h|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isSmall_ballPushTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the terms of the push of an element of R form a small family under the same bounds. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.fracPushTerm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the terms of the push of a product of fractions are the sums of the products of terms along the antidiagonals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hsum_fracPushTerm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the push of a product of fractions is the product of the pushes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hsum_ballPushTerm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): the push along a ball is multiplicative on R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPushOf.map_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (products of pushes along a ball): if Q is the push of pi and h^n c lies in R, then Q(h^n c) is Q(h)^n times the push of the fraction c. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.sumFinsuppEquivProdFinsupp_add
       kind: theorem
       status: proved
