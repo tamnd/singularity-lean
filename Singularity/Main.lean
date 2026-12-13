@@ -591,6 +591,7 @@ import Singularity.Frames.CodimWitness
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.StableLogResolution
 import Singularity.Frames.StableLogLocus
+import Singularity.Frames.StableLogResolutionExists
 
 /-!
 # The main line

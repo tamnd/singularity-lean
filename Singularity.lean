@@ -106,6 +106,7 @@ import Singularity.Frames.BlowupFrameStable
 import Singularity.Frames.FixedBoundaryPow
 import Singularity.Frames.StableLogResolution
 import Singularity.Frames.StableLogLocus
+import Singularity.Frames.StableLogResolutionExists
 import Singularity.Frames.FixedBoundaryPowFrames
 import Singularity.Frames.GradedDenominator
 import Singularity.Frames.PreScale
