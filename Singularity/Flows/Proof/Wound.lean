@@ -9,6 +9,7 @@ import Singularity.Flows.Proof.Wound.ArtinSchreierDisc
 import Singularity.Flows.Proof.Wound.BaseBound
 import Singularity.Flows.Proof.Wound.CarriedDegree
 import Singularity.Flows.Proof.Wound.ClassFractions
+import Singularity.Flows.Proof.Wound.BoundedCurve
 import Singularity.Flows.Proof.Wound.Cocycle
 import Singularity.Flows.Proof.Wound.Cramer
 import Singularity.Flows.Proof.Wound.CurveCoeff
@@ -94,6 +95,8 @@ The roots of separable polynomials under specialisation used for the canonical s
 The specialisation of stabilizing curves for the canonical subgroup of item F41 (S9), from a curve over `E[t]` stabilizing the image of `J` under a separable map of a separably closed field `κ` to a curve over `κ[t]` stabilizing `J` that keeps a nonzero coefficient, the zero coefficients, the constant term `1`, the level and the degree bounds, is in `Proof/Wound/CurveSpecialize.lean`.
 
 The level data of the stabilizing curves for the canonical subgroup of item F41 (S9), the largest level `r` of a nontrivial curve over a separably closed field `κ` and the least degree `d` of the `r`-th subdiagonal at that level, with the bounds that a curve of level `r + 1`, or of level `r` with smaller degree, over any separable map is `1`, are in `Proof/Wound/CurveLevel.lean`.
+
+The additivity of bounded curves for the canonical subgroup of item F41 (S9), that a curve over a separable map to an infinite field bounded by the level data satisfies `c(t + y) = c(y) c(t)`, so is additive, and is `1` when its coefficient of `t` vanishes, is in `Proof/Wound/BoundedCurve.lean`.
 
 The `p`-basis of the residue of a Gauss frame in item F41 (S9), that over a perfect field `κ` of characteristic `p` the variables are a `p`-basis of `κ[[X]]` and the elements `c_i + X_i` are a `p`-basis of its fraction field, is in `Proof/Wound/SeriesPBasis.lean`.
 

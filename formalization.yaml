@@ -6823,6 +6823,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the rescaling t to rho t keeps a curve bounded.'
+    - name: Singularity.Wound.coeff_taylor_eq_of_natDegree_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficient of t^d of f(t + y) is that of f when f has degree at most d.'
+    - name: Singularity.Wound.natDegree_lt_of_le_of_coeff_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a polynomial of degree at most d >= 1 whose coefficient of t^d vanishes has degree below d.'
+    - name: Singularity.Wound.CurveLevel.IsBounded.map_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a bounded curve over a separable map satisfies c(t + y) = c(y) c(t).'
+    - name: Singularity.Wound.CurveLevel.IsBounded.isAdditiveCurve
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a bounded curve over a separable map to an infinite field is additive.'
+    - name: Singularity.Wound.CurveLevel.IsBounded.eq_one_of_coeff_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a bounded curve over a separable map to an infinite field whose coefficient of t vanishes is 1.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
