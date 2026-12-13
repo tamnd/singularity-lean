@@ -109849,6 +109849,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC-ex-1). The start valuation bounds |F(x)|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isAdapted_mul_of_isUnitIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4c-a). A unit of the ring times an adapted monomial is an adapted monomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isAdapted_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4c-a). Finitely many sums of monomials in which no term exceeds the sum become adapted monomials after one toric refinement: a largest term divides the others with quotients in the new ring, and the sum of the quotients is a unit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isAdapted_of_qAdicAbs
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4c-a). One level of expansion: if the value of each F is its truncated value along a monic q of positive degree, q(x) is a monomial and the nonzero digit values are monomials, then one toric refinement makes every nonzero F(x) adapted. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isAdapted_refine_refine
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4c-a). Adaptedness in a refinement of a toric refinement of C is adaptedness in the single refinement of C, since both charts have the same ring and the same monomial coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ChainDom.exists_isAdapted
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC4c-a). Finitely many polynomials dominated along a key chain from level i down become adapted monomials after one toric refinement, once their chain constants and the key values Q_j(x) for j at most i are monomials of the chart. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.coeff_rename_equiv
       kind: theorem
       status: proved
