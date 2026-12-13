@@ -1518,6 +1518,7 @@ import Singularity.Algebra.HomResidueIndep
 import Singularity.Algebra.HomResidueIndepMap
 import Singularity.Frames.PBasisAdjoin
 import Singularity.Frames.CubeCriterionBRadius
+import Singularity.Frames.CubeCriterionBCube
 import Singularity.Algebra.GenericTranslate
 import Singularity.Algebra.GenericTranslateRegular
 import Singularity.Frames.CodimWitnessMap
