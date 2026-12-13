@@ -114613,6 +114613,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). Under the same hypotheses, Q maps the ring of C into the ring of Q(C). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.mapEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). Transport of a regular local chart: if C is a regular local chart of L and the isomorphism Q : L ≃ L'' over k moves each element of the model of C by less than 1, then Q(C) is a regular local chart of L''. Q need not be isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.seriesTransport
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). The map Q α Q⁻¹ : L'' → L''⟦X⟧ for a k-algebra map α : L → L⟦X⟧ and an isomorphism Q : L ≃ L'' over k, with Q applied to the coefficients.'
+    - name: Singularity.Charts.seriesTransport_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). Q α Q⁻¹ sends Q(f) to the series α(f) with Q applied to its coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.transportAlgHom_eq_seriesTransport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). The map of the transported formal flow is Q α Q⁻¹. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.transport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). If α is a coordinate translation of L along a coordinate of C, then Q α Q⁻¹ is a coordinate translation of L'' along the same coordinate of Q(C). No hypothesis on Q is needed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.transportOf
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). Transport of a formal flow along an isomorphism Q : L ≃ L'' over k that need not be isometric: the flow Q α Q⁻¹ of L'' with the cap of the flow and law constant Q(c), given |Q(c)| ≤ 1.'
+    - name: Singularity.Charts.FormalFlow.toAlgHom_transportOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). The map of the flow transported along Q is Q α Q⁻¹. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.isPushforward_transportOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-A1, route E1 of Statement C). The flow transported along Q is a pushforward of the flow along Q, so its radius is controlled once Q keeps the absolute values on a finite set. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_pow_sub_C_mul_eq
       kind: theorem
       status: proved
