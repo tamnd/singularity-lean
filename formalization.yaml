@@ -121387,6 +121387,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T2 (Lemma 7.10, continuity of the Gauss extensions on a normalized blowup): the norm at the lift of a section over an open set V of the blowup is continuous on the log radii at which the lift is centred in V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_eq_ι_mul_of_mem_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T3a (Lemma 7.10, homogeneous generators of the charts of a normalized blowup): a homogeneous element of the function field of a cube frame is a constant of the base times a monomial in the coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_sum_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T3a (Lemma 7.10, homogeneous generators of the charts of a normalized blowup): for homogeneous terms of norm at most 1 at two radii, such that a term of norm 1 at the first radius has norm 1 at the second, a sum of norm 1 at the first radius and at most 1 at the second has norm 1 at the second. The terms are grouped by exponent. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.sectionsToFunctionField_appLE_ΓSpecIso
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T3a (Lemma 7.10, homogeneous generators of the charts of a normalized blowup): a constant of the base field, taken to the sections of an open set and then to the function field, is the constant of the function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_finset_homogeneous_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T3a (Lemma 7.10, homogeneous generators of the charts of a normalized blowup): the sections of a graded affine chart of the blowup are generated as a ring by the constants and finitely many homogeneous sections, since the chart is of finite type over the base field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.sectionValue_lift_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T3a (Lemma 7.10, homogeneous generators of the charts of a normalized blowup): the norm of a section over an open set containing the centre of the lifted Gauss extension is the valuation at the Gauss extension of its image in the function field of the cube frame. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.maxSet
       kind: definition
       status: proved
