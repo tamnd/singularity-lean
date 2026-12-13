@@ -107405,6 +107405,22 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), inputs of the leaf route. Fibres extend to the field: a universal fibre of the model field for a separating basis extends to a universal fibre of K for t_j, ..., t_(n-1), by an integral substitution without constant terms that does not shrink coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.exists_subst_eq_of_contractive
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), (ID) input of the leaf route. Over a state frame, a map of the model field into series over an isometric extension, with constant terms i(eta) and coefficients at most |eta|, is a substitution of integral series without constant terms into the virtual coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.subst_map_β_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), (ID) input of the leaf route. A map of the model field that is the substitution Phi(tau) is beta_m of the disc W(tau) on the base member t_m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.ArcOverconvergent
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), (ID) input of the leaf route. Arcs force overconvergence: an integral disc without constant terms on which beta fixes t_m, m < j, and moves t_j at some coefficient by more than |lambda| makes the line flow overconvergent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.integralDisplacement_of_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), (ID) input of the leaf route. Arcs that force overconvergence give integral displacement on the model, against the maximal radius of the line flow. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HasTwistBL
       kind: definition
       status: proved
