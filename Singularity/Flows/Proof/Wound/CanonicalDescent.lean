@@ -217,6 +217,42 @@ theorem exists_isAdditiveCurve_of_not_isWound {p : ℕ} [Fact p.Prime] [CharP κ
   exact ⟨γ, hγ.lowerUnitriangular, hγ.stabilizes, hγ.additive,
     by rw [← coeffMatrix_zero_eq, hγ.constantCoeff], hγ.ne_one⟩
 
+section Named
+
+variable (p : ℕ) [Fact p.Prime] [CharP κ p] {J : Set (MvPolynomial (Fin m) κ)}
+
+/-- **The canonical curve** of a set of bounded total degree that is not wound, a chosen canonical
+curve over `κ` for the maps that extend to a separable map of separable closures. -/
+noncomputable def canonicalCurve (hJ : BoundedTotalDegree J) (hW : ¬ IsWound J) :
+    Matrix (Fin m) (Fin m) κ[X] :=
+  (exists_isCanonicalCurve_of_not_isWound (p := p) hJ hW).choose
+
+/-- **The pivot of the canonical curve**, the entry `(a₀, l₀)` below the diagonal whose
+coefficient of `t` is `1`. -/
+noncomputable def canonicalPivot (hJ : BoundedTotalDegree J) (hW : ¬ IsWound J) :
+    Fin m × Fin m :=
+  ((exists_isCanonicalCurve_of_not_isWound (p := p) hJ hW).choose_spec.choose,
+    (exists_isCanonicalCurve_of_not_isWound (p := p) hJ hW).choose_spec.choose_spec.choose)
+
+/-- The canonical curve is a canonical curve at its pivot for the maps that extend to a separable
+map of separable closures. -/
+theorem isCanonicalCurve_canonicalCurve (hJ : BoundedTotalDegree J) (hW : ¬ IsWound J) :
+    IsCanonicalCurve (SepDesc p) J (canonicalCurve p hJ hW) (canonicalPivot p hJ hW).1
+      (canonicalPivot p hJ hW).2 :=
+  (exists_isCanonicalCurve_of_not_isWound (p := p) hJ hW).choose_spec.choose_spec.choose_spec
+
+/-- With an absolute `p`-basis `u` of `κ`, the canonical curve is a canonical curve at its pivot
+for the maps sending `u` to an absolute `p`-basis. -/
+theorem isCanonicalCurve_canonicalCurve_of_isAbsolutePBasis {ι : Type*} [Fintype ι] {u : ι → κ}
+    (hu : IsAbsolutePBasis p u) (hJ : BoundedTotalDegree J) (hW : ¬ IsWound J) :
+    IsCanonicalCurve (fun E _ T => ∃ _ : ExpChar E p, IsAbsolutePBasis p (T ∘ u)) J
+      (canonicalCurve p hJ hW) (canonicalPivot p hJ hW).1 (canonicalPivot p hJ hW).2 := by
+  refine (isCanonicalCurve_canonicalCurve p hJ hW).mono ?_
+  rintro E _ T ⟨_, hTu⟩
+  exact exists_isSeparableHom_separableClosure T hu hTu
+
+end Named
+
 end Wound
 
 end Singularity
