@@ -113758,6 +113758,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item A2 of the axis clause, route Θ). A chart tower with expansions that is exact on an axis with F at b, |b| = r(F) > 0 and r(F) below the cap, is expanding: F is not norm-nonincreasing at ρ'' r(F), and the axis term of the expansion of a witness f bounds the tower value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_le_one_of_absVal_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B1 of commAxis, route Θ). An element within θ ≤ 1 of an element of absolute value at most 1 has absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_le_of_absVal_sub_le_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B1 of commAxis, route Θ). An element relatively θ-near x, with θ ≤ 1, has absolute value at most |x|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_prod_sub_prod_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B1 of commAxis, route Θ). If each factor f'' b is relatively θ-near f b, with θ ≤ 1, the product of the f'' is within θ times the product of the |f b| of the product of the f; by induction on the finite set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_pow_sub_pow_le_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B1 of commAxis, route Θ). Powers of a strict perturbation: |x''^n - x^n| ≤ θ |x|^n when |x'' - x| ≤ θ |x| and θ ≤ 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isGaussTuple_of_strict_perturbation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B1 of commAxis, route Θ). A strict perturbation of a Gauss tuple is a Gauss tuple with the same radii: if a is a Gauss tuple of radii c over F and |c₀ i - a i| ≤ θm |a i| with θm < 1, so is c₀. The value of a polynomial moves by at most θm times its Gauss norm. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_sub_eval₂_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B1 of commAxis, route Θ). On the closed unit polydisc, a θ-perturbation of the coefficient map and of the point moves the value of a polynomial by at most θ, and both values have absolute value at most 1; by induction on the polynomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.goodθ_of_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B1 of commAxis, route Θ). A strict perturbation keeps a patch good: if π'' is θ-near π on the patch ring, s'' is relatively θ-near s with |s| ≤ 1 and θ < 1, then goodθ at π and s gives goodθ at π'' and s''. The denominator moves by at most θ < 1, so it stays a unit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_sub_le_of_isUnifGradedTrivialAt_finset
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B1 of commAxis, route Θ). A letter uniformly graded trivial over (L, a) at every element of a finite set moves all of them by at most θm times their absolute value, for one θm < 1; the trivial move of the letter. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsAxisCommuting
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B1 of commAxis, route Θ). The letters commute with the action up to the axis: for every letter g, θm < 1 and tuple a'' relatively θm-near a, if g moves the henselization of L(a) by at most θm, then moving an a-compatible point Q and Θ Q s by g to Q₁ and Q₂ gives Θ Q₁ s and Q₂ near up to max ϑ'' θm, for |s| ≤ 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Datum.withStart
       kind: definition
       status: proved
