@@ -6291,6 +6291,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). An equation of e_i whose coefficients are polynomials in x is a polynomial relation in (x, e).'
+    - name: Singularity.Wound.finite_orbit_of_isWound_pBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Finite orbits over a field with a finite p-basis: let kappa be algebraically closed in k1 of characteristic p with a finite absolute p-basis, x in L^m independent over k1 with wound relations of degree at most D, and e in L^N independent over kappa, with every x_a in k1(e) and every e_i a root of a polynomial over k1[x] whose leading coefficient does not vanish at x. If every g in G acts on x by a lower unitriangular matrix over k1 and on e by a matrix over kappa, then every orbit G e_i is finite.'
     - name: Singularity.Wound.revLex
       kind: definition
       status: proved
