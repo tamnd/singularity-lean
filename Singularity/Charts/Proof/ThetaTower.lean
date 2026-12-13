@@ -29,7 +29,7 @@ Patch `j` is a ring hom `gen j` from `H(C, a)` to the patch ring of a polynomial
 * The block constants `α` join `a` in the formulas, so every patch fixes them, and they are Gauss over `L(a)`.
 * E0 holds exactly (`HenselianFormθ.gen_zero`, `ChartTowerθ.eval_zero`). E1 is asked for every extension `π₂` (`ChartTowerθ.eval_add`), with one constant `ϑ' < 1` for the whole tower.
 * `ChartTowerθ.eval_spec` asks `|π(ν₀)| ≤ |ν₀|`. Ball points and isometric points satisfy it. A local contraction may have `|π(ν₀) s| > 1` for `|s| = ρ`, and then no specialization exists.
-* The two side conditions of the constants are met as follows. The constant `ϑ` is below the largest relative move `ρ_disp` of the action on the unit polydisc, by `IsNormalActionθ.exists_lt_move`. The radius `ρ` is chosen after `ρ_disp`, so that `ρ_disp ρ^p < 1` keeps `ballPoint` true: the tower is an existential of Θ3, and `ChartTowerθ.shrink` lowers it to any `ρ' ∈ (1, ρ]`.
+* The two side conditions of the constants are met as follows. The constant `ϑ` is below the largest relative move `ρ_disp` of the action on the unit polydisc, by `IsNormalActionθ.exists_lt_move`. The radius `ρ` is chosen so that `ρ r(F) < 1`, the condition of `ChartTowerStep`. This absolute bound keeps `ballPoint` true, since a ball point only needs `|π f - f| < 1` and the move along the start flow is at most `ρ r(F)` on the integral elements. The relative bound `ρ_disp ρ^p < 1` is not available in general: when `r(F)` is below the cap, `ρ_disp` can be `1`. The tower is an existential of Θ3, and `ChartTowerθ.shrink` lowers it to any `ρ' ∈ (1, ρ]`.
 -/
 
 open NNReal
