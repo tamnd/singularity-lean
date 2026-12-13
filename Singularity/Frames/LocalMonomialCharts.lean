@@ -223,12 +223,14 @@ theorem exists_chartRing_of_isMonomialChart (w : A.Link) (hw : w.IsValuative)
             (A.X.presheaf.germ (A.stableOpen w.centre).1 w.centre (A.mem_stableOpen w.centre) g) =
           u * ∏ i, z i ^ e i := by
   classical
+  revert C h
   have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
   have : IsLocallyNoetherian A.X := LocallyOfFiniteType.isLocallyNoetherian A.toBase
   set K := A.X.functionField
   set x := w.centre
   set v := A.absValue w hw
   set U : A.X.affineOpens := A.stableOpen x with hUdef
+  intro C hC hden h hπ hh
   have hU : x ∈ U.1 := A.mem_stableOpen x
   have : Nonempty U.1 := ⟨⟨x, hU⟩⟩
   let σ : Γ(A.X, U.1) →+* K := sectionsToFunctionField U.1 x hU
@@ -420,12 +422,12 @@ theorem exists_chartRing_of_isMonomialChart (w : A.Link) (hw : w.IsValuative)
   -- the image of `g` in `R` is a unit times a monomial in the `z_i` with natural exponents
   obtain ⟨e, ⟨he, he0, hei⟩, m, hgm⟩ := hgmono
   let E : R := ⟨e, Charts.ValuedField.mem_of_coe_eq hRC he⟩
-  have hE : IsUnit E := isUnit_of_mul_eq_one E ⟨e⁻¹, Charts.ValuedField.mem_of_coe_eq hRC hei⟩
+  have hE : IsUnit E := IsUnit.of_mul_eq_one (a := E)
+    ⟨e⁻¹, Charts.ValuedField.mem_of_coe_eq hRC hei⟩
     (Subtype.ext (show e * e⁻¹ = 1 from mul_inv_cancel₀ he0))
   let G : R := w.toChartRing hw hU g f hfg (A.X.presheaf.germ U.1 x hU g)
   have hm0 : ∀ i, 0 ≤ m i := fun i => by
-    by_contra hlt
-    push_neg at hlt
+    refine not_lt.1 fun hlt => ?_
     have key : σ g * ∏ j, C.z j ^ (-m j).toNat = e * ∏ j, C.z j ^ (m j).toNat := by
       rw [hgm, mul_assoc, ← Finset.prod_mul_distrib]
       refine congrArg (e * ·) (Finset.prod_congr rfl fun j _ => ?_)
@@ -453,8 +455,8 @@ theorem exists_chartRing_of_isMonomialChart (w : A.Link) (hw : w.IsValuative)
     exact hrad o ho ho0
   · rw [IsUnit.unit_spec]
     apply Subtype.ext
-    rw [MulMemClass.coe_mul, SubmonoidClass.coe_finsetProd]
-    refine hgm.trans (congrArg (e * ·) (Finset.prod_congr rfl fun i _ => ?_))
+    rw [coe_toChartRing, MulMemClass.coe_mul, SubmonoidClass.coe_finsetProd, ← hσ, hgm]
+    refine congrArg (e * ·) (Finset.prod_congr rfl fun i _ => ?_)
     rw [SubmonoidClass.coe_pow, hzK i, ← zpow_natCast, Int.toNat_of_nonneg (hm0 i)]
 
 end ChartRing
