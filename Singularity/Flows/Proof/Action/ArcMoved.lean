@@ -108,6 +108,7 @@ theorem _root_.Singularity.Hull.IsIsometryFixing.union_perfectHullSet (p : ℕ) 
       rw [sub_pow_expChar_pow, ← map_pow, hh.2 _ hx, sub_self]
     exact sub_eq_zero.1 (eq_zero_of_pow_eq_zero h1)
 
+omit [Algebra k P] in
 /-- Lemma H, uniqueness: two ring maps `K → P[[X]]` that agree on `k` and on `t` and have the
 same constant terms are equal when `K` is separable over `k(t)`. -/
 theorem ringHom_powerSeries_ext {ι : Type*} {t : ι → K}
@@ -135,14 +136,14 @@ theorem ringHom_powerSeries_ext {ι : Type*} {t : ι → K}
         rcases eq_or_ne x 0 with rfl | hx0
         · rw [inv_zero, map_zero, map_zero]
         · calc φ₁ x⁻¹ = φ₁ x⁻¹ * φ₂ (x * x⁻¹) := by rw [mul_inv_cancel₀ hx0, map_one, mul_one]
-            _ = φ₁ (x⁻¹ * x) * φ₂ x⁻¹ := by rw [map_mul, map_mul, map_mul, hx]; ring
+            _ = φ₁ (x⁻¹ * x) * φ₂ x⁻¹ := by rw [map_mul, map_mul, hx]; ring
             _ = φ₂ x⁻¹ := by rw [inv_mul_cancel₀ hx0, map_one, one_mul] }
   have hF : IntermediateField.adjoin k (Set.range t) ≤ E :=
     IntermediateField.adjoin_le_iff.2 (by rintro _ ⟨i, rfl⟩; exact ht i)
   have hψ : φ₂.comp (algebraMap (IntermediateField.adjoin k (Set.range t)) K) =
       φ₁.comp (algebraMap (IntermediateField.adjoin k (Set.range t)) K) :=
     RingHom.ext fun x => (hF x.2).symm
-  ext g
+  refine RingHom.ext fun g => ?_
   have hsep := Algebra.IsSeparable.isSeparable (IntermediateField.adjoin k (Set.range t)) g
   have heval : ∀ φ' : K →+* PowerSeries P,
       ∀ q : Polynomial (IntermediateField.adjoin k (Set.range t)),
