@@ -377,6 +377,11 @@ theorem normalizedExpansion_map
     M.scaledExpansion_map hτ hτ', map_mul (MvPowerSeries.map M.ι),
     map_mul (MvPowerSeries.rename M.eTC), MvPowerSeries.map_C, MvPowerSeries.rename_C, map_inv₀ M.ι]
 
+/-- A check of the definitions: the identity witness map fixes the chain, and the composite of identities is the identity on germs. -/
+example (A : LinkFrame.{u} k) (z : A.X) (i : Fin A.chainLength) (g : A.X.presheaf.stalk z) :
+    (refl A z).eC i = i ∧ ((refl A z).comp (refl A z)).φ g = g :=
+  ⟨rfl, rfl⟩
+
 /-- A check of the definitions: along the identity witness map the torus and chain variables are unchanged. -/
 example (A : LinkFrame.{u} k) (z : A.X) (s : Fin A.rank ⊕ Fin A.chainLength) :
     (refl A z).eTC s = s := by
