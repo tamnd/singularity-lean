@@ -64,12 +64,11 @@ theorem exists_subst_eq_of_isContractiveFibre [Fact p.Prime] [CharP P p]
     ∃ τ : Fin n → MvPowerSeries (Fin m') Q,
       (∀ l, constantCoeff (τ l) = 0 ∧ ∀ u, w' (coeff u (τ l)) ≤ 1) ∧
         ∀ h, Ψ' h = subst τ (MvPowerSeries.map (i : P →+* Q) (Φ h)) := by
-  have : CharP Q p := (i : P →+* Q).charP (i : P →+* Q).injective p
+  have : CharP Q p := charP_of_injective_ringHom (i : P →+* Q).injective p
   obtain ⟨β, hβ0, hβ1, hβ⟩ := (hΦ.map i hi).exists_subst_eq hdeg Ψ' hΨ'.constantCoeff_eq
     (ρ := 1) fun h u _ => by rw [one_mul]; exact hΨ'.valuation_coeff_le h u
   refine ⟨β, fun l => ⟨hβ0 l, hβ1 l⟩, fun h => ?_⟩
   rw [← hβ h, AlgHom.comp_apply, mapAlgHom_apply]
-  rfl
 
 /-- **The linear part of virtual coordinates is invertible on a separating basis.** For a
 separating transcendence basis `y` of `F` over `k` with `n` members, the matrix of the
@@ -106,7 +105,7 @@ theorem det_ne_zero [Fact p.Prime] [CharP P p] (hΦ : IsVirtualCoordinates p w �
     rw [Derivation.leibniz_pow, nsmul_eq_mul, CharP.cast_eq_zero, zero_mul, map_zero]
   choose z hz using fun i : Fin n => hΦ.exists_boxEq_linExt 1 (MvPolynomial.X i)
   have hC : (Matrix.of fun a i => linComb (f a) (z i)) *
-      (Matrix.of fun a b => coeff (Finsupp.single b 1) (Φ (y a)))ᵀ = 1 := by
+      (Matrix.of fun a b => coeff (Finsupp.single b 1) (Φ (y a))).transpose = 1 := by
     ext a b
     rw [Matrix.mul_apply, Matrix.one_apply]
     have h2 : f a (y b) = if a = b then 1 else 0 := by
@@ -127,7 +126,7 @@ theorem isUniversalFibre [Fact p.Prime] [CharP P p] (hΦ : IsVirtualCoordinates 
     (hsep : Algebra.IsSeparable (IntermediateField.adjoin k (Set.range y)) F) :
     IsUniversalFibre w ⊥ η y Φ where
   isContractiveFibre := hΦ.isContractiveFibre
-  det_ne_zero := haveI := hsep; hΦ.det_ne_zero hdeg hy
+  det_ne_zero := have := hsep; hΦ.det_ne_zero hdeg hy
   factor _ _ _ _ i hi _ _ hΨ' := hΦ.exists_subst_eq_of_isContractiveFibre hdeg i hi hΨ'
 
 end IsVirtualCoordinates
