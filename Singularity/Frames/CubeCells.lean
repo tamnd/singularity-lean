@@ -15,7 +15,7 @@ This file is part of item PC.9 of Statement P on issue #1432 (Volume 10, Theorem
 * weights `e_{γ,l}` of the non-monomial coordinates, `0` on the monomial ones: the coordinate is `ι(g) ∏_v t_v^(e_{γ,l,v})` for some `g` in the function field of `A`;
 * constants `D ≥ 1` and `m > 0` with `m D³ < 1`, and for each cell a coordinate translation that moves `ζ_γ` at radius `m` (Theorem 7.12(ii));
 * the cover: every Gauss point with log radii `r' ∈ Q` is centred on the ring of a cell `γ` with `D⁻¹ ≤ exp(Σ_v e_{γ,l,v} (r'_v - r_{γ,v})) ≤ D` for every coordinate `l` (Theorem 7.12(iii));
-* the homogeneous components of `Ξ₁`: a nonempty finite set of exponents `d`, stable ideals `J_d` of `A` and `n` with `Σ_d J_d t^d = Ξ₁ (∏_v t_v)^n`.
+* the homogeneous components of `Ξ₁`: a nonempty finite set of exponents `d`, ideals `J_d` of `A` and `n` with `Σ_d J_d t^d = Ξ₁ (∏_v t_v)^n`. Each `J_d` is invariant and has support in the boundary, the first two conditions of a stable ideal. The flow bound is not asked for, since it fails in general: on `X = A²` with `π = x`, a translation `y ↦ y + ε` of radius `Λ > e⁻¹` and two variables `u`, `v`, the stable ideal `Ξ₁ = (x³, x² t_u, x² t_v, x t_u², x t_v², x y t_u t_v)` has component `(x², xy)` in degree `(1, 1)`, and no ideal inside it that contains `xy` up to a unit satisfies the flow bound.
 
 A point is centred on a local subring `R` of the function field (`BethPoint.IsCentredOn`) if its absolute value is at most `1` on `R` and smaller than `1` on the maximal ideal of `R`.
 
@@ -94,7 +94,9 @@ structure CellData (C : A.CubeFrame S) (w : A.Link) (Q : Set (Patching.Var → �
   Jset_nonempty : Jset.Nonempty
   /-- The component `J_d`, an ideal of `A`. -/
   J : (S → ℕ) → A.X.IdealSheafData
-  isStable_J : ∀ d ∈ Jset, A.IsStable (J d)
+  /-- Each `J_d` is invariant under the torus of `A` and its support lies in the boundary. -/
+  isInvariant_J : ∀ d ∈ Jset, A.IsInvariant (J d)
+  support_J : ∀ d ∈ Jset, ((J d).support : Set A.X) ⊆ A.boundary.support
   /-- The exponent `n` of the product of the coordinates. -/
   n : ℕ
   /-- `Σ_d J_d t^d = Ξ₁ (∏_v t_v)^n`. -/
