@@ -118831,6 +118831,34 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: Direction data at the Gauss point eta_1 = gaussExtOf w rho: a boundary section, the chart C sharp and the kept cell charts dominating the centre, coordinate translations and the genuine ones, D at least 1 and m > 0 with m D^3 < 1, and a genuine translation moving eta_1 at radius m for each cell. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.PreservesRing
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The shape of (D4): every coefficient of beta f, f in A, lies in A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MovesVisiblyIn
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The shape of (D5): CriterionB.MovesVisibly with one variable read in K, some coefficient e of beta, e at least 1, sends an element of z to a unit of z or a boundary factor m to a unit multiple of m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.HasDirectionChart
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: (D2) to (D5) and the radius monomials at a centre R0, for a boundary section p, flows P, semi-invariants, rescaled translations, a visible set and rescaling factors. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coordFn
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The coordinate t_v of a cube frame as a rational function. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.flowsOff
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The flows of the chain of a cube frame other than the translations of a given set of variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.DirectionConclusion
+      kind: structure
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The direction conclusion: radii c in (0, 1), the map l to new variables, the visible set F, (D1), and (D2) to (D5) with the radius monomials at the centre of every Gauss extension of eta_1 along new variables with the radii c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsDirectionConclusion
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The direction conclusion holds for the direction data D. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.exists_coeff_of_mul_unit
       kind: theorem
       status: proved
