@@ -36,9 +36,9 @@ theorem exists_algHom_apply_ne_zero [IsAlgClosed K] [IsDomain P] [Algebra.Finite
   have hbot : (⊥ : Ideal P).jacobson = ⊥ := hJ.out' _ Ideal.isPrime_bot.isRadical
   have hm : a ∉ (⊥ : Ideal P).jacobson := by rwa [hbot, Ideal.mem_bot]
   rw [Ideal.jacobson, Ideal.mem_sInf] at hm
-  push_neg at hm
+  push Not at hm
   obtain ⟨m, ⟨-, hmax⟩, ham⟩ := hm
-  letI := Ideal.Quotient.field m
+  let := Ideal.Quotient.field m
   have := finite_of_finite_type_of_isJacobsonRing K (P ⧸ m)
   let e : K ≃ₐ[K] P ⧸ m := AlgEquiv.ofBijective (Algebra.ofId K (P ⧸ m))
     IsAlgClosed.algebraMap_bijective_of_isIntegral
@@ -51,7 +51,7 @@ theorem mul_ne_zero_of_finiteType [IsAlgClosed K] [IsDomain P] [IsDomain Q] [Alg
   let B := Algebra.TensorProduct.basis P b
   have hne : ∀ z : P ⊗[K] Q, z ≠ 0 → ∃ i, B.repr z i ≠ 0 := fun z hz => by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hz (B.repr.map_eq_zero_iff.1 (Finsupp.ext h))
   obtain ⟨i, hi⟩ := hne x hx
   obtain ⟨j, hj⟩ := hne y hy
@@ -61,7 +61,7 @@ theorem mul_ne_zero_of_finiteType [IsAlgClosed K] [IsDomain P] [IsDomain Q] [Alg
     Algebra.TensorProduct.productMap ((Algebra.ofId K Q).comp χ) (AlgHom.id K Q)
   have key : ∀ z k, b.repr (θ z) k = χ (B.repr z k) := by
     intro z k
-    induction z using TensorProduct.induction_on with
+    induction z using TensorProduct.inductionOn with
     | zero => simp
     | add a c ha hc => simp [ha, hc]
     | tmul p q =>
@@ -78,7 +78,7 @@ theorem mul_ne_zero_of_finiteType [IsAlgClosed K] [IsDomain P] [IsDomain Q] [Alg
 theorem exists_finset_tensorProduct_map_eq (x : P ⊗[K] Q) : ∃ s : Finset P, ∀ S : Subalgebra K P,
     (s : Set P) ⊆ S → ∃ z, Algebra.TensorProduct.map S.val (AlgHom.id K Q) z = x := by
   classical
-  induction x using TensorProduct.induction_on with
+  induction x using TensorProduct.inductionOn with
   | zero => exact ⟨∅, fun S _ => ⟨0, map_zero _⟩⟩
   | tmul p q => exact ⟨{p}, fun S h => ⟨(⟨p, h (by simp)⟩ : S) ⊗ₜ q, by simp⟩⟩
   | add a c ha hc =>
@@ -96,7 +96,7 @@ theorem isDomain_tensorProduct_of_isAlgClosed [IsAlgClosed K] [IsDomain P] [IsDo
   have : NoZeroDivisors (P ⊗[K] Q) := by
     refine ⟨fun {x y} h => ?_⟩
     by_contra hn
-    push_neg at hn
+    push Not at hn
     obtain ⟨s, hs⟩ := exists_finset_tensorProduct_map_eq x
     obtain ⟨t, ht⟩ := exists_finset_tensorProduct_map_eq y
     let S := Algebra.adjoin K ((s ∪ t : Finset P) : Set P)
@@ -127,7 +127,7 @@ theorem indep_union_of_eRk_union_eq_add {α : Type*} {N : Matroid α} {B C u w :
   rw [h1, ← hu.encard_eq_eRk, ← hw.encard_eq_eRk] at h
   have h2 : (u ∪ w).encard = u.encard + w.encard :=
     le_antisymm (encard_union_le _ _) (h ▸ N.eRk_le_encard _)
-  refine ⟨(indep_iff_eRk_eq_encard_of_finite (fu.union fw)).2 (by rw [h, h2]), ?_⟩
+  refine ⟨(indep_iff_eRk_eq_encard_of_finite (fu.union fw)).2 (h.trans h2.symm), ?_⟩
   have hne : u.encard + w.encard ≠ ⊤ := by rw [← h2]; exact (fu.union fw).encard_lt_top.ne
   have h3 : u.encard + w.encard + (u ∩ w).encard = u.encard + w.encard + 0 := by
     rw [← h2, encard_union_add_encard_inter, add_zero]
@@ -213,7 +213,7 @@ theorem productMap_injective_of_eRk_union_eq_add [IsAlgClosed K] (f : P →ₐ[K
     rfl
   refine injective_of_indep_image _ (z := l '' u ∪ r '' w) (fun x => ?_) ?_ ?_
   · rw [← hS, SetLike.mem_coe]
-    induction x using TensorProduct.induction_on with
+    induction x using TensorProduct.inductionOn with
     | zero => exact zero_mem _
     | add a b ha hb => exact add_mem ha hb
     | tmul p q =>
@@ -249,7 +249,8 @@ theorem linearDisjoint_adjoin_of_eRk_union_eq_add [IsAlgClosed K] {C D : Set κ}
     (adjoin K D).LinearDisjoint (adjoin K C) := by
   have hcl : ∀ s : Set κ, (AlgebraicIndependent.matroid K κ).closure (range (adjoin K s).val) =
       (AlgebraicIndependent.matroid K κ).closure s := fun s => by
-    rw [Subalgebra.range_val, ← closure_adjoin_algebraicMatroid s]
+    rw [show range (adjoin K s).val = (adjoin K s : Set κ) from Subtype.range_coe,
+      closure_adjoin_algebraicMatroid]
   have hfin : ∀ s : Set κ, (AlgebraicIndependent.matroid K κ).IsRkFinite s →
       (AlgebraicIndependent.matroid K κ).IsRkFinite (range (adjoin K s).val) := fun s hs => by
     rw [← isRkFinite_closure_iff, hcl, isRkFinite_closure_iff]
