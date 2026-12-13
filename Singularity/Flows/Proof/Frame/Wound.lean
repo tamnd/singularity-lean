@@ -174,10 +174,11 @@ theorem IsLowerUnitriangular.linearSubst_apply_inv {g : Matrix (Fin m) (Fin m) R
 theorem map_linearSubst {S : Type*} [CommRing S] (f : R →+* S) (g : Matrix (Fin m) (Fin m) R)
     (G : MvPolynomial (Fin m) R) :
     MvPolynomial.map f (linearSubst g G) = linearSubst (g.map f) (MvPolynomial.map f G) := by
-  induction G using MvPolynomial.induction_on with
-  | C r => simp
-  | add p q hp hq => simp only [map_add, hp, hq]
-  | mul_X p a hp => simp [hp, map_sum]
+  -- Both sides are ring maps in `G`; they agree on constants and on variables.
+  have hcomp : (MvPolynomial.map f).comp (linearSubst g).toRingHom =
+      (linearSubst (g.map f)).toRingHom.comp (MvPolynomial.map f) :=
+    MvPolynomial.ringHom_ext (fun r => by simp) (fun a => by simp [map_sum])
+  exact RingHom.congr_fun hcomp G
 
 end Subst
 
@@ -194,13 +195,13 @@ noncomputable def spanMap (φ : κ →+* R) (J : Set (MvPolynomial (Fin m) κ)) 
 theorem map_mem_span_image (ψ : R →+* S) {J : Set (MvPolynomial (Fin m) R)}
     {G : MvPolynomial (Fin m) R} (hG : G ∈ Submodule.span R J) :
     MvPolynomial.map ψ G ∈ Submodule.span S (MvPolynomial.map ψ '' J) := by
-  induction hG using Submodule.span_induction with
-  | mem x hx => exact Submodule.subset_span ⟨x, hx, rfl⟩
-  | zero => simp
-  | add x y _ _ hx hy => rw [map_add]; exact add_mem hx hy
-  | smul r x _ hx =>
-    rw [smul_eq_C_mul, map_mul, map_C, ← smul_eq_C_mul]
-    exact Submodule.smul_mem _ _ hx
+  -- Induct on the span: generators go to generators, and the map respects sums and scalars.
+  refine Submodule.span_induction (fun F hF => Submodule.subset_span (Set.mem_image_of_mem _ hF))
+    ?_ (fun F₁ F₂ _ _ h₁ h₂ => ?_) (fun c F _ hF => ?_) hG
+  · rw [map_zero]
+    exact zero_mem _
+  · simpa only [map_add] using add_mem h₁ h₂
+  · simpa only [smul_eq_C_mul, map_mul, map_C] using Submodule.smul_mem _ (ψ c) hF
 
 theorem map_mem_spanMap (φ : κ →+* R) (ψ : R →+* S) {J : Set (MvPolynomial (Fin m) κ)}
     {G : MvPolynomial (Fin m) R} (hG : G ∈ spanMap φ J) :
