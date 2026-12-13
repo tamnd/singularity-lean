@@ -118063,6 +118063,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-B2 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): If (prod u) = (prod t) for a part t of a regular system of parameters and a set u of pairwise non-associated primes, then u is part of a regular system of parameters and has as many members as t. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.isSncAt_radical_of_translate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-B3 (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): Let R be an F-finite Noetherian local ring of characteristic p with a flow theta, and a nonzero with theta mapping (a) into the radical of (a). If the radical of (a) is snc at the generic translate, then it is snc in R. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.mem_translatePrime_iff
       kind: theorem
       status: proved
