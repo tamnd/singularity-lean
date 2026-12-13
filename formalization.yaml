@@ -121331,3 +121331,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (polyannulus divisibility, Theorem 7.12(i) of Volume 10): at such a centre, t_v divides a^(N_v) for every a in the boundary ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isIso_reindex_ulift
+      kind: instance
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (relabelling the variables of a cube frame, Proposition 7.11(c) of Volume 10): the relabelling of the coordinates of an affine space along a bijection of the variables is an isomorphism. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.relabel
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (relabelling the variables of a cube frame, Proposition 7.11(c) of Volume 10): a cube frame for S'' read as a cube frame for S along a bijection e : S to S'' that keeps the bounds, with coordinates t''_{e(v)}, weights (l, a) as (l, a composed with e inverse) and the translation along v that of e(v). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.relabel_frame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (relabelling the variables of a cube frame, Proposition 7.11(c) of Volume 10): the relabelled cube frame has the link frame of the original. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.relabel_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (relabelling the variables of a cube frame, Proposition 7.11(c) of Volume 10): the coordinate t_v of the relabelled cube frame is t''_{e(v)}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.relabel_coordNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (relabelling the variables of a cube frame, Proposition 7.11(c) of Volume 10): the absolute value of t_v on the relabelled cube frame is that of t''_{e(v)}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.cubeLink_relabel
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (relabelling the variables of a cube frame, Proposition 7.11(c) of Volume 10): the cube of the relabelled cube frame is the cube of the original. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.relabelIso
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (relabelling the variables of a cube frame, Proposition 7.11(c) of Volume 10): the isomorphism of a cube frame for S with a cube frame for S'' along a bijection that keeps the bounds, the isomorphism with the relabelled frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.restricts_relabelIso
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (relabelling the variables of a cube frame, Proposition 7.11(c) of Volume 10): the relabelling isomorphism is a map of cube frames to the relabelled frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.relabelIso_hom_proj
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (relabelling the variables of a cube frame, Proposition 7.11(c) of Volume 10): the relabelling isomorphism lies over the base. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.relabelIso_hom_appTop_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (relabelling the variables of a cube frame, Proposition 7.11(c) of Volume 10): the relabelling isomorphism pulls back t''_{e(v)} to t_v. Axioms: propext, Classical.choice, Quot.sound.'
