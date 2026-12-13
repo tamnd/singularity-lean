@@ -9,7 +9,7 @@ import Singularity.Statements.Reduction
 /-!
 # Statement P with the codimension at points of the link
 
-This file states the restated Statement P of the route change on issue #1432: the clauses of the patching system of a frame `A` use global property (R) for the frames that come before `A` in the triple induction on the effective dimension `n`, the codimension bound `m` at points of the link (`LinkFrame.CodimLE`, the codimension `cod_c` of Definition 11.1.10 at the centre of each point) and the torus rank `j`.
+This file states the restated Statement P of the route change on issue #1432: the clauses of the patching system of a frame `A` use global property (R) for the frames that come before `A` in the triple induction on the effective dimension `n`, the codimension bound `m` at points of the link (`LinkFrame.CodimLE`, measured by scaled expansions at the centre of each point) and the torus rank `j`.
 
 ## Main definitions
 
@@ -19,7 +19,7 @@ This file states the restated Statement P of the route change on issue #1432: th
 
 ## The choices
 
-The induction of Theorem 11.2.4 runs over a class `𝒜` of frames. It is strong induction on `n(B)`, then on a bound `m` for the codimension at points of the link, then on `j(B)`. The codimension at a point `w` of the link is the codimension `cod_c(z) = max(0, trdeg_k K - ω_c(z))` of Definition 11.1.10 at the centre `z` of `w`, so every frame has codimension at most `trdeg_k K` at every point of its link. At the frame `A` with the bound `m` it may use global (R) for the frames `B` of `𝒜` with
+The induction of Theorem 11.2.4 runs over a class `𝒜` of frames. It is strong induction on `n(B)`, then on a bound `m` for the codimension at points of the link, then on `j(B)`. The codimension at a point `w` of the link is the one of `LinkFrame.CodimLEAt` (`Singularity/Statements/LinkCodim.lean`), measured by scaled expansions at the centre `z` of `w`: it is at most `m` when there are `ρ` pairs of normalized scaled expansions at `z` with unit series and algebraically independent residues and `trdeg_k K ≤ ρ + m`. Taking `ρ = 0` shows that every frame has codimension at most `trdeg_k K` at every point of its link. At the frame `A` with the bound `m` it may use global (R) for the frames `B` of `𝒜` with
 
 * `n(B) < n(A)`, or
 * `n(B) = n(A)`, `m ≥ 1` and codimension at most `m - 1` at every point of the link of `B`, or

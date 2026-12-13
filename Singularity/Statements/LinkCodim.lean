@@ -4,12 +4,13 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.MvPowerSeries.Basic
 import Mathlib.Algebra.MvPolynomial.Degrees
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Singularity.Statements.Codim
 
 /-!
 # The codimension of a link frame at a point of its link
 
-This file states the codimension of a link frame at a point `w` of its link: the codimension `cod_c` of Definition 11.1.10 at the centre of `w`. It is the induction invariant of the restated Statement P (`FramePatchingCodimOver` in `Singularity/Statements/FramePatchingCodim.lean`). The file also defines the expansion of a germ along the torus and the chain and its Gauss norm at a point of the link, the tools with which the proofs compare norms along the chain.
+This file states the codimension of a link frame at a point `w` of its link, measured by witnesses at the centre of `w`: boundary monomials times germs whose scaled expansions along the torus and the chain have residually independent quotients. It is the induction invariant of the restated Statement P (`FramePatchingCodimOver` in `Singularity/Statements/FramePatchingCodim.lean`). The file also defines the expansion of a germ along the torus and the chain and its Gauss norm at a point of the link, the tools with which the proofs compare norms along the chain.
 
 ## Main definitions
 
@@ -24,12 +25,21 @@ This file states the codimension of a link frame at a point `w` of its link: the
 * `LinkFrame.orbitDimLoc A θ z`: the local orbit dimension `dim 𝒪_{X,z} / P_z`.
 * `LinkFrame.orbitRankLoc A θ z`: the local orbit rank `dim {z}‾ + dim 𝒪_{X,z} / P_z + b(z)`.
 * `LinkFrame.codimLoc A z`: the local codimension `max(0, trdeg_k K - ω_loc(z))` for the chain of `A`.
+* `LinkFrame.level A i`: the level `N_i = ⌈-log Λ_i⌉` of the flow `θ_i` of the chain.
+* `LinkFrame.scaledExpansion A τ a f`: the expansion of `f` with the chain variable `i` weighted by `a^(N_i)`.
+* `LinkFrame.normalizedExpansion A τ a n u`: the scaled expansion of `n u`, divided by `n`.
+* `LinkFrame.IsUnitSeriesAt A z F`: every coefficient of `F` lies in `𝒪_{X,z}` and some coefficient is a unit of `𝒪_{X,z}`.
+* `LinkFrame.ResidueIndep A z F G`: the reductions modulo the maximal ideal of `𝒪_{X,z}` of the quotients `F_i / G_i` are algebraically independent over the residue field.
 * `LinkFrame.CodimLEAt A w m`: the codimension of `A` at the centre of the point `w` of the link is at most `m`.
 * `LinkFrame.CodimLE A m`: the codimension of `A` at every point of the link is at most `m`.
 
 ## The choices
 
-The codimension `m(A)` of Definition 11.1.10 is one number for the whole frame, a supremum over the scheme points of the boundary. The induction of Theorem 11.2.4 needs a codimension that drops where control fails, on a region of the link (see the route change on issue #1432). So the codimension is measured at points of the link: `CodimLEAt A w m` says `cod_c(z) ≤ m` for the centre `z` of `w`, with `cod_c(z) = max(0, trdeg_k K - ω_c(z))` the codimension at a scheme point (`LinkFrame.codim`). As `cod_c(z) ≤ trdeg_k K`, every frame has codimension at most `trdeg_k K = n(A) + j(A)` at every point of its link.
+The codimension `m(A)` of Definition 11.1.10 is one number for the whole frame, a supremum over the scheme points of the boundary. The induction of Theorem 11.2.4 needs a codimension that drops where control fails, on a region of the link (see the route change on issue #1432), and that does not grow on a blowup frame. So the codimension is measured at points of the link by witnesses at the centre `z` of `w`. `CodimLEAt A w m` says that there are `ρ` with `trdeg_k K ≤ ρ + m` and pairs `n_i u_i`, `n'_i u'_i`, with `n_i`, `n'_i` boundary monomials at `z` and `u_i`, `u'_i` germs at `z`, such that the normalized scaled expansions `n_i⁻¹ Θ♮(n_i u_i)` and `n'_i⁻¹ Θ♮(n'_i u'_i)` have all coefficients in `𝒪_{X,z}`, one of them a unit, and the reductions of their quotients are algebraically independent over the residue field of `z`. With `ρ = 0`, every frame has codimension at most `trdeg_k K = n(A) + j(A)` at every point of its link.
+
+The expansion is scaled: the chain variable `i` is weighted by `a^(N_i)`, where `a` generates `π` at `z` and `Λ_i = e^(-N_i)` (`LinkFrame.level`), and the torus variables are not weighted. Since `|π|_w = e^(-1)` on the link, this is the expansion whose Gauss weight is `1`. Without the scaling, a flow of positive level gives series that are not integral at `z`, and the codimension would not drop along a fast flow of the chain. Two generators of `π` at `z` differ by a unit, so the conditions do not depend on `a`. Algebraic independence is stated without residue fields: every form `∑ q_α ∏ F_i^(α_i) G_i^(D - α_i)` with coefficients in `𝒪_{X,z}`, one of them a unit, has a coefficient that is a unit.
+
+The codimension `cod_c(z)` of Definition 11.1.10 (`LinkFrame.codim`) and the local codimension `codLoc(z)` (`LinkFrame.codimLoc`) are at most this one. Neither of them can serve as the invariant, because both can grow on a blowup frame: on the cone over a smooth cubic, times a line, with the boundary cut by the lines through three collinear flexes, `cod_c = codLoc = 0` at a point of the vertex line, and both are `2` at a point of the exceptional divisor of the blowup of the vertex line away from the strict transforms of the three lines.
 
 The local codimension `codLoc(z) = max(0, trdeg_k K - ω_loc(z))` (`LinkFrame.codimLoc`) replaces the hull `Y_z` of Definition 11.1.10, a closed subset of all of `X`, by the hull of the germ of `X` at `z`: the largest ideal `P_z` of `𝒪_{X,z}` that lies in the maximal ideal, is generated by elements whose images in `K` are homogeneous, and is stable under the coefficients `θ_{i,m}` of the flows for `m ≥ 1` (`LinkFrame.localHullIdeal`). It depends only on the germ of the frame at `z`. The orbit dimension, orbit rank and codimension of Definition 11.1.10 (`LinkFrame.orbitDim`, `LinkFrame.orbitRank`, `LinkFrame.codim`) and the invariant `m(A)` keep their meaning.
 
@@ -128,9 +138,55 @@ noncomputable def codimLoc (z : A.X) : ℕ :=
   letI := A.algebraFunctionField
   (Algebra.trdeg k A.X.functionField).toNat - A.orbitRankLoc A.flow z
 
-/-- The codimension of the frame `A` at the point `w` of its link is at most `m`: the codimension `cod_c(z) = max(0, trdeg_k K - ω_c(z))` of Definition 11.1.10 at the centre `z` of `w` (`LinkFrame.codim`) is at most `m`. -/
+/-- The level `N_i = ⌈-log Λ_i⌉` of the flow `θ_i` of the chain. For a chain of radius `Λ_i = e^(-N_i)` it is `N_i`. -/
+noncomputable def level (i : Fin A.chainLength) : ℕ :=
+  ⌈-Real.log (A.radius i)⌉₊
+
+/-- The scaled expansion `Θ♮(f)` of `f` along the torus and the chain, for the torus expansion `τ` and the element `a`: the coefficient at `(β, α)` is `a^(∑ N_i α_i)` times the coefficient of the expansion `Θ(f)` (`LinkFrame.expansion`), where `N_i` is the level of `θ_i`. -/
+noncomputable def scaledExpansion
+    (τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField)
+    (a f : A.X.functionField) :
+    MvPowerSeries (Fin A.rank ⊕ Fin A.chainLength) A.X.functionField :=
+  fun d => a ^ (∑ i, A.level i * (Finsupp.sumFinsuppEquivProdFinsupp d).2 i) *
+    MvPowerSeries.coeff d (A.expansion τ f)
+
+/-- The normalized scaled expansion `n⁻¹ Θ♮(n u)` of the germs `n` and `u` at `z`, for the torus expansion `τ` and the germ `a`. -/
+noncomputable def normalizedExpansion
+    (τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField) {z : A.X}
+    (a n u : A.X.presheaf.stalk z) :
+    MvPowerSeries (Fin A.rank ⊕ Fin A.chainLength) A.X.functionField :=
+  MvPowerSeries.C (algebraMap _ A.X.functionField n)⁻¹ *
+    A.scaledExpansion τ (algebraMap _ A.X.functionField a) (algebraMap _ A.X.functionField (n * u))
+
+/-- Every coefficient of `F` is the image of a germ at `z`, and some coefficient is the image of a unit of `𝒪_{X,z}`. -/
+def IsUnitSeriesAt (z : A.X)
+    (F : MvPowerSeries (Fin A.rank ⊕ Fin A.chainLength) A.X.functionField) : Prop :=
+  (∀ d, ∃ g : A.X.presheaf.stalk z, algebraMap _ A.X.functionField g = MvPowerSeries.coeff d F) ∧
+    ∃ d, ∃ g : A.X.presheaf.stalk z, IsUnit g ∧
+      algebraMap _ A.X.functionField g = MvPowerSeries.coeff d F
+
+/-- The reductions modulo the maximal ideal of `𝒪_{X,z}` of the quotients `F_i / G_i` are algebraically independent over the residue field: for every `D` and every polynomial `q` over `𝒪_{X,z}` with a unit coefficient and degree at most `D` in each variable, the form `∑_α q_α ∏_i F_i^(α_i) G_i^(D - α_i)` has a coefficient that is the image of a unit of `𝒪_{X,z}`. -/
+def ResidueIndep (z : A.X) {ρ : ℕ}
+    (F G : Fin ρ → MvPowerSeries (Fin A.rank ⊕ Fin A.chainLength) A.X.functionField) : Prop :=
+  ∀ (D : ℕ) (q : MvPolynomial (Fin ρ) (A.X.presheaf.stalk z)),
+    (∃ α, IsUnit (q.coeff α)) → (∀ i, q.degreeOf i ≤ D) →
+    ∃ d, ∃ g : A.X.presheaf.stalk z, IsUnit g ∧
+      algebraMap _ A.X.functionField g = MvPowerSeries.coeff d (∑ α ∈ q.support,
+        MvPowerSeries.C (algebraMap _ A.X.functionField (q.coeff α)) *
+          ∏ i, F i ^ α i * G i ^ (D - α i))
+
+/-- The codimension of the frame `A` at the point `w` of its link is at most `m`: at the centre `z` of `w` there are a torus expansion `τ`, a generator `a` of `π`, `ρ` with `trdeg_k K ≤ ρ + m`, boundary monomials `n_i`, `n'_i` and germs `u_i`, `u'_i` at `z`, for `i < ρ`, such that the normalized scaled expansions `n_i⁻¹ Θ♮(n_i u_i)` and `n'_i⁻¹ Θ♮(n'_i u'_i)` have all coefficients in `𝒪_{X,z}`, one of them a unit, and the reductions of their quotients are algebraically independent over the residue field of `z`. -/
 def CodimLEAt (w : A.Link) (m : ℕ) : Prop :=
-  A.codim w.centre ≤ m
+  letI := A.algebraFunctionField
+  ∃ (τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField)
+    (a : A.X.presheaf.stalk w.centre) (ρ : ℕ) (n n' u u' : Fin ρ → A.X.presheaf.stalk w.centre),
+    A.IsTorusExpansion τ ∧ stalkIdeal A.boundary w.centre = Ideal.span {a} ∧
+    (Algebra.trdeg k A.X.functionField).toNat ≤ ρ + m ∧
+    (∀ i, A.IsBoundaryMonomialAt w.centre (n i) ∧ A.IsBoundaryMonomialAt w.centre (n' i)) ∧
+    (∀ i, A.IsUnitSeriesAt w.centre (A.normalizedExpansion τ a (n i) (u i)) ∧
+      A.IsUnitSeriesAt w.centre (A.normalizedExpansion τ a (n' i) (u' i))) ∧
+    A.ResidueIndep w.centre (fun i => A.normalizedExpansion τ a (n i) (u i))
+      (fun i => A.normalizedExpansion τ a (n' i) (u' i))
 
 /-- The codimension of the frame `A` is at most `m` at every point of its link (`CodimLEAt`). -/
 def CodimLE (m : ℕ) : Prop :=
