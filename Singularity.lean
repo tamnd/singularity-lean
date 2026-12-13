@@ -119,6 +119,7 @@ import Singularity.Frames.CubeRegionMonomial
 import Singularity.Frames.CubeWitnessMap
 import Singularity.Frames.WitnessMapFrames
 import Singularity.Frames.CubeRegionCount
+import Singularity.Frames.CubeRegionExpansion
 import Singularity.Frames.MaximalExtension
 import Singularity.Frames.BoundaryComponentStable
 import Singularity.Frames.BoundaryBlowup

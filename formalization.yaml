@@ -118455,6 +118455,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3b (coordinates and dimension count of the region frame): the transcendence degree of the function field of the region frame is at most that of A plus the number of cube variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_of_forall_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a (normalized expansion of a cube coordinate): if every flow sends f to the constant f, the iterated coefficient of f at alpha is f for alpha = 0 and 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_of_eq_C_add_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a (normalized expansion of a cube coordinate): if one flow sends f to f + T and every other flow fixes f, the iterated coefficient of f at alpha is f for alpha = 0, 1 at the unit vector of that flow and 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.transIdx
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a (normalized expansion of a cube coordinate): the index of the translation of the cube variable v in the chain of the cube frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coordField
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a (normalized expansion of a cube coordinate): the coordinate t_v of the cube frame as an element of its function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.flow_coordField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a (normalized expansion of a cube coordinate): every flow of the chain of the cube frame fixes t_v except the translation of v, which sends it to t_v + T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coordField_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a (normalized expansion of a cube coordinate): the coordinate t_v is not zero in the function field of the cube frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.level_transIdx
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a (normalized expansion of a cube coordinate): the level of the translation of v is the ceiling of the bound of v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.torusExpansion_coordField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a (normalized expansion of a cube coordinate): when the cube characters sit on the torus coordinates along an embedding, the torus expansion of t_v is t_v (1 + X_v). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.normalizedExpansion_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, R3a (normalized expansion of a cube coordinate): the normalized scaled expansion of t_v with respect to a is 1 + X_v + (a^N / t_v) Y_v, with X_v the torus variable of v, Y_v the chain variable of its translation and N the ceiling of the bound of v. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.maxSet
       kind: definition
       status: proved
