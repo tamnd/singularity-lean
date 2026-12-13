@@ -111869,3 +111869,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2c, c3). Each element h of the orbit subgroup of g over A has a set D of finite rank such that every element fixing A that makes D independent of B ⊇ A moves h into the orbit subgroup over B of a copy of g independent of B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.resMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1a: the map of residue fields of a ring map of valued fields keeping absolute values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.resMap_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1a: the residue map takes the residue of x to the residue of its image. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1a: the reduction of a power series, the series of the residues of its coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1a: the reduction is additive on series with integral coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1a: the reduction is multiplicative on series with integral coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1a: the reduction commutes with substitutions of series with integral coefficients and no constant terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1a: the reduction commutes with isometries of the large field. Axioms: propext, Classical.choice, Quot.sound.'
