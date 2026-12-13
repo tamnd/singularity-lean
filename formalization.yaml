@@ -109373,6 +109373,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC4b-ii). The dictionary step along a key link P to Q of monic polynomials over L: for a monomial chart C prime of L(x) with y_j0 = P(x) / m, adapted digits of Q along P and the residue bound for deg P, the value Q(x) has a level expansion in C prime at y_j0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ChainDom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-lim-1). Recursive dominance along a chain Q_0, ..., Q_n: P is dominated from level i down when |P(x)| is the truncated value of P along Q_i and every digit of P along Q_i is dominated from level i - 1 down; along Q_0 only the value is asked, and the index is clamped at n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.natDegree_qAdicDigit_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-lim-1). A digit of P along a monic Q of positive degree has degree below deg Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.coeff_qAdicDigit_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-lim-1). A digit of a polynomial with coefficients in L along a monic polynomial with coefficients in L has coefficients in L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyChain.chainDom_of_absVal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-lim-1). In a key chain, a polynomial with coefficients in L whose value at x is its truncated value along Q_i is dominated from level i down. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyChain.chainDom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-lim-1). In a key chain, a polynomial with coefficients in L of degree below deg Q_(i+1) is dominated from level i down. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.coeff_rename_equiv
       kind: theorem
       status: proved
