@@ -112177,6 +112177,10 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). The shape of a pinned extension of a marked datum D, a datum with field K(z) for a Gauss tuple z with the floors as radii, the same a, a model containing A[z] up to powers of one s in A, the flows of D and a torus flow for each z_i, all fixing z, and the unmarked translations. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsPinShape.exists_isTightFlatSolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). The descent from a pin shape: a solution of C flat for a pin shape of a marked datum D gives a tight-flat solution of D with new variables (z, u), once clauses (3b) and (3c) hold at each pin. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ChainDom
       kind: definition
       status: proved
