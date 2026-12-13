@@ -118871,6 +118871,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The transported letters of a push are compatible letters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.NormalTowerStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, flag S, route Θ). Θ2 and Θ3 for one action, as a statement: start data give a normal action Θ and, for some block constants α, a chart tower of Θ on (a, α) with ρ r(F) < 1 and an expansion over the inclusion, when the allowed flows are isometric. The start tie lives at the start letter and is not stated. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.outerTuple
       kind: definition
       status: proved
