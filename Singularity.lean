@@ -97,6 +97,7 @@ import Singularity.Frames.Twist
 import Singularity.Frames.BlowupFrame
 import Singularity.Frames.BlowupFrameCharts
 import Singularity.Frames.BlowupFrameChain
+import Singularity.Frames.BlowupFrameStable
 import Singularity.Frames.BlowupFrameGraded
 import Singularity.Frames.BlowupTwist
 import Singularity.Frames.Descent
