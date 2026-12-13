@@ -1263,6 +1263,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 3: a derivation f over eta that kills p-th powers satisfies f(h) = sum_i D_i(h) f(y_i), where D_i(h) is the coefficient of X_i in Phi(h) and Phi(y_i) agrees with X_i in the box p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.WeightLE
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), an element y of the monoid algebra P[F] has weight at most C when every term y_h [h] has |y_h| |eta(h)| at most C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.WeightLE.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), a weight bound passes to any larger bound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.weightLE_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), a single term a [h] has weight at most C when |a| |eta(h)| is at most C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.weightLE_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), the unit of the monoid algebra has weight at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.WeightLE.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), a sum of two elements of weight at most C has weight at most C, since the absolute value is non-archimedean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.WeightLE.sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), a finite sum of elements of weight at most C has weight at most C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.weightLE_sum_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), a sum of terms a_s [h_s] with |a_s| |eta(h_s)| at most C has weight at most C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.WeightLE.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), weights multiply: the product of elements of weights at most C and D has weight at most C D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.WeightLE.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), the e-th power of an element of weight at most C has weight at most C^e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.WeightLE.prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), a finite product of elements of weights at most C_i has weight at most the product of the C_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.linExt_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), the extension of Phi to the monoid algebra sends y to the sum of y_h Phi(h). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.valuation_coeff_linExt_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), every coefficient of Phi(y) has absolute value at most the weight of y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.exists_weightLE_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), for c > 1 every monomial X^J agrees in the box p^N with Phi(y) for some y in the monoid algebra of weight at most c^|J|. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Model.coeff_subst_base
       kind: theorem
       status: proved
