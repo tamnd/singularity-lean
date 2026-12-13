@@ -117,8 +117,8 @@ theorem IsGaussGraded.of_isCoordGraded (hq : C'.Restricts C q) {v : T}
   have he : ∀ n ∈ s, c n * C'.germMonomial u.centre (e n) = q.stalkMap u.centre
       (C.proj.stalkMap (q u.centre) (b n) * C.germMonomial (q u.centre) (e n)) *
         C'.frame.X.presheaf.germ ⊤ u.centre trivial (C'.coord v) ^ e n v := fun n hn => by
-    rw [germMonomial_eq_mul C' u.centre v hS, hb n hn, map_mul (q.stalkMap u.centre),
-      hq.stalkMap_germMonomial, coordGerm_of_mem]
+    rw [germMonomial_eq_mul C' u.centre v hS, hb n hn, map_mul, hq.stalkMap_germMonomial,
+      coordGerm_of_mem]
     ring
   obtain ⟨N, hN⟩ : ∃ N, ∀ n ∈ s, e n v < N :=
     ⟨s.sup (fun n => e n v) + 1, fun n hn =>
@@ -150,15 +150,16 @@ theorem IsGaussGraded.of_isCoordGraded (hq : C'.Restricts C q) {v : T}
 theorem IsGaussGraded.restrictLink (hq : C'.Restricts C q) (hTS : T ⊆ S) {u : C'.frame.Link}
     (h : C'.IsGaussGraded u) : C.IsGaussGraded (restrictLink hq u) := by
   intro ι s e c hcoef hinj m hm
+  obtain ⟨c', rfl⟩ : ∃ c' : ι → C.frame.X.presheaf.stalk (q u.centre), c' = c := ⟨c, rfl⟩
   obtain ⟨hST, hp, -, -⟩ := id hq
   have key (n : Patching.Var → ℕ) :
       q.stalkMap u.centre (C.germMonomial (q u.centre) n) = C'.germMonomial u.centre n := by
     rw [hq.stalkMap_germMonomial, germMonomial]
     exact Finset.prod_subset hST fun x hx hxS => absurd (hTS hx) hxS
-  change u.seminorm (q.stalkMap u.centre (c m * C.germMonomial _ (e m))) ≤
-    u.seminorm (q.stalkMap u.centre (∑ n ∈ s, c n * C.germMonomial _ (e n)))
+  change u.seminorm (q.stalkMap u.centre (c' m * C.germMonomial (q u.centre) (e m))) ≤
+    u.seminorm (q.stalkMap u.centre (∑ n ∈ s, c' n * C.germMonomial (q u.centre) (e n)))
   simp only [map_sum, map_mul, key]
-  refine h ι s e (fun n => q.stalkMap u.centre (c n)) (fun n hn => ?_)
+  refine h ι s e (fun n => q.stalkMap u.centre (c' n)) (fun n hn => ?_)
     (fun n hn n' hn' hnn' => hinj n hn n' hn' fun x hx => hnn' x (hST hx)) m hm
   obtain ⟨a, ha⟩ := hcoef n hn
   obtain ⟨a', ha'⟩ := exists_eq_stalkMap_comp hp u.centre a
@@ -182,7 +183,8 @@ theorem isGaussGraded_gaussTower : ∀ l : List Patching.Var, l.Nodup →
     have hv : v ∈ (v :: l).toFinset := List.mem_toFinset.2 List.mem_cons_self
     have hvl' : v ∉ l.toFinset := fun h => hvl (List.mem_toFinset.1 h)
     refine CubeFrame.IsGaussGraded.of_isCoordGraded hq (v := ⟨v, hv⟩)
-      (by rw [List.toFinset_cons, Finset.erase_insert hvl']) ?_ ?_
+      (show (v :: l).toFinset.erase v = l.toFinset by
+        rw [List.toFinset_cons, Finset.erase_insert hvl']) ?_ ?_
     · rw [gaussTower_cons]
       exact hq.isCoordGraded_gaussLink _ hvl' _ _
     · rw [restrictLink_gaussTower_cons]
