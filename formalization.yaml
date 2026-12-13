@@ -109745,6 +109745,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item LC-ex-1). The start valuation bounds |F(x)|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ContinuousFamily.IsEssential
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-3). A continuous family of augmentations is essential for nu when each monic polynomial of the degree of the family has nu-value at most some gamma_i in multiplicative notation: no such polynomial lies above the whole family in additive notation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ContinuousFamily.IsLimitKeyPolynomial.isEssential
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-3). The family of a limit step of MacLane-Vaquie is essential: a monic psi of the degree of the family has digit 1 at index 1 along phi_i, so gamma_i is at most mu_i psi, which is nu psi for i large when psi is stable, and an unstable psi has degree at least that of the limit key polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.SepLim
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-3). No essential limit step of MacLane-Vaquie of degree at most D towards F to |F(x)| on L[X]: every essential continuous family below |.(x)| with a limit key polynomial phi of larger degree has deg phi > D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsKeyChain.snoc
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-3). A key link appended to a key chain over L gives a key chain. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_map_algebraMap_eq_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-3). A polynomial over HahnSeries with coefficients in L is the image of a polynomial over L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ChainState
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-3). A state of the chain of MacLane-Vaquie from the start valuation centred at a: a key chain Q_0 = X - a, ..., Q_n = P over L such that mu is the truncated value along P and deg P divides the degree of each key polynomial of mu with nonzero value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.chainState_start
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-3). The start valuation centred at a in L with |x - a| < 1 is a chain state, with the chain Q_0 = X - a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ChainState.exists_snoc
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-3). A key polynomial phi of a chain state mu with |phi(x)| < mu(phi), with |.(x)| equal to mu below deg phi, extends the key chain of the state by phi. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ChainState.augment
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-3). An ordinary step of MacLane-Vaquie from a chain state gives a chain state, by MacLane divisibility for the new key polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ChainState.done_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-3). A chain state that agrees with |.(x)| on a finite set Psi gives a key chain that dominates each polynomial of Psi from its top level down. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ChainState.done_of_family
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-3). A chain state mu with a continuous family of augmentations below |.(x)| that reaches |.(x)| on Psi gives a key chain dominating Psi: the key phi_j for j large closes the chain, since the truncated value along phi_j is squeezed between |F(x)| and mu_j F = |F(x)|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isKeyChain_chainDom_of_finset
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-3). Chain extraction over L[X]: for a in L with |x - a| < 1, a finite set Psi of polynomials over L of degree at most D, and SepLim L x D, there is a key chain with Q_0 = X - a that dominates the image of each polynomial of Psi. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isKeyChain_chainDom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item LC-ex-3). Chain extraction, the supplier of key chains for the corank 0 base of the bottom push: for a in L with |x - a| < 1 and a finite set Psi of polynomials with coefficients in L, SepLim L x (max deg Psi) gives a key chain of x over L with Q_0 = X - a that dominates each polynomial of Psi. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.coeff_rename_equiv
       kind: theorem
       status: proved
