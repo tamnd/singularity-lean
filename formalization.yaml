@@ -113478,6 +113478,182 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Over an admissible point, a solution of a Hensel system extends to a solution of the system extended by one equation in one new variable, by the lemma of Hensel in Ω. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PresentedSystem
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). A presented system over a subring B of 𝒪: a Hensel system over B modulo the ideal of the open unit ball, with a solution Y over the inclusion of B and a solution over every local contraction of B.'
+    - name: Singularity.Charts.PresentedSystem.empty
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The presented system with no variables.'
+    - name: Singularity.Charts.PresentedSystem.append
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Two presented systems side by side.'
+    - name: Singularity.Charts.PresentedSystem.Presents
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). A presented system S presents x ∈ Ω when x = q(Y) for a polynomial q over B.'
+    - name: Singularity.Charts.PresentedSystem.presents_append_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). An element presented by S is presented by S side by side with T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PresentedSystem.presents_append_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). An element presented by T is presented by S side by side with T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PresentedSystem.presents_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Every presented system presents the elements of B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PresentedSystem.Presents.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The elements presented by a presented system are closed under addition. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PresentedSystem.Presents.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The elements presented by a presented system are closed under multiplication. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PresentedSystem.Presents.neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The elements presented by a presented system are closed under negation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PresentedSystem.absVal_Y_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The solution Y of a presented system lies in the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PresentedSystem.absVal_le_one_of_presents
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). A presented element lies in 𝒪. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PresentedSystem.absVal_sub_aeval_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The value q(Y) is at distance < 1 from the value of q at the base point of the system, an element of B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PresentedSystem.exists_sub_lt_of_presents
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Residue lift: a presented element is at distance < 1 from an element of B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsPresentable
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). An element x of Ω is presentable over B when some presented system over B presents it.'
+    - name: Singularity.Charts.presentableSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The subring P(B) of the elements of Ω that are presentable over B.'
+    - name: Singularity.Charts.le_presentableSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). B lies in P(B). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.presentableSubring_le_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). P(B) lies in 𝒪. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_presentableSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Membership in P(B) is presentability. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_presents_fin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). A finite family of presentable elements has a common presented system. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.rootEquation
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The equation Σ q_k(Y) Z ^ k in the old variables Y and one new variable Z.'
+    - name: Singularity.Charts.eval₂_rootEquation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The value of the root equation at (y, t) is Σ q_k(y) t ^ k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.eval₂_pderiv_rootEquation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The value of the derivative of the root equation in the new variable at (y, t) is Σ q_k(y) k t ^ (k - 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.eval_eq_sum_fin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The value of a polynomial P over Ω at t is the sum of P_k t ^ k over k ≤ deg P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.derivative_eval_eq_sum_fin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The value of the derivative of a polynomial P over Ω at t is the sum of P_k k t ^ (k - 1) over k ≤ deg P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PresentedSystem.isPresentable_of_root
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Roots over a presented system: if S presents the coefficients of P, a point ϑ₀ and a number w with |ϑ - ϑ₀| < 1 and |P''(ϑ₀) w - 1| < 1 for a root ϑ of P, then ϑ is presentable. The proof extends S by the equation P(Z) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isPresentable_of_root
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). A root ϑ of a polynomial P with presentable coefficients is presentable when there are presentable ϑ₀ and w with |ϑ - ϑ₀| < 1 and |P''(ϑ₀) w - 1| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isPresentable_inv_of_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The inverse of a presentable s with |s| = 1 is presentable when s is at distance < 1 from a presentable s₀ with presentable inverse. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isPresentable_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Over a local B, the inverse of a presentable element of absolute value 1 is presentable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval_sub_eval_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). A polynomial with coefficients in 𝒪 maps two points of 𝒪 at distance < 1 to two values at distance < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isPresentable_of_root_of_absVal_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Hensel roots: over a local B, a root ϑ of a polynomial P with presentable coefficients is presentable when there is a presentable ϑ₀ with |ϑ - ϑ₀| < 1 and |P''(ϑ₀)| = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isHenselClosed_presentableSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Over a local B, the presentable subring P(B) is Hensel closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isDeltaHenselClosed_presentableSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Over a local B, the presentable subring P(B) is δ-Hensel closed for every δ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hensClosure_le_presentableSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Over a local B, Hens(B) lies in P(B). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.deltaHens_le_presentableSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Over a local B, the δ-Hensel closure of B lies in P(B). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PresentedSystem.eval₂_eq_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Well-definedness of specialization: over a normal B, two presentations of the same element give the same value at solutions over a local contraction, by the identity principle. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.specializeFun
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The value of the specialization of a local contraction π of B at x = q(Y) in P(B): q^π(y) for a solution y over π.'
+    - name: Singularity.Charts.specializeFun_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Over a normal B, the specialization takes the value q^π(y) at q(Y) for every presented system and every solution y over π. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.specialize
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Over a normal B, the specialization P(B) → Ω of a local contraction π of B, as a ring homomorphism.'
+    - name: Singularity.Charts.specialize_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The specialization takes the value q^π(y) at q(Y) for every presented system and every solution y over π. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.specialize_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The specialization extends π. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isLocalContraction_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The specialization is a local contraction. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_specialize_presentableSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Specialization of presentable elements: over a normal B ≤ 𝒪, a local contraction π of B extends to a local contraction σ of P(B), with σ(q(Y)) = q^π(y) for every presented system and every solution y over π. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_specialize_hensClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Specialization of the Hensel closure: for a local normal subring D ≤ 𝒪, every local contraction of D extends to a local contraction of Hens(D). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.PatchMax.evalR_C
       kind: theorem
       status: proved
