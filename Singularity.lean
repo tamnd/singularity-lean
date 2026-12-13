@@ -78,6 +78,7 @@ import Singularity.Frames.LocalBox
 import Singularity.Frames.CubeGaussExtension
 import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
+import Singularity.Frames.AppendFlows
 import Singularity.Frames.Lex
 import Singularity.Frames.OneBlowup
 import Singularity.Frames.LinkPatching

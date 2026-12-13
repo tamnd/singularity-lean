@@ -109553,6 +109553,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c, step 3, restriction of a frame to an open set: the restriction does not change the torus rank, j(A|W) = j(A). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.appendFlows
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c, step 3, appended flows: the frame A with Hasse-Schmidt maps theta_1, ..., theta_r of radii rho_i > 0 appended to its chain, each with a character (C1) and with (C3) for the boundary at every point of the link; it generalizes snocFlow.'
+    - name: Singularity.LinkFrame.codim_appendFlows
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c, step 3, appended flows: the codimension of A with the flows theta appended is the codimension of A computed with the longer chain, codimWith A (Fin.append A.flow theta). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.codimWith_append_le_codim_sub_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c, step 3, appended flows: if the appended flows theta raise the orbit rank at z, as clause (R3) asks, the codimension at z for the longer chain is at most the codimension of A at z minus one. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.codim_appendFlows_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c, step 3, appended flows: appending flows does not raise the codimension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.codim_appendFlows_le_codim_sub_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9c, step 3, appended flows: if the appended flows raise the orbit rank at z, the codimension of A with the flows appended is at most the codimension of A at z minus one. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.comp_eq_subst
       kind: theorem
       status: proved
