@@ -119215,3 +119215,15 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the frame over an étale extension: a wound frame mapped isometrically into a complete field is approximated within distance 1 by a lower triangular matrix over Kc(θ), θ a simple root of a monic integral polynomial over Kc with |g''(θ)| = 1 and θ₀ ∈ Kc(θ).'
+    - name: Singularity.LinkFrame.IsIntegralFlow.blowupFieldEquiv_coeff_rescale_flow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (flows at the local rings of stable centres, Definition 14.4 of Volume 10): on the normalized blowup along a stable ideal, the flow rescaled by the N m-th power of a boundary generator keeps the local ring at every point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsIntegralFlow.exists_map_rescale_flow_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (flows at the local rings of stable centres, Definition 14.4 of Volume 10): if the boundary generator lies in the radical of x, the rescaled flow of x is x times a series of germs with constant coefficient 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.blowupFieldEquiv_coeff_axis_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (flows at the local rings of stable centres, Definition 14.4 of Volume 10): every axis of a torus expansion keeps the local ring at every point of the normalized blowup along a stable ideal. Axioms: propext, Classical.choice, Quot.sound.'
