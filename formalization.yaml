@@ -3607,6 +3607,26 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F33: at the level s < n of the state frame, frames of level data of the kind top are not wound. Restated (R0): over perfect k, with a separating flow as a first alternative, which the call site in the descent provides; true over perfect k whenever Statement F is.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). An automorphism of P over k preserves the tangent norms: the unit norm of every finite sum of P-multiples of tangent images Phi(h) is unchanged when the automorphism is applied to the coefficients. Closed under identity, composition and inverse.'
+    - name: Singularity.Model.IntegralClassOfWound
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). First part of the split of input F33: a wound frame at top level data at the level s < n of a state frame gives a P-combination of tangent images of unit norm at most 1 whose series of values has integral coefficients and a coefficient of absolute value 1 outside the constant term.'
+    - name: Singularity.Model.FiniteOrbitResidues
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). Second part of the split of input F33: for a wound frame, every group of automorphisms trivial on the graded ring, preserving tangent norms and fixing the base members moves the values sum_a g(c_a) eta(h_a) of a P-combination of unit norm at most 1 within finitely many residue classes.'
+    - name: Singularity.Model.ReachableGenericPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). Third part of the split of input F33: for an integral unit restricted series f with a coefficient of absolute value 1 and a finite set S, there are an integral point z and an automorphism g, trivial on the graded ring and preserving tangent norms, carrying eta(h) to the value of ex(h) at z for all h, such that every value of f at z is at distance at least 1 from S.'
+    - name: Singularity.Model.notWoundAtEnd_of_split
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). The three parts of the split give input F33: a wound frame would give a value of f at the generic point within distance less than 1 of the finite set S, through the inverse of the automorphism of the third part.'
     - name: Singularity.Model.DescentInputs
       kind: definition
       status: proved
