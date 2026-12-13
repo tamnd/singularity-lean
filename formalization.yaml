@@ -9636,6 +9636,26 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The value at (x, y) of a square system of one-variable polynomials in two blocks of variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_finset_forall_mem_of_mem_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.3, henselization in product charts). Volume 10, Section 20.2: for a Gauss tuple a of radius 1 over L, every f in L(a) with |f| <= 1 lies in each Hensel closed ring that contains the a_i and a certain finite subset of L of elements of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.MemChartHenselEventually
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.3, henselization in product charts). Every element of absolute value at most 1 of the henselization of K(b), for a function field K with LM and a Gauss tuple b of radius 1 over K, lies in H(C'', b) for every monomial chart C'' far enough up over a monomial chart C of K, under the standing hypotheses. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_finset_forall_mem_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.3, henselization in product charts). For a Gauss tuple b of radius 1 over K, every element of absolute value at most 1 of the henselization of K(b) lies in each Hensel closed ring that contains the b_i and a certain finite subset of K of elements of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.eventuallyDom_forall_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.3, henselization in product charts). If K has LM, a finite subset of K of elements of absolute value at most 1 lies in the ring of every monomial chart far enough up over a monomial chart of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.memChartHenselEventually
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.3, henselization in product charts). Proof of MemChartHenselEventually. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
