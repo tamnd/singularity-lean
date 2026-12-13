@@ -9,7 +9,7 @@ import Singularity.Statements.Reduction
 /-!
 # Statement P with the codimension at points of the link
 
-This file states the restated Statement P of the route change on issue #1432: the clauses of the patching system of a frame `A` use global property (R) for the frames that come before `A` in the triple induction on the effective dimension `n`, the codimension bound `m` at points of the link (`LinkFrame.CodimLE`, the codimension `cod_c` of Definition 11.1.10 at the centre of each point) and the torus rank `j`.
+This file states the restated Statement P of the route change on issue #1432: the clauses of the patching system of a frame `A` use global property (R) for the frames that come before `A` in the triple induction on the effective dimension `n`, the codimension bound `m` at points of the link (`LinkFrame.CodimLE`, the local codimension `LinkFrame.codimLoc` at the centre of each point) and the torus rank `j`.
 
 ## Main definitions
 
