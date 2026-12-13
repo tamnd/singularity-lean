@@ -16,7 +16,8 @@ distance bound of a wound frame). Let `w n` be a valuation on a field `H n` with
 for each `n`, let `t n > 0` and let `U` be an ultrafilter on `ℕ`. Rescale the value of `x n` to
 `w n (x n) ^ (1 / t n)`. The sequences whose rescaled values are bounded along `U` form a ring, the
 growth subring, and those whose rescaled values tend to zero along `U` form a maximal ideal of it.
-The quotient `Lim w t U` is a field.
+The quotient `Lim w t U` is a field with a valuation `limVal`, the limit along `U` of the rescaled
+values. A sequence of subfields `K n` gives the limit subring of `Lim w t U`.
 
 This is the pattern of `Large/Ultra.lean` (the case `H n = P`, `t n = 1`) for a varying field and
 a rescaling. The positivity of `t` is the instance `Fact (∀ n, 0 < t n)`.
@@ -28,6 +29,11 @@ a rescaling. The positivity of `t` is the instance `Fact (∀ n, 0 < t n)`.
   ideal of rescaled infinitesimals.
 - `Singularity.LargeField.Rescaled.nu` and `tendsto_nu`: the limit of the rescaled values.
 - `Singularity.LargeField.Rescaled.Lim`: the rescaled ultralimit, a field.
+- `Singularity.LargeField.Rescaled.limVal`: the valuation of `Lim w t U`, with `tendsto_limVal`.
+- `Singularity.LargeField.Rescaled.eventually_lt_one_of_limVal_lt_one`: an element of rescaled
+  value less than one has value less than one along `U`.
+- `Singularity.LargeField.Rescaled.limitSubring`: the limit of a sequence of subfields, with
+  `mk_mem_limitSubring`.
 -/
 
 open Filter Topology
@@ -183,5 +189,94 @@ instance : (infinitesimal w t U).IsMaximal := by
 abbrev Lim := growth w t U ⧸ infinitesimal w t U
 
 noncomputable instance : Field (Lim w t U) := Ideal.Quotient.field _
+
+theorem nu_le_of_sub_mem {x y : growth w t U} (h : x - y ∈ infinitesimal w t U) :
+    nu w t U x ≤ nu w t U y := by
+  have h : Tendsto (fun n => scaled w t ((x : ∀ n, H n) - y) n) U (𝓝 0) := h
+  have := le_of_tendsto_of_tendsto' (tendsto_nu w t U x.2) ((tendsto_nu w t U y.2).max h)
+    fun n => by
+      calc scaled w t x n = scaled w t ((y : ∀ n, H n) + ((x : ∀ n, H n) - y)) n := by
+            rw [add_sub_cancel]
+        _ ≤ _ := scaled_add_le (hpos.out n) _ _
+  rwa [max_eq_left zero_le] at this
+
+theorem nu_eq_of_sub_mem {x y : growth w t U} (h : x - y ∈ infinitesimal w t U) :
+    nu w t U x = nu w t U y :=
+  le_antisymm (nu_le_of_sub_mem w t U h)
+    (nu_le_of_sub_mem w t U (by rw [← neg_sub]; exact neg_mem h))
+
+/-- The valuation of the rescaled ultralimit as a function. -/
+noncomputable def limValFun (x : Lim w t U) : ℝ≥0 :=
+  nu w t U (Ideal.Quotient.mk_surjective x).choose
+
+theorem limValFun_mk (x : growth w t U) :
+    limValFun w t U (Ideal.Quotient.mk _ x) = nu w t U x :=
+  nu_eq_of_sub_mem w t U (Ideal.Quotient.eq.1 (Ideal.Quotient.mk_surjective _).choose_spec)
+
+/-- The valuation of the rescaled ultralimit: the limit along `U` of the rescaled values. -/
+noncomputable def limVal : Valuation (Lim w t U) ℝ≥0 where
+  toFun := limValFun w t U
+  map_zero' := by
+    rw [← map_zero (Ideal.Quotient.mk (infinitesimal w t U)), limValFun_mk]
+    exact nu_eq w t U (tendsto_const_nhds.congr fun n => (scaled_eq_zero (hpos.out n) rfl).symm)
+  map_one' := by
+    rw [← map_one (Ideal.Quotient.mk (infinitesimal w t U)), limValFun_mk]
+    exact nu_eq w t U (tendsto_const_nhds.congr fun n => (scaled_one n).symm)
+  map_mul' x y := by
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
+    obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
+    rw [← map_mul, limValFun_mk, limValFun_mk, limValFun_mk]
+    exact nu_eq w t U (((tendsto_nu w t U x.2).mul (tendsto_nu w t U y.2)).congr fun n =>
+      (scaled_mul (x : ∀ n, H n) y n).symm)
+  map_add_le_max' x y := by
+    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
+    obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
+    rw [← map_add, limValFun_mk, limValFun_mk, limValFun_mk]
+    exact le_of_tendsto_of_tendsto' (tendsto_nu w t U (x + y).2)
+      ((tendsto_nu w t U x.2).max (tendsto_nu w t U y.2)) fun n =>
+        scaled_add_le (hpos.out n) (x : ∀ n, H n) y
+
+theorem limVal_mk (x : growth w t U) : limVal w t U (Ideal.Quotient.mk _ x) = nu w t U x :=
+  limValFun_mk w t U x
+
+/-- The rescaled values of a sequence tend along `U` to the valuation of its class. -/
+theorem tendsto_limVal (x : growth w t U) :
+    Tendsto (fun n => w n ((x : ∀ n, H n) n) ^ (t n)⁻¹) U
+      (𝓝 (limVal w t U (Ideal.Quotient.mk _ x))) := by
+  rw [limVal_mk]
+  exact tendsto_nu w t U x.2
+
+/-- An element whose class has valuation less than `r` has rescaled value less than `r` along
+`U`. -/
+theorem eventually_scaled_lt_of_limVal_lt {x : growth w t U} {r : ℝ≥0}
+    (h : limVal w t U (Ideal.Quotient.mk _ x) < r) :
+    ∀ᶠ n in (U : Filter ℕ), scaled w t x n < r :=
+  (tendsto_limVal w t U x).eventually (gt_mem_nhds h)
+
+/-- An element whose class has valuation less than one has value less than one along `U`. -/
+theorem eventually_lt_one_of_limVal_lt_one {x : growth w t U}
+    (h : limVal w t U (Ideal.Quotient.mk _ x) < 1) :
+    ∀ᶠ n in (U : Filter ℕ), w n ((x : ∀ n, H n) n) < 1 :=
+  (eventually_scaled_lt_of_limVal_lt w t U h).mono fun n hn => lt_of_not_ge fun h1 =>
+    (not_le.2 hn) (NNReal.one_le_rpow h1 (inv_nonneg.2 (hpos.out n).le))
+
+/-- The sequences of the growth subring that lie in `K n` along `U`. -/
+def eventuallyIn (K : ∀ n, Subfield (H n)) : Subring (growth w t U) where
+  carrier := {x | ∀ᶠ n in (U : Filter ℕ), (x : ∀ n, H n) n ∈ K n}
+  mul_mem' hx hy := (hx.and hy).mono fun n h => (K n).mul_mem h.1 h.2
+  one_mem' := Eventually.of_forall fun n => (K n).one_mem
+  add_mem' hx hy := (hx.and hy).mono fun n h => (K n).add_mem h.1 h.2
+  zero_mem' := Eventually.of_forall fun n => (K n).zero_mem
+  neg_mem' hx := hx.mono fun n h => (K n).neg_mem h
+
+/-- The limit subring of a sequence of subfields `K n`: the classes of the sequences of the growth
+subring that lie in `K n` along `U`. -/
+def limitSubring (K : ∀ n, Subfield (H n)) : Subring (Lim w t U) :=
+  (eventuallyIn w t U K).map (Ideal.Quotient.mk _)
+
+theorem mk_mem_limitSubring {K : ∀ n, Subfield (H n)} {x : growth w t U}
+    (hx : ∀ᶠ n in (U : Filter ℕ), (x : ∀ n, H n) n ∈ K n) :
+    Ideal.Quotient.mk _ x ∈ limitSubring w t U K :=
+  Subring.mem_map.2 ⟨x, hx, rfl⟩
 
 end Singularity.LargeField.Rescaled
