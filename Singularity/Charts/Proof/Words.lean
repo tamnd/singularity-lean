@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.Proof.Words.Absorbing
 import Singularity.Charts.Proof.Words.EvalShape
 import Singularity.Charts.Proof.Words.FiberAction
 import Singularity.Charts.Proof.Words.Generic
@@ -20,4 +21,5 @@ Item Θ2e of issue #1435, the abstract part of the producer of Θ2: words of mov
 * `Singularity.Charts.Proof.Words.FiberAction`: legal tuples are generic, the group acts on words with generic parameters, and the stabilizer of a class acts homogeneously on the algebraic matroid over the defining field, with supports of bounded rank for the finite-rank-support group.
 * `Singularity.Charts.Proof.Words.LegalWord`: the run of a word of letters on classes, legal words and their inverses, and legal loops, which compose, invert, conjugate and move under the group.
 * `Singularity.Charts.Proof.Words.EvalShape`: the run of a shape at block constants and a value, legal and additive shapes, and the defect word of an additive shape.
+* `Singularity.Charts.Proof.Words.Absorbing`: the absorbing word. Supports of words over a base and their least rank, and a word of largest least support rank that absorbs every legal start move on the whole fibre of `grade`, when the parameter field is algebraically closed of infinite rank and the moves compose.
 -/
