@@ -11666,7 +11666,7 @@ status:
     - name: Singularity.LinkFrame.CubeThickening
       kind: statement
       status: open
-      note: 'Milestone M2, issue #1432, checklist item PC.10a (P6, Question 11.4.9, node SG0V10110Y). P6 (independent thickening, Definition 10.1.9) for the patching system G(A), stated through control on the cube frames: for stable Z and Psi of A_S and a set C of points of L_S at which Z controls Psi, such that at every z in C some stable a_0, ..., a_s with s = |S| are controlled by Z at z and have values log |a_l|_z linearly independent over Q, there is a stable Z' that controls Psi on a neighbourhood of every point of C, and that controls Z and is controlled by Z wherever Z controls Psi. This is a definition of a proposition.'
+      note: 'Milestone M2, issue #1432, checklist item PC.10a (P6, Question 11.4.9, node SG0V10110Y). P6 (independent thickening, Definition 10.1.9) for the patching system G(A), stated through control on the cube frames: for stable Z and Psi of A_S and a set C of points of L_S at which Z controls Psi, such that at every z in C some stable a_0, ..., a_s with s = |S| are controlled by Z at z and have values log |a_l|_z linearly independent over Q, there is a stable Z'' that controls Psi on a neighbourhood of every point of C, and that controls Z and is controlled by Z wherever Z controls Psi. This is a definition of a proposition.'
     - name: Singularity.linearIndependent_rat_mul_iff
       kind: theorem
       status: proved
