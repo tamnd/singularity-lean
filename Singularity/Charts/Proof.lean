@@ -13,6 +13,7 @@ import Singularity.Charts.Proof.FlowFamilyLaw
 import Singularity.Charts.Proof.FormalFlow
 import Singularity.Charts.Proof.FormalFlowExtension
 import Singularity.Charts.Proof.HenselRoots
+import Singularity.Charts.Proof.EtaleHenselRoot
 import Singularity.Charts.Proof.RadiusProperties
 import Singularity.Charts.Proof.Visibility
 import Singularity.Charts.Proof.RescaledIntegral
@@ -178,6 +179,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.FlowFamilyLaw`: the group law of realized flows. For `|b'|, |b''| ≤ ρ` on a ball of realization, applying `Q_{b'}` coefficientwise to `Q_{b''}(f)`, or through an isometric automorphism of `Ω` that agrees with `Q_{b'}` on `L` and fixes `b''`, gives `Q_{b'' + b' + c b'' b'}(f)`.
 * `Singularity.Charts.Proof.FormalFlow`: formal flows, the class of maps `L → L⟦X⟧` that the induction carries in place of coordinate translations, and their radius.
 * `Singularity.Charts.Proof.FormalFlowExtension`: the unique extension of a formal flow of `L` to `L(a)` that fixes an algebraically independent tuple `a`, with the radius of the flow along a Gauss tuple, and the transport of formal flows along isometric isomorphisms.
+* `Singularity.Charts.Proof.EtaleHenselRoot`: the values of a ring hom of absolute value at most `1` from an étale algebra are rational functions of one Hensel root over the base (a standard étale presentation at the pullback of the open unit ball), so they lie in every Hensel closed ring that contains the base and meets each value modulo the open unit ball.
 * `Singularity.Charts.Proof.HenselRoots`: Hensel closed rings contain the roots of absolute value at most `1` of polynomials with a simple root over them, each element of the henselization of a field `F` lies in the Hensel closure of finitely many elements of `F ∩ O`, and the Hensel closure of `F ∩ O` is `F^h ∩ O`.
 * `Singularity.Charts.Proof.RadiusProperties`: the radius of a formal flow as a maximum, its invariance under isometric transport, its semicontinuity under transport that keeps finitely many absolute values, and its behaviour under a Gauss extension.
 * `Singularity.Charts.Proof.Visibility`: clause (3c) of a solution of Statement C from a witness of tightness in the chart ring of absolute value `1` or among the monomial coordinates, the reduction of an arbitrary witness to one of these for a monomial chart with no non-monomial coordinates, and the passage of tightness to the extension that fixes the new variables.
