@@ -132,7 +132,7 @@ theorem IsBounded.map_taylor [ExpChar κ p] (hJ : BoundedTotalDegree J) (hT : Is
         exact hf
       · rw [natDegree_neg]
         exact hf
-    · rw [coeff_add, coeff_add, coeff_neg, coeff_neg, coeff_C, if_neg hd0,
+    · rw [coeff_add, coeff_add, coeff_neg, coeff_neg, coeff_C_of_ne_zero hd0,
         coeff_taylor_eq_of_natDegree_le hf]
       ring
   have hZ := L.eq_one_of_natDegree_lt E T hT _ hsZ h0Z hlZ hdZ
