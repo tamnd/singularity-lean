@@ -600,6 +600,7 @@ import Singularity.Frames.CubeCriterionBRadius
 import Singularity.Frames.CubeCriterionBCube
 import Singularity.Frames.DirectionData
 import Singularity.Frames.DirectionConclusion
+import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.CodimWitnessPER
