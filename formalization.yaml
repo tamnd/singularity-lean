@@ -113693,6 +113693,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item L5-3a-1). Statement C, route Θ, leading form in a chart: for a regular local chart C, an element h of R that is not a combination of the monomial coordinates z over R is a combination of the z plus P(y), with P homogeneous over R and a coefficient of absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_eval₂_sub_eval₂_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ5-2). Statement C, route Θ, first order divided differences: g(x) - g(x0) is the sum of h_j (x_j - x0_j) with each h_j congruent to the partial derivative of g at x0 modulo the ideal of the differences x_k - x0_k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.IsSolution.mem_of_isHenselClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ5-2). Statement C, route Θ, unit ball equality: the coordinates of a solution of a Hensel system over an admissible point pi lie in every Hensel closed subring of Omega that contains pi(A). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.IsSolution.sub_div_mem_of_isHenselClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ5-2). Statement C, route Θ, relative form: if S is Hensel closed, contains pi(A) and pi(a)/mu lies in S for every a in I, then (q(y) - pi(a0))/mu lies in S for every polynomial q with q(y0) - a0 in I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.IsSolution.div_mem_of_isHenselClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ5-2). Statement C, route Θ, relative form at a0 = q(y0): (q(y) - pi(q(y0)))/mu lies in S. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.frobeniusColon
       kind: definition
       status: proved
