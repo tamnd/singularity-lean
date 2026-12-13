@@ -2,6 +2,8 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Monomialization.Abhyankar.CorankZeroHensel
+import Singularity.Monomialization.Abhyankar.DefectInduction
 import Singularity.Monomialization.Abhyankar.Stability
 import Singularity.Monomialization.Valuation.Ostrowski
 import Singularity.Monomialization.Valuation.PerfectHullExample
@@ -20,6 +22,7 @@ The abstract theorem (`Singularity.Monomialization.exists_defect_eq_pow_of_isHen
 
 * `exists_relfinrank_eq_pow_mul_of_henselianLocalRing`: `[M : B] = p^ν e f` when the valuation ring of `B` is a henselian local ring.
 * `exists_relfinrank_eq_pow_mul`: the same for `B = K^h`.
+* `isDefectlessIn_of_corank_eq_zero`: the corank `0` case of Theorem 13.4.3. Over a perfect `k`, a finitely generated subfield of `Ω` of corank `0` is defectless, by the defect induction (`defect_induction`) for the relation `DefectlessOver` on henselizations of finitely generated subfields of corank `0`.
 -/
 
 open NNReal
@@ -273,5 +276,142 @@ theorem exists_relfinrank_eq_pow_mul [IsAlgClosed (HahnSeries ℝ κ)]
   exact exists_relfinrank_eq_pow_mul_of_henselianLocalRing hM hfin
 
 end Ostrowski
+
+section Defectless
+
+/-- The relation "`M` is defectless over `B`": `[M : B] = e(M/B) f(M/B)`. -/
+def DefectlessOver (B M : IntermediateField k (HahnSeries ℝ κ)) : Prop :=
+  B.relfinrank M = (valueGroup B).relIndex (valueGroup M) *
+    (residueField B).relfinrank (residueField M)
+
+/-- The degree, ramification index and inertia degree are multiplicative in towers, so defectless extensions compose. -/
+theorem DefectlessOver.trans {B E M : IntermediateField k (HahnSeries ℝ κ)} (hBE : B ≤ E)
+    (hEM : E ≤ M) (h₁ : DefectlessOver B E) (h₂ : DefectlessOver E M) : DefectlessOver B M := by
+  unfold DefectlessOver at *
+  rw [← IntermediateField.relfinrank_mul_relfinrank hBE hEM, h₁, h₂,
+    ← AddSubgroup.relIndex_mul_relIndex _ _ _ (valueGroup_mono hBE) (valueGroup_mono hEM),
+    ← IntermediateField.relfinrank_mul_relfinrank (residueField_mono hBE) (residueField_mono hEM)]
+  ring
+
+/-- Ostrowski's theorem for `B = K^h`: `[M : B] = p^ν e(M/B) f(M/B)`. -/
+theorem exists_relfinrank_eq_pow_mul_of_eq [IsAlgClosed (HahnSeries ℝ κ)]
+    {B M : IntermediateField k (HahnSeries ℝ κ)}
+    (hB : ∃ K : IntermediateField k (HahnSeries ℝ κ), B = henselizationIn K) (h : B ≤ M)
+    (hfin : B.relfinrank M ≠ 0) :
+    ∃ ν : ℕ, B.relfinrank M = ringExpChar κ ^ ν *
+      ((valueGroup B).relIndex (valueGroup M) * (residueField B).relfinrank (residueField M)) := by
+  obtain ⟨K, rfl⟩ := hB
+  exact exists_relfinrank_eq_pow_mul K h hfin
+
+/-- The corank `0` case of **Theorem 13.4.3**: let `k` be perfect and `F` a finitely generated subfield of `Ω` of corank `0`. Then `F` is defectless. This is the defect induction for the relation `[M : B] = e f` on henselizations `B = K^h` of finitely generated subfields `K` of corank `0`: heredity is `exists_henselizationIn_eq_of_corank_eq_zero`, towers are multiplicativity, cancellation and the prime-to-`p` case are Ostrowski's theorem, and an extension of degree `p` with defect would be immediate, which `mem_henselizationIn_of_corank_eq_zero` rules out. -/
+theorem isDefectlessIn_of_corank_eq_zero [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)]
+    {F : IntermediateField k (HahnSeries ℝ κ)} (hF : F.FG) (h0 : corank F = 0) :
+    IsDefectlessIn F := by
+  have : ExpChar (HahnSeries ℝ κ) (ringExpChar κ) :=
+    expChar_of_injective_algebraMap (algebraMap κ (HahnSeries ℝ κ)).injective _
+  set P : IntermediateField k (HahnSeries ℝ κ) → Prop := fun B =>
+    ∃ K : IntermediateField k (HahnSeries ℝ κ), K.FG ∧ corank K = 0 ∧ B = henselizationIn K
+  have hO {B : IntermediateField k (HahnSeries ℝ κ)} (hB : P B) :
+      ∃ K : IntermediateField k (HahnSeries ℝ κ), B = henselizationIn K :=
+    hB.imp fun _ h => h.2.2
+  have hP {B E : IntermediateField k (HahnSeries ℝ κ)} (hB : P B) (hBE : B ≤ E)
+      (hfin : B.relfinrank E ≠ 0) : P E := by
+    obtain ⟨K, hK, hK0, rfl⟩ := hB
+    obtain ⟨K', -, hK', hK'0, he⟩ := exists_henselizationIn_eq_of_corank_eq_zero hK hK0 hBE hfin
+    exact ⟨K', hK', hK'0, he.symm⟩
+  intro L hHL hfin
+  refine defect_induction (ringExpChar κ) P DefectlessOver hP ?_ ?_ ?_ ?_ ⟨F, hF, h0, rfl⟩
+    hHL hfin
+  · -- towers
+    intro B E M _ hBE hEM _ h₁ h₂
+    exact h₁.trans hBE hEM h₂
+  · -- cancellation: `p^(ν + μ) e f = e f` with `e f ≠ 0` forces `ν = 0`
+    intro B E M hB hBE hEM hfin h
+    have hBEfin : B.relfinrank E ≠ 0 := fun h' => hfin (by
+      rw [← IntermediateField.relfinrank_mul_relfinrank hBE hEM, h', zero_mul])
+    have hEMfin : E.relfinrank M ≠ 0 := fun h' => hfin (by
+      rw [← IntermediateField.relfinrank_mul_relfinrank hBE hEM, h', mul_zero])
+    obtain ⟨ν, hν⟩ := exists_relfinrank_eq_pow_mul_of_eq (hO hB) hBE hBEfin
+    obtain ⟨μ, hμ⟩ := exists_relfinrank_eq_pow_mul_of_eq (hO (hP hB hBE hBEfin)) hEM hEMfin
+    have hX : (valueGroup B).relIndex (valueGroup M) *
+        (residueField B).relfinrank (residueField M) ≠ 0 := h ▸ hfin
+    have hmul : ringExpChar κ ^ ν * ringExpChar κ ^ μ *
+        ((valueGroup B).relIndex (valueGroup M) * (residueField B).relfinrank (residueField M)) =
+        1 * ((valueGroup B).relIndex (valueGroup M) *
+          (residueField B).relfinrank (residueField M)) := by
+      rw [one_mul, ← AddSubgroup.relIndex_mul_relIndex _ _ _ (valueGroup_mono hBE)
+          (valueGroup_mono hEM), ← IntermediateField.relfinrank_mul_relfinrank
+          (residueField_mono hBE) (residueField_mono hEM)]
+      calc _ = ringExpChar κ ^ ν * ((valueGroup B).relIndex (valueGroup E) *
+              (residueField B).relfinrank (residueField E)) *
+            (ringExpChar κ ^ μ * ((valueGroup E).relIndex (valueGroup M) *
+              (residueField E).relfinrank (residueField M))) := by ring
+        _ = B.relfinrank M := by
+          rw [← hν, ← hμ, IntermediateField.relfinrank_mul_relfinrank hBE hEM]
+        _ = _ := by
+          rw [h, ← AddSubgroup.relIndex_mul_relIndex _ _ _ (valueGroup_mono hBE)
+            (valueGroup_mono hEM), ← IntermediateField.relfinrank_mul_relfinrank
+            (residueField_mono hBE) (residueField_mono hEM)]
+    have h1 : ringExpChar κ ^ ν = 1 := Nat.eq_one_of_mul_eq_one_right (Nat.eq_of_mul_eq_mul_right
+      (Nat.pos_of_ne_zero hX) hmul)
+    unfold DefectlessOver
+    rw [hν, h1, one_mul]
+  · -- degree prime to `p`
+    intro B E hB hBE hfin hp
+    obtain ⟨ν, hν⟩ := exists_relfinrank_eq_pow_mul_of_eq (hO hB) hBE hfin
+    unfold DefectlessOver
+    rcases hp with hp | hp
+    · rw [hν, hp, one_pow, one_mul]
+    · cases ν with
+      | zero => rw [hν, pow_zero, one_mul]
+      | succ ν =>
+        exact (hp ⟨_, by rw [hν, pow_succ', mul_assoc]⟩).elim
+  · -- degree `p`: a defect would make the extension immediate
+    intro B E hB hBE hn
+    have hp0 : ringExpChar κ ≠ 0 :=
+      (expChar_is_prime_or_one κ (ringExpChar κ)).elim Nat.Prime.ne_zero (by omega)
+    obtain ⟨ν, hν⟩ := exists_relfinrank_eq_pow_mul_of_eq (hO hB) hBE (hn ▸ hp0)
+    unfold DefectlessOver
+    by_cases hpν : ringExpChar κ ^ ν = 1
+    · rw [hν, hpν, one_mul]
+    exfalso
+    have hν0 : ν ≠ 0 := by rintro rfl; exact hpν (pow_zero (ringExpChar κ))
+    have hp1 : ringExpChar κ ≠ 1 := by rintro hp; exact hpν (by rw [hp, one_pow])
+    -- `p ≤ p^ν`, so `e f = 1`.
+    have hle : ringExpChar κ ≤ ringExpChar κ ^ ν :=
+      Nat.le_of_dvd (Nat.pos_of_ne_zero (pow_ne_zero _ hp0)) (dvd_pow_self (ringExpChar κ) hν0)
+    have hef : (valueGroup B).relIndex (valueGroup E) *
+        (residueField B).relfinrank (residueField E) = 1 := by
+      have hX : (valueGroup B).relIndex (valueGroup E) *
+          (residueField B).relfinrank (residueField E) ≠ 0 := by
+        intro h; rw [h, mul_zero] at hν; exact hp0 (hn ▸ hν)
+      have : ringExpChar κ ^ ν * ((valueGroup B).relIndex (valueGroup E) *
+          (residueField B).relfinrank (residueField E)) ≤ ringExpChar κ ^ ν * 1 := by
+        rw [mul_one, ← hν, hn]; exact hle
+      have := Nat.le_of_mul_le_mul_left this (Nat.pos_of_ne_zero (pow_ne_zero _ hp0))
+      omega
+    have hval : valueGroup E ≤ valueGroup B :=
+      AddSubgroup.relIndex_eq_one.1 (Nat.eq_one_of_mul_eq_one_right hef)
+    have hres : residueField E ≤ residueField B :=
+      IntermediateField.relfinrank_eq_one_iff.1 (Nat.eq_one_of_mul_eq_one_left hef)
+    -- Some `a ∈ E` is not in `B`, yet Lemma A puts it in `B`.
+    obtain ⟨a, haE, haB⟩ : ∃ a ∈ E, a ∉ B := by
+      by_contra! h
+      exact hp1 (hn ▸ IntermediateField.relfinrank_eq_one_iff.2 h)
+    obtain ⟨K, hK, hK0, rfl⟩ := hB
+    set L := IntermediateField.extendScalars hBE
+    have : FiniteDimensional (henselizationIn K) L := by
+      refine Module.finite_of_finrank_pos (Nat.pos_of_ne_zero ?_)
+      rw [← IntermediateField.relfinrank_eq_finrank_of_le hBE, hn]
+      exact hp0
+    have hadj : (IntermediateField.adjoin (henselizationIn K) {a}).restrictScalars k ≤ E :=
+      fun x hx => (IntermediateField.adjoin_le_iff.2 (Set.singleton_subset_iff.2 haE) :
+        IntermediateField.adjoin (henselizationIn K) {a} ≤ L) hx
+    exact haB (mem_henselizationIn_of_corank_eq_zero hK hK0
+      ((isAlgebraic_algHom_iff L.val Subtype.val_injective).2
+        (Algebra.IsAlgebraic.isAlgebraic (⟨a, haE⟩ : L)))
+      ((valueGroup_mono hadj).trans hval) ((residueField_mono hadj).trans hres))
+
+end Defectless
 
 end Singularity.Monomialization

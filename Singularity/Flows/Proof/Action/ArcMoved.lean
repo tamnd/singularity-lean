@@ -281,7 +281,9 @@ ball: `|h(D_m(η(g))) - ρ^m D_m(η(g))| < 1`. The conclusion mentions only `D` 
 lift. So if it fails for some `h`, then no restricted series lift of `D` satisfies the moved bound
 at scale `λ`. A different lift changes the coefficients only by elements of the open unit ball,
 and a different scale changes `ρ` only by the scalar `h(c)/c`. In such a case it is `D` that has
-to be chosen differently. -/
+to be chosen differently. Under the field `const`, the bound in the conclusion holds for every
+lift of the action, every scale and every isometry, so this lemma never rules out a lift; the
+lift-independent test lies below the residue level. -/
 theorem residue_moved_of_liftArcMovedLe (hmv : S.LiftArcMovedLe hφ₀) {h : S.P ≃ₐ[k] S.P}
     (hh : IsIsometryFixing S.w (S.η.fieldRange : Set S.P) h) {g : K} (hg : S.w (S.η g) ≤ 1)
     (m : ℕ) :

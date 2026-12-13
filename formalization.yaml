@@ -1762,7 +1762,7 @@ status:
     - name: Singularity.Arc.GenericFrameSetting.ResidueRigidity
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: the open step of residue rigidity at displaced points: for a lower triangular matrix A over K'' with nonzero diagonal in P0 whose flag vectors are orthonormal, Theta = h(A) A^-1 and its inverse are integral, and the values of a transport bounded and close to the inclusion at the flag vectors are congruent to Theta^-1 h(x(y)) modulo the maximal ideal.'
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: residue rigidity at displaced points, proved as GenericFrameSetting.residueRigidity (C4-4): for a lower triangular matrix A over K'' with nonzero diagonal in P0 whose flag vectors are orthonormal, Theta = h(A) A^-1 and its inverse are integral, and the values of a transport bounded and close to the inclusion at the flag vectors are congruent to Theta^-1 h(x(y)) modulo the maximal ideal.'
     - name: Singularity.Arc.GenericFrameSetting.bestApprox_of_isSphericallyComplete
       kind: theorem
       status: proved
@@ -3607,6 +3607,26 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F33: at the level s < n of the state frame, frames of level data of the kind top are not wound. Restated (R0): over perfect k, with a separating flow as a first alternative, which the call site in the descent provides; true over perfect k whenever Statement F is.'
+    - name: Singularity.Hull.TangentSetting.PreservesTangentNorm
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). An automorphism of P over k preserves the tangent norms: the unit norm of every finite sum of P-multiples of tangent images Phi(h) is unchanged when the automorphism is applied to the coefficients. Closed under identity, composition and inverse.'
+    - name: Singularity.Model.IntegralClassOfWound
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). First part of the split of input F33: a wound frame at top level data at the level s < n of a state frame gives a P-combination of tangent images of unit norm at most 1 whose series of values has integral coefficients and a coefficient of absolute value 1 outside the constant term.'
+    - name: Singularity.Model.FiniteOrbitResidues
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). Second part of the split of input F33: for a wound frame, every group of automorphisms trivial on the graded ring, preserving tangent norms and fixing the base members moves the values sum_a g(c_a) eta(h_a) of a P-combination of unit norm at most 1 within finitely many residue classes.'
+    - name: Singularity.Model.ReachableGenericPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). Third part of the split of input F33: for an integral unit restricted series f with a coefficient of absolute value 1 and a finite set S, there are an integral point z and an automorphism g, trivial on the graded ring and preserving tangent norms, carrying eta(h) to the value of ex(h) at z for all h, such that every value of f at z is at distance at least 1 from S.'
+    - name: Singularity.Model.notWoundAtEnd_of_split
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). The three parts of the split give input F33: a wound frame would give a value of f at the generic point within distance less than 1 of the finite set S, through the inverse of the automorphism of the third part.'
     - name: Singularity.Model.DescentInputs
       kind: definition
       status: proved
@@ -6171,6 +6191,110 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F32c of the plan for the proof of Statement F. Finite orbits of wound stabilisers for algebra maps: if the relations of degree at most D of x are wound, w_i = Q_i(x) are independent over kappa, and every sigma in G acts on x by a lower unitriangular matrix and on w by a matrix over kappa, then each orbit G w_i is finite.'
+    - name: Singularity.Wound.exists_generic_point_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Generic points avoiding a hypersurface: in the setting of exists_generic_point, if a polynomial f0 vanishes at no point of S, the generic point can be chosen with f0(z) nonzero.'
+    - name: Singularity.Wound.exists_sum_C_mul_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). A polynomial over an extension field K1 of kappa is a finite sum of b_beta Q_beta with the b_beta in K1 linearly independent over kappa and the Q_beta polynomials over kappa.'
+    - name: Singularity.Wound.aeval_eq_zero_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Transfer of identities to a larger field of coefficients: a polynomial over K1 vanishing on a set S of points over kappa vanishes at every point y of a K1-algebra at which the polynomials over kappa vanishing on S vanish.'
+    - name: Singularity.Wound.aeval_div_eq_zero_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Transfer of identities through a division: with mu nonzero on S and at y, a polynomial over K1 vanishing at (a(s)/mu(s), s) for every s in S vanishes at (a(y)/mu(y), y). Proved in the localization away from mu.'
+    - name: Singularity.Wound.sum_C_mul_hahnMap_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). If b_beta in K1 are linearly independent over kappa and some Hahn series v_beta over kappa is nonzero, then the sum of b_beta v_beta is nonzero; the coefficients of the sum are the sums of b_beta times the coefficients of v_beta.'
+    - name: Singularity.Wound.constResidueEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The residue field of the Hahn field k1((t^R)) is k1, through the residues of the constants.'
+    - name: Singularity.Wound.isOrthonormalPBasis_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The constants u_s of a finite p-basis u of k1 form an orthonormal p-basis of the Hahn field k1((t^R)), by the lifting theorem for spherically complete fields.'
+    - name: Singularity.Wound.absVal_le_one_of_isWound_pBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The bound on wound transporters over the Hahn field k1((t^R)) of a field k1 with a finite p-basis: a lower unitriangular matrix whose substitution maps the span of a wound J of bounded degree over k1 onto itself has integral entries, from the proved bound unitriangularNormLeOneOfWound.'
+    - name: Singularity.Wound.exists_det_submatrix_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). A matrix with linearly independent columns has a nonzero maximal minor.'
+    - name: Singularity.Wound.exists_cramer
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The matrix of an automorphism on generators of a subfield is a rational function of its matrix on generators of the field: for x in K1(e) independent over K1 and K1-algebra maps g acting on x by A and on e by B over kappa, finitely many pairs (mu, a) of polynomials in the entries of B cover all g, with mu(B) nonzero and mu(B) A = a(B).'
+    - name: Singularity.Wound.aeval_hahnMap_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Evaluation commutes with the ring map of Hahn series induced by a ring map f: evaluating the image of P under f at the images of w is the image of P(w).'
+    - name: Singularity.Wound.ratMat
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The matrix of values a(w) / mu(w) of a matrix a of polynomials over K1 divided by a polynomial mu, at a point w of a field over K1.'
+    - name: Singularity.Wound.exists_generic_transporter
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The generic transporter: if at the points s of a family S over kappa, infinite in one coordinate, the matrix a(s) / mu(s) over k1 is lower unitriangular and stabilizes a wound span J of bounded degree, and k1 has a finite absolute p-basis, then a subfamily has a generic point z in kappa((t^R)) with that coordinate t^(-1), such that mu does not vanish at the image y of z in k1((t^R)) and a(y) / mu(y) is lower unitriangular with entries of absolute value at most 1.'
+    - name: Singularity.Wound.absVal_aeval_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). A polynomial over k1 evaluated at elements of absolute value at most 1 of L((t^R)) has absolute value at most 1.'
+    - name: Singularity.Wound.residue_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The residue of a polynomial over k1 evaluated at elements of absolute value at most 1 of L((t^R)) is the polynomial evaluated at their residues.'
+    - name: Singularity.Wound.absVal_le_one_of_eval_eq_zero_of_absVal_leadingCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). A root of a polynomial over L((t^R)) whose coefficients have absolute value at most 1 and whose leading coefficient has absolute value 1 has absolute value at most 1.'
+    - name: Singularity.Wound.absVal_hahnMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The map of Hahn series induced by a map of fields keeps the absolute value.'
+    - name: Singularity.Wound.aeval_mulVec_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). A lower unitriangular matrix A over k1 that stabilizes the relations of degree at most D of x keeps every polynomial q of degree at most D with q(x) nonzero nonzero at A x.'
+    - name: Singularity.Wound.hahnMap_algebraMap_hahnMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The maps of Hahn series induced by kappa -> k1 and k1 -> L compose to the map induced by kappa -> L.'
+    - name: Singularity.Wound.aeval_algebraMap_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Evaluating the image over L of a polynomial over k1 at a point over kappa gives the image of its value in k1.'
+    - name: Singularity.Wound.aeval_aeval_sum_X_mul_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Evaluating Phi at the sums of X_bl x_l and X_il e_l, and then evaluating at v, is evaluating Phi at the sums of v_bl x_l and v_il e_l.'
+    - name: Singularity.Wound.aeval_lift_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Lifting relations to a generic transporter: if a relation Phi over k1 holds at (A(s) x, s e) for every s in a family S over kappa, where A(s) = a(s) / mu(s), then it holds at (A(y) x, z e) in L((t^R)), where z is a generic point of S over kappa((t^R)) and y is its image over k1 with mu(y) nonzero.'
+    - name: Singularity.Wound.absVal_sum_hahnMap_mul_C_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). A lifted coordinate, the sum of psi(w_l) C(c_l) with every w_l of absolute value at most 1, has absolute value at most 1.'
+    - name: Singularity.Wound.residue_sum_hahnMap_mul_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). The residue of a lifted coordinate, the sum of psi(w_l) C(c_l) with every w_l of absolute value at most 1, is the sum of res(w_l) c_l.'
+    - name: Singularity.Wound.aeval_eval₂_rename
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). An equation of e_i whose coefficients are polynomials in x is a polynomial relation in (x, e).'
+    - name: Singularity.Wound.finite_orbit_of_isWound_pBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item D3-a of the split of item F33 of the plan for the proof of Statement F (finite orbits over a field with a finite p-basis). Finite orbits over a field with a finite p-basis: let kappa be algebraically closed in k1 of characteristic p with a finite absolute p-basis, x in L^m independent over k1 with wound relations of degree at most D, and e in L^N independent over kappa, with every x_a in k1(e) and every e_i a root of a polynomial over k1[x] whose leading coefficient does not vanish at x. If every g in G acts on x by a lower unitriangular matrix over k1 and on e by a matrix over kappa, then every orbit G e_i is finite.'
     - name: Singularity.Wound.revLex
       kind: definition
       status: proved
@@ -6227,6 +6351,318 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. Proof of the input TowersAndMonicBases of the bound on wound transporters.'
+    - name: Singularity.Wound.IsBand
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the matrix N has band r: its entry at (a, l) vanishes whenever a < l + r.'
+    - name: Singularity.Wound.IsBand.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the product of matrices of bands r and s has band r + s.'
+    - name: Singularity.Wound.HasLevel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the matrix g has level r: g - 1 has band r. Level 1 is lower unitriangularity.'
+    - name: Singularity.Wound.hasLevel_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a matrix has level 1 exactly when it is lower unitriangular.'
+    - name: Singularity.Wound.HasLevel.mul_sub_one_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for g and h of level r, the entries of gh - 1 agree with those of (g - 1) + (h - 1) at positions (a, l) with a < l + 2r.'
+    - name: Singularity.Wound.HasLevel.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the product of matrices of level r has level r.'
+    - name: Singularity.Wound.HasLevel.inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for r at least 1, the inverse of a matrix of level r has level r.'
+    - name: Singularity.Wound.HasLevel.inv_sub_one_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for g of level r at least 1, the entries of the inverse of g minus 1 are the negatives of those of g - 1 at positions (a, l) with a < l + 2r.'
+    - name: Singularity.Wound.HasLevel.conj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): conjugation by lower triangular matrices B and A with BA = 1 preserves level r.'
+    - name: Singularity.Wound.levelKey_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the key order on positions: if b is at most a, l is at most c and (b, c) differs from (a, l), then the key of (b, c) is below the key of (a, l).'
+    - name: Singularity.Wound.lowerTriangular_mul_mul_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for lower triangular A and B and a matrix N that vanishes at positions below (a, l) in the key order, the entry of A N B at (a, l) is A(a, a) N(a, l) B(l, l). This is the source of the twist factor of the canonical curve.'
+    - name: Singularity.Wound.Carries
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the matrix A carries the span of J under T2 into the span of J under T1: the linear substitution by A sends every element of spanMap T2 J into spanMap T1 J.'
+    - name: Singularity.Wound.carries_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a matrix carries the span of J when it carries the generators.'
+    - name: Singularity.Wound.Carries.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): carrying composes: if A carries from T2 to T1 and B from T3 to T2, then B A carries from T3 to T1.'
+    - name: Singularity.Wound.Stabilizes.conj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): conjugating a stabiliser of the span of J under T2 by carrying matrices gives a stabiliser of the span of J under T1.'
+    - name: Singularity.Wound.basisCoordPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the polynomial over kappa whose coefficients are the i-th coordinates, in a basis b of E over kappa, of the coefficients of a polynomial G over E.'
+    - name: Singularity.Wound.coeff_basisCoordPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the coefficients of the coordinate polynomial are the coordinates of the coefficients.'
+    - name: Singularity.Wound.basisCoordPoly_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the coordinate polynomial of zero is zero.'
+    - name: Singularity.Wound.basisCoordPoly_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the coordinate polynomial is additive.'
+    - name: Singularity.Wound.basisCoordPoly_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the coordinate polynomial of a finite sum is the sum of the coordinate polynomials.'
+    - name: Singularity.Wound.totalDegree_basisCoordPoly_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the coordinate polynomial has total degree at most that of the polynomial.'
+    - name: Singularity.Wound.basisCoordPoly_monomial_mul_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the coordinate polynomial of a monomial times the image of a polynomial F over kappa is the monomial of the coordinate times F.'
+    - name: Singularity.Wound.basisCoordPoly_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: the coordinate polynomials of a member of the extension of an ideal I of polynomials over kappa to E lie in I.'
+    - name: Singularity.Wound.sum_smul_map_basisCoordPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: a polynomial over E is the sum of the basis vectors times the images of its coordinate polynomials.'
+    - name: Singularity.Wound.spanMap_inter_totalDegree_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: over fields, the span of the image of the members of total degree at most N of an ideal I is the set of members of total degree at most N of the extension of I.'
+    - name: Singularity.Wound.carries_inter_totalDegree_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C2 of the canonical subgroup: a matrix whose linear substitution carries the image of an ideal I under T2 into its extension under T1 carries the members of I of total degree at most N from T2 to T1; no triangularity is needed.'
+    - name: Singularity.Wound.IsSeparableHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the ring map T from kappa to E is separable: for the kappa-algebra structure on E given by T, every finite kappa-linearly independent subset of E stays independent under x to x^p.'
+    - name: Singularity.Wound.isSeparableHom_algebraMap_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for the algebra map of a kappa-algebra, separability is the condition for that algebra structure.'
+    - name: Singularity.Wound.isSeparableHom_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a separable algebraic extension gives a separable map, for p the exponential characteristic.'
+    - name: Singularity.Wound.isSeparableHom_of_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a surjective ring map of fields is separable.'
+    - name: Singularity.Wound.isSeparableHom_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a ring isomorphism of fields is separable.'
+    - name: Singularity.Wound.IsSeparableHom.of_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): if the composite of T with a ring map i is separable, then T is separable.'
+    - name: Singularity.Wound.infinite_of_isSepClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a separably closed field is infinite: over a finite field with q elements the polynomial X^q - X - 1 is separable and has no root.'
+    - name: Singularity.Wound.coeffMatrix
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficient matrix of t^i of a matrix gamma of polynomials over R.'
+    - name: Singularity.Wound.coeffMatrix_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the entries of the coefficient matrix of t^i are the coefficients of t^i of the entries.'
+    - name: Singularity.Wound.coeffMatrix_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a curve is determined by its coefficient matrices.'
+    - name: Singularity.Wound.coeffMatrix_zero_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficient matrix of t^0 is the curve evaluated at 0.'
+    - name: Singularity.Wound.coeffMatrix_one_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficient matrix of t^0 of the identity curve is the identity.'
+    - name: Singularity.Wound.coeffMatrix_one_of_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficient matrices of t^i, i positive, of the identity curve vanish.'
+    - name: Singularity.Wound.coeffMatrix_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): coefficient matrices are additive.'
+    - name: Singularity.Wound.coeffMatrix_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficient matrices of a product of curves are the Cauchy products of those of the factors.'
+    - name: Singularity.Wound.coeffMatrix_mul_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficient matrix of t^0 of a product is the product of those of the factors.'
+    - name: Singularity.Wound.coeffMatrix_mul_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for curves through the identity, the coefficient matrix of t of a product is the sum of those of the factors.'
+    - name: Singularity.Wound.coeffMatrix_one_of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the inverse of a curve through the identity passes through the identity, and its coefficient matrix of t is the negative.'
+    - name: Singularity.Wound.coeffMatrix_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): coefficient matrices commute with changes of coefficients.'
+    - name: Singularity.Wound.coeffMatrix_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): left multiplication by a constant matrix acts on every coefficient matrix.'
+    - name: Singularity.Wound.coeffMatrix_mul_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): right multiplication by a constant matrix acts on every coefficient matrix.'
+    - name: Singularity.Wound.coeffMatrix_C_mul_mul_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): multiplication on both sides by constant matrices acts on every coefficient matrix.'
+    - name: Singularity.Wound.coeff_eval₂_C_mul_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): substituting rho t for t multiplies the coefficient of t^i of a polynomial by rho^i.'
+    - name: Singularity.Wound.coeffMatrix_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the rescaling t to rho t multiplies the coefficient matrix of t^i by rho^i.'
+    - name: Singularity.Wound.IsAdditiveCurve
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the curve gamma is additive: gamma(s + t) = gamma(s) gamma(t) as matrices over R[s][t].'
+    - name: Singularity.Wound.eval₂_C_comp_C_add_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the substitution of s + t into a polynomial in s is its Taylor expansion at s.'
+    - name: Singularity.Wound.coeff_coeff_eval₂_C_comp_C_add_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficient of s^i t^j of f(s + t) is the binomial coefficient C(i + j, j) times the coefficient of t^(i + j) of f.'
+    - name: Singularity.Wound.coeff_coeff_mul_map_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficient of s^i t^j of gamma(s) gamma(t) is the product of the coefficient matrices of t^i and t^j.'
+    - name: Singularity.Wound.isAdditiveCurve_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a curve is additive if and only if its coefficient matrices satisfy gamma_i gamma_j = C(i + j, j) gamma_(i + j).'
+    - name: Singularity.Wound.IsAdditiveCurve.coeffMatrix_eq_zero_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): Frobenius lemma: in characteristic p, an additive curve over a field whose coefficient matrix of t vanishes has zero coefficient matrices away from the multiples of p.'
+    - name: Singularity.Wound.eq_map_expand_of_coeffMatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a curve whose coefficient matrices vanish away from the multiples of p is a curve in t^p.'
+    - name: Singularity.Wound.coeffMatrix_contract
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficient matrices of the contraction of a curve by p are its coefficient matrices at the multiples of p.'
+    - name: Singularity.Wound.Stabilizes.of_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for J of bounded total degree, a matrix whose image under an injective ring map stabilizes the image of J stabilizes J.'
+    - name: Singularity.Wound.Stabilizes.of_map_polynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for J of bounded total degree and a ring map T of fields, a curve over kappa[t] whose image over E[t] stabilizes the image of J stabilizes J.'
+    - name: Singularity.Wound.Stabilizes.inv_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for J of bounded total degree over a domain, the inverse of a lower unitriangular stabilizer of J stabilizes J.'
+    - name: Singularity.Wound.IsReducedEchelon.linearIndependent_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the images of a reduced echelon family under a ring map into a field are linearly independent.'
+    - name: Singularity.Wound.Carries.inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for J of bounded total degree, an invertible matrix carrying the span of J under T2 into the span under T1 carries it onto it, and its inverse carries the span under T1 into the span under T2.'
+    - name: Singularity.Wound.exists_ringHom_polynomial_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a monic polynomial f of positive degree over O with a Bezout identity a f + b g = 1, with g the derivative of f, has, under a ring map ev from O to a separably closed field, an extension of ev to O[X] that kills f.'
+    - name: Singularity.Wound.dvd_of_aeval_eq_zero_of_map_eq_minpoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for a subring O of a field F and a monic f over O mapping to the minimal polynomial of theta over F, every polynomial over O vanishing at theta is a multiple of f.'
+    - name: Singularity.Wound.exists_ringHom_polynomial_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): under the Bezout identity and if the polynomials vanishing at theta are the multiples of f, a ring map from O to a separably closed field extends to O[X] killing every polynomial that vanishes at theta and nonzero on every P with P R - 1 vanishing at theta.'
+    - name: Singularity.Wound.exists_eval_ne_zero_of_finite_separable
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for kappa separably closed, L a field of fractions of a polynomial ring over kappa and K finite separable over L, every point x of K with Q x nonzero specialises to a point of kappa at which the relations of x vanish and Q does not.'
+    - name: Singularity.Wound.exists_eval_ne_zero_of_isSepClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for kappa separably closed and E an extension of kappa in which p-th powers of linearly independent families stay linearly independent, every point v of E with Q v nonzero specialises to a point of kappa at which the relations of v vanish and Q does not (step C1-5 of the canonical subgroup).'
+    - name: Singularity.Wound.genericCurve
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the generic curve of degree below N, whose entry (a, l) is the sum of Y (a, l, i) t ^ i over i below N in the coordinates of a polynomial ring over kappa.'
+    - name: Singularity.Wound.coeff_genericCurve_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficient of t ^ i of an entry of a value of the generic curve is the value of the coordinate, or zero from degree N on.'
+    - name: Singularity.Wound.coeff_coeff_reducedSubst_genericCurve
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the coefficients of the reduced substitutions of a value of the generic curve are the values of those of the generic curve.'
+    - name: Singularity.Wound.Stabilizes.exists_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for kappa separably closed, T separable and J of bounded total degree, a curve over E[t] that stabilizes the image of J under T specialises to a curve over kappa[t] that stabilizes J, keeps a chosen nonzero coefficient nonzero, and has the coefficient z wherever the curve has T z (step C1-7 of the canonical subgroup).'
+    - name: Singularity.Wound.coeffMatrix_eq_of_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a specialisation keeps the coefficient matrices of the curve that are defined over kappa.'
+    - name: Singularity.Wound.coeff_eq_zero_of_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a specialisation has a zero coefficient wherever the curve has one.'
+    - name: Singularity.Wound.coeffMatrix_zero_eq_one_of_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a specialisation keeps the constant term 1.'
+    - name: Singularity.Wound.eq_of_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a specialisation keeps the entries of the curve that are defined over kappa.'
+    - name: Singularity.Wound.HasLevel.of_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a specialisation keeps the level.'
+    - name: Singularity.Wound.natDegree_le_of_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a specialisation keeps the degree bounds of the entries.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
@@ -102493,6 +102929,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): for a finitely generated L there are finitely many nonzero elements of L such that any field l approximating each of them, and containing an element whose value is outside the rational span of the values of L, has larger rational rank and at least the residue transcendence degree of L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_finset_corank_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta4-a). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): for a finitely generated L there are finitely many nonzero elements of L such that every k-embedding Q of L moving each of them by less than its size, and sending some element to one whose value is outside the rational span of the values of L, has cork Q(L) < cork L. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.FormalFlow.realize_add_of
       kind: theorem
       status: proved
@@ -106504,15 +106944,35 @@ status:
     - name: Singularity.Model.DisplacementBound
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), fibre systems from universal fibres. (D) The displacement bound: with at least two fibre variables, some contractive fibre in a big isometric extension has a coefficient of Psi''(t_j) - eta(t_j) of absolute value at least |lambda|. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Model.UniversalFibreAttains
+      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), fibre systems from universal fibres. (D) The displacement bound: some contractive fibre in a big isometric extension has a coefficient of Psi''(t_j) - eta(t_j) of absolute value at least |lambda|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IntegralDisplacement
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), fibre systems from universal fibres. (Att) Attainment in one fibre variable: every universal fibre for a separating basis has a coefficient v of Psi(t_j) - eta(t_j) of absolute value at least |lambda| and some e at least 1 with the coefficient at (e+1) v at most the one at v. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Model.existsFibreSystem_of_split
+      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), fibre systems from universal fibres. (I) Integral displacement: every contractive fibre in a big isometric extension, in any number of variables, has every coefficient of Psi''(t_j) - eta(t_j) of absolute value at most |lambda|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsFibreSystem_of_leaf
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), fibre systems from universal fibres. Universal fibres, (D) for at least two fibre variables and (Att) for one fibre variable give ExistsFibreSystem. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), fibre systems from universal fibres. Universal fibres, (D) and (I) give ExistsFibreSystem: the coefficient from (D) moves into the universal fibre and has absolute value exactly |lambda| by (I). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.lastBase_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), inputs of the leaf route. The last base member t_j lies in the model field at level j + 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsLeafDisc
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), inputs of the leaf route. A leaf disc of W over the curve U: an integral disc u and an integral series A with a unit coefficient and a nonzero linear coefficient, with W(u) = U(A), through which every integral disc a with W(a) = U(f) factors, over every isometric extension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.ExistsLeafDisc
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), inputs of the leaf route. Leaf discs: for flat level data with a line flow, the quotient coordinates have a leaf disc over the orbit of the origin under the flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IntegralDisplacementOnModel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), inputs of the leaf route. Integral displacement on the model: every contractive fibre of the model field, in any isometric extension and any number of variables, moves t_j by at most |lambda|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.FibreExtendsToField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), inputs of the leaf route. Fibres extend to the field: a universal fibre of the model field for a separating basis extends to a universal fibre of K for t_j, ..., t_(n-1), by an integral substitution without constant terms that does not shrink coefficients. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HasTwistBL
       kind: definition
       status: proved
@@ -110637,6 +111097,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''1) of the plan for the proof of Statement F. For an isometric ring automorphism g of a spherically complete valued field, the value of the image under g of an integral series at z is g of its value at g^-1(z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.sup_valuation_sub_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''2) of the plan for the proof of Statement F. Let W be an integral family with constant terms 0, fixed by every member of a set H, such that every integral series fixed by H is g(W) with integral g. Over a spherically complete field, max_m |W_m(y) - W_m(x)| <= rho for points x, y of the open unit polydisc if and only if |f(y) - f(x)| <= rho for every integral series f fixed by H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_valueAt_of_comp_eq_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''2) of the plan for the proof of Statement F. If the families delta'' and delta and the automorphism tau of the closed unit polydisc satisfy delta'' o tau = tau o g(delta) for an isometric ring automorphism g, then delta''(tau(v)) = tau(g(delta(g^-1(v)))) at every point v of the open unit polydisc of a spherically complete field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.forall_valuation_sub_le_iff_of_comp_eq_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''2) of the plan for the proof of Statement F. Over a large valued field, let tau be an automorphism of the closed unit polydisc with tau(0) = a and g an isometric ring automorphism matching the sets H and H'' of automorphisms and the automorphisms c and c'' by delta'' o tau = tau o g(delta). Every integral series fixed by H moves from a to c(a) by at most rho if and only if every integral series fixed by H'' moves from 0 to c''(0) by at most rho. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.exists_comp_eq_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''3) of the plan for the proof of Statement F. Over a large valued field, for a model with the deck properties, every point a of the open unit polydisc is tau(0) for an automorphism tau of the closed unit polydisc which, with an isometric ring automorphism g of the field, matches every deck transformation delta'' with a deck transformation delta by delta'' o tau = tau o g(delta). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.exists_point_displacement_max
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''3) of the plan for the proof of Statement F. Over a large valued field of characteristic p, let a model have the deck properties and finitely many deck transformations, H a set of deck transformations and W an Artin-Schreier tower such that the bounded series fixed by H are the series g(W) with bounded g of the same sup norm. For every deck transformation c there is a point b of the open unit polydisc such that the sup norm of every W_m o c - W_m is at most max_m |W_m(c(b)) - W_m(b)|. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.ExtendsIsometries
       kind: definition
       status: proved
@@ -110681,6 +111161,106 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, the curve setting of a level: the generic frame setting of the curve setting of a level, given by the tangent setting of the level when it preserves orthonormality.'
+    - name: Singularity.Model.LevelData.map_mem_KKj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the approximation condition of a level: for h in the subfield of the model of level data, eta(h) lies in the closed field KKj of the level. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.Φ_eq_tayj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the approximation condition of a level: for h in the subfield of the model of level data, the series Phi(h) of the model is the Taylor series of eta(h) in KKj. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.modelField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the approximation condition of a level: the image eta(M) of the subfield of the model of level data, as a subfield of P.'
+    - name: Singularity.Model.LevelData.modelField_le_KKj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the approximation condition of a level: the image eta(M) of the subfield of the model lies in the closed field KKj of the level. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.happrox_of_hasTensorNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the approximation condition of a level: if for every N the Frobenius images of eta(M) and KKj satisfy the tensor norm condition, then the approximation condition happrox of the curve setting of a level holds: an element eta(h) within s of Z^(p^e) for some Z in KK is within s of eta(b)^(p^e) for some b in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.cardinalMk_le_max_of_isTranscendenceBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: a field with a transcendence basis indexed by a type has cardinality at most the maximum of the cardinalities of the base field, the index type and aleph 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.le_cardinalMk_of_isTranscendenceBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: an uncountable field of larger cardinality than its base field has cardinality at most that of any transcendence basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.cardinalMk_resSubfield_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: the residue subfield of a subfield has cardinality at most that of the subfield. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.exists_residueTranscendental_of_cardinalMk_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: for a subfield of smaller cardinality than an uncountable residue field, there is an uncountable set of units whose residues are algebraically independent over the residues of the subfield, so that every polynomial with coefficients in the subfield has value at such distinct points at least the value of each coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.trdeg_lt_of_isSmallSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: an intermediate field that is a small set has transcendence degree over k smaller than the transcendence degree of the residue field over the residue field of k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Arc.cardinalMk_adjoin_lt_of_isSmallSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: the field generated over k by a set of cardinality at most that of a small set containing k plus aleph 0 has smaller cardinality than the residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Arc.hasGaussPoints_of_isSmallSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: a small set containing k has Gauss points. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Arc.extendsIsometries_of_isSmallSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: for a large valued field of characteristic p, isometries over k extend from intermediate fields contained in a small subfield. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.hasGaussPoints
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: the field KK of a tangent setting has Gauss points. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.HullSetting.extendsIsometries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the Gauss points and the extension of isometries for small sets: isometries over k extend from intermediate fields contained in the field KK of a hull setting. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.notMem_adjoin_pow_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, Frobenius-stable elements and lifts of residue polynomials: an element transcendental over a field is not in the field generated by a power of itself with exponent greater than one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isAlgebraic_of_forall_mem_adjoin_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, Frobenius-stable elements and lifts of residue polynomials: in characteristic p, an element that lies in the field generated over F by the p^N-th powers of a finitely generated extension F(S), for every N, is algebraic over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.charP_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, Frobenius-stable elements and lifts of residue polynomials: the residue field of a valued field of prime characteristic p has characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.exists_lift_of_resSubfield
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, Frobenius-stable elements and lifts of residue polynomials: a polynomial over the residues of a subfield lifts to a polynomial with integral coefficients in the subfield whose values and derivative values reduce to those of the polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.resPreimage
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the residue constants of a tangent setting: the subring of the elements of absolute value at most 1 whose residues lie in a given subring of the residue field.'
+    - name: Singularity.LargeField.mem_resPreimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the residue constants of a tangent setting: membership in the residue preimage of a subring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.res_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the residue constants of a tangent setting: the residue of an integral element of the closure of the ring generated by the base field and the image of K lies in the field generated over the residues of the base field by the residues of the vectors of an orthonormal flag frame. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.res_div_mem_adjoin_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the residue constants of a tangent setting: the normalised residue of the image of a nonzero element of K lies, for every N, in the field generated over the residues of the base field by the p^N-th powers of the frame residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.isAlgebraic_res_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the residue constants of a tangent setting: the normalised residues of the image of K are algebraic over the residues of the base field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.exists_pow_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the residue constants of a tangent setting: for every nonzero g in K some p^e-th power of its image is congruent to an element of the base field to within less than its absolute value, the residue hypothesis of the curve setting of a level. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.derivation_apply_sum_neg_pow_mul_eq_zero
       kind: theorem
       status: proved
@@ -110861,6 +111441,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item DL-3). If S <= M, every element of M has a p^n-th power in S, p the prime characteristic exponent, and M is not inside S, then some E with S <= E <= M has [E : S] = p: E = S(c) with c not in S and c^p in S, since X^p - c^p is irreducible over S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isAlgebraic_of_mem_of_relfinrank_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-2). For subfields F and E of Omega with F^h <= E and E finite over F^h, every element of E is algebraic over F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_henselizationIn_eq_of_corank_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-2), Lemma H of the proof of Theorem 13.4.5 in the corank 0 case: if F is a finitely generated subfield of Omega of corank 0 and E is a finite extension of F^h in Omega, then E = K^h for a finitely generated subfield K containing F of corank 0. K is F with a basis of E over F^h adjoined; it is algebraic over F, so Abhyankar''s inequality for K and the monotonicity of the rational rank and the residue transcendence degree give corank K = 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_henselizationIn_of_corank_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-2), Lemma A of the proof of Theorem 13.4.5 in the corank 0 case: for k perfect and K a finitely generated subfield of Omega of corank 0, K^h has no proper finite immediate extension in Omega: if a is algebraic over K^h and K^h(a) has the value group and the residue field of K^h, then a lies in K^h. By Corollary 13.4.4, K^h is the henselization of kappa_0(x_1, ..., x_r) for a normal form of K, and that case is mem_henselizationIn_gaussTower. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Chart.IsTowerIdx
       kind: definition
       status: proved
@@ -110913,6 +111505,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item B3, Lemma FIL). Volume 10, Section 21.3 (map node SG0V10010K): for polynomials p and q over an intermediate field M, if |u| <= c and every root of p q is farther than c from y, then |p(y + u) / q(y + u)| = |p(y) / q(y)|, so the bottom push keeps the size of finitely many given elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Chart.coordField
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3, the bottom push in the e = 1 case). Volume 10, Section 21.3 (map node SG0V10010K): the field k(z_m : m in S) generated over k by the coordinates of a chart with index in S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTupleHom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3, the bottom push in the e = 1 case). Volume 10, Section 21.3 (map node SG0V10010K): for tuples a and b algebraically independent over N, the k-embedding of N(a) that fixes N and sends a to b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTupleHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3, the bottom push in the e = 1 case). Volume 10, Section 21.3 (map node SG0V10010K): the embedding adjoinTupleHom sends P(a) to P(b) for every polynomial P over N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_shift_of_isMonomialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3, the bottom push in the e = 1 case). Volume 10, Section 21.3 (map node SG0V10010K): on the top L = k(theta_0, z) of the Hensel tower, the k-embedding fixing theta_0 and the other coordinates and sending y_j to y_j + u, for u Gauss of radius c < 1 over E with -log c off the value span of K, moves the local ring of k[theta_0, z] by at most c, has its image in E(u)^h, has corank less than c(C) and sends p(y) / q(y) to p(y + u) / q(y + u); the corank drops because y + u - delta has size c for delta algebraic over the other coordinates with |y - delta| < c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_bottomPush
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3, the bottom push in the e = 1 case). Volume 10, Section 21.3 (map node SG0V10010K): the bottom push with the rebase, e = 1 case: for a monomial chart of K <= E, a non-monomial coordinate y_j, a rebase beta algebraic over the other coordinates with |y_j - beta - gamma| < c for some gamma algebraic over k(x, W), c < 1 with -log c off the value span of K and u Gauss of radius c over E, there is a k-embedding Q of K with Q(y_j) = y_j + u fixing the other coordinates, moving the chart ring by at most c, with image in E(u)^h, with cork Q(K) < cork K, and isometric on a finite set of quotients p(y) / q(y) whose roots are farther than c from y. It composes exists_shift_of_isMonomialChart with exists_extend_of_henselRoot. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.towerBase
       kind: definition
       status: proved
@@ -111089,6 +111701,702 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6d1) of the plan for the proof of Statement F. The Jacobian clause of IsQuotientPolydisc for an Artin-Schreier tower: in characteristic p its Jacobian has constant absolute value on the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.sectionsToFunctionField_map_homOfLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): restricting a section from an open set V to a smaller open set D does not change its image in the function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isGradedBy_basicOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): for a link frame, an affine open set V with graded sections and a homogeneous section t on V, the basic open set D(t) again has graded sections, since a section on D(t) is a / t^n and the homogeneous parts of a divided by t^n are homogeneous sections on D(t). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_homogeneous_mem_basicOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): if an ideal of the sections on an affine open set has graded image in the function field and contains a section that is a unit at a point y, then it contains a homogeneous section that is a unit at y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.top
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): the whole scheme of a link frame as a torus stable open set, with the charts of the frame.'
+    - name: Singularity.LinkFrame.StableOpen.basicOpen
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (local p-basis and tube): the basic open set D(t) of a homogeneous section t on the chart at x of a torus stable open set, with x in D(t), as a torus stable open set whose chart at every point is D(t) itself; it lies in the original set (StableOpen.basicOpen_le).'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.exists_basis_towerMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6d2) of the plan for the proof of Statement F. The freeness clause of IsQuotientPolydisc for an Artin-Schreier tower W over a spherically complete field: the bounded series are a free module over the bounded series in W, with the monomials of the tower as an orthonormal basis of integral series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_pow_sub_subst_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6d2) of the plan for the proof of Statement F. In characteristic p, for |pi| < 1 and an integral series g, there is an integral series k such that g^p - k(AS) has coefficients of absolute value at most |pi|^(p-1), where AS sends X_a to X_a^p - pi^(p-1) X_a and fixes the other variables. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.exists_pow_sub_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6d2) of the plan for the proof of Statement F. The Frobenius clause of IsQuotientPolydisc for an Artin-Schreier tower W of height r in characteristic p: there is c < 1 such that for every integral series f the power f^(p^r) is within c of g(W) for an integral series g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.isQuotientPolydisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6d) of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, an Artin-Schreier tower is a quotient polydisc: integral with constant terms 0, a Jacobian of constant absolute value, free with an orthonormal basis, and close to p^r-th powers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.DefectlessOver
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-4). For subfields B <= M of the big field, M is defectless over B when [M : B] = e f, with e the index of the value group of B in that of M and f the degree of the residue field of M over that of B.'
+    - name: Singularity.Monomialization.DefectlessOver.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-4). Degree, ramification index and inertia degree are multiplicative in towers, so defectless extensions compose. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isDefectlessIn_of_corank_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-4). The corank 0 case of Theorem 13.4.3 of Volume 10 of the handbook: over a perfect field k, a finitely generated subfield F of the big field with corank F = 0 is defectless. Proof by the defect induction for [M : B] = e f on henselizations of finitely generated subfields of corank 0, with heredity from Lemma H, cancellation and the prime to p case from Ostrowski, and the degree p case from Lemma A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IndepOver
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c1). For a matroid M and sets C, A, B, C is independent of B over A when the rank is additive over A: r(C ∪ A ∪ B) + r(A) = r(C ∪ A) + r(A ∪ B), the equality case of submodularity. In the algebraic matroid of a field this is algebraic independence over A.'
+    - name: Singularity.Dimension.IndepOver.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c1). Transitivity of independence over a base: if C is independent of B over A and of D over A ∪ B, and C ∪ A ∪ B ∪ D has finite rank, then C is independent of B ∪ D over A. The file also proves symmetry, monotonicity on both sides and in the base, and invariance under closure of the base. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IndepOver.subset_closure_of_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c1). A set C inside the ground set with C ∪ A of finite rank that is independent of itself over A lies in the closure of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsFinFlat.inter
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c1). The intersection of two flats of finite rank is a flat of finite rank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsHomogeneousAction
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c1). The axioms on the action of a group Γ on a set κ with a matroid M that the dimension theory of connected subgroups uses: the ground set is κ, the action keeps the rank and commutes with the closure, a set of finite rank can be moved over A to be independent of B (free), two copies of C independent of B over a flat A of finite rank are moved into each other by an element fixing A ∪ B (stationary), and independence over two flats of finite rank gives independence over their intersection (canonical).'
+    - name: Singularity.Dimension.IsHomogeneousAction.indepOver_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c1). A homogeneous action keeps independence over a base: σ C is independent of σ B over σ A exactly when C is independent of B over A. The file also shows that the action keeps finite rank and flats. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.isLowerTriangular_mul_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): for lower triangular matrices A and B over a commutative ring, with the diagonal entries of A units, B times the inverse of A is lower triangular with diagonal entries B_aa / A_aa.'
+    - name: Singularity.Hull.flagVec_eq_mulVec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): the flag vectors of a matrix A are A applied to the vector of the images of the elements of the frame.'
+    - name: Singularity.Hull.map_flagVec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): a ring map fixing the images of the elements of the frame moves the flag vectors of an invertible matrix A by the matrix of its image times the inverse of A.'
+    - name: Singularity.Arc.GenericFrameSetting.hasLiftedAct
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): transports and the residue transition at the lift and the scale of a curve setting give the action of isometries on the points of the curve, with the factor 0.'
+    - name: Singularity.Arc.ActionCoreAtFrameSettings
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, action core (C4-1): the action core at frame settings, an open step: for a curve setting built on a tangent setting that preserves orthonormality and an orthonormal flag frame that is not wound, some lift of an action of the additive group and some nonzero scale in P0 satisfy the residue transition at the generic frame setting of the tangent setting.'
+    - name: Singularity.Arc.CurveSetting.hasValueAt_taylorK'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-2): a point of the curve bounded and close to the inclusion takes each element of K'' to the value of its Taylor series at the displacement x(u) - u of the orthonormal p-basis u of K''.'
+    - name: Singularity.Arc.CurveSetting.taylorK'_of_mem_P₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-2): the Taylor series of an element of the perfect field P0 is constant, since it is a p^e-th power in P0 for every e.'
+    - name: Singularity.Arc.GenericFrameSetting.taylor_of_mem_P₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-2): the Taylor map of the ring of the curve is constant on P0.'
+    - name: Singularity.Charts.isometryGroup
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b5). The isometric ring automorphisms g of Ω = κ((t^ℝ)), those with |g f| = |f| for every f, as a subgroup of the ring automorphisms. They need not fix the ground field k.'
+    - name: Singularity.Charts.gradedTrivial
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b5). The ring automorphisms g of Ω trivial on the graded ring, |g f - f| < |f| for f ≠ 0, as a subgroup of the ring automorphisms. They are isometric (gradedTrivial_le_isometryGroup).'
+    - name: Singularity.Charts.normal_gradedTrivial_subgroupOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b5). The graded-trivial automorphisms form a normal subgroup of the isometries of Ω. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.aleph0_lt_trdeg_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b5). An algebraically closed field κ of uncountable transcendence degree over some subfield k has uncountable transcendence degree over its prime subfield, by cardinality: κ is uncountable and the prime subfield is countable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_gradedTrivial_extend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b5). The near-identity extension in ring form: for κ algebraically closed of characteristic p and uncountable transcendence degree, a ring hom σ of a subfield M of Ω with |σ a - a| < |a| for a ≠ 0 is the restriction of a graded-trivial automorphism of Ω. Every ring hom is linear over the prime subfield, over which Ω is a large valued field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_gradedTrivial_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b5). Two ring homs η, φ of a field into Ω with |φ x - η x| < |η x| for x ≠ 0 differ by a graded-trivial automorphism: φ = g ∘ η. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsoPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b1). The points of a subfield L of Ω: isometric ring homs L → Ω, which need not fix the ground field k.'
+    - name: Singularity.Charts.IsNear
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b1). Two ring homs P, Q of L are near: |Q f - P f| ≤ ϑ |P f| on L for some ϑ < 1 (PointNear).'
+    - name: Singularity.Charts.IsNear.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b1). Nearness is transitive, by the ultrametric inequality; with IsNear.refl and IsNear.symm it is an equivalence relation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PointClass
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b1). The point classes of L: points up to nearness. The letters of the move system act on these.'
+    - name: Singularity.Charts.isometryGroup_smul_cls
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b1). The isometries of Ω act on point classes by composition, g • [P] = [g ∘ P]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HasSameLeadingTerms
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b2). Q has the leading terms of P: |Q f - P f| < |P f| for f ≠ 0. An equivalence relation implied by nearness.'
+    - name: Singularity.Charts.gradedClasses
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b2). The graded classes of a point P: the point classes with the leading terms of P.'
+    - name: Singularity.Charts.gradedStabilizer
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b2). The isometries of Ω mapping the graded classes of P onto themselves.'
+    - name: Singularity.Charts.gradedTrivial_subgroupOf_le_gradedStabilizer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b2). The graded-trivial automorphisms lie in the stabilizer of the graded classes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_gradedTrivial_smul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b2). The graded-trivial automorphisms act transitively on the graded classes of a point, when κ is algebraically closed of uncountable transcendence degree over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.equivariantPerms
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b2). The permutations of the graded classes of P that commute with the action of the graded-trivial automorphisms.'
+    - name: Singularity.Charts.conjPerm_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b2). Conjugation by an element of the stabilizer keeps the equivariant permutations, since the graded-trivial automorphisms are normal among the isometries. This gives the MulDistribMulAction of the stabilizer on them. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isIsometric_coeffEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b3). The coefficientwise action of an automorphism of κ on Ω keeps the support of every series, so it is an isometry. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeffAction
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b3). The automorphisms of κ over an intermediate field κ₀ act on Ω coefficientwise, as a homomorphism into the isometries of Ω.'
+    - name: Singularity.Charts.coeffEquiv_eq_self_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b3). An automorphism of κ over κ₀ fixes every series whose coefficients lie in κ₀. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_gradedStabilizer_of_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b3). An isometry that fixes a point P maps the graded classes of P onto themselves. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeffActionRestrict
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b3). When every coefficient of every value of P lies in κ₀, the coefficient action fixes P and so lands in the stabilizer of the graded classes of P.'
+    - name: Singularity.Charts.coeffMulDistribMulAction
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2b, b3). When every coefficient of every value of P lies in κ₀, the automorphisms of κ over κ₀ act on the equivariant permutations of the graded classes of P, by conjugation through the stabilizer.'
+    - name: Singularity.Charts.IsBallPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1a of the ball-map descent, Statement C♭, route Θ). A ball point of a subring S of the Hahn field: a ring hom from S that moves every element by less than 1, each monomial coordinate z_i in S by less than |z_i|, and every element of k by at most a uniform bound η. A k-algebra hom that moves its domain by at most ε < 1 with ε < |z_i| is a ball point with η = 0 (IsBallPoint.ofAlgHom). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.absVal_map_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1a of the ball-map descent, Statement C♭, route Θ). A ball point of a subring containing the ring R of a regular local chart keeps the absolute value of every monomial e z^m of the chart. The unit e has |e| = 1 because e and its inverse lie in R, whose elements have absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.absVal_map_le_of_div_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1a of the ball-map descent, Statement C♭, route Θ). If μ is a monomial of a regular local chart and m / μ lies in the chart ring R, then a ball point π of a subring containing R has |π m| ≤ |μ|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.existsUnique_localRing_ballPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1a of the ball-map descent, Statement C♭, route Θ). A ball point of a k-subalgebra A with |a| ≤ 1 on A that contains the coordinates extends uniquely to a ball point of the local ring R_A with the same bound on k, by a / s ↦ π(a) / π(s) (localRingExtHom). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.existsUnique_ballPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1a of the ball-map descent, Statement C♭, route Θ). For a regular local chart whose monomial coordinates lie in its affine model, a ball point of the model extends uniquely to a ball point of the chart ring with the same bound on k. The hypothesis on the coordinates is not implied by the chart, which only puts them in the chart ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.absVal_map_sub_map_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1b-i of the ball-map descent, Statement C♭, route Θ). If two ball points of the Hensel closure Hens(D) of a subring D with |D| ≤ 1 move the elements of D apart by at most θ < 1, they move all of Hens(D) apart by at most θ. The elements they move apart by at most θ form a Hensel closed subring containing D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.eq_of_hensClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1b-i of the ball-map descent, Statement C♭, route Θ). Two ball points of the Hensel closure Hens(D) of a subring D with |D| ≤ 1 that agree on D are equal (the case θ = 0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_chartHenselSubring_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1b-i of the ball-map descent, Statement C♭, route Θ). The ring R of a chart C lies in H(C, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_chartHenselSubring_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1b-i of the ball-map descent, Statement C♭, route Θ). Each a_i lies in H(C, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.eq_of_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item L5-1b-i of the ball-map descent, Statement C♭, route Θ). For a regular local chart C and |a| ≤ 1, two ball points of H(C, a) that agree on the chart ring R and on each a_i are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLocalContraction
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). A ring hom from a subring S of Ω into Ω is a local contraction when it maps S into the closed unit ball and the elements of S in the open unit ball into the open unit ball.'
+    - name: Singularity.Charts.IsDeltaUnit
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). u is a δ-unit of S when |u| = 1 and u w is within less than 1 of a power of δ for some w in S.'
+    - name: Singularity.Charts.IsDeltaHenselClosed
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). S is δ-Hensel closed when it holds the inverses of its δ-units and every root of a monic polynomial over S near a point of S at which the derivative is a δ-unit.'
+    - name: Singularity.Charts.deltaHens
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). The δ-Hensel closure of D: the smallest δ-Hensel closed subring of Ω that contains D.'
+    - name: Singularity.Charts.adjoinRing
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). The subring S[τ] of Ω generated by S and the tuple τ.'
+    - name: Singularity.Charts.patchRing
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). The patch ring of S, τ and δ: the δ(τ)-Hensel closure of S[τ].'
+    - name: Singularity.Charts.IsLocalContraction.of_isometric
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). An isometric ring hom on a subring of the closed unit ball is a local contraction. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLocalContraction.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). If σ is a local contraction of T and φ from S to T is a local contraction when read into Ω, then σ after φ is a local contraction. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLocalContraction.isometric_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). An isometry of Ω after a local contraction is a local contraction. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLocalContraction.absVal_map_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). A local contraction sends an element with an inverse in the ring to an element of absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.isLocalContraction
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). A ball point on a subring of the closed unit ball is a local contraction. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsDeltaUnit.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). A δ-unit of S is a δ-unit of every larger ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsDeltaUnit.mul_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). A δ-unit of S is a δε-unit for every ε in S of absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isDeltaUnit_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). δ is a δ-unit when |δ| = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isDeltaHenselClosed_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). Ω is δ-Hensel closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isDeltaHenselClosed_sInf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). An intersection of δ-Hensel closed subrings is δ-Hensel closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isDeltaHenselClosed_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). The valuation ring of Ω is δ-Hensel closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.le_deltaHens
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). D lies in its δ-Hensel closure. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isDeltaHenselClosed_deltaHens
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). The δ-Hensel closure is δ-Hensel closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.deltaHens_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). The δ-Hensel closure of D lies in every δ-Hensel closed subring that contains D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.deltaHens_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). The δ-Hensel closure of D lies in a δ-Hensel closed subring exactly when D does. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.deltaHens_le_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). The δ-Hensel closure of a subring of the valuation ring lies in the valuation ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.deltaHens_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). The δ-Hensel closure is monotone in D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.deltaHens_le_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). The δ-Hensel closure of D lies in the δε-Hensel closure for ε in D of absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.inv_mem_deltaHens
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). An element of the δ-Hensel closure that is a δ-unit of it has its inverse in it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.inv_delta_mem_deltaHens
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). If δ is in D and |δ| = 1, then the inverse of δ lies in the δ-Hensel closure of D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLocalContraction.absVal_map_delta
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). A local contraction of the δ-Hensel closure sends δ to an element of absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.patchRing.left_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). S lies in the patch ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.patchRing.τ_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). The entries of τ lie in the patch ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.eval₂_mem_adjoinRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). The value at τ of a polynomial over S lies in S[τ]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.patchRing.delta_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). The value δ(τ) lies in the patch ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.patchRing_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). The patch ring with δ = 1 is the 1-Hensel closure of S[τ]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ringHom_ext_hensClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). Two local contractions of the Hensel closure of D that agree on D are equal. The proof shows that their equalizer is Hensel closed, using the uniqueness of Hensel roots. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ringHom_ext_deltaHens
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part I). Two local contractions of the δ-Hensel closure of D that agree on D are equal. The proof shows that their equalizer is δ-Hensel closed, using the uniqueness of Hensel roots. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Dimension.leastSupport
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c2a). The least support of an element y of a set with an action of Γ: the intersection of all flats of finite rank that support y, that is whose fixing subgroup fixes y.'
+    - name: Singularity.Dimension.isFinFlat_leastSupport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c2a). For a homogeneous action and a set whose elements have supporting flats of bounded rank, the least support is a flat of finite rank; with supports_leastSupport it supports y, and by leastSupport_subset_closure it lies in the closure of every support of finite rank. The proof is extremal: among the supporting flats of least rank, a pair with the largest relative rank has relative rank zero, by freeness, canonicity and stationarity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.supports_inter
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c2a). For a homogeneous action, the intersection of two supporting flats of finite rank supports y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.CurveSetting.det_map_taylorK'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): the determinant of the Taylor matrix of a lower triangular matrix over K'' with diagonal in P0 is the constant product of its diagonal.'
+    - name: Singularity.Arc.CurveSetting.isUnit_det_map_taylorK'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): the Taylor matrix of a lower triangular matrix over K'' with nonzero diagonal in P0 is invertible.'
+    - name: Singularity.Arc.GenericFrameSetting.twistMatrix
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): the twist matrix sigma(h(T(A))) T(A)^-1 of a matrix A over K'', for an automorphism h of P and a family sigma of series in the base variables.'
+    - name: Singularity.Arc.GenericFrameSetting.constantCoeff_twistMatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): for a family sigma without constant terms, the constant term of the twist matrix of A is h(A) A^-1 over P.'
+    - name: Singularity.Arc.GenericFrameSetting.isUnitBounded_twistMatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): the twist matrix of a lower triangular matrix over K'' with nonzero diagonal in P0 has bounded entries, for an isometry h and an automorphism sigma of the closed unit polydisc.'
+    - name: Singularity.Arc.GenericFrameSetting.subst_map_taylor_flagVec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): moving the Taylor series of the flag vectors of A by h and substituting tau multiplies them by the twist matrix of A in the base series.'
+    - name: Singularity.Arc.GenericFrameSetting.twistMatrix_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-3): Lemma TW. For orthonormal flag vectors, the twist matrix is lower triangular with constant diagonal h(A_aa) / A_aa, has bounded entries of sup norm at most 1, and carries the Taylor series of the flag vectors to their twists.'
+    - name: Singularity.Arc.valuation_sub_inv_mulVec_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-4): a perturbed inverse: for a matrix Theta with integral entries and determinant of absolute value 1, a matrix theta within c of Theta entrywise and theta X = Y with X integral, X and Theta^-1 Y differ by at most c entrywise.'
+    - name: Singularity.Arc.CurveSetting.exists_displacement_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-4): the displacement x(u) - u of a point bounded and close to the inclusion lies in a closed polydisc of radius less than 1.'
+    - name: Singularity.Arc.GenericFrameSetting.sum_mul_eq_of_hasValueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-4): if theta is the value of the twist matrix at the displacement of a transport x'' of x, then sum_b theta_ab x''(y_b) = h(x(y_a)) for the flag vectors y.'
+    - name: Singularity.Arc.GenericFrameSetting.hasValueAt_twistMatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-4): the twist at points: h(x(y_a)) is the value of sum_b Theta_ab x''(y_b) at the displacement of a transport x'' of x.'
+    - name: Singularity.Arc.GenericFrameSetting.residueRigidity
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue rigidity (C4-4): residue rigidity holds for every generic frame setting: Theta = h(A) A^-1 and its inverse are integral, and the values of a transport at orthonormal flag vectors are congruent to Theta^-1 h(x(y)) modulo the maximal ideal.'
+    - name: Singularity.Charts.pointFun
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-i). A point P of a subfield L of the Hahn field, a ring hom from L, as a function on the Hahn field that is zero off L, the shape that Moves takes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PointNear
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-i). The point P'' of L is ϑ-near the point P: |P''(f) - P(f)| ≤ ϑ |P(f)| for every f in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.LetterMoves
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-i). The letter g sends the point P of L to the point P'' and fixes the tuple a, through Moves. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeffEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-i). The coefficientwise action of an automorphism σ of κ on the Hahn field over κ, as a ring automorphism, with inverse the action of σ⁻¹. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeffEquiv_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-i). The coefficient of coeffEquiv σ x at r is σ applied to the coefficient of x at r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoeffBase
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-i). A coefficient base of (L, a): an algebraically closed subfield κ₀ of κ that contains every coefficient of every element of L and of every a_i, with κ of infinite transcendence degree over κ₀. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isRingPBasis_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-2: over a perfect field of characteristic p the variables are a p-basis of the power series ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsAbsolutePBasis.add_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-2: a p-basis of a field stays a p-basis after adding p-th powers to its members. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isAbsolutePBasis_C_add_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-2: over a perfect field of characteristic p the elements c_i + X_i are a p-basis of the fraction field of the power series ring, for every c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.relRank
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c2b). The rank of the least support of y over a set A, with values in ℕ∞.'
+    - name: Singularity.Dimension.mem_typeOrbit_of_indepOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c2b). Two elements of one type orbit over a flat A of finite rank whose least supports are independent of B over A lie in one type orbit over A ∪ B; exists_mem_typeOrbit_indepOver gives such elements. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.relRank_mul_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c2b). For a group with a distributive action, a factor whose least support lies in the closure of B does not change the relative rank over B; leastSupport_mul_subset bounds the least support of a product. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStartFamily
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). The start family φ of a formal flow F of L: isometric automorphisms φ s of the Hahn field that realize F at s on the ring of a chart when |s| ≤ r(F), fix u, a and T, and are graded trivial on Hens(L(u)(a)) when |s| ≤ r(F); at s₀ it is a generic flow with a group law over (L(u), a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.withStart
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). The start datum D₁ of a datum D: three new variables u join T, the flows are g₁, the model is A[u], and there are no translations. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStartData
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). The output of Θ1 for a datum D: a formal flow F of positive radius; new variables u, Gauss over K(a) with radii r(F), c, c, where 0 < c < 1 and no positive power of c is an integer power of r(F); the start family at u₀ a₀; a flat start datum D₁ of corank at most that of D, whose flows include φ(u₀ a₀) and extensions of the flows of D fixing u; and a coefficient base. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.StartFamilyStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Θ1 as a statement: every flat datum with no translations and positive corank has start data. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.StartReductionStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). The Θ1 reduction as a statement: a flat solution of the start datum D₁ gives a flat solution of D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsTwistSystem
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). A twist system in 2e variables: additive p-polynomials with coefficients in E, whose linear part is the identity in the second half of the variables and has a determinant of absolute value 1 in the first half. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNormalActionθ
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Lemma L1 in the correspondence form: an action Θ with inverse Θi on the points of L by e parameters, up to ϑ-nearness, near the identity at 0, fixing k, graded trivial on the unit polydisc, with values in the closure of L(a)(s), fixing a semi-invariant w, and normalized by every letter along the zeros of a twist system; equivariance and graded triviality are for automorphisms that fix a, and every a-compatible point is moved (item Θ0-ii, the a-compatible amendment). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.NormalActionStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Θ2 as a statement: start data give a normal action on the points of the field of the start datum, with its flows as letters, the semi-invariant u₁ / u₂, and the start family as the first coordinate of the action at s / u₀. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_radius_avoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, the window). For every r, some c in (0, 1) has c ^ n ≠ r ^ m for all n > 0 and integers m: the bad values form a countable set and (0, 1) is not countable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_pow_mul_pow_mem_Ioo
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, the window). For 0 < r, c < 1 with no positive power of c an integer power of r, every interval (ρ′, 1) contains some r ^ m c ^ n with integers m, n: the logarithms generate a dense subgroup of the reals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStartData.window
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, the window). The window: for start data of a datum D and ρ′ < 1, the field of the start datum has an element ν = u₀ ^ m u₁ ^ n with ρ′ < |ν| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.orbitSubgroup
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c3). The subgroup generated by the quotients x * y⁻¹ of elements x, y of the type orbit of g over A.'
+    - name: Singularity.Dimension.dim
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c3). The dimension of a subgroup H: the least over flats A of finite rank of the largest relative rank over A of an element of H, with values in ℕ∞; IsGenericOver A H x says that x is in H and has relative rank dim H over A.'
+    - name: Singularity.Dimension.dim_orbitSubgroup_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c3). The dimension of the orbit subgroup of g over a flat A of finite rank is the largest relative rank of its elements over any B ⊇ A of finite rank; dim_orbitSubgroup_le bounds it by the support bound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.mul_mem_typeOrbit_of_indepOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c3). If x has the largest relative rank of the orbit subgroup over A, also over B ⊇ A, and its least support is independent over B of that of h, then h * x lies in the type orbit of x over B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.exists_smul_mem_orbitSubgroup_of_indepOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c3). Each element h of the orbit subgroup of g over A has a set D of finite rank such that every element fixing A that makes D independent of B ⊇ A moves h into the orbit subgroup over B of a copy of g independent of B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.resMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1a: the map of residue fields of a ring map of valued fields keeping absolute values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.resMap_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1a: the residue map takes the residue of x to the residue of its image. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1a: the reduction of a power series, the series of the residues of its coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1a: the reduction is additive on series with integral coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1a: the reduction is multiplicative on series with integral coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1a: the reduction commutes with substitutions of series with integral coefficients and no constant terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1a: the reduction commutes with isometries of the large field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsACompatible
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, the a-compatible amendment). A point P of L is a-compatible when it is the restriction to L of an isometric automorphism of the Hahn field that fixes every a_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsConnectedSubgroup
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A connected subgroup: the orbit subgroup of some element over a flat of finite rank.'
+    - name: Singularity.Dimension.IsConnectedSubgroup.exists_isGenericOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A connected subgroup has a flat A of finite rank such that it has a generic element over every flat B ⊇ A of finite rank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsGenericOver.mem_typeOrbit
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). Two generic elements over B of the orbit subgroup over A ⊆ B lie in one type orbit over B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsGenericOver.orbitSubgroup_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A generic element over B of the orbit subgroup over A ⊆ B has that same subgroup as its orbit subgroup over B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.exists_eq_mul_inv_isGenericOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). Every element of the orbit subgroup over A is y * z⁻¹ for two generic elements y, z over B ⊇ A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.orbitSubgroup_eq_of_indepOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A copy g′ of g over A whose least support is independent of B ⊇ A has the same orbit subgroup over B as g over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.dim_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). The dimension is monotone on connected subgroups. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.eq_of_le_of_dim_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A connected subgroup of a connected subgroup H whose dimension is at least that of H equals H. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.dim_lt_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). The dimension is strictly monotone on connected subgroups. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.exists_minimal_isConnectedSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A nonempty family of connected subgroups has a minimal element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.exists_maximal_isConnectedSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A nonempty family of connected subgroups has a maximal element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.IsConnectedSubgroup.eq_bot_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ2c, c4). A finite connected subgroup is trivial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussTwist
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the residue of the twist f to sigma(h(f)), a ring automorphism of the power series over the residue field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussTwist_gaussReduce
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the residue of the twist reduces sigma(h(f)) to the twist of the reduction of f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.constantCoeff_gaussTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the constant term of the residue of the twist is moved by the residue map of h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussTaylor
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the residue of a Taylor map, a ring map from the residue field of a subfield to power series over the residue field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.constantCoeff_gaussTaylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the constant term of the residue of a Taylor map is the residue inclusion. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.CurveSetting.gaussTaylorK'
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the residue of the Taylor map of K'' of a curve setting, on the residue field of any subfield equal to K''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.CurveSetting.gaussTaylorK'_res_u
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the residue of the Taylor map of K'' sends the residue of u_i to its residue plus X_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.CurveSetting.perfectRing_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-1b: the residue field of the large field of a curve setting is perfect. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.coeffKernel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3a: the polynomials over a field with support in a finite set B whose coefficients are killed by a coefficient matrix c, that is with sum over beta in B of G_beta c_beta,s = 0 for every s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.mem_spanMap_coeffKernel
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3a: the kernel of a coefficient matrix extends by scalars: a polynomial over a larger ring R with support in B whose coefficients are killed by the image of c lies in the R-span of the image of the kernel over the field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b: the reduction of a finite sum of series with integral coefficients is the sum of the reductions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b: a series with integral coefficients and sup norm below 1 reduces to 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.CurveSetting.gaussTaylorK'_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b: the residue T1 of the Taylor map of K'' at the residue of an integral element x is the reduction of the Taylor series of x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.prod_pow_mem_span_eta
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b: products of powers of elements of the K''-span of eta(K) lie in that span. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.exists_orthonormal_coords
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b: finitely many elements of the K''-span of eta(K) of absolute value at most 1 lie in the K''-span of one family z of the ring of the curve, orthonormal over K'', with |z_s| <= 1 and coordinates of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.flagVec_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b: the flag vectors of an orthonormal flag frame of a tangent setting with field K'' lie in the K''-span of eta(K). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.mem_spanMap_reducedRelations
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b, steps 1 to 3 of Lemma RS: a polynomial Q of degree at most N in the flag variables with series coefficients that have integral coefficients, whose value sum_beta base(Q_beta) taylor(y^beta) has sup norm below 1, reduces into the span of the image of the reduced relations of the frame under the residue T1 of the Taylor map of K''. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.RealizesChart
       kind: definition
       status: proved
