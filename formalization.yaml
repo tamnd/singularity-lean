@@ -12166,15 +12166,15 @@ status:
     - name: Singularity.LinkFrame.isInvariant_compositeIdeal_blowupFrameOf
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432, checklist item PC.10h (P6, Question 11.4.9, node SG0V10110Y). For an invariant ideal J' of the frame A_Y on the normalized blowup f along a stable ideal J, the ideal K_d = f_*((J O_Y)^d J') of Proposition 6.1.7 is an invariant ideal of A for every d. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432, checklist item PC.10h (P6, Question 11.4.9, node SG0V10110Y). For an invariant ideal J'' of the frame A_Y on the normalized blowup f along a stable ideal J, the ideal K_d = f_*((J O_Y)^d J'') of Proposition 6.1.7 is an invariant ideal of A for every d. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.isStable_compositeIdeal_blowupFrameOf
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432, checklist item PC.10h (P6, Question 11.4.9, node SG0V10110Y). For a stable ideal J' of the frame A_Y on the normalized blowup f along a stable ideal J of a link frame A whose flows are all integral, the ideal K_d = f_*((J O_Y)^d J') is a stable ideal of A for every large d, for any graded chart cover. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432, checklist item PC.10h (P6, Question 11.4.9, node SG0V10110Y). For a stable ideal J'' of the frame A_Y on the normalized blowup f along a stable ideal J of a link frame A whose flows are all integral, the ideal K_d = f_*((J O_Y)^d J'') is a stable ideal of A for every large d, for any graded chart cover. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.isStable_compositeIdeal
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432, checklist item PC.10h (P6, Question 11.4.9, node SG0V10110Y). For a stable ideal J' of the frame blowupFrame on the normalized blowup f along a stable ideal J of a link frame A whose flows are all integral, the ideal K_d = f_*((J O_Y)^d J') is a stable ideal of A for every large d. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432, checklist item PC.10h (P6, Question 11.4.9, node SG0V10110Y). For a stable ideal J'' of the frame blowupFrame on the normalized blowup f along a stable ideal J of a link frame A whose flows are all integral, the ideal K_d = f_*((J O_Y)^d J'') is a stable ideal of A for every large d. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.BethPoint.eq_of_forall_mem_basicOpen_iff
       kind: theorem
       status: proved
