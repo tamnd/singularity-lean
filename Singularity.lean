@@ -110,6 +110,7 @@ import Singularity.Frames.GradedDenominator
 import Singularity.Frames.PreScale
 import Singularity.Frames.MaximalExtension
 import Singularity.Frames.BoundaryComponentStable
+import Singularity.Frames.BoundaryBlowup
 import Singularity.Frames.MaximalExtensionControl
 import Singularity.Frames.BlowupFrameGraded
 import Singularity.Frames.BlowupTwist
