@@ -150,7 +150,8 @@ theorem valuation_coeff_le_of_rootArc (hA : A' ≤ A0) {ρ : ℝ≥0}
     (x : A') {m : ℕ} (hm : 0 < m) : w (PowerSeries.coeff m (φ x)) ≤ ρ * w x := by
   have := h ⟨x, hA x.2⟩ (p ^ N * m)
     (Nat.mul_pos (pow_pos (expChar_pos Q p) N) hm)
-  rwa [coeff_rootArc_mul ⟨x, hA x.2⟩ x.2] at this
+  rw [coeff_rootArc_mul (φ := φ) (hq := hq) (⟨x, hA x.2⟩ : A0) x.2] at this
+  exact this
 
 end Root
 
