@@ -140,7 +140,7 @@ omit [IsDomain R] in
 forces `w = 0` for `w ∈ V.baseChange L`. -/
 theorem mul_pow_mem_baseChange_eq_zero (V : Submodule κ R) {y : R} {n : ℕ}
     (h : ∀ w ∈ V, w * y ^ n ∈ V → w = 0) (L : Type*) [CommRing L] [Algebra κ L] :
-    ∀ w ∈ V.baseChange L, ((1 : L) ⊗ₜ[κ] y ^ n) * w ∈ V.baseChange L → w = 0 := by
+    ∀ w ∈ V.baseChange L, ((1 : L) ⊗ₜ[κ] (y ^ n)) * w ∈ V.baseChange L → w = 0 := by
   let f : V →ₗ[κ] R ⧸ V := V.mkQ ∘ₗ (LinearMap.mulRight κ (y ^ n)).comp V.subtype
   have hf : Function.Injective f := by
     rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
@@ -165,7 +165,7 @@ theorem mul_pow_mem_baseChange_eq_zero (V : Submodule κ R) {y : R} {n : ℕ}
 theorem exists_forall_mul_pow_mem_baseChange_eq_zero (V : Submodule κ R) [FiniteDimensional κ V]
     {y : R} (hy : Transcendental κ y) :
     ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ (L : Type v) [CommRing L] [Algebra κ L],
-      ∀ w ∈ V.baseChange L, ((1 : L) ⊗ₜ[κ] y ^ n) * w ∈ V.baseChange L → w = 0 := by
+      ∀ w ∈ V.baseChange L, ((1 : L) ⊗ₜ[κ] (y ^ n)) * w ∈ V.baseChange L → w = 0 := by
   obtain ⟨n₀, hn₀⟩ := exists_forall_mul_pow_mem_eq_zero V hy
   exact ⟨n₀, fun n hn L _ _ => mul_pow_mem_baseChange_eq_zero V (hn₀ n hn) L⟩
 
@@ -174,7 +174,7 @@ theorem exists_forall_mul_pow_mem_baseChange_eq_zero (V : Submodule κ R) [Finit
 theorem exists_forall_mul_pow_prime_pow_mem_baseChange_eq_zero (V : Submodule κ R)
     [FiniteDimensional κ V] {y : R} (hy : Transcendental κ y) {p : ℕ} (hp : 1 < p) :
     ∃ e₀ : ℕ, ∀ e ≥ e₀, ∀ (L : Type v) [CommRing L] [Algebra κ L],
-      ∀ w ∈ V.baseChange L, ((1 : L) ⊗ₜ[κ] y ^ p ^ e) * w ∈ V.baseChange L → w = 0 := by
+      ∀ w ∈ V.baseChange L, ((1 : L) ⊗ₜ[κ] (y ^ p ^ e)) * w ∈ V.baseChange L → w = 0 := by
   obtain ⟨n₀, hn₀⟩ := exists_forall_mul_pow_mem_baseChange_eq_zero.{v} V hy
   refine ⟨n₀, fun e he => hn₀ _ ?_⟩
   exact (Nat.lt_pow_self hp).le.trans (Nat.pow_le_pow_right (by omega) he)
