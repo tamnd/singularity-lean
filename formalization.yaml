@@ -109466,6 +109466,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the flows from a good coordinate, moved back from the image of K in the large field). If sigma carries v to v'', theta'' is an approximate flow for v'' with |theta''_m g| Lambda^m tending to 0, fixes the image of k and is polynomial on the image of a separating transcendence basis of K over k, then (K, v) has a separating flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.hasSeparatingFlow_of_hasGoodCoordinate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the flows from a good coordinate). Over a perfect field k of characteristic p, a good coordinate of (K, v) gives a separating flow: the tame translation of eta y over the closure of the algebraic closure of eta(M) on the image of K (Theorem 19.2.6), moved back to K, with the separating transcendence basis {y} and S, S in M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.flowOfGoodCoordinate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the flows from a good coordinate). FlowOfGoodCoordinate holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.flowOfNotWound_of_noGood
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the flows from a good coordinate). FlowOfNotWoundNoGood gives FlowOfNotWound (item F41), through flowOfNotWound_of_split and flowOfGoodCoordinate. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.lineSubst
       kind: definition
       status: proved
