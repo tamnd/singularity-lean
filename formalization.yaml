@@ -9480,6 +9480,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). The standing hypotheses of the proof as a wrapper around a statement P k κ p: P holds for every ground field k perfect of characteristic p and every algebraically closed κ over k with trdeg_k κ larger than aleph_0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.StandingHypotheses₁
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). The standing hypotheses with the cardinality bound: StandingHypotheses with the extra assumption that trdeg_k κ is larger than the cardinality of k, as in Statement C-flat (StableChartFlatWith). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.StandingHypotheses.toStandingHypotheses₁
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). A statement under StandingHypotheses also holds under StandingHypotheses₁. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Bridge.IsometricFamily
       kind: structure
       status: proved
