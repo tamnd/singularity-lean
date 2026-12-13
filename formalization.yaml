@@ -117791,6 +117791,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-1): (TP4) every point a of the open unit polydisc is the translation part of a pair whose pullback fixes the base map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.pairPullback_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-3): if the pullback by a translation pair (g, c) of each member Z_m of an integral family without constant terms is a series t_m(Z), the pullback of every bounded series h(Z) is the series of t composed with the inverse of g applied to h, evaluated at Z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasIntegralCoeffs_of_pairPullback_eq_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-3): if the pullback by a translation pair of each member of the composite Z of an admissible tower is a bounded series u_m(Z), then u has integral coefficients and constant terms of absolute value below 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_isUnitPolydiscAutomorphism_of_pairPullback
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-3): (L) if the pullbacks by a translation pair (g, c) and by its inverse pair send each member Z_m of the composite of an admissible tower to a series in Z, there is a unit polydisc automorphism tau with Z_m(X + c) = tau_m(g(Z)), the level clause of PreservesTower. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_pairPullback_eq_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, finite orbits of the flat tower (TFO-3): (TOP) for flat level data, the pullback by a translation pair that fixes the base map sends each quotient coordinate W_m to a series t_m(W) with t_m bounded. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.RealizesChart
       kind: definition
       status: proved
