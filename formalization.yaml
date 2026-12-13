@@ -114853,3 +114853,63 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19a), Hartogs preservation of a subring by a flow: If the intersection of xi and z[1/p] lies in z, every f in z has a boundary section b in S with f b in S, the coefficients of tau(f) lie in z[1/p] for f in S, and tau preserves xi and maps boundary sections to unit multiples over xi, then tau preserves z and maps boundary sections to unit multiples over z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeff_rename_inl
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The coefficient of X^a Y^b in a series in the first block of variables alone is its coefficient of X^a if b = 0, and 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeff_rename_inr
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The coefficient of X^a Y^b in a series in the second block of variables alone is its coefficient of Y^b if a = 0, and 0 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.sumFlatten_C_eq_rename
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: Flattening a constant series in Y is renaming its variables into the second block. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.extendCoeffwise_C_eq_rename
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The coefficientwise extension of theta sends a constant c to theta(c) in the second block of variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.extendCoeffwise_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The coefficientwise extension of theta fixes the variables of the first block. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.doubleExpand
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The double expansion of alpha then phi: apply alpha, then phi to each coefficient, a k-algebra map K to K[[Y, X]]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.doubleExpand_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The double expansion is the coefficientwise extension of phi applied to alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.constantCoeff_doubleExpand
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The double expansion of two flows with constant term the identity has constant term the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.substFamily
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The substitution that sends X_i to g_i and keeps Y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.subst_substFamily_rename
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: Substituting into a series in Y alone keeps it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.commuteSubst
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The series g_i = (A_1(x_i) - alpha(x_i)) alpha(w_i)^(-1), read in K[[Y, X]], that carries the double expansion of phi then alpha to that of alpha then phi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.constantCoeff_commuteSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The series g_i has constant term 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.doubleExpand_eq_subst_commuteSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: If K is separable algebraic over k(x, v), phi(x_i) = x_i + w_i X_i with w_i nonzero, and phi and alpha fix every v_j, then the double expansion of alpha then phi is that of phi then alpha with g_i substituted for X_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_commuteSubst_of_X_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The series g_i has no terms in Y alone. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_commuteSubst_of_Y_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19c), commuting two flows by a substitution: The terms of g_i in X alone are those of X_i. Axioms: propext, Classical.choice, Quot.sound.'

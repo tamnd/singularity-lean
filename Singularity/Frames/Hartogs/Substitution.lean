@@ -78,10 +78,12 @@ theorem sumFlatten_C_eq_rename (F : MvPowerSeries τ R) :
   rw [coeff_sumFlatten, AddEquiv.apply_symm_apply, coeff_rename_inr, coeff_C]
   split_ifs <;> simp
 
-theorem extendCoeffwise_C (θ : R →+* MvPowerSeries τ R) (c : R) :
+/-- Applying `θ` coefficientwise to a constant `c` gives `θ c` renamed into the second block. -/
+theorem extendCoeffwise_C_eq_rename (θ : R →+* MvPowerSeries τ R) (c : R) :
     extendCoeffwise θ (C c : MvPowerSeries σ R) = rename (Function.Embedding.inr : τ ↪ σ ⊕ τ) (θ c) := by
   rw [extendCoeffwise, RingHom.comp_apply, map_C, sumFlatten_C_eq_rename]
 
+/-- Applying `θ` coefficientwise to a variable gives the same variable in the first block. -/
 theorem extendCoeffwise_X (θ : R →+* MvPowerSeries τ R) (i : σ) :
     extendCoeffwise θ (X i : MvPowerSeries σ R) = X (Sum.inl i) := by
   rw [extendCoeffwise, RingHom.comp_apply, map_X, sumFlatten_X]
@@ -158,7 +160,7 @@ theorem doubleExpand_eq_subst_commuteSubst [Finite σX] [Finite σY]
   have ht : ∀ t, doubleExpand α φ (Sum.elim x v t) = g (Sum.elim x v t) := by
     rintro (i | j)
     · rw [Sum.elim_inl, hg, AlgHom.comp_apply, AlgHom.restrictScalars_apply, coe_substAlgHom,
-        doubleExpand_apply φ α, hφx, map_add, map_mul, extendCoeffwise_C, extendCoeffwise_C,
+        doubleExpand_apply φ α, hφx, map_add, map_mul, extendCoeffwise_C_eq_rename, extendCoeffwise_C_eq_rename,
         extendCoeffwise_X, subst_add hs, subst_mul hs, subst_substFamily_rename _ hs,
         subst_substFamily_rename _ hs, subst_X hs, substFamily, Sum.elim_inl, RingHom.coe_coe,
         commuteSubst]
@@ -168,7 +170,7 @@ theorem doubleExpand_eq_subst_commuteSubst [Finite σX] [Finite σY]
       linear_combination (rename (Function.Embedding.inl : σY ↪ σY ⊕ σX) (α (x i)) -
         doubleExpand α φ (x i)) * hV
     · simp only [Sum.elim_inr, hg, AlgHom.comp_apply, AlgHom.restrictScalars_apply,
-        coe_substAlgHom, doubleExpand_apply, hαv, hφv, extendCoeffwise_C, RingHom.coe_coe,
+        coe_substAlgHom, doubleExpand_apply, hαv, hφv, extendCoeffwise_C_eq_rename, RingHom.coe_coe,
         rename_C, subst_C]
   have := DFunLike.congr_fun (Polydisc.algHom_ext_of_isSeparable (Sum.elim x v) _ _ h0 ht) f
   rwa [hg, AlgHom.comp_apply, AlgHom.restrictScalars_apply, coe_substAlgHom] at this
