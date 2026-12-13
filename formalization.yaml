@@ -112945,6 +112945,94 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-a). The identity principle: over a normal domain A and a prime I, if a polynomial q vanishes at a solution of a Hensel system over one injective admissible point, then it vanishes at every solution over every admissible point. No uniqueness of solutions is needed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). A polynomial over a point φ with |φ| ≤ 1 maps the closed unit polydisc into the closed unit ball. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). A polynomial over a point φ with |φ| ≤ 1 maps two points of the closed unit polydisc at distance < 1 to two values at distance < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_coe_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). An element of 𝒪 has absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_newton_step_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). One Newton step in 𝒪: from x with |P(x)| < 1 and |P''(x)| = 1 to y with |P(y)| ≤ |P(x)|², |P''(y)| = 1 and |y - x| ≤ |P(x)|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_root_of_absVal_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The lemma of Hensel in Ω: a polynomial P over 𝒪 with |P(a)| < 1 and |P''(a)| = 1 has a root ϑ in 𝒪 with |ϑ - a| ≤ |P(a)|, so |ϑ - a| < 1. The Newton points converge by spherical completeness of Ω. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ballIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The ideal of the open unit ball {x ∈ B : |x| < 1} of a subring B of 𝒪.'
+    - name: Singularity.Charts.mem_ballIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Membership in the ideal of the open unit ball. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isPrime_ballIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The ideal of the open unit ball of a subring of 𝒪 is prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isAdmissiblePoint_subtype
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The inclusion of a subring of 𝒪 is admissible for its ideal of the open unit ball. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isAdmissiblePoint_ballIdeal_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The admissible points for the ideal of the open unit ball are the local contractions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.append_comp_castAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Fin.append y z restricted to the first block is y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.append_comp_natAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Fin.append y z restricted to the second block is z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.pderiv_natAdd_rename_castAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The partial derivative in a new variable of a polynomial in the old variables is 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.jacobianDet_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The Jacobian determinant of a block lower triangular square system (G(Y), H(Y, Z)) is J(G) times det(∂H/∂Z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.empty
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The Hensel system with no variables.'
+    - name: Singularity.Charts.HenselSystem.extend
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The extension of a Hensel system by new variables Z and new equations H(Y, Z) with a root modulo I at which det(∂H/∂Z) is a unit modulo I.'
+    - name: Singularity.Charts.HenselSystem.isSolution_extend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The solutions of an extended system are the solutions of the old system together with solutions of the new equations near the new part of the root modulo I. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.append
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Two Hensel systems side by side.'
+    - name: Singularity.Charts.HenselSystem.isSolution_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). The solutions of two systems side by side are the pairs of solutions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.apply_aeval_eq_eval₂
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). A ring hom π applied to a value of a polynomial is the value of the polynomial over π at the image point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.absVal_le_one_of_isSolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). A solution over an admissible point lies in the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.exists_isSolution_extend_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ3, patch base part II-b). Over an admissible point, a solution of a Hensel system extends to a solution of the system extended by one equation in one new variable, by the lemma of Hensel in Ω. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Dimension.leastSupport
       kind: definition
       status: proved
