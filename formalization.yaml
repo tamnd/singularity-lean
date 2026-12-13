@@ -112672,7 +112672,7 @@ status:
     - name: Singularity.Charts.IsStartData
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii a). The output of Θ1 for a datum D: a formal flow F of positive radius; new variables u, Gauss over K(a) with radii r(F), c, c, where 0 < c < 1 and no positive power of c is an integer power of r(F); the start family at u₀ a₀; a flat start datum D₁ of corank at most that of D, whose flows include φ(u₀ a₀) and extensions of the flows of D fixing u; and a coefficient base. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). The output of Θ1 for a datum D: a formal flow F of positive radius; new variables u, Gauss over K(a) with radii r(F), c, c, where 0 < c < 1 and no positive power of c is an integer power of r(F); the start family at u₀ a₀; a flat start datum D₁ of corank at most that of D, whose flows include φ(u₀ a₀) and extensions of the flows of D fixing u; and a coefficient base; F is the translation along a non-monomial coordinate of a regular local chart, with the additive law (item Θ0-ii, the start-flow amendment); the chart of the start family is a regular local chart of K, and the radius of F is below its cap (item Θ0-ii, the axis amendment). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.StartFamilyStep
       kind: definition
       status: proved
@@ -112688,7 +112688,7 @@ status:
     - name: Singularity.Charts.IsNormalActionθ
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Lemma L1 in the correspondence form: an action Θ with inverse Θi on the points of L by e parameters, up to ϑ-nearness, near the identity at 0, fixing k, graded trivial on the unit polydisc, with values in the closure of L(a)(s), fixing a semi-invariant w, and normalized by every letter along the zeros of a twist system; equivariance and graded triviality are for automorphisms that fix a, and every a-compatible point is moved (item Θ0-ii, the a-compatible amendment). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Lemma L1 in the correspondence form: an action Θ with inverse Θi on the points of L by e parameters, up to ϑ-nearness, near the identity at 0, fixing k, graded trivial on the unit polydisc, with values in the closure of L(a)(s), fixing a semi-invariant w, and normalized by every letter along the zeros of a twist system; equivariance and graded triviality are for automorphisms that fix a, and every a-compatible point is moved (item Θ0-ii, the a-compatible amendment); nearby parameters, near identity flows and letters move each non-zero value by less than its absolute value (item Θ0-ii, the strict-closeness amendment). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.NormalActionStep
       kind: definition
       status: proved
