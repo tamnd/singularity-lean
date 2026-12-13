@@ -120239,6 +120239,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, track T-B (descent of a frame from an immediate extension), step B1: the last step of the descent of a frame: if N is lower triangular over K with the diagonal of M and h is lower unitriangular over K with M N^-1 h within less than 1 of the identity, then h^-1 N is lower triangular over K with the diagonal of M at distance at most 1 from M. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.valuation_det_le_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): a determinant with entries of absolute value at most R ≥ 1 has absolute value at most R ^ m.'
+    - name: Singularity.Wound.IsLowerUnitriangular.valuation_inv_apply_le_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the inverse of a lower unitriangular matrix with entries of absolute value at most R ≥ 1 has entries of absolute value at most R ^ m, since it is the adjugate.'
+    - name: Singularity.Wound.mulVec_update_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): changing a vector at one place changes its image under a matrix by the column times the change.'
+    - name: Singularity.Wound.exists_column_mulVec_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): one column of a limit frame: for lower unitriangular L n with L n (L n'')⁻¹ bounded by ρ n for n ≤ n'', a spherically complete field has a column y with the rows of L n y bounded by powers of ρ n, chosen row by row from nested balls.'
+    - name: Singularity.Wound.exists_limitFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the input ExistsLimitFrame: in a spherically complete field a sequence of lower triangular matrices with a fixed nonzero diagonal, Cauchy for the normalized distance with bounds decreasing to 1, has a limit with the same diagonal.'
     - name: Singularity.LinkFrame.IsIntegralFlow.blowupFieldEquiv_coeff_rescale_flow_mem
       kind: theorem
       status: proved
