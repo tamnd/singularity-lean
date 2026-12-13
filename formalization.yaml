@@ -112465,3 +112465,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-3b, steps 1 to 3 of Lemma RS: a polynomial Q of degree at most N in the flag variables with series coefficients that have integral coefficients, whose value sum_beta base(Q_beta) taylor(y^beta) has sup norm below 1, reduces into the span of the image of the reduced relations of the frame under the residue T1 of the Taylor map of K''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.subst_aut
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6c1) of the plan for the proof of Statement F. Over a spherically complete field, an automorphism V of the closed unit polydisc fixing the origin can be absorbed into the last step of an Artin-Schreier tower W: W(V) is again a tower of the same height. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.IsInvariantTower
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6c1) of the plan for the proof of Statement F. A stage of the quotient by the deck transformations: the bounded series fixed by a set H of families are the bounded series in an Artin-Schreier tower W, with the same sup norm; every deck transformation descends to the coordinates W, so H is normal; and over every big extension two points have the same value under W exactly when they lie in the same H-orbit.'
+    - name: Singularity.Model.PowerSeriesModel.isInvariantTower_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6c1) of the plan for the proof of Statement F. The first stage of the quotient by the deck transformations: the identity family alone, with the tower X of height 0. The axioms are propext, Classical.choice and Quot.sound.'
