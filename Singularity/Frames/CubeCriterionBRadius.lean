@@ -62,6 +62,8 @@ theorem pos_of_le_radical_span {A : Type*} [CommRing A] [IsNoetherianRing A]
 
 end CriterionB
 
+section StalkData
+
 variable {W W' : Scheme.{u}}
 
 /-- `IsNormalizedBlowup.exists_stalk_data` packaged: the stalk of `𝔞` at `ρ(x')` has finitely many generators `z`, the map of stalks is injective, and there are stalk data for `z`. -/
@@ -80,6 +82,8 @@ theorem IsNormalizedBlowup.exists_stalkData [IsIntegral W] [IsNoetherian W]
     (IsNoetherian.noetherian (stalkIdeal 𝔞 (ρ x')))
   obtain ⟨j, -, hinj, w, h1, h2, h3⟩ := hρ.exists_stalk_data hN hW h𝔞 x' z hz.symm
   exact ⟨k, z, hz.symm, hinj, ⟨⟨j, w, h1, h2, h3⟩⟩⟩
+
+end StalkData
 
 variable {X Y : Scheme.{u}}
 
@@ -176,6 +180,7 @@ theorem taylorRadiusAt_of_movesVisibly (p : ℕ) [IsIntegral X] [IsNoetherian X]
     fun d => by simpa only [one_mul] using coeff_mem_span_mono hτ 1 ⟨a₀, h₀.1⟩ d
   have hvis' : CriterionB.MovesVisibly ψ {m | ∃ (n : ℕ) (a : YW.presheaf.stalk wW.centre),
       algebraMap _ _ (CΞ.mono ⟨a₀, h₀.1⟩) ^ n = a * m} := by
+    unfold CriterionB.MovesVisibly at hvis ⊢
     obtain ⟨d, hd, hu | ⟨m, hm, c, hc, hcm⟩⟩ := hvis
     · exact ⟨d, hd, .inl hu⟩
     refine ⟨d, hd, .inr ⟨m, ?_, c, hc, hcm⟩⟩
