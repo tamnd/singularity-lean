@@ -6775,6 +6775,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): over a separably closed kappa of exponential characteristic p, for J of bounded total degree with a lower unitriangular curve other than 1 stabilizing J, the level data exist, with G1 and G2 over every separable map (step C1-8 of the canonical subgroup).'
+    - name: Singularity.Wound.IsBand.lowerTriangular_mul_mul_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for lower triangular A and B and a band N of width r, the entry of A N B on the r-th subdiagonal is A_aa N_al B_ll.'
+    - name: Singularity.Wound.HasLevel.conj_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): conjugation B g A with B A = 1 by lower triangular matrices scales the r-th subdiagonal of a matrix g of level r at least 1 by the diagonal entries.'
+    - name: Singularity.Wound.Carries.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a change of coefficients preserves the carrying of the image of J under T2 to its image under T1.'
+    - name: Singularity.Wound.CurveLevel.ne_of_eq_add_r
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a position on the r-th subdiagonal of the level data is off the diagonal.'
+    - name: Singularity.Wound.CurveLevel.one_le_d
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the degree d of the level data is at least 1.'
+    - name: Singularity.Wound.CurveLevel.IsBounded
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a curve over T bounded by the level data: it stabilizes the image of J, is 1 at t = 0, has level r, and its r-th subdiagonal has degree at most d.'
+    - name: Singularity.Wound.CurveLevel.isBounded_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the curve 1 is bounded by the level data.'
+    - name: Singularity.Wound.CurveLevel.IsBounded.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): bounded curves are closed under products.'
+    - name: Singularity.Wound.CurveLevel.IsBounded.inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for J of bounded total degree, bounded curves are closed under inverses.'
+    - name: Singularity.Wound.CurveLevel.IsBounded.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): a field map i carries bounded curves over T to bounded curves over i composed with T.'
+    - name: Singularity.Wound.CurveLevel.IsBounded.conj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): for J of bounded total degree, conjugation by a lower triangular matrix with nonzero diagonal carrying the image of J under T2 to its image under T1 takes bounded curves over T2 to bounded curves over T1.'
+    - name: Singularity.Wound.CurveLevel.IsBounded.rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9): the rescaling t to rho t keeps a curve bounded.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
