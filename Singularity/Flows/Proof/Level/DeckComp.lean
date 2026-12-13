@@ -24,6 +24,8 @@ transformations of a power series model is a deck transformation
 * `Singularity.Polydisc.comp_finsuppProd`: `(δ'^x) ∘ δ = (δ' ∘ δ)^x`.
 * `Singularity.Polydisc.comp_compFamily`: `f ∘ (δ' ∘ δ) = (f ∘ δ') ∘ δ`.
 * `Finsupp.exists_eq_single_of_degree_eq_one`: an exponent of degree `1` is a variable.
+* `Singularity.Polydisc.valuation_det_linear_compFamily_sub_lt`: the determinant of the linear
+  part of `δ' ∘ δ` is close to `det L(δ') det L(δ)`.
 * `Singularity.Polydisc.IsUnitPolydiscAutomorphism.compFamily`: automorphisms of the closed unit
   polydisc compose.
 * `Singularity.Model.PowerSeriesModel.IsDeckTransformation.compFamily`: deck transformations
@@ -131,6 +133,61 @@ theorem comp_compFamily (hsc : IsSphericallyComplete w) {δ δ' : Fin j → MvPo
   change valuedSum w _ = Y
   exact h1.valuedSum_eq
 
+/-- **The linear part of a composition.** Over a spherically complete field, for integral
+families `δ` and `δ'` whose constant terms of `δ` lie in the open unit disc, the determinant of the
+linear part of `δ' ∘ δ` is within distance `< 1` of `det L(δ') det L(δ)`. -/
+theorem valuation_det_linear_compFamily_sub_lt (hsc : IsSphericallyComplete w)
+    {δ δ' : Fin j → MvPowerSeries (Fin j) P} (hδi : ∀ m, HasIntegralCoeffs w (δ m))
+    (hδ0 : ∀ m, w (constantCoeff (δ m)) < 1) (hδ'i : ∀ m, HasIntegralCoeffs w (δ' m)) :
+    w ((Matrix.of fun a b => coeff (Finsupp.single b 1) (Polydisc.compFamily w δ δ' a)).det -
+      (Matrix.of fun a b => coeff (Finsupp.single b 1) (δ' a)).det *
+        (Matrix.of fun a b => coeff (Finsupp.single b 1) (δ a)).det) < 1 := by
+  classical
+  obtain ⟨s, hs0, hs1, hs⟩ := InOpenUnitPolydisc.exists_le_sq (w := w)
+    (z := fun m => constantCoeff (δ m)) hδ0
+  have hs' : ∀ m, w (constantCoeff (δ m)) ≤ s :=
+    fun m => (hs m).trans (pow_le_of_le_one zero_le hs1.le two_ne_zero)
+  have hmon := valuation_coeff_finsuppProd_mul_pow_le fun m =>
+    valuation_coeff_mul_pow_le_of_integral hs1.le (hδi m) (hs' m)
+  have hsum := fun a => hasValuedSum_coeff_comp hsc hδi hδ0 (hδ'i a).isUnitBounded
+  set L : (Fin j → MvPowerSeries (Fin j) P) → Matrix (Fin j) (Fin j) P :=
+    fun τ => Matrix.of fun a b => coeff (Finsupp.single b 1) (τ a) with hL
+  change w ((L (Polydisc.compFamily w δ δ')).det - (L δ').det * (L δ).det) < 1
+  have hA : ∀ a b, w ((L δ' * L δ) a b) ≤ 1 := fun a b => by
+    simp only [hL, Matrix.mul_apply, Matrix.of_apply]
+    exact w.map_sum_le fun i _ => by
+      rw [map_mul]
+      exact mul_le_one' (hδ'i a _) (hδi i _)
+  have hΔ : ∀ a b, w ((L (Polydisc.compFamily w δ δ') - L δ' * L δ) a b) ≤ s * 1 := fun a b => by
+    have hS : ∑ v ∈ Finset.univ.image fun i => Finsupp.single i 1,
+        coeff v (δ' a) * coeff (Finsupp.single b 1) (v.prod fun i e => δ i ^ e) =
+        (L δ' * L δ) a b := by
+      rw [Finset.sum_image fun i _ i' _ h => Finsupp.single_left_injective one_ne_zero h]
+      simp [hL, Matrix.mul_apply, Finsupp.prod_single_index]
+    rw [mul_one, Matrix.sub_apply, ← hS]
+    refine (hsum a _).valuation_sub_sum_le _ fun v hv => ?_
+    rw [map_mul]
+    refine (mul_le_mul (hδ'i a v) ?_ zero_le zero_le).trans_eq (one_mul s)
+    rcases eq_or_ne v 0 with rfl | hv0
+    · simp [coeff_one]
+    have hd : 2 ≤ v.degree := by
+      by_contra hlt
+      have h1 : v.degree = 1 := by
+        have : v.degree ≠ 0 := fun h => hv0 ((Finsupp.degree_eq_zero_iff v).1 h)
+        omega
+      obtain ⟨i, rfl⟩ := Finsupp.exists_eq_single_of_degree_eq_one h1
+      exact hv (Finset.mem_image_of_mem _ (Finset.mem_univ i))
+    have := hmon v (Finsupp.single b 1)
+    rw [Finsupp.degree_single, pow_one] at this
+    refine le_of_mul_le_mul_right (this.trans ?_) hs0
+    calc s ^ v.degree ≤ s ^ 2 := pow_le_pow_of_le_one zero_le hs1.le hd
+      _ = s * s := sq s
+  have hdet := Model.valuation_det_add_sub_det_le (w := w) (L δ' * L δ)
+    (L (Polydisc.compFamily w δ δ') - L δ' * L δ) (fun _ => 1) hs1.le hA hΔ
+  simp only [add_sub_cancel, Finset.prod_const_one, mul_one] at hdet
+  rw [← Matrix.det_mul]
+  exact hdet.trans_lt hs1
+
 /-- **Automorphisms compose.** Over a spherically complete field, the composition `δ' ∘ δ` of two
 automorphisms of the closed unit polydisc is an automorphism of the closed unit polydisc. -/
 theorem IsUnitPolydiscAutomorphism.compFamily (hsc : IsSphericallyComplete w)
@@ -140,7 +197,7 @@ theorem IsUnitPolydiscAutomorphism.compFamily (hsc : IsSphericallyComplete w)
   classical
   have hδi : ∀ m, HasIntegralCoeffs w (δ m) := fun m => hδ.1 m
   have hδ'i : ∀ m, HasIntegralCoeffs w (δ' m) := fun m => hδ'.1 m
-  obtain ⟨s, hs0, hs1, hs⟩ := InOpenUnitPolydisc.exists_le_sq (w := w)
+  obtain ⟨s, -, hs1, hs⟩ := InOpenUnitPolydisc.exists_le_sq (w := w)
     (z := fun m => constantCoeff (δ m)) hδ.2.1
   have hs' : ∀ m, w (constantCoeff (δ m)) ≤ s :=
     fun m => (hs m).trans (pow_le_of_le_one zero_le hs1.le two_ne_zero)
@@ -161,45 +218,11 @@ theorem IsUnitPolydiscAutomorphism.compFamily (hsc : IsSphericallyComplete w)
         hv ((Finsupp.degree_eq_zero_iff v).1 h))) zero_le zero_le).trans_eq (one_mul s)).trans
         (le_max_right _ _)
   · -- the linear part
-    set L : (Fin j → MvPowerSeries (Fin j) P) → Matrix (Fin j) (Fin j) P :=
-      fun τ => Matrix.of fun a b => coeff (Finsupp.single b 1) (τ a) with hL
-    change w (L (Polydisc.compFamily w δ δ')).det = 1
-    have hA : ∀ a b, w ((L δ' * L δ) a b) ≤ 1 := fun a b => by
-      simp only [hL, Matrix.mul_apply, Matrix.of_apply]
-      exact w.map_sum_le fun i _ => by
-        rw [map_mul]
-        exact mul_le_one' (hδ'i a _) (hδi i _)
-    have hΔ : ∀ a b, w ((L (Polydisc.compFamily w δ δ') - L δ' * L δ) a b) ≤ s * 1 := fun a b => by
-      have hS : ∑ v ∈ Finset.univ.image fun i => Finsupp.single i 1,
-          coeff v (δ' a) * coeff (Finsupp.single b 1) (v.prod fun i e => δ i ^ e) =
-          (L δ' * L δ) a b := by
-        rw [Finset.sum_image fun i _ i' _ h => Finsupp.single_left_injective one_ne_zero h]
-        simp [hL, Matrix.mul_apply, Finsupp.prod_single_index]
-      rw [mul_one, Matrix.sub_apply, ← hS]
-      refine (hsum a _).valuation_sub_sum_le _ fun v hv => ?_
-      rw [map_mul]
-      refine (mul_le_mul (hδ'i a v) ?_ zero_le zero_le).trans_eq (one_mul s)
-      rcases eq_or_ne v 0 with rfl | hv0
-      · simp [coeff_one]
-      have hd : 2 ≤ v.degree := by
-        by_contra hlt
-        have h1 : v.degree = 1 := by
-          have : v.degree ≠ 0 := fun h => hv0 ((Finsupp.degree_eq_zero_iff v).1 h)
-          omega
-        obtain ⟨i, rfl⟩ := Finsupp.exists_eq_single_of_degree_eq_one h1
-        exact hv (Finset.mem_image_of_mem _ (Finset.mem_univ i))
-      have := hmon v (Finsupp.single b 1)
-      rw [Finsupp.degree_single, pow_one] at this
-      refine le_of_mul_le_mul_right (this.trans ?_) hs0
-      calc s ^ v.degree ≤ s ^ 2 := pow_le_pow_of_le_one zero_le hs1.le hd
-        _ = s * s := sq s
-    have hdet := Model.valuation_det_add_sub_det_le (w := w) (L δ' * L δ)
-      (L (Polydisc.compFamily w δ δ') - L δ' * L δ) (fun _ => 1) hs1.le hA hΔ
-    simp only [add_sub_cancel, Finset.prod_const_one, mul_one] at hdet
-    have hAdet : w (L δ' * L δ).det = 1 := by
-      rw [Matrix.det_mul, map_mul, show w (L δ').det = 1 from hδ'.2.2,
-        show w (L δ).det = 1 from hδ.2.2, one_mul]
-    exact (Valuation.map_eq_of_sub_lt w (hdet.trans_lt (by rw [hAdet]; exact hs1))).trans hAdet
+    have h := valuation_det_linear_compFamily_sub_lt hsc hδi hδ.2.1 hδ'i
+    have hAdet : w ((Matrix.of fun a b => coeff (Finsupp.single b 1) (δ' a)).det *
+        (Matrix.of fun a b => coeff (Finsupp.single b 1) (δ a)).det) = 1 := by
+      rw [map_mul, hδ'.2.2, hδ.2.2, one_mul]
+    exact (Valuation.map_eq_of_sub_lt w (h.trans_le hAdet.ge)).trans hAdet
 
 end Polydisc
 
