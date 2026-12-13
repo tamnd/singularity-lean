@@ -112165,6 +112165,90 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2b, b4). A coefficient base of (L, a) in the sense of IsCoeffBase exists: the case of the inclusion of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.axisTerm
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). The term coeff_e α(f) · b^e of the series of a map α : L → L⟦X⟧ at f and the parameter b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsAxisFamily
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). An axis family of α on a set R: an automorphism Φ of Ω that fixes z and sends each f ∈ R to the sum of the small family coeff_e α(f) · (z a_{i₀})^e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsUnifGradedTrivialAt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). Uniform graded triviality of g at f over (L, a): some θ < 1 with |Q′(f) − Q(f)| ≤ θ |f| for every move Moves L a g Q a′ Q′. The constant depends on f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.seriesCoeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). The coefficients of α lie in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.axisTerm_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). The term of degree 0 is f, when α has constant coefficient the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_axisTerm_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). For α not tight at ρ and |b| ≤ ρ, the terms of degree e ≥ 1 are smaller than f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsAxisFamily.absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). The letter of a non-tight family, with |z| ≤ ρ and |a_{i₀}| ≤ 1, moves each nonzero f ∈ R ∩ L by less than |f|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.moves_refl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). The trivial move of g: Q = id, a′ = a, Q′ = g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isUnifGradedTrivialAt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). Uniform graded triviality at f ∈ L is the bound |g f − f| ≤ θ |f| with θ < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isUnifGradedTrivialAt_of_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). Uniform graded triviality at f ∈ L from |g f − f| < |f|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isUnifGradedTrivialAt_of_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). An element of L fixed by g is a point of uniform graded triviality. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_map_le_of_absVal_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). A bound |g f − f| ≤ θ |f| with θ < 1 gives |g f| ≤ |f|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsUnifGradedTrivialAt.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). Uniform graded triviality is closed under products, with the larger constant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsUnifGradedTrivialAt.inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). Uniform graded triviality is closed under inverses, with the same constant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsUnifGradedTrivialAt.div
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). Uniform graded triviality is closed under quotients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_isUnifGradedTrivialAt_finset
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). A finite set of points of uniform graded triviality has one constant θ < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsAxisFamily.isUnifGradedTrivialAt_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). The letter of a non-tight family is uniformly graded trivial at each f ∈ R ∩ L, over every field containing f and every tuple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsAxisFamily.isUnifGradedTrivialAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). If R contains an affine model of L, the letter of a non-tight family is uniformly graded trivial at every f ∈ L, over every field containing L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsAxisFamily.isUnifGradedTrivialAt_of_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). The case R = R_A of the ring of a chart whose model is an affine model of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsAxisFamily.moves_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). The Moves realization of the letter: a move sends f ∈ R to the sum of Q(coeff_e α(f)) · (Q(z) a′_{i₀})^e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsAxisFamily.moves_apply_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item E1-L1). A move of the letter fixes z: Q′(z) = Q(z). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsBallPoint
       kind: definition
       status: proved
