@@ -113613,3 +113613,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5c (the pre-scaled frame): a stable ideal J of A restricts to a stable ideal of the pre-scaled frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.denomIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5d (graded denominators): the denominator ideal of f in L for a ring map psi from R to L: the t in R with psi(t) f in psi(R). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mem_denomIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5d (graded denominators): membership in the denominator ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_sum_homogeneous
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5d (graded denominators): for psi injective with graded image, every element of R is a finite sum of elements with homogeneous images. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isGradedBy_denomIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5d (graded denominators): for psi injective with graded image and f homogeneous, the denominator ideal of f has graded image. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.exists_homogeneous_mem_denomIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5d (graded denominators): a homogeneous rational function regular at a point y of a torus stable open set has a homogeneous denominator on the chart at y that is a unit at y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.StableOpen.exists_homogeneous_mem_colon_of_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5d (graded denominators): two graded ideals I and J of the chart at y, with J finitely generated and the same image in the stalk at y, have a homogeneous section in the colon (I : J) that is a unit at y. Axioms: propext, Classical.choice, Quot.sound.'
