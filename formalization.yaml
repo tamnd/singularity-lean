@@ -114998,6 +114998,94 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base factor (H2): Theorem H, the factorisation of the base map at a level is homogeneous everywhere with no families: a translation and an isometric automorphism conjugate it to itself at every point of the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasValuedSum_comp_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): for an injective reindexing e and a family g vanishing off the range of e, g o e has the valued sum y if and only if g has. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuedSum_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): for an injective reindexing e and a family g vanishing off the range of e, the valued sums of g o e and of g are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.extendPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the point (a, 0) of n coordinates made from a point a of j coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.extendPoint_castLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the first j coordinates of the point (a, 0) are those of a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.inOpenUnitPolydisc_extendPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the point (a, 0) lies in the open unit polydisc when a does. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.prod_pointShift_extendPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the monomial of the translation X + (a, 0) at a multi-index from the first j variables is the image of the monomial of X + a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_fibre_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): a multi-index outside the image of the first j variables has a nonzero entry at a fibre variable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.comp_pointShift_extendVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): composing a series in the first j variables, extended to n variables, with X + (a, 0) is the extension of its composition with X + a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.P₀_le_KKj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the perfect field P_0 lies in the closed field KKj. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.translateTayj
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the Taylor map tayj of the closed field, pushed to a big extension and translated by the point (a, 0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.translateTayj_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the translate of tayj at x is the composition of the pushed series tayj(x) with X + (a, 0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.translateAtj
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the value of the Taylor map tayj at the point (a, 0) of a big extension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.translateAtj_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the value of tayj at (a, 0) is the value of the pushed series tayj(x) at (a, 0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_translateAtj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the value of tayj at (a, 0) is isometric. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.translateAtj_of_mem_P₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the value of tayj at (a, 0) fixes the perfect field P_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_algEquiv_translateAtj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the value of tayj at a point (a, 0) of a big extension E extends to an isometric k-automorphism of E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.translateTayj_eq_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): for a ring map g of E extending the value of tayj at (a, 0), the translate of tayj is tayj followed by g on coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.comp_pointShift_tayj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): for such a g, the composition of the pushed series tayj(x) with X + (a, 0) is g of that series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.map_Φ_comp_pointShift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): for such a g, the expansion of every member of the model, translated by (a, 0), is g of the expansion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.comp_pointShift_baseMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): for such a g, the base map translated by a is g of the base map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.isHomogeneousEverywhere_baseMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the base map of level data is homogeneous everywhere with no families. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.baseMapHomogeneousAtLevels
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, homogeneity of the base map at the levels (HM): the input BaseMapHomogeneousAtLevels of the leaf tower holds. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.RealizesChart
       kind: definition
       status: proved
