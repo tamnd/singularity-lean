@@ -72,13 +72,14 @@ theorem exists_isUnit_coeff_iff (Φ : _root_.MvPowerSeries σ R) :
     exact (residue_ne_zero_iff_isUnit _).2 hd this
   · intro h
     by_contra hc
-    push_neg at hc
+    push Not at hc
     apply h
     ext d
     rw [_root_.MvPowerSeries.coeff_map, map_zero]
     by_contra h'
     exact hc d ((residue_ne_zero_iff_isUnit _).1 h')
 
+omit [IsLocalRing R] in
 /-- The empty family is residue independent: the form of a polynomial in no variables is its constant coefficient. -/
 theorem HomResidueIndep.zero (F G : Fin 0 → _root_.MvPowerSeries σ R) : HomResidueIndep F G := by
   classical
@@ -119,7 +120,7 @@ private def avoidSubring (V : σ → Prop) : Subring (_root_.MvPowerSeries σ K)
   one_mem' := by
     classical
     rintro d ⟨s, hs, hds⟩
-    rw [_root_.MvPowerSeries.coeff_one, if_neg]
+    rw [_root_.MvPowerSeries.coeff_one, ite_eq_right]
     rintro rfl
     exact hds rfl
   add_mem' := by
@@ -140,7 +141,7 @@ private theorem C_mem_avoidSubring (V : σ → Prop) (a : K) :
   classical
   refine mem_avoidSubring.2 ?_
   rintro d ⟨s, hs, hds⟩
-  rw [_root_.MvPowerSeries.coeff_C, if_neg]
+  rw [_root_.MvPowerSeries.coeff_C, ite_eq_right]
   rintro rfl
   exact hds rfl
 
@@ -168,13 +169,13 @@ private theorem eval₂_ne_zero (V : σ → Prop) (h : _root_.MvPowerSeries σ K
     if ∃ s, V s ∧ d s ≠ 0 then 0 else _root_.MvPowerSeries.coeff d h
   have hh₀ : h₀ ∈ avoidSubring V := mem_avoidSubring.2 fun d hd => by
     rw [_root_.MvPowerSeries.coeff_apply]
-    exact if_pos hd
+    exact ite_eq_left hd
   let g := h - h₀
   have hg : ∀ d : σ →₀ ℕ, (∀ s, V s → d s = 0) → _root_.MvPowerSeries.coeff d g = 0 := by
     intro d hd
     have hn : ¬ ∃ s, V s ∧ d s ≠ 0 := fun ⟨s, hs, h'⟩ => h' (hd s hs)
     rw [map_sub, _root_.MvPowerSeries.coeff_apply h₀, sub_eq_zero]
-    exact (if_neg hn).symm
+    exact (ite_eq_right hn).symm
   have hg0 : g ≠ 0 := by
     obtain ⟨d, hd, hne⟩ := hh
     intro hg0
@@ -182,7 +183,7 @@ private theorem eval₂_ne_zero (V : σ → Prop) (h : _root_.MvPowerSeries σ K
     have := congrArg (_root_.MvPowerSeries.coeff d) hg0
     rw [map_sub, _root_.MvPowerSeries.coeff_apply h₀, map_zero, sub_eq_zero] at this
     rw [this]
-    exact if_pos hd
+    exact ite_eq_left hd
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
@@ -201,7 +202,7 @@ private theorem eval₂_ne_zero (V : σ → Prop) (h : _root_.MvPowerSeries σ K
     rw [map_zero]
     by_cases hd : ∃ s, V s ∧ d s ≠ 0
     · exact hmem d hd
-    · push_neg at hd
+    · push Not at hd
       exact coeff_eq_zero_of_dvd hg hdvd d hd
   have hmul := Polynomial.mul_divByMonic_eq_iff_isRoot.2 hroot
   set P₂ := P /ₘ (Polynomial.X - Polynomial.C a)
@@ -235,9 +236,9 @@ private theorem sum_mul_pow_ne_zero (V : σ → Prop) (h : _root_.MvPowerSeries 
     apply hc₀
     have := congrArg (fun p : Polynomial (avoidSubring V) =>
       ((p.coeff j₀ : avoidSubring V) : _root_.MvPowerSeries σ K)) hP0
-    simpa [P, Polynomial.finset_sum_coeff, Polynomial.coeff_monomial, hj₀] using this
+    simpa [P, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, hj₀] using this
   have := eval₂_ne_zero V h hh _ P rfl hP
-  simpa [P, Polynomial.eval₂_finset_sum, Polynomial.eval₂_monomial] using this
+  simpa [P, Polynomial.eval₂_finsetSum, Polynomial.eval₂_monomial] using this
 
 end Fresh
 
@@ -245,6 +246,7 @@ section Cons
 
 variable [CommRing R] [IsLocalRing R] {ρ : ℕ}
 
+omit [IsLocalRing R] in
 /-- The form of `q` for the families `cons h F` and `cons 1 G` is `∑_j h^j Φ_j`, where `Φ_j` is the form for `F` and `G` of the slice of `q` at exponent `j` of the first variable. -/
 private theorem residueForm_cons (F G : Fin ρ → _root_.MvPowerSeries σ R)
     (h : _root_.MvPowerSeries σ R) (D : ℕ) (q : MvPolynomial (Fin (ρ + 1)) R) :
@@ -324,7 +326,6 @@ theorem HomResidueIndep.cons {V : σ → Prop} {F G : Fin ρ → _root_.MvPowerS
     exact (residue_ne_zero_iff_isUnit _).2 hu
   · obtain ⟨α, hα⟩ := hq
     refine ⟨α 0, Finset.mem_image_of_mem _ (MvPolynomial.mem_support_iff.2 hα.ne_zero), ?_⟩
-    beta_reduce
     rw [← exists_isUnit_coeff_iff]
     refine hind D _ ⟨Finsupp.tail α, ?_⟩ fun i => ?_
     · rw [MvPolynomial.finSuccEquiv_coeff_coeff, Finsupp.cons_tail]
