@@ -8,6 +8,9 @@ import Mathlib.GroupTheory.Commutator.Basic
 import Mathlib.GroupTheory.GroupAction.ConjAct
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.GroupTheory.Solvable
+import Mathlib.LinearAlgebra.Span.Defs
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Group
 
 /-!
 # A normal subgroup equal to its commutator with the group, in a solvable group of exponent `pᵐ`
@@ -106,7 +109,7 @@ theorem eq_bot_of_commute_of_le_closure {Q : Type*} [Group Q] {p m : ℕ} (hp : 
     (hc : ∀ b ∈ s, ∀ c ∈ s, ∀ a ∈ A, Commute ⁅b, c⁆ a)
     (h : A ≤ Subgroup.closure {z | ∃ a ∈ A, ∃ b ∈ s, z = ⁅a, b⁆}) : A = ⊥ := by
   classical
-  letI : CommGroup A := { (inferInstance : Group A) with
+  let _ : CommGroup A := { (inferInstance : Group A) with
     mul_comm := fun a b => Subtype.ext (hA a a.2 b b.2).eq }
   let F : Q → Module.End ℤ (Additive A) := fun q =>
     (MonoidHom.toAdditive (MulAut.conjNormal q : A ≃* A).toMonoidHom).toIntLinearMap
@@ -201,19 +204,19 @@ theorem eq_bot_of_le_commutator_top_of_exponent {K : Type*} [Group K] [Group.IsS
     induction i with
     | zero => exact hN.trans le_sup_left
     | succ i ih =>
-      haveI := derivedSeries_normal K (i + 1)
+      have := derivedSeries_normal K (i + 1)
       let M : Subgroup K := ⁅N, derivedSeries K (i + 1)⁆ ⊔ ⁅N, N⁆
       let f := QuotientGroup.mk' M
       have hf : Function.Surjective f := QuotientGroup.mk'_surjective M
       have hker : ∀ g, g ∈ M → f g = 1 := fun g hg =>
         MonoidHom.mem_ker.1 ((QuotientGroup.ker_mk' M).ge hg)
       have hNN : (⁅N, N⁆ : Subgroup K).map f = ⊥ :=
-        Subgroup.map_eq_bot_iff.2 fun g hg =>
+        (Subgroup.map_eq_bot_iff _).2 fun g hg =>
           MonoidHom.mem_ker.2 (hker g (Subgroup.mem_sup_right hg))
       obtain ⟨s, hs, hsD, hle⟩ := hfin (derivedSeries K i)
       haveI : (N.map f).Normal := Subgroup.Normal.map inferInstance f hf
       suffices hA : N.map f = ⊥ from
-        (Subgroup.map_eq_bot_iff.1 hA).trans (QuotientGroup.ker_mk' M).le
+        ((Subgroup.map_eq_bot_iff _).1 hA).trans (QuotientGroup.ker_mk' M).le
       refine eq_bot_of_commute_of_le_closure (m := m) hp (fun q => ?_) (N.map f) ?_
         (hs.image f) ?_ ?_
       · obtain ⟨q, rfl⟩ := hf q
