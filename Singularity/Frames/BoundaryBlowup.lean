@@ -115,7 +115,7 @@ theorem exists_boundaryBlowup (hint : ∀ i, ∃ N, A.IsIntegralFlow i N)
     by_contra h
     have h' : ((φ.support : Set A.X))ᶜ = ∅ := Set.not_nonempty_iff_eq_empty.1 h
     have hd : interior (closure (φ.support : Set A.X)) = ∅ := isNowhereDense_support_of_isStable hφ
-    rw [compl_empty_iff.1 h', closure_univ, interior_univ] at hd
+    rw [Set.compl_empty_iff.1 h', closure_univ, interior_univ] at hd
     exact Set.univ_nonempty.ne_empty hd
   refine ⟨hJ, Y, f, hf, hY, hφY, fun D hD => ?_,
     hf.isIso_restrict_of_isInvertibleInverseImage (fun x => ⟨inferInstance, A.isIntegrallyClosed x⟩)
