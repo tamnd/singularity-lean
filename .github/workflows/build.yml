@@ -56,6 +56,16 @@ jobs:
           fi
       - name: check the axioms
         run: python3 scripts/axioms.py records/lean.json
+      - name: check the new names of formalization.yaml
+        # Lean can drop a declaration with only a warning. Each name that the pull request adds to formalization.yaml must be in the record of the build.
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --depth=1 origin "$BASE_REF"
+          git show FETCH_HEAD:formalization.yaml > base-formalization.yaml
+          python3 -c "import yaml" 2>/dev/null || sudo apt-get install -y python3-yaml
+          python3 scripts/newnames.py records/lean.json base-formalization.yaml
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lean-record

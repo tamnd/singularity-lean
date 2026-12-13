@@ -178,13 +178,18 @@ theorem exists_isRegularFan_at {c : K.Cell} (hlow : ∀ w < c, IsRegularFan (S.f
 end Subdivision
 
 variable (K) in
-/-- A finite complex of toric monoids has a projective subdivision by regular fans: fans `Σ_t` of regular cones subdividing the faces of the cones `σ_t`, compatible with the face maps, with support functions `φ_t` such that `φ_s = φ_t ∘ incl` on `σ_s`. -/
-theorem exists_regular_subdivision : ∃ S : K.Subdivision, ∀ t, IsRegularFan (S.fan t) := by
+/-- **A regular projective subdivision that keeps the regular cells.** A finite complex of toric monoids has a projective subdivision by regular fans: fans `Σ_t` of regular cones subdividing the faces of the cones `σ_t`, compatible with the face maps, with support functions `φ_t` such that `φ_s = φ_t ∘ incl` on `σ_s`. Moreover `Σ_t` is the fan of faces of `σ_t` for every cell `t` such that `σ_s` is regular for all `s ≤ t`.
+
+Call such a cell good. The faces of a regular cone are regular (`Toric.IsRegular.of_isFace`), so at a good cell the fans of the trivial subdivision are regular, and the cell `c` chosen in each step below is not good. The cells below a good cell are good, so the cells `t ≥ c`, the only ones whose fans change, are not good, and the fans of the good cells stay the fans of faces. -/
+theorem exists_regular_subdivision_faces : ∃ S : K.Subdivision, (∀ t, IsRegularFan (S.fan t)) ∧
+    ∀ t, (∀ s ≤ t, Toric.IsRegular (K.cone s)) → S.fan t = K.faces t := by
   classical
   let bad : K.Subdivision → Set K.Cell := fun S => {t | ¬∀ s ≤ t, IsRegularFan (S.fan s)}
-  have step : ∀ S : K.Subdivision,
-      (∀ t, IsRegularFan (S.fan t)) ∨ ∃ S' : K.Subdivision, bad S' ⊂ bad S := by
-    intro S
+  let good : Set K.Cell := {t | ∀ s ≤ t, Toric.IsRegular (K.cone s)}
+  let keeps : K.Subdivision → Prop := fun S => ∀ t ∈ good, S.fan t = K.faces t
+  have step : ∀ S : K.Subdivision, keeps S →
+      (∀ t, IsRegularFan (S.fan t)) ∨ ∃ S' : K.Subdivision, keeps S' ∧ bad S' ⊂ bad S := by
+    intro S hkeep
     by_cases hall : ∀ t, IsRegularFan (S.fan t)
     · exact Or.inl hall
     right
@@ -205,24 +210,36 @@ theorem exists_regular_subdivision : ∃ S : K.Subdivision, ∀ t, IsRegularFan 
       · rw [hoff s fun hcs => lt_irrefl _ (hlt.trans_le hcs)]
         exact hlow s hlt
       · exact hreg
-    exact ⟨S', (Set.ssubset_iff_of_subset hsub).2 ⟨c, hc, hcS'⟩⟩
-  suffices h : ∀ n : ℕ, ∀ S : K.Subdivision, (bad S).ncard ≤ n →
-      ∃ S' : K.Subdivision, ∀ t, IsRegularFan (S'.fan t) from
-    h _ (faceSubdivision K) le_rfl
+    have hcg : c ∉ good := fun hcg => hc fun s hs => by
+      rw [hkeep s fun w hw => hcg w (hw.trans hs)]
+      exact fun τ hτ => (hcg s hs).of_isFace hτ
+    have hkeep' : keeps S' := fun t ht => by
+      rw [hoff t fun hct => hcg fun s hs => ht s (hs.trans hct)]
+      exact hkeep t ht
+    exact ⟨S', hkeep', (Set.ssubset_iff_of_subset hsub).2 ⟨c, hc, hcS'⟩⟩
+  suffices h : ∀ n : ℕ, ∀ S : K.Subdivision, keeps S → (bad S).ncard ≤ n →
+      ∃ S' : K.Subdivision, (∀ t, IsRegularFan (S'.fan t)) ∧ keeps S' from
+    h _ (faceSubdivision K) (fun _ _ => rfl) le_rfl
   intro n
   induction n with
   | zero =>
-    intro S hS
-    rcases step S with h | ⟨S', hss⟩
-    · exact ⟨S, h⟩
+    intro S hk hS
+    rcases step S hk with h | ⟨S', -, hss⟩
+    · exact ⟨S, h, hk⟩
     · have := Set.ncard_lt_ncard hss (Set.toFinite _)
       omega
   | succ n ih =>
-    intro S hS
-    rcases step S with h | ⟨S', hss⟩
-    · exact ⟨S, h⟩
+    intro S hk hS
+    rcases step S hk with h | ⟨S', hk', hss⟩
+    · exact ⟨S, h, hk⟩
     · have := Set.ncard_lt_ncard hss (Set.toFinite _)
-      exact ih S' (by omega)
+      exact ih S' hk' (by omega)
+
+variable (K) in
+/-- A finite complex of toric monoids has a projective subdivision by regular fans: fans `Σ_t` of regular cones subdividing the faces of the cones `σ_t`, compatible with the face maps, with support functions `φ_t` such that `φ_s = φ_t ∘ incl` on `σ_s` (`ConeComplex.exists_regular_subdivision_faces`). -/
+theorem exists_regular_subdivision : ∃ S : K.Subdivision, ∀ t, IsRegularFan (S.fan t) :=
+  let ⟨S, hS, _⟩ := K.exists_regular_subdivision_faces
+  ⟨S, hS⟩
 
 variable (K) in
 /-- A finite complex of toric monoids has a regular integral support function: the support function of a regular projective subdivision (`exists_regular_subdivision`, `Subdivision.hasRegularSupport`). -/

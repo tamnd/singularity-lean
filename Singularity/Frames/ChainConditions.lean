@@ -121,11 +121,23 @@ theorem isGaussOne_C (w : A.Link) (a : A.X.presheaf.stalk w.centre) (ha : w.semi
     rw [← hab, map_mul, ha] at hle
     exact absurd (le_of_mul_le_mul_right hle hb) (not_le.mpr hc)
 
-/-- A frame with a torus expansion `τ` has codimension at most `trdeg_k K` at every point of its link: the codimension `trdeg_k K - ω_c(z)` at the centre `z` is at most `trdeg_k K`. The torus expansion is not used; the hypothesis is kept for the callers. -/
+/-- A frame with a torus expansion `τ` has codimension at most `trdeg_k K` at every point of its link: at the centre `z`, take no witnesses (`ρ = 0`) and a generator of `π` at `z`. A polynomial in no variables with a unit coefficient is that unit, so the independence condition holds. -/
 theorem codimLE_trdeg {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField}
-    (_hτ : A.IsTorusExpansion τ) :
-    A.CodimLE (letI := A.algebraFunctionField; (Algebra.trdeg k A.X.functionField).toNat) :=
-  fun _ => Nat.sub_le _ _
+    (hτ : A.IsTorusExpansion τ) :
+    A.CodimLE (letI := A.algebraFunctionField; (Algebra.trdeg k A.X.functionField).toNat) := by
+  intro w
+  obtain ⟨a, -, ha⟩ := A.boundary_invertible w.centre
+  refine ⟨τ, a, 0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, hτ, ha,
+    (Nat.zero_add _).ge, fun i => i.elim0, fun i => i.elim0, ?_⟩
+  intro D q hq _
+  obtain ⟨α, hα⟩ := hq
+  have hs : q.support = {α} := by
+    ext β
+    rw [Subsingleton.elim β α, Finset.mem_singleton, MvPolynomial.mem_support_iff]
+    exact iff_of_true hα.ne_zero rfl
+  refine ⟨0, q.coeff α, hα, ?_⟩
+  rw [hs, Finset.sum_singleton, Finset.univ_eq_empty, Finset.prod_empty, mul_one,
+    MvPowerSeries.coeff_zero_C]
 
 /-- The trivial frames satisfy the chain conditions: the torus expansion is the constant map, and the chain is empty. -/
 theorem chainConditions_of_isTrivial (h : A.IsTrivial) : A.ChainConditions := by
