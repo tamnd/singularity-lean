@@ -165,6 +165,7 @@ section Decomposition
 
 variable [Fact p.Prime]
 
+omit [Fact p.Prime] in
 private theorem tay'_eq_zero_iff {x : Y.T.K'} : Y.tay' x = 0 ↔ x = 0 :=
   ⟨fun h => Subtype.ext (by simpa [h] using (Y.constantCoeff_tay' x).symm), fun h => by
     rw [h, map_zero]⟩
@@ -184,6 +185,7 @@ theorem mem_kernelField_iff_isKernel {k : ℕ} (x : Y.T.K') :
 private abbrev incl (k : ℕ) : L.kernelField k →+* Y.T.K' :=
   Subfield.inclusion (L.kernelField_le k)
 
+omit [Fact p.Prime] in
 private theorem coeff_ψ_eq_zero {k : ℕ} (x : L.kernelField k) {m : ℕ} (hm : 0 < m)
     (hmk : m < p ^ k) : PowerSeries.coeff m (L.ψ (L.incl k x)) = 0 :=
   (L.mem_kernelField.1 x.2).2 m hm hmk
@@ -220,7 +222,7 @@ private def kernelDerivation (k : ℕ) : Derivation ℤ (L.kernelField k) (L.ker
       { toFun := fun x => ⟨_, L.coeff_ψ_mem x⟩
         map_zero' := Subtype.ext (by simp)
         map_add' := fun x y => Subtype.ext (by simp) })
-    fun x y => Subtype.ext (congrArg Subtype.val (L.coeff_ψ_mul x y))
+    fun x y => Subtype.ext (congrArg (fun z : Y.T.K' => (z : P)) (L.coeff_ψ_mul x y))
 
 /-- `D^p = 0`, by comparison with the derivation `θ_{p^k}` of the kernel of level `k` through
 `tay'`. -/
@@ -242,20 +244,24 @@ private theorem kernelDerivation_pow_char (k : ℕ) :
   have h := key p x
   rw [L.layerDerivation_pow_char, LinearMap.zero_apply, ZeroMemClass.coe_zero,
     tay'_eq_zero_iff] at h
-  exact congrArg Subtype.val h
+  exact congrArg (fun z : Y.T.K' => (z : P)) h
 
 /-- On the kernel field of level `k`, the kernel of `D` is the kernel field of level `k + 1`. -/
 private theorem mem_kernelField_succ_iff {k : ℕ} (x : L.kernelField k) :
     (x : P) ∈ L.kernelField (k + 1) ↔ L.kernelDerivation k x = 0 := by
   rw [show (x : P) = (L.incl k x : P) from rfl, mem_kernelField_iff_isKernel, isKernel_succ_iff,
     L.flowMap_coeff_tay', tay'_eq_zero_iff]
-  exact ⟨fun h => Subtype.ext (congrArg Subtype.val h.2),
+  exact ⟨fun h => Subtype.ext (congrArg (fun z : Y.T.K' => (z : P)) h.2),
     fun h => ⟨(L.mem_kernelField_iff_isKernel (L.incl k x)).1 x.2,
-      Subtype.ext (congrArg Subtype.val h)⟩⟩
+      Subtype.ext (congrArg (fun z : L.kernelField k => (z : P)) h)⟩⟩
 
 /-- `ψ_{p^k}(γ_l)`, the speed of the layer at `γ_l`. -/
 def layerSpeed {k : ℕ} (γ : Fin (j + 1) → L.kernelField k) (l : Fin (j + 1)) : P :=
-  (PowerSeries.coeff (p ^ k) (L.ψ ⟨γ l, L.kernelField_le k (γ l).2⟩) : P)
+  ((PowerSeries.coeff (p ^ k) (L.ψ ⟨γ l, L.kernelField_le k (γ l).2⟩) : Y.T.K') : P)
+
+private theorem layerSpeed_eq {k : ℕ} (γ : Fin (j + 1) → L.kernelField k) (l : Fin (j + 1)) :
+    L.layerSpeed γ l = (L.kernelDerivation k (γ l) : P) :=
+  rfl
 
 /-- If `ψ_{p^k}(γ_{l₀}) ≠ 0`, then `M_k = M_{k+1} + M_{k+1} γ_{l₀} + ... + M_{k+1} γ_{l₀}^(p-1)`. -/
 theorem exists_sum_pow_eq {k : ℕ} {γ : Fin (j + 1) → L.kernelField k} {l₀ : Fin (j + 1)}
@@ -264,7 +270,8 @@ theorem exists_sum_pow_eq {k : ℕ} {γ : Fin (j + 1) → L.kernelField k} {l₀
   have : CharP P p := (expChar_prime_iff (R := P) Fact.out).1 inferInstance
   have : CharP (L.kernelField k) p :=
     RingHom.charP (L.kernelField k).subtype Subtype.val_injective p
-  have hD : L.kernelDerivation k (γ l₀) ≠ 0 := fun h => hρ (congrArg Subtype.val h)
+  have hD : L.kernelDerivation k (γ l₀) ≠ 0 := fun h => hρ (by
+    rw [layerSpeed_eq, h, ZeroMemClass.coe_zero])
   have hW1 : ((L.kernelDerivation k (γ l₀))⁻¹ • L.kernelDerivation k) (γ l₀) = 1 := by
     rw [Derivation.smul_apply, smul_eq_mul, inv_mul_cancel₀ hD]
   obtain ⟨b, hb, hx⟩ := exists_taylor_of_mem_submodule _ p
@@ -291,11 +298,12 @@ theorem valuation_sum_pow_eq {k : ℕ} {γ : Fin (j + 1) → L.kernelField k}
   have : CharP P p := (expChar_prime_iff (R := P) hp).1 inferInstance
   have : CharP (L.kernelField k) p :=
     RingHom.charP (L.kernelField k).subtype Subtype.val_injective p
+  have hD : L.kernelDerivation k (γ l₀) ≠ 0 := fun h => hρ (by
+    rw [layerSpeed_eq, h, ZeroMemClass.coe_zero])
   set v := w.comap (L.kernelField k).subtype
   set D := L.kernelDerivation k
   set γ₀ := γ l₀
   have hγ₀ : w γ₀ = 1 := hγ.2 l₀
-  have hD : D γ₀ ≠ 0 := fun h => hρ (congrArg Subtype.val h)
   have hpos : 0 < v (D γ₀) := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff v).2 hD)
   set W := (D γ₀)⁻¹ • D
   have hW1 : W γ₀ = 1 := by
@@ -307,7 +315,9 @@ theorem valuation_sum_pow_eq {k : ℕ} {γ : Fin (j + 1) → L.kernelField k}
       rw [pow_succ, Module.End.mul_apply]
       refine (ih _).trans (valuation_derivation_le hγ W (fun l => ?_) y)
       rw [Derivation.smul_apply, smul_eq_mul, map_mul, map_inv₀]
-      exact (inv_mul_le_iff₀ hpos).2 (by rw [mul_one]; exact hl₀ l)
+      have h := hl₀ l
+      rw [layerSpeed_eq, layerSpeed_eq] at h
+      exact (inv_mul_le_iff₀ hpos).2 (by rw [mul_one]; exact h)
   have hWpow (c : L.kernelField k) (hc : W c = 0) (i m : ℕ) :
       (W.toLinearMap ^ m) (γ₀ ^ i * c) =
         (i.descFactorial m : L.kernelField k) * γ₀ ^ (i - m) * c := by
@@ -319,7 +329,7 @@ theorem valuation_sum_pow_eq {k : ℕ} {γ : Fin (j + 1) → L.kernelField k}
       change W (_ * _ * c) = _
       rw [Derivation.leibniz, Derivation.leibniz, Derivation.leibniz_pow, Derivation.map_natCast,
         hc, hW1, Nat.descFactorial_succ, Nat.sub_sub]
-      simp only [smul_eq_mul, nsmul_eq_mul, smul_zero, mul_zero, add_zero, mul_one, Nat.cast_mul]
+      simp only [smul_eq_mul, nsmul_eq_mul, mul_zero, add_zero, mul_one, Nat.cast_mul]
       ring
   set b : ℕ → L.kernelField k := fun i =>
     if h : i < p then ⟨a ⟨i, h⟩, L.kernelField_succ_le k (a ⟨i, h⟩).2⟩ else 0 with hb_def
