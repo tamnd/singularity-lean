@@ -9860,6 +9860,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4, the tower definitions). The first block of the centring tuple is the monomial part of coordPt. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.orderGroup
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). The orders of the non-zero elements of a subfield L of the Hahn field form an additive subgroup of the reals, the value group of L in additive form. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ratRank_le_one_of_isAddCyclic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). If the orders of L form a cyclic group, then L has rational rank at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.dense_orderGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). For a subfield L of rational rank at least 2 the orders of the non-zero elements of L are dense in the reals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_mem_absVal_between
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). For a subfield L of rational rank at least 2 and radii x < y there is an element r of L with x < |r| < y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ExistsValueBetween
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). Dense values under the standing hypotheses: a function field K of rational rank at least 2 has, between any two radii x < y <= 1, the absolute value of an element of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.existsValueBetween
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). Dense values hold, from exists_mem_absVal_between. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
