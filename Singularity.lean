@@ -78,7 +78,9 @@ import Singularity.Frames.StableClosedSubset
 import Singularity.Frames.LocalBox
 import Singularity.Frames.CubeGaussCover
 import Singularity.Frames.CubeCentreContinuity
+import Singularity.Frames.CubeCentreGenerators
 import Singularity.Frames.DirectionData
+import Singularity.Frames.TaylorAxis
 import Singularity.Frames.DirectionConclusion
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
@@ -1571,3 +1573,4 @@ import Singularity.Frames.BallTubeWitness
 import Singularity.Frames.BallTubeChain
 import Singularity.Frames.CubeUnitBall
 import Singularity.Frames.BallRatio
+import Singularity.Frames.RegionCoordMonomial
