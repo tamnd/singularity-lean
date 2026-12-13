@@ -104,7 +104,7 @@ theorem IsCoordinateBall.constantCoeff_ballLawSubst (hq : IsCoordinateBall ξ ε
   have hz : constantCoeff (q f - C f) = 0 := by
     rw [map_sub, hq.constantCoeff_eq, constantCoeff_C, sub_self]
   rw [ballLawSubst, AlgHom.comp_apply, AlgHom.restrictScalars_apply, hsplit, map_add,
-    coe_substAlgHom, coe_substAlgHom, subst_C, map_add, constantCoeff_C,
+    coe_substAlgHom, subst_C, map_add, constantCoeff_C,
     constantCoeff_subst_eq_zero hasSubst_lawVars (fun i => by
       simp only [lawVars, ballLaw]
       split_ifs <;> simp) hz, add_zero]
@@ -125,8 +125,9 @@ theorem IsCoordinateBall.ballCompose_coord (hq : IsCoordinateBall ξ ε q) (i : 
     AlgHom.restrictScalars_apply, AlgHom.restrictScalars_apply, hq.map_coord_eq i]
   simp only [map_add, map_mul, mapAlgHom_apply, map_C, map_X, AlgHom.coe_toRingHom,
     hq.map_coord_eq i, hs, Algebra.joinAlgHom_C, Algebra.joinAlgHom_C_X, Algebra.joinAlgHom_X,
-    coe_substAlgHom, subst_C, subst_X hasSubst_lawVars, lawVars, ballLaw, map_one]
-  split_ifs <;> simp <;> ring
+    coe_substAlgHom, subst_C, subst_X hasSubst_lawVars, map_one]
+  simp only [lawVars, ballLaw]
+  split_ifs <;> (try simp) <;> ring
 
 /-- **The law of the ball.** On a separable chart, `q` applied twice and flattened is `q` followed by the substitution `X_i ↦ X_i + X′_i + [ε_i] X_i X′_i`. -/
 theorem IsCoordinateBall.ballCompose_eq (hq : IsCoordinateBall ξ ε q)
