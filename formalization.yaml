@@ -110729,3 +110729,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a part 8, the C flat chart at a torus Gauss point: over a perfect field of characteristic p, for a frame with the chain conditions, local monomialization in dimensions 1 to n with n(A) at most n, and a valuative link point w, there is a k-embedding sigma isometric for the torus Gauss point of w such that for every finite set Psi of non-zero elements of K the datum at sigma with the set sigma(Psi) has a solution of C flat. Every hypothesis of LinkFrame.exists_isFlatSolution_gaussDatum is discharged. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.inertiaDegree_extendScalars
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-1). For subfields B <= M of the big field, the inertia degree of M over B for the valuation ring of M is the degree of the residue field of M over that of B inside kappa. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ramificationIndex_extendScalars
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-1). For subfields B <= M of the big field, the ramification index of M over B for the valuation ring of M is the index of the value group of B in that of M inside R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_relfinrank_eq_pow_mul_of_henselianLocalRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-1). Volume 10, Theorem 4.4.4 of the handbook (Ostrowski) for subfields of the big field: if the valuation ring of B is a henselian local ring and M is finite over B, then [M : B] = p^nu e f with p the characteristic exponent of kappa, e the index of the value groups and f the degree of the residue fields. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_relfinrank_eq_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item DL-1). Volume 10, Theorem 4.4.4 of the handbook (Ostrowski) over a henselization K^h in the big field: a finite extension M of K^h has [M : K^h] = p^nu e f. The axioms are propext, Classical.choice and Quot.sound.'

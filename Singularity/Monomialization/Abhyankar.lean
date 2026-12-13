@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Monomialization.Abhyankar.ConstantField
 import Singularity.Monomialization.Abhyankar.DefectInduction
 import Singularity.Monomialization.Abhyankar.Defectless
+import Singularity.Monomialization.Abhyankar.DefectlessIn
 import Singularity.Monomialization.Abhyankar.Gauss
 import Singularity.Monomialization.Abhyankar.Henselization
 import Singularity.Monomialization.Abhyankar.Inequality
