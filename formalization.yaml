@@ -109977,3 +109977,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item C-flat-TR). Volume 10, Statement C♭, Lemma TR (map node SG0V10010K): a solution of C♭ at a torus Gauss datum that need not be full: if K_0 is finitely generated over k with the LM property, T and a are Gauss tuples, the flows are generic torus flows, the caps are positive, every translation has an integral model and A is an affine model, then the datum has a flat solution. It combines the toric solution for torus flows with Lemma TR. This is not Statement C or C♭ and is used only in the proof of Statement P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.hasIntegralModel_equivOfEq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a part 7, a solution of C flat at the datum of a torus Gauss point: integral models move along an equality of subfields: if alpha on one has an integral model over B, so does alpha read on the equal subfield through equivOfEq. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.fg_gaussBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a part 7, a solution of C flat at the datum of a torus Gauss point: the base field K_0 = sigma(K^T) of the datum at sigma is finitely generated over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.gaussDatum_cap_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a part 7, a solution of C flat at the datum of a torus Gauss point: the caps min(Lambda_l, e^(-1)) of the datum at sigma are positive. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.gaussModel_spec_of_isometric
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a part 7, a solution of C flat at the datum of a torus Gauss point: if sigma is isometric for a valuative point w and every flow of the chain is integral after scaling by the boundary, the model of the datum is an affine model of sigma(K) over which every translation has an integral model, hypothesis (H5 flat). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_isFlatSolution_gaussDatum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a part 7, a solution of C flat at the datum of a torus Gauss point: for sigma isometric for a valuative point w, flows integral after scaling, K_0 = sigma(K^T) with LM and T = sigma(t) a Gauss tuple of positive radii over K_0, the datum at sigma has a solution of C flat for every finite Psi in sigma(K) without 0, by the solution theorem for torus flows. The datum need not be full. Axioms: propext, Classical.choice, Quot.sound.'
