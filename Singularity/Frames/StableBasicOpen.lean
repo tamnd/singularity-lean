@@ -105,7 +105,7 @@ theorem exists_homogeneous_mem_basicOpen (V : A.X.affineOpens) {x : A.X}
     rw [map_sum, hav]
     exact Finset.sum_congr rfl fun ℓ _ => (hbv ℓ).symm
   by_contra hne
-  push_neg at hne
+  push Not at hne
   have hmax : (A.X.presheaf.germ _ y hyV).hom (∑ ℓ ∈ F, b ℓ) ∈
       IsLocalRing.maximalIdeal (A.X.presheaf.stalk y) := by
     rw [map_sum]
