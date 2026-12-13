@@ -12091,6 +12091,54 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432, checklist item PC.10f (P6, Question 11.4.9, node SG0V10110Y). The frame A_Y on the normalized blowup Y along a stable ideal J of a link frame A whose flows are all integral: Y with the boundary pi O_Y, the grading and the chain of A carried along K(X) = K(Y), the same radii, and the graded chart cover blowupChartCover.'
+    - name: Singularity.LinkFrame.isIntegralFlow_blowupFrameOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10g (P6, Question 11.4.9, node SG0V10110Y). If the flow theta_i of a link frame A is integral of level N, the lifted flow of the frame A_Y on the normalized blowup along a stable ideal is integral of the same level N, with the same radius. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.chainConditions_blowupFrameOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10g (P6, Question 11.4.9, node SG0V10110Y). The chain conditions pass from a link frame A to the frame A_Y on the normalized blowup along a stable ideal, for any graded chart cover: the carried flows are coactions of the carried group law, whose coefficient stays regular, and they are integral of the same levels. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.n_blowupFrameOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10g (P6, Question 11.4.9, node SG0V10110Y). The effective dimension of the frame A_Y on the normalized blowup along a stable ideal equals that of A, since K(X) = K(Y) maps the invariant field of A onto that of A_Y over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.j_blowupFrameOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10g (P6, Question 11.4.9, node SG0V10110Y). The torus rank of the frame A_Y on the normalized blowup along a stable ideal equals that of A, since a carried weight space is zero exactly when the weight space of A is. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeffsIn_comap_blowupAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10g (P6, Question 11.4.9, node SG0V10110Y). The axes of a torus expansion of a link frame, carried to the normalized blowup Y along a stable ideal, preserve the stalks of the inverse image I O_Y of an invariant ideal I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isInvariant_comap_blowupFrameOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10g (P6, Question 11.4.9, node SG0V10110Y). The inverse image I O_Y of an invariant ideal I of a link frame A is an invariant ideal of the frame A_Y on the normalized blowup along a stable ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeffsIn_rescale_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10g (P6, Question 11.4.9, node SG0V10110Y). For a flow of a link frame integral of level N, a stable ideal I, a point z of the normalized blowup Y along a stable ideal with pi = (g) at its image, and a germ F of I O_Y at z, the coefficients of the lifted flow of F rescaled by g^N are integral over the stalk of I O_Y at z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isStable_comap_blowupFrameOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10g (P6, Question 11.4.9, node SG0V10110Y). The inverse image I O_Y of a stable ideal I of a link frame A whose flows are all integral is a stable ideal of the frame A_Y on the normalized blowup along a stable ideal, for any graded chart cover. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.chainConditions_blowupFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10g (P6, Question 11.4.9, node SG0V10110Y). The chain conditions pass from a link frame A to the frame blowupFrame on the normalized blowup along a stable ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.n_blowupFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10g (P6, Question 11.4.9, node SG0V10110Y). The effective dimension of the frame blowupFrame on the normalized blowup along a stable ideal equals that of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.j_blowupFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10g (P6, Question 11.4.9, node SG0V10110Y). The torus rank of the frame blowupFrame on the normalized blowup along a stable ideal equals that of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isStable_comap_blowupFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.10g (P6, Question 11.4.9, node SG0V10110Y). The inverse image I O_Y of a stable ideal I of A is a stable ideal of the frame blowupFrame on the normalized blowup along a stable ideal. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.BethPoint.eq_of_forall_mem_basicOpen_iff
       kind: theorem
       status: proved
