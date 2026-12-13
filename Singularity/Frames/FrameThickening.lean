@@ -97,8 +97,10 @@ theorem cubeThickening_of_framePatchingSystemOf
         fun l => ⟨1, a l, one_pos, ha l, rfl⟩, fun l => (mem_frameVis_iff G one_pos (ha l)).2 (hc l),
         ?_⟩
       exact (linearIndependent_rat_mul_iff (q := fun _ => 1) fun _ => one_ne_zero).2 hlin
-  refine ⟨Z'.1, Z'.2, hint.trans (interior_mono fun z hz => (mem_frameVis_iff G one_pos hΨ).1 hz),
-    fun z hz => (mem_frameMt_iff G hk hB).1 (hmt ((mem_frameVis_iff G one_pos hΨ).2 hz))⟩
+  refine ⟨Z'.1, Z'.2, ?_, fun z hz => ?_⟩
+  · exact hint.trans (interior_mono fun z hz => (mem_frameVis_iff G one_pos hΨ).1 hz)
+  · have hz' := hmt ((mem_frameVis_iff G one_pos hΨ).2 hz)
+    exact (mem_frameMt_iff G hk hB (s := Z') (t := ⟨Z, hZ⟩)).1 hz'
 
 /-- P6 for the patching system `G(A)` is equivalent to its control form `CubeThickening`, for any choice of Gauss points. -/
 theorem thickening_framePatchingSystemOf_iff :
