@@ -102837,6 +102837,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-drop). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): for a finitely generated L there are finitely many nonzero elements of L such that any field l approximating each of them, and containing an element whose value is outside the rational span of the values of L, has larger rational rank and at least the residue transcendence degree of L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_finset_corank_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Theta4-a). Volume 10, Section 21.3, Part 6 (map node SG0V10010K): for a finitely generated L there are finitely many nonzero elements of L such that every k-embedding Q of L moving each of them by less than its size, and sending some element to one whose value is outside the rational span of the values of L, has cork Q(L) < cork L. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.FormalFlow.realize_add_of
       kind: theorem
       status: proved

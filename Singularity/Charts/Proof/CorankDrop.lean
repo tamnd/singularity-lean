@@ -18,6 +18,7 @@ The proof of Statement C (Volume 10, Chapter 21) needs, in Section 21.3, Part 6,
 
 * `Charts.FormalFlow.corank_push_lt_of_model`: the corank drop for a formal flow with an explicit polynomial model, with `Q_u` given by the series on the local ring of the model and moving each of its elements by at most `c`.
 * `Charts.FormalFlow.corank_push_lt`: the corank drop for a formal flow with a polynomial model.
+* `Charts.exists_finset_corank_lt`: finitely many elements of a finitely generated `L` such that every embedding moving each of them by less than its size, with a value outside the `ℚ`-span of the values of `L`, lowers the corank.
 * `Charts.exists_finset_ratRank_lt`: finitely many elements of a finitely generated `L` whose approximations, together with a value outside the `ℚ`-span of the values of `L`, raise the rational rank and keep the residue transcendence degree.
 
 ## The choices
@@ -198,6 +199,30 @@ theorem exists_finset_ratRank_lt {L : IntermediateField k (HahnSeries ℝ κ)} (
     calc absVal u = absVal (W t + (u - W t)) := by rw [add_sub_cancel]
       _ ≤ max (absVal (W t)) (absVal (u - W t)) := Valuation.map_add _ _ _
       _ ≤ 1 := max_le (hW t).2 hlt1.le
+
+/-- **The corank drops under an embedding that keeps a finite set.** For `L` finitely generated
+over `k` there is a finite set `S` of nonzero elements of `L` such that every `k`-embedding
+`Q : L → Ω` that moves each `s ∈ S` by less than `|s|`, and sends some `g` to an element whose
+value is not in the `ℚ`-span of the values of `L`, has `cork Q(L) < cork L`. -/
+theorem exists_finset_corank_lt {L : IntermediateField k (HahnSeries ℝ κ)} (hL : L.FG) :
+    ∃ S : Finset L, 0 ∉ S ∧ ∀ Q : L →ₐ[k] HahnSeries ℝ κ,
+      (∀ s ∈ S, absVal (Q s - (s : HahnSeries ℝ κ)) < absVal (s : HahnSeries ℝ κ)) →
+      ∀ g : L, Q g ≠ 0 →
+        (Q g).order ∉ Submodule.span ℚ {x : ℝ | ∃ f ∈ L, f ≠ 0 ∧ f.order = x} →
+        corank Q.fieldRange < corank L := by
+  obtain ⟨S, hS0, hS⟩ := exists_finset_ratRank_lt hL
+  refine ⟨S, hS0, fun Q hQS g hg0 hgo => ?_⟩
+  obtain ⟨hrr, hrt⟩ := hS Q.fieldRange (fun s hs => ⟨Q s, AlgHom.mem_fieldRange.2 ⟨s, rfl⟩,
+    hQS s hs⟩) (Q g) (AlgHom.mem_fieldRange.2 ⟨g, rfl⟩) hg0 hgo
+  obtain ⟨hr', hs', hle'⟩ := ratRank_add_residueTrdeg_le (fg_fieldRange hL Q)
+  obtain ⟨hr0, -, -⟩ := ratRank_add_residueTrdeg_le hL
+  have h1 : (ratRank L).toNat + 1 ≤ (ratRank Q.fieldRange).toNat := by
+    have := Cardinal.toNat_le_toNat hrr hr'
+    rwa [Cardinal.toNat_add hr0 Cardinal.one_lt_aleph0, Cardinal.one_toNat] at this
+  have h2 := Cardinal.toNat_le_toNat hrt hs'
+  unfold Monomialization.corank
+  rw [trdeg_fieldRange Q] at hle' ⊢
+  omega
 
 namespace FormalFlow
 
@@ -406,7 +431,7 @@ theorem corank_push_lt_of_model {P : Polynomial (MvPolynomial (Fin D) k)}
       absVal ((PowerSeries.coeff e (F.toAlgHom f) : L) : HahnSeries ℝ κ) ≤ 1 := fun f hf e => by
     have := absVal_le_one_of_mem_localRing hA1 (F.seriesCoeff_mem_localRing hL hP hP' htα hf e)
     simpa only [seriesCoeff, ofAmbient_coe] using this
-  obtain ⟨S, hS0, hS⟩ := exists_finset_ratRank_lt hFG
+  obtain ⟨S, hS0, hS⟩ := exists_finset_corank_lt hFG
   have hfrac : ∀ s : L, ∃ a b : L, (a : HahnSeries ℝ κ) ∈ A ∧ (b : HahnSeries ℝ κ) ∈ A ∧
       b ≠ 0 ∧ s = a / b := by
     intro s
@@ -504,10 +529,8 @@ theorem corank_push_lt_of_model {P : Polynomial (MvPolynomial (Fin D) k)}
             exact (pow_le_pow_left₀ zero_le hccap.le e).trans (pow_le_pow_of_le_one zero_le
               F.cap_lt_one.le ((Finset.le_sup ha).trans (not_lt.1 heE)))
           _ < _ := hE a ha
-  have hSclose : ∀ s ∈ S, ∃ y ∈ Q.fieldRange,
-      absVal (y - (s : HahnSeries ℝ κ)) < absVal (s : HahnSeries ℝ κ) := by
+  have hSclose : ∀ s ∈ S, absVal (Q s - (s : HahnSeries ℝ κ)) < absVal (s : HahnSeries ℝ κ) := by
     intro s hs
-    refine ⟨Q s, AlgHom.mem_fieldRange.2 ⟨s, rfl⟩, ?_⟩
     have h1 := hGclose (na s) (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hs))
     have h2 := hGclose (nb s) (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hs))
     have hQs : Q s = Q (na s) / Q (nb s) := by rw [← map_div₀, ← hnab s]
@@ -560,30 +583,19 @@ theorem corank_push_lt_of_model {P : Polynomial (MvPolynomial (Fin D) k)}
     have h3 := Submodule.smul_mem _ ((i : ℚ)⁻¹) h2
     rwa [smul_smul, inv_mul_cancel₀ (Nat.cast_ne_zero.2 hi0), one_smul] at h3
   -- The count.
-  obtain ⟨hrr, hrt⟩ :=
-    hS Q.fieldRange hSclose (Q g) (AlgHom.mem_fieldRange.2 ⟨g, rfl⟩) hQg0 hgo
-  obtain ⟨hr', hs', hle'⟩ := ratRank_add_residueTrdeg_le (fg_fieldRange hFG Q)
-  obtain ⟨hr0, -, -⟩ := ratRank_add_residueTrdeg_le hFG
-  have h1 : (ratRank L).toNat + 1 ≤ (ratRank Q.fieldRange).toNat := by
-    have := Cardinal.toNat_le_toNat hrr hr'
-    rwa [Cardinal.toNat_add hr0 Cardinal.one_lt_aleph0, Cardinal.one_toNat] at this
-  have h2 := Cardinal.toNat_le_toNat hrt hs'
-  refine ⟨Q, ?_, fun a ha => ⟨hQO a ha, ?_⟩⟩
-  · unfold Monomialization.corank
-    rw [trdeg_fieldRange Q] at hle' ⊢
-    omega
-  · rw [hQO a ha, hsubO a ha]
-    refine absVal_hsum_le _ fun e => ?_
-    rw [HahnSeries.SummableFamily.sub_apply, AbsValTendsToZero.family_apply,
-      HahnSeries.SummableFamily.single_toFun]
-    rcases eq_or_ne e 0 with rfl | he
-    · rw [Pi.single_eq_same, realizeTerm_zero, sub_self, map_zero]
-      exact zero_le
-    · rw [Pi.single_eq_of_ne he, sub_zero, realizeTerm, map_mul, map_pow, huc]
-      calc _ ≤ 1 * c ^ e := mul_le_mul_of_nonneg_right (hbdd a ha e) zero_le
-        _ ≤ c := by
-          rw [one_mul]
-          exact pow_le_of_le_one zero_le hc1.le he
+  refine ⟨Q, hS Q hSclose g hQg0 hgo, fun a ha => ⟨hQO a ha, ?_⟩⟩
+  rw [hQO a ha, hsubO a ha]
+  refine absVal_hsum_le _ fun e => ?_
+  rw [HahnSeries.SummableFamily.sub_apply, AbsValTendsToZero.family_apply,
+    HahnSeries.SummableFamily.single_toFun]
+  rcases eq_or_ne e 0 with rfl | he
+  · rw [Pi.single_eq_same, realizeTerm_zero, sub_self, map_zero]
+    exact zero_le
+  · rw [Pi.single_eq_of_ne he, sub_zero, realizeTerm, map_mul, map_pow, huc]
+    calc _ ≤ 1 * c ^ e := mul_le_mul_of_nonneg_right (hbdd a ha e) zero_le
+      _ ≤ c := by
+        rw [one_mul]
+        exact pow_le_of_le_one zero_le hc1.le he
 
 end Model
 
