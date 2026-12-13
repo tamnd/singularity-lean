@@ -2063,6 +2063,23 @@ status:
       kind: definition
       status: proved
       note: 'Item F29a of the plan for the proof of Statement F, milestone M4, issue #1434. The reduced relations of an orthonormal flag frame: the reductions to the residue field of K'' of the integral polynomials G with |G(x)| < 1, of total degree at most the degree bound N of the frame.'
+    - name: Singularity.Wound.eval₂_linearSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-4: evaluating a linear substitution evaluates at the substituted point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.gaussReduce_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-4: the reduction of a constant series is the constant series of the residue. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.exists_lift_of_mem_reducedRelations
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-4: a reduced relation of an orthonormal flag frame is the reduction of a polynomial with coefficients in the valuation ring of K'', of total degree at most the degree bound N, with |G(y)| < 1 at the flag vectors. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.GenericFrameSetting.exists_gaussResidue
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (S9), step C3a-4, step 4 of Lemma RS: the residue T1 of the Taylor map of K'', the residue sigmaR of the twist and the reduction of the twist matrix, lower triangular with constant diagonal h(A_aa)/A_aa and constant term the residue of h(A) A^-1, carrying the reduced relations of the frame from sigmaR o T1 to T1. Axioms: propext, Classical.choice, Quot.sound.'
+
     - name: Singularity.Hull.OrthonormalFlagFrame.IsWound
       kind: definition
       status: proved
