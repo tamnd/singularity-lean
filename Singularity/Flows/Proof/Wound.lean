@@ -43,6 +43,7 @@ import Singularity.Flows.Proof.Wound.OrbitTransfer
 import Singularity.Flows.Proof.Wound.PthRootChart
 import Singularity.Flows.Proof.Wound.ReducedCoeff
 import Singularity.Flows.Proof.Wound.Sections
+import Singularity.Flows.Proof.Wound.SeparableClosureLift
 import Singularity.Flows.Proof.Wound.SeparableHom
 import Singularity.Flows.Proof.Wound.SeriesPBasis
 import Singularity.Flows.Proof.Wound.SpanEquations
@@ -72,6 +73,8 @@ The flow of a line flow from a point of the open unit polydisc, and the truncati
 The matrix calculus of the canonical subgroup of item F41 (S9), with bands and levels of unipotent matrices, the key order on positions and the spans carried by linear substitutions, is in `Proof/Wound/Levels.lean`. The members of bounded total degree of an ideal, whose spans after a change of coefficients are the members of bounded degree of the extended ideal, so that a matrix carrying the ideal carries them, are in `Proof/Wound/CarriedDegree.lean`.
 
 The separable ring maps of fields used to compare the canonical subgroup of item F41 (S9) across extensions of the residue field, with the separable algebraic and surjective cases and the infinitude of separably closed fields, are in `Proof/Wound/SeparableHom.lean`.
+
+The extension of a ring map `T : κ → E` that carries a finite absolute `p`-basis to a finite absolute `p`-basis to a separable ring map of the separable closures, with the stability of absolute `p`-bases under separable algebraic extensions, is in `Proof/Wound/SeparableClosureLift.lean`.
 
 The coefficient matrices of curves used for the canonical subgroup of item F41 (S9), with the coefficient of `t` of products and inverses, rescaling, conjugation by constant matrices, additive curves and the Frobenius lemma, are in `Proof/Wound/CurveCoeff.lean`.
 
