@@ -14,7 +14,7 @@ import Singularity.Frames.WallUnitInvertible
 # Control of the slice ideal after the class correction
 
 This file is PR 8i of the class correction step DS.4c of the plan for Statement P(a) (item PC.5c.2 of issue #1432). Let `q : X_T ⟶ X_S` restrict `C` to `C₀` with `T = S ∪ {v}`, `c = (t_v) + π^(N_v)` the coordinate ideal of `v`, `a` a stable ideal of `X_S`, `M, N > 0`, and
-`𝔟 = Q₀ (q^* a) (q^* (a + b)) (c^N (q^* (a + b))^M + (q^* a)^M)` a stable ideal of `X_T`. There are a stable ideal `Ξ` of `X_T` and `K` such that the cleared substitution `r = sliceIdeal (Ξ_i) a (a + b) M N K` of the coefficient ideals `Ξ_i` of `Ξ` has the following properties at every point `w` of the cube link of `X_S` and every slice value `σ ∈ [e^(-N_v), 1]` with `σ^N |a + b|_w^M = |a|_w^M` at which `𝔟` is good at the Gauss point `γ` of radius `σ` over `w`.
+`𝔟 = Q₀ (q^* a) (q^* (a + b)) (c^N (q^* (a + b))^M + (q^* a)^M)` a stable ideal of `X_T`. There are a stable ideal `Ξ` of `X_T` and `K`, with `Ξ` the Rees ideal `∑_{i ≤ K} Ξ_i 𝒪 t_v^i` of its coefficient ideals `Ξ_i`, such that the cleared substitution `r = sliceIdeal (Ξ_i) a (a + b) M N K` of the coefficient ideals `Ξ_i` of `Ξ` has the following properties at every point `w` of the cube link of `X_S` and every slice value `σ ∈ [e^(-N_v), 1]` with `σ^N |a + b|_w^M = |a|_w^M` at which `𝔟` is good at the Gauss point `γ` of radius `σ` over `w`.
 
 * If `𝔟 ▷_γ q^* J`, then `r ▷_w J`.
 * If `𝔟 c` has class zero at `γ`, then every stable `s` with `s ▷_w a`, `s ▷_w a + b` and `q^* s ▷_γ 𝔟 c` controls `r` at `w`.
@@ -43,7 +43,7 @@ variable {p : ℕ} {k : Type u} [Field k] {A : LinkFrame.{u} k} {S T : Finset Pa
   {C : A.CubeFrame T} {C₀ : A.CubeFrame S} {q : C.frame.X ⟶ C₀.frame.X}
   {κ : C₀.frame.X.functionField →+* C.frame.X.functionField}
 
-/-- **Control of the slice ideal after the class correction** (PR 8i of DS.4c). Let `q : X_T ⟶ X_S` restrict `C` to `C₀` with `T = S ∪ {v}`, `A` have the chain conditions, `a` be stable, `M, N > 0`, and `𝔟 = Q₀ (q^* a) (q^* (a + b)) (c^N (q^* (a + b))^M + (q^* a)^M)` be stable, with `c` the coordinate ideal of `v`. Then there are a stable `Ξ` and `K` with the following property for `r = sliceIdeal (Ξ_i) a (a + b) M N K`. Let `w` be a point of the cube link of `X_S` and `γ` the Gauss point of radius `σ` over `w`, with `e^(-N_v) ≤ σ ≤ 1` and `σ^N |a + b|_w^M = |a|_w^M`, at which `𝔟` is good. Then `𝔟 ▷_γ q^* J` implies `r ▷_w J`; and if `𝔟 c` has class zero at `γ`, every stable `s` with `s ▷_w a`, `s ▷_w a + b` and `q^* s ▷_γ 𝔟 c` controls `r` at `w`. -/
+/-- **Control of the slice ideal after the class correction** (PR 8i of DS.4c). Let `q : X_T ⟶ X_S` restrict `C` to `C₀` with `T = S ∪ {v}`, `A` have the chain conditions, `a` be stable, `M, N > 0`, and `𝔟 = Q₀ (q^* a) (q^* (a + b)) (c^N (q^* (a + b))^M + (q^* a)^M)` be stable, with `c` the coordinate ideal of `v`. Then there are a stable `Ξ` and `K`, with `Ξ` the Rees ideal of its coefficient ideals `Ξ_i` up to `K`, with the following property for `r = sliceIdeal (Ξ_i) a (a + b) M N K`. Let `w` be a point of the cube link of `X_S` and `γ` the Gauss point of radius `σ` over `w`, with `e^(-N_v) ≤ σ ≤ 1` and `σ^N |a + b|_w^M = |a|_w^M`, at which `𝔟` is good. Then `𝔟 ▷_γ q^* J` implies `r ▷_w J`; and if `𝔟 c` has class zero at `γ`, every stable `s` with `s ▷_w a`, `s ▷_w a + b` and `q^* s ▷_γ 𝔟 c` controls `r` at `w`. -/
 theorem Restricts.exists_sliceIdeal_controlsAt [Fact p.Prime] [CharP k p]
     (hk : IsFFiniteField k p) (hA : A.ChainConditions) (hq : C.Restricts C₀ q)
     (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) _) =
@@ -54,6 +54,7 @@ theorem Restricts.exists_sliceIdeal_controlsAt [Fact p.Prime] [CharP k p]
     (hQ : C.frame.IsStable (Q₀ * a.comap q * (a ⊔ b).comap q *
       (C.coordIdeal v ^ N * (a ⊔ b).comap q ^ M ⊔ a.comap q ^ M))) :
     ∃ (Ξ : C.frame.X.IdealSheafData) (K : ℕ), C.frame.IsStable Ξ ∧
+      Ξ = C.reesIdeal q v (coeffIdeal q (C.coord v) Ξ) K ∧
       ∀ w : C₀.frame.Link, w ∈ C₀.cubeLink → ∀ {σ : ℝ} (hσ₀ : 0 ≤ σ) (hσ₁ : σ ≤ 1),
         Real.exp (-(v : Patching.Var).bound) ≤ σ →
         σ ^ N * w.idealNorm (a ⊔ b) ^ M = w.idealNorm a ^ M →
@@ -85,7 +86,7 @@ theorem Restricts.exists_sliceIdeal_controlsAt [Fact p.Prime] [CharP k p]
   have hTS : ∀ u : T, u ≠ v → (u : Patching.Var) ∈ S := fun u hu =>
     (Finset.mem_insert.1 (hT ▸ u.2 : (u : Patching.Var) ∈ insert (v : Patching.Var) S)).resolve_left
       fun h => hu (Subtype.ext h)
-  refine ⟨_, K₀ + 1, hΞ, ?_⟩
+  refine ⟨_, K₀ + 1, hΞ, hq.eq_reesIdeal_of_le v hTS hΞ.1 hK, ?_⟩
   intro w hw σ hσ₀ hσ₁ hσv hσ hgood
   have hγ := hq.gaussLink_mem_cubeLink hw hT hσ₀ hσ₁ hσv
   have hu := hq.isCoordGraded_gaussLink w hv hσ₀ hσ₁
