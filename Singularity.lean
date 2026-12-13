@@ -110,6 +110,7 @@ import Singularity.Frames.GradedDenominator
 import Singularity.Frames.PreScale
 import Singularity.Frames.PreScaleCharts
 import Singularity.Frames.CubeRegionFrame
+import Singularity.Frames.CubeRegionMonomial
 import Singularity.Frames.MaximalExtension
 import Singularity.Frames.BoundaryComponentStable
 import Singularity.Frames.BoundaryBlowup
