@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Level.OrderPCoords
 import Singularity.Flows.Proof.Level.DeckOrderP
+import Singularity.Flows.Proof.Level.DeckPointSup
 
 /-!
 # Artin-Schreier coordinates for an automorphism of order `p`, centred at a point
@@ -212,10 +213,12 @@ theorem exists_coords_of_orderP_at (hsc : IsSphericallyComplete w)
   have hU : IsUnitPolydiscAutomorphism w U := hT'.compFamily hsc hV'
   have hτU : ∀ m, comp w τ (U m) = comp w T' (comp w τ' (V' m)) := fun m => by
     change comp w τ (comp w T' (V' m)) = _
-    rw [← IsUnitPolydiscAutomorphism.comp_compFamily hsc hτ hT'
-        (HasIntegralCoeffs.isUnitBounded (hV'.1 m)), hconj,
-      IsUnitPolydiscAutomorphism.comp_compFamily hsc hT' hτ'
-        (HasIntegralCoeffs.isUnitBounded (hV'.1 m))]
+    have h1 := IsUnitPolydiscAutomorphism.comp_compFamily hsc hτ hT'
+      (HasIntegralCoeffs.isUnitBounded (hV'.1 m))
+    have h2 := IsUnitPolydiscAutomorphism.comp_compFamily hsc hT' hτ'
+      (HasIntegralCoeffs.isUnitBounded (hV'.1 m))
+    rw [hconj] at h1
+    exact h1.symm.trans h2
   have hτC : ∀ c : P, comp w τ (C c) = C c := comp_C hsc hτi hτ.2.1
   refine ⟨fun m => U m - C (constantCoeff (U m)), IsUnitPolydiscAutomorphism.sub_constantCoeff hU,
     fun m => by simp,
