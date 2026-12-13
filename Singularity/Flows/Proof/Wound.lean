@@ -13,6 +13,7 @@ import Singularity.Flows.Proof.Wound.CanonicalDescent
 import Singularity.Flows.Proof.Wound.CarriedDegree
 import Singularity.Flows.Proof.Wound.ClassFractions
 import Singularity.Flows.Proof.Wound.BoundedCurve
+import Singularity.Flows.Proof.Wound.BoundedResidue
 import Singularity.Flows.Proof.Wound.Cocycle
 import Singularity.Flows.Proof.Wound.Cramer
 import Singularity.Flows.Proof.Wound.CurveCoeff
@@ -22,6 +23,7 @@ import Singularity.Flows.Proof.Wound.CurveSubst
 import Singularity.Flows.Proof.Wound.Defs
 import Singularity.Flows.Proof.Wound.DichotomySplit
 import Singularity.Flows.Proof.Wound.EndSplit
+import Singularity.Flows.Proof.Wound.EtaleDefs
 import Singularity.Flows.Proof.Wound.FibreSplit
 import Singularity.Flows.Proof.Wound.FiniteOrbits
 import Singularity.Flows.Proof.Wound.FlowKernel
@@ -36,6 +38,7 @@ import Singularity.Flows.Proof.Wound.FiniteOrbitsPBasis
 import Singularity.Flows.Proof.Wound.GoodBasis
 import Singularity.Flows.Proof.Wound.GoodCoordinate
 import Singularity.Flows.Proof.Wound.InitialTransition
+import Singularity.Flows.Proof.Wound.IntegralNormalBasis
 import Singularity.Flows.Proof.Wound.Kernel
 import Singularity.Flows.Proof.Wound.KernelCoordinates
 import Singularity.Flows.Proof.Wound.KernelLayer
@@ -59,6 +62,7 @@ import Singularity.Flows.Proof.Wound.ResidueTaylor
 import Singularity.Flows.Proof.Wound.Sections
 import Singularity.Flows.Proof.Wound.SeparableClosureLift
 import Singularity.Flows.Proof.Wound.SeparableHom
+import Singularity.Flows.Proof.Wound.SeparableLocus
 import Singularity.Flows.Proof.Wound.SeparableTransfer
 import Singularity.Flows.Proof.Wound.SeriesPBasis
 import Singularity.Flows.Proof.Wound.SpanEquations
@@ -70,6 +74,7 @@ import Singularity.Flows.Proof.Wound.SplittingCore
 import Singularity.Flows.Proof.Wound.SplittingRadii
 import Singularity.Flows.Proof.Wound.Stabilizer
 import Singularity.Flows.Proof.Wound.StabilizerDescent
+import Singularity.Flows.Proof.Wound.StartArcs
 import Singularity.Flows.Proof.Wound.StartDataExists
 import Singularity.Flows.Proof.Wound.StartPin
 import Singularity.Flows.Proof.Wound.TaylorDeterminant
@@ -126,9 +131,15 @@ The substitution of a curve used for the lift of an additive curve in item F41, 
 
 The criterion of step SEP-Z of item F33 that the linear parts of a Taylor map detect orthonormal `p`-bases, that is, a family `z` with `|z_a| ≤ 1` whose matrix of coefficients of `Y_b` in `tay(z_a)` has a determinant of absolute value `1` is an orthonormal `p`-basis, with `p`-independence from derivations with an invertible matrix and the fact that a Taylor map is constant on a perfect subfield, is in `Proof/Wound/TaylorDeterminant.lean`.
 
+The residues in `E_Y` of bounded series in item F33, step SEP-Z2a, with the orthogonality of the variables for the sup norm, the residue map on series of sup norm at most `1`, the `p`-independence of the residues of the variables over `E_Y^p` and the fact that adding `p`-th powers keeps `p`-independence, is in `Proof/Wound/BoundedResidue.lean`.
+
 The canonical curves of item F41 (S9), one-parameter subgroups of the stabilizer of `J` with a pivot below the diagonal that are normalised by lower triangular twists carrying the image of `J` under one map to its image under another, with the twist on coefficients and as polynomials, are in `Proof/Wound/Canonical.lean`.
 
 The descent of canonical curves of item F41 (S9), that a non-wound set of polynomials of bounded degree over a field of characteristic p has a canonical curve over the field itself, found over the separable closure and descended by Galois invariance, normalised along every map that lifts to a separable map of separable closures and along every map that keeps an absolute p-basis absolute, is in `Proof/Wound/CanonicalDescent.lean`.
 
+The integral normal bases of step L5 of track T-B of item F33, normal bases whose members have coefficients of absolute value at most `1`, which exist for every finitely generated subspace and whose reductions form a normal basis of the initial reductions of a matrix and a set of polynomials, are in `Proof/Wound/IntegralNormalBasis.lean`.
+
 The transition between two embeddings of a frame in step L5 of track T-B of item F33, that the substitution of `T₁(M) T₂(M)⁻¹` carries the image under `T₁` of the polynomials sent into the span of `I` by `M` into their image under `T₂` when `T₁` and `T₂` agree on the coefficients of `I`, with the base change of that subspace, is in `Proof/Wound/InitialTransition.lean`.
+
+The frame over an étale extension of item F33 (step ET), that a wound triangular frame is approximated to within distance `1` over an unramified extension `Kc (θ)`, is stated with the inputs of its proof in `Proof/Wound/EtaleDefs.lean`. The input on clopen sets of the tensor spectrum containing a separable locus, used only by the tensor norm step, is stated in `Proof/Wound/SeparableLocus.lean`.
 -/
