@@ -19,6 +19,7 @@ import Singularity.Charts.Proof.MvPushGauss
 import Singularity.Charts.Proof.MvPushHensel
 import Singularity.Charts.Proof.MvPushFlow
 import Singularity.Charts.Proof.BallPushProduct
+import Singularity.Charts.Proof.BallPush
 import Singularity.Charts.Proof.BallLawCoeff
 import Singularity.Charts.Proof.BallLawFamily
 import Singularity.Charts.Proof.BallRecentre
