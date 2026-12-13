@@ -78,6 +78,7 @@ import Singularity.Frames.StableClosedSubset
 import Singularity.Frames.LocalBox
 import Singularity.Frames.CubeGaussCover
 import Singularity.Frames.DirectionData
+import Singularity.Frames.TaylorAxis
 import Singularity.Frames.DirectionConclusion
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre

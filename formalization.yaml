@@ -78650,6 +78650,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the log Taylor map splits along one variable), if tau is the only log Taylor map and every translation along a single variable is bounded at radius m for a function v, then v(coeff_d tau(f)) m^|d| <= v(f). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.axisAux
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the axes of a log Taylor map), the axis along X_l of a map tau from a domain R to power series over R, as a ring map from R to power series in one variable over the fraction field K, with T-coefficients the coefficients of tau at multiples of the unit vector of l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.coeff_axisAux
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the axes of a log Taylor map), the n-th coefficient of the axis on R of f is the image in K of the coefficient of tau(f) at n times the unit vector of l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.isUnit_axisAux
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the axes of a log Taylor map), if tau has constant coefficient the identity, the axis on R maps every nonzero divisor to a unit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.axis
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the axes of a log Taylor map), the axis along X_l of tau, a ring map from the fraction field K to power series in one variable over K, extending the axis on R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.axis_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the axes of a log Taylor map), the axis agrees with the axis on R on the image of R in K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.coeff_axis_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the axes of a log Taylor map), the n-th coefficient of the axis of the image of f in K is the image of the coefficient of tau(f) at n times the unit vector of l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.constantCoeff_axis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the axes of a log Taylor map), the axis has constant coefficient the identity on K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.isTranslation_axis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the axes of a log Taylor map), if the coordinates xi_j of a chart D of K are images of elements c_j of R with tau(c_j) = c_j + n_j X_(v_j) for distinct variables v_j and n_j mapping to the unit of size of xi_j, the axis along v_i is the coordinate translation of D along xi_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.TaylorSplit.exists_axis_movesAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Proposition 7.11(a) of Volume 10, the axes of a log Taylor map), at a point u of an integral scheme, if tau is the only log Taylor map of a log chart at the centre, |f|_u <= c on an ideal J, and Bs_tau(J, m) <= c fails for some m > 0, then some axis of tau moves u at radius m. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.exists_nat_mul_eq_intCast
       kind: theorem
       status: proved

@@ -606,6 +606,7 @@ import Singularity.Frames.PBasisAdjoin
 import Singularity.Frames.CubeCriterionBRadius
 import Singularity.Frames.CubeCriterionBCube
 import Singularity.Frames.DirectionData
+import Singularity.Frames.TaylorAxis
 import Singularity.Frames.DirectionConclusion
 import Singularity.Frames.CubeGaussValuative
 import Singularity.Frames.CubeGaussValue
