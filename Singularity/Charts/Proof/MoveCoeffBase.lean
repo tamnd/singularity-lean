@@ -58,14 +58,14 @@ theorem countable_of_isWF {s : Set ℝ} (hs : s.IsWF) : s.Countable := by
   have hy : ∀ x, x < y x := by
     intro x
     by_cases h : ({z ∈ s | x < z} : Set ℝ).Nonempty
-    · simp only [y, dif_pos h]
+    · simp only [y, h, ↓reduceDIte]
       exact ((hs' x).min_mem h).2
-    · simp only [y, dif_neg h]
+    · simp only [y, h, ↓reduceDIte]
       linarith
   have hle : ∀ x x', x' ∈ s → x < x' → y x ≤ x' := by
     intro x x' hx' hxx'
     have h : ({z ∈ s | x < z} : Set ℝ).Nonempty := ⟨x', hx', hxx'⟩
-    simp only [y, dif_pos h]
+    simp only [y, h, ↓reduceDIte]
     exact not_lt.1 ((hs' x).not_lt_min h ⟨hx', hxx'⟩)
   refine Set.PairwiseDisjoint.countable_of_Ioo (y := y) ?_ fun x _ => hy x
   intro x hx x' hx' hne
@@ -124,8 +124,9 @@ theorem exists_isAlgClosed_superset [IsAlgClosed κ] (T : Set κ) (hT : #T ≤ m
   let E := algebraicClosure K κ
   refine ⟨E.restrictScalars k, ?_, fun x hx => ?_, ?_⟩
   · have : IsAlgClosed E := IsAlgClosure.isAlgClosed (R := K)
-    exact IsAlgClosed.of_ringEquiv _ (RingEquiv.refl E)
-  · rw [IntermediateField.mem_restrictScalars, mem_algebraicClosure_iff]
+    exact IsAlgClosed.of_ringEquiv E (E.restrictScalars k) (RingEquiv.refl E)
+  · change x ∈ algebraicClosure K κ
+    rw [mem_algebraicClosure_iff]
     exact isAlgebraic_algebraMap (⟨x, IntermediateField.subset_adjoin k T hx⟩ : K)
   · obtain ⟨s, hs⟩ := exists_isTranscendenceBasis k (E.restrictScalars k)
     rw [← hs.cardinalMk_eq_trdeg]
@@ -134,7 +135,8 @@ theorem exists_isAlgClosed_superset [IsAlgClosed κ] (T : Set κ) (hT : #T ≤ m
         (⟨x.1, mem_algebraicClosure_iff.1 x.2⟩ : {x : κ // IsAlgebraic K x})) ?_).trans
         (Algebraic.cardinalMk_le_max K κ)
       intro x y h
-      exact Subtype.ext (congrArg Subtype.val h)
+      have h' := congrArg Subtype.val h
+      exact Subtype.ext h'
     have hK : #K ≤ max #(Set.range (algebraMap k κ) ∪ T : Set κ) ℵ₀ :=
       Subfield.cardinalMk_closure_le_max _
     have hU : #(Set.range (algebraMap k κ) ∪ T : Set κ) ≤ max #k ℵ₀ :=
@@ -163,8 +165,8 @@ theorem exists_coeffBase_of_point_of_countable [IsAlgClosed κ] (h0 : ℵ₀ < A
   have hC : C.Countable := (hS.union (Set.countable_iUnion fun _ => countable_range_coeff _)).union
     (Set.countable_iUnion fun _ => countable_range_coeff _)
   have hX : #X ≤ max #k ℵ₀ := by
-    refine (mk_iUnion_le _).trans ((mul_le_mul_left' (ciSup_le' fun x =>
-      (countable_range_coeff _).le_aleph0) #k).trans ?_)
+    refine (mk_iUnion_le _).trans ((mul_le_mul' le_rfl (ciSup_le' fun x =>
+      (countable_range_coeff _).le_aleph0)).trans ?_)
     exact (mul_le_max _ _).trans (max_le le_rfl (le_max_right _ _))
   obtain ⟨κ₀, hκ₀, hT, htr⟩ := exists_isAlgClosed_superset (C ∪ X)
     ((mk_union_le _ _).trans (add_le_of_le (le_max_right _ _)
