@@ -204,7 +204,7 @@ theorem ramificationIndex_extendScalars (h : B ≤ M) :
     refine le_antisymm (sup_le ?_ ?_) ?_
     · intro u hu
       rw [Subgroup.mem_comap, Multiplicative.mem_toSubgroup]
-      have h1 := (mem_unitGroup_comap_absVal_iff u).1 hu
+      have h1 : absVal ((u : L) : HahnSeries ℝ κ) = 1 := (mem_unitGroup_comap_absVal_iff u).1 hu
       change ((u : L) : HahnSeries ℝ κ).order ∈ valueGroup B
       rw [order_eq_zero_of_absVal_eq_one h1]
       exact (valueGroup B).zero_mem
