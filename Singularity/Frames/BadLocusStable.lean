@@ -30,7 +30,8 @@ variable {k : Type u} [Field k] (A : LinkFrame.{u} k) {p : ℕ} [Fact p.Prime] [
 theorem coeffsIn_stalkIdeal_badIdeal (hk : IsFFiniteField k p) {x : A.X}
     (Θ : A.X.functionField →+* PowerSeries A.X.functionField)
     (hΘ0 : ∀ q, constantCoeff (Θ q) = q)
-    (htop : ∀ r : A.X.presheaf.stalk x, CoeffsIn (⊤ : Ideal _) (Θ (algebraMap _ _ r)))
+    (htop : ∀ r : A.X.presheaf.stalk x,
+      CoeffsIn (⊤ : Ideal (A.X.presheaf.stalk x)) (Θ (algebraMap _ _ r)))
     (hπ : ∀ a ∈ stalkIdeal A.boundary x,
       CoeffsIn (stalkIdeal A.boundary x) (Θ (algebraMap _ _ a)))
     {F : A.X.presheaf.stalk x} (hF : F ∈ stalkIdeal A.badIdeal x) :
