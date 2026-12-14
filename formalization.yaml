@@ -13089,6 +13089,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): the bound of a stable ideal in every degree at a point of the link whose centre lies in the domain of theta_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InDom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1, reading every flow everywhere): the flow theta_i of a chain with domains D is read at the point z. Today every point is read. AXIOMS_S1_InDom'
+    - name: Singularity.OnDomain
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1, reading every flow everywhere): a condition holds for every flow theta_i of a chain with domains D at every point of the link at whose centre theta_i is read. AXIOMS_S1_OnDomain'
+    - name: Singularity.LinkFrame.Dom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1, reading every flow everywhere): the set of points at which the frame reads its flow theta_i. AXIOMS_S1_LinkFrame.Dom'
+    - name: Singularity.LinkFrame.AllDom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1, reading every flow everywhere): the frame reads every flow at every point. AXIOMS_S1_LinkFrame.AllDom'
+    - name: Singularity.LinkFrame.chainAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1, reading every flow everywhere): the flows of the chain as the frame reads them at the point z. AXIOMS_S1_LinkFrame.chainAt'
     - name: Singularity.LinkFrame.isStable_top
       kind: theorem
       status: proved
