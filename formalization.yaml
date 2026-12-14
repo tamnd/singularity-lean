@@ -132796,3 +132796,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: a map from the function field to its power series with constant term the identity that keeps the local ring, the boundary and the ideal of the closure of a point at x keeps the stalk of the bad ideal of that closure at x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.transportCoeffs
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B3.4b, Henselian specialization, part H4: the transport and subalgebra coefficients). Every transport base satisfies TransportCoeffs for every subalgebra Rs and algebra map phi: the transport is a limit of values of the evaluation at (Q, c), which have coefficients in Rs, and the mapped transport is a transport to the mapped pair, hence equal to it by uniqueness. Axioms: propext, Classical.choice, Quot.sound.'
