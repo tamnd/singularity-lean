@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Proof.ThetaPushHensel
+import Singularity.Charts.Proof.PairSymmetry
 import Singularity.Charts.GaussEmbedding
 import Singularity.Charts.GaussFlow
 import Singularity.Charts.LargeExtension
@@ -12,15 +13,17 @@ import Singularity.Charts.Rescaled
 # One compatible letter for each letter of the datum
 
 Let `Q` be the push point and `τ_t = Q ∘ g_t ∘ Q⁻¹` the isometric conjugate of a letter on the image
-`Q(K(a))`. Since `τ_t` takes its values in the henselization of `Q(K(a))`, over which `u` is still a
-Gauss element of radius `r`, the tuple `u` satisfies the hypothesis of the extension along Gauss
-tuples for `τ_t`. So `τ_t` extends to `Q(K(a))(u)` with `u ↦ u`, and then to an isometric automorphism
-`g` of `Ω`, because `Q(K(a))(u)` has countable transcendence degree. This `g` is a compatible letter.
+`Q(K(a))`. Since `g_t` maps `K(a)` into `Hens(K(a))`, which is algebraic over `K(a)`, `τ_t` takes
+its values in the algebraic hull of `Q(K(a))`, over which `u` is still a Gauss element of radius
+`r`. The tuple `u` therefore satisfies the hypothesis of the extension along Gauss tuples for `τ_t`,
+so `τ_t` extends to `Q(K(a))(u)` with `u ↦ u`, and then to an isometric automorphism `g` of `Ω`,
+because `Q(K(a))(u)` has countable transcendence degree. This `g` is a compatible letter.
 
 A compatible letter over a torus letter of `D` is a torus letter of the later datum.
 
 ## Main results
 
+* `Charts.ThetaPush.Qf_mem_algHull_imageAdjoin`: `Q` maps `Hens(K(a))` into `Q(K(a))^alg`.
 * `Charts.ThetaPush.isGauss_u_over_conjugate`: `|P^τ(u)| = ‖P‖_r` over `Q(K(a))`.
 * `Charts.ThetaPush.exists_isCompatibleLetter`: each letter has a compatible letter.
 * `Charts.ThetaPush.IsCompatibleLetter.isTorusFlow`: compatible letters keep torus letters.
@@ -48,31 +51,70 @@ theorem imageAdjoin_le_later (hP : P.IsPushCore) :
   rintro _ ⟨i, rfl⟩
   exact ⟨Fin.castAdd e i, Fin.append_left _ _ _⟩
 
+/-- **`Q` maps `Hens(K(a))` into the algebraic hull of `Q(K(a))`.** An element of `Hens(K(a))` is
+separable, hence integral, over `K(a)`, and `Q` carries a monic polynomial that kills it to a monic
+polynomial over `Q(K(a))`. -/
+theorem Qf_mem_algHull_imageAdjoin (hP : P.IsPushCore) {h : HahnSeries ℝ κ} (hh : h ∈ hensRing D) :
+    P.Qf h ∈ algHull (P.imageAdjoin hP) := by
+  have hle : hensRing D ≤ (henselizationField (adjoinTuple D.field D.a)).toSubring :=
+    Subring.closure_le.2 fun x hx => by rwa [← coe_henselizationField] at hx
+  obtain ⟨p, hpm, hp⟩ := (mem_henselizationField.1 (hle hh)).1.isIntegral
+  let ι : adjoinTuple D.field D.a →+* hensRing D :=
+    { toFun := fun x => ⟨x, adjoinTuple_le_hensRing D x.2⟩
+      map_one' := rfl
+      map_mul' := fun _ _ => rfl
+      map_zero' := rfl
+      map_add' := fun _ _ => rfl }
+  have h₁ : p.eval₂ ι ⟨h, hh⟩ = 0 := (hensRing D).subtype_injective (by
+    rw [Polynomial.hom_eval₂, map_zero]
+    exact hp)
+  have h₂ := congrArg P.Q h₁
+  rw [Polynomial.hom_eval₂, map_zero] at h₂
+  let ψ := RingHom.codRestrict (P.pushAdjoin hP : adjoinTuple D.field D.a →+* HahnSeries ℝ κ)
+    (P.imageAdjoin hP) fun x => AlgHom.mem_fieldRange.2 ⟨x, rfl⟩
+  have hψ : (algebraMap (P.imageAdjoin hP) (HahnSeries ℝ κ)).comp ψ = P.Q.comp ι :=
+    RingHom.ext fun _ => rfl
+  refine mem_algHull.2 ⟨p.map ψ, (hpm.map ψ).ne_zero, ?_⟩
+  rw [Polynomial.aeval_def, Polynomial.eval₂_map, hψ, P.Qf_apply_of_mem hh]
+  exact h₂
+
 /-- **`u` stays Gauss over the conjugate.** If `τ` is an isometric embedding of `Q(K(a))` with
 `τ(Q x) = Q(g_t x)`, then `|P^τ(u)| = ‖P‖_r` for every polynomial `P` over `Q(K(a))`: `τ` lands in
-the henselization of `Q(K(a))`, over which `u` is Gauss of radius `r`. -/
-theorem isGauss_u_over_conjugate (hP : P.IsPushCore) {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
-    {n : ℕ} (hD : D.IsFlatDatum G n) {C₁ : Chart k κ} (hC₁ : IsMonomialChart D.field C₁)
-    (hE : T.LettersEnter C₁) (t : Fin D.q) {τ : P.imageAdjoin hP →+* HahnSeries ℝ κ}
+the algebraic hull of `Q(K(a))`, over which `u` is Gauss of radius `r`. -/
+theorem isGauss_u_over_conjugate [IsAlgClosed κ] (hP : P.IsPushCore)
+    {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {n : ℕ} (hD : D.IsFlatDatum G n) (t : Fin D.q)
+    {τ : P.imageAdjoin hP →+* HahnSeries ℝ κ}
     (hτ : IsIsometricEmbedding τ)
     (hτQ : ∀ x : adjoinTuple D.field D.a, τ ⟨P.Qf x, P.mem_imageAdjoin hP x⟩ = P.Qf (D.g t x)) :
     ∀ Pol : MvPolynomial (Fin 1) (P.imageAdjoin hP),
       absVal (MvPolynomial.eval₂ τ ![P.u] Pol) = gaussNorm Pol ![P.r] := by
   classical
-  have hH : IsGaussTuple (henselizationField (P.imageAdjoin hP)) ![P.u] ![P.r] :=
-    (hP.gauss_u.mono (P.imageAdjoin_le_later hP)).of_limit fun _ hf => (mem_henselizationField.1 hf).2
-  have hmaps : ∀ y, τ y ∈ henselizationField (P.imageAdjoin hP) := by
+  have hu : absVal P.u = P.r := by simpa using hP.gauss_u.absVal_eq 0
+  have h₁ : IsGaussTuple (P.imageAdjoin hP) (fun _ : Unit => P.u) fun _ => absVal P.u := by
+    simpa [Function.comp_def, hu] using (hP.gauss_u.mono (P.imageAdjoin_le_later hP)).comp
+      (f := fun _ : Unit => (0 : Fin 1)) fun a b _ => Subsingleton.elim a b
+  have h₂ := isGaussTuple_algHull_of_witness_zero fun c hc =>
+    absVal_le_absVal_sub_of_isGaussTuple h₁ hc
+  have hH : IsGaussTuple (algHull (P.imageAdjoin hP)) ![P.u] ![P.r] := by
+    convert h₂.comp (f := fun _ : Fin 1 => ()) (fun a b _ => Subsingleton.elim a b) using 1
+    · funext i
+      rw [Fin.fin_one_eq_zero i]
+      rfl
+    · funext i
+      rw [Fin.fin_one_eq_zero i]
+      exact hu.symm
+  have hmaps : ∀ y, τ y ∈ algHull (P.imageAdjoin hP) := by
     rintro ⟨y, hy⟩
     obtain ⟨x, rfl⟩ := AlgHom.mem_fieldRange.1 hy
     have hx : (⟨P.pushAdjoin hP x, hy⟩ : P.imageAdjoin hP) = ⟨P.Qf x, P.mem_imageAdjoin hP x⟩ :=
       Subtype.ext (P.pushAdjoin_apply hP x)
-    rw [hx, hτQ x, ← SetLike.mem_coe, coe_henselizationField]
-    exact P.push_letter_mem_henselization hP hD hC₁ hE t x x.2
-  set φ := τ.codRestrict (henselizationField (P.imageAdjoin hP)) hmaps
+    rw [hx, hτQ x]
+    exact P.Qf_mem_algHull_imageAdjoin hP (mem_hensRing_of_isGenericFlow (hD.flow t) x.2)
+  set φ := τ.codRestrict (algHull (P.imageAdjoin hP)) hmaps
   intro Pol
   have h := hH (Pol.map φ)
   rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_map] at h
-  have hφ : (algebraMap (henselizationField (P.imageAdjoin hP)) (HahnSeries ℝ κ)).comp φ = τ :=
+  have hφ : (algebraMap (algHull (P.imageAdjoin hP)) (HahnSeries ℝ κ)).comp φ = τ :=
     RingHom.ext fun _ => rfl
   rw [hφ] at h
   rw [h, MvPolynomial.support_map_of_injective _ φ.injective]
@@ -93,13 +135,13 @@ countable since that of `K₀` is finite. -/
 theorem exists_isCompatibleLetter {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClosed κ]
     (hP : P.IsPushCore) {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {n : ℕ}
     (hD : D.IsFlatDatum G n) (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ)
-    {C₁ : Chart k κ} (hC₁ : IsMonomialChart D.field C₁) (hE : T.LettersEnter C₁)
+    {C₁ : Chart k κ} (hC₁ : IsMonomialChart D.field C₁)
     (hIso : P.IsIsometricOnChartAdjoin C₁) (t : Fin D.q) :
     ∃ g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ, P.IsCompatibleLetter t g := by
   obtain ⟨τ, hτ, hτQ⟩ := P.exists_isometric_conjugate hP hD hC₁ hIso t
   obtain ⟨τ', hτ', hτ'F, hτ'u⟩ := exists_isIsometricEmbedding_adjoinTuple
     (hP.gauss_u.mono (P.imageAdjoin_le_later hP)) (Fin.forall_fin_one.2 hP.r_pos)
-    (P.isGauss_u_over_conjugate hP hD hC₁ hE t hτ hτQ)
+    (P.isGauss_u_over_conjugate hP hD t hτ hτQ)
   have hK : Algebra.trdeg k D.field ≤ ℵ₀ :=
     trdeg_adjoinTuple_le_aleph0 (hD.trdeg_le.trans natCast_lt_aleph0.le) D.T
   have hF : Algebra.trdeg k (P.imageAdjoin hP) ≤ ℵ₀ :=
@@ -116,10 +158,9 @@ theorem exists_isCompatibleLetter_fixesGround {p : ℕ} [Fact p.Prime] [CharP κ
     (hP : P.IsPushCore) {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
     (hG : ∀ g, G g → FixesGround k g) {n : ℕ} (hD : D.IsFlatDatum G n)
     (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ) {C₁ : Chart k κ}
-    (hC₁ : IsMonomialChart D.field C₁) (hE : T.LettersEnter C₁)
-    (hIso : P.IsIsometricOnChartAdjoin C₁) (t : Fin D.q) :
+    (hC₁ : IsMonomialChart D.field C₁) (hIso : P.IsIsometricOnChartAdjoin C₁) (t : Fin D.q) :
     ∃ g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ, P.IsCompatibleLetter t g ∧ FixesGround k g := by
-  obtain ⟨g, hg⟩ := P.exists_isCompatibleLetter (p := p) hP hD h0 h1 hC₁ hE hIso t
+  obtain ⟨g, hg⟩ := P.exists_isCompatibleLetter (p := p) hP hD h0 h1 hC₁ hIso t
   exact ⟨g, hg, hg.fixesGround P hP (hG _ (hD.flow t).1)⟩
 
 /-- **A compatible letter over a torus letter is a torus letter of the later datum.** If `g_t` is

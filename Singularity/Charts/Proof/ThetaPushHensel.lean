@@ -77,7 +77,11 @@ theorem Qf_mem_henselizationField (hP : P.IsPushCore) {y : HahnSeries ℝ κ}
   exact (Subring.mem_inf.1 hmem).1
 
 /-- On `k[R₁, a]` for the ring `R₁` of a monomial chart of `K` whose ring the letters map into
-`H(C, a)`, the push point after a letter takes its values in `Q(K(a))^h`. -/
+`H(C, a)`, the push point after a letter takes its values in `Q(K(a))^h`.
+
+The hypothesis LettersEnter fails for the C₁ tower on the char p models, so this lemma has no
+known nontrivial instance; kept only for history. -/
+@[deprecated "the hypothesis LettersEnter fails on the char p models" (since := "2026-12-14")]
 theorem letterPush_mem_henselizationField (hP : P.IsPushCore)
     {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {n : ℕ} (hD : D.IsFlatDatum G n)
     {C₁ : Chart k κ} (hC₁ : IsMonomialChart D.field C₁) (hE : T.LettersEnter C₁) (t : Fin D.q)
@@ -122,7 +126,11 @@ theorem letterPush_mem_henselizationField (hP : P.IsPushCore)
     exact mul_mem ihx ihz
 
 /-- **The letters after the push stay in the henselization of the image.** If the letters map the
-ring of a monomial chart of `K` into `H(C, a)`, then `Q(g_t x) ∈ Q(K(a))^h` for every `x ∈ K(a)`. -/
+ring of a monomial chart of `K` into `H(C, a)`, then `Q(g_t x) ∈ Q(K(a))^h` for every `x ∈ K(a)`.
+
+The hypothesis LettersEnter fails for the C₁ tower on the char p models, so this lemma has no
+known nontrivial instance; kept only for history. -/
+@[deprecated "the hypothesis LettersEnter fails on the char p models" (since := "2026-12-14")]
 theorem push_letter_mem_henselization (hP : P.IsPushCore)
     {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {n : ℕ} (hD : D.IsFlatDatum G n)
     {C₁ : Chart k κ} (hC₁ : IsMonomialChart D.field C₁) (hE : T.LettersEnter C₁) (t : Fin D.q) :
