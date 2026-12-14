@@ -122251,6 +122251,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT: under the chain conditions on C and for an F-finite field k, at a point z of a ball tube where the amount T of the ball is a unit, the codimension of C is 0. The ball coordinates and the cube coordinates give r + q + 1 triangular witnesses, and trdeg_k K_C = trdeg_k K_A + q + 1 is at most r + q + 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.HomResidueIndep.append
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, CORE 10a, appending triangular witnesses: let F_i / G_i be residue independent over a local ring, and let new series H_l have a unit coefficient at a monomial with a positive entry in a variable set V_l, and let every later H and every F_i and G_i have coefficients in the maximal ideal at the monomials with a positive entry in V_l. Then the appended quotients (H, F) / (1, G) are residue independent. This extends homResidueIndep_of_triangular by an old family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.visible_witness
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, CORE 10a: under the chain conditions on C, if the ball is visible at z and a generates the boundary at z, then for a torus expansion some unit series of the normalized expansion of 1 and a germ r has a unit coefficient at an index with a positive entry at a ball variable. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.ConeComplex.Subdivision.exists_regularSupport
       kind: theorem
       status: proved
