@@ -10128,6 +10128,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B1 item 6, chart constant). For a full field L with local monomialization, a monomial chart C, theta < 1 and a finite set of non-zero elements of L, some monomial chart C2 dominates C, adapts the set and has theta < logJacInf L C2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.eval_twistPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.0, pushed-action axioms). The twist polynomials evaluated at y on the first block and x on the second are addSysEval of the one-variable p-polynomials of the coefficient family at (x, y). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.PushAxioms
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.0, pushed-action axioms). The pushed-action data for a list of isometric families: a Henselian point action with at least one parameter and its inverse, with the pushed-action clauses, and for each family a bounded top-normalized coefficient family on whose small zero locus the action conjugates the moves. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
@@ -102574,6 +102582,30 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.0, additive action data, Singularity/Charts/Letter/ActionData.lean). The first action of additive action data of a graded-trivial isometric family at an axis is a letter of the family along that axis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.twistPoly
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, pushed-action clauses, Singularity/Charts/Letter/PushClauses.lean). The i-th twist polynomial of a coefficient family c: the sum over j and d <= D of c i j d times X_j to the power p^d, in the variables of two blocks of e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsNearLipschitz
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, pushed-action clauses, Singularity/Charts/Letter/PushClauses.lean). A Henselian point action is near-Lipschitz: a point near a point P over k and a parameter within distance less than 1 of s, both in the closed unit polydisc, give a value near the action at (P, s). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsNearAdditive
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, pushed-action clauses, Singularity/Charts/Letter/PushClauses.lean). A Henselian point action is additive up to nearness: at a point over k, acting by s and then by t is near acting by s + t, for s and t in the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.CommutesWithMovesUpToNear
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, pushed-action clauses, Singularity/Charts/Letter/PushClauses.lean). The moves of an isometric family, in both directions and keeping a, commute with a Henselian point action up to nearness at points over k and parameters of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLetterCharacterBound
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, pushed-action clauses, Singularity/Charts/Letter/PushClauses.lean). A coefficient family is bounded and top-normalized: its entries lie in K(a) with absolute value at most 1, and in the top p-degree D the second block is the identity and the first block has a determinant of absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ConjugatesMovesOnZeroLocus
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, pushed-action clauses, Singularity/Charts/Letter/PushClauses.lean). On the small zero locus of the twist system in the closed unit polydisc, acting by the first block on the move of the inclusion of K is near the move of the inclusion acted on by the second block. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.identityComponent_le
       kind: theorem
       status: proved
