@@ -535,6 +535,7 @@ import Singularity.Frames.CubeGaussRestrict
 import Singularity.Frames.CubeGaussDescent
 import Singularity.Frames.DirectionCells
 import Singularity.Frames.CellCopies
+import Singularity.Frames.DirectionFromCells
 import Singularity.Frames.CubeGaussCover
 import Singularity.Frames.CubeCentreContinuity
 import Singularity.Frames.CubeCentreGenerators

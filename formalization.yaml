@@ -131455,6 +131455,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), a copy of the cube variables for each cell: from cell data, a cube frame on the copies of the variables for all cells, log radii equal to the radius of each cell on its copies, maps of cube frames to the relabelled cube frame of each cell that send each coordinate to its copy, and a list of the new variables of each cell, in the form asked by direction data from cell data. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.exists_directionData_of_cells
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), direction data from cell data: when the chart of each cell has as ring the local ring at the centre of the lift of its point to the normalized blowup along the stable ideal, the cell charts on the cube frame of the copies and direction data at the point of the copies with the cells and directions of the cell data, translations extending those of the cells, and the cell chart of a given cell as the chart C sharp. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.absVal_eval₂_sub_lt_of_isGaussPoint
       kind: theorem
       status: proved
