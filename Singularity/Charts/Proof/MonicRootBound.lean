@@ -56,7 +56,7 @@ theorem absVal_coeff_le_of_roots [IsAlgClosed (HahnSeries ℝ κ)] {N : ℕ}
     rw [hp, natDegree_add_eq_left_of_degree_lt hdeg, natDegree_X_pow]
   have hcoeff : p.coeff j = c j := by
     simp only [hp, coeff_add, coeff_X_pow, finsetSum_coeff, coeff_C_mul_X_pow,
-      Nat.ne_of_lt j.isLt, if_false, zero_add]
+      Nat.ne_of_lt j.isLt, ite_false, zero_add]
     simp [Fin.val_inj]
   have hroot : ∀ z ∈ p.roots, absVal z ≤ B := fun z hz => by
     have hz' := (mem_roots hmon.ne_zero).1 hz
