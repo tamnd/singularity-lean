@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.GoodRadius.Disc
 import Singularity.Charts.Letter.GoodRadius.Near
+import Singularity.Charts.Letter.GoodRadius.Slack
 import Singularity.Charts.Letter.GoodRadius.Transport
 
 /-!
@@ -14,4 +15,5 @@ Part B3.1b of block B3 of round R1 of Statement C (issue #1435): every non-monom
 * `Singularity.Charts.Letter.GoodRadius.Disc`: the flow of the good radius, its bounds, the strict move of the points on the closed disc and its extension to the field.
 * `Singularity.Charts.Letter.GoodRadius.Transport`: points as restrictions of isometric automorphisms, part (i) of the good radius, the transport of Gauss tuples and the Gauss bound of the move.
 * `Singularity.Charts.Letter.GoodRadius.Near`: the extension of injective maps of the ring of a chart to the field.
+* `Singularity.Charts.Letter.GoodRadius.Slack`: a uniform slack at the radius makes the translation norm-nonincreasing at a larger radius.
 -/

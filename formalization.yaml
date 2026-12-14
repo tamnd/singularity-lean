@@ -115914,6 +115914,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item B3.1b). An injective k-algebra map of the ring of a regular local chart of K extends to a k-algebra map of K, the fraction field of the ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_gt_absVal_coeff_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). If finitely many f of the ring of a regular local chart have |coeff_e alpha(f)| rho^e at most theta |f| for e at least 1, and theta < delta, then some s in (rho, t] has |coeff_e alpha(f)| s^e at most delta |f| for these f and e at least 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_point_sub_le_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). If each term of degree e at least 1 of Q_b(f) is at most delta |f|, with delta > 0, then |Q_b(f) - f| is at most delta |f|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.forall_exists_dominates_logJacInf_le_absVal_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). If K has local monomialization and C is a regular local chart of K, then for every finite set of non-zero elements of K some monomial chart of K dominates C, is adapted to the set, and has log Jacobians from C at least logJacInf K C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_dominates_forall_le_absVal_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). If K is full with local monomialization, C is a monomial chart of K and theta < 1, then some monomial chart of K dominates C and has log Jacobians at least theta towards the monomial charts of K that dominate it and are adapted to any given finite set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_isNormNonincreasingAt_gt_of_slack
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). If a coordinate translation along y_j of a monomial chart of a full field K with local monomialization, with radius r below its cap, has |coeff_e alpha(f)| r^e at most theta |f| for e at least 1 on the ring, with theta < 1, then it is norm-nonincreasing at some s in (r, cap]. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Chart.zwField
       kind: definition
       status: proved
