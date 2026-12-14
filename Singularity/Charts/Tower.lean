@@ -29,6 +29,7 @@ import Singularity.Charts.Tower.ChartTower
 import Singularity.Charts.Tower.ChartTowerA
 import Singularity.Charts.Tower.CentredExtend
 import Singularity.Charts.Tower.MonicRelation
+import Singularity.Charts.Tower.TowerLevels
 
 /-!
 # The tower over monomial charts
