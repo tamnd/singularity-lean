@@ -102782,6 +102782,10 @@ status:
       kind: definition
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.0, pushed-action clauses, Singularity/Charts/Letter/PushClauses.lean). A Henselian point action is near-Lipschitz: a point near a point P over k and a parameter within distance less than 1 of s, both in the closed unit polydisc, give a value near the action at (P, s). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.HenselianPointAction.isNearLipschitz
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ5a): every Henselian point action is near-Lipschitz: a point near a point P over k and a parameter within distance less than 1 of s, both in the closed unit polydisc, give a value near the action at (P, s), in Singularity/Charts/Letter/Equivariant/NearLipschitz.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.IsNearAdditive
       kind: definition
       status: proved
