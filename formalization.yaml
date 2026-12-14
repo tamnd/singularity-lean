@@ -1795,6 +1795,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item L* of the plan for the proof of Statement F, part T1b. One round of division with bound N for a restricted submodule with division data: a member with coefficients at most N is sum_beta q_beta g_beta up to a remainder in the submodule with coefficients at most eps N, with polynomials q_beta over the subfield with coefficients at most N.'
+    - name: Singularity.Arc.exists_limit_of_step_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item L* of the plan for the proof of Statement F, part T1c. A sequence in a sequentially complete subfield with steps at most eps^k N, eps < 1, has a limit in the subfield within eps^k N of the k-th term.'
+    - name: Singularity.Arc.IsRestrictedSubmodule.exists_sum_eq_of_isDivisionData
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item L* of the plan for the proof of Statement F, part T1c. Over a sequentially complete subfield, division data with eps > 0 writes every member with coefficients at most N as a combination of the generators with restricted coefficients at most N, as the limit of the rounds of exists_division_le.'
+    - name: Singularity.Arc.IsRestrictedSubmodule.exists_sum_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item L* of the plan for the proof of Statement F, part T1c. Tate division for a restricted submodule of d-tuples of series in finitely many variables over a sequentially complete subfield: finitely many members with coefficients at most 1 generate it with restricted coefficients at most N.'
     - name: Singularity.Arc.IsRestrictedSeriesLE.mul
       kind: theorem
       status: proved

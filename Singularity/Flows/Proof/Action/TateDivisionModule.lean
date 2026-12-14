@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Action.TateDivision
+import Singularity.Valuation.StepByPthRoot
 
 /-!
 # Division with bounds for restricted submodules
@@ -16,7 +17,9 @@ coefficients at most some `ε < 1` above `β`, such that every leading position 
 lies above some `β` (`Singularity.Arc.IsRestrictedSubmodule.exists_leading_generators`).
 Division data give one round of division with a bound `N`: a member with coefficients at most
 `N` is `∑ q_β g_β` up to a remainder in `M` with coefficients at most `ε N`
-(`Singularity.Arc.IsRestrictedSubmodule.exists_division_le`).
+(`Singularity.Arc.IsRestrictedSubmodule.exists_division_le`). Over a sequentially complete subfield
+the rounds converge: every member with coefficients at most `N` is `∑ c_β g_β` with restricted
+series `c_β` with coefficients at most `N` (`Singularity.Arc.IsRestrictedSubmodule.exists_sum_eq`).
 
 This is the first part of item T1 of the Tate package for Statement F (issue #1434), the module
 form of `Singularity.Arc.IsRestrictedIdeal.exists_leading_generators`.
@@ -146,6 +149,49 @@ private theorem toLex_lt_of_add_lt (m : MonomialOrder σ) {d : ℕ} {b μ ν : �
   · rw [map_add, map_add] at h
     exact Or.inl (lt_of_add_lt_add_right h)
   · exact Or.inr ⟨by rw [add_right_cancel (m.toSyn.injective h1)], h2⟩
+
+/-- For `ε < 1` and `v > 0` there is `n` with `ε ^ n * N < v`. -/
+private theorem exists_pow_mul_lt_of_lt_one {ε N v : ℝ≥0} (hε : ε < 1) (hv : 0 < v) :
+    ∃ n : ℕ, ε ^ n * N < v := by
+  rcases eq_or_ne N 0 with rfl | hN
+  · exact ⟨0, by simpa using hv⟩
+  have hN' : 0 < N := pos_iff_ne_zero.2 hN
+  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (div_pos hv hN') hε
+  exact ⟨n, (lt_div_iff₀ hN').1 hn⟩
+
+/-- **A geometric limit in a complete subfield.** If `K'` is sequentially complete for `w` and the
+steps of a sequence in `K'` are bounded by `ε ^ k * N` with `ε < 1`, the sequence has a limit `L`
+in `K'` with `w (L - a k) ≤ ε ^ k * N` for every `k`. -/
+theorem exists_limit_of_step_le {K' : Subfield P} (hK : IsSequentiallyComplete (w.comap K'.subtype))
+    {a : ℕ → P} (ha : ∀ k, a k ∈ K') {ε N : ℝ≥0} (hε : ε < 1)
+    (hstep : ∀ k, w (a (k + 1) - a k) ≤ ε ^ k * N) :
+    ∃ L ∈ K', ∀ k, w (L - a k) ≤ ε ^ k * N := by
+  have hmono : ∀ i j, i ≤ j → ε ^ j * N ≤ ε ^ i * N := fun i j hij =>
+    mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one zero_le hε.le hij) zero_le
+  have htail : ∀ i j, i ≤ j → w (a j - a i) ≤ ε ^ i * N := by
+    intro i j hij
+    induction j, hij using Nat.le_induction with
+    | base => simp
+    | succ j hij ih =>
+      rw [← sub_add_sub_cancel (a (j + 1)) (a j) (a i)]
+      exact (Valuation.map_add w _ _).trans (max_le ((hstep j).trans (hmono i j hij)) ih)
+  obtain ⟨L, hL⟩ := hK (fun k => ⟨a k, ha k⟩) fun v hv => by
+    obtain ⟨n, hn⟩ := exists_pow_mul_lt_of_lt_one (N := N) hε hv
+    have key : ∀ i j, n ≤ i → i ≤ j → w (a j - a i) < v := fun i j hi hij =>
+      (htail i j hij).trans_lt ((hmono n i hi).trans_lt hn)
+    refine ⟨n, fun i j hi hj => ?_⟩
+    change w (a i - a j) < v
+    rcases le_total i j with h | h
+    · rw [← Valuation.map_neg, neg_sub]; exact key i j hi h
+    · exact key j i hj h
+  refine ⟨L, L.2, fun i => not_lt.1 fun hlt => ?_⟩
+  obtain ⟨n, hn⟩ := hL _ (pos_of_gt hlt)
+  have h1 : w (a (max n i) - L) < w (L - a i) := hn _ (le_max_left _ _)
+  rw [← Valuation.map_neg, neg_sub] at h1
+  have h2 := (htail i (max n i) (le_max_right _ _)).trans_lt hlt
+  have h3 := (Valuation.map_add w _ _).trans_lt (max_lt h1 h2)
+  rw [sub_add_sub_cancel] at h3
+  exact lt_irrefl _ h3
 
 namespace IsRestrictedSubmodule
 
@@ -361,6 +407,134 @@ theorem exists_division_le (hM : IsRestrictedSubmodule w K' d M) {m : MonomialOr
   · simp only [e]; exact hq'M
   · rw [e]; exact hq'ε i μ
 
+/-- **Exact representation from division data.** If `K'` is sequentially complete, `(B, g, ε)` is
+division data for a restricted submodule `M` with `ε > 0` and `x ∈ M` has all coefficients at most
+`N`, then `x i = ∑_{β ∈ B} c_β g_β i` for restricted series `c_β` with coefficients in `K'` of
+absolute value at most `N`. The `c_β` are the limits of the partial sums of the rounds of
+`exists_division_le` with the bounds `ε ^ k * N`. -/
+theorem exists_sum_eq_of_isDivisionData (hM : IsRestrictedSubmodule w K' d M)
+    (hK : IsSequentiallyComplete (w.comap K'.subtype)) {m : MonomialOrder σ}
+    {B : Finset ((σ →₀ ℕ) × Fin d)} {g : (σ →₀ ℕ) × Fin d → Fin d → MvPowerSeries σ P}
+    {ε : ℝ≥0} (hD : IsDivisionData w m M B g ε) (hε : 0 < ε)
+    {x : Fin d → MvPowerSeries σ P} (hx : x ∈ M) {N : ℝ≥0}
+    (hxN : ∀ i μ, w (coeff μ (x i)) ≤ N) :
+    ∃ c : (σ →₀ ℕ) × Fin d → MvPowerSeries σ P,
+      (∀ β, (∀ δ : ℝ≥0, 0 < δ → {μ | δ ≤ w (coeff μ (c β))}.Finite) ∧
+        ∀ μ, coeff μ (c β) ∈ K' ∧ w (coeff μ (c β)) ≤ N) ∧
+      ∀ i, x i = ∑ β ∈ B, c β * g β i := by
+  classical
+  rcases eq_or_ne N 0 with rfl | hN0
+  · refine ⟨0, fun β => ⟨fun δ hδ => Set.finite_empty.subset fun μ hμ => ?_,
+      fun μ => by simp [K'.zero_mem]⟩, fun i => ?_⟩
+    · exact absurd (by simpa using hμ) (not_le.2 hδ)
+    · ext μ
+      simpa using le_zero_iff.1 (hxN i μ)
+  have hNpos : 0 < N := pos_iff_ne_zero.2 hN0
+  have hpos : ∀ k : ℕ, 0 < ε ^ k * N := fun k => mul_pos (pow_pos hε k) hNpos
+  -- A total step function, from one round of division.
+  have hstep : ∀ (N' : ℝ≥0) (y : Fin d → MvPowerSeries σ P),
+      ∃ q : (σ →₀ ℕ) × Fin d → MvPolynomial σ P,
+        y ∈ M → 0 < N' → (∀ i μ, w (coeff μ (y i)) ≤ N') →
+          (∀ β μ, (q β).coeff μ ∈ K' ∧ w ((q β).coeff μ) ≤ N') ∧
+          (fun i => y i - ∑ β ∈ B, (q β : MvPowerSeries σ P) * g β i) ∈ M ∧
+          ∀ i μ, w (coeff μ (y i - ∑ β ∈ B, (q β : MvPowerSeries σ P) * g β i)) ≤ ε * N' := by
+    intro N' y
+    by_cases h : y ∈ M ∧ 0 < N' ∧ ∀ i μ, w (coeff μ (y i)) ≤ N'
+    · obtain ⟨q, hq⟩ := hM.exists_division_le hD hε h.2.1 h.1 h.2.2
+      exact ⟨q, fun _ _ _ => hq⟩
+    · exact ⟨0, fun h1 h2 h3 => absurd ⟨h1, h2, h3⟩ h⟩
+  choose Q hQ using hstep
+  let X : ℕ → Fin d → MvPowerSeries σ P := fun k => Nat.rec x
+    (fun k y i => y i - ∑ β ∈ B, (Q (ε ^ k * N) y β : MvPowerSeries σ P) * g β i) k
+  have hXs : ∀ k, X (k + 1) = fun i =>
+      X k i - ∑ β ∈ B, (Q (ε ^ k * N) (X k) β : MvPowerSeries σ P) * g β i := fun k => rfl
+  have hinv : ∀ k, X k ∈ M ∧ ∀ i μ, w (coeff μ (X k i)) ≤ ε ^ k * N := by
+    intro k
+    induction k with
+    | zero => exact ⟨hx, fun i μ => by rw [pow_zero, one_mul]; exact hxN i μ⟩
+    | succ k ih =>
+      obtain ⟨-, h2, h3⟩ := hQ _ _ ih.1 (hpos k) ih.2
+      refine ⟨by rw [hXs]; exact h2, fun i μ => ?_⟩
+      rw [hXs, pow_succ, mul_comm (ε ^ k) ε, mul_assoc]
+      exact h3 i μ
+  let q : ℕ → (σ →₀ ℕ) × Fin d → MvPolynomial σ P := fun k => Q (ε ^ k * N) (X k)
+  have hq : ∀ k β μ, (q k β).coeff μ ∈ K' ∧ w ((q k β).coeff μ) ≤ ε ^ k * N := fun k =>
+    (hQ _ _ (hinv k).1 (hpos k) (hinv k).2).1
+  -- Partial sums and telescoping.
+  let s : ℕ → (σ →₀ ℕ) × Fin d → MvPolynomial σ P := fun K β => ∑ k ∈ Finset.range K, q k β
+  have htel : ∀ K i, x i - ∑ β ∈ B, (s K β : MvPowerSeries σ P) * g β i = X K i := by
+    intro K
+    induction K with
+    | zero => intro i; show x i - _ = x i; simp [s]
+    | succ K ih =>
+      intro i
+      rw [hXs]
+      dsimp only
+      rw [← ih i]
+      simp only [s, q, Finset.sum_range_succ, MvPolynomial.coe_add, add_mul,
+        Finset.sum_add_distrib]
+      ring
+  -- The limits of the coefficients of the partial sums.
+  have hL : ∀ β μ, ∃ L ∈ K', ∀ k, w (L - (s k β).coeff μ) ≤ ε ^ k * N := fun β μ =>
+    exists_limit_of_step_le hK
+      (fun k => by
+        simp only [s, MvPolynomial.coeff_sum]
+        exact K'.sum_mem fun k _ => (hq k β μ).1)
+      hD.lt_one fun k => by
+        simp only [s]
+        rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_sum, Finset.sum_range_succ,
+          add_sub_cancel_left]
+        exact (hq k β μ).2
+  choose L hLK hL using hL
+  let c : (σ →₀ ℕ) × Fin d → MvPowerSeries σ P := fun β μ => L β μ
+  have hc : ∀ β μ, coeff μ (c β) = L β μ := fun _ _ => rfl
+  refine ⟨c, fun β => ⟨fun δ hδ => ?_, fun μ => ⟨hLK β μ, ?_⟩⟩, fun i => ?_⟩
+  · obtain ⟨K, hKlt⟩ := exists_pow_mul_lt_of_lt_one (N := N) hD.lt_one hδ
+    refine (s K β).support.finite_toSet.subset fun μ (hμ : δ ≤ w (coeff μ (c β))) => ?_
+    rw [Finset.mem_coe, MvPolynomial.mem_support_iff]
+    intro h0
+    have := hL β μ K
+    rw [h0, sub_zero, ← hc] at this
+    exact absurd (this.trans_lt hKlt) (not_lt.2 hμ)
+  · rw [hc]
+    simpa [s] using hL β μ 0
+  · ext μ
+    rw [← sub_eq_zero]
+    by_contra hne
+    have hv : 0 < w (coeff μ (x i) - coeff μ (∑ β ∈ B, c β * g β i)) := by
+      rwa [pos_iff_ne_zero, Ne, Valuation.zero_iff]
+    obtain ⟨K, hKlt⟩ := exists_pow_mul_lt_of_lt_one (N := N) hD.lt_one hv
+    have e : x i - ∑ β ∈ B, c β * g β i =
+        X K i - ∑ β ∈ B, (c β - (s K β : MvPowerSeries σ P)) * g β i := by
+      rw [← htel K i]
+      simp only [sub_mul, Finset.sum_sub_distrib]
+      ring
+    have hcs : ∀ β, ∀ ν, w (coeff ν (c β - (s K β : MvPowerSeries σ P))) ≤ ε ^ K * N :=
+      fun β ν => by rw [map_sub, MvPolynomial.coeff_coe, hc]; exact hL β ν K
+    have hb := valuation_mvCoeff_sub_le ((hinv K).2 i)
+      (valuation_mvCoeff_sum_le B fun β hβ ν =>
+        valuation_mvCoeff_mul_le (hcs β) (hD.coeff_le_one β hβ i) ν) μ
+    rw [← e, mul_one, max_self, map_sub] at hb
+    exact absurd (hb.trans_lt hKlt) (lt_irrefl _)
+
+/-- **Tate division for restricted submodules.** For a restricted submodule `M` of `d`-tuples of
+series in finitely many variables over a sequentially complete subfield `K'`, there are finitely
+many members `g β` of `M` with coefficients at most `1` such that every `x ∈ M` with coefficients
+at most `N` is `∑_{β ∈ B} c_β g_β` with restricted series `c_β` with coefficients in `K'` of
+absolute value at most `N`. -/
+theorem exists_sum_eq [Finite σ] (m : MonomialOrder σ) (hM : IsRestrictedSubmodule w K' d M)
+    (hK : IsSequentiallyComplete (w.comap K'.subtype)) :
+    ∃ (B : Finset ((σ →₀ ℕ) × Fin d)) (g : (σ →₀ ℕ) × Fin d → Fin d → MvPowerSeries σ P),
+      (∀ β ∈ B, g β ∈ M ∧ ∀ i ρ, w (coeff ρ (g β i)) ≤ 1) ∧
+      ∀ x ∈ M, ∀ N : ℝ≥0, (∀ i μ, w (coeff μ (x i)) ≤ N) →
+        ∃ c : (σ →₀ ℕ) × Fin d → MvPowerSeries σ P,
+          (∀ β, (∀ δ : ℝ≥0, 0 < δ → {μ | δ ≤ w (coeff μ (c β))}.Finite) ∧
+            ∀ μ, coeff μ (c β) ∈ K' ∧ w (coeff μ (c β)) ≤ N) ∧
+          ∀ i, x i = ∑ β ∈ B, c β * g β i := by
+  obtain ⟨B, g, ε, hD, hε⟩ := hM.exists_leading_generators m
+  exact ⟨B, g, fun β hβ => ⟨hD.mem β hβ, hD.coeff_le_one β hβ⟩, fun x hx N hxN =>
+    hM.exists_sum_eq_of_isDivisionData hK hD (lt_of_lt_of_le (by norm_num) hε) hx hxN⟩
+
 end IsRestrictedSubmodule
 
 /-- The zero tuple alone is a restricted submodule. -/
@@ -401,6 +575,28 @@ example (m : MonomialOrder σ) (d : ℕ) :
   lead x hx π hπ := by
     rw [Set.mem_singleton_iff.1 hx] at hπ
     exact (hπ.1 (by simp)).elim
+
+/-- The hypotheses of `IsRestrictedSubmodule.exists_sum_eq` hold together on one object: for the
+trivial valuation on any field `P`, the subfield `⊤` is sequentially complete (a Cauchy sequence is
+eventually constant) and `{0}` is a restricted submodule of 1-tuples in one variable. -/
+example [DecidableEq P] :
+    IsRestrictedSubmodule (1 : Valuation P ℝ≥0) (⊤ : Subfield P) 1
+        ({0} : Set (Fin 1 → MvPowerSeries (Fin 1) P)) ∧
+      IsSequentiallyComplete ((1 : Valuation P ℝ≥0).comap (⊤ : Subfield P).subtype) := by
+  refine ⟨⟨fun _ _ _ _ => Subfield.mem_top _, ?_, ?_, ?_⟩, fun a ha => ?_⟩
+  · rintro x rfl i δ hδ
+    exact Set.finite_empty.subset fun μ hμ => (not_le.2 hδ) (by simpa using hμ)
+  · rintro x rfl y rfl
+    simp
+  · rintro ν c - x rfl
+    rw [Set.mem_singleton_iff]
+    ext1 i
+    simp
+  · obtain ⟨N, hN⟩ := ha 1 one_pos
+    refine ⟨a N, fun ε hε => ⟨N, fun i hi => ?_⟩⟩
+    have h := hN i N hi le_rfl
+    rw [Valuation.comap_apply, Valuation.one_apply_lt_one_iff] at h
+    rwa [Valuation.comap_apply, h, map_zero]
 
 end Arc
 
