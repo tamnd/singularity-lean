@@ -113878,6 +113878,22 @@ status:
       kind: theorem
       status: proved
       note: 'R1 port, block B3, item B3.1c, issue #1435 (the chart shift that fixes an adjoined tuple). Proof of Singularity.Charts.Letter.ExistsChartShiftFixingAdjoinedTuple: the chart of exists_chart_covers has a non-monomial coordinate y_j, and a translate along y_j agrees with the point on k(z, w), which contains every T i (eq_of_coord_eq_add). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.ExistsBalancedCommutingShape
+      kind: statement
+      status: proved
+      note: 'R1 port, block B3, item B3.2a, issue #1435 (words of moves). Over an algebraically closed parameter field of infinite rank, a connected nilpotent move system with composing moves has, for every additive family, a balanced shape that is good and stable under conjugation. This is a definition of a proposition, proved by Singularity.Charts.Letter.existsBalancedCommutingShape in Singularity/Charts/Letter/Words.lean.'
+    - name: Singularity.Charts.Letter.NonemptyRhoOfAdditive
+      kind: statement
+      status: proved
+      note: 'R1 port, block B3, item B3.2a, issue #1435 (words of moves). Over an algebraically closed parameter field of infinite rank, a move that keeps the index, adds along one coordinate on jointly independent pairs and moves some class gives an additive family. This is a definition of a proposition, proved by Singularity.Charts.Letter.nonemptyRhoOfAdditive in Singularity/Charts/Letter/Words.lean.'
+    - name: Singularity.Charts.Letter.existsBalancedCommutingShape
+      kind: theorem
+      status: proved
+      note: 'R1 port, block B3, item B3.2a, issue #1435 (words of moves). Proof of ExistsBalancedCommutingShape, from Singularity.Words.MoveSystem.exists_isBalanced_isGoodShape_isConjugationStable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.nonemptyRhoOfAdditive
+      kind: theorem
+      status: proved
+      note: 'R1 port, block B3, item B3.2a, issue #1435 (words of moves). Proof of NonemptyRhoOfAdditive, from Singularity.Words.MoveSystem.nonempty_additiveFamily_of_isAdditiveMove. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.map_ofAmbient_eq_C_of_mem_adjoin
       kind: theorem
       status: proved
