@@ -124591,6 +124591,22 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.4b, section E). A specialization z to z prime over κ₀ extends to a k-algebra map on a subalgebra of κ that contains κ₀ (fixed), z (sent to z prime) and an inverse of g(z) for each g of a set G with g(z prime) nonzero: the localization of κ₀[z] at the elements not killed by evaluation at z prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.algebraicSpecialization
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4b, section E, Singularity/Charts/Letter/AlgebraicSpecialization.lean). The statement Dimension.AlgebraicSpecialization holds for every algebraically closed κ: going down gives a prime of κ₀[X] inside the relations of x prime over the relations of x, a point z of κ has that prime as its relations over κ₀, and an automorphism of κ over L moves x to z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_isPrime_le_ker_aeval_of_ker_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4b, section E, Singularity/Charts/Letter/AlgebraicSpecialization.lean). Going down for the flat map L[X] to κ₀[X]: if every relation of x over L vanishes at x prime, some prime of κ₀[X] inside the relations of x prime over κ₀ meets L[X] in the relations of x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_ker_aeval_eq_of_isPrime
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4b, section E, Singularity/Charts/Letter/AlgebraicSpecialization.lean). If κ is algebraically closed of infinite transcendence degree over κ₀, every prime of κ₀[X] with finitely many variables is the ideal of relations over κ₀ of a point of κ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_algEquiv_comp_eq_of_ker_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4b, section E, Singularity/Charts/Letter/AlgebraicSpecialization.lean). Over an algebraically closed κ, two finite tuples with the same relations over L differ by an automorphism of κ over L. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_henselRoot_of_etale
       kind: theorem
       status: proved
