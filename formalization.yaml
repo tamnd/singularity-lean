@@ -124363,6 +124363,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G14), the ball denominator on the frame: the product over B0 of the ideals (u_b) + (h) is stable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.iSup_coeff_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15), the norm of the push at the Gauss extension: if w is multiplicative and ultrametric on a subring R'' with w at most 1 there, and the coefficients of phi f and phi g lie in R'', then the sup over d of w of the coefficients of phi (f g) is the product of those of phi f and phi g (the Gauss lemma at radius 1, GaussSeries.gaussNorm_mul). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.valuation_sum_eq_iSup_coeff_rescaleFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15), the norm of the push at the Gauss extension: Proposition 7.15(d) on R[nu]: for a finite sum of g_n nu^n with g_n in R, its value at the Gauss extension of the push equals the sup over d of w of the coefficients of q rescaled by the push variable nu_b, where w is the Gauss extension of the base point and the push is read on R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.valuation_eq_iSup_coeff_rescaleFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15), the norm of the push at the Gauss extension: Proposition 7.15(d): the same identity on every subring R'' containing R[nu], made of quotients of elements of R[nu] and preserved by the rescaled flow. This is the input hnorm of the chart descent (IsRegularLocalChart.exists_chartDenominator). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.ConeComplex.Subdivision.exists_regularSupport
       kind: theorem
       status: proved
