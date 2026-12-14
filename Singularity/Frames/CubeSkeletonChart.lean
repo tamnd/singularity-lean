@@ -133,7 +133,8 @@ lift `ζ̂_ρ₀` of a Gauss extension to `Y`, and `Ch` a log chart for `π_S` a
 Then there is a log chart `Ch'` at `y` with the same rank and dimension and an isomorphic monoid,
 lifts `b` of a `p`-basis of the residue field and the log Taylor map `τ` of `Ch'` and `b`, such that
 every monomial, parameter and `b_m` is a cube monomial `e(ι(g) t^n)` whose value at every Gauss
-extension `ζ_ρ` of the box is `|g|_w e^(n · ρ)`. -/
+extension `ζ_ρ` of the box is `|g|_w e^(n · ρ)`, and the monoid of `Ch'` contains the unit
+vectors. -/
 theorem exists_homogeneousSkeletonChart {p : ℕ} [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k p)
     {ρ₀ : Patching.Var → ℝ} (hρ₀ : ρ₀ ∈ cubeBox S) {y : Y}
     (hy : (LinkPoint.lift (C.frame.isModel_of_isStable hΞ hf) (C.gaussExtOf w ρ₀ hρ₀)).centre = y)
@@ -145,6 +146,7 @@ theorem exists_homogeneousSkeletonChart {p : ℕ} [Fact p.Prime] [CharP k p] (hk
       Ch'.rank = Ch.rank ∧ Ch'.dim = Ch.dim ∧ Nonempty (Ch'.monoid ≃+ Ch.monoid) ∧
       (∃ _ : ExpChar (ResidueField (Y.presheaf.stalk y)) p,
         IsAbsolutePBasis p (fun m => residue _ (b m))) ∧ IsLogTaylorMap Ch' b τ ∧
+      (∀ j, Pi.single j (1 : ℤ) ∈ Ch'.monoid) ∧
       ∀ x ∈ Set.range Ch'.mono ∪ Set.range Ch'.param ∪ Set.range b,
         ∃ (g : A.X.functionField) (n : S → ℤ),
           algebraMap _ Y.functionField x = blowupFieldEquiv hΞ hf (C.ι g * ∏ v, C.coordFn v ^ n v) ∧
@@ -153,9 +155,9 @@ theorem exists_homogeneousSkeletonChart {p : ℕ} [Fact p.Prime] [CharP k p] (hk
               (C.isValuative_gaussExtOf hw ρ hρ)
               ((blowupFieldEquiv hΞ hf).symm (algebraMap _ Y.functionField x)) : ℝ) =
               w.toBethPoint.functionFieldValuation hw g * Real.exp (∑ v, (n v : ℝ) * ρ v) := by
-  obtain ⟨Ch', s, b, τ, hr, hd, hiso, hb, hτ, hmono, hparam, hbH⟩ :=
+  obtain ⟨Ch', s, b, τ, hr, hd, hiso, hb, hτ, hmono, hparam, hbH, hstd⟩ :=
     exists_homogeneous_logChart hw G hk (isGradedBy_centre_lift_gaussExtOf hw G hρ₀ hy) Ch φ
-  refine ⟨Ch', s, b, τ, hr, hd, hiso, hb, hτ, fun x hx => ?_⟩
+  refine ⟨Ch', s, b, τ, hr, hd, hiso, hb, hτ, hstd, fun x hx => ?_⟩
   obtain (⟨a, rfl⟩ | ⟨l, rfl⟩) | ⟨m, rfl⟩ := hx
   · exact (hmono a).exists_gaussExtOf_value hw
   · exact (hparam l).exists_gaussExtOf_value hw

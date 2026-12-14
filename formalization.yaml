@@ -127730,7 +127730,7 @@ status:
     - name: Singularity.LogChart.exists_logChart_of_free
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a2a (Theorem 7.12, log charts with coordinates in a multiplicative class): if the maximal ideal and the minimal primes of the chart ideal are spanned by elements of a class closed under products, a free log chart can be replaced by one with the same rank and dimension and an isomorphic monoid whose monomials and parameters lie in the class. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a2a (Theorem 7.12, log charts with coordinates in a multiplicative class): if the maximal ideal and the minimal primes of the chart ideal are spanned by elements of a class closed under products, a free log chart can be replaced by one with the same rank and dimension and an isomorphic monoid whose monomials and parameters lie in the class, and whose monoid contains the unit vectors. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.exists_isAbsolutePBasis_residue_of_mul_eq
       kind: theorem
       status: proved
@@ -127742,7 +127742,7 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.exists_homogeneous_logChart
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a2b (Theorem 7.12, homogeneous log charts on a normalized blowup of a cube frame): at a graded point, a log chart with a free monoid for the cube boundary can be replaced by one with the same rank and dimension whose monomials and parameters are cube monomials, with a p-basis of the residue field lifted by cube monomials and the log Taylor map of the new chart. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a2b (Theorem 7.12, homogeneous log charts on a normalized blowup of a cube frame): at a graded point, a log chart with a free monoid for the cube boundary can be replaced by one with the same rank and dimension whose monomials and parameters are cube monomials, with a p-basis of the residue field lifted by cube monomials and the log Taylor map of the new chart, and whose monoid contains the unit vectors. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.IsCubeMonomial.exists_gaussExtOf_value
       kind: theorem
       status: proved
@@ -127754,7 +127754,7 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.exists_homogeneousSkeletonChart
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2b (Theorem 7.12, the skeleton chart): at the centre of the lift of a Gauss extension, a log chart with a free monoid can be replaced by one with the same rank and dimension, a p-basis and its log Taylor map, whose monomials, parameters and p-basis lifts are cube monomials e(iota(g) t^n) with value |g|_w exp(n . rho) at every Gauss extension of the box. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2b (Theorem 7.12, the skeleton chart): at the centre of the lift of a Gauss extension, a log chart with a free monoid can be replaced by one with the same rank and dimension, a p-basis and its log Taylor map, whose monomials, parameters and p-basis lifts are cube monomials e(iota(g) t^n) with value |g|_w exp(n . rho) at every Gauss extension of the box, and whose monoid contains the unit vectors. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_sum_translate
       kind: theorem
       status: proved

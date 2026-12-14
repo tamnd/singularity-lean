@@ -95,12 +95,12 @@ let the maximal ideal and every minimal prime of `P` be spanned by their element
 that contains `1` and is closed under products. Then `R` has a log chart for `P` with the same rank,
 the same dimension and an isomorphic monoid, whose monomials and parameters lie in `H`. The `z_i` are
 generators in `H` of the minimal primes `(e_i)`, and the parameters are lifts in `H` of a minimal
-system of generators of the maximal ideal of `R / (z)`. -/
+system of generators of the maximal ideal of `R / (z)`. Its monoid contains the unit vectors. -/
 theorem exists_logChart_of_free (φ : C.monoid ≃+ (Fin C.rank → ℕ))
     (hm : maximalIdeal R = span {x | x ∈ maximalIdeal R ∧ H x})
     (hq : ∀ q ∈ P.minimalPrimes, q = span {x | x ∈ q ∧ H x}) :
     ∃ C' : LogChart R P, C'.rank = C.rank ∧ C'.dim = C.dim ∧ Nonempty (C'.monoid ≃+ C.monoid) ∧
-      (∀ a, H (C'.mono a)) ∧ ∀ l, H (C'.param l) := by
+      (∀ a, H (C'.mono a)) ∧ (∀ l, H (C'.param l)) ∧ ∀ j, Pi.single j (1 : ℤ) ∈ C'.monoid := by
   classical
   have := C.isRegularLocalRing_of_free φ
   have := Algebra.isDomain_of_isRegularLocalRing R
@@ -178,7 +178,7 @@ theorem exists_logChart_of_free (φ : C.monoid ≃+ (Fin C.rank → ℕ))
       exact (hy _).1
   have hd : ringKrullDim R = (C.dim + C.rank : ℕ) := C.ringKrullDim_eq.symm
   refine ⟨LogChart.ofOrthant z (y ∘ e) hzne hmax hd hP, rfl, rfl,
-    ⟨(orthantMonoidEquiv _).trans φ.symm⟩, fun a => ?_, fun l => (hy _).2⟩
+    ⟨(orthantMonoidEquiv _).trans φ.symm⟩, fun a => ?_, fun l => (hy _).2, single_mem_orthantMonoid⟩
   change H (∏ i, z i ^ (a.1 i).toNat)
   exact prod_pow_mem_of_mul _ h1 hmul hzH _
 

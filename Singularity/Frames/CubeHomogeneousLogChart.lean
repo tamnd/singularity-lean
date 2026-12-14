@@ -75,7 +75,8 @@ include hw in
 graded by the cube weights, and let `Ch` be a log chart for `π_S` at `y` with a free monoid. Then
 there is a log chart `Ch'` for `π_S` at `y` with the same rank and dimension and an isomorphic
 monoid, lifts `b` of a `p`-basis of the residue field and the log Taylor map `τ` of `Ch'` and `b`,
-such that the monomials and parameters of `Ch'` and the `b_m` are cube monomials. -/
+such that the monomials and parameters of `Ch'` and the `b_m` are cube monomials, and the monoid of
+`Ch'` contains the unit vectors. -/
 theorem exists_homogeneous_logChart {p : ℕ} [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k p)
     {y : Y} (hy : IsGradedBy (C.cubeWeight hΞ hf)
       (((maximalIdeal (Y.presheaf.stalk y)).comap (Y.presheaf.germ _ y (G.mem y)).hom).toAddSubgroup.map
@@ -90,7 +91,8 @@ theorem exists_homogeneous_logChart {p : ℕ} [Fact p.Prime] [CharP k p] (hk : I
         IsAbsolutePBasis p (fun m => residue _ (b m))) ∧ IsLogTaylorMap Ch' b τ ∧
       (∀ a, IsCubeMonomial hΞ hf (algebraMap _ Y.functionField (Ch'.mono a))) ∧
       (∀ l, IsCubeMonomial hΞ hf (algebraMap _ Y.functionField (Ch'.param l))) ∧
-      ∀ m, IsCubeMonomial hΞ hf (algebraMap _ Y.functionField (b m)) := by
+      (∀ m, IsCubeMonomial hΞ hf (algebraMap _ Y.functionField (b m))) ∧
+      ∀ j, Pi.single j (1 : ℤ) ∈ Ch'.monoid := by
   have : LocallyOfFiniteType C.frame.toBase := IsVariety.finiteType
   have : IsLocallyNoetherian C.frame.X := LocallyOfFiniteType.isLocallyNoetherian C.frame.toBase
   have := hf.isProper
@@ -107,7 +109,8 @@ theorem exists_homogeneous_logChart {p : ℕ} [Fact p.Prime] [CharP k p] (hk : I
     obtain ⟨m', hm'⟩ := (isCubeMonomial_iff hΞ hf).1 hb
     rw [map_mul]
     exact (isCubeMonomial_iff hΞ hf).2 ⟨_, mul_mem_cubeWeight hΞ hf hw hm hm'⟩
-  obtain ⟨Ch', hr, hd, hiso, hmono, hparam⟩ := LogChart.exists_logChart_of_free (C := Ch) h1 hmul φ
+  obtain ⟨Ch', hr, hd, hiso, hmono, hparam, hstd⟩ :=
+    LogChart.exists_logChart_of_free (C := Ch) h1 hmul φ
     (maximalIdeal_eq_span_isCubeMonomial hw G y hy)
     fun q hq => eq_span_isCubeMonomial_of_mem_minimalPrimes hw G y hq
   -- the residue field is F-finite of characteristic `p`
@@ -124,6 +127,6 @@ theorem exists_homogeneous_logChart {p : ℕ} [Fact p.Prime] [CharP k p] (hk : I
   obtain ⟨s, b, hbH, hb⟩ := exists_isAbsolutePBasis_residue_of_mul_eq
     (isFFiniteField_of_essFiniteType hk) (exists_mul_eq_isCubeMonomial hw G y)
   obtain ⟨τ, hτ, -⟩ := existsUnique_isLogTaylorMap_stalk k hk (f ≫ C.frame.toBase) y Ch' b hb
-  exact ⟨Ch', s, b, τ, hr, hd, hiso, hb, hτ, hmono, hparam, hbH⟩
+  exact ⟨Ch', s, b, τ, hr, hd, hiso, hb, hτ, hmono, hparam, hbH, hstd⟩
 
 end Singularity.LinkFrame.CubeFrame
