@@ -124583,6 +124583,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A word function read on a point χ of the twist quotient with scale ν: the base point is χ on the constants pulled back along a ring map f, and the variables are the values of χ at the pivoted variables divided by the value of χ at ν. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_absVal_twistWord_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). For finitely many word functions Henselian on the twist quotient with scale 1 over R_0, with values at most ϑ|x_i| over the Gauss point where ϑ < |ϖ|, there is ρ < 1 such that for every ν with ρ < |ν| there is a finite set S of the closed unit ball with this property: over each integrally closed subring R of the closed unit ball containing R_0, ν and S, for Henselian functions g_i of the twist quotient with scale ν that equal the words read with scale ν wherever χ(C ν) ≠ 0, at each contraction φ of R with φ ν ≠ 0 and each zero z of the twist system over φ with |φ ν z_l| ≤ 1 for the parameters, the word at z has absolute value at most |φ(ϖ x_i)|, given finite free monic equations and overconvergent evaluation as hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.exists_eval₂_sub_eval₂_eq_sum
       kind: theorem
       status: proved
