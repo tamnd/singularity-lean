@@ -122695,6 +122695,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, CORE 10a: under the chain conditions on C, if the ball is visible at z and a generates the boundary at z, then for a torus expansion some unit series of the normalized expansion of 1 and a germ r has a unit coefficient at an index with a positive entry at a ball variable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.codimLEAtPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, CORE 10b, the codimension drops on a ball tube: let z be a point of C on the boundary. If the codimension of A at the image of z is at most m, and the ball is visible at z whenever the amount T of the ball lies in the maximal ideal there, then the codimension of C at z is at most m - 1. Where T is a unit this is codimLEAtPoint_of_isUnit. Otherwise the visible witness and the q + 1 cube witnesses go in front of the old witnesses of A carried to C (HomResidueIndep.append), giving rho + q + 2 quotients against trdeg_k K_C = trdeg_k K_A + q + 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.ConeComplex.Subdivision.exists_regularSupport
       kind: theorem
       status: proved
