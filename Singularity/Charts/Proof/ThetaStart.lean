@@ -26,7 +26,7 @@ The pieces are proved in their own files. Only what crosses their boundaries is 
 * `Charts.IsACompatible`: points of `L` that are restrictions of isometric automorphisms of `Ω` fixing `k` and `a`.
 * `Charts.IsLogJacLowerBound`, `Charts.IsCloseScale`, `Charts.IsCloseOn`: the Close form, a bound on the ring and on the coordinates of a chart, at a scale below the fourth power of a log Jacobian bound.
 * `Charts.IsNormalActionθ`: the output of Θ2, the normal action in the correspondence form.
-* `Charts.NormalActionStep`: Θ2, as a statement.
+* `Charts.NormalActionStep`: Θ2, as a statement (deprecated, superseded by `Bridge.NormalTowerStep`).
 
 ## Main statements
 
@@ -248,7 +248,8 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
     absVal (Θ L.val.toRingHom s f - x) < ε
 
 variable (k) in
-/-- **Θ2.** Start data give a normal action on the points of `L = D₁.field`, with the flows of `D₁` as letters and the semi-invariant `u₁ / u₂`. The start tie lives at the level of the start letter: the moves of the start family equal the start letter at `s / u₀`. The tower that carries `Θ` does not carry it, so this step states no tie between `φ` and `Θ`. -/
+/-- **Θ2.** Start data give a normal action on the points of `L = D₁.field`, with the flows of `D₁` as letters and the semi-invariant `u₁ / u₂`. The start tie lives at the level of the start letter: the moves of the start family equal the start letter at `s / u₀`. The tower that carries `Θ` does not carry it, so this step states no tie between `φ` and `Θ`. Superseded by `NormalTowerStep`, where Θ is the tower's action and ϑ is chosen after the tower. -/
+@[deprecated "use Singularity.Charts.Bridge.NormalTowerStep" (since := "2026-12-14")]
 def NormalActionStep (p n : ℕ) (G : ∀ (κ : Type u) [Field κ] [Algebra k κ],
     (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) : Prop :=
   ∀ (κ : Type u) [Field κ] [IsAlgClosed κ] [Algebra k κ],
