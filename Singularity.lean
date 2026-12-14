@@ -90,6 +90,7 @@ import Singularity.Frames.TaylorAxis
 import Singularity.Frames.DirectionConclusion
 import Singularity.Frames.PushDirection
 import Singularity.Charts.ValuedFieldPush
+import Singularity.Charts.ValuedFieldHahn
 import Singularity.Frames.PushVisible
 import Singularity.Frames.PushBallFrame
 import Singularity.Frames.NormalizedChartNoetherian
