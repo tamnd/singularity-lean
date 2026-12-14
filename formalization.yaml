@@ -125235,6 +125235,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (B0b), the centre of the pushed ball: a flow that maps R0 and the ratios f / j, f in F, into series over A maps the chart ring R0[F/j] into series over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.exists_pushBallCentre_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (B0b), the centre of the pushed ball: ring form of exists_pushBallCentre: for a valuation v centred at R0 and F = {t0, pi0^N0, pi0^a} * prod_i {t_i, pi0^N_i}, the centre R1 of v on the normalized blowup of R0 along F in the chart of pi0^a prod_i t_i has t0 / pi0^a in R1, t_i dividing pi0^N_i in R1 (condition (ii) at R1), the clearing of qb on R1 by pi0^(a - 1), and qb rescaled by t0 keeps R1. The closure lemma (B0c) and the Noetherian normal centre are hypotheses. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.ConeComplex.Subdivision.exists_regularSupport
       kind: theorem
       status: proved
