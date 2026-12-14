@@ -102014,6 +102014,46 @@ status:
       kind: statement
       status: open
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, proved in a later file of the block, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean.'
+    - name: Singularity.Charts.Letter.aeval_ne_zero_of_isGenericTupleOver
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a nonzero polynomial over `L` does not vanish at a tuple generic over a set. In Singularity/Charts/Letter/Additive/GenericFamily.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.aeval_affinePoint_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a polynomial relation over `L` at a point whose tuples come from a family generic over the values `s` holds when the tuples come from any other family. In Singularity/Charts/Letter/Additive/GenericFamily.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsWordFamily.valueWord_eq_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): for a word family `(u, h)`, a relation between value words at tuples from a family generic over the values holds at tuples from any family at which `u` does not vanish. In Singularity/Charts/Letter/Additive/GenericFamily.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsWordFamily.smul_valueWord
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): for a word family `(u, h)`, the automorphisms act on a value word at tuples where `u` does not vanish through the tuples and the values. In Singularity/Charts/Letter/Additive/GenericFamily.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsWordFamily.map_add_of_aeval_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over a field of infinite rank, for a word family `(u, h)`, the map `h α` is additive at every tuple `α` where `u` does not vanish. In Singularity/Charts/Letter/Additive/GenericFamily.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsWordFamily.commute_of_aeval_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over a field of infinite rank, for a word family `(u, h)`, the values of `h` at two tuples where `u` does not vanish commute. In Singularity/Charts/Letter/Additive/GenericFamily.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.valueWord_one_succ
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the product of values `valueWord h 1 β z` splits off its first factor. In Singularity/Charts/Letter/Additive/GenericFamily.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.valueWord_one_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): if every `h (β j)` maps `0` to `1`, the product of values at `0` is `1`. In Singularity/Charts/Letter/Additive/GenericFamily.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.valueWord_one_add
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): if the maps `h (β j)` are additive and their values commute, the product of values is additive in the point. In Singularity/Charts/Letter/Additive/GenericFamily.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.valueWord_one_single
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): if every `h (β j)` maps `0` to `1`, the product of values at the vector with the single nonzero coordinate `s` at `j` is `h (β j) s`. In Singularity/Charts/Letter/Additive/GenericFamily.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.mem_charDegreeLT_iff
       kind: theorem
       status: proved
