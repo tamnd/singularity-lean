@@ -178,6 +178,7 @@ import Singularity.Charts.Proof.MarkedFlat
 import Singularity.Charts.Proof.TightFlat
 import Singularity.Charts.Proof.TightFlatPin
 import Singularity.Charts.Proof.TightFlatPinDescent
+import Singularity.Charts.Proof.MarkedFlatPinDescent
 import Singularity.Charts.Proof.TightFlatPinVisible
 import Singularity.Charts.Proof.PushConclusion
 import Singularity.Charts.Proof.TightFlatExtend

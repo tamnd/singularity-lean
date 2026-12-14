@@ -118882,6 +118882,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (tight C flat, item RT-4a). The descent from a pin shape: a solution of C flat for a pin shape of a marked datum D gives a tight-flat solution of D with new variables (z, u), once clauses (3b) and (3c) hold at each pin. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.floorCap
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, pin descent). The datum D with the cap of each marked translation lowered to its floor. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Marking.toFloorCap
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, pin descent). The marking M of D, as a marking of D with the marked caps lowered to the floors. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.floorCap_cap_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, pin descent). With the marked caps lowered, a marked translation has cap its floor. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.floorCap_cap_of_not_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, pin descent). With the marked caps lowered, an unmarked translation keeps its cap. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.floorCap_cap_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, pin descent). For a marked datum, the lowered caps are at most the original caps. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsMarkedFlatDatum.floorCap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, pin descent). Lowering the marked caps of a marked datum to the floors gives a marked datum. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsPinShape.floorCap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, pin descent). A pin shape of D is a pin shape of D with the marked caps lowered to the floors. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsPinShape.exists_isMarkedFlatSolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, pin descent). The descent from a pin shape without clause (3c): a solution of C flat for a pin shape of a marked datum D gives a marked solution of D with each marked translation at radius exactly its floor, once clause (3b) holds at each pin. A proof-side lemma for the pinned induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.visible_of_isMonomial_isTightWitness
       kind: theorem
       status: proved
