@@ -101882,6 +101882,70 @@ status:
       kind: statement
       status: open
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, proved in a later file of the block, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean.'
+    - name: Singularity.Charts.Letter.charDegreeLT
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the characters on `ι` all of whose coordinates have degree below `d`, a subspace. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_charDegreeLT
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a character has degree below `d` exactly when all its coefficients in degrees at least `d` vanish. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.natDegree_le_of_mem_charDegreeLT
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the coordinates of a character of degree below `d + 1` have degree at most `d`. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_charDegreeLT_of_coeff_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a character of degree below `d + 1` whose coefficients in degree `d` vanish has degree below `d`. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_charDegreeLT_of_natDegree_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a character whose coordinates have degree at most `d` has degree below `d + 1`. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.twistedComb
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the twisted combination of rows `ψ l` of degrees `D l` with constants `c` in degree `d`: the sum of the rows composed with `X ^ p ^ (d - D l)` and scaled by `c l ^ p ^ d`. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeff_twistedComb
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the coefficients of a twisted combination in degrees at least `d`, in terms of those of the rows. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.twistedComb_mem_charDegreeLT
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a twisted combination in degree `d` of rows of degrees at most `D l` has degree below `d + 1`. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeff_twistedComb_self
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the coefficient of a twisted combination in degree `d` is the `p ^ d`-th power of the combination of the top coefficients of the rows when these are `p ^ D l`-th powers. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.twistedComb_mem_charAnnihilator
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, a twisted combination of characters vanishing on a set vanishes on it. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLeadingSystem
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): rows with a property `P` and of degrees at most `D l` whose left blocks have top coefficients `a l i ^ p ^ D l` for a matrix `a` of nonzero determinant. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_pow_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an algebraically closed field every element is a `p ^ d`-th power. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_isLeadingSystem_min
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): if rows with the property `P` and a single nonzero left coordinate exist for every coordinate, there is a leading system of the least total degree. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_coeff_eq_pow_sum
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): for a leading system of the least total degree, the left coefficients in degree `d` of a row with the property `P` and of degree at most `d` are the `p ^ d`-th powers of a combination of the rows of the leading matrix, with constants vanishing on the rows of degree above `d`. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.det_ne_zero_of_isLeadingSystem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): if the left and right blocks of every character vanishing on `Z` have the same degree bounds, the right top coefficients of a leading system of the least total degree form a matrix of nonzero determinant. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_eq_zero_of_isLeadingSystem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): under the same degree bounds, and if the characters vanishing on `Z` are spanned in every degree by those with the property `Q`, the rows of a leading system of the least total degree cut out the zero locus of all characters vanishing on `Z`. In Singularity/Charts/Letter/Additive/Twisted.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.characterSize
       kind: definition
       status: proved
