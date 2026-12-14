@@ -33,6 +33,7 @@ import Singularity.Charts.Letter.Additive.GenericParam
 import Singularity.Charts.Letter.Additive.TopRow
 import Singularity.Charts.Letter.Additive.SpecializeParam
 import Singularity.Charts.Letter.Additive.DegreeCondition
+import Singularity.Charts.Letter.Additive.KPointParam
 
 /-!
 # Additive covers
@@ -70,4 +71,5 @@ Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the valu
 * `Singularity.Charts.Letter.Additive.TopRow`: for two parametrizations of one map by an additive map with no polynomial line in its kernel, each with the degree bound, a combination of `p`-power twists of the top row vanishes for one exactly when it does for the other, and the determinant of a `p`-power twisted matrix is the twisted determinant.
 * `Singularity.Charts.Letter.Additive.SpecializeParam`: a parametrization by a value word with tuples and coefficients from a ring, holding at a parameter that is a root of no nonzero polynomial over the ring, moves along any other map of the ring over `L` and then holds at every parameter.
 * `Singularity.Charts.Letter.Additive.DegreeCondition`: an additive map with algebraic kernel that parametrizes the values of `h` along a generic family, with the degree bound and an invertible top matrix, satisfies the degree condition.
+* `Singularity.Charts.Letter.Additive.KPointParam`: for a frame length `e` and an infinite field `k` under `L`, a family of `e` tuples generic over `L` has parametrizations by the value word at a point over `k`, with coefficients in the closure of its entries, the degree bound and an invertible top matrix.
 -/
