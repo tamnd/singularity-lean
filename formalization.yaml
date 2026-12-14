@@ -78838,6 +78838,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, homogeneous centres): the Gauss extension of a point fixed by the torus to the link of a cube frame, with given log radii, is fixed by the torus of the cube frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.NormLE.functionFieldValuation_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, homogeneous centres): if |q|_w ≤ c at a valuative point w of an integral scheme, then the valuation of the function field given by w is at most c at q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isHomogeneousRing_of_centre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, homogeneous centres): for a stable ideal of a cube frame and the normalized blowup along it, if a valuative point of the link of the cube frame is fixed by the torus and centred on the local ring at a point of the blowup, carried to the function field of the cube frame, then that ring is homogeneous: its maximal ideal is spanned by its elements of a single weight. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isHomogeneousRing_of_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, homogeneous centres): if a valuative point w of the link of A is fixed by the torus and its Gauss extension at a log radius in the box is centred on a ring that is the local ring at a point of the normalized blowup of the cube frame along a stable ideal, carried to the function field of the cube frame, then that ring is homogeneous. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Ideal.eq_span_singleton_of_map_eq
       kind: theorem
       status: proved
