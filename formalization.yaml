@@ -129807,3 +129807,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B3.3). An additive map Θ that commutes with the automorphisms over L, whose kernel is algebraic over L, and which parametrizes h at each tuple of a generic family with coefficients in the closure of the family, every coordinate of degree at most that of the parametrizing polynomial and an invertible top matrix, satisfies the degree condition. In Singularity/Charts/Letter/Additive/DegreeCondition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.copyModelIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.5b, cube models from the direction conclusion: the ideal s prime of Step 3 of Proposition 14.19 on a cube frame of new variables, the ideal s of Step 1 on that frame times the copy ball factor, the product over B0 of the coordinate ideal plus the ball denominator. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.isStable_copyModelIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.5b, cube models from the direction conclusion: the ideal s prime is stable when J0, the closure pieces and the pullbacks of the refined ideal are stable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.flow_comp_eq_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.5b, cube models from the direction conclusion: every flow of the chain of a cube frame restricts, along a map of function fields that extends the base map and sends each coordinate to an injectively chosen coordinate, to a map of the smaller function field into its power series, so the chain keeps the image. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.DirectionConclusion.Step4Output
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.5b, cube models from the direction conclusion: open hypothesis stated as a definition, the output of Step 4 of Proposition 14.19: a stable ideal and the centre y of the Gauss extension on a normalized blowup along it, at which s prime is invertible, the local ring is log regular, and the rescaled flows of the direction conclusion preserve the local ring, act on boundary sections by unit multiples and move it visibly on the visible set. The direction conclusion of the frames gives these at the Gauss centre, without regularity and without a power of the boundary section among the generators. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.exists_isCubeModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.5b, cube models from the direction conclusion: under the open hypothesis Step4Output for the ideal s prime, with the outputs of Step 1 as hypotheses (copies, maps of function fields, translations of the cells, and the cells and directions of the direction data), the cube frame carries a cube model (Definition 14.13). Axioms: propext, Classical.choice, Quot.sound.'

@@ -630,6 +630,7 @@ import Singularity.Frames.PushBallFrame
 import Singularity.Frames.DirectionCarry
 import Singularity.Frames.ProductCubeModel
 import Singularity.Frames.CubeModelCentre
+import Singularity.Frames.CubeModelExists
 import Singularity.Frames.CubeGaussValuative
 import Singularity.Frames.CubeAuxChart
 import Singularity.Frames.CubeAuxRadii
