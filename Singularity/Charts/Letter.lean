@@ -9,6 +9,7 @@ import Singularity.Charts.Letter.Defs
 import Singularity.Charts.Letter.GaussFamily
 import Singularity.Charts.Letter.Lipschitz
 import Singularity.Charts.Letter.PointAction
+import Singularity.Charts.Letter.PushClauses
 import Singularity.Charts.Letter.System
 import Singularity.Charts.Letter.Equivariant
 import Singularity.Charts.Letter.Words
@@ -31,6 +32,10 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
   families, block B3.0.
 * `Singularity.Charts.Letter.Lipschitz`: Hensel solutions, Henselian functions and Henselian point
   actions are Lipschitz in the point, and the actions are equivariant, block B3.5.
+* `Singularity.Charts.Letter.Lipschitz`: Hensel solutions and Henselian functions are Lipschitz in
+  the point, block B3.5.
+* `Singularity.Charts.Letter.PushClauses`: the pushed-action clauses and the twist polynomials
+  of a coefficient family, block B3.0.
 * `Singularity.Charts.Letter.System`: the move system on the points over a field, block B3.2b.
 * `Singularity.Charts.Letter.Words`: the two statements of block B3.2a on words of moves, good
   shapes and additive families, with their proofs.
