@@ -1606,3 +1606,4 @@ import Singularity.Frames.BallTubeAttain
 import Singularity.Frames.FixedRatio
 import Singularity.Frames.SeminormPush
 import Singularity.Link.ModelRatio
+import Singularity.Frames.SeminormBallPush
