@@ -102730,6 +102730,10 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the common zero locus of `e` characters with coefficients in `L` of one degree `D`, whose coefficients of index `D` on the left and right blocks are the `p ^ D`-th powers of invertible matrices. In Singularity/Charts/Letter/Additive/CoverGraph.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_eval_algebraMap_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, step (8) of the existence of additive covers): over an infinite field k, finitely many nonzero polynomials over a domain over k are all nonzero at some point with coordinates in k, `exists_eval_algebraMap_ne_zero` in Singularity/Charts/Letter/Additive/KPoints.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.smul_mem_identityComponent_coverGraph
       kind: theorem
       status: proved
