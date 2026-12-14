@@ -643,6 +643,7 @@ import Singularity.Frames.TorusStalk
 import Singularity.Frames.MvFlowDivisibility
 import Singularity.Frames.BoundaryMonomialIntegral
 import Singularity.Frames.BallTube
+import Singularity.Frames.BallTubeReduction
 import Singularity.Frames.BallBoundary
 import Singularity.Frames.BallTubeWitness
 import Singularity.Frames.BallTubeNoBall
