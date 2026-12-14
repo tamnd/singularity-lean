@@ -102818,6 +102818,22 @@ status:
       kind: definition
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, Singularity/Charts/Letter/FlowLetter.lean). Under the standing hypotheses with the cardinality bound, group-law isometric families over a function field with additive action data and a fixed transcendental element give a Henselian point action with at least one parameter and its inverse that keep the graded data, are equivariant, near-Lipschitz, additive up to nearness, nontrivial at every point, commute up to nearness with graded trivial moves, fix the elements every family multiplies by a parameter, and carry a bounded top-normalized twist system for each family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.rescaleCoeff
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5b, item L3). The coefficient family c rescaled by nu: the coefficient c i j d is multiplied by nu to the power p^D - p^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.rescaleCoeff_last
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5b, item L3). The top block of a rescaled coefficient family is the top block of the family, since the factor at d = D is nu^0 = 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eval_smul_twistPoly_rescaleCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5b, item L3). For 0 < p, the i-th twist polynomial of the rescaled family evaluated at nu z is nu^(p^D) times the i-th twist polynomial of c evaluated at z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLetterCharacterBound.rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5b, item L3). If c is bounded and top-normalized and nu lies in K(a) with absolute value at most 1, then the rescaled family is bounded and top-normalized. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.identityComponent_le
       kind: theorem
       status: proved
