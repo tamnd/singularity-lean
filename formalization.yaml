@@ -647,6 +647,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (local injectivity of integral families). Over a spherically complete field, a family f with integral coefficients, constant terms 0 and a linear part of nonzero determinant J is injective on the polydisc |z_i| < |J|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.derivation_aeval_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (smooth zeros are separable). Chain rule for a polynomial in several variables: for a derivation D that kills the coefficients, D(g(x)) is the sum over m of (d g / d X_m)(x) D(x_m).'
+    - name: Singularity.Polydisc.finiteDimensional_isSeparable_of_jacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (smooth zeros are separable). Jacobian criterion: a zero a of j polynomials in j variables over a field F at which the Jacobian determinant is nonzero generates a finite separable extension F(a) of F, since its module of Kaehler differentials vanishes. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.isValuedClosed_adjoin_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (smooth zeros are separable). Over a spherically complete field, the extension of a closed subfield F with nontrivial absolute value by finitely many elements integral over F is closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (smooth zeros are separable). The value of a polynomial, seen as a power series, at a point is its evaluation at that point.'
     - name: Singularity.Polydisc.isDomain_gaussRestricted
       kind: theorem
       status: proved
