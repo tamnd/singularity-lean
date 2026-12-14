@@ -115942,6 +115942,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18b). If a subring R0 is integrally closed in the field, every element of the normalized blowup chart ring of j lies in R0 after multiplication by a power of j. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.exists_axisFlows
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18c′). A flow in coordinate form on a field separable over the subfield of its coordinates has one-variable axes, namely the flow with the other variables set to zero, and every coefficient of the flow is a nested coefficient of its axes, provided each scale has no terms in a later variable alone. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
       kind: theorem
       status: proved
