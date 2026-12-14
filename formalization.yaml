@@ -122579,6 +122579,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item O2 of block B2, route R1). Over a subring of the closed unit ball, a polynomial lies in the ideal of small constants exactly when it has small coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.aeval_add_sub_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item O2 of block B2, route R1). Taylor expansion to first order: the remainder lies in the ideal spanned by the products of two increments. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.aeval_add_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item O2 of block B2, route R1). A polynomial moves by an element of the ideal spanned by the increments. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.exists_aeval_C_add_C_mul_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item O2 of block B2, route R1). At y + π X, a polynomial is its value at y plus a multiple of π. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.aeval_jacobianDet
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item O2 of block B2, route R1). The Jacobian determinant at a point is the determinant of the Jacobian matrix at that point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.exists_adjugate_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item O2 of block B2, route R1). At y + π W, the system multiplied by the adjugate of its Jacobian matrix at y is the adjugate times the value at y, plus π det W, plus a multiple of π squared. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HenselFun.hensExt
       kind: definition
       status: proved
