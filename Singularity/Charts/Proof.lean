@@ -302,6 +302,7 @@ import Singularity.Charts.Proof.ThetaBallLeave
 import Singularity.Charts.Proof.Words
 import Singularity.Charts.Proof.CloseScale
 import Singularity.Charts.Proof.MonicRootBound
+import Singularity.Charts.Proof.PushTowerLemmas
 
 /-!
 # The proof of Statement C
@@ -588,4 +589,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.Words`: words of moves (item Θ2e). Move systems, the abstract frame of the moves on classes of points, with legal tuples of parameters that are generic over the defining field of a class, words and shapes of moves, and the homogeneous action of the stabilizer of a class on the algebraic matroid.
 * `Singularity.Charts.Proof.CloseScale`: close pairs of embeddings and the close scale of a chart (route R1, B5 adapters 2 and 5). If an isometric embedding `P` and an embedding `Q` differ by at most `c < 1` on a set `S` of elements of absolute value at most `1`, they differ by at most `c` on the local ring of `k[S]` (`Charts.Bridge.absVal_sub_le_of_mem_localRing_adjoin₂`), so a pointwise bound below `1` on the ring of a regular local chart is uniform (`Charts.Bridge.exists_uniform_of_forall_lt_ring`). With local monomialization every `θ < logJacInf L C ^ 4` is a close scale of `C` (`Charts.Bridge.isCloseScale_of_lt_logJacInf`).
 * `Singularity.Charts.Proof.MonicRootBound`: root bounds for monic relations `z ^ N + ∑ j, c j * z ^ j = 0` over the Hahn field (route R1, RC-monic item a1). Over an algebraically closed field a root bound `B` gives `|c j| ≤ B ^ (N - j)` (`Charts.HenselFun.absVal_coeff_le_of_roots`), conversely such coefficient bounds give the root bound `B` (`Charts.HenselFun.absVal_le_of_monic_eq_zero`), and zero roots give zero coefficients (`Charts.HenselFun.coeff_eq_zero_of_roots_eq_zero`).
+* `Singularity.Charts.Proof.PushTowerLemmas`: small lemmas used by row 4 of route R1. An action lift commutes with an isometry of `Ω` (`Tower.IsActionLift.apply_comp_isometry`), a point that keeps absolute values is centred (`Tower.isCentredPt_of_absVal_eq`), a Gauss tuple bounds the terms of a polynomial over the closure (`IsGaussTuple.coeff_mul_le_absVal_aeval_limitClosure`), the push parameter has `|s′_i / u| = 1 / r` (`ThetaPush.absVal_div_eq`), and `|ν₂ z| ≤ 1` for `|z| ≤ ρ` (`Tower.TowerData.absVal_ν₂_mul_le_one`).
 -/
