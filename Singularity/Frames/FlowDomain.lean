@@ -8,14 +8,9 @@ import Singularity.Frames.StableIdeals
 # Flow domains of a link frame
 
 Each flow `θ_i` of a link frame carries an open domain `LinkFrame.flowDomain i`, which is all of `X`
-unless a construction says otherwise. This file gives the flow seen at a point and the frames whose
-flows are all defined on all of `X`.
-
-## Main definitions
-
-* `LinkFrame.flowAt`: the flow `θ_i` seen at `z`, that is `θ_i` if `z` lies in its domain and the
-  constant embedding `K → K⟦T⟧` otherwise.
-* `LinkFrame.HasGlobalChain`: every flow of the chain has domain `X`.
+unless a construction says otherwise. This file proves the basic facts about the flow seen at a point
+(`LinkFrame.flowAt`) and the frames whose flows are all defined on all of `X`
+(`LinkFrame.HasGlobalChain`), both defined in `Singularity.Statements.Frame`.
 
 ## Main results
 
@@ -35,19 +30,7 @@ namespace Singularity
 
 namespace LinkFrame
 
-variable {k : Type u} [Field k] (A : LinkFrame.{u} k)
-
-/-- The flow `θ_i` seen at `z`: the flow `θ_i` if `z` lies in its domain, and the constant
-embedding `K → K⟦T⟧` otherwise. -/
-noncomputable def flowAt (z : A.X) (i : Fin A.chainLength) :
-    A.X.functionField →+* PowerSeries A.X.functionField :=
-  open Classical in if z ∈ A.flowDomain i then A.flow i else PowerSeries.C
-
-/-- The frame has a global chain: every flow `θ_i` has domain all of `X`. -/
-def HasGlobalChain : Prop :=
-  ∀ i, A.flowDomain i = Set.univ
-
-variable {A}
+variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
 
 /-- At a point of the domain of `θ_i`, the flow seen at the point is `θ_i`. -/
 theorem flowAt_of_mem {z : A.X} {i : Fin A.chainLength} (h : z ∈ A.flowDomain i) :
