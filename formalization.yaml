@@ -121979,6 +121979,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). The Hensel estimate: for a square system whose Jacobian matrix at y0 is the identity modulo J, an admissible point for J, a solution y near the image of y0 and a point x near it with all values of the system of absolute value at most r, every coordinate of y - x has absolute value at most r. Proved with first order divided differences in the closed unit ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.exists_isSeriesSum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). A Henselian function on A[X] for I A[X], over a point admissible for I, is a power series on the closed unit polydisc whose coefficients are limits of values of the point, of absolute value at most 1 and tending to 0: the chord iteration gives polynomial approximations at rate θ^(n+1) and the Hensel estimate carries the rate to the values. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_eval₂_sub_eval₂_eq_sum
       kind: theorem
       status: proved
