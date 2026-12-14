@@ -98,6 +98,7 @@ import Singularity.Frames.DirectionCarry
 import Singularity.Frames.ProductCubeModel
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
+import Singularity.Frames.FlowIntegralClosure
 import Singularity.Frames.NormalizedBlowupTrans
 import Singularity.Frames.CubeCells
 import Singularity.Frames.CubeHomogeneousParameters
