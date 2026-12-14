@@ -102088,8 +102088,20 @@ status:
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): existence of an additive cover given by a value word at tuples with entries in `k`. This is a definition of a proposition, proved in a later file of the block, `ExistsAdditiveCover` in Singularity/Charts/Letter/Additive/Defs.lean.'
     - name: Singularity.Charts.Letter.ComponentOfCoverGraphZeroLocus
       kind: statement
-      status: open
-      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, proved in a later file of the block, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean.'
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean. Proved as Singularity.Charts.Letter.componentOfCoverGraphZeroLocus (Singularity/Charts/Letter/Additive/CoverGraph.lean).'
+    - name: Singularity.Charts.Letter.coeff_additiveComp_monomial_one_of_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): composing a p-polynomial on the left with `X ^ p ^ k` leaves no coefficient below `k`. In Singularity/Charts/Letter/Additive/CoverGraph.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.componentOfCoverGraphZeroLocus
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): proof of `ComponentOfCoverGraphZeroLocus`: the identity component of the graph of two equivariant additive covers is the common zero locus of `e` characters with coefficients in `L` whose top coefficients on the left and right blocks are the `p ^ D l`-th powers of invertible matrices. In Singularity/Charts/Letter/Additive/CoverGraph.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_identityComponent_zeroLocus_common_degree
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the common zero locus of `e` characters with coefficients in `L` of one degree `D`, whose coefficients of index `D` on the left and right blocks are the `p ^ D`-th powers of invertible matrices. In Singularity/Charts/Letter/Additive/CoverGraph.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.smul_mem_identityComponent_coverGraph
       kind: theorem
       status: proved
