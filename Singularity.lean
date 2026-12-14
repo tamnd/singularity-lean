@@ -124,6 +124,7 @@ import Singularity.Frames.CubeGaussRestrict
 import Singularity.Frames.CubeGaussDescent
 import Singularity.Frames.DirectionCells
 import Singularity.Frames.CellCopies
+import Singularity.Frames.DirectionFromCells
 import Singularity.Frames.CubeGaussValuative
 import Singularity.Control.LogChartPolynomialOrigin
 import Singularity.Frames.CubeAuxChart
