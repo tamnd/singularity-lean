@@ -129007,3 +129007,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4). Adjoining a Gauss tuple of radius 1 to a Henselian family for the open unit ball of D, along Henselian functions, gives a Henselian family for the open unit ball of D[a]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.localRing_toSubring_le_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). The local ring R_B lies in the valuation ring when B does. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.localRingAlgebra
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). R_B as an algebra over B, by the inclusion. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.isLocalization_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). R_B is the localization of B at the elements of absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.localExt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). The extension x / s to ρ x / ρ s of a point ρ of B to R_B, when ρ does not vanish on the elements of absolute value 1, and the inclusion otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.localExt_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). The extension of a point ρ of B sends x / s to ρ x / ρ s when ρ does not vanish on the elements of absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.localRes
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). The residue map of R_B over a residue map of B that sends the elements of absolute value 1 to units. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.localRes_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). If f q = p in Ω with f in R_B and p, q in B, then the residue of f times the residue of q is the residue of p. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFamily.localExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). A Henselian family into the points of B for the open unit ball of B, whose residue map sends the elements of absolute value 1 to units, extends to a Henselian family into the points of R_B for the open unit ball of R_B. Axioms: propext, Classical.choice, Quot.sound.'
