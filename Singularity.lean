@@ -122,6 +122,7 @@ import Singularity.Frames.CubeGaussNorm
 import Singularity.Frames.CubeGaussRestrict
 import Singularity.Frames.CubeGaussDescent
 import Singularity.Frames.CubeGaussValuative
+import Singularity.Control.LogChartPolynomialOrigin
 import Singularity.Frames.CubeAuxChart
 import Singularity.Frames.CubeAuxRadii
 import Singularity.Frames.CubeSkeletonRefine
