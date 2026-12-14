@@ -5,24 +5,31 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Charts.Letter.Spec.ClassMap
 
 /-!
-# The class map and the group
+# Words of class maps
 
 Part G1b of block B3.4b (the Henselian specialization of a letter) in the proof of Statement C
-(issue #1435). An isometric automorphism `g` acts on classes and, through its residue map, on the
-constants. Where the transport commutes with `g` and `g` keeps admissibility, the class map at the
-constants moved by `g` sends `g • y` to `g` applied to the class map at `y`.
+(issue #1435). A parameter letter picks coordinates of a tuple `x` and an integer polynomial in
+`x`; it acts on classes by the class map at those constants. A word of letters acts on classes,
+and, through the transport, on points. Where the reduced denominator does not vanish along the
+word, the word on the class of a point is the class of the word at the point.
+
+Words are folded from the right: in `wordOnClasses (l :: Λ) x y` the letter `l` acts last, after
+the word `Λ`. This is the order of a product of permutations read left to right, as in
+`valueWord`; `Words.MoveSystem.runWord` uses the other order, with its first letter acting first.
 
 ## Main definitions
 
 * `AdmissibleAtComp` and `TransportBase.TransportComp`: an isometric automorphism keeps
   admissibility, and the transport commutes with it. Part D2b proves both.
-* `ParameterLetter`: the coordinates and the integer polynomial that give the constants of a letter.
+* `ParameterLetter`, `WordTransportBase.wordOnClasses`, `WordTransportBase.applyAtPoint` and
+  `WordTransportBase.wordAtPoint`.
 
 ## Main results
 
 * `WordTransportBase.aeval_reducedDenominator_smul` and `WordTransportBase.classMap_smul`: the
   reduced denominator and the class map move with the group through its residue map.
 * `WordTransportBase.grade_classMap`: the class map keeps the graded data.
+* `WordTransportBase.wordOnClasses_eq_mk_wordAtPoint`.
 -/
 
 open MvPolynomial NNReal Singularity.Monomialization
@@ -156,6 +163,121 @@ theorem classMap_smul (hc : IsAttachedSystem T S) (H1 : St.B.SameGradedTransport
     H2 (HA g hA) hB _ (fun f => by simp) fun i => Finset.le_sup (f := fun i =>
       absVal (constParams (fun i => S.res g (α i)) (S.res g s) i -
         (g : Ω ≃ₐ[k] Ω) (constParams α s i))) (Finset.mem_univ i)⟩
+
+/-! ### Words on classes -/
+
+/-- The word `Λ` of class maps at the tuple `x`: the letter `l` is the class map at the constants
+`x ∘ l.1` and `aeval x l.2`, and the first letter acts last. -/
+noncomputable def wordOnClasses (hc : IsAttachedSystem T S) {ι : Type*}
+    (Λ : List (ParameterLetter ι (M * N))) (x : ι → κ) (y : PointClassOver K) :
+    PointClassOver K :=
+  Λ.foldr (fun l z => St.classMap hc (x ∘ l.1) (aeval x l.2) z) y
+
+theorem wordOnClasses_nil (hc : IsAttachedSystem T S) {ι : Type*} (x : ι → κ)
+    (y : PointClassOver K) : St.wordOnClasses hc [] x y = y :=
+  rfl
+
+theorem wordOnClasses_cons (hc : IsAttachedSystem T S) {ι : Type*}
+    (l : ParameterLetter ι (M * N)) (Λ : List (ParameterLetter ι (M * N))) (x : ι → κ)
+    (y : PointClassOver K) :
+    St.wordOnClasses hc (l :: Λ) x y =
+      St.classMap hc (x ∘ l.1) (aeval x l.2) (St.wordOnClasses hc Λ x y) :=
+  rfl
+
+/-- A word of class maps keeps the graded data. -/
+theorem grade_wordOnClasses (hc : IsAttachedSystem T S) (H1 : St.B.SameGradedTransport)
+    {ι : Type*} (Λ : List (ParameterLetter ι (M * N))) (x : ι → κ) (y : PointClassOver K) :
+    S.grade (St.wordOnClasses hc Λ x y) = S.grade y := by
+  induction Λ with
+  | nil => rfl
+  | cons l Λ ih => rw [wordOnClasses_cons, St.grade_classMap hc H1, ih]
+
+/-- A word of class maps is equivariant: `g` moves the tuple by its residue map. -/
+theorem wordOnClasses_smul (hc : IsAttachedSystem T S) (H1 : St.B.SameGradedTransport)
+    (H2 : St.B.PointNearTransport) (H3 : St.B.TransportComp)
+    (HA : AdmissibleAtComp (rename Fin.castSucc St.Ũ)) (g : isometricAut k κ) {ι : Type*}
+    (Λ : List (ParameterLetter ι (M * N))) (x : ι → κ) (y : PointClassOver K) :
+    g • St.wordOnClasses hc Λ x y = St.wordOnClasses hc Λ (fun i => S.res g (x i)) (g • y) := by
+  induction Λ with
+  | nil => rfl
+  | cons l Λ ih =>
+    have e : S.res g (aeval x l.2) = aeval (fun i => S.res g (x i)) l.2 :=
+      MvPolynomial.comp_aeval_apply x ((S.res g : κ →+* κ).toIntAlgHom) l.2
+    rw [wordOnClasses_cons, wordOnClasses_cons, St.classMap_smul hc H1 H2 H3 HA, ih, e]
+    rfl
+
+/-! ### Words at points -/
+
+open Classical in
+/-- One letter at a point: the transport at the constants `(α, s)` where the point is admissible
+with them, and the point elsewhere. -/
+noncomputable def applyAtPoint (α : Fin (M * N) → κ) (s : κ) (Q : K →ₐ[k] Ω) : K →ₐ[k] Ω :=
+  if h : IsAdmissibleAt (rename Fin.castSucc St.Ũ) Q (constParams α s) then St.B.transport h
+  else Q
+
+theorem applyAtPoint_of_isAdmissibleAt {α : Fin (M * N) → κ} {s : κ} {Q : K →ₐ[k] Ω}
+    (h : IsAdmissibleAt (rename Fin.castSucc St.Ũ) Q (constParams α s)) :
+    St.applyAtPoint α s Q = St.B.transport h := by
+  rw [applyAtPoint]
+  split_ifs with h'
+  · rfl
+  · exact absurd h h'
+
+/-- The word `Λ` at the tuple `x`, applied to the point `Q`; the first letter acts last. -/
+noncomputable def wordAtPoint {ι : Type*} (Λ : List (ParameterLetter ι (M * N))) (x : ι → κ)
+    (Q : K →ₐ[k] Ω) : K →ₐ[k] Ω :=
+  Λ.foldr (fun l P => St.applyAtPoint (x ∘ l.1) (aeval x l.2) P) Q
+
+theorem wordAtPoint_nil {ι : Type*} (x : ι → κ) (Q : K →ₐ[k] Ω) : St.wordAtPoint [] x Q = Q :=
+  rfl
+
+theorem wordAtPoint_cons {ι : Type*} (l : ParameterLetter ι (M * N))
+    (Λ : List (ParameterLetter ι (M * N))) (x : ι → κ) (Q : K →ₐ[k] Ω) :
+    St.wordAtPoint (l :: Λ) x Q =
+      St.applyAtPoint (x ∘ l.1) (aeval x l.2) (St.wordAtPoint Λ x Q) :=
+  rfl
+
+/-- A word at a point keeps the leading terms of the point. -/
+theorem sameGraded_wordAtPoint (H1 : St.B.SameGradedTransport) {ι : Type*}
+    (Λ : List (ParameterLetter ι (M * N))) (x : ι → κ) (Q : K →ₐ[k] Ω) :
+    SameGraded Q (St.wordAtPoint Λ x Q) := by
+  induction Λ with
+  | nil => exact HasSameLeadingTerms.refl _
+  | cons l Λ ih =>
+    rw [wordAtPoint_cons, applyAtPoint]
+    split_ifs with h
+    · exact HasSameLeadingTerms.trans ih (H1 h)
+    · exact ih
+
+theorem wordAtPoint_mem_pointsOver (H1 : St.B.SameGradedTransport) {ι : Type*}
+    (Λ : List (ParameterLetter ι (M * N))) (x : ι → κ) {Q : K →ₐ[k] Ω}
+    (hQ : Q ∈ pointsOver K) : St.wordAtPoint Λ x Q ∈ pointsOver K :=
+  mem_pointsOver.2 fun f =>
+    (HasSameLeadingTerms.absVal_eq (St.sameGraded_wordAtPoint H1 Λ x Q) f).trans
+      (mem_pointsOver.1 hQ f)
+
+/-- Where the reduced denominator does not vanish at any letter, the word on the class of a point
+is the class of the word at the point. -/
+theorem wordOnClasses_eq_mk_wordAtPoint (hc : IsAttachedSystem T S)
+    (H1 : St.B.SameGradedTransport) (H2 : St.B.PointNearTransport) {ι : Type*}
+    (Λ : List (ParameterLetter ι (M * N))) (x : ι → κ) {y : PointClassOver K}
+    {P : K →ₐ[k] Ω} (hP : P ∈ pointsOver K) (hy : mkPointClassOver ⟨P, hP⟩ = y)
+    (hΛ : ∀ l ∈ Λ, aeval (x ∘ l.1) (St.reducedDenominator hc y) ≠ 0) :
+    St.wordOnClasses hc Λ x y =
+      mkPointClassOver ⟨St.wordAtPoint Λ x P, St.wordAtPoint_mem_pointsOver H1 Λ x hP⟩ := by
+  induction Λ with
+  | nil => exact hy.symm
+  | cons l Λ ih =>
+    have hW := St.wordAtPoint_mem_pointsOver H1 Λ x hP
+    have ih := ih fun l' hl' => hΛ l' (List.mem_cons.2 (Or.inr hl'))
+    have hl : aeval (x ∘ l.1) (St.reducedDenominator hc (mkPointClassOver ⟨_, hW⟩)) ≠ 0 := by
+      rw [← ih,
+        St.aeval_reducedDenominator_eq_of_grade_eq hc (St.grade_wordOnClasses hc H1 Λ x y)]
+      exact hΛ l (List.mem_cons.2 (Or.inl rfl))
+    rw [wordOnClasses_cons, ih, St.classMap_eq_mk_transport hc H1 H2 hW rfl hl]
+    refine congrArg mkPointClassOver (Subtype.ext ?_)
+    exact (St.applyAtPoint_of_isAdmissibleAt
+      (St.isAdmissibleAt_constParams hc hW rfl hl (aeval x l.2))).symm
 
 end WordTransportBase
 

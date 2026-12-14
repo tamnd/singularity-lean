@@ -130799,6 +130799,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-1: class map and the group, node: Statement C). If the transport keeps leading terms, is Lipschitz, keeps admissibility and commutes with isometric automorphisms, then the class map is equivariant: g moves the constants by its residue map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.wordOnClasses
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-2: words on classes and at points, node: Statement C). The word of class maps at a tuple x: each parameter letter acts by the class map at its constants read off x, and the first letter acts last. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.wordOnClasses_nil
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-2: words on classes and at points, node: Statement C). The empty word on classes is the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.wordOnClasses_cons
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-2: words on classes and at points, node: Statement C). The word l followed by a word acts by the class map of l after the word. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.grade_wordOnClasses
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-2: words on classes and at points, node: Statement C). If the transport keeps leading terms, a word of class maps keeps the graded data. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.wordOnClasses_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-2: words on classes and at points, node: Statement C). Under the hypotheses of classMap_smul, a word of class maps is equivariant: g moves the tuple by its residue map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.applyAtPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-2: words on classes and at points, node: Statement C). One letter at a point: the transport at the constant parameters where the point is admissible with them, and the point elsewhere. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.applyAtPoint_of_isAdmissibleAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-2: words on classes and at points, node: Statement C). Where the point is admissible with the constant parameters, one letter at the point is the transport. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.wordAtPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-2: words on classes and at points, node: Statement C). The word at a tuple x applied to a point; the first letter acts last. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.wordAtPoint_nil
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-2: words on classes and at points, node: Statement C). The empty word at a point is the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.wordAtPoint_cons
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-2: words on classes and at points, node: Statement C). The word l followed by a word acts at a point by the letter l after the word. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.sameGraded_wordAtPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-2: words on classes and at points, node: Statement C). If the transport keeps leading terms, a word at a point keeps the leading terms of the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.wordAtPoint_mem_pointsOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-2: words on classes and at points, node: Statement C). If the transport keeps leading terms, a word at a point over k is a point over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.wordOnClasses_eq_mk_wordAtPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-2: words on classes and at points, node: Statement C). If the transport keeps leading terms and is Lipschitz, and the reduced denominator does not vanish at the constants of any letter, the word on the class of a point is the class of the word at the point. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.ExistsLetterOfBaseAtIntegerConstants
       kind: definition
       status: proved
