@@ -68,20 +68,34 @@ include hED hD hloc in
 theorem hensClosure_le_integer_of_le : hensClosure E ≤ Valuation.integer (absVal (κ := κ)) :=
   (hensClosure_le_presentableSubring_of_le hED hD hloc).trans (presentableSubring_le_integer hD)
 
-/-- The residue rings of `D` and `Hens(E)` for their open unit balls are isomorphic: every element
-of `Hens(E)` is at distance `< 1` from an element of `D`. -/
+include hDH in
+/-- The map of residue rings for the open unit balls induced by the inclusion of `D` into
+`Hens(E)`. -/
+noncomputable def hensResMap :
+    D ⧸ ballIdeal hD →+* hensClosure E ⧸ ballIdeal (hensClosure_le_integer_of_le hED hD hloc) :=
+  Ideal.quotientMap (ballIdeal (hensClosure_le_integer_of_le hED hD hloc))
+    (Subring.inclusion hDH) fun _ hx => Ideal.mem_comap.2 (mem_ballIdeal.2 (mem_ballIdeal.1 hx))
+
+/-- The map of residue rings is bijective: the open unit ball of `D` is the trace of that of
+`Hens(E)`, and every element of `Hens(E)` is at distance `< 1` from an element of `D`. -/
+theorem hensResMap_bijective : Function.Bijective (hensResMap hED hDH hD hloc) := by
+  refine ⟨Ideal.quotientMap_injective' fun _ hx =>
+    mem_ballIdeal.2 (mem_ballIdeal.1 (Ideal.mem_comap.1 hx)), fun y => ?_⟩
+  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
+  obtain ⟨S, hS⟩ := hensClosure_le_presentableSubring_of_le hED hD hloc x.2
+  obtain ⟨b, hb, hxb⟩ := PresentedSystem.exists_sub_lt_of_presents hS
+  refine ⟨Ideal.Quotient.mk _ ⟨b, hb⟩, ?_⟩
+  rw [hensResMap, Ideal.quotientMap_mk, Ideal.Quotient.eq, mem_ballIdeal,
+    AddSubgroupClass.coe_sub, Valuation.map_sub_swap]
+  exact hxb
+
+include hDH in
+/-- The residue rings of `D` and `Hens(E)` for their open unit balls are isomorphic. -/
 noncomputable def hensResEquiv :
     D ⧸ ballIdeal hD ≃+* hensClosure E ⧸ ballIdeal (hensClosure_le_integer_of_le hED hD hloc) :=
-  RingEquiv.ofBijective (Ideal.quotientMap _ (Subring.inclusion hDH) fun _ hx => hx)
-    ⟨Ideal.quotientMap_injective' fun _ hx => hx, fun y => by
-      obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
-      obtain ⟨S, hS⟩ := hensClosure_le_presentableSubring_of_le hED hD hloc x.2
-      obtain ⟨b, hb, hxb⟩ := PresentedSystem.exists_sub_lt_of_presents hS
-      refine ⟨Ideal.Quotient.mk _ ⟨b, hb⟩, ?_⟩
-      rw [Ideal.quotientMap_mk, Ideal.Quotient.eq]
-      show absVal (b - (x : HahnSeries ℝ κ)) < 1
-      rwa [Valuation.map_sub_swap]⟩
+  RingEquiv.ofBijective (hensResMap hED hDH hD hloc) (hensResMap_bijective hED hDH hD hloc)
 
+include hDH in
 /-- The **residue map** of `Hens(E)` to the residue ring of `D` for its open unit ball. -/
 noncomputable def hensRes : hensClosure E →+* D ⧸ ballIdeal hD :=
   (hensResEquiv hED hDH hD hloc).symm.toRingHom.comp (Ideal.Quotient.mk _)
@@ -89,8 +103,8 @@ noncomputable def hensRes : hensClosure E →+* D ⧸ ballIdeal hD :=
 /-- The residue isomorphism sends the class of `a ∈ D` to the class of `a` in `Hens(E)`. -/
 theorem hensResEquiv_mk (a : D) :
     hensResEquiv hED hDH hD hloc (Ideal.Quotient.mk _ a) =
-      Ideal.Quotient.mk _ (Subring.inclusion hDH a) :=
-  rfl
+      Ideal.Quotient.mk _ (Subring.inclusion hDH a) := by
+  rw [hensResEquiv, RingEquiv.ofBijective_apply, hensResMap, Ideal.quotientMap_mk]
 
 variable {hED hDH hD hloc} in
 /-- An element `a` of `D` whose class is the residue of `x ∈ Hens(E)` is at distance `< 1` from

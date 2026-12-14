@@ -122023,6 +122023,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). For E ≤ D with D local and inside the closed unit ball, Hens(E) lies in the closed unit ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.hensResMap
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). The map of residue rings for the open unit balls induced by the inclusion of D into Hens(E). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.hensResMap_bijective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). The map of residue rings is bijective: the open unit ball of D is the trace of that of Hens(E), and every element of Hens(E) is at distance less than 1 from an element of D. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.HenselFun.hensResEquiv
       kind: definition
       status: proved
