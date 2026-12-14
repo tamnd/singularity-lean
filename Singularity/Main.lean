@@ -576,6 +576,7 @@ import Singularity.Frames.ClassPartOf
 import Singularity.Frames.ClassPartStalk
 import Singularity.Frames.ClassPartStable
 import Singularity.Frames.CubeClosurePieces
+import Singularity.Frames.CubeClosurePiecesStable
 import Singularity.Scheme.IdealSheafColon
 import Singularity.Frames.ClassChain
 import Singularity.Frames.CoordIdealCentre
@@ -642,6 +643,7 @@ import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.StableLogResolution
 import Singularity.Frames.StableLogLocus
 import Singularity.Frames.StableLogResolutionExists
+import Singularity.Frames.StableSncRefinement
 import Singularity.Frames.BadLocus
 import Singularity.Frames.BadLocusInvariant
 import Singularity.Frames.BadLocusStable

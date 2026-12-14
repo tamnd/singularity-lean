@@ -1,0 +1,15 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Charts.Letter.Lipschitz.Solution
+
+/-!
+# Equivariant Lipschitz actions
+
+Block B3.5 of round R1 of Statement C (issue #1435): the actions of Henselian points are equivariant
+under the isometric automorphisms, Lipschitz in the point, and closed under composition.
+
+* `Singularity.Charts.Letter.Lipschitz.Solution`: Hensel solutions move by at most the move of the
+  point, and Henselian functions are `1`-Lipschitz in the point.
+-/
