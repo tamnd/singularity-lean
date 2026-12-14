@@ -131319,3 +131319,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport estimates, node: Statement C). For admissible pairs (Q, c) and (Q'', c'') with Q'' theta-near Q and |c'' i - c i| <= theta, |psi''(b) - psi(b)| <= theta |phi(b)| on K[X][1/U], where phi is the evaluation at an admissible Gauss pair. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.numerators
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport existence, node: Statement C). The numerators of a transport base B: the a in K with W0 a in the closure of the image of the evaluation phi at the Gauss pair. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.isFractionRing_numerators
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport existence, node: Statement C). K is the fraction field of the numerators of a transport base. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.IsTransportTo.absVal_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport existence, node: Statement C). A transport Q'' of W0 to (Q, c) satisfies |Q'' a - Q a| <= |W0 a - P0 a| on the numerators. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.exists_isTransportTo
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport existence, node: Statement C). Every admissible pair (Q, c) has a transport of W0, built from the extension by continuity of psi o phi^-1 on the numerators. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.transport_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport existence, node: Statement C). The transport of W0 to an admissible pair is a transport. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.transport_unique
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport existence, node: Statement C). Two transports of W0 to the same admissible pair are equal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.transport_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport existence, node: Statement C). The transport of W0 to the Gauss pair (P0, c0) is W0. Axioms: propext, Classical.choice, Quot.sound.'

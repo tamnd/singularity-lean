@@ -16,6 +16,7 @@ import Singularity.Charts.Letter.Spec.Interface
 import Singularity.Charts.Letter.Spec.MoveChain
 import Singularity.Charts.Letter.Spec.SmallInvIdeal
 import Singularity.Charts.Letter.Spec.Specialization
+import Singularity.Charts.Letter.Spec.Transport
 import Singularity.Charts.Letter.Spec.UnitBallGen
 import Singularity.Charts.Letter.Spec.WordWeight
 
@@ -51,6 +52,8 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
   Gauss point lies in `smallInvIdeal U`.
 * `Singularity.Charts.Letter.Spec.Specialization`: the statement of the specialization at a
   semi-invariant.
+* `Singularity.Charts.Letter.Spec.Transport`: existence and uniqueness of the transport of a
+  transport base to an admissible point.
 * `Singularity.Charts.Letter.Spec.UnitBallGen`: finite unit-ball generators of a subfield of
   essentially finite type, and residues kept by graded-trivial automorphisms.
 * `Singularity.Charts.Letter.Spec.WordWeight`: weights of a shape, and a move chain along a
