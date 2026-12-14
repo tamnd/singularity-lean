@@ -126122,7 +126122,15 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.DirectionData.PushVisibleAt
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the visibility at the pushed point: the hand-off V from the radii to the descent at one Gauss extension for a ball, a boundary generator and an exponent, clauses (W1) to (W5). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the visibility at the pushed point: the hand-off V from the radii to the descent at one Gauss extension for a ball, a boundary generator and an exponent, clauses (W1) to (W5); (W1) also bounds a against the ball denominator h0 through an exponent c0 with (pi0 prod t_v)^c0 in h0 R0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsPushBall
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the pushed ball on a cube frame: qb on the function field of C prime has constant term the identity, extends the ball of K along kappa, and fixes the new coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.DirectionData.pushRadii
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the pushed ball on a cube frame: the hand-off V for a ball of K, a boundary generator pi on K and an exponent a, PushVisibleAt for all chart binders and every pushed ball with pi0 the image of pi; the descent reads it through exists_isPushBall. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_ballPush_algHom
       kind: theorem
       status: proved
