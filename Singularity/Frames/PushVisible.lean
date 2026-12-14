@@ -45,7 +45,7 @@ variable {k : Type u} [Field k] {A : LinkFrame.{u} k} {S : Finset Patching.Var}
   {hρ : ∀ v ∈ S, -v.bound ≤ ρ v ∧ ρ v < 0}
 
 /-- The hand-off from the radii at the pushed point to the descent, at the Gauss extension `η′ = C'.gaussExtOf w ρ'` of `w` on the cube frame `C'`, with centre ring `R0`, boundary section `p = κ(ϖ) ∏ t_{ν i}` and rescaled translations `β l = α'_l(t_{ν(ℓ(l))} X)`, for the ball `qb` with coordinates `x` and multiplicative coordinates `mult`, the generator `π₀` of the boundary at the centre and the exponent `a`, with `h = π₀^a`.
-* (W1) `u` is a monomial in the new coordinates; `h₀ ∈ R0` is a nonzero boundary section of `p` that divides a power of `κ(ϖ)`, with `h₀ / x_i ∈ R0` for the multiplicative coordinates and `h₀^|d| coeff_d (qb f) ∈ R0` for `f ∈ R0`; some `c₀` has `(π₀ ∏_{v ∈ S} t_v)^c₀ ∈ h₀ R0` and `c₀ (1 + Σ_{v ∈ S} ⌈N_v⌉) + Σ_{v ∈ S} ⌈N_v⌉ + 2 ≤ a`, so `a` is large against `h₀`; and `h ∈ R0` is a nonzero boundary section of `p`.
+* (W1) `u` is `1` if there are no new coordinates and one of them otherwise; `h₀ ∈ R0` is a nonzero boundary section of `p` that divides a power of `κ(ϖ)`, with `h₀ / x_i ∈ R0` for the multiplicative coordinates and `h₀^|d| coeff_d (qb f) ∈ R0` for `f ∈ R0`; some `c₀` has `(π₀ ∏_{v ∈ S} t_v)^c₀ ∈ h₀ R0` and `c₀ (1 + Σ_{v ∈ S} ⌈N_v⌉) + Σ_{v ∈ S} ⌈N_v⌉ + 2 ≤ a`, so `a` is large against `h₀`; and `h ∈ R0` is a nonzero boundary section of `p`.
 * (W2) `wη` reads the seminorm of `η′` on the image of the stalk, and `v₁ f = sup_d wη(coeff_d (qb f)(u X))` for `f ∈ R0`.
 * (W3) `Cc` is a monomial chart of `v₁` with monomial denominators over `R0`, `p` is a monomial of `Cc` with `p / ∏ z_i` in its ring, and the rescaled ball and the flows of the chain of `C'` off the new variables keep its ring.
 * (W4) every `β l` satisfies (3b) at `Cc`, and every `β l`, `l ∈ F`, satisfies (3c).
@@ -71,7 +71,7 @@ def DirectionData.PushVisibleAt (D : C.DirectionData w ρ hρ) {s : ℕ}
   ∃ (u h₀ : C'.frame.X.functionField) (n₀ : ℕ) (wη : C'.frame.X.functionField → ℝ≥0)
     (v₁ : AbsValue k C'.frame.X.functionField) (Cc : Chart k C'.frame.X.functionField),
     -- (W1)
-    (∃ e : Fin s → ℕ, u = ∏ i, C'.coordFn (ν i) ^ e i) ∧
+    ((s = 0 ∧ u = 1) ∨ ∃ i₀, u = C'.coordFn (ν i₀)) ∧
     h₀ ≠ 0 ∧ IsBoundarySection R0 p h₀ ∧ (∀ i, mult i → h₀ / x i ∈ R0) ∧
     (∀ f ∈ R0, ∀ d, h₀ ^ d.degree * MvPowerSeries.coeff d (qb f) ∈ R0) ∧
     (∃ g ∈ R0, κϖ ^ n₀ = h₀ * g) ∧

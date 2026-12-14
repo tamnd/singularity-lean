@@ -11,9 +11,9 @@ import Singularity.Frames.Hartogs.CommuteModMax
 
 This file proves step (G19e) of item PC.7f of the plan for Statement P (issue #1432), Proposition 7.16(c) read for the rescaled flows `φ = q(u X)` and `α = α₀(u′ Y)`. Let `ξ` be the generic translate of the local subring `z` for `φ`.
 
-* `Singularity.Hartogs.movesVisibly_of_movesVisibly_genericTranslate`: if `α` moves `ξ` visibly relative to a set `M′` of unit multiples in `ξ` of a set `M` of boundary factors in `z`, then `α` moves `z` visibly relative to `M`.
+* `Singularity.Hartogs.movesVisibly_of_movesVisibly_genericTranslate`: if the substitution `g` of step (G19c) is `≡ X` modulo `m_z` and `α` moves `ξ` visibly relative to a set `M′` of unit multiples in `ξ` of a set `M` of boundary factors in `z`, then `α` moves `z` visibly relative to `M`. Step (G19d), `Singularity.Hartogs.coeff_commuteSubst_sub_X_mem`, gives `g ≡ X` under its hypotheses.
 
-The proof is by contraposition. If `α` does not move `z` visibly, the positive degree coefficients of `α(f)`, `f ∈ z`, and of `α(m)/m`, `m ∈ M`, lie in `m_z`. Steps (G19c) and (G19d) give the commutation of the two double expansions with a substitution `g ≡ X` modulo `m_z`, and step (G19b) moves both facts to `m_ξ`. A unit `c` of `ξ` changes nothing, because `α(c) ≡ c` modulo `m_ξ`.
+The proof is by contraposition. If `α` does not move `z` visibly, the positive degree coefficients of `α(f)`, `f ∈ z`, and of `α(m)/m`, `m ∈ M`, lie in `m_z`. Step (G19c) gives the commutation of the two double expansions with the substitution `g`, which is `≡ X` modulo `m_z` by hypothesis, and step (G19b) moves both facts to `m_ξ`. A unit `c` of `ξ` changes nothing, because `α(c) ≡ c` modulo `m_ξ`.
 -/
 
 open MvPowerSeries
@@ -59,19 +59,17 @@ theorem rescaleFlow_eq_add_C_mul_X {q : K →ₐ[k] MvPowerSeries σX K} {x : σ
 
 variable [Finite σX] [Finite σY]
 
-/-- **Step (G19e), visibility descends.** Under the hypotheses of step (G19d), with `K` separable over `k(x, v)` and `q`, `α₀` fixing every `v_j`, let `ξ` be the generic translate of `z` for `φ = q(u X)`, preserved by `α = α₀(u′ Y)`. Let every `m ∈ M` be a nonzero element of `z` sent by `φ` and `α` to unit multiples over `z`, and every `m′ ∈ M′` a unit of `ξ` times some `m ∈ M`. If `α` moves `ξ` visibly relative to `M′`, then `α` moves `z` visibly relative to `M`.
+/-- **Step (G19e), visibility descends.** With `K` separable over `k(x, v)` and `q`, `α₀` fixing every `v_j`, let `ξ` be the generic translate of `z` for `φ = q(u X)`, preserved by `α = α₀(u′ Y)`, with the substitution `g` of step (G19c) `≡ X` modulo `m_z`. Let every `m ∈ M` be a nonzero element of `z` sent by `φ` and `α` to unit multiples over `z`, and every `m′ ∈ M′` a unit of `ξ` times some `m ∈ M`. If `α` moves `ξ` visibly relative to `M′`, then `α` moves `z` visibly relative to `M`.
 
 `CriterionB.MovesVisibly` takes its boundary set inside the ring, so this statement assumes `M ⊆ z`. The paper's 7.16(c) reads visibility in `K` and allows `m ∉ z`; every use has `M` a set of boundary sections, inside `z`. Without `M ⊆ z` the ring-level form fails: an `m ∈ ξ` outside `z` with `α(m) = m U` and some `U_d` a unit makes `α` move `ξ` visibly through `m′ = m`, while `m` is not in the boundary set of `z`. -/
-theorem movesVisibly_of_movesVisibly_genericTranslate (z : LocalSubring K) {Rs : Subring K}
-    (hRs : Rs ≤ z.toSubring) (q : K →ₐ[k] MvPowerSeries σX K) (α₀ : K →ₐ[k] MvPowerSeries σY K)
+theorem movesVisibly_of_movesVisibly_genericTranslate (z : LocalSubring K)
+    (q : K →ₐ[k] MvPowerSeries σX K) (α₀ : K →ₐ[k] MvPowerSeries σY K)
     (hq0 : ∀ f, constantCoeff (q f) = f) (hα₀0 : ∀ f, constantCoeff (α₀ f) = f)
     (x : σX → K) (mult : σX → Prop) [DecidablePred mult] (hx0 : ∀ i, x i ≠ 0)
     (hqx : ∀ i, q (x i) = if mult i then C (x i) * (1 + X i) else C (x i) + X i)
-    {h u u' : K} (hh : h ∈ Rs) (hh0 : h ≠ 0) (hu0 : u ≠ 0)
-    (hxR : ∀ i, x i ∈ Rs) (hxh : ∀ i, mult i → h / x i ∈ Rs)
-    (hqR : PreservesSubring (rescaleFlow h q) Rs) (hαR : PreservesSubring α₀ Rs)
-    (hαu : α₀ u = C u) (hqu' : q u' = C u')
-    (huh : u / h ∈ maxSet z) (hu'h : u' / h ^ 3 ∈ maxSet z) {ι : Type*} (v : ι → K)
+    {u u' : K} (hu0 : u ≠ 0) (hgX : ∀ i d, coeff d (commuteSubst (rescaleFlow u q)
+      (rescaleFlow u' α₀) x (fun i => if mult i then u * x i else u) i - X (Sum.inr i)) ∈ maxSet z)
+    {ι : Type*} (v : ι → K)
     [Algebra.IsSeparable (IntermediateField.adjoin k (Set.range (Sum.elim x v))) K]
     (hqv : ∀ j, q (v j) = C (v j)) (hαv : ∀ j, α₀ (v j) = C (v j))
     (hφz : PreservesSubring (rescaleFlow u q) z.toSubring)
@@ -99,8 +97,6 @@ theorem movesVisibly_of_movesVisibly_genericTranslate (z : LocalSubring K) {Rs :
   have hcomm := doubleExpand_eq_subst_commuteSubst (rescaleFlow u q) (rescaleFlow u' α₀) hφ0 hα0
     x v (fun i => if mult i then u * x i else u) hw (rescaleFlow_eq_add_C_mul_X hqx u)
     (fun j => rescaleFlow_eq_C u (hqv j)) (fun j => rescaleFlow_eq_C u' (hαv j))
-  have hgX := coeff_commuteSubst_sub_X_mem z hRs q α₀ hq0 hα₀0 x mult hx0 hqx hh hh0 hu0 hxR hxh
-    hqR hαR hαu hqu' huh hu'h
   have hg0 := constantCoeff_commuteSubst hφ0 hα0 x (fun i => if mult i then u * x i else u)
   have hξα := fun f hf d => coeff_sub_C_mem_maxSet_genericTranslate (hφz := hφz) hα0 hαz hg0 hgX
     hcomm hα (f := f) hf d
