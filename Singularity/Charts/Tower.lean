@@ -42,6 +42,7 @@ import Singularity.Charts.Tower.TowerLevels
 import Singularity.Charts.Tower.StableTower
 import Singularity.Charts.Tower.InclusionEval
 import Singularity.Charts.Tower.ThetaStage
+import Singularity.Charts.Tower.ChartTowerUp
 
 /-!
 # The tower over monomial charts
@@ -86,4 +87,5 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.StableTower`: the tower over a chart and the stable tower statements, and the assembly of the stable tower.
 * `Singularity.Charts.Tower.InclusionEval`: evaluations of a henselized chart ring over the inclusion at the parameters of a closed polydisc, as ball points that fix `a`.
 * `Singularity.Charts.Tower.ThetaStage`: the flow and Θ stages of a twist word as maps of points of `H(C, a)`, and their Henselian families.
+* `Singularity.Charts.Tower.ChartTowerUp`: lifts to the second chart read on a higher chart, and the chart tower at a smaller radius.
 -/
