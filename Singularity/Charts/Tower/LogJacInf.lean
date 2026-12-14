@@ -107,7 +107,7 @@ theorem logJacInf_pos (hLM : HasLM L) (hfull : IsFull L) {C : Chart k κ}
   refine le_trans ?_ (mul_le_of_le_one_right zero_le (Chart.Dominates.absVal_det_le_one
     hC'.toIsRegularLocalChart hD.toIsRegularLocalChart hdC' hM₂))
   rw [← absVal_det_mul_submatrix M _ e, heq, absVal_det_mul_submatrix]
-  exact mul_le_mul_left' (hfull D hD hd₀ _ _ hM₃) _
+  exact mul_le_mul_of_nonneg_left (hfull D hD hd₀ _ _ hM₃) zero_le
 
 /-- **The chart constant tends to `1`** (Proposition 20.4.7). If `L` is full and has local monomialization, `C` is a monomial chart of `L` and `θ < 1`, then some monomial chart `C''` of `L` dominates `C` and has `θ < logJacInf L C''`. -/
 theorem exists_dominates_lt_logJacInf (hLM : HasLM L) (hfull : IsFull L) {C : Chart k κ}
