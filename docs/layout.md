@@ -98,7 +98,7 @@ No import, no declaration and no proof changes. Add `archive: true` to the entri
 
 1. `git mv Singularity/X/Y.lean Archive/Singularity/X/Y.lean`.
 2. Add the glob `"Singularity.X.Y"` to the library `SingularityArchive` in `lakefile.toml`.
-3. Change the path of the file in `README.md` and in the docstrings that name it, add `archive: true` to the entries of `formalization.yaml` that the module declares, and run `python3 scripts/layout.py`.
+3. Change the path of the file in `docs/files.md` and in the docstrings that name it, add `archive: true` to the entries of `formalization.yaml` that the module declares, and run `python3 scripts/layout.py`.
 
 A folder of the main line never moves to the archive. A module of the archive that the main line comes to need moves back to the folder of its part, in the same way in reverse.
 
