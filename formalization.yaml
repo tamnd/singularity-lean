@@ -122123,6 +122123,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii, route Θ). When |s′_i / u| ≤ ρ, the push point is a ball point of H(C, a) with bound 0 on k, and it fixes the tuple a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.absVal_le_pushPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, route Θ). If the tower has an expansion and s′ / u is a Gauss tuple of radius t ≤ ρ over L(a), then |f| ≤ |Q₀ f| for every f in H(C, a), where Q₀ is the push point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.injective_pushPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, route Θ). In the same setting, the push point is injective. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.exists_pushField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, route Θ). In the same setting, the push point extends to an embedding of L(a) into Ω: L(a) lies in the fraction field of H(C, a), and the injective push point lifts to it. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.jacobianDet
       kind: definition
       status: proved
