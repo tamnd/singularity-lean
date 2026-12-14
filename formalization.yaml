@@ -11176,6 +11176,18 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ2a): under additive action data, the move by the residues of the Gauss tuple moves the class of the inclusion of K, `AdditiveActionData.exists_mv_ne` in Singularity/Charts/Letter/Equivariant/Points.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.algebraicIndependent_of_affine
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ2b): an affine change of an algebraically independent family with nonzero slopes is algebraically independent, `algebraicIndependent_of_affine` in Singularity/Charts/Letter/Equivariant/Compose.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.moves_trans_of_isIsometric
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ2b): composing a move with an isometric ring automorphism gives a move from the transported embedding to the transported parameters, `moves_trans_of_isIsometric` in Singularity/Charts/Letter/Equivariant/Compose.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAttachedSystem.movesCompose_of_isGroupLaw
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ2b): the moves of an isometric family with a group law compose in an attached system of the Gauss families, `IsAttachedSystem.movesCompose_of_isGroupLaw` in Singularity/Charts/Letter/Equivariant/Compose.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.henselizationField_mono
       kind: theorem
       status: proved
