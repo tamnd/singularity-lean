@@ -122171,6 +122171,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). A Henselian function on A[X] for I A[X], over a point admissible for I, is a power series on the closed unit polydisc whose coefficients are limits of values of the point, of absolute value at most 1 and tending to 0: the chord iteration gives polynomial approximations at rate θ^(n+1) and the Hensel estimate carries the rate to the values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.exists_isSeriesSum_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). For a subring R in the closed unit ball, a function Henselian for the small constants of R[X] and ν in R, the function at the inclusion and at X mapped to ν s is a power series in s, with coefficients that are limits of elements of R, wherever every ν s_i has absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsActionLift.exists_isSeriesSum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). An action lift at the inclusion of K is a power series in the parameters on the closed unit polydisc, with coefficients in the closure of K of absolute value at most 1 tending to 0 and with constant term the action at 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsActionLift.exists_isSeriesSum_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). An action lift at the inclusion and at X mapped to ν s is a power series in s, with coefficients in the closure of K and constant term the action at 0, wherever every ν s_i has absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsActionLift.transport_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). Two lifts of the same Henselian point action agree at the inclusion of K wherever both scaled points lie in the closed unit polydisc, by the identity of coefficients of a series that vanishes on the polydisc. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_eval₂_sub_eval₂_eq_sum
       kind: theorem
       status: proved
