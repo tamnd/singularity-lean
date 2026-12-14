@@ -63,14 +63,14 @@ include hED hloc in
 theorem hensClosure_le_presentableSubring_of_le : hensClosure E ≤ presentableSubring hD :=
   (hensClosure_mono hED).trans (hensClosure_le_presentableSubring hD hloc)
 
-include hED hD hloc in
-/-- For a local `D`, `Hens(E) ≤ 𝒪`. -/
+include hED hD in
+/-- For `E ≤ D ≤ 𝒪`, `Hens(E) ≤ 𝒪`. -/
 theorem hensClosure_le_integer_of_le : hensClosure E ≤ Valuation.integer (absVal (κ := κ)) :=
-  (hensClosure_le_presentableSubring_of_le hED hD hloc).trans (presentableSubring_le_integer hD)
+  hensClosure_le_integer (hED.trans hD)
 
 /-- The open unit ball of `D` is the trace of that of `Hens(E)`. -/
 theorem comap_ballIdeal_inclusion :
-    (ballIdeal (hensClosure_le_integer_of_le hED hD hloc)).comap (Subring.inclusion hDH) =
+    (ballIdeal (hensClosure_le_integer_of_le hED hD)).comap (Subring.inclusion hDH) =
       ballIdeal hD :=
   Ideal.ext fun _ => by simp only [Ideal.mem_comap, mem_ballIdeal, Subring.coe_inclusion]
 
@@ -78,14 +78,15 @@ include hDH in
 /-- The map of residue rings for the open unit balls induced by the inclusion of `D` into
 `Hens(E)`. -/
 noncomputable def hensResMap :
-    D ⧸ ballIdeal hD →+* hensClosure E ⧸ ballIdeal (hensClosure_le_integer_of_le hED hD hloc) :=
-  Ideal.quotientMap (ballIdeal (hensClosure_le_integer_of_le hED hD hloc))
-    (Subring.inclusion hDH) (comap_ballIdeal_inclusion hED hDH hD hloc).ge
+    D ⧸ ballIdeal hD →+* hensClosure E ⧸ ballIdeal (hensClosure_le_integer_of_le hED hD) :=
+  Ideal.quotientMap (ballIdeal (hensClosure_le_integer_of_le hED hD))
+    (Subring.inclusion hDH) (comap_ballIdeal_inclusion hED hDH hD).ge
 
+include hloc in
 /-- The map of residue rings is bijective: the open unit ball of `D` is the trace of that of
 `Hens(E)`, and every element of `Hens(E)` is at distance `< 1` from an element of `D`. -/
-theorem hensResMap_bijective : Function.Bijective (hensResMap hED hDH hD hloc) := by
-  refine ⟨Ideal.quotientMap_injective' (comap_ballIdeal_inclusion hED hDH hD hloc).le,
+theorem hensResMap_bijective : Function.Bijective (hensResMap hED hDH hD) := by
+  refine ⟨Ideal.quotientMap_injective' (comap_ballIdeal_inclusion hED hDH hD).le,
     fun y => ?_⟩
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
   obtain ⟨S, hS⟩ := hensClosure_le_presentableSubring_of_le hED hD hloc x.2
@@ -98,8 +99,8 @@ theorem hensResMap_bijective : Function.Bijective (hensResMap hED hDH hD hloc) :
 include hDH in
 /-- The residue rings of `D` and `Hens(E)` for their open unit balls are isomorphic. -/
 noncomputable def hensResEquiv :
-    D ⧸ ballIdeal hD ≃+* hensClosure E ⧸ ballIdeal (hensClosure_le_integer_of_le hED hD hloc) :=
-  RingEquiv.ofBijective (hensResMap hED hDH hD hloc) (hensResMap_bijective hED hDH hD hloc)
+    D ⧸ ballIdeal hD ≃+* hensClosure E ⧸ ballIdeal (hensClosure_le_integer_of_le hED hD) :=
+  RingEquiv.ofBijective (hensResMap hED hDH hD) (hensResMap_bijective hED hDH hD hloc)
 
 include hDH in
 /-- The **residue map** of `Hens(E)` to the residue ring of `D` for its open unit ball. -/
@@ -158,7 +159,7 @@ theorem hensExt_inclusion {ρ : D →+* HahnSeries ℝ κ} (hρ : IsLocalContrac
 `D` to `Hens(E)` is a Henselian family over the residue map `hensRes`, for the open unit balls of
 `D` and of `Hens(E)`. -/
 theorem isHenselFamily_hensExt :
-    IsHenselFamily (ballIdeal hD) (ballIdeal (hensClosure_le_integer_of_le hED hD hloc))
+    IsHenselFamily (ballIdeal hD) (ballIdeal (hensClosure_le_integer_of_le hED hD))
       (fun ρ => hensExt hDH ρ) (hensRes hED hDH hD hloc) := by
   refine ⟨fun x a h => ?_, fun x hx => ?_⟩
   · have hxa := absVal_sub_lt_of_hensRes h
@@ -200,7 +201,7 @@ the residue map induced by `hensRes`, by Lemma H and composition. -/
 theorem IsHenselFamily.comp_hensExt {A : Type u} [CommRing A] {I : Ideal A}
     {T : (A →+* HahnSeries ℝ κ) → (D →+* HahnSeries ℝ κ)} {τ : D →+* A ⧸ I}
     (hT : IsHenselFamily I (ballIdeal hD) T τ) :
-    IsHenselFamily I (ballIdeal (hensClosure_le_integer_of_le hED hD hloc))
+    IsHenselFamily I (ballIdeal (hensClosure_le_integer_of_le hED hD))
       (fun π => hensExt hDH (T π))
       ((Ideal.Quotient.lift _ τ hT.2).comp (hensRes hED hDH hD hloc)) :=
   hT.comp (isHenselFamily_hensExt hED hDH hD hloc)
