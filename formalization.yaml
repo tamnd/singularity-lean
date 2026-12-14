@@ -125579,6 +125579,102 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): under the standing hypotheses, two classes over k with the same grade differ by an element of Gp (axiom Gp_trans), `Gp_trans` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.gradedClassesOver
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): the graded classes over k of a point P over k: the classes over k with the grade of the class of P, the fibre of the grade map through the class of P, `gradedClassesOver` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.basePt
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): the class of P, as a graded class over k of P, `basePt` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.smulPt_eq_self
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): an isometric k-automorphism fixing every value of P fixes the point P, `smulPt_eq_self` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.stabOver
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): the isometric k-automorphisms keeping the grade of the class of P, `stabOver` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.Gp_le_stabOver
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): the graded-trivial subgroup Gp lies in stabOver P, `Gp_le_stabOver` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_stabOver_of_fix
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): an isometric k-automorphism fixing every value of P lies in stabOver P, `mem_stabOver_of_fix` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.stabOverMulAction
+      kind: instance
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): stabOver P acts on the graded classes over k of P, `stabOverMulAction` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.stabOver_smul_coe
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): the action of stabOver P on the graded classes over k of P is the action on classes over k, `stabOver_smul_coe` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.smul_basePt_of_fix
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): an element of stabOver P fixing every value of P fixes the class of P, `smul_basePt_of_fix` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_Gp_smul_basePt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): under the standing hypotheses, Gp acts transitively on the graded classes over k of P, `exists_Gp_smul_basePt` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.equivariantPermsOver
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): the permutations of the graded classes over k of P commuting with Gp, `equivariantPermsOver` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.equivariantPermsOver_apply_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): an equivariant permutation commutes with every element of Gp, `equivariantPermsOver_apply_smul` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.equivariantPermsOver_ext
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): under the standing hypotheses, an equivariant permutation is determined by its value at the class of P, `equivariantPermsOver_ext` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.conjPermOver
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): conjugation of a permutation of the graded classes over k of P by an element of stabOver P, `conjPermOver` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.conjPermOver_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): the conjugate of pi by s sends y to s pi(s^-1 y), `conjPermOver_apply` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.conjPermOver_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): conjugation by stabOver P keeps the equivariant permutations, since Gp is normal, `conjPermOver_mem` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.stabOverMulDistribMulAction
+      kind: instance
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): stabOver P acts on the equivariant permutations by conjugation, `stabOverMulDistribMulAction` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coe_stabOver_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): the action of stabOver P on the equivariant permutations is conjugation, `coe_stabOver_smul` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeff_algebraMap_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): every coefficient of the image of an element of k in Omega lies in every intermediate field kappa_0 of kappa / k, `coeff_algebraMap_mem` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeffAut
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): the automorphisms of kappa over kappa_0 acting on Omega coefficientwise, a group hom to the isometric k-automorphisms, `coeffAut` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeffAut_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): coeffAut tau acts as the coefficientwise map of tau, `coeffAut_apply` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeffAutRestrict
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): when every coefficient of every value of P lies in kappa_0, coeffAut lands in stabOver P, `coeffAutRestrict` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeffAutRestrict_fix
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): when every coefficient of every value of P lies in kappa_0, coeffAutRestrict fixes every value of P, `coeffAutRestrict_fix` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeffMulDistribMulActionOver
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-3a): when every coefficient of every value of P lies in kappa_0, the automorphisms of kappa over kappa_0 act on the equivariant permutations through stabOver P, `coeffMulDistribMulActionOver` in Singularity/Charts/Letter/System/GradedOver.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.BallTube.noBall
       kind: definition
       status: proved
