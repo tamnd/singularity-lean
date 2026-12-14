@@ -55,13 +55,13 @@ theorem absVal_coeff_le_of_roots [IsAlgClosed (HahnSeries ℝ κ)] {N : ℕ}
   have hnat : p.natDegree = N := by
     rw [hp, natDegree_add_eq_left_of_degree_lt hdeg, natDegree_X_pow]
   have hcoeff : p.coeff j = c j := by
-    simp only [hp, coeff_add, coeff_X_pow, finset_sum_coeff, coeff_C_mul_X_pow,
-      if_neg (Nat.ne_of_lt j.isLt), zero_add]
+    simp only [hp, coeff_add, coeff_X_pow, finsetSum_coeff, coeff_C_mul_X_pow,
+      Nat.ne_of_lt j.isLt, if_false, zero_add]
     simp [Fin.val_inj]
   have hroot : ∀ z ∈ p.roots, absVal z ≤ B := fun z hz => by
     have hz' := (mem_roots hmon.ne_zero).1 hz
     apply h
-    simpa [hp, IsRoot.def, eval_finset_sum] using hz'
+    simpa [hp, IsRoot.def, eval_finsetSum] using hz'
   have hv := coeff_eq_esymm_roots_of_card IsAlgClosed.card_roots_eq_natDegree
     (k := j) (by rw [hnat]; exact j.isLt.le)
   rw [hcoeff, hmon.leadingCoeff, hnat, one_mul] at hv
@@ -92,7 +92,7 @@ theorem absVal_le_of_monic_eq_zero {N : ℕ} (c : Fin N → HahnSeries ℝ κ) (
     (hc : ∀ j, absVal (c j) ≤ B ^ (N - j)) (z : HahnSeries ℝ κ)
     (hz : z ^ N + ∑ j, c j * z ^ (j : ℕ) = 0) : absVal z ≤ B := by
   by_contra hB
-  push_neg at hB
+  rw [not_le] at hB
   have hz0 : 0 < absVal z := lt_of_le_of_lt zero_le hB
   have hlt : absVal (∑ j, c j * z ^ (j : ℕ)) < absVal (z ^ N) := by
     refine Valuation.map_sum_lt _ (by rw [map_pow]; exact pow_ne_zero _ hz0.ne') fun j _ => ?_
