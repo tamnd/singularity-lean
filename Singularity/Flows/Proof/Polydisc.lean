@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Polydisc.AlgHomExt
 import Singularity.Flows.Proof.Polydisc.Eval
+import Singularity.Flows.Proof.Polydisc.IntegralInjective
 import Singularity.Flows.Proof.Polydisc.IntegralInverse
 import Singularity.Flows.Proof.Polydisc.Inverse
 import Singularity.Flows.Proof.Polydisc.LineInverse
@@ -31,5 +32,6 @@ The inverse of a polydisc map along the largest line through the origin on which
 used for the line flows of item F36, is in `Polydisc/LineInverse.lean`.
 The integral bound for the formal inverse of item F25, `|s_u| |J|^(2|u|) ≤ |J|` for the inverse `s`
 of an integral family with constant terms `0` whose linear part has determinant `J ≠ 0`, is in
-`Polydisc/IntegralInverse.lean`.
+`Polydisc/IntegralInverse.lean`, and the injectivity of such a family on the polydisc `|z_i| < |J|`
+is in `Polydisc/IntegralInjective.lean`.
 -/
