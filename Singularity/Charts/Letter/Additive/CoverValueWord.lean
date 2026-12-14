@@ -124,13 +124,15 @@ theorem isAlgebraic_of_valueWord_eq_one
       (AlgebraicIndependent.matroid L κ).closure ∅ := by
     rintro _ ⟨q, rfl⟩
     obtain ⟨c, hc⟩ := hβL q.1 q.2
-    rw [mem_closure_algebraicMatroid_iff, ← hc]
+    rw [mem_closure_algebraicMatroid_iff]
+    dsimp only
+    rw [← hc]
     exact isAlgebraic_algebraMap
       (⟨_, Subalgebra.algebraMap_mem _ c⟩ : Algebra.adjoin L (∅ : Set κ))
   have hz' := (AlgebraicIndependent.matroid L κ).closure_subset_closure_of_subset_closure hsub
     (mem_closure_of_valueWord_eq_one hinf hu hF hβ hdim hz l)
   rw [mem_closure_algebraicMatroid_iff, Algebra.adjoin_empty] at hz'
-  exact isAlgebraic_of_isAlgebraic_bot hz'
+  exact Subalgebra.isAlgebraic_of_isAlgebraic_bot hz'
 
 end CoverValueWord
 
