@@ -78501,7 +78501,7 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.exists_cellData_of_centreCharts
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, cell data from charts at the centres): given kept charts with weights and moving translations on the local rings at the centres of the lifts, and the decomposition of the refined ideal into invariant components times monomials, there is cell data over the set of radii; the cells are a finite net cut by the centre label. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, cell data from charts at the centres): given kept charts with weights and moving translations on the local rings at the centres of the lifts, and the decomposition of the refined ideal into invariant components times monomials, there is cell data over the set of radii whose refined ideal is the given stable ideal and whose chart at each cell has as ring the local ring at the centre of the lift of the Gauss point of the cell to the given normalized blowup, carried to the function field; the cells are a finite net cut by the centre label. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Ideal.eq_span_singleton_of_map_eq
       kind: theorem
       status: proved
