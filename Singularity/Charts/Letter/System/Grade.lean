@@ -14,8 +14,8 @@ and `Gp` of the move system on the classes over `k`, and the axioms `grade_smul`
 Each comes from its counterpart for the classes residually over `k` in
 `Singularity/Charts/Proof/MoveOverK.lean`, through `PointClassOver.toKClass`,
 `GradedEmbedding.toKGraded` and `isometricAut.toKIso`. Only `Gp_trans` needs more: the
-graded-trivial automorphism that main gives carries a point over `k` exactly to another, so it
-fixes `k` and is an isometric `k`-automorphism.
+graded-trivial automorphism of `IsoPoint.exists_gradedTrivial_of_hasSameLeadingTerms` carries a
+point over `k` exactly to another, so it fixes `k` and is an isometric `k`-automorphism.
 
 ## Main definitions
 
