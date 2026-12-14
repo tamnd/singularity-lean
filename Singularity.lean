@@ -1599,3 +1599,4 @@ import Singularity.Frames.ChartDescentAxisChain
 import Singularity.Frames.BallTubeRatio
 import Singularity.Frames.BallTubeAttain
 import Singularity.Frames.FixedRatio
+import Singularity.Frames.SeminormPush
