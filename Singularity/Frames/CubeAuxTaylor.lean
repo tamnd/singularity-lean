@@ -161,7 +161,8 @@ theorem Restricts.exists_logTaylorMap_originChart [Fact p.Prime] [CharP k p]
       natCast_eq_zero_stalk k (pullback.snd f₀ q ≫ C.frame.toBase) y, map_zero])
     ((Ideal.Quotient.mk _).comp ((MvPowerSeries.C).comp ((pullback.fst f₀ q).stalkMap y).hom))
     (fun a => MvPowerSeries.C (((pullback.fst f₀ q).stalkMap y).hom (Ch.mono a)) *
-      monoUnit (fun i => .inl (eR (.inl i))) (a : Fin Ch.rank → ℤ))
+      ((monoUnit (fun i => Sum.inl (eR (.inl i))) (a : Fin Ch.rank → ℤ) :
+        (MvPowerSeries (Ch'.TaylorVars s) ((pullback f₀ q).presheaf.stalk y))ˣ) : MvPowerSeries _ _))
     (fun l => (Fin.cast hd l).elim0)
     (fun m => MvPowerSeries.C (((pullback.fst f₀ q).stalkMap y).hom (b m)) +
       MvPowerSeries.X (.inr (.inr m)))
