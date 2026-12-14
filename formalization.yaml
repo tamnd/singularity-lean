@@ -8672,6 +8672,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, Gauss tuples and near embeddings). A Gauss tuple of radii c over a subfield F is a Gauss tuple of radii c over phi(F), for a k-embedding phi of F with |phi x - x| <= theta |x| for all x, theta < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.eval₂Hom_injective_of_isGaussTuple_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, extension across Gauss tuples). For a Gauss tuple a of positive radii over the image of a k-embedding psi of a field L, evaluation along psi at a is injective on polynomials over L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_extend_adjoinTuple_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, extension across Gauss tuples). Let a be a Gauss tuple of positive radii c over a subfield F and P a k-embedding of F, not necessarily isometric. If a2 is a Gauss tuple of radii c over P(F), then P extends to a k-embedding of F(a) sending a to a2, through the field of rational functions over F. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.adjoinParam
       kind: definition
       status: proved
