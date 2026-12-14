@@ -104934,6 +104934,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Conjugate shapes: a legal move passes through the run of a conjugate shape, changing only the conjugating constants, when the move is absorbed by the conjugating word. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.isGenericFamilyOver_sum_iff_inr
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Good shapes exist: a family on a sum is generic over a base when its right half is generic over the base and its left half is generic over the base and the right half. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_isBalanced_isCommutatorShape_of_not_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Good shapes exist: if the generic conjugate subgroup of the additive move is not inside the m-th term of the upper central series of the subgroup W of the moves that keep the graded data, then for j + q = m some balanced commutator shape of depth j has, at generic block constants, a loop in W outside the q-th term. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_isBalanced_isCommutatorShape_hasNontrivialLoop
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Good shapes exist: when the iterated commutators of the additive move in W are central at some level, some balanced commutator shape of that depth has a nontrivial loop at generic block constants. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.IsCommutatorShape.isGoodShape
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Good shapes exist: a commutator shape of central depth with a nontrivial loop is good. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.isConjugationStable_conjugateShape
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Good shapes exist: the conjugate of a commutator shape by an absorbing word is stable under conjugation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsConjugationStable.map_reindex
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Good shapes exist: renaming the block constants along a bijection keeps stability under conjugation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.exists_isBalanced_isGoodShape_isConjugationStable
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Good shapes exist: over an algebraically closed parameter field of infinite rank, with composing moves and a nilpotent generic conjugate subgroup, some balanced shape is good and stable under conjugation. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.conjugatingWord
       kind: definition
       status: proved
