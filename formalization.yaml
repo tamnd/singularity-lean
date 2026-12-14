@@ -121755,6 +121755,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). An isometric point of a subring R of the closed unit ball is admissible for smallIdeal R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). Along a ring hom with values in the closed unit ball, a polynomial is 1-Lipschitz on the closed unit polydisc: points within r of each other have values within r. Generalises HenselRootLift.absVal_aeval_sub_aeval_le to eval2 along the hom. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_le_of_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). A polynomial whose coefficients are sent into the closed ball of radius r takes values in that ball at every point of the closed unit polydisc. Generalises HenselRootLift.absVal_eval_le_of_coeff_le to eval2 along the hom. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_sub_le_of_eval₂_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). The Hensel estimate: for a square system whose Jacobian matrix at y0 is the identity modulo J, an admissible point for J, a solution y near the image of y0 and a point x near it with all values of the system of absolute value at most r, every coordinate of y - x has absolute value at most r. Proved with first order divided differences in the closed unit ball. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_eval₂_sub_eval₂_eq_sum
       kind: theorem
       status: proved
