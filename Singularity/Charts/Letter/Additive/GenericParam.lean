@@ -60,7 +60,8 @@ private theorem map_zero_of_aeval {α : Fin N → κ} (hα : MvPolynomial.aeval 
   mul_eq_left.1 (show h α 0 * h α 0 = h α 0 by
     rw [← hu.map_add_of_aeval_ne_zero hinf hα 0 0, add_zero])
 
-private theorem valueWord_add_of_aeval {m : ℕ} {β : Fin m → Fin N → κ}
+/-- The value word at a family where `u` does not vanish is additive. -/
+theorem valueWord_add_of_aeval {m : ℕ} {β : Fin m → Fin N → κ}
     (hβ : ∀ j, MvPolynomial.aeval (β j) u ≠ 0) (s t : Fin m → κ) :
     valueWord h (fun _ => 1) β (s + t) =
       valueWord h (fun _ => 1) β s * valueWord h (fun _ => 1) β t :=

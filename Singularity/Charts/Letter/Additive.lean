@@ -28,6 +28,7 @@ import Singularity.Charts.Letter.Additive.VectorParam
 import Singularity.Charts.Letter.Additive.CoverParam
 import Singularity.Charts.Letter.Additive.ValueRange
 import Singularity.Charts.Letter.Additive.GenericRange
+import Singularity.Charts.Letter.Additive.CoverValueWord
 import Singularity.Charts.Letter.Additive.ParamCompare
 import Singularity.Charts.Letter.Additive.GenericParam
 import Singularity.Charts.Letter.Additive.TopRow
@@ -61,11 +62,12 @@ Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the valu
 * `Singularity.Charts.Letter.Additive.CoverGraph`: the proof of `ComponentOfCoverGraphZeroLocus`, the identity component of the graph of two additive covers as the common zero locus of characters over `L` with invertible top matrices, also with one degree for all rows.
 * `Singularity.Charts.Letter.Additive.Ore`: coefficient lists over a subfield with all `p`-th roots, division on the left over it, and the Ore condition for one pair and for a finite family of pairs.
 * `Singularity.Charts.Letter.Additive.KPoints`: over an infinite field `k`, finitely many nonzero polynomials over a domain over `k` are all nonzero at some point with coordinates in `k`.
-* `Singularity.Charts.Letter.Additive.KPointSpecialize`: finitely many algebraically independent elements of a perfect field of characteristic `p` specialize to a point over an infinite field `k`, by a ring homomorphism defined on a subring containing given elements with a `p`-power in the field they generate.
+* `Singularity.Charts.Letter.Additive.KPointSpecialize`: algebraically independent elements of a perfect field of characteristic `p` specialize to a point over an infinite field `k`, by a ring homomorphism defined on a subring containing given elements with a `p`-power in the field they generate.
 * `Singularity.Charts.Letter.Additive.VectorParam`: a connected vector subgroup of dimension at most one with a coordinate onto `κ`, kept by the automorphisms fixing a set of finite rank, is the image of one vector of p-polynomials over the fixed field.
 * `Singularity.Charts.Letter.Additive.CoverParam`: an additive map with values in the range of an equivariant additive map `Θ` with kernel in the closure of `S` is parametrized as `f ∘ P = Θ ∘ Q` by p-polynomials over the field fixed by the automorphisms fixing `S`.
 * `Singularity.Charts.Letter.Additive.ValueRange`: the value words at a family where `u` does not vanish generate a connected subgroup, which is their range, and the frame length `e`, the dimension of these subgroups at generic families of length `e`.
 * `Singularity.Charts.Letter.Additive.GenericRange`: at a generic family of the frame length the value words have the generic values subgroup as their range, and a word equal to `1` has its values in the closure of the family when the family is long enough for the dimension.
+* `Singularity.Charts.Letter.Additive.CoverValueWord`: the range of the value word at a family with entries in `L` is the generic values subgroup when it parametrizes `h` at a generic family, and its kernel is algebraic over `L` when the range has full dimension.
 * `Singularity.Charts.Letter.Additive.ParamCompare`: two parametrizations of one map by an additive map `Θ` with no polynomial line in its kernel agree after composing on the right, and parametrizations in both directions between two additive maps with the degree bound give an invertible top matrix.
 * `Singularity.Charts.Letter.Additive.GenericParam`: at a generic family of twice the frame length, each value of `h` at a tuple of the first half is parametrized by the value word at the second half, with coefficients in the fixed field of the entries, every coordinate of degree at most that of the parametrizing polynomial, and an invertible top matrix.
 * `Singularity.Charts.Letter.Additive.TopRow`: for two parametrizations of one map by an additive map with no polynomial line in its kernel, each with the degree bound, a combination of `p`-power twists of the top row vanishes for one exactly when it does for the other, and the determinant of a `p`-power twisted matrix is the twisted determinant.

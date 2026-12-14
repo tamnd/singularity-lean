@@ -14,7 +14,7 @@ import Singularity.Charts.Letter.Additive.KPoints
 
 Block B3.3 of round R1 of Statement C (issue #1435), step (8) of the proof of the existence of
 additive covers. Let `k` be an infinite field, `K` a field over `k` and `κ` a perfect field of
-characteristic `p` over `K`, and let `y` be finitely many elements of `κ` algebraically independent
+characteristic `p` over `K`, and let `y` be a family of elements of `κ` algebraically independent
 over `K`. Given finitely many elements `x a` of `κ`, each with a `p`-power in `K(y)`, there is a
 subring `R` of `κ` and a ring homomorphism `φ : R → κ` that fixes `K`, sends `y` to a point `y'`
 with coordinates in `k`, is defined at every `x a`, and every element of `R` has a `p`-power in
@@ -90,7 +90,7 @@ theorem exists_aeval_div_of_mem_adjoin {K κ σ : Type*} [Field K] [Field κ] [A
   · exact ⟨0, 1, by simp, by simp [hs]⟩
   · exact ⟨r, s, hs, rfl⟩
 
-/-- **Specialization to a point over an infinite field.** Let `y` be finitely many elements of a
+/-- **Specialization to a point over an infinite field.** Let `y` be a family of elements of a
 perfect field `κ` of characteristic `p`, algebraically independent over `K`, and let each `x a`
 have a `p`-power in `K(y)`. Some ring homomorphism `φ` on a subring `R` of `κ` fixes `K`, sends `y`
 to a point `y'` with coordinates in `k`, is defined at each `x a`, every element of `R` has a
