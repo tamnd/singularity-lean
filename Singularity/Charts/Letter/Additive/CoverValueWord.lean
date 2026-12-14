@@ -12,15 +12,13 @@ Statement C, issue #1435 (R1 block B3.3), step (10) of the proof of the existenc
 covers. Let `(u, h)` be a word family and `β` a family of `e` tuples with entries in `L` at which
 `u` does not vanish. Write `Θ` for the value word `z ↦ valueWord h 1 β z`.
 
-The maps `h (β j)` are additive with commuting values, so `Θ` is additive. Every automorphism over
-`L` fixes the entries of `β`, so it moves `Θ z` to `Θ` of the moved vector. If `h` at a generic
-family `α` is parametrized by `Θ` through additive polynomials `P i ≠ 0`, then moving `α i` to any
-generic tuple puts every generic value in the range of `Θ`. That range is connected of dimension
-at most `e`, the generic values subgroup is connected of dimension the frame length `e`, so the two
-are equal. When the range has dimension `e`, the kernel of `Θ` lies in the closure of the entries
-of `β`, which is the set of elements algebraic over `L`.
+Every automorphism over `L` fixes the entries of `β`, so it moves `Θ z` to `Θ` of the moved vector.
+If `h` at a generic family `α` is parametrized by `Θ` through additive polynomials `P i ≠ 0`, then
+moving `α i` to any generic tuple puts every generic value in the range of `Θ`. That range is
+connected of dimension at most `e`, the generic values subgroup is connected of dimension the frame
+length `e`, so the two are equal. When the range has dimension `e`, the kernel of `Θ` lies in the
+closure of the entries of `β`, which is the set of elements algebraic over `L`.
 
-* `IsWordFamily.valueWord_one_map_add`: the value word is additive.
 * `dim_genericValuesSubgroup`: the generic values subgroup has dimension the frame length.
 * `range_valueWord_eq_genericValuesSubgroup`: the range of `Θ` is the generic values subgroup.
 * `isAlgebraic_of_valueWord_eq_one`: the kernel of `Θ` consists of vectors algebraic over `L`.
@@ -37,16 +35,6 @@ section CoverValueWord
 variable (p : ℕ) {L : Type u} {κ : Type v} [Field L] [Field κ] [Algebra L κ] [IsAlgClosed κ]
   {N : ℕ} {G : Type w} [Group G] [MulDistribMulAction (κ ≃ₐ[L] κ) G]
   {u : MvPolynomial (Fin N) L} {h : (Fin N → κ) → κ → G}
-
-/-- The value word at a family where `u` does not vanish is additive. -/
-theorem IsWordFamily.valueWord_one_map_add
-    (hinf : ¬ (AlgebraicIndependent.matroid L κ).IsRkFinite univ) (hu : IsWordFamily L u h)
-    {m : ℕ} {β : Fin m → Fin N → κ} (hβ : ∀ j, MvPolynomial.aeval (β j) u ≠ 0)
-    (s t : Fin m → κ) :
-    valueWord h (fun _ => 1) β (s + t) =
-      valueWord h (fun _ => 1) β s * valueWord h (fun _ => 1) β t :=
-  valueWord_one_add (fun j => IsWordFamily.map_add_of_aeval_ne_zero hinf hu (hβ j))
-    (fun i j => IsWordFamily.commute_of_aeval_ne_zero hinf hu (hβ i) (hβ j)) s t
 
 /-- The generic values subgroup has dimension the frame length `e`. The hypotheses `he` and
 `hcons` are the second and the third conjuncts of `exists_frameLength`. -/
