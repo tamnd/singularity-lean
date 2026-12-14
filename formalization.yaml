@@ -9984,6 +9984,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, item B4.4, inputs of the action lift). For a regular local chart C there is a finite subset S of K in the ring of C, containing the chart coordinates, such that every element of chartSub K C is a polynomial in S over k divided by a polynomial in S of absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.HenselianPointAction.exists_act_eq_mul_near_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, inputs of the action lift). The value of a Henselian point action on g is P g times P c plus a Henselian function with residue 0 in the variables scaled by P nu, for a unit c and all nu with |nu| close to 1, over every subring of the closed unit ball that contains a finite set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.HenselianPointAction.absVal_sub_one_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, inputs of the action lift). When a Henselian point action keeps the graded data and acts on some nonzero g as P g times P c plus a Henselian function with residue 0, then |c - 1| < 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.orderGroup
       kind: definition
       status: proved
