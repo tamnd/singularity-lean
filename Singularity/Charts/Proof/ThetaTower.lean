@@ -20,7 +20,7 @@ Patch `j` is a ring hom `gen j` from `H(C, a)` to the patch ring of a polynomial
 * `Charts.ExactFormulasStep`: H3, the formulas `HenselianFormθ₁` from start data and a normal action.
 * `Charts.DominatingChartExtension`: the formulas with normalizer `ν` and `r₀ < 1` for every `ν ∈ L` with `ρ₀ < |ν| < 1`.
 * `Charts.ChartTowerθ`: the chart tower, and `ChartTowerθ.shrink` to a smaller radius.
-* `Charts.ChartTowerStep`: Θ3, a chart tower whose radius keeps the start flow inside its disc of convergence.
+* `Charts.ChartTowerStep`: Θ3, a chart tower whose radius keeps the start flow inside its disc of convergence (deprecated, superseded by `Bridge.NormalTowerStep`).
 
 ## The choices
 
@@ -246,7 +246,8 @@ def ChartTowerθ.shrink {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω
   closure := T.closure
 
 variable (k) in
-/-- **Θ3.** Start data and a normal action give, for some block constants `α`, a chart tower on `(a, α)` whose radius keeps the start flow inside its disc of convergence, `T.ρ * r(F) < 1`. The hypothesis `hG` says that the flows of `G` are isometric; it holds for `groundFixingFlows k`. -/
+/-- **Θ3.** Start data and a normal action give, for some block constants `α`, a chart tower on `(a, α)` whose radius keeps the start flow inside its disc of convergence, `T.ρ * r(F) < 1`. The hypothesis `hG` says that the flows of `G` are isometric; it holds for `groundFixingFlows k`. Superseded by `NormalTowerStep`, which also exports the tower record and the exact agreement of the tower with its action lifts. -/
+@[deprecated "use Singularity.Charts.Bridge.NormalTowerStep" (since := "2026-12-14")]
 def ChartTowerStep (p n : ℕ) (G : ∀ (κ : Type u) [Field κ] [Algebra k κ],
     (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) : Prop :=
   ∀ (κ : Type u) [Field κ] [IsAlgClosed κ] [Algebra k κ],

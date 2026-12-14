@@ -10600,6 +10600,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.0, tower record). The tower record over a list of isometric families and extra letters: four monomial charts with lifts of the pushed action, its inverse and the extra letters, levels of centred points with the level moves, the top-normalized twist coefficients with the pushed twist relation, and the closeness relation with its clauses. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.InclusionEval
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, pin 2, level-2 evaluation). An evaluation of H(C, a) over the inclusion at the parameters of the closed polydisc of radius rho: at each such parameter a ball point of H(C, a) with bound 0 that fixes the entries of a. It is empty at a chart with a zero coordinate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.InclusionEval.mono
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, pin 2, level-2 evaluation). An evaluation of H(C, a) over the inclusion at a smaller radius. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.ChartTower
       kind: definition
       status: proved
@@ -121242,7 +121250,7 @@ status:
     - name: Singularity.Charts.ChartTowerStep
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Θ3 as a statement: start data and a normal action give, for some block constants α, a chart tower on (a, α) of radius ρ with ρ r(F) < 1, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Θ3 as a statement: start data and a normal action give, for some block constants α, a chart tower on (a, α) of radius ρ with ρ r(F) < 1, when the allowed flows are isometric. Deprecated, superseded by Singularity.Charts.Bridge.NormalTowerStep. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.hensRing
       kind: definition
       status: proved
@@ -123742,7 +123750,27 @@ status:
     - name: Singularity.Charts.NormalActionStep
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Θ2 as a statement: start data give a normal action on the points of the field of the start datum, with its flows as letters and the semi-invariant u₁ / u₂. The start tie is carried by the start letter (the moves of the start family equal the start letter at s / u₀), not by the action, so the step states no tie between the start family and the action. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii a). Θ2 as a statement: start data give a normal action on the points of the field of the start datum, with its flows as letters and the semi-invariant u₁ / u₂. The start tie is carried by the start letter (the moves of the start family equal the start letter at s / u₀), not by the action, so the step states no tie between the start family and the action. Deprecated, superseded by Singularity.Charts.Bridge.NormalTowerStep. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.TowerAt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, pin 2). A tower record over L and a with its isometric families and extra letters as fields, an action with at least one parameter, an action and inverse that fix w at points over k on the closed unit polydisc, and families whose automorphisms are the given letters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.ringHomAction
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, pin 2). A point action extended to all ring homs of L: the point action on k-linear isometric embeddings with a parameter in the closed unit polydisc, and the ring hom itself elsewhere. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.toThetaAction
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, pin 2). The action of a tower record on the ring homs of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.toThetaInverse
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, pin 2). The inverse action of a tower record on the ring homs of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.NormalTowerStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, pin 2). Θ2 and Θ3 as one statement: start data give pushed-action data over the flows of the start datum and a tower record with the same action, built from the start data alone; its action on ring homs is a normal action, and some chart tower for it with rho r(F) < 1, power series and Laurent expansions, the bottom chart of the record and radius at most its radius agrees exactly over the inclusion with the first lift of the action, while an evaluation of H(C2, a) agrees exactly with the second lift. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_radius_avoid
       kind: theorem
       status: proved

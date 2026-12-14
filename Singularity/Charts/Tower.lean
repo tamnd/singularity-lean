@@ -33,6 +33,7 @@ import Singularity.Charts.Tower.CentredExtend
 import Singularity.Charts.Tower.MonicRelation
 import Singularity.Charts.Tower.TowerLevels
 import Singularity.Charts.Tower.StableTower
+import Singularity.Charts.Tower.InclusionEval
 
 /-!
 # The tower over monomial charts
@@ -68,4 +69,5 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.CentredExtend`: a centred point of a product chart extends uniquely to a local contraction of `H(C, a)`.
 * `Singularity.Charts.Tower.MonicRelation`: powers and finite sums of Henselian functions, the monic relation of a Henselian function at a scaled Gauss point with coefficients of small absolute value, and its spread to every admissible point.
 * `Singularity.Charts.Tower.StableTower`: the tower over a chart and the stable tower statements, and the assembly of the stable tower.
+* `Singularity.Charts.Tower.InclusionEval`: evaluations of a henselized chart ring over the inclusion at the parameters of a closed polydisc, as ball points that fix `a`.
 -/
