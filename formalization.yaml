@@ -10092,6 +10092,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). Dense values hold, from exists_mem_absVal_between. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ChartPt.ne_zero_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, item F1). A centred point of the product chart of a regular local chart C and a tuple a does not vanish at a monomial of C that lies in the ring of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.restrictChartPt_injective_of_hasMonomialDenominators
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, item F1). If the regular local chart C2 has monomial denominators over the ring of C1, two points of the product chart of C2 and a, the first centred, with the same restriction to the product chart of C1 and a, are equal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.absVal_sub_lt_one_of_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, item L6). Two points of the product chart of C and a that keep the closed unit ball and are closer than 1 on a generating set of the model of absolute value at most 1 and on a are closer than 1 on every element of the ring. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Bridge.logJacInf_le_absVal_det
       kind: theorem
       status: proved
