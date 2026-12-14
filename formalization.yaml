@@ -108762,6 +108762,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item L1 of the W-hom constructor: the same for a normalized blowup f along I of an integral locally Noetherian scheme with integrally closed local rings, when the kernel point of the restriction of v is off the support of I. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.map_rename_logTaylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step 3, PR H2 of the attained supremum: let tau : R -> R[[sigma]] be a map on the local ring of the base at a point with constant coefficient the identity, such as a log Taylor map, and e a matching of its variables with the base ball under which each x_j lifts to x with tau(x) = x + X or x (1 + X) as the ball along x_j is a translation or a log translation. Then tau renamed along e is the iterated expansion of the base ball on the local ring. Both sides extend to ring maps on the function field that agree on a p-basis and on constant coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.coeff_logTaylor_eq_iterCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step 3, PR H2 of the attained supremum: under the same matching, the coefficient of tau(f) at d is the iterated coefficient of f along the base ball at d composed with the inverse of e. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.ballSupLE_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step 3, PR H2 of the attained supremum: under the same matching, the bound Bs_tau(J, r) <= c at a point u centred at the base point holds iff |theta_alpha(f)|_u <= c / r^|alpha| for every f in J and every index alpha of the base ball, the form read by the attainment lemma and by ballVisible_of_attain. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.sum_filter_mem_of_coeff
       kind: theorem
       status: proved

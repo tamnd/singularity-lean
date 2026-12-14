@@ -689,6 +689,7 @@ import Singularity.Frames.ChartDescentAxes
 import Singularity.Frames.ChartDescentAxisStep
 import Singularity.Frames.ChartDescentAxisChain
 import Singularity.Frames.SeminormPush
+import Singularity.Frames.BallTubeTaylor
 import Singularity.Link.ModelRatio
 import Singularity.Frames.SeminormBallPush
 
