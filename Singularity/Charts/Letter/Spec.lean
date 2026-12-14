@@ -9,6 +9,7 @@ import Singularity.Charts.Letter.Spec.GradedMatch
 import Singularity.Charts.Letter.Spec.HenselClosure
 import Singularity.Charts.Letter.Spec.HenselValue
 import Singularity.Charts.Letter.Spec.Interface
+import Singularity.Charts.Letter.Spec.SmallInvIdeal
 import Singularity.Charts.Letter.Spec.Specialization
 
 /-!
@@ -29,6 +30,8 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
   generators, and its bound at an admissible point.
 * `Singularity.Charts.Letter.Spec.Interface`: pointwise words at adjoined constants, word transport
   bases and the two interface statements of the specialization.
+* `Singularity.Charts.Letter.Spec.SmallInvIdeal`: a polynomial with a small value at an admissible
+  Gauss point lies in `smallInvIdeal U`.
 * `Singularity.Charts.Letter.Spec.Specialization`: the statement of the specialization at a
   semi-invariant.
 -/
