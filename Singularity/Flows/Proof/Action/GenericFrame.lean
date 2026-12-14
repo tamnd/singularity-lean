@@ -68,6 +68,8 @@ the curve of a curve setting `S`, and the steps that remain open as named propos
 
 * `Singularity.Arc.exists_orthonormal_span_of_mem`: orthonormal spans inside an additive subgroup
   stable under multiplication by the field, given best approximations.
+* `Singularity.Arc.exists_orthonormal_span_combination`: orthonormal spans over a spherically
+  complete field, whose members lie in the span of the given set.
 * `Singularity.Arc.GenericFrameSetting.bestApprox_of_isSphericallyComplete`: best approximations
   over a spherically complete field `K'`.
 * `Singularity.Arc.GenericFrameSetting.exists_orthonormal_span`: orthonormal spans in the ring of
@@ -208,6 +210,42 @@ theorem exists_orthonormal_span_of_mem (hw : Function.Surjective w) (M : AddSubg
         refine ⟨Fin.snoc a 0, ?_⟩
         rw [Fin.sum_univ_castSucc]
         simp
+
+include hφ in
+/-- **Orthonormal spans with recorded combinations.** Over a spherically complete field `P` whose
+absolute value takes all values, every finite set `s` of an isometric extension `Q` lies in the
+span over `P` of a family of `Q` orthonormal over `P`, each of whose members lies in the span of
+`s` over `P` through `φ`: it is a sum `∑ φ(a x) x` over the elements `x` of `s`. -/
+theorem exists_orthonormal_span_combination (hP : IsSphericallyComplete w)
+    (hw : Function.Surjective w) (s : Finset Q) : ∃ (r : ℕ) (e : Fin r → Q),
+      (∀ i, ∃ a : Q → P, e i = ∑ x ∈ s, φ (a x) * x) ∧
+      (∀ a : Fin r → P, w' (∑ i, φ (a i) * e i) = rowNorm w a) ∧
+        ∀ x ∈ s, ∃ a : Fin r → P, x = ∑ i, φ (a i) * e i := by
+  classical
+  let M : AddSubgroup Q :=
+    { carrier := {y | ∃ a : Q → P, y = ∑ x ∈ s, φ (a x) * x}
+      add_mem' := by
+        rintro _ _ ⟨a, rfl⟩ ⟨b, rfl⟩
+        exact ⟨a + b, by simp only [Pi.add_apply, map_add, add_mul, Finset.sum_add_distrib]⟩
+      zero_mem' := ⟨0, by simp⟩
+      neg_mem' := by
+        rintro _ ⟨a, rfl⟩
+        exact ⟨-a, by simp only [Pi.neg_apply, map_neg, neg_mul, Finset.sum_neg_distrib]⟩ }
+  have hM : ∀ a y, y ∈ M → φ a * y ∈ M := by
+    rintro c _ ⟨a, rfl⟩
+    exact ⟨fun x => c * a x, by simp only [map_mul, Finset.mul_sum, mul_assoc]⟩
+  have hs : ∀ x ∈ s, x ∈ M ∧ x ∈ Set.univ := fun x hx =>
+    ⟨⟨Pi.single x 1, by simp [Pi.single_apply, hx]⟩, Set.mem_univ x⟩
+  exact exists_orthonormal_span_of_mem φ hφ hw M hM Set.univ
+    (fun r e _ he x _ => Model.exists_best_approx_of_orthonormal φ hP he x) s hs
+
+include hφ in
+/-- An inhabitant: for the empty set the empty family is orthonormal, and it records nothing. -/
+example (hP : IsSphericallyComplete w) (hw : Function.Surjective w) :
+    ∃ (r : ℕ) (e : Fin r → Q), (∀ i, ∃ a : Q → P, e i = ∑ x ∈ (∅ : Finset Q), φ (a x) * x) ∧
+      (∀ a : Fin r → P, w' (∑ i, φ (a i) * e i) = rowNorm w a) ∧
+        ∀ x ∈ (∅ : Finset Q), ∃ a : Fin r → P, x = ∑ i, φ (a i) * e i :=
+  exists_orthonormal_span_combination φ hφ hP hw ∅
 
 end Span
 
