@@ -10,8 +10,9 @@ import Singularity.Flows.Proof.Polydisc.Reduction
 /-!
 # The split of the end of the descent
 
-This file states three parts of item F33 of the plan for Statement F (issue #1434) and assembles
-`Singularity.Model.NotWoundAtEnd` from them.
+This file states three parts of item F33 of the plan for Statement F (issue #1434), the generic
+orbit class that the first and the third give, and assembles `Singularity.Model.NotWoundAtEnd` from
+the generic orbit class and the second part.
 
 Throughout, `Y` is level data of the kind `top` at the level `s < n` of the state frame, `T` is
 its tangent setting, with the expansion `Φ` of `K` in the `n` tangent variables, and `H` is its
@@ -43,16 +44,23 @@ state frame, as `Singularity.Model.NotWoundAtEnd` is.
   trivial on the graded ring and preserving tangent norms, with `g(η(h)) = ex(h)(z)` for all `h`,
   such that every value of `f` at `z` has distance at least `1` from `S`.
 
-## Main result
+The working target is `Singularity.Model.GenericOrbitClass`, an open hypothesis that does not read
+the hull: a wound frame gives a separating flow or a combination of tangent norm at most `1` whose
+values `∑_a g(c_a) η(h_a)` leave every finite set, as `g` runs over the automorphisms that are
+trivial on the graded ring, preserve tangent norms and fix the images of `t_m`, `m < s`.
 
-* `Singularity.Model.notWoundAtEnd_of_split`: the three parts give `NotWoundAtEnd`. If a frame is
-  wound, the first part gives a separating flow, the first alternative of `NotWoundAtEnd`, or `f`;
-  in the second case the second part gives a finite set `S` for the group of
-  automorphisms that are trivial on the graded ring, preserve tangent norms and fix the images of
-  `t_m`, and the third part gives `z` and `g`. The automorphism `g` fixes `η(t_m)`, since
-  `ex(t_m)` is the constant `η(t_m)`, so `g⁻¹` lies in the group. The value `y = f(z)` is
-  integral and `g⁻¹(y) = ∑_a g⁻¹(c_a) η(h_a)` is within less than `1` of a point of `S`, while
-  `|g⁻¹(y) - y| < 1`. So `y` is within less than `1` of `S`, against the third part.
+## Main results
+
+* `Singularity.Model.genericOrbitClass_of_split`: the first and the third part give the generic
+  orbit class, through the inverse of the automorphism of the third part.
+* `Singularity.Model.notWoundAtEnd_of_genericOrbitClass`: the second part and the generic orbit
+  class give `NotWoundAtEnd`, since the group of the second part contains the automorphism of the
+  generic orbit class.
+* `Singularity.Model.notWoundAtEnd_of_split`: the three parts give `NotWoundAtEnd`, as the composite
+  of the two results above. In the first, for `f` from the first part and a finite set `S`, the
+  third part gives `z` and `g`. The automorphism `g` fixes `η(t_m)`, since `ex(t_m)` is the
+  constant `η(t_m)`. The value `y = f(z)` is integral and has distance at least `1` from `S`, while
+  `|g⁻¹(y) - y| < 1`, so `g⁻¹(y) = ∑_a g⁻¹(c_a) η(h_a)` has distance at least `1` from `S` as well.
 -/
 
 open MvPowerSeries NNReal
@@ -118,9 +126,11 @@ hypothesis is asked only where that input is.
 
 Not vacuous: the second alternative fails for the empty combination and for every combination
 whose hull series is constant, so it says that wound frames produce a class that moves on the unit
-polydisc while staying integral. The class depends on the scale of the hull: substituting `π X`
-for the hull variables, with `|π| < 1`, keeps the fields of the hull setting and leaves every
-such combination with nonconstant coefficients below `1`. -/
+polydisc while staying integral. The class depends on the scale of the hull. On a contracted hull,
+where `π X` with `|π| < 1` is substituted for the hull variables, every such combination has
+nonconstant coefficients below `1`, so the second alternative is empty and the hypothesis reduces
+to a wound frame giving a separating flow, which is as hard as `NotWoundAtEnd` itself. This is why
+`Singularity.Model.GenericOrbitClass`, which does not read the hull, is the working target. -/
 def IntegralClassOfWound : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s : ℕ) (hs : s ≤ n), StateFrame k p v t s → s < n →
@@ -182,6 +192,33 @@ def ReachableGenericPoint : Prop :=
           (∀ h : K, HasValueAt w z (Y.T.H.ex ⟨h, trivial⟩) (g (η h))) ∧
           ∀ x ∈ S, ∀ y, HasValueAt w z f y → 1 ≤ w (y - x)
 
+/-- **A generic orbit class** (item F33; an open hypothesis). Over a perfect field `k`, at the
+level `s < n` of the state frame, let `Y` be level data of the kind `top` whose model `S₀` has the
+deck properties, with a wound frame. Then there is a separating flow of `(K, v)`, or coefficients
+`c_a ∈ P` and `h_a ∈ K` such that `∑_a c_a Φ(h_a)` has tangent norm at most `1` and for every
+finite set `S ⊆ P` there is an automorphism `g` of `P`, trivial on the graded ring, preserving
+tangent norms and fixing `η(t_m)` for `m < s`, with `∑_a g(c_a) η(h_a)` at distance at least `1`
+from every point of `S`. It follows from the first and the third part, and it does not read the
+hull.
+
+Not vacuous: for the empty combination every value is `0`, and `S = {0}` excludes it. If the
+coefficients lie in `k`, or are fixed by every such `g`, the value does not depend on `g` and a
+one-point set excludes it. So the second alternative asks for a class whose values meet infinitely
+many balls of radius `1`. -/
+def GenericOrbitClass : Prop :=
+  ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
+    {n : ℕ} (t : Fin n → K) (s : ℕ) (hs : s ≤ n), StateFrame k p v t s → s < n →
+    ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
+      (∀ g, w (η g) = v g) → ∀ Y : LevelData p w η t s hs .top,
+        Y.S₀.DeckProperties hs → Y.T.toTangentSetting.OrthonormalPreserved →
+        ∀ F : OrthonormalFlagFrame Y.T.toTangentSetting, F.IsWound →
+          HasSeparatingFlow k v ∨ ∃ (r : ℕ) (c : Fin r → P) (h : Fin r → K),
+            unitNorm w (∑ a, c a • Y.T.Φ (h a)) ≤ 1 ∧
+            ∀ S : Finset P, ∃ g : P ≃ₐ[k] P, IsTrivialOnGraded w g ∧
+              Y.T.toTangentSetting.PreservesTangentNorm g ∧
+              (∀ m : Fin s, g (η (t (Fin.castLE hs m))) = η (t (Fin.castLE hs m))) ∧
+              ∀ x ∈ S, 1 ≤ w (∑ a, g (c a) * η (h a) - x)
+
 variable {k p}
 
 /-- Combinations `∑_a c_a ex(h_a)` of the hull are restricted on the closed unit polydisc. -/
@@ -202,13 +239,59 @@ theorem isUnitRestricted_sum_smul_ex {K P : Type u} [Field K] [Algebra k K] [Fie
     exact hC.mul (isNonarchimedean_seminormOfValuation w) (fun _ => one_pos)
       (H.isUnitRestricted (h a))
 
-/-- **No wound frame at the end, from its three parts** (item F33). A nonconstant integral class,
-finitely many residues on orbits and reachable generic points give `NotWoundAtEnd`. -/
-theorem notWoundAtEnd_of_split (h₁ : IntegralClassOfWound k p) (h₂ : FiniteOrbitResidues k p)
-    (h₃ : ReachableGenericPoint k p) : NotWoundAtEnd k p := by
+/-- **A generic orbit class from the first and the third part** (item F33). For `f` from the first
+part and a finite set `S`, the third part gives `z` and `g`; the value `y = f(z)` is integral and
+far from `S`, and `g⁻¹(y) = ∑_a g⁻¹(c_a) η(h_a)` is within less than `1` of `y`. -/
+theorem genericOrbitClass_of_split (h₁ : IntegralClassOfWound k p)
+    (h₃ : ReachableGenericPoint k p) : GenericOrbitClass k p := by
+  intro _ K _ _ _ v n t s hs hfr hsn P _ _ _ w η hη Y _ hO F hW
+  obtain hsep | ⟨r, c, h, hc, hf1, hf0⟩ := h₁ K v t s hs hfr hsn P w η hη Y hO F hW
+  · exact Or.inl hsep
+  refine Or.inr ⟨r, c, h, hc, fun S => ?_⟩
+  set f := ∑ a, c a • Y.T.H.ex ⟨h a, trivial⟩ with hf
+  obtain ⟨z, g, hz, hg, hgT, hval, hfar⟩ :=
+    h₃ K v t s hs hfr hsn P w η Y hO f (isUnitRestricted_sum_smul_ex Y.T.H c _) hf1 hf0 S
+  -- `g` fixes the images of the base members, whose expansions are constant.
+  have hfix : ∀ m : Fin s, g (η (t (Fin.castLE hs m))) = η (t (Fin.castLE hs m)) := by
+    intro m
+    have hmem : t (Fin.castLE hs m) ∈ Y.T.B₀ := by
+      rw [Y.B₀_eq]
+      exact IntermediateField.subset_adjoin k _ (Set.mem_image_of_mem t m.isLt)
+    have h1 := hval (t (Fin.castLE hs m))
+    rw [Y.T.H.ex_of_mem ⟨t (Fin.castLE hs m), trivial⟩ hmem] at h1
+    exact h1.unique (hasValueAt_C z _)
+  -- The value of `f` at `z` and its image under `g⁻¹`.
+  set y := ∑ a, c a * g (η (h a)) with hy
+  have hfy : HasValueAt w z f y := HasValueAt.sum fun a _ => by
+    rw [smul_eq_C_mul]
+    exact (hval (h a)).C_mul (c a)
+  have hy1 : w y ≤ 1 := valuation_le_of_hasValueAt hz hfy hf1
+  have hgy : g.symm y = ∑ a, g.symm (c a) * η (h a) := by
+    simp only [hy, map_sum, map_mul, AlgEquiv.symm_apply_apply]
+  have hmove : w (y - g.symm y) < 1 := by
+    by_cases hy0 : y = 0
+    · rw [hy0, map_zero, sub_zero, map_zero]
+      exact one_pos
+    rw [Valuation.map_sub_swap]
+    exact (hg.symm y hy0).trans_le hy1
+  refine ⟨g.symm, hg.symm, hgT.symm, fun m => ?_, fun x hxS => ?_⟩
+  · rw [AlgEquiv.symm_apply_eq, hfix m]
+  rw [← hgy]
+  by_contra hlt
+  have hclose : w (y - x) < 1 := by
+    have hsum : y - x = (y - g.symm y) + (g.symm y - x) := by ring
+    rw [hsum]
+    exact w.map_add_lt hmove (not_le.1 hlt)
+  exact absurd (hfar x hxS y hfy) (not_le.2 hclose)
+
+/-- **No wound frame at the end, from a generic orbit class** (item F33). Finitely many residues on
+orbits and a generic orbit class give `NotWoundAtEnd`: the automorphism of the generic orbit class
+lies in the group of the second part, so its value is within less than `1` of the finite set. -/
+theorem notWoundAtEnd_of_genericOrbitClass (h₂ : FiniteOrbitResidues k p)
+    (h₄ : GenericOrbitClass k p) : NotWoundAtEnd k p := by
   intro _ K _ _ _ v n t s hs hfr hsn P _ _ _ w η hη Y hD hO F
   refine (em F.IsWound).elim (fun hW => ?_) Or.inr
-  obtain hsep | ⟨r, c, h, hc, hf1, hf0⟩ := h₁ K v t s hs hfr hsn P w η hη Y hO F hW
+  obtain hsep | ⟨r, c, h, hc, hgen⟩ := h₄ K v t s hs hfr hsn P w η hη Y hD hO F hW
   · exact Or.inl hsep
   -- The group of automorphisms trivial on the graded ring, preserving tangent norms and fixing
   -- the images of the base members.
@@ -224,41 +307,15 @@ theorem notWoundAtEnd_of_split (h₁ : IntegralClassOfWound k p) (h₂ : FiniteO
         refine ⟨ha.1.symm, ha.2.1.symm, fun m => ?_⟩
         rw [AlgEquiv.aut_inv, AlgEquiv.symm_apply_eq, ha.2.2 m] }
   obtain ⟨S, hS⟩ := h₂ K v t s hs hfr P w η hη Y hD hO F hW Γ (fun _ hg => hg) c h hc
-  set f := ∑ a, c a • Y.T.H.ex ⟨h a, trivial⟩ with hf
-  obtain ⟨z, g, hz, hg, hgT, hval, hfar⟩ :=
-    h₃ K v t s hs hfr hsn P w η Y hO f (isUnitRestricted_sum_smul_ex Y.T.H c _) hf1 hf0 S
-  -- `g` fixes the images of the base members, whose expansions are constant.
-  have hfix : ∀ m : Fin s, g (η (t (Fin.castLE hs m))) = η (t (Fin.castLE hs m)) := by
-    intro m
-    have hmem : t (Fin.castLE hs m) ∈ Y.T.B₀ := by
-      rw [Y.B₀_eq]
-      exact IntermediateField.subset_adjoin k _ (Set.mem_image_of_mem t m.isLt)
-    have h1 := hval (t (Fin.castLE hs m))
-    rw [Y.T.H.ex_of_mem ⟨t (Fin.castLE hs m), trivial⟩ hmem] at h1
-    exact h1.unique (hasValueAt_C z _)
-  have hgΓ : g ∈ Γ := ⟨hg, hgT, hfix⟩
-  -- The value of `f` at `z`.
-  set y := ∑ a, c a * g (η (h a)) with hy
-  have hfy : HasValueAt w z f y := HasValueAt.sum fun a _ => by
-    rw [smul_eq_C_mul]
-    exact (hval (h a)).C_mul (c a)
-  have hy1 : w y ≤ 1 := valuation_le_of_hasValueAt hz hfy hf1
-  -- The orbit point `g⁻¹ y` is close to `S`.
-  obtain ⟨x, hxS, hx⟩ := hS g⁻¹ (Γ.inv_mem hgΓ)
-  have hgy : g⁻¹ y = ∑ a, g⁻¹ (c a) * η (h a) := by
-    simp only [hy, map_sum, map_mul, AlgEquiv.aut_inv, AlgEquiv.symm_apply_apply]
-  rw [← hgy] at hx
-  have hmove : w (y - g⁻¹ y) < 1 := by
-    by_cases hy0 : y = 0
-    · rw [hy0, map_zero, sub_zero, map_zero]
-      exact one_pos
-    rw [Valuation.map_sub_swap]
-    exact ((Γ.inv_mem hgΓ).1 y hy0).trans_le hy1
-  have hclose : w (y - x) < 1 := by
-    have : y - x = (y - g⁻¹ y) + (g⁻¹ y - x) := by ring
-    rw [this]
-    exact w.map_add_lt hmove hx
-  exact absurd (hfar x hxS y hfy) (not_le.2 hclose)
+  obtain ⟨g, hg, hgT, hfix, hfar⟩ := hgen S
+  obtain ⟨x, hxS, hx⟩ := hS g ⟨hg, hgT, hfix⟩
+  exact absurd (hfar x hxS) (not_le.2 hx)
+
+/-- **No wound frame at the end, from its three parts** (item F33). A nonconstant integral class,
+finitely many residues on orbits and reachable generic points give `NotWoundAtEnd`. -/
+theorem notWoundAtEnd_of_split (h₁ : IntegralClassOfWound k p) (h₂ : FiniteOrbitResidues k p)
+    (h₃ : ReachableGenericPoint k p) : NotWoundAtEnd k p :=
+  notWoundAtEnd_of_genericOrbitClass h₂ (genericOrbitClass_of_split h₁ h₃)
 
 end Model
 

@@ -4087,7 +4087,7 @@ status:
     - name: Singularity.Model.IntegralClassOfWound
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). First part of the split of input F33, an open hypothesis: a wound frame at top level data at the level s < n of a state frame gives a separating flow, the first alternative of NotWoundAtEnd, or a P-combination of tangent images of unit norm at most 1 whose series of values has integral coefficients and a coefficient of absolute value 1 outside the constant term.'
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). First part of the split of input F33, an open hypothesis: a wound frame at top level data at the level s < n of a state frame gives a separating flow, the first alternative of NotWoundAtEnd, or a P-combination of tangent images of unit norm at most 1 whose series of values has integral coefficients and a coefficient of absolute value 1 outside the constant term. On a contracted hull the second alternative is empty, so there the hypothesis reduces to a wound frame giving a separating flow; the generic orbit class, which does not read the hull, is the working target.'
     - name: Singularity.Model.FiniteOrbitResidues
       kind: definition
       status: proved
@@ -4096,10 +4096,22 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). Third part of the split of input F33, an open hypothesis asked at the level s < n of a state frame: for an integral unit restricted series f with a coefficient of absolute value 1 and a finite set S, there are an integral point z and an automorphism g, trivial on the graded ring and preserving tangent norms, carrying eta(h) to the value of ex(h) at z for all h, such that every value of f at z is at distance at least 1 from S.'
+    - name: Singularity.Model.GenericOrbitClass
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). The generic orbit class, an open hypothesis asked where input F33 is: a wound frame at top level data at the level s < n of a state frame, whose model S0 has the deck properties, gives a separating flow or a P-combination of tangent images of unit norm at most 1 such that for every finite set S an automorphism trivial on the graded ring, preserving tangent norms and fixing the base members moves the value sum_a g(c_a) eta(h_a) to distance at least 1 from S. It does not read the hull. Not vacuous: the empty combination and combinations with coefficients fixed by these automorphisms have a single value.'
+    - name: Singularity.Model.genericOrbitClass_of_split
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). The first and the third part of the split give the generic orbit class: the value y of the integral class at the generic point is far from S, and its image under the inverse of the automorphism of the third part is within less than 1 of y.'
+    - name: Singularity.Model.notWoundAtEnd_of_genericOrbitClass
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). The second part of the split and the generic orbit class give input F33: the automorphism of the generic orbit class lies in the group of the second part, so its value is both within less than 1 of the finite set and at distance at least 1 from it.'
     - name: Singularity.Model.notWoundAtEnd_of_split
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). The three parts of the split give input F33: a wound frame gives a separating flow or would give a value of f at the generic point within distance less than 1 of the finite set S, through the inverse of the automorphism of the third part.'
+      note: 'Milestone M4, issue #1434, item F33 of the plan for the proof of Statement F (the end of the descent). The three parts of the split give input F33, through the generic orbit class.'
     - name: Singularity.Model.DescentInputs
       kind: definition
       status: proved
