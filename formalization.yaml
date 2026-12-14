@@ -107942,6 +107942,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (the denominators of the change of variables of a ball and an axis): the denominators of the new variables: for a kept axis, the coefficient of X^x T^l in every monomial in T and the Y_i, times h^|x|, lies in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PushBoundAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): h^(x+n) c lies in R with |pi(h^(x+n) c)| rho^x <= B |pi h|^n, where rho = m / |pi h|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PushBound
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): every coefficient of a series in X and T satisfies PushBoundAt at its degree in X. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.pushBoundAt_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): the bound holds for a zero coefficient. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PushBoundAt.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): the bound at a fixed degree is closed under addition. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PushBoundAt.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): the bound is monotone in the level and the constant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.pushBoundAt_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): the bound at a fixed degree is closed under finite sums. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PushBound.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): weight bounds are closed under addition. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PushBound.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): weight bounds are monotone in the level and the constant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PushBound.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): weight bounds multiply: levels add and constants multiply. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.pushBound_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): a constant series has the weight bound of its constant at degree 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.pushBound_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): the series 1 has weight at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PushBound.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): weight bounds at level 0 pass to powers. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.pushBound_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): the variable X_i has weight at most m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeff_rename_inr_sumFinsupp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): the coefficient of X^x T^y in a series in T alone. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.pushBound_rename_inr
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): a series in T alone with coefficients in R bounded by B under pi has weight at most B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_facts_of_lt_sq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): if |pi| <= 1 and m < |pi h|^2, then 0 < |pi h|, m < |pi h| and m <= 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.pushBound_axisDiff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): under hypothesis (J) and m < |pi h|^2, the difference q(w_i) - w_i(T) has weight at most m. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.map_taylorCoeffIdealLE
       kind: theorem
       status: proved
