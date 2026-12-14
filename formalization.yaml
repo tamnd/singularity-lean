@@ -110174,6 +110174,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, proof of positive radii, toward the Jacobian bound for a pushed embedding: the log Jacobian of the pushed chart of a regular local chart C1 against a monomial chart R1 of the image of the push lies in the ring of R1 and is a monomial of R1, when the push maps the ring and the monomials of a chart above C1 into those of R1, u is a monomial of R1, and R1 has monomial denominators over the image of the model of C1 with u adjoined. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.logJacInf_eq_zero_of_not_isFull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, proof of positive radii, toward the Jacobian bound for a pushed embedding: the chart constant of a monomial chart of a field that is not full is 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.absVal_det_derivation_mul_prod_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, proof of positive radii, toward the Jacobian bound for a pushed embedding: for derivations D_a of L with relative bounds c_a at the coordinates of a regular local chart R of L, the determinant of the matrix D_a of the coordinates of a chart C over its normalizers, times the product of the c_a, is at most the log Jacobian of C against R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Matrix.det_option_of_col_none
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, proof of positive radii, toward the Jacobian bound for a pushed embedding: a square matrix over Option of an index type whose column none is the unit vector at none has the determinant of its block over the index type. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.logJacInf_le_absVal_det_push
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, proof of positive radii, toward the Jacobian bound for a pushed embedding: the chart constant of a monomial chart C1 of K bounds the log Jacobian of the pushed chart against a monomial chart R1 of the image of the push, given for every dominating monomial chart with chart constant above theta a point near the inclusion and derivations near the push with relative bounds by that chart constant. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.stableChartWith_of_polynomialConclusions
       kind: theorem
       status: proved
