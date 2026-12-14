@@ -159,8 +159,8 @@ whose coordinates and normalizers are those of `C` pushed by `Q`, together with 
 `Option C.Idx` through `eP`. There are `k`-derivations `D_j` of `Q(K(u))` with
 `D_j(ξ_i) = δ_ij n_i` for the coordinates `ξ` and normalizers `n` of `Cu`, which map the image
 under `Q` of `k[R_C, u]` into itself. -/
-theorem exists_pushDual (hC : IsRegularLocalChart K C) (hu : Transcendental K u) (hQu : Q (adjoinParam K u) = u)
-    (Cu : Chart k κ) (eP : Option C.Idx ≃ Cu.Idx)
+theorem exists_pushDual (hC : IsRegularLocalChart K C) (hu : Transcendental K u)
+    (hQu : Q (adjoinParam K u) = u) (Cu : Chart k κ) (eP : Option C.Idx ≃ Cu.Idx)
     (hcoord : ∀ l (f : adjoinTuple K ![u]), (f : HahnSeries ℝ κ) = C.coord l →
       Cu.coord (eP (some l)) = Q f)
     (hnorm : ∀ l (f : adjoinTuple K ![u]), (f : HahnSeries ℝ κ) = C.normalizer l →
