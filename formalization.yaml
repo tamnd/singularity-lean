@@ -115985,7 +115985,7 @@ status:
     - name: Singularity.Charts.Letter.exists_gt_absVal_coeff_le
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item B3.1b). If finitely many f of the ring of a regular local chart have |coeff_e alpha(f)| rho^e at most theta |f| for e at least 1, and theta < delta, then some s in (rho, t] has |coeff_e alpha(f)| s^e at most delta |f| for these f and e at least 1. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item B3.1b). If finitely many f of the ring of a regular local chart have |coeff_e alpha(f)| rho^e at most vartheta |f| for e at least 1, and vartheta < delta, then some s in (rho, t] has |coeff_e alpha(f)| s^e at most delta |f| for these f and e at least 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Letter.absVal_point_sub_le_of
       kind: theorem
       status: proved
@@ -116001,7 +116001,19 @@ status:
     - name: Singularity.Charts.Letter.exists_isNormNonincreasingAt_gt_of_slack
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item B3.1b). If a coordinate translation along y_j of a monomial chart of a full field K with local monomialization, with radius r below its cap, has |coeff_e alpha(f)| r^e at most theta |f| for e at least 1 on the ring, with theta < 1, then it is norm-nonincreasing at some s in (r, cap]. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item B3.1b). If a coordinate translation along y_j of a monomial chart of a full field K with local monomialization, with radius r below its cap, has |coeff_e alpha(f)| r^e at most vartheta |f| for e at least 1 on the ring, with vartheta < 1, then it is norm-nonincreasing at some s in (r, cap]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.not_isNear_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). Part (iii) of the good radius: if Omega is large over k and K is a full function field with local monomialization, a translate along y_j of a point P of K by a Gauss element of radius r over P(K) is not near P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.ExistsGoodRadius
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). B3.1b: every non-monomial coordinate y_j of a monomial chart of a full function field with local monomialization has a good radius 0 < r < 1, with parts (i) to (iii) and the translations along y_j norm-nonincreasing at r.'
+    - name: Singularity.Charts.Letter.existsGoodRadius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). Under the standing hypotheses ExistsGoodRadius holds: every non-monomial coordinate of a monomial chart of a full function field with local monomialization has a good radius. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Chart.zwField
       kind: definition
       status: proved
