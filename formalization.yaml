@@ -121495,6 +121495,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item L5-3a-3). Statement C, route Θ, the ball criterion for families with one monomial and one family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_chord_seq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). Chord iteration over a commutative ring B with an ideal J: for a square system G with G(y0) in J and Jacobian matrix congruent to the identity at y0 modulo J, the iteration Y_(n+1) = Y_n - G(Y_n) from y0 stays congruent to y0, has G(Y_n) in J^(n+1), and has steps in J^(n+1). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.normalizeG
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). The equations of a Hensel system multiplied by w times the adjugate of the Jacobian matrix at y0, with w an inverse of the Jacobian determinant modulo I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.normalizeG_hG
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). The normalized equations vanish at y0 modulo I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.normalizeG_hJ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). The Jacobian determinant of the normalized equations at y0 is congruent to 1 modulo I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.normalize
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). The normalized Hensel system: the same number of variables and the same root y0 modulo I, with the equations normalizeG. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.pderiv_normalize_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). The Jacobian matrix of the normalized system at y0 is congruent to the identity modulo I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.isSolution_normalize_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). Over an admissible point the normalized system has the same solutions as the original one: the Jacobian matrix times w times its adjugate is w times the determinant, a value of absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_eval₂_sub_eval₂_eq_sum
       kind: theorem
       status: proved
