@@ -55,8 +55,8 @@ theorem existsPushAxioms_of (h : ExistsEquivariantFlowLetter.{u}) : ExistsPushAx
   obtain ⟨e, Θ, Θi, he, hgr, hgri, hinv, -, -, hcont, hconti, hadd, hnot, hcomm, hf, D, hc⟩ :=
     h k κ p h₀ h₁ K hK N a ha n FF hFF t₀ j₀ hA ω hω hmul hfix
   choose c hc using hc
-  exact ⟨{ e := e, Θ := Θ, Θi := Θi, e_pos := he, gr := ⟨hgr, hgri⟩, inv := hinv,
-    cont := ⟨hcont, hconti⟩, add := hadd, notNull := hnot, comm := hcomm, D := D, c := c,
-    ψ_bound := fun t => (hc t).1, ψ_conj := fun t => (hc t).2 }, hf⟩
+  exact ⟨{ e, Θ, Θi, e_pos := he, gr := ⟨hgr, hgri⟩, inv := hinv, cont := ⟨hcont, hconti⟩,
+           add := hadd, notNull := hnot, comm := hcomm, D, c,
+           ψ_bound := fun t => (hc t).1, ψ_conj := fun t => (hc t).2 }, hf⟩
 
 end Singularity.Charts.Tower
