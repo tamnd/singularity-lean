@@ -130703,6 +130703,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S1: Hensel values, node: Statement C). At an admissible Gauss point (P0, c0), if x lies in the admissible subring and |x - P0 r| < 1 for some r in the integers of K with |r| = 1, then the inverse of x lies in the admissible subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_unique_solution_mem_admissibleSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S2: Hensel''s lemma, node: Statement C). At an admissible (P0, c0), a square system over the admissible subring with a root mod the small constants whose Jacobian is a unit there has a unique root in the admissible subring within distance less than 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_unique_root_mem_admissibleSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S2: Hensel''s lemma, node: Statement C). At an admissible (P0, c0), a polynomial over the admissible subring with a simple root mod the small constants has a unique root in the admissible subring within distance less than 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.IsUnitBallGenerating
       kind: definition
       status: proved
