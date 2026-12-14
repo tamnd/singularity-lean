@@ -193,7 +193,7 @@ theorem exists_cellData_of_centreCharts (hw : w.IsValuative) {Q : Set (Patching.
         = Real.exp (Real.log m) * Real.exp (3 * (-Real.log m / 6)) := by
           rw [Real.exp_log hm0, ← Real.exp_nat_mul]; norm_num
       _ = Real.exp (Real.log m / 2) := by rw [← Real.exp_add]; congr 1; ring
-      _ < 1 := Real.exp_lt_one.2 (by linarith)
+      _ < 1 := Real.exp_lt_one_iff.2 (by linarith)
   · obtain ⟨γ, hγ, hlabγ, hsum⟩ := hΓ (res r') ⟨r', hr', rfl⟩
     refine ⟨⟨γ, hγ⟩, ?_, fun l => ?_⟩
     · rw [hring, ← hxc r' hr' ⟨γ, hγ⟩ hlabγ]
