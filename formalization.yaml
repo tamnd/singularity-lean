@@ -102757,7 +102757,7 @@ status:
     - name: Singularity.Charts.Letter.exists_subring_specialization
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (R1 block B3.3, step (8) of the existence of additive covers): finitely many elements y of a perfect field of characteristic p, algebraically independent over K, specialize to a point y2 over an infinite field k by a ring homomorphism on a subring R that fixes K, is defined at finitely many given elements with a p-power in K(y), and whose elements all have a p-power in K(y), `exists_subring_specialization` in Singularity/Charts/Letter/Additive/KPointSpecialize.lean. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Statement C, issue #1435 (R1 block B3.3, step (8) of the existence of additive covers): finitely many elements y of a perfect field of characteristic p, algebraically independent over K, specialize to a point y2 over an infinite field k by a ring homomorphism on a subring R that fixes K, is defined at finitely many given elements with a p-power in K(y), whose elements all have a p-power in K(y), and whose values all have a p-power in K, `exists_subring_specialization` in Singularity/Charts/Letter/Additive/KPointSpecialize.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.smul_mem_identityComponent_coverGraph
       kind: theorem
       status: proved

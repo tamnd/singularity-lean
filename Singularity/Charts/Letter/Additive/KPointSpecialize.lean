@@ -93,8 +93,9 @@ theorem exists_aeval_div_of_mem_adjoin {K κ σ : Type*} [Field K] [Field κ] [A
 /-- **Specialization to a point over an infinite field.** Let `y` be finitely many elements of a
 perfect field `κ` of characteristic `p`, algebraically independent over `K`, and let each `x a`
 have a `p`-power in `K(y)`. Some ring homomorphism `φ` on a subring `R` of `κ` fixes `K`, sends `y`
-to a point `y'` with coordinates in `k`, is defined at each `x a`, and every element of `R` has a
-`p`-power in `K(y)`. -/
+to a point `y'` with coordinates in `k`, is defined at each `x a`, every element of `R` has a
+`p`-power in `K(y)`, and every value of `φ` has a `p`-power in `K`, since the values of `ψ` on `D`
+lie in the image of `K` and `φ (r) ^ p ^ j = ψ (r ^ p ^ j)`. -/
 theorem exists_subring_specialization {k K κ σ I : Type*} [Field k] [Infinite k] [Field K]
     [Field κ] [Algebra k K] [Algebra K κ] (p : ℕ) [Fact p.Prime] [CharP κ p] [PerfectRing κ p]
     [Finite I] (y : σ → κ) (hy : AlgebraicIndependent K y) (x : I → κ)
@@ -103,7 +104,8 @@ theorem exists_subring_specialization {k K κ σ I : Type*} [Field k] [Infinite 
       (∀ c : K, ∃ hc : algebraMap K κ c ∈ R, φ ⟨_, hc⟩ = algebraMap K κ c) ∧
       (∀ i, ∃ hi : y i ∈ R, φ ⟨_, hi⟩ = algebraMap K κ (algebraMap k K (y' i))) ∧
       (∀ a, x a ∈ R) ∧
-      ∀ r : R, ∃ j, (r : κ) ^ p ^ j ∈ IntermediateField.adjoin K (Set.range y) := by
+      (∀ r : R, ∃ j, (r : κ) ^ p ^ j ∈ IntermediateField.adjoin K (Set.range y)) ∧
+      ∀ r : R, ∃ j, φ r ^ p ^ j ∈ Set.range (algebraMap K κ) := by
   classical
   have : Fintype I := Fintype.ofFinite I
   choose j hj using hx
@@ -154,7 +156,7 @@ theorem exists_subring_specialization {k K κ σ I : Type*} [Field k] [Infinite 
     refine ⟨le_pRadicalSubring p D (heD P), ?_⟩
     rw [← hψ P (heD P)]
     exact PerfectRing.lift_comp_apply _ ψ p ⟨_, heD P⟩
-  refine ⟨R, φ, y', fun c => ?_, fun i => ?_, fun a => ?_, fun r => ?_⟩
+  refine ⟨R, φ, y', fun c => ?_, fun i => ?_, fun a => ?_, fun r => ?_, fun r => ?_⟩
   · obtain ⟨h, h'⟩ := hφ (C c)
     have hc : e (C c) = algebraMap K κ c := aeval_C y c
     refine ⟨hc ▸ h, ?_⟩
@@ -191,5 +193,26 @@ theorem exists_subring_specialization {k K κ σ I : Type*} [Field k] [Infinite 
     change _ = e P / e s
     rw [eq_div_iff hs0, mul_comm]
     exact ((IsLocalization.lift_mk'_spec _ _ _ _).1 rfl).symm
+  · obtain ⟨n, w, hw⟩ := r.2
+    refine ⟨n, ?_⟩
+    have hrD : (r : κ) ^ p ^ n ∈ D := ⟨w, hw⟩
+    have h1 : φ r ^ p ^ n = ψ ⟨_, hrD⟩ := by
+      rw [← map_pow]
+      have hr : r ^ p ^ n = Subring.inclusion (le_pRadicalSubring p D) ⟨_, hrD⟩ :=
+        Subtype.ext (by simp)
+      rw [hr]
+      exact PerfectRing.lift_comp_apply _ ψ p _
+    have h2 : ψ ⟨_, hrD⟩ = ψ₀ w := by
+      have hw' : ιD.symm ⟨_, hrD⟩ = w := ιD.symm_apply_eq.2 (Subtype.ext hw.symm)
+      simp only [ψ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, hw']
+    rw [h1, h2]
+    obtain ⟨⟨P, s⟩, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers S) w
+    have hs0 : eval z (s : MvPolynomial σ K) ≠ 0 := by
+      obtain ⟨m, hm⟩ := s.2
+      rw [← hm, map_pow]
+      exact pow_ne_zero _ hy'
+    refine ⟨eval z P / eval z s, ((IsLocalization.lift_mk'_spec _ _ _ _).2 ?_).symm⟩
+    simp only [f, RingHom.comp_apply]
+    rw [← map_mul, mul_div_assoc', mul_div_cancel_left₀ _ hs0]
 
 end Singularity.Charts.Letter
