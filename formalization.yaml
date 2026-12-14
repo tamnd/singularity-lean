@@ -115442,6 +115442,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18a). For a monomial b and a flow that keeps the chart ring and the subring, every coefficient of the flow of an element of the chart ideal of b lies in the chart ideal again. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.nestCoeff
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18b). The nested coefficient of a family of one-variable flows: apply the flows one after another and take the coefficient of the given exponent at each step. A proof-side definition; nothing under Statements uses it.'
+    - name: Singularity.Charts.ValuedField.nestCoeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18b). If every coefficient of every flow of an element of a set lies in the set, then every nested coefficient of an element of the set lies in the set. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.nestCoeff_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18b). When every flow has the identity as constant coefficient, the nested coefficient of exponent zero is the element itself. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.mem_and_le_one_of_mem_normalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18b). For a seminorm that is at most one on a subring inside an integrally closed ring, and a generator j of largest positive seminorm, every element of the normalized blowup chart ring of j lies in the integrally closed ring and has seminorm at most one. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.exists_chartDenominator
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18b). For a monomial b whose chart ideal is spanned by a finite set F and an element of positive seminorm in the chart ideal, some j in F has largest seminorm, that seminorm is positive and equals the absolute value of j, and both j over b and b over j lie in the chart ring. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
       kind: theorem
       status: proved
