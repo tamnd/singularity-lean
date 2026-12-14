@@ -78342,6 +78342,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step W1, homogeneous coordinates of a cell): a regular local subring that is homogeneous for a cube frame has a regular system of parameters made of elements of weight spaces, extending a given homogeneous family with independent classes in the fibre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.onePlusX
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step W2, the torus axes on a homogeneous cell): the unit 1 + T of the power series ring over the integers. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.val_onePlusX
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step W2, the torus axes on a homogeneous cell): the unit onePlusX is the power series 1 + T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.val_onePlusX_zpow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step W2, the torus axes on a homogeneous cell): for an integer a, the a-th power of the unit 1 + T times (1 + T) to the positive part of -a is (1 + T) to the positive part of a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.axis_lift_eq_of_mem_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step W2, the torus axes on a homogeneous cell): for an element q of the weight space of weight l of a cube frame and a torus expansion, the axis m carried along a ring map multiplies the image of q by the image of the power (1 + T) to the l_m, also for negative l_m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.constantCoeff_onePlusX_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step W2, the torus axes on a homogeneous cell): every integer power of the unit 1 + T has constant coefficient 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.axis_lift_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step W2, the torus axes on a homogeneous cell): at a cell whose ring is homogeneous, the carried torus axis sends every coordinate to itself times a power series with integer coefficients and constant coefficient 1 (condition (J) for the torus axes in diagonal form). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Ideal.eq_span_singleton_of_map_eq
       kind: theorem
       status: proved
