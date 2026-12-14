@@ -107934,6 +107934,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, an attained ball coefficient makes the ball visible: let w be a point of the link of C at whose centre z the amount T vanishes, I an ideal of the local ring of A at the image of z, and J an ideal sheaf on C with J_z = I O_(C,z) = (g), g nonzero and |J|_w positive. If the rescaled ball coefficients T^|e| of the images of the coefficients of the elements of I are bounded by |J| on the link over z, and one of them, for some h in I and e nonzero, is not bounded at w by any d < |J|_w, then the ball is visible at z. The coefficient of the image of h is g s, and s is a unit since otherwise its norm would be below |J|_w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.normLE_coeff_of_normLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, fixedness passes to the fractions: let theta be a ring map from the function field of X to power series over it with constant coefficient the identity, and w a point of X^beth fixed by theta at radius Lambda > 0 on the local ring at its centre, so |theta_n(a)|_w <= |a|_w / Lambda^n for every germ a. If |q|_w <= c, then |theta_n(q)|_w <= c / Lambda^n for every n. Write q b = a with |b|_w > 0, take the coefficient of T^n in theta(q) theta(b) = theta(a), and argue by strong induction on n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.ratSeminorm_coeff_le_of_isCentredOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, fixedness passes to the fractions: with theta and w as in normLE_coeff_of_normLE, if w is centred on a local subring R of the function field, then every q in R and every coefficient theta_n(q) lie in the ring of fractions of w, with |theta_n(q)|_w Lambda^n <= |q|_w. This is the bound on the chart ring of a blowup, whose function field is that of X. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.sum_filter_mem_of_coeff
       kind: theorem
       status: proved
