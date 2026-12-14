@@ -130631,3 +130631,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). For such a psi on A[1/u], the action after psi equals every ring map psi2 on A[1/u] that agrees with it on A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.exists_cellCopies
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), a copy of the cube variables for each cell: from cell data, a cube frame on the copies of the variables for all cells, log radii equal to the radius of each cell on its copies, maps of cube frames to the relabelled cube frame of each cell that send each coordinate to its copy, and a list of the new variables of each cell, in the form asked by direction data from cell data. Axioms: propext, Classical.choice, Quot.sound.'
