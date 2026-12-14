@@ -12,7 +12,9 @@ Part G1c of block B3.4b (the Henselian specialization of a letter) in the proof 
 (issue #1435). Fix a `k`-subalgebra `Rs` of `κ`. The series of `Ω = κ((t^ℝ))` whose coefficients
 all lie in `Rs` form a `k`-subalgebra of `Ω`, and a `k`-algebra map `φ : Rs → κ` acts on them
 coefficient by coefficient. This action is a `k`-algebra map that is 1-Lipschitz for `|·|` and
-keeps `|z|` when `φ` keeps the leading coefficient of `z`.
+keeps `|z|` when `φ` keeps the leading coefficient of `z`. It commutes with inverses of series whose
+leading coefficient is a unit of `Rs`, with polynomial evaluation and with evaluation on a
+localization away from one element.
 
 ## Main definitions
 
@@ -25,6 +27,11 @@ keeps `|z|` when `φ` keeps the leading coefficient of `z`.
 * `Singularity.Charts.Letter.absVal_mapCoeffsOf_sub_le`: the action is 1-Lipschitz.
 * `Singularity.Charts.Letter.absVal_mapCoeffsOf_eq`: it keeps `|z|` when the leading coefficient
   of `z` is a unit of `Rs`.
+* `Singularity.Charts.Letter.mem_of_forall_exists_absVal_sub_lt`: the subalgebra is closed.
+* `Singularity.Charts.Letter.seriesWithCoeffsIn.inv_mem` and `mapCoeffsOf_inv`: inverses of series
+  with a unit leading coefficient.
+* `Singularity.Charts.Letter.mapCoeffsOf_eval₂` and `mapCoeffsOf_away`: the action commutes with
+  evaluation at a tuple of series and with evaluation on `Localization.Away u`.
 
 Main's `Singularity.Charts.mapCoeff` and `absVal_mapCoeff` treat an injective map of fields; here
 `Rs` need not be a field and `φ` need not be injective.
@@ -233,5 +240,157 @@ theorem absVal_mapCoeffsOf_eq {Rs : Subalgebra k κ} {φ : Rs →ₐ[k] κ}
     (z : seriesWithCoeffsIn Rs) (hu : IsUnit (leadingCoeffOf Rs z)) :
     absVal (mapCoeffsOf Rs φ z) = absVal (z : Ω) :=
   absVal_mapCoeffsOf_eq_of_ne_zero z (hu.map φ).ne_zero
+
+/-- The subalgebra is closed: a series approximated at every precision by series of the
+subalgebra lies in it. -/
+theorem mem_of_forall_exists_absVal_sub_lt {Rs : Subalgebra k κ} {z : HahnSeries ℝ κ}
+    (h : ∀ δ : ℝ, ∃ w ∈ seriesWithCoeffsIn Rs,
+      absVal (z - w) < absVal (HahnSeries.single δ (1 : κ))) :
+    z ∈ seriesWithCoeffsIn Rs := by
+  refine mem_seriesWithCoeffsIn.2 fun γ => ?_
+  obtain ⟨w, hw, hzw⟩ := h γ
+  rw [coeff_eq_of_absVal_sub_lt hzw le_rfl]
+  exact mem_seriesWithCoeffsIn.1 hw γ
+
+/-! ### Constants and monomials -/
+
+theorem seriesWithCoeffsIn.single_mem {Rs : Subalgebra k κ} (γ : ℝ) {a : κ} (ha : a ∈ Rs) :
+    HahnSeries.single γ a ∈ seriesWithCoeffsIn Rs := by
+  refine mem_seriesWithCoeffsIn.2 fun β => ?_
+  by_cases hβ : β = γ
+  · rw [hβ, coeff_single_same]
+    exact ha
+  · rw [coeff_single_of_ne hβ]
+    exact Rs.zero_mem
+
+theorem seriesWithCoeffsIn.C_mem {Rs : Subalgebra k κ} {a : κ} (ha : a ∈ Rs) :
+    HahnSeries.C (Γ := ℝ) a ∈ seriesWithCoeffsIn Rs := by
+  rw [C_apply]
+  exact seriesWithCoeffsIn.single_mem 0 ha
+
+@[simp]
+theorem mapCoeffsOf_single {Rs : Subalgebra k κ} {φ : Rs →ₐ[k] κ} (γ : ℝ) {a : κ}
+    (ha : a ∈ Rs) :
+    mapCoeffsOf Rs φ ⟨HahnSeries.single γ a, seriesWithCoeffsIn.single_mem γ ha⟩ =
+      HahnSeries.single γ (φ ⟨a, ha⟩) := by
+  ext β
+  rw [coeff_mapCoeffsOf]
+  by_cases hβ : β = γ
+  · subst hβ
+    have e : (⟨(HahnSeries.single β a).coeff β,
+        mem_seriesWithCoeffsIn.1 (seriesWithCoeffsIn.single_mem β ha) β⟩ : Rs) = ⟨a, ha⟩ :=
+      Subtype.ext (coeff_single_same β a)
+    rw [e, coeff_single_same]
+  · have e : (⟨(HahnSeries.single γ a).coeff β,
+        mem_seriesWithCoeffsIn.1 (seriesWithCoeffsIn.single_mem γ ha) β⟩ : Rs) = 0 :=
+      Subtype.ext (coeff_single_of_ne hβ)
+    rw [e, map_zero, coeff_single_of_ne hβ]
+
+@[simp]
+theorem mapCoeffsOf_C {Rs : Subalgebra k κ} {φ : Rs →ₐ[k] κ} {a : κ} (ha : a ∈ Rs) :
+    mapCoeffsOf Rs φ ⟨HahnSeries.C a, seriesWithCoeffsIn.C_mem ha⟩ = HahnSeries.C (φ ⟨a, ha⟩) :=
+  mapCoeffsOf_single 0 ha
+
+/-! ### Inverses -/
+
+private theorem ne_zero_of_isUnit {Rs : Subalgebra k κ} {z : seriesWithCoeffsIn Rs}
+    (hu : IsUnit (leadingCoeffOf Rs z)) : (z : Ω) ≠ 0 := by
+  intro hz
+  have h0 : leadingCoeffOf Rs z = 0 :=
+    Subtype.ext (by rw [coe_leadingCoeffOf, hz, leadingCoeff_zero, ZeroMemClass.coe_zero])
+  exact not_isUnit_zero (h0 ▸ hu)
+
+/-- A series of the subalgebra whose leading coefficient is a unit of `Rs` has its inverse in
+the subalgebra. -/
+theorem seriesWithCoeffsIn.inv_mem {Rs : Subalgebra k κ} (z : seriesWithCoeffsIn Rs)
+    (hu : IsUnit (leadingCoeffOf Rs z)) : (z : Ω)⁻¹ ∈ seriesWithCoeffsIn Rs := by
+  obtain ⟨v, hv⟩ := (HahnSeries.isUnit_iff (x := toRs z)).2 hu
+  have h1 : (z : Ω) * Wound.hahnMap Rs.val.toRingHom ↑v⁻¹ = 1 := by
+    rw [← hahnMap_toRs z, ← hv, ← map_mul, Units.mul_inv, map_one]
+  rw [inv_eq_of_mul_eq_one_right h1, mem_seriesWithCoeffsIn]
+  exact fun γ => ((↑v⁻¹ : HahnSeries ℝ Rs).coeff γ).2
+
+private theorem mul_inv_eq_one {Rs : Subalgebra k κ} (z : seriesWithCoeffsIn Rs)
+    (hu : IsUnit (leadingCoeffOf Rs z)) :
+    z * ⟨(z : Ω)⁻¹, seriesWithCoeffsIn.inv_mem z hu⟩ = 1 :=
+  Subtype.ext (mul_inv_cancel₀ (ne_zero_of_isUnit hu))
+
+theorem isUnit_leadingCoeffOf_inv {Rs : Subalgebra k κ} (z : seriesWithCoeffsIn Rs)
+    (hu : IsUnit (leadingCoeffOf Rs z)) :
+    IsUnit (leadingCoeffOf Rs ⟨(z : Ω)⁻¹, seriesWithCoeffsIn.inv_mem z hu⟩) := by
+  have h := congrArg (leadingCoeffOf Rs) (mul_inv_eq_one z hu)
+  rw [leadingCoeffOf_mul, show leadingCoeffOf Rs 1 = 1 by
+    rw [leadingCoeffOf, toRs_one, leadingCoeff_one]] at h
+  exact IsUnit.of_mul_eq_one_right _ h
+
+theorem mapCoeffsOf_inv {Rs : Subalgebra k κ} {φ : Rs →ₐ[k] κ} (z : seriesWithCoeffsIn Rs)
+    (hu : IsUnit (leadingCoeffOf Rs z)) :
+    mapCoeffsOf Rs φ ⟨(z : Ω)⁻¹, seriesWithCoeffsIn.inv_mem z hu⟩ = (mapCoeffsOf Rs φ z)⁻¹ :=
+  eq_inv_of_mul_eq_one_right (by rw [← map_mul, mul_inv_eq_one z hu, map_one])
+
+/-! ### Evaluation -/
+
+section Eval
+
+variable {σ R : Type*} [CommRing R]
+
+/-- The coefficient map commutes with polynomial evaluation at series of the subalgebra, along a
+map into the subalgebra (membership by Mathlib's `MvPolynomial.eval₂_mem`). -/
+theorem mapCoeffsOf_eval₂ {Rs : Subalgebra k κ} {φ : Rs →ₐ[k] κ} (g : R →+* HahnSeries ℝ κ)
+    (hg : ∀ r, g r ∈ seriesWithCoeffsIn Rs) (c : σ → HahnSeries ℝ κ)
+    (hc : ∀ i, c i ∈ seriesWithCoeffsIn Rs) (P : MvPolynomial σ R) :
+    mapCoeffsOf Rs φ ⟨MvPolynomial.eval₂ g c P, MvPolynomial.eval₂_mem (fun _ _ => hg _) hc⟩ =
+      MvPolynomial.eval₂ ((mapCoeffsOf Rs φ).toRingHom.comp (g.codRestrict _ hg))
+        (fun i => mapCoeffsOf Rs φ ⟨c i, hc i⟩) P := by
+  have hP : (⟨MvPolynomial.eval₂ g c P, MvPolynomial.eval₂_mem (fun _ _ => hg _) hc⟩ :
+      seriesWithCoeffsIn Rs) =
+      MvPolynomial.eval₂ (g.codRestrict _ hg) (fun i => ⟨c i, hc i⟩) P := by
+    apply Subtype.ext
+    change _ = (seriesWithCoeffsIn Rs).val.toRingHom (MvPolynomial.eval₂ _ _ P)
+    rw [MvPolynomial.eval₂_comp_left]
+    rfl
+  rw [hP]
+  exact MvPolynomial.eval₂_comp_left (mapCoeffsOf Rs φ).toRingHom _ _ P
+
+end Eval
+
+section Away
+
+variable {A : Type*} [CommRing A] {u : A}
+
+/-- A ring map out of `A[1/u]` whose values on `A` are series of the subalgebra, with a unit
+leading coefficient at `u`, takes all its values in the subalgebra. -/
+theorem seriesWithCoeffsIn.away_mem {Rs : Subalgebra k κ}
+    (ψ : Localization.Away u →+* HahnSeries ℝ κ)
+    (hA : ∀ a, ψ (algebraMap A _ a) ∈ seriesWithCoeffsIn Rs)
+    (hu : IsUnit (leadingCoeffOf Rs ⟨ψ (algebraMap A _ u), hA u⟩)) (x : Localization.Away u) :
+    ψ x ∈ seriesWithCoeffsIn Rs := by
+  obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers u) x
+  obtain ⟨n, hn⟩ := (Submonoid.mem_powers_iff _ _).1 s.2
+  have h0 : ψ (algebraMap A _ u) ≠ 0 := ne_zero_of_isUnit hu
+  have hspec := congrArg ψ (IsLocalization.mk'_spec (Localization.Away u) a s)
+  rw [map_mul, ← hn] at hspec
+  simp only [map_pow] at hspec
+  have hx : ψ (IsLocalization.mk' (Localization.Away u) a s) =
+      ψ (algebraMap A _ a) * (ψ (algebraMap A _ u))⁻¹ ^ n := by
+    rw [← hspec, inv_pow, mul_inv_cancel_right₀ (pow_ne_zero n h0)]
+  rw [hx]
+  exact mul_mem (hA a) (pow_mem (seriesWithCoeffsIn.inv_mem _ hu) n)
+
+/-- The coefficient map commutes with evaluation on `A[1/u]`: it carries `ψ` to any ring map
+`ψ'` that agrees with it on `A`. -/
+theorem mapCoeffsOf_away {Rs : Subalgebra k κ} {φ : Rs →ₐ[k] κ}
+    (ψ ψ' : Localization.Away u →+* HahnSeries ℝ κ)
+    (hA : ∀ a, ψ (algebraMap A _ a) ∈ seriesWithCoeffsIn Rs)
+    (hu : IsUnit (leadingCoeffOf Rs ⟨ψ (algebraMap A _ u), hA u⟩))
+    (h : ∀ a, mapCoeffsOf Rs φ ⟨ψ (algebraMap A _ a), hA a⟩ = ψ' (algebraMap A _ a))
+    (x : Localization.Away u) :
+    mapCoeffsOf Rs φ ⟨ψ x, seriesWithCoeffsIn.away_mem ψ hA hu x⟩ = ψ' x := by
+  have key : (mapCoeffsOf Rs φ).toRingHom.comp
+      (ψ.codRestrict _ (seriesWithCoeffsIn.away_mem ψ hA hu)) = ψ' :=
+    IsLocalization.ringHom_ext (Submonoid.powers u) (RingHom.ext fun a => h a)
+  exact RingHom.congr_fun key x
+
+end Away
 
 end Singularity.Charts.Letter
