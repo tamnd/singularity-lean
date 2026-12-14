@@ -10384,6 +10384,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.1, pushed-action axioms). The equivariant flow letter gives ExistsPushAxioms: its clauses other than equivariance are the fields of PushAxioms, the twist coefficients are chosen family by family, and the fixing clause is returned alongside. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.isLetter_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, moves of the pushed points, Singularity/Charts/Tower/PushMoves.lean). The automorphism of an isometric family over (K, a), in either direction, is a letter over (K, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.Moves.isPt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, moves of the pushed points, Singularity/Charts/Tower/PushMoves.lean). The target of a move by an isometric family is a point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.Moves.unique
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, moves of the pushed points, Singularity/Charts/Tower/PushMoves.lean). An isometric family moves a point by a tuple to at most one point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.exists_moves
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, moves of the pushed points, Singularity/Charts/Tower/PushMoves.lean). In a large model, with trdeg K at most aleph0 and a Gauss tuple a of radius 1 over K, an isometric family moves by a every point over which a is a Gauss tuple of radius 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.PushAxioms.exists_moves
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, moves of the pushed points, Singularity/Charts/Tower/PushMoves.lean). In a large model, each family moves by a the pushed action at a point over which a is a Gauss tuple of radius 1, for every tuple of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.PushAxioms.exists_moves_of_fiber
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, moves of the pushed points, Singularity/Charts/Tower/PushMoves.lean). In a large model, for 1 < p and a zero (s0, s1) of the twist system with |s0| at most 1, the family moves the inclusion of K to some Q1, the action of the inclusion by s1 to some Q2, and the action of Q1 by s0 back to some Q3. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.extendToHensel
       kind: definition
       status: proved

@@ -17,6 +17,7 @@ import Singularity.Charts.Tower.LiftData
 import Singularity.Charts.Tower.LiftAction
 import Singularity.Charts.Tower.LogJacInf
 import Singularity.Charts.Tower.PushAxioms
+import Singularity.Charts.Tower.PushMoves
 import Singularity.Charts.Tower.OverChartBase
 import Singularity.Charts.Tower.OverChartLifts
 import Singularity.Charts.Tower.RestrictPt
@@ -45,6 +46,7 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.LiftAction`: the lift from generator data is an action lift, with its value at scaled points, its residues and the unit field on monomials.
 * `Singularity.Charts.Tower.LogJacInf`: the chart constant of a monomial chart grows along domination, is positive for a full field, and comes arbitrarily close to `1` on dominating monomial charts.
 * `Singularity.Charts.Tower.PushAxioms`: the pushed-action data and clauses for a list of isometric families, and the twist polynomials as an `addSysEval`.
+* `Singularity.Charts.Tower.PushMoves`: the moves of the isometric families at the pushed points are unique, and exist at a twist zero.
 * `Singularity.Charts.Tower.OverChartBase`: monomials and monomial denominators along domination, the bottom chart of the tower over a chart, and the ceiling for the radius of the extra letters.
 * `Singularity.Charts.Tower.OverChartLifts`: common dominating monomial charts, adapted charts far enough up, lifts of finitely many point actions along one element, and the next and upper charts of the tower over a chart.
 * `Singularity.Charts.Tower.RestrictPt`: restriction of centred points of a product chart along monomial denominators is injective, and points close on generators are close.
