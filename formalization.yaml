@@ -109758,6 +109758,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball tube over the round base: if the codimension of A is at most m and the ball is visible wherever T lies in the maximal ideal, then the codimension of the round frame is at most m - 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.pBasisBall_comp_sumElim
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the caller obligations on the round base: if t together with the images of x under a ring map iota is a p-basis, then the ball of amount T along the image of x_j, composed with iota, is the ball of amount 1 along x_j moved by iota and rescaled by T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.chainConditions_roundBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the caller obligations on the round base: if A has the chain conditions, so has the round base. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coeffsIn_pBasisBall_roundBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the caller obligations on the round base: if the ball of amount 1 along x_j has its coefficients in the ideal of a germ a of A at the image of a point, then the ball of amount T along the image of x_j has its coefficients in the ideal of the image of a at that point. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.iterCoeff_add
       kind: theorem
       status: proved

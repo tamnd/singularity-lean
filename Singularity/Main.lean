@@ -702,6 +702,7 @@ import Singularity.Frames.RegionCoordMonomial
 import Singularity.Frames.RegionRound
 import Singularity.Frames.RegionRoundChain
 import Singularity.Frames.RegionRoundTube
+import Singularity.Frames.RegionRoundBall
 import Singularity.Frames.BallSupAttain
 import Singularity.Frames.BallTubeRatio
 import Singularity.Frames.ChartDescent
