@@ -112274,6 +112274,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the closure pieces K_d of a stable ideal): if A_T restricts to A_S along q and d vanishes on S, then each flow of A_S is, on the image of K_S, a flow of A_T with the same radius that fixes t^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_coeff_mem_coeffIdeal_of_section
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the closure pieces K_d of a stable ideal): if A_T restricts to A_S along q, theta_i is a flow of A_T that fixes a global section tau and restricts on K_S to the flow theta_0 of A_S, both integral of level M, and J is a stable ideal of X_T that is integrally closed at every point, then g_0^(M m) theta_0,m(e) is the image of a germ of (J : tau^n) restricted to X_S for every germ e of it, where g_0 generates the boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.isStable_coeffIdeal_coordMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the closure pieces K_d of a stable ideal): if A has the chain conditions, A_T restricts to A_S along q, d vanishes on S and J is a stable ideal of X_T that is integrally closed at every point, then the closure piece K_d = (J : (t^d)^n) restricted to X_S is stable on A_S. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.WallQuotient.IsFracEquiv
       kind: def
       status: proved
