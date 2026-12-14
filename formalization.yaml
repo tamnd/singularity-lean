@@ -102074,6 +102074,18 @@ status:
       kind: statement
       status: open
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, proved in a later file of the block, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean.'
+    - name: Singularity.Charts.Letter.smul_mem_identityComponent_coverGraph
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over a field of infinite rank, the automorphisms map the identity component of the graph `Θ′ z_left = Θ z_right` of two equivariant maps into itself. In Singularity/Charts/Letter/Additive/CoverGraphChars.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.dim_identityComponent_coverGraph_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over a field of infinite rank, the identity component of the graph of two equivariant maps, the left one additive with algebraic kernel, has dimension at most the number of coordinates of a block. In Singularity/Charts/Letter/Additive/CoverGraphChars.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_mem_charAnnihilator_coverGraph_single
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): for every left index `i`, some character vanishing on the identity component of the graph of two additive covers has `i` as its only nonzero left coordinate, and its coefficients have a `p ^ n`-th power in `L`. In Singularity/Charts/Letter/Additive/CoverGraphChars.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.aeval_ne_zero_of_isGenericTupleOver
       kind: theorem
       status: proved
