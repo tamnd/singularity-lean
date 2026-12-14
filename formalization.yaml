@@ -128399,6 +128399,26 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET2: a wound triangular frame has a linear distance bound.'
+    - name: Singularity.LargeField.Rescaled.limVal_mk_of_eventually_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension), input ET2 (the distance bound of a wound frame): a sequence whose rescaled value is r along U has value r in the rescaled ultralimit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.limVal_residueLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension), input ET2 (the distance bound of a wound frame): the residue lift into the rescaled ultralimit has value 1 on nonzero residues. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.charP_lim
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension), input ET2 (the distance bound of a wound frame): the rescaled ultralimit of fields of characteristic p has characteristic p. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.exists_limVal_eq_forall_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension), input ET2 (the distance bound of a wound frame): every value is the value in the rescaled ultralimit of an element with all p^e-th roots, when this holds in each field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.isOrthonormalPBasis_mk_of_almost
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension), input ET2 (the distance bound of a wound frame): if u n is an almost orthonormal p-basis of H n with constant R n and R n^(1/t n) tends to 1 along U, the limit family is an orthonormal p-basis of the rescaled ultralimit. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Wound.TensorNormFromSeparable
       kind: definition
       status: proved
