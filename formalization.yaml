@@ -130499,6 +130499,26 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: interface, node: Statement C). Second half of the specialization: at integer constants alpha where U0(alpha) is a unit, the transport of a base whose generators have Hensel values is a Henselian letter in the last parameter. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.apply_mem_valuedClosureSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S4: Hensel values lie in the closure, node: Statement C). The value of a Henselian function at an admissible point pi lies in the closure of pi(A): read through the constants into a polynomial ring in no variables, its series has the single coefficient f(pi), which is a limit of values of pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.IsSolution.mem_valuedClosureSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S4: Hensel values lie in the closure, node: Statement C). The coordinates of a solution of a Hensel system over an admissible point pi lie in the closure of pi(A), since each coordinate is a Henselian function. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.toAway
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S4: Hensel values lie in the closure, node: Statement C). The ring map from the unit-ball polynomial ring in Y and X to K[X][1/U] that is the inclusion on constants and X and sends Y to 1/U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.awayEval_comp_toAway
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S4: Hensel values lie in the closure, node: Statement C). The evaluation at (Q, U(Q, c)^-1, c) factors through K[X][1/U]: it is the evaluation of K[X][1/U] at (Q, c) after the map sending Y to 1/U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsHenselValue.mem_valuedClosureSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S4: Hensel values lie in the closure, node: Statement C). A Hensel value at an admissible (P0, c0) lies in the closure of the image of K[X][1/U] under evaluation at (P0, c0). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.AbsDominates
       kind: definition
       status: proved
