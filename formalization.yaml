@@ -117770,6 +117770,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18d). For a Noetherian local subring z and a function w that is multiplicative and ultrametric on a ring containing z, at most one on z and below one on its maximal ideal, there is a constant c below one with w at most c on the maximal ideal. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.exists_chartCentre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18d). Steps 1 to 4 of the chart descent: a common monomial denominator b, semi-invariant generators of the canonical ideal of b containing a power of p and kept by the flows, the generator j of largest seminorm with j over b a unit of the chart ring, and the centre of the seminorm on the normalized blowup chart of j, which lies in the ring O. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ValuedField.exists_axisFlows
       kind: theorem
       status: proved
