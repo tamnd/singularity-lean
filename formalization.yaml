@@ -122007,6 +122007,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). For an integrally closed subring R of the closed unit ball, ν ≠ 0 in R and a Gauss tuple s_0, a monic relation for a Henselian function g of a finite free algebra over R[X_1, ..., X_e], with coefficients q_j times Henselian functions with residue 0, that holds at the isometric points over the Gauss point scaled by ν holds at every admissible point, given finite free monic equations as a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.hensExt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). The extension of a point of D to a ring H containing D: a local contraction of H that agrees with the point on D, chosen when one exists, and the inclusion of H otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.hensExt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). For E ≤ D ≤ Hens(E), every local contraction of Hens(E) that agrees with a point of D on D is the extension of that point, by uniqueness of local contractions of a Hensel closure. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.hensClosure_le_presentableSubring_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). For E ≤ D with D local and inside the closed unit ball, Hens(E) lies in the presentable elements over D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.hensClosure_le_integer_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). For E ≤ D with D local and inside the closed unit ball, Hens(E) lies in the closed unit ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.hensResEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). The residue rings of D and Hens(E) for their open unit balls are isomorphic, since every element of Hens(E) is at distance less than 1 from an element of D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.hensRes
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). The residue map of Hens(E) to the residue ring of D for its open unit ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.hensResEquiv_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). The residue isomorphism sends the class of an element of D to its class in Hens(E). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.absVal_sub_lt_of_hensRes
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). An element of D whose class is the residue of x in Hens(E) is at distance less than 1 from x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.hensExt_eq_specialize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). At a local contraction of a local normal D, the extension to Hens(E) is the specialization of the presentable elements over D, restricted to Hens(E). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.isLocalContraction_hensExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). At a local contraction of a local normal D, the extension to Hens(E) is a local contraction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.hensExt_inclusion
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). At a local contraction of a local normal D, the extension to Hens(E) agrees with the point on D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.isHenselFamily_hensExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). Lemma H: for E ≤ D ≤ Hens(E) with D local, normal and inside the closed unit ball, the extension of points of D to Hens(E) is a Henselian family over the residue map, for the open unit balls of D and Hens(E). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFamily.hensExt_extends
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). The stage point is a ring hom at every admissible point: for a Henselian family T of points of D, at every admissible point the extension of T to Hens(E) is a local contraction that agrees with T on D, the genuine extension and never the junk branch. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFamily.comp_hensExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). The extension to Hens(E) of a Henselian family of points of D is a Henselian family over the induced residue map, by Lemma H and composition. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.PresentedSystem
       kind: structure
       status: proved

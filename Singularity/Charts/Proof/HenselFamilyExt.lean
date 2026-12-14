@@ -18,7 +18,9 @@ Every element `x` of `Hens(E)` is at distance `< 1` from an element of `D`, so t
 of `D` and of `Hens(E)` for their open unit balls are isomorphic, which gives a residue map
 `hensRes` from `Hens(E)` to the residue ring of `D`. The family `ρ ↦ hensExt ρ` is Henselian over
 `hensRes` (`HenselFun.isHenselFamily_hensExt`): a presentation `x = q(Y)` of `x` over `D` is a
-Hensel system with `hensExt ρ x = q^ρ(y)` at every solution `y` over `ρ`.
+Hensel system with `hensExt ρ x = q^ρ(y)` at every solution `y` over `ρ`. Composed with a Henselian
+family `T` of points of `D`, the extension of `T π` is a local contraction that extends `T π` at
+every admissible `π` (`HenselFun.IsHenselFamily.hensExt_extends`).
 
 This is part of block B4 of route R1 for Statement C (issue #1435).
 -/
@@ -154,6 +156,30 @@ theorem isHenselFamily_hensExt :
       exact specialize_eq hρ' S q hq hy
   · show (hensResEquiv hED hDH hD hloc).symm (Ideal.Quotient.mk _ x) = 0
     rw [Ideal.Quotient.eq_zero_iff_mem.2 hx, map_zero]
+
+/-- **The stage point is a ring hom at every admissible point.** This is the clause "the stage
+point is a ring hom at every admissible `π`" of item O-a of block B4.5c (FLAG 1). For a Henselian
+family `T` of points of `D` over `(A, I)`, at every admissible `π` the extension of `T π` to
+`Hens(E)` is a local contraction that agrees with `T π` on `D`. So it is the genuine extension of
+`T π`, never the junk branch (the inclusion of `Hens(E)`). -/
+theorem IsHenselFamily.hensExt_extends {A : Type u} [CommRing A] {I : Ideal A}
+    {T : (A →+* HahnSeries ℝ κ) → (D →+* HahnSeries ℝ κ)} {τ : D →+* A ⧸ I}
+    (hT : IsHenselFamily I (ballIdeal hD) T τ) {π : A →+* HahnSeries ℝ κ}
+    (hπ : IsAdmissiblePoint I π) :
+    IsLocalContraction (hensExt hDH (T π)) ∧
+      ∀ x : D, hensExt hDH (T π) (Subring.inclusion hDH x) = T π x := by
+  have hρ := (isAdmissiblePoint_ballIdeal_iff (hB := hD)).1 (hT.isAdmissiblePoint hπ)
+  exact ⟨isLocalContraction_hensExt hED hDH hD hloc hρ, hensExt_inclusion hED hDH hD hloc hρ⟩
+
+/-- The extension to `Hens(E)` of a Henselian family of points of `D` is a Henselian family, over
+the residue map induced by `hensRes`, by Lemma H and composition. -/
+theorem IsHenselFamily.comp_hensExt {A : Type u} [CommRing A] {I : Ideal A}
+    {T : (A →+* HahnSeries ℝ κ) → (D →+* HahnSeries ℝ κ)} {τ : D →+* A ⧸ I}
+    (hT : IsHenselFamily I (ballIdeal hD) T τ) :
+    IsHenselFamily I (ballIdeal (hensClosure_le_integer_of_le hED hD hloc))
+      (fun π => hensExt hDH (T π))
+      ((Ideal.Quotient.lift _ τ hT.2).comp (hensRes hED hDH hD hloc)) :=
+  hT.comp (isHenselFamily_hensExt hED hDH hD hloc)
 
 end Local
 
