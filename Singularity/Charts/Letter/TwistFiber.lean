@@ -46,10 +46,10 @@ theorem finite_zeroSet_of_monic {F : Type*} [Field F] {e q : ℕ}
   have hlt : ∀ i, degLex.degree (g i) ≺[degLex] Finsupp.single i q := by
     intro i
     have h0 : (0 : Fin e →₀ ℕ) ≺[degLex] Finsupp.single i q := by
-      rw [degLex_lt_iff, DegLex.lt_iff]
+      rw [degLex_lt_iff, Finsupp.DegLex.lt_iff]
       simpa using hq
     refine (degree_lt_iff h0).2 fun c hc => ?_
-    rw [degLex_lt_iff, DegLex.lt_iff]
+    rw [degLex_lt_iff, Finsupp.DegLex.lt_iff]
     left
     simpa using (le_totalDegree hc).trans_lt (hg i)
   have hdegX : ∀ i, degLex.degree (X i ^ q : MvPolynomial (Fin e) F) = Finsupp.single i q := by
@@ -63,7 +63,8 @@ theorem finite_zeroSet_of_monic {F : Type*} [Field F] {e q : ℕ}
   set I : Ideal (MvPolynomial (Fin e) F) := Ideal.span (Set.range f)
   set T : Set (Fin e →₀ ℕ) := {c | ∀ i, c i < q}
   have hT : T.Finite := (Finsupp.finite_of_degree_le (e * q)).subset fun c hc => by
-    rw [Set.mem_setOf_eq, Finsupp.degree_eq_sum]
+    show c.degree ≤ e * q
+    rw [Finsupp.degree_eq_sum]
     simpa using Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => (hc i).le
   have : Finite T := hT.to_subtype
   have hsurj : Function.Surjective

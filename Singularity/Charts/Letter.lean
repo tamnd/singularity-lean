@@ -17,6 +17,7 @@ import Singularity.Charts.Letter.TwistQuotient
 import Singularity.Charts.Letter.System
 import Singularity.Charts.Letter.Equivariant
 import Singularity.Charts.Letter.FlowLetter
+import Singularity.Charts.Letter.TwistFiber
 import Singularity.Charts.Letter.Words
 import Singularity.Charts.Letter.WordNear
 
@@ -60,4 +61,6 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
   export of block B3.5b.
 * `Singularity.Charts.Letter.WordNear`: the commutator word at the Gauss point is near the
   inclusion, item (O-c) of block B4.5.
+* `Singularity.Charts.Letter.TwistFiber`: the zero set of a top-normalized twist system over a
+  fixed first block is finite, block B4.5c.
 -/

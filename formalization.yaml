@@ -10484,6 +10484,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.S1, extension to the Hensel ring). For a regular local chart C and a Gauss tuple a of radius 1 with absolute values at most 1, every centred point of the product chart of C and a extends uniquely to a local contraction of H(C, a) that agrees with it on the ring of the product chart. The point need not be near the inclusion. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.finite_zeroSet_of_monic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, finiteness of the twist fiber, Singularity/Charts/Letter/TwistFiber.lean). Over a field, the common zero set of the polynomials X_i^q + g_i in e variables is finite when every g_i has total degree less than q: in the deg-lexicographic order division by them shows that the monomials with all exponents below q span the quotient ring, which is then finite-dimensional, and every zero gives a distinct algebra map from it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.finite_twistFiber
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, finiteness of the twist fiber, Singularity/Charts/Letter/TwistFiber.lean). For 1 < p and a coefficient family whose second block is the identity in the top p-degree D, the zero set of the twist system in the second block over a fixed first block is finite: it is the zero set of X_i^(p^D) + g_i with g_i of total degree less than p^D. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
