@@ -120659,6 +120659,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). For two point actions with lift thresholds below 1 at every monomial chart, a monomial chart, a non-zero element of absolute value below 1 and a bound above 1, there are two further monomial charts with elements of their rings, a radius above 1 and at most the bound, the divisibility relations between consecutive elements, and the lifts of the actions between consecutive charts. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.pushK₀
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push point Q restricted to K₀, as a k-isomorphism onto the later base field Q(K₀).'
+    - name: Singularity.Charts.ThetaPush.pushK₀_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The isomorphism K₀ ≃ Q(K₀) is Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.trdeg_later_K₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The later base field Q(K₀) has the transcendence degree of K₀. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.later_lm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The later base field Q(K₀) has local monomialization at all embeddings when K₀ has. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.later_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The later tuple (Q(T), u) is algebraically independent over Q(K₀): Q(T) by transport along Q, and u since it is Gauss of positive radius over Q(K)(a′). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.isFlatDatum_later
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The later datum of a push is a flat datum, given IsFull of the later field, the Gauss tuple a′, the later flows with group laws and torus flows, the later model and the later finite set. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.outerTuple
       kind: definition
       status: proved
