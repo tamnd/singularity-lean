@@ -127355,6 +127355,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2b (Theorem 7.12, the skeleton chart): at the centre of the lift of a Gauss extension, a log chart with a free monoid can be replaced by one with the same rank and dimension, a p-basis and its log Taylor map, whose monomials, parameters and p-basis lifts are cube monomials e(iota(g) t^n) with value |g|_w exp(n . rho) at every Gauss extension of the box. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_sum_translate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3b1 (Theorem 7.12, the monomial clause): for a Laurent polynomial in the cube coordinates with distinct exponents and radii rho, rho0 in the box, its value at the Gauss extension of radius rho is the maximum over its terms of the value of the term at radius rho0 times exp of n times (rho - rho0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.symm_sectionsToFunctionField_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3b1 (Theorem 7.12, the monomial clause): on a chart of a graded chart cover of a normalized blowup along a stable ideal, the image in the function field of the cube frame of every section is a Laurent polynomial in the cube coordinates with distinct exponents, the sum of its homogeneous components. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsUnitBallInvariantAt.dim_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3b1 (Theorem 7.12, the monomial clause): at a point invariant under the unit Taylor ball, every log chart with a log Taylor map at the centre of a point over the rescaled point has dimension 0, since the Taylor coefficient of a parameter in its own direction is 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.maxSet
       kind: definition
       status: proved

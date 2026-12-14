@@ -85,6 +85,7 @@ import Singularity.Frames.CubeHomogeneousChart
 import Singularity.Frames.HomogeneousLogChart
 import Singularity.Frames.CubeHomogeneousLogChart
 import Singularity.Frames.CubeSkeletonChart
+import Singularity.Frames.CubeSkeletonTranslate
 import Singularity.Frames.DirectionData
 import Singularity.Frames.TaylorAxis
 import Singularity.Frames.DirectionConclusion
