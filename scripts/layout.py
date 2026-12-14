@@ -70,6 +70,9 @@ MAIN_MODULES |= MAIN_MODULES_DIMENSION
 # The generic translate of a flow on a local ring and the descent of the snc property along it (issue #1432, items pbad-A and pbad-B), used by the invariance of the bad ideal of a link frame (`Singularity.Frames.BadLocusInvariant`, item pbad-C2b of the plan for Statement P, Lemma 11.1(d) of Volume 10).
 MAIN_MODULES_PBAD = {"Singularity.Algebra.GenericTranslate", "Singularity.Algebra.GenericTranslateFactor", "Singularity.Algebra.GenericTranslateLocalize", "Singularity.Algebra.GenericTranslateOrbit", "Singularity.Algebra.GenericTranslateQuotient", "Singularity.Algebra.GenericTranslateRegular", "Singularity.Algebra.GenericTranslateSnc"}
 MAIN_MODULES |= MAIN_MODULES_PBAD
+# Minimal generators of an ideal of a Noetherian local ring chosen from a given generating set (Nakayama), used by the log chart with homogeneous generators (`Singularity.Frames.HomogeneousLogChart`, item PC.7d.2a2a of the plan for Statement P).
+MAIN_MODULES_GRADEDNAK = {"Singularity.Algebra.GradedNakayama"}
+MAIN_MODULES |= MAIN_MODULES_GRADEDNAK
 MAIN_ROOT = "Singularity.Main"
 # Rule 6: the folder of the patching theorem, its statement file, and what they may import.
 PATCHING = "Patching"
