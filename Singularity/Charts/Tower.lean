@@ -18,6 +18,7 @@ import Singularity.Charts.Tower.LiftAction
 import Singularity.Charts.Tower.ExistsActionLift
 import Singularity.Charts.Tower.HenselMapTest
 import Singularity.Charts.Tower.HenselMapInverse
+import Singularity.Charts.Tower.HenselMapCalculus
 import Singularity.Charts.Tower.LogJacInf
 import Singularity.Charts.Tower.LogJacTransfer
 import Singularity.Charts.Tower.PushAxioms
@@ -55,6 +56,7 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.ExistsActionLift`: a Henselian point action that keeps the graded data lifts from a monomial chart to every monomial chart far enough up along an adapted element of absolute value close to `1`.
 * `Singularity.Charts.Tower.HenselMapTest`: the test points of a lift determine Henselian functions, a lift is a Henselian family, and two lifts of one action along a monomial ratio agree.
 * `Singularity.Charts.Tower.HenselMapInverse`: a lift of a point action followed by a lift of an inverse action is the identity at admissible points.
+* `Singularity.Charts.Tower.HenselMapCalculus`: Henselian maps on product charts, the statement of item B4.5a (identity at test points, lifts along a monomial ratio, inverse lifts) and its proof.
 * `Singularity.Charts.Tower.LogJacInf`: the chart constant of a monomial chart grows along domination, is positive for a full field, and comes arbitrarily close to `1` on dominating monomial charts.
 * `Singularity.Charts.Tower.LogJacTransfer`: an isometric isomorphism of subfields keeps domination, logarithmic Jacobian matrices and the chart constant, and transferring a chart there and back gives it back.
 * `Singularity.Charts.Tower.PushAxioms`: the pushed-action data and clauses for a list of isometric families, and the twist polynomials as an `addSysEval`.
