@@ -23,6 +23,7 @@ import Singularity.Charts.Tower.ExistsPush
 import Singularity.Charts.Tower.TowerData
 import Singularity.Charts.Tower.ChartTower
 import Singularity.Charts.Tower.ChartTowerA
+import Singularity.Charts.Tower.CentredExtend
 
 /-!
 # The tower over monomial charts
@@ -49,4 +50,5 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.ExistsPush`: the pushed-action data with the fixing clause, from the equivariant flow letter.
 * `Singularity.Charts.Tower.TowerData`: the tower record, and the extension of a point of a product chart to `H(C, a)` that it reads.
 * `Singularity.Charts.Tower.ChartTower`: the chart tower over a chart, before the upper charts and the extra letters are chosen.
+* `Singularity.Charts.Tower.CentredExtend`: a centred point of a product chart extends uniquely to a local contraction of `H(C, a)`.
 -/

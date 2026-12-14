@@ -10380,6 +10380,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The lifts with the moves equal to them, for monomials above a threshold, and the clauses that name the second chart hold far enough up over the second chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsCentredPt.existsUnique_extend_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.S1, extension to the Hensel ring). For a regular local chart C and a Gauss tuple a of radius 1 with absolute values at most 1, every centred point of the product chart of C and a extends uniquely to a local contraction of H(C, a) that agrees with it on the ring of the product chart. The point need not be near the inclusion. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
