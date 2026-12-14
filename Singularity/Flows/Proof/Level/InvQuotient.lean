@@ -18,8 +18,8 @@ holds, and with it `Singularity.Model.InvLevelOfDeckFinite`.
 
 ## Main results
 
-* `Singularity.Model.PowerSeriesModel.DeckProperties.hasSameFibreNorms_iff`: two points have the
-  same fibre norms exactly when a deck transformation maps the first to the second.
+* `Singularity.Model.PowerSeriesModel.DeckProperties.quotientRel_inv_iff`: two points are related
+  for the kind `inv` exactly when a deck transformation maps the first to the second.
 * `Singularity.Model.PowerSeriesModel.DeckProperties.hasQuotientCoordinates_inv`: quotient
   coordinates of the kind `inv` for a model with finitely many deck transformations.
 * `Singularity.Model.invLevelOfDeckFiniteLt` and `Singularity.Model.invLevelOfDeckFinite`.
@@ -30,8 +30,8 @@ The deck group acts freely and homogeneously, so it has a stage `(Γ, W)` of the
 set of all deck transformations. The tower `W` is a quotient polydisc over every spherically
 complete field, also after mapping to a big extension. The base map is fixed by the deck
 transformations, so it is a bounded series in `W`. Over a big extension the fibres of `W` are the
-orbits of the deck transformations, which are the images of those of the model, and by the deck
-properties these orbits are the classes of points with the same fibre norms.
+orbits of the deck transformations, which are the images of those of the model, and since deck
+transformations keep fibre norms these orbits are the classes of the relation of the kind `inv`.
 -/
 
 open MvPowerSeries NNReal
@@ -52,15 +52,13 @@ variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k
   {w : Valuation P ℝ≥0} {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
   {S : PowerSeriesModel p w η t j} {hj : j ≤ n}
 
-/-- Two points have the same fibre norms exactly when a deck transformation maps the first to the
-second, for a model with the deck properties. -/
-theorem DeckProperties.hasSameFibreNorms_iff (hD : S.DeckProperties hj) {a a' : Fin j → P}
+/-- Two points are related for the kind `inv` exactly when a deck transformation maps the first to
+the second, for a model with the deck properties. -/
+theorem DeckProperties.quotientRel_inv_iff (hD : S.DeckProperties hj) {a a' : Fin j → P}
     (ha : InOpenUnitPolydisc w a) :
-    S.HasSameFibreNorms hj a a' ↔
-      ∃ δ ∈ {δ | S.IsDeckTransformation hj δ}, a' = fun m => valueAt w a (δ m) := by
-  refine ⟨fun h => ?_, fun ⟨δ, hδ, he⟩ => he ▸ hD.hasSameFibreNorms δ hδ a ha⟩
-  obtain ⟨δ, ⟨hδ, he⟩, -⟩ := hD.existsUnique a a' h
-  exact ⟨δ, hδ, he⟩
+    S.QuotientRel hj .inv a a' ↔
+      ∃ δ ∈ {δ | S.IsDeckTransformation hj δ}, a' = fun m => valueAt w a (δ m) :=
+  ⟨fun h => h.2, fun ⟨δ, hδ, he⟩ => ⟨he ▸ hD.hasSameFibreNorms δ hδ a ha, δ, hδ, he⟩⟩
 
 /-- **Quotient coordinates of the kind `inv`.** Over a large field of characteristic `p`, a model
 with the deck properties and finitely many deck transformations has quotient coordinates of the
@@ -90,7 +88,7 @@ theorem DeckProperties.hasQuotientCoordinates_inv [Fact p.Prime] [CharP P p]
           S'.QuotientRel hj .inv a a') := by
     intro E S' hS' a a' ha ha'
     refine (hW.fibre E a a' ha ha').trans
-      (Iff.trans ?_ ((hD.of_isBaseChange hL hS').hasSameFibreNorms_iff ha).symm)
+      (Iff.trans ?_ ((hD.of_isBaseChange hL hS').quotientRel_inv_iff ha).symm)
     constructor
     · rintro ⟨δ, hδ, he⟩
       exact ⟨_, (hD.isDeckTransformation_iff hS').2 ⟨δ, hδ, rfl⟩, he⟩
@@ -113,7 +111,7 @@ theorem DeckProperties.hasQuotientCoordinates_inv [Fact p.Prime] [CharP P p]
               a' = fun m => valueAt w a (MvPowerSeries.map (RingHom.id P) (δ m)) :=
           hW.fibre (BigIsometricExtension.self hL) a a' ha ha'
         simp only [MvPowerSeries.map_id, RingHom.id_apply] at h
-        exact h.trans (hD.hasSameFibreNorms_iff ha).symm
+        exact h.trans (hD.quotientRel_inv_iff ha).symm
       separates_baseChange := hsame }
 
 end PowerSeriesModel

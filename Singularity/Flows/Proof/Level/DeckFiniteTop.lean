@@ -198,10 +198,10 @@ theorem DeckProperties.deckTransformationsFinite_of_eq [Fact p.Prime]
     (hsc : IsSphericallyComplete w) (hjn : j = n) (hD : S.DeckProperties hj) :
     S.DeckTransformationsFinite hj := by
   have h0 := inOpenUnitPolydisc_zero (w := w) (j := j)
-  obtain ⟨_, -, huniq⟩ := hD.existsUnique 0 0 (hasSameFibreNorms_refl h0)
   have key : ∀ δ, S.IsDeckTransformation hj δ → δ = fun m => X m := fun δ hδ =>
-    (huniq δ ⟨hδ, S.eq_of_hasSameFibreNorms hj hjn hsc (hD.hasSameFibreNorms δ hδ 0 h0)⟩).trans
-      (huniq _ ⟨S.isDeckTransformation_X hj, funext fun m => (valueAt_X w _ m).symm⟩).symm
+    hD.free 0 h0 δ _ hδ (S.isDeckTransformation_X hj)
+      ((S.eq_of_hasSameFibreNorms hj hjn hsc (hD.hasSameFibreNorms δ hδ 0 h0)).symm.trans
+        (funext fun m => (valueAt_X w _ m).symm))
   exact Set.Subsingleton.finite fun δ hδ δ' hδ' => (key δ hδ).trans (key δ' hδ').symm
 
 end PowerSeriesModel

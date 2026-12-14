@@ -230,10 +230,9 @@ theorem IsInvariantTower.X_mem (hP : IsLargeValuedField k w) (hD : S.DeckPropert
     (fun m => X m) ∈ H := by
   have h0 := inOpenUnitPolydisc_zero (w := w) (j := j)
   obtain ⟨δ, hδ, hδ0⟩ := (hW.fibre (BigIsometricExtension.self hP) 0 0 h0 h0).1 fun _ => rfl
-  obtain ⟨_, -, huniq⟩ := hD.existsUnique 0 0 (hasSameFibreNorms_refl (S := S) (hj := hj) h0)
-  have e1 := huniq δ ⟨hH δ hδ, hδ0⟩
-  have e2 := huniq _ ⟨isDeckTransformation_X S hj, funext fun m => (valueAt_X w 0 m).symm⟩
-  exact (e1.trans e2.symm) ▸ hδ
+  have e := hD.free 0 h0 δ _ (hH δ hδ) (isDeckTransformation_X S hj)
+    (hδ0.symm.trans (funext fun m => (valueAt_X w 0 m).symm))
+  exact e ▸ hδ
 
 end PowerSeriesModel
 

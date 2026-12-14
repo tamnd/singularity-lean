@@ -2338,7 +2338,7 @@ status:
     - name: Singularity.Model.PowerSeriesModel.DeckProperties
       kind: structure
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F21a: the deck properties: points with the same fibre norms are related by a unique deck transformation, deck transformations compose, move by less than 1, are finite up to each displacement below 1, act homogeneously and commute with base change. Restated (F26-6): over a big extension, points with the same fibre norms are related by a unique deck transformation of the base change, since uniqueness at points of the extension does not follow from uniqueness at points of the field.'
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: the deck properties: two deck transformations that agree at a point of the open unit polydisc are equal, every deck transformation has a deck transformation as a left inverse, deck transformations keep fibre norms, compose, move by less than 1, are finite up to each displacement below 1, act homogeneously and commute with base change. Restated (F23): the relation of the kind inv now asks for a deck transformation, so the deck properties ask for freeness and inverses in place of a unique deck transformation between points with the same fibre norms, and over a big extension for freeness and the fibre norm clause for the base change.'
     - name: Singularity.Model.PowerSeriesModel.quotientRel_mono
       kind: theorem
       status: proved
@@ -4004,10 +4004,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F24 of the plan for the proof of Statement F. The input InvLevelOfDeckFinite follows from its case j < n, since at j = n the model has quotient coordinates of the kind inv.'
-    - name: Singularity.Model.PowerSeriesModel.DeckProperties.hasSameFibreNorms_iff
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.quotientRel_inv_iff
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. For a model with the deck properties, two points of the open unit polydisc have the same fibre norms exactly when a deck transformation maps the first to the second. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. For a model with the deck properties, two points of the open unit polydisc are related by the relation of the kind inv exactly when a deck transformation maps the first to the second. It replaces hasSameFibreNorms_iff after the restatement of item F23. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.PowerSeriesModel.DeckProperties.hasQuotientCoordinates_inv
       kind: theorem
       status: proved
