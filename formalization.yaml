@@ -719,6 +719,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 of the plan for the proof of Statement F (finitely many smooth zeros). A square system g of polynomials over a field K has only finitely many zeros in K^j with nonzero Jacobian determinant: each gives an idempotent, hence minimal, prime of K[X]/(g), and a Noetherian ring has finitely many minimal primes. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.finite_setOf_valueAt_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 of the plan for the proof of Statement F (finitely many zeros of an integral family). Over a spherically complete field with an absolute value onto the nonnegative reals, an integral family of j series in j variables whose Jacobian has constant absolute value has only finitely many zeros with every coordinate of absolute value at most rho, for each rho < 1: one truncation gives every zero a nearby smooth zero of a polynomial system, those are finite in number, and zeros closer than the Jacobian are equal. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.finite_setOf_smoothZero_aeval
       kind: theorem
       status: proved
