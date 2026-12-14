@@ -10952,6 +10952,42 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ3b): if Ω is algebraically closed and θ in the henselization of F is the Hensel root of a monic G near θ₀ over a subalgebra of F in the closed unit ball, then F(θ) lies in F(Z) for some Z in the henselization with |Z + 1| < 1 whose minimal polynomial over F has coefficients of absolute value at most 1 and derivative of absolute value 1 at Z, `exists_simpleUnitRoot_of_isHenselRoot` in Singularity/Charts/Letter/Equivariant/SimpleUnitRoot.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAttachedSystem.grade_eq_of_sameGraded
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ2a): in a move system attached to Gauss families, two points with the same leading terms have the same graded data, `IsAttachedSystem.grade_eq_of_sameGraded` in Singularity/Charts/Letter/Equivariant/Points.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAttachedSystem.exists_isTransformedEmbedding_C
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ2a): in an attached move system, a legal move of the class of a point is the class of a transformed embedding of the point by the constant lift of the parameters, `IsAttachedSystem.exists_isTransformedEmbedding_C` in Singularity/Charts/Letter/Equivariant/Points.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAttachedSystem.movePreservesIndex_of_sameGraded
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ2a): if every transformed embedding between points in the direction true of a Gauss family keeps the leading terms, the corresponding move of an attached system preserves the index, `IsAttachedSystem.movePreservesIndex_of_sameGraded` in Singularity/Charts/Letter/Equivariant/Points.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.movePreservesIndex_of_isGradedTrivial
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ2a): the moves of a graded-trivial isometric family preserve the index of an attached system of the Gauss families, `movePreservesIndex_of_isGradedTrivial` in Singularity/Charts/Letter/Equivariant/Points.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.PreservesSameGraded.of_isInverseAction
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ2a): the inverse of a Henselian point action that keeps the leading terms keeps them too, `PreservesSameGraded.of_isInverseAction` in Singularity/Charts/Letter/Equivariant/Points.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AdditiveActionData.eq_act_of_isTransformedEmbedding
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ2a): over a large model and a finitely generated K, a transformed embedding in the direction true for the Gauss family of an isometric family is the action of the letter of its additive action data, `AdditiveActionData.eq_act_of_isTransformedEmbedding` in Singularity/Charts/Letter/Equivariant/Points.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AdditiveActionData.movePreservesIndex
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ2a): additive action data at an index make the corresponding move of an attached system preserve the index, `AdditiveActionData.movePreservesIndex` in Singularity/Charts/Letter/Equivariant/Points.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AdditiveActionData.mv_mv_eq_mv
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ2a): under additive action data at an index and an axis, two moves by jointly legal tuples give the move by any legal tuple whose entry at the axis is the sum, `AdditiveActionData.mv_mv_eq_mv` in Singularity/Charts/Letter/Equivariant/Points.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AdditiveActionData.exists_mv_ne
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ2a): under additive action data, the move by the residues of the Gauss tuple moves the class of the inclusion of K, `AdditiveActionData.exists_mv_ne` in Singularity/Charts/Letter/Equivariant/Points.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.henselizationField_mono
       kind: theorem
       status: proved
