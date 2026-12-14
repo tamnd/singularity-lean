@@ -3832,6 +3832,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F24 of the plan for the proof of Statement F. The input InvLevelOfDeckFinite follows from its case j < n, since at j = n the model has quotient coordinates of the kind inv.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.hasSameFibreNorms_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. For a model with the deck properties, two points of the open unit polydisc have the same fibre norms exactly when a deck transformation maps the first to the second. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.hasQuotientCoordinates_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. Over a large field of characteristic p, a model with the deck properties and finitely many deck transformations has quotient coordinates of the kind inv, given by the full stage of the quotient by its deck group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.invLevelOfDeckFiniteLt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. The input InvLevelOfDeckFiniteLt holds: below the last level, a model with the deck properties and finitely many deck transformations over a large field has quotient coordinates of the kind inv. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.invLevelOfDeckFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. The input InvLevelOfDeckFinite holds, from its case j < n and the case j = n. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.compFamily_X_right
       kind: theorem
       status: proved
