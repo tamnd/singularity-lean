@@ -104050,6 +104050,46 @@ status:
       kind: definition
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.0, Gauss families, Singularity/Charts/Letter/GaussFamily.lean). A move system on the point classes of K over k is attached to Gauss families: its graded data, defining fields, graded-trivial subgroup and residue map are the ones of Ω, and its legal moves are classes of transformed embeddings. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.blockConstants
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3a: move chains). The constant series of block j of the block constants α₀: the tuple m ↦ C(α₀(j, m)) of Hahn series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLetterMove
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3a: move chains). One letter of a shape as a move of points: the move letter ((i, b), j) is a transformed embedding of T i in the direction b by the block constants of block j, and the letter inr b is one of T i₀ in the direction b by the constant series of dv. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.IsMoveChain
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3a: move chains). A chain of letter moves from Q to Q prime along a shape, in which every point after Q satisfies a predicate OK. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLetterMove.inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3a: move chains). The inverse letter moves back: a letter move from Q to Q prime gives a move of the inverse letter from Q prime to Q, by reversing the transformed embedding. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.isMoveChain_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3a: move chains). A move chain along l ++ l prime is exactly a chain along l followed by a chain along l prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.IsMoveChain.shapeInv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3a: move chains). The inverse shape runs a move chain backwards, when the first point of the chain satisfies OK. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.IsMoveChain.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3a: move chains). An isometric automorphism that fixes the constant series of the block constants and of dv, and keeps the predicate OK of points, carries move chains to move chains. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.IsMoveChain.induction
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3a: move chains). A property of points kept by every letter move between points satisfying OK is kept along a move chain that starts at such a point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Words.MoveSystem.AdditiveFamily.mv_false_eq_rho_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3a: move chains). For an additive family at (i₀, j₀) of a move system, the backward move of i₀ at a legal tuple c is the additive family at -c j₀. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_isMoveChain_of_isLegalShape
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3a: move chains). In a move system attached to Gauss families T, with a field F containing the block constants and dv legal at every point with residues in F, a shape legal at the class of a point Q with residues in F is run by a move chain from Q through points with residues in F, ending at a point of the class reached by the shape. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Letter.ExtendsEquivariantly
       kind: definition
       status: proved
