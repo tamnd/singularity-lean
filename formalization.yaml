@@ -10448,14 +10448,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.4, the action lift). Proof of ExistsActionLift from the overconvergent evaluation: the generators of the chart ring, the units near 1 and the thresholds of the action give rho, the finite sets for nu lie in the ring of every monomial chart far enough up, and the lift from generator data is an action lift. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.Tower.coe_ne_zero_of_isMonomial
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (route R1, item B4.5a, Henselian maps at test points). A monomial of a regular local chart is not zero. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.Tower.isAdmissiblePoint_testPt
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (route R1, item B4.5a, Henselian maps at test points). A test point, which is a point P of K on chartSub K C'' and sends X_i to P nu times s_i with |s_i| at most 1, is admissible for the small constants. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.eq_of_forall_isPt
       kind: theorem
       status: proved

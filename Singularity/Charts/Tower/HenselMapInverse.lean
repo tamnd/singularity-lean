@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Tower.HenselMapTest
+import Singularity.Charts.Tower.LiftAction
 import Singularity.Charts.Letter.Lipschitz.Action
 
 /-!
@@ -96,9 +97,11 @@ theorem apply_inverse (hC' : IsRegularLocalChart K C') {s₀ : Fin e → HahnSer
       rw [eval₂Hom_C]
       rfl)
   rw [hpar Q hQ s hs]
-  refine eq_of_forall_isPt hC' (coe_ne_zero_of_isMonomial hC' h.mono) hs₀ hF
+  refine eq_of_forall_isPt hC'
+    (fun h0 => IsMonomial.ne_zero hC'.z_ne_zero h.mono (by rw [h0, IntermediateField.coe_zero]))
+    hs₀ hF
     (isHenselFun_apply _) (fun P t hP ht => ?_) hQ
-  have hQ₀ := isAdmissiblePoint_testPt hC' hP ν ht
+  have hQ₀ := isAdmissiblePoint_extendPt hC' (ν := ν) hP ht
   have hT : T (extendPt (restrictPt P C') fun i => P (ν : K) * t i) =
       restrictPt (ℓ.act P t) C :=
     RingHom.ext fun x => h.act P t hP ht x
