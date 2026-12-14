@@ -156,7 +156,7 @@ Not vacuous: `S` must be finite while `Γ` may be infinite, so the conclusion bo
 of an orbit. For `Γ` trivial it holds with one point. -/
 def FiniteOrbitResidues : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
-    {n : ℕ} (t : Fin n → K) (s : ℕ) (hs : s ≤ n), StateFrame k p v t s →
+    {n : ℕ} (t : Fin n → K) (s : ℕ) (hs : s ≤ n), StateFrame k p v t s → s < n →
     ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
       (∀ g, w (η g) = v g) → ∀ Y : LevelData p w η t s hs .top,
         Y.S₀.DeckProperties hs → Y.T.toTangentSetting.OrthonormalPreserved →
@@ -306,7 +306,7 @@ theorem notWoundAtEnd_of_genericOrbitClass (h₂ : FiniteOrbitResidues k p)
       inv_mem' := fun {a} ha => by
         refine ⟨ha.1.symm, ha.2.1.symm, fun m => ?_⟩
         rw [AlgEquiv.aut_inv, AlgEquiv.symm_apply_eq, ha.2.2 m] }
-  obtain ⟨S, hS⟩ := h₂ K v t s hs hfr P w η hη Y hD hO F hW Γ (fun _ hg => hg) c h hc
+  obtain ⟨S, hS⟩ := h₂ K v t s hs hfr hsn P w η hη Y hD hO F hW Γ (fun _ hg => hg) c h hc
   obtain ⟨g, hg, hgT, hfix, hfar⟩ := hgen S
   obtain ⟨x, hxS, hx⟩ := hS g ⟨hg, hgT, hfix⟩
   exact absurd (hfar x hxS) (not_le.2 hx)
