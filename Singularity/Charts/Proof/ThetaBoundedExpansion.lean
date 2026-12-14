@@ -51,9 +51,9 @@ theorem tendsto_laurentSum_of_tendsto_sum {e : ℕ} {s : Fin e → Ω} {b : (Fin
   refine ⟨M.image ι, fun M' hM' => ?_⟩
   have hg : ∀ n ∈ M', n ∉ Set.range ι → powerToLaurent b n * ∏ i, s i ^ n i = 0 := by
     intro n _ hn
-    rw [powerToLaurent, if_neg, zero_mul]
-    intro h
-    exact hn ⟨fun i => (n i).toNat, funext fun i => Int.toNat_of_nonneg (h i)⟩
+    have h : ¬ ∀ i, 0 ≤ n i := fun h =>
+      hn ⟨fun i => (n i).toNat, funext fun i => Int.toNat_of_nonneg (h i)⟩
+    simp [powerToLaurent, h]
   rw [← Finset.sum_preimage ι M' hι.injOn (fun n => powerToLaurent b n * ∏ i, s i ^ n i) hg]
   have hpre : ∑ m ∈ M'.preimage ι hι.injOn, powerToLaurent b (ι m) * ∏ i, s i ^ ι m i =
       ∑ m ∈ M'.preimage ι hι.injOn, b m * ∏ i, s i ^ m i :=
@@ -100,7 +100,7 @@ theorem ChartTowerθ.HasBoundedExpansion.hasLaurentExpansion {L : IntermediateFi
     split_ifs
     · exact hbf _
     · rw [map_zero]
-      exact zero_le _
+      exact zero_le
   · unfold powerToLaurent
     split_ifs
     · exact hcl _ ε hε
