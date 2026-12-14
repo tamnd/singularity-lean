@@ -108742,6 +108742,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2a (weights for the push of a base along a ball): under hypothesis (J) and m < |pi h|^2, the difference q(w_i) - w_i(T) has weight at most m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPushOf.absVal_axis_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-2b (the push does not grow along a kept axis): if m < |pi h|^2, the base does not grow along the kept axis theta and hypothesis (J) holds, the push Q satisfies |Q(coeff_l theta(f))| <= |Q f|. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.map_taylorCoeffIdealLE
       kind: theorem
       status: proved
