@@ -420,6 +420,7 @@ import Singularity.Charts.CorankZeroValues
 import Singularity.Charts.ValuedField
 import Singularity.Charts.ValuedFieldRegular
 import Singularity.Charts.ValuedFieldTransfer
+import Singularity.Charts.ValuedFieldHahn
 import Singularity.Charts.MonomialNewton
 import Singularity.Charts.MonomialOrder
 import Singularity.Charts.MonomialOrderChart
