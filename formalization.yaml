@@ -599,6 +599,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F8: formal inverse function theorem for series with invertible linear part M, MN = NM = 1: inverseLinear N g is a two sided inverse of g for substitution, with zero constant terms.'
+    - name: Singularity.Polydisc.linearCoeffMatrix
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (integral bounds for the formal inverse). The matrix of the linear coefficients of a family f: its entry (a, b) is the coefficient of X_b in f_a.'
+    - name: Singularity.Polydisc.two_le_order_sub_linearSubst_linearCoeffMatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (integral bounds for the formal inverse). A family without constant terms differs from the linear substitution of its linear part by terms of order at least 2.'
+    - name: Singularity.Polydisc.gaussTerm_const
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (integral bounds for the formal inverse). On the polydisc of constant radius c the term of exponent t of f is |f_t| c^|t|.'
+    - name: Singularity.Polydisc.gaussNorm_const_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (integral bounds for the formal inverse). Bounds |f_t| c^|t| <= B for every t give the norm bound B on the polydisc of constant radius c.'
+    - name: Singularity.Polydisc.gaussNorm_le_sq_of_two_le_order
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (integral bounds for the formal inverse). A series with integral coefficients and order at least 2 has norm at most rho^2 on the polydisc of radius rho <= 1.'
+    - name: Singularity.Polydisc.valuation_inv_apply_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (integral bounds for the formal inverse). The entries of the inverse of a square matrix with integral entries and nonzero determinant satisfy |M^-1_ab| |det M| <= 1, by the adjugate formula.'
+    - name: Singularity.Polydisc.hasIntegralCoeffs_sub_linearSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (integral bounds for the formal inverse). A family with integral coefficients minus the linear substitution of its linear part has integral coefficients.'
+    - name: Singularity.Polydisc.exists_integralInverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (integral bounds for the formal inverse). A family f with integral coefficients, constant terms 0 and a linear part of nonzero determinant J has a two sided inverse s for substitution, with constant terms 0 and |s_u| |J|^(2|u|) <= |J| for every exponent u. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.isDomain_gaussRestricted
       kind: theorem
       status: proved
