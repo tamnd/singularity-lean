@@ -117450,6 +117450,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3 (Theorem 7.12, the aux variables of clause (R2)): for r0 in the box of S, U consists of auxiliary variables outside S, c lies in (-N_u, 0) on U, U has at most as many elements as S, and every integer combination of r0 over S is an integer combination of c over U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_logChart_gaussLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3 (Theorem 7.12, the aux variables of clause (R2)): for a map of cube frames q from X_T to X_S, a normalized blowup f0 of X_S along a stable ideal, a point w of the link of X_S whose lift to Y0 has centre y0, v in T minus S and sigma below 1, the lift of the Gauss point of radius sigma over w to the base change of Y0 has a centre over y0, and every log chart of Y0 at y0 for the boundary of X_S gives a log chart there for the boundary of X_T whose monomials include the images of the monomials of the first chart and the germ of t_v. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_ι
       kind: theorem
       status: proved
