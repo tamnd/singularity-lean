@@ -122403,6 +122403,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). If σ fixes k, so does the extension to L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coe_eval₂_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). The value in L(w) of a polynomial over L at w is its value at w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.map_eval₂_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). A ring map of L(w) sends the value of a polynomial at w to its value at the image of w, with coefficients mapped through the restriction to L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_realizeAdjoinVia
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). Item 4: an isometric embedding of L(w) that is the transported realization on L, is P on w, and has the leading terms of P. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsTwistSystem
       kind: definition
       status: proved
