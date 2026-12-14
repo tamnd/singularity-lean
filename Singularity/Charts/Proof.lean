@@ -41,6 +41,7 @@ import Singularity.Charts.Proof.NearLiftPoint
 import Singularity.Charts.Proof.NearLiftNewton
 import Singularity.Charts.Proof.NearLift
 import Singularity.Charts.Proof.PushJacobian
+import Singularity.Charts.Proof.PushCoord
 import Singularity.Charts.Proof.CorankDrop
 import Singularity.Charts.Proof.LMField
 import Singularity.Charts.Proof.CorankZeroTight
