@@ -113,6 +113,7 @@ import Singularity.Frames.CubeRelabel
 import Singularity.Frames.CubeGaussExtension
 import Singularity.Frames.CubeGaussGraded
 import Singularity.Frames.CubeGaussNorm
+import Singularity.Frames.CubeGaussRestrict
 import Singularity.Frames.CubeGaussValuative
 import Singularity.Frames.CubeAuxChart
 import Singularity.Frames.CubeAuxRadii

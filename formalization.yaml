@@ -78942,6 +78942,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, homogeneous centres): if a valuative point w of the link of A is fixed by the torus and its Gauss extension at a log radius in the box is centred on a ring that is the local ring at a point of the normalized blowup of the cube frame along a stable ideal, carried to the function field of the cube frame, then that ring is homogeneous. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.AnPoint.map_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, Gauss extensions under restriction): the image of a point of the analytification under a composite of morphisms of schemes is the image under the second morphism of its image under the first. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.eq_of_seminorm_germ_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, Gauss extensions under restriction): on a separated scheme, two points of the Berkovich space centred in an affine open set are equal if they have the same values on the sections over that open set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.eq_of_isGaussGraded
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, Gauss extensions under restriction): two points of the link of a cube frame lying over the same point of the link of the base, graded in the monomials of the coordinates and with the same norms of the coordinates, are equal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsGaussGraded.restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, Gauss extensions under restriction): the restriction of a graded point of the link along a restriction of cube frames is graded. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.restrictLink_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, Gauss extensions under restriction): the restriction of a Gauss extension along a restriction of cube frames is the Gauss extension with the restricted log radii. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.relabel_germMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, Gauss extensions under restriction): the germ of a monomial of a relabelled cube frame is the germ of the monomial of the original frame with the exponents moved along the bijection of the variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsGaussGraded.relabel
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, Gauss extensions under restriction): a point graded for a cube frame is graded for its relabelling along a bijection of the variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.relabel_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, Gauss extensions under restriction): the Gauss extension of a relabelled cube frame is the Gauss extension of the original frame with the log radii moved along the bijection of the variables. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Ideal.eq_span_singleton_of_map_eq
       kind: theorem
       status: proved
