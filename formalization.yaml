@@ -122091,6 +122091,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ4-b, route Θ). The push form of exists_corank_lt: the parameter is s′/u for a Gauss tuple (u, s′) of radii (r, 1, ..., 1) over L(a) with ρ′ < 1/r ≤ ρ and -log r outside the rational span of the values of L(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.pushPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, route Θ). The push point: the chart tower over the inclusion of H(C′, a), evaluated at the parameter s′ / u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.isGaussTuple_pushParam
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, route Θ). If (u, s′, c) is a Gauss tuple of radii (r, 1, …, 1) over L(a) with r > 0 and 1 < ρ r, then s′ / u is a Gauss tuple of radius 1/r over L(a), and 1/r ≤ ρ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.isBallPoint_pushPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii, route Θ). When |s′_i / u| ≤ ρ, the push point is a ball point of H(C, a) with bound 0 on k, and it fixes the tuple a. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.jacobianDet
       kind: definition
       status: proved
