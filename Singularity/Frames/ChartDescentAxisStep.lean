@@ -53,12 +53,6 @@ private theorem map_subtype_inj {A : Subring L} {F G : PowerSeries A}
   rw [coeff_map, coeff_map] at h'
   exact h'
 
-/-- The coefficients of a product of series over `A` lie in `A`. -/
-private theorem coeff_mul_mem {A : Subring L} {F G : PowerSeries L} (hF : ∀ n, coeff n F ∈ A)
-    (hG : ∀ n, coeff n G ∈ A) (n : ℕ) : coeff n (F * G) ∈ A := by
-  rw [coeff_mul]
-  exact A.sum_mem fun x _ => A.mul_mem (hF x.1) (hG x.2)
-
 /-- A flow `ψ` in one variable that keeps a subring `A`, read as a ring map `A → A⟦X⟧`. -/
 noncomputable def axisFlow (ψ : L →ₐ[k] PowerSeries L) {A : Subring L}
     (hψA : ∀ f ∈ A, ∀ n, coeff n (ψ f) ∈ A) : A →+* PowerSeries A where
@@ -145,7 +139,8 @@ theorem preserves_axisTranslate {χ : L →ₐ[k] PowerSeries L} (hχ0 : ∀ f, 
     rw [hab, map_mul, mul_comm (χ b), mul_assoc, hbH, mul_one]
   intro n
   rw [hf']
-  exact coeff_mul_mem (fun m => hW a a.2 m) (fun m => by rw [coeff_map]; exact (coeff m H).2) n
+  exact powerSeries_coeff_mul_mem (fun m => hW a a.2 m)
+    (fun m => by rw [coeff_map]; exact (coeff m H).2) n
 
 /-- **Snc descends along one axis.** Let `W` be an F-finite Noetherian local subring of a field of
 characteristic `p`, `ψ` a flow in one variable that keeps `W`, and `a ≠ 0` in `W` with `ψ a = a U`
@@ -168,7 +163,7 @@ theorem isSncAt_radical_of_axisTranslate [IsNoetherianRing W.toSubring] {p : ℕ
     have hv : coeff n (ψ ((r : L) * a)) = coeff n (ψ r * U) * a := by
       rw [map_mul ψ, hψU, mul_left_comm, coeff_C_mul, mul_comm]
     refine le_radical (mem_span_singleton'.2 ⟨⟨coeff n (ψ r * U),
-      coeff_mul_mem (hψW r r.2) hU n⟩, Subtype.ext ?_⟩)
+      powerSeries_coeff_mul_mem (hψW r r.2) hU n⟩, Subtype.ext ?_⟩)
     show coeff n (ψ r * U) * (a : L) = ((coeff n (Θ (r * a)) : W.toSubring) : L)
     rw [coeff_axisFlow, MulMemClass.coe_mul, hv]
   set e := LocalSubring.ofPrimeEquiv W.toSubring T

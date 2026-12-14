@@ -32,13 +32,6 @@ private theorem mul_not_mem_maxSet {W : LocalSubring L} {f g : L} (hf : f ∈ W.
   rw [show f * g = ((⟨f, hf⟩ * ⟨g, hg⟩ : W.toSubring) : L) from rfl, coe_mem_maxSet_iff]
   exact fun h => ((maximalIdeal.isMaximal _).isPrime.mem_or_mem h).elim hf' hg'
 
-private theorem exists_mul_eq_one {W : LocalSubring L} {f : L} (hf : f ∈ W.toSubring)
-    (hf' : f ∉ maxSet W) : ∃ v ∈ W.toSubring, f * v = 1 := by
-  rw [show f = ((⟨f, hf⟩ : W.toSubring) : L) from rfl, coe_mem_maxSet_iff, mem_maximalIdeal,
-    mem_nonunits_iff, not_not] at hf'
-  obtain ⟨v, hv⟩ := hf'.exists_right_inv
-  exact ⟨v, v.2, congrArg Subtype.val hv⟩
-
 variable {χ : L →ₐ[k] PowerSeries L} {W : LocalSubring L}
   {hχW : ∀ f ∈ W.toSubring, ∀ n, coeff n (χ f) ∈ W.toSubring}
 
@@ -154,9 +147,10 @@ theorem isSncAt_radical_of_genericTranslate_axes (φ : L →ₐ[k] MvPowerSeries
     · obtain ⟨a, ha, b, hb, hbm, hab⟩ := mem_chain hψ0 hz l x hx
       exact mem_genericTranslate.2 ⟨⟨a, ha⟩, ⟨b, hb⟩, fun h => hbm ((hP _).1 h), hab⟩
     · obtain ⟨a, b, hb, hab⟩ := mem_genericTranslate.1 hx
-      obtain ⟨v, hv, hbv⟩ := exists_mul_eq_one (le_chain hψ0 hz l b.2) fun h => hb ((hP b).2 h)
-      rw [show x = v * a by rw [hab, ← mul_assoc, mul_comm v, hbv, one_mul]]
-      exact mul_mem hv (le_chain hψ0 hz l a.2)
+      obtain ⟨hb0, hbi⟩ := ne_zero_and_inv_mem_of_not_mem_maxSet (le_chain hψ0 hz l b.2)
+        fun h => hb ((hP b).2 h)
+      rw [show x = (b : L)⁻¹ * a by rw [hab, ← mul_assoc, inv_mul_cancel₀ hb0, one_mul]]
+      exact mul_mem hbi (le_chain hψ0 hz l a.2)
   have key : ∀ W : LocalSubring L, (chain hψ0 hz l).1 = W → ∀ hzW : z.toSubring ≤ W.toSubring,
       IsSncAt (span {(⟨a, hzW a.2⟩ : W.toSubring)}).radical → IsSncAt (span {a}).radical := by
     rintro W rfl hzW

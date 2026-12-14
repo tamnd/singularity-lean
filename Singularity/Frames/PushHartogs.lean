@@ -168,19 +168,6 @@ end Perfect
 
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
-/-- Series over a subring `A` are closed under finite products. -/
-private theorem coeff_prod_mem {A : Subring K} {ι : Type*} (s : Finset ι) {F : ι → PowerSeries K}
-    (hF : ∀ i ∈ s, ∀ e, PowerSeries.coeff e (F i) ∈ A) (e : ℕ) :
-    PowerSeries.coeff e (∏ i ∈ s, F i) ∈ A := by
-  classical
-  refine Finset.prod_induction F (fun G => ∀ e, PowerSeries.coeff e G ∈ A) (fun G H hG hH e => ?_)
-    (fun e => ?_) hF e
-  · rw [PowerSeries.coeff_mul]
-    exact A.sum_mem fun x _ => A.mul_mem (hG _) (hH _)
-  · rw [PowerSeries.coeff_one]
-    split_ifs
-    exacts [A.one_mem, A.zero_mem]
-
 /-- **A carried flow maps monomials to unit multiples.** If `β` carries the monomial chart `C` (clause (3b)), then `β b = b U` with `U` over the ring of `C` and `U(0) = 1` for every monomial `b` of `C`. -/
 private theorem exists_eq_mul_of_isPushCarried {v₁ : AbsValue k K} {Cc : Chart k K}
     (hC : IsRegularLocalChart v₁ Cc) {β : K →+* PowerSeries K}
@@ -198,7 +185,7 @@ private theorem exists_eq_mul_of_isPushCarried {v₁ : AbsValue k K} {Cc : Chart
   have hprod0 : ∏ i, Cc.z i ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => hz0 i
   refine hC.exists_flow_eq_mul_of_isMonomial hβ0 hβC.1 hprod0 ⟨∏ i, V i, fun e => ?_, ?_⟩ ?_ hb
   · rw [← hR]
-    exact coeff_prod_mem _ (fun i _ e => by
+    exact powerSeries_coeff_prod_mem _ (fun i _ e => by
       rw [SetLike.mem_coe.symm, hR, PowerSeries.coeff_mk]
       exact hβC.2 i e) e
   · simp only [map_prod]

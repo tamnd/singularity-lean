@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.RingTheory.LocalRing.LocalSubring
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.RingTheory.MvPowerSeries.Substitution
+import Mathlib.RingTheory.PowerSeries.Basic
 
 /-!
 # Flows that preserve a subring
@@ -114,6 +115,17 @@ theorem mul_mem_maxSet {z : LocalSubring K} {a b : K} (ha : a ∈ z.toSubring) (
   obtain ⟨b, hb, rfl⟩ := hb
   exact ⟨⟨a, ha⟩ * b, Ideal.mul_mem_left _ _ hb, rfl⟩
 
+/-- An element of a local subring `z` outside its maximal ideal is nonzero with inverse in `z`. -/
+theorem ne_zero_and_inv_mem_of_not_mem_maxSet {z : LocalSubring K} {b : K} (hb : b ∈ z.toSubring)
+    (hbm : b ∉ maxSet z) : b ≠ 0 ∧ b⁻¹ ∈ z.toSubring := by
+  have hu : IsUnit (⟨b, hb⟩ : z.toSubring) :=
+    IsLocalRing.notMem_maximalIdeal.1 fun h => hbm ⟨_, h, rfl⟩
+  obtain ⟨c, hc⟩ := isUnit_iff_exists_inv.1 hu
+  have hc' : b * c = 1 := congrArg Subtype.val hc
+  refine ⟨left_ne_zero_of_mul_eq_one hc', ?_⟩
+  rw [← eq_inv_of_mul_eq_one_right hc']
+  exact c.2
+
 /-- A series over `z` times a series over the maximal ideal of `z` is a series over that ideal. -/
 theorem coeff_mul_mem_maxSet {z : LocalSubring K} {F G : MvPowerSeries σ K}
     (hF : ∀ d, coeff d F ∈ z.toSubring) (hG : ∀ d, coeff d G ∈ maxSet z) (d : σ →₀ ℕ) :
@@ -122,6 +134,24 @@ theorem coeff_mul_mem_maxSet {z : LocalSubring K} {F G : MvPowerSeries σ K}
   rw [coeff_mul]
   exact Finset.sum_induction _ (· ∈ maxSet z) (fun _ _ => add_mem_maxSet) (zero_mem_maxSet z)
     fun p _ => mul_mem_maxSet (hF p.1) (hG p.2)
+
+/-- A product of power series over a subring `A` is a series over `A`. -/
+theorem powerSeries_coeff_mul_mem {A : Subring K} {F G : PowerSeries K}
+    (hF : ∀ n, PowerSeries.coeff n F ∈ A) (hG : ∀ n, PowerSeries.coeff n G ∈ A) (n : ℕ) :
+    PowerSeries.coeff n (F * G) ∈ A := by
+  rw [PowerSeries.coeff_mul]
+  exact A.sum_mem fun x _ => A.mul_mem (hF x.1) (hG x.2)
+
+/-- A finite product of power series over a subring `A` is a series over `A`. -/
+theorem powerSeries_coeff_prod_mem {A : Subring K} {ι : Type*} (s : Finset ι)
+    {F : ι → PowerSeries K} (hF : ∀ i ∈ s, ∀ n, PowerSeries.coeff n (F i) ∈ A) (n : ℕ) :
+    PowerSeries.coeff n (∏ i ∈ s, F i) ∈ A := by
+  classical
+  refine Finset.prod_induction F (fun G => ∀ n, PowerSeries.coeff n G ∈ A)
+    (fun G H hG hH => powerSeries_coeff_mul_mem hG hH) (fun n => ?_) hF n
+  rw [PowerSeries.coeff_one]
+  split_ifs
+  exacts [A.one_mem, A.zero_mem]
 
 /-- The flow `τ` rescaled by `c`: `f ↦ τ f (c X)`. -/
 noncomputable def rescaleFlow (c : K) (τ : K →ₐ[k] MvPowerSeries σ K) : K →ₐ[k] MvPowerSeries σ K :=
