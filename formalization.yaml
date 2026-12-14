@@ -119407,6 +119407,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If the letters keep |Q| on k[R, a] for the ring R of a monomial chart of K, then the conjugate Q ∘ g_t ∘ Q⁻¹ is an isometric embedding of Q(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.closure_chart_le_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The generators k[R_C, a] of the chart ring of a chart C of L lie in L(a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.closure_chart_le_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The generators k[R_C, a] of the chart ring lie in the valuation ring when |a_i| ≤ 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.Qf_mem_henselizationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push point maps the henselized chart ring H(C, a) of the tower into the henselization of Q(K(a)), since it is a local contraction that sends the generators into Q(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.letterPush_mem_henselizationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If the letters map the ring R of a monomial chart of K into H(C, a), then the push point after a letter maps k[R, a] into the henselization of Q(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.push_letter_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If the letters map the ring of a monomial chart of K into H(C, a), then Q(g_t x) lies in the henselization of Q(K(a)) for every x in K(a). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.outerTuple
       kind: definition
       status: proved
