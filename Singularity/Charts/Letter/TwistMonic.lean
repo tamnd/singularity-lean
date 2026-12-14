@@ -5,7 +5,9 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Charts.Letter.Rescale
 import Singularity.Charts.Letter.TwistQuotient
 import Singularity.Charts.Proof.HenselFunSeriesAdm
+import Singularity.Charts.Tower.LiftInputs
 import Singularity.Charts.Tower.MonicRelation
+import Singularity.Charts.Tower.PointContraction
 
 /-!
 # Word functions on the twist quotient
@@ -25,6 +27,9 @@ contains `ν`, at each zero `z` of the twist system with `|φ ν · z_l| ≤ 1` 
 * `Letter.exists_absVal_twistWord_le`: there is `ρb < 1` such that for each `ν` with
   `ρb < |ν|`, over each normal subring `R` of the closed unit ball that contains `R₀`, `ν` and a
   finite set `S`, the word function at a zero of the twist system is at most `|φ (ϖ x i)|`.
+* `Letter.absVal_twistWord_le_of_productChart`: the same bound over the ring of the product chart
+  of a monomial chart `C'` and a Gauss tuple `a`, at a centred point `π`, when `ϖ` and `ν` are
+  adapted monomials of `C'`: the word is at most `|ϖ| |π (x i)|` at `|z_l| ≤ 1 / |ν|`.
 
 This is part of item RC-monic of block B4 of route R1 for Statement C (issue #1435).
 -/
@@ -309,5 +314,92 @@ theorem exists_absVal_twistWord_le (hF1 : FiniteFreeCharpoly κ)
           (P := P.comp (Subring.inclusion hR₀)) (fun r => hP _) hs)) hcf' (g i) (hgw i) χ hχ
   exact absVal_twistWord_le_of_rel hp0 (Subring.inclusion h₀) (wd i) c ⟨ν, hν⟩ (ϖ * x i) (hf' i)
     (g i) (hgw i) hrel φ hφν z hz (isAdmissiblePoint_evalPt_of_le hφ hφ' hzl)
+
+section ProductChart
+
+set_option hygiene false in
+local notation "𝕃" => adjoinTuple K a
+
+set_option hygiene false in
+local notation "ℛ" => Tower.chartSub (adjoinTuple K a) (Monomialization.productChart C' a)
+
+/-- **The bound of a word function at a centred point of a product chart.** Take `L = K(a)` for a
+Gauss tuple `a` of radius `1` over `K`, and the word functions `wd i` of
+`exists_absVal_twistWord_le` over `R₀ ⊆ L`. There is `ρb < 1` such that for each `ν` with
+`ρb < |ν|` there is a finite set `S` of the closed unit ball with this property. Let `C'` be a
+monomial chart of `K` such that the ring `R` of the product chart of `C'` and `a` contains `R₀`,
+`ν` and `S`, and `ϖ` and `ν` are adapted monomials of `C'`. For Henselian functions `g i` of
+`TwistQuot p c ν` over `R` equal to the words wherever `χ (C ν) ≠ 0`, at each centred point `π`
+of the product chart, read on `R` as `φ`, and each zero `z` of the twist system over `φ` with
+`|z_l| ≤ 1 / |ν|` for the parameters, `|wd i φ z| ≤ |ϖ| |φ (x i)|`. -/
+theorem absVal_twistWord_le_of_productChart (hF1 : FiniteFreeCharpoly κ)
+    (hO3 : OverconvergentEvaluation κ) [IsAlgClosed Ω] {K : IntermediateField k Ω} {N : ℕ}
+    {a : Fin N → Ω} (ha : IsGaussTuple K a fun _ => 1) {R₀ : Subring 𝕃}
+    (hR₀ : R₀ ≤ Valuation.integer (Valuation.comap (algebraMap 𝕃 Ω) absVal)) (hp : 1 < p)
+    (c : Fin e → Fin e ⊕ Fin e → Fin (D + 1) → R₀)
+    (htop : ∀ i j, c i (Sum.inr j) (Fin.last D) = if i = j then 1 else 0) {ι : Type*}
+    [Fintype ι] (wd : ι → (R₀ →+* Ω) → (Fin e ⊕ Fin e → Ω) → Ω)
+    (hg₀ : ∀ i, ∃ b, IsHenselFun
+      ((ballCIdeal R₀ e).map (algebraMap (MvPolynomial (Fin e) _) (TwistQuot p c 1)))
+      (twistQuotWord p (RingHom.id R₀) (wd i) c 1) b)
+    (x : ι → R₀) (hx : ∀ i, x i ≠ 0) (ϖ : R₀) {ϑ : ℝ≥0} (hϑ : ϑ < absVal ((ϖ : 𝕃) : Ω))
+    (hL : ∃ r : 𝕃, r ≠ 0 ∧ absVal (r : Ω) < 1) {s₀ : Fin e → Ω} (hs₀ : IsGaussTuple 𝕃 s₀ 1)
+    (hfib : ∀ (i : ι) (χ : TwistQuot p c 1 →+* Ω),
+      χ.comp (algebraMap (MvPolynomial (Fin e) _) _) =
+          evalPt ((algebraMap 𝕃 Ω).comp R₀.subtype) s₀ →
+        absVal (twistQuotWord p (RingHom.id R₀) (wd i) c 1 χ) ≤ ϑ * absVal ((x i : 𝕃) : Ω)) :
+    ∃ ρb : ℝ≥0, ρb < 1 ∧ ∀ ν : Valuation.integer (Valuation.comap (algebraMap 𝕃 Ω) absVal),
+      ρb < absVal ((ν : 𝕃) : Ω) → ∃ S : Finset 𝕃, (∀ y ∈ S, absVal (y : Ω) ≤ 1) ∧
+      ∀ (C' : Chart k κ) (hC' : IsMonomialChart K C') (h₀ : R₀ ≤ ℛ) (hν : (ν : 𝕃) ∈ ℛ),
+        (↑S : Set 𝕃) ⊆ ℛ → IsAdapted C' ((ϖ : 𝕃) : Ω) → IsAdapted C' ((ν : 𝕃) : Ω) →
+        ∀ g : ι → (TwistQuot p (fun b j d => Subring.inclusion h₀ (c b j d)) ⟨ν, hν⟩ →+* Ω) → Ω,
+        (∀ i, ∃ b, IsHenselFun ((ballCIdeal ℛ e).map (algebraMap (MvPolynomial (Fin e) ℛ)
+            (TwistQuot p (fun b j d => Subring.inclusion h₀ (c b j d)) ⟨ν, hν⟩))) (g i) b) →
+        (∀ i χ, χ (algebraMap (MvPolynomial (Fin e) ℛ) _ (C ⟨ν, hν⟩)) ≠ 0 →
+          g i χ = twistQuotWord p (Subring.inclusion h₀) (wd i)
+            (fun b j d => Subring.inclusion h₀ (c b j d)) ⟨ν, hν⟩ χ) →
+        ∀ π : Tower.ChartPt C' a, Tower.IsCentredPt (Tower.ptTuple hC'.toIsRegularLocalChart a) π →
+        ∀ φ : ℛ →+* Ω, (∀ r : ℛ, φ r = π ⟨((r : 𝕃) : Ω), Tower.mem_chartSub.mp r.2⟩) →
+        ∀ z : Fin e ⊕ Fin e → Ω,
+          (∀ i, eval z (twistPoly p (fun b j d => φ (Subring.inclusion h₀ (c b j d))) i) = 0) →
+          (∀ l, absVal (z (Sum.inl l)) ≤ 1 / absVal ((ν : 𝕃) : Ω)) →
+          ∀ i, absVal (wd i (φ.comp (Subring.inclusion h₀)) z) ≤
+            absVal ((ϖ : 𝕃) : Ω) * absVal (φ (Subring.inclusion h₀ (x i))) := by
+  obtain ⟨ρb, hρb, hmain⟩ :=
+    exists_absVal_twistWord_le hF1 hO3 hR₀ hp c htop wd hg₀ x hx ϖ hϑ hL hs₀ hfib
+  refine ⟨ρb, hρb, fun ν hν' => ?_⟩
+  obtain ⟨S, hS, hSR⟩ := hmain ν hν'
+  refine ⟨S, hS, fun C' hC' h₀ hν hSC hϖ hνa g hg hgw π hπ φ hφπ z hz hzl i => ?_⟩
+  have hD := (Monomialization.isMonomialChart_productChart hC' ha).toIsRegularLocalChart
+  have := Tower.isIntegrallyClosed_chartSub hD
+  have hle : ∀ r : ℛ, absVal ((r : 𝕃) : Ω) ≤ 1 := Tower.absVal_le_one_of_mem_chartSub hD
+  -- A centred point keeps the absolute value of an adapted monomial of `C'` in `R`.
+  have hiso : ∀ r : ℛ, IsAdapted C' ((r : 𝕃) : Ω) → absVal (φ r) = absVal ((r : 𝕃) : Ω) :=
+    fun r hr => by
+      rw [hφπ]
+      exact Tower.IsCentredPt.absVal_map_of_isMonomial hC'.toIsRegularLocalChart hπ
+        (hr.2.1 (hle r)) hr.1
+  have hνφ := hiso ⟨ν, hν⟩ hνa
+  -- `|ν| > ρb ≥ 0`, so `ν ≠ 0` and the bound `1 / |ν|` is not the junk value.
+  have hν0 : absVal ((ν : 𝕃) : Ω) ≠ 0 := ((zero_le : (0 : ℝ≥0) ≤ ρb).trans_lt hν').ne'
+  have hφν : φ ⟨ν, hν⟩ ≠ 0 := fun h => hν0 (by rw [← hνφ, h, Valuation.map_zero])
+  have hzl' : ∀ l, absVal (φ ⟨ν, hν⟩ * z (Sum.inl l)) ≤ 1 := fun l => by
+    rw [Valuation.map_mul, hνφ]
+    calc absVal ((ν : 𝕃) : Ω) * absVal (z (Sum.inl l))
+        ≤ absVal ((ν : 𝕃) : Ω) * (1 / absVal ((ν : 𝕃) : Ω)) := by gcongr; exact hzl l
+      _ = 1 := mul_one_div_cancel hν0
+  calc absVal (wd i (φ.comp (Subring.inclusion h₀)) z)
+      ≤ absVal (φ (Subring.inclusion h₀ (ϖ * x i))) :=
+        hSR _ (fun r hr => hle ⟨r, hr⟩) h₀ hν hSC g hg hgw φ (fun r => by
+          rw [hφπ]
+          exact hπ.1 _ (hle r)) (fun r hr => by
+          rw [hφπ]
+          exact hπ.2.1 _ hr) hφν z hz hzl' i
+    _ = absVal ((ϖ : 𝕃) : Ω) * absVal (φ (Subring.inclusion h₀ (x i))) := by
+      rw [(Subring.inclusion h₀).map_mul, φ.map_mul, Valuation.map_mul,
+        hiso (Subring.inclusion h₀ ϖ) hϖ]
+      rfl
+
+end ProductChart
 
 end Singularity.Charts.Letter
