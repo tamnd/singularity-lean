@@ -221,6 +221,7 @@ import Singularity.Frames.OneBlowupGlue
 import Singularity.Frames.ToricModel
 import Singularity.Frames.Toric
 import Singularity.Frames.Hartogs
+import Singularity.Frames.Bridge
 import Singularity.Link.Gauss
 import Singularity.Link.GaussRestricted
 import Singularity.Scheme.StalkIdeal
