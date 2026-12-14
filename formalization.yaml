@@ -126219,6 +126219,10 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2): the stabilizer of a graded class over k fixes its defining field (axiom res_fix), `res_fix` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.defField_fin
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-2b): for K essentially of finite type over k, the defining field of a graded class over k has finite rank in the algebraic matroid of κ over k (axiom defField_fin), from Abhyankar''s inequality, `defField_fin` in Singularity/Charts/Letter/System/Grade.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.Gp
       kind: definition
       status: proved
