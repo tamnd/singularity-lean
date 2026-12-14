@@ -619,6 +619,7 @@ import Singularity.Frames.CubeCriterionBCube
 import Singularity.Frames.DirectionData
 import Singularity.Frames.TaylorAxis
 import Singularity.Frames.DirectionConclusion
+import Singularity.Frames.PushDirection
 import Singularity.Frames.CubeGaussValuative
 import Singularity.Frames.CubeGaussValue
 import Singularity.Frames.CubeGaussContinuity

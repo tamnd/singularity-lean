@@ -125139,6 +125139,42 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The direction conclusion holds for the direction data D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.pushWindow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G20), the direction conclusion by one push: the window W = min(h^5/(4 D^2), h^2/(4 D^3)) of one push. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.pushCap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G20), the direction conclusion by one push: the cap 4 D^2 m/h^2 of a push at radius m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.pushWindow_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G20), the direction conclusion by one push: for m = W/2 and 0 < h at most 1 and D at least 1, 0 < m < h^2, 0 < cap < h^3, D cap at most 1, and 2m/h^2 is below the cap. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.DirectionData.Radii
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G20), the direction conclusion by one push: the hand-offs from the radii to the descent, properties of a number s of new variables, radii c, a map l and a visible set F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.DirectionData.RadiiClauses
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G20), the direction conclusion by one push: the clauses on the radii that the assembly reads, 0 < c at most the cap, F the directions with radius below the cap, and (D1). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.DirectionData.HasConclusionCharts
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G20), the direction conclusion by one push: the chart clause of the direction conclusion for given s, c, l and F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.DirectionData.PushRadiiStep
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G20), the direction conclusion by one push: named hypothesis for steps G8 to G13, radii with the clauses for the cap of the push at m and the hand-off V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.DirectionData.PushDescentStep
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G20), the direction conclusion by one push: named hypothesis for steps G14 to G19, radii with the clauses and the hand-off V give the chart clause; only used for a given V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.DirectionData.isDirectionConclusion_of_push
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G20), the direction conclusion by one push: if 0 < h at most 1 and at m = W/2 the radii step and the descent step hold with a common hand-off V, the direction conclusion holds. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.isNoetherianRing_integralClosure_of_universallyFiniteNormalization
       kind: theorem
       status: proved
