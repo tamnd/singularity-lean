@@ -254,6 +254,7 @@ import Singularity.Charts.Proof.ThetaBallExists
 import Singularity.Charts.Proof.FlowRescale
 import Singularity.Charts.Proof.ThetaBallLeave
 import Singularity.Charts.Proof.Words
+import Singularity.Charts.Proof.CloseScale
 
 /-!
 # The proof of Statement C
@@ -500,4 +501,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.FlowRescale`: rescaling flow translates (item E1-Da, rescale and transfer, of Statement C). For `w ∈ S` a flow translate at the scale `v w` and the parameter `c` is a flow translate at the scale `v` and the parameter `π(w) c`, and conversely when the scaled coefficients at the scale `v` are integral; integral scaled coefficients stay integral at the scale `v w`. So for `|c| < |π(w)|` a translate at the unit parameter `c / π(w)` gives one at the parameter `c`.
 * `Singularity.Charts.Proof.ThetaBallLeave`: visible flow translates of ball points leave the ball (item E1-Da β2 of Statement C). If the scaled coefficients of positive degree of `f` have absolute value less than `1`, every flow translate at `|c| ≤ 1` moves `f` by less than `1`. If one has absolute value `1`, the translates at unit parameters `c` move `f` by exactly `1` unless the residue of `c` is a root of the residue polynomial `Σ res(v^e coeff_e α(f)) X^e`, since a ball point keeps residues.
 * `Singularity.Charts.Proof.Words`: words of moves (item Θ2e). Move systems, the abstract frame of the moves on classes of points, with legal tuples of parameters that are generic over the defining field of a class, words and shapes of moves, and the homogeneous action of the stabilizer of a class on the algebraic matroid.
+* `Singularity.Charts.Proof.CloseScale`: close pairs of embeddings and the close scale of a chart (route R1, B5 adapters 2 and 5). If an isometric embedding `P` and an embedding `Q` differ by at most `c < 1` on a set `S` of elements of absolute value at most `1`, they differ by at most `c` on the local ring of `k[S]` (`Charts.Bridge.absVal_sub_le_of_mem_localRing_adjoin₂`), so a pointwise bound below `1` on the ring of a regular local chart is uniform (`Charts.Bridge.exists_uniform_of_forall_lt_ring`). With local monomialization every `θ < logJacInf L C ^ 4` is a close scale of `C` (`Charts.Bridge.isCloseScale_of_lt_logJacInf`).
 -/
