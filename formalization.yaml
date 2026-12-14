@@ -102813,7 +102813,23 @@ status:
     - name: Singularity.Charts.Letter.exists_subring_specialization
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (R1 block B3.3, step (8) of the existence of additive covers): finitely many elements y of a perfect field of characteristic p, algebraically independent over K, specialize to a point y2 over an infinite field k by a ring homomorphism on a subring R that fixes K, is defined at finitely many given elements with a p-power in K(y), whose elements all have a p-power in K(y), and whose values all have a p-power in K, `exists_subring_specialization` in Singularity/Charts/Letter/Additive/KPointSpecialize.lean. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Statement C, issue #1435 (R1 block B3.3, step (8) of the existence of additive covers): elements y of a perfect field of characteristic p, algebraically independent over K, specialize to a point y2 over an infinite field k by a ring homomorphism on a subring R that fixes K, is defined at finitely many given elements with a p-power in K(y), whose elements all have a p-power in K(y), and whose values all have a p-power in K, `exists_subring_specialization` in Singularity/Charts/Letter/Additive/KPointSpecialize.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsWordFamily.valueWord_one_map_add
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, step (10) of the existence of additive covers): the value word at a family where u does not vanish is additive, `IsWordFamily.valueWord_one_map_add` in Singularity/Charts/Letter/Additive/CoverValueWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.dim_genericValuesSubgroup
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, step (10) of the existence of additive covers): given the frame length conjuncts of `exists_frameLength`, the generic values subgroup has dimension the frame length e, `dim_genericValuesSubgroup` in Singularity/Charts/Letter/Additive/CoverValueWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.range_valueWord_eq_genericValuesSubgroup
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, step (10) of the existence of additive covers): at a family with entries in L where u does not vanish, if h at a generic family is parametrized by the value word through nonzero additive polynomials, the range of the value word is the generic values subgroup, `range_valueWord_eq_genericValuesSubgroup` in Singularity/Charts/Letter/Additive/CoverValueWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isAlgebraic_of_valueWord_eq_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, step (10) of the existence of additive covers): at a family of m tuples with entries in L where u does not vanish, if the value words generate a subgroup of dimension at least m, every vector in the kernel of the value word has entries algebraic over L, `isAlgebraic_of_valueWord_eq_one` in Singularity/Charts/Letter/Additive/CoverValueWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.smul_mem_identityComponent_coverGraph
       kind: theorem
       status: proved
