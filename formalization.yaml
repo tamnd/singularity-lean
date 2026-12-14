@@ -117290,6 +117290,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the Gauss extension of a valuative point with log radii in the box is valuative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.auxPartner
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3 (Theorem 7.12, the aux variables of clause (R2)): the fresh auxiliary partner u_v of a variable v, aux (N + 2n) 1 for cube n and aux (N + 2j + 1) (e + 1) for aux j e, with N above every aux index of S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.auxRadii
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3 (Theorem 7.12, the aux variables of clause (R2)): the set U of the partners of the variables of S, with log radius c of the partner of v equal to r0 v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.auxRadii_snd_auxPartner
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3 (Theorem 7.12, the aux variables of clause (R2)): the log radius of the partner of v is r0 v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.mem_auxRadii_fst
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3 (Theorem 7.12, the aux variables of clause (R2)): the elements of U are the partners of the elements of S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.auxRadii_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3 (Theorem 7.12, the aux variables of clause (R2)): for r0 in the box of S, U consists of auxiliary variables outside S, c lies in (-N_u, 0) on U, U has at most as many elements as S, and every integer combination of r0 over S is an integer combination of c over U. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_ι
       kind: theorem
       status: proved
