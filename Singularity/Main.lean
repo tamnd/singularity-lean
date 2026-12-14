@@ -534,6 +534,7 @@ import Singularity.Frames.CubeCentreContinuity
 import Singularity.Frames.CubeCentreGenerators
 import Singularity.Frames.CubeCentreLabel
 import Singularity.Frames.GradedMinimalPrime
+import Singularity.Frames.CubeHomogeneousChart
 import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
 import Singularity.Frames.InvariantGraded
@@ -618,6 +619,7 @@ import Singularity.Frames.CubeGaussValuative
 import Singularity.Frames.CubeGaussValue
 import Singularity.Frames.CubeGaussContinuity
 import Singularity.Frames.GaussExtFlowFixed
+import Singularity.Frames.GaussExtTorusFixed
 import Singularity.Frames.GaussExtTranslationFixed
 import Singularity.Frames.GaussFixed
 import Singularity.Frames.NormalizedChartNoetherian
@@ -630,6 +632,7 @@ import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.TriangularResidue
 import Singularity.Frames.BallTubeUnit
+import Singularity.Frames.BallTubeVisibleWitness
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.StableLogResolution
 import Singularity.Frames.StableLogLocus
@@ -656,6 +659,7 @@ import Singularity.Frames.CubeUnitBall
 import Singularity.Frames.BallRatio
 import Singularity.Frames.RegionCoordMonomial
 import Singularity.Frames.BallSupAttain
+import Singularity.Frames.BallTubeRatio
 import Singularity.Frames.ChartDescent
 
 /-!

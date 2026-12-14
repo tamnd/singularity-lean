@@ -24,6 +24,7 @@ import Singularity.Charts.Proof.BallPush
 import Singularity.Charts.Proof.BallLawCoeff
 import Singularity.Charts.Proof.BallLawFamily
 import Singularity.Charts.Proof.BallRecentre
+import Singularity.Charts.Proof.BallAxisCommute
 import Singularity.Charts.Proof.FormalFlow
 import Singularity.Charts.Proof.FormalFlowExtension
 import Singularity.Charts.Proof.HenselRoots
@@ -38,11 +39,13 @@ import Singularity.Charts.Proof.NearLiftBound
 import Singularity.Charts.Proof.NearLiftPoint
 import Singularity.Charts.Proof.NearLiftNewton
 import Singularity.Charts.Proof.NearLift
+import Singularity.Charts.Proof.PushJacobian
 import Singularity.Charts.Proof.CorankDrop
 import Singularity.Charts.Proof.LMField
 import Singularity.Charts.Proof.CorankZeroTight
 import Singularity.Charts.Proof.PolynomialPush
 import Singularity.Charts.Proof.LogJacBound
+import Singularity.Charts.Proof.LogDualBound
 import Singularity.Charts.Proof.PolynomialReduction
 import Singularity.Charts.Proof.TranslationPoint
 import Singularity.Charts.Proof.ConclusionCorank
@@ -255,6 +258,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.BallLawCoeff`: the coefficients of the law of a ball. The law is a polynomial with integer coefficients and no constant term, so the coefficients of a series at the law are finite integer combinations of its coefficients, and the coefficients of `q(f)` for `f ∈ R` are fractions whose denominators a power of `h` clears.
 * `Singularity.Charts.Proof.BallLawFamily`: the family of the push of a push. One small family on triples of multi-indices, built from the integer coefficients of the powers of the law, sums along one index to the terms of the push at the law and along the other to the terms of the push of the push.
 * `Singularity.Charts.Proof.BallRecentre`: the push of a push. On a separable chart, the push of the push `Q` of `π` along a coordinate ball at `X`, taken at `X′`, is the push of `π` at the law `X_i + X′_i + [ε_i] X_i X′_i`, when `|π| ≤ 1`, the tuples are small and `Q(h) ≠ 0`.
+* `Singularity.Charts.Proof.BallAxisCommute`: a ball and an axis commute up to a change of variables. On a separable chart, a coordinate ball `q` applied to the coefficients of an axis `θ` with `θ(ξ_i) = ξ_i + λ_i w_i` is `θ` applied after `q` followed by `T ↦ T` and `X_i ↦ Y_i = (X_i + (1 + [ε_i] X_i) q(w_i) - w_i(T)) / (1 + [ε_i] w_i(T))`.
 * `Singularity.Charts.Proof.CorankStep`: the corank step `Charts.PushStep` as a named hypothesis, the induction on the corank from it, its split into existence of pushes and descent, and the perfect and F-finite forms of Statement C from positive radii, corank `0` and the step.
 * `Singularity.Charts.Proof.Push`: the push of move 3 (`K₀' = Q(K₀) ⊆ K(u)`) and the Hensel push (`Q(K₀) ⊆ K(u)^h`) with hypothesis (H1) for them, the corank of a configuration as `cork(K₀)`, and the corank step `Charts.PushStepK₀` in the form of the book, through Hensel pushes, which gives `Charts.PushStep`.
 * `Singularity.Charts.Proof.CorankZeroStable`: the fourth step of the corank `0` case. For a monomial chart with `c = 0`, a Gauss tuple of radius `1` and finitely many isometric automorphisms that fix `k` and preserve the henselization of `L(a)`, a toric refinement of the chart at which all of them are stable.
@@ -278,6 +282,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.CorankDrop`: the corank drop of Section 21.3, Part 6. A formal flow with a polynomial model whose radius is below its cap and which is not tight at its radius pushes `L`, along a Gauss element of a suitable radius just above the radius of the flow, to a field of smaller corank.
 * `Singularity.Charts.Proof.LMField`: the field `K = K₀(T)` of a datum or of a configuration has local monomialization when the allowed automorphisms are isometric, since the torus flows make `T` a Gauss tuple over `K₀` and local monomialization ascends along Gauss extensions.
 * `Singularity.Charts.Proof.LogJacBound`: a regular local chart `σ` of a full field with local monomialization has a uniform bound `ε ∈ (0, 1]` with `ε ≤ |logJac(σ, C')|` for monomial charts `C'` that dominate `σ` and have any given finite set among their adapted monomials, since logarithmic Jacobian matrices compose.
+* `Singularity.Charts.Proof.LogDualBound`: a bound on the log-dual derivations `d_l = n_l ∂_l` of a regular local chart `C`. If `ε` bounds from below the log Jacobians of `C` against the monomial charts that dominate `C` and adapt a given `h`, then `|d_l h| ε ≤ |h|`, and with local monomialization the chart constant `logJacInf L C` is such a bound.
 * `Singularity.Charts.Proof.TranslationPoint`: the coefficients of a coordinate translation along a coordinate of a regular local chart preserve the ring `R` of the chart (Hensel lifting), and each `b` with `|b| < 1` gives the `k`-algebra map `Q_b : R → Ω`, `Q_b(f) = Σ_e coeff_e α(f) b^e`, which moves `f` by at most `|b|`, moves the coordinates by at most `|b|` times their normalizers, and bounds each term when `b` is a Gauss element.
 * `Singularity.Charts.Proof.RadiusPositive`: the translations of data have positive radius (Question 21.3.1 for Statement C). The point `Q_b` of a coordinate translation at a Gauss element of radius `s < ε^2` lifts to the field with `|Q_b f - f| ε ≤ s |f|`, so the Gauss bound makes the translation norm-nonincreasing at `s`. So `Charts.TranslationsHavePositiveRadius` holds for every class of isometric flows.
 * `Singularity.Charts.Proof.CorankZeroTight`: tightness in corank `0`. In a configuration of corank `0` with polynomial models, each formal flow has radius equal to its cap or is tight at its radius, by the corank drop, so with the base integrality the corank `0` case holds outright.

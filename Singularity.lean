@@ -81,6 +81,7 @@ import Singularity.Frames.CubeCentreContinuity
 import Singularity.Frames.CubeCentreGenerators
 import Singularity.Frames.CubeCentreLabel
 import Singularity.Frames.GradedMinimalPrime
+import Singularity.Frames.CubeHomogeneousChart
 import Singularity.Frames.DirectionData
 import Singularity.Frames.TaylorAxis
 import Singularity.Frames.DirectionConclusion
@@ -1566,6 +1567,7 @@ import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.TriangularResidue
 import Singularity.Frames.BallTubeUnit
+import Singularity.Frames.BallTubeVisibleWitness
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.CodimWitnessIntegral
 import Singularity.Frames.TorusStalk
@@ -1584,3 +1586,4 @@ import Singularity.Frames.BallRatio
 import Singularity.Frames.RegionCoordMonomial
 import Singularity.Frames.BallSupAttain
 import Singularity.Frames.ChartDescent
+import Singularity.Frames.BallTubeRatio
