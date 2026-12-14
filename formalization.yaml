@@ -118507,6 +118507,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 B5 adapter 2, strict normalization). Strict normalization for every parameter pair: if every letter maps L into the henselization of L(a), a is a Gauss tuple of radius 1 over L, and the action moves every non-zero value by less than its absolute value on the closed unit polydisc, then a letter moving P to P1 and the action at P to P'' makes P'' strictly near the action at P1, whatever the twist system. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.absVal_sub_le_of_mem_localRing_adjoin₂
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 B5 adapters 2 and 5, close pairs). If |s| <= 1 on a set S inside K, the k-embedding P of K is isometric and the k-embedding Q of K stays within c < 1 of P on S, then Q stays within c of P on the local ring of k[S]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.exists_uniform_of_forall_lt_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 B5 adapters 2 and 5, close pairs). If an isometric k-embedding P and a k-embedding Q of L differ by less than 1 at each element of the ring of a regular local chart C of L, then one bound below 1 holds on the whole ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.isCloseScale_of_lt_logJacInf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 B5 adapters 2 and 5, close pairs). With local monomialization, every theta below logJacInf L C to the fourth power is a close scale of a regular local chart C of L, with epsilon equal to logJacInf L C. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_aeval_div_of_mem_adjoinTuple
       kind: theorem
       status: proved
