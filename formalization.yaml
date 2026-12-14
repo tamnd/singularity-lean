@@ -10604,6 +10604,22 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). Statement: the chart tower with extra letters over a monomial chart with its eventual clauses. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ExistsTowerOverChart
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.9, stable tower). The tower over a monomial chart: for a pushed-action record there are a bottom chart with monomial denominators over an affine model and a radius ceiling, and then for every admissible radius a tower record over that chart with the action of the record, the extra letter radius, the adapted elements and the floor. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.fixes_of_heq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.9, stable tower). The fixing clause of a pair of point actions passes to another pair with an equal number of parameters that agrees with it up to that equality. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ExistsStableTower
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.9, stable tower). The stable tower: for the data of the equivariant flow letter with extra letters, an affine model, finite sets to be adapted, a radius cap and a floor there are a bottom chart and a radius, and then for every finite set a tower record whose action and inverse fix every element that every family multiplies by a parameter and the distinguished family fixes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.existsStableTower_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.9, stable tower). The stable tower from the pushed-action record, dense values and the tower over a chart, with the radius of the extra letters chosen below both the cap and the ceiling. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
