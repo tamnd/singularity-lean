@@ -102905,7 +102905,7 @@ status:
     - name: Singularity.Charts.Letter.ExistsAdditiveCover
       kind: statement
       status: open
-      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): existence of an additive cover given by a value word at tuples with entries in `k`. This is a definition of a proposition, proved in a later file of the block, `ExistsAdditiveCover` in Singularity/Charts/Letter/Additive/Defs.lean.'
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): existence of an additive cover given by a value word at tuples with entries in `k`. This is a definition of a proposition, `ExistsAdditiveCover` in Singularity/Charts/Letter/Additive/Defs.lean. Proved as Singularity.Charts.Letter.existsAdditiveCover (Singularity/Charts/Letter/Additive/AdditiveCover.lean).'
     - name: Singularity.Charts.Letter.ComponentOfCoverGraphZeroLocus
       kind: statement
       status: proved
@@ -103118,6 +103118,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.3, step (10) of the existence of additive covers): at a family of m tuples with entries in L where u does not vanish, if the value words generate a subgroup of dimension at least m, every vector in the kernel of the value word has entries algebraic over L, `isAlgebraic_of_valueWord_eq_one` in Singularity/Charts/Letter/Additive/CoverValueWord.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isAdditiveCover_valueWord
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, step (10) of the existence of additive covers): the value word at a family of frame length with entries in L where u does not vanish is an additive cover, if it parametrizes h at a generic family with coefficients in the closure of the family, the degree bound and an invertible top matrix, `isAdditiveCover_valueWord` in Singularity/Charts/Letter/Additive/AdditiveCover.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.existsAdditiveCover
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the statement `ExistsAdditiveCover`. For a word family over a field of infinite rank with a bound on the supports, there are a frame length e at least 1 and a point over k where u does not vanish whose value word is an additive cover, `existsAdditiveCover` in Singularity/Charts/Letter/Additive/AdditiveCover.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.smul_mem_identityComponent_coverGraph
       kind: theorem
       status: proved

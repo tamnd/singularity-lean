@@ -35,6 +35,7 @@ import Singularity.Charts.Letter.Additive.TopRow
 import Singularity.Charts.Letter.Additive.SpecializeParam
 import Singularity.Charts.Letter.Additive.DegreeCondition
 import Singularity.Charts.Letter.Additive.KPointParam
+import Singularity.Charts.Letter.Additive.AdditiveCover
 
 /-!
 # Additive covers
@@ -74,4 +75,5 @@ Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the valu
 * `Singularity.Charts.Letter.Additive.SpecializeParam`: a parametrization by a value word with tuples and coefficients from a ring, holding at a parameter that is a root of no nonzero polynomial over the ring, moves along any other map of the ring over `L` and then holds at every parameter.
 * `Singularity.Charts.Letter.Additive.DegreeCondition`: an additive map with algebraic kernel that parametrizes the values of `h` along a generic family, with the degree bound and an invertible top matrix, satisfies the degree condition.
 * `Singularity.Charts.Letter.Additive.KPointParam`: for a frame length `e` and an infinite field `k` under `L`, a family of `e` tuples generic over `L` has parametrizations by the value word at a point over `k`, with coefficients in the closure of its entries, the degree bound and an invertible top matrix.
+* `Singularity.Charts.Letter.Additive.AdditiveCover`: the value word at a family of frame length with entries in `L` that parametrizes `h` at a generic family is an additive cover, and the statement `ExistsAdditiveCover`.
 -/
