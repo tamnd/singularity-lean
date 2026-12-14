@@ -48,6 +48,7 @@ import Singularity.Charts.Proof.PolynomialPush
 import Singularity.Charts.Proof.LogJacBound
 import Singularity.Charts.Proof.LogDualBound
 import Singularity.Charts.Proof.LogJacMonomial
+import Singularity.Charts.Proof.LogJacPoint
 import Singularity.Charts.Proof.PolynomialReduction
 import Singularity.Charts.Proof.TranslationPoint
 import Singularity.Charts.Proof.ConclusionCorank
@@ -304,6 +305,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.LogJacBound`: a regular local chart `σ` of a full field with local monomialization has a uniform bound `ε ∈ (0, 1]` with `ε ≤ |logJac(σ, C')|` for monomial charts `C'` that dominate `σ` and have any given finite set among their adapted monomials, since logarithmic Jacobian matrices compose.
 * `Singularity.Charts.Proof.LogDualBound`: a bound on the log-dual derivations `d_l = n_l ∂_l` of a regular local chart `C`. If `ε` bounds from below the log Jacobians of `C` against the monomial charts that dominate `C` and adapt a given `h`, then `|d_l h| ε ≤ |h|`, and with local monomialization the chart constant `logJacInf L C` is such a bound.
 * `Singularity.Charts.Proof.LogJacMonomial`: the log Jacobian of a chart `C` against a monomial chart `R₁` lies in the ring of `R₁` and is a monomial of `R₁`, when the coordinates of `C` lie in `L`, its monomial coordinates are monomials of `R₁`, its other coordinates lie in the ring of `R₁`, and `C` has dual derivations of `L` that preserve a set over which `R₁` has monomial denominators.
+* `Singularity.Charts.Proof.LogJacPoint`: the chain rule `D (P f) = ∑_l P (n_l⁻¹ d_l f) D (P ξ_l)` for a regular local chart, a `k`-algebra map `P` and a derivation `D`, and the chart constant `logJacInf K C₁` of a monomial chart `C₁` bounds the log Jacobian of `C₁` at a point `P` near the inclusion, computed with derivations that restrict to the log duals of a dominating monomial chart.
 * `Singularity.Charts.Proof.TranslationPoint`: the coefficients of a coordinate translation along a coordinate of a regular local chart preserve the ring `R` of the chart (Hensel lifting), and each `b` with `|b| < 1` gives the `k`-algebra map `Q_b : R → Ω`, `Q_b(f) = Σ_e coeff_e α(f) b^e`, which moves `f` by at most `|b|`, moves the coordinates by at most `|b|` times their normalizers, and bounds each term when `b` is a Gauss element.
 * `Singularity.Charts.Proof.RadiusPositive`: the translations of data have positive radius (Question 21.3.1 for Statement C). The point `Q_b` of a coordinate translation at a Gauss element of radius `s < ε^2` lifts to the field with `|Q_b f - f| ε ≤ s |f|`, so the Gauss bound makes the translation norm-nonincreasing at `s`. So `Charts.TranslationsHavePositiveRadius` holds for every class of isometric flows.
 * `Singularity.Charts.Proof.CorankZeroTight`: tightness in corank `0`. In a configuration of corank `0` with polynomial models, each formal flow has radius equal to its cap or is tight at its radius, by the corank drop, so with the base integrality the corank `0` case holds outright.
