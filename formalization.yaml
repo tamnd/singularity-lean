@@ -130451,6 +130451,42 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): the composite action acts by the first action and then the second, `Letter.HenselianPointAction.comp_act` in Singularity/Charts/Letter/Lipschitz/Compose.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ActionsEquivariantLipschitzComposable
+      kind: statement
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, item B3.5a): under the standing hypotheses with the cardinality bound, Henselian point actions on K are equivariant and θ-Lipschitz for every 0 ≤ θ < 1, and finitely many same-graded inverse pairs of one-parameter actions fold into one same-graded inverse pair of e-parameter actions. This is a definition of a proposition, proved by Singularity.Charts.Letter.actionsEquivariantLipschitzComposable in Singularity/Charts/Letter/Lipschitz/Fold.lean.'
+    - name: Singularity.Charts.Letter.HenselianPointAction.id
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, folds of actions): the identity action, with the constant factor 1, `Letter.HenselianPointAction.id` in Singularity/Charts/Letter/Lipschitz/Fold.lean. Axioms: AXIOMS'
+    - name: Singularity.Charts.Letter.HenselianPointAction.id_act
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, folds of actions): the identity action leaves every point fixed, `Letter.HenselianPointAction.id_act` in Singularity/Charts/Letter/Lipschitz/Fold.lean. Axioms: AXIOMS'
+    - name: Singularity.Charts.Letter.PreservesSameGraded.id
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, folds of actions): the identity action keeps the leading terms, `Letter.PreservesSameGraded.id` in Singularity/Charts/Letter/Lipschitz/Fold.lean. Axioms: AXIOMS'
+    - name: Singularity.Charts.Letter.IsInverseAction.id
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, folds of actions): the identity action is its own inverse, `Letter.IsInverseAction.id` in Singularity/Charts/Letter/Lipschitz/Fold.lean. Axioms: AXIOMS'
+    - name: Singularity.Charts.Letter.PreservesSameGraded.comp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, folds of actions): the composite of two actions that keep the leading terms keeps them, `Letter.PreservesSameGraded.comp` in Singularity/Charts/Letter/Lipschitz/Fold.lean. Axioms: AXIOMS'
+    - name: Singularity.Charts.Letter.IsInverseAction.comp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, folds of actions): the composite of two inverse pairs is undone by the composite of the inverses in the opposite order, `Letter.IsInverseAction.comp` in Singularity/Charts/Letter/Lipschitz/Fold.lean. Axioms: AXIOMS'
+    - name: Singularity.Charts.Letter.exists_fold_of_isInverseAction
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, folds of actions): same-graded inverse pairs of one-parameter actions fold into a same-graded inverse pair of e-parameter actions, the right fold of the actions and the left fold of the inverses, `Letter.exists_fold_of_isInverseAction` in Singularity/Charts/Letter/Lipschitz/Fold.lean. Axioms: AXIOMS'
+    - name: Singularity.Charts.Letter.actionsEquivariantLipschitzComposable
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, item B3.5a): proof of `Letter.ActionsEquivariantLipschitzComposable`, `Letter.actionsEquivariantLipschitzComposable` in Singularity/Charts/Letter/Lipschitz/Fold.lean. Axioms: AXIOMS'
     - name: Singularity.Charts.Letter.absVal_sub_le_of_mem_henselization
       kind: theorem
       status: proved

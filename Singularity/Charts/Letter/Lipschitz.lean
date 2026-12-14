@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.Lipschitz.Action
 import Singularity.Charts.Letter.Lipschitz.Compose
+import Singularity.Charts.Letter.Lipschitz.Fold
 import Singularity.Charts.Letter.Lipschitz.Solution
 import Singularity.Charts.Letter.Lipschitz.Symbol
 
@@ -21,4 +22,6 @@ under the isometric automorphisms, Lipschitz in the point, and closed under comp
   solving Hensel systems with Henselian coefficients.
 * `Singularity.Charts.Letter.Lipschitz.Compose`: the composite of two Henselian point actions, when
   the first keeps the leading terms.
+* `Singularity.Charts.Letter.Lipschitz.Fold`: folds of same-graded inverse pairs, and the export
+  `Singularity.Charts.Letter.ActionsEquivariantLipschitzComposable`.
 -/
