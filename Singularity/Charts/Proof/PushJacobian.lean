@@ -79,8 +79,8 @@ structure IsPushSeries (K F : IntermediateField k (HahnSeries ℝ κ)) (C : Char
     ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
       absVal (Q (toAdjoinParam K u f) - ∑ n ∈ M', c n * ∏ i, σ i ^ n i) < ε
 
-/-- **The Jacobian bound for a pushed embedding.** Let `K` have local monomialization, let the
-ring of the chart `C₁` lie in that of `C₃`, with every monomial of `C₁` a monomial of `C₃`, and
+/-- **The Jacobian bound for a pushed embedding.** Let `K` have local monomialization, let `C₁` be
+a monomial chart of `K` whose ring lies in that of `C₃`, with every monomial of `C₁` a monomial of `C₃`, and
 let `Q : K(u) → Ω` fix `u`, keep the absolute values of the monomials of `C₃` and have the series
 shape of `Charts.IsPushSeries` on the ring of `C₃`. Let `R₁` be a monomial chart of `Q(K(u))`
 whose ring contains the image of the ring of `C₃`, with the images of the monomials of `C₃` and
@@ -91,7 +91,7 @@ are the images under `Q` of those of `C₁`, together with `u`, indexed by `Opti
 `logJacInf K C₁`, lies in the ring of `R₁` and is a monomial of `R₁`. -/
 def PushedJacobianBound (K F : IntermediateField k (HahnSeries ℝ κ)) (C₁ C₃ : Chart k κ)
     (u : HahnSeries ℝ κ) (Q : adjoinTuple K ![u] →ₐ[k] HahnSeries ℝ κ) : Prop :=
-  HasLM K → (C₁.ring : Set (HahnSeries ℝ κ)) ⊆ C₃.ring →
+  HasLM K → IsMonomialChart K C₁ → (C₁.ring : Set (HahnSeries ℝ κ)) ⊆ C₃.ring →
   (∀ f, IsMonomial C₁ f → IsMonomial C₃ f) →
   Q (adjoinParam K u) = u →
   (∀ f : adjoinTuple K ![u], (f : HahnSeries ℝ κ) ∈ C₃.ring → IsMonomial C₃ f →
