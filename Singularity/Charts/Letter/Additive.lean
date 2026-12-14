@@ -23,6 +23,7 @@ import Singularity.Charts.Letter.Additive.CoverGraphChars
 import Singularity.Charts.Letter.Additive.CoverGraph
 import Singularity.Charts.Letter.Additive.Ore
 import Singularity.Charts.Letter.Additive.VectorParam
+import Singularity.Charts.Letter.Additive.CoverParam
 
 /-!
 # Additive covers
@@ -50,4 +51,5 @@ Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the valu
 * `Singularity.Charts.Letter.Additive.CoverGraph`: the proof of `ComponentOfCoverGraphZeroLocus`, the identity component of the graph of two additive covers as the common zero locus of characters over `L` with invertible top matrices, also with one degree for all rows.
 * `Singularity.Charts.Letter.Additive.Ore`: coefficient lists over a subfield with all `p`-th roots, division on the left over it, and the Ore condition for one pair and for a finite family of pairs.
 * `Singularity.Charts.Letter.Additive.VectorParam`: a connected vector subgroup of dimension at most one with a coordinate onto `κ`, kept by the automorphisms fixing a set of finite rank, is the image of one vector of p-polynomials over the fixed field.
+* `Singularity.Charts.Letter.Additive.CoverParam`: an additive map with values in the range of an equivariant additive map `Θ` with kernel in the closure of `S` is parametrized as `f ∘ P = Θ ∘ Q` by p-polynomials over the field fixed by the automorphisms fixing `S`.
 -/

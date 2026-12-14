@@ -102158,6 +102158,14 @@ status:
       kind: statement
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean. Proved as Singularity.Charts.Letter.componentOfCoverGraphZeroLocus (Singularity/Charts/Letter/Additive/CoverGraph.lean).'
+    - name: Singularity.Charts.Letter.mem_of_forall_apply_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): an element that every automorphism fixing a flat `B` of finite rank moves by an element of `B` lies in `B`. In Singularity/Charts/Letter/Additive/CoverParam.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_param_of_equivariant
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): an additive map with values in the range of an additive map `Θ`, both commuting with the automorphisms fixing `S` and `Θ` with kernel in the closure of `S`, satisfies `f ∘ P = Θ ∘ Q` for p-polynomials over the fixed field with `P ≠ 0`. In Singularity/Charts/Letter/Additive/CoverParam.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.exists_pow_eq_of_mem_fixedField
       kind: theorem
       status: proved
