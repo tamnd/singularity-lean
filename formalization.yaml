@@ -1631,6 +1631,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-3e of the plan for the proof of Statement F, the Krasner core of the countable covering of a polydisc hull. Let K = M(y) with y integral over M and minimal polynomial F of degree d, and let phi, psi be ring maps of K into an algebraically closed valued field that agree on M. If the images under phi of the coefficients of F have absolute value at most R, with R at least 1, and |phi(y) - psi(y)| R^(d - 2) < |phi(F prime(y))|, then phi = psi. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.exists_pos_le_valuation_sub_of_isConjRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the Krasner step of the stability of the closed Gauss field. For theta integral over a subfield K of a valued field, some delta > 0 is at most |theta - theta prime| for each conjugate theta prime of theta over K other than theta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.exists_monic_coeff_mem_gaussNorm_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the Krasner step of the stability of the closed Gauss field. A monic polynomial whose coefficients lie in the closure of a subfield C is, for each epsilon > 0, within Gauss norm epsilon of a monic polynomial of the same degree with coefficients in C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.exists_monic_coeff_mem_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the Krasner step of the stability of the closed Gauss field. Let P be algebraically closed, C a subfield with closure Kc, and let conjugates over Kc have the same value. For theta separable over Kc there is a monic G with coefficients in C and a root t of G with Kc(t) = Kc(theta), and G is the minimal polynomial of t over Kc. By the continuity of roots and Krasner''s lemma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.exists_monic_coeff_mem_adjoin_eq_of_isSphericallyComplete
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. The previous result when P is spherically complete, where conjugates over the closure of each subfield have the same value. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
