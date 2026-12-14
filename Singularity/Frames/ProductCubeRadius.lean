@@ -65,7 +65,7 @@ theorem seminorm_stalkMono {T : Finset Patching.Var} {B : A.CubeFrame T} {u : B.
     (hw' : w'.LiesOver ρ (B.rescale u)) (e : T → ℕ) :
     w'.seminorm (B.stalkMono ρ w'.centre e) =
       Real.exp ((∑ v, (e v : ℝ) * B.logCoord v u) / (1 + B.shift u)) := by
-  obtain ⟨-, h₁⟩ := hw'
+  obtain ⟨_, h₁⟩ := hw'
   have h : ∀ v, u.seminorm (B.frame.X.presheaf.germ ⊤ u.centre trivial (B.coord v ^ e v)) =
       Real.exp ((e v : ℝ) * B.logCoord v u) := fun v => by
     rw [Real.exp_nat_mul, logCoord, Real.exp_log ((Real.exp_pos _).trans_le (hu v)), coordNorm,
@@ -189,7 +189,8 @@ theorem CellData.isPrincipal_Ξ₁ (CD : C.CellData w Q Ξ) (cp : CD.Cell → S 
       rw [map_prod]
       simp only [map_pow, hc]
       refine Fintype.prod_of_injective (fun v : S => (⟨v, hSU v.2⟩ : ↥(S ∪ U)))
-        (fun a b h => Subtype.ext (congrArg Subtype.val h)) _ _ (fun v hv => ?_) fun v => ?_
+        (fun a b h => Subtype.ext (congrArg (fun x : ↥(S ∪ U) => (x : Patching.Var)) h)) _ _
+        (fun v hv => ?_) fun v => ?_
       · rw [dif_neg fun h => hv (Set.mem_range.2 ⟨⟨v, h⟩, rfl⟩), pow_zero]
       · dsimp only
         rw [dif_pos v.2]
@@ -212,7 +213,7 @@ theorem CellData.isPrincipal_Ξ₁ (CD : C.CellData w Q Ξ) (cp : CD.Cell → S 
   change _ = Ideal.span {a} at ha
   have ha0 : a ≠ 0 := by
     rintro rfl
-    exact hL0 (by rw [ha, Ideal.span_singleton_eq_bot.2 rfl, bot_mul])
+    exact hL0 (by rw [ha, Ideal.span_singleton_eq_bot.2 rfl, Ideal.bot_mul])
   have hle₁ : pullbackIdealAt (ρ ≫ q) (CD.Ξ₁ *
       Scheme.IdealSheafData.ofIdealTop (Ideal.span {∏ v, C.coord v}) ^ CD.n) w'.centre ≤
         Ideal.span {a} := by
@@ -235,7 +236,6 @@ theorem CellData.isPrincipal_Ξ₁ (CD : C.CellData w Q Ξ) (cp : CD.Cell → S 
     refine Finset.sup'_induction _ _
       (p := fun K => pullbackIdealAt ρ K w'.centre ≤ pullbackIdealAt (ρ ≫ q) CD.closure w'.centre)
       (fun _ h₁ _ h₂ => (pullbackIdealAt_sup _ _ _ _).trans_le (sup_le h₁ h₂)) fun d _ => ?_
-    dsimp only
     rw [pullbackIdealAt_mul, ← hmono d, pullbackIdealAt_comap, ← hproj, ← Category.assoc,
       ← pullbackIdealAt_comap (ρ ≫ q) C.proj, ← pullbackIdealAt_mul]
     have h := comap_coeffIdeal_mul_le C.proj (C.coordMonomial d) CD.closure 1
