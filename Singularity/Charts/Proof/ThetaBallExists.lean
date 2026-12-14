@@ -125,12 +125,12 @@ theorem translateTerm_one (e : ℕ) :
   rcases eq_or_ne e 0 with rfl | he
   · have h : (⟨_, hint ((1 : S) : Ω) (1 : S).2 0⟩ : S) = 1 :=
       Subtype.ext (show v ^ 0 * seriesCoeff L α 0 ((1 : S) : Ω) = ((1 : S) : Ω) by
-        rw [OneMemClass.coe_one, pow_zero, one_mul, seriesCoeff_one, if_pos rfl])
-    rw [translateTerm, h, map_one, pow_zero, mul_one, if_pos rfl]
+        rw [OneMemClass.coe_one, pow_zero, one_mul, seriesCoeff_one, ite_eq_left rfl])
+    rw [translateTerm, h, map_one, pow_zero, mul_one, ite_eq_left rfl]
   · have h : (⟨_, hint ((1 : S) : Ω) (1 : S).2 e⟩ : S) = 0 :=
       Subtype.ext (show v ^ e * seriesCoeff L α e ((1 : S) : Ω) = ((0 : S) : Ω) by
-        rw [OneMemClass.coe_one, seriesCoeff_one, if_neg he, mul_zero, ZeroMemClass.coe_zero])
-    rw [translateTerm, h, map_zero, zero_mul, if_neg he]
+        rw [OneMemClass.coe_one, seriesCoeff_one, ite_eq_right he, mul_zero, ZeroMemClass.coe_zero])
+    rw [translateTerm, h, map_zero, zero_mul, ite_eq_right he]
 
 theorem translateTerm_zero (e : ℕ) : translateTerm α π hint c 0 e = 0 := by
   have h0 : ofAmbient L 0 = 0 := ofAmbient_of_mem (zero_mem L)
@@ -148,7 +148,7 @@ noncomputable def translateHom (α : L →+* PowerSeries L) (π : S →+* Ω)
   map_one' := by
     show (hs 1).family.hsum = 1
     rw [(hs 1).hsum_eq_sum (s := {0}) fun e he => by
-      rw [translateTerm_one, if_neg fun h => he (Finset.mem_singleton.2 h)],
+      rw [translateTerm_one, ite_eq_right fun h => he (Finset.mem_singleton.2 h)],
       Finset.sum_singleton, translateTerm_one, ite_eq_left rfl]
   map_mul' f g := by
     show (hs (f * g)).family.hsum = (hs f).family.hsum * (hs g).family.hsum
