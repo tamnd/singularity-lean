@@ -14,8 +14,9 @@ radius `1` over `K`, isometric families `FF`, pushed-action data `P` and extra l
 families, there are radii `ρ₀ > 1` and a floor `ϑ < 1`, chosen before the chart, such that over
 every monomial chart `C₁` and floor `θ₀` with `max θ₀ ϑ < logJacInf K C₁ ^ 4` some radius
 `ρ₁ > 1` bounds the radii `ρA` of the extra letters for which a chart tower with extra letters
-exists, with `ρ ≤ ρ₀`, the given `ρA`, and `θ₀ < θ < logJacInf K C₁ ^ 4`. The chart tower adds
-the eventual clauses over its second chart.
+exists, with `ρ ≤ ρ₀`, the given `ρA`, `θ₀ < θ < logJacInf K C₁ ^ 4`, and a lift of the extra
+letters to its second chart that its moves match. The chart tower has the eventual clauses over
+its second chart in place of that lift.
 
 ## Main definitions
 
@@ -39,7 +40,9 @@ rank at least `2`, a Gauss tuple `a` of radius `1`, families `FF`, pushed-action
 extra letters `ℓA` of the families, there are `ρ₀ > 1` and `ϑ < 1` such that over every monomial
 chart `C₁` and floor `θ₀` with `max θ₀ ϑ < logJacInf K C₁ ^ 4` there is `ρ₁ > 1` such that every
 `ρA ∈ (1, min ρ₀ ρ₁]` is the radius of a chart tower with extra letters over `C₁` with `ρ ≤ ρ₀`
-and `θ₀ < θ < logJacInf K C₁ ^ 4`. -/
+and `θ₀ < θ < logJacInf K C₁ ^ 4`, together with an element `νA` of its second chart `C₂` with
+`ρA |νA| ≤ 1` and lifts `TA` of the extra letters to `C₂` along `νA` that its moves match
+(`ChartTowerA.LiftEqA`). -/
 def ExistsTowerLevels : Prop := Bridge.StandingHypotheses₁.{u} fun k κ p =>
   ∀ K : IntermediateField k (HahnSeries ℝ κ), Monomialization.IsFunctionFieldIn K → HasLM K →
     IsFull K → 0 < Monomialization.corank K → 2 ≤ ratRank K →
@@ -52,10 +55,15 @@ def ExistsTowerLevels : Prop := Bridge.StandingHypotheses₁.{u} fun k κ p =>
   ∀ θ₀ : ℝ≥0, max θ₀ ϑ < Bridge.logJacInf K C₁ ^ 4 →
   ∃ ρ₁ : ℝ≥0, 1 < ρ₁ ∧ ∀ ρA : ℝ≥0, 1 < ρA → ρA ≤ min ρ₀ ρ₁ →
     ∃ X : ChartTowerA p K a FF P C₁ ℓA, X.ρ ≤ ρ₀ ∧ X.ρA = ρA ∧ θ₀ < X.θ ∧
-      X.θ < Bridge.logJacInf K C₁ ^ 4
+      X.θ < Bridge.logJacInf K C₁ ^ 4 ∧
+      ∃ (νA : chartSub K X.C₂) (TA : Fin nA →
+          (MvPolynomial (Fin 1) (chartSub K X.C₂) →+* HahnSeries ℝ κ) →
+            chartSub K C₁ →+* HahnSeries ℝ κ),
+        X.ρA * absVal ((νA : K) : HahnSeries ℝ κ) ≤ 1 ∧ X.LiftEqA X.mono.2 νA TA
 
-/-- **Item B4.7.** The chart tower over a chart: the statement of `ExistsTowerLevels`, where the
-chart tower with extra letters also has its eventual clauses (`ChartTowerA.EqEventually`). -/
+/-- **Item B4.7.** The chart tower over a chart: the statement of `ExistsTowerLevels`, with the
+eventual clauses of the chart tower (`ChartTowerA.EqEventually`) in place of the lift of the extra
+letters to the second chart. -/
 def ExistsChartTower : Prop := Bridge.StandingHypotheses₁.{u} fun k κ p =>
   ∀ K : IntermediateField k (HahnSeries ℝ κ), Monomialization.IsFunctionFieldIn K → HasLM K →
     IsFull K → 0 < Monomialization.corank K → 2 ≤ ratRank K →
