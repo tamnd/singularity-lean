@@ -1617,3 +1617,4 @@ import Singularity.Frames.SeminormPush
 import Singularity.Link.ModelRatio
 import Singularity.Frames.SeminormBallPush
 import Singularity.Frames.BallTubeTaylor
+import Singularity.Frames.BallTubeWall
