@@ -4087,11 +4087,11 @@ status:
     - name: Singularity.Model.NamedInputs
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open hypotheses). The open hypotheses of the proof of Statement F over k, bundled: TaylorDataPreservesState, FlagFrameInputAtLevels, FlowOfNotWoundNoGood, DeckPropertiesAtLevels, FlowOfInfiniteDecks, InvLevelOfDeckFiniteLt, FiniteZeroPairsOfWound, FlatLevelOfFinitePairs, CurveOfInvisible, ExistsFibreSystem, ModelOfVisibleFlow, FibreCoordinatesOfWound and NotWoundAtEnd. Each is open.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open hypotheses). The open hypotheses of the proof of Statement F over k, bundled: TaylorDataPreservesState, FlagFrameInputAtLevels, FlowOfNotWoundNoGood, DeckPropertiesAtLevels, FlowOfInfiniteDecks, FiniteZeroPairsOfWound, FlatLevelOfFinitePairs, CurveOfInvisible, ExistsFibreSystem, ModelOfVisibleFlow, FibreCoordinatesOfWound and NotWoundAtEnd. Each is open.'
     - name: Singularity.Model.NamedInputs.descentInputs
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open hypotheses). The open hypotheses give the inputs of the descent, with the initial model, the top coordinates, the flows from a good coordinate, line flows and start data proved. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open hypotheses). The open hypotheses give the inputs of the descent, with the initial model, the top coordinates, the flows from a good coordinate, line flows, start data and the levels of the kind inv proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.approximateAdditiveFlowOver_of_namedInputs
       kind: theorem
       status: proved

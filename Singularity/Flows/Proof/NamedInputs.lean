@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Flows.Proof.Frame.FrameInputAtLevels
 import Singularity.Flows.Proof.Inputs
 import Singularity.Flows.Proof.Level.Isometric.LevelSteps
-import Singularity.Flows.Proof.Level.InvTerminal
+import Singularity.Flows.Proof.Level.InvQuotient
 import Singularity.Flows.Proof.Level.Terminal
 import Singularity.Flows.Proof.Model.InitialProved
 import Singularity.Flows.Proof.Reduction
@@ -27,8 +27,9 @@ collects the named statements that are still open into one structure,
 * `Singularity.Model.NamedInputs.descentInputs`: the open hypotheses give the inputs of the
   descent. The initial model (`Singularity.Model.initialModel`), the top coordinates
   (`Singularity.Model.existsTopCoordinates`), the flows from a good coordinate
-  (`Singularity.Model.flowOfGoodCoordinate`), line flows (`Singularity.Model.existsLineFlow`)
-  and start data (`Singularity.Model.existsStartData`) are proved, so they are not hypotheses.
+  (`Singularity.Model.flowOfGoodCoordinate`), line flows (`Singularity.Model.existsLineFlow`),
+  start data (`Singularity.Model.existsStartData`) and the levels of the kind `inv`
+  (`Singularity.Model.invLevelOfDeckFinite`) are proved, so they are not hypotheses.
 * `Singularity.Model.approximateAdditiveFlowOver_of_namedInputs`: Statement F over a perfect
   field `k` from the open hypotheses over `k`, in the form used by
   `Singularity.resolution_of_perfect_of_codimPatchingFlat_charP`.
@@ -54,7 +55,6 @@ follows from Statement F itself at `s < n`.
   coordinate.
 * `DeckPropertiesAtLevels`: the deck properties at levels of the kind `top`.
 * `FlowOfInfiniteDecks`: infinitely many deck transformations give a flow.
-* `InvLevelOfDeckFiniteLt`: levels of the kind `inv` below the top.
 * `FiniteZeroPairsOfWound`: finitely many points over the origin at a wound frame.
 * `FlatLevelOfFinitePairs`: levels of the kind `flat` from finitely many such points.
 * `CurveOfInvisible`, `ExistsFibreSystem`, `ModelOfVisibleFlow` and `FibreCoordinatesOfWound`:
@@ -66,7 +66,6 @@ structure NamedInputs : Prop where
   flowOfNotWoundNoGood : FlowOfNotWoundNoGood k p
   deckPropertiesAtLevels : DeckPropertiesAtLevels k p
   flowOfInfiniteDecks : FlowOfInfiniteDecks k p
-  invLevelOfDeckFiniteLt : InvLevelOfDeckFiniteLt k p
   finiteZeroPairsOfWound : FiniteZeroPairsOfWound k p
   flatLevelOfFinitePairs : FlatLevelOfFinitePairs k p
   curveOfInvisible : ∀ _ : Fact p.Prime, CurveOfInvisible k p
@@ -87,7 +86,7 @@ theorem NamedInputs.descentInputs [Fact p.Prime] (h : NamedInputs k p) : Descent
   flowOfNotWound := flowOfNotWound_of_noGood h.flowOfNotWoundNoGood
   deckPropertiesAtLevels := h.deckPropertiesAtLevels
   flowOfInfiniteDecks := h.flowOfInfiniteDecks
-  invLevelOfDeckFinite := invLevelOfDeckFinite_of_lt h.invLevelOfDeckFiniteLt
+  invLevelOfDeckFinite := invLevelOfDeckFinite
   finiteZeroPairsOfWound := h.finiteZeroPairsOfWound
   flatLevelOfFinitePairs := h.flatLevelOfFinitePairs
   woundDichotomy := woundDichotomy_of_curveOfInvisible (existsLineFlow k p)
