@@ -11,6 +11,7 @@ import Singularity.Charts.Letter.Lipschitz
 import Singularity.Charts.Letter.PointAction
 import Singularity.Charts.Letter.PushClauses
 import Singularity.Charts.Letter.Rescale
+import Singularity.Charts.Letter.TwistQuotient
 import Singularity.Charts.Letter.System
 import Singularity.Charts.Letter.Equivariant
 import Singularity.Charts.Letter.FlowLetter
@@ -40,6 +41,10 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
   of a coefficient family, block B3.0.
 * `Singularity.Charts.Letter.Rescale`: rescaling a top-normalized coefficient family by an
   element of `K(a)` in the closed unit ball, block B4.5b.
+* `Singularity.Charts.Letter.TwistQuotient`: the twist quotient (Statement C, R1 row 4 series). The
+  twist system homogenized by a scale `ν` in pivoted variables over `R[X]`, its values along a ring
+  hom, and for `1 < p` with the top `inr` block the identity, the basis of standard monomials of the
+  quotient over `R[X]`, which is free and finite.
 * `Singularity.Charts.Letter.System`: the move system on the points over a field, block B3.2b.
 * `Singularity.Charts.Letter.Words`: the two statements of block B3.2a on words of moves, good
   shapes and additive families, with their proofs.
