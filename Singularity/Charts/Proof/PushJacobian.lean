@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Bridge.Defs
+import Singularity.Charts.Henselization
 import Singularity.Charts.Proof.ThetaInterface
 
 /-!
@@ -20,8 +21,9 @@ the proof of the bound reads about `Q`, and nothing more:
 * `Q u = u`;
 * `|Q n| = |n|` for each monomial `n` of the third chart `C₃` (applied to the normalizers of
   the coordinates of the first chart `C₁`);
-* on the ring of `C₃`, `Q` is a convergent Laurent series in a tuple `σ`, with coefficients in
-  the closure of a field `F ⊇ K` over which `(u, σ)` is a Gauss tuple, and with constant term
+* on the ring of `C₃`, `Q` is a convergent power series in a tuple `σ`, with coefficients in
+  the closure of a field `F ⊇ K` over which `(u, σ)` is a Gauss tuple, with coefficients of
+  absolute value at most `1` that tend to `0`, and with constant term
   `P₀ f` for a ring hom `P₀ : K → Ω` that is `θ`-near the inclusion for some `θ < 1`
   (`Charts.IsPushSeries`).
 
@@ -60,11 +62,12 @@ def toAdjoinParam (K : IntermediateField k (HahnSeries ℝ κ)) (u : HahnSeries 
   ⟨f, IntermediateField.subset_adjoin k _ (Or.inl f.2)⟩
 
 /-- **The series shape of a pushed embedding.** On the elements of `K` in the ring of the chart
-`C`, the embedding `Q : K(u) → Ω` is the sum of a Laurent series `∑_n c_n σ^n`, `n ∈ ℤ^e`. Its
-coefficients are limits of elements of a field `F ⊇ K`, its constant term is `P₀ f`, and `(u, σ)`
-is a Gauss tuple over `F` with radius `r` for `u` and the common radius `t` for `σ`. The ring hom
-`P₀ : K → Ω` is `θ`-near the inclusion of `K`, with `θ < 1`. Convergence is in the absolute value
-of `Ω`, along the finite sets of exponents. -/
+`C`, the embedding `Q : K(u) → Ω` is the sum of a power series `∑_n c_n σ^n`, `n ∈ ℕ^e`. Its
+coefficients lie in the limit closure of a field `F ⊇ K`, have absolute value at most `1` and tend
+to `0` (only finitely many have absolute value at least a given `ε > 0`). Its constant term is
+`P₀ f`, and `(u, σ)` is a Gauss tuple over `F` with radius `r` for `u` and the common radius `t`
+for `σ`. The ring hom `P₀ : K → Ω` is `θ`-near the inclusion of `K`, with `θ < 1`. Convergence is
+in the absolute value of `Ω`, along the finite sets of exponents. -/
 structure IsPushSeries (K F : IntermediateField k (HahnSeries ℝ κ)) (C : Chart k κ)
     (u : HahnSeries ℝ κ) (Q : adjoinTuple K ![u] →ₐ[k] HahnSeries ℝ κ) {e : ℕ}
     (σ : Fin e → HahnSeries ℝ κ) (r t θ : ℝ≥0) (P₀ : K →+* HahnSeries ℝ κ) : Prop where
@@ -74,9 +77,10 @@ structure IsPushSeries (K F : IntermediateField k (HahnSeries ℝ κ)) (C : Char
   t_pos : 0 < t
   θ_lt : θ < 1
   near : PointNear K θ K.val.toRingHom P₀
-  series : ∀ f : K, (f : HahnSeries ℝ κ) ∈ C.ring → ∃ c : (Fin e → ℤ) → HahnSeries ℝ κ,
-    (∀ n, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ F, absVal (c n - y) < ε) ∧ c 0 = P₀ f ∧
-    ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℤ), ∀ M' : Finset (Fin e → ℤ), M ⊆ M' →
+  series : ∀ f : K, (f : HahnSeries ℝ κ) ∈ C.ring → ∃ c : (Fin e → ℕ) → HahnSeries ℝ κ,
+    (∀ n, c n ∈ limitClosure F) ∧ (∀ n, absVal (c n) ≤ 1) ∧
+    (∀ ε : ℝ≥0, 0 < ε → {n | ε ≤ absVal (c n)}.Finite) ∧ c 0 = P₀ f ∧
+    ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℕ), ∀ M' : Finset (Fin e → ℕ), M ⊆ M' →
       absVal (Q (toAdjoinParam K u f) - ∑ n ∈ M', c n * ∏ i, σ i ^ n i) < ε
 
 /-- **The Jacobian bound for a pushed embedding.** Let `K` have local monomialization, let `C₁` be
