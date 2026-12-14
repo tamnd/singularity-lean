@@ -117546,6 +117546,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18b). If a subring R0 is integrally closed in the field, every element of the normalized blowup chart ring of j lies in R0 after multiplication by a power of j. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.exists_eq_div_of_hasMonomialDenominators
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18d). If a regular local chart has monomial denominators over a subring R0 of the field, every element of the field is a quotient of two elements of R0 with nonzero denominator. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.nestCoeff_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18d). For flows in one variable whose constant coefficients are the identity, the nested coefficient at n times the i-th basis vector is the n-th coefficient of the i-th flow. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.preserves_and_eq_C_mul_of_nestCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18d). If the coefficients of a flow in d variables are the nested coefficients of flows in one variable, each of these keeps every subring that the flow keeps, and maps an element to a unit multiple with a series over the subring whenever the flow does. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.isNoetherianRing_isFFinite_of_isLocalRingOfNormalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18d). If a local subring R0 with the field as fraction field is a localization of a finitely generated algebra over a perfect field of characteristic p, every local ring of a normalized blowup chart of R0 is Noetherian, integrally closed and F-finite. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.exists_lt_one_of_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18d). For a Noetherian local subring z and a function w that is multiplicative and ultrametric on a ring containing z, at most one on z and below one on its maximal ideal, there is a constant c below one with w at most c on the maximal ideal. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ValuedField.exists_axisFlows
       kind: theorem
       status: proved

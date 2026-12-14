@@ -73,6 +73,9 @@ MAIN_MODULES |= MAIN_MODULES_PBAD
 # Minimal generators of an ideal of a Noetherian local ring chosen from a given generating set (Nakayama), used by the log chart with homogeneous generators (`Singularity.Frames.HomogeneousLogChart`, item PC.7d.2a2a of the plan for Statement P).
 MAIN_MODULES_GRADEDNAK = {"Singularity.Algebra.GradedNakayama"}
 MAIN_MODULES |= MAIN_MODULES_GRADEDNAK
+# Finiteness of normalization over an F-finite Noetherian domain (issue #1432, item PC.7g), used for the F-finiteness of the centre of the chart descent (`Singularity.Frames.ChartDescentCentreRing`).
+MAIN_MODULES_FFNAGATA = {"Singularity.Algebra.FFiniteNagata"}
+MAIN_MODULES |= MAIN_MODULES_FFNAGATA
 MAIN_ROOT = "Singularity.Main"
 # Rule 6: the folder of the patching theorem, its statement file, and what they may import.
 PATCHING = "Patching"
