@@ -127787,6 +127787,38 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-3): an automorphism of κ over k fixing the defining field of the grade of a class y over k is the residue map of an isometric k-automorphism fixing y (the axiom lift), `exists_smul_eq_self_and_res_eq` in Singularity/Charts/Letter/System/Transitive.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.pairField
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-6): the compositum of the images of two points over k, `pairField` in Singularity/Charts/Letter/System/Bound.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.left_mem_pairField
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-6): the compositum of two points over k contains the values of the first, `left_mem_pairField` in Singularity/Charts/Letter/System/Bound.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.right_mem_pairField
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-6): the compositum of two points over k contains the values of the second, `right_mem_pairField` in Singularity/Charts/Letter/System/Bound.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_smul_eq_self_pair_res_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-6): an automorphism of κ over k fixing the residue field of the compositum of two points over k is the residue map of an isometric k-automorphism fixing both classes, `exists_smul_eq_self_pair_res_eq` in Singularity/Charts/Letter/System/Bound.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.algebraicIndependent_of_residue
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-6): elements of absolute value at most 1 with residues algebraically independent over the defining field of the graded class of P are algebraically independent over P(K), `algebraicIndependent_of_residue` in Singularity/Charts/Letter/System/Bound.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.enatCard_le_of_mem_pairField
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-6): for trdeg_k K at most n, a family in the compositum of P(K) and Q(K) algebraically independent over P(K) has at most n members, `enatCard_le_of_mem_pairField` in Singularity/Charts/Letter/System/Bound.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eRk_pointResidueField_pairField_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-6): for trdeg_k K at most n, the residue field of the compositum of two points over k has rank at most n over the defining field of the graded class of the first, `eRk_pointResidueField_pairField_le` in Singularity/Charts/Letter/System/Bound.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.bound
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-6): the axiom bound of the move system on the classes over k: a flat of rank at most n over the defining field of the grade of x₀ that does the job of Z, `bound` in Singularity/Charts/Letter/System/Bound.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.adjoin_residueFieldImage
       kind: theorem
       status: proved
