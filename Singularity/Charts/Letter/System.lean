@@ -32,5 +32,5 @@ Block B3.2b of round R1 of Statement C (issue #1435): the move system on the poi
 * `Singularity.Charts.Letter.System.Transformed`: item 2b-4, Gauss tuples of radius `1` from
   residues algebraically independent over the residue field image of a point, and the residues
   of the tuple and of the transformed point of a transformed embedding (T4), and the nearness
-  of transformed embeddings of near points (T3).
+  of transformed embeddings of near points (T3), and their existence over a large model (T2).
 -/
