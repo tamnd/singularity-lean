@@ -52,6 +52,7 @@ import Singularity.Flows.Proof.Wound.LeafFactor
 import Singularity.Flows.Proof.Wound.LeafHomogeneous
 import Singularity.Flows.Proof.Wound.LeafTower
 import Singularity.Flows.Proof.Wound.Levels
+import Singularity.Flows.Proof.Wound.LimitBasis
 import Singularity.Flows.Proof.Wound.LimitTransition
 import Singularity.Flows.Proof.Wound.LineFlow
 import Singularity.Flows.Proof.Wound.MatrixDistance
@@ -163,7 +164,7 @@ The transition between two embeddings of a frame in step L5 of track T-B of item
 
 The limit of that transition in step L5 of track T-B of item F33, that for sequences of embeddings `T₁ n` and `T₂ n` with bounded transitions the limit transition in the rescaled ultralimit carries the image of the initial reductions under the first residue lift into the span of their image under the second, with the pivot identity over the growth subring, is in `Proof/Wound/LimitTransition.lean`.
 
-The frame over an étale extension of item F33 (step ET), that a wound triangular frame is approximated to within distance `1` over an unramified extension `Kc (θ)`, is stated with the inputs of its proof in `Proof/Wound/EtaleDefs.lean`. The input on clopen sets of the tensor spectrum containing a separable locus, used only by the tensor norm step, is stated in `Proof/Wound/SeparableLocus.lean`. Its input on limit frames, that in a spherically complete field a sequence of lower triangular matrices with a fixed diagonal that is Cauchy for the normalized distance has a limit, is proved in `Proof/Wound/LimitFrame.lean`.
+The frame over an étale extension of item F33 (step ET), that a wound triangular frame is approximated to within distance `1` over an unramified extension `Kc (θ)`, is stated with the inputs of its proof in `Proof/Wound/EtaleDefs.lean`. The input on clopen sets of the tensor spectrum containing a separable locus, used only by the tensor norm step, is stated in `Proof/Wound/SeparableLocus.lean`. Its input on limit frames, that in a spherically complete field a sequence of lower triangular matrices with a fixed diagonal that is Cauchy for the normalized distance has a limit, is proved in `Proof/Wound/LimitFrame.lean`. For its input ET2, that a wound frame has a linear distance bound, the limit values of the rescaled ultralimit and the orthonormal `p`-bases obtained as limits of almost orthonormal `p`-bases are in `Proof/Wound/LimitBasis.lean`.
 
 The distance of triangular matrices and the last step of the descent of a triangular frame from an immediate extension in track T-B of item F33, which turns a lower unitriangular correction over a subfield `K` that brings an approximation within less than `1` of the frame matrix into a lower triangular matrix over `K` with the same diagonal at distance at most `1`, are in `Proof/Wound/MatrixDistance.lean`.
 
