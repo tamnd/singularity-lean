@@ -11,6 +11,7 @@ import Singularity.Charts.Tower.ActionLift
 import Singularity.Charts.Tower.LiftInputs
 import Singularity.Charts.Tower.LiftNearOne
 import Singularity.Charts.Tower.LiftData
+import Singularity.Charts.Tower.LiftAction
 
 /-!
 # The tower over monomial charts
@@ -26,4 +27,5 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.LiftInputs`: overconvergent evaluation as a statement, the polynomial ring over a chart subring as a setting for the identity principle, injectivity of scaled Gauss points, and finitely many generators of a chart subring.
 * `Singularity.Charts.Tower.LiftNearOne`: the value of a Henselian point action on an element is that element times a unit near `1` plus a Henselian function with residue `0` in scaled variables.
 * `Singularity.Charts.Tower.LiftData`: generator data for the lift of a Henselian point action from a chart to a dominating chart, relations among the generators at admissible points, and the lift as a ring hom at each admissible point.
+* `Singularity.Charts.Tower.LiftAction`: the lift from generator data is an action lift, with its value at scaled points, its residues and the unit field on monomials.
 -/
