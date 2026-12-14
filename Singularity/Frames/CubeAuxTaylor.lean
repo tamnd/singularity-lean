@@ -51,12 +51,12 @@ private theorem comp_eq_comp_of_comp_algebraMap {W X Y₁ Y₂ : Scheme.{u}} [Is
     ν₁.comp κ₁ = ν₂.comp κ₂ := by
   have e₁ (x : X.presheaf.stalk ((a₁ ≫ b₁) w)) :
       ν₁ (κ₁ (algebraMap _ _ x)) = algebraMap _ _ (((a₁ ≫ b₁).stalkMap w).hom x) := by
-    rw [Scheme.Hom.stalkMap_comp, CommRingCat.hom_comp, RingHom.comp_apply]
+    rw [Scheme.Hom.stalkMap_comp]
     exact (congrArg ν₁ (DFunLike.congr_fun hκ₁ x)).trans
       (DFunLike.congr_fun hν₁ ((b₁.stalkMap (a₁ w)).hom x))
   have e₂ (x : X.presheaf.stalk ((a₂ ≫ b₂) w)) :
       ν₂ (κ₂ (algebraMap _ _ x)) = algebraMap _ _ (((a₂ ≫ b₂).stalkMap w).hom x) := by
-    rw [Scheme.Hom.stalkMap_comp, CommRingCat.hom_comp, RingHom.comp_apply]
+    rw [Scheme.Hom.stalkMap_comp]
     exact (congrArg ν₂ (DFunLike.congr_fun hκ₂ x)).trans
       (DFunLike.congr_fun hν₂ ((b₂.stalkMap (a₂ w)).hom x))
   rw [h] at e₁
@@ -122,8 +122,6 @@ theorem Restricts.exists_logTaylorMap_originChart [Fact p.Prime] [CharP k p]
   have hJ := hq.isStable (stalkIdeal_comap Ξ₀ q) hΞ₀
   have hf' := isNormalizedBlowup_pullback_snd hq hf₀
   have := isIntegral_of_isNormalizedBlowup hJ hf'
-  set g := pullback.fst f₀ q
-  set f' := pullback.snd f₀ q
   have hκ := functionFieldMap_comp_algebraMap
     (apply_genericPoint_of_isPullback hq.isPullback_sdiffCoords)
   have hgη := apply_genericPoint_of_isPullback ((IsPullback.of_hasPullback f₀ q).flip.paste_horiz
@@ -140,43 +138,47 @@ theorem Restricts.exists_logTaylorMap_originChart [Fact p.Prime] [CharP k p]
     congr 1
     exact Finset.prod_congr rfl fun v _ => by
       rw [map_zpow₀]; exact congrArg (· ^ n v) (hq.map_coord hκ v (hS v.2))
-  · have : Nonempty (⊤ : C.frame.X.Opens) := ⟨⟨f' y, trivial⟩⟩
-    have h := blowupFieldEquiv_algebraMap hJ hf' y (C.frame.X.presheaf.germ ⊤ (f' y) trivial
-      (C.coord ⟨u.down, (Finset.mem_sdiff.1 u.down.2).1⟩))
-    rw [Scheme.algebraMap_germ_eq_germToFunctionField] at h
-    exact (h.trans (congrArg (algebraMap _ (pullback f₀ q).functionField)
-      (Scheme.Hom.germ_stalkMap_apply f' ⊤ y trivial _))).symm
+  · have : Nonempty (⊤ : C.frame.X.Opens) := ⟨⟨pullback.snd f₀ q y, trivial⟩⟩
+    have h0 := Scheme.algebraMap_germ_eq_germToFunctionField C.frame.X (U := ⊤)
+      (x := pullback.snd f₀ q y) trivial (C.coord ⟨u.down, (Finset.mem_sdiff.1 u.down.2).1⟩)
+    exact (congrArg (algebraMap _ (pullback f₀ q).functionField)
+      (Scheme.Hom.germ_stalkMap_apply (pullback.snd f₀ q) ⊤ y trivial _)).symm.trans
+      ((blowupFieldEquiv_algebraMap hJ hf' y _).symm.trans (congrArg (blowupFieldEquiv hJ hf') h0))
   have : LocallyOfFiniteType C₀.frame.toBase := IsVariety.finiteType
   have : LocallyOfFiniteType C.frame.toBase := IsVariety.finiteType
   have := hf₀.isProper
   have := hf'.isProper
-  have := (hf₀.isDomain_isIntegrallyClosed (g y)).1
+  have := (hf₀.isDomain_isIntegrallyClosed (pullback.fst f₀ q y)).1
   have := (hf'.isDomain_isIntegrallyClosed y).1
   obtain ⟨τ', hτ', -⟩ :=
-    existsUnique_isLogTaylorMap_stalk k hk (f' ≫ C.frame.toBase) y Ch' _ hb'
+    existsUnique_isLogTaylorMap_stalk k hk (pullback.snd f₀ q ≫ C.frame.toBase) y Ch' _ hb'
   let ι : Fin Ch.rank ⊕ Fin Ch.dim ⊕ Fin s ↪ Fin Ch'.rank ⊕ Fin Ch'.dim ⊕ Fin s :=
     (Function.Embedding.inl.trans eR.toEmbedding).sumMap
       ((finCongr (hd.trans hd'.symm)).toEmbedding.sumMap (.refl _))
-  have hτι := (hasLogLifting_stalk k hk (f₀ ≫ C₀.frame.toBase) (g y) Ch b hb _ (varIdeal _ _)
+  have hτι := (hasLogLifting_stalk k hk (f₀ ≫ C₀.frame.toBase) (pullback.fst f₀ q y) Ch b hb
+    (MvPowerSeries (Ch'.TaylorVars s) ((pullback f₀ q).presheaf.stalk y)) (varIdeal _ _)
     isAdicComplete_varIdeal (by rw [← map_natCast (MvPowerSeries.C (σ := Ch'.TaylorVars s)),
-      natCast_eq_zero_stalk k (f' ≫ C.frame.toBase) y, map_zero])
-    ((Ideal.Quotient.mk _).comp ((MvPowerSeries.C).comp (g.stalkMap y).hom))
-    (fun a => MvPowerSeries.C ((g.stalkMap y).hom (Ch.mono a)) *
+      natCast_eq_zero_stalk k (pullback.snd f₀ q ≫ C.frame.toBase) y, map_zero])
+    ((Ideal.Quotient.mk _).comp ((MvPowerSeries.C).comp ((pullback.fst f₀ q).stalkMap y).hom))
+    (fun a => MvPowerSeries.C (((pullback.fst f₀ q).stalkMap y).hom (Ch.mono a)) *
       monoUnit (fun i => .inl (eR (.inl i))) (a : Fin Ch.rank → ℤ))
     (fun l => (Fin.cast hd l).elim0)
-    (fun m => MvPowerSeries.C ((g.stalkMap y).hom (b m)) + MvPowerSeries.X (.inr (.inr m)))
+    (fun m => MvPowerSeries.C (((pullback.fst f₀ q).stalkMap y).hom (b m)) +
+      MvPowerSeries.X (.inr (.inr m)))
     (by simp [Ch.mono_zero, monoUnit_zero])
     (fun a a' => by
       simp only [Ch.mono_add, AddSubmonoid.coe_add, monoUnit_add, map_mul, Units.val_mul]; ring)
     (fun a => Ideal.Quotient.eq.mpr (sub_mem_varIdeal_iff.mpr (by simp [constantCoeff_monoUnit])))
     (fun l => (Fin.cast hd l).elim0)
     (fun m => Ideal.Quotient.eq.mpr (sub_mem_varIdeal_iff.mpr (by simp)))).unique
-    (y₁ := τ'.comp (g.stalkMap y).hom) (y₂ := (MvPowerSeries.rename ι).toRingHom.comp
-      ((MvPowerSeries.map (g.stalkMap y).hom).comp τ))
-    ⟨congrArg (RingHom.comp · (g.stalkMap y).hom) (LogChart.isLogTaylorMap_iff.mp hτ').1,
+    (y₁ := τ'.comp ((pullback.fst f₀ q).stalkMap y).hom)
+    (y₂ := (MvPowerSeries.rename ι).toRingHom.comp
+      ((MvPowerSeries.map ((pullback.fst f₀ q).stalkMap y).hom).comp τ))
+    ⟨congrArg (RingHom.comp · ((pullback.fst f₀ q).stalkMap y).hom)
+      (LogChart.isLogTaylorMap_iff.mp hτ').1,
       fun a => by
-      rw [RingHom.comp_apply, show (g.stalkMap y).hom (Ch.mono a) = Ch'.mono (ψ.symm (0, a)) by
-        simp [hψ], hτ'.map_mono_eq, monoUnit_reindex eR (hc 0 a)]
+      rw [RingHom.comp_apply, show ((pullback.fst f₀ q).stalkMap y).hom (Ch.mono a) =
+        Ch'.mono (ψ.symm (0, a)) by simp [hψ], hτ'.map_mono_eq, monoUnit_reindex eR (hc 0 a)]
       simp [hψ], fun l => (Fin.cast hd l).elim0, hτ'.map_pBasis⟩
     ⟨RingHom.ext fun f => Ideal.Quotient.eq.mpr
       (sub_mem_varIdeal_iff.mpr (by simp [hτ.constantCoeff_eq])), fun a => by
@@ -184,7 +186,7 @@ theorem Restricts.exists_logTaylorMap_originChart [Fact p.Prime] [CharP k p]
       congr 1
       · exact MvPowerSeries.rename_C _ _
       · exact map_monoUnit_of_map_X ((MvPowerSeries.rename ι).toRingHom.comp
-          (MvPowerSeries.map (g.stalkMap y).hom)) (fun _ => by
+          (MvPowerSeries.map ((pullback.fst f₀ q).stalkMap y).hom)) (fun _ => by
             rw [RingHom.comp_apply, MvPowerSeries.map_X]; exact MvPowerSeries.rename_X _ _) _,
       fun l => (Fin.cast hd l).elim0, fun m => by
       simp only [RingHom.comp_apply, hτ.map_pBasis, map_add, MvPowerSeries.map_C,
