@@ -87,6 +87,7 @@ import Singularity.Frames.CubeHomogeneousLogChart
 import Singularity.Frames.DirectionData
 import Singularity.Frames.TaylorAxis
 import Singularity.Frames.DirectionConclusion
+import Singularity.Frames.PushDirection
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
 import Singularity.Frames.CubeCells
