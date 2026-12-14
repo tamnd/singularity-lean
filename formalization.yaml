@@ -122851,6 +122851,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6c1) of the plan for the proof of Statement F. The first stage of the quotient by the deck transformations: the identity family alone, with the tower X of height 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.unitNorm_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6c2) of the plan for the proof of Statement F. Substitution into an Artin-Schreier tower keeps the sup norm of a bounded series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.subst_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6c2) of the plan for the proof of Statement F. Substitution into an Artin-Schreier tower is injective on bounded series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.comp_subst_of_descend
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6c2) of the plan for the proof of Statement F. If an automorphism delta descends through an Artin-Schreier tower W to epsilon, then g(W) composed with delta is (g composed with epsilon)(W) for every bounded series g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.descend_compFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6c2) of the plan for the proof of Statement F. Descents through an Artin-Schreier tower compose: the composite of two automorphisms descends to the composite of their descents. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.descend_iterate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6c2) of the plan for the proof of Statement F. The iterates of an automorphism descend through an Artin-Schreier tower to the iterates of its descent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.step_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6c2) of the plan for the proof of Statement F. If W is an Artin-Schreier tower of height r and V an automorphism of the closed unit polydisc fixing the origin, then W(AS(V)) is an Artin-Schreier tower of height r + 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.IsInvariantTower.comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6c2) of the plan for the proof of Statement F. The members of the set H of a stage of the quotient by the deck transformations fix its coordinates W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.IsInvariantTower.X_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6c2) of the plan for the proof of Statement F. The identity family lies in the set H of a stage of the quotient by the deck transformations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.invariant_step
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6c2) of the plan for the proof of Statement F. The invariant clause of a step: for Artin-Schreier coordinates V of the descent of c, the bounded series fixed by every h composed with a power of c, h in H, are the series g(W(AS(V))) with g bounded of the same sup norm. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isIntegrallyClosed_subalgebra_toSubring
       kind: theorem
       status: proved
