@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Frames.BallDenominator
+import Singularity.Frames.FlowIntegralClosure
 import Singularity.Frames.PushBallCentreRing
 
 /-!
@@ -43,19 +44,12 @@ and `a ≤ N₀`. Let `h₀` clear the coefficients of `qb` on `R0`, with
 `qb`, `c + N_i + 1`, where `c = c₀ (1 + Σ_{i ∈ s} N_i)`. Then the centre `R'` of `v` on the
 normalized blowup of `R0` along `F`, in the chart of `j := π₀^a ∏_i t_i`, has `t₀ / π₀^a ∈ R'`,
 `t_i | π₀^(N_i)` in `R'`, the clearing of `qb` on `R'` by `π₀^(a - 1)`, and `qb` rescaled by
-`t₀` keeps `R'`. It uses the closure lemma B0c as the hypothesis
+`t₀` keeps `R'`. It uses the closure lemma B0c,
 `preservesSubring_of_isLocalRingOfNormalizedBlowup`, and `R'` Noetherian and normal (`hNI`). -/
 theorem exists_pushBallCentre_of_valuation {ι : Type*} [Fintype ι] [DecidableEq ι]
     {R0 : LocalSubring K} (v : Valuation K ℝ≥0) (hvR : ∀ f ∈ R0.toSubring, v f ≤ 1)
     (hvm : ∀ f ∈ maxSet R0, v f < 1)
     (hfrac : ∀ x : K, ∃ a ∈ R0.toSubring, ∃ b ∈ R0.toSubring, b ≠ 0 ∧ x = a / b)
-    (preservesSubring_of_isLocalRingOfNormalizedBlowup : ∀ {R0 R' : LocalSubring K}
-      {F : Finset R0.toSubring} {j : R0.toSubring}, IsLocalRingOfNormalizedBlowup R0 F j R' →
-      IsNoetherianRing R'.toSubring → IsIntegrallyClosed R'.toSubring →
-      (∀ x : K, ∃ a ∈ R0.toSubring, ∃ b ∈ R0.toSubring, b ≠ 0 ∧ x = a / b) →
-      ∀ τ : K →ₐ[k] MvPowerSeries σ K, (∀ f, constantCoeff (τ f) = f) →
-      (∀ x ∈ blowupChartRing R0.toSubring F j, ∀ d, coeff d (τ x) ∈ R'.toSubring) →
-      PreservesSubring τ R'.toSubring)
     (π₀ : R0.toSubring) (hπ₀ : (π₀ : K) ≠ 0) (t : ι → R0.toSubring) (ht : ∀ i, (t i : K) ≠ 0)
     (N : ι → ℕ) (i₀ : ι) {a : ℕ} (ha : a ≤ N i₀) (hvt : ∀ i, v π₀ ^ N i ≤ v (t i))
     (hu : v (t i₀) ≤ v π₀ ^ a) {F : Finset R0.toSubring}

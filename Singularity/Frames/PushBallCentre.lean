@@ -29,20 +29,10 @@ namespace Singularity.LinkFrame.CubeFrame
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
 
-/-- **The centre of the pushed ball** (step B0b of the glue of the push). Let `η′` be the Gauss extension of the valuative point `w′` to `C′` with radii `ρ′`, `g` a generator of the boundary at its centre, `π₀` its image in `K′` and `N_u = ⌈N_u⌉₊`. Let `qb` be a ball with a denominator `h₀` on the local ring `R0` of the centre, fixing `t_u` for `u ∉ S`, with `(π₀ ∏_{u ∈ S} t_u)^(c₀) ∈ h₀ R0`, and let `a ≤ N_{v₀}`, `ρ′_{v₀} ≤ -a` and `c₀ (1 + Σ) + Σ + 2 ≤ a` with `Σ = Σ_{u ∈ S} N_u`. Then a local ring `R′` of the normalized blowup of `R0` along a finite set `F₁` (generating the stalk of `copyBallIdeal a 0 {v₀} * regionIdeal`) is a stable centre of `C′` at which `η′` is centred, with `t_{v₀} / π₀^a ∈ R′`, `t_u | π₀^(N_u)` in `R′`, the clearing of `qb` on `R′` by `π₀^(a - 1)`, and `qb` rescaled by `t_{v₀}` keeps `R′`. The closure lemma B0c is the hypothesis `preservesSubring_of_isLocalRingOfNormalizedBlowup`. Consumers pass the `k`-algebra on `K′` as the instance `(toFunctionField C′.frame.toBase).toAlgebra`, as in `PushVisibleAt`, and, once B0c lands, the hypothesis as `Singularity.Hartogs.preservesSubring_of_isLocalRingOfNormalizedBlowup` itself, whose binders are the same. -/
+/-- **The centre of the pushed ball** (step B0b of the glue of the push). Let `η′` be the Gauss extension of the valuative point `w′` to `C′` with radii `ρ′`, `g` a generator of the boundary at its centre, `π₀` its image in `K′` and `N_u = ⌈N_u⌉₊`. Let `qb` be a ball with a denominator `h₀` on the local ring `R0` of the centre, fixing `t_u` for `u ∉ S`, with `(π₀ ∏_{u ∈ S} t_u)^(c₀) ∈ h₀ R0`, and let `a ≤ N_{v₀}`, `ρ′_{v₀} ≤ -a` and `c₀ (1 + Σ) + Σ + 2 ≤ a` with `Σ = Σ_{u ∈ S} N_u`. Then a local ring `R′` of the normalized blowup of `R0` along a finite set `F₁` (generating the stalk of `copyBallIdeal a 0 {v₀} * regionIdeal`) is a stable centre of `C′` at which `η′` is centred, with `t_{v₀} / π₀^a ∈ R′`, `t_u | π₀^(N_u)` in `R′`, the clearing of `qb` on `R′` by `π₀^(a - 1)`, and `qb` rescaled by `t_{v₀}` keeps `R′`. The closure lemma B0c is `Singularity.Hartogs.preservesSubring_of_isLocalRingOfNormalizedBlowup`. Consumers pass the `k`-algebra on `K′` as the instance `(toFunctionField C′.frame.toBase).toAlgebra`, as in `PushVisibleAt`. -/
 theorem exists_pushBallCentre {S' : Finset Patching.Var} (C' : A.CubeFrame S')
     [Algebra k C'.frame.X.functionField] {w' : A.Link} (hw' : w'.toBethPoint.IsValuative)
     (ρ' : Patching.Var → ℝ) (hρ' : ρ' ∈ cubeBox S') {σX : Type*}
-    (preservesSubring_of_isLocalRingOfNormalizedBlowup :
-      ∀ {R0 R' : LocalSubring C'.frame.X.functionField} {F : Finset R0.toSubring}
-      {j : R0.toSubring}, IsLocalRingOfNormalizedBlowup R0 F j R' →
-      IsNoetherianRing R'.toSubring → IsIntegrallyClosed R'.toSubring →
-      (∀ x : C'.frame.X.functionField, ∃ a ∈ R0.toSubring, ∃ b ∈ R0.toSubring,
-        b ≠ 0 ∧ x = a / b) →
-      ∀ τ : C'.frame.X.functionField →ₐ[k] MvPowerSeries σX C'.frame.X.functionField,
-      (∀ f, constantCoeff (τ f) = f) →
-      (∀ x ∈ blowupChartRing R0.toSubring F j, ∀ d, coeff d (τ x) ∈ R'.toSubring) →
-      PreservesSubring τ R'.toSubring)
     {g : C'.frame.X.presheaf.stalk (C'.gaussExtOf w' ρ' hρ').centre}
     (hg : stalkIdeal C'.frame.boundary (C'.gaussExtOf w' ρ' hρ').centre = Ideal.span {g})
     (qb : C'.frame.X.functionField →ₐ[k] MvPowerSeries σX C'.frame.X.functionField)
@@ -151,7 +141,7 @@ theorem exists_pushBallCentre {S' : Finset Patching.Var} (C' : A.CubeFrame S')
     Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_filter.2 ⟨Finset.mem_univ _, hu⟩)
   obtain ⟨g', hg', hg'e⟩ := hc₀
   obtain ⟨R', hR', hvR', hvm', h0, hii, hcl, hpres⟩ := exists_pushBallCentre_of_valuation vv hvR
-    hvm hfrac preservesSubring_of_isLocalRingOfNormalizedBlowup π₀
+    hvm hfrac π₀
     (hne _ (by rw [hvπ]; exact Real.exp_pos _)) t (fun u => hne _ ((Real.exp_pos _).trans_le (hvt' u))) N v₀
     (Nat.cast_le.1 (ha.trans (Nat.le_ceil _))) hvt hu' hFs hNI qb hqb0 hqb
     (Finset.univ.filter fun u : S' => (u : Patching.Var) ∈ S)
