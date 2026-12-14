@@ -10252,6 +10252,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). At an admissible point, the lift of an element presented as p(S) / q(S) is p(y pi) / q(y pi), for every such presentation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isHenselFun_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, the lift from generator data is the action lift). Integer powers of a Henselian function with residue 1 are Henselian with residue 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isHenselFun_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, the lift from generator data is the action lift). A finite product of Henselian functions with residue 1 is Henselian with residue 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isAdmissiblePoint_extendPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, the lift from generator data is the action lift). For a regular local chart C'', a point P of K and a tuple s of the closed unit polydisc, the point of P with the variables scaled by P nu is admissible for the ideal of small constants over chartSub K C''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.ev_extendPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, the lift from generator data is the action lift). At the point of P scaled by P nu, a polynomial in the values y g is the action at P and s of the same polynomial in the generators. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.isHenselFun_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, the lift from generator data is the action lift). The lift of an element f of chartSub K C is Henselian with residue f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.lift_chartSubOfK
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, the lift from generator data is the action lift). At an admissible point pi, the lift is pi on the image of k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.lift_extendPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, the lift from generator data is the action lift). At the point of P scaled by P nu, the lift of f is the action at P and s on f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.exists_lift_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, the lift from generator data is the action lift). When the chart coordinates of C are generators, the lift of a monomial m of C is pi m times a Henselian function with residue 1, at every admissible point pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.isActionLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, the lift from generator data is the action lift). The lift from generator data is an action lift, when C'' dominates C, nu is a monomial of C'' and the chart coordinates of C are generators. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.orderGroup
       kind: definition
       status: proved
