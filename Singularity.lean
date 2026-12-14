@@ -36,6 +36,7 @@ import Singularity.Statements.Excellent
 import Singularity.Frames.GlobalR
 import Singularity.Frames.StableIdeals
 import Singularity.Frames.FlowDomain
+import Singularity.Frames.FlowDomainChecks
 import Singularity.Frames.CubeLink
 import Singularity.Frames.LinkCover
 import Singularity.Frames.CubeMaps
