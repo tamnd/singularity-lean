@@ -119022,6 +119022,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3 (Theorem 7.12, the aux variables of clause (R2)): the log radius of the partner of v is r0 v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.pullbackIdealAt_eq_span_of_idealNorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (the walls of the aux variables): at the centre of a point w'' of an integral scheme, if J pulls back to a factor of a nonzero principal ideal, J contains (g) and |J| is at most |g| > 0 at w'', then J pulls back to (g). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.pullbackIdealAt_coordIdeal_sup_eq_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (the walls of the aux variables): on a normalized blowup along a stable ideal divisible by the sum O of the coordinate ideals of v and v'', at the centre of the lift of a point z of the cube link with |t_v''| at most |t_v| at z, O pulls back to (t_v). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.auxWallIdeal
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (the walls of the aux variables): the product over v in S of the sums of the coordinate ideals of v and of its partner u_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isStable_auxWallIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (the walls of the aux variables): the wall ideal of the partners is stable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.pullbackIdealAt_auxWall_eq_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (the walls of the aux variables): on a normalized blowup along Xi_1 times the wall ideal, Xi_1 stable, at the centre of the lift of the Gauss point with log radii rho'', the wall factor of v pulls back to (t_v) if rho''(u_v) is at most rho''(v), and to (t_(u_v)) otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_auxSlice
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (the walls of the aux variables): if rho''(u_v) = r0_v for every v in S and |g|_w exp(n . r0) = 1, then iota(g) times the product of the t_(u_v)^(n_v) has value 1 at the Gauss point with log radii rho''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.ι_mul_prod_coordFn_eq_auxSlice
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (the walls of the aux variables): iota(g) times the product of the t_v^(n_v) is the slice unit iota(g) times the product of the t_(u_v)^(n_v), times the product of the (t_v / t_(u_v))^(n_v). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.mem_auxRadii_fst
       kind: theorem
       status: proved
