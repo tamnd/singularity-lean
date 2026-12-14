@@ -10,6 +10,7 @@ import Singularity.Flows.Proof.Polydisc.Inverse
 import Singularity.Flows.Proof.Polydisc.LineInverse
 import Singularity.Flows.Proof.Polydisc.Reduction
 import Singularity.Flows.Proof.Polydisc.RescaleUnique
+import Singularity.Flows.Proof.Polydisc.SmoothZeroFinite
 import Singularity.Flows.Proof.Polydisc.SmoothZeroSeparable
 import Singularity.Flows.Proof.Polydisc.SubringNewton
 import Singularity.Flows.Proof.Polydisc.Subst
@@ -38,5 +39,6 @@ of an integral family with constant terms `0` whose linear part has determinant 
 is in `Polydisc/IntegralInjective.lean`. The Jacobian criterion that a smooth zero of a polynomial
 system generates a finite separable extension is in `Polydisc/SmoothZeroSeparable.lean`. Rescaled
 Jacobians and the local uniqueness of zeros of a family with a Jacobian of constant absolute value
-are in `Polydisc/RescaleUnique.lean`.
+are in `Polydisc/RescaleUnique.lean`. A square polynomial system over a field has only finitely
+many zeros with nonzero Jacobian determinant, by `Polydisc/SmoothZeroFinite.lean` (item F23).
 -/
