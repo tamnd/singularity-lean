@@ -12,6 +12,11 @@ The last file of the field theory track of the dimension theory of connected sub
 * Free (`exists_algEquiv_indepOver`): over the closure field of `A`, a basis of `C` can be sent into a transcendence basis outside a basis of `B` (`exists_algEquiv_eRk_image_union_eq_add`).
 * Stationary (`exists_algEquiv_eqOn_of_indepOver`): over the closure field of a flat `A`, two copies of `C` with rank additive against `B` are related by an automorphism fixing `B`, through the injectivity of the product map out of the tensor product (`exists_algEquiv_eqOn_of_eRk_union_eq_add`).
 * Canonical (`indepOver_inter_of_isFinFlat`): the monomials in a basis of `C` over the closure field of `A ∩ B` have no relations over the closure fields of `A` and `B`, so none over the closure field of `D` (`LinIndepCoeffs.of_inter`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Dimension

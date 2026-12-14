@@ -15,6 +15,11 @@ This file continues the dimension theory of the folder (issue #1435, item Θ2c) 
 * `mul_mem_typeOrbit_of_indepOver` and `exists_smul_mem_orbitSubgroup_of_indepOver`, the two steps towards generic elements.
 
 The proofs go through the stabilizer of the type of an element of the orbit subgroup of largest relative rank.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Dimension

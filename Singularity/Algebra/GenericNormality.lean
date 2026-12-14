@@ -16,6 +16,11 @@ Let `A` be a domain with fraction field `K` whose integral closure in `K` is a f
 * `exists_mul_mem_range_of_finite_integralClosure`: a nonzero common denominator of the integral closure.
 * `finite_integralClosure_of_algEquiv`: finiteness of the integral closure is invariant under isomorphisms of algebras.
 * `exists_isIntegrallyClosed_away`: there is a nonzero `g` with `A_g` integrally closed.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped nonZeroDivisors

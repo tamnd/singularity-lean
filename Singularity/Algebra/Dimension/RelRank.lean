@@ -12,6 +12,11 @@ This file continues the dimension theory of the folder (issue #1435, item Θ2c) 
 * `Singularity.Dimension.relRank`: the relative rank, with `relRank_le`, `relRank_anti`, `relRank_eq_zero_iff`, `relRank_smul_of_mem` and `relRank_eq_of_mem_typeOrbit`.
 * `Singularity.Dimension.typeOrbit`: the type orbit, with `mem_typeOrbit_iff`, `exists_mem_typeOrbit_indepOver` (the orbit has an element whose least support is independent of `B` over `A`) and `mem_typeOrbit_of_indepOver` (two such elements lie in one orbit over `A ∪ B`).
 * For a group `G` with a distributive action: `leastSupport_mul_subset`, `leastSupport_inv`, `relRank_inv`, `relRank_mul_left` and `relRank_mul_right` (a factor whose least support lies in the closure of `B` does not change the relative rank over `B`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Dimension

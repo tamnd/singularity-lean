@@ -34,6 +34,11 @@ with `N`. The rest is group theory, which does not mention the dimension:
   come from finitely many elements is trivial. Modulo `⁅N, D'⁆ ⊔ ⁅N, N⁆`, with `D'` the next term
   of the derived series after `D`, the previous item shows `N ≤ ⁅N, D'⁆ ⊔ ⁅N, N⁆`; at the end of the
   derived series this reads `N ≤ ⁅N, N⁆`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Dimension

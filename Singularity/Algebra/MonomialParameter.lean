@@ -20,6 +20,11 @@ This file proves the part on `𝔪²` of Volume 8, Corollary 2.1.4 of the handbo
 * `Singularity.Algebra.iff_sum_eq_one_of_iff_notMem_sq`: Corollary 2.1.4, with Lemma 2.1.3 as a hypothesis.
 
 Lemma 2.1.3 says that `A[[u, v]] / (uv - h)` is regular if and only if `h ∉ 𝔪²`. It is not in Lean, so the last theorem takes it as a hypothesis.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing Ideal

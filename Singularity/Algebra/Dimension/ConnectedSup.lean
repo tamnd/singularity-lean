@@ -27,6 +27,11 @@ Test case: for `H = ⊥` the join is `K`, which is connected.
 All three use both `hG` (the action is homogeneous) and `hF` (least supports of rank at most `n`).
 The finite subfamily comes from a maximal join of a finite subfamily, which exists because the
 dimension is bounded by `n`, so it needs `hF` as well.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Dimension

@@ -30,6 +30,11 @@ Mathlib does not have the existence of a coefficient field, so the field is a hy
 * `isRegularLocalRing_mvPowerSeries_of_field`, `isRegularLocalRing_mvPowerSeries`: `K[[X_σ]]` is a regular local ring.
 * `injective_of_surjective_of_ringKrullDim_eq`: a surjective ring map `K[[X_1, ..., X_n]] → S` with `dim S = n` is injective.
 * `nonempty_algEquiv_mvPowerSeries_of_isRegularLocalRing`: the Cohen structure theorem for a complete regular local ring with a coefficient field.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Algebra

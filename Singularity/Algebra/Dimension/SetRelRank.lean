@@ -26,6 +26,11 @@ the absorbing word of the proof of Statement C (issue #1435, item Θ2e) needs.
   `Singularity.Dimension.eRk_intermediateField_eq_relRkNat`: for an intermediate field `K` of
   finite rank over `F`, the rank of `s` in the algebraic matroid over `K` is the rank of `s` over
   `K` in the algebraic matroid over `F`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Dimension
