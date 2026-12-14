@@ -117566,6 +117566,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q4b) of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, for a unit polydisc automorphism tau and coordinates V vanishing at the origin with tau* V a0 = V a0 + pi, 0 < |pi| < 1, and tau* V b = V b for b different from a0, a bounded series f is fixed by tau if and only if f = g(W) for the Artin-Schreier family W and a bounded series g, and then g has the sup norm of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_lt_eq_natCast_of_pow_sub_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6b) of the plan for the proof of Statement F. In a field of characteristic p, every root u of u^p - u is the image of a natural number k < p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_subst_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6b) of the plan for the proof of Statement F. The value of the Artin-Schreier family W at a point x of the open unit polydisc is the Artin-Schreier substitution evaluated at V(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_lt_eq_natCast_mul_of_pow_sub_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6b) of the plan for the proof of Statement F. In a field of characteristic p, for pi different from 0, every root t of t^p - pi^(p-1) t is k pi for a natural number k < p, since X^p - X has degree p and vanishes on the prime field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.inOpenUnitPolydisc_valueAt_iterate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6b) of the plan for the proof of Statement F. For a unit polydisc automorphism tau over a spherically complete field and a point a of the open unit polydisc, every iterate tau^k(a) lies in the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.iterate_comp_eq_add_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6b) of the plan for the proof of Statement F. If composition with a unit polydisc automorphism tau adds the constant pi to a bounded series f, then composition with tau^k adds k pi. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitPolydiscAutomorphism.eq_of_valueAt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6b) of the plan for the proof of Statement F. Coordinates V of the closed unit polydisc vanishing at the origin are injective on points of the open unit polydisc of a spherically complete field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_artinSchreierSubst_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6b) of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, with tau, V, a0 and pi as in invariant_iff_of_orderP and the Artin-Schreier family W, two points a and a prime of the open unit polydisc have the same values of W if and only if a prime = tau^k(a) for some k < p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.valuation_det_linear_compFamily_sub_lt
       kind: theorem
       status: proved
