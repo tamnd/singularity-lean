@@ -95,6 +95,7 @@ import Singularity.Charts.ValuedFieldHahn
 import Singularity.Frames.PushVisible
 import Singularity.Frames.PushBallFrame
 import Singularity.Frames.DirectionCarry
+import Singularity.Frames.ProductCubeModel
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
 import Singularity.Frames.NormalizedBlowupTrans
