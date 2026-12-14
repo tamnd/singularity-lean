@@ -18,6 +18,7 @@ import Singularity.Charts.Letter.Rescale
 import Singularity.Charts.Letter.Spec
 import Singularity.Charts.Letter.TwistQuotient
 import Singularity.Charts.Letter.TwistMonic
+import Singularity.Charts.Letter.TwistWordHensel
 import Singularity.Charts.Letter.System
 import Singularity.Charts.Letter.Equivariant
 import Singularity.Charts.Letter.FlowLetter
@@ -64,6 +65,7 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
 * `Singularity.Charts.Letter.TwistMonic`: word functions read on the twist quotient, and the
   bound of a word function at a zero of the twist system by its monic relation (Statement C, R1
   row 4 port).
+* `Singularity.Charts.Letter.TwistWordHensel`: twist words are Henselian (Statement C, B4.5c).
 * `Singularity.Charts.Letter.System`: the move system on the points over a field, block B3.2b.
 * `Singularity.Charts.Letter.Words`: the two statements of block B3.2a on words of moves, good
   shapes and additive families, with their proofs.
