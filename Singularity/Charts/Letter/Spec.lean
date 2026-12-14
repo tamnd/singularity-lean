@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.Spec.AwayEval
+import Singularity.Charts.Letter.Spec.ClassAdditive
 import Singularity.Charts.Letter.Spec.ClassMap
 import Singularity.Charts.Letter.Spec.Closure
 import Singularity.Charts.Letter.Spec.CoeffSeries
@@ -31,6 +32,8 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
 
 * `Singularity.Charts.Letter.Spec.AwayEval`: estimates for evaluations on `K[X][1/U]` at admissible
   points.
+* `Singularity.Charts.Letter.Spec.ClassAdditive`: additivity of the class map at constants where
+  the reduced denominator does not vanish, for a good shape.
 * `Singularity.Charts.Letter.Spec.ClassMap`: the reduced denominator of a word transport base at a
   class, admissibility at constant parameters, and the class map.
 * `Singularity.Charts.Letter.Spec.Closure`: extension by continuity of a ratio of evaluations.

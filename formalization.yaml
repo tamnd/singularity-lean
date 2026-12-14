@@ -130963,6 +130963,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1d: words at points under a coefficient map, node: Statement C). Suppose the transport commutes with the coefficient map, the point P has coefficients in Rs and unit leading coefficients and is fixed by phi, the tuple x lies in Rs with image x'' under phi, and the reduced denominator of each letter is a unit of Rs at x and nonzero at x''. Then the word at x at P has coefficients in Rs and unit leading coefficients, and its image is the word at x'' at P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.GenericClassMap
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3a: additivity of the class map, node: Statement C). At parameters generic over the defining field of the grade of a class, the class map is the shape word evaluated at the class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.WordSpecialization
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3a: additivity of the class map, node: Statement C). An equality of two words of class maps at a tuple x passes to every tuple x2 at which each relation of x over the defining field vanishes, provided no letter hits the zero set of the reduced denominator at x or at x2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.isGenericTupleOver_snoc_units_smul_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3a: additivity of the class map, node: Statement C). If a is generic over B and t is generic over B, c and a, then appending plus or minus t plus c to a gives a tuple generic over B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.isGenericFamilyOver_blocks_of_snoc
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3a: additivity of the class map, node: Statement C). If the tuple alpha with s appended is generic over B, then the M by N block family read off alpha is generic over B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.reducedDenominator_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3a: additivity of the class map, node: Statement C). The reduced denominator of a word transport base at any class is a nonzero polynomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMap_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3a: additivity of the class map, node: Statement C). For a residue field of infinite transcendence degree and a good shape, if the class map is the shape word at generic constants and words of class maps specialize, then wherever the reduced denominator does not vanish at alpha the class map at s + t is the class map at t followed by the class map at s. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.ExistsLetterOfBaseAtIntegerConstants
       kind: definition
       status: proved
