@@ -232,7 +232,7 @@ theorem hasGroupLaw_of_eq_realize {R : Subalgebra k L} [IsFractionRing R L]
   have hR' : ∀ f ∈ R, φ₂ f = φ₃ f := fun f hf => by
     show j₂ (g f) = j₃ (g f)
     have h3 := hj₃a i₀
-    simp only [↓reduceIte, eq_self_iff_true, if_true] at h3
+    simp only [↓reduceIte, eq_self_iff_true, ite_true] at h3
     rw [hgR f hf, map_realize_of_fixes hj₃ hfix₃ (hconv f hf), map_mul, h3,
       hj₃L _ (mem_adjoinTuple L z l),
       map_realize_of_le_one hu hb' hb'' hρ hj₂ hj₂L' (by rw [map_mul, hj₂z, hj₂a]) (hR f hf)]
