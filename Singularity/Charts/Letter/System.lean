@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.System.FlatFact
+import Singularity.Charts.Letter.System.Transport
 
 /-!
 # The move system
@@ -11,4 +12,6 @@ Block B3.2b of round R1 of Statement C (issue #1435): the move system on the poi
 
 * `Singularity.Charts.Letter.System.FlatFact`: Fact 3 of the move system, graded-trivial moves that
   fix the series with coefficients in a flat.
+* `Singularity.Charts.Letter.System.Transport`: item 2b-1, part 1, the isometric
+  `k`-automorphisms as isometries over `k`, and their residue maps.
 -/
