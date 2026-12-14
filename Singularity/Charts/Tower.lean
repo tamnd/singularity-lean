@@ -32,6 +32,7 @@ import Singularity.Charts.Tower.RestrictPt
 import Singularity.Charts.Tower.PointContraction
 import Singularity.Charts.Tower.LiftMove
 import Singularity.Charts.Tower.LiftMoveCore
+import Singularity.Charts.Tower.LiftMoveEq
 import Singularity.Charts.Tower.ExistsPush
 import Singularity.Charts.Tower.TowerData
 import Singularity.Charts.Tower.ChartTower
@@ -79,6 +80,7 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.PointContraction`: nearness of two local contractions of a Hensel closure, and centred points of a product chart as local contractions that keep the absolute value of monomials.
 * `Singularity.Charts.Tower.LiftMove`: the move of a Henselian point action at a point of a product chart, read through a lift, the statement that at centred points every lift gives the move, and the admissibility and restriction of centred points.
 * `Singularity.Charts.Tower.LiftMoveCore`: two lifts of a Henselian point action into one chart agree after scaling, and agree at a centred base.
+* `Singularity.Charts.Tower.LiftMoveEq`: on a level, the moves are the lifts (`Tower.LevelMovesMatchLifts`), and the move at a centred point is the move at its restriction.
 * `Singularity.Charts.Tower.ExistsPush`: the pushed-action data with the fixing clause, from the equivariant flow letter.
 * `Singularity.Charts.Tower.TowerData`: the tower record, and the extension of a point of a product chart to `H(C, a)` that it reads.
 * `Singularity.Charts.Tower.ChartTower`: the chart tower over a chart, before the upper charts and the extra letters are chosen.

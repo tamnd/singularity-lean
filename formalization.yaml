@@ -10676,6 +10676,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.6, moves at centred points). For a function field K, two lifts T and T'''' of a Henselian point action into one regular local chart C'', along nu and nu'''', agree at the base of a point pi centred at the coordinates of C'' with the tuples pi(nu) s_i and pi(nu'''') s_i, whenever |s_i| |nu| <= 1 and |s_i| |nu''''| <= 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.liftMove_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.6, moves at centred points). For a function field K, a lift T of a Henselian point action into a regular local chart C'' along nu, and a point pi centred at the coordinates of C'', the move at pi and s is T at the base pi and the tuple pi(nu) s_i whenever |s_i| |nu| <= 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.levelMovesMatchLifts
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.6, moves at centred points). Proof of the statement LevelMovesMatchLifts: on a level, the moves are the lifts. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.liftMove_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.6, moves at centred points). For a function field K, D2 dominating D1 (regular local charts), lifts T1 into D1 along nu1 and T2 into D2 along nu2 with nu1 = r nu2 for r in chartSub K D2, a point pi centred at the coordinates of D2 and |s_i| |nu2| <= 1, the move at pi and s is the move at the restriction of pi to D1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Bridge.logJacInf_le_absVal_det
       kind: theorem
       status: proved
