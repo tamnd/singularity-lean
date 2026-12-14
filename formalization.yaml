@@ -10376,6 +10376,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, item B4.5a, Henselian maps at test points). Two lifts of one point action along nu1 = r nu2 agree: the first at pi composed with chartScale is the second at pi, at every admissible point pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsActionLift.apply_inverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5a, inverse lifts). If T lifts a point action from C to a regular local chart C'' along nu, Ti lifts an inverse action from C_0 to C along nu_0, and nu_0 = r nu with r in the chart subring of C'', then at an admissible point Q with Q X_i = Q nu s_i, Ti at the point that is T Q on the chart subring of C and sends X_i to T Q nu_0 s_i is Q on the chart subring of C_0. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.orderGroup
       kind: definition
       status: proved
