@@ -121643,6 +121643,82 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii a). The Θ1 reduction as a statement: a flat solution of the start datum D₁ gives a flat solution of D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_sub_eval₂_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). Two ring maps of L that differ on each non-zero x by less than |x| take values at a tuple of absolute values c > 0 that differ by less than the Gauss norm of the polynomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeTermVia
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). The terms σ(coeff_e α(f)) b^e of the realization of a formal flow read through a ring map σ of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeVia
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). The realization of a formal flow at b read through a ring map σ of L, the sum of its terms when they tend to 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeVia_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). When its terms tend to 0, the transported realization is the sum of their summable family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeTermVia_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). The term of index 0 of the transported realization of f is σ(f). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeVia_val
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). Read through the inclusion of L, the transported realization is the realization of the flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeVia_of_map_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). An element fixed by the flow is sent to its image under σ by the transported realization. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeVia_add_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). The transported realization is additive when the three series converge. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeVia_mul_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). The transported realization is multiplicative when the three series converge, by the Cauchy product. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absValTendsToZero_realizeTermVia_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). For |b| < 1 and σ isometric, the transported realization of a coordinate translation converges on the ring of the chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeRingVia
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). For |b| < 1 and σ isometric, the transported realization of a coordinate translation as a ring map on the ring of the chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeRingVia_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). The ring map on the ring of the chart is the transported realization. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_realizeVia_sub_lt_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). For a flow not tight at its radius and |b| at most the radius, the transported realization moves σ(f) by less than |σ(f)| for each non-zero f of the ring of the chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeRingVia_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). For a flow not tight at its radius and |b| at most the radius, the ring map on the ring of the chart is injective. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeFieldVia
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). The extension of the transported realization from the ring of the chart to its field of fractions L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeFieldVia_ringToField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). On the ring of the chart, the extension to L is the transported realization. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.hasSameLeadingTerms_realizeFieldVia
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). The extension to L has the leading terms of σ: it moves σ(x) by less than |σ(x)| for each non-zero x of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_realizeFieldVia
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). The extension to L is isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeFieldVia_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). If σ fixes k, so does the extension to L. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsTwistSystem
       kind: definition
       status: proved
