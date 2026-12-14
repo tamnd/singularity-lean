@@ -1687,6 +1687,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, row B-2a of route B of the stability step. For a finite extension l of the rational function field F of kappa[X_1, ..., X_e], the integral closure of the Rees ring of the degree filtration in l[U] is a finite module over it, so it has finitely many generators. Used by the residue degree bound (row B-2b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.exists_residueDegreeBound
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, row B-2b of route B of the stability step (the residue degree bound). For a finite extension l of the rational function field F of kappa[X_1, ..., X_e] spanned over F by a finite family b, there is a constant C such that every root in l of a monic polynomial with degree weights m is a combination of the b_i with coefficients of total degree at most C + m over a common denominator. FiniteDimensional F l is derived from the spanning family inside the proof. The consumer is step S7, with F the residue field kappa''(s-bar). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
