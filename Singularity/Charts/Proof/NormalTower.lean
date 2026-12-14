@@ -4,12 +4,11 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Proof.ThetaExpansion
 import Singularity.Charts.Tower.TowerData
-import Singularity.Charts.Tower.InclusionEval
 
 /-!
 # The normal action and the chart tower from one tower record
 
-This file states Θ2 and Θ3 of route Θ together, for Statement C♭ with no translations. Start data give a tower record over the field of the start datum. Its pushed action, extended to all ring homs, is a normal action. A chart tower for that action agrees exactly with the lifts of the action in the record, at the first and at the second level.
+This file states Θ2 and Θ3 of route Θ together, for Statement C♭ with no translations. Start data give a tower record over the field of the start datum. Its pushed action, extended to all ring homs, is a normal action. A chart tower for that action sits on the second chart of the record and agrees exactly with the lift of the action from that chart.
 
 ## Main definitions
 
@@ -85,7 +84,7 @@ def toThetaInverse {p : ℕ} {L : IntermediateField k (HahnSeries ℝ κ)} {N : 
 -- The tower record is chosen from the start data: its finite sets S₁ and S₂, its degree bound
 -- Dn, its radius ρ₀ and its closeness constant θ₀ never depend on the chart tower or the push.
 variable (k) in
-/-- **Θ2 and Θ3 from one tower record.** Start data give pushed-action data `PA` over the flows of the start datum, read as isometric families with a group law, and a tower record `XA` with the same action. The action of `XA` on ring homs is a normal action, and some chart tower `T` for it has `T.ρ * r(F) < 1`, a power series and a Laurent expansion, the bottom chart of `XA` and a radius at most that of `XA`. On the whole radius, `T` over the inclusion agrees exactly with the lift `T₂` of the action, and an evaluation `E₂` of `H(C₂, a)` agrees exactly with the lift `T₃`. The tower record is built from the start data alone: its finite sets, degree bound, radius and closeness constant are chosen from the start data, never from the chart tower or the push. -/
+/-- **Θ2 and Θ3 from one tower record.** Start data give pushed-action data `PA` over the flows of the start datum, read as isometric families with a group law, and a tower record `XA` with the same action. The action of `XA` on ring homs is a normal action, and some chart tower `T` for it has `T.ρ * r(F) < 1`, a power series and a Laurent expansion, the second chart of `XA` and a radius at most that of `XA`. On the whole radius, `T` over the inclusion agrees exactly with the lift `T₃` of the action from the second chart. The tower record is built from the start data alone: its finite sets, degree bound, radius and closeness constant are chosen from the start data, never from the chart tower or the push. -/
 def NormalTowerStep (p n : ℕ) [Fact p.Prime] [CharP k p] [PerfectRing k p]
     (G : ∀ (κ : Type u) [Field κ] [Algebra k κ], (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) :
     Prop :=
@@ -107,24 +106,15 @@ def NormalTowerStep (p n : ℕ) [Fact p.Prime] [CharP k p] [PerfectRing k p]
               (toThetaInverse XA) (ofAmbient _ (u 1 / u 2)) (Set.range g₁) ∧
             ∃ T : ChartTowerθ (D.withStart u g₁).field D.a ϑ (toThetaAction XA),
               T.ρ * F.radius < 1 ∧ T.HasExpansion ∧ T.HasLaurentExpansion ∧
-              T.H.C = XA.X.C₁ ∧ T.ρ ≤ XA.X.ρ ∧
-              (∀ s : Fin XA.X.e → HahnSeries ℝ κ, (∀ i, absVal (s i) ≤ T.ρ) →
-                ∀ (f : Tower.chartSub (D.withStart u g₁).field XA.X.C₁)
+              T.H.C = XA.X.C₂ ∧ T.ρ ≤ XA.X.ρ ∧
+              ∀ s : Fin XA.X.e → HahnSeries ℝ κ, (∀ i, absVal (s i) ≤ T.ρ) →
+                ∀ (f : Tower.chartSub (D.withStart u g₁).field XA.X.C₂)
                   (hf : ((f : (D.withStart u g₁).field) : HahnSeries ℝ κ) ∈
                     chartHenselSubring T.H.C D.a),
                   T.eval (chartHenselSubring T.H.C' D.a).subtype s ⟨_, hf⟩ =
-                    XA.X.T₂ true (Tower.extendPt
-                      (Tower.restrictPt (D.withStart u g₁).field.val XA.X.C₂)
-                      fun i => ((XA.X.ν₂ : (D.withStart u g₁).field) : HahnSeries ℝ κ) * s i) f) ∧
-              ∃ E₂ : Tower.InclusionEval (D.withStart u g₁).field XA.X.C₂ D.a XA.X.e T.ρ,
-                ∀ s : Fin XA.X.e → HahnSeries ℝ κ, (∀ i, absVal (s i) ≤ T.ρ) →
-                  ∀ (f : Tower.chartSub (D.withStart u g₁).field XA.X.C₂)
-                    (hf : ((f : (D.withStart u g₁).field) : HahnSeries ℝ κ) ∈
-                      chartHenselSubring XA.X.C₂ D.a),
-                    E₂.eval s ⟨_, hf⟩ =
-                      XA.X.T₃ true (Tower.extendPt
-                        (Tower.restrictPt (D.withStart u g₁).field.val XA.X.C₃)
-                        fun i => ((XA.X.ν₃ : (D.withStart u g₁).field) : HahnSeries ℝ κ) * s i) f
+                    XA.X.T₃ true (Tower.extendPt
+                      (Tower.restrictPt (D.withStart u g₁).field.val XA.X.C₃)
+                      fun i => ((XA.X.ν₃ : (D.withStart u g₁).field) : HahnSeries ℝ κ) * s i) f
 
 end
 

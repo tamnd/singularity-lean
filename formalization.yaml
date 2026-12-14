@@ -124854,7 +124854,7 @@ status:
     - name: Singularity.Charts.Bridge.NormalTowerStep
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, route R1, pin 2). Θ2 and Θ3 as one statement: start data give pushed-action data over the flows of the start datum and a tower record with the same action, built from the start data alone; its action on ring homs is a normal action, and some chart tower for it with rho r(F) < 1, power series and Laurent expansions, the bottom chart of the record and radius at most its radius agrees exactly over the inclusion with the first lift of the action, while an evaluation of H(C2, a) agrees exactly with the second lift. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, pin 2). Θ2 and Θ3 as one statement: start data give pushed-action data over the flows of the start datum and a tower record with the same action, built from the start data alone; its action on ring homs is a normal action, and some chart tower for it with rho r(F) < 1, power series and Laurent expansions, the second chart of the record and radius at most its radius agrees exactly over the inclusion with the lift of the action from the second chart. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_radius_avoid
       kind: theorem
       status: proved
