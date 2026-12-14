@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Algebra.PBasisRing
 import Singularity.Charts.HahnModel
 import Singularity.Charts.Proof.NearLiftPoint
 
@@ -15,7 +16,6 @@ satisfy `|D_a x| L ≤ |x|` with `L > 0`, kill `σ` and map `G` into `G`. If `x_
 
 ## Main results
 
-* `Charts.derivation_prod_pow_eq_zero`: a derivation that kills each `s_i` kills `s^m`.
 * `Charts.absVal_det_derivation_const_le`: the bound on determinants.
 
 ## The proof
@@ -39,15 +39,6 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 section SeriesDet
 
 variable {G E : IntermediateField k (HahnSeries ℝ κ)} {n : ℕ}
-
-/-- A derivation that kills each `s_i` kills each monomial `s^m`. -/
-theorem derivation_prod_pow_eq_zero (D : Derivation k E (HahnSeries ℝ κ)) {s : Fin n → E}
-    (hs : ∀ i, D (s i) = 0) (m : Fin n → ℕ) : D (∏ i, s i ^ m i) = 0 := by
-  refine Finset.prod_induction _ (fun x => D x = 0) (fun a b ha hb => ?_) D.map_one_eq_zero
-    fun i _ => ?_
-  · rw [Derivation.leibniz, ha, hb, smul_zero, smul_zero, add_zero]
-  · rw [Derivation.leibniz_pow, hs, smul_zero, smul_zero]
-
 variable {σ : Fin n → HahnSeries ℝ κ} {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- **Determinants along a series.** Let `σ` be a Gauss tuple over `G ≤ E`, and `D_a` derivations
@@ -90,7 +81,8 @@ theorem absVal_det_derivation_const_le {t : Fin n → ℝ≥0} (hσ : IsGaussTup
   have hB : ∀ a l, B a l = ∑ m ∈ M', D a (inc (c l m)) * ∏ i, σ i ^ m i := fun a l => by
     simp only [B, S, Matrix.of_apply, map_sum]
     refine Finset.sum_congr rfl fun m _ => ?_
-    rw [Derivation.leibniz, derivation_prod_pow_eq_zero (D a) (hDσ a), smul_zero, zero_add,
+    rw [Derivation.leibniz, show D a (∏ i, (⟨σ i, hσE i⟩ : E) ^ m i) = 0 from
+      derivation_taylorMonomial_eq_zero_of_forall (D a) (hDσ a) m, smul_zero, zero_add,
       Algebra.smul_def, IntermediateField.algebraMap_apply, mul_comm]
     simp
   -- `det A` and `det B` are close

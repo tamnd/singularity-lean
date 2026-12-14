@@ -8824,30 +8824,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). A point pi of the ring of C near a k-embedding Q'' with the absolute values of Q extends to a point pi_0 of the ring of the pushed chart with pi_0(Q f) = pi f, pi_0(u) = Q''(u) and |pi_0(Q g) - Q''(g)| < 1.'
-    - name: Singularity.Charts.derivation_prod_pow_eq_zero
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, determinants of derivations along a series). A derivation that kills each s_i kills each monomial s^m.'
     - name: Singularity.Charts.absVal_det_derivation_const_le
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, determinants of derivations along a series). Let sigma be a Gauss tuple over a subfield G of E, and D_a derivations of E with |D_a x| L <= |x|, L > 0, that kill sigma and map G into G. If x_l in E with |x_l| <= 1 is the sum of a series in sigma with coefficients c_{l,m} in G, then |det(D_a c_{l,0})| <= |det(D_a x_l)|.'
-    - name: Singularity.Charts.absVal_add_mul_le
+    - name: Singularity.Charts.limitClosure_dense
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations on the limit closure). If |a| c <= X and |b| c <= X then |a + b| c <= X, for the absolute value of the Hahn field.'
-    - name: Singularity.Charts.absVal_sub_mul_le
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations on the limit closure). If |a| c <= X and |b| c <= X then |a - b| c <= X, for the absolute value of the Hahn field.'
-    - name: Singularity.Charts.absVal_sub_le_max
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations on the limit closure). If |a| <= X and |b| <= X then |a - b| <= X.'
-    - name: Singularity.Charts.exists_derivation_limitClosure
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations on the limit closure). A derivation D of a subfield L into the Hahn field with |D g| c <= |g| and c > 0 extends to a derivation of the limit closure of L with the same bound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations on the limit closure). Each point of the limit closure of a subfield L of the Hahn field is a limit of elements of L, in the form used to extend bounded derivations to the closure.'
     - name: Singularity.Charts.IsGaussTuple.algebraicIndependent
       kind: lemma
       status: proved
