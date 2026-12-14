@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Tower.LiftData
 import Singularity.Charts.Tower.ActionLift
+import Singularity.Charts.Tower.MonicRelation
 
 /-!
 # The lift from generator data is an action lift
@@ -52,9 +53,7 @@ variable {A : Type u} [CommRing A] {I : Ideal A}
 theorem isHenselFun_zpow {f : (A →+* HahnSeries ℝ κ) → HahnSeries ℝ κ} (hf : IsHenselFun I f 1)
     (n : ℤ) : IsHenselFun I (fun π => f π ^ n) 1 := by
   have hpow : ∀ m : ℕ, IsHenselFun I (fun π => f π ^ m) 1 := fun m => by
-    induction m with
-    | zero => exact (isHenselFun_apply 1).congr fun π _ => by simp
-    | succ m ih => exact ((ih.mul hf).of_sub_mem (by simp)).congr fun π _ => pow_succ _ _
+    simpa using hf.pow m
   cases n with
   | ofNat m => exact (hpow m).congr fun π _ => zpow_natCast _ _
   | negSucc m =>
