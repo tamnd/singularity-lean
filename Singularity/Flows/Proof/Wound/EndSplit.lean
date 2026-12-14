@@ -35,10 +35,10 @@ state frame, as `Singularity.Model.NotWoundAtEnd` is.
 * `Singularity.Model.IntegralClassOfWound`: a wound frame gives a separating flow or a combination
   `f = ∑_a c_a ex(h_a)` whose tangent norm is at most `1`, whose coefficients are integral, and
   which has a coefficient of absolute value `1` at a nonzero exponent.
-* `Singularity.Model.FiniteOrbitResidues`: for a group `Γ` of automorphisms of `P` that are
-  trivial on the graded ring, preserve tangent norms and fix the images of `t_m`, `m < s`, the
-  values `∑_a g(c_a) η(h_a)`, `g ∈ Γ`, of a combination of tangent norm at most `1` fall into
-  finitely many residue classes.
+* `Singularity.Model.FiniteOrbitResidues`: there is a separating flow, or for a group `Γ` of
+  automorphisms of `P` that are trivial on the graded ring, preserve tangent norms and fix the
+  images of `t_m`, `m < s`, the values `∑_a g(c_a) η(h_a)`, `g ∈ Γ`, of a combination of tangent
+  norm at most `1` fall into finitely many residue classes.
 * `Singularity.Model.ReachableGenericPoint`: for a combination `f` as in the first part and a
   finite set `S`, there are a point `z` of the closed unit polydisc and an automorphism `g` of `P`,
   trivial on the graded ring and preserving tangent norms, with `g(η(h)) = ex(h)(z)` for all `h`,
@@ -147,13 +147,14 @@ def IntegralClassOfWound : Prop :=
 level `s < n` of the state frame, let `Y` be level data of the kind `top` whose model `S₀` has the
 deck properties, with a wound frame. Let `Γ` be a group of automorphisms of `P` that are trivial
 on the graded ring, preserve tangent norms and fix `η(t_m)` for `m < s`. If `∑_a c_a Φ(h_a)` has
-tangent norm at most `1`, then there is a finite set `S` such that each value
-`∑_a g(c_a) η(h_a)`, `g ∈ Γ`, is within less than `1` of a point of `S`.
+tangent norm at most `1`, then there is a separating flow of `(K, v)`, or there is a finite set `S`
+such that each value `∑_a g(c_a) η(h_a)`, `g ∈ Γ`, is within less than `1` of a point of `S`.
 The intended proof reads the orbits in the residue field of the Gauss field in the base variables,
-where the residues of the base members stay `p`-independent.
+where the residues of the base members stay `p`-independent. The separating flow is the first
+alternative of `Singularity.Model.NotWoundAtEnd`, so the consumer passes it through.
 
-Not vacuous: `S` must be finite while `Γ` may be infinite, so the conclusion bounds the residues
-of an orbit. For `Γ` trivial it holds with one point. -/
+Not vacuous: `S` must be finite while `Γ` may be infinite, so the second alternative bounds the
+residues of an orbit. For `Γ` trivial it holds with one point. -/
 def FiniteOrbitResidues : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s : ℕ) (hs : s ≤ n), StateFrame k p v t s → s < n →
@@ -165,7 +166,8 @@ def FiniteOrbitResidues : Prop :=
           Y.T.toTangentSetting.PreservesTangentNorm g ∧
           ∀ m : Fin s, g (η (t (Fin.castLE hs m))) = η (t (Fin.castLE hs m))) →
         ∀ {r : ℕ} (c : Fin r → P) (h : Fin r → K), unitNorm w (∑ a, c a • Y.T.Φ (h a)) ≤ 1 →
-          ∃ S : Finset P, ∀ g ∈ Γ, ∃ x ∈ S, w (∑ a, g (c a) * η (h a) - x) < 1
+          HasSeparatingFlow k v ∨
+            ∃ S : Finset P, ∀ g ∈ Γ, ∃ x ∈ S, w (∑ a, g (c a) * η (h a) - x) < 1
 
 /-- **Reachable generic points** (item F33, third part; an open hypothesis). Let `Y` be level data
 of the kind `top` at the level `s < n` of the state frame whose tangent setting preserves
@@ -286,7 +288,8 @@ theorem genericOrbitClass_of_split (h₁ : IntegralClassOfWound k p)
 
 /-- **No wound frame at the end, from a generic orbit class** (item F33). Finitely many residues on
 orbits and a generic orbit class give `NotWoundAtEnd`: the automorphism of the generic orbit class
-lies in the group of the second part, so its value is within less than `1` of the finite set. -/
+lies in the group of the second part, so its value is within less than `1` of the finite set. A
+separating flow from either hypothesis is the first alternative of `NotWoundAtEnd`. -/
 theorem notWoundAtEnd_of_genericOrbitClass (h₂ : FiniteOrbitResidues k p)
     (h₄ : GenericOrbitClass k p) : NotWoundAtEnd k p := by
   intro _ K _ _ _ v n t s hs hfr hsn P _ _ _ w η hη Y hD hO F
@@ -306,7 +309,8 @@ theorem notWoundAtEnd_of_genericOrbitClass (h₂ : FiniteOrbitResidues k p)
       inv_mem' := fun {a} ha => by
         refine ⟨ha.1.symm, ha.2.1.symm, fun m => ?_⟩
         rw [AlgEquiv.aut_inv, AlgEquiv.symm_apply_eq, ha.2.2 m] }
-  obtain ⟨S, hS⟩ := h₂ K v t s hs hfr hsn P w η hη Y hD hO F hW Γ (fun _ hg => hg) c h hc
+  obtain hsep | ⟨S, hS⟩ := h₂ K v t s hs hfr hsn P w η hη Y hD hO F hW Γ (fun _ hg => hg) c h hc
+  · exact Or.inl hsep
   obtain ⟨g, hg, hgT, hfix, hfar⟩ := hgen S
   obtain ⟨x, hxS, hx⟩ := hS g ⟨hg, hgT, hfix⟩
   exact absurd (hfar x hxS) (not_le.2 hx)
