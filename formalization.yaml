@@ -79142,6 +79142,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, Gauss extensions under restriction): the Gauss extension of a relabelled cube frame is the Gauss extension of the original frame with the log radii moved along the bijection of the variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.RingChart.IsTranslation.extend
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, translations of the cell charts): a coordinate translation of a chart of a field, extended along a field map, is the coordinate translation along the image coordinate of a chart of the larger field whose coordinates contain the images of the coordinates of the first chart with the same flags, if it fixes the other coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_pushTranslation
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, translations of the cell charts): for a restriction of cube frames with new variables, a ring map from the function field of the smaller frame to power series over it with constant term the identity extends along the map of function fields to such a ring map on the function field of the larger frame that fixes the coordinates of the new variables. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Ideal.eq_span_singleton_of_map_eq
       kind: theorem
       status: proved
