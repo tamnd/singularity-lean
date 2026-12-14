@@ -19,7 +19,7 @@ For a cube frame `C` and a homogeneous local subring `R` of the function field o
 * `Singularity.LinkFrame.CubeFrame.IsHomogeneousRing.exists_isRegularSystemOfParameters`: a regular homogeneous ring has a regular system of parameters of homogeneous elements.
 -/
 
-open IsLocalRing
+open IsLocalRing TensorProduct
 
 universe u
 
@@ -33,6 +33,7 @@ variable {R : Type*} [CommRing R]
 theorem card_le_spanFinrank [IsLocalRing R] [IsNoetherianRing R] {I : Ideal R} {t : Finset R}
     (ht : LinearIndepOn (ResidueField R) (fibreClass I) (t : Set R)) :
     t.card ≤ I.spanFinrank := by
+  classical
   obtain ⟨u, hu, hspan⟩ := Submodule.FG.exists_span_finset_card_eq_spanFinrank
     (IsNoetherian.noetherian I)
   have hsp := span_fibreClass_eq_top (G := (u : Set R))
