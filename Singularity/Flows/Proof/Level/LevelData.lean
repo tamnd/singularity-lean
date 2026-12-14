@@ -154,9 +154,8 @@ to the fibre over the origin, shrunk to the polydisc of radius `|π|`. It lies o
 `Φ(h)` at the corresponding fibre exponent.
 
 The shrinking matters. A hull forces every nonconstant coefficient of `Ψ(h)` below `|η(h)|`
-by one bound for all exponents, while virtual coordinates only bound them by `|η(h)|`, and a
-model can reach this bound in the fibre directions. For `|π| < 1` the shrunk series meet the
-strict bound and are restricted. -/
+by one bound for all exponents, while virtual coordinates only bound them by `|η(h)|`. For
+`|π| < 1` the shrunk series meet the strict bound and are restricted. -/
 def PowerSeriesModel.IsFibreHull {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K]
     [Algebra k P] {p : ℕ} {w : Valuation P ℝ≥0} {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
     (S : PowerSeriesModel p w η t j) {B₀ : IntermediateField k K} (π : P)
