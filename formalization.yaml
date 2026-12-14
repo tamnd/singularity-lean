@@ -131779,6 +131779,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5a: end point, node: Statement C). An isometric automorphism fixing c0 that maps P0 to W0 and the second end point to P0 makes the second base carry (W0, c0) back to P0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsGenericTupleOver.snoc_sumElim
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5c-2b-1: setup glue, node: Statement C). If the tuple Sum.elim alpha0 dv is generic over B, then so is alpha0 followed by the single entry dv j0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isGaussPoint_constParams
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5c-2b-1: setup glue, node: Statement C). If alpha0 followed by t0 is generic over the residues of P0, then the constant parameters (alpha0, t0) are a Gauss point over the image of P0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAttachedSystem.sameGraded_of_grade_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5c-2b-1: setup glue, node: Statement C). In an attached system, two points whose classes have the same grade have the same leading terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.ofHenselValues
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5c-2b-1: setup glue, node: Statement C). The transport base at an admissible Gauss point (P0, c0) with denominator rename castSucc U0 and a same-graded end point W, when W sends each element of a unit-ball generating set to a Hensel value. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.SpecWordAtSemiInvariant
       kind: definition
       status: proved

@@ -19,6 +19,7 @@ import Singularity.Charts.Letter.Spec.HenselValueInv
 import Singularity.Charts.Letter.Spec.Interface
 import Singularity.Charts.Letter.Spec.MoveChain
 import Singularity.Charts.Letter.Spec.ResidueSubring
+import Singularity.Charts.Letter.Spec.SetupGlue
 import Singularity.Charts.Letter.Spec.SetupPieces
 import Singularity.Charts.Letter.Spec.SmallInvIdeal
 import Singularity.Charts.Letter.Spec.Specialization
@@ -67,6 +68,8 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
   chain that runs a legal shape.
 * `Singularity.Charts.Letter.Spec.ResidueSubring`: the residues of the admissible subring, units
   modulo its small elements, and integral denominators admissible at generic constants.
+* `Singularity.Charts.Letter.Spec.SetupGlue`: generic constant parameters are a Gauss point,
+  same grade gives the same leading terms, and the transport base made from Hensel values.
 * `Singularity.Charts.Letter.Spec.SetupPieces`: constant parameters, fractions with values in the
   closure, generic constants for a good shape, and the match at the end of a move chain.
 * `Singularity.Charts.Letter.Spec.SmallInvIdeal`: a polynomial with a small value at an admissible
