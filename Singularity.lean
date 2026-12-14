@@ -112,6 +112,7 @@ import Singularity.Frames.CubeGaussNorm
 import Singularity.Frames.CubeGaussValuative
 import Singularity.Frames.CubeAuxChart
 import Singularity.Frames.CubeAuxRadii
+import Singularity.Frames.CubeSkeletonRefine
 import Singularity.Frames.CubeGaussValue
 import Singularity.Frames.CubeGaussContinuity
 import Singularity.Frames.OrbitRankMono

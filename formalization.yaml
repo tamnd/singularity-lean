@@ -117790,6 +117790,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3 (Theorem 7.12, the aux variables of clause (R2)): for a map of cube frames q from X_T to X_S, a normalized blowup f0 of X_S along a stable ideal, a point w of the link of X_S whose lift to Y0 has centre y0, v in T minus S and sigma below 1, the lift of the Gauss point of radius sigma over w to the base change of Y0 has a centre over y0, and every log chart of Y0 at y0 for the boundary of X_S gives a log chart there for the boundary of X_T whose monomials include the images of the monomials of the first chart and the germ of t_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.region_of_liesOver_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3 (Theorem 7.12, clause (R2), the refinement with a free chart): on a normalized blowup along J R with J stable and R the region ideal, the centre of every point over the rescaled point of a point of the cube link lies in the region, where t_v divides the extension of the power of the boundary for every v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_snc_refinement_of_isUnitBallInvariantAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3 (Theorem 7.12, clause (R2), the refinement with a free chart): if a point z of the cube link is invariant under the unit log Taylor ball of a stable ideal Xi, there is a stable ideal I with z invariant for Xi I and a normalized blowup along Xi I on which the centre of every point over z has a log chart for the cube boundary with a free monoid. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_ι
       kind: theorem
       status: proved
