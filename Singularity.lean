@@ -80,6 +80,7 @@ import Singularity.Frames.CubeGaussCover
 import Singularity.Frames.CubeCentreContinuity
 import Singularity.Frames.CubeCentreGenerators
 import Singularity.Frames.CubeCentreLabel
+import Singularity.Frames.GradedMinimalPrime
 import Singularity.Frames.DirectionData
 import Singularity.Frames.TaylorAxis
 import Singularity.Frames.DirectionConclusion
@@ -1571,6 +1572,7 @@ import Singularity.Frames.TorusStalk
 import Singularity.Frames.MvFlowDivisibility
 import Singularity.Frames.BoundaryMonomialIntegral
 import Singularity.Frames.BallTube
+import Singularity.Frames.BallTubeReduction
 import Singularity.Frames.BallBoundary
 import Singularity.Frames.BallTubeWitness
 import Singularity.Frames.BallTubeNoBall
@@ -1581,3 +1583,4 @@ import Singularity.Frames.CubeUnitBall
 import Singularity.Frames.BallRatio
 import Singularity.Frames.RegionCoordMonomial
 import Singularity.Frames.BallSupAttain
+import Singularity.Frames.ChartDescent
