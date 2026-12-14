@@ -8880,6 +8880,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations across a Gauss tuple). A derivation of L(a) into the Hahn field maps L(a) into a subfield M containing L and a once it maps L and a into M.'
+    - name: Singularity.Charts.IsPushSeries.mem_limitClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations for a pushed embedding). For a push series of Q over F, the values of P0 on K lie in the limit closure of F and those of Q on K in the limit closure of F(u, sigma).'
+    - name: Singularity.Charts.IsPushSeries.fieldRange_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations for a pushed embedding). The image Q(K(u)) lies in the limit closure of F(u, sigma).'
+    - name: Singularity.Charts.IsPushSeries.exists_derivation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations for a pushed embedding). A derivation D of F with |D g| c <= |g|, c > 0, extends to the limit closure of F(u, sigma) with the same bound and values (u, sigma)_i s_i for |s_i| c <= 1; it maps the closure of F into itself when D maps F into F.'
+    - name: Singularity.Charts.IsPushSeries.exists_logDual_extension
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations for a pushed embedding). A log-dual derivation of a monomial chart C of K with theta < logJacInf K C extends to the limit closure of K(w)(u, sigma), killing u and sigma, with the bound |D x| logJacInf <= |x|, and maps the closure of K(w) into itself.'
     - name: Singularity.Charts.IsGaussTuple.algebraicIndependent
       kind: lemma
       status: proved
