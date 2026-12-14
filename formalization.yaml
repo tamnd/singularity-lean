@@ -119295,6 +119295,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ4-b2, route Θ). For a chart tower with expansions and a Gauss tuple s of common radius t ≤ ρ over L(a) with -log t outside the rational span of the values of L(a), a tower value larger than |f| has its value outside that span. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsSeriesSum
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). v is the sum of the power series of terms c_n σ^n, n in ℕ^e: for every ε > 0 some finite set M of exponents has |v - Σ_{n ∈ M′} c_n σ^n| < ε for every finite M′ containing M. This is the convergence of ChartTowerθ.HasExpansion. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNullFamily
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). A family c tends to 0 along the cofinite filter: for every ε > 0 only finitely many c_n have |c_n| ≥ ε. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsSeriesSum.unique
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). The sum of a power series is unique: two sums are within every ε > 0 of one finite sum. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsSeriesSum.sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). If v and v′ are the sums of the series with coefficients c and c′ at σ, then v - v′ is the sum of the series with coefficients c - c′. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsSeriesSum.coeff_zero_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). At σ = 0 every term with n ≠ 0 vanishes, so the sum is the constant term c_0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsSeriesSum.mem_limitClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). A power series with coefficients and variables in the limit closure of F sums into the limit closure of F: every finite sum lies in that field, and the sum is a limit of finite sums. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isSeriesSum_mul_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). Scaling every variable by ν multiplies the coefficient of n by ν^|n|: v is the sum at ν s of the series with coefficients c_n exactly when it is the sum at s of the series with coefficients c_n ν^|n|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.hasExpansion_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). ChartTowerθ.HasExpansion restated with IsSeriesSum and limitClosure: each element f of the Henselian chart ring has coefficients b_n in the closure of L(a), with b_0 within θ|f| of f for some θ < 1, and the tower value at s is the sum of the series at s for |s| ≤ ρ. Definitional. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.eq_of_isSeriesSum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). Identity principle at a Gauss tuple s of radius 1 over F: two power series with coefficients in the limit closure of F and the same sum at s have the same coefficients, since every term of the difference is at most its sum 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeff_mul_pow_eq_of_eqOn_polydisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). The polydisc identity: if the series with coefficients c_2 at ν_2 s and with coefficients c_4 at ν_4 s have the same sum at every s of the closed unit polydisc, with ν_2, ν_4 in F, coefficients in the limit closure of F and a Gauss tuple of radius 1 over F, then c_2(n) ν_2^|n| = c_4(n) ν_4^|n| for every n. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.absVal_mul_zprod
       kind: theorem
       status: proved
