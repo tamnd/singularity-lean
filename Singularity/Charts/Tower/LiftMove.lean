@@ -103,7 +103,7 @@ theorem IsCentredPt.isAdmissiblePoint_chartPtIncl {C' : Chart k κ}
   | mem y hy => exact hπ.2.1 (chartPtIncl K C' a y) hy
   | zero => rw [map_zero, Valuation.map_zero]; exact zero_lt_one
   | add y z _ _ hy hz =>
-    rw [map_add]
+    rw [RingHom.map_add]
     exact (Valuation.map_add _ _ _).trans_lt (max_lt hy hz)
   | smul c y _ hy =>
     rw [smul_eq_mul, map_mul, Valuation.map_mul]
@@ -117,9 +117,19 @@ theorem isCentredPt_restrictChartPt {L : IntermediateField k (HahnSeries ℝ κ)
     {N : ℕ} {a : Fin N → HahnSeries ℝ κ} {π : ChartPt D₂ a}
     (hπ : IsCentredPt (ptTuple hD₂ a) π) :
     IsCentredPt (ptTuple hD₁ a) (restrictChartPt π hd.ring_le) := by
-  refine ⟨fun f hf => hπ.1 _ hf, fun f hf => hπ.2.1 _ hf, ?_⟩
+  refine ⟨fun f hf => ?_, fun f hf => ?_, ?_⟩
+  · rw [restrictChartPt_apply]
+    exact hπ.1 _ hf
+  · rw [restrictChartPt_apply]
+    exact hπ.2.1 _ hf
   rintro (i | j)
-  · exact IsCentredPt.absVal_map_of_isMonomial hD₂ hπ (hd.ring_le (hD₁.z_mem i)) (hd.2 i)
-  · exact hπ.2.2 (Sum.inr j)
+  · rw [restrictChartPt_apply]
+    convert IsCentredPt.absVal_map_of_isMonomial hD₂ hπ (hd.ring_le (hD₁.z_mem i)) (hd.2 i)
+      using 4 <;> rfl
+  · have e : restrictChartPt π hd.ring_le (ptTuple hD₁ a (Sum.inr j)) =
+        π (ptTuple hD₂ a (Sum.inr j)) := by
+      rw [restrictChartPt_apply]
+      exact congrArg π (Subtype.ext rfl)
+    rw [e, hπ.2.2 (Sum.inr j), coe_ptTuple_inr, coe_ptTuple_inr]
 
 end Singularity.Charts.Tower
