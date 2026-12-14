@@ -21,6 +21,7 @@ import Singularity.Charts.Tower.RestrictPt
 import Singularity.Charts.Tower.ExistsPush
 import Singularity.Charts.Tower.TowerData
 import Singularity.Charts.Tower.ChartTower
+import Singularity.Charts.Tower.ChartTowerA
 
 /-!
 # The tower over monomial charts
