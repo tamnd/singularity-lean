@@ -151,23 +151,17 @@ end Disc
 
 /-! ### Extension from the ring to the field -/
 
-/-- A map that moves each nonzero `f` by less than `|f|` keeps `|f|`. -/
-theorem absVal_eq_of_absVal_sub_lt {R : Subalgebra k (HahnSeries ℝ κ)}
-    {Q : R →ₐ[k] HahnSeries ℝ κ}
-    (hQ : ∀ f : R, (f : HahnSeries ℝ κ) ≠ 0 → absVal (Q f - (f : HahnSeries ℝ κ)) < absVal (f : HahnSeries ℝ κ))
-    (f : R) : absVal (Q f) = absVal (f : HahnSeries ℝ κ) := by
-  by_cases hf : (f : HahnSeries ℝ κ) = 0
-  · obtain rfl : f = 0 := Subtype.ext hf
-    simp
-  · exact Valuation.map_eq_of_sub_lt _ (hQ f hf)
-
 /-- **Extension of a strict move.** Let `C` be a regular local chart of `K`. A `k`-algebra map `Q₀` of the ring `R` of `C` that moves each nonzero `f` by less than `|f|` extends to `K`, since `K` is the fraction field of `R`, and the extension moves each nonzero `f ∈ K` by less than `|f|`. -/
 theorem exists_algHom_extend (hR : IsRegularLocalChart K C) (Q₀ : C.ring →ₐ[k] HahnSeries ℝ κ)
     (hQ₀ : ∀ f : C.ring, (f : HahnSeries ℝ κ) ≠ 0 →
       absVal (Q₀ f - (f : HahnSeries ℝ κ)) < absVal (f : HahnSeries ℝ κ)) :
     ∃ Q : K →ₐ[k] HahnSeries ℝ κ, (∀ f : C.ring, Q (ofAmbient K f) = Q₀ f) ∧
       ∀ f : K, f ≠ 0 → absVal (Q f - (f : HahnSeries ℝ κ)) < absVal (f : HahnSeries ℝ κ) := by
-  have habs := absVal_eq_of_absVal_sub_lt hQ₀
+  have habs : ∀ f : C.ring, absVal (Q₀ f) = absVal (f : HahnSeries ℝ κ) := fun f => by
+    by_cases hf : (f : HahnSeries ℝ κ) = 0
+    · obtain rfl : f = 0 := Subtype.ext hf
+      simp
+    · exact Valuation.map_eq_of_sub_lt _ (hQ₀ f hf)
   have hinj : Function.Injective Q₀ := by
     rw [injective_iff_map_eq_zero]
     intro g hg
