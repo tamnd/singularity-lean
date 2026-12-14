@@ -119270,6 +119270,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (the chart at the lift of a Gauss point): the chart at the origin has no parameters if the chart of R has none. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.residue_surjective_of_isLocalization_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (the chart at the origin): the residue field of the localization of R[X_v] at a prime over the maximal ideal of R that contains the X_v is the image of R, since a polynomial is its constant term modulo the prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_originChart_stalk_of_isPullback
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (the chart at the origin): on a base change of an affine space where every coordinate vanishes at w, a log chart C below gives the chart at the origin at w with the monoid N^n x Q, the coordinates Fin r + n, no parameters if C has none, and the p-bases of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_originChart_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (the chart at the origin): the lift of the Gauss point with log radii rho'' to the base change of a normalized blowup has a centre over that of the lift of the Gauss point with log radii rho, and every log chart below gives the chart at the origin there, with the monomials e^c times the product of the t_u^(b_u). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.region_of_liesOver_rescale
       kind: theorem
       status: proved
