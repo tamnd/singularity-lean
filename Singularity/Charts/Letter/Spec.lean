@@ -6,6 +6,7 @@ import Singularity.Charts.Letter.Spec.AwayEval
 import Singularity.Charts.Letter.Spec.ClassMap
 import Singularity.Charts.Letter.Spec.Closure
 import Singularity.Charts.Letter.Spec.CoeffSeries
+import Singularity.Charts.Letter.Spec.CoefficientMapWords
 import Singularity.Charts.Letter.Spec.Defs
 import Singularity.Charts.Letter.Spec.GradedMatch
 import Singularity.Charts.Letter.Spec.HenselClosure
@@ -33,6 +34,8 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
 * `Singularity.Charts.Letter.Spec.Closure`: extension by continuity of a ratio of evaluations.
 * `Singularity.Charts.Letter.Spec.CoeffSeries`: the series with coefficients in a subalgebra and
   the coefficientwise action of an algebra map on them.
+* `Singularity.Charts.Letter.Spec.CoefficientMapWords`: the coefficient map on points, and words
+  at points under it.
 * `Singularity.Charts.Letter.Spec.Defs`: realised moves, semi-invariants, admissible points,
   transport bases and Hensel values.
 * `Singularity.Charts.Letter.Spec.GradedMatch`: graded-trivial automorphisms carrying a point to a
