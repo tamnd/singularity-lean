@@ -127767,6 +127767,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3b2 (Theorem 7.12, the monomial clause): at a point invariant under the unit Taylor ball, at the centre of a point over the rescaled point with a log chart, lifts of a p-basis and a log Taylor map, the value of a sum of g_alpha x^alpha over exponents below p with every g_alpha in R^p[b] is the maximum over alpha of the value of g_alpha times the value of x to the alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.functionFieldValuation_rpowPos
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c2 (Theorem 7.12, the monomial clause at every radius): the valuation of the function field at the point w^s is the s-th power of the valuation at w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_eq_iSup_of_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c2 (Theorem 7.12, the monomial clause at every radius): if the monomial formula for g, g_alpha and x_a holds at a point over the rescaled Gauss point at radius rho0, the three have homogeneous images iota(c) t^n in the function field of the cube and every term g_alpha x^alpha has the weight of g, then at every radius rho of the box the Gauss value of g is the maximum over alpha of the value of g_alpha times the value of x to the alpha. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.maxSet
       kind: definition
       status: proved
