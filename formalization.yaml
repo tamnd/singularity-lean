@@ -9820,6 +9820,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.3, henselization in product charts). Proof of MemChartHenselEventually. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.eventuallyDom_mem_productChart_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, coefficients in product charts). If K has LM and a is a Gauss tuple of radius 1 over K, an element of K(a) of absolute value at most 1 lies in the ring of the product chart of every monomial chart far enough up and a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.EventuallyDom.forall_fintype
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, coefficients in product charts). A finite family of properties that each hold far enough up holds jointly far enough up, when any two monomial charts have a common dominating monomial chart. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.ChartPt
       kind: definition
       status: proved
