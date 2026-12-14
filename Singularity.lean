@@ -1645,3 +1645,4 @@ import Singularity.Frames.RegionRoundChain
 import Singularity.Frames.BallFlowCommute
 import Singularity.Frames.RegionRoundTube
 import Singularity.Frames.RegionRoundBall
+import Singularity.Frames.BallCoeffStable

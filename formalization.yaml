@@ -12716,6 +12716,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), flows that commute with a ball up to a change of variables (node SG0V10110G): under the same hypotheses Theta maps every coefficient ideal D_n of degree at most n into D_n[[T]]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.swapMap_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), the coefficient ideals of a ball are stable (node SG0V10110G): swapMap B sends a constant series C a to the image of B a under the constant embedding. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.constantCoeff_swapMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), the coefficient ideals of a ball are stable (node SG0V10110G): if B has constant term the identity, the constant term of swapMap B F is F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.map_constantCoeff_swapMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), the coefficient ideals of a ball are stable (node SG0V10110G): taking constant terms in T after swapMap B gives B of the constant term of F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_eq_C_mul_of_dvd_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), the coefficient ideals of a ball are stable (node SG0V10110G): a series with constant term a whose coefficients are multiples of a is a U with U of constant term 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_map_eq_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), the coefficient ideals of a ball are stable (node SG0V10110G): a ring map K to K[[T]] that sends R to series over R, along an injective map R to K, restricts to a ring map R to R[[T]]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_subst_swapMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), the coefficient ideals of a ball are stable (node SG0V10110G): a flow commutes with the ball of amount one along a p-basis up to a substitution X_j to s_j with s_j of constant term 0 and s_j congruent to X_j modulo T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_flow_coeff_mem_taylorCoeffIdealLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), the coefficient ideals of a ball are stable (node SG0V10110G): the rescaled flows g^(N m) theta_m preserve the coefficient ideals of degree at most n of a stable integrally closed ideal along the ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeffsIn_axis_taylorCoeffIdealLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), the coefficient ideals of a ball are stable (node SG0V10110G): the axes of a torus expansion preserve the coefficient ideals of degree at most n of an invariant ideal along the ball, for homogeneous germs. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isStable_ballCoeffSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), the coefficient ideals of a ball are stable (node SG0V10110G): for a p-basis of homogeneous germs with log coordinates boundary monomials, the ideal sheaf of coefficients of degree at most n along the ball of a stable integrally closed ideal is stable. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.coeff_mul_map_mem_taylorCoeffIdeal
       kind: theorem
       status: proved
