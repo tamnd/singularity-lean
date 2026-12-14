@@ -118262,6 +118262,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19 frame). Step (D4) at the centre: a flow that carries a monomial chart whose ring contains a local ring of a normalized blowup chart, and whose coefficients on the base lie in the base with the element inverted, keeps the local ring and maps every boundary section of it to a multiple of itself by a series over it with constant term one. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hartogs.mapsToUnitMultiple_of_prime_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19 frame). A flow that keeps a subring and maps a nonzero element to a unit multiple maps every prime factor of it to a unit multiple. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hartogs.mapsToUnitMultiple_of_isBoundarySection
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19 frame). A flow that keeps the ring of a regular ring chart and maps the element to a unit multiple maps every boundary section of it to a unit multiple. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ValuedField.IsRegularLocalChart.exists_commonDenominator
       kind: theorem
       status: proved
