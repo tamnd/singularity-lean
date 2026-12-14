@@ -25,6 +25,11 @@ out the common zero locus of all characters vanishing on `Z`.
   least total degree.
 * `det_ne_zero_of_isLeadingSystem` and `characterEval_eq_zero_of_isLeadingSystem`: the right top
   coefficients and the zero locus.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

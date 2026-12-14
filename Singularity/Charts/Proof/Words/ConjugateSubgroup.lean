@@ -31,6 +31,11 @@ conjugate loops of the moves `(i, true)` for `i` in a set `T`, over the defining
   element giving a generic conjugate loop over `B` is independent of the closure of `B`.
 * `Words.MoveSystem.exists_mem_typeOrbit_permExtendHom_eq`: generic conjugate loops over `B` come
   from one type orbit over the closure of `B`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set Matroid

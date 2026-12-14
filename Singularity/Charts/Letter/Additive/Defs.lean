@@ -17,6 +17,11 @@ This file opens block B3.3 of round R1 of Statement C (issue #1435): additive co
 * The two statements of the block are `ExistsAdditiveCover` and `ComponentOfCoverGraphZeroLocus`. They are proved in later files of this folder.
 
 Generic tuples are `Singularity.Words.IsGenericTupleOver`, and the support bound is `Singularity.Dimension.HasBoundedSupport`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

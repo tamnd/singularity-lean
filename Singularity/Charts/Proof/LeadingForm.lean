@@ -36,6 +36,11 @@ contradiction.
 For a chart, `R` is local and Noetherian (`IsRegularLocalChart.isLocalRing`, `isNoetherianRing`),
 and its maximal ideal is the span of `z` and `y` (`IsRegularLocalChart.span_coords`). A coefficient
 outside the maximal ideal has absolute value `1`, since `|R| ≤ 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

@@ -24,6 +24,11 @@ supports of this action in the algebraic matroid of `κ` over `L`.
   most the number of indices.
 * `Singularity.Charts.Letter.leastSupport_pi_subset`: when `κ` is algebraically closed of
   infinite rank over `L`, the least support of a vector lies in the closure of its coordinates.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

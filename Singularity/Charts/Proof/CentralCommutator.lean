@@ -32,6 +32,11 @@ and the term of index `0` of the upper central series is trivial.
   along an automorphism of `G`).
 * `Charts.inv_mul_mul_mem_of_mem_closure`: conjugation by `P` keeps a subgroup when it keeps a
   generating set.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped commutatorElement

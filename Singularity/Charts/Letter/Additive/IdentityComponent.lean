@@ -26,6 +26,11 @@ supports of bounded rank, and the behaviour of connected subgroups under equivar
   dimension.
 * `le_of_finite_cosets_cover`: a connected subgroup covered by finitely many right cosets of a
   stable subgroup `K` lies in `K`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

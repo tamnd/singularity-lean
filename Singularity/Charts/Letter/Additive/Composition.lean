@@ -21,6 +21,11 @@ additive in the point in characteristic `p`, and commutes with composition on th
 * `leadingCoeff_additiveComp` and `natDegree_additiveComp`: the leading coefficient and degree.
 * `characterEval_add_left`, `characterEval_add_right`, `characterAddHom` and
   `characterEval_additiveComp`: characters.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

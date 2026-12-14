@@ -31,6 +31,11 @@ element of the group fixing a class over `x` and the closure of `B`.
   finite rank.
 * `Words.MoveSystem.exists_smul_eq_permConj_of_mem_genericConjugateLoops`: two generic conjugate
   loops are conjugate by an element of the group fixing the class and the closure of `B`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set

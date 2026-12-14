@@ -30,6 +30,11 @@ the word `Λ`. This is the order of a product of permutations read left to right
   reduced denominator and the class map move with the group through its residue map.
 * `WordTransportBase.grade_classMap`: the class map keeps the graded data.
 * `WordTransportBase.wordOnClasses_eq_mk_wordAtPoint`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal Singularity.Monomialization

@@ -26,6 +26,11 @@ lower the sum of the degrees of the character, until the character lives on a si
 * `mem_of_characterEval_eq_zero_of_forall_ssubset`: the reduction by elementary maps.
 * `mem_of_forall_characterEval_eq_zero_of_support` and `mem_iff_forall_characterEval_eq_zero`:
   the zero locus.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

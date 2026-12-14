@@ -34,6 +34,11 @@ trivial ones form `Letter.grTrivialAut k κ`.
 * `Letter.exists_eq_mkPointClassOver`: every class over `k` is the class of a point.
 * `Letter.comp_mem_pointsOver`: an automorphism in `isometricAut k κ` keeps points.
 * `Letter.smul_mkPointClassOver`: the action on classes is composition on points.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

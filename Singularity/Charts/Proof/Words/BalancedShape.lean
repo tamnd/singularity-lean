@@ -18,6 +18,11 @@ shapes are balanced, and commutator shapes are always balanced.
 * `Words.IsBalanced.append`, `Words.IsBalanced.of_perm`, `Words.IsBalanced.map_reindex`
 * `Words.isBalanced_shapeInv_append`: `sh⁻¹ ⬝ sh` is balanced.
 * `Words.IsBalanced.conjugateShape`, `Words.isBalanced_commutatorShape`
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Words

@@ -18,6 +18,11 @@ Statement C asks, for each translation `α` of `K`, for its extension `α'` to `
 For the extension, `L(a)` is the fraction field of the polynomial ring `L[T]` with `T_i ↦ a_i`. The map `P ↦ P^α(a)`, which applies `α` to the coefficients and sends `T_i` to the constant series `a_i`, has constant term `P(a)`. So it sends a nonzero polynomial to a power series with an invertible constant term, which is a unit, and it extends to the fraction field. Two ring maps on `L(a)` that agree on `L` and on `a` are equal (`Charts.ringHom_ext_adjoinTuple`). This gives uniqueness, and also the constant term and the law: both sides of the law are ring maps of `L(a)`, which agree on `L` by the law of `α` and on `a` since both send `a_i` to the constant `a_i`.
 
 The law moves along a ring map `φ` that intertwines two Hasse-Schmidt maps, since applying a map coefficientwise commutes with `φ` (`Singularity.extendCoeffwise_map`) and so does substitution. This gives the law of the extension on `L` and the law of a transported flow.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPowerSeries

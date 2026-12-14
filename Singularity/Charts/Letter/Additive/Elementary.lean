@@ -29,6 +29,11 @@ algebraically independent tuple by constants keeps it algebraically independent.
 * `characterEval_eq_zero_of_finite` and `toAdd_eq_zero_of_additivePolyEval_eq_zero`: characters
   with finitely many values.
 * `algebraicIndependent_add_algebraMap`: shifting by constants.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter
