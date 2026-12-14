@@ -40,6 +40,15 @@ theorem HasGlobalR.exists_controls_univ (h : A.HasGlobalR p)
       norm_num at hw)
   exact ⟨I, hI, hIJ⟩
 
+/-- The absolute form of global property (R) of the link frame `A` (the Remark after Definition 11.1.9): every stable ideal `J` is controlled at every point of the link by one stable ideal `I`. -/
+def HasAbsoluteGlobalR (p : ℕ) (A : LinkFrame k) : Prop :=
+  ∀ J : A.X.IdealSheafData, A.IsStable J →
+    ∃ I : A.X.IdealSheafData, A.IsStable I ∧ ∀ w : A.Link, ControlsAt p A.boundary I J w.toBethPoint
+
+/-- Global property (R) implies its absolute form (Corollary 11.1.12). -/
+theorem HasGlobalR.hasAbsoluteGlobalR (h : A.HasGlobalR p) : A.HasAbsoluteGlobalR p :=
+  fun _ hJ => h.exists_controls_univ hJ
+
 end LinkFrame
 
 end Singularity
