@@ -2,14 +2,17 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Algebra.Dimension.AlgebraicMatroid
 import Singularity.Charts.Letter.System.ClassOver
+import Singularity.Monomialization.Abhyankar.Inequality
 
 /-!
 # The grade, the defining field and the graded-trivial subgroup over `k`
 
 Block B3.2b of round R1 of Statement C (issue #1435), item 2b-2: the fields `grade`, `defField`
 and `Gp` of the move system on the classes over `k`, and the axioms `grade_smul`,
-`defField_smul`, `res_fix`, `Gp_normal`, `Gp_res`, `Gp_grade` and `Gp_trans` for them.
+`defField_smul`, `res_fix`, `Gp_normal`, `Gp_res`, `Gp_grade` and `Gp_trans` for them. Item
+2b-2b adds the axiom `defField_fin`, which follows from Abhyankar's inequality.
 
 Each comes from its counterpart for the classes residually over `k` in
 `Singularity/Charts/Proof/MoveOverK.lean`, through `PointClassOver.toKClass`,
@@ -28,6 +31,8 @@ point over `k` exactly to another, so it fixes `k` and is an isometric `k`-autom
 
 * `coe_defField_mk`: the defining field of the graded class of `P` is the set of residues of the
   values of `P` of absolute value at most `1`.
+* `defField_fin`: for `K` essentially of finite type over `k`, the defining field has finite rank
+  in the algebraic matroid of `κ` over `k` (item 2b-2b, from Abhyankar's inequality).
 * `Gp_trans`: two classes over `k` with the same grade differ by an element of `Gp`.
 -/
 
@@ -90,6 +95,30 @@ theorem res_fix (g : isometricAut k κ) (ξ : GradedEmbedding K) (h : g • ξ =
     (ht : t ∈ defField ξ) : isometricAut.res g t = t :=
   kRes_fix (isometricAut.toKIso g) ξ.toKGraded
     (by rw [← GradedEmbedding.toKGraded_smul, h]) ht
+
+/-- **The defining field has finite rank.** For `K` essentially of finite type over `k`, the
+defining field of a graded class over `k` has finite rank in the algebraic matroid of `κ` over `k`.
+For a representative `P`, Abhyankar's inequality bounds the residue transcendence degree of the
+image of `P` by `trdeg_k K`, which is finite; a finite transcendence basis of the field generated
+by the residues then spans every residue of a value of `P`. -/
+theorem defField_fin [Algebra.EssFiniteType k K] (ξ : GradedEmbedding K) :
+    (AlgebraicIndependent.matroid k κ).IsRkFinite (defField ξ : Set κ) := by
+  obtain ⟨P, rfl⟩ := exists_eq_mkGradedEmbedding ξ
+  set A := IntermediateField.adjoin k (residueSet P.1.fieldRange)
+  have hA : Algebra.trdeg k A < Cardinal.aleph0 :=
+    (le_add_self.trans (Monomialization.lift_ratRank_add_residueTrdeg_le _)).trans_lt
+      ((AlgEquiv.ofInjectiveField P.1).trdeg_eq.symm.trans_lt (trdeg_lt_aleph0 k K))
+  obtain ⟨s, hs⟩ := exists_isTranscendenceBasis k A
+  have hfin : s.Finite := Cardinal.lt_aleph0_iff_set_finite.1 (hs.cardinalMk_eq_trdeg.trans_lt hA)
+  refine ((AlgebraicIndependent.matroid k κ).isRkFinite_of_finite
+    (hfin.image A.val)).closure.subset ?_
+  rw [coe_defField_mk]
+  rintro _ ⟨y, hy, rfl⟩
+  have hyA : residue (P.1 y) ∈ A :=
+    IntermediateField.subset_adjoin k _ ⟨P.1 y, ⟨AlgHom.mem_fieldRange.2 ⟨y, rfl⟩, hy⟩, rfl⟩
+  refine Dimension.map_mem_closure_algebraicMatroid (x := ⟨_, hyA⟩) A.val Subtype.val_injective ?_
+  rw [(AlgebraicIndependent.matroid_isBase_iff.2 hs).closure_eq]
+  trivial
 
 /-! ### The graded-trivial subgroup -/
 

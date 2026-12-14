@@ -90,6 +90,7 @@ import Singularity.Frames.DirectionConclusion
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
 import Singularity.Frames.CubeCells
+import Singularity.Frames.CubeModel
 import Singularity.Frames.CubeDegreeIdeal
 import Singularity.Frames.CubePolyannulus
 import Singularity.Frames.CubeRelabel
@@ -1573,6 +1574,7 @@ import Singularity.Frames.BallTubeUnit
 import Singularity.Frames.BallTubeVisibleWitness
 import Singularity.Frames.BallTubeCore
 import Singularity.Frames.BallTubeCodim
+import Singularity.Frames.BallDenominator
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.CodimWitnessIntegral
 import Singularity.Frames.TorusStalk
@@ -1592,4 +1594,10 @@ import Singularity.Frames.RegionCoordMonomial
 import Singularity.Frames.BallSupAttain
 import Singularity.Frames.ChartDescent
 import Singularity.Frames.ChartDescentCentre
+import Singularity.Frames.ChartDescentAxes
+import Singularity.Frames.ChartDescentAxisStep
+import Singularity.Frames.ChartDescentAxisChain
 import Singularity.Frames.BallTubeRatio
+import Singularity.Frames.BallTubeAttain
+import Singularity.Frames.FixedRatio
+import Singularity.Frames.SeminormPush

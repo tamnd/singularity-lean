@@ -121,8 +121,8 @@ theorem IsPinShape.exists_isTightFlatSolution {G : (HahnSeries ℝ κ ≃+* Hahn
         ∀ l (hl : l ∉ M.Λ), ℓ l = Fin.natAdd M.Λ.card (S'.ℓ (src l hl)) :=
     ⟨fun l => if hl : l ∈ M.Λ then Fin.castAdd S'.d (M.pinIndex hl)
       else Fin.natAdd M.Λ.card (S'.ℓ (src l hl)),
-      fun i => by simp only [dif_pos (M.pin_mem i), M.pinIndex_pin],
-      fun l hl => by simp only [dif_neg hl]⟩
+      fun i => by simp only [dite_eq_left (M.pin_mem i), M.pinIndex_pin],
+      fun l hl => by simp only [dite_eq_right hl]⟩
   have hint : ∀ l, (∀ f ∈ S'.C.ring, ∀ e, Fin.append z S'.u (ℓ l) ^ e *
       seriesCoeff (adjoinTuple D.field (Fin.append z S'.u)) (α' l) e f ∈ S'.C.ring) ∧
       ∀ j e, Fin.append z S'.u (ℓ l) ^ e * seriesCoeff (adjoinTuple D.field (Fin.append z S'.u))

@@ -296,7 +296,7 @@ theorem IsLogJacobianMatrix.eq_logDual (hC' : IsRegularLocalChart L C') {e : C.I
   have h1 := congrArg (logDual hC' (e m)).liftKaehlerDifferential (h l)
   simp only [map_smul, map_sum, Derivation.liftKaehlerDifferential_comp_D, ofAmbient_coord hC',
     ofAmbient_normalizer hC', logDual_coord, e.apply_eq_iff_eq, smul_eq_mul, mul_ite, mul_zero,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true, inv_mul_cancel₀ (normalizerIn_ne_zero hC' _),
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true, inv_mul_cancel₀ (normalizerIn_ne_zero hC' _),
     mul_one] at h1
   rw [Matrix.of_apply, h1]
 

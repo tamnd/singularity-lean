@@ -215,7 +215,7 @@ theorem max_le_ambientGaussNorm_C_add (b : HahnSeries ℝ κ) {ψ : MvPolynomial
   classical
   refine max_le ?_ ?_
   · have h := le_ambientGaussNorm (c := c) (C b + ψ) 0
-    rwa [MvPolynomial.coeff_add, coeff_C, if_pos rfl, ← constantCoeff_eq, hψ, add_zero,
+    rwa [MvPolynomial.coeff_add, coeff_C, ite_eq_left rfl, ← constantCoeff_eq, hψ, add_zero,
       Finsupp.prod_zero_index, mul_one] at h
   · show ψ.support.sup _ ≤ _
     refine Finset.sup_le fun d hd => ?_
@@ -223,7 +223,7 @@ theorem max_le_ambientGaussNorm_C_add (b : HahnSeries ℝ κ) {ψ : MvPolynomial
       rintro rfl
       exact mem_support_iff.1 hd (by rw [← constantCoeff_eq]; exact hψ)
     have h := le_ambientGaussNorm (c := c) (C b + ψ) d
-    rwa [MvPolynomial.coeff_add, coeff_C, if_neg (Ne.symm hd0), zero_add] at h
+    rwa [MvPolynomial.coeff_add, coeff_C, ite_eq_right (Ne.symm hd0), zero_add] at h
 
 end Ambient
 
