@@ -10944,6 +10944,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ3a): if Z is separable over F with minimal polynomial M split in Ω, of coefficients of absolute value at most 1 and with derivative of absolute value 1 at Z, and θ₀ in F has |θ₀| <= 1 and |Z - θ₀| < 1, then every x in F(Z) with |x| <= 1 is P₁(Z) / P₂(Z) for polynomials over F with coefficients of absolute value at most 1 and |P₂(Z)| = 1, `exists_eq_eval_div_eval_of_minpoly` in Singularity/Charts/Letter/Equivariant/SimpleRoot.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eq_of_eval_eq_zero_of_absVal_lt_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ3b): a polynomial over Ω with coefficients of absolute value at most 1 and linear coefficient of absolute value 1 has at most one root in the open unit disc, `eq_of_eval_eq_zero_of_absVal_lt_one` in Singularity/Charts/Letter/Equivariant/SimpleUnitRoot.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_simpleUnitRoot_of_isHenselRoot
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ3b): if Ω is algebraically closed and θ in the henselization of F is the Hensel root of a monic G near θ₀ over a subalgebra of F in the closed unit ball, then F(θ) lies in F(Z) for some Z in the henselization with |Z + 1| < 1 whose minimal polynomial over F has coefficients of absolute value at most 1 and derivative of absolute value 1 at Z, `exists_simpleUnitRoot_of_isHenselRoot` in Singularity/Charts/Letter/Equivariant/SimpleUnitRoot.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.henselizationField_mono
       kind: theorem
       status: proved

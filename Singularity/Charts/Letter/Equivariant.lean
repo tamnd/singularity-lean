@@ -6,6 +6,7 @@ import Singularity.Charts.Letter.Equivariant.Basic
 import Singularity.Charts.Letter.Equivariant.Family
 import Singularity.Charts.Letter.Equivariant.NearLipschitz
 import Singularity.Charts.Letter.Equivariant.SimpleRoot
+import Singularity.Charts.Letter.Equivariant.SimpleUnitRoot
 
 /-!
 # The equivariant flow letter
@@ -22,4 +23,6 @@ families over a subfield of `Ω` finitely generated over `k`.
   near-Lipschitz.
 * `Singularity.Charts.Letter.Equivariant.SimpleRoot`: an element of `F(Z)` in the closed unit ball,
   for a simple root `Z` of a unit-ball polynomial, as a quotient of two unit-ball polynomials in `Z`.
+* `Singularity.Charts.Letter.Equivariant.SimpleUnitRoot`: a simple unit root `Z` with `|Z + 1| < 1`
+  generating a given Hensel root, whose minimal polynomial is a unit-ball polynomial with `|M'(Z)| = 1`.
 -/
