@@ -208,7 +208,7 @@ theorem absVal_realizeVia_sub_lt_of_mem_ring (ht : ¬ IsTightAt L F.toAlgHom F.r
     exact hpos
   · rw [Pi.single_eq_of_ne he, sub_zero, realizeTermVia, map_mul, map_pow, hσ, hσ]
     calc _ ≤ absVal ((PowerSeries.coeff e (F.toAlgHom x) : L) : HahnSeries ℝ κ) * F.radius ^ e :=
-          mul_le_mul_left' (pow_le_pow_left₀ zero_le hb e) _
+          mul_le_mul_of_nonneg_left (pow_le_pow_left₀ zero_le hb e) zero_le
       _ < absVal (x : HahnSeries ℝ κ) :=
           absVal_coeff_mul_radius_lt ht hx0 (Nat.one_le_iff_ne_zero.2 he)
 
