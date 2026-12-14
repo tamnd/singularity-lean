@@ -109550,6 +109550,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, proof of positive radii, toward the Jacobian bound for a pushed embedding: the log Jacobian of a chart against a monomial chart R1 lies in the ring of R1 and is a monomial of R1, when the chart has dual derivations that preserve a set over which R1 has monomial denominators. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.derivation_map_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, proof of positive radii, toward the Jacobian bound for a pushed embedding: the chain rule of Lemma 13.3.6 along a k-algebra map P, D (P f) is the sum over l of P (n_l inverse times d_l f) times D (P xi_l). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.logJacInf_le_absVal_det_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, proof of positive radii, toward the Jacobian bound for a pushed embedding: the chart constant of a monomial chart C1 bounds the log Jacobian of C1 at a point P with relative distance theta below 1 from the inclusion, computed with derivations that restrict to the log duals of a dominating monomial chart and have a relative bound epsilon above theta at its moved coordinates. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.stableChartWith_of_polynomialConclusions
       kind: theorem
       status: proved
