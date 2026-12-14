@@ -10508,6 +10508,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.5c, finiteness of the twist fiber, Singularity/Charts/Letter/TwistFiber.lean). For 1 < p and a coefficient family whose second block is the identity in the top p-degree D, the zero set of the twist system in the second block over a fixed first block is finite: it is the zero set of X_i^(p^D) + g_i with g_i of total degree less than p^D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ExistsTowerLevels
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). Statement: the chart tower with extra letters over a monomial chart, with radii chosen before and after the chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ExistsChartTower
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). Statement: the chart tower with extra letters over a monomial chart with its eventual clauses. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
