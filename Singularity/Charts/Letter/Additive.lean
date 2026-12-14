@@ -16,6 +16,7 @@ import Singularity.Charts.Letter.Additive.CharacterRelations
 import Singularity.Charts.Letter.Additive.Elementary
 import Singularity.Charts.Letter.Additive.VectorZeroLocus
 import Singularity.Charts.Letter.Additive.Twisted
+import Singularity.Charts.Letter.Additive.ClosureMembership
 
 /-!
 # Additive covers
@@ -36,4 +37,5 @@ Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the valu
 * `Singularity.Charts.Letter.Additive.Elementary`: division of p-polynomials on the left, the elementary maps of vector groups and their action on characters, raising a character to a power of `p`, connected images under matrices of p-polynomials, characters with finitely many values on a connected subgroup, and shifting algebraically independent tuples by constants.
 * `Singularity.Charts.Letter.Additive.VectorZeroLocus`: over an algebraically closed field of characteristic `p` and infinite rank, a connected subgroup of vectors is the common zero locus of the characters vanishing on it.
 * `Singularity.Charts.Letter.Additive.Twisted`: twisted combinations of characters on pairs of vectors, leading systems of the least total degree, the invertibility of their right top coefficients and the zero locus they cut out.
+* `Singularity.Charts.Letter.Additive.ClosureMembership`: membership in the closure of a flat through roots of p-polynomials and automorphisms, characters vanishing on images of small dimension, and the relation that a nonconstant cover value satisfies over the closure of a flat.
 -/

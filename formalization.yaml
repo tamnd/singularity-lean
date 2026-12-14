@@ -101994,6 +101994,38 @@ status:
       kind: statement
       status: open
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, proved in a later file of the block, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean.'
+    - name: Singularity.Charts.Letter.mem_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a root of a nonzero polynomial with coefficients in a flat of the algebraic matroid lies in the flat. In Singularity/Charts/Letter/Additive/ClosureMembership.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_of_additivePolyEval_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): if the value at `s` of a nonzero p-polynomial with coefficients in a flat lies in the flat, so does `s`. In Singularity/Charts/Letter/Additive/ClosureMembership.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_of_forall_isAlgebraic_sub
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an algebraically closed field of infinite rank over `L`, an element that every automorphism fixing a flat of finite rank moves by an algebraic amount lies in the flat. In Singularity/Charts/Letter/Additive/ClosureMembership.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_of_smul_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): if an additive map with algebraic kernel that commutes with the automorphisms takes at `z` a value fixed by the automorphisms fixing a flat of finite rank, the coordinates of `z` lie in the flat. In Singularity/Charts/Letter/Additive/ClosureMembership.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.dim_le_card_of_forall_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a subgroup of vectors whose coordinates lie in the closure of a flat of finite rank and the values of a vector on `σ` has dimension at most the number of indices of `σ`. In Singularity/Charts/Letter/Additive/ClosureMembership.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.map_mem_charAnnihilator_image
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the characters vanishing on the image of a set under a homomorphism commuting with the automorphisms fixing `B` are mapped into themselves by those automorphisms, if they keep the set. In Singularity/Charts/Letter/Additive/ClosureMembership.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.charAnnihilator_image_ne_bot
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): if an equivariant homomorphism into the vectors on `σ` maps a connected subgroup of dimension below the number of indices of `σ`, a nonzero character vanishes on the image. In Singularity/Charts/Letter/Additive/ClosureMembership.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_additivePolyEval_add_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): if an additive map `g` commuting with the automorphisms fixing a flat `B` of finite rank and an additive map `Θ` with algebraic kernel agree at `s` and `z` with `s` outside `B`, every character `χ` over `B` satisfies a relation `a(s) + b(χ(z)) ∈ B` over `B` with `b ≠ 0`. In Singularity/Charts/Letter/Additive/ClosureMembership.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.charDegreeLT
       kind: definition
       status: proved
