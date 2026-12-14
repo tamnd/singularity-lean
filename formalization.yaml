@@ -128191,6 +128191,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-6): the axiom bound of the move system on the classes over k: a flat of rank at most n over the defining field of the grade of x₀ that does the job of Z, `bound` in Singularity/Charts/Letter/System/Bound.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ExistsSystemOfFamilies
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-8): the exported statement that for K essentially of finite type over k with trdeg_k K at most n and Gauss families T there is a move system on the classes over k attached to T and connected nilpotent, `ExistsSystemOfFamilies` in Singularity/Charts/Letter/System/Families.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.existsSystemOfFamilies
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-8): the statement ExistsSystemOfFamilies holds, from the axioms of items 2b-1 to 2b-6 and the connected nilpotent subgroups of item 2b-7, `existsSystemOfFamilies` in Singularity/Charts/Letter/System/Families.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.adjoin_residueFieldImage
       kind: theorem
       status: proved
