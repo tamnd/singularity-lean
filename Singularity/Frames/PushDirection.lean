@@ -96,12 +96,14 @@ def DirectionData.HasConclusionCharts (D : C.DirectionData w ρ hρ) (s : ℕ) (
     (α' : (Σ γ, D.Dir γ) → (C'.frame.X.functionField →+* PowerSeries C'.frame.X.functionField))
     (_ : ∀ l g, α' l (κ g) = PowerSeries.map κ (D.α l.1 l.2 g))
     (_ : ∀ l i, α' l (C'.coordFn (ν i)) = PowerSeries.C (C'.coordFn (ν i))),
-    HasDirectionChart (stalkRing (C'.gaussExtOf w ρ' hρ').centre)
-      (κ (algebraMap _ _ D.ϖ) * ∏ i, C'.coordFn (ν i))
-      (C'.flowsOff (Set.range fun i => (ν i : Patching.Var)))
-      (fun f => ∃ ℓ, f ∈ C'.frame.weight ℓ)
-      (fun l => (PowerSeries.rescale (C'.coordFn (ν (ℓ l)))).comp (α' l)) F
-      (fun l => C'.coordFn (ν (ℓ l)))
+    ∃ g : C'.frame.X.presheaf.stalk (C'.gaussExtOf w ρ' hρ').centre,
+      stalkIdeal C'.frame.boundary (C'.gaussExtOf w ρ' hρ').centre = Ideal.span {g} ∧
+      HasDirectionChart (stalkRing (C'.gaussExtOf w ρ' hρ').centre)
+        (κ (algebraMap _ _ D.ϖ) * ∏ i, C'.coordFn (ν i))
+        (C'.scaledFlowsOff (Set.range fun i => (ν i : Patching.Var)) (algebraMap _ _ g))
+        (fun f => ∃ ℓ, f ∈ C'.frame.weight ℓ)
+        (fun l => (PowerSeries.rescale (C'.coordFn (ν (ℓ l)))).comp (α' l)) F
+        (fun l => C'.coordFn (ν (ℓ l)))
 
 /-- The radii at the pushed point (steps G8 to G13 of item PC.7, with Statement `C♭`-tight at the pushed point), as a named hypothesis: radii, a map and a visible set with the clauses for the cap of the push at `m`, and the hand-off `V`. -/
 def DirectionData.PushRadiiStep (D : C.DirectionData w ρ hρ) (h m : ℝ) (V : D.Radii) : Prop :=

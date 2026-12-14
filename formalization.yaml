@@ -128639,10 +128639,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The flows of the chain of a cube frame other than the translations of a given set of variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.scaledFlowsOff
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The flows of the chain of a cube frame other than the translations of a given set of variables, each rescaled by an element g to the power of its level, the maps f to the sum of g^(N_i m) theta_(i,m)(f) T^m. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.DirectionConclusion
       kind: structure
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The direction conclusion: radii c in (0, 1), the map l to new variables, the visible set F, (D1), and (D2) to (D5) with the radius monomials at the centre of every Gauss extension of eta_1 along new variables with the radii c. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0), direction data: The direction conclusion: radii c in (0, 1), the map l to new variables, the visible set F, (D1), and (D2) to (D5) with the radius monomials at the centre of every Gauss extension of eta_1 along new variables with the radii c, where (D3) reads the flows rescaled to their level by a generator of the boundary at the centre. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.IsDirectionConclusion
       kind: definition
       status: proved
@@ -128670,7 +128674,7 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.DirectionData.HasConclusionCharts
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G20), the direction conclusion by one push: the chart clause of the direction conclusion for given s, c, l and F. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G20), the direction conclusion by one push: the chart clause of the direction conclusion for given s, c, l and F, with the flows rescaled to their level by a generator of the boundary at the centre. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.DirectionData.PushRadiiStep
       kind: definition
       status: proved
@@ -128694,7 +128698,7 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.DirectionData.PushVisibleAt
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the visibility at the pushed point: the hand-off V from the radii to the descent at one Gauss extension for a ball, a boundary generator and an exponent, clauses (W1) to (W5); (W1) also bounds a against the ball denominator h0 through an exponent c0 with (pi0 prod t_v)^c0 in h0 R0. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the visibility at the pushed point: the hand-off V from the radii to the descent at one Gauss extension for a ball, a boundary generator and an exponent, clauses (W1) to (W5); (W1) also bounds a against the ball denominator h0 through an exponent c0 with (pi0 prod t_v)^c0 in h0 R0; (W2) makes w-eta multiplicative and ultrametric; (W3) reads the flows scaled by pi0 to their level. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.IsPushBall
       kind: definition
       status: proved

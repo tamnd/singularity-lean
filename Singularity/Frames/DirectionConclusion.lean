@@ -15,6 +15,7 @@ This file holds the definitions of the second half of step (G0) of item PC.7 of 
 
 * `Singularity.PreservesRing β A` and `Singularity.MovesVisiblyIn β z B`: the shapes of (D4) and (D5) for one rescaled translation.
 * `Singularity.HasDirectionChart`: (D2) to (D5) and the radius monomials at one centre.
+* `Singularity.LinkFrame.CubeFrame.scaledFlowsOff C' N g`: the flows of the chain of `C'` other than the translations of the variables in `N`, each rescaled by `g` to the power of its level, the flows that (D3) reads.
 * `Singularity.LinkFrame.CubeFrame.DirectionConclusion D` and `IsDirectionConclusion D`: radii `c`, the map `ℓ`, the visible set `F`, (D1), and (D2) to (D5) with the radius monomials at the centre of every Gauss extension `C'.gaussExtOf w ρ'` of `η₁` along new variables `ν` with radii `c`.
 
 ## The choices
@@ -81,10 +82,17 @@ def flowsOff (C' : A.CubeFrame S) (N : Set Patching.Var) :
   {θ | ∃ i, θ = C'.frame.flow i ∧ ∀ v : S, (v : Patching.Var) ∈ N →
     i ≠ Fin.cast C'.chainLength_eq.symm (Fin.natAdd A.chainLength (C'.order v))}
 
+/-- The flows of the chain of `C'` other than the translations of the variables in `N`, each rescaled by `g ^ N_i` for the level `N_i` of `θ_i` (`LinkFrame.level`): the maps `f ↦ Σ_m g^(N_i m) θ_{i,m}(f) T^m`. For a generator `g` of the boundary this is the scaling of `IsScaledIntegral`, under which a flow of level `N_i` keeps the local rings of the normalized blowups along stable ideals (`IsIntegralFlow.flow_lift`); the flows themselves need not keep them. -/
+def scaledFlowsOff (C' : A.CubeFrame S) (N : Set Patching.Var) (g : C'.frame.X.functionField) :
+    Set (C'.frame.X.functionField →+* PowerSeries C'.frame.X.functionField) :=
+  {θ | ∃ i, θ = (PowerSeries.rescale (g ^ C'.frame.level i)).comp (C'.frame.flow i) ∧
+    ∀ v : S, (v : Patching.Var) ∈ N →
+      i ≠ Fin.cast C'.chainLength_eq.symm (Fin.natAdd A.chainLength (C'.order v))}
+
 variable {C : A.CubeFrame S} {w : A.Link} {ρ : Patching.Var → ℝ}
   {hρ : ∀ v ∈ S, -v.bound ≤ ρ v ∧ ρ v < 0}
 
-/-- The direction conclusion for the data `D`: radii `c` in `(0, 1)`, a map `ℓ` from the directions to the new variables, and the visible set `F`, with (D1), and with (D2) to (D5) and the radius monomials at the centre of every Gauss extension `C'.gaussExtOf w ρ'` of `η₁` along new variables `ν` with radii `c`, for the rescaled translations `α'_{γ,l}(t_{ν(ℓ(γ,l))} X)`, where `α'` extends `α` and fixes the new variables, and for the flows of the chain of `C'` other than the new translations. -/
+/-- The direction conclusion for the data `D`: radii `c` in `(0, 1)`, a map `ℓ` from the directions to the new variables, and the visible set `F`, with (D1), and with (D2) to (D5) and the radius monomials at the centre of every Gauss extension `C'.gaussExtOf w ρ'` of `η₁` along new variables `ν` with radii `c`, for the rescaled translations `α'_{γ,l}(t_{ν(ℓ(γ,l))} X)`, where `α'` extends `α` and fixes the new variables, and for the flows of the chain of `C'` other than the new translations, each rescaled by a generator `g` of the boundary at the centre to the power of its level (`scaledFlowsOff`). -/
 structure DirectionConclusion (D : C.DirectionData w ρ hρ) where
   /-- The number of new variables. -/
   s : ℕ
@@ -109,12 +117,14 @@ structure DirectionConclusion (D : C.DirectionData w ρ hρ) where
     (α' : (Σ γ, D.Dir γ) → (C'.frame.X.functionField →+* PowerSeries C'.frame.X.functionField))
     (_ : ∀ l g, α' l (κ g) = PowerSeries.map κ (D.α l.1 l.2 g))
     (_ : ∀ l i, α' l (C'.coordFn (ν i)) = PowerSeries.C (C'.coordFn (ν i))),
-    HasDirectionChart (stalkRing (C'.gaussExtOf w ρ' hρ').centre)
-      (κ (algebraMap _ _ D.ϖ) * ∏ i, C'.coordFn (ν i))
-      (C'.flowsOff (Set.range fun i => (ν i : Patching.Var)))
-      (fun f => ∃ ℓ, f ∈ C'.frame.weight ℓ)
-      (fun l => (PowerSeries.rescale (C'.coordFn (ν (ℓ l)))).comp (α' l)) F
-      (fun l => C'.coordFn (ν (ℓ l)))
+    ∃ g : C'.frame.X.presheaf.stalk (C'.gaussExtOf w ρ' hρ').centre,
+      stalkIdeal C'.frame.boundary (C'.gaussExtOf w ρ' hρ').centre = Ideal.span {g} ∧
+      HasDirectionChart (stalkRing (C'.gaussExtOf w ρ' hρ').centre)
+        (κ (algebraMap _ _ D.ϖ) * ∏ i, C'.coordFn (ν i))
+        (C'.scaledFlowsOff (Set.range fun i => (ν i : Patching.Var)) (algebraMap _ _ g))
+        (fun f => ∃ ℓ, f ∈ C'.frame.weight ℓ)
+        (fun l => (PowerSeries.rescale (C'.coordFn (ν (ℓ l)))).comp (α' l)) F
+        (fun l => C'.coordFn (ν (ℓ l)))
 
 /-- The direction conclusion holds for the data `D`. -/
 def IsDirectionConclusion (D : C.DirectionData w ρ hρ) : Prop :=
