@@ -685,7 +685,9 @@ def TaylorData.toLevelData (Y : L.TaylorData) (hP : IsLargeValuedField k w)
           Algebra.IsSeparable (IntermediateField.adjoin (baseField k t j) (Set.range y)) K)
     (Z : Y.FullHull) (hI : Z.HasIndependentCoordinates) (hC : Z.IsCountablyCovering)
     (hF' : Y.S'.HasFibreCoordinates) (hQ' : Y.S'.IsQuotientCoordinates hj κ Y.W' Y.β')
-    (V : Y.SmoothModelHull) : LevelData p E.val L.η' t j hj κ where
+    (V : Y.SmoothModelHull)
+    (hc : ∀ G : MvPowerSeries (Fin n) E.Q, IsUnitBounded E.val G →
+      unitNorm E.val (subst Y.c G) = unitNorm E.val G) : LevelData p E.val L.η' t j hj κ where
   P₀ := P
   w₀ := w
   isLarge₀ := hP
@@ -746,6 +748,7 @@ def TaylorData.toLevelData (Y : L.TaylorData) (hP : IsLargeValuedField k w)
   c := Y.c
   valuation_coeff_c_le := Y.valuation_coeff_c_le
   constantCoeff_c := Y.constantCoeff_c
+  unitNorm_subst_c := hc
   taylor_eq := Y.taylor_eq
   W := Y.W'
   β := Y.β'

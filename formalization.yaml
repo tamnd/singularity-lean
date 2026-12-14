@@ -2418,7 +2418,7 @@ status:
     - name: Singularity.Model.LevelData
       kind: structure
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F21b: the data at a level of the descent: a second large field with a model and quotient coordinates, a hull setting, the generic point, the fields Kj and KKj with orthonormal p-bases, the model over P with quotient coordinates, the Taylor maps and the hull square. The field unitNorm_Hj, asking combinations over the whole big field to keep sup norms, was dropped: a hull contradicts it when some lambda eta(h) of absolute value 1 has a residue outside Kj (y = (-x, 1)), and nothing used it.'
+      note: 'Milestone M4, issue #1434. Statement F, item F21b: the data at a level of the descent: a second large field with a model and quotient coordinates, a hull setting, the generic point, the fields Kj and KKj with orthonormal p-bases, the model over P with quotient coordinates, the Taylor maps and the hull square. The field unitNorm_Hj, asking combinations over the whole big field to keep sup norms, was dropped: a hull contradicts it when some lambda eta(h) of absolute value 1 has a residue outside Kj (y = (-x, 1)), and nothing used it. The field unitNorm_subst_c says the coordinate change c keeps the sup norm of every series bounded on the unit polydisc (item L4).'
     - name: Singularity.Model.PowerSeriesModel.IsGeneric
       kind: definition
       status: proved
