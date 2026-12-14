@@ -120135,6 +120135,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). For finitely many thresholds below 1 there is a ceiling above 1 such that, for every radius above 1 and at most the ceiling, its inverse lies strictly between every threshold and 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Tower.HasLM.directed
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). For a field with local monomialization, two monomial charts have a common dominating monomial chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Tower.EventuallyDom.exists_adapted
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). For a field with local monomialization, a property that holds on every monomial chart far enough up over a chart C holds on a monomial chart dominating C in which finitely many given non-zero elements of K are adapted monomials. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Tower.eventuallyDom_actionLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If each of finitely many point actions lifts from a monomial chart along an element of absolute value at most 1 to every monomial chart far enough up on which that element is adapted, then far enough up the element lies in the ring of every such chart and all the actions lift there together. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_nextChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Above a monomial chart, for finitely many point actions with lift thresholds below 1 and a non-zero element mu of K with absolute value below 1, there are an element nu of K with absolute value strictly between that of mu and 1 and a monomial chart on which nu and mu / nu lie in the ring and every action lifts along nu. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_upperCharts
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). For two point actions with lift thresholds below 1 at every monomial chart, a monomial chart, a non-zero element of absolute value below 1 and a bound above 1, there are two further monomial charts with elements of their rings, a radius above 1 and at most the bound, the divisibility relations between consecutive elements, and the lifts of the actions between consecutive charts. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.outerTuple
       kind: definition
       status: proved
