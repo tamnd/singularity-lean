@@ -102110,6 +102110,22 @@ status:
       kind: statement
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean. Proved as Singularity.Charts.Letter.componentOfCoverGraphZeroLocus (Singularity/Charts/Letter/Additive/CoverGraph.lean).'
+    - name: Singularity.Charts.Letter.exists_pow_eq_of_mem_fixedField
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p` the field fixed by the automorphisms fixing `S` has the `p`-th roots of its elements. In Singularity/Charts/Letter/Additive/VectorParam.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_characterEval_eq_zero_fixedField
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): coordinates of a connected subgroup kept by the automorphisms fixing `S`, more than its dimension, carry a nonzero character over the fixed field vanishing on them. In Singularity/Charts/Letter/Additive/VectorParam.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_param_of_surjective_coord
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a connected subgroup of dimension at most one, kept by the automorphisms fixing `S`, with one coordinate onto, is the image of one vector of p-polynomials over the fixed field. In Singularity/Charts/Letter/Additive/VectorParam.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_param_option_of_surjective_none
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the parametrization with the onto coordinate at `none` of `Option ι`. In Singularity/Charts/Letter/Additive/VectorParam.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.coeffsMem_zero
       kind: theorem
       status: proved
