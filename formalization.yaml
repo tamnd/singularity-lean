@@ -123527,6 +123527,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, the deck transformations of a model with the deck properties form a free homogeneous action with the base map, the product of the deck group being substitution. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_normal_eq_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. If H is normal, c^p lies in H with p positive and every commutator of c lies in H, the elements h * c^i with h in H and i < p form a normal subgroup containing H and c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsFreeHomogeneousAction.exists_quotientStage
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. A finite p-group acting freely and homogeneously on the open unit polydisc of a large valued field of characteristic p has a stage of the quotient by the whole set of the rho a, by well-founded induction on normal subgroups. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isIntegrallyClosed_subalgebra_toSubring
       kind: theorem
       status: proved
