@@ -47,11 +47,14 @@ theorem finite_zeroSet_of_monic {F : Type*} [Field F] {e q : ℕ}
     intro i
     have h0 : (0 : Fin e →₀ ℕ) ≺[degLex] Finsupp.single i q := by
       rw [degLex_lt_iff, Finsupp.DegLex.lt_iff]
+      left
       simpa using hq
     refine (degree_lt_iff h0).2 fun c hc => ?_
     rw [degLex_lt_iff, Finsupp.DegLex.lt_iff]
     left
-    simpa using (le_totalDegree hc).trans_lt (hg i)
+    show Finsupp.degree c < Finsupp.degree (Finsupp.single i q)
+    rw [Finsupp.degree_single]
+    exact (le_totalDegree hc).trans_lt (hg i)
   have hdegX : ∀ i, degLex.degree (X i ^ q : MvPolynomial (Fin e) F) = Finsupp.single i q := by
     intro i
     rw [hXq, degree_monomial]
