@@ -119875,6 +119875,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If Q(K) lies in the closure of K(u, s′), the later tuple (a, c) is a Gauss tuple of radius 1 over the later field Q(K)(u). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Chart.Dominates.isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A monomial of a regular local chart C is a monomial of every regular local chart that dominates C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Chart.Dominates.hasMonomialDenominators
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Monomial denominators over a subring A pass from a regular local chart C to every regular local chart that dominates C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_bottomChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). For a full field K with local monomialization, an affine model A of K, a finite set S of non-zero elements of K and a floor below 1, some monomial chart of K has monomial denominators over A, every element of S adapted, and the fourth power of its chart constant above the floor. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_ceiling
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). For finitely many thresholds below 1 there is a ceiling above 1 such that, for every radius above 1 and at most the ceiling, its inverse lies strictly between every threshold and 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.outerTuple
       kind: definition
       status: proved
