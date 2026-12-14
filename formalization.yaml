@@ -121267,6 +121267,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). Step (c): the extension realizeField fixes k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_sub_lt_of_mem_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J3). Step (f), on L(w): a ring map of Ω that is a ring map σ of L moving each nonzero element by less than its absolute value, and fixes a Gauss tuple w of positive radii over L, moves each nonzero x of L(w) by less than |x|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_sub_lt_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J3). Step (f), on the henselization: an isometric automorphism that moves each nonzero element of a field M by less than its absolute value does the same on the henselization of M. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeField_eq_realize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J3). The extension of the realization Q_s to L is Q_s wherever the realization converges. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.eq_realizeField_of_eq_realize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J3). A ring map of Ω that is the realization Q_s on the ring of the chart is the extension of Q_s on L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_sub_lt_of_eq_realize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J3). Step (f): an isometric automorphism that is Q_s on the ring of the chart and fixes a Gauss tuple w of positive radii over L moves each nonzero x of the henselization of L(w) by less than |x|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_startFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J3). Step (e), the start flow: for |s| ≤ r(F), some isometric automorphism of Ω fixes k and w, is Q_s on the ring of the chart, and moves each nonzero x of the henselization of L(w) by less than |x|. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.StartFamilyStep
       kind: definition
       status: proved
