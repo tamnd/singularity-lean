@@ -120,6 +120,7 @@ import Singularity.Frames.CubeGaussGraded
 import Singularity.Frames.CubeGaussNorm
 import Singularity.Frames.CubeGaussRestrict
 import Singularity.Frames.CubeGaussDescent
+import Singularity.Frames.DirectionCells
 import Singularity.Frames.CubeGaussValuative
 import Singularity.Frames.CubeAuxChart
 import Singularity.Frames.CubeAuxRadii

@@ -130055,3 +130055,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the Gauss descent: if a point of the link of a cube frame with new coordinates is graded in the monomials and bounds the image of a rational function y by c, then its restriction to the old cube frame bounds y by c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.exists_directionData
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), direction data from cell data: when a cube frame with new variables restricts to the relabelled cube frame of each cell, translations of the cell charts along every coordinate, one of which moves the Gauss point of each cell, are pushed to direction data at the Gauss point of the new frame, with the cells and directions of the cell data, in the form asked by the existence of cube models. Axioms: propext, Classical.choice, Quot.sound.'
