@@ -85,9 +85,9 @@ let `Q : K(u) → Ω` fix `u`, keep the absolute values of the monomials of `C�
 shape of `Charts.IsPushSeries` on the ring of `C₃`. Let `R₁` be a monomial chart of `Q(K(u))`
 whose ring contains the image of the ring of `C₃`, with the images of the monomials of `C₃` and
 `u` monomials of `R₁`, and with monomial denominators over the image of `A₁[u]`, where `A₁` is
-the affine model of `C₁`. Let `C₁⁺` be the pushed chart of `C₁`: its coordinates and normalizers
+the affine model of `C₁`. Let `Cu` be the pushed chart of `C₁`: its coordinates and normalizers
 are the images under `Q` of those of `C₁`, together with `u`, indexed by `Option C₁.Idx` through
-`eP`. Then the logarithmic Jacobian of `C₁⁺` with respect to `R₁` has absolute value at least
+`eP`. Then the logarithmic Jacobian of `Cu` with respect to `R₁` has absolute value at least
 `logJacInf K C₁`, lies in the ring of `R₁` and is a monomial of `R₁`. -/
 def PushedJacobianBound (K F : IntermediateField k (HahnSeries ℝ κ)) (C₁ C₃ : Chart k κ)
     (u : HahnSeries ℝ κ) (Q : adjoinTuple K ![u] →ₐ[k] HahnSeries ℝ κ) : Prop :=
@@ -104,14 +104,14 @@ def PushedJacobianBound (K F : IntermediateField k (HahnSeries ℝ κ)) (C₁ C�
   IsMonomial R₁ u →
   HasMonomialDenominators R₁
     (Q '' {f | (f : HahnSeries ℝ κ) ∈ C₁.model ⊔ Algebra.adjoin k {u}}) →
-  ∀ (C₁⁺ : Chart k κ) (eP : Option C₁.Idx ≃ C₁⁺.Idx),
+  ∀ (Cu : Chart k κ) (eP : Option C₁.Idx ≃ Cu.Idx),
   (∀ l (f : adjoinTuple K ![u]), (f : HahnSeries ℝ κ) = C₁.coord l →
-    C₁⁺.coord (eP (some l)) = Q f) →
+    Cu.coord (eP (some l)) = Q f) →
   (∀ l (f : adjoinTuple K ![u]), (f : HahnSeries ℝ κ) = C₁.normalizer l →
-    C₁⁺.normalizer (eP (some l)) = Q f) →
-  C₁⁺.coord (eP none) = u → C₁⁺.normalizer (eP none) = u →
-  ∃ (e : C₁⁺.Idx ≃ R₁.Idx) (M : Matrix C₁⁺.Idx C₁⁺.Idx Q.fieldRange),
-    IsLogJacobianMatrix Q.fieldRange C₁⁺ R₁ e M ∧
+    Cu.normalizer (eP (some l)) = Q f) →
+  Cu.coord (eP none) = u → Cu.normalizer (eP none) = u →
+  ∃ (e : Cu.Idx ≃ R₁.Idx) (M : Matrix Cu.Idx Cu.Idx Q.fieldRange),
+    IsLogJacobianMatrix Q.fieldRange Cu R₁ e M ∧
     Bridge.logJacInf K C₁ ≤ absVal ((M.det : Q.fieldRange) : HahnSeries ℝ κ) ∧
     ((M.det : Q.fieldRange) : HahnSeries ℝ κ) ∈ R₁.ring ∧
     IsMonomial R₁ ((M.det : Q.fieldRange) : HahnSeries ℝ κ)
