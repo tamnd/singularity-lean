@@ -9704,6 +9704,18 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B0, the shared definitions). The family multiplies z by a parameter: g z = z χ for some χ in the k-algebra k[a]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.ofGenericFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A generic flow of the perfect form over (L, a), as an isometric family over (L, a) with the same automorphism. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.ofGenericFlow_g
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The automorphism of the family of a generic flow is the flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.isGroupLaw_ofGenericFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A group law of a generic flow is a group law of its family. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Bridge.IsTransformedEmbedding
       kind: definition
       status: proved
