@@ -119522,6 +119522,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (function field values over the base change): the map from the base change of a normalized blowup to the blowup below carries a germ with value a unit times a monomial of K_S to a germ with the same unit times monomial of K_T, and the coordinates t_u of the base change are those of X_T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_monomial_of_mem_originChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c2 (the skeleton chart on the base change to the aux cube): on the base change of a normalized blowup of a cube frame for S along a restriction from T, a log chart whose monomials are the images of the monomials of a chart below times powers of the coordinates t_u, u in T minus S, has monomials and p-basis images of the form e(iota(g) t^n prod_u t_u^(c_u)) with n on S, when the monomials and p-basis of the chart below have the form e(iota(g) t^n). Uses Restricts.functionField_pullback_fst. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.region_of_liesOver_rescale
       kind: theorem
       status: proved
