@@ -119026,7 +119026,7 @@ status:
     - name: Singularity.Charts.chartHenselSubring_mono
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the push and the chart rings). H(C, a) is contained in H(C', a) when the ring of C lies in the ring of C'. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the push and the chart rings). H(C, a) is contained in H(C'', a) when the ring of C lies in the ring of C''. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsRegularLocalChart.chartHenselSubring_le_integer
       kind: theorem
       status: proved
