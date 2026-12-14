@@ -122287,6 +122287,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the push and the chart rings). For a regular local chart C and |a| <= 1, the inclusion of H(C, a) is a local contraction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.chartHenselSubring_le_hensRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the push and the chart rings). For a regular local chart C of K and |a| <= 1, the ring H(C, a) lies in the Hensel closure Hens(K(a)) on which the push point is defined, by Lemma 20.2.6(e). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.ThetaPush.Q_eq_of_Q_eq₂
       kind: theorem
       status: proved

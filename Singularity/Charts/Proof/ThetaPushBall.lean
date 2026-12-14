@@ -15,6 +15,7 @@ This file collects small facts about ball points and the Henselian chart rings `
 * `Charts.chartHenselSubring_mono`: `H(C, a) ⊆ H(C', a)` when the ring of `C` lies in the ring of `C'`.
 * `Charts.IsRegularLocalChart.chartHenselSubring_le_integer`: `|H(C, a)| ≤ 1` for a regular local chart `C` and `|a| ≤ 1`.
 * `Charts.IsRegularLocalChart.isLocalContraction_subtype`: then the inclusion of `H(C, a)` is a local contraction.
+* `Charts.IsRegularLocalChart.chartHenselSubring_le_hensRing`: `H(C, a) ⊆ Hens(K(a))` for a regular local chart `C` of `K` and `|a| ≤ 1`.
 * `Charts.ThetaPush.Q_eq_of_Q_eq₂`: if the push point is a second evaluation `E` at `s′ / u` on a larger ring `H(C₂, a)`, and the tower at `s′ / u` is the restriction of `E`, then the push point is the tower at `s′ / u`, which is the field `IsThetaPush.Q_eq`.
 
 ## The choices
@@ -61,6 +62,23 @@ theorem chartHenselSubring_le_integer (hC : IsRegularLocalChart L C)
 theorem isLocalContraction_subtype (hC : IsRegularLocalChart L C)
     (ha : ∀ i, absVal (a i) ≤ 1) : IsLocalContraction (chartHenselSubring C a).subtype :=
   IsLocalContraction.of_isometric (hC.chartHenselSubring_le_integer ha) fun _ => rfl
+
+/-- `H(C, a) ⊆ Hens(K(a))` for a regular local chart `C` of `K` and `|a| ≤ 1`: the ring of `C` and
+the tuple `a` lie in `K(a) ∩ 𝒪`, so their Hensel closure lies in `K(a)^h ∩ 𝒪` (Lemma 20.2.6(e)). -/
+theorem chartHenselSubring_le_hensRing {D : Datum k κ} (hC : IsRegularLocalChart D.field C)
+    (ha : ∀ i, absVal (D.a i) ≤ 1) : chartHenselSubring C D.a ≤ hensRing D := by
+  have hF : Subring.closure ((C.ring : Set (HahnSeries ℝ κ)) ∪ Set.range D.a) ≤
+      (adjoinTuple D.field D.a).toSubring := Subring.closure_le.2 <| by
+    rintro f (hf | ⟨i, rfl⟩)
+    · exact le_adjoinTuple _ _ (hC.model.localRing_subset hf)
+    · exact mem_adjoinTuple _ _ i
+  have hO : Subring.closure ((C.ring : Set (HahnSeries ℝ κ)) ∪ Set.range D.a) ≤
+      (absVal (κ := κ)).integer := Subring.closure_le.2 <| by
+    rintro f (hf | ⟨i, rfl⟩)
+    · exact hC.absVal_le_one_of_mem_ring hf
+    · exact ha i
+  exact fun x hx => Subring.subset_closure ((coe_henselizationField _).subset
+    (Subring.mem_inf.1 (hensClosure_le_henselization (fun y hy => hF hy) hO hx)).1)
 
 end IsRegularLocalChart
 
