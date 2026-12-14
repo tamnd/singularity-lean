@@ -131711,6 +131711,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5c-2a: setup steps, node: Statement C). In characteristic p with kappa algebraically closed of transcendence degree above aleph0, if block constants and a last tuple are jointly generic over the residues of P0 and a move chain runs from P0 to a same-graded point W0, then a graded-trivial gamma carries P0 to W0 and fixes the constant series, and the inverse shape runs a chain from P0 to gamma inverse after P0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.inv_mem_valuedClosureSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5a: end point, node: Statement C). If x and the inverse of s lie in the closure of a subring and w(x - s) < w(s), the inverse of x lies in the closure. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.isAdmissibleAt_W₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5a: end point, node: Statement C). The pair (W0, c0) of a transport base is admissible. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.W₀_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5a: end point, node: Statement C). Every value of W0 lies in the closure of the image of the evaluation at (P0, c0) on K[X][1/U]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.transport_apply_eq_closureEval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5a: end point, node: Statement C). The transport to an admissible pair (Q, c) is the extension by continuity of the evaluation at (Q, c), applied to W0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.awayEval_W₀_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5a: end point, node: Statement C). The evaluation at (W0, c0) on K[X][1/U] lands in the closure of the image of the evaluation at (P0, c0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.closureEval_W₀_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5a: end point, node: Statement C). The extension by continuity at (W0, c0) maps the closure into itself. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.awayEval_transport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5a: end point, node: Statement C). The evaluation at (T, c), T the transport to (Q, c), is the extension at (Q, c) after the evaluation at (W0, c0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.closureEval_transport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5a: end point, node: Statement C). The extension at (T, c) is the extension at (Q, c) after the extension at (W0, c0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.transport_transport_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5a: end point, node: Statement C). If a second base with the same (P0, c0) carries (W0, c0) back to P0, it carries (T, c) back to Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.transport_W₀_eq_of_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5a: end point, node: Statement C). An isometric automorphism fixing c0 that maps P0 to W0 and the second end point to P0 makes the second base carry (W0, c0) back to P0. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.SpecWordAtSemiInvariant
       kind: definition
       status: proved
