@@ -108978,6 +108978,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 3 of the proof of positive radii: a regular local chart of a full field with local monomialization has a uniform bound epsilon in (0, 1] on the logarithmic Jacobians of the monomial charts that dominate it and adapt any given finite set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.det_mem_of_forall_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 3 of the proof of positive radii: a square matrix over an intermediate field L whose entries lie in a subalgebra R of the Hahn field has its determinant in R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjugate_mem_of_forall_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 3 of the proof of positive radii: a square matrix over an intermediate field L whose entries lie in a subalgebra R of the Hahn field has every adjugate entry in R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.logDual_div_mem_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 3 of the proof of positive radii: for a nonzero monomial f of a regular local chart, the quotient of a log-dual derivative of f by f lies in the ring of the chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_logDual_le_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 3 of the proof of positive radii: a log-dual derivation of a regular local chart does not increase the absolute value of a monomial of the chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.absVal_logDual_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 3 of the proof of positive radii: if epsilon bounds from below the log Jacobians of a regular local chart C against monomial charts that dominate C and adapt a given element h, then every log-dual derivative of h times epsilon is at most the absolute value of h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.absVal_logDual_mul_logJacInf_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 3 of the proof of positive radii: with local monomialization, every log-dual derivative of h times the chart constant logJacInf of the chart is at most the absolute value of h. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.stableChartWith_of_polynomialConclusions
       kind: theorem
       status: proved
