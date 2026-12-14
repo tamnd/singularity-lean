@@ -7568,6 +7568,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F14 of the plan for the proof of Statement F. A spherically complete field of characteristic p with a rank one valuation, every value a p-th power and a finite p-basis of the residue field has an orthonormal p-basis.'
+    - name: Singularity.IsOrthonormalPBasis.map_of_basis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (orthonormal p-bases under separable extensions). Let H / F be separable, with absolute values that agree on F, and let b be a finite basis of H over F such that b and its p-th powers are orthogonal, |sum e_l b_l| = max |e_l| |b_l| and |sum e_l b_l^p| = max |e_l| |b_l|^p. Then an orthonormal p-basis of F is an orthonormal p-basis of H. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.exists_isModelField
       kind: theorem
       status: proved
