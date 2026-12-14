@@ -159,7 +159,7 @@ theorem CellData.exists_isCubeModel (CD : C.CellData w Q Ξ) (J₀ : A.X.IdealSh
     rw [hρ'ν, Real.exp_log (DC.c_pos i)]
   let cp' : CD.Cell → S → S' := fun γ b => ⟨cp γ b, hS (cp γ b).2⟩
   have hcp' (γ) : Function.Injective (cp' γ) := fun b b' h =>
-    hcp γ (Subtype.ext (congrArg Subtype.val h))
+    hcp γ (Subtype.ext (congrArg Subtype.val h :))
   refine ⟨I, hI, Y, hY, f, hf, y, ϖ, cp', fun γ l => ν (DC.ℓ ⟨eC γ, eD γ l⟩),
     {l | ⟨eC l.1, eD l.1 l.2⟩ ∈ DC.F}, α, isCentredOn_centre_lift C' hI hf ρ' hρ', hϖ, hlog,
     hfac J₀ (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left
@@ -170,7 +170,7 @@ theorem CellData.exists_isCubeModel (CD : C.CellData w Q Ξ) (J₀ : A.X.IdealSh
     fun γ l ⟨b, hb⟩ => hν _ (by rw [← congrArg Subtype.val hb]; exact (cp γ b).2), fun γ => ?_, hα, hαk, fun γ κ hκι hκt => ?_⟩
   · obtain ⟨l, hgl, hF, h1, h2⟩ := DC.D1 (eC γ)
     refine ⟨(eD γ).symm l, ?_, hgen γ _ (by rwa [Equiv.apply_symm_apply]), ?_⟩ <;>
-      simp only [Set.mem_setOf_eq, Equiv.apply_symm_apply, hexp, ← hDD]
+      simp only [Set.mem_ofPred_eq, Equiv.apply_symm_apply, hexp, ← hDD]
     · exact hF
     · exact ⟨h1, fun l' hl' => h2 _ hl'⟩
   have hκ : κ₁.comp (κγ γ) = κ := RingHom.eq_of_eqOn_of_field_closure_eq_top C.closure_eq_top (by
@@ -201,7 +201,7 @@ theorem CellData.exists_isCubeModel (CD : C.CellData w Q Ξ) (J₀ : A.X.IdealSh
       · change αU (κ₁ (C₁.coordFn v)) = PowerSeries.map κ₁ (DD.α _ _ (C₁.coordFn v))
         rw [hDfix γ l v hv, PowerSeries.map_C, hκ₁t, hfix]
         rintro ⟨b, hb⟩
-        exact hv ⟨b, Subtype.ext (congrArg Subtype.val hb)⟩
+        exact hv ⟨b, Subtype.ext (congrArg Subtype.val hb :)⟩
   · rintro ⟨b, hb⟩
     exact hν i (by rw [← congrArg Subtype.val hb]; exact (cp γ b).2)
 
