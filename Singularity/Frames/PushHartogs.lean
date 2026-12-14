@@ -2,20 +2,25 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Frames.ChartDescent
+import Singularity.Charts.ValuedFieldPush
+import Singularity.Frames.ChartDescentCentre
+import Singularity.Frames.DirectionConclusion
+import Singularity.Frames.Hartogs.Preserve
 import Singularity.Frames.OneBlowupMain
 
 /-!
-# Preservation at the centre of the pushed chart: divisors of monomials and constants
+# Preservation at the centre of the pushed chart
 
-Statement P (issue #1432), item PC.7f, the inputs of step (D4) that do not involve the blowup.
+Statement P (issue #1432), item PC.7f, step (D4). Let `z` be a local ring of the normalized blowup of a normal local subring `R1` of `K` along `F0` in the chart of `j`, with `p^N ∈ F0`, and let `C` be a monomial chart whose ring contains `z`, in which `p` is a monomial, with `C.R ∩ z[1/p] ⊆ z`. A flow `β` that carries `C` and whose coefficients on `R1` lie in `R1[1/p]` keeps `z` and maps every boundary section of `z` to a unit multiple over `z`. This is the Hartogs step with `S = z` and `ξ = C.R`, with three inputs.
 * In the ring `C.R` of a monomial chart, a factor of a monomial is a monomial. `C.R` is regular, so factorial, and the monomial coordinates `z_i` are pairwise distinct members of a regular system of parameters, so pairwise distinct primes; a divisor of `z^m` is a unit times a product of the `z_i`.
 * Over a perfect field `k` of characteristic `p'`, a flow `θ : K → K⟦X⟧` (a ring map with constant term the identity) is `k`-linear: for `c = d^(p'^n)` one has `θ c = (d + X H)^(p'^n) = c + X^(p'^n) H^(p'^n)` for every `n`. So `θ` is a `k`-algebra map into `K⟦Unit⟧`, the shape of the Hartogs step.
+* The series over `z[1/p]` form a ring containing `R1`, `j⁻¹`, the normalized chart ring (`j^m s ∈ R1`) and the needed inverses, so it contains `z`. A boundary section divides a power of `p` in `C.R`, so it is a monomial, and `β` maps monomials to unit multiples.
 
 ## Main results
 
 * `IsMonomialChart.isMonomial_of_mul_isMonomial`: a factor in `C.R` of a monomial is a monomial.
 * `eq_C_algebraMap_of_perfectField`, `toAlgHomOfPerfectField`: a flow over a perfect field fixes `k`, and is a `k`-algebra map into `K⟦Unit⟧`.
+* `preservesRing_of_isPushCarried`: (D4) at the centre `z`.
 
 Both inputs allow characteristic `2`: for `k = F₂`, `K = k(x, y)` and `θ(y) = y + x X`, `θ(x) = x`, the map fixes `F₂`, and in the chart `(x; y)` the factor `x` of `x^2 = x · x` is a monomial.
 -/
@@ -160,5 +165,160 @@ theorem coeff_toAlgHomOfPerfectField (p' : ℕ) [Fact p'.Prime] [CharP k p'] (f 
   rfl
 
 end Perfect
+
+variable {k K : Type u} [Field k] [Field K] [Algebra k K]
+
+/-- Series over a subring `A` are closed under finite products. -/
+private theorem coeff_prod_mem {A : Subring K} {ι : Type*} (s : Finset ι) {F : ι → PowerSeries K}
+    (hF : ∀ i ∈ s, ∀ e, PowerSeries.coeff e (F i) ∈ A) (e : ℕ) :
+    PowerSeries.coeff e (∏ i ∈ s, F i) ∈ A := by
+  classical
+  refine Finset.prod_induction F (fun G => ∀ e, PowerSeries.coeff e G ∈ A) (fun G H hG hH e => ?_)
+    (fun e => ?_) hF e
+  · rw [PowerSeries.coeff_mul]
+    exact A.sum_mem fun x _ => A.mul_mem (hG _) (hH _)
+  · rw [PowerSeries.coeff_one]
+    split_ifs
+    exacts [A.one_mem, A.zero_mem]
+
+/-- **A carried flow maps monomials to unit multiples.** If `β` carries the monomial chart `C` (clause (3b)), then `β b = b U` with `U` over the ring of `C` and `U(0) = 1` for every monomial `b` of `C`. -/
+private theorem exists_eq_mul_of_isPushCarried {v₁ : AbsValue k K} {Cc : Chart k K}
+    (hC : IsRegularLocalChart v₁ Cc) {β : K →+* PowerSeries K}
+    (hβ0 : ∀ f, PowerSeries.constantCoeff (β f) = f) (hβC : IsPushCarried v₁ Cc β) {b : K}
+    (hb : IsMonomial v₁ Cc b) :
+    ∃ U : PowerSeries K, (∀ e, PowerSeries.coeff e U ∈ chartRing v₁ Cc) ∧
+      PowerSeries.constantCoeff U = 1 ∧ β b = PowerSeries.C b * U := by
+  obtain ⟨R, hR⟩ := hC.exists_subring
+  have hz0 := hC.z_ne_zero
+  let V : Fin Cc.r → PowerSeries K := fun i =>
+    PowerSeries.mk fun e => PowerSeries.coeff e (β (Cc.z i)) / Cc.z i
+  have hV : ∀ i, β (Cc.z i) = PowerSeries.C (Cc.z i) * V i := fun i => by
+    ext e
+    rw [PowerSeries.coeff_C_mul, PowerSeries.coeff_mk, mul_div_cancel₀ _ (hz0 i)]
+  have hprod0 : ∏ i, Cc.z i ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => hz0 i
+  refine hC.exists_flow_eq_mul_of_isMonomial hβ0 hβC.1 hprod0 ⟨∏ i, V i, fun e => ?_, ?_⟩ ?_ hb
+  · rw [← hR]
+    exact coeff_prod_mem _ (fun i _ e => by
+      rw [SetLike.mem_coe.symm, hR, PowerSeries.coeff_mk]
+      exact hβC.2 i e) e
+  · simp only [map_prod]
+    rw [← Finset.prod_mul_distrib]
+    exact Finset.prod_congr rfl fun i _ => hV i
+  · rw [div_self hprod0, ← hR]
+    exact R.one_mem
+
+/-- The coefficients of `τ f`, `f ∈ z`, lie in `z[1/p]`, when `z` is a local ring of the normalized blowup of a normal `R1` in the chart of `j`, `j` divides a power of `p` in `z`, and the coefficients of `τ f`, `f ∈ R1`, lie in `R1[1/p]`. -/
+private theorem coeff_mem_invPow {σ : Type*} {R1 : LocalSubring K}
+    (hR1n : ∀ f : K, IsIntegral R1.toSubring f → f ∈ R1.toSubring) {F0 : Finset R1.toSubring}
+    {j : R1.toSubring} {z : LocalSubring K} (hz : IsLocalRingOfNormalizedBlowup R1 F0 j z) {p : K}
+    (hp : p ∈ z.toSubring) (hp0 : p ≠ 0) (hj : IsBoundarySection z.toSubring p j)
+    (τ : K →ₐ[k] MvPowerSeries σ K) (hτ0 : ∀ f, constantCoeff (τ f) = f)
+    (hτR : ∀ f ∈ R1.toSubring, ∀ d, ∃ n : ℕ, p ^ n * coeff d (τ f) ∈ R1.toSubring) :
+    ∀ f ∈ z.toSubring, ∀ d, ∃ n : ℕ, p ^ n * coeff d (τ f) ∈ z.toSubring := by
+  set Z := invPowSubring z.toSubring hp
+  have hR1z : R1.toSubring ≤ z.toSubring := hz.2.2.1.1
+  let W : Subring K := (MvPowerSeries.map Z.subtype).range.comap τ.toRingHom
+  have hW : ∀ f, f ∈ W ↔ ∀ d, coeff d (τ f) ∈ Z := fun f => mem_range_map_subtype_iff Z (τ f)
+  have hinv : ∀ g ∈ W, g ≠ 0 → g⁻¹ ∈ Z → g⁻¹ ∈ W := fun g hg hg0 hgZ => by
+    obtain ⟨H, hH, hgH⟩ := exists_mul_eq_one_of_mem_range (A := Z) (F := τ g) hg
+      (by rwa [hτ0]) (by rwa [hτ0])
+    have h : τ g⁻¹ = H := by
+      calc τ g⁻¹ = τ g⁻¹ * (τ g * H) := by rw [hgH, mul_one]
+        _ = τ (g⁻¹ * g) * H := by rw [map_mul, mul_assoc]
+        _ = H := by rw [inv_mul_cancel₀ hg0, map_one, one_mul]
+    exact Subring.mem_comap.2 (by rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, h]; exact hH)
+  have hR1W : R1.toSubring ≤ W := fun f hf => (hW f).2 fun d => by
+    obtain ⟨n, hn⟩ := hτR f hf d
+    exact (mem_invPowSubring hp _).2 ⟨n, hR1z hn⟩
+  obtain ⟨hj0, hjZ⟩ := hj.inv_mem hp hp0
+  have hjW : (j : K)⁻¹ ∈ W := hinv _ (hR1W j.2) hj0 hjZ
+  have hsW : normalizedBlowupChartRing R1.toSubring F0 j ≤ W := fun f hf => by
+    obtain ⟨m, hm⟩ := exists_pow_mul_mem_of_mem_normalizedBlowup hR1n hf
+    have hf' : f = (j : K) ^ m * f * ((j : K)⁻¹) ^ m := by
+      rw [mul_comm, ← mul_assoc, ← mul_pow, inv_mul_cancel₀ hj0, one_pow, one_mul]
+    rw [hf']
+    exact W.mul_mem (hR1W hm) (W.pow_mem hjW m)
+  obtain ⟨-, -, -, P, _, hzP⟩ := hz
+  intro f hf d
+  have hfW : f ∈ W := by
+    subst hzP
+    set T := (LocalSubring.ofPrime _ P).toSubring
+    obtain ⟨⟨a, s⟩, has⟩ := IsLocalization.mk'_surjective P.primeCompl (⟨f, hf⟩ : T)
+    have hspec := IsLocalization.mk'_spec T a s
+    rw [show IsLocalization.mk' T a s = ⟨f, hf⟩ from has] at hspec
+    have hfs : f * (s : K) = a := congrArg Subtype.val hspec
+    obtain ⟨u, hu⟩ := IsLocalization.map_units T s
+    have h1 := congrArg Subtype.val u.mul_inv
+    rw [hu] at h1
+    have h1' : (s : K) * ((u⁻¹ : Tˣ) : T) = 1 := h1
+    have hs0 : (s : K) ≠ 0 := left_ne_zero_of_mul_eq_one h1'
+    have hsZ : (s : K)⁻¹ ∈ T := by
+      rw [← eq_inv_of_mul_eq_one_right h1']
+      exact ((u⁻¹ : Tˣ) : T).2
+    rw [← mul_inv_cancel_right₀ hs0 f, hfs]
+    exact W.mul_mem (hsW a.2) (hinv _ (hsW s.1.2) hs0 (le_invPowSubring hp hsZ))
+  exact (mem_invPowSubring hp _).1 ((hW f).1 hfW d)
+
+/-- **(D4) at the centre of the pushed chart.** Let `z` be a local ring of the normalized blowup of a normal local subring `R1` along `F0` in the chart of `j`, with `p^N ∈ F0`, let `C` be a monomial chart of `v₁` whose ring contains `z`, in which `p` is a monomial and with `C.R ∩ z[1/p] ⊆ z`, and let `k` be perfect of characteristic `p'`. If a one-variable flow `β` carries `C` and the coefficients of `β f`, `f ∈ R1`, lie in `R1[1/p]`, then `β` keeps `z` and maps every boundary section of `p` in `z` to a unit multiple over `z`. -/
+theorem preservesRing_of_isPushCarried [PerfectField k] (p' : ℕ) [Fact p'.Prime] [CharP k p']
+    {R1 : LocalSubring K} (hR1n : ∀ f : K, IsIntegral R1.toSubring f → f ∈ R1.toSubring)
+    {F0 : Finset R1.toSubring} {j : R1.toSubring} {z : LocalSubring K}
+    (hz : IsLocalRingOfNormalizedBlowup R1 F0 j z) {p : K} (hp : p ∈ R1.toSubring) (hp0 : p ≠ 0)
+    (hpF : ∃ N : ℕ, ∃ f ∈ F0, (f : K) = p ^ N) {v₁ : AbsValue k K} {Cc : Chart k K}
+    (hC : IsMonomialChart v₁ Cc) (hpC : IsMonomial v₁ Cc p)
+    (hzC : (z.toSubring : Set K) ⊆ chartRing v₁ Cc)
+    (hv : ∀ f ∈ chartRing v₁ Cc, ∀ n : ℕ, p ^ n * f ∈ z.toSubring → f ∈ z.toSubring)
+    {β : K →+* PowerSeries K} (hβ0 : ∀ f, PowerSeries.constantCoeff (β f) = f)
+    (hβR : ∀ f ∈ R1.toSubring, ∀ e, ∃ n : ℕ, p ^ n * PowerSeries.coeff e (β f) ∈ R1.toSubring)
+    (hβC : IsPushCarried v₁ Cc β) :
+    PreservesRing β z.toSubring ∧ ∀ b, IsBoundarySection z.toSubring p b →
+      ∃ U : PowerSeries K, (∀ e, PowerSeries.coeff e U ∈ z.toSubring) ∧
+        PowerSeries.constantCoeff U = 1 ∧ β b = PowerSeries.C b * U := by
+  have hC' := hC.toIsRegularLocalChart
+  obtain ⟨ξ, hξ⟩ := hC'.exists_subring
+  have hR1z : R1.toSubring ≤ z.toSubring := hz.2.2.1.1
+  have hpz := hR1z hp
+  set τ := toAlgHomOfPerfectField (k := k) hβ0 p'
+  have hτ : ∀ f d, coeff d (τ f) = PowerSeries.coeff (d ()) (β f) :=
+    coeff_toAlgHomOfPerfectField (k := k) hβ0 p'
+  have hτ0 : ∀ f, constantCoeff (τ f) = f := fun f => by
+    rw [← coeff_zero_eq_constantCoeff_apply, hτ, Finsupp.zero_apply,
+      PowerSeries.coeff_zero_eq_constantCoeff_apply, hβ0]
+  -- `j` divides a power of `p` in `z`
+  have hj : IsBoundarySection z.toSubring p j := by
+    obtain ⟨N, f, hfF, hfp⟩ := hpF
+    have hj0 : (j : K) ≠ 0 := hz.2.1
+    have hfj : (f : K) / j ∈ z.toSubring := by
+      obtain ⟨-, -, -, P, _, rfl⟩ := hz
+      refine LocalSubring.le_ofPrime _ P ?_
+      have hB : (f : K) / j ∈ blowupChartRing R1.toSubring F0 j :=
+        Subring.subset_closure (Or.inr ⟨f, hfF, rfl⟩)
+      exact (integralClosure _ K).algebraMap_mem (⟨_, hB⟩ : blowupChartRing R1.toSubring F0 j)
+    exact ⟨hR1z j.2, N, _, hfj, by rw [← hfp, mul_div_cancel₀ _ hj0]⟩
+  have hzξ : z.toSubring ≤ ξ := fun f hf => by
+    rw [← SetLike.mem_coe, hξ]
+    exact hzC hf
+  have hmain := preserves_of_hartogs (S := z.toSubring) hzξ hpz hp0 τ hτ0
+    (fun f hf n hn => hv f (by rw [← hξ]; exact hf) n hn)
+    (fun f hf => ⟨1, z.toSubring.one_mem, by rwa [mul_one],
+      z.toSubring.one_mem, 1, p, hpz, by rw [pow_one, one_mul]⟩)
+    (coeff_mem_invPow hR1n hz hpz hp0 hj τ hτ0 fun f hf d => by rw [hτ]; exact hβR f hf _)
+    (fun f hf d => by
+      rw [hτ, ← SetLike.mem_coe, hξ]
+      exact hβC.1 f (by rw [← hξ]; exact hf) _)
+    (fun b ⟨hbz, n, c, hcz, hpn⟩ => by
+      have hpn' : IsMonomial v₁ Cc (b * c) := by
+        have h := hC'.isMonomial_prod (Finset.range n) (f := fun _ => p) fun _ _ => hpC
+        rwa [Finset.prod_const, Finset.card_range, hpn] at h
+      obtain ⟨U, hU, hU0, hβU⟩ := exists_eq_mul_of_isPushCarried hC' hβ0 hβC
+        (hC.isMonomial_of_mul_isMonomial (hzC hbz) (hzC hcz) hpn')
+      exact ⟨U, fun d => by rw [← SetLike.mem_coe, hξ, ← PowerSeries.coeff_def rfl]; exact hU _,
+        hU0, hβU⟩)
+  refine ⟨fun f hf e => ?_, fun b hb => ?_⟩
+  · have h := hmain.1 f hf (Finsupp.single () e)
+    rwa [hτ, Finsupp.single_eq_same] at h
+  · obtain ⟨U, hU, hU0, hβU⟩ := hmain.2 b hb
+    refine ⟨U, fun e => ?_, hU0, hβU⟩
+    exact hU (Finsupp.single () e)
 
 end Singularity.Hartogs
