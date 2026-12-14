@@ -47,7 +47,7 @@ variable (Q hC) in
 /-- The partial derivative `∂/∂ξ_j` of `Q(K(u))` along the pushed coordinates `ξ`. -/
 noncomputable def pushPartial (hu : Transcendental K u) (j : Option C.Idx) :
     Derivation k Q.fieldRange Q.fieldRange :=
-  have := isSeparable_pushCoord (Q := Q) (hC := hC) hu
+  have := isSeparable_pushCoord (Q := Q) (hC := hC)
   (exists_partialDerivative (algebraicIndependent_pushCoord (Q := Q) (hC := hC) hu) j).choose
 
 variable (Q hC) in
@@ -58,7 +58,7 @@ noncomputable def pushDual (hu : Transcendental K u) (j : Option C.Idx) :
 
 theorem pushDual_pushCoord (hu : Transcendental K u) (i j : Option C.Idx) :
     pushDual Q hC hu j (pushCoord Q hC i) = if i = j then pushNorm Q hC i else 0 := by
-  have := isSeparable_pushCoord (Q := Q) (hC := hC) hu
+  have := isSeparable_pushCoord (Q := Q) (hC := hC)
   have h := (exists_partialDerivative
     (algebraicIndependent_pushCoord (Q := Q) (hC := hC) hu) j).choose_spec i
   have h' : pushPartial Q hC hu j (pushCoord Q hC i) = if i = j then 1 else 0 := h
@@ -128,7 +128,7 @@ theorem pushDual_mem (hu : Transcendental K u) (j : Option C.Idx) (f : adjoinTup
       rw [show (⟨x, hA (Algebra.subset_adjoin (Or.inl hx))⟩ : adjoinTuple K ![u]) =
         toAdjoinParam K u ⟨x, hxK⟩ from rfl, ← pushBase_apply, pushDual_pushBase_aux]
       cases j with
-      | none => simpa using B.zero_mem
+      | none => simp
       | some l =>
         exact hB _ (Algebra.subset_adjoin (Or.inl (logDual_mem hC l (f := ⟨x, hxK⟩) hx)))
     · have hxu : (⟨x, hA (Algebra.subset_adjoin (Or.inr hx))⟩ : adjoinTuple K ![u]) =
@@ -139,11 +139,11 @@ theorem pushDual_mem (hu : Transcendental K u) (j : Option C.Idx) (f : adjoinTup
       rw [h]
       split_ifs
       · exact hB _ (Algebra.subset_adjoin (Or.inr rfl))
-      · simpa using B.zero_mem
+      · simp
   | algebraMap c =>
     rw [show (⟨algebraMap k _ c, hA (Subalgebra.algebraMap_mem A c)⟩ : adjoinTuple K ![u]) =
       algebraMap k _ c from rfl, AlgHom.commutes, Derivation.map_algebraMap]
-    simpa using B.zero_mem
+    simp
   | add x y hx hy ihx ihy =>
     rw [show (⟨x + y, hA (add_mem hx hy)⟩ : adjoinTuple K ![u]) =
       ⟨x, hA hx⟩ + ⟨y, hA hy⟩ from rfl, map_add, map_add]
