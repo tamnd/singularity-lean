@@ -14,6 +14,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 ## Main results
 
 * `Singularity.LinkFrame.BallTube.codimLEAtPoint` (CORE): where `T` is a unit this is `codimLEAtPoint_of_isUnit`. Otherwise the witnesses of `A` are carried to `C` (`old_witness`, with PER on the frame `C` without its ball), and the visible witness and the `q + 1` cube witnesses are put in front (`HomResidueIndep.append`). They count `ρ + q + 2` quotients, against `trdeg_k K_C = trdeg_k K_A + q + 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing

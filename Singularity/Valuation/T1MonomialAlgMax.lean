@@ -53,6 +53,11 @@ This file is part of the Lean proof of Target T1 (milestone S10). The file `Sing
 * The handbook, Volume 5, Corollary 4.5.6 and Theorem 4.5.24 (a second proof of the algebraic maximality).
 * The handbook, Volume 3, Lemma 1.2.6.
 * [Kuh-book] F.-V. Kuhlmann, Valuation theory, book in preparation. The conjugacy of the extensions of a valuation to a normal extension, in step 3 of the proof.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial IntermediateField

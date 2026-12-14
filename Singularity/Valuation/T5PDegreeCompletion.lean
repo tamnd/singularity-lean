@@ -46,6 +46,11 @@ Inside `Ω`, the field `L^p` is `powField p L`, the image of `L` under the Frobe
 
 * The handbook, Volume 9, Section 9.85, Part A, and Lemma 9.8.19 and Proposition 9.8.20.
 * N. Bourbaki, Topological Vector Spaces, Chapter I, Section 2, Theorem 2.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped NNReal Topology

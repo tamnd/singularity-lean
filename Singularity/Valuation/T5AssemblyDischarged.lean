@@ -37,6 +37,11 @@ Theorem 3.47.2 (`Singularity.T4Assembly.RationalFieldM`) is not proved on the ma
 ## What is not proved
 
 * The hypotheses of `T5OpenHypotheses` are not proved here. So Target T5 is not proved here.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IntermediateField

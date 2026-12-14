@@ -29,6 +29,11 @@ lattice `L = {a | e ∣ deg a}` has finite index in `ℤ^r`, so it is free of ra
   gives equal radicals, and the interior element is `e a₀`.
 * `Singularity.WallQuotient.HomChart.isLogRegular_degZero`: `B₀` is log regular for the
   contraction of the boundary ideal `π` of `D_y`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial IsLocalRing

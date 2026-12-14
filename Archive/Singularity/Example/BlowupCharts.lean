@@ -25,6 +25,11 @@ Example 1.10.8, the blowup of the cone `xy = z^2` at its vertex.
 * `Singularity.Example.cone_overlap`: let `xy ≠ 0` in a domain with `xy = z^2`, `z = xv` and `z = yw`. Then `vw = 1`.
 
 The handbook also proves that the charts are polynomial rings and that the blowups are regular. This file does not prove these claims.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Example

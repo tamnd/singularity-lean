@@ -20,6 +20,11 @@ The steps are these.
 1. The equation `z ^ p + g` is not zero, because its coefficient at `z ^ p` is 1.
 2. Thus the equation is a nonzerodivisor of the polynomial ring in `n + 1` variables, and the quotient has dimension at most `n`.
 3. The hypersurface is affine and of finite type over `k`, so it is a variety when it is reduced.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory MvPolynomial
