@@ -117318,6 +117318,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-2, the Hahn bridge: for an isometric k-embedding iota, if the regular local chart C has monomial denominators over the image iota(A) of a subset A of K, then the chart read through iota has monomial denominators over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.u_mem_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-3, clauses (3b) and (3c) read on an abstract field: each new variable u_b of a candidate solution lies in its field K(u). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.fieldEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-3, clauses (3b) and (3c) read on an abstract field: for a k-embedding iota of a field K onto the field K(u) of a candidate solution, the ring isomorphism of K with K(u) through iota. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.apply_fieldEquiv_symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-3, clauses (3b) and (3c) read on an abstract field: iota sends the inverse image under this isomorphism of an element y of K(u) back to y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.pullbackα
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-3, clauses (3b) and (3c) read on an abstract field: the translation alpha prime l of a candidate solution read on K through the isomorphism with K(u), a ring map from K to power series over K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.pullbackU
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-3, clauses (3b) and (3c) read on an abstract field: the new variable u of index ell(l) that rescales alpha prime l, read on K through the isomorphism with K(u). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.apply_coeff_rescale_pullbackα
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-3, clauses (3b) and (3c) read on an abstract field: iota sends the coefficient e of the rescaled translation read on K at f to u^e times the coefficient e of alpha prime l at iota f, the element of clause (3b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsFlatSolution.isPushCarried_pullbackα
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-3, clauses (3b) and (3c) read on an abstract field: for a solution of C flat and an isometric k-embedding iota of K onto K(u), clause (3b) gives that the rescaled translation read on K is carried by the chart of the solution read through iota. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsTightFlatSolution.isPushVisible_pullbackα
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-3, clauses (3b) and (3c) read on an abstract field: for a tight-flat solution, an isometric k-embedding iota of K onto K(u) and a marked translation below its cap, clause (3c) gives that the rescaled translation read on K is visible at the chart of the solution read through iota. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
       kind: theorem
       status: proved
