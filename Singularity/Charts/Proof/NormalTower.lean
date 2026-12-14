@@ -82,8 +82,6 @@ def toThetaInverse {p : ℕ} {L : IntermediateField k (HahnSeries ℝ κ)} {N : 
     (L →+* HahnSeries ℝ κ) → (Fin X.X.e → HahnSeries ℝ κ) → (L →+* HahnSeries ℝ κ) :=
   ringHomAction X.X.Θi
 
-end
-
 -- The tower record is chosen from the start data: its finite sets S₁ and S₂, its degree bound
 -- Dn, its radius ρ₀ and its closeness constant θ₀ never depend on the chart tower or the push.
 variable (k) in
@@ -127,6 +125,8 @@ def NormalTowerStep (p n : ℕ) [Fact p.Prime] [CharP k p] [PerfectRing k p]
                       XA.X.T₃ true (Tower.extendPt
                         (Tower.restrictPt (D.withStart u g₁).field.val XA.X.C₃)
                         fun i => ((XA.X.ν₃ : (D.withStart u g₁).field) : HahnSeries ℝ κ) * s i) f
+
+end
 
 end Bridge
 
