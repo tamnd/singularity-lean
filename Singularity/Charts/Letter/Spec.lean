@@ -24,6 +24,7 @@ import Singularity.Charts.Letter.Spec.Transport
 import Singularity.Charts.Letter.Spec.TransportFacts
 import Singularity.Charts.Letter.Spec.UnitBallGen
 import Singularity.Charts.Letter.Spec.WordOnClasses
+import Singularity.Charts.Letter.Spec.WordSpecialization
 import Singularity.Charts.Letter.Spec.WordWeight
 
 /-!
@@ -74,6 +75,8 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
   essentially finite type, and residues kept by graded-trivial automorphisms.
 * `Singularity.Charts.Letter.Spec.WordOnClasses`: the class map and the group, and words of class
   maps on classes and at points.
+* `Singularity.Charts.Letter.Spec.WordSpecialization`: equalities of words of class maps pass to
+  specializations of the tuple, away from the zero set of the reduced denominator.
 * `Singularity.Charts.Letter.Spec.WordWeight`: weights of a shape, and a move chain along a
   balanced shape fixes a semi-invariant.
 -/

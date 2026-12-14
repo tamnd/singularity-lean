@@ -131067,6 +131067,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3a: additivity of the class map, node: Statement C). For a residue field of infinite transcendence degree and a good shape, if the class map is the shape word at generic constants and words of class maps specialize, then wherever the reduced denominator does not vanish at alpha the class map at s + t is the class map at t followed by the class map at s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.exists_mem_Gp_smul_eq_mk_coeff_mem_closureField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G2c: word specialization, node: Statement C). For p prime, k of characteristic p, kappa algebraically closed of transcendence degree over k above aleph 0 and K essentially of finite type, a graded-trivial move puts each point class at the class of a point whose coefficients lie in the closure over k of the defining field of the class and a finite set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.wordSpecialization_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G2c: word specialization, node: Statement C). Under the same hypotheses, given the algebraic specialization of kappa over k and that the transport commutes with every coefficient map, a word transport base has the word specialization property. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.ExistsLetterOfBaseAtIntegerConstants
       kind: definition
       status: proved
