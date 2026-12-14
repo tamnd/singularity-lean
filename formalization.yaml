@@ -107326,6 +107326,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). For the product μ^f = ∏_i f_i^{μ_i}, the exponent e_a + e_b gives f_a f_b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.exists_boundaryFlow_of_formalFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J1). The flow at the boundary for a given formal flow: for F a formal flow of L that is a coordinate translation of a regular local chart σ of L, norm-nonincreasing at ρ_l ≤ cap, and (z, a) a finite Gauss tuple over L of radii (ρ, 1) with ρ > 0, some isometric automorphism Φ of Ω fixing k is a generic flow and has a group law over (L(z), a), fixes z, and on the ring of σ is the axis family sum and the realization of F at z_l a_{i₀}. No F-finiteness hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsCoordinateTranslation.exists_boundaryFlow
       kind: theorem
       status: proved
