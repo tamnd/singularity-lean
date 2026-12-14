@@ -107842,6 +107842,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: on a cube frame, a subring of a stalk containing the base stalk, the coordinates and the inverses of its units is everything. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.pBasisBall_mem_range_map_of_frobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball on the cube: if a p-basis lifts at a point to germs that form a local p-basis, the ball of amount 1 along one of its members maps every germ at that point to a series of germs. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.ball_mem_range_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball on the cube: a map on the function field of a cube frame that fixes the coordinates and restricts to a rescaled ball of the base maps every germ to a series of germs, if the ball of the base does so at the image point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coeffsIn_stalkIdeal_regionIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball on the cube: such a map keeps the stalk of the region ideal of the cube frame, if the ball of the base keeps the ideal of a generator of the boundary. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.integral
       kind: theorem
       status: proved
