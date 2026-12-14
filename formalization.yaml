@@ -79134,10 +79134,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, Gauss extensions under restriction): two points of the link of a cube frame lying over the same point of the link of the base, graded in the monomials of the coordinates and with the same norms of the coordinates, are equal. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.LinkFrame.CubeFrame.IsGaussGraded.restrict
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, Gauss extensions under restriction): the restriction of a graded point of the link along a restriction of cube frames is graded. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.Restricts.restrictLink_gaussExtOf
       kind: theorem
       status: proved
@@ -118753,7 +118749,7 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.IsGaussGraded.restrictLink
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), restricting along a map of cube frames onto a set containing the source variables keeps the grading. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), restricting along a map of cube frames keeps the grading. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.isGaussGraded_gaussTower
       kind: theorem
       status: proved
