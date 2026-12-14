@@ -130435,3 +130435,59 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), direction data from cell data: when a cube frame with new variables restricts to the relabelled cube frame of each cell, translations of the cell charts along every coordinate, one of which moves the Gauss point of each cell, are pushed to direction data at the Gauss point of the new frame, with the cells and directions of the cell data, in the form asked by the existence of cube models. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.seriesWithCoeffsIn
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). The series of Omega whose coefficients all lie in a k-subalgebra Rs of kappa, as a k-subalgebra of Omega. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_seriesWithCoeffsIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). A series lies in seriesWithCoeffsIn Rs if and only if each of its coefficients lies in Rs. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.leadingCoeffOf
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). The leading coefficient of a series with coefficients in Rs, as an element of Rs (0 for the zero series). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coe_leadingCoeffOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). The leading coefficient in Rs is the leading coefficient of the series in Omega. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.leadingCoeffOf_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). The leading coefficient in Rs of a product is the product of the leading coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mapCoeffsOf
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). The coefficientwise action of a k-algebra map phi : Rs -> kappa on the series with coefficients in Rs, as a k-algebra map into Omega. The map phi need not be injective. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeff_mapCoeffsOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). The coefficient of the action at gamma is phi of the coefficient at gamma. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mapCoeffsOf_val
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). The inclusion of Rs into kappa acts as the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_mapCoeffsOf_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). The action does not increase the absolute value: |phi(z)| <= |z|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_mapCoeffsOf_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). The action is 1-Lipschitz: |phi(z) - phi(w)| <= |z - w|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.order_mapCoeffsOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). If phi keeps the leading coefficient of z nonzero, the action keeps the order of z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.leadingCoeff_mapCoeffsOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). If phi keeps the leading coefficient of z nonzero, the leading coefficient of phi(z) is phi of the leading coefficient of z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_mapCoeffsOf_eq_of_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). If phi keeps the leading coefficient of z nonzero, then |phi(z)| = |z|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_mapCoeffsOf_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1c: series with coefficients in a subalgebra, node: Statement C). If the leading coefficient of z is a unit of Rs, then |phi(z)| = |z|. Axioms: propext, Classical.choice, Quot.sound.'
