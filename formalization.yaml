@@ -123107,6 +123107,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q6c2) of the plan for the proof of Statement F. The invariant clause of a step: for Artin-Schreier coordinates V of the descent of c, the bounded series fixed by every h composed with a power of c, h in H, are the series g(W(AS(V))) with g bounded of the same sup norm. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_map_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. Over isometric spherically complete fields, the value of the image of f o delta at a point of the open unit polydisc is the value of the image of f at the image point of delta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.iterate_compFamily_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. The images of the iterates of composition with delta under an isometric ring map are the iterates of composition with the image of delta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsQuotientStage
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. A stage of the quotient by a set G of automorphisms of the closed unit polydisc: a set H with an Artin-Schreier tower W whose bounded invariants under H are the series in W of the same sup norm, such that every member of G descends to W and, over every big extension, two points have the same value under W exactly when a member of H maps the first to the second.'
+    - name: Singularity.Polydisc.isQuotientStage_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. The identity family alone with the tower X of height 0 is a stage of the quotient by any set of automorphisms of the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsQuotientStage.comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. The members of the set H of a stage fix the coordinates W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsQuotientStage.step
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. A step of the quotient: from a stage (H, W) and a member c of G central modulo H, with Artin-Schreier coordinates V of the descent of c, the set of the h o c^i with i < p and h in H and the tower W(AS(V)) form a stage. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isIntegrallyClosed_subalgebra_toSubring
       kind: theorem
       status: proved
