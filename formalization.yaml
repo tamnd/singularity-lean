@@ -112270,6 +112270,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. If a family g has the weighted coefficient bound s, the monomial g^v has the weighted coefficient bound s^|v|.'
+    - name: Singularity.Polydisc.valuation_coeff_mul_lt_one_of_integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item L4-1a: the product of a series with all coefficients of absolute value below 1 and a series with integral coefficients has all coefficients of absolute value below 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.valuation_coeff_aeval_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item L4-1a: a polynomial with coefficients of absolute value at most c, evaluated at series with integral coefficients, has coefficients of absolute value at most c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.exists_valuation_coeff_eq_one_of_eval_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item L4-1a: let y be integral series whose polynomial expressions G(y) have a coefficient at least as large as each coefficient of G. If Q has integral coefficients, its constant term has a coefficient of absolute value 1, and Q(y, f) has all coefficients below 1 for an integral series f, then f has a coefficient of absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.valuation_coeff_mul_pow_le_of_integral
       kind: theorem
       status: proved
