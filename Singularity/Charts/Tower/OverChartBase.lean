@@ -91,7 +91,7 @@ theorem exists_bottomChart {K : IntermediateField k (HahnSeries ℝ κ)} (hLM : 
   refine ⟨C₁, hC₁, hd.hasMonomialDenominators (A := A.toSubring) hC₀.toIsRegularLocalChart
     hC₁.toIsRegularLocalChart hden₀, had, ?_⟩
   calc θ' = (θ' ^ ((4 : ℕ) : ℝ)⁻¹) ^ 4 := (NNReal.rpow_inv_natCast_pow θ' four_ne_zero).symm
-    _ < Bridge.logJacInf K C₁ ^ 4 := pow_lt_pow_left₀ hlt (zero_le _) four_ne_zero
+    _ < Bridge.logJacInf K C₁ ^ 4 := pow_lt_pow_left₀ hlt zero_le four_ne_zero
 
 /-- **The ceiling for the radius of the extra letters.** For finitely many thresholds `ρh i < 1`
 there is `ρ₁ > 1` such that, for every radius `1 < ρA ≤ ρ₁` and every `r` with `ρA r = 1`, the
@@ -99,13 +99,9 @@ value `r` lies strictly between every threshold and `1`. -/
 theorem exists_ceiling {n : ℕ} (ρh : Fin n → ℝ≥0) (hρh : ∀ i, ρh i < 1) :
     ∃ ρ₁ : ℝ≥0, 1 < ρ₁ ∧ ∀ ρA r : ℝ≥0, 1 < ρA → ρA ≤ ρ₁ → ρA * r = 1 →
       (∀ i, ρh i < r) ∧ r < 1 := by
-  set m : ℝ≥0 := max 2⁻¹ (Finset.univ.sup ρh) with hm
-  have hm1 : m < 1 := max_lt (by norm_num)
-    ((Finset.sup_lt_iff zero_lt_one).2 fun i _ => hρh i)
-  set ρ' : ℝ≥0 := (1 + m) / 2 with hρ'
-  have hmρ' : m < ρ' := by rw [hρ', lt_div_iff₀ two_pos]; linarith
-  have hρ'1 : ρ' < 1 := by rw [hρ', div_lt_iff₀ two_pos]; linarith
-  have hρ'0 : 0 < ρ' := lt_of_le_of_lt (zero_le _) hmρ'
+  have hm1 : Finset.univ.sup ρh < 1 := (Finset.sup_lt_iff zero_lt_one).2 fun i _ => hρh i
+  obtain ⟨ρ', hmρ', hρ'1⟩ := exists_between hm1
+  have hρ'0 : 0 < ρ' := lt_of_le_of_lt zero_le hmρ'
   refine ⟨ρ'⁻¹, one_lt_inv₀ hρ'0 |>.2 hρ'1, fun ρA r hρA hle hr => ?_⟩
   have hρA0 : 0 < ρA := zero_lt_one.trans hρA
   have hr' : r = ρA⁻¹ := eq_inv_of_mul_eq_one_right hr
@@ -115,7 +111,6 @@ theorem exists_ceiling {n : ℕ} (ρh : Fin n → ℝ≥0) (hρh : ∀ i, ρh i 
       _ ≤ ρA⁻¹ := inv_anti₀ hρA0 hle
   refine ⟨fun i => ?_, by rw [hr']; exact inv_lt_one_of_one_lt₀ hρA⟩
   calc ρh i ≤ Finset.univ.sup ρh := Finset.le_sup (Finset.mem_univ i)
-    _ ≤ m := le_max_right _ _
     _ < ρ' := hmρ'
     _ ≤ r := hρ'r
 
