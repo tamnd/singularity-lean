@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.Rescale
 import Singularity.Charts.Letter.TwistQuotient
+import Singularity.Charts.Proof.HenselFunSeriesAdm
 import Singularity.Charts.Tower.MonicRelation
 
 /-!
@@ -11,12 +12,19 @@ import Singularity.Charts.Tower.MonicRelation
 
 A word function `wd` takes a base point `R₀ → Ω` and a tuple `z` of the twist variables. On a
 point `χ` of the twist quotient over `R` with scale `ν` it is read at the variables divided by the
-value of `ν`. At a zero of the twist system the variables scaled by `φ ν` give a point of the twist
-quotient with scale `ν`, and a point with scale `ν` gives one with scale `1` and the same word.
+value of `ν`. At `ν = 1` over `R₀` this is a function of the free finite algebra `TwistQuot p c 1`,
+and the monic relation of block B4 bounds it at every contraction of a larger subring `R` that
+contains `ν`, at each zero `z` of the twist system with `|φ ν · z_l| ≤ 1` for the parameters.
 
 ## Main definitions
 
 * `Letter.twistQuotWord`: a word function read on a point of the twist quotient.
+
+## Main statements
+
+* `Letter.exists_absVal_twistWord_le`: there is `ρb < 1` such that for each `ν` with
+  `ρb < |ν|`, over each normal subring `R` of the closed unit ball that contains `R₀`, `ν` and a
+  finite set `S`, the word function at a zero of the twist system is at most `|φ (ϖ x i)|`.
 
 This is part of item RC-monic of block B4 of route R1 for Statement C (issue #1435).
 -/
@@ -196,5 +204,110 @@ private theorem absVal_twistWord_le_of_rel (hp : 0 < p) (h : R₀ →+* R)
   exact hb.trans_eq (congrArg absVal (eval₂_C _ _ _))
 
 end Ring
+
+variable {k : Type u} [Field k] [Algebra k κ] {L : IntermediateField k (HahnSeries ℝ κ)}
+  {e D p : ℕ}
+
+local notation "𝒪L" => Valuation.integer (Valuation.comap (algebraMap L Ω) absVal)
+
+/-- A contraction of a subring at a tuple of the closed unit polydisc is admissible for the
+ideal of small constants. -/
+private theorem isAdmissiblePoint_evalPt_of_le {R : Subring L} {φ : R →+* Ω}
+    (hφ : ∀ r, absVal (φ r) ≤ 1) (hφ' : ∀ r : R, absVal ((r : L) : Ω) < 1 → absVal (φ r) < 1)
+    {s : Fin e → Ω} (hs : ∀ l, absVal (s l) ≤ 1) :
+    IsAdmissiblePoint (ballCIdeal R e) (evalPt φ s) := by
+  rw [ballCIdeal_eq_map]
+  refine IsAdmissiblePoint.eval₂Hom ⟨hφ, fun r hr => ?_⟩ hs
+  induction hr using Submodule.span_induction with
+  | mem y hy => exact hφ' y hy
+  | zero => rw [φ.map_zero, Valuation.map_zero]; exact zero_lt_one
+  | add y y' _ _ hy hy' =>
+    rw [φ.map_add]
+    exact (Valuation.map_add _ _ _).trans_lt (max_lt hy hy')
+  | smul a y _ hy =>
+    rw [smul_eq_mul, φ.map_mul, Valuation.map_mul]
+    exact (mul_le_of_le_one_left' (hφ a)).trans_lt hy
+
+/-- **The bound of a word function on the twist quotient.** Let `wd i` be finitely many word
+functions over `R₀`, Henselian on the twist quotient `TwistQuot p c 1`, with values at most
+`ϑ |x i|` over the Gauss point `s₀`, where `ϑ < |ϖ|`. Then there is `ρb < 1` such that for each
+`ν` with `ρb < |ν|` there is a finite set `S` of the closed unit ball with this property. Over
+each normal subring `R` of the closed unit ball containing `R₀`, `ν` and `S`, for Henselian
+functions `g i` of `TwistQuot p c ν` equal to the words read on it wherever `χ (C ν) ≠ 0`, at
+each contraction `φ` of `R` with `φ ν ≠ 0` and each
+zero `z` of the twist system over `φ` with `|φ ν · z_l| ≤ 1` for the parameters,
+`|wd i φ z| ≤ |φ (ϖ x i)|`. -/
+theorem exists_absVal_twistWord_le (hF1 : FiniteFreeCharpoly κ)
+    (hO3 : OverconvergentEvaluation κ) [IsAlgClosed Ω] {R₀ : Subring L} (hR₀ : R₀ ≤ 𝒪L)
+    (hp : 1 < p) (c : Fin e → Fin e ⊕ Fin e → Fin (D + 1) → R₀)
+    (htop : ∀ i j, c i (Sum.inr j) (Fin.last D) = if i = j then 1 else 0) {ι : Type*}
+    [Fintype ι] (wd : ι → (R₀ →+* Ω) → (Fin e ⊕ Fin e → Ω) → Ω)
+    (hg₀ : ∀ i, ∃ b, IsHenselFun
+      ((ballCIdeal R₀ e).map (algebraMap (MvPolynomial (Fin e) _) (TwistQuot p c 1)))
+      (twistQuotWord p (RingHom.id R₀) (wd i) c 1) b)
+    (x : ι → R₀) (hx : ∀ i, x i ≠ 0) (ϖ : R₀) {ϑ : ℝ≥0} (hϑ : ϑ < absVal ((ϖ : L) : Ω))
+    (hL : ∃ r : L, r ≠ 0 ∧ absVal (r : Ω) < 1) {s₀ : Fin e → Ω} (hs₀ : IsGaussTuple L s₀ 1)
+    (hfib : ∀ (i : ι) (χ : TwistQuot p c 1 →+* Ω),
+      χ.comp (algebraMap (MvPolynomial (Fin e) _) _) =
+          evalPt ((algebraMap L Ω).comp R₀.subtype) s₀ →
+        absVal (twistQuotWord p (RingHom.id R₀) (wd i) c 1 χ) ≤ ϑ * absVal ((x i : L) : Ω)) :
+    ∃ ρb : ℝ≥0, ρb < 1 ∧ ∀ ν : 𝒪L, ρb < absVal ((ν : L) : Ω) → ∃ S : Finset L,
+      (∀ y ∈ S, absVal (y : Ω) ≤ 1) ∧ ∀ (R : Subring L), R ≤ 𝒪L → ∀ [IsIntegrallyClosed R]
+        (h₀ : R₀ ≤ R) (hν : (ν : L) ∈ R), (↑S : Set L) ⊆ R →
+        ∀ g : ι → (TwistQuot p (fun a j d => Subring.inclusion h₀ (c a j d)) ⟨ν, hν⟩ →+* Ω) → Ω,
+        (∀ i, ∃ b, IsHenselFun ((ballCIdeal R e).map (algebraMap (MvPolynomial (Fin e) _)
+            (TwistQuot p (fun a j d => Subring.inclusion h₀ (c a j d)) ⟨ν, hν⟩))) (g i) b) →
+        (∀ i χ, χ (algebraMap (MvPolynomial (Fin e) R) _ (C ⟨ν, hν⟩)) ≠ 0 →
+          g i χ = twistQuotWord p (Subring.inclusion h₀) (wd i)
+            (fun a j d => Subring.inclusion h₀ (c a j d)) ⟨ν, hν⟩ χ) →
+        ∀ φ : R →+* Ω, (∀ r, absVal (φ r) ≤ 1) →
+          (∀ r : R, absVal ((r : L) : Ω) < 1 → absVal (φ r) < 1) → φ ⟨ν, hν⟩ ≠ 0 →
+          ∀ z : Fin e ⊕ Fin e → Ω,
+            (∀ i, eval z (twistPoly p (fun a j d => φ (Subring.inclusion h₀ (c a j d))) i) = 0) →
+            (∀ l, absVal (φ ⟨ν, hν⟩ * z (Sum.inl l)) ≤ 1) →
+            ∀ i, absVal (wd i (φ.comp (Subring.inclusion h₀)) z) ≤
+              absVal (φ (Subring.inclusion h₀ (ϖ * x i))) := by
+  classical
+  have hp0 : 0 < p := by omega
+  have hR₀' : ∀ r : R₀, absVal ((r : L) : Ω) ≤ 1 := fun r => hR₀ r.2
+  have := twistQuot_free (ν := (1 : R₀)) hp htop
+  have := twistQuot_finite (ν := (1 : R₀)) hp htop
+  obtain ⟨N, cf, -, hroot, ρb, hρb, hmain⟩ :=
+    exists_monicRelation hF1 hO3 hR₀ _ hg₀ x hx ϖ hϑ hL hs₀ hfib
+  refine ⟨ρb, hρb, fun ν hν' => ?_⟩
+  obtain ⟨S, hS, hSR⟩ := hmain ν hν'
+  refine ⟨S, hS, fun R hR _ h₀ hν hSR' g hg hgw φ hφ hφ' hφν z hz hzl i => ?_⟩
+  obtain ⟨f', hf', hcf⟩ := hSR R hR hSR'
+  have htop' : ∀ a j, Subring.inclusion h₀ (c a (Sum.inr j) (Fin.last D)) =
+      if a = j then 1 else 0 := fun a j => by
+    rw [htop]
+    split_ifs <;> simp
+  have := twistQuot_free (c := fun a j d => Subring.inclusion h₀ (c a j d)) (ν := ⟨ν, hν⟩) hp htop'
+  have := twistQuot_finite (c := fun a j d => Subring.inclusion h₀ (c a j d)) (ν := ⟨ν, hν⟩) hp
+    htop'
+  have hνR : Subring.inclusion hR ⟨ν, hν⟩ = ν := Subtype.ext rfl
+  have hν0 : (⟨ν, hν⟩ : R) ≠ 0 := fun h => by
+    have h' : (ν : L) = 0 := congrArg Subtype.val h
+    exact absurd hν' (by simp [h'])
+  have hrel := monicRelation_spread
+    (E := TwistQuot p (fun a j d => Subring.inclusion h₀ (c a j d)) ⟨ν, hν⟩) hF1 hR ⟨ν, hν⟩ hν0 hs₀
+    (g i) (hg i) (N i)
+    (fun j => Subring.inclusion h₀ ((ϖ * x i) ^ (N i - (j : ℕ)))) (f' i) (hf' i)
+    fun P hP s hs χ hχ => by
+      have hPν : P (Subring.inclusion hR ⟨ν, hν⟩) ≠ 0 := fun h => by
+        have h' := hP (Subring.inclusion hR ⟨ν, hν⟩)
+        rw [h, map_zero, hνR] at h'
+        rw [← h'] at hν'
+        exact not_lt_zero hν'
+      have hcf' : ∀ j, cf i j (evalPt (P.comp (Subring.inclusion hR₀)) s) =
+          P (Subring.inclusion hR₀ ((ϖ * x i) ^ (N i - (j : ℕ)))) * f' i j (evalPt
+            (P.comp (Subring.inclusion hR)) fun l => P (Subring.inclusion hR ⟨ν, hν⟩) * s l) :=
+        fun j => by rw [hνR]; exact hcf i j P hP s hs
+      exact twistWord_monic_of_root hp0 (Subring.inclusion h₀) (wd i) c ⟨ν, hν⟩
+        (P.comp (Subring.inclusion hR)) (P.comp (Subring.inclusion hR₀))
+        (RingHom.ext fun _ => rfl) hPν s (cf i) _ (f' i) (hroot i _ (isAdmissiblePoint_evalPt hR₀'
+          (P := P.comp (Subring.inclusion hR₀)) (fun r => hP _) hs)) hcf' (g i) (hgw i) χ hχ
+  exact absVal_twistWord_le_of_rel hp0 (Subring.inclusion h₀) (wd i) c ⟨ν, hν⟩ (ϖ * x i) (hf' i)
+    (g i) (hgw i) hrel φ hφν z hz (isAdmissiblePoint_evalPt_of_le hφ hφ' hzl)
 
 end Singularity.Charts.Letter
