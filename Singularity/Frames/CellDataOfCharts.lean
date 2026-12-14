@@ -149,7 +149,7 @@ theorem exists_cellData_of_centreCharts (hw : w.IsValuative) {Q : Set (Patching.
     have hext : ∀ r : Patching.Var → ℝ, ∀ v ∈ S, (if h : v ∈ S then res r ⟨v, h⟩ else 0) = r v :=
       fun r v hv => dif_pos hv
     have hb : ∀ r ∈ Q, (fun v => if h : v ∈ S then res r ⟨v, h⟩ else 0) ∈ cubeBox S :=
-      fun r hr v hv => by rw [hext r v hv]; exact hQ hr v hv
+      fun r hr v hv => by simp only [hext r v hv]; exact hQ hr v hv
     have := hlab _ (hb r hr) _ (hb r' hr') h
     rwa [C.gaussExtOf_congr (hb r hr) (hQ hr) (hext r),
       C.gaussExtOf_congr (hb r' hr') (hQ hr') (hext r')] at this
@@ -157,7 +157,7 @@ theorem exists_cellData_of_centreCharts (hw : w.IsValuative) {Q : Set (Patching.
   let T := {x : κ // ∃ r ∈ Q, lab' (res r) = x}
   choose rT hrT using fun x : T => x.2
   choose Ch e hring hkept hmono hcoord hhom hmove using fun x : T => hchart (rT x) (hrT x).1
-  let E := (Set.finite_range fun p : Σ x : T, Fin (Ch p.1).d => e p.1 p.2).toFinset
+  let E := (Set.finite_range fun p : Σ x : T, Fin (Ch x).d => e p.1 p.2).toFinset
   -- The constants `D = exp a` and `m D^3 = exp (log m / 2) < 1`.
   have hlogm := Real.log_neg hm0 hm1
   have ha : 0 < -Real.log m / 6 := by linarith
