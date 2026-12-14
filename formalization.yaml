@@ -117070,6 +117070,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (9b-1c). The ray criterion: when the coordinates of a chart are monomials in the coordinates of a second chart whose ring contains the first ring, an element of the first ring is divisible by the n-th power of the j-th coordinate of the second chart exactly when its monomial order for the j-th column of the exponent matrix is at least n. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.span_eq_and_dim
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19 frame). The monomial and non-monomial coordinates of a regular local chart of a valued field generate the maximal ideal of its ring, and their number is the dimension of that ring. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ValuedField.IsRegularLocalChart.isRegularLocalRing_centerRing
       kind: theorem
       status: proved
@@ -117082,6 +117086,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18a). Under the same hypotheses, the flow maps every monomial of the chart to a multiple of itself by a series over the ring with constant term one. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsMonomialChart.isMonomial_of_mul_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19 frame). If two elements of the ring of a monomial chart have a monomial product, then the first is a monomial. The ring is factorial and the monomial coordinates are pairwise distinct primes. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hartogs.eq_C_algebraMap_of_perfectField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19 frame). A ring map from a field to power series over it, with constant term the identity, fixes every constant from a perfect subfield of positive characteristic, since each constant is a power of the characteristic to any order. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hartogs.toAlgHomOfPerfectField
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19 frame). Such a ring map, as an algebra map over the perfect subfield into power series in one variable indexed by the unit type. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hartogs.toAlgHomOfPerfectField_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19 frame). The algebra map agrees with the ring map. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hartogs.coeff_toAlgHomOfPerfectField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19 frame). The coefficients of the algebra map are the coefficients of the ring map. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ValuedField.IsRegularLocalChart.exists_commonDenominator
       kind: theorem
       status: proved

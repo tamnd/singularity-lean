@@ -1614,6 +1614,7 @@ import Singularity.Frames.RegionCoordMonomial
 import Singularity.Frames.BallSupAttain
 import Singularity.Frames.ChartDescent
 import Singularity.Frames.ChartDescentCentre
+import Singularity.Frames.PushHartogs
 import Singularity.Frames.ChartDescentAxes
 import Singularity.Frames.ChartDescentAxisStep
 import Singularity.Frames.ChartDescentAxisChain

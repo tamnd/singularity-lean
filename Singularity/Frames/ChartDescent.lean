@@ -23,6 +23,7 @@ Let `C = (R; z; y; w)` be a regular local chart of a field `L` with an absolute 
 
 ## Main results
 
+* `IsRegularLocalChart.span_eq_and_dim`: the coordinates `z, y` generate the maximal ideal of `R`, whose dimension is `r + c`.
 * `IsRegularLocalChart.isRegularLocalRing_centerRing`: the ring of a regular local chart is a regular local ring.
 * `IsRegularLocalChart.exists_flow_z_eq`, `IsRegularLocalChart.exists_flow_eq_mul_of_isMonomial`: the flow maps coordinates and monomials to unit multiples.
 * `IsRegularLocalChart.exists_commonDenominator`: Step 1, the common monomial denominator `b`.
@@ -143,7 +144,7 @@ variable (hC : IsRegularLocalChart v C)
 include hC
 
 /-- The coordinates `z, y` generate the maximal ideal of `R`, whose dimension is `r + c`. -/
-private theorem span_eq_and_dim [IsFractionRing C.model L] :
+theorem span_eq_and_dim [IsFractionRing C.model L] :
     Ideal.span (Set.range (Sum.elim
       (fun i => (⟨C.z i, hC.mem_centerRing_iff.2 (hC.z_mem i)⟩ : centerRing v.ring hC.model.2))
       (fun j => (⟨C.y j, hC.mem_centerRing_iff.2 (hC.y_mem j)⟩ : centerRing v.ring hC.model.2)))) =
