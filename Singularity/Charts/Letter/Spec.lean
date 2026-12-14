@@ -14,6 +14,7 @@ import Singularity.Charts.Letter.Spec.HenselValue
 import Singularity.Charts.Letter.Spec.HenselValueInv
 import Singularity.Charts.Letter.Spec.Interface
 import Singularity.Charts.Letter.Spec.MoveChain
+import Singularity.Charts.Letter.Spec.SetupPieces
 import Singularity.Charts.Letter.Spec.SmallInvIdeal
 import Singularity.Charts.Letter.Spec.Specialization
 import Singularity.Charts.Letter.Spec.Transport
@@ -49,6 +50,8 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
   bases and the two interface statements of the specialization.
 * `Singularity.Charts.Letter.Spec.MoveChain`: move chains of points along a shape, and the move
   chain that runs a legal shape.
+* `Singularity.Charts.Letter.Spec.SetupPieces`: constant parameters, fractions with values in the
+  closure, generic constants for a good shape, and the match at the end of a move chain.
 * `Singularity.Charts.Letter.Spec.SmallInvIdeal`: a polynomial with a small value at an admissible
   Gauss point lies in `smallInvIdeal U`.
 * `Singularity.Charts.Letter.Spec.Specialization`: the statement of the specialization at a
