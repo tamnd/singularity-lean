@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Proof.ThetaTower
 import Singularity.Charts.Proof.Push
+import Singularity.Charts.Proof.NormalTower
 
 /-!
 # The push of route Θ
@@ -25,6 +26,11 @@ This file states the push of route Θ for Statement C♭ with no translations (i
 ## The choices
 
 * In the later datum the new variable `u` joins `T′`, and `K₀′ = Q(K₀)`. So the torus flow of `u` fixes `K₀′` (`IsThetaPush.gauss_u`, `IsThetaPush.torusU`).
+* The flow of `Θ` fixes the new coordinates `c`: like every later flow it is generic for `a′ = (a, c)` (`IsThetaPush.datum`). What depends on `c` is its action on `Q(K)`, the lift `T₂ true` of the tower record at the point `Q` of `C₂` with parameter `c / u` (`IsThetaPush.theta_eq`), so its moves along `c` realize `Θ`. A flow of `Θ` that moves `c` would contradict `IsThetaPush.datum` for `e ≥ 1`.
+* `IsThetaPush.centred` asks that `Q` be a centred point of the product chart of `C₂`. Nothing else forces it, and without it `theta_eq` is outside the clauses of the record. With it, `g_θ` preserves `Hens(Q(K)(u)(a′))`: `theta_eq` gives one inclusion, and the inverse lift (`TowerData.mΘ_eq` with `b = false`, `m_inv`, `lev_six`) the other.
+* `IsThetaPush.transport` is stated on `K(a)`, which is where it is read (`IsThetaPush.isCompatibleLetter_transport`).
+* All fields of `IsThetaPush` hold together, on one object, with the tower record, for the bottom push `y ↦ y + u₀ s′ / u` (`e = 1`) of `K = k(z₁, z₂, y, u₀, u₁, u₂)` in Model B_p with `k = F̄_p`, the algebraic closure of `F_p`, with `y` of transcendental type over `k(z, u₀, u₁, u₂)` of breadth `e^(-1)`. The record has `1 < ρ < e`, a `z`-monomial `ν₂` with `e^(-1) < |ν₂| ≤ 1 / ρ`, and `T₂ b` the substitution `y ↦ y ± (u₀ / ν₂) X`; the chart tower has the bottom chart `C₁` and the top chart `C₂` of the record, and over the inclusion it is `T₂ true`, so `Q` is the tower at `s′ / u`. The radius is `r = e^(-ε)` with `ε` transcendental, chosen after the record, the model `A` and `ρ`: `IsThetaPush.A_le` and `IsThetaPush.datum` force `|Q a| ≤ 1` on `A`, and `IsThetaPush.centred` holds once `e^(-1) / r` is below the distance from `y` to the finitely many roots met by the coordinates of `C₂`. The flow of `Θ` is `y′ ↦ y′ + u₀ c / u` on `Q(K)(u)(a, c)`, and `theta_eq` holds exactly: both sides are `f(y + u₀ s′ / u + u₀ c / u)`. The corank drops from `1` to `0`. `Q` extends from `K(a)` to `Hens(K(a))` by algebraicity. The later datum is full by `lm_of_corank_eq_zero` and `isFull_of_hasLM`, since its corank is `0`. The constants of the group laws are `0` and `1`, in the later field. The later flows extend to isometric automorphisms of `Ω` by `exists_isIsometric_of_cardinalMk_le` in characteristic `p`. Every point and flow in the witness fixes `k`: `Q`, the points of the record and the flow of `Θ` are substitutions over `k`, and the extended flows fix `k`.
+* `ThetaPushStep` asks for positive corank, as Θ1 does (`StartFamilyStep`). The push lowers the corank, so at corank `0` there is none. It takes the tower record of `Bridge.NormalTowerStep` as a hypothesis, in characteristic `p` over a perfect field.
 * Θ6 is stated on finite sets. The realization of the start flow is analytic on the disc of radius `T.ρ`, since `T.ρ r(F) < 1`, but it may vanish beyond `r(F)`, so no single relative bound holds for every element. On a finite set it holds after shrinking the radius, and the corank drop of Θ4 uses only finitely many elements.
 -/
 
@@ -42,7 +48,7 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 noncomputable abbrev hensRing (D : Datum k κ) : Subring (HahnSeries ℝ κ) :=
   Subring.closure (henselization (adjoinTuple D.field D.a))
 
-/-- Push data over the tower `T` of `D`, where `D` plays the role of `D₁`. `Q` is `T.eval` at `s′ / u`; `u` is the new Gauss variable of radius `r`; `c` are the `e` new coordinates of the tuple; and `g` are the later flows: the transported letters, the coordinate flows of `Θ` and the torus flow of `u`. -/
+/-- Push data over the tower `T` of `D`, where `D` plays the role of `D₁`. `Q` is `T.eval` at `s′ / u`; `u` is the new Gauss variable of radius `r`; `c` are the `e` new coordinates of the tuple; and `g` are the later flows: the transported letters, the flow of `Θ` and the torus flow of `u`. -/
 structure ThetaPush (D : Datum k κ) {e : ℕ} {ϑ : ℝ≥0}
     {Θ : (D.field →+* HahnSeries ℝ κ) → (Fin e → HahnSeries ℝ κ) → (D.field →+* HahnSeries ℝ κ)}
     (T : ChartTowerθ D.field D.a ϑ Θ) where
@@ -62,8 +68,8 @@ structure ThetaPush (D : Datum k κ) {e : ℕ} {ϑ : ℝ≥0}
   g : Fin q → HahnSeries ℝ κ ≃+* HahnSeries ℝ κ
   /-- The index of the transport of each flow of `D`. -/
   transport : Fin D.q → Fin q
-  /-- The indices of the coordinate flows of `Θ`. -/
-  theta : Fin e → Fin q
+  /-- The index of the flow of `Θ`. -/
+  theta : Fin q
   /-- The index of the torus flow of `u`. -/
   torusU : Fin q
   /-- The later model. -/
@@ -180,7 +186,15 @@ theorem later_field : P.later.field =
       have h := mem_adjoinTuple P.later.K₀ P.later.T (Fin.last D.j)
       simpa [later, Datum.field, Fin.fin_one_eq_zero i] using h
 
-/-- **(L3, L4).** The push point is `T.eval` over the inclusion at `s′ / u` and fixes `a`; `(u, s′, c)` is Gauss over `K(a)` with radii `(r, 1, …, 1)` and `0 < r < 1 < ρ r`, with `-log r` outside the divisible hull of the value group of `K`; `u` is Gauss over `Q(K)(a′)`, so its torus flow is isometric and fixes `K₀′`; the transported letters commute with `Q` and fix `u`; the coordinate flows of `Θ` move `c`; `X′` is a flat datum of smaller corank; and the model and `Ψ` are carried along. -/
+end ThetaPush
+
+namespace ThetaPush
+
+variable {D : Datum k κ} {p : ℕ} {w : D.field} {letters : Set (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ)}
+  {XA : Bridge.TowerAt p D.field D.a w letters} {ϑ : ℝ≥0}
+  {T : ChartTowerθ D.field D.a ϑ (Bridge.toThetaAction XA)} (P : ThetaPush D T)
+
+/-- **(L3, L4).** The push point is `T.eval` over the inclusion at `s′ / u` and fixes `a`; `(u, s′, c)` is Gauss over `K(a)` with radii `(r, 1, …, 1)` and `0 < r < 1 < ρ r`, with `-log r` outside the divisible hull of the value group of `K`; `u` is Gauss over `Q(K)(a′)`, so its torus flow is isometric and fixes `K₀′`; the transported letters commute with `Q` on `K(a)` and fix `u`; the flow of `Θ` is the tower at `c / u` over `Q` and fixes `u`; `X′` is a flat datum of smaller corank; and the model and `Ψ` are carried along. -/
 structure IsThetaPush (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) (n : ℕ) : Prop where
   /-- `Q` is the tower at `s′ / u`, beyond the unit polydisc. -/
   Q_eq : ∀ f (hf : f ∈ hensRing D) (hR : f ∈ chartHenselSubring T.H.C D.a),
@@ -197,13 +211,28 @@ structure IsThetaPush (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop)
     ![P.u] ![P.r]
   /-- The torus flow for the new element `T′_last = u`. -/
   torusU : IsTorusFlow P.later.K₀ P.later.T (Fin.last D.j) P.later.a (P.g P.torusU)
-  /-- The transported letters: `g′ ∘ Q = Q ∘ g` on `Hens(K(a))`. -/
-  transport : ∀ t f (hf : f ∈ hensRing D) (hg : D.g t f ∈ hensRing D),
-    P.g (P.transport t) (P.Q ⟨f, hf⟩) = P.Q ⟨D.g t f, hg⟩
+  /-- The transported letters: `g′ ∘ Q = Q ∘ g` on `K(a)`. -/
+  transport : ∀ t, ∀ f ∈ adjoinTuple D.field D.a, P.g (P.transport t) (P.Qf f) = P.Qf (D.g t f)
   transport_u : ∀ t, P.g (P.transport t) P.u = P.u
-  /-- The coordinate flows of `Θ` move the new coordinates `c`. -/
-  theta_c : ∀ i, P.g (P.theta i) (P.c i) ≠ P.c i
+  /-- `Q` is a centred point of the product chart of `C₂` and `a` of the tower record. -/
+  centred : ∃ π : Tower.ChartPt XA.X.C₂ D.a,
+    Tower.IsCentredPt (Tower.ptTuple XA.X.mono.2.1.toIsRegularLocalChart D.a) π ∧
+      ∀ f, π f = P.Qf f
+  /-- The flow of `Θ` is the lift `T₂` at `c / u` over `Q`: on the ring of `C₁`, `g_θ ∘ Q` is
+  `T₂ true` at the point of `C₂` given by `Q`, with parameter `c / u`. This is the level move
+  `mΘ true (c / u)` of the record at `Q` (`TowerData.mΘ_eq`). It fixes `a′ = (a, c)` like every
+  later flow (`datum`), and its moves along `c` realize `Θ`. -/
+  theta_eq : ∀ π : Tower.ChartPt XA.X.C₂ D.a, (∀ f, π f = P.Qf f) →
+    ∀ f : Tower.chartSub D.field XA.X.C₁,
+      P.g P.theta (P.Qf ((f : D.field) : HahnSeries ℝ κ)) =
+        XA.X.T₂ true (Tower.extendPt
+          ((π : _ →+* HahnSeries ℝ κ).comp (Tower.chartPtIncl D.field XA.X.C₂ D.a))
+          fun i => π (Tower.chartPtIncl D.field XA.X.C₂ D.a XA.X.ν₂) * (P.c i / P.u)) f
+  /-- The flow of `Θ` fixes `u`. -/
+  theta_u : P.g P.theta P.u = P.u
   datum : P.later.IsFlatDatum G n
+  /-- The corank drops. It is the corank over `k`: the ground of the route is `k` and `Q` fixes
+  `k` (`Qf_algebraMap`), so the drop relative to the moved ground is this absolute drop. -/
   corank_lt : Monomialization.corank P.later.field < Monomialization.corank D.field
   A_le : P.Qf '' (D.A : Set (HahnSeries ℝ κ)) ⊆ P.A
   Ψ_le : P.Qf '' (D.Ψ : Set (HahnSeries ℝ κ)) ⊆ P.Ψ
@@ -211,9 +240,16 @@ structure IsThetaPush (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop)
 end ThetaPush
 
 variable (k) in
-/-- **Θ4.** Every chart tower of start data with `T.ρ r(F) < 1` gives a push. The hypothesis `hG` says that the flows of `G` are isometric. -/
-def ThetaPushStep (p n : ℕ) (G : ∀ (κ : Type u) [Field κ] [Algebra k κ],
-    (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) : Prop :=
+/-- **Θ4.** Every chart tower of start data of positive corank, given with the tower record of Θ2 and Θ3 as in `Bridge.NormalTowerStep`, with `T.ρ r(F) < 1`, gives a push. The hypothesis `hG` says that the flows of `G` are isometric.
+
+The record is a hypothesis because the push reads the flow of `Θ` from its lift `T₂` (`IsThetaPush.theta_eq`), and the chart tower over the inclusion is `T₂ true` on its radius.
+
+The step is stated in characteristic `p` over a perfect field, as `Bridge.NormalTowerStep` is. That is the case of the headline `resolution_of_perfect_of_codimPatchingFlat_charP` (MainTheorem/ConditionalCodimFlat.lean:93), which has `[PerfectField k] [CharP k p]`, and so `PerfectRing k p`; a later chain into `MarkedFlatPushStep` carries the binder from there. No characteristic `0` version is planned.
+
+The corank must be positive, as in Θ1 (`StartFamilyStep`), since the push lowers it. Corank `0` needs no push: in the marked push step (`MarkedFlatPushStep`, MarkedFlat.lean:113) the datum has corank `c + 1`, a start datum of corank at most `c` falls under the induction hypothesis (a start datum carries no marked translations, `withStart` has `m := 0`, so the induction hypothesis asks nothing of them), and the base `(I_0)` is the separate hypothesis `h0` of `markedFlatUpToCorank_of_pushStep` (MarkedFlat.lean:128). -/
+def ThetaPushStep (p n : ℕ) [Fact p.Prime] [CharP k p] [PerfectRing k p]
+    (G : ∀ (κ : Type u) [Field κ] [Algebra k κ], (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) :
+    Prop :=
   ∀ (κ : Type u) [Field κ] [IsAlgClosed κ] [Algebra k κ],
     Cardinal.aleph0 < Algebra.trdeg k κ → Cardinal.mk k < Algebra.trdeg k κ →
     (∀ g, G κ g → IsIsometric g) →
@@ -221,12 +257,38 @@ def ThetaPushStep (p n : ℕ) (G : ∀ (κ : Type u) [Field κ] [Algebra k κ],
         (g₁ : Fin q₁ → HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) (C : Chart k κ) (F : FormalFlow D.field)
         (φ : HahnSeries ℝ κ → (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ)) (κ₀ : IntermediateField k κ),
         IsStartData (G κ) n D hN u g₁ C F φ κ₀ →
-        ∀ (e Dg : ℕ) (ϑ : ℝ≥0) (Θ Θi : ((D.withStart u g₁).field →+* HahnSeries ℝ κ) →
-            (Fin e → HahnSeries ℝ κ) → ((D.withStart u g₁).field →+* HahnSeries ℝ κ))
-          (w : (D.withStart u g₁).field),
-          IsNormalActionθ p (D.withStart u g₁).field D.a e Dg ϑ Θ Θi w (Set.range g₁) →
-          ∀ T : ChartTowerθ (D.withStart u g₁).field D.a ϑ Θ, T.ρ * F.radius < 1 →
-            ∃ P : ThetaPush (D.withStart u g₁) T, P.IsThetaPush (G κ) n
+        0 < Monomialization.corank (D.withStart u g₁).field →
+        ∀ (FF : Fin (D.withStart u g₁).q → Bridge.IsometricFamily (D.withStart u g₁).field D.a)
+          (PA : Tower.PushAxioms p (D.withStart u g₁).field D.a FF)
+          (XA : Bridge.TowerAt p (D.withStart u g₁).field D.a (ofAmbient _ (u 1 / u 2))
+            (Set.range g₁)),
+          (∀ t f, (FF t).flow true f = (D.withStart u g₁).g t f) → (∀ t, (FF t).IsGroupLaw) →
+          (XA.X.e = PA.e ∧ HEq XA.X.Θ PA.Θ ∧ HEq XA.X.Θi PA.Θi) →
+          ∀ (Dg : ℕ) (ϑ : ℝ≥0),
+            (XA.X.e : Cardinal) ≤ Algebra.trdeg k (D.withStart u g₁).field →
+            IsNormalActionθ p (D.withStart u g₁).field D.a XA.X.e Dg ϑ (Bridge.toThetaAction XA)
+              (Bridge.toThetaInverse XA) (ofAmbient _ (u 1 / u 2)) (Set.range g₁) →
+            ∀ T : ChartTowerθ (D.withStart u g₁).field D.a ϑ (Bridge.toThetaAction XA),
+              T.ρ * F.radius < 1 → T.HasExpansion → T.HasLaurentExpansion →
+              T.H.C = XA.X.C₁ → T.ρ ≤ XA.X.ρ →
+              (∀ s : Fin XA.X.e → HahnSeries ℝ κ, (∀ i, absVal (s i) ≤ T.ρ) →
+                ∀ (f : Tower.chartSub (D.withStart u g₁).field XA.X.C₁)
+                  (hf : ((f : (D.withStart u g₁).field) : HahnSeries ℝ κ) ∈
+                    chartHenselSubring T.H.C D.a),
+                  T.eval (chartHenselSubring T.H.C' D.a).subtype s ⟨_, hf⟩ =
+                    XA.X.T₂ true (Tower.extendPt
+                      (Tower.restrictPt (D.withStart u g₁).field.val XA.X.C₂)
+                      fun i => ((XA.X.ν₂ : (D.withStart u g₁).field) : HahnSeries ℝ κ) * s i) f) →
+              (∃ E₂ : Tower.InclusionEval (D.withStart u g₁).field XA.X.C₂ D.a XA.X.e T.ρ,
+                ∀ s : Fin XA.X.e → HahnSeries ℝ κ, (∀ i, absVal (s i) ≤ T.ρ) →
+                  ∀ (f : Tower.chartSub (D.withStart u g₁).field XA.X.C₂)
+                    (hf : ((f : (D.withStart u g₁).field) : HahnSeries ℝ κ) ∈
+                      chartHenselSubring XA.X.C₂ D.a),
+                    E₂.eval s ⟨_, hf⟩ =
+                      XA.X.T₃ true (Tower.extendPt
+                        (Tower.restrictPt (D.withStart u g₁).field.val XA.X.C₃)
+                        fun i => ((XA.X.ν₃ : (D.withStart u g₁).field) : HahnSeries ℝ κ) * s i) f) →
+              ∃ P : ThetaPush (D.withStart u g₁) T, P.IsThetaPush (G κ) n
 
 /-! ## Θ6: ball moves of the start family, consumed by Θ4 -/
 

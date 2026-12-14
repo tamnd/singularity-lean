@@ -66,7 +66,10 @@ structure IsPushCore : Prop where
     ![P.u] ![P.r]
 
 /-- A push gives its core. -/
-theorem IsThetaPush.isPushCore {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {n : ℕ}
+theorem IsThetaPush.isPushCore {p : ℕ} {w : D.field}
+    {letters : Set (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ)} {XA : Bridge.TowerAt p D.field D.a w letters}
+    {T : ChartTowerθ D.field D.a ϑ (Bridge.toThetaAction XA)} {P : ThetaPush D T}
+    {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {n : ℕ}
     (h : P.IsThetaPush G n) : P.IsPushCore :=
   ⟨h.Q_eq, h.Q_a, h.gauss, h.r_pos, h.r_lt_one, h.push, h.gauss_u⟩
 
@@ -202,15 +205,13 @@ theorem mem_hensRing_of_isGenericFlow {G : (HahnSeries ℝ κ ≃+* HahnSeries �
   exact Subring.subset_closure hh
 
 /-- The transported letters of a push are compatible letters. -/
-theorem IsThetaPush.isCompatibleLetter_transport {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
-    {n₀ n : ℕ} (hD : D.IsFlatDatum G n₀) (h : P.IsThetaPush (groundFixingFlows k κ) n)
+theorem IsThetaPush.isCompatibleLetter_transport {p : ℕ} {w : D.field}
+    {letters : Set (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ)} {XA : Bridge.TowerAt p D.field D.a w letters}
+    {T : ChartTowerθ D.field D.a ϑ (Bridge.toThetaAction XA)} {P : ThetaPush D T}
+    {n : ℕ} (h : P.IsThetaPush (groundFixingFlows k κ) n)
     (t : Fin D.q) : P.IsCompatibleLetter t (P.g (P.transport t)) := by
   obtain ⟨hiso, -⟩ := (h.datum.flow (P.transport t)).1
-  refine ⟨hiso, h.transport_u t, fun f hf => ?_⟩
-  have hf' := adjoinTuple_le_hensRing D (le_adjoinTuple D.field D.a hf)
-  have hg := mem_hensRing_of_isGenericFlow (hD.flow t) (le_adjoinTuple D.field D.a hf)
-  rw [P.Qf_apply_of_mem hf', P.Qf_apply_of_mem hg]
-  exact h.transport t f hf' hg
+  exact ⟨hiso, h.transport_u t, fun f hf => h.transport t f (le_adjoinTuple D.field D.a hf)⟩
 
 end ThetaPush
 
