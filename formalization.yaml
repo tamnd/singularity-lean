@@ -129447,3 +129447,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: if W is nonzero principal at the centre of a point over the rescaled point of the cube link, and at that point the value of beta times v_o is at most the positive value of beta times v_o prime, then beta times v_o prime divides beta times v_o in the stalk, so the ratio of the radius monomials is integral there (Proposition 14.14, the model step). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.isPrincipal_pullbackIdealAt_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.5a, the ideal blown up for a cube model: at a point of a normalized blowup along K of an integral scheme, the inverse image of every factor of K is principal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.modelIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.5a, the ideal blown up for a cube model: the ideal s on a cube frame of new variables, the product of J0, the closure pieces K_d, the pullbacks of the refined ideal along the maps of the cells, and the region ideal (Step 1 of Proposition 14.19). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.isStable_modelIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.5a, the ideal blown up for a cube model: the ideal s is stable when J0, the closure pieces and the pullbacks of the refined ideal are stable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.isPrincipal_modelIdeal_factors
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.5a, the ideal blown up for a cube model: at every point of a normalized blowup along s, the ideals J0, the closure pieces, the refined ideal along each cell map and each coordinate ideal are principal. Axioms: propext, Classical.choice, Quot.sound.'
