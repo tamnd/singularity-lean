@@ -10464,6 +10464,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, item B4.5a, inverse lifts). If T lifts a point action from C to a regular local chart C'' along nu, Ti lifts an inverse action from C_0 to C along nu_0, and nu_0 = r nu with r in the chart subring of C'', then at an admissible point Q with Q X_i = Q nu s_i, Ti at the point that is T Q on the chart subring of C and sends X_i to T Q nu_0 s_i is Q on the chart subring of C_0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.HenselMapCalculus
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5a, Henselian maps on product charts). Under the standing hypotheses with the cardinality bound: (U) Henselian functions of the small constants that agree at every test point of a regular local chart agree at every admissible point, (L) two lifts of one point action along nu1 = r nu2 agree after scaling by r, (I) a lift followed by a lift of an inverse action is the identity at admissible points. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.henselMapCalculus
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5a, Henselian maps on product charts). Proof of HenselMapCalculus from eq_of_forall_isPt, IsActionLift.apply_chartScale and IsActionLift.apply_inverse, with a Gauss tuple of radius 1 from the standing hypotheses. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.orderGroup
       kind: definition
       status: proved
