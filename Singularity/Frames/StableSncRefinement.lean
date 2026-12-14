@@ -118,7 +118,8 @@ theorem exists_stableSncRefinement [Fact p.Prime] [CharP k p] (hk : IsFFiniteFie
     exact hM μ hμ
   have hI' : ∀ x ∈ logRegularLocus (A.boundary.comap g₀), ∃ M : Set (Z₀.presheaf.stalk x),
       (∀ μ ∈ M, pullbackIdealAt g₀ A.boundary x ≤ (Ideal.span {μ}).radical) ∧
-        stalkIdeal P x = Ideal.span M := fun x hx => hI ⟨x, hU₀ ▸ hx⟩
+        stalkIdeal P x = Ideal.span M := fun x hx =>
+    hI ⟨x, by rw [← SetLike.mem_coe, hU₀]; exact hx⟩
   -- The ideal `t` and the composite `ρ ≫ g₀`.
   obtain ⟨d, hd⟩ := normalizedBlowupComposition hnorm hX J hsN Z₀ g₀ hg₀ P hTN
   obtain ⟨ht, htsupp⟩ := hd d le_rfl
@@ -170,7 +171,7 @@ theorem exists_stableSncRefinement [Fact p.Prime] [CharP k p] (hk : IsFFiniteFie
     refine ⟨e, he, fun z => ?_⟩
     simp only [IsLogRegularAt, stalkIdeal_comap]
     refine ⟨isLogRegular_pullbackIdealAt_of_iso e he _ z, fun h => ?_⟩
-    have h' := isLogRegular_pullbackIdealAt_of_iso e.symm (by rw [← he]; simp) _ _ h
+    have h' := isLogRegular_pullbackIdealAt_of_iso e.symm (g := g) (by rw [← he]; simp) _ _ h
     have hz : e.symm.hom (e.hom z) = z := by
       rw [← Scheme.Hom.comp_apply, Iso.symm_hom, e.hom_inv_id]
       rfl
@@ -183,18 +184,24 @@ theorem exists_stableSncRefinement [Fact p.Prime] [CharP k p] (hk : IsFFiniteFie
     obtain ⟨e, he, hreg⟩ := hiso Z g hgZ
     have hU : logRegularLocus (A.boundary.comap g) =
         e.hom ⁻¹' logRegularLocus (A.boundary.comap g₀) := Set.ext hreg
-    let U' : Z.Opens := ⟨_, hU ▸ (hU₀ ▸ U.2 : IsOpen _).preimage e.hom.continuous⟩
-    refine ⟨Y, ρ ≫ g₀, ρ ≫ e.inv, hg, hρe Z g e he, U', rfl, (P.comap e.hom).comap U'.ι,
-      (hρ.comp_iso_hom e.symm).morphismRestrict U', fun z => ?_⟩
-    have hx : (U'.ι ≫ e.hom) z ∈ logRegularLocus (A.boundary.comap g₀) := (hreg _).1 z.2
-    obtain ⟨M, hM, hPM⟩ := hI' _ hx
-    let φ := ((U'.ι ≫ e.hom).stalkMap z).hom
-    refine ⟨φ '' M, ?_, ?_⟩
-    · rintro _ ⟨μ, hμ, rfl⟩
-      rw [← he, ← Category.assoc, pullbackIdealAt_comp, ← Set.image_singleton, ← Ideal.map_span]
-      exact (Ideal.map_mono (hM μ hμ)).trans (Ideal.map_radical_le φ)
-    · rw [stalkIdeal_comap, pullbackIdealAt, stalkIdeal_comap, ← pullbackIdealAt_comp,
-        pullbackIdealAt, hPM, Ideal.map_span]
+    let U' : Z.Opens := ⟨logRegularLocus (A.boundary.comap g), by
+      rw [hU, ← hU₀]
+      exact U.isOpen.preimage e.hom.continuous⟩
+    have key : ∀ z : U'.toScheme, ∃ G : Set (U'.toScheme.presheaf.stalk z),
+        (∀ a ∈ G, pullbackIdealAt (U'.ι ≫ g) A.boundary z ≤ (Ideal.span {a}).radical) ∧
+          stalkIdeal ((P.comap e.hom).comap U'.ι) z = Ideal.span G := fun z => by
+      have hx : (U'.ι ≫ e.hom) z ∈ logRegularLocus (A.boundary.comap g₀) := (hreg _).1 z.2
+      obtain ⟨M, hM, hPM⟩ := hI' _ hx
+      let φ := ((U'.ι ≫ e.hom).stalkMap z).hom
+      refine ⟨φ '' M, ?_, ?_⟩
+      · rintro _ ⟨μ, hμ, rfl⟩
+        rw [← he, ← Category.assoc, pullbackIdealAt_comp, ← Set.image_singleton,
+          ← Ideal.map_span]
+        exact (Ideal.map_mono (hM μ hμ)).trans (Ideal.map_radical_le φ)
+      · rw [stalkIdeal_comap, pullbackIdealAt, stalkIdeal_comap, ← pullbackIdealAt_comp,
+          pullbackIdealAt, hPM, Ideal.map_span]
+    exact ⟨Y, ρ ≫ g₀, ρ ≫ e.inv, hg, hρe Z g e he, U', rfl, (P.comap e.hom).comap U'.ι,
+      (hρ.comp_iso_hom e.symm).morphismRestrict U', key⟩
   · -- The snc points over the log regular locus.
     obtain ⟨e, he, hreg⟩ := hiso Z g hgZ
     refine ⟨Y, ρ ≫ e.inv, by rw [hρe Z g e he]; exact hg, fun y hy => ?_⟩
