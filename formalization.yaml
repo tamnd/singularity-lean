@@ -130751,6 +130751,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S4: Hensel values lie in the closure, node: Statement C). A Hensel value at an admissible (P0, c0) lies in the closure of the image of K[X][1/U] under evaluation at (P0, c0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.closureEval_isHenselFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S4: transport of Hensel values, node: Statement C). If phi dominates psi and both are admissible after a ring map from A, the extension by continuity of psi to the closure of phi carries the value of a Henselian function at phi to its value at psi: it carries a solution of the Hensel system at phi to a solution at psi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.closureEval_isHenselFun_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S4: transport of Hensel values, node: Statement C). The extension by continuity from evaluation at (P0, c0) to evaluation at (Q, c) on K[X][1/U] carries the value of a Henselian function at (P0, c0) to its value at (Q, c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.IsTransportTo.absDominates
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S4: transport of Hensel values, node: Statement C). A transport of a transport base to an admissible (Q, c) has evaluation at (Q, c) dominated by evaluation at (P0, c0), by the transport inequality at the element 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.IsTransportTo.apply_eq_of_isHenselFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S4: transport of Hensel values, node: Statement C). A transport of a transport base carries an element whose image is the value of a Henselian function at (P0, c0) to the value of that function at (Q, c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.transport_apply_of_isHenselFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S4: transport of Hensel values, node: Statement C). If a transport to an admissible (Q, c) exists, the chosen transport carries an element whose image is the value of a Henselian function at (P0, c0) to the value of that function at (Q, c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.transportApplyOfIsHenselFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S4: transport of Hensel values, node: Statement C). The interface statement that transports carry Hensel values to Hensel values holds. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.AbsDominates
       kind: definition
       status: proved

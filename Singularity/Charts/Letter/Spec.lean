@@ -8,6 +8,7 @@ import Singularity.Charts.Letter.Spec.CoeffSeries
 import Singularity.Charts.Letter.Spec.Defs
 import Singularity.Charts.Letter.Spec.GradedMatch
 import Singularity.Charts.Letter.Spec.HenselClosure
+import Singularity.Charts.Letter.Spec.HenselTransport
 import Singularity.Charts.Letter.Spec.HenselValue
 import Singularity.Charts.Letter.Spec.Interface
 import Singularity.Charts.Letter.Spec.MoveChain
@@ -31,6 +32,8 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
   same-graded point and fixing a Gauss point over it.
 * `Singularity.Charts.Letter.Spec.HenselClosure`: Hensel values lie in the closure of the
   evaluation of `K[X][1/U]`.
+* `Singularity.Charts.Letter.Spec.HenselTransport`: transports carry Hensel values to Hensel
+  values.
 * `Singularity.Charts.Letter.Spec.HenselValue`: the admissible subring of Hensel values, its
   generators, and its bound at an admissible point.
 * `Singularity.Charts.Letter.Spec.Interface`: pointwise words at adjoined constants, word transport
