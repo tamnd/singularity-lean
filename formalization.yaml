@@ -118270,6 +118270,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19 frame). A flow that keeps the ring of a regular ring chart and maps the element to a unit multiple maps every boundary section of it to a unit multiple. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hartogs.hasDirectionChart_D4_D5
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19 frame). At a regular ring chart z that is a local ring of the normalized blowup, whose generic translate for the rescaled ball is the ring of a monomial chart, every rescaled flow beta l that carries the chart keeps z (D4); every visible beta l that is an axis of the ball or comes with the Hartogs data moves z visibly relative to the boundary sections of p (D5); and every radius r l is a unit times a monomial of z. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ValuedField.IsRegularLocalChart.exists_commonDenominator
       kind: theorem
       status: proved
