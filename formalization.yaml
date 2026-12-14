@@ -131299,3 +131299,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item L4-2. A square matrix with integral entries and a determinant of absolute value 1 keeps the max norm of column vectors. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_coeff_le_evalAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport estimates, node: Statement C). At a Gauss point (P, c), every coefficient of a polynomial p over K has absolute value at most |p(P, c)|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.awayEval_mk'
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport estimates, node: Statement C). The evaluation at (Q, c) of the fraction p / U^n in K[X][1/U] is p(Q, c) / U(Q, c)^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_evalAt_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport estimates, node: Statement C). If Q'' is theta-near the point Q, |c|, |c''| <= 1 and |c'' i - c i| <= theta, then |p(Q'', c'') - p(Q, c)| <= theta m for every bound m on the coefficients of p. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.awayEval_lipschitz
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport estimates, node: Statement C). At an admissible Gauss pair (P0, c0), the evaluation phi on K[X][1/U] dominates the evaluation psi at any admissible pair: |psi(b)| <= |phi(b)|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.awayEval_sub_le_of_pointNear
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport estimates, node: Statement C). For admissible pairs (Q, c) and (Q'', c'') with Q'' theta-near Q and |c'' i - c i| <= theta, |psi''(b) - psi(b)| <= theta |phi(b)| on K[X][1/U], where phi is the evaluation at an admissible Gauss pair. Axioms: propext, Classical.choice, Quot.sound.'
