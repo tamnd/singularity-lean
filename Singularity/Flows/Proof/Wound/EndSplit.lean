@@ -154,7 +154,12 @@ where the residues of the base members stay `p`-independent. The separating flow
 alternative of `Singularity.Model.NotWoundAtEnd`, so the consumer passes it through.
 
 Not vacuous: `S` must be finite while `Γ` may be infinite, so the second alternative bounds the
-residues of an orbit. For `Γ` trivial it holds with one point. -/
+residues of an orbit. For `Γ` trivial it holds with one point.
+
+Model status: [G], no [D] model at j < n, since its level data always sit at level j = s < n.
+Second line of defence: Statement F implies it. A state frame with `s < n` over a perfect `k` gives
+the hypotheses of `Singularity.SeparatingFlowOver`, so Statement F gives the first disjunct
+`HasSeparatingFlow k v`. -/
 def FiniteOrbitResidues : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s : ℕ) (hs : s ≤ n), StateFrame k p v t s → s < n →
@@ -206,7 +211,12 @@ hull.
 Not vacuous: for the empty combination every value is `0`, and `S = {0}` excludes it. If the
 coefficients lie in `k`, or are fixed by every such `g`, the value does not depend on `g` and a
 one-point set excludes it. So the second alternative asks for a class whose values meet infinitely
-many balls of radius `1`. -/
+many balls of radius `1`.
+
+Model status: [G], no [D] model at j < n, since its level data always sit at level j = s < n.
+Second line of defence: Statement F implies it. A state frame with `s < n` over a perfect `k` gives
+the hypotheses of `Singularity.SeparatingFlowOver`, so Statement F gives the first disjunct
+`HasSeparatingFlow k v`. -/
 def GenericOrbitClass : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s : ℕ) (hs : s ≤ n), StateFrame k p v t s → s < n →

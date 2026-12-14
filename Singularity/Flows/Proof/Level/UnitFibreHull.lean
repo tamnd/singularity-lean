@@ -40,7 +40,11 @@ def fibreLinear (lift : Fin n ⊕ Fin 0 → MvPowerSeries (Fin (n - j)) P) :
 /-- A unit fibre hull of the level: a polydisc hull of `K` over the base field in the fibre
 variables, with an integral lift without constant terms that kills the base series, sends the
 Taylor series of `η(h)` to the expansion of `h`, and moves the fibre coordinates by a linear map
-whose determinant has absolute value `1`, so that the hull sees the closed unit fibre polydisc. -/
+whose determinant has absolute value `1`, so that the hull sees the closed unit fibre polydisc.
+
+Model status: [G], no [D] model at j < n; at j = n it is inhabited by `nonempty_unitFibreHull_of_eq`.
+Its existence for frames with `s < n` is `Singularity.Model.ExistsUnitFibreHull`, which Statement F
+implies. -/
 structure UnitFibreHull where
   H : PolydiscHull w η ⊤ Y.T.B₀ (n - j)
   lift : Fin n ⊕ Fin 0 → MvPowerSeries (Fin (n - j)) P
@@ -86,7 +90,12 @@ variable (k : Type u) [Field k] (p : ℕ)
 /-- **Open hypothesis.** Over a perfect field `k`, for a state frame with `s < n`, level data at a
 level `j ≥ s` over an isometric embedding whose tangent setting preserves orthonormality have
 independent coordinates over the base field for every unit fibre hull, unless `(K, v)` has a
-separating flow. -/
+separating flow.
+
+Model status: [G], no [D] model at j < n. At j = n it is [D]: with no hull coordinates, independence is trivial.
+Second line of defence: Statement F implies it. A state frame with `s < n` over a perfect `k` gives
+the hypotheses of `Singularity.SeparatingFlowOver`, so Statement F gives the first disjunct
+`HasSeparatingFlow k v`. -/
 def UnitFibreHullIndependent : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j ≤ n), StateFrame k p v t s → s ≤ j → s < n →
@@ -97,7 +106,12 @@ def UnitFibreHullIndependent : Prop :=
 
 /-- **Open hypothesis.** Over a perfect field `k`, for a state frame with `s < n`, level data at a
 level `j ≥ s` over an isometric embedding whose tangent setting preserves orthonormality have a
-unit fibre hull, unless `(K, v)` has a separating flow. -/
+unit fibre hull, unless `(K, v)` has a separating flow.
+
+Model status: [G], no [D] model at j < n. At j = n it is [D], by `LevelData.nonempty_unitFibreHull_of_eq`.
+Second line of defence: Statement F implies it. A state frame with `s < n` over a perfect `k` gives
+the hypotheses of `Singularity.SeparatingFlowOver`, so Statement F gives the first disjunct
+`HasSeparatingFlow k v`. -/
 def ExistsUnitFibreHull : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j ≤ n), StateFrame k p v t s → s ≤ j → s < n →
