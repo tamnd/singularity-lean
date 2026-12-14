@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Frames.BallCoeffBase
 import Singularity.Frames.BallTubeChain
 
 /-!
@@ -121,23 +122,9 @@ theorem exists_iterCoeff_baseBall (z : C.X) {a n : A.X.presheaf.stalk (Tb.base z
   have := A.isIntegrallyClosed (Tb.base z)
   have ha0 := ne_zero_of_stalkIdeal_boundary_eq ha
   have hrad := hn.mem_radical ha
-  obtain ⟨y, hy, hloc⟩ := Tb.locA z
-  have hθy : ∀ j i, Tb.baseBall j (algebraMap _ A.X.functionField (y i)) ∈
-      (PowerSeries.map (algebraMap (A.X.presheaf.stalk (Tb.base z)) A.X.functionField)).range := by
-    intro j i
-    rw [hy i]
-    by_cases hij : i = j
-    · subst hij
-      rw [baseBall, pBasisBall_coord_self, ← hy i]
-      cases Tb.isLog i
-      · exact ⟨PowerSeries.C (y i) + PowerSeries.C 1 * PowerSeries.X, by simp⟩
-      · exact ⟨PowerSeries.C (y i) * (1 + PowerSeries.C 1 * PowerSeries.X), by simp⟩
-    · rw [baseBall, pBasisBall_coord_of_ne _ _ _ hij, ← hy i]
-      exact ⟨PowerSeries.C (y i), by simp⟩
   have hΘ : ∀ j (r : A.X.presheaf.stalk (Tb.base z)),
       CoeffsIn (⊤ : Ideal _) (Tb.baseBall j (algebraMap _ A.X.functionField r)) := fun j r m => by
-    obtain ⟨g, hg⟩ := coeff_mem_range_of_frobenius (algebraMap _ A.X.functionField) y hloc
-      (constantCoeff_pBasisBall Tb.hxA 1 (Tb.isLog j) j) (hθy j) r m
+    obtain ⟨g, hg⟩ := Tb.coeff_baseBall_mem_range z j r m
     exact ⟨g, Submodule.mem_top, hg⟩
   obtain ⟨y', hy', e'⟩ := iterCoeff_induction (P := fun _ h =>
       ∃ y ∈ Ideal.span {n}, algebraMap _ A.X.functionField y = h) Tb.baseBall (fun _ => 0)

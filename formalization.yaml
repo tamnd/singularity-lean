@@ -107834,6 +107834,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: in characteristic p, if every element of R is a sum of p-th powers times monomials in y, a ring map theta from K to K[[T]] with constant term the identity that sends each y_i to a power series over R sends every element of R to a power series over R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.coeff_mem_range_of_frobenius_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step F2 (Laurent monomials in the log coordinates in locA): in characteristic p, if every element of R is a finite sum of p-th powers times members w_i of a family, and a ring map theta from K to K[[T]] with constant term the identity sends each w_i to a power series over R, then it sends every element of R to a power series over R. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.subring_eq_top_of_isLocalization
       kind: theorem
       status: proved
@@ -108838,6 +108842,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): a ball is integral at z when every germ at z is a sum of p-th powers times monomials in a family y and the ball maps each y_i to a series of germs. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isBallIntegralAt_of_coeff_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step F2 (Laurent monomials in the log coordinates in locA): a ball is integral at z when each of its directions maps every germ at z to a series of germs. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.ballAt
       kind: definition
       status: proved
@@ -108894,6 +108902,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-2a (the ball of a ball tube on the base): the ball of amount one along a p-basis is the Taylor map of the p-basis followed by the substitution X_i to X_i, or X_i to x_i X_i in a log direction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_pBasisBall_prod_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step F2 (Laurent monomials in the log coordinates in locA): if n_j = 0 unless x_j is a log coordinate, the ball of amount one along a p-basis x in direction j maps the Laurent monomial prod x_i^(n_i) to itself times a power series with integer coefficients, namely (1 + X)^(n_j). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.coeff_baseBall_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step F2 (Laurent monomials in the log coordinates in locA): the ball of amount one of the base of a ball tube maps every germ at the image of a point of the tube to a series of germs, since every germ is a sum of p-th powers times monomials in the germs of the p-basis and Laurent monomials in the log coordinates. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.BallTube.isBallIntegralAt_baseBall
       kind: theorem
       status: proved
@@ -128799,6 +128815,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, BallTube (ball tubes): the index of a ball flow in the chain old, cube, ball of a ball tube. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.logLocA_of_locA
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step F2 (Laurent monomials in the log coordinates in locA): the old form of locA, a sum of p-th powers times monomials in germs of the p-basis, gives the new form with Laurent monomials in the log coordinates, taking every exponent of the log coordinates to be zero. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.BallTube
       kind: structure
       status: proved

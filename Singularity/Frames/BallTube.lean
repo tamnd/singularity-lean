@@ -82,6 +82,26 @@ def ballIdx (j : Fin r) : Fin c := Fin.cast hlen.symm (Fin.natAdd (a + (q + 1)) 
 /-- A check of the definitions: with one old flow and one cube translation, the second ball flow has index `3`. -/
 example : (ballIdx (a := 1) (q := 0) (r := 2) (c := 4) rfl 1 : ℕ) = 3 := rfl
 
+/-- **The log form of `locA` from the old form.** If every germ at `b` is a sum `∑_c g_c^p y^c` over the exponents `c < p`, then it is a sum `∑_e g_e^p y^(e.1) μ_e` with Laurent monomials `μ_e` in the log coordinates, taking `e = (c, 0)` and `μ_e = 1`. -/
+theorem logLocA_of_locA {X : Scheme.{u}} [IsIntegral X] {p n : ℕ} {x : Fin n → X.functionField}
+    (isLog : Fin n → Bool) {b : X}
+    (h : ∃ y : Fin n → X.presheaf.stalk b, (∀ j, algebraMap _ _ (y j) = x j) ∧
+      ∀ f, ∃ g : (Fin n → Fin p) → X.presheaf.stalk b,
+        f = ∑ c, g c ^ p * taylorMonomial y (fun l => (c l : ℕ))) :
+    ∃ y : Fin n → X.presheaf.stalk b, (∀ j, algebraMap _ _ (y j) = x j) ∧
+      ∀ f, ∃ (s : Finset ((Fin n → Fin p) × (Fin n → ℤ)))
+        (g μ : (Fin n → Fin p) × (Fin n → ℤ) → X.presheaf.stalk b),
+        (∀ e ∈ s, (∀ j, isLog j = false → e.2 j = 0) ∧ algebraMap _ _ (μ e) = ∏ j, x j ^ e.2 j) ∧
+          f = ∑ e ∈ s, g e ^ p * taylorMonomial y (fun l => (e.1 l : ℕ)) * μ e := by
+  obtain ⟨y, hy, hloc⟩ := h
+  refine ⟨y, hy, fun f => ?_⟩
+  obtain ⟨g, hg⟩ := hloc f
+  refine ⟨Finset.univ ×ˢ {0}, fun e => g e.1, fun _ => 1, fun e he => ?_, ?_⟩
+  · have h2 : e.2 = 0 := Finset.mem_singleton.1 (Finset.mem_product.1 he).2
+    exact ⟨fun j _ => by rw [h2, Pi.zero_apply], by simp [h2]⟩
+  · rw [Finset.sum_product]
+    simpa only [Finset.sum_singleton, mul_one] using hg
+
 end BallTube
 
 variable {k : Type u} [Field k]
@@ -116,10 +136,12 @@ structure BallTube (A C : LinkFrame.{u} k) (p : ℕ) [Fact p.Prime] [CharP A.X.f
   xA : Fin r → A.X.functionField
   hxA : IsRingPBasis p xA
   hxC : IsRingPBasis p (Sum.elim t (ι ∘ xA))
-  locA : ∀ z, ∃ y : Fin r → A.X.presheaf.stalk (base z), (∀ j, algebraMap _ _ (y j) = xA j) ∧
-    ∀ f, ∃ g : (Fin r → Fin p) → A.X.presheaf.stalk (base z),
-      f = ∑ c, g c ^ p * taylorMonomial y (fun l => (c l : ℕ))
   isLog : Fin r → Bool
+  locA : ∀ z, ∃ y : Fin r → A.X.presheaf.stalk (base z), (∀ j, algebraMap _ _ (y j) = xA j) ∧
+    ∀ f, ∃ (s : Finset ((Fin r → Fin p) × (Fin r → ℤ)))
+      (g μ : (Fin r → Fin p) × (Fin r → ℤ) → A.X.presheaf.stalk (base z)),
+      (∀ e ∈ s, (∀ j, isLog j = false → e.2 j = 0) ∧ algebraMap _ _ (μ e) = ∏ j, xA j ^ e.2 j) ∧
+        f = ∑ e ∈ s, g e ^ p * taylorMonomial y (fun l => (e.1 l : ℕ)) * μ e
   ball : ∀ j, C.flow (ballIdx hlen j) = pBasisBall hxC (t iT) (isLog j) (Sum.inr j)
   ball_log : ∀ j, isLog j → ∀ z (y : A.X.presheaf.stalk (base z)), algebraMap _ _ y = xA j →
     A.IsBoundaryMonomialAt (base z) y

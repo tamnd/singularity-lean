@@ -87,14 +87,13 @@ theorem map_mem_truncSubring (φ : R →+* K) (M : ℕ) {P : PowerSeries K}
   rw [PowerSeries.coeff_map]
   exact ⟨_, rfl⟩
 
-/-- **The coefficients of a flow on a local `p`-basis.** Let `φ : R → K` be a ring map to a field of characteristic `p`, and `y` a family in `R` such that every element of `R` is a sum `∑_c g_c^p y^c` (it lies in `frobeniusAdjoin p y`). Let `θ : K → K⟦T⟧` be a ring map with constant term the identity such that the series `θ(φ(y_i))` have coefficients in `φ(R)`. Then `θ(φ(f))` has coefficients in `φ(R)` for every `f ∈ R`. -/
-theorem coeff_mem_range_of_frobenius {K : Type*} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
-    (φ : R →+* K) {n : Type*} [Fintype n] [DecidableEq n] (y : n → R)
-    (hy : ∀ f : R, ∃ g : (n → Fin p) → R,
-      f = ∑ c, g c ^ p * taylorMonomial y fun l => (c l : ℕ))
-    {θ : K →+* PowerSeries K} (hθ : ∀ f, PowerSeries.constantCoeff (θ f) = f)
-    (hθy : ∀ i, θ (φ (y i)) ∈ (PowerSeries.map φ).range) (f : R) (m : ℕ) :
-    PowerSeries.coeff m (θ (φ f)) ∈ φ.range := by
+/-- **The coefficients of a flow on a spanning family over the `p`-th powers.** Let `φ : R → K` be a ring map to a field of characteristic `p`, and `θ : K → K⟦T⟧` a ring map with constant term the identity. If every element of `R` is a finite sum `∑_i g_i^p w_i` with `θ(φ(w_i))` a series with coefficients in `φ(R)`, then `θ(φ(f))` has coefficients in `φ(R)` for every `f ∈ R`. -/
+theorem coeff_mem_range_of_frobenius_span {K : Type*} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
+    (φ : R →+* K) {ι : Type*} {θ : K →+* PowerSeries K}
+    (hθ : ∀ f, PowerSeries.constantCoeff (θ f) = f)
+    (hw : ∀ f : R, ∃ (s : Finset ι) (g w : ι → R),
+      (∀ i ∈ s, θ (φ (w i)) ∈ (PowerSeries.map φ).range) ∧ f = ∑ i ∈ s, g i ^ p * w i)
+    (f : R) (m : ℕ) : PowerSeries.coeff m (θ (φ f)) ∈ φ.range := by
   have : CharP (PowerSeries K) p :=
     charP_of_injective_algebraMap (algebraMap K (PowerSeries K)).injective p
   have hp := (Fact.out : p.Prime).two_le
@@ -128,11 +127,24 @@ theorem coeff_mem_range_of_frobenius {K : Type*} [Field K] {p : ℕ} [Fact p.Pri
         exact mem_truncSubring.1 (Subring.pow_mem _ hQ p) (m - p) (by omega)
       · exact Subring.zero_mem _
     intro f
+    obtain ⟨s, g, w, hw', rfl⟩ := hw f
+    simp only [map_sum, map_mul, map_pow]
+    exact Subring.sum_mem _ fun i hi =>
+      Subring.mul_mem _ (hpow _) (map_mem_truncSubring φ _ (hw' i hi))
+
+/-- **The coefficients of a flow on a local `p`-basis.** Let `φ : R → K` be a ring map to a field of characteristic `p`, and `y` a family in `R` such that every element of `R` is a sum `∑_c g_c^p y^c` (it lies in `frobeniusAdjoin p y`). Let `θ : K → K⟦T⟧` be a ring map with constant term the identity such that the series `θ(φ(y_i))` have coefficients in `φ(R)`. Then `θ(φ(f))` has coefficients in `φ(R)` for every `f ∈ R`. -/
+theorem coeff_mem_range_of_frobenius {K : Type*} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
+    (φ : R →+* K) {n : Type*} [Fintype n] [DecidableEq n] (y : n → R)
+    (hy : ∀ f : R, ∃ g : (n → Fin p) → R,
+      f = ∑ c, g c ^ p * taylorMonomial y fun l => (c l : ℕ))
+    {θ : K →+* PowerSeries K} (hθ : ∀ f, PowerSeries.constantCoeff (θ f) = f)
+    (hθy : ∀ i, θ (φ (y i)) ∈ (PowerSeries.map φ).range) (f : R) (m : ℕ) :
+    PowerSeries.coeff m (θ (φ f)) ∈ φ.range :=
+  coeff_mem_range_of_frobenius_span φ hθ (fun f => by
     obtain ⟨g, hg⟩ := hy f
-    rw [hg]
-    simp only [map_sum, map_mul, map_pow, taylorMonomial, map_prod]
-    exact Subring.sum_mem _ fun c _ => Subring.mul_mem _ (hpow _)
-      (Subring.prod_mem _ fun l _ => Subring.pow_mem _ (map_mem_truncSubring φ _ (hθy l)) _)
+    refine ⟨Finset.univ, g, fun c => taylorMonomial y fun l => (c l : ℕ), fun c _ => ?_, hg⟩
+    simp only [taylorMonomial, map_prod, map_pow]
+    exact Subring.prod_mem _ fun l _ => Subring.pow_mem _ (hθy l) _) f m
 
 /-- A subring of a localization `L` of `R` that contains the image of `R` and the inverse of each of its units is everything. -/
 theorem subring_eq_top_of_isLocalization {L : Type*} [CommRing L] [Algebra R L]

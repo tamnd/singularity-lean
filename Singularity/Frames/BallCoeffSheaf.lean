@@ -31,6 +31,7 @@ For an ideal sheaf `H` on a Noetherian `X` where the ball is integral at every p
 ## Main results
 
 * `Singularity.map_taylorCoeffIdealLE`: coefficient ideals of bounded degree commute with a ring map that intertwines the expansions.
+* `Singularity.isBallIntegralAt_of_coeff_mem_range`: the ball is integral at a point if each direction maps germs to series of germs.
 * `Singularity.isBallIntegralAt_of_frobenius`: the ball is integral at a point with a monomial basis over the `p`-th powers whose members it maps to series of germs.
 * `Singularity.stalkIdeal_ballCoeffSheaf`, `Singularity.ballCoeffSheaf_zero`, `Singularity.ballCoeffSheaf_mono`: the stalks of `D_n`, `D_0 = H`, and `D_m ≤ D_n` for `m ≤ n`.
 * `Singularity.exists_ballCoeff_stable`: there is `ν₀` with `Tc^{≤n}(H_z) = Tc^{≤ν₀}(H_z)` at every point `z` for every `n ≥ ν₀`.
@@ -180,6 +181,16 @@ theorem isBallIntegralAt_of_frobenius {p : ℕ} [Fact p.Prime] [CharP X.function
       exact coeff_mem_range_of_frobenius _ y hy (hθ j) (hθy j) g m) e _ 0 ⟨f, rfl⟩
 
 variable {θ}
+
+/-- **Integrality from the coefficients of each direction.** If every `θ_j` maps each germ at `z` to a series whose coefficients are germs, then the ball is integral at `z`. -/
+theorem isBallIntegralAt_of_coeff_mem_range {z : X}
+    (hc : ∀ j (f : X.presheaf.stalk z) m,
+      PowerSeries.coeff m (θ j (algebraMap _ X.functionField f)) ∈
+      (algebraMap (X.presheaf.stalk z) X.functionField).range) : IsBallIntegralAt θ z := fun f e =>
+  iterCoeff_induction (P := fun _ h => h ∈ (algebraMap (X.presheaf.stalk z) X.functionField).range)
+    θ (fun _ => 0) (fun j h _ hh m => by
+      obtain ⟨g, rfl⟩ := RingHom.mem_range.mp hh
+      exact hc j g m) e _ 0 ⟨f, rfl⟩
 
 /-- The ball on the local ring at a point where it is integral. -/
 noncomputable def ballAt {z : X} (h : IsBallIntegralAt θ z) :

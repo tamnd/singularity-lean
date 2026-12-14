@@ -143,8 +143,11 @@ variable [CharP A.X.functionField p] (eA : Fin A.rank ↪ Fin C.frame.rank)
   (locA : ∀ z : (C.roundBase hint hg hint' hρ hf V).X,
     ∃ x : Fin r → A.X.presheaf.stalk (C.roundMap hint hg hint' hρ hf V z),
       (∀ j, algebraMap _ A.X.functionField (x j) = xA j) ∧
-        ∀ f, ∃ g : (Fin r → Fin p) → A.X.presheaf.stalk (C.roundMap hint hg hint' hρ hf V z),
-          f = ∑ c, g c ^ p * taylorMonomial x (fun l => (c l : ℕ)))
+        ∀ f, ∃ (s : Finset ((Fin r → Fin p) × (Fin r → ℤ)))
+          (g μ : (Fin r → Fin p) × (Fin r → ℤ) →
+            A.X.presheaf.stalk (C.roundMap hint hg hint' hρ hf V z)),
+          (∀ e ∈ s, (∀ j, isLog j = false → e.2 j = 0) ∧ algebraMap _ _ (μ e) = ∏ j, xA j ^ e.2 j) ∧
+            f = ∑ e ∈ s, g e ^ p * taylorMonomial x (fun l => (e.1 l : ℕ)) * μ e)
   (ball_log : ∀ j, isLog j → ∀ (z : (C.roundBase hint hg hint' hρ hf V).X)
     (a : A.X.presheaf.stalk (C.roundMap hint hg hint' hρ hf V z)),
     algebraMap _ A.X.functionField a = xA j →
