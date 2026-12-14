@@ -109,7 +109,7 @@ theorem absVal_eq_one (h : IsHenselFamily I J T τ) {π : A →+* HahnSeries ℝ
   have hprod := Valuation.map_eq_of_sub_lt _ hlt
   rw [Valuation.map_one, map_mul] at hprod
   have hpa : absVal (π a) = 1 :=
-    le_antisymm (hπ.1 a) (hprod.symm.le.trans (mul_le_of_le_one_right (zero_le _) (hπ.1 a')))
+    le_antisymm (hπ.1 a) (hprod.symm.le.trans (mul_le_of_le_one_right zero_le (hπ.1 a')))
   exact (Valuation.map_eq_of_sub_lt _ ((h.1 b a ha).absVal_sub_lt_and_le_one hπ |>.1.trans_eq
     hpa.symm)).trans hpa
 
