@@ -102510,6 +102510,22 @@ status:
       kind: statement
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean. Proved as Singularity.Charts.Letter.componentOfCoverGraphZeroLocus (Singularity/Charts/Letter/Additive/CoverGraph.lean).'
+    - name: Singularity.Charts.Letter.eq_zero_of_forall_eq_one_of_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): when the kernel of a map `Θ` on `ι → κ` lies in the closure of a set of finite rank, a vector of p-polynomials whose values all lie in the kernel is zero. In Singularity/Charts/Letter/Additive/ParamCompare.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_additiveComp_eq_of_param
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): two parametrizations `(P, Q)` and `(P'', Q'')` of the same map by an additive map `Θ` with no nonzero vector of p-polynomials in its kernel agree after composing on the right with nonzero `U` and `U''`. In Singularity/Charts/Letter/Additive/ParamCompare.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.natDegree_sum_additiveComp_add_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): for two parametrizations of the same map, a character composed with `Q` vanishes exactly when it vanishes composed with `Q''`, and otherwise their degrees differ by the difference of the degrees of `P''` and `P`. In Singularity/Charts/Letter/Additive/ParamCompare.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.det_topMatrix_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): parametrizations in both directions between two additive maps, with every `Q` of degree at most its `P`, give an invertible matrix of the coefficients of `Q i l` at the degree of `P i`. In Singularity/Charts/Letter/Additive/ParamCompare.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.valueWordRange_eq_genericValuesSubgroup
       kind: theorem
       status: proved
