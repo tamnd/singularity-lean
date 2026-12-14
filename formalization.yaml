@@ -126419,6 +126419,50 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.2b, T-3b): if every shift of P t by less than s is made by a fixing pair (1, h) for T and every element of H is the first entry of a pair in boundedPair, then the p-th powers and commutators of H are first entries of fixing pairs for insert t T, `powSupCommutator_le_fixingPair_insert` in Singularity/Charts/Letter/System/FixingPair.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.stabAut_apply_inv_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-4): an element of the stabiliser of P undoes its inverse, `stabAut_apply_inv_apply` in Singularity/Charts/Letter/System/ConnectedNilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_sub_le_of_coeff_eq_of_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-4): two series with the same coefficients below delta differ by at most the absolute value of t to the delta, `absVal_sub_le_of_coeff_eq_of_lt` in Singularity/Charts/Letter/System/ConnectedNilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_stabAut_mul_inv_sub
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-4): the displacement of a series tau by y times the inverse of y2 is the distance between the inverse images of tau under y and y2, `absVal_stabAut_mul_inv_sub` in Singularity/Charts/Letter/System/ConnectedNilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.conjPair
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-4): the pair conjugate to a pair of an equivariant permutation and an automorphism by an element of the stabiliser of P, `conjPair` in Singularity/Charts/Letter/System/ConnectedNilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.conj_mem_fixingPair
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-4): conjugating a fixing pair by an automorphism fixing every value of P gives a fixing pair, `conj_mem_fixingPair` in Singularity/Charts/Letter/System/ConnectedNilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.gradedStabOf
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-4): a graded-trivial ring automorphism of the Hahn series field fixing the image of k, as an element of the stabiliser of P, `gradedStabOf` in Singularity/Charts/Letter/System/ConnectedNilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.gradedStabOf_mem_Gp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-4): gradedStabOf lies in the graded-trivial subgroup, `gradedStabOf_mem_Gp` in Singularity/Charts/Letter/System/ConnectedNilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.stabAut_gradedStabOf
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-4): gradedStabOf acts as the given ring automorphism, `stabAut_gradedStabOf` in Singularity/Charts/Letter/System/ConnectedNilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coe_mem_of_isFlat
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-4): a flat of the algebraic matroid over kappa_0 contains kappa_0, `coe_mem_of_isFlat` in Singularity/Charts/Letter/System/ConnectedNilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_radius_fixingPair
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-4): for a flat A over kappa_0 and a fixing pair x for T, some radius s is such that every shift of P t by less than s is made by a fixing pair (1, h) for T, and for automorphisms sigma, sigma2 of kappa over kappa_0 fixing A the quotient of the conjugates of x by their coefficient actions lies in boundedPair for P t and s, `exists_radius_fixingPair` in Singularity/Charts/Letter/System/ConnectedNilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isNilpotent_of_isConnectedSubgroup
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, T-4): for kappa algebraically closed of characteristic p with transcendence degree over k above aleph_0, a point P whose values have coefficients in kappa_0, and K finitely generated over k, if the action of the automorphisms of kappa over kappa_0 on the equivariant permutations is the coefficient action, homogeneous and of bounded support, every connected subgroup is nilpotent, `isNilpotent_of_isConnectedSubgroup` in Singularity/Charts/Letter/System/ConnectedNilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.BallTube.noBall
       kind: definition
       status: proved
