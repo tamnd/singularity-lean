@@ -131155,6 +131155,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3: graded-trivial match, node: Statement C). In characteristic p with kappa algebraically closed of transcendence degree above aleph0, a Gauss point c of absolute value at most 1 over P0(K) and a point W0 with the leading terms of P0 give a graded-trivial k-automorphism that carries P0 to W0 and fixes c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_isUnitBallGenerating
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5c-1: unit-ball generators and residues, node: Statement C). A subfield K essentially of finite type over k has a finite set of elements of absolute value at most 1 whose k-algebra has fraction field K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.residue_apply_of_mem_grTrivialAut
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5c-1: unit-ball generators and residues, node: Statement C). A graded-trivial k-automorphism of Omega keeps the residue of every element of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.residueFieldImage_comp_of_mem_grTrivialAut
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5c-1: unit-ball generators and residues, node: Statement C). Composing a point with a graded-trivial k-automorphism of Omega keeps the residues of its values of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.SpecWordAtSemiInvariant
       kind: definition
       status: proved
