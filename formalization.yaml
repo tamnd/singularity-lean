@@ -129515,3 +129515,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.5a, the ideal blown up for a cube model: at every point of a normalized blowup along s, the ideals J0, the closure pieces, the refined ideal along each cell map and each coordinate ideal are principal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterDegreeCondition_of_param
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B3.3). An additive map Θ that commutes with the automorphisms over L, whose kernel is algebraic over L, and which parametrizes h at each tuple of a generic family with coefficients in the closure of the family, every coordinate of degree at most that of the parametrizing polynomial and an invertible top matrix, satisfies the degree condition. In Singularity/Charts/Letter/Additive/DegreeCondition.lean. Axioms: propext, Classical.choice, Quot.sound.'
