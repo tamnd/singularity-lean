@@ -124459,6 +124459,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15), the norm of the push at the Gauss extension: Proposition 7.15(d): the same identity on every subring R'' containing R[nu], made of quotients of elements of R[nu] and preserved by the rescaled flow. This is the input hnorm of the chart descent (IsRegularLocalChart.exists_chartDenominator). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.fieldNorm
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15b), the Gauss formulas for the norm of the push: the seminorm of a point w of X^beth read on the function field: the seminorm of a at the image of a germ a at the centre, and 0 off that image. Well defined since the local ring maps injectively to the function field for integral X. Multiplicative and ultrametric only on the image, not a valuation on all of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.fieldNorm_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15b), the Gauss formulas for the norm of the push: fieldNorm at the image of a germ a is the seminorm of a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.fieldNorm_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15b), the Gauss formulas for the norm of the push: fieldNorm of 0 is 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.fieldNorm_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15b), the Gauss formulas for the norm of the push: fieldNorm of 1 is 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.fieldNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15b), the Gauss formulas for the norm of the push: fieldNorm is multiplicative on the image of the local ring at the centre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.fieldNorm_add_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15b), the Gauss formulas for the norm of the push: fieldNorm is ultrametric on the image of the local ring at the centre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.fieldNorm_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15b), the Gauss formulas for the norm of the push: fieldNorm is at most 1 on the image of the local ring at the centre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsGaussGraded.seminorm_sum_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15b), the Gauss formulas for the norm of the push: at a graded point of the link of a cube frame, the norm of a sum of germs a_n t^n with coefficients from the local ring of X and exponents in S to N with finite support is the largest of the norms of a_n times the product of the norms of t_v to the n_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsGaussGraded.fieldNorm_sum_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15b), the Gauss formulas for the norm of the push: the same Gauss formula read on the function field through BethPoint.fieldNorm, for coefficients in the image of the local ring of X: the input hwG of Singularity.Hartogs.valuation_eq_iSup_coeff_rescaleFlow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.range_ι_algebraMap_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15b), the Gauss formulas for the norm of the push: the image of the local ring of X at the image of the centre lies in the image of the local ring of the cube frame at the centre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_sum_finsupp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15b), the Gauss formulas for the norm of the push: the value of the Gauss extension gamma(w, rho) of a valuative point on a sum of g_n t^n with g_n in the image of K and exponents in S to N with finite support is the largest of the values of g_n times the product of exp(rho_v) to the n_v: the input hvG of Singularity.Hartogs.valuation_eq_iSup_coeff_rescaleFlow. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.ConeComplex.Subdivision.exists_regularSupport
       kind: theorem
       status: proved
