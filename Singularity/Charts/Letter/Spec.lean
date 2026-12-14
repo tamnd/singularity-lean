@@ -9,6 +9,7 @@ import Singularity.Charts.Letter.Spec.Defs
 import Singularity.Charts.Letter.Spec.GradedMatch
 import Singularity.Charts.Letter.Spec.HenselClosure
 import Singularity.Charts.Letter.Spec.HenselValue
+import Singularity.Charts.Letter.Spec.HenselValueInv
 import Singularity.Charts.Letter.Spec.Interface
 import Singularity.Charts.Letter.Spec.MoveChain
 import Singularity.Charts.Letter.Spec.SmallInvIdeal
@@ -34,6 +35,8 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
   evaluation of `K[X][1/U]`.
 * `Singularity.Charts.Letter.Spec.HenselValue`: the admissible subring of Hensel values, its
   generators, and its bound at an admissible point.
+* `Singularity.Charts.Letter.Spec.HenselValueInv`: inverses in the admissible subring at an
+  admissible Gauss point.
 * `Singularity.Charts.Letter.Spec.Interface`: pointwise words at adjoined constants, word transport
   bases and the two interface statements of the specialization.
 * `Singularity.Charts.Letter.Spec.MoveChain`: move chains of points along a shape, and the move
