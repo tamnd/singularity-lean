@@ -80,7 +80,7 @@ theorem mapsToUnitMultiple_rescaleFlow_of_clearing (hτ0 : ∀ f, constantCoeff 
       obtain ⟨m, hm⟩ := Nat.exists_eq_add_of_le hle
       have : x⁻¹ * ((π ^ c') ^ d.degree * coeff d (τ x)) =
           π ^ N / x * π ^ m * (π ^ (c * d.degree) * coeff d (τ x)) := by
-        rw [← pow_mul, mul_comm d.degree c', hm]
+        rw [← pow_mul, hm]
         field_simp
         ring
       rw [this]
