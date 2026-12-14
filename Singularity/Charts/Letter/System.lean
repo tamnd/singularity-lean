@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Charts.Letter.System.Bound
 import Singularity.Charts.Letter.System.ClassOver
 import Singularity.Charts.Letter.System.ConnectedNilpotent
+import Singularity.Charts.Letter.System.Families
 import Singularity.Charts.Letter.System.FixingPair
 import Singularity.Charts.Letter.System.FlatFact
 import Singularity.Charts.Letter.System.Grade
@@ -26,6 +27,9 @@ Block B3.2b of round R1 of Statement C (issue #1435): the move system on the poi
   residually over `k`, and the residue field of a point over `k`.
 * `Singularity.Charts.Letter.System.ConnectedNilpotent`: item T-4, the connected subgroups of the
   equivariant permutations for the coefficient action are nilpotent.
+* `Singularity.Charts.Letter.System.Families`: item 2b-8, the statement
+  `ExistsSystemOfFamilies` and its proof, the move system of the classes over `k` attached to
+  Gauss families.
 * `Singularity.Charts.Letter.System.FixingPair`: item T-3, part b, the pairs of an equivariant
   permutation and an automorphism fixing the base point and a set of values, the power and
   commutator step, and the step that adds one value to the fixed set.
