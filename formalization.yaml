@@ -115662,6 +115662,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18b). For a monomial b whose chart ideal is spanned by a finite set F and an element of positive seminorm in the chart ideal, some j in F has largest seminorm, that seminorm is positive and equals the absolute value of j, and both j over b and b over j lie in the chart ring. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.normalizedBlowup_subset_chartRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18b). For a subring R0 of the ring of a regular local chart, a finite subset F of R0 with t over b in the chart ring for every t in F, and b over j in the chart ring, the normalized blowup chart ring of j lies in the chart ring, which is regular and hence integrally closed. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.exists_centre_of_normalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18b). For a seminorm w that is multiplicative and ultrametric on an integrally closed ring O containing the local subring R0, at most one on R0 and below one on its maximal ideal, and a generator j of largest positive w, the localization z of the normalized blowup chart ring of j at the prime where w is below one is a local ring of the normalized blowup on which w is at most one and below one on the maximal ideal. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.exists_pow_mul_mem_of_mem_normalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18b). If a subring R0 is integrally closed in the field, every element of the normalized blowup chart ring of j lies in R0 after multiplication by a power of j. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
       kind: theorem
       status: proved
