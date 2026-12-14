@@ -28,8 +28,8 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
   block B3.0.
 * `Singularity.Charts.Letter.ActionData`: letters and additive action data of isometric
   families, block B3.0.
-* `Singularity.Charts.Letter.Lipschitz`: Hensel solutions and Henselian functions are Lipschitz in
-  the point, block B3.5.
+* `Singularity.Charts.Letter.Lipschitz`: Hensel solutions, Henselian functions and Henselian point
+  actions are Lipschitz in the point, and the actions are equivariant, block B3.5.
 * `Singularity.Charts.Letter.System`: the move system on the points over a field, block B3.2b.
 * `Singularity.Charts.Letter.Equivariant`: the equivariant flow letter, block B3.5b.
 -/

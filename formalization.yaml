@@ -125823,3 +125823,35 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): Henselian functions are 1-Lipschitz in the admissible point, `HenselFun.IsHenselFun.absVal_sub_le` in Singularity/Charts/Letter/Lipschitz/Solution.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isAdmissiblePoint_evalPt_of_isPt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): at a point P over k and a tuple s of the closed unit polydisc, the evaluation point of the unit ball polynomial ring is admissible for the ideal of small constants, `Letter.isAdmissiblePoint_evalPt_of_isPt` in Singularity/Charts/Letter/Lipschitz/Action.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_eq_one_of_isHenselFun
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): the Henselian factor of a Henselian point action has absolute value 1 at the evaluation point of a point, `Letter.absVal_eq_one_of_isHenselFun` in Singularity/Charts/Letter/Lipschitz/Action.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.HenselianPointAction.isPt_act
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): a Henselian point action sends a point and a tuple of the closed unit polydisc to a point, `Letter.HenselianPointAction.isPt_act` in Singularity/Charts/Letter/Lipschitz/Action.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.HenselianPointAction.isAutEquivariant
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): a Henselian point action commutes with the isometric k-automorphisms of the Hahn field, since Henselian functions commute with isometries, `Letter.HenselianPointAction.isAutEquivariant` in Singularity/Charts/Letter/Lipschitz/Action.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isPt_of_absVal_sub_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): a k-embedding relatively θ-close to a point, with θ < 1, is a point, `Letter.isPt_of_absVal_sub_le` in Singularity/Charts/Letter/Lipschitz/Action.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_evalPt_sub_evalPt_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): if Q is relatively θ-close to the point P and s'' is θ-close to s, with θ ≤ 1, then the two evaluation points are θ-close on every polynomial, `Letter.absVal_evalPt_sub_evalPt_le` in Singularity/Charts/Letter/Lipschitz/Action.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.HenselianPointAction.isLipschitzWith
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): a Henselian point action is θ-Lipschitz for every 0 ≤ θ < 1, since Henselian functions are 1-Lipschitz in the point, `Letter.HenselianPointAction.isLipschitzWith` in Singularity/Charts/Letter/Lipschitz/Action.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.HenselianPointAction.isAutEquivariant_and_isLipschitzWith
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): a Henselian point action is equivariant and θ-Lipschitz for every 0 ≤ θ < 1, `Letter.HenselianPointAction.isAutEquivariant_and_isLipschitzWith` in Singularity/Charts/Letter/Lipschitz/Action.lean. Axioms: propext, Classical.choice, Quot.sound.'
