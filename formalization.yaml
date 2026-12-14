@@ -120675,6 +120675,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item B5 adapter 7, route Θ). A bounded power series expansion of the chart tower is a Laurent expansion, with the coefficients extended by 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.corank_lt_of_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b, route Θ). Let Q be a k-embedding of L that agrees on L ∩ H(C, a) with a chart tower with expansions over the inclusion at a Gauss tuple s of common radius t ≤ ρ over L(a), with -log t outside the rational span of the values of L(a). If the tower raises the absolute value of an element of the ring of the chart, then cork Q(L) < cork L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.exists_corank_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b, route Θ). For an expanding chart tower with expansions over a finitely generated L there is ρ′ in (1, ρ) such that every k-embedding of L that agrees on L ∩ H(C, a) with the tower at a Gauss tuple of common radius t in (ρ′, ρ] over L(a), with -log t outside the rational span of the values of L(a), lowers the corank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.exists_corank_lt_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ4-b, route Θ). The push form of exists_corank_lt: the parameter is s′/u for a Gauss tuple (u, s′) of radii (r, 1, ..., 1) over L(a) with ρ′ < 1/r ≤ ρ and -log r outside the rational span of the values of L(a). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.jacobianDet
       kind: definition
       status: proved
