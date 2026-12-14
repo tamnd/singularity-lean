@@ -13,7 +13,7 @@ Statement P (issue #1432), items PC.7f and PC.7g, the hand-off between the radii
 ## Main definitions
 
 * `Singularity.LinkFrame.CubeFrame.DirectionData.PushVisibleAt`: what the descent reads from the radii step at the Gauss extension `η′` of `w` with radii `ρ′` on a cube frame `C′`, for a ball `qb` with coordinates `x`, a boundary generator `π₀` and an exponent `a`. It has five groups of clauses.
-  - (W1) the rescaling monomial `u`, a ball denominator `h₀` of `qb` at the centre, and `h = π₀^a`.
+  - (W1) the rescaling monomial `u`, a ball denominator `h₀` of `qb` at the centre, the bound of `a` against `h₀`, and `h = π₀^a`.
   - (W2) the norm of the rescaled ball at `η′` is the value `v₁` of the pushed point.
   - (W3) a monomial chart of `v₁` with monomial denominators over the centre, kept by the rescaled ball and by the flows of the chain off the new variables.
   - (W4) (3b) for every direction and (3c) on the visible set `F`, the shapes `Singularity.Charts.ValuedField.IsPushCarried` and `IsPushVisible`.
@@ -25,7 +25,7 @@ The ball `qb`, its coordinates `x` and the set `mult` of its multiplicative coor
 
 ## An example
 
-With no new variables (`s = 0`), no directions and the empty ball (`σX` empty, so `qb` is the constant embedding), take `u = h₀ = 1` and `a = 0`. Then (W1) holds with `n₀ = 0`, `p = κ(ϖ)`, (W4) and (W5) range over the empty set, and the rest says that `v₁` is `η′` on `R0` and that `Cc` is a monomial chart of `v₁` over `R0` in which `κ(ϖ)` is a monomial dividing `∏ z_i` and whose ring the flows of the chain keep. No clause involves the characteristic, so characteristic `2` is allowed.
+With no new variables (`s = 0`), no directions and the empty ball (`σX` empty, so `qb` is the constant embedding), take `u = h₀ = 1` and `a = Σ_{v ∈ S} ⌈N_v⌉ + 2`. Then (W1) holds with `n₀ = c₀ = 0` (`h = π₀^a` divides a power of `p = κ(ϖ)` since `ϖ` is in the radical of the cube boundary, which lies in `(π₀)`), (W4) and (W5) range over the empty set, and the rest says that `v₁` is `η′` on `R0` and that `Cc` is a monomial chart of `v₁` over `R0` in which `κ(ϖ)` is a monomial dividing `∏ z_i` and whose ring the flows of the chain keep. No clause involves the characteristic, so characteristic `2` is allowed.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -45,7 +45,7 @@ variable {k : Type u} [Field k] {A : LinkFrame.{u} k} {S : Finset Patching.Var}
   {hρ : ∀ v ∈ S, -v.bound ≤ ρ v ∧ ρ v < 0}
 
 /-- The hand-off from the radii at the pushed point to the descent, at the Gauss extension `η′ = C'.gaussExtOf w ρ'` of `w` on the cube frame `C'`, with centre ring `R0`, boundary section `p = κ(ϖ) ∏ t_{ν i}` and rescaled translations `β l = α'_l(t_{ν(ℓ(l))} X)`, for the ball `qb` with coordinates `x` and multiplicative coordinates `mult`, the generator `π₀` of the boundary at the centre and the exponent `a`, with `h = π₀^a`.
-* (W1) `u` is a monomial in the new coordinates; `h₀ ∈ R0` is a nonzero boundary section of `p` that divides a power of `κ(ϖ)`, with `h₀ / x_i ∈ R0` for the multiplicative coordinates and `h₀^|d| coeff_d (qb f) ∈ R0` for `f ∈ R0`; and `h ∈ R0` is a nonzero boundary section of `p`.
+* (W1) `u` is a monomial in the new coordinates; `h₀ ∈ R0` is a nonzero boundary section of `p` that divides a power of `κ(ϖ)`, with `h₀ / x_i ∈ R0` for the multiplicative coordinates and `h₀^|d| coeff_d (qb f) ∈ R0` for `f ∈ R0`; some `c₀` has `(π₀ ∏_{v ∈ S} t_v)^c₀ ∈ h₀ R0` and `c₀ (1 + Σ_{v ∈ S} ⌈N_v⌉) + Σ_{v ∈ S} ⌈N_v⌉ + 2 ≤ a`, so `a` is large against `h₀`; and `h ∈ R0` is a nonzero boundary section of `p`.
 * (W2) `wη` reads the seminorm of `η′` on the image of the stalk, and `v₁ f = sup_d wη(coeff_d (qb f)(u X))` for `f ∈ R0`.
 * (W3) `Cc` is a monomial chart of `v₁` with monomial denominators over `R0`, `p` is a monomial of `Cc` with `p / ∏ z_i` in its ring, and the rescaled ball and the flows of the chain of `C'` off the new variables keep its ring.
 * (W4) every `β l` satisfies (3b) at `Cc`, and every `β l`, `l ∈ F`, satisfies (3c).
@@ -66,6 +66,8 @@ def DirectionData.PushVisibleAt (D : C.DirectionData w ρ hρ) {s : ℕ}
   let p := κϖ * ∏ i, C'.coordFn (ν i)
   let β := fun l => (PowerSeries.rescale (C'.coordFn (ν (ℓ l)))).comp (α' l)
   let h := π₀ ^ a
+  let T := Finset.univ.filter (fun v : S' => (v : Patching.Var) ∈ S)
+  let N := ∑ v ∈ T, ⌈(v : Patching.Var).bound⌉₊
   ∃ (u h₀ : C'.frame.X.functionField) (n₀ : ℕ) (wη : C'.frame.X.functionField → ℝ≥0)
     (v₁ : AbsValue k C'.frame.X.functionField) (Cc : Chart k C'.frame.X.functionField),
     -- (W1)
@@ -73,6 +75,7 @@ def DirectionData.PushVisibleAt (D : C.DirectionData w ρ hρ) {s : ℕ}
     h₀ ≠ 0 ∧ IsBoundarySection R0 p h₀ ∧ (∀ i, mult i → h₀ / x i ∈ R0) ∧
     (∀ f ∈ R0, ∀ d, h₀ ^ d.degree * MvPowerSeries.coeff d (qb f) ∈ R0) ∧
     (∃ g ∈ R0, κϖ ^ n₀ = h₀ * g) ∧
+    (∃ c₀ : ℕ, (∃ g ∈ R0, (π₀ * ∏ v ∈ T, C'.coordFn v) ^ c₀ = h₀ * g) ∧ c₀ * (1 + N) + N + 2 ≤ a) ∧
     h ≠ 0 ∧ IsBoundarySection R0 p h ∧
     -- (W2)
     (∀ b : C'.frame.X.presheaf.stalk η'.centre, wη (algebraMap _ _ b) = Real.toNNReal (η'.seminorm b)) ∧

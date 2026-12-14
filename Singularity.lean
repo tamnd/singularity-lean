@@ -91,6 +91,7 @@ import Singularity.Frames.DirectionConclusion
 import Singularity.Frames.PushDirection
 import Singularity.Charts.ValuedFieldPush
 import Singularity.Frames.PushVisible
+import Singularity.Frames.PushBallFrame
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
 import Singularity.Frames.CubeCells
