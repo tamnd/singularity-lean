@@ -1,0 +1,4 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/t9.py
+m [[4, 1, 0], [1, 4, 0], [3, 0, 2]] pclosed True e=2
+m [[2, 0, 3], [0, 4, 3], [0, 2, 4]] pclosed True e=2
+[time 0 s]

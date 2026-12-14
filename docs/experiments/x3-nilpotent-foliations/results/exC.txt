@@ -1,0 +1,55 @@
+##### E5 note 02 defect example lifted to dim 4: D=d1, arc z1=t, z2=t+..., z3,z4 random
+=== E5a D=d1, p=5, p-closed=True
+ R0: iota=(0,0) jordan=None nu(m)=1 nu(D m)=0 nu(z)=['1', '1', '2', '2'] D=[1, 0, 0, 0]
+##### E5b nilpotent defect variant: J4 along a Gamma=Z arc with nu(z1)=1, nu(z2)=nu(z3)=nu(z4)=2
+=== E5b J4, arcZ, p=5, p-closed=True
+ R0: iota=(1,('>=', 6)) jordan=(4,) nu(m)=1 nu(D m)=2 nu(z)=['1', '2', '2', '2'] D=[u1, u2, u3, 0]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z1 residues={'z2': 0, 'z3': 0, 'z4': 0} a=0
+ R1: iota=(1,('>=', 6)) jordan=(3, 1) nu(m)=1 nu(D m)=1 nu(z)=['1', '1', '1', '1'] D=[u0*u1, u2 + -u1^2, u3 + -u1*u2, -u1*u3]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z1 residues={'z2': 3, 'z3': 3, 'z4': 2} a=0
+ R2: iota=(0,0) jordan=None nu(m)=1 nu(D m)=0 nu(z)=['1', '1', '1', '1'] [D has 17 terms]
+##### E6 dicritical example D6 = z3(z1d1+z2d2)+z1d4, centre V(z1,z2)
+=== E6a nu(z1)<nu(z2), p=5, p-closed=True
+ R0: iota=(1,4) jordan=(2, 1, 1) nu(m)=1 nu(D m)=1 nu(z)=['1', '9/5', '14/5', '19/5'] D=[u0*u2, u1*u2, 0, u0]
+   blowup centre=['z1', 'z2'] chart=z1 residues={'z2': 0} a=1
+ R1: iota=(0,0) jordan=None nu(m)=4/5 nu(D m)=0 nu(z)=['1', '4/5', '14/5', '19/5'] D=[u2, 0, 0, 1]
+=== E6b nu(z1)>nu(z2), p=5, p-closed=True
+ R0: iota=(1,4) jordan=(2, 1, 1) nu(m)=1 nu(D m)=9/5 nu(z)=['9/5', '1', '14/5', '19/5'] D=[u0*u2, u1*u2, 0, u0]
+   blowup centre=['z1', 'z2'] chart=z2 residues={'z1': 0} a=1
+ R1: iota=(1,('>=', 6)) jordan=(2, 2) nu(m)=4/5 nu(D m)=4/5 nu(z)=['4/5', '1', '14/5', '19/5'] D=[0, u2, 0, u0]
+##### E7 J4 with non-invariant centre V(z1,z2,z3) (a curve)
+=== E7 J4 curve centre, nuA2, p=5, p-closed=True
+ R0: iota=(1,('>=', 6)) jordan=(4,) nu(m)=1 nu(D m)=9/5 nu(z)=['1', '9/5', '14/5', '19/5'] D=[u1, u2, u3, 0]
+   blowup centre=['z1', 'z2', 'z3'] chart=z1 residues={'z2': 0, 'z3': 0} a=-1
+ R1: iota=(1,5) jordan=(2, 1, 1) nu(m)=4/5 nu(D m)=13/5 nu(z)=['1', '4/5', '9/5', '19/5'] D=[u0^2*u1, u0*u2 + -u0*u1^2, u3 + -u0*u1*u2, 0]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z2 residues={'z1': 0, 'z3': 0, 'z4': 0} a=0
+ R2: iota=(1,('>=', 6)) jordan=(2, 1, 1) nu(m)=1/5 nu(D m)=2 nu(z)=['1/5', '4/5', '1', '3'] D=[-u0^2*u1*u2 + 2*u0^2*u1^2, u0*u1^2*u2 + -u0*u1^3, u3 + -u0*u1*u2^2, -u0*u1*u2*u3 + u0*u1^2*u3]
+##### E8 cusp field in dim 4
+=== E8 cusp 2z2d1+3z1^2d2, nuA2, p=5, p-closed=True
+ R0: iota=(1,('>=', 6)) jordan=(2, 1, 1) nu(m)=1 nu(D m)=9/5 nu(z)=['1', '9/5', '14/5', '19/5'] D=[2*u1, -2*u0^2, 0, 0]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z1 residues={'z2': 0, 'z3': 0, 'z4': 0} a=0
+ R1: iota=(1,('>=', 6)) jordan=(2, 1, 1) nu(m)=4/5 nu(D m)=1 nu(z)=['1', '4/5', '9/5', '14/5'] D=[2*u0*u1, -2*u0 + -2*u1^2, -2*u1*u2, -2*u1*u3]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z2 residues={'z1': 0, 'z3': 0, 'z4': 0} a=0
+ R2: iota=(2,('>=', 6)) jordan=None nu(m)=1/5 nu(D m)=2/5 nu(z)=['1/5', '4/5', '1', '2'] D=[-u0*u1 + 2*u0^2, -2*u1^2 + -2*u0*u1, 2*u0*u2, 2*u0*u3]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z1 residues={'z2': 0, 'z3': 0, 'z4': 0} a=1
+ R3: iota=(1,0) jordan=None nu(m)=1/5 nu(D m)=1/5 nu(z)=['1/5', '3/5', '4/5', '9/5'] D=[2*u0 + -u0*u1, u1 + -u1^2, u1*u2, u1*u3]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z1 residues={'z2': 0, 'z3': 0, 'z4': 0} a=0
+ R4: iota=(1,0) jordan=None nu(m)=1/5 nu(D m)=1/5 nu(z)=['1/5', '2/5', '3/5', '8/5'] D=[2*u0 + -u0^2*u1, -u1, -2*u2 + 2*u0*u1*u2, -2*u3 + 2*u0*u1*u3]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z1 residues={'z2': 0, 'z3': 0, 'z4': 0} a=0
+ R5: iota=(1,0) jordan=None nu(m)=1/5 nu(D m)=1/5 nu(z)=['1/5', '1/5', '2/5', '7/5'] D=[2*u0 + -u0^3*u1, 2*u1 + u0^2*u1^2, u2 + -2*u0^2*u1*u2, u3 + -2*u0^2*u1*u3]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z1 residues={'z2': 2, 'z3': 0, 'z4': 0} a=0
+ R6: iota=(1,0) jordan=None nu(m)=1/5 nu(D m)=1/5 nu(z)=['1/5', '29/5', '1/5', '6/5'] [D has 12 terms]
+=== E8 cusp 2z2d1+3z1^2d2, nuA2, p=7, p-closed=True
+ R0: iota=(1,2) jordan=(2, 1, 1) nu(m)=1 nu(D m)=13/7 nu(z)=['1', '13/7', '20/7', '27/7'] D=[2*u1, 3*u0^2, 0, 0]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z1 residues={'z2': 0, 'z3': 0, 'z4': 0} a=0
+ R1: iota=(1,3) jordan=(2, 1, 1) nu(m)=6/7 nu(D m)=1 nu(z)=['1', '6/7', '13/7', '20/7'] D=[2*u0*u1, 3*u0 + -2*u1^2, -2*u1*u2, -2*u1*u3]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z2 residues={'z1': 0, 'z3': 0, 'z4': 0} a=0
+ R2: iota=(2,('>=', 6)) jordan=None nu(m)=1/7 nu(D m)=2/7 nu(z)=['1/7', '6/7', '1', '2'] D=[-3*u0*u1 + -3*u0^2, -2*u1^2 + 3*u0*u1, -3*u0*u2, -3*u0*u3]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z1 residues={'z2': 0, 'z3': 0, 'z4': 0} a=1
+ R3: iota=(1,0) jordan=None nu(m)=1/7 nu(D m)=1/7 nu(z)=['1/7', '5/7', '6/7', '13/7'] D=[-3*u0 + -3*u0*u1, -u1 + u1^2, 3*u1*u2, 3*u1*u3]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z1 residues={'z2': 0, 'z3': 0, 'z4': 0} a=0
+ R4: iota=(1,0) jordan=None nu(m)=1/7 nu(D m)=1/7 nu(z)=['1/7', '4/7', '5/7', '12/7'] D=[-3*u0 + -3*u0^2*u1, 2*u1 + -3*u0*u1^2, 3*u2 + -u0*u1*u2, 3*u3 + -u0*u1*u3]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z1 residues={'z2': 0, 'z3': 0, 'z4': 0} a=0
+ R5: iota=(1,0) jordan=None nu(m)=1/7 nu(D m)=1/7 nu(z)=['1/7', '3/7', '4/7', '11/7'] D=[-3*u0 + -3*u0^3*u1, -2*u1, -u2 + 2*u0^2*u1*u2, -u3 + 2*u0^2*u1*u3]
+   blowup centre=['z1', 'z2', 'z3', 'z4'] chart=z1 residues={'z2': 0, 'z3': 0, 'z4': 0} a=0
+ R6: iota=(1,0) jordan=None nu(m)=1/7 nu(D m)=1/7 nu(z)=['1/7', '2/7', '3/7', '10/7'] D=[-3*u0 + -3*u0^4*u1, u1 + 3*u0^3*u1^2, 2*u2 + -2*u0^3*u1*u2, 2*u3 + -2*u0^3*u1*u3]

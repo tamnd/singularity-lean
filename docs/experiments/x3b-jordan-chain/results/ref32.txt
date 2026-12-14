@@ -1,0 +1,6 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/ref32.py 5 300 11
+p 5 branches 62810 bad 38 bad but not predicted 0 predicted but not bad 0
+[time 38 s]
+$ python3 -I docs/experiments/x3b-jordan-chain/ref32.py 7 100 12
+p 7 branches 28980 bad 9 bad but not predicted 0 predicted but not bad 0
+[time 18 s]

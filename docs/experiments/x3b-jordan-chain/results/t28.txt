@@ -1,0 +1,11 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/t28.py
+p 5 nilpotent ties 8 mismatches with closed form 0
+p 7 nilpotent ties 18 mismatches with closed form 0
+p 11 nilpotent ties 40 mismatches with closed form 0
+p 13 nilpotent ties 24 mismatches with closed form 0
+p 17 nilpotent ties 32 mismatches with closed form 0
+p 19 nilpotent ties 36 mismatches with closed form 0
+p 23 nilpotent ties 88 mismatches with closed form 0
+p 29 nilpotent ties 112 mismatches with closed form 0
+p 31 nilpotent ties 60 mismatches with closed form 0
+[time 74 s]

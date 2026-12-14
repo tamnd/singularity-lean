@@ -1,0 +1,369 @@
+name: trust
+
+# Replay each declaration of the two packages in the Lean kernel, in a fresh environment, with leanchecker of the toolchain. The replay covers the imports too: Mathlib, and for the base package the modules of resolutionorg/hironaka that it imports. leanchecker uses the kernel of Lean itself, so it finds an environment that a tactic or a metaprogram has changed, but it is not an independent kernel.
+#
+# The job lean4lean checks each declaration of the package Singularity again with lean4lean, a type checker for Lean written in Lean. It checks the declarations of each module and takes the imports of the module as correct, so it does not check Mathlib again. Each module gets its own lean4lean process, and the modules are split into 4 parts that run on 4 runners. lean4lean follows the design of the C++ kernel, so it is a second implementation but not an independent design. This is check Q3 of spec 14.
+#
+# The job nanoda exports the declarations of the package Singularity with leanexport, together with all the declarations that they use, Mathlib included. nanoda, a type checker for Lean written in Rust, then checks the export. nanoda is built from a pinned commit of ammkrn/nanoda_lib. It runs with 1 thread, because with 4 threads it needs more memory than the runner has. This is also check Q3.
+#
+# The job nanoda-base does the same for the package SingularityBase. It exports the declarations of the modules of SingularityBase, together with all the declarations that they use: the theorems of resolutionorg/hironaka, the declarations of Singularity and Mathlib. nanoda then checks the export. This is check Q3 for the base package.
+#
+# The job comparator runs `lake comparator --paranoid` with comparator.json. The challenge comparator/Challenge.lean states the proved theorems again from the files of Singularity/Statements/. The comparator checks that the theorems of the package have the same statements, use only propext, Quot.sound and Classical.choice, and are accepted by the kernel of Lean and by the checkers that the toolchain bundles: leanchecker-paranoid, lean4lean, nanoda, con-leche and con-ron. The comparator builds and exports the code in a bwrap sandbox. This is check Q4 of spec 14, and the second part of Q3. The job comparator-base runs the same check for the base package, with base/comparator.json, also in the sandbox. It copies the sources of Singularity into base/.lake, because the sandbox lets the comparator see and write only the directory base.
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trust-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  core:
+    name: leanchecker --fresh Singularity
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: get the Mathlib cache
+        run: lake exe cache get
+      # The library SingularityArchive imports the umbrella Singularity.lean, so this builds the main line and the archive. The default target builds only the main line.
+      - name: build
+        run: lake build SingularityArchive
+      - name: replay
+        run: |
+          start=$(date +%s)
+          lake env leanchecker --fresh Singularity
+          echo "the replay took $(( $(date +%s) - start )) s"
+
+  base:
+    name: leanchecker --fresh SingularityBase
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: base
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: get the Mathlib cache
+        run: lake exe cache get
+      - name: read the pin of the base
+        id: pin
+        run: |
+          rev=$(grep -A3 'name = "hironaka"' lakefile.toml | sed -n 's/^rev = "\(.*\)"/\1/p')
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+          mods=$(grep -h '^import Hironaka' SingularityBase/*.lean | sort -u | sha256sum | cut -c1-16)
+          echo "mods=$mods" >> "$GITHUB_OUTPUT"
+      - name: restore the build of the base
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: base/.lake/packages/hironaka/.lake/build
+          key: hironaka-${{ steps.pin.outputs.rev }}-${{ hashFiles('lean-toolchain') }}-${{ steps.pin.outputs.mods }}
+          restore-keys: hironaka-${{ steps.pin.outputs.rev }}-${{ hashFiles('lean-toolchain') }}
+      - name: build
+        run: |
+          mapfile -t mods < <(grep -h '^import Hironaka' SingularityBase/*.lean | sed 's/^import //' | sort -u)
+          lake build "${mods[@]}"
+          lake build SingularityBase
+      - name: replay
+        run: |
+          start=$(date +%s)
+          lake env leanchecker --fresh SingularityBase
+          echo "the replay took $(( $(date +%s) - start )) s"
+
+  lean4lean:
+    name: lean4lean on the modules of Singularity (part ${{ matrix.part }} of 4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    # lean4lean needs 20 to 60 seconds and 2 to 6 GB of memory for most modules, because it loads the imports of the module. A few modules with proofs by decide +kernel need more time. The package has more than 1200 modules. So the check runs in 4 parts. Each part builds the package and checks each fourth module of the sorted list.
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    env:
+      L4L_PARTS: 4
+      # The number of lean4lean processes that run at the same time.
+      L4L_JOBS: 3
+      # Modules that lean4lean checks alone, after the other modules of the part, because they need much memory. lean4lean needs about 64 minutes and 15 GB of memory for GermW5Rises, because of the 4 proofs by decide +kernel of checkN₄.
+      L4L_ALONE: Singularity.Invariant.GermW5Rises
+      # The last commit of lean4lean on the toolchain v4.35.0 of this package.
+      LEAN4LEAN_REV: b3ad4b39d94526395d2f39682208c7bd6fb0c1f3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: get the Mathlib cache
+        run: lake exe cache get
+      # The library SingularityArchive imports the umbrella Singularity.lean, so this builds the main line and the archive. The default target builds only the main line.
+      - name: build
+        run: lake build SingularityArchive
+      - name: build lean4lean
+        run: |
+          git clone -q https://github.com/digama0/lean4lean "$RUNNER_TEMP/lean4lean"
+          git -C "$RUNNER_TEMP/lean4lean" checkout -q "$LEAN4LEAN_REV"
+          cd "$RUNNER_TEMP/lean4lean"
+          # lean4lean checks each module whose name starts with the argument. With the argument Singularity it checks all the modules of the package in one process, and that process needs more memory than the runner has. This change makes lean4lean check only the module with the exact name. The kernel checks do not change.
+          sed -i 's/if target.isPrefixOf m then/if target == m then/' Main.lean
+          grep -q 'if target == m then' Main.lean
+          lake build lean4lean
+      - name: check
+        run: |
+          start=$(date +%s)
+          # The modules of the archive keep their names, but their files are in Archive/Singularity.
+          (echo Singularity; find Singularity -name '*.lean'; cd Archive && find Singularity -name '*.lean') | sed 's/\.lean$//; s#/#.#g' | sort | awk -v n="$L4L_PARTS" -v k="${{ matrix.part }}" 'NR % n == k' > "$RUNNER_TEMP/modules.txt"
+          echo "$L4L_ALONE" | tr ' ' '\n' | grep . > "$RUNNER_TEMP/alone.txt"
+          grep -vxF -f "$RUNNER_TEMP/alone.txt" "$RUNNER_TEMP/modules.txt" > "$RUNNER_TEMP/shared.txt" || true
+          grep -xF -f "$RUNNER_TEMP/alone.txt" "$RUNNER_TEMP/modules.txt" > "$RUNNER_TEMP/single.txt" || true
+          : > "$RUNNER_TEMP/failed.txt"
+          LEAN_PATH=$(lake env printenv LEAN_PATH)
+          export LEAN_PATH
+          # The single quotes are on purpose: the shell of each process expands RUNNER_TEMP.
+          # shellcheck disable=SC2016
+          xargs -P "$L4L_JOBS" -I{} sh -c '"$RUNNER_TEMP/lean4lean/.lake/build/bin/lean4lean" {} > "$RUNNER_TEMP/l4l-{}.log" 2>&1 || echo {} >> "$RUNNER_TEMP/failed.txt"' < "$RUNNER_TEMP/shared.txt"
+          # shellcheck disable=SC2016
+          xargs -P 1 -I{} sh -c '"$RUNNER_TEMP/lean4lean/.lake/build/bin/lean4lean" {} > "$RUNNER_TEMP/l4l-{}.log" 2>&1 || echo {} >> "$RUNNER_TEMP/failed.txt"' < "$RUNNER_TEMP/single.txt"
+          echo "lean4lean checked $(grep -h '^checked' "$RUNNER_TEMP"/l4l-*.log | awk '{s += $2} END {print s}') declarations in $(wc -l < "$RUNNER_TEMP/modules.txt") modules"
+          echo "the check took $(( $(date +%s) - start )) s"
+          if [ -s "$RUNNER_TEMP/failed.txt" ]; then
+            while read -r m; do echo "== $m"; cat "$RUNNER_TEMP/l4l-$m.log"; done < "$RUNNER_TEMP/failed.txt"
+            echo "lean4lean failed on $(wc -l < "$RUNNER_TEMP/failed.txt") modules"
+            exit 1
+          fi
+
+  nanoda:
+    name: nanoda on the export of Singularity
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      # The head of the branch master of ammkrn/nanoda_lib on 2026-11-24, a merge of 2026-11-07. The toolchain v4.35.0 bundles the older commit 3a2407216ee84a75f9e1aead6803d0578be06ae7.
+      NANODA_REV: 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: get the Mathlib cache
+        run: lake exe cache get
+      # The library SingularityArchive imports the umbrella Singularity.lean, so this builds the main line and the archive. The default target builds only the main line.
+      - name: build
+        run: lake build SingularityArchive
+      - name: build nanoda
+        run: |
+          git clone -q https://github.com/ammkrn/nanoda_lib "$RUNNER_TEMP/nanoda_lib"
+          git -C "$RUNNER_TEMP/nanoda_lib" checkout -q "$NANODA_REV"
+          cd "$RUNNER_TEMP/nanoda_lib"
+          cargo build --release --locked
+      - name: export
+        run: |
+          start=$(date +%s)
+          lake env lean --run scripts/Decls.lean Singularity > "$RUNNER_TEMP/decls.txt"
+          mapfile -t decls < "$RUNNER_TEMP/decls.txt"
+          lake env leanexport Singularity -- "${decls[@]}" > "$RUNNER_TEMP/export.ndjson"
+          echo "the export has $(wc -l < "$RUNNER_TEMP/export.ndjson") lines and $(du -h "$RUNNER_TEMP/export.ndjson" | cut -f1)"
+          echo "the export took $(( $(date +%s) - start )) s"
+      # With 4 threads nanoda needs about 27 GB of memory for this export, and the runner has 16 GB. With 1 thread it needs about 8.5 GB. The check is the same with 1 thread, but it takes longer.
+      - name: check
+        run: |
+          cat > "$RUNNER_TEMP/nanoda.json" <<EOF
+          {
+            "export_file_path": "$RUNNER_TEMP/export.ndjson",
+            "use_stdin": false,
+            "num_threads": 1,
+            "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+            "unpermitted_axiom_hard_error": true,
+            "nat_extension": true,
+            "string_extension": true,
+            "print_axioms": true,
+            "pp_to_stdout": true,
+            "print_success_message": true
+          }
+          EOF
+          start=$(date +%s)
+          "$RUNNER_TEMP/nanoda_lib/target/release/nanoda_bin" "$RUNNER_TEMP/nanoda.json"
+          echo "the check took $(( $(date +%s) - start )) s"
+
+  nanoda-base:
+    name: nanoda on the export of SingularityBase
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: base
+    env:
+      # The same commit as in the job nanoda.
+      NANODA_REV: 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: get the Mathlib cache
+        run: lake exe cache get
+      - name: read the pin of the base
+        id: pin
+        run: |
+          rev=$(grep -A3 'name = "hironaka"' lakefile.toml | sed -n 's/^rev = "\(.*\)"/\1/p')
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+          mods=$(grep -h '^import Hironaka' SingularityBase/*.lean | sort -u | sha256sum | cut -c1-16)
+          echo "mods=$mods" >> "$GITHUB_OUTPUT"
+      - name: restore the build of the base
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: base/.lake/packages/hironaka/.lake/build
+          key: hironaka-${{ steps.pin.outputs.rev }}-${{ hashFiles('lean-toolchain') }}-${{ steps.pin.outputs.mods }}
+          restore-keys: hironaka-${{ steps.pin.outputs.rev }}-${{ hashFiles('lean-toolchain') }}
+      - name: build
+        run: |
+          mapfile -t mods < <(grep -h '^import Hironaka' SingularityBase/*.lean | sed 's/^import //' | sort -u)
+          lake build "${mods[@]}"
+          lake build SingularityBase
+      - name: build nanoda
+        run: |
+          git clone -q https://github.com/ammkrn/nanoda_lib "$RUNNER_TEMP/nanoda_lib"
+          git -C "$RUNNER_TEMP/nanoda_lib" checkout -q "$NANODA_REV"
+          cd "$RUNNER_TEMP/nanoda_lib"
+          cargo build --release --locked
+      - name: export
+        run: |
+          start=$(date +%s)
+          lake env lean --run ../scripts/Decls.lean SingularityBase > "$RUNNER_TEMP/decls.txt"
+          mapfile -t decls < "$RUNNER_TEMP/decls.txt"
+          lake env leanexport SingularityBase -- "${decls[@]}" > "$RUNNER_TEMP/export.ndjson"
+          echo "the export has $(wc -l < "$RUNNER_TEMP/export.ndjson") lines and $(du -h "$RUNNER_TEMP/export.ndjson" | cut -f1)"
+          echo "the export took $(( $(date +%s) - start )) s"
+      - name: check
+        run: |
+          cat > "$RUNNER_TEMP/nanoda.json" <<EOF
+          {
+            "export_file_path": "$RUNNER_TEMP/export.ndjson",
+            "use_stdin": false,
+            "num_threads": 4,
+            "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+            "unpermitted_axiom_hard_error": true,
+            "nat_extension": true,
+            "string_extension": true,
+            "print_axioms": true,
+            "pp_to_stdout": true,
+            "print_success_message": true
+          }
+          EOF
+          start=$(date +%s)
+          "$RUNNER_TEMP/nanoda_lib/target/release/nanoda_bin" "$RUNNER_TEMP/nanoda.json"
+          echo "the check took $(( $(date +%s) - start )) s"
+
+  comparator:
+    name: lake comparator --paranoid against Singularity/Statements
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      # The comparator needs bwrap and user namespaces. Ubuntu 24.04 lets AppArmor block user namespaces for programs without a profile, so this step turns that restriction off on the runner.
+      - name: install bubblewrap
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all true
+      # The comparator needs lake-manifest.json, which is in the repository. This step gets the Mathlib cache for the pins of that manifest. The comparator then builds Challenge and Singularity again in its sandbox.
+      - name: get the Mathlib cache
+        run: lake exe cache get
+      - name: compare
+        run: |
+          start=$(date +%s)
+          lake comparator --paranoid
+          echo "the comparator took $(( $(date +%s) - start )) s"
+
+  comparator-base:
+    name: lake comparator --paranoid on SingularityBase
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: base
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: install bubblewrap
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all true
+      # The sandbox of the comparator hides the home directories, binds the project directory base read-only and lets only base/.lake be written. The base package requires Singularity at the path "..", which is outside the sandbox. This step copies the sources of Singularity, with the folder Archive, into base/.lake/singularity-src and changes the path of the require to that directory, so that the comparator builds Singularity in the sandbox too.
+      - name: put Singularity in the sandbox
+        run: |
+          mkdir -p .lake/singularity-src
+          cp -R ../Singularity ../Singularity.lean ../Archive ../lakefile.toml ../lean-toolchain ../comparator .lake/singularity-src/
+          sed -i 's|^path = "\.\."$|path = ".lake/singularity-src"|' lakefile.toml
+          grep -q '^path = ".lake/singularity-src"$' lakefile.toml
+      # The Mathlib cache writes lake-manifest.json, which the comparator needs.
+      - name: get the Mathlib cache
+        run: lake exe cache get
+      - name: read the pin of the base
+        id: pin
+        run: |
+          rev=$(grep -A3 'name = "hironaka"' lakefile.toml | sed -n 's/^rev = "\(.*\)"/\1/p')
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+          mods=$(grep -h '^import Hironaka' SingularityBase/*.lean | sort -u | sha256sum | cut -c1-16)
+          echo "mods=$mods" >> "$GITHUB_OUTPUT"
+      - name: restore the build of the base
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: base/.lake/packages/hironaka/.lake/build
+          key: hironaka-${{ steps.pin.outputs.rev }}-${{ hashFiles('lean-toolchain') }}-${{ steps.pin.outputs.mods }}
+          restore-keys: hironaka-${{ steps.pin.outputs.rev }}-${{ hashFiles('lean-toolchain') }}
+      - name: compare
+        run: |
+          start=$(date +%s)
+          lake comparator --paranoid
+          echo "the comparator took $(( $(date +%s) - start )) s"

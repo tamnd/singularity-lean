@@ -1,0 +1,126 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Frames.Reduction
+import Singularity.Frames.ReductionMain
+import Singularity.Flows.Known.Shift
+import Singularity.MainTheorem.Inputs
+import Singularity.Monomialization.Main.FFinite
+import Singularity.Monomialization.PBasis.DegreeCount
+import Singularity.Reduction.Principalization
+import Singularity.Scheme.RegularLocus
+
+/-!
+# The main theorem, conditional form
+
+This file proves Theorem 22.1.1 of Volume 10: over an F-finite field `k`, Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)` and a positive answer to Question 8.4.3 for `k` and `n` give `OB_n(k)`, resolution of every variety of dimension at most `n` by one blowup along an ideal with the singular locus as support, and the monomial form of `OB_n(k)`. It also proves Steps 1, 3 and 4 of Theorem 22.1.4, the same conclusions over a field finitely generated over a perfect field, through the dimension shifts of Statements M and F. Theorems 22.1.3 and 22.1.4 themselves, over a perfect field with Statements O and X of Part IV in place of Statement M, are in `Singularity.MainTheorem.ConditionalPerfect`, which also uses the answer to Question 25.2.2 (Statement F gives Statement T) and so sits after this file.
+
+The proof follows the book. The positive answer to Question 8.4.3 gives property (R) at every valuative point (`propertyRAtInDim_of_linkInputsOver`), Statement `P_n(k)` and Theorem 11.2.4 give global property (R) (`hasGlobalR_of_hasPropertyRAt_over`), Theorem 12.3.1 gives one blowup with the monomial clause (`GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP`), and Corollaries 8.1.6 and 8.1.7 give the three conclusions.
+
+## Main definitions
+
+* `ResolutionConclusionsOver n k`: conclusions (1), (2) and (3) of Theorem 22.1.1 for `k` and `n`.
+
+## Main results
+
+* `ResolutionConclusionsOver.of_oneBlowupMonomialInDim`: the three conclusions from Theorem 12.3.1 over `k`.
+* `oneBlowupMonomialInDim_of_mainInputsOver`: the hypotheses of Theorem 22.1.1 give the conclusion of Theorem 12.3.1 over `k`.
+* `resolution_charP`: Theorem 22.1.1, which is Theorem 1.6.4.
+* `resolution_of_finiteType_over_perfect_of_monomialization`: Steps 1, 3 and 4 of the proof of Theorem 22.1.4, with Statement `M_{n+r}(F)` as a hypothesis.
+
+## The choices
+
+As in the book, `k` is F-finite of characteristic `p`: Theorem 12.3.1 uses it through Proposition 9.3.5(1).
+
+The theorems have no hypothesis beyond the open hypotheses of the book. The results of Kato that the book cites for Theorem 12.3.1 are proved in characteristic `p`, the only case the volume uses: A.3.2 (`katoChartNear`), Lemma 9.1.8 and A.3.3 ([Kat94, (10.3)], Proposition 9.1.2(c), `katoLogRefinement_of_field`), and A.3.4, that is Theorem 12.1.3 for integral schemes of finite type over an F-finite field (`toricResolutionOfLogRegularCharP`). The singular locus of a variety is closed by `regularLocus_isOpen_of_field` (EGA IV 7.8.3).
+
+A pair `(X, B)` over `k` is a variety `X` over `k` with an ideal sheaf `B` whose support contains the singular locus and has empty interior (Definition 8.1.1).
+-/
+
+open AlgebraicGeometry CategoryTheory
+
+universe u
+
+namespace Singularity
+
+/-- The conclusions of Theorem 22.1.1 for the field `k` and `n`.
+
+1. `OB_n(k)`: every pair `(X, B)` over `k` with `dim X ≤ n` has a strong resolution by one blowup.
+2. Every variety `X` over `k` with `dim X ≤ n` has a resolution `σ : W ⟶ X` in the sense of Definition 8.1.5 that is the blowup along an ideal sheaf `J` with `V(J) = Sing X`, such that `W` is regular, `σ` is an isomorphism over `X ∖ Sing X` and `σ⁻¹(Sing X)` is an snc divisor of `W`.
+3. For every pair `(X, B)` over `k` with `dim X ≤ n` and every ideal sheaf `I` with `V(I) ⊆ B`, there is a strong resolution `σ : W ⟶ X` of `(X, B)` such that `I 𝒪_W` is invertible and is generated at every point of `W` by a monomial in local equations of the components of `σ⁻¹(B)`. -/
+structure ResolutionConclusionsOver (n : ℕ) (k : Type u) [Field k] : Prop where
+  /-- Conclusion (1), `OB_n(k)`. -/
+  oneBlowup : OneBlowupInDim n k
+  /-- Conclusion (2), resolution by one blowup along an ideal with the singular locus as support. -/
+  resolution : ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f],
+    topologicalKrullDim X ≤ n →
+      ∃ (W : Scheme.{u}) (π : W ⟶ X) (J : X.IdealSheafData),
+        (J.support : Set X) = (regularLocus X)ᶜ ∧ IsStrongResolution π J ∧ IsResolution π
+  /-- Conclusion (3), the monomial form of `OB_n(k)`. -/
+  monomial : ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f],
+    topologicalKrullDim X ≤ n → ∀ B : X.IdealSheafData, (regularLocus X)ᶜ ⊆ (B.support : Set X) →
+      interior (B.support : Set X) = ∅ → ∀ I : X.IdealSheafData, (I.support : Set X) ⊆ B.support →
+        ∃ (W : Scheme.{u}) (π : W ⟶ X) (J : X.IdealSheafData), IsStrongResolutionOfPair π J B ∧
+          IsInvertibleInverseImage π I ∧ ∃ E : W.IdealSheafData,
+            (E.support : Set W) = π.base ⁻¹' B.support ∧ IsSncDivisor E ∧
+              ∀ y : W, IsMonomialIn (stalkIdeal E y) (pullbackIdealAt π I y)
+
+/-- The conclusions of Theorem 22.1.1 from the conclusion of Theorem 12.3.1 over `k`. Conclusion (3) is Corollary 8.1.7, conclusion (1) is its case `I = B`, and conclusion (2) is Corollary 8.1.6: conclusion (1) for the pair `(X, Sing X)`, whose boundary is the vanishing ideal of the singular locus. The singular locus is closed (`regularLocus_isOpen_of_field`) and has empty interior because a variety is reduced. -/
+theorem ResolutionConclusionsOver.of_oneBlowupMonomialInDim {n : ℕ} {k : Type u} [Field k]
+    (h : OneBlowupMonomialInDim.{u} n k) : ResolutionConclusionsOver n k where
+  oneBlowup X f _ hX B hB hint :=
+    let ⟨W, π, J, hJ, _⟩ := h.exists_monomialPrincipalization X f hX hB hint (I := B) subset_rfl
+    ⟨W, π, J, hJ⟩
+  resolution X f _ hX := by
+    have : LocallyOfFiniteType f := IsVariety.finiteType
+    have : IsReduced X := IsVariety.reduced (f := f)
+    have := Reduction.isNoetherian_of_isVariety f
+    let Z : TopologicalSpace.Closeds X := ⟨(regularLocus X)ᶜ, (regularLocus_isOpen_of_field X f).isClosed_compl⟩
+    have hB : ((Scheme.IdealSheafData.vanishingIdeal Z).support : Set X) = (regularLocus X)ᶜ := by
+      simp [Z]
+    obtain ⟨W, π, J, hJ, -⟩ := h.exists_monomialPrincipalization X f hX hB.ge
+      (by rw [hB]; exact interior_compl_regularLocus_of_isReduced X) subset_rfl
+    exact ⟨W, π, J, (hJ.support_subset.trans hB.le).antisymm hJ.compl_regularLocus_subset,
+      hJ.isStrongResolution hB, hJ.isResolution hB⟩
+  monomial X f _ hX _ hB hint _ hI := h.exists_monomialPrincipalization X f hX hB hint hI
+
+/-- The hypotheses of Theorem 22.1.1 give the conclusion of Theorem 12.3.1 over `k`. The positive answer to Question 8.4.3 gives property (R) at every valuative point, Statement `P_n(k)` and Theorem 11.2.4 give global property (R) of every link frame over `k` with `n(A) ≤ n`, in particular of the trivial ones, and Theorem 12.3.1, proved in characteristic `p` (`GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP`), gives one blowup. -/
+theorem oneBlowupMonomialInDim_of_mainInputsOver {p n : ℕ} [Fact p.Prime] {k : Type u} [Field k]
+    [CharP k p] (hk : IsFFiniteField k p) (h : MainInputsOver p n k) :
+    OneBlowupMonomialInDim.{u} n k :=
+  GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP hk fun A _ hA =>
+    hasGlobalR_of_hasPropertyRAt_over h.framePatching
+      (propertyRAtInDim_of_linkInputsOver h.chartNearFibre h.chartsOverBoxes h.newFlow
+        h.linkInputs) A hA
+
+/-- **Theorem 1.6.4** of Volume 10 (Theorem 22.1.1) in characteristic `p`. Let `k` be an F-finite field of characteristic `p` and `n ≥ 0`.
+
+Assume the open Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and a positive answer to Question 8.4.3 (a), (b) and (c) for `k` and `n` (together `MainInputsOver p n k`). The results of Kato that the proof uses (A.3.2, A.3.3 and A.3.4) are proved in characteristic `p`, so there is no other hypothesis.
+
+Then conclusions (1), (2) and (3) of Theorem 22.1.1 hold over `k` (`ResolutionConclusionsOver n k`). -/
+theorem resolution_charP {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k] [CharP k p]
+    (hk : IsFFiniteField k p) (h : MainInputsOver p n k) : ResolutionConclusionsOver n k :=
+  .of_oneBlowupMonomialInDim (oneBlowupMonomialInDim_of_mainInputsOver hk h)
+
+/-- Steps 1, 3 and 4 of the proof of Theorem 22.1.4, with Statement `M_{n+r}(F)` given in place of Step 2. Let `F` be a perfect field of characteristic `p` and `k ⊇ F` a field finitely generated over `F` with `trdeg_F k = r` (`hk`, `hr`). Assume Statements `M_{n+r}(F)` and `F_{n+r}(F)` (`hMF`, `hF`), Statements `C_n(k)` and `P_n(k)` (`hC`, `hP`), and a positive answer to Question 8.4.3 for `k` and `n` (`hQa`, `hQb`, `hQc`). Then conclusions (1), (2) and (3) of Theorem 22.1.1 hold over `k`.
+
+Statement `M_n(k)` is the shift of Theorem 17.6.3 (`Monomialization.monomialization_shift`) and Statement `F_n(k)` the shift of Theorem 19.2.5 (`ApproximateAdditiveFlowOver.shift`). The field `k` is F-finite by Theorem 3.2.4(c) (`isFFiniteField_of_essFiniteType`), since the perfect field `F` is F-finite. -/
+theorem resolution_of_finiteType_over_perfect_of_monomialization {p n r : ℕ} [Fact p.Prime]
+    (F k : Type u) [Field F] [PerfectField F] [CharP F p] [Field k] [Algebra F k]
+    (hk : IsFunctionField F k) (hr : Algebra.trdeg F k = r)
+    (hMF : RankOneMonomializationOver F (n + r)) (hF : ApproximateAdditiveFlowOver p F (n + r))
+    (hC : StableChartOver k n) (hP : FramePatchingOver p n k)
+    (hQa : ChartNearFibreOfLinkInputsOver p n k) (hQb : ChartsOverBoxesOfLinkInputsOver p n k)
+    (hQc : NewFlowOfLinkInputsOver p n k) : ResolutionConclusionsOver n k := by
+  have : CharP k p := charP_of_injective_algebraMap (algebraMap F k).injective p
+  have : Algebra.EssFiniteType F (⊤ : IntermediateField F k) :=
+    IntermediateField.essFiniteType_iff.mpr hk
+  have : Algebra.EssFiniteType F k :=
+    .of_surjective IntermediateField.topEquiv.toAlgHom IntermediateField.topEquiv.surjective
+  exact resolution_charP k
+    (isFFiniteField_of_essFiniteType (isFFiniteField_of_perfectRing F p))
+    ⟨⟨Monomialization.monomialization_shift F k hk hr hMF, hF.shift hk hr, hC⟩, hQa, hQb, hQc,
+      hP⟩
+
+end Singularity

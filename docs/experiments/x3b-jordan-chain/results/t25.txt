@@ -1,0 +1,5 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/t25.py
+pclosed True e=1 nilpotent J=(2, 1, 1)
+0
+[]
+[time 90 s]

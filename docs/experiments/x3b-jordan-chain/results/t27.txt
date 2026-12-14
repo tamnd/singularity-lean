@@ -1,0 +1,6 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/t27.py '[[4,0,0,0],[2,1,1,4],[3,1,1,0],[2,0,0,2]]'
+first non-invariant chain point after [('log', (0, 1, 2, 3), (1, (0, 4, 0)))] 
+  type e=1 nilpotent J=(2, 1, 1) 
+  D (Jordan coords) [u1 + -u0*u1, u2^2 + 2*u1*u2 + -2*u1^2 + -u0*u1, -2*u2^2 + -u0*u2, 2*u2*u3 + -2*u1*u3 + u0*u3] 
+  pclosed True
+[time 0 s]

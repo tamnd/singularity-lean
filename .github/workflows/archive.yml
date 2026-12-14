@@ -1,0 +1,75 @@
+name: archive
+
+# Build everything once a week: the library SingularityArchive, whose root imports the umbrella Singularity.lean, so the main line, the older folders that are still in Singularity, and the folders that have moved to Archive. Then check the axioms of each declaration and upload the full record of the build. The build on each pull request builds only the main line, so this workflow is the check that the rest still builds with the current Mathlib. docs/layout.md describes the two libraries.
+on:
+  schedule:
+    - cron: "41 2 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: archive-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: lake build SingularityArchive and the axioms
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: add swap space
+        # The full build and the export of the record use more memory than the hosted runner has. Without more swap, the runner can lose contact with the server and the job fails with no log. The size is 16 GB, or less when the disk has less free space.
+        run: |
+          free_gb=$(df --output=avail -BG / | tail -1 | tr -dc '0-9')
+          size=$((free_gb - 12))
+          if [ "$size" -gt 16 ]; then size=16; fi
+          if [ "$size" -ge 2 ]; then
+            sudo fallocate -l "${size}G" /swapfile-build
+            sudo chmod 600 /swapfile-build
+            sudo mkswap /swapfile-build
+            sudo swapon /swapfile-build
+          fi
+          free -h
+          df -h /
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: get the Mathlib cache
+        run: lake exe cache get
+      # The same scheme as in the workflow build, with its own key, since this build has many more modules.
+      - name: restore the full build
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lake/build
+          key: lean-full-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ hashFiles('Singularity.lean', 'Singularity/**/*.lean', 'Archive/**/*.lean') }}
+          restore-keys: |
+            lean-full-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: build
+        # nice keeps some CPU time free for the runner process, so that it can keep contact with the server during the build.
+        run: nice -n 10 lake build SingularityArchive
+      - name: check the manifest
+        run: git diff --exit-code -- lake-manifest.json
+      - name: write the record of the build
+        env:
+          COMMIT: ${{ github.sha }}
+        run: |
+          mkdir -p records
+          if ! lake env lean --run scripts/Export.lean "$COMMIT" v4.35.0 "$(date -u +%Y-%m-%d)" Singularity > records/lean.json; then
+            cat records/lean.json
+            exit 1
+          fi
+      - name: check the axioms
+        run: python3 scripts/axioms.py records/lean.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lean-record-full
+          path: records/lean.json
+          retention-days: 30

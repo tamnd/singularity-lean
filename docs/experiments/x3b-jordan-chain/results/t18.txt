@@ -1,0 +1,7 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/t18.py
+J4 True True {'chain': 3, 'log': 1, 'ok': 102} 
+J31 True True {'chain': 2, 'log': 1, 'ok': 28} 
+J22 True True {'chain': 2, 'log': 1, 'ok': 28} 
+J4+z1E True True {'chain': 3, 'log': 1, 'ok': 527} 
+J4+z1E(1,1,1,0) True True {'chain': 3, 'log': 1, 'ok': 527} 
+[time 1 s]

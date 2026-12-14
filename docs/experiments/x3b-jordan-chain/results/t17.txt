@@ -1,0 +1,5 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/t17.py 2000 5
+found 6 time 14.382386922836304
+('chain', False, False, 'notlog', 'e=2') 2
+('chain', True, True, 'nondeg', 0) 7
+[time 14 s]

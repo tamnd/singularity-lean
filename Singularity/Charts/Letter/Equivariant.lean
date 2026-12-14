@@ -1,0 +1,34 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Charts.Letter.Equivariant.Basic
+import Singularity.Charts.Letter.Equivariant.Compose
+import Singularity.Charts.Letter.Equivariant.Family
+import Singularity.Charts.Letter.Equivariant.NearLipschitz
+import Singularity.Charts.Letter.Equivariant.Points
+import Singularity.Charts.Letter.Equivariant.SimpleRoot
+import Singularity.Charts.Letter.Equivariant.SimpleUnitRoot
+
+/-!
+# The equivariant flow letter
+
+Block B3.5b of round R1 of Statement C (issue #1435): an equivariant flow letter from isometric
+families over a subfield of `Ω` finitely generated over `k`.
+
+* `Singularity.Charts.Letter.Equivariant.Basic`: a small element of a function field in `Ω`, the
+  transcendence degree of the henselization of `K(a)`, the algebraic matroid of `κ` over `k`, and
+  Gauss tuples of radius `1` as Gauss points.
+* `Singularity.Charts.Letter.Equivariant.Compose`: the moves of an isometric family with a group law
+  compose in an attached move system.
+* `Singularity.Charts.Letter.Equivariant.Family`: the Gauss family of an isometric family, whose
+  transformed embeddings are the moves of the family.
+* `Singularity.Charts.Letter.Equivariant.NearLipschitz`: every Henselian point action is
+  near-Lipschitz.
+* `Singularity.Charts.Letter.Equivariant.Points`: the attached move system at points: graded data,
+  index-preserving moves, and the inputs of `NonemptyRhoOfAdditive` from additive action data.
+* `Singularity.Charts.Letter.Equivariant.SimpleRoot`: an element of `F(Z)` in the closed unit ball,
+  for a simple root `Z` of a unit-ball polynomial, as a quotient of two unit-ball polynomials in `Z`.
+* `Singularity.Charts.Letter.Equivariant.SimpleUnitRoot`: a simple unit root `Z` with `|Z + 1| < 1`
+  generating a given Hensel root, whose minimal polynomial is a unit-ball polynomial with `|M'(Z)| = 1`.
+-/

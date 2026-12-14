@@ -1,0 +1,21 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/t29.py 5 1
+p 5 K 1 p-closed: 8 [((1, 1, 1), None), ((1, 4, 2), None), ((2, 2, 2), None), ((2, 3, 4), None), ((3, 2, 1), None), ((3, 3, 3), None), ((4, 1, 3), None), ((4, 4, 4), None)]
+[time 0 s]
+$ python3 -I docs/experiments/x3b-jordan-chain/t29.py 7 1
+p 7 K 1 p-closed: 12 [((1, 3, 5), None), ((1, 6, 1), None), ((2, 5, 2), None), ((2, 6, 3), None), ((3, 2, 1), None), ((3, 4, 3), None), ((4, 3, 4), None), ((4, 5, 6), None), ((5, 1, 4), None), ((5, 2, 5), None), ((6, 1, 6), None), ((6, 4, 2), None)]
+[time 1 s]
+$ python3 -I docs/experiments/x3b-jordan-chain/t29.py 5 2
+p 5 K 2 p-closed: 4 [((1, 2, 0), 'ii'), ((2, 4, 0), 'ii'), ((3, 1, 0), 'ii'), ((4, 3, 0), 'ii')]
+[time 0 s]
+$ python3 -I docs/experiments/x3b-jordan-chain/t29.py 5 3
+p 5 K 3 p-closed: 0 []
+[time 0 s]
+$ python3 -I docs/experiments/x3b-jordan-chain/t29.py 5 4
+p 5 K 4 p-closed: 4 [((1, 0, 0), 'i'), ((2, 0, 0), 'i'), ((3, 0, 0), 'i'), ((4, 0, 0), 'i')]
+[time 0 s]
+$ python3 -I docs/experiments/x3b-jordan-chain/t29.py 7 3
+p 7 K 3 p-closed: 6 [((1, 3, 0), 'ii'), ((2, 6, 0), 'ii'), ((3, 2, 0), 'ii'), ((4, 5, 0), 'ii'), ((5, 1, 0), 'ii'), ((6, 4, 0), 'ii')]
+[time 1 s]
+$ python3 -I docs/experiments/x3b-jordan-chain/t29.py 7 4
+p 7 K 4 p-closed: 0 []
+[time 1 s]

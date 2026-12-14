@@ -1,0 +1,5 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/t16.py
+('chain', True, True, 'nondeg', 0) 115
+('e2 log', True, 0) 24
+('e2 log', False, 0) 1
+[time 11 s]

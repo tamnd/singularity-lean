@@ -1,0 +1,61 @@
+name: check
+
+# Check the writing rules, the escape hatches of the main tree, the layout of the library and the separation of the main line from the archive, that no name is declared in two files, the hashes of the statement files, the file formalization.yaml and the workflows. These checks are fast and do not need Lean.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    name: style, scan and hashes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: writing rules
+        run: python3 scripts/style.py
+      - name: escape hatches
+        run: sh scripts/scan.sh
+      # This step also checks, without Lean, that the main line (the import closure of Singularity/Main.lean) imports nothing from the archive.
+      - name: library layout and the main line
+        run: python3 scripts/layout.py
+      # Two files that declare the same full name break the build of the umbrella `Singularity.lean`, even when each file builds on its own.
+      - name: names declared in two files
+        run: python3 scripts/duplicates.py
+      - name: statement hashes
+        run: sha256sum --check --strict manifests/statements.sha256
+      - name: formalization.yaml
+        run: |
+          python3 -c 'import yaml' 2>/dev/null || sudo apt-get install -y -q python3-yaml
+          python3 scripts/formalization.py
+
+  workflows:
+    name: workflow lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: "1.27.x"
+      - name: actionlint
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+      - name: zizmor
+        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        with:
+          version: 1.31.1
+          advanced-security: false

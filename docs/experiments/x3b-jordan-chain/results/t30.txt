@@ -1,0 +1,14 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/t30.py
+pclosed True e=1 nilpotent J=(4,)
+chain [2, 3] 2 a 0 e=1 nilpotent J=(3, 1)
+chain [1, 2] 1 a 0 e=1 nilpotent J=(2, 1, 1)
+chain [0, 1] 0 a 0 e=2
+log field: ['u0*u1 + u0^3', 'u1*u2 + -u1^2 + u0^2*u1', 'u2*u3 + -u2^2 + -2*u0^2*u2', '-u3^2']
+toric pt 1 e=2
+bad branches after K point blowups: 3
+(2, (2, 3, 0), 'e=1 nilpotent J=(3, 1)', ['-2*u3 + -u1 + -2*u0 + -u0*u3 + 2*u0*u1 + -u0^2', '2*u3 + 2*u1 + -u0 + -u1*u3 + -u1^2 + -2*u0*u1', 'u2*u3 + -u1*u2 + 2*u0*u2', '-2*u3^2 + 2*u0*u3'])
+(1, (4, 2, 0), 'e=1 nilpotent J=(3, 1)', ['u2 + -u0 + -u0*u2 + u0^2', 'u1*u2', '2*u3 + u2 + -u0 + u2*u3 + -2*u2^2 + 2*u0*u2', '-u3^2 + -u2*u3 + -u0*u3'])
+(0, (4, 3, 0), 'e=1 nilpotent J=(3, 1)', ['u0*u1', '-u2 + -2*u1 + u1*u2 + 2*u1^2', '-2*u3 + 2*u2 + -u1 + u2*u3 + -u2^2 + -2*u1*u2', '-u3^2 + -2*u1*u3'])
+pclosed bad point True
+resolve3: True {'nodes': 96, 'chain': 2, 'log': 1} 
+[time 1 s]

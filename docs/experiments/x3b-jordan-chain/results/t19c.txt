@@ -1,0 +1,6 @@
+$ python3 -I docs/experiments/x3b-jordan-chain/t19c.py 20000 3 6 3000
+BUDGET [[2, 4, 1, 4], [0, 1, 1, 4], [0, 0, 2, 3], [4, 4, 2, 3]] {'nodes': 3001, 'log': 13, 'chain-noninv': 176, 'singsub': 74, 'chain': 20, 'fail': 1843}
+BUDGET [[1, 4, 0, 2], [1, 4, 0, 2], [3, 2, 4, 0], [2, 3, 2, 1]] {'nodes': 3001, 'log': 1, 'chain': 2, 'singsub': 32, 'chain-noninv': 267, 'fail': 2663}
+BUDGET [[0, 4, 4, 4], [2, 2, 4, 4], [4, 3, 2, 2], [2, 1, 2, 2]] {'nodes': 3001, 'log': 13, 'chain-noninv': 175, 'singsub': 74, 'chain': 20, 'fail': 1841}
+{'resolved': 60, 'fail': 0, 'budget': 3} {'chain': 339, 'log': 337, 'point': 0, 'singsub': 180, 'invsing': 14, 'inv': 0, 'chain-noninv': 618}
+[time 302 s]

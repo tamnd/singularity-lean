@@ -1,0 +1,153 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Monomialization.OneVariable.Approximant
+import Singularity.Monomialization.OneVariable.Krasner
+import Singularity.Monomialization.OneVariable.PotentialZero
+import Singularity.Monomialization.OneVariable.TameStep
+import Singularity.Monomialization.OneVariable.UnitStart
+import Singularity.Monomialization.Statements
+
+/-!
+# The measure induction
+
+Theorem 17.3.2 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `κ` algebraically closed and `k` perfect: under `LM_d(Ω)` and Statements O and X in transcendence degree `d`, `RC(l, U, ψ)` holds for every state `(l, U)` with `trdeg_k l = d` and every non-zero `ψ ∈ l[Y]`.
+
+The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.4). If the first measure entry is `0`, Theorem 15.2.3 (`exists_resolvingChart_of_potential_eq_zero`) and Lemma 15.5.1(a) (`resolvingChartsExist_of_absVal_lt_one`) give the charts. Otherwise the distance `δ` is positive, Lemma 15.4.4(a) (`IsState.exists_isAlgebraic_absVal_sub_lt`) and Theorem 15.4.5 (`exists_krasnerPair`) give a Krasner pair `(a, j)`, and there are three cases. In case T (`j = 0`) the tame step, Theorem 15.5.3 (`IsKrasnerPair.resolvingChartsExist_of_tame`), applies. In case W-out, `|U| < 1` by Proposition 15.4.6(c) (`IsKrasnerPair.not_isCaseWOut` of `OneVariable/UnitStart.lean`), Statement O applies to the state `(l(a), U)`, and Steps 5 and 6 of the tame step (`IsKrasnerPair.resolvingChartsExist`) make its charts small by Lemma 15.5.1(b) (`resolvingChart_isSmallFor`) and descend from `l(a)` to `l` by Lemma 15.5.2 (`resolvingChartsExist_of_adjoin`). In case W-in, Statement X gives a state of smaller measure. Lemma 17.3.1(a) and (b) check that the measure drops in the wild cases.
+
+## Main results
+
+* `resolvingChartsExist_of_statements`: Theorem 17.3.2.
+
+## What is not proved
+
+The file has no named input. Theorem 15.2.3 is proved in `OneVariable/PotentialZero.lean` (`exists_resolvingChart_of_potential_eq_zero`), Theorem 15.4.5 is proved from Theorem 15.3.5 (`exists_frobeniusBarycentre`), and Lemma 15.5.2 (`resolvingChartsExist_of_adjoin`) from Proposition 13.3.4(c) (`exists_isMonomialChart_rescaledRoot`). The tame step uses the inclusion (H1) of Proposition 13.3.2, which is proved (`exists_absVal_sub_lt_of_mem_henselizationIn`).
+-/
+
+open NNReal
+
+universe u
+
+namespace Singularity.Monomialization
+
+open Charts
+
+variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
+
+variable {l : IntermediateField k (HahnSeries ℝ κ)} {U : HahnSeries ℝ κ}
+
+/-- Lemma 15.1.3(d), for `δ = 0`: if `U` is transcendental over `l` and `dist(U, l) = 0`, then `B_l(U) = {U}` contains no zero of `ψ`, and `pot(l, U, ψ) = 0`. -/
+theorem pot_eq_zero_of_distance_eq_zero (hU : Transcendental l U) (hδ : distance l U = 0)
+    (ψ : Polynomial l) : pot l U ψ = 0 := by
+  classical
+  unfold pot
+  rw [Multiset.card_eq_zero, Multiset.filter_eq_nil]
+  intro z hz hzd
+  have hle : absVal (U - z) ≤ distance l U := le_distance_iff.2 fun c hc => (hzd c hc).le
+  rw [hδ, nonpos_iff_eq_zero, map_eq_zero, sub_eq_zero] at hle
+  subst hle
+  exact hU (isAlgebraic_of_mem_roots hz)
+
+/-- Step 2 of the proof of Theorem 17.3.2: if `pot(l, U, ψ) > 0`, a zero `τ` of `ψ` in `B_l(U)` is algebraic over `l` and has `|U - τ| ≤ dist(U, l)`. -/
+theorem exists_isAlgebraic_le_distance {ψ : Polynomial l} (hπ : pot l U ψ ≠ 0) :
+    ∃ τ : HahnSeries ℝ κ, IsAlgebraic l τ ∧ absVal (U - τ) ≤ distance l U := by
+  classical
+  unfold pot at hπ
+  obtain ⟨τ, hτ⟩ := Multiset.card_pos_iff_exists_mem.1 (Nat.pos_of_ne_zero hπ)
+  obtain ⟨hτr, hτd⟩ := Multiset.mem_filter.1 hτ
+  exact ⟨τ, isAlgebraic_of_mem_roots hτr, le_distance_iff.2 fun c hc => (hτd c hc).le⟩
+
+/-- Theorem 17.3.2, the measure induction, in the big field `Ω = κ((t^ℝ))` with `κ` algebraically closed and `k` perfect: fix `d ≥ 1` and let `p ≥ 2` be the characteristic exponent of `k`. Assume `LM_d(Ω)` and Statements O and X in transcendence degree `d`. Then `RC(l, U, ψ)` holds for every state `(l, U)` with `trdeg_k l = d` and every non-zero `ψ ∈ l[Y]`.
+
+The proof is the book's, by induction on `μ(l, U, ψ)`. The perfectness of `k` enters through Theorem 15.2.3 (`exists_resolvingChart_of_potential_eq_zero`), which uses toric adjunction, Proposition 13.2.3. -/
+theorem resolvingChartsExist_of_statements [PerfectField k] [IsAlgClosed κ]
+    {p d : ℕ} [ExpChar k p] (hp : 2 ≤ p)
+    (hLM : LMInDim k κ d) (hO : StatementOIn k κ p d)
+    (hX : StatementXIn k κ p d) :
+    ∀ (l : IntermediateField k (HahnSeries ℝ κ)) (U : HahnSeries ℝ κ), IsState l U →
+      Algebra.trdeg k l = d → ∀ ψ : Polynomial l, ψ ≠ 0 → ResolvingChartsExist l U ψ := by
+  suffices H : ∀ (μ : ℕ ×ₗ ℕ) (l : IntermediateField k (HahnSeries ℝ κ)) (U : HahnSeries ℝ κ),
+      IsState l U → Algebra.trdeg k l = d → ∀ ψ : Polynomial l, ψ ≠ 0 → measure l U ψ = μ →
+        ResolvingChartsExist l U ψ from
+    fun l U hs hd ψ hψ => H _ l U hs hd ψ hψ rfl
+  intro μ
+  induction μ using measure_wellFounded.induction with
+  | _ μ ih => ?_
+  intro l U hs hd ψ hψ hμ
+  subst hμ
+  have IH : ∀ (l' : IntermediateField k (HahnSeries ℝ κ)) (U' : HahnSeries ℝ κ), IsState l' U' →
+      Algebra.trdeg k l' = d → ∀ ψ' : Polynomial l', ψ' ≠ 0 →
+        measure l' U' ψ' < measure l U ψ → ResolvingChartsExist l' U' ψ' :=
+    fun l' U' hs' hd' ψ' hψ' hlt => ih _ hlt l' U' hs' hd' ψ' hψ' rfl
+  have hLMl : HasLM l := hLM l hs.isFunctionFieldIn hd
+  have hU1 := hs.absVal_le_one
+  -- If `pot = 0` and the first entry is positive, then `|U| = 1`.
+  have hunit : pot l U ψ = 0 → (ofLex (measure l U ψ)).1 ≠ 0 → absVal U = 1 := by
+    intro hπ hn
+    by_contra hU
+    rw [fst_measure, hπ, ite_eq_right hU] at hn
+    exact hn rfl
+  -- Step 1: first entry `0`.
+  by_cases hn : (ofLex (measure l U ψ)).1 = 0
+  · have hUlt : absVal U < 1 := by
+      refine lt_of_le_of_ne hU1 fun hU => ?_
+      rw [fst_measure, ite_eq_left hU] at hn
+      omega
+    have hπ : pot l U ψ = 0 := by
+      rw [fst_measure_of_absVal_lt hUlt] at hn
+      omega
+    exact resolvingChartsExist_of_absVal_lt_one p hUlt
+      (exists_resolvingChart_of_potential_eq_zero hs hUlt hψ hπ hLMl)
+  -- Step 2: a Krasner pair.
+  have hn0 : 0 < (ofLex (measure l U ψ)).1 := Nat.pos_of_ne_zero hn
+  have hδ : 0 < distance l U := by
+    refine pos_iff_ne_zero.2 fun hδ => ?_
+    have hU := hunit (pot_eq_zero_of_distance_eq_zero hs.transcendental hδ ψ) hn
+    rw [hs.distance_eq_one hU] at hδ
+    exact one_ne_zero hδ
+  obtain ⟨τ, hτ, hτU⟩ : ∃ τ : HahnSeries ℝ κ, IsAlgebraic l τ ∧ absVal (U - τ) ≤ distance l U := by
+    by_cases hπ : pot l U ψ = 0
+    · have hU := hunit hπ hn
+      exact ⟨0, isAlgebraic_zero, by rw [sub_zero, hs.distance_eq_one hU, hU]⟩
+    · exact exists_isAlgebraic_le_distance hπ
+  obtain ⟨τ', hτ', hτ'U⟩ := hs.exists_isAlgebraic_absVal_sub_lt hτ hτU
+  obtain ⟨a, j, hK⟩ := exists_krasnerPair hp hs hδ hτ' hτ'U
+  -- Step 3: case T.
+  rcases Nat.eq_zero_or_pos j with rfl | hj
+  · exact hK.resolvingChartsExist_of_tame hLM hd hψ hn0 IH
+  by_cases hW : ∃ c ∈ adjoinOne l a, absVal (U - c) ∉ valueSet (adjoinOne l a)
+  · -- Step 4: case W-out.
+    have ha : IsAlgebraic l a := hK.isSeparable.isIntegral.isAlgebraic
+    have hUlt : absVal U < 1 :=
+      lt_of_le_of_ne hU1 fun hU => hK.not_isCaseWOut hU ⟨hj, hW⟩
+    have hπ : 1 ≤ pot l U ψ := by
+      rw [fst_measure_of_absVal_lt hUlt] at hn0
+      omega
+    have hle := le_adjoinOne l a
+    have hψa : ψ.map (IntermediateField.inclusion hle : l →+* adjoinOne l a) ≠ 0 :=
+      (Polynomial.map_ne_zero_iff (RingHom.injective _)).2 hψ
+    have hdist : distance (adjoinOne l a) U = distance l U :=
+      le_antisymm (le_distance_iff.2 fun c hc => distance_le (hle hc))
+        (le_distance_iff.2 fun c hc => not_lt.1 fun hlt =>
+          hK.isMinimalPowerApproximation.2.2 0 hj c
+            ⟨hc, by rw [pow_zero, pow_one, pow_one]; exact hlt⟩)
+    have hsa : IsState (adjoinOne l a) U := hs.adjoin_algebraic ha (Or.inl hUlt)
+    have hda : Algebra.trdeg k (adjoinOne l a) = d := (trdeg_adjoinOne_of_isAlgebraic ha).trans hd
+    have hKa : IsMinimalPowerApproximation p (adjoinOne l a) U (distance (adjoinOne l a) U) a j :=
+      hdist ▸ hK.isMinimalPowerApproximation
+    have hOa := hO (adjoinOne l a) U hsa hda _ hψa a j hj hKa
+      (hLM _ hsa.isFunctionFieldIn hda) hW fun l'' U'' hs'' hd'' ψ'' hψ'' hpot =>
+        IH l'' U'' hs'' hd'' ψ'' hψ'' (measure_lt_of_fst_lt (fst_measure_lt_of_absVal_lt hp hUlt hπ
+          (hpot.trans (pot_map_inclusion_le hle ψ))))
+    rw [hdist] at hOa
+    exact hK.resolvingChartsExist hLMl hOa
+  · -- Step 5: case W-in.
+    have hWin : IsCaseWIn l U a j := ⟨hj, fun c hc => not_not.1 fun h' => hW ⟨c, hc, h'⟩⟩
+    intro g hg A hA Ψ hΨ
+    obtain ⟨l', U', ψ', hs', hd', hU'1, hψ', hpot, g', A', Ψ', hg', hA', hΨ', himp⟩ :=
+      hX l U hs hd ψ hψ a j hK hWin hLM g hg A hA Ψ hΨ
+    exact himp (IH l' U' hs' hd' ψ' hψ'
+      (measure_lt_of_fst_lt (fst_measure_lt_of_absVal_lt' hp hn0 hU'1 hpot)) g' hg' A' hA' Ψ' hΨ')
+
+end Singularity.Monomialization
