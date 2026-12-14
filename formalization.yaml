@@ -118891,6 +118891,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item H7 of block B2, route R1). Over a normal domain with I prime, a Henselian function that vanishes at one injective admissible point vanishes at every admissible point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsIsometricPt.injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, helper of item B4.5c). An isometric point of a subring of L is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsGaussPt.injective_evalPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, helper of item B4.5c). The evaluation at a Gauss point over an injective point is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.isPrime_ballCIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, helper of item B4.5c). For a subring R of L in the closed unit ball, the ideal of small constants of R[X1, ..., Xe] is prime: it is the extension of the prime ideal of the elements of absolute value less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.eq_zero_of_injective_evalPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, helper of item B4.5c). Identity principle at an injective point of the polydisc: over an integrally closed R in the closed unit ball, a Henselian function for the small constants that vanishes at an isometric point of the closed polydisc with injective evaluation vanishes at every admissible point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.eq_of_injective_evalPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, helper of item B4.5c). Two Henselian functions for the small constants that agree at an isometric point of the closed polydisc with injective evaluation agree at every admissible point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.eq_zero_of_isGaussPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, helper of item B4.5c). Identity principle at a Gauss point: a Henselian function for the small constants that vanishes at a Gauss point over an isometric point vanishes at every admissible point. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsAdmissiblePoint.comp_isometry
       kind: theorem
       status: proved

@@ -205,6 +205,7 @@ import Singularity.Charts.Proof.Presentable
 import Singularity.Charts.Proof.HenselSolution
 import Singularity.Charts.Proof.HenselFun
 import Singularity.Charts.Proof.HenselFunRing
+import Singularity.Charts.Proof.HenselFunGauss
 import Singularity.Charts.Proof.HenselFunIsometry
 import Singularity.Charts.Proof.HenselFunPresent
 import Singularity.Charts.Proof.NearExtend
