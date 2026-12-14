@@ -122687,6 +122687,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). Two lifts of the same Henselian point action agree at the inclusion of K wherever both scaled points lie in the closed unit polydisc, by the identity of coefficients of a series that vanishes on the polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.monicQuotientBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). For f_1, ..., f_e in A[X_1, ..., X_e] over a commutative ring A with every f_i - X_i^q of total degree below q, the basis of A[X]/(f) over A given by the classes of the standard monomials X^α with every α_i below q. Proved with an A-linear normal form built from the reduction X_i^q to X_i^q - f_i, which kills (f) because the leading monomials X_i^q are pairwise coprime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.monicQuotientBasis_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). The basis vector of monicQuotientBasis at α is the class of the monomial X^α. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.free_of_monic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). For f_i with every f_i - X_i^q of total degree below q, A[X]/(f) is a free A-module, from monicQuotientBasis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.finite_of_monic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). For f_i with every f_i - X_i^q of total degree below q, A[X]/(f) is a finite A-module, from monicQuotientBasis. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_eval₂_sub_eval₂_eq_sum
       kind: theorem
       status: proved
