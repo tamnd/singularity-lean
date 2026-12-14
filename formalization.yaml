@@ -10280,6 +10280,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.0, tower record). The tower record over a list of isometric families and extra letters: four monomial charts with lifts of the pushed action, its inverse and the extra letters, levels of centred points with the level moves, the top-normalized twist coefficients with the pushed twist relation, and the closeness relation with its clauses. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ChartTower
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.0, tower record). The chart tower over a monomial chart for given pushed-action data: the fields of the tower record that do not mention the two upper charts or the extra letters, with the same names and types. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
