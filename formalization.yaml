@@ -103126,6 +103126,14 @@ status:
       kind: definition
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.0, pushed-action clauses, Singularity/Charts/Letter/PushClauses.lean). The moves of an isometric family, in both directions and keeping a, commute with a Henselian point action up to nearness at points over k and parameters of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.CommutesWithAllMovesUpToNear
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1, pushed-action clauses, Singularity/Charts/Letter/PushClauses.lean). The moves of an isometric family by every tuple, in both directions, commute with a Henselian point action up to nearness at points over k and parameters of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.CommutesWithMovesUpToNear.all
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, commuting with all moves, Singularity/Charts/Letter/CommMoves.lean). If the moves of an isometric family keeping a commute with a Henselian point action up to nearness, so do its moves by every tuple: the inverse of the move witness is an isometric k-automorphism that carries every move to a move keeping a, and the action is equivariant. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.IsLetterCharacterBound
       kind: definition
       status: proved

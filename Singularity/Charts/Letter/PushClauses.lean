@@ -24,6 +24,7 @@ the identity and the `inl` block has a determinant of absolute value `1`.
 * `Letter.IsNearLipschitz Θ`: near points and near parameters give near values.
 * `Letter.IsNearAdditive Θ`: acting by `s` and then by `s'` is near acting by `s + s'`.
 * `Letter.CommutesWithMovesUpToNear Φ Θ`: the moves of `Φ` commute with `Θ` up to nearness.
+* `Letter.CommutesWithAllMovesUpToNear Φ Θ`: the same for the moves by every tuple `a'`.
 * `Letter.IsLetterCharacterBound K a D c`: the coefficients lie in `K(a)`, have absolute value at
   most `1`, and are normalized at the top `p`-degree `D`.
 * `Letter.ConjugatesMovesOnZeroLocus p Φ Θ c`: on the small zero locus of the twist system in the
@@ -74,6 +75,16 @@ def CommutesWithMovesUpToNear (Φ : Bridge.IsometricFamily K a) (Θ : HenselianP
   ∀ (P : K →ₐ[k] HahnSeries ℝ κ) (s : Fin e → HahnSeries ℝ κ), IsPt P →
     (∀ i, absVal (s i) ≤ 1) → ∀ (b : Bool) (Q₁ Q₂ : K →ₐ[k] HahnSeries ℝ κ), Φ.Moves b a P Q₁ →
       Φ.Moves b a (Θ.act P s) Q₂ → Charts.IsNear K (Θ.act Q₁ s : K →+* _) Q₂
+
+/-- The moves of `Φ` by every tuple `a'` (in both directions) commute with `Θ` up to nearness:
+at a point `P` over `k` and a tuple `s` of the closed unit polydisc, acting by `s` on the move of
+`P` by `a'` is near the move of `Θ.act P s` by `a'`. -/
+def CommutesWithAllMovesUpToNear (Φ : Bridge.IsometricFamily K a)
+    (Θ : HenselianPointAction K e) : Prop :=
+  ∀ (P : K →ₐ[k] HahnSeries ℝ κ) (s : Fin e → HahnSeries ℝ κ), IsPt P →
+    (∀ i, absVal (s i) ≤ 1) → ∀ (b : Bool) (a' : Fin N → HahnSeries ℝ κ)
+      (Q₁ Q₂ : K →ₐ[k] HahnSeries ℝ κ), Φ.Moves b a' P Q₁ → Φ.Moves b a' (Θ.act P s) Q₂ →
+        Charts.IsNear K (Θ.act Q₁ s : K →+* _) Q₂
 
 variable (K a) in
 /-- The coefficient family `c` is bounded and top-normalized: every `c i j d` lies in `K(a)` and
