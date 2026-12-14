@@ -131507,3 +131507,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.7a, the product ideal is good and controls J0: the product ideal W controls the pullback of a stable ideal J0 of A at every point of the cube link of the product cube that restricts to the Gauss extension (Proposition 14.14, model step, with Lemma 9.3.1(i)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAdmissibleAt.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport properties, node: Statement C). An isometric automorphism g of Omega keeps admissibility: (g o Q, g o c) is admissible when (Q, c) is. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.sameGraded_transport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport properties, node: Statement C). The transport of W0 to an admissible pair (Q, c) has the leading terms of Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.isAdmissible_transport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport properties, node: Statement C). The transport T of W0 to an admissible pair (Q, c) gives an admissible pair (T, c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.transport_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport properties, node: Statement C). The transport to the image of (Q, c) under an isometric automorphism g is g composed with the transport to (Q, c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.pointNear_transport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport properties, node: Statement C). If Q'' is theta-near Q and |c'' i - c i| <= theta for admissible pairs, the transports are theta-near, with the same theta. Axioms: propext, Classical.choice, Quot.sound.'
