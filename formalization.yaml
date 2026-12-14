@@ -131407,6 +131407,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5c-1: unit-ball generators and residues, node: Statement C). Composing a point with a graded-trivial k-automorphism of Omega keeps the residues of its values of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.constParams_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5c-2a: setup steps, node: Statement C). The constant parameters (alpha0, t0) are the constant series of the tuple Fin.snoc alpha0 t0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.constParams_abs_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5c-2a: setup steps, node: Statement C). Each constant parameter has absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.frac_of_isHenselValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5c-2a: setup steps, node: Statement C). If W sends each element of a unit-ball generating set of K to a Hensel value at an admissible (P0, c0), then each z in K is a / b with b nonzero and W a, W b in the closure of K[X][1/U] evaluated at (P0, c0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_isGenericTupleOver_isLegalShape
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5c-2a: setup steps, node: Statement C). For kappa of transcendence degree above aleph0 and a good shape, at a point P0 some block constants and last tuple are jointly generic over the residues of P0, the shape is legal at the class of P0 for them and keeps its grade, and the last tuple is legal at every point whose residues lie in the algebraic closure of the residues of P0 and the block constants. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_grTrivialAut_isMoveChain_shapeInv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S5c-2a: setup steps, node: Statement C). In characteristic p with kappa algebraically closed of transcendence degree above aleph0, if block constants and a last tuple are jointly generic over the residues of P0 and a move chain runs from P0 to a same-graded point W0, then a graded-trivial gamma carries P0 to W0 and fixes the constant series, and the inverse shape runs a chain from P0 to gamma inverse after P0. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.SpecWordAtSemiInvariant
       kind: definition
       status: proved
