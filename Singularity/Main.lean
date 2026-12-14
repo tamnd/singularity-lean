@@ -534,6 +534,9 @@ import Singularity.Frames.CubeCentreContinuity
 import Singularity.Frames.CubeCentreGenerators
 import Singularity.Frames.CubeCentreLabel
 import Singularity.Frames.GradedMinimalPrime
+import Singularity.Frames.CubeHomogeneousChart
+import Singularity.Frames.HomogeneousLogChart
+import Singularity.Frames.CubeHomogeneousLogChart
 import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
 import Singularity.Frames.InvariantGraded
@@ -572,6 +575,7 @@ import Singularity.Frames.WallFlowClassIdeal
 import Singularity.Frames.ClassPartOf
 import Singularity.Frames.ClassPartStalk
 import Singularity.Frames.ClassPartStable
+import Singularity.Frames.CubeClosurePieces
 import Singularity.Scheme.IdealSheafColon
 import Singularity.Frames.ClassChain
 import Singularity.Frames.CoordIdealCentre
@@ -631,6 +635,9 @@ import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.TriangularResidue
 import Singularity.Frames.BallTubeUnit
+import Singularity.Frames.BallTubeVisibleWitness
+import Singularity.Frames.BallTubeCore
+import Singularity.Frames.BallTubeCodim
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.StableLogResolution
 import Singularity.Frames.StableLogLocus
@@ -657,7 +664,9 @@ import Singularity.Frames.CubeUnitBall
 import Singularity.Frames.BallRatio
 import Singularity.Frames.RegionCoordMonomial
 import Singularity.Frames.BallSupAttain
+import Singularity.Frames.BallTubeRatio
 import Singularity.Frames.ChartDescent
+import Singularity.Frames.ChartDescentCentre
 
 /-!
 # The main line

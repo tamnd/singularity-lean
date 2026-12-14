@@ -24,6 +24,7 @@ The pieces are proved in their own files. Only what crosses their boundaries is 
 * `Charts.StartFamilyStep`, `Charts.StartReductionStep`: Θ1 and the Θ1 reduction, as statements. Θ1 asks `G` to contain the isometric automorphisms of `Ω` that fix `k`.
 * `Charts.IsTwistSystem`: a twist system of additive `p`-polynomials.
 * `Charts.IsACompatible`: points of `L` that are restrictions of isometric automorphisms of `Ω` fixing `k` and `a`.
+* `Charts.IsLogJacLowerBound`, `Charts.IsCloseScale`, `Charts.IsCloseOn`: the Close form, a bound on the ring and on the coordinates of a chart, at a scale below the fourth power of a log Jacobian bound.
 * `Charts.IsNormalActionθ`: the output of Θ2, the normal action in the correspondence form.
 * `Charts.NormalActionStep`: Θ2, as a statement.
 
@@ -34,7 +35,7 @@ The pieces are proved in their own files. Only what crosses their boundaries is 
 ## The choices
 
 * The new variables `u₁` and `u₂` have the same radius `c`, so that the semi-invariant `u₁ / u₂` has absolute value `1`. The radius `c` avoids every rational power of `F.radius`, so that the monomials in `u₀` and `u₁` have values dense in `(0, ∞)`. This gives the window for the chart tower of Θ3 without a hypothesis on the value group of `K`.
-* Start parameters are normalized by `u₀`, whose absolute value is the radius of `F`: the start family at `s` is the first coordinate of `Θ` at `s / u₀`.
+* The start family is tied to the start letter, not to the action: the moves of the start family at `s` are the start letter at `s / u₀`, where `u₀` has absolute value the radius of `F`. `NormalActionStep` carries no tie between the start family and `Θ`.
 * (L1) is in the correspondence form: `IsNormalActionθ.normal` relates the two halves of a zero of a twist system, not a parameter and a polynomial function of it.
 -/
 
@@ -182,7 +183,23 @@ def IsTwistSystem (p e D : ℕ) (E : Set Ω) (ψ : Fin e → MvPolynomial (Fin e
 def IsACompatible (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) (P : L →+* Ω) : Prop :=
   ∃ j : Ω ≃+* Ω, IsIsometric j ∧ FixesGround k j ∧ (∀ f : L, j f = P f) ∧ ∀ i, j (a i) = a i
 
-/-- **(L1), the correspondence form.** `Θ` acts on the points of `L` by `e` parameters and `Θi` is its inverse, both up to `ϑ`-nearness. The action is near the identity at `0`, fixes `k`, is graded trivial on the unit polydisc, and takes values in the closure of `L(a)(s)`. The element `w` is a semi-invariant, and every letter normalizes the action on points along the zeros of a twist system. Three clauses are strict rather than `ϑ`-near: nearby parameters, near identity flows and letters move each non-zero value by less than its absolute value. A fixed `ϑ` there would bound every move of the action by `ϑ`, by the maximum principle, and contradict `nontrivial`. -/
+/-- `ε` bounds the logarithmic Jacobians of the chart `σ` of `L` from below: for every finite set `Φ` of non-zero elements of `L`, some monomial chart `C'` of `L` dominates `σ`, has every `φ ∈ Φ` as an adapted monomial, and has `ε ≤ |logJac(σ, C')|`. -/
+def IsLogJacLowerBound (L : IntermediateField k Ω) (σ : Chart k κ) (ε : ℝ≥0) : Prop :=
+  ∀ Φ : Finset Ω, (∀ φ ∈ Φ, φ ∈ L ∧ φ ≠ 0) → ∃ C' : Chart k κ,
+    IsMonomialChart L C' ∧ C'.Dominates σ ∧ (∀ φ ∈ Φ, IsAdapted C' φ) ∧
+    ∀ (e : σ.Idx ≃ C'.Idx) (M : Matrix σ.Idx σ.Idx L),
+      IsLogJacobianMatrix L σ C' e M → ε ≤ absVal ((M.det : L) : Ω)
+
+/-- The scale of the Close form: `C` is a regular local chart of `L` and `θ < ε ^ 4` for a lower bound `ε ∈ (0, 1]` of the logarithmic Jacobians of `C`. -/
+def IsCloseScale (L : IntermediateField k Ω) (C : Chart k κ) (θ : ℝ≥0) : Prop :=
+  IsRegularLocalChart L C ∧ ∃ ε : ℝ≥0, 0 < ε ∧ ε ≤ 1 ∧ θ < ε ^ 4 ∧ IsLogJacLowerBound L C ε
+
+/-- **The Close form.** The maps `P` and `Q` on a ring `A` that sits in `Ω` by `ι` are `θ`-close on the chart `C`: for some `θu < 1` they differ by at most `θu` on the elements of the ring of `C`, and by at most `θ |n_l|` on each coordinate `ξ_l`. Through the bound on logarithmic Jacobians, the lifting lemma turns this into a relative bound on the whole field. -/
+def IsCloseOn {A : Type*} (ι : A → Ω) (C : Chart k κ) (θ : ℝ≥0) (P Q : A → Ω) : Prop :=
+  (∃ θu : ℝ≥0, θu < 1 ∧ ∀ f : A, ι f ∈ C.ring → absVal (Q f - P f) ≤ θu) ∧
+    ∀ l (f : A), ι f = C.coord l → absVal (Q f - P f) ≤ θ * absVal (C.normalizer l)
+
+/-- **(L1), the correspondence form.** `Θ` acts on the points of `L` by `e` parameters and `Θi` is its inverse. The inverse and the action law hold in the Close form at the scale `ϑ` on a chart of `L`, and `equivariant` up to `ϑ`-nearness. The action is near the identity at `0`, fixes `k`, is graded trivial on the unit polydisc, and takes values in the closure of `L(a)(s)`. The element `w` is a semi-invariant, and every letter normalizes the action on points along the zeros of a twist system. Three clauses are strict rather than `ϑ`-near: nearby parameters, near identity flows and letters move each non-zero value by less than its absolute value. A fixed `ϑ` there would bound every move of the action by `ϑ`, by the maximum principle, and contradict `nontrivial`. -/
 structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω)
     (e D : ℕ) (ϑ : ℝ≥0) (Θ Θi : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)) (w : L)
     (letters : Set (Ω ≃+* Ω)) : Prop where
@@ -190,17 +207,19 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
   fg : L.FG
   /-- The nearness constant is below `1`. -/
   ϑ_lt_one : ϑ < 1
-  /-- `Θi` inverts `Θ`. -/
-  inverse : ∀ P s, PointNear L ϑ P (Θi (Θ P s) s)
+  /-- `Θi` inverts `Θ`, in the Close form on a chart of `L` at the scale `ϑ`. -/
+  inverse : ∃ C : Chart k κ, IsCloseScale L C ϑ ∧
+    ∀ (P : L →+* Ω) s, IsCloseOn ((↑) : L → Ω) C ϑ P (Θi (Θ P s) s)
   /-- Exact for every isometric `g` that fixes `k` and `a`: `Θ P s` is built from formulas whose coefficients are the values of `P`, so applying `g` to `P` and to `s` applies `g` to the result. -/
   equivariant : ∀ g : Ω ≃+* Ω, IsIsometric g → FixesGround k g → (∀ i, g (a i) = a i) → ∀ P s,
     PointNear L ϑ (g.toRingHom.comp (Θ P s)) (Θ (g.toRingHom.comp P) (g ∘ s))
   /-- Nearby parameters move every value `Θ P s f ≠ 0` by less than its absolute value. -/
   near : ∀ P s s', (∀ i, absVal (s' i - s i) < 1) → ∀ f : L, Θ P s f ≠ 0 →
     absVal (Θ P s' f - Θ P s f) < absVal (Θ P s f)
-  /-- The action law on the unit polydisc. -/
-  law : ∀ P s s', (∀ i, absVal (s i) ≤ 1) → (∀ i, absVal (s' i) ≤ 1) →
-    PointNear L ϑ (Θ P (s + s')) (Θ (Θ P s) s')
+  /-- The action law on the unit polydisc, in the Close form on a chart of `L` at the scale `ϑ`. -/
+  law : ∃ C : Chart k κ, IsCloseScale L C ϑ ∧
+    ∀ (P : L →+* Ω) s s', (∀ i, absVal (s i) ≤ 1) → (∀ i, absVal (s' i) ≤ 1) →
+      IsCloseOn ((↑) : L → Ω) C ϑ (Θ P (s + s')) (Θ (Θ P s) s')
   /-- The action moves the inclusion of `L` qualitatively on the unit polydisc: at one parameter `s`, `Θ L s` is not `θ`-near the inclusion for any `θ < 1`. Only the inclusion is assumed to move, not the other points. -/
   nontrivial : ∃ s, (∀ i, absVal (s i) ≤ 1) ∧ ∀ θ : ℝ≥0, θ < 1 →
     ¬ PointNear L θ L.val.toRingHom (Θ L.val.toRingHom s)
@@ -217,8 +236,8 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
       ∀ P P₁ P' : L →+* Ω, LetterMoves L a g P P₁ → LetterMoves L a g (Θ P (z ∘ Sum.inr)) P' →
         ∀ f : L, Θ P₁ (z ∘ Sum.inl) f ≠ 0 →
           absVal (P' f - Θ P₁ (z ∘ Sum.inl) f) < absVal (Θ P₁ (z ∘ Sum.inl) f)
-  /-- At `s = 0` the action is near the identity. -/
-  zero : ∀ P, PointNear L ϑ P (Θ P 0)
+  /-- At `s = 0` the action is near the identity, with a constant below `1` for each point. -/
+  zero : ∀ P, ∃ θ : ℝ≥0, θ < 1 ∧ PointNear L θ P (Θ P 0)
   /-- The action fixes `k`. -/
   ground : ∀ P s (c : k), Θ P s (algebraMap k L c) = P (algebraMap k L c)
   /-- On the unit polydisc the action moves every value `P f ≠ 0` by less than `|P f|`. -/
@@ -229,7 +248,7 @@ structure IsNormalActionθ (p : ℕ) (L : IntermediateField k Ω) {N : ℕ} (a :
     absVal (Θ L.val.toRingHom s f - x) < ε
 
 variable (k) in
-/-- **Θ2.** Start data give a normal action on the points of `L = D₁.field`, with the flows of `D₁` as letters, the semi-invariant `u₁ / u₂`, and the start family as its first coordinate: `φ(s)` is `Θ` at `s / u₀` on `L`. -/
+/-- **Θ2.** Start data give a normal action on the points of `L = D₁.field`, with the flows of `D₁` as letters and the semi-invariant `u₁ / u₂`. The start tie lives at the level of the start letter: the moves of the start family equal the start letter at `s / u₀`. The tower that carries `Θ` does not carry it, so this step states no tie between `φ` and `Θ`. -/
 def NormalActionStep (p n : ℕ) (G : ∀ (κ : Type u) [Field κ] [Algebra k κ],
     (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) : Prop :=
   ∀ (κ : Type u) [Field κ] [IsAlgClosed κ] [Algebra k κ],
@@ -241,10 +260,6 @@ def NormalActionStep (p n : ℕ) (G : ∀ (κ : Type u) [Field κ] [Algebra k κ
         ∃ (e Dg : ℕ) (ϑ : ℝ≥0) (Θ Θi : ((D.withStart u g₁).field →+* HahnSeries ℝ κ) →
             (Fin e → HahnSeries ℝ κ) → ((D.withStart u g₁).field →+* HahnSeries ℝ κ)),
           1 ≤ e ∧ (e : Cardinal) ≤ Algebra.trdeg k (D.withStart u g₁).field ∧
-          (∀ s, absVal s ≤ F.radius → PointNear (D.withStart u g₁).field ϑ
-            ((φ s).toRingHom.comp (D.withStart u g₁).field.val.toRingHom)
-            (Θ (D.withStart u g₁).field.val.toRingHom
-              (fun i => if (i : ℕ) = 0 then s / u 0 else 0))) ∧
           IsNormalActionθ p (D.withStart u g₁).field D.a e Dg ϑ Θ Θi
             (ofAmbient _ (u 1 / u 2)) (Set.range g₁)
 
