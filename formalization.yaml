@@ -125795,6 +125795,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G20), the direction conclusion by one push: if 0 < h at most 1 and at m = W/2 the radii step and the descent step hold with a common hand-off V, the direction conclusion holds. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsPushCarried
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the visibility at the pushed point: clause (3b) for one rescaled translation at a chart, it keeps the chart ring and the coefficients of beta(z_i)/z_i lie in it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsPushVisible
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the visibility at the pushed point: clause (3c) for one rescaled translation at a chart, some coefficient e at least 1 sends a ring element, or a coordinate z_i divided by z_i, to absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.DirectionData.PushVisibleAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the visibility at the pushed point: the hand-off V from the radii to the descent at one Gauss extension for a ball, a boundary generator and an exponent, clauses (W1) to (W5). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_ballPush_algHom
       kind: theorem
       status: proved
