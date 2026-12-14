@@ -146,28 +146,26 @@ theorem IsGaussGraded.of_isCoordGraded (hq : C'.Restricts C q) {v : T}
   rw [← map_pow u.seminorm, ← map_mul u.seminorm]
   exact hc N f (e m v) (hN m hm)
 
-/-- Restricting along `q : X_T ⟶ X_S` with `T ⊆ S`, hence `T = S`, keeps the grading, since `q` pulls back the coordinates to the coordinates. -/
-theorem IsGaussGraded.restrictLink (hq : C'.Restricts C q) (hTS : T ⊆ S) {u : C'.frame.Link}
+/-- Restricting along `q : X_T ⟶ X_S` keeps the grading: `q` pulls back the monomial `t^n` on `S` to the monomial on `T` with the same exponents on `S` and `0` off `S`. -/
+theorem IsGaussGraded.restrictLink (hq : C'.Restricts C q) {u : C'.frame.Link}
     (h : C'.IsGaussGraded u) : C.IsGaussGraded (restrictLink hq u) := by
+  classical
   intro ι s e c hcoef hinj m hm
   obtain ⟨c', rfl⟩ : ∃ c' : ι → C.frame.X.presheaf.stalk (q u.centre), c' = c := ⟨c, rfl⟩
   obtain ⟨hST, hp, -, -⟩ := id hq
-  have key (n : Patching.Var → ℕ) :
-      q.stalkMap u.centre (C.germMonomial (q u.centre) n) = C'.germMonomial u.centre n := by
-    rw [hq.stalkMap_germMonomial, germMonomial]
-    exact Finset.prod_subset hST fun x hx hxS => absurd (hTS hx) hxS
+  let e' : ι → Patching.Var → ℕ := fun i x => if x ∈ S then e i x else 0
+  have key (i : ι) : q.stalkMap u.centre (c' i * C.germMonomial (q u.centre) (e i)) =
+      q.stalkMap u.centre (c' i) * C'.germMonomial u.centre (e' i) := by
+    have he : C.germMonomial (q u.centre) (e i) = C.germMonomial (q u.centre) (e' i) :=
+      Finset.prod_congr rfl fun x hx => by simp [e', hx]
+    rw [map_mul, he, hq.stalkMap_germMonomial, germMonomial]
+    exact congrArg _ (Finset.prod_subset hST fun x _ hxS => by simp [e', hxS])
   change u.seminorm (q.stalkMap u.centre (c' m * C.germMonomial (q u.centre) (e m))) ≤
     u.seminorm (q.stalkMap u.centre (∑ n ∈ s, c' n * C.germMonomial (q u.centre) (e n)))
-  have e₁ : q.stalkMap u.centre (c' m * C.germMonomial (q u.centre) (e m)) =
-      q.stalkMap u.centre (c' m) * C'.germMonomial u.centre (e m) := by
-    rw [map_mul, key]
-  have e₂ : q.stalkMap u.centre (∑ n ∈ s, c' n * C.germMonomial (q u.centre) (e n)) =
-      ∑ n ∈ s, q.stalkMap u.centre (c' n) * C'.germMonomial u.centre (e n) := by
-    rw [map_sum]
-    exact Finset.sum_congr rfl fun n _ => by rw [map_mul, key]
-  rw [e₁, e₂]
-  refine h ι s e (fun n => q.stalkMap u.centre (c' n)) (fun n hn => ?_)
-    (fun n hn n' hn' hnn' => hinj n hn n' hn' fun x hx => hnn' x (hST hx)) m hm
+  rw [key, map_sum, Finset.sum_congr rfl fun n _ => key n]
+  refine h ι s e' (fun n => q.stalkMap u.centre (c' n)) (fun n hn => ?_)
+    (fun n hn n' hn' hnn' => hinj n hn n' hn' fun x hx => by
+      simpa [e', hx] using hnn' x (hST hx)) m hm
   obtain ⟨a, ha⟩ := hcoef n hn
   obtain ⟨a', ha'⟩ := exists_eq_stalkMap_comp hp u.centre a
   exact ⟨a', by rw [← ha', ← ha]; rfl⟩
@@ -207,8 +205,7 @@ variable {k : Type u} [Field k] {A : LinkFrame.{u} k} {S : Finset Patching.Var}
 theorem isGaussGraded_gaussExt (C : A.CubeFrame S) (w : A.Link) (r : S → ℝ)
     (hr : ∀ v : S, -(v : Patching.Var).bound ≤ r v ∧ r v < 0) :
     C.IsGaussGraded (C.gaussExt w r hr) :=
-  IsGaussGraded.restrictLink _ (by rw [Finset.toList_toFinset])
-    (isGaussGraded_gaussTower w _ _ _ S.toList (Finset.nodup_toList S))
+  IsGaussGraded.restrictLink _ (isGaussGraded_gaussTower w _ _ _ S.toList (Finset.nodup_toList S))
 
 end LinkFrame.CubeFrame
 

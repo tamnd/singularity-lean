@@ -20,7 +20,6 @@ A point of the link of `X_S` over `w` that is graded in the monomials `t^n` is d
 ## Main results
 
 * `LinkFrame.CubeFrame.eq_of_isGaussGraded`: graded points over `w` with the same `|t_v|` are equal.
-* `LinkFrame.CubeFrame.IsGaussGraded.restrict`: the restriction of a graded point is graded.
 * `LinkFrame.CubeFrame.Restricts.restrictLink_gaussExtOf`: the restriction of `γ(w, ρ')` is `γ(w, ρ)`.
 * `LinkFrame.CubeFrame.relabel_gaussExtOf`: the Gauss extension of a relabelled cube frame.
 -/
@@ -109,30 +108,6 @@ theorem eq_of_isGaussGraded (C : A.CubeFrame S) {w : A.Link} {u₁ u₂ : C.fram
 
 variable {C' : A.CubeFrame T} {C : A.CubeFrame S} {q : C'.frame.X ⟶ C.frame.X}
 
-/-- The restriction along `q : X_T ⟶ X_S` of a graded point is graded: `q` pulls back the monomial `t^n` on `S` to the monomial on `T` with the same exponents on `S` and `0` off `S`. -/
-theorem IsGaussGraded.restrict (hq : C'.Restricts C q) {u : C'.frame.Link}
-    (h : C'.IsGaussGraded u) : C.IsGaussGraded (CubeFrame.restrictLink hq u) := by
-  classical
-  intro ι s e c hcoef hinj m hm
-  obtain ⟨c', rfl⟩ : ∃ c' : ι → C.frame.X.presheaf.stalk (q u.centre), c' = c := ⟨c, rfl⟩
-  obtain ⟨hST, hp, -, -⟩ := id hq
-  let e' : ι → Patching.Var → ℕ := fun i x => if x ∈ S then e i x else 0
-  have key (i : ι) : q.stalkMap u.centre (c' i * C.germMonomial (q u.centre) (e i)) =
-      q.stalkMap u.centre (c' i) * C'.germMonomial u.centre (e' i) := by
-    have he : C.germMonomial (q u.centre) (e i) = C.germMonomial (q u.centre) (e' i) :=
-      Finset.prod_congr rfl fun x hx => by simp [e', hx]
-    rw [map_mul, he, hq.stalkMap_germMonomial, germMonomial]
-    exact congrArg _ (Finset.prod_subset hST fun x _ hxS => by simp [e', hxS])
-  change u.seminorm (q.stalkMap u.centre (c' m * C.germMonomial (q u.centre) (e m))) ≤
-    u.seminorm (q.stalkMap u.centre (∑ n ∈ s, c' n * C.germMonomial (q u.centre) (e n)))
-  rw [key, map_sum, Finset.sum_congr rfl fun n _ => key n]
-  refine h ι s e' (fun n => q.stalkMap u.centre (c' n)) (fun n hn => ?_)
-    (fun n hn n' hn' hnn' => hinj n hn n' hn' fun x hx => by
-      simpa [e', hx] using hnn' x (hST hx)) m hm
-  obtain ⟨a, ha⟩ := hcoef n hn
-  obtain ⟨a', ha'⟩ := exists_eq_stalkMap_comp hp u.centre a
-  exact ⟨a', by rw [← ha', ← ha]; rfl⟩
-
 /-- **The restriction of a Gauss extension.** For `q : X_T ⟶ X_S` and log radii `ρ'` on `T` that are `ρ` on `S`, the restriction of `γ(w, ρ')` along `q` is `γ(w, ρ)`. -/
 theorem Restricts.restrictLink_gaussExtOf (hq : C'.Restricts C q) (w : A.Link)
     {ρ' ρ : Patching.Var → ℝ} (hρ' : ∀ v ∈ T, -v.bound ≤ ρ' v ∧ ρ' v < 0)
@@ -140,7 +115,8 @@ theorem Restricts.restrictLink_gaussExtOf (hq : C'.Restricts C q) (w : A.Link)
     restrictLink hq (C'.gaussExtOf w ρ' hρ') = C.gaussExtOf w ρ hρ := by
   obtain ⟨hST, hp, -, -⟩ := id hq
   refine C.eq_of_isGaussGraded (w := w) ?_ (C.gaussExt_liesOver w _ _)
-    ((C'.isGaussGraded_gaussExt w _ _).restrict hq) (C.isGaussGraded_gaussExt w _ _) fun v => ?_
+    ((C'.isGaussGraded_gaussExt w _ _).restrictLink hq) (C.isGaussGraded_gaussExt w _ _)
+    fun v => ?_
   · have he := (C'.gaussExt_liesOver w (fun v => ρ' v) fun v => hρ' v v.2).eq_comap
     rw [← hp, BethPoint.comap_comp] at he
     rw [he]
