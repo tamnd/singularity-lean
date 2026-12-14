@@ -131887,14 +131887,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.7a, the product ideal is good and controls J0: the product ideal W controls the pullback of a stable ideal J0 of A at every point of the cube link of the product cube that restricts to the Gauss extension (Proposition 14.14, model step, with Lemma 9.3.1(i)). Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.exists_visible_min
+    - name: Singularity.LinkFrame.CubeFrame.exists_visible_min
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.7b, the radius step and the principal refined ideal: if exp(s_l) lies in [1/D, D] for every l and a visible l1 has D exp(a_l1) at most 1 and D^2 exp(a_l1) at most exp(a_l) for every invisible l, then a + s attains its minimum at a visible index, and the minimum is at most 0 (Proposition 14.14, radius formula). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.seminorm_stalkMono
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.7b, the radius step and the principal refined ideal: at a point over the rescaled point of a point u of the cube link, the stalk monomial t^e has value exp of the sum of e_v l_v(u) divided by 1 + c(u). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.7b, the radius step and the principal refined ideal: at a point over the rescaled point of a point u of the cube link, the stalk monomial t^e has value exp of the sum of e_v l_v(u) divided by 1 + c(u) (Proposition 14.14, radius step). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.CellData.stalkMono_dvd_radius
       kind: theorem
       status: proved
@@ -131902,7 +131902,7 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.CellData.J_le_piece
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.7b, the radius step and the principal refined ideal: each component J_d of the refined ideal lies in its closure piece K_d, since J_d t^d lies in the integral closure of the refined ideal times a power of the product of the coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.7b, the radius step and the principal refined ideal: each component J_d of the refined ideal lies in its closure piece K_d, since J_d t^d lies in the integral closure of the refined ideal times a power of the product of the coordinates (Proposition 14.14, end of the proof). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.CellData.isPrincipal_Ξ₁
       kind: theorem
       status: proved

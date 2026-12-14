@@ -32,12 +32,17 @@ universe u
 
 namespace Singularity
 
+namespace LinkFrame.CubeFrame
+
+variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
+
 /-- The visible minimum (Proposition 14.14, radius formula). Let `exp(s_l) ∈ [D⁻¹, D]` for every `l`, and let `l₁ ∈ P` have `D exp(a_{l₁}) ≤ 1` and `D² exp(a_{l₁}) ≤ exp(a_l)` for `l ∉ P`. Then `a + s` attains its minimum at some `l₀ ∈ P`, and the minimum is `≤ 0`. -/
 theorem exists_visible_min {ι : Type*} [Fintype ι] {P : ι → Prop} {a s : ι → ℝ} {D : ℝ}
-    (hD : 0 < D) (hs : ∀ l, D⁻¹ ≤ Real.exp (s l) ∧ Real.exp (s l) ≤ D) {l₁ : ι} (hl₁ : P l₁)
+    (hs : ∀ l, D⁻¹ ≤ Real.exp (s l) ∧ Real.exp (s l) ≤ D) {l₁ : ι} (hl₁ : P l₁)
     (h₁ : D * Real.exp (a l₁) ≤ 1) (h₂ : ∀ l, ¬ P l → D ^ 2 * Real.exp (a l₁) ≤ Real.exp (a l)) :
     ∃ l₀, P l₀ ∧ a l₀ + s l₀ ≤ 0 ∧ ∀ l, a l₀ + s l₀ ≤ a l + s l := by
-  obtain ⟨δ, rfl⟩ : ∃ δ, Real.exp δ = D := ⟨_, Real.exp_log hD⟩
+  obtain ⟨δ, rfl⟩ : ∃ δ, Real.exp δ = D :=
+    ⟨_, Real.exp_log ((Real.exp_pos _).trans_le (hs l₁).2)⟩
   have hs' : ∀ l, -δ ≤ s l ∧ s l ≤ δ := fun l => by
     have h := hs l
     rwa [← Real.exp_neg, Real.exp_le_exp, Real.exp_le_exp] at h
@@ -53,10 +58,6 @@ theorem exists_visible_min {ι : Type*} [Fintype ι] {P : ι → Prop} {a s : ι
   · have h := h₂' l' hP
     exact ⟨l₁, hl₁, by linarith [(hs' l₁).2], fun l => by
       linarith [(hs' l₁).2, (hs' l').1, hmin l]⟩
-
-namespace LinkFrame.CubeFrame
-
-variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
 
 /-- The value of a stalk monomial at a point over the rescaled point of a point `u` of the cube link: `|t^e|_{w'} = exp(Σ_v e_v ℓ_v(u) / (1 + c(u)))`. -/
 theorem seminorm_stalkMono {T : Finset Patching.Var} {B : A.CubeFrame T} {u : B.frame.Link}
@@ -83,7 +84,7 @@ variable {S U : Finset Patching.Var} {C : A.CubeFrame S} {w : A.Link}
 /-- **The radius formula** (Proposition 14.14). Let `ζ` restrict to the Gauss extension `η'` of log radii `ρ'` on `U`, with `ρ'(cp γ b) = r_{γ,b}` and a visible `l₁` for each cell as in a cube model, and let `ζ` have log radii `r' ∈ Q` on `S`. At the centre of a point over `ζ̂` on a normalized blowup along the stable product ideal `W`, for the cell `γ` of `r'` there is `l₀ ∈ F` with `β ∣ β v_{γ,l₀}` and `β v_{γ,l} ∣ β v_{γ,l₀}` for every `l`, that is `v_{γ,l₀} ∈ 𝒪_{x'}` and `v_{γ,l₀} / v_{γ,l} ∈ 𝒪_{x'}`. -/
 theorem CellData.stalkMono_dvd_radius (CD : C.CellData w Q Ξ) (cp : CD.Cell → S → U)
     (ℓ : ∀ γ, Fin (CD.chart γ).d → U) (F : Set (Σ γ, Fin (CD.chart γ).d))
-    {C' : A.CubeFrame U} {ρ' : Patching.Var → ℝ} {hρ' : ∀ v ∈ U, -v.bound ≤ ρ' v ∧ ρ' v < 0}
+    {C' : A.CubeFrame U} {ρ' : Patching.Var → ℝ} (hρ' : ∀ v ∈ U, -v.bound ≤ ρ' v ∧ ρ' v < 0)
     {I : C'.frame.X.IdealSheafData} (hcp : ∀ γ b, ρ' (cp γ b) = CD.r γ b)
     (hvis : ∀ γ, ∃ l₁, (⟨γ, l₁⟩ : Σ γ, Fin (CD.chart γ).d) ∈ F ∧
       CD.D * Real.exp (ρ' (ℓ γ l₁)) ≤ 1 ∧
@@ -142,7 +143,7 @@ theorem CellData.stalkMono_dvd_radius (CD : C.CellData w Q Ξ) (cp : CD.Cell →
   obtain ⟨l₀, hl₀, hl₀0, hl₀min⟩ :=
     exists_visible_min (P := fun l => (⟨γ, l⟩ : Σ γ, Fin (CD.chart γ).d) ∈ F)
       (a := fun l => ρ' (ℓ γ l)) (s := fun l => ∑ v, (CD.weight γ l v : ℝ) * (r' v - CD.r γ v))
-      (zero_lt_one.trans_le CD.one_le_D) hcov hl₁ h₁ fun l hl => h₂ ⟨γ, l⟩ hl
+      hcov hl₁ h₁ fun l hl => h₂ ⟨γ, l⟩ hl
   refine ⟨γ, hcen, l₀, hl₀, CD.stalkMono_dvd_of_isPrincipal cp ℓ hζ hw' hg0 hgW
     (hle _ _ (by rw [hR, h0]; exact hl₀0)) (hpos _), fun l => ?_⟩
   exact CD.stalkMono_dvd_of_isPrincipal cp ℓ hζ hw' hg0 hgW
