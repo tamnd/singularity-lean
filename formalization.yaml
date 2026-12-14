@@ -107354,6 +107354,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the push of a push): on a separable chart, if Q is the push of pi along a coordinate ball at X, with |pi| at most 1 on R, |X_i|, |Y_i| at most m < |pi h| and Q(h) not 0, then the push of Q at Y is the push of pi at the law X_i + Y_i + [eps_i] X_i Y_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.absVal_push_push_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step (G3c), the push is fixed at its own radius: on a separable chart, if Q is the push of pi at a Gauss tuple X of radius m < min(1, |pi h|) over k(pi(R)) with |pi| at most 1, then the push of Q at a Gauss tuple of radius m over a field containing pi(R) and X has the same absolute value as Q. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Algebra.sumFinsuppEquivProdFinsupp_add
       kind: theorem
       status: proved
