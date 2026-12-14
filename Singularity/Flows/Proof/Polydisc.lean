@@ -11,6 +11,7 @@ import Singularity.Flows.Proof.Polydisc.Inverse
 import Singularity.Flows.Proof.Polydisc.LineInverse
 import Singularity.Flows.Proof.Polydisc.Reduction
 import Singularity.Flows.Proof.Polydisc.RescaleUnique
+import Singularity.Flows.Proof.Polydisc.SeparableZero
 import Singularity.Flows.Proof.Polydisc.SmoothZeroFinite
 import Singularity.Flows.Proof.Polydisc.SmoothZeroSeparable
 import Singularity.Flows.Proof.Polydisc.SubringNewton
@@ -44,4 +45,6 @@ are in `Polydisc/RescaleUnique.lean`. A square polynomial system over a field ha
 many zeros with nonzero Jacobian determinant, by `Polydisc/SmoothZeroFinite.lean` (item F23).
 Two polydisc automorphisms commuting with an integral family whose Jacobian has constant absolute
 value and agreeing at one point are equal, by `Polydisc/DeckRigidity.lean` (item F23).
+A zero of an integral family with a Jacobian of constant absolute value generates a finite
+separable closed extension, in `Polydisc/SeparableZero.lean`.
 -/
