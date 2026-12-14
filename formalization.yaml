@@ -131943,3 +131943,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a3 (Theorem 7.12, homogeneous associates): in a Noetherian domain graded by Z^r whose localization L at a prime is integrally closed, a nonzero b of L such that every prime of L containing b contains a fixed nonzero homogeneous ideal is associated in L to a homogeneous element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.Separation.exists_sep_poly
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B1 of the bridge, the clause sep of the log coordinates, separating polynomials in a field: if w is algebraically independent over k and theta is separable over k(w), some polynomial q over k in the variables Option (Fin d) has q(theta, w) = 0 and a nonzero derivative in the extra variable at (theta, w). It clears the denominators of the minimal polynomial of theta in k[w]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.Separation.exists_sep_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B1 of the bridge, the clause sep of the log coordinates at a local ring: if W are elements of a local k-algebra R whose residues are algebraically independent over k, with the residue field separable over the field they generate, then for every f in R some polynomial q over k has q(f, W) in the maximal ideal and its derivative in the extra variable at (f, W) a unit of R. No perfectness of k is used. Axioms: propext, Classical.choice, Quot.sound.'

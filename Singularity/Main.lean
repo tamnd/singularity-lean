@@ -203,6 +203,7 @@ import Singularity.Frames.PrincipalizationStep
 import Singularity.Frames.ToricModel
 import Singularity.Frames.Toric
 import Singularity.Frames.Hartogs
+import Singularity.Frames.Bridge
 import Singularity.Reduction.StrongResolution
 import Singularity.Reduction.Principalization
 import Singularity.Reduction.BoundaryPair
