@@ -111298,6 +111298,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, proof of positive radii, toward the Jacobian bound for a pushed embedding: the chart constant of a monomial chart C1 of K bounds the log Jacobian of the pushed chart against a monomial chart R1 of the image of the push, given for every dominating monomial chart with chart constant above theta a point near the inclusion and derivations near the push with relative bounds by that chart constant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLogJacobianMatrix.absVal_det_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, fullness of the image of a push). Volume 10, Definition 20.1.6(b): two logarithmic Jacobian matrices of C with respect to a regular local chart, for two bijections of the coordinates, have determinants of the same absolute value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isFull_of_dominates
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, fullness of the image of a push). Volume 10, Definition 20.1.6: if a monomial chart C of L dominates a regular local chart Cu and some epsilon > 0 bounds |logJac(Cu, C prime)| from below for every monomial chart C prime of L dominating C, then L is full. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isFull_fieldRange_of_pushedJacobianBound
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, fullness of the image of a push). Given PushedJacobianBound and its hypotheses for a full field K with local monomialization, and a regular local chart Cu of the image Q(K(u)) dominated by the monomial chart R1, the image Q(K(u)) is full, with the bound logJacInf K C1. Relative to PushedJacobianBound. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.stableChartWith_of_polynomialConclusions
       kind: theorem
       status: proved
