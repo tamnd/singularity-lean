@@ -7608,6 +7608,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (orthonormal p-bases under separated separable adjunction). In the setting of exists_basis_of_separated with H = F(z), every orthonormal p-basis of F is an orthonormal p-basis of F(z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_le_sub_of_valueAt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (separated fibres). Let f be a bounded family of series over a spherically complete field with f(X + a) = g(f) for a point a of the open unit polydisc and an isometric automorphism g. If every nonzero point of the fibre of f through 0 has norm at least rho, then every point x other than a in the fibre of f through a has |x_i - a_i| >= rho for some i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.algHom_eq_of_separated
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (separated embeddings). If a set Z of points is separated at the scale rho and holds the image of b under every embedding of F(b) over F, then two embeddings whose images of b are closer than rho are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_le_sub_of_fibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v), separated fibres of the base map). Over a big isometric extension, if every nonzero point of the fibre of the base map beta through 0 has norm at least rho, then two distinct points of one fibre of beta in the open unit polydisc are at distance at least rho. The proof uses the conjugation of Theorem H. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.exists_isModelField
       kind: theorem
       status: proved
