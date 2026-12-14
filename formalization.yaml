@@ -122951,6 +122951,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, CORE 10b, the codimension drops on a ball tube: let z be a point of C on the boundary. If the codimension of A at the image of z is at most m, and the ball is visible at z whenever the amount T of the ball lies in the maximal ideal there, then the codimension of C at z is at most m - 1. Where T is a unit this is codimLEAtPoint_of_isUnit. Otherwise the visible witness and the q + 1 cube witnesses go in front of the old witnesses of A carried to C (HomResidueIndep.append), giving rho + q + 2 quotients against trdeg_k K_C = trdeg_k K_A + q + 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.codimLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, CORE 10c, the codimension of a ball tube: under the chain conditions on A and C and for an F-finite field k, if the codimension of A is at most m on its link, and the ball is visible at the centre of every point of the link of C where the amount T of the ball lies in the maximal ideal, then the codimension of C is at most m - 1 on its link. The centre of a point of the link of C lies on the boundary, its image in A does too by BallTube.boundary, and it is the centre of a point of the link of A by exists_linkPoint_centre_of_isReduced, so codimLEAtPoint applies. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.ConeComplex.Subdivision.exists_regularSupport
       kind: theorem
       status: proved
