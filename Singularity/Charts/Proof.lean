@@ -247,6 +247,7 @@ import Singularity.Charts.Proof.OverconvergentTaylor
 import Singularity.Charts.Proof.OverconvergentRescale
 import Singularity.Charts.Proof.OverconvergentNewton
 import Singularity.Charts.Proof.OverconvergentLift
+import Singularity.Charts.Proof.OverconvergentEval
 import Singularity.Charts.Proof.HenselFamilyLocal
 import Singularity.Charts.Proof.HenselFamilyExt
 import Singularity.Charts.Proof.PatchSpec
@@ -528,6 +529,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.OverconvergentRescale`: polynomials with small coefficients stay so in the scaled variables `ν X` for `|ν|` close to `1` (Statement C, R1 block B2, item O2).
 * `Singularity.Charts.Proof.OverconvergentNewton`: the overconvergence of the Newton correction of a square system over the closed unit ball (Statement C, R1 block B2, item O2).
 * `Singularity.Charts.Proof.OverconvergentLift`: near-diagonal Hensel systems, finite coefficient sets and units modulo small coefficients over the closed unit ball (Statement C, R1 block B2, item O3).
+* `Singularity.Charts.Proof.OverconvergentEval`: overconvergent evaluation of Henselian functions on the closed unit polydisc, `HenselFun.IsHenselFun.overconvergent` (Statement C, R1 block B2, item O3).
 * `Singularity.Charts.Proof.HenselFamilyLocal`: the local ring of a Henselian family (Statement C, R1 block B4). For a subalgebra `B` with `|B| ≤ 1`, its local ring `R_B` is the localization of `B` at the elements of absolute value `1`, and a Henselian family into the points of `B` whose residue map sends these elements to units extends to a Henselian family into the points of `R_B`, for the open unit balls.
 * `Singularity.Charts.Proof.HenselFamilyExt`: Lemma H, extension of points to a Hensel closure (Statement C, R1 block B4). For `E ≤ D ≤ Hens(E)` with `D ≤ 𝒪` local and normal, a point of `D` has a chosen extension to `Hens(E)`, which at a local contraction is the specialization of the presentable elements over `D`. The residue rings of `D` and `Hens(E)` for their open unit balls are isomorphic, and the extension of points is a Henselian family over the induced residue map. Composed with a Henselian family of points of `D`, the extension at every admissible point is a local contraction that extends the given point.
 * `Singularity.Charts.Proof.PatchSpec`: Lemma A, the specialization of the patch ring (part II-c of the patch base of route Θ). For a normal `D ≤ 𝒪` inside a subfield `F`, the localization `D₁` of `D` at its elements of absolute value `1` is local and normal and lies in `Hens(D)`, and every element of `Hens(D)` is at distance `< 1` from `D₁`. For a Gauss tuple `τ` of radii `0 < r ≤ 1` and `δ₀` over `D₁` with `|δ₀(τ)| = 1`, the ring `A = D₁[τ][δ₀(τ)⁻¹]` is a localization of a polynomial ring, hence normal, and the point `τ ↦ t` is a local contraction of `A` by the Gauss norm. The presentable elements over `A` hold `Hens(D)`, `τ` and `δ(τ)⁻¹`, so they hold the patch ring of `δ`, and the specialization of the presentable elements restricts to a local contraction of the patch ring that extends `π` and sends `τ` to `t`.
