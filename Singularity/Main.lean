@@ -674,6 +674,7 @@ import Singularity.Frames.BallTubeAttain
 import Singularity.Frames.FixedRatio
 import Singularity.Frames.ChartDescentAxes
 import Singularity.Frames.ChartDescentAxisStep
+import Singularity.Frames.ChartDescentAxisChain
 
 /-!
 # The main line
