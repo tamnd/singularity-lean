@@ -131359,6 +131359,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). Admissibility of an integral polynomial in the first variables does not depend on whether it is renamed before or after its coefficients are mapped into K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsHenselValue.mul_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). A Hensel value at U is a Hensel value at U V when V(P0, c0) is nonzero: substituting Y V for the inverse variable Y carries the small-inverse ideal for U into the one for U V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.admissibleValueSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). The subring of admissible values: the Hensel values at (P0, c0) for some polynomial U0 over the unit ball of K in the first m variables at which (P0, c0) is admissible. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_admissibleValueSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). Membership in the admissible values: a Hensel value at some admissible denominator U0 in the first m variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.admissibleSubring_le_admissibleValueSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). The admissible subring at an admissible denominator in the first m variables lies in the admissible values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_common_denominator
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). Finitely many admissible values have a common admissible denominator, the product of their denominators. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.apply_mem_admissibleValueSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). The values of P0 on the unit ball of K are admissible values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.param_mem_admissibleValueSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). The parameters c0 are admissible values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_le_one_of_mem_admissibleValueSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). The admissible values lie in the closed unit ball. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.HenselFun.adjoinRing_le_integer
       kind: theorem
       status: proved

@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.Spec.AdmissibleHensel
+import Singularity.Charts.Letter.Spec.AdmissibleValue
 import Singularity.Charts.Letter.Spec.AwayEval
 import Singularity.Charts.Letter.Spec.ClassAdditive
 import Singularity.Charts.Letter.Spec.ClassMap
@@ -36,6 +37,8 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
 
 * `Singularity.Charts.Letter.Spec.AdmissibleHensel`: Hensel's lemma in the admissible subring, for
   systems and for one polynomial.
+* `Singularity.Charts.Letter.Spec.AdmissibleValue`: the subring of admissible values, Hensel values
+  at some admissible denominator in the first `m` variables, and a common denominator.
 * `Singularity.Charts.Letter.Spec.AwayEval`: estimates for evaluations on `K[X][1/U]` at admissible
   points.
 * `Singularity.Charts.Letter.Spec.ClassAdditive`: additivity of the class map at constants where
