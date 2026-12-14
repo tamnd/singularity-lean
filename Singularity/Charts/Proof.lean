@@ -64,6 +64,7 @@ import Singularity.Charts.Proof.LogJacPoint
 import Singularity.Charts.Proof.PushJacMonomial
 import Singularity.Charts.Proof.PushJacobianProof
 import Singularity.Charts.Proof.PushFull
+import Singularity.Charts.Proof.PushJacobianBound
 import Singularity.Charts.Proof.PolynomialReduction
 import Singularity.Charts.Proof.TranslationPoint
 import Singularity.Charts.Proof.ConclusionCorank
@@ -355,6 +356,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PushJacMonomial`: the log Jacobian of the pushed chart `Cu` of a regular local chart `C₁` against a monomial chart `R₁` of the image of the push lies in the ring of `R₁` and is a monomial of `R₁`, under the hypotheses of `Charts.PushedJacobianBound` on `R₁`, by the dual derivations of the pushed chart.
 * `Singularity.Charts.Proof.PushJacobianProof`: the chart constant `logJacInf K C₁` of a monomial chart `C₁` bounds the log Jacobian of the pushed chart `Cu` against a monomial chart `R₁` of the image of the push, given derivations near the push, with the change of basis for bounded derivations and the block reduction over `Option`.
 * `Singularity.Charts.Proof.PushFull`: the image of a push is full. The absolute value of a logarithmic Jacobian does not depend on the bijection of the coordinates (`IsLogJacobianMatrix.absVal_det_eq`); a field is full when a lower bound holds for the logarithmic Jacobians of a regular local chart dominated by a monomial chart (`isFull_of_dominates`); so the Jacobian bound for a push makes its image full (`isFull_fieldRange_of_pushedJacobianBound`).
+* `Singularity.Charts.Proof.PushJacobianBound`: the Jacobian bound for a pushed embedding, `Charts.PushedJacobianBound`, when the coefficient field of the push series is generated over `K` by a Gauss tuple with positive radii, from the derivations near the push, the bound of the log Jacobian by the chart constant, and the monomial determinant of the pushed chart.
 * `Singularity.Charts.Proof.TranslationPoint`: the coefficients of a coordinate translation along a coordinate of a regular local chart preserve the ring `R` of the chart (Hensel lifting), and each `b` with `|b| < 1` gives the `k`-algebra map `Q_b : R → Ω`, `Q_b(f) = Σ_e coeff_e α(f) b^e`, which moves `f` by at most `|b|`, moves the coordinates by at most `|b|` times their normalizers, and bounds each term when `b` is a Gauss element.
 * `Singularity.Charts.Proof.RadiusPositive`: the translations of data have positive radius (Question 21.3.1 for Statement C). The point `Q_b` of a coordinate translation at a Gauss element of radius `s < ε^2` lifts to the field with `|Q_b f - f| ε ≤ s |f|`, so the Gauss bound makes the translation norm-nonincreasing at `s`. So `Charts.TranslationsHavePositiveRadius` holds for every class of isometric flows.
 * `Singularity.Charts.Proof.CorankZeroTight`: tightness in corank `0`. In a configuration of corank `0` with polynomial models, each formal flow has radius equal to its cap or is tight at its radius, by the corank drop, so with the base integrality the corank `0` case holds outright.
