@@ -181,6 +181,8 @@ noncomputable def snocFlow (ρ : ℝ) (hρ : 0 < ρ) (hθ : ∀ g, constantCoeff
     chainLength := A.chainLength + 1
     flow := Fin.snoc (α := fun _ => _) A.flow θ
     radius := Fin.snoc (α := fun _ => ℝ) A.radius ρ
+    flowDomain := Fin.snoc (α := fun _ => Set A.X) A.flowDomain Set.univ
+    isOpen_flowDomain := Fin.lastCases (by simp) fun i => by simpa using A.isOpen_flowDomain i
     radius_pos := Fin.lastCases (by simpa using hρ) fun i => by simpa using A.radius_pos i
     constantCoeff_flow := Fin.lastCases (fun g => by simpa using hθ g) fun i g => by
       simpa using A.constantCoeff_flow i g

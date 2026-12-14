@@ -44,6 +44,9 @@ noncomputable def appendFlows : LinkFrame.{u} k :=
     chainLength := A.chainLength + r
     flow := Fin.append A.flow θ
     radius := Fin.append A.radius ρ
+    flowDomain := Fin.append A.flowDomain fun _ => Set.univ
+    isOpen_flowDomain := Fin.addCases (fun i => by simpa using A.isOpen_flowDomain i)
+      fun _ => by simp
     radius_pos := Fin.addCases (fun i => by simpa using A.radius_pos i)
       fun i => by simpa using hρ i
     constantCoeff_flow := Fin.addCases (fun i g => by simpa using A.constantCoeff_flow i g)
