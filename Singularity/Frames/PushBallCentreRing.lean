@@ -80,7 +80,7 @@ theorem mapsToUnitMultiple_rescaleFlow_of_clearing (hτ0 : ∀ f, constantCoeff 
       obtain ⟨m, hm⟩ := Nat.exists_eq_add_of_le hle
       have : x⁻¹ * ((π ^ c') ^ d.degree * coeff d (τ x)) =
           π ^ N / x * π ^ m * (π ^ (c * d.degree) * coeff d (τ x)) := by
-        rw [← pow_mul, mul_comm c' d.degree, hm]
+        rw [← pow_mul, mul_comm d.degree c', hm]
         field_simp
         ring
       rw [this]
@@ -106,7 +106,7 @@ theorem coeff_div_mem_of_mapsToUnitMultiple {x y : K} (hx : MapsToUnitMultiple �
       _ = C y⁻¹ * W := by rw [← mul_assoc, mul_comm (τ y⁻¹), h1, one_mul]
   rw [div_eq_mul_inv, map_mul, hUx, hinv,
     show C x * U * (C y⁻¹ * W) = C (x * y⁻¹) * (U * W) by rw [map_mul]; ring, coeff_C_mul]
-  exact A.mul_mem hxy ((mem_range_map_subtype_iff A _).1 (Subring.mul_mem _
+  exact A.mul_mem (by rwa [div_eq_mul_inv] at hxy) ((mem_range_map_subtype_iff A _).1 (Subring.mul_mem _
     ((mem_range_map_subtype_iff A U).2 hU) hW) d)
 
 end UnitMultiple
