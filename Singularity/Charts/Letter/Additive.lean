@@ -31,6 +31,7 @@ import Singularity.Charts.Letter.Additive.GenericRange
 import Singularity.Charts.Letter.Additive.ParamCompare
 import Singularity.Charts.Letter.Additive.GenericParam
 import Singularity.Charts.Letter.Additive.TopRow
+import Singularity.Charts.Letter.Additive.SpecializeParam
 
 /-!
 # Additive covers
@@ -66,4 +67,5 @@ Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the valu
 * `Singularity.Charts.Letter.Additive.ParamCompare`: two parametrizations of one map by an additive map `Θ` with no polynomial line in its kernel agree after composing on the right, and parametrizations in both directions between two additive maps with the degree bound give an invertible top matrix.
 * `Singularity.Charts.Letter.Additive.GenericParam`: at a generic family of twice the frame length, each value of `h` at a tuple of the first half is parametrized by the value word at the second half, with coefficients in the fixed field of the entries, every coordinate of degree at most that of the parametrizing polynomial, and an invertible top matrix.
 * `Singularity.Charts.Letter.Additive.TopRow`: for two parametrizations of one map by an additive map with no polynomial line in its kernel, each with the degree bound, a combination of `p`-power twists of the top row vanishes for one exactly when it does for the other, and the determinant of a `p`-power twisted matrix is the twisted determinant.
+* `Singularity.Charts.Letter.Additive.SpecializeParam`: a parametrization by a value word with tuples and coefficients from a ring, holding at a parameter that is a root of no nonzero polynomial over the ring, moves along any other map of the ring over `L` and then holds at every parameter.
 -/

@@ -102710,6 +102710,26 @@ status:
       kind: statement
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean. Proved as Singularity.Charts.Letter.componentOfCoverGraphZeroLocus (Singularity/Charts/Letter/Additive/CoverGraph.lean).'
+    - name: Singularity.Charts.Letter.aeval_eval₂_eq_zero_of_eval₂_injective
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a polynomial over `L` vanishing at a point whose coordinates are polynomials over a ring `R`, evaluated through `ψ` at a parameter that is a root of no nonzero polynomial over `R`, vanishes at the point evaluated through any other map `φ` over `L` at every parameter. In Singularity/Charts/Letter/Additive/SpecializeParam.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyEval_map_eq_eval₂
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the p-polynomial of `g.map ψ` is the polynomial `∑ gₙ X ^ p ^ n` over `R`, evaluated through `ψ`. In Singularity/Charts/Letter/Additive/SpecializeParam.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eval₂_subtype_eq_zero_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a point outside a flat that contains a subring `R` is a root of no nonzero polynomial over `R`. In Singularity/Charts/Letter/Additive/SpecializeParam.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.valueWord_cons_rev
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the word with exponents `1, -1, ..., -1` at `α` followed by the tuples of `β` in reverse order is `h α s` times the inverse of the value word at `β`. In Singularity/Charts/Letter/Additive/SpecializeParam.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsWordFamily.param_specialize
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a parametrization of `h (ψ ∘ a)` by the value word at the tuples `ψ ∘ b l`, with coefficients from a ring `R`, at a parameter that is a root of no nonzero polynomial over `R`, holds through any other map `φ` over `L` at every parameter, when `u` does not vanish at the tuples through `ψ` and `φ`. In Singularity/Charts/Letter/Additive/SpecializeParam.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.coeff_additiveComp_monomial_add
       kind: theorem
       status: proved
