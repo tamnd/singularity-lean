@@ -627,6 +627,7 @@ import Singularity.Charts.ValuedFieldPush
 import Singularity.Frames.PushVisible
 import Singularity.Frames.PushBallFrame
 import Singularity.Frames.CubeGaussValuative
+import Singularity.Frames.CubeAuxChart
 import Singularity.Frames.CubeAuxRadii
 import Singularity.Frames.CubeGaussValue
 import Singularity.Frames.CubeGaussContinuity
