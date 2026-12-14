@@ -124283,6 +124283,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.2b, item T-2): a connected solvable subgroup H in which h^(p^m) = 1 for every h, with p prime, is nilpotent, `isNilpotent_of_pow_eq_one` in Singularity/Algebra/Dimension/NilpotentExponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.AlgebraicSpecialization
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4b, section E). The statement that a specialization x to x prime over a subfield L becomes a specialization over every larger subfield κ₀ over which κ has infinite rank, after moving x by an automorphism of κ over L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.exists_subalgebra_algHom_of_specialization
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4b, section E). A specialization z to z prime over κ₀ extends to a k-algebra map on a subalgebra of κ that contains κ₀ (fixed), z (sent to z prime) and an inverse of g(z) for each g of a set G with g(z prime) nonzero: the localization of κ₀[z] at the elements not killed by evaluation at z prime. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_henselRoot_of_etale
       kind: theorem
       status: proved
