@@ -571,6 +571,7 @@ import Singularity.Frames.WallFlowClassIdeal
 import Singularity.Frames.ClassPartOf
 import Singularity.Frames.ClassPartStalk
 import Singularity.Frames.ClassPartStable
+import Singularity.Frames.CubeClosurePieces
 import Singularity.Scheme.IdealSheafColon
 import Singularity.Frames.ClassChain
 import Singularity.Frames.CoordIdealCentre
