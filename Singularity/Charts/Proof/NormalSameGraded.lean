@@ -47,8 +47,8 @@ isometries `j, j'`, is moved by less than its absolute value. -/
 theorem absVal_sub_lt_mul {j j' : Ω ≃+* Ω} (hj : IsIsometric j) (hj' : IsIsometric j') {x y : Ω}
     (hx : absVal (j' x - j x) < absVal x) (hy : absVal (j' y - j y) < absVal y) :
     absVal (j' (x * y) - j (x * y)) < absVal (x * y) := by
-  have hx0 : 0 < absVal x := (zero_le _).trans_lt hx
-  have hy0 : 0 < absVal y := (zero_le _).trans_lt hy
+  have hx0 : 0 < absVal x := zero_le.trans_lt hx
+  have hy0 : 0 < absVal y := zero_le.trans_lt hy
   have e : j' (x * y) - j (x * y) = (j' x - j x) * j' y + j x * (j' y - j y) := by
     rw [map_mul, map_mul]
     ring
@@ -64,7 +64,7 @@ theorem absVal_sub_lt_mul {j j' : Ω ≃+* Ω} (hj : IsIsometric j) (hj' : IsIso
 theorem absVal_sub_lt_inv {j j' : Ω ≃+* Ω} (hj : IsIsometric j) (hj' : IsIsometric j') {x : Ω}
     (hx : absVal (j' x - j x) < absVal x) :
     absVal (j' x⁻¹ - j x⁻¹) < absVal x⁻¹ := by
-  have hx0 : 0 < absVal x := (zero_le _).trans_lt hx
+  have hx0 : 0 < absVal x := zero_le.trans_lt hx
   have hxne : x ≠ 0 := (absVal (κ := κ)).pos_iff.1 hx0
   have hjx : j x ≠ 0 := (map_ne_zero j).2 hxne
   have hj'x : j' x ≠ 0 := (map_ne_zero j').2 hxne
