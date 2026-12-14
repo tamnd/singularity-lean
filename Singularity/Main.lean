@@ -530,6 +530,7 @@ import Singularity.Frames.WallPoints
 import Singularity.Frames.CubeGaussExtension
 import Singularity.Frames.CubeGaussGraded
 import Singularity.Frames.CubeGaussNorm
+import Singularity.Frames.CubeGaussRestrict
 import Singularity.Frames.CubeGaussCover
 import Singularity.Frames.CubeCentreContinuity
 import Singularity.Frames.CubeCentreGenerators
