@@ -8884,6 +8884,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). A point pi of the ring of C near a k-embedding Q'' with the absolute values of Q extends to a point pi_0 of the ring of the pushed chart with pi_0(Q f) = pi f, pi_0(u) = Q''(u) and |pi_0(Q g) - Q''(g)| < 1.'
+    - name: Singularity.Charts.pushChartIdx
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the reference chart of a push). The coordinates of the pushed chart indexed by Option C.Idx: none is the new monomial coordinate u, some l is the coordinate l of C moved by Q.'
+    - name: Singularity.Charts.pushChart_coord_pushChartIdx_some
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the reference chart of a push). The coordinate some l of the pushed chart is Q f for any f in K(u) equal to the coordinate l of C.'
+    - name: Singularity.Charts.pushChart_normalizer_pushChartIdx_some
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the reference chart of a push). The normalizer some l of the pushed chart is Q f for any f in K(u) equal to the normalizer l of C.'
+    - name: Singularity.Charts.pushChart_coord_pushChartIdx_none
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the reference chart of a push). The coordinate none of the pushed chart is u.'
+    - name: Singularity.Charts.pushChart_normalizer_pushChartIdx_none
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the reference chart of a push). The normalizer none of the pushed chart is u.'
+    - name: Singularity.Charts.coe_adjoin_pushImageChart_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the reference chart of a push). If Q fixes u, the algebra Q(A)[u] for the affine model A of C is the image under Q of the elements of K(u) in A[u].'
+    - name: Singularity.Charts.exists_pushRefChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the reference chart of a push). If Q(K(u)) has LM, Q fixes u and keeps the absolute value of the monomials of a finer chart C3 of the monomial chart C1, and 0 < |u| < 1, there is a monomial chart R1 of Q(K(u)) that dominates the pushed chart of C1, has monomial denominators over Q(A1)[u], contains Q of the ring of C3, and has u and Q of the monomials of C3 as monomials.'
     - name: Singularity.Charts.absVal_det_derivation_const_le
       kind: theorem
       status: proved
