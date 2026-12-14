@@ -107910,6 +107910,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball of a ball tube keeps a principal ideal: under the hypotheses of iterCoeff_mem_of_normLE, every iterated coefficient of the ball of C of an element of I O_(C,z) is g times a germ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.ballVisible_of_attain
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, an attained ball coefficient makes the ball visible: let w be a point of the link of C at whose centre z the amount T vanishes, I an ideal of the local ring of A at the image of z, and J an ideal sheaf on C with J_z = I O_(C,z) = (g), g nonzero and |J|_w positive. If the rescaled ball coefficients T^|e| of the images of the coefficients of the elements of I are bounded by |J| on the link over z, and one of them, for some h in I and e nonzero, is not bounded at w by any d < |J|_w, then the ball is visible at z. The coefficient of the image of h is g s, and s is a unit since otherwise its norm would be below |J|_w. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.sum_filter_mem_of_coeff
       kind: theorem
       status: proved

@@ -669,6 +669,7 @@ import Singularity.Frames.BallSupAttain
 import Singularity.Frames.BallTubeRatio
 import Singularity.Frames.ChartDescent
 import Singularity.Frames.ChartDescentCentre
+import Singularity.Frames.BallTubeAttain
 
 /-!
 # The main line
