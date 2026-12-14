@@ -10572,6 +10572,18 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 10, Theorem 5.2.6 of the handbook (SG0V10050C): if trdeg_k κ exceeds ℵ₀ and #k, then over every subfield F of Ω with trdeg_k F ≤ ℵ₀ there are Gauss tuples of all radii c in ℝ_{>0}^N, of the form (ω_i t^{-log c_i}).'
+    - name: Singularity.Charts.IsAffineModelIn.fg
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). A subfield L of Omega with an affine model A is finitely generated over k: the generators of A generate L as a field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HasGaussElements
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). Omega has Gauss elements of all radii: over every subfield F of Omega finitely generated over k and for every rho > 0 there is a Gauss element of radius rho over F.'
+    - name: Singularity.Charts.hasGaussElements_of_trdeg
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B3.1b). Volume 10, Theorem 5.2.6 for one entry: if trdeg_k kappa exceeds aleph_0 and #k, Omega has Gauss elements of all radii over its finitely generated subfields. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.exists_transcendental_residue
       kind: theorem
       status: proved
@@ -111282,6 +111294,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Question 21.3.1 and Section 21.3, Steps 3 to 5: a coordinate translation of a regular local chart of a full field with local monomialization is norm-nonincreasing at some s > 0, through the point Q_b at a Gauss element of radius s below epsilon squared and the lifting of near points. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.exists_isNormNonincreasingAt_of_hasGaussElements
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (items SC-pos and B3.1b). Volume 10, Question 21.3.1 and Section 21.3, Steps 3 to 5, from Gauss elements of all radii in place of the transcendence degree bounds: a coordinate translation of a regular local chart of a full field with local monomialization is norm-nonincreasing at some s > 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.translationsHavePositiveRadius
       kind: theorem
       status: proved
@@ -114862,10 +114878,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC9, the good radius). For a translation alpha along a coordinate y_j of a monomial chart C of L that is norm-nonincreasing at 0 < rho < 1, no nonzero element g of the ring of the chart has |coeff_e alpha(g)| rho^e = |g| with e >= 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.not_isTightWitness_of_mem_ring_of_hasGaussElements
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (items SC9 and B3.1b). From Gauss elements of all radii in place of the transcendence degree bounds: for a translation alpha along a coordinate y_j of a monomial chart C of L that is norm-nonincreasing at 0 < rho < 1, no nonzero element g of the ring of the chart has |coeff_e alpha(g)| rho^e = |g| with e >= 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.FormalFlow.not_isTightAt_radius_of_isCoordinateTranslation
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC9, the good radius). A formal flow of L that is a translation along a coordinate y_j of a monomial chart of L, with |y_j| below the cap, has radius below the cap and is not tight at its radius, when trdeg_k kappa exceeds aleph_0 and #k. This generalizes the stated signature: no algebraic closedness of kappa and no finite generation of L are assumed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.not_isTightAt_radius_of_isCoordinateTranslation_of_hasGaussElements
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (items SC9 and B3.1b). From Gauss elements of all radii in place of the transcendence degree bounds: a formal flow of L that is a translation along a coordinate y_j of a monomial chart of L, with |y_j| below the cap, has radius below the cap and is not tight at its radius. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Chart.zwField
       kind: definition
       status: proved

@@ -15,7 +15,7 @@ Question 21.3.1 of Volume 10 for the fields of Statement C, and part 3 of plan i
 
 **The proof** (Section 21.3, Steps 3 to 5). Let `R` be the ring of `σ`.
 1. The uniform bound on the logarithmic Jacobians (`Charts.IsRegularLocalChart.exists_logJac_bound`) gives `ε ∈ (0, 1]`. Put `s = ε^2 / 2`, so `0 < s < ε^2 ≤ ε ≤ 1`.
-2. Take a Gauss element `b` of radius `s` over `L` (Theorem 5.2.6, `Charts.exists_isGaussTuple`), and the point `Q_b : R → Ω`, `Q_b(f) = Σ_e coeff_e α(f) b^e` (`Charts.IsCoordinateTranslation.point`). It moves each `f ∈ R` by less than `1` and each coordinate `ξ_m` by at most `s |n_m|`.
+2. Take a Gauss element `b` of radius `s` over `L` (`Charts.HasGaussElements`, given by Theorem 5.2.6 in `Charts.hasGaussElements_of_trdeg`), and the point `Q_b : R → Ω`, `Q_b(f) = Σ_e coeff_e α(f) b^e` (`Charts.IsCoordinateTranslation.point`). It moves each `f ∈ R` by less than `1` and each coordinate `ξ_m` by at most `s |n_m|`.
 3. The lifting of near points (`Charts.exists_lift_of_near`) extends `Q_b` to `L` with `|Q_b f - f| ε ≤ s |f|`, so `|Q_b f - f| ≤ |f|` and `|Q_b f| ≤ |f|` on `R`.
 4. Since `b` is a Gauss element, `|coeff_e α(f)| s^e ≤ |Q_b f| ≤ |f|` on `R`, and `L` is the fraction field of `R`, so `α` is norm-nonincreasing at `s` (Lemma 20.1.9(b)).
 
@@ -63,9 +63,9 @@ theorem isNormNonincreasingAt_of_ring (hσ : IsRegularLocalChart L σ)
     exact hz
   exact h.isNormNonincreasingAt_of_isFractionRing D fun g e => hR ⟨_, hD g⟩ e
 
-/-- **Question 21.3.1 for full fields with local monomialization** (Section 21.3, Steps 3 to 5). A coordinate translation `α` of a regular local chart of a full field `L` with local monomialization is norm-nonincreasing at some radius `s > 0`, when `trdeg_k κ` exceeds `ℵ₀` and `#k`. -/
-theorem exists_isNormNonincreasingAt (h0 : ℵ₀ < Algebra.trdeg k κ)
-    (h1 : #k < Algebra.trdeg k κ) (hLM : HasLM L) (hfull : IsFull L)
+/-- **Question 21.3.1 for full fields with local monomialization** (Section 21.3, Steps 3 to 5). A coordinate translation `α` of a regular local chart of a full field `L` with local monomialization is norm-nonincreasing at some radius `s > 0`, when `Ω` has Gauss elements of all radii over its finitely generated subfields. -/
+theorem exists_isNormNonincreasingAt_of_hasGaussElements (hgauss : HasGaussElements k κ)
+    (hLM : HasLM L) (hfull : IsFull L)
     (hσ : IsRegularLocalChart L σ) (h : IsCoordinateTranslation L σ l α) :
     ∃ s : ℝ≥0, 0 < s ∧ IsNormNonincreasingAt L α s := by
   obtain ⟨ε, hε0, hε1, hε⟩ := hσ.exists_logJac_bound hLM hfull
@@ -77,16 +77,7 @@ theorem exists_isNormNonincreasingAt (h0 : ℵ₀ < Algebra.trdeg k κ)
     exact mul_le_of_le_one_right' hε1
   have hsε : s ≤ ε := hsε2.le.trans hε2
   have hs1 : s < 1 := hsε2.trans_le (hε2.trans hε1)
-  have hL : Algebra.trdeg k L ≤ ℵ₀ := by
-    rw [← hσ.card_eq_trdeg]
-    exact natCast_lt_aleph0.le
-  obtain ⟨ω, hω⟩ := exists_isGaussTuple h0 h1 hL (fun _ : Fin 1 => s) fun _ => hs0
-  set b : HahnSeries ℝ κ := HahnSeries.single (-Real.log s) (ω 0) with hbdef
-  have hu : IsGaussTuple L (fun _ : Fin 1 => b) fun _ => s := by
-    have : (fun _ : Fin 1 => b) = fun i => HahnSeries.single (-Real.log s) (ω i) :=
-      funext fun i => by rw [Fin.fin_one_eq_zero i]
-    rw [this]
-    exact hω
+  obtain ⟨b, hu⟩ := hgauss L hσ.model.fg s hs0
   have hbs : absVal b = s := hu.absVal_eq 0
   have hb : absVal b < 1 := hbs ▸ hs1
   obtain ⟨Q', hQ'R, hQ'⟩ := exists_lift_of_near hσ hε0 hε1 hε hsε2 (point hσ h hb)
@@ -106,6 +97,14 @@ theorem exists_isNormNonincreasingAt (h0 : ℵ₀ < Algebra.trdeg k κ)
     rw [← sub_add_cancel (point hσ h hb f) (f : HahnSeries ℝ κ)]
     exact (Valuation.map_add _ _ _).trans (max_le hsub le_rfl)
   exact (absVal_seriesCoeff_mul_le_point hσ h hb hu f e).trans hle
+
+/-- **Question 21.3.1 for full fields with local monomialization**, when `trdeg_k κ` exceeds `ℵ₀` and `#k`: the case of `Charts.IsCoordinateTranslation.exists_isNormNonincreasingAt_of_hasGaussElements` with the Gauss elements of Theorem 5.2.6. -/
+theorem exists_isNormNonincreasingAt (h0 : ℵ₀ < Algebra.trdeg k κ)
+    (h1 : #k < Algebra.trdeg k κ) (hLM : HasLM L) (hfull : IsFull L)
+    (hσ : IsRegularLocalChart L σ) (h : IsCoordinateTranslation L σ l α) :
+    ∃ s : ℝ≥0, 0 < s ∧ IsNormNonincreasingAt L α s :=
+  h.exists_isNormNonincreasingAt_of_hasGaussElements (hasGaussElements_of_trdeg h0 h1) hLM hfull
+    hσ
 
 end IsCoordinateTranslation
 

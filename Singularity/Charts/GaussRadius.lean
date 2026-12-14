@@ -220,4 +220,37 @@ theorem exists_isGaussTuple (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebr
   obtain ⟨ω, hω⟩ := exists_algebraicIndependent_leadingCoeffSet h0 h1 hF N
   exact ⟨ω, isGaussTuple_single F ω hω c hc⟩
 
+/-- A subfield of `Ω` with an affine model is finitely generated over `k`: the generators of the model generate it as a field. -/
+theorem IsAffineModelIn.fg {L : IntermediateField k (HahnSeries ℝ κ)}
+    {A : Subalgebra k (HahnSeries ℝ κ)} (hA : IsAffineModelIn L A) : L.FG := by
+  obtain ⟨s, hs⟩ := hA.1
+  have hAs : A ≤ (IntermediateField.adjoin k (s : Set (HahnSeries ℝ κ))).toSubalgebra := by
+    rw [← hs]
+    exact Algebra.adjoin_le (IntermediateField.subset_adjoin k _)
+  refine ⟨s, le_antisymm ?_ fun f hf => ?_⟩
+  · rw [IntermediateField.adjoin_le_iff]
+    intro x hx
+    exact hA.2.1 (show x ∈ A by rw [← hs]; exact Algebra.subset_adjoin hx)
+  · obtain ⟨a, ha, b, hb, -, rfl⟩ := hA.2.2.1 f hf
+    exact div_mem (hAs ha) (hAs hb)
+
+/-- **Gauss elements of all radii.** Over every subfield `F ⊆ Ω` finitely generated over `k` and for every `ρ > 0` there is a Gauss element `b` of radius `ρ` over `F`. Theorem 5.2.6 gives them when `trdeg_k κ` exceeds `ℵ₀` and `#k` (`Charts.hasGaussElements_of_trdeg`). -/
+def HasGaussElements (k : Type u) [Field k] (κ : Type u) [Field κ] [Algebra k κ] : Prop :=
+  ∀ F : IntermediateField k (HahnSeries ℝ κ), F.FG → ∀ ρ : ℝ≥0, 0 < ρ →
+    ∃ b : HahnSeries ℝ κ, IsGaussTuple F (fun _ : Fin 1 => b) fun _ => ρ
+
+/-- Theorem 5.2.6 for one entry: if `trdeg_k κ` exceeds `ℵ₀` and `#k`, there are Gauss elements of all radii. -/
+theorem hasGaussElements_of_trdeg (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ) :
+    HasGaussElements k κ := by
+  intro F hF ρ hρ
+  have : Algebra.EssFiniteType k F := IntermediateField.essFiniteType_iff.2 hF
+  obtain ⟨ω, hω⟩ := exists_isGaussTuple h0 h1 (trdeg_lt_aleph0 k F).le
+    (fun _ : Fin 1 => ρ) fun _ => hρ
+  refine ⟨HahnSeries.single (-Real.log ρ) (ω 0), ?_⟩
+  have e : (fun _ : Fin 1 => HahnSeries.single (-Real.log ρ) (ω 0)) =
+      fun i => HahnSeries.single (-Real.log ((fun _ : Fin 1 => ρ) i)) (ω i) :=
+    funext fun i => by rw [Fin.fin_one_eq_zero i]
+  rw [e]
+  exact hω
+
 end Singularity.Charts

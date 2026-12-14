@@ -41,8 +41,8 @@ local notation "Ω" => HahnSeries ℝ κ
 namespace IsCoordinateTranslation
 
 /-- **No element of the ring is a witness.** Let `α` be a translation along a coordinate `y_j` of a monomial chart `C` of `L`, norm-nonincreasing at `0 < ρ < 1`. Then no `g ≠ 0` in the ring `R` of the chart has `|coeff_e α(g)| ρ^e = |g|` with `e ≥ 1`. -/
-theorem not_isTightWitness_of_mem_ring (h0 : ℵ₀ < Algebra.trdeg k κ)
-    (h1 : #k < Algebra.trdeg k κ) (hC : IsMonomialChart L C) {j : Fin C.c}
+theorem not_isTightWitness_of_mem_ring_of_hasGaussElements (hgauss : HasGaussElements k κ)
+    (hC : IsMonomialChart L C) {j : Fin C.c}
     {α : L →ₐ[k] PowerSeries L} (h : IsCoordinateTranslation L C (Sum.inr (Sum.inl j)) α)
     {ρ : ℝ≥0} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) (hn : IsNormNonincreasingAt L α ρ) (g : C.ring)
     (hg0 : (g : Ω) ≠ 0) : ¬ IsTightWitness L α ρ g := by
@@ -51,16 +51,7 @@ theorem not_isTightWitness_of_mem_ring (h0 : ℵ₀ < Algebra.trdeg k κ)
   have hR := hC.toIsRegularLocalChart
   have hRL : ∀ f : C.ring, (f : Ω) ∈ L := fun f => hR.model.localRing_subset f.2
   -- a Gauss element `b` of radius `ρ` over `L` and the point `Q = Q_b`
-  have hL : Algebra.trdeg k L ≤ ℵ₀ := by
-    rw [← hR.card_eq_trdeg]
-    exact natCast_lt_aleph0.le
-  obtain ⟨ω, hω⟩ := exists_isGaussTuple h0 h1 hL (fun _ : Fin 1 => ρ) fun _ => hρ0
-  set b : Ω := HahnSeries.single (-Real.log ρ) (ω 0)
-  have hu : IsGaussTuple L (fun _ : Fin 1 => b) fun _ => ρ := by
-    have : (fun _ : Fin 1 => b) = fun i => HahnSeries.single (-Real.log ρ) (ω i) :=
-      funext fun i => by rw [Fin.fin_one_eq_zero i]
-    rw [this]
-    exact hω
+  obtain ⟨b, hu⟩ := hgauss L hR.model.fg ρ hρ0
   have hbs : absVal b = ρ := hu.absVal_eq 0
   have hb : absVal b < 1 := hbs ▸ hρ1
   have hG : IsGaussTuple L (fun _ : Unit => b) fun _ => absVal b := by
@@ -170,11 +161,20 @@ theorem not_isTightWitness_of_mem_ring (h0 : ℵ₀ < Algebra.trdeg k κ)
   rw [map_pow]
   exact (absVal_pow_sub_pow_le hY1.le hPb1 m).trans_lt hYP
 
+/-- **No element of the ring is a witness**, when `trdeg_k κ` exceeds `ℵ₀` and `#k`: the case of `Charts.IsCoordinateTranslation.not_isTightWitness_of_mem_ring_of_hasGaussElements` with the Gauss elements of Theorem 5.2.6. -/
+theorem not_isTightWitness_of_mem_ring (h0 : ℵ₀ < Algebra.trdeg k κ)
+    (h1 : #k < Algebra.trdeg k κ) (hC : IsMonomialChart L C) {j : Fin C.c}
+    {α : L →ₐ[k] PowerSeries L} (h : IsCoordinateTranslation L C (Sum.inr (Sum.inl j)) α)
+    {ρ : ℝ≥0} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) (hn : IsNormNonincreasingAt L α ρ) (g : C.ring)
+    (hg0 : (g : Ω) ≠ 0) : ¬ IsTightWitness L α ρ g :=
+  h.not_isTightWitness_of_mem_ring_of_hasGaussElements (hasGaussElements_of_trdeg h0 h1) hC
+    hρ0 hρ1 hn g hg0
+
 end IsCoordinateTranslation
 
-/-- **The good radius** (item SC9). Let `F` be a formal flow of `L` that is a translation along the coordinate `y_j` of a monomial chart `C` of `L`, with `|y_j|` below the cap. If `trdeg_k κ` exceeds `ℵ₀` and `#k`, then the radius of `F` is below the cap and `F` is not tight at its radius. -/
-theorem FormalFlow.not_isTightAt_radius_of_isCoordinateTranslation (h0 : ℵ₀ < Algebra.trdeg k κ)
-    (h1 : #k < Algebra.trdeg k κ) (hC : IsMonomialChart L C) (j : Fin C.c) (F : FormalFlow L)
+/-- **The good radius** (item SC9). Let `F` be a formal flow of `L` that is a translation along the coordinate `y_j` of a monomial chart `C` of `L`, with `|y_j|` below the cap. If `Ω` has Gauss elements of all radii over its finitely generated subfields, then the radius of `F` is below the cap and `F` is not tight at its radius. -/
+theorem FormalFlow.not_isTightAt_radius_of_isCoordinateTranslation_of_hasGaussElements
+    (hgauss : HasGaussElements k κ) (hC : IsMonomialChart L C) (j : Fin C.c) (F : FormalFlow L)
     (hF : IsCoordinateTranslation L C (Sum.inr (Sum.inl j)) F.toAlgHom)
     (hcap : absVal (C.y j) < F.cap) :
     F.radius < F.cap ∧ ¬ IsTightAt L F.toAlgHom F.radius := by
@@ -190,7 +190,7 @@ theorem FormalFlow.not_isTightAt_radius_of_isCoordinateTranslation (h0 : ℵ₀ 
   set α : L →+* PowerSeries L := F.toAlgHom.toRingHom
   have hslack : ∀ g : C.ring, (g : Ω) ≠ 0 →
       IsSlackAt α F.radius ⟨g, hR.model.localRing_subset g.2⟩ := fun g hg =>
-    (isSlackAt_iff_not_isTightWitness hn _).2 (hF.not_isTightWitness_of_mem_ring h0 h1 hC
+    (isSlackAt_iff_not_isTightWitness hn _).2 (hF.not_isTightWitness_of_mem_ring_of_hasGaussElements hgauss hC
       (pos_iff_ne_zero.2 hr) F.radius_lt_one hn g hg)
   obtain ⟨a, ha, s, hs, hs0, hfas⟩ := hR.model.2.2.1 f f.2
   have ha0 : a ≠ 0 := by
@@ -203,5 +203,14 @@ theorem FormalFlow.not_isTightAt_radius_of_isCoordinateTranslation (h0 : ℵ₀ 
         simp only [IntermediateField.coe_mul, IntermediateField.coe_inv, hfas, div_eq_mul_inv])⟩
   rw [FormalFlow.seriesCoeff_coe]
   exact hx e he
+
+/-- **The good radius** (item SC9), when `trdeg_k κ` exceeds `ℵ₀` and `#k`: the case of `Charts.FormalFlow.not_isTightAt_radius_of_isCoordinateTranslation_of_hasGaussElements` with the Gauss elements of Theorem 5.2.6. -/
+theorem FormalFlow.not_isTightAt_radius_of_isCoordinateTranslation (h0 : ℵ₀ < Algebra.trdeg k κ)
+    (h1 : #k < Algebra.trdeg k κ) (hC : IsMonomialChart L C) (j : Fin C.c) (F : FormalFlow L)
+    (hF : IsCoordinateTranslation L C (Sum.inr (Sum.inl j)) F.toAlgHom)
+    (hcap : absVal (C.y j) < F.cap) :
+    F.radius < F.cap ∧ ¬ IsTightAt L F.toAlgHom F.radius :=
+  F.not_isTightAt_radius_of_isCoordinateTranslation_of_hasGaussElements
+    (hasGaussElements_of_trdeg h0 h1) hC j hF hcap
 
 end Singularity.Charts
