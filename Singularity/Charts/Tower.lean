@@ -46,6 +46,7 @@ import Singularity.Charts.Tower.ThetaStage
 import Singularity.Charts.Tower.ChartTowerUp
 import Singularity.Charts.Tower.InclusionAgree
 import Singularity.Charts.Tower.ChartTowerEq
+import Singularity.Charts.Tower.TowerHensel
 
 /-!
 # The tower over monomial charts

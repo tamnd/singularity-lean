@@ -11184,6 +11184,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). Lowering the radius keeps the lifts of the extra letters that the moves match. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.extendToHensel_val
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 port B, the walk through a tower record). For a regular local chart C and |a| <= 1, the Hensel extension of the inclusion of the product chart is the inclusion of H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.absVal_extendToHensel_comp_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 port B, the walk through a tower record). For an isometric k-automorphism j of Omega, the Hensel extension of j o pi has the absolute values of the Hensel extension of pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsCentredPt.comp_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 port B, the walk through a tower record). A centred point stays centred after an isometric k-endomorphism of Omega. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.absVal_eval₂_eq_gaussNorm_of_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 port B, the walk through a tower record). For an isometric psi, a Gauss tuple over psi(L) evaluates polynomials over L through psi at their Gauss norm. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_isometricAlgEquiv_extend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 port B, the walk through a tower record). In the model, a Gauss tuple z over F and a Gauss tuple z'' with the same radii over sigma(F) give an isometric k-automorphism of Omega that is sigma on F and sends z to z''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_point_apply_eq_eval₂
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 port B, the walk through a tower record). An embedding of K(a) evaluates each element, written as a polynomial over K in a, through its restriction to K and its values at a. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.extendToHensel_eq
       kind: theorem
       status: proved
