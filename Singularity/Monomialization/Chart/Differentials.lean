@@ -31,6 +31,11 @@ linearly independent: `Ω_{R/k}` is free on `dz`.
   separating transcendence basis of `L / k`.
 * `IsRegularLocalChart.linearIndependent_D_coord`, `IsRegularLocalChart.basisD`,
   `IsRegularLocalChart.free_kaehlerDifferential`: `Ω_{R/k}` is free with basis the `dz`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

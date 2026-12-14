@@ -26,6 +26,11 @@ Let `R` be a commutative ring, let `I` be an ideal of `R` and let `f ∈ I`. The
 ## What is not proved
 
 The file does not prove parts 1 and 2 of Lemma 1.1.3, that is, the open cover of `Proj S` and the isomorphism of `S_(f t)` with `R[I/f]`. It does not prove Proposition 1.1.5, which needs the blowup as a scheme.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

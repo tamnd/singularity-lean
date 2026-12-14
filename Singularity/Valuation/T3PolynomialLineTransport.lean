@@ -50,6 +50,11 @@ For the set `𝒜`, an isomorphism `σ` of valued fields over `k` maps a rationa
 
 * The handbook, Volume 9, Section 7.4: Theorem 7.4.5 (Theorem 6.11.5), Lemma 7.4.10 (Lemma 6.11.9) and the remark after Definition 7.4.8 (Definition 6.11.7).
 * The research notes on Target T3: A7 (Theorem A7.5, Step 1, Corollary A7.6, parts 1 and 4, and Corollary A7.7), R4 (Definition R4.4 and the proof of Lemma R4.6, part 2), A11 (link L1), and the blueprint L2, box C9.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped NNReal

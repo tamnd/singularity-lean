@@ -21,6 +21,11 @@ We also record that in a local domain an ideal with a principal nonzero product 
 * `Singularity.map_colon_algebraMap_of_fg`: localization commutes with the colon by a finitely generated ideal.
 * `Singularity.stalkIdeal_colon`: the stalk of `(J : L)` is the colon of the stalks.
 * `Singularity.exists_eq_span_singleton_of_mul_eq`: in a local domain, if `I I' = (a)` with `a ≠ 0`, then `I` is principal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

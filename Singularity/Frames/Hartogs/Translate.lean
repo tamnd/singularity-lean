@@ -16,6 +16,11 @@ This file holds the definitions of step (G19b) of item PC.7f of the plan for Sta
 * `Singularity.Hartogs.genericTranslate φ z hφ`: the localization `ξ = z_P`, a local subring of `K`.
 
 An element of `K` lies in `ξ` exactly when it is `a / b` with `a, b ∈ z` and `b ∉ P` (`Singularity.Hartogs.mem_genericTranslate`), and the elements of `P` lie in the maximal ideal of `ξ` (`Singularity.Hartogs.mem_maxSet_genericTranslate`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

@@ -48,6 +48,11 @@ Steps 3 and 4 make precise the remark that `K(x ^ (1 / n))` is a copy of `K`, wi
 
 * The handbook, Volume 9, Definition 4.2.1 and Theorem 4.2.5 (algebraically maximal fields).
 * The audit of H2 for `K = k(x)^h`, Section 5, Step 4.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IntermediateField Polynomial

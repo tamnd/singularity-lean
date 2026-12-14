@@ -14,6 +14,11 @@ This file checks the computations of three examples of Volume 2 of the handbook.
 3. Example 2.4.2. Let `k` have characteristic `p` and let `f = x^p + y^(p+1)`. Then `∂f/∂x = 0`, `∂f/∂y = y^p` (`pderiv_charPExample`), the order of `f` at the origin is `p` (`ord_charPExample`), `D(f) = (x^p, y^p)` (`derivIdeal_charPExample`), and each `D^j(f)` has order at least `p` at the origin (`le_idealOrd_derivIdeal_iterate_charPExample`). So no `D^j(f)` has an element of order `1`.
 
 The coordinates are `x = X 0`, `y = X 1`, `z = X 2` in three variables, and `y = X 0`, `z = X 1` on the hypersurfaces in two variables. In Example 2.4.2 the coordinates are `x = X 0` and `y = X 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

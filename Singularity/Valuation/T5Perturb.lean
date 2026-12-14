@@ -64,6 +64,11 @@ The proof of E7 follows the proof of Theorem P. The value group is archimedean, 
 
 * Section 9.4 of the handbook (Lemmas P1 to P5 and Theorem P).
 * Volume 9, Sections 3.45 and 3.52 of the handbook (Lemmas 3.45.5, 3.45.8, 3.52.1 and Theorem 3.52.6), Lemma 4.5.1 and Theorem 5.10.3.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

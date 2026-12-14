@@ -17,6 +17,11 @@ Let `a = a_1 / a_2` with `a_1, a_2 ∈ A`. A resolving chart `C_0` for `(l, U - 
 
 * `mul_pow_mem_adjoin_insert`: every element of `A[U - a]` times a power of `a_2` lies in `A[U]`.
 * `resolvingChart_recentre`: Lemma 15.2.4.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

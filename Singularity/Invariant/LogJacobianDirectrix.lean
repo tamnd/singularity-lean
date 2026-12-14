@@ -64,6 +64,11 @@ the new point is of case A, and `T_ρ(g'_c)` has dimension `2` (Example 3.8.3).
 
 * [Hir67] H. Hironaka, *Characteristic polyhedra of singularities*, J. Math. Kyoto Univ. 7 (1967).
 * Volume 7, Section 3.8 of the handbook: Proposition 3.8.2 and Example 3.8.3.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial Finsupp Module

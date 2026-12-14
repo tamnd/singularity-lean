@@ -35,6 +35,11 @@ Part 1 and the directness of the sum are `mul_mem_semiInvariant`, `inv_mem_semiI
 * `IsWeightFamily.adjoin_eq_top`: `L = F(t_1, ..., t_j)` for a weight family (part 4).
 * `trdeg_eq_trdeg_semiInvariantField_add`: `trdeg_k K = trdeg_k K^T + rk M_X` (part 4).
 * `IsWeightFamily.exists_mul_eq_of_isGradedBy` and `exists_mul_eq_of_mem_semiInvariant`: part 5.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AddMonoidAlgebra

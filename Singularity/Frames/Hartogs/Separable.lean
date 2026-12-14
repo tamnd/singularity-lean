@@ -11,6 +11,11 @@ import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 This file proves the separability input of step (G19e) of item PC.7f of the plan for Statement P (issue #1432). Let `k ⊆ K` be fields with `K` essentially of finite type over `k`, and let `t_i ∈ K` be elements whose differentials `d t_i` span `Ω_{K/k}` over `K`, as frame coordinates do. Then `K` is separable algebraic over `k(t)` (`Singularity.Hartogs.isSeparable_adjoin_of_span_D`). This is the hypothesis of `Singularity.Hartogs.doubleExpand_eq_subst_commuteSubst`.
 
 Proof: put `F = k(t)`. The map `Ω_{K/k} → Ω_{K/F}` is onto and kills every `d t_i`, since `t_i ∈ F`. So `Ω_{K/F} = 0`, that is, `K` is formally unramified over `F`. As `K` is essentially of finite type over `F`, it is separable algebraic over `F`. No perfectness of `k` is needed.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open KaehlerDifferential
