@@ -102662,6 +102662,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). Translates along an additive move: an element lies in the closure of any set together with it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.mv_mv_false_eq_translateAlong
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). The additive family of an additive move: undoing the move at one generic tuple and redoing it at another whose entry along the coordinate is larger by s is the translate by s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.mv_eq_translateAlong
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). The additive family of an additive move: the move at a legal tuple c is the translate by the entry of c along the coordinate. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.grade_translateAlong
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). The additive family of an additive move: the translate keeps the graded data. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.translateAlong_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). The additive family of an additive move: the translate by zero is the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.translateAlong_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). The additive family of an additive move: the translate by a sum is the composite of the translates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.smul_translateAlong
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). The additive family of an additive move: a group element carries the translate by s to the translate by the image of s at the image point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.additiveFamilyOfMove
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). The additive family of an additive move: the translates along the coordinate of a move that keeps the graded data, adds along the coordinate and moves some class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.nonempty_additiveFamily_of_isAdditiveMove
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 block B3.2a). The additive family of an additive move: a move that keeps the graded data, adds along a coordinate and moves some class gives an additive family. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.defField_move_subset_closure
       kind: theorem
       status: proved
