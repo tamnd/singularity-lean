@@ -122767,6 +122767,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item O3 of block B2, route R1). A polynomial over the closed unit ball that is a unit modulo the small constants is a unit c of the closed unit ball plus small coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.overconvergent
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item O3 of block B2, route R1). Overconvergent evaluation: a Henselian function f on the closed unit polydisc with |f| at most θ < |ϖ| at one Gauss point equals ϖ f'' on all isometric points of the closed polydisc, for a Henselian f'' with residue 0 in the variables scaled by any ν with |ν| close to 1, over every subring of the closed unit ball that contains a fixed finite set. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HenselFun.hensExt
       kind: definition
       status: proved
