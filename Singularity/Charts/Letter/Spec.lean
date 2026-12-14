@@ -6,6 +6,7 @@ import Singularity.Charts.Letter.Spec.Closure
 import Singularity.Charts.Letter.Spec.CoeffSeries
 import Singularity.Charts.Letter.Spec.Defs
 import Singularity.Charts.Letter.Spec.GradedMatch
+import Singularity.Charts.Letter.Spec.HenselValue
 import Singularity.Charts.Letter.Spec.Interface
 import Singularity.Charts.Letter.Spec.Specialization
 
@@ -21,6 +22,8 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
   transport bases and Hensel values.
 * `Singularity.Charts.Letter.Spec.GradedMatch`: graded-trivial automorphisms carrying a point to a
   same-graded point and fixing a Gauss point over it.
+* `Singularity.Charts.Letter.Spec.HenselValue`: the admissible subring of Hensel values, its
+  generators, and its bound at an admissible point.
 * `Singularity.Charts.Letter.Spec.Interface`: pointwise words at adjoined constants, word transport
   bases and the two interface statements of the specialization.
 * `Singularity.Charts.Letter.Spec.Specialization`: the statement of the specialization at a
