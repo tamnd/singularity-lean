@@ -65,9 +65,10 @@ variable {P : Type*} [Field P] {w : Valuation P ℝ≥0} {j : ℕ}
 /-- **Twisting by an isometry and an automorphism.** Moving the coefficients of a bounded series by
 an isometry `h` and substituting an automorphism `V` of the closed unit polydisc without constant
 terms keeps the series bounded and keeps its sup norm. -/
-theorem unitNorm_subst_map_of_isUnitPolydiscAutomorphism {V : Fin j → MvPowerSeries (Fin j) P}
-    (hV : IsUnitPolydiscAutomorphism w V) (hV0 : ∀ m, constantCoeff (V m) = 0) (h : P →+* P)
-    (hh : ∀ x, w (h x) = w x) {F : MvPowerSeries (Fin j) P} (hF : IsUnitBounded w F) :
+theorem unitNorm_subst_map_of_isUnitPolydiscAutomorphism {σ : Type*} [Fintype σ] [DecidableEq σ]
+    {V : σ → MvPowerSeries σ P} (hV : IsUnitPolydiscAutomorphism w V)
+    (hV0 : ∀ m, constantCoeff (V m) = 0) (h : P →+* P) (hh : ∀ x, w (h x) = w x)
+    {F : MvPowerSeries σ P} (hF : IsUnitBounded w F) :
     IsUnitBounded w (subst V (MvPowerSeries.map h F)) ∧
       unitNorm w (subst V (MvPowerSeries.map h F)) = unitNorm w F := by
   have hb := hF.map_of_isometry h hh

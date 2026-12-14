@@ -251,9 +251,9 @@ theorem subst_X_self (f : MvPowerSeries (Fin j) P) :
 
 /-- **(W'1) for an automorphism.** Substituting an automorphism of the closed unit polydisc fixing
 the origin keeps the sup norm of a bounded series. -/
-theorem unitNorm_subst_of_isUnitPolydiscAutomorphism {V : Fin j → MvPowerSeries (Fin j) P}
-    (hV : IsUnitPolydiscAutomorphism w V) (hV0 : ∀ m, constantCoeff (V m) = 0)
-    {g : MvPowerSeries (Fin j) P} (hg : IsUnitBounded w g) :
+theorem unitNorm_subst_of_isUnitPolydiscAutomorphism {σ : Type*} [Fintype σ] [DecidableEq σ]
+    {V : σ → MvPowerSeries σ P} (hV : IsUnitPolydiscAutomorphism w V)
+    (hV0 : ∀ m, constantCoeff (V m) = 0) {g : MvPowerSeries σ P} (hg : IsUnitBounded w g) :
     unitNorm w (subst V g) = unitNorm w g := by
   obtain ⟨c, hci, hc0, hcV, -⟩ := hV.exists_inverse hV0
   have h1 := unitNorm_subst_le (fun m => ⟨fun u => hV.1 m u, hV0 m⟩) hg
@@ -261,7 +261,7 @@ theorem unitNorm_subst_of_isUnitPolydiscAutomorphism {V : Fin j → MvPowerSerie
   have h2 := (unitNorm_subst_le (fun m => ⟨hci m, hc0 m⟩) h1.1).2
   rwa [subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hV0)
     (hasSubst_of_constantCoeff_zero hc0), show (fun m => subst c (V m)) = X from funext hcV,
-    subst_X_self] at h2
+    subst_self, id_eq] at h2
 
 end Step
 
