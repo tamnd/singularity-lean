@@ -28,6 +28,7 @@ import Singularity.Charts.Proof.BallRecentre
 import Singularity.Charts.Proof.BallPushFixed
 import Singularity.Charts.Proof.BallAxisCommute
 import Singularity.Charts.Proof.BallAxisKept
+import Singularity.Charts.Proof.BallPushWeight
 import Singularity.Charts.Proof.FormalFlow
 import Singularity.Charts.Proof.FormalFlowExtension
 import Singularity.Charts.Proof.HenselRoots
@@ -46,6 +47,7 @@ import Singularity.Charts.Proof.PushJacobian
 import Singularity.Charts.Proof.PushCoord
 import Singularity.Charts.Proof.PushDual
 import Singularity.Charts.Proof.PushChart
+import Singularity.Charts.Proof.PushPoint
 import Singularity.Charts.Proof.CorankDrop
 import Singularity.Charts.Proof.LMField
 import Singularity.Charts.Proof.CorankZeroTight
@@ -234,6 +236,8 @@ import Singularity.Charts.Proof.NearExtend
 import Singularity.Charts.Proof.HenselFunClosure
 import Singularity.Charts.Proof.HenselFunFinite
 import Singularity.Charts.Proof.HenselFamily
+import Singularity.Charts.Proof.HenselFamilyAdjoin
+import Singularity.Charts.Proof.HenselFamilyLocal
 import Singularity.Charts.Proof.PatchSpec
 import Singularity.Charts.Proof.PatchCompose
 import Singularity.Charts.Proof.ThetaInterface
@@ -304,6 +308,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.BallPushFixed`: the push is fixed by the ball at its own radius. On a separable chart, pushing the push `Q` of `π` at a Gauss tuple of radius `m < min(1, |π h|)` once more, at a Gauss tuple of the same radius over a field containing the image of `π` and the first tuple, keeps every absolute value.
 * `Singularity.Charts.Proof.BallAxisCommute`: a ball and an axis commute up to a change of variables. On a separable chart, a coordinate ball `q` applied to the coefficients of an axis `θ` with `θ(ξ_i) = ξ_i + λ_i w_i` is `θ` applied after `q` followed by `T ↦ T` and `X_i ↦ Y_i = (X_i + (1 + [ε_i] X_i) q(w_i) - w_i(T)) / (1 + [ε_i] w_i(T))`.
 * `Singularity.Charts.Proof.BallAxisKept`: the denominators of the change of variables of a ball and an axis. When the axis keeps the subring `R` of the ball denominator `h`, moves the coordinates by series over `R` and moves `h` by a unit over `R`, `h^|x|` clears the coefficient of `X^x T^l` in every monomial in `T` and the new variables `Y_i`.
+* `Singularity.Charts.Proof.BallPushWeight`: weights for the push of a base along a ball. With `ρ = m / |π h|`, a series in the variables of the ball and of an axis has weight at most `B` when `h^(|x| + n)` clears its coefficient of `X^x T^t` with `|π(h^(|x| + n) c)| ρ^|x| ≤ B |π h|^n`. These bounds are closed under sums and products, `X_i` has weight `m`, and so does `q(w_i) - w_i(T)` under hypothesis (J) and `m < |π h|^2`.
 * `Singularity.Charts.Proof.CorankStep`: the corank step `Charts.PushStep` as a named hypothesis, the induction on the corank from it, its split into existence of pushes and descent, and the perfect and F-finite forms of Statement C from positive radii, corank `0` and the step.
 * `Singularity.Charts.Proof.Push`: the push of move 3 (`K₀' = Q(K₀) ⊆ K(u)`) and the Hensel push (`Q(K₀) ⊆ K(u)^h`) with hypothesis (H1) for them, the corank of a configuration as `cork(K₀)`, and the corank step `Charts.PushStepK₀` in the form of the book, through Hensel pushes, which gives `Charts.PushStep`.
 * `Singularity.Charts.Proof.CorankZeroStable`: the fourth step of the corank `0` case. For a monomial chart with `c = 0`, a Gauss tuple of radius `1` and finitely many isometric automorphisms that fix `k` and preserve the henselization of `L(a)`, a toric refinement of the chart at which all of them are stable.
@@ -502,6 +507,8 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.MonicQuotientBasis`: quotients by monic systems are free (Statement C, R1 row 4 series). For `f_i ∈ A[X₁, …, X_e]` with every `f_i - X_i^q` of total degree `< q`, the classes of the standard monomials `X^α`, `α_i < q`, are a basis of `A[X] / (f)` over `A`, by a normal form for the reduction `X_i^q ↦ X_i^q - f_i`.
 * `Singularity.Charts.Proof.HenselFunFinite`: Henselian functions on finite free algebras (Statement C, R1 row 4, RC-monic). The monic equations with Henselian coefficients of a Henselian function of a finite free algebra, as a statement, and the base change of Henselian functions along a ring map.
 * `Singularity.Charts.Proof.HenselFamily`: Henselian families of points (Statement C, R1 block B4). A map `T` from points of `A` to points of `B` whose coordinates are Henselian functions reducing to `τ : B → A / I`, with `τ` killing `J`, sends admissible points to admissible points and Henselian functions to Henselian functions. Restrictions along ring homs are Henselian families, Henselian families compose and extend to polynomial rings, and they have absolute value `1` on elements with unit reduction.
+* `Singularity.Charts.Proof.HenselFamilyAdjoin`: adjoining a Gauss tuple to a Henselian family (Statement C, R1 block B4, item O-a). For a Gauss tuple `a` of radius `1` over a subfield containing `D ≤ 𝒪`, the ring `D[a]` is the polynomial ring over `D` and its open unit ball is the set of polynomials with coefficients in the open unit ball, so a Henselian family into the points of `D` and Henselian functions `t` give a Henselian family into the points of `D[a]` that sends `a` to `t`.
+* `Singularity.Charts.Proof.HenselFamilyLocal`: the local ring of a Henselian family (Statement C, R1 block B4). For a subalgebra `B` with `|B| ≤ 1`, its local ring `R_B` is the localization of `B` at the elements of absolute value `1`, and a Henselian family into the points of `B` whose residue map sends these elements to units extends to a Henselian family into the points of `R_B`, for the open unit balls.
 * `Singularity.Charts.Proof.PatchSpec`: Lemma A, the specialization of the patch ring (part II-c of the patch base of route Θ). For a normal `D ≤ 𝒪` inside a subfield `F`, the localization `D₁` of `D` at its elements of absolute value `1` is local and normal and lies in `Hens(D)`, and every element of `Hens(D)` is at distance `< 1` from `D₁`. For a Gauss tuple `τ` of radii `0 < r ≤ 1` and `δ₀` over `D₁` with `|δ₀(τ)| = 1`, the ring `A = D₁[τ][δ₀(τ)⁻¹]` is a localization of a polynomial ring, hence normal, and the point `τ ↦ t` is a local contraction of `A` by the Gauss norm. The presentable elements over `A` hold `Hens(D)`, `τ` and `δ(τ)⁻¹`, so they hold the patch ring of `δ`, and the specialization of the presentable elements restricts to a local contraction of the patch ring that extends `π` and sends `τ` to `t`.
 * `Singularity.Charts.Proof.PatchCompose`: uniqueness and composition of the specializations of patch rings (part III of the patch base of route Θ). Two local contractions of the patch ring of `δ` over `S` at `τ` that agree on `S` and on `τ` are equal, and two local contractions of `H(C, a)` that agree on the chart ring and on `a` are equal. A local contraction of `deltaHens D δ` that maps `D` into a `δ'`-Hensel closed `T ≤ 𝒪` and `δ` to a `δ'`-unit of `T` lands in `T`, so a composite of patches is a ring hom into a patch ring. The composition identity `σ' ∘ Φ = σ` and the equivariance `g ∘ σ = σ'` for an isometric `g` follow from uniqueness.
 * `Singularity.Charts.Proof.ThetaInterface`: points and letters for route Θ. A point of `L` is a ring hom `L →+* Ω`; `PointNear` is relative nearness of two points with an explicit constant, `LetterMoves` is the action of a letter on points through `Moves`, `coeffEquiv` is the coefficientwise action of an automorphism of `κ` on `Ω`, and `IsCoeffBase` is an algebraically closed subfield of `κ` that holds every coefficient of `L` and of `a`.

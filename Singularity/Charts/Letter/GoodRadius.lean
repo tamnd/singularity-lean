@@ -1,0 +1,13 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Charts.Letter.GoodRadius.Disc
+
+/-!
+# The good radius of a coordinate
+
+Part B3.1b of block B3 of round R1 of Statement C (issue #1435): every non-monomial coordinate of a monomial chart of a full function field with local monomialization has a good radius.
+
+* `Singularity.Charts.Letter.GoodRadius.Disc`: the flow of the good radius, its bounds, the strict move of the points on the closed disc and its extension to the field.
+-/

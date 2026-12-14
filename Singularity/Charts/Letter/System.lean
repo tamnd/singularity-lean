@@ -2,8 +2,10 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.Letter.System.Bound
 import Singularity.Charts.Letter.System.ClassOver
 import Singularity.Charts.Letter.System.ConnectedNilpotent
+import Singularity.Charts.Letter.System.Families
 import Singularity.Charts.Letter.System.FixingPair
 import Singularity.Charts.Letter.System.FlatFact
 import Singularity.Charts.Letter.System.Grade
@@ -19,10 +21,15 @@ import Singularity.Charts.Letter.System.Transport
 
 Block B3.2b of round R1 of Statement C (issue #1435): the move system on the points over a field.
 
+* `Singularity.Charts.Letter.System.Bound`: item 2b-6, the axiom `bound` for the classes over
+  `k`, from the lift at the compositum of two points and Gauss tuples over the first.
 * `Singularity.Charts.Letter.System.ClassOver`: item 2b-1, part 2, the classes over `k` as classes
   residually over `k`, and the residue field of a point over `k`.
 * `Singularity.Charts.Letter.System.ConnectedNilpotent`: item T-4, the connected subgroups of the
   equivariant permutations for the coefficient action are nilpotent.
+* `Singularity.Charts.Letter.System.Families`: item 2b-8, the statement
+  `ExistsSystemOfFamilies` and its proof, the move system of the classes over `k` attached to
+  Gauss families.
 * `Singularity.Charts.Letter.System.FixingPair`: item T-3, part b, the pairs of an equivariant
   permutation and an automorphism fixing the base point and a set of values, the power and
   commutator step, and the step that adds one value to the fixed set.
