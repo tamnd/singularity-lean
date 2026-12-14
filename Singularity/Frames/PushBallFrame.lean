@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Frames.CubePushField
 import Singularity.Frames.PushVisible
 
 /-!
@@ -14,9 +15,13 @@ Statement P (issue #1432), item PC.7g, the frame side of step G19: the ball alon
 * `Singularity.LinkFrame.CubeFrame.IsPushBall κ ν qK qb`: `qb : K′ → K′[[σ]]` has constant term the identity, extends the ball `qK` of `K` along `κ`, and fixes the new coordinates `t_{ν i}`.
 * `Singularity.LinkFrame.CubeFrame.DirectionData.pushRadii D x mult qK π a`: the hand-off for the ball `qK` with coordinates `x` and multiplicative coordinates `mult`, the boundary generator `π` on `K` and the exponent `a`: for all chart binders of the direction conclusion and every ball `qb` that extends `qK`, `PushVisibleAt` holds with `π₀ = κ(π)` and `h = π₀^a`.
 
+## Main results
+
+* `Singularity.LinkFrame.CubeFrame.exists_isPushBall`: a ball of `K` with constant term the identity has a pushed ball. The field `K′` is the field of fractions of `K[T_i]` through `κ` and `T_i ↦ t_{ν i}` (`Restricts.isFractionRing_pushEval`), and `qb` extends to it the map given by `qK`, `κ` on the coefficients and `T_i ↦ t_{ν i}`; the image of a nonzero polynomial has a nonzero constant term, so it is a unit of `K′[[σ]]`.
+
 ## The choices
 
-The hand-off quantifies over every `qb` with the clauses of `IsPushBall`, not over one chosen ball. The radii step then reads the ball it is given, and the descent needs one ball with these clauses; it gets it from the existence theorem `LinkFrame.CubeFrame.exists_isPushBall` of the next part of step G19, so that the hand-off is not used for a `qK` and a `κ` with no such ball. With this form no uniqueness of the ball is needed. The ball `qK` on `K` and its coordinates are parameters: they come from the chart `C♯` of the direction data and are fixed before the radii. The generator `π₀` of the boundary at the pushed centre is pinned to `κ(π)` for one element `π` of the stalk at the centre of `η₁ = C.gaussExtOf w ρ`, which the caller takes to generate the boundary there (`boundary_invertible` of the frame of `C`). So `π` is chosen on `K` before the radii, the exponent `k` with `ϖ^k ∈ (π)` from `radical_ϖ` and the exponent `n₀` of the ball denominator depend only on the direction data, and `c₀ = k n₀` in (W1) does not depend on `C′`. The exponent `a` is a parameter for the same reason; it is chosen after `π` and the ball denominator of `qK`, as the bound in (W1) asks.
+The hand-off quantifies over every `qb` with the clauses of `IsPushBall`, not over one chosen ball. The radii step then reads the ball it is given, and the descent needs one ball with these clauses; it gets it from the existence theorem `LinkFrame.CubeFrame.exists_isPushBall`, so that the hand-off is not used for a `qK` and a `κ` with no such ball. With this form no uniqueness of the ball is needed. The ball `qK` on `K` and its coordinates are parameters: they come from the chart `C♯` of the direction data and are fixed before the radii. The generator `π₀` of the boundary at the pushed centre is pinned to `κ(π)` for one element `π` of the stalk at the centre of `η₁ = C.gaussExtOf w ρ`, which the caller takes to generate the boundary there (`boundary_invertible` of the frame of `C`). So `π` is chosen on `K` before the radii, the exponent `k` with `ϖ^k ∈ (π)` from `radical_ϖ` and the exponent `n₀` of the ball denominator depend only on the direction data, and `c₀ = k n₀` in (W1) does not depend on `C′`. The exponent `a` is a parameter for the same reason; it is chosen after `π` and the ball denominator of `qK`, as the bound in (W1) asks.
 
 ## An example
 
@@ -70,6 +75,86 @@ def DirectionData.pushRadii (D : C.DirectionData w ρ hρ) {σX : Type*}
     (_ : IsPushBall κ ν qK qb),
     D.PushVisibleAt ℓ F C' κ ν ρ' hρ' α' (fun i => κ (x i)) mult qb
       (κ (algebraMap _ C.frame.X.functionField π)) a
+
+section Exists
+
+variable {S' : Finset Patching.Var} {C' : A.CubeFrame S'} {q : C'.frame.X ⟶ C.frame.X} {s : ℕ}
+  {ν : Fin s → S'} {κ : C.frame.X.functionField →+* C'.frame.X.functionField}
+
+/-- `κ` is compatible with the maps from `k`: both come from the sections of `Spec k`, and `q` is a map over `k`. -/
+private theorem κ_toFunctionField (hq : C'.Restricts C q)
+    (hκ : ∀ z : C'.frame.X, κ.comp (algebraMap (C.frame.X.presheaf.stalk (q z)) _) =
+      (algebraMap (C'.frame.X.presheaf.stalk z) _).comp (q.stalkMap z).hom) (c : k) :
+    κ (toFunctionField C.frame.toBase c) = toFunctionField C'.frame.toBase c := by
+  set z := genericPoint C'.frame.X
+  set t := C.frame.toBase.appTop ((Scheme.ΓSpecIso (.of k)).inv c)
+  have : Nonempty (⊤ : C.frame.X.Opens) := ⟨⟨q z, trivial⟩⟩
+  have hgen : ∀ y, @algebraMap _ C'.frame.X.functionField _ _
+      (stalkFunctionFieldAlgebra C'.frame.X z) y = y := fun y => by
+    change (C'.frame.X.presheaf.stalkSpecializes _).hom y = y
+    rw [TopCat.Presheaf.stalkSpecializes_refl]
+    rfl
+  have h1 : toFunctionField C.frame.toBase c =
+      algebraMap _ C.frame.X.functionField (C.frame.X.presheaf.germ ⊤ (q z) trivial t) :=
+    ((sectionsToFunctionField_apply ⊤ (q z) trivial t).trans rfl).symm
+  rw [h1, ← RingHom.comp_apply, hκ z, RingHom.comp_apply]
+  refine (hgen _).trans ((Scheme.Hom.germ_stalkMap_apply q ⊤ z trivial t).trans ?_)
+  change _ = ((Scheme.ΓSpecIso (.of k)).inv ≫ C'.frame.toBase.appTop ≫
+    C'.frame.X.presheaf.germ ⊤ z trivial).hom c
+  obtain ⟨-, hproj, -⟩ := hq
+  rw [← C'.proj_toBase, ← hproj, Category.assoc, C.proj_toBase, Scheme.Hom.comp_appTop]
+  rfl
+
+/-- A ball `qK` of `K` with constant term the identity has a pushed ball on `K′` along `κ` for the new variables `ν`: the extension to the field of fractions `K′` of `K[T_i]` of the map given by `qK`, `κ` on the coefficients and `T_i ↦ t_{ν i}`. This is the discharger of the quantifier over the pushed balls in `DirectionData.pushRadii`. -/
+theorem exists_isPushBall (hq : C'.Restricts C q)
+    (hκ : ∀ z : C'.frame.X, κ.comp (algebraMap (C.frame.X.presheaf.stalk (q z)) _) =
+      (algebraMap (C'.frame.X.presheaf.stalk z) _).comp (q.stalkMap z).hom)
+    (hν : Function.Injective ν) (hνS : ∀ i, (ν i : Patching.Var) ∉ S)
+    (hS' : ∀ v : S', (v : Patching.Var) ∈ S ∨ ∃ i, ν i = v) {σX : Type*}
+    (qK : letI := (toFunctionField C.frame.toBase).toAlgebra
+      C.frame.X.functionField →ₐ[k] MvPowerSeries σX C.frame.X.functionField)
+    (hqK : ∀ g, MvPowerSeries.constantCoeff (qK g) = g) :
+    letI := (toFunctionField C'.frame.toBase).toAlgebra
+    ∃ qb : C'.frame.X.functionField →ₐ[k] MvPowerSeries σX C'.frame.X.functionField,
+      IsPushBall κ ν qK qb := by
+  let _ := (toFunctionField C.frame.toBase).toAlgebra
+  let _ := (toFunctionField C'.frame.toBase).toAlgebra
+  let _ := (pushEval κ ν).toAlgebra
+  have hF := hq.isFractionRing_pushEval hκ hν hνS hS'
+  let φ : MvPolynomial (ULift.{u} (Fin s)) C.frame.X.functionField →+*
+      MvPowerSeries σX C'.frame.X.functionField :=
+    MvPolynomial.eval₂Hom ((MvPowerSeries.map κ).comp qK.toRingHom)
+      fun i => MvPowerSeries.C (C'.coordFn (ν i.down))
+  have hφ : (MvPowerSeries.constantCoeff).comp φ = pushEval κ ν := by
+    refine MvPolynomial.ringHom_ext (fun g => ?_) (fun i => ?_)
+    · simp [φ, pushEval, hqK]
+    · simp [φ, pushEval]
+  have hunit : ∀ P : nonZeroDivisors (MvPolynomial (ULift.{u} (Fin s)) C.frame.X.functionField),
+      IsUnit (φ P) := fun P => by
+    rw [MvPowerSeries.isUnit_iff_constantCoeff, ← RingHom.comp_apply, hφ, isUnit_iff_ne_zero]
+    exact (map_ne_zero_iff _ (hq.injective_pushEval hκ hν hνS hS')).2
+      (nonZeroDivisors.ne_zero P.2)
+  let qb₀ : C'.frame.X.functionField →+* MvPowerSeries σX C'.frame.X.functionField :=
+    IsLocalization.lift hunit
+  have hlift : ∀ P, qb₀ (pushEval κ ν P) = φ P := IsLocalization.lift_eq hunit
+  have hC : ∀ g, qb₀ (κ g) = MvPowerSeries.map κ (qK g) := fun g => by
+    simpa [φ, pushEval] using hlift (MvPolynomial.C g)
+  refine ⟨{ qb₀ with commutes' := fun c => ?_ }, fun f => ?_, hC, fun i => ?_⟩
+  · change qb₀ (toFunctionField C'.frame.toBase c) = algebraMap k _ c
+    rw [← κ_toFunctionField hq hκ c, hC, MvPowerSeries.algebraMap_apply]
+    erw [qK.commutes c]
+    rw [MvPowerSeries.algebraMap_apply, MvPowerSeries.map_C]
+    exact congrArg MvPowerSeries.C (κ_toFunctionField hq hκ c)
+  · have := IsLocalization.ringHom_ext (nonZeroDivisors
+      (MvPolynomial (ULift.{u} (Fin s)) C.frame.X.functionField))
+      (j := (MvPowerSeries.constantCoeff).comp qb₀) (k := RingHom.id _)
+      (RingHom.ext fun P => by
+        change MvPowerSeries.constantCoeff (qb₀ (pushEval κ ν P)) = pushEval κ ν P
+        rw [hlift, ← RingHom.comp_apply, hφ])
+    exact DFunLike.congr_fun this f
+  · simpa [φ, pushEval] using hlift (MvPolynomial.X ⟨i⟩)
+
+end Exists
 
 end LinkFrame.CubeFrame
 
