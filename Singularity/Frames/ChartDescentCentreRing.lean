@@ -42,17 +42,6 @@ namespace Singularity.Charts.ValuedField
 
 variable {k L : Type u} [Field k] [Field L] [Algebra k L] {v : AbsValue k L} {C : Chart k L}
 
-/-- An element of `R0` outside the maximal ideal is nonzero with inverse in `R0`. -/
-private theorem ne_zero_and_inv_mem {R0 : LocalSubring L} {b : L} (hb : b ∈ R0.toSubring)
-    (hbm : b ∉ maxSet R0) : b ≠ 0 ∧ b⁻¹ ∈ R0.toSubring := by
-  have hu : IsUnit (⟨b, hb⟩ : R0.toSubring) :=
-    IsLocalRing.notMem_maximalIdeal.1 fun h => hbm ⟨_, h, rfl⟩
-  obtain ⟨c, hc⟩ := isUnit_iff_exists_inv.1 hu
-  have hc' : b * c = 1 := congrArg Subtype.val hc
-  refine ⟨left_ne_zero_of_mul_eq_one hc', ?_⟩
-  rw [← eq_inv_of_mul_eq_one_right hc']
-  exact c.2
-
 /-- `w 0 = 0` for a multiplicative `w` with `w 0 < 1`. -/
 private theorem eq_zero_of_mul {O : Subring L} {w : L → ℝ≥0}
     (hwmul : ∀ f ∈ O, ∀ g ∈ O, w (f * g) = w f * w g) (h0 : w 0 < 1) : w 0 = 0 := by
@@ -164,14 +153,14 @@ theorem isNoetherianRing_isFFinite_of_isLocalRingOfNormalizedBlowup [PerfectFiel
     obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hfrac g
     obtain ⟨a₁, ha₁, a₂, ha₂, ha₂m, rfl⟩ := hAloc a ha
     obtain ⟨b₁, hb₁, b₂, hb₂, hb₂m, rfl⟩ := hAloc b hb
-    have ha₂0 := (ne_zero_and_inv_mem (hAR ha₂) ha₂m).1
+    have ha₂0 := (ne_zero_and_inv_mem_of_not_mem_maxSet (hAR ha₂) ha₂m).1
     have hb₁0 : b₁ ≠ 0 := fun h => hb0 (by rw [h, zero_div])
     refine ⟨a₁ * b₂, A.mul_mem ha₁ hb₂, a₂ * b₁, A.mul_mem ha₂ hb₁, mul_ne_zero ha₂0 hb₁0, ?_⟩
     rw [div_div_div_eq, div_mul_cancel₀ _ (mul_ne_zero ha₂0 hb₁0)]
   have hloc : ∀ o ∈ R0.toSubring, ∃ s ∈ A.toSubring, s ≠ 0 ∧ s⁻¹ ∈ R0.toSubring ∧
       s * o ∈ A.toSubring := fun o ho => by
     obtain ⟨a, ha, b, hb, hbm, rfl⟩ := hAloc o ho
-    obtain ⟨hb0, hbi⟩ := ne_zero_and_inv_mem (hAR hb) hbm
+    obtain ⟨hb0, hbi⟩ := ne_zero_and_inv_mem_of_not_mem_maxSet (hAR hb) hbm
     exact ⟨b, hb, hb0, hbi, by rwa [← mul_div_assoc, mul_div_cancel_left₀ _ hb0]⟩
   have hUFN : Algebra.UniversallyFiniteNormalization A :=
     (Algebra.UniversallyFiniteNormalization.of_field k).of_finiteType (C := A) (algebraMap k A)
@@ -193,7 +182,7 @@ theorem isNoetherianRing_isFFinite_of_isLocalRingOfNormalizedBlowup [PerfectFiel
   have : IsLocalization M R0.toSubring := isLocalization_of_subring R0.toSubring hAR'
     Subtype.val_injective M (fun m hm => hm) fun t ht => by
       obtain ⟨a, ha, b, hb, hbm, rfl⟩ := hAloc t ht
-      obtain ⟨hb0, hbi⟩ := ne_zero_and_inv_mem (hAR hb) hbm
+      obtain ⟨hb0, hbi⟩ := ne_zero_and_inv_mem_of_not_mem_maxSet (hAR hb) hbm
       exact ⟨⟨b, hb⟩, ⟨hb0, hbi⟩, ⟨a, ha⟩, by
         change a = b * (a / b); rw [← mul_div_assoc, mul_div_cancel_left₀ _ hb0]⟩
   have hFR0 : IsFFinite R0.toSubring p' := hFA.localization M R0.toSubring

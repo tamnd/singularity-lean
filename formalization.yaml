@@ -127987,10 +127987,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: An element of z times an element of the maximal ideal of z lies in that ideal. Axioms: propext, Quot.sound.'
+    - name: Singularity.Hartogs.ne_zero_and_inv_mem_of_not_mem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), cleanup of the chart descent and the G19 frame: An element of a local subring outside its maximal ideal is nonzero with inverse in the subring. A proof-side lemma; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.coeff_mul_mem_maxSet
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G19d), coefficient bounds for the commutation substitution: A series over z times a series over the maximal ideal of z is a series over that ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.powerSeries_coeff_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), cleanup of the chart descent and the G19 frame: A product of power series over a subring is a series over it. A proof-side lemma; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.powerSeries_coeff_prod_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), cleanup of the chart descent and the G19 frame: A finite product of power series over a subring is a series over it. A proof-side lemma; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.rescaleFlow
       kind: definition
       status: proved
