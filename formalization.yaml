@@ -10408,6 +10408,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B1 item 6, chart constant). For a full field L with local monomialization, a monomial chart C, theta < 1 and a finite set of non-zero elements of L, some monomial chart C2 dominates C, adapts the set and has theta < logJacInf L C2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ofAmbient_transferFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item BL, part 1). For x in L, transferFun σ x, read in the image field, is σ applied to x read in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coe_transferSubalgebra_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item BL, part 1). For an isometric σ, the transfer of the ring of a regular local chart is the ring of the transferred chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.dominates_transferChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item BL, part 1). An isometric isomorphism of subfields keeps domination between regular local charts. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isLogJacobianMatrix_transferChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item BL, part 1). A logarithmic Jacobian matrix M of one chart over another gives the logarithmic Jacobian matrix σ(M) of the transferred charts. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.transferChart_symm_transferChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item BL, part 1). Transferring a regular local chart along σ and then along its inverse gives the chart back. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.logJacInf_transferChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item BL, part 1). An isometric isomorphism of subfields keeps the chart constant of a regular local chart. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.eval_twistPoly
       kind: theorem
       status: proved
