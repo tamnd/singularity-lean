@@ -11672,6 +11672,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): if Ω is large over k and K is finitely generated over k, the transformed embeddings of the Gauss family of an isometric family are its moves, `IsometricFamily.toGaussFamily_isTransformedEmbedding_iff` in Singularity/Charts/Letter/Equivariant/Family.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isSemiInvariant_of_mulByParameterField
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ1c): an element of K that every isometric family multiplies by an element of k[a] is semi-invariant for their Gauss families, with the factor read at the move parameters, `isSemiInvariant_of_mulByParameterField` in Singularity/Charts/Letter/Equivariant/Realise.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AdditiveActionData.realisedBy
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ1c): if Ω is large over k and K is finitely generated over k, the letters of additive action data of an isometric family realise the moves of its Gauss family, `AdditiveActionData.realisedBy` in Singularity/Charts/Letter/Equivariant/Realise.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.CoeffsAbsLeOne
       kind: definition
       status: proved
