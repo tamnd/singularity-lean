@@ -106506,6 +106506,86 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the law of a coordinate ball): the law of the ball in coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.joinAlgHom_C_eq_rename
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): a series in the inner variables, seen as a constant nested series and flattened, is the series renamed into the first block. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.subst_joinAlgHom_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): a substitution after flattening a constant nested series is the substitution of the first block. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.constantCoeff_joinAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the constant coefficient of a flattened series is the constant coefficient of its constant coefficient. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.axisUnit
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the unit 1 + [eps_i] w_i by which an axis moves the scale lambda_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.axisBallVars
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the new variables Y_i = (X_i + (1 + [eps_i] X_i) q(w_i) - w_i(T)) / (1 + [eps_i] w_i(T)) in the variables X and T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.axisVars
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the substitution T to T and X_i to Y_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.constantCoeff_axisBallVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the new variables have no constant term. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.axisVars_inr
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the substitution sends X_i to Y_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.constantCoeff_axisVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the substitution has no constant term. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hasSubst_axisVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the substitution T to T and X_i to Y_i can be substituted. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.axisCompose
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the ball applied to the coefficients of the values of an axis, flattened in the variables X and T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.axisSubst
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the axis applied to the coefficients of the values of the ball, flattened, followed by the substitution T to T and X_i to Y_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeff_axisCompose
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the coefficient of X^x T^l in the composite is the coefficient of X^x in the ball at the coefficient of T^l of the axis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.constantCoeff_axisCompose
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the ball after the axis has constant coefficient the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.constantCoeff_axisSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the axis after the ball, followed by the substitution, has constant coefficient the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.map_coordScale_axis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): an axis moves the scale lambda_i by the unit 1 + [eps_i] w_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.substAlgHom_axisVars_joinAlgHom_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the substitution after flattening a series in T alone is the series renamed into T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.axisCompose_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the two composites agree on the coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.axisCompose_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): a ball and an axis commute up to a change of variables: on a separable chart the ball after the axis, flattened, is the axis after the ball followed by T to T and X_i to Y_i, by uniqueness of algebra maps on a separating transcendence basis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateBall.coeff_axis_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the commutation of a ball and an axis in coefficients. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.hsum_eq_of_hasAntidiagonal
       kind: theorem
       status: proved
