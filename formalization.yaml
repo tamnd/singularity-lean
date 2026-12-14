@@ -126707,6 +126707,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the pushed ball on a cube frame: the hand-off V for a ball of K, a boundary generator pi on K and an exponent a, PushVisibleAt for all chart binders and every pushed ball with pi0 the image of pi; the descent reads it through exists_isPushBall. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_isPushBall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the pushed ball on a cube frame: a ball qK of K with constant term the identity has a pushed ball qb on K prime along kappa for the new variables, the extension of qK to the fraction field of K[T_i]; the discharger of pushRadii. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_ballPush_algHom
       kind: theorem
       status: proved
