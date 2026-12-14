@@ -3888,6 +3888,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, cut c3 of the input F31 of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, the deck transformations of a model with the deck properties form a p-group, since the displacements of the p^e-th powers tend to 0 while the positive displacements below 1 are bounded away from 0.'
+    - name: Singularity.exists_central_orderP
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. In a finite p-group with a proper normal subgroup H there is an element c outside H with c^p in H whose commutators with every element lie in H. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.coeff_finsuppProd_X
       kind: theorem
       status: proved
@@ -117686,6 +117690,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 (Lemma Q, step Q5b''3) of the plan for the proof of Statement F. Over a large valued field of characteristic p, let a model have the deck properties and finitely many deck transformations, H a set of deck transformations and W an Artin-Schreier tower such that the bounded series fixed by H are the series g(W) with bounded g of the same sup norm. For every deck transformation c there is a point b of the open unit polydisc such that the sup norm of every W_m o c - W_m is at most max_m |W_m(c(b)) - W_m(b)|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_comp_eq_comp_of_isHomogeneousEverywhere
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. Over a large valued field, if a set G of families is homogeneous everywhere with a family beta, every point a of the open unit polydisc is tau(0) for an automorphism tau of the closed unit polydisc which, with an isometric ring automorphism g of the field, matches every delta'' in G with some delta in G by delta'' o tau = tau o g(delta). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_point_displacement_max
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. Over a large valued field of characteristic p, let G be a finite set of automorphisms of the closed unit polydisc, homogeneous everywhere, H a subset of G and W an Artin-Schreier tower such that the bounded series fixed by H are the series g(W) with bounded g of the same sup norm. For every c in G there is a point b of the open unit polydisc such that the sup norm of every W_m o c - W_m is at most max_m |W_m(c(b)) - W_m(b)|. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.ExtendsIsometries
       kind: definition
       status: proved
