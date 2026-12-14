@@ -95,7 +95,7 @@ theorem Restricts.exists_logTaylorMap_originChart [Fact p.Prime] [CharP k p]
     haveI := isIntegral_of_isNormalizedBlowup hΞ₀ hf₀
     haveI := isIntegral_of_isNormalizedBlowup (hq.isStable (stalkIdeal_comap Ξ₀ q) hΞ₀)
       (isNormalizedBlowup_pullback_snd hq hf₀)
-    (∀ (x : Y₀.presheaf.stalk (pullback.fst f₀ q y)) (g : A.X.functionField) (n : S → ℕ),
+    (∀ (x : Y₀.presheaf.stalk (pullback.fst f₀ q y)) (g : A.X.functionField) (n : S → ℤ),
       algebraMap _ Y₀.functionField x =
           blowupFieldEquiv hΞ₀ hf₀ (C₀.ι g * ∏ v, C₀.coordFn v ^ n v) →
         algebraMap _ (pullback f₀ q).functionField (((pullback.fst f₀ q).stalkMap y).hom x) =
@@ -139,7 +139,7 @@ theorem Restricts.exists_logTaylorMap_originChart [Fact p.Prime] [CharP k p]
     rw [map_mul, map_prod, ← hq.comp_ι hκ]
     congr 1
     exact Finset.prod_congr rfl fun v _ => by
-      rw [map_pow]; exact congrArg (· ^ n v) (hq.map_coord hκ v (hS v.2))
+      rw [map_zpow₀]; exact congrArg (· ^ n v) (hq.map_coord hκ v (hS v.2))
   · have : Nonempty (⊤ : C.frame.X.Opens) := ⟨⟨f' y, trivial⟩⟩
     have h := blowupFieldEquiv_algebraMap hJ hf' y (C.frame.X.presheaf.germ ⊤ (f' y) trivial
       (C.coord ⟨u.down, (Finset.mem_sdiff.1 u.down.2).1⟩))
