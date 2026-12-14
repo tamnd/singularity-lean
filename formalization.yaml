@@ -8504,6 +8504,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, Gauss tuples and near embeddings). A Gauss tuple of radii c over a subfield F is a Gauss tuple of radii c over phi(F), for a k-embedding phi of F with |phi x - x| <= theta |x| for all x, theta < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.adjoinParam
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The parameter u as an element of the field K(u).'
+    - name: Singularity.Charts.toAdjoinParam
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). An element of K as an element of the field K(u).'
+    - name: Singularity.Charts.IsPushSeries
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The series shape of a pushed embedding Q of K(u): on the ring of a chart, Q f is a convergent power series in a tuple sigma with coefficients in the limit closure of a field F containing K, over which (u, sigma) is a Gauss tuple, with coefficients of absolute value at most 1 that tend to 0, and with constant term P0 f for a k-algebra map P0 that is theta-near the inclusion of K.'
+    - name: Singularity.Charts.PushedJacobianBound
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The Jacobian bound for a pushed embedding as a named proposition: for every monomial chart R1 of Q(K(u)) above C3 with monomial denominators over the image of A1[u], the logarithmic Jacobian of the pushed chart of C1 with respect to R1 has absolute value at least logJacInf K C1, lies in the ring of R1 and is a monomial of R1. Statement only.'
     - name: Singularity.Charts.IsGaussTuple.algebraicIndependent
       kind: lemma
       status: proved
