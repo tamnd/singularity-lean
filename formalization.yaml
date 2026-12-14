@@ -120839,6 +120839,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B1, item S0a). The isometric family of a start family has a group law, the group law of φ s₀ over (L(u), a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_sub_aeval_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). Step (d), the difference: a ring map σ of L with |σ x - x| < |x| for every nonzero x moves the value at a Gauss tuple w of positive radii c over L of a nonzero polynomial P by less than its Gauss norm: |P^σ(w) - P(w)| < ‖P‖_c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_eq_gaussNorm_of_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). Step (d): a ring map σ of L with |σ x - x| < |x| for every nonzero x keeps a Gauss tuple w of positive radii c over L Gauss over σ(L): |P^σ(w)| = ‖P‖_c for every polynomial P over L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_coeff_le_one_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). For a coordinate translation of a regular local chart, the coefficients of α(x) have absolute value at most 1 for x in the ring of the chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absValTendsToZero_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). For |s| < 1 the realization of a coordinate translation at s converges on the ring of the chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeRing
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). Step (a): for |s| < 1, the realization Q_s of a coordinate translation as a ring map from the ring of the chart to Ω.'
+    - name: Singularity.Charts.FormalFlow.realizeRing_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). The ring map realizeRing is the realization F.realize s on the ring of the chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_realize_sub_lt_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). Step (b): for F not tight at its radius r(F) and |s| ≤ r(F), Q_s moves every nonzero f in the ring of the chart by less than |f|, including on the boundary |s| = r(F). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeRing_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). Under step (b), the realization on the ring of the chart is injective. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeField
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). Step (c): for F not tight at its radius and |s| ≤ r(F), the extension of Q_s from the ring of the chart to its field of fractions L, by IsFractionRing.lift.'
+    - name: Singularity.Charts.FormalFlow.realizeField_ringToField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). The extension realizeField agrees with the realization on the ring of the chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeField_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). The extension realizeField agrees with the realization on the ring of the chart, read through ofAmbient as in IsStartFamily.act. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_realizeField_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). Step (c): the extension realizeField moves every nonzero x of L by less than |x|, by writing x as a quotient of elements of the ring of the chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_realizeField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). Step (c): the extension realizeField is isometric on L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeField_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J2). Step (c): the extension realizeField fixes k. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.StartFamilyStep
       kind: definition
       status: proved
