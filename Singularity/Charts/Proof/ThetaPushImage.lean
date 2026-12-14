@@ -74,13 +74,17 @@ theorem IsThetaPush.isPushCore {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) 
 theorem Qf_apply_of_mem {x : HahnSeries ℝ κ} (h : x ∈ hensRing D) : P.Qf x = P.Q ⟨x, h⟩ :=
   dif_pos h
 
-/-- The push parameter stays in the disc of the tower: `|s′_i / u| = 1 / r ≤ ρ`. -/
-theorem absVal_div_le_ρ (hP : P.IsPushCore) (i : Fin e) : absVal (P.s' i / P.u) ≤ T.ρ := by
+/-- The push parameter lies strictly inside the disc of the tower: `|s′_i / u| = 1 / r < ρ`. -/
+theorem absVal_div_lt_ρ (hP : P.IsPushCore) (i : Fin e) : absVal (P.s' i / P.u) < T.ρ := by
   have hu : absVal P.u = P.r := by simpa using hP.gauss.absVal_eq 0
   have hs : absVal (P.s' i) = 1 := by
     simpa [Fin.append_left] using hP.gauss.absVal_eq (Fin.castAdd _ i).succ
   rw [map_div₀, hu, hs]
-  exact (div_le_iff₀ hP.r_pos).2 hP.push.le
+  exact (div_lt_iff₀ hP.r_pos).2 hP.push
+
+/-- The push parameter stays in the closed disc of the tower: `|s′_i / u| ≤ ρ`. -/
+theorem absVal_div_le_ρ (hP : P.IsPushCore) (i : Fin e) : absVal (P.s' i / P.u) ≤ T.ρ :=
+  (P.absVal_div_lt_ρ hP i).le
 
 /-- `Q` fixes `k`: on the chart ring it is the tower at `s′ / u` over the inclusion, a ball point
 with bound `0` on `k`. -/

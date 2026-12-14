@@ -118399,10 +118399,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The total map Qf is the push point Q on Hens(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.absVal_div_lt_ρ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push parameter s′ / u lies strictly inside the disc of radius ρ of the chart tower, since |s′_i / u| = 1 / r and r ρ > 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.absVal_div_le_ρ
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push parameter s′ / u lies in the disc of radius ρ of the chart tower, since |s′_i / u| = 1 / r. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push parameter s′ / u lies in the closed disc of radius ρ of the chart tower, a corollary of the strict bound. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.Qf_algebraMap
       kind: theorem
       status: proved
