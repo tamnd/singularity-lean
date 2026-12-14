@@ -122479,6 +122479,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). For an integrally closed subring R of the closed unit ball, ν ≠ 0 in R and a Gauss tuple s_0, a monic relation for a Henselian function g of a finite free algebra over R[X_1, ..., X_e], with coefficients q_j times Henselian functions with residue 0, that holds at the isometric points over the Gauss point scaled by ν holds at every admissible point, given finite free monic equations as a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.gaussNorm_map_subtype_lt_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item O2 of block B2, route R1). The Gauss norm of radius 1 of a polynomial over a subring of L, taken over L, is below 1 exactly when the polynomial has small coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.gaussNorm_map_subtype_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item O2 of block B2, route R1). Over a subring of the closed unit ball the Gauss norm of radius 1, taken over L, is at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.gaussNorm_map_subtype_le_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item O2 of block B2, route R1). Over a subring of the closed unit ball, a bound on the Gauss norms of radius 1 of generators bounds the Gauss norm of radius 1 on the ideal they span. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.mem_smallIdeal_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item O2 of block B2, route R1). Over a subring of the closed unit ball, the ideal of small elements consists of the elements of absolute value below 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.mem_ballCIdeal_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item O2 of block B2, route R1). Over a subring of the closed unit ball, a polynomial lies in the ideal of small constants exactly when it has small coefficients. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HenselFun.hensExt
       kind: definition
       status: proved
