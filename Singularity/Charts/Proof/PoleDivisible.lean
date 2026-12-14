@@ -8,7 +8,7 @@ import Singularity.Charts.Proof.FlowFamilyLaw
 /-!
 # Pole divisibility of scaled series
 
-Let `C` be a chart with ring `R`, `a` a tuple, `v ∈ R` and `d_e ∈ R`, with `s = Σ_e d_e (v a_{i₀})^e` a small sum. If every tail of `s` divided by the matching power of `v` lies in `H(C, a)`, and `s / μ ∈ H(C, a)` for a monomial `μ` of `C`, then each scaled coefficient `v^e d_e / μ` lies in `R`. For a regular local chart and a Gauss tuple `a` of radius `1`, this is the pole divisibility step of the tight form of `C♭`. It is recorded here as the hypothesis `Charts.IsPoleDivisible C a`, which the scaled-coefficient step of the tight descent takes. The proof (a point of `R` moving one `z_i`, a point of `H(C, a)` sending `a` to a fresh Gauss tuple, and induction on the exponents of `μ`) is owed as `pole_div_mem`.
+Let `C` be a chart with ring `R`, `a` a tuple, `v ∈ R` with `|v| < 1` and `d_e ∈ R`, with `s = Σ_e d_e (v a_{i₀})^e` a small sum. If every tail of `s` divided by the matching power of `v` lies in `H(C, a)`, and `s / μ ∈ H(C, a)` for a monomial `μ` of `C`, then each scaled coefficient `v^e d_e / μ` lies in `R`. For a monomial chart (`IsMonomialChart`) and a Gauss tuple `a` of radius `1`, this is the pole divisibility step of the tight form of `C♭`. It is recorded here as the hypothesis `Charts.IsPoleDivisible C a`, which the scaled-coefficient step of the tight descent takes. The proof (a point of `R` moving one `z_i`, a point of `H(C, a)` sending `a` to a fresh Gauss tuple, and induction on the exponents of `μ`) is owed as `pole_div_mem`.
 
 ## Main definitions and results
 
@@ -30,9 +30,9 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
 local notation "Ω" => HahnSeries ℝ κ
 
-/-- **Pole divisibility of `(C, a)`.** For every index `i₀`, every `v ∈ R` and coefficients `d_e ∈ R` with `s = Σ_e d_e (v a_{i₀})^e` a small sum, and every monomial `μ` of `C`: if each tail `(s - Σ_{e < E} d_e (v a_{i₀})^e) / v^E` lies in `H(C, a)` and `s / μ ∈ H(C, a)`, then `v^e d_e / μ ∈ R` for every `e`. For a regular local chart and a Gauss tuple `a` of radius `1` this is owed as `pole_div_mem`; the tight descent takes it as a hypothesis until then. -/
+/-- **Pole divisibility of `(C, a)`.** For every index `i₀`, every `v ∈ R` with `|v| < 1` and coefficients `d_e ∈ R` with `s = Σ_e d_e (v a_{i₀})^e` a small sum, and every monomial `μ` of `C`: if each tail `(s - Σ_{e < E} d_e (v a_{i₀})^e) / v^E` lies in `H(C, a)` and `s / μ ∈ H(C, a)`, then `v^e d_e / μ ∈ R` for every `e`. For a monomial chart (`IsMonomialChart`) and a Gauss tuple `a` of radius `1` this is owed as `pole_div_mem`; the tight descent takes it as a hypothesis until then. -/
 def IsPoleDivisible (C : Chart k κ) {N : ℕ} (a : Fin N → Ω) : Prop :=
-  ∀ (i₀ : Fin N) {v : Ω}, v ∈ C.ring → ∀ {d : ℕ → Ω}, (∀ e, d e ∈ C.ring) →
+  ∀ (i₀ : Fin N) {v : Ω}, v ∈ C.ring → absVal v < 1 → ∀ {d : ℕ → Ω}, (∀ e, d e ∈ C.ring) →
     ∀ (hs : IsSmall fun e => d e * (v * a i₀) ^ e) {μ : Ω}, IsMonomial C μ →
       (∀ E : ℕ, (hs.family.hsum - ∑ e ∈ Finset.range E, d e * (v * a i₀) ^ e) / v ^ E ∈
         chartHensel C a) →
