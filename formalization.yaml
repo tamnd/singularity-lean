@@ -129163,3 +129163,79 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4). A Henselian family into the points of B for the open unit ball of B, whose residue map sends the elements of absolute value 1 to units, extends to a Henselian family into the points of R_B for the open unit ball of R_B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.dvd_or_eq_mul_of_span_pair_isPrincipal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: in a local domain, if the ideal (a, b) is principal, then b divides a or b = m a with m in the maximal ideal (Lemma 5.3(c) for two generators). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.laurent
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: the Laurent monomial, the product of the coordinates t_v to the integer powers a_v, in the function field of a cube frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.RadiusIndex
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: the index set of the radius monomials, the monomial 1 together with one radius monomial v for every cell and every coordinate of its chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.radiusExp
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: the exponent vector on S and U of the radius monomial v = u_l times the product over b of (mu_b / u_cp(b)) to the weight e_b, for raw copies cp and directions l in U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.sum_radiusExp_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: the radius formula in log form, the sum over v of the exponent of v at v times x_v equals x at the direction plus the sum over b of the weight e_b times (x_b minus x at the copy of b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.clearExp
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: the exponents of the clearing monomial beta, one plus the sum over the radius monomials of the negative parts of their exponents. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.ratioExp
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: the exponents of beta times a radius monomial, as natural numbers. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.ratioExp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: the exponents of beta times a radius monomial are the clearing exponents plus the exponents of the radius monomial, so they are nonnegative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.one_le_ratioExp_none
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: every exponent of the clearing monomial beta is at least 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.ratioIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: the ideal O, the product over pairs of radius monomials of the sums of the stable monomial ideals of beta times each of them. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.isStable_ratioIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: the ideal O of the product cube is stable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.pieceIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: the closure-piece ideal L on the product cube, the sum over the exponents d of the cell data of the closure piece K_d times the stable monomial ideal of mu to the d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.isStable_pieceIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: the closure-piece ideal L is stable when every closure piece is stable on A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.productIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: the ideal W = W0 L O of the product cube, with W0 the pullback of the ideal I of the cube frame of the new variables along the restriction map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.isStable_productIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: the ideal W of the product cube is stable when I and every closure piece are stable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.coordIdeal_dvd_productIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: every coordinate ideal of the product cube divides the ideal W. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.stalkMono
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: the germ at a point of the monomial with exponents e of a cube frame, pulled back along a map of schemes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.pullbackIdealAt_ballDenominatorIdeal_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: at the centre of a point over the rescaled point of a point of the cube link, where an ideal divisible by every coordinate ideal is nonzero principal, the stable monomial ideal with exponents e pulls back to the ideal generated by the monomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.stalkMono_dvd_of_isPrincipal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7e step 7e.6, the product cube model: if W is nonzero principal at the centre of a point over the rescaled point of the cube link, and at that point the value of beta times v_o is at most the positive value of beta times v_o prime, then beta times v_o prime divides beta times v_o in the stalk, so the ratio of the radius monomials is integral there (Proposition 14.14, the model step). Axioms: propext, Classical.choice, Quot.sound.'
