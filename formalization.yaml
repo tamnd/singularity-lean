@@ -124579,6 +124579,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). When 1 < p and the inr block of c at the top p-degree is the identity, the twist quotient is a finite R[X]-module. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.twistQuotWord
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A word function read on a point χ of the twist quotient with scale ν: the base point is χ on the constants pulled back along a ring map f, and the variables are the values of χ at the pivoted variables divided by the value of χ at ν. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.exists_eval₂_sub_eval₂_eq_sum
       kind: theorem
       status: proved
