@@ -536,6 +536,7 @@ import Singularity.Frames.CubeCentreLabel
 import Singularity.Frames.GradedMinimalPrime
 import Singularity.Frames.CubeHomogeneousChart
 import Singularity.Frames.HomogeneousLogChart
+import Singularity.Frames.CubeHomogeneousLogChart
 import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
 import Singularity.Frames.InvariantGraded
