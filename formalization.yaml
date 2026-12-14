@@ -7652,6 +7652,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F. The coefficients of the base map beta of level data lie in the base field K prime, since beta_m is the Taylor series of a member of K prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.valuation_sub_le_of_hasValueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (iv), uniform near-identity bound). Let x be a finite p-basis of K, orthonormal for the absolute value pulled back along f : K -> E. If the Taylor map followed by f has the value y at a point z with |z_i| <= r <= 1, then |y - f(g)| <= r |f(g)|, with r independent of g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.taylorMap_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (iv), Taylor uniqueness on an extension). If x is a p-basis of K whose image under phi : K -> L is a p-basis of L, then the Taylor map of L composed with phi is the Taylor map of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.taylorMap_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (iv)). If an orthonormal p-basis u of a subfield K'' of P is also one of an intermediate field H, then the Taylor map of H extends the Taylor map of K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.taylorEvalAt
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (iv)). For a closed intermediate field H over K'' and a point b of H in the open unit polydisc, the ring map K'' -> H sending x to the value of the Taylor map of K'' at b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.coe_taylorEvalAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (iv)). The ring map taylorEvalAt sends x to the value at b of the Taylor map of x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.hasValueAt_taylorMap_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (iv), Taylor maps compose along a displacement). Let u be an orthonormal p-basis of K'' and of a closed intermediate field H of a spherically complete field P. For points b of H and y of P in the open unit polydisc, the Taylor map of x in K'' has at y + T_H(b)(y) the value at y of T_H applied to the value of the Taylor map of x at b. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.exists_isModelField
       kind: theorem
       status: proved
