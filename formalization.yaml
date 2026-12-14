@@ -125311,3 +125311,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, RED, the old witnesses on C: if T and the boundary lie in the maximal ideal at z, the image of a witness n, u of A at the image of z has a normalized expansion on C that is a unit series at z and is congruent modulo the maximal ideal to the image of the normalized expansion on A, with the variables renamed along eOld. Off the ball this is the witness map to C without its ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.absVal_eval₂_jacobianDet_eq_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): at a solution over an admissible point the Jacobian determinant has absolute value 1, `HenselSystem.absVal_eval₂_jacobianDet_eq_one` in Singularity/Charts/Letter/Lipschitz/Solution.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselSystem.absVal_sub_le_of_isSolution
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): if two admissible points are within `c < 1`, the solutions of a Hensel system over them are within `c`, `HenselSystem.absVal_sub_le_of_isSolution` in Singularity/Charts/Letter/Lipschitz/Solution.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.absVal_sub_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): Henselian functions are 1-Lipschitz in the admissible point, `HenselFun.IsHenselFun.absVal_sub_le` in Singularity/Charts/Letter/Lipschitz/Solution.lean. Axioms: propext, Classical.choice, Quot.sound.'
