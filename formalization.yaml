@@ -118263,6 +118263,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2b-6a). Moves of points by letters: If the isometric g fixes the Gauss tuple a, a move by a'' to P'' makes a'' a Gauss tuple of radius 1 over P''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.absVal_sub_lt_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 B5 adapter 2, strict normalization). A product of two elements, each moved by less than its absolute value by a pair of isometric automorphisms j, j'', is moved by less than its absolute value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.absVal_sub_lt_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 B5 adapter 2, strict normalization). The inverse of an element moved by less than its absolute value by a pair of isometric automorphisms is moved by less than its absolute value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.absVal_sub_lt_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 B5 adapter 2, strict normalization). For a Gauss tuple a of radius 1 over L and isometric j, j'' that fix a and move every non-zero element of L by less than its absolute value, a non-zero value R(a) of a polynomial over L is moved by less than its absolute value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.absVal_sub_lt_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 B5 adapter 2, strict normalization). Under the same hypotheses, every non-zero element of the henselization of L(a) is moved by less than its absolute value: products, inverses and limits keep the strict bound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.normal_of_sameGraded
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 B5 adapter 2, strict normalization). Strict normalization for every parameter pair: if every letter maps L into the henselization of L(a), a is a Gauss tuple of radius 1 over L, and the action moves every non-zero value by less than its absolute value on the closed unit polydisc, then a letter moving P to P1 and the action at P to P'' makes P'' strictly near the action at P1, whatever the twist system. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_aeval_div_of_mem_adjoinTuple
       kind: theorem
       status: proved
