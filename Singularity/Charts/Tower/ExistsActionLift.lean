@@ -50,7 +50,7 @@ open Letter (HenselianPointAction PreservesSameGraded)
 /-- B4.4. A same-graded letter lifts along monomials of value close to 1: there is ρ < 1 such that
 for every ν ∈ K with ρ < |ν| < 1 some C₀ dominates C, and every monomial chart C' over C₀ in which ν
 is adapted carries a lift T of ℓ from C to C' along ν. -/
-def ExistsActionLift : Prop := StandingHypotheses₁ fun k κ _ =>
+def ExistsActionLift : Prop := StandingHypotheses₁.{u} fun k κ _ =>
   ∀ K : IntermediateField k (HahnSeries ℝ κ), Monomialization.IsFunctionFieldIn K → HasLM K →
     IsFull K →
   ∀ (C : Chart k κ), IsMonomialChart K C →
@@ -114,7 +114,8 @@ theorem existsActionLift_of
     intro g
     by_cases hg : (g : K) = 0
     · exact (isHenselFun_apply 1).congr fun π _ => by simp [w, hg]
-    refine (((isHenselFun_apply _).add (hF g)).of_sub_mem ?_).congr fun π _ => by simp [w, hg]
+    refine (((isHenselFun_apply (MvPolynomial.C ⟨(c g : K), hcC g⟩)).add (hF g)).of_sub_mem
+      ?_).congr fun π _ => by simp [w, hg]
     have h := Letter.HenselianPointAction.absVal_sub_one_lt hℓ hg hR (hF g) (hFact g)
     rw [add_zero, ← map_one MvPolynomial.C, ← map_sub]
     exact C_mem_ballCIdeal (by simpa using h)
