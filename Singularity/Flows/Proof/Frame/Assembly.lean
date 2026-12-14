@@ -52,8 +52,9 @@ variable (T : TangentSetting p w η n n' j)
 
 /-- Open hard problem (F28-2 hR): the residue input of the flags of `h_0, ..., h_r`. For every
 subfamily `h'` of the `h_l` and every lower triangular matrix `A` over `K'` with nonzero diagonal
-entries in `P₀` whose vectors `x_a = ∑_l A_{al} η(h'_l)` are orthonormal over `K'` and span every
-`η(h_l)` over `K'`, as for the Gram-Schmidt flags of `Singularity.Hull.TangentSetting.exists_flag`,
+entries in `P₀` whose vectors `x_a = ∑_l A_{al} η(h'_l)` have absolute value `1`, are orthonormal
+over `K'` and span every `η(h_l)` over `K'`, as for the Gram-Schmidt flags of
+`Singularity.Hull.TangentSetting.exists_flag`,
 the following two statements hold. A polynomial over `P` is integral when its coefficients lie in
 `K'` and have absolute value at most `1`.
 
@@ -71,7 +72,7 @@ theorem that is not yet formalized here. The Abhyankar equality itself holds at 
 def FlagFrameInput {r : ℕ} (h : Fin (r + 1) → K) : Prop :=
   ∀ (M : ℕ) (h' : Fin M → K) (A : Matrix (Fin M) (Fin M) P), (∀ a, ∃ l, h' a = h l) →
     (∀ a l, A a l ∈ T.K') → (∀ a, A a a ∈ T.P₀) → (∀ a, A a a ≠ 0) →
-    (∀ a l, a < l → A a l = 0) →
+    (∀ a l, a < l → A a l = 0) → (∀ a, w (flagVec A η h' a) = 1) →
     (∀ c : Fin M → P, (∀ a, c a ∈ T.K') → ∀ a, w (c a) ≤ w (∑ b, c b * flagVec A η h' b)) →
     (∀ l, ∃ c : Fin M → P, (∀ a, c a ∈ T.K') ∧ η (h l) = ∑ a, c a * flagVec A η h' a) →
       (∀ G : MvPolynomial (Fin M) P, (∀ u, G.coeff u ∈ T.K' ∧ w (G.coeff u) ≤ 1) →
@@ -92,7 +93,7 @@ theorem nonempty_orthonormalFlagFrame {r : ℕ} (h : Fin (r + 1) → K) (h0 : h 
     (hgen : IntermediateField.adjoin k (Set.range h) = ⊤) (hR : T.FlagFrameInput h) :
     Nonempty (OrthonormalFlagFrame T) := by
   obtain ⟨M, h', A, hsub, hone, hA, hdiag, hne, hlow, hval, horth, hspan⟩ := T.exists_flag h h0
-  obtain ⟨hrel, hser⟩ := hR M h' A hsub hA hdiag hne hlow horth hspan
+  obtain ⟨hrel, hser⟩ := hR M h' A hsub hA hdiag hne hlow hval horth hspan
   obtain ⟨N, hN⟩ := exists_relations_totalDegree_le w T.K' (flagVec A η h') hrel
   exact ⟨{
     M := M

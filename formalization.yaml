@@ -112969,7 +112969,7 @@ status:
     - name: Singularity.Hull.TangentSetting.FlagFrameInput
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F28-2, open hard problem (F28-2 hR), stated as a hypothesis: for every Gram-Schmidt flag over K'' of generators of K, (ii) exact relations with no degree bound and (iii) strict series. Both are true at every level given residue generation, which is the open part, and the generalized stability theorem, a standard published theorem not yet formalized here. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434. Statement F, item F28-2, open hard problem (F28-2 hR), stated as a hypothesis: for every Gram-Schmidt flag over K'' of generators of K whose flag vectors have absolute value 1, (ii) exact relations with no degree bound and (iii) strict series. Both are true at every level given residue generation, which is the open part, and the generalized stability theorem, a standard published theorem not yet formalized here. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Hull.TangentSetting.nonempty_orthonormalFlagFrame
       kind: theorem
       status: proved
