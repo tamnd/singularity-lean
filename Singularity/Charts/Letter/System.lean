@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.System.ClassOver
 import Singularity.Charts.Letter.System.FlatFact
+import Singularity.Charts.Letter.System.Transformed
 import Singularity.Charts.Letter.System.Transport
 
 /-!
@@ -17,4 +18,6 @@ Block B3.2b of round R1 of Statement C (issue #1435): the move system on the poi
   fix the series with coefficients in a flat.
 * `Singularity.Charts.Letter.System.Transport`: item 2b-1, part 1, the isometric
   `k`-automorphisms as isometries over `k`, and their residue maps.
+* `Singularity.Charts.Letter.System.Transformed`: item 2b-4, part 1, Gauss tuples of radius `1`
+  from residues algebraically independent over the residue field image of a point.
 -/
