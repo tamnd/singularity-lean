@@ -11056,6 +11056,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). Lowering the radius keeps the lifts of the extra letters that the moves match. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.extendToHensel_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). A local contraction of the Hensel ring that extends a point of the product chart is the chosen extension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.extendToHensel_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The chosen extension is a local contraction that extends the point, when one exists. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.extendToHensel_restrictChartPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The extension of a restricted point is the restriction of the extension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.flow_mem_chartHenselSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). A flow that maps the chart ring into the Hensel ring of the second chart maps the product chart ring there too. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
