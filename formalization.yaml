@@ -130935,6 +130935,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-2: words on classes and at points, node: Statement C). If the transport keeps leading terms and is Lipschitz, and the reduced denominator does not vanish at the constants of any letter, the word on the class of a point is the class of the word at the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mapCoeffsComp
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1d: words at points under a coefficient map, node: Statement C). For a point Q of K whose values have coefficients in a k-subalgebra Rs of kappa and a k-algebra map phi : Rs -> kappa, the point that applies phi to every coefficient of every value of Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mapCoeffsComp_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1d: words at points under a coefficient map, node: Statement C). The coefficient map on points sends the value Q(f) to phi applied coefficientwise to Q(f). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeff_mapCoeffsComp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1d: words at points under a coefficient map, node: Statement C). The coefficient at gamma of the image of Q(f) is phi of the coefficient at gamma of Q(f). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mapCoeffsComp_eq_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1d: words at points under a coefficient map, node: Statement C). If phi fixes every coefficient of every value of Q, then the coefficient map fixes Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isNear_mapCoeffsComp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1d: words at points under a coefficient map, node: Statement C). If Q1 and Q2 have coefficients in Rs, the leading coefficient of every nonzero value of Q1 is a unit of Rs, and Q1 and Q2 are near, then their images under the coefficient map are near. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.TransportCoeffs
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1d: words at points under a coefficient map, node: Statement C). The transport commutes with the coefficient map. At an admissible pair (Q, c) with coefficients in Rs, unit leading coefficients, a unit constant term of U(Q, c) and an admissible image pair, the transport has coefficients in Rs and unit leading coefficients, and its image is the transport at the image pair. Part H4 proves it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.mapCoeffsComp_wordAtPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1d: words at points under a coefficient map, node: Statement C). Suppose the transport commutes with the coefficient map, the point P has coefficients in Rs and unit leading coefficients and is fixed by phi, the tuple x lies in Rs with image x'' under phi, and the reduced denominator of each letter is a unit of Rs at x and nonzero at x''. Then the word at x at P has coefficients in Rs and unit leading coefficients, and its image is the word at x'' at P. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.ExistsLetterOfBaseAtIntegerConstants
       kind: definition
       status: proved
