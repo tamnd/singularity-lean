@@ -6,6 +6,7 @@ import Singularity.Charts.Letter.Spec.AdmissibleHensel
 import Singularity.Charts.Letter.Spec.AwayEval
 import Singularity.Charts.Letter.Spec.ClassAdditive
 import Singularity.Charts.Letter.Spec.ClassMap
+import Singularity.Charts.Letter.Spec.ClassZero
 import Singularity.Charts.Letter.Spec.Closure
 import Singularity.Charts.Letter.Spec.CoeffSeries
 import Singularity.Charts.Letter.Spec.CoefficientMapWords
@@ -42,6 +43,8 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
   the reduced denominator does not vanish, for a good shape.
 * `Singularity.Charts.Letter.Spec.ClassMap`: the reduced denominator of a word transport base at a
   class, admissibility at constant parameters, and the class map.
+* `Singularity.Charts.Letter.Spec.ClassZero`: the class map at zero, its inverse, the class map at
+  independent block constants, and the class map as a permutation of a fibre of `grade`.
 * `Singularity.Charts.Letter.Spec.Closure`: extension by continuity of a ratio of evaluations.
 * `Singularity.Charts.Letter.Spec.CoeffSeries`: the series with coefficients in a subalgebra and
   the coefficientwise action of an algebra map on them.
