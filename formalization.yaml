@@ -115966,6 +115966,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point is fixed by the translations of a cube frame): the Gauss extension gamma(w, r) of a point w with -N_v <= r_v < 0 is its own Gauss point along every translation tau_v of the cube frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.DirectSum.coe_decompose_sum_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by the torus is fixed by the torus): the component of weight i of a sum of elements T_j of weight e_j is the sum of the T_j with e_j = i.'
+    - name: Singularity.LinkFrame.CubeFrame.germ_appLE_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by the torus is fixed by the torus): on the preimage U x A^S of an open set U, the germ of a section b t^m with b pulled back from U is the image of the germ of b times the monomial t^m.'
+    - name: Singularity.LinkFrame.CubeFrame.seminorm_le_sum_ulift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by the torus is fixed by the torus): the graded inequality |b_m t^m|_u <= |sum_i b_i t^i|_u for exponents indexed by ULift S, the index type of the polynomials of exists_eq_eval2.'
+    - name: Singularity.LinkFrame.CubeFrame.torusLink_eq_of_liesOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by the torus is fixed by the torus): a point of the link of a cube frame that lies over a point fixed by the torus T and is graded in the monomials t^d is fixed by the torus T x G_m^S; the weight (l, a) part of a section sum_m b_m t^m is b_(a, l) t^a, whose norm is at most |b_a t^a|.'
+    - name: Singularity.LinkFrame.CubeFrame.torusLink_gaussExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by the torus is fixed by the torus): the Gauss extension gamma(w, r) of a point w fixed by the torus T is fixed by the torus T x G_m^S of the cube frame.'
     - name: Singularity.LinkFrame.CubeFrame.gaussExt
       kind: definition
       status: proved
