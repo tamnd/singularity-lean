@@ -10472,6 +10472,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.5c, item L6). Two points of the product chart of C and a that keep the closed unit ball and are closer than 1 on a generating set of the model of absolute value at most 1 and on a are closer than 1 on every element of the ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsLocalContraction.absVal_map_sub_map_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item S1a). Two local contractions of the Hensel closure of a subring D of Omega that move apart the elements of D by at most theta < 1 move apart every element of the Hensel closure by at most theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsCentredPt.isLocalContraction
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item S1a). A centred point of the product chart of a regular local chart C and a tuple a with |a| <= 1 is a local contraction of the ring of the product chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsCentredPt.absVal_map_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item S1a). A point of the product chart of a regular local chart C and a that is centred at the monomial coordinates of C followed by a keeps the absolute value of every monomial of C in the ring of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.nearSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item S1a). The elements of the Hensel closure of D on which two ring homs into the closed unit ball differ by at most theta, as a subring of Omega; now public, shared by the ball point and local contraction nearness lemmas.'
     - name: Singularity.Charts.Bridge.logJacInf_le_absVal_det
       kind: theorem
       status: proved
