@@ -713,6 +713,7 @@ import Singularity.Link.ModelRatio
 import Singularity.Frames.SeminormBallPush
 import Singularity.Frames.BallTubeWall
 import Singularity.Frames.BallTubeWallDatum
+import Singularity.Frames.BallFlowCommute
 
 /-!
 # The main line

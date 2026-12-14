@@ -12548,6 +12548,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Item PC.9a of Statement P, Definition 11.4.3 (node SG0V10110S): the bounded degree form of Lemma 9.1.6(1): the Taylor coefficient ideal of degree at most n does not depend on the log chart, the lifts of the p-basis or the log Taylor map.'
+    - name: Singularity.swapFun
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), flows that commute with a ball up to a change of variables (node SG0V10110G): a series in T whose coefficients are mapped by a ring map B : R -> R[[X]], read as a series in X over R[[T]]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeff_swapFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), flows that commute with a ball up to a change of variables (node SG0V10110G): the coefficient of X^e in swapFun is the series in T of the X^e coefficients of B applied to the coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.swapMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), flows that commute with a ball up to a change of variables (node SG0V10110G): swapFun as a ring map from R[[T]] to R[[T]][[X]]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeff_coeff_swapMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), flows that commute with a ball up to a change of variables (node SG0V10110G): the coefficient of X^e T^m of swapMap B F is the X^e coefficient of B applied to the T^m coefficient of F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.map_swapMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), flows that commute with a ball up to a change of variables (node SG0V10110G): swapMap commutes with base change along a ring map compatible with the two ball maps. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeff_mul_mem_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), flows that commute with a ball up to a change of variables (node SG0V10110G): if the coefficients Theta_i(B_d f) of degree i < m lie in D_n for f in J and |d| <= n, then so does every T^m coefficient of their products with a series of positive T order. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeff_flow_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), flows that commute with a ball up to a change of variables (node SG0V10110G): if B followed by Theta equals Theta followed by B and a substitution X_j -> s_j with no constant term and s_j = X_j mod T, and Theta maps J into J[[T]], then Theta_m(B_e f) lies in D_n for f in J and |e| <= n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeff_flow_mem_taylorCoeffIdealLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Item PC.9 of Statement P, step (RD), flows that commute with a ball up to a change of variables (node SG0V10110G): under the same hypotheses Theta maps every coefficient ideal D_n of degree at most n into D_n[[T]]. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.coeff_mul_map_mem_taylorCoeffIdeal
       kind: theorem
       status: proved
