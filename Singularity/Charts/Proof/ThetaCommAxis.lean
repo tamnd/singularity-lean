@@ -236,15 +236,16 @@ theorem exists_absVal_sub_le_of_isUnifGradedTrivialAt_finset {L : IntermediateFi
 /-- **The letters commute with the action up to the axis.** For every letter `g`, every `θm < 1`
 and every tuple `a'` relatively `θm`-near `a`, if `g` moves the henselization of `L(a)` by at most
 `θm`, then for every `a`-compatible point `Q` and every `|s| ≤ 1`, moving `Q` and `Θ Q s` by `g`
-to `Q₁` and `Q₂` gives points with `Θ Q₁ s` and `Q₂` near up to `max ϑ' θm`. -/
+to `Q₁` and `Q₂` gives points `Θ Q₁ s` and `Q₂` that are near, with a constant below `1` for
+each pair. -/
 def IsAxisCommuting (L : IntermediateField k Ω) {N e : ℕ} (a : Fin N → Ω)
-    (Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)) (letters : Set (Ω ≃+* Ω)) (ϑ' : ℝ≥0) : Prop :=
+    (Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)) (letters : Set (Ω ≃+* Ω)) : Prop :=
   ∀ g ∈ letters, ∀ (θm : ℝ≥0) (a' : Fin N → Ω), θm < 1 →
     (∀ i, absVal (a' i - a i) ≤ θm * absVal (a i)) →
     (∀ y ∈ henselization (adjoinTuple L a), absVal (g y - y) ≤ θm * absVal y) →
     ∀ Q Q₁ Q₂ : L →+* Ω, IsACompatible L a Q → ∀ s : Fin e → Ω, (∀ i, absVal (s i) ≤ 1) →
       Moves L a g (pointFun L Q) a' (pointFun L Q₁) →
       Moves L a g (pointFun L (Θ Q s)) a' (pointFun L Q₂) →
-      PointNear L (max ϑ' θm) (Θ Q₁ s) Q₂
+      ∃ θ : ℝ≥0, θ < 1 ∧ PointNear L θ (Θ Q₁ s) Q₂
 
 end Singularity.Charts

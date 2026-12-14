@@ -12,6 +12,7 @@ import Singularity.Charts.Letter.Additive.Invariant
 import Singularity.Charts.Letter.Additive.Composition
 import Singularity.Charts.Letter.Additive.Character
 import Singularity.Charts.Letter.Additive.Translate
+import Singularity.Charts.Letter.Additive.CharacterRelations
 
 /-!
 # Additive covers
@@ -28,4 +29,5 @@ Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the valu
 * `Singularity.Charts.Letter.Additive.Composition`: the coefficient list of the composite of two p-polynomials, its value, degree and leading coefficient, and the algebra of a character: linear in the character, additive in the point, and compatible with composition on the left.
 * `Singularity.Charts.Letter.Additive.Character`: characters with coefficients in a set commute with the automorphisms fixing it; the characters vanishing on a set, the homomorphism of a matrix of p-polynomials and its connected range, and additive polynomials as p-polynomials and characters.
 * `Singularity.Charts.Letter.Additive.Translate`: translating the variables of a multivariable polynomial, as an algebra automorphism that lowers the degree of the difference, and the descent from a polynomial relation that holds generically and is stable under translation to a nonzero character vanishing everywhere.
+* `Singularity.Charts.Letter.Additive.CharacterRelations`: the filter of generic elements of a connected subgroup, proper and stable under translation, and the nonzero character, vanishing on the subgroup, that a polynomial relation among coordinates of a generic vector gives.
 -/
