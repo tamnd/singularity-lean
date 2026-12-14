@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.ActionData
 import Singularity.Charts.Letter.Additive
+import Singularity.Charts.Letter.AlgebraicSpecialization
 import Singularity.Charts.Letter.ChartShift
 import Singularity.Charts.Letter.CommMoves
 import Singularity.Charts.Letter.Defs
@@ -28,6 +29,8 @@ import Singularity.Charts.Letter.WordNear
 Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and the algebra behind them.
 
 * `Singularity.Charts.Letter.Additive`: additive covers of the values of a word family, block B3.3.
+* `Singularity.Charts.Letter.AlgebraicSpecialization`: moving a specialization over a subfield by an
+  automorphism of `κ` so that it stays a specialization over a larger subfield, block B3.4b.
 * `Singularity.Charts.Letter.ChartShift`: the chart shift that fixes an adjoined tuple, item B3.1c.
 * `Singularity.Charts.Letter.CommMoves`: the moves of an isometric family by every tuple commute
   with a Henselian point action up to nearness.
