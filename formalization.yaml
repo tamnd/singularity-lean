@@ -102002,6 +102002,26 @@ status:
       kind: statement
       status: open
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, proved in a later file of the block, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean.'
+    - name: Singularity.Charts.Letter.mem_charDegreeLT_iff
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a character has degree below `d` exactly when it is zero or its degree is below `d`. In Singularity/Charts/Letter/Additive/LeadingDet.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyEval_mem_of_isFlat
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the value of a p-polynomial with coefficients in a flat at an element of the flat lies in the flat. In Singularity/Charts/Letter/Additive/LeadingDet.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterDegree_inl_eq_inr
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): on the identity component of the graph of two additive covers, a character vanishing there has a zero left block exactly when its right block is zero, and its two blocks have the same degree. In Singularity/Charts/Letter/Additive/LeadingDet.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_charDegreeLT_inl_iff_inr
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): on the identity component of the graph of two additive covers, the left and right blocks of a character vanishing there have the same degree bounds. In Singularity/Charts/Letter/Additive/LeadingDet.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_leading_generators
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): characters on pairs of vectors vanishing on `Z`, whose blocks have the same degree bounds and which are spanned in every degree by those with a property `Q`, are cut out by rows with the property `Q` whose top coefficients are powers of invertible matrices. In Singularity/Charts/Letter/Additive/LeadingDet.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.mem_of_eval_eq_zero
       kind: theorem
       status: proved
