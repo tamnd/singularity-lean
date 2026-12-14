@@ -111474,6 +111474,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the coordinate field and the graded sections: under the same hypotheses, K_T is the fraction field of K_S[T, T^-1] through the Laurent map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.isIso_homOfVector_fin
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the function field of a cube frame with new variables: for a cube frame C prime over C by q with new variables nu, X_{S prime} is the affine space over X_S with the coordinates t_{nu i}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.bijective_mvEval₂_appLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the function field of a cube frame with new variables: for a cube frame C prime over C by q with new variables nu, the sections of X_{S prime} on the preimage of an affine open set U0 are the polynomials in the t_{nu i} over the sections on U0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.pushEval
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the function field of a cube frame with new variables: the map K[T_i] to K prime given by kappa and T_i to t_{nu i}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.sectionsToFunctionField_mvEval₂_appLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the function field of a cube frame with new variables: the image in K prime of a polynomial in the t_{nu i} over the sections on U0 is pushEval of its image over K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.injective_pushEval
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the function field of a cube frame with new variables: for a cube frame C prime over C by q with new variables nu, pushEval is injective. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.isFractionRing_pushEval
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the function field of a cube frame with new variables: for a cube frame C prime over C by q with new variables nu, K prime is the fraction field of K[T_i] through pushEval. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.Restricts.isGraded_preimage
       kind: theorem
       status: proved
