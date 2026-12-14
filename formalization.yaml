@@ -7772,6 +7772,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v), the p-basis of a fibre point field). If the largest coordinate b_m0 of b is nonzero and bounds every nonzero point of the fibre of beta through 0 from below, then the p-basis u of K'' is an orthonormal p-basis of K''(b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.deckOfPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v), the deck map of a point). For a point b of an intermediate field H on which the orthonormal p-basis of K'' stays orthonormal, the family X_m + T_H(b_m), built from the Taylor map T_H of H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isUnitPolydiscAutomorphism_deckOfPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v)). The deck map of a point of the open unit polydisc is a unit polydisc automorphism: its linear part is 1 + A with |A| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.displacementNorm_deckOfPoint_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v)). The deck map of b moves points by at most any bound r for the absolute values of the coordinates of b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.valueAt_deckOfPoint_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v)). The deck map of b sends 0 to b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.hasValueAt_deckOfPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v)). Over a spherically complete field, the deck map of b has the value y + T_H(b)(y) at each point y of the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.comp_deckOfPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v), the deck map fixes Taylor series). If H is closed and evaluation at b of the Taylor map T'' of K'' fixes g in K'', then substituting the deck map of b into T''(g) gives T''(g) back. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.comp_deckOfPoint_β
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v), the deck map of a fibre point fixes beta). For b on the fibre through 0 of the base map beta of level data, under the hypotheses of LevelData.isOrthonormalPBasis_adjoin_fibre, the deck map of b fixes each beta_m. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.exists_isModelField
       kind: theorem
       status: proved
