@@ -136,7 +136,8 @@ theorem ChartTowerθ.hasExpansion_iff {L : IntermediateField k (HahnSeries ℝ �
     {Θ : (L →+* HahnSeries ℝ κ) → (Fin e → HahnSeries ℝ κ) → (L →+* HahnSeries ℝ κ)}
     (T : ChartTowerθ L a ϑ Θ) :
     T.HasExpansion ↔ ∀ f : chartHenselSubring T.H.C a, ∃ b : (Fin e → ℕ) → HahnSeries ℝ κ,
-      b 0 = f ∧ (∀ n, b n ∈ limitClosure (adjoinTuple L a)) ∧
+      (∃ θ : ℝ≥0, θ < 1 ∧ absVal (b 0 - (f : HahnSeries ℝ κ)) ≤ θ * absVal (f : HahnSeries ℝ κ)) ∧
+      (∀ n, b n ∈ limitClosure (adjoinTuple L a)) ∧
       ∀ s : Fin e → HahnSeries ℝ κ, (∀ i, absVal (s i) ≤ T.ρ) →
         IsSeriesSum b s (T.eval (chartHenselSubring T.H.C' a).subtype s f) :=
   Iff.rfl

@@ -119066,7 +119066,7 @@ status:
     - name: Singularity.Charts.ChartTowerθ.hasExpansion_iff
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). ChartTowerθ.HasExpansion restated with IsSeriesSum and limitClosure: each element f of the Henselian chart ring has coefficients b_n in the closure of L(a), with b_0 = f, and the tower value at s is the sum of the series at s for |s| ≤ ρ. Definitional. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). ChartTowerθ.HasExpansion restated with IsSeriesSum and limitClosure: each element f of the Henselian chart ring has coefficients b_n in the closure of L(a), with b_0 within θ|f| of f for some θ < 1, and the tower value at s is the sum of the series at s for |s| ≤ ρ. Definitional. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.eq_of_isSeriesSum
       kind: theorem
       status: proved
