@@ -108222,6 +108222,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, fixedness passes to the fractions: with theta and w as in normLE_coeff_of_normLE, if w is centred on a local subring R of the function field, then every q in R and every coefficient theta_n(q) lie in the ring of fractions of w, with |theta_n(q)|_w Lambda^n <= |q|_w. This is the bound on the chart ring of a blowup, whose function field is that of X. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.exists_algHom_absVal_eq_seminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, G21a, the entry of the push at a point of the link: let k have characteristic p and kappa over k be algebraically closed of infinite transcendence degree. For a point w of the link of a frame with centre z there is a k-algebra map pi from the local ring at z to the Hahn field kappa((t^R)) with |pi f| = |f|_w. Its kernel is the kernel of w, so w need not be valuative. The seminorm is the valuation of w on the fraction field of the quotient by the kernel, which has finite transcendence degree, and Proposition 20.2.2(c) embeds that field isometrically. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.exists_algHom_range_absVal_eq_seminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, G21a, the entry of the push at a point of the link: for an injective k-algebra map iota from the local ring at z to the Hahn field with image R, there is a k-algebra map pi from R to the Hahn field with |pi(iota f)| = |f|_w, |pi| <= 1 on R, and |pi(iota f)| < 1 on the maximal ideal: the base that the push of a coordinate ball takes. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.sum_filter_mem_of_coeff
       kind: theorem
       status: proved
