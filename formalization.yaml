@@ -109742,6 +109742,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the chain and the weights of the round base: a cube coordinate in the round base has the character of its coordinate along a split of the characters of the cube frame. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.surjective_roundCubeι
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball tube over the round base: the map from the function field of the cube frame to the function field of the round base is onto. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isRingPBasis_roundT
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball tube over the round base: if x is a finite p-basis of the ring K_A, then the cube coordinates of the round base together with the images of x form a p-basis of its function field (piece R6b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.regionRoundFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball tube over the round base: the round frame: the round base with the ball of amount T = t_iT and radius 1 along the images of the p-basis of K_A appended to its chain (piece R7). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.regionRoundFrame_ballTube
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball tube over the round base: the round frame is a ball tube over A along a split of the characters of the cube frame, with the hypotheses on A stated at the images of the points of the round frame (piece R7). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.codimLE_regionRoundFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball tube over the round base: if the codimension of A is at most m and the ball is visible wherever T lies in the maximal ideal, then the codimension of the round frame is at most m - 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.iterCoeff_add
       kind: theorem
       status: proved
