@@ -102,7 +102,7 @@ private theorem mem_hensRing_of_mem_field {x : HahnSeries ℝ κ} (hx : x ∈ D.
   Subring.subset_closure (subset_henselization _ (le_adjoinTuple D.field D.a hx))
 
 private theorem qf_of_mem {x : HahnSeries ℝ κ} (h : x ∈ hensRing D) : P.Qf x = P.Q ⟨x, h⟩ :=
-  dif_pos h
+  dite_eq_left h
 
 private theorem qf_mem_later_of_mem_K₀ {x : HahnSeries ℝ κ} (hx : x ∈ D.K₀) : P.Qf x ∈ P.later.field :=
   le_adjoinTuple P.later.K₀ P.later.T (IntermediateField.subset_adjoin k _ ⟨x, hx, rfl⟩)
