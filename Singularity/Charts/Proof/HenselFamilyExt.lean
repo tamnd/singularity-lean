@@ -74,13 +74,13 @@ include hDH in
 noncomputable def hensResMap :
     D ⧸ ballIdeal hD →+* hensClosure E ⧸ ballIdeal (hensClosure_le_integer_of_le hED hD hloc) :=
   Ideal.quotientMap (ballIdeal (hensClosure_le_integer_of_le hED hD hloc))
-    (Subring.inclusion hDH) fun _ hx => Ideal.mem_comap.2 (mem_ballIdeal.2 (mem_ballIdeal.1 hx))
+    (Subring.inclusion hDH) (by intro x hx; exact hx)
 
 /-- The map of residue rings is bijective: the open unit ball of `D` is the trace of that of
 `Hens(E)`, and every element of `Hens(E)` is at distance `< 1` from an element of `D`. -/
 theorem hensResMap_bijective : Function.Bijective (hensResMap hED hDH hD hloc) := by
-  refine ⟨Ideal.quotientMap_injective' fun _ hx =>
-    mem_ballIdeal.2 (mem_ballIdeal.1 (Ideal.mem_comap.1 hx)), fun y => ?_⟩
+  refine ⟨by unfold hensResMap; exact Ideal.quotientMap_injective' (by intro x hx; exact hx),
+    fun y => ?_⟩
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
   obtain ⟨S, hS⟩ := hensClosure_le_presentableSubring_of_le hED hD hloc x.2
   obtain ⟨b, hb, hxb⟩ := PresentedSystem.exists_sub_lt_of_presents hS
@@ -111,12 +111,13 @@ variable {hED hDH hD hloc} in
 `x`. -/
 theorem absVal_sub_lt_of_hensRes {x : hensClosure E} {a : D}
     (h : Ideal.Quotient.mk (ballIdeal hD) a = hensRes hED hDH hD hloc x) :
-    absVal ((x : HahnSeries ℝ κ) - a) < 1 := by
+    absVal ((x : HahnSeries ℝ κ) - (a : HahnSeries ℝ κ)) < 1 := by
   have h' := congrArg (hensResEquiv hED hDH hD hloc) h
   rw [hensResEquiv_mk, show hensRes hED hDH hD hloc x =
     (hensResEquiv hED hDH hD hloc).symm (Ideal.Quotient.mk _ x) from rfl,
     RingEquiv.apply_symm_apply] at h'
-  have h'' : absVal ((a : HahnSeries ℝ κ) - x) < 1 := Ideal.Quotient.eq.1 h'
+  have h'' : absVal ((a : HahnSeries ℝ κ) - (x : HahnSeries ℝ κ)) < 1 :=
+    Ideal.Quotient.eq.1 h'
   rwa [Valuation.map_sub_swap] at h''
 
 variable [IsIntegrallyClosed D]
@@ -160,9 +161,10 @@ theorem isHenselFamily_hensExt :
     refine ⟨S.sys, q, ?_, fun ρ hρ y hy => ?_⟩
     · have hb := S.absVal_sub_aeval_lt q
       rw [hq] at hb
-      show absVal (((aeval S.sys.y₀ q : D) : HahnSeries ℝ κ) - a) < 1
-      rw [show ((aeval S.sys.y₀ q : D) : HahnSeries ℝ κ) - a =
-          ((aeval S.sys.y₀ q : D) - (x : HahnSeries ℝ κ)) + ((x : HahnSeries ℝ κ) - a) by ring]
+      show absVal (((aeval S.sys.y₀ q : D) : HahnSeries ℝ κ) - (a : HahnSeries ℝ κ)) < 1
+      rw [show ((aeval S.sys.y₀ q : D) : HahnSeries ℝ κ) - (a : HahnSeries ℝ κ) =
+          (((aeval S.sys.y₀ q : D) : HahnSeries ℝ κ) - (x : HahnSeries ℝ κ)) +
+            ((x : HahnSeries ℝ κ) - (a : HahnSeries ℝ κ)) by ring]
       refine (Valuation.map_add _ _ _).trans_lt (max_lt ?_ hxa)
       rwa [Valuation.map_sub_swap]
     · have hρ' := (isAdmissiblePoint_ballIdeal_iff (hB := hD)).1 hρ
