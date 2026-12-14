@@ -127895,3 +127895,15 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): a Henselian point action is equivariant and θ-Lipschitz for every 0 ≤ θ < 1, `Letter.HenselianPointAction.isAutEquivariant_and_isLipschitzWith` in Singularity/Charts/Letter/Lipschitz/Action.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_sub_le_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5, item O-c). Two isometric automorphisms that fix a Gauss tuple a over L and are relatively theta-close on L are relatively theta-close on the henselization of L(a), by the bound on L(a) and the ultrametric inequality at limits. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.pointNear_word
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5, item O-c). If the action at the Gauss point after the move by g is theta-near the move by g of the action at the inclusion, with theta < 1, then the inverse action applied after the move back by g is theta-near the inclusion of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.hfib_of_pointNear
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5, item O-c). If every word difference over the Gauss point has the form W(c) - c for a point W theta-near the inclusion and an element c with absolute value at most that of x i, then the word difference has absolute value at most theta times that of x i, the fiber bound of the monic relation. Axioms: propext, Classical.choice, Quot.sound.'
