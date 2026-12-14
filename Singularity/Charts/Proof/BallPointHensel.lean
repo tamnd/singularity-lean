@@ -64,7 +64,7 @@ variable {D : Subring (HahnSeries ℝ κ)} {r : ℕ} {z : Fin r → (HahnSeries 
 
 /-- The elements `x` of `Hens(D)` with `|π x - π' x| ≤ θ`, a subring of `Ω` when `π` and `π'` map
 `Hens(D)` into the unit ball. -/
-private def nearSubring (π π' : hensClosure D →+* Ω) (θ : ℝ≥0) (h1 : ∀ f, absVal (π f) ≤ 1)
+def nearSubring (π π' : hensClosure D →+* Ω) (θ : ℝ≥0) (h1 : ∀ f, absVal (π f) ≤ 1)
     (h1' : ∀ f, absVal (π' f) ≤ 1) : Subring Ω where
   carrier := {x | ∃ f : hensClosure D, (f : Ω) = x ∧ absVal (π f - π' f) ≤ θ}
   zero_mem' := ⟨0, rfl, by rw [map_zero, map_zero, sub_zero, map_zero]; exact zero_le⟩
