@@ -8832,6 +8832,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations on the limit closure). Each point of the limit closure of a subfield L of the Hahn field is a limit of elements of L, in the form used to extend bounded derivations to the closure.'
+    - name: Singularity.Charts.dualHom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations across a Gauss tuple). The ring map g -> g + eps D g of a subfield L into the dual numbers over the Hahn field, for a derivation D of L.'
+    - name: Singularity.Charts.dualHom_fst
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations across a Gauss tuple). The first component of dualHom D g is g.'
+    - name: Singularity.Charts.dualHom_snd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations across a Gauss tuple). The second component of dualHom D g is D g.'
+    - name: Singularity.Charts.exists_derivation_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations across a Gauss tuple). Let a be a Gauss tuple over L with positive radii and D a derivation of L into the Hahn field with |D g| c <= |g|. For s with |s_i| c <= 1, D extends to a derivation D'' of L(a) with D'' a_i = a_i s_i and |D'' g| c <= |g|.'
+    - name: Singularity.Charts.derivation_mem_of_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations across a Gauss tuple). A derivation of k(S) into the Hahn field maps k(S) into a subfield M containing S once it maps S into M.'
+    - name: Singularity.Charts.derivation_adjoinTuple_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations across a Gauss tuple). A derivation of L(a) into the Hahn field maps L(a) into a subfield M containing L and a once it maps L and a into M.'
     - name: Singularity.Charts.IsGaussTuple.algebraicIndependent
       kind: lemma
       status: proved

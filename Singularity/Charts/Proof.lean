@@ -50,6 +50,7 @@ import Singularity.Charts.Proof.PushChart
 import Singularity.Charts.Proof.PushPoint
 import Singularity.Charts.Proof.PushDerDet
 import Singularity.Charts.Proof.DerivationClosure
+import Singularity.Charts.Proof.GaussDer
 import Singularity.Charts.Proof.CorankDrop
 import Singularity.Charts.Proof.LMField
 import Singularity.Charts.Proof.CorankZeroTight
