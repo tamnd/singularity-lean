@@ -123627,6 +123627,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a2a (Theorem 7.12, log charts with coordinates in a multiplicative class): if the residue field is F-finite and every element times a unit sum of elements of a class is a sum of elements of the class, the residues of some elements of the class form a p-basis of the residue field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_mul_eq_isCubeMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a2b (Theorem 7.12, homogeneous log charts on a normalized blowup of a cube frame): every element of the local ring at a point of the blowup times a unit sum of cube monomials is a sum of cube monomials. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_homogeneous_logChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a2b (Theorem 7.12, homogeneous log charts on a normalized blowup of a cube frame): at a graded point, a log chart with a free monoid for the cube boundary can be replaced by one with the same rank and dimension whose monomials and parameters are cube monomials, with a p-basis of the residue field lifted by cube monomials and the log Taylor map of the new chart. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.maxSet
       kind: definition
       status: proved
