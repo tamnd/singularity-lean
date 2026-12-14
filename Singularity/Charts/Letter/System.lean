@@ -15,6 +15,7 @@ Block B3.2b of round R1 of Statement C (issue #1435): the move system on the poi
   fix the series with coefficients in a flat.
 * `Singularity.Charts.Letter.System.Transport`: item 2b-1, part 1, the isometric
   `k`-automorphisms as isometries over `k`, and their residue maps.
-* `Singularity.Charts.Letter.System.Transformed`: item 2b-4, part 1, Gauss tuples of radius `1`
-  from residues algebraically independent over the residue field image of a point.
+* `Singularity.Charts.Letter.System.Transformed`: item 2b-4, Gauss tuples of radius `1` from
+  residues algebraically independent over the residue field image of a point, and the residues
+  of the tuple of a transformed embedding (T4).
 -/
