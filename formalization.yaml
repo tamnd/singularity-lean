@@ -10632,6 +10632,34 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1, moves of the pushed points, Singularity/Charts/Tower/PushMoves.lean). In a large model, for 1 < p and a zero (s0, s1) of the twist system with |s0| at most 1, the family moves the inclusion of K to some Q1, the action of the inclusion by s1 to some Q2, and the action of Q1 by s0 back to some Q3. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.PointNear.mono
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, the Gauss-fiber bounds, Singularity/Charts/Tower/GaussFiberNear.lean). If Q is near P with constant theta and theta is at most theta2, then Q is near P with constant theta2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_pointNear_of_unique
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, the Gauss-fiber bounds, Singularity/Charts/Tower/GaussFiberNear.lean). If a relation holds for at most one element and every element where it holds gives a near pair of ring homs, then one constant below 1 makes all these pairs near. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_lt_one_forall_of_finite
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, the Gauss-fiber bounds, Singularity/Charts/Tower/GaussFiberNear.lean). Over a finite index set, properties that weaken with the constant and each hold at some constant below 1 all hold at one common constant below 1, the largest of the chosen constants. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.GaussFiberNear
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1, the Gauss-fiber bounds, Singularity/Charts/Tower/GaussFiberNear.lean). The Gauss-fiber bound: for a Gauss tuple a of radius 1 over K, isometric families over (K, a) with a pushed-action record, and a Gauss tuple s0 of radius 1 over K(a), one constant below 1 such that at every zero (s0, s1) of the twist system of every family, acting by s0 on the move of the inclusion of K is near the move of the inclusion acted on by s1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.GaussFiberNearA
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1, the Gauss-fiber bounds, Singularity/Charts/Tower/GaussFiberNear.lean). The Gauss-fiber bound along an axis: for the same data and an element c0 that is a Gauss tuple of radius 1 over K(a)(s0), one constant below 1 such that for every graded trivial family and every place j, acting by s0 on the move of the inclusion of K by the tuple a with c0 in place j is near the move by that tuple of the inclusion acted on by s0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.gaussFiberNear
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, the Gauss-fiber bounds, Singularity/Charts/Tower/GaussFiberNear.lean). GaussFiberNear holds: at a twist zero every entry of s1 has absolute value at most 1, so the conjugation clause gives a near pair; the moves are unique, the twist zeros over s0 are finitely many, and the largest constant is the bound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.gaussFiberNearA
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, the Gauss-fiber bounds, Singularity/Charts/Tower/GaussFiberNear.lean). GaussFiberNearA holds: the commutation clause holds for the moves by every tuple, the moves are unique, and the pairs of a family and a place are finitely many. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.extendToHensel
       kind: definition
       status: proved

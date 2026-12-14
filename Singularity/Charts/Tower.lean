@@ -23,6 +23,7 @@ import Singularity.Charts.Tower.LogJacInf
 import Singularity.Charts.Tower.LogJacTransfer
 import Singularity.Charts.Tower.PushAxioms
 import Singularity.Charts.Tower.PushMoves
+import Singularity.Charts.Tower.GaussFiberNear
 import Singularity.Charts.Tower.OverChartBase
 import Singularity.Charts.Tower.OverChartLifts
 import Singularity.Charts.Tower.RestrictPt
@@ -63,6 +64,7 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.LogJacTransfer`: an isometric isomorphism of subfields keeps domination, logarithmic Jacobian matrices and the chart constant, and transferring a chart there and back gives it back.
 * `Singularity.Charts.Tower.PushAxioms`: the pushed-action data and clauses for a list of isometric families, and the twist polynomials as an `addSysEval`.
 * `Singularity.Charts.Tower.PushMoves`: the moves of the isometric families at the pushed points are unique, and exist at a twist zero.
+* `Singularity.Charts.Tower.GaussFiberNear`: the Gauss-fiber bounds, one constant below `1` for the moves at the zeros of the twist systems and for the moves along an axis.
 * `Singularity.Charts.Tower.OverChartBase`: monomials and monomial denominators along domination, the bottom chart of the tower over a chart, and the ceiling for the radius of the extra letters.
 * `Singularity.Charts.Tower.OverChartLifts`: common dominating monomial charts, adapted charts far enough up, lifts of finitely many point actions along one element, and the next and upper charts of the tower over a chart.
 * `Singularity.Charts.Tower.RestrictPt`: restriction of centred points of a product chart along monomial denominators is injective, and points close on generators are close.
