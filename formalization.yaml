@@ -130543,6 +130543,74 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: interface, node: Statement C). First half of the specialization: a word transport base, an integral form U0 of its denominator, a second base with the same Gauss point whose transport inverts the first, and a generating set of the unit ball whose values at both transported points are Hensel values; both agree with P0 on semi-invariants fixed by T i0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.SameGradedTransport
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). The transport of a base B keeps leading terms: at every admissible (Q, c) the transport has the leading terms of Q. Discharged by TransportBase.sameGraded_transport of part D2b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.PointNearTransport
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). The transport of a base B is Lipschitz: if Q2 is theta-near Q and the parameters move by at most theta, the transport at (Q2, c2) is theta-near the transport at (Q, c). Discharged by TransportBase.pointNear_transport of part D2b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.isPt_transport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). If the transport keeps leading terms, the transport at an admissible (Q, c) is a point over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.absVal_coeff_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). The coefficients of the denominator U of a transport base have absolute value at most 1, since the base point is a Gauss point where U is a unit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.representative
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). A point over k of a class of points over k, by choice. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.representative_mem_pointsOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). The representative of a class is a point over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mkPointClassOver_representative
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). The class of the representative of y is y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.absVal_coeff_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). The coefficients of the denominator of a word transport base have absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.residue_representative_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). In an attached system, the residue of the representative of y on a coefficient of the denominator lies in the defining field at y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.reducedDenominator
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). The reduced denominator at a class y: the polynomial over the defining field at y whose coefficients are the residues of the representative of y on the coefficients of the denominator. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.aeval_reducedDenominator
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). The value of the reduced denominator at alpha is the sum over the support of the residue of each coefficient times the monomial in alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.evalAt_constParams
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). The denominator at a point Q and the constant parameters (alpha, s) is the sum over the support of Q on each coefficient times the constant monomial in alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.residue_evalAt_constParams
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). At a point Q with the graded data of y, the residue of the denominator at the constant parameters (alpha, s) is the reduced denominator at y evaluated at alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.isAdmissibleAt_constParams
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). Where the reduced denominator at y does not vanish at alpha, every point with the graded data of y is admissible with the constant parameters (alpha, s). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMap
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). The class map at the constants (alpha, s): the class of the transport at the representative of y with the constant parameters where the reduced denominator does not vanish, and y elsewhere. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMap_of_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). Where the reduced denominator at y vanishes at alpha, the class map fixes y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMap_eq_mk_transport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). If the transport keeps leading terms and is Lipschitz, then where the reduced denominator does not vanish the class map sends y to the class of the transport at any point of y with the constant parameters. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.ExistsLetterOfBaseAtIntegerConstants
       kind: definition
       status: proved
