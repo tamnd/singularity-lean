@@ -127459,6 +127459,18 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): Henselian functions are 1-Lipschitz in the admissible point, `HenselFun.IsHenselFun.absVal_sub_le` in Singularity/Charts/Letter/Lipschitz/Solution.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.absVal_coeff_le_of_roots
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5, RC-monic item a1). Over an algebraically closed Hahn field, if every root of the monic relation z^N + sum of c j z^j has absolute value at most B, then the absolute value of c j is at most B^(N - j), by Vieta and the ultrametric inequality. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.absVal_le_of_monic_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5, RC-monic item a1). If the absolute value of c j is at most B^(N - j) for every j, then every root of z^N + sum of c j z^j has absolute value at most B, since otherwise the term z^N strictly dominates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.coeff_eq_zero_of_roots_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5, RC-monic item a1). Over an algebraically closed Hahn field, if every root of z^N + sum of c j z^j is 0, then every c j is 0, the case B = 0 of the coefficient bound. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.isAdmissiblePoint_evalPt_of_isPt
       kind: theorem
       status: proved
