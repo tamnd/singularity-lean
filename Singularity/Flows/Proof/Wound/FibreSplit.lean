@@ -130,7 +130,7 @@ theorem existsFibreSystem_of_leaf (hU : ExistsUniversalFibre k p) (hD : Displace
   have hle : w (coeff v' (Ψ (lastBase t hj) - C (η (lastBase t hj)))) ≤ w L.lam :=
     hI K v t s j hj hs hsj P w η hη Y hO L (BigIsometricExtension.self Y.T.isLarge) (n - j) Ψ
       hΨ.isContractiveFibre v'
-  refine ⟨{
+  refine Or.inr ⟨{
     y := y
     algebraicIndependent := hy
     isSeparable := hsep
