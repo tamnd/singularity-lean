@@ -66,8 +66,8 @@ def toAdjoinParam (K : IntermediateField k (HahnSeries ℝ κ)) (u : HahnSeries 
 coefficients lie in the limit closure of a field `F ⊇ K`, have absolute value at most `1` and tend
 to `0` (only finitely many have absolute value at least a given `ε > 0`). Its constant term is
 `P₀ f`, and `(u, σ)` is a Gauss tuple over `F` with radius `r` for `u` and the common radius `t`
-for `σ`. The `k`-algebra map `P₀ : K → Ω` is `θ`-near the inclusion of `K`, with `θ < 1`. Convergence is
-in the absolute value of `Ω`, along the finite sets of exponents. -/
+for `σ`. The `k`-algebra map `P₀ : K → Ω` is `θ`-near the inclusion of `K`, with `θ < 1`.
+Convergence is in the absolute value of `Ω`, along the finite sets of exponents. -/
 structure IsPushSeries (K F : IntermediateField k (HahnSeries ℝ κ)) (C : Chart k κ)
     (u : HahnSeries ℝ κ) (Q : adjoinTuple K ![u] →ₐ[k] HahnSeries ℝ κ) {e : ℕ}
     (σ : Fin e → HahnSeries ℝ κ) (r t θ : ℝ≥0) (P₀ : K →ₐ[k] HahnSeries ℝ κ) : Prop where
@@ -83,16 +83,16 @@ structure IsPushSeries (K F : IntermediateField k (HahnSeries ℝ κ)) (C : Char
     ∀ ε : ℝ≥0, 0 < ε → ∃ M : Finset (Fin e → ℕ), ∀ M' : Finset (Fin e → ℕ), M ⊆ M' →
       absVal (Q (toAdjoinParam K u f) - ∑ n ∈ M', c n * ∏ i, σ i ^ n i) < ε
 
-/-- **The Jacobian bound for a pushed embedding.** Let `K` have local monomialization, let `C₁` be
-a monomial chart of `K` whose ring lies in that of `C₃`, with every monomial of `C₁` a monomial of `C₃`, and
-let `Q : K(u) → Ω` fix `u`, keep the absolute values of the monomials of `C₃` and have the series
-shape of `Charts.IsPushSeries` on the ring of `C₃`. Let `R₁` be a monomial chart of `Q(K(u))`
-whose ring contains the image of the ring of `C₃`, with the images of the monomials of `C₃` and
-`u` monomials of `R₁`, and with monomial denominators over the image of `A₁[u]`, where `A₁` is
-the affine model of `C₁`. Let `Cu` be the pushed chart of `C₁`: its coordinates and normalizers
-are the images under `Q` of those of `C₁`, together with `u`, indexed by `Option C₁.Idx` through
-`eP`. Then the logarithmic Jacobian of `Cu` with respect to `R₁` has absolute value at least
-`logJacInf K C₁`, lies in the ring of `R₁` and is a monomial of `R₁`. -/
+/-- **The Jacobian bound for a pushed embedding.** Let `K` have local monomialization, let `C₁` be a
+monomial chart of `K` whose ring lies in that of `C₃`, with every monomial of `C₁` a monomial of
+`C₃`, and let `Q : K(u) → Ω` fix `u`, keep the absolute values of the monomials of `C₃` and have the
+series shape of `Charts.IsPushSeries` on the ring of `C₃`. Let `R₁` be a monomial chart of `Q(K(u))`
+whose ring contains the image of the ring of `C₃`, with the images of the monomials of `C₃` and `u`
+monomials of `R₁`, and with monomial denominators over the image of `A₁[u]`, where `A₁` is the
+affine model of `C₁`. Let `Cu` be the pushed chart of `C₁`: its coordinates and normalizers are the
+images under `Q` of those of `C₁`, together with `u`, indexed by `Option C₁.Idx` through `eP`. Then
+the logarithmic Jacobian of `Cu` with respect to `R₁` has absolute value at least `logJacInf K C₁`,
+lies in the ring of `R₁` and is a monomial of `R₁`. -/
 def PushedJacobianBound (K F : IntermediateField k (HahnSeries ℝ κ)) (C₁ C₃ : Chart k κ)
     (u : HahnSeries ℝ κ) (Q : adjoinTuple K ![u] →ₐ[k] HahnSeries ℝ κ) : Prop :=
   HasLM K → IsMonomialChart K C₁ → (C₁.ring : Set (HahnSeries ℝ κ)) ⊆ C₃.ring →
