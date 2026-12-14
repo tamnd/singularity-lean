@@ -2115,6 +2115,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, the re-cut: over a field onto all values, if every element of a set X has a best approximation in the span of every family of an additive subgroup of an isometric extension, stable under multiplication by the field, that is orthonormal over the field, then every finite set of the subgroup inside X lies in the span of a family of the subgroup that is orthonormal over the field.'
+    - name: Singularity.Arc.exists_orthonormal_span_combination
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, span-recording orthonormal spans: over a spherically complete field onto all values, every finite set s of an isometric extension lies in the span of a family orthonormal over the field, each of whose members is a combination of the elements of s through the embedding. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Arc.CurveSetting.IsResidueCurve
       kind: definition
       status: proved
