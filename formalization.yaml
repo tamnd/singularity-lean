@@ -130771,6 +130771,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1a: class map, node: Statement C). If the transport keeps leading terms and is Lipschitz, then where the reduced denominator does not vanish the class map sends y to the class of the transport at any point of y with the constant parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AdmissibleAtComp
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-1: class map and the group, node: Statement C). An isometric automorphism g keeps admissibility for U: if (Q, c) is admissible then so is (g after Q, g applied to c). Discharged by IsAdmissibleAt.comp of part D2b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.TransportComp
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-1: class map and the group, node: Statement C). The transport of a base B commutes with isometric automorphisms: the transport at (g after Q, g applied to c) is g after the transport at (Q, c). Discharged by TransportBase.transport_comp of part D2b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ParameterLetter
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-1: class map and the group, node: Statement C). A parameter letter over an index type: the coordinates of a tuple that give the constants alpha, and an integer polynomial whose value at the tuple gives the last constant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.aeval_reducedDenominator_eq_of_grade_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-1: class map and the group, node: Statement C). The reduced denominator takes the same values at two classes with the same graded data. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.aeval_reducedDenominator_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-1: class map and the group, node: Statement C). The value of the reduced denominator at g y and the image of alpha by the residue map of g is the image by that map of its value at y and alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.grade_classMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-1: class map and the group, node: Statement C). If the transport keeps leading terms, the class map keeps the graded data. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMap_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G1b-1: class map and the group, node: Statement C). If the transport keeps leading terms, is Lipschitz, keeps admissibility and commutes with isometric automorphisms, then the class map is equivariant: g moves the constants by its residue map. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.ExistsLetterOfBaseAtIntegerConstants
       kind: definition
       status: proved
