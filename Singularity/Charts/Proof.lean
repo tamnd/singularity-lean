@@ -28,6 +28,7 @@ import Singularity.Charts.Proof.BallRecentre
 import Singularity.Charts.Proof.BallPushFixed
 import Singularity.Charts.Proof.BallAxisCommute
 import Singularity.Charts.Proof.BallAxisKept
+import Singularity.Charts.Proof.BallPushWeight
 import Singularity.Charts.Proof.FormalFlow
 import Singularity.Charts.Proof.FormalFlowExtension
 import Singularity.Charts.Proof.HenselRoots
@@ -304,6 +305,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.BallPushFixed`: the push is fixed by the ball at its own radius. On a separable chart, pushing the push `Q` of `π` at a Gauss tuple of radius `m < min(1, |π h|)` once more, at a Gauss tuple of the same radius over a field containing the image of `π` and the first tuple, keeps every absolute value.
 * `Singularity.Charts.Proof.BallAxisCommute`: a ball and an axis commute up to a change of variables. On a separable chart, a coordinate ball `q` applied to the coefficients of an axis `θ` with `θ(ξ_i) = ξ_i + λ_i w_i` is `θ` applied after `q` followed by `T ↦ T` and `X_i ↦ Y_i = (X_i + (1 + [ε_i] X_i) q(w_i) - w_i(T)) / (1 + [ε_i] w_i(T))`.
 * `Singularity.Charts.Proof.BallAxisKept`: the denominators of the change of variables of a ball and an axis. When the axis keeps the subring `R` of the ball denominator `h`, moves the coordinates by series over `R` and moves `h` by a unit over `R`, `h^|x|` clears the coefficient of `X^x T^l` in every monomial in `T` and the new variables `Y_i`.
+* `Singularity.Charts.Proof.BallPushWeight`: weights for the push of a base along a ball. With `ρ = m / |π h|`, a series in the variables of the ball and of an axis has weight at most `B` when `h^(|x| + n)` clears its coefficient of `X^x T^t` with `|π(h^(|x| + n) c)| ρ^|x| ≤ B |π h|^n`. These bounds are closed under sums and products, `X_i` has weight `m`, and so does `q(w_i) - w_i(T)` under hypothesis (J) and `m < |π h|^2`.
 * `Singularity.Charts.Proof.CorankStep`: the corank step `Charts.PushStep` as a named hypothesis, the induction on the corank from it, its split into existence of pushes and descent, and the perfect and F-finite forms of Statement C from positive radii, corank `0` and the step.
 * `Singularity.Charts.Proof.Push`: the push of move 3 (`K₀' = Q(K₀) ⊆ K(u)`) and the Hensel push (`Q(K₀) ⊆ K(u)^h`) with hypothesis (H1) for them, the corank of a configuration as `cork(K₀)`, and the corank step `Charts.PushStepK₀` in the form of the book, through Hensel pushes, which gives `Charts.PushStep`.
 * `Singularity.Charts.Proof.CorankZeroStable`: the fourth step of the corank `0` case. For a monomial chart with `c = 0`, a Gauss tuple of radius `1` and finitely many isometric automorphisms that fix `k` and preserve the henselization of `L(a)`, a toric refinement of the chart at which all of them are stable.
