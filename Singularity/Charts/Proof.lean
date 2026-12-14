@@ -24,6 +24,7 @@ import Singularity.Charts.Proof.BallPush
 import Singularity.Charts.Proof.BallLawCoeff
 import Singularity.Charts.Proof.BallLawFamily
 import Singularity.Charts.Proof.BallRecentre
+import Singularity.Charts.Proof.BallAxisCommute
 import Singularity.Charts.Proof.FormalFlow
 import Singularity.Charts.Proof.FormalFlowExtension
 import Singularity.Charts.Proof.HenselRoots
@@ -177,6 +178,7 @@ import Singularity.Charts.Proof.HenselRootExtend
 import Singularity.Charts.Proof.MoveExtend
 import Singularity.Charts.Proof.MovePoint
 import Singularity.Charts.Proof.NearUnit
+import Singularity.Charts.Proof.GaussNear
 import Singularity.Charts.Proof.MoveGraded
 import Singularity.Charts.Proof.MoveCoeff
 import Singularity.Charts.Proof.MoveCoeffBase
@@ -254,6 +256,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.BallLawCoeff`: the coefficients of the law of a ball. The law is a polynomial with integer coefficients and no constant term, so the coefficients of a series at the law are finite integer combinations of its coefficients, and the coefficients of `q(f)` for `f ∈ R` are fractions whose denominators a power of `h` clears.
 * `Singularity.Charts.Proof.BallLawFamily`: the family of the push of a push. One small family on triples of multi-indices, built from the integer coefficients of the powers of the law, sums along one index to the terms of the push at the law and along the other to the terms of the push of the push.
 * `Singularity.Charts.Proof.BallRecentre`: the push of a push. On a separable chart, the push of the push `Q` of `π` along a coordinate ball at `X`, taken at `X′`, is the push of `π` at the law `X_i + X′_i + [ε_i] X_i X′_i`, when `|π| ≤ 1`, the tuples are small and `Q(h) ≠ 0`.
+* `Singularity.Charts.Proof.BallAxisCommute`: a ball and an axis commute up to a change of variables. On a separable chart, a coordinate ball `q` applied to the coefficients of an axis `θ` with `θ(ξ_i) = ξ_i + λ_i w_i` is `θ` applied after `q` followed by `T ↦ T` and `X_i ↦ Y_i = (X_i + (1 + [ε_i] X_i) q(w_i) - w_i(T)) / (1 + [ε_i] w_i(T))`.
 * `Singularity.Charts.Proof.CorankStep`: the corank step `Charts.PushStep` as a named hypothesis, the induction on the corank from it, its split into existence of pushes and descent, and the perfect and F-finite forms of Statement C from positive radii, corank `0` and the step.
 * `Singularity.Charts.Proof.Push`: the push of move 3 (`K₀' = Q(K₀) ⊆ K(u)`) and the Hensel push (`Q(K₀) ⊆ K(u)^h`) with hypothesis (H1) for them, the corank of a configuration as `cork(K₀)`, and the corank step `Charts.PushStepK₀` in the form of the book, through Hensel pushes, which gives `Charts.PushStep`.
 * `Singularity.Charts.Proof.CorankZeroStable`: the fourth step of the corank `0` case. For a monomial chart with `c = 0`, a Gauss tuple of radius `1` and finitely many isometric automorphisms that fix `k` and preserve the henselization of `L(a)`, a toric refinement of the chart at which all of them are stable.

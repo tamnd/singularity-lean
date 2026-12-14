@@ -8,17 +8,25 @@ import Singularity.Charts.ValuedFieldRegular
 import Singularity.Scheme.SncLogRegular
 
 /-!
-# Chart descent: flows that keep a chart
+# Chart descent: flows that keep a chart, and the canonical ideal
 
-Let `C = (R; z; y; w)` be a regular local chart of a field `L` with an absolute value, and `θ : L → L⟦X⟧` a flow (a ring map whose constant coefficient is the identity) whose coefficients keep `R`. This file proves the facts about `θ` and `C` that the chart descent of Statement P (item PC.7g) uses.
+Let `C = (R; z; y; w)` be a regular local chart of a field `L` with an absolute value, and `θ : L → L⟦X⟧` a flow (a ring map whose constant coefficient is the identity) whose coefficients keep `R`. This file proves Steps 1 and 2 of the chart descent of Statement P (item PC.7g).
 
 * `R` is a regular local ring, since `z, y` generate its maximal ideal and `r + c` is its dimension.
 * If `θ` maps an element `p ≠ 0` with `p / (z_1 ⋯ z_r) ∈ R` to a multiple `p U` with `U` over `R`, then `θ` maps each `z_i` to `z_i V_i` with `V_i` over `R` and `V_i(0) = 1`. The ideal `(p)` of `R` is invariant, and `(z_i)` is a minimal prime over it: it is a prime of height one containing `p`, and a smaller prime has height zero, so it is `0`. Minimal primes of invariant ideals are invariant. So `θ` maps every monomial `b = e z^m` to `b u` with `u` over `R` and `u(0) = 1`, since such `u` are units of `R⟦X⟧`.
+* Step 1: a subring `R0 ⊆ R` over which `C` has monomial denominators has a monomial `b ∈ R0` with `g b ∈ R0` for every generator `g` of the model of `C`. The canonical ideal `I = {f ∈ R0 : f / b ∈ R}` contains `b` and a power of `p`.
+* Step 2: every flow that keeps `R0` and `R` keeps `I`, since `θ f = b u θ(f / b)`.
+
+## Main definitions
+
+* `IsRegularLocalChart.chartIdeal`: the canonical ideal `I = {f ∈ R0 : f / b ∈ R}`.
 
 ## Main results
 
 * `IsRegularLocalChart.isRegularLocalRing_centerRing`: the ring of a regular local chart is a regular local ring.
 * `IsRegularLocalChart.exists_flow_z_eq`, `IsRegularLocalChart.exists_flow_eq_mul_of_isMonomial`: the flow maps coordinates and monomials to unit multiples.
+* `IsRegularLocalChart.exists_commonDenominator`: Step 1, the common monomial denominator `b`.
+* `IsRegularLocalChart.coeff_mem_chartIdeal`: Step 2, the flow keeps the canonical ideal.
 -/
 
 open IsLocalRing PowerSeries
@@ -250,6 +258,84 @@ theorem exists_flow_eq_mul_of_isMonomial {b : L} (hb : IsMonomial v C b) :
     (Finset.prod_induction _ (IsUnitMul θ R) (fun _ _ => IsUnitMul.mul) isUnitMul_one
       fun i _ => (hz i).zpow (hC.z_ne_zero i) (m i))
   exact ⟨u, fun n => by rw [← hR]; exact hu n, hu0, hθu⟩
+
+omit hθ0 hθC hp0 hθp hpx
+
+/-- **Step 1 of the chart descent: a common monomial denominator.** If `C` has monomial
+denominators over a subring `R0`, there is a monomial `b ∈ R0` of `C` and a finite set `G` of
+generators of the model of `C` with `g b ∈ R0` for every `g ∈ G`. -/
+theorem exists_commonDenominator {R0 : Subring L}
+    (hden : HasMonomialDenominators v C (R0 : Set L)) :
+    ∃ b ∈ R0, IsMonomial v C b ∧ ∃ G : Finset L, Algebra.adjoin k (G : Set L) = C.model ∧
+      ∀ g ∈ G, g * b ∈ R0 := by
+  classical
+  obtain ⟨G, hG⟩ := hC.model.1.1
+  have hGC : ∀ g ∈ G, g ∈ chartRing v C := fun g hg =>
+    mem_chartRing_of_mem_model (by rw [← hG]; exact Algebra.subset_adjoin (Finset.mem_coe.2 hg))
+  choose! b hbR hbm hgb using fun g (hg : g ∈ G) => hden.2 g (hGC g hg)
+  refine ⟨∏ g ∈ G, b g, R0.prod_mem fun g hg => hbR g hg, hC.isMonomial_prod G hbm, G, hG,
+    fun g hg => ?_⟩
+  rw [← Finset.mul_prod_erase G b hg, ← mul_assoc]
+  exact R0.mul_mem (hgb g hg) (R0.prod_mem fun g' hg' => hbR g' (Finset.mem_of_mem_erase hg'))
+
+/-- **The canonical ideal of a chart** (Step 1 of the chart descent): for a subring `R0 ⊆ R` and
+`b ∈ L`, the ideal `I = {f ∈ R0 : f / b ∈ R}` of `R0`. -/
+def chartIdeal {R0 : Subring L} (hR0 : (R0 : Set L) ⊆ chartRing v C) (b : L) : Ideal R0 where
+  carrier := {f | (f : L) / b ∈ chartRing v C}
+  add_mem' {f g} hf hg := by
+    obtain ⟨R, hR⟩ := hC.exists_subring
+    rw [Set.mem_ofPred_eq, ← hR] at hf hg ⊢
+    rw [AddMemClass.coe_add, add_div]
+    exact R.add_mem hf hg
+  zero_mem' := by
+    obtain ⟨R, hR⟩ := hC.exists_subring
+    rw [Set.mem_ofPred_eq, ← hR, ZeroMemClass.coe_zero, zero_div]
+    exact R.zero_mem
+  smul_mem' c f hf := by
+    obtain ⟨R, hR⟩ := hC.exists_subring
+    have hc : (c : L) ∈ R := by rw [← SetLike.mem_coe, hR]; exact hR0 c.2
+    rw [Set.mem_ofPred_eq, ← hR] at hf ⊢
+    rw [smul_eq_mul, MulMemClass.coe_mul, mul_div_assoc]
+    exact R.mul_mem hc hf
+
+variable {R0 : Subring L} {hR0 : (R0 : Set L) ⊆ chartRing v C} {b : L}
+
+theorem mem_chartIdeal {f : R0} : f ∈ hC.chartIdeal hR0 b ↔ (f : L) / b ∈ chartRing v C :=
+  Iff.rfl
+
+/-- The canonical ideal contains its denominator `b ≠ 0`. -/
+theorem self_mem_chartIdeal (hb : b ∈ R0) (hb0 : b ≠ 0) : ⟨b, hb⟩ ∈ hC.chartIdeal hR0 b := by
+  obtain ⟨R, hR⟩ := hC.exists_subring
+  rw [mem_chartIdeal, div_self hb0, ← hR]
+  exact R.one_mem
+
+/-- The canonical ideal contains a power of `p` when `b` is a monomial and
+`p / (z_1 ⋯ z_r) ∈ R`. -/
+theorem exists_pow_mem_chartIdeal (hbm : IsMonomial v C b) {p : L} (hp : p ∈ R0)
+    (hpx : p / ∏ i, C.z i ∈ chartRing v C) :
+    ∃ N : ℕ, ⟨p ^ N, R0.pow_mem hp N⟩ ∈ hC.chartIdeal hR0 b :=
+  hC.exists_pow_div_mem hbm hpx
+
+include hθ0 hθC hp0 hθp hpx
+
+/-- **Step 2 of the chart descent: the flows keep the canonical ideal.** A flow `θ` as in
+`exists_flow_z_eq` that also keeps `R0` maps the canonical ideal of a monomial `b` into itself:
+`θ f = b u θ(f / b)` with `u` and `θ(f / b)` over `R`. -/
+theorem coeff_mem_chartIdeal (hθR : ∀ f ∈ R0, ∀ n, coeff n (θ f) ∈ R0) (hbm : IsMonomial v C b)
+    {f : R0} (hf : f ∈ hC.chartIdeal hR0 b) (n : ℕ) :
+    ∃ g ∈ hC.chartIdeal hR0 b, (g : L) = coeff n (θ f) := by
+  obtain ⟨R, hR⟩ := hC.exists_subring
+  obtain ⟨u, hu, -, hθb⟩ := hC.exists_flow_eq_mul_of_isMonomial hθ0 hθC hp0 hθp hpx hbm
+  have hb0 : b ≠ 0 := by
+    obtain ⟨e, ⟨-, he0, -⟩, m, rfl⟩ := hbm
+    exact mul_ne_zero he0 (Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (hC.z_ne_zero i))
+  refine ⟨⟨coeff n (θ f), hθR f f.2 n⟩, ?_, rfl⟩
+  change coeff n (θ (f : L)) / b ∈ chartRing v C
+  have hf' : θ f = PowerSeries.C b * (u * θ ((f : L) / b)) := by
+    rw [← mul_assoc, ← hθb, ← map_mul, mul_div_cancel₀ _ hb0]
+  rw [hf', coeff_C_mul, mul_div_cancel_left₀ _ hb0, ← hR, coeff_mul]
+  exact R.sum_mem fun x _ => R.mul_mem (by rw [← SetLike.mem_coe, hR]; exact hu _)
+    (by rw [← SetLike.mem_coe, hR]; exact hθC _ hf _)
 
 end IsRegularLocalChart
 

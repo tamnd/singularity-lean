@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.Letter.System.ClassOver
 import Singularity.Charts.Letter.System.FlatFact
 import Singularity.Charts.Letter.System.Transformed
 import Singularity.Charts.Letter.System.Transport
@@ -11,6 +12,8 @@ import Singularity.Charts.Letter.System.Transport
 
 Block B3.2b of round R1 of Statement C (issue #1435): the move system on the points over a field.
 
+* `Singularity.Charts.Letter.System.ClassOver`: item 2b-1, part 2, the classes over `k` as classes
+  residually over `k`, and the residue field of a point over `k`.
 * `Singularity.Charts.Letter.System.FlatFact`: Fact 3 of the move system, graded-trivial moves that
   fix the series with coefficients in a flat.
 * `Singularity.Charts.Letter.System.Transport`: item 2b-1, part 1, the isometric
