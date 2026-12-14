@@ -87,23 +87,29 @@ with bound `0` on `k`. -/
 theorem Qf_algebraMap (hP : P.IsPushCore) (c : k) :
     P.Qf (algebraMap k (HahnSeries ℝ κ) c) = algebraMap k (HahnSeries ℝ κ) c := by
   have hR : algebraMap k (HahnSeries ℝ κ) c ∈ chartHenselSubring T.H.C D.a :=
-    ring_le_chartHenselSubring T.H.C D.a (T.H.C.ring.algebraMap_mem c)
+    le_hensClosure _ (Subring.subset_closure (Or.inl (T.H.C.ring.algebraMap_mem c)))
   have hf : algebraMap k (HahnSeries ℝ κ) c ∈ hensRing D :=
     adjoinTuple_le_hensRing D ((adjoinTuple D.field D.a).algebraMap_mem c)
   have hB := T.ballPoint _ (IsBallPoint.subtype _ T.H.chart'.z_ne_zero 0) _
     (P.absVal_div_le_ρ hP)
   have h0 := hB.ground c hR
   rw [P.Qf_apply_of_mem hf, hP.Q_eq _ hf hR]
-  exact sub_eq_zero.1 ((Valuation.zero_iff _).1 (le_antisymm h0 (zero_le _)))
+  exact sub_eq_zero.1 ((Valuation.zero_iff _).1 (le_antisymm h0 zero_le))
 
 /-- `Q` on `K(a)`, as a `k`-algebra map. -/
 noncomputable def pushAdjoin (hP : P.IsPushCore) :
     adjoinTuple D.field D.a →ₐ[k] HahnSeries ℝ κ where
   toFun x := P.Q ⟨x, adjoinTuple_le_hensRing D x.2⟩
   map_one' := map_one P.Q
-  map_mul' x y := map_mul P.Q ⟨x, adjoinTuple_le_hensRing D x.2⟩ ⟨y, adjoinTuple_le_hensRing D y.2⟩
+  map_mul' x y := by
+    show P.Q _ = P.Q _ * P.Q _
+    rw [← map_mul]
+    exact congrArg P.Q (Subtype.ext (by simp))
   map_zero' := map_zero P.Q
-  map_add' x y := map_add P.Q ⟨x, adjoinTuple_le_hensRing D x.2⟩ ⟨y, adjoinTuple_le_hensRing D y.2⟩
+  map_add' x y := by
+    show P.Q _ = P.Q _ + P.Q _
+    rw [← map_add]
+    exact congrArg P.Q (Subtype.ext (by simp))
   commutes' c := by
     rw [← P.Qf_apply_of_mem]
     exact P.Qf_algebraMap hP c
@@ -131,6 +137,7 @@ theorem imageAdjoin_eq (hP : P.IsPushCore) :
   apply le_antisymm
   · intro y hy
     obtain ⟨⟨x, hx⟩, rfl⟩ := AlgHom.mem_fieldRange.1 hy
+    clear hy
     induction hx using IntermediateField.adjoin_induction with
     | mem x hx =>
       rw [P.pushAdjoin_apply]
