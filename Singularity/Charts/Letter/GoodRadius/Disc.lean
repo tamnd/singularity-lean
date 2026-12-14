@@ -7,6 +7,7 @@ import Singularity.Charts.Proof.AxisLetter
 import Singularity.Charts.Proof.GoodRadius
 import Singularity.Charts.Proof.RadiusPositive
 import Singularity.Charts.Proof.RadiusProperties
+import Singularity.Charts.Letter.GoodRadius.Near
 
 /-!
 # The good radius of a coordinate: the closed disc
@@ -168,39 +169,24 @@ theorem exists_algHom_extend (hR : IsRegularLocalChart K C) (Q₀ : C.ring →�
     have hg' := habs g
     rw [hg, map_zero] at hg'
     exact Subtype.ext ((Valuation.zero_iff _).1 hg'.symm)
-  -- `K` is the fraction field of `R`
-  let ι : C.ring →ₐ[k] K := subalgebraIncl hR.model.localRing_subset
-  let _ : Algebra C.ring K := ι.toRingHom.toAlgebra
-  have : IsScalarTower k C.ring K := IsScalarTower.of_algebraMap_eq fun x => (ι.commutes x).symm
-  have : FaithfulSMul C.ring K := (faithfulSMul_iff_algebraMap_injective _ _).2 fun a b hab =>
-    Subtype.ext (congrArg (fun x : K => (x : HahnSeries ℝ κ)) hab)
-  have hfrac : ∀ z : K, ∃ a b : C.ring, (b : HahnSeries ℝ κ) ≠ 0 ∧
-      z = algebraMap C.ring K a / algebraMap C.ring K b := by
-    intro z
-    obtain ⟨a, ha, b, hb, hb0, hz⟩ := hR.model.2.2.1 z z.2
-    refine ⟨⟨a, mem_localRing_of_mem ha⟩, ⟨b, mem_localRing_of_mem hb⟩, hb0, Subtype.ext ?_⟩
-    rw [IntermediateField.coe_div]
-    exact hz
-  have : IsFractionRing C.ring K := IsFractionRing.of_field _ _ fun z => by
-    obtain ⟨a, b, -, hz⟩ := hfrac z
-    exact ⟨a, b, hz⟩
-  let Q : K →ₐ[k] HahnSeries ℝ κ := IsFractionRing.liftAlgHom (K := K) hinj
-  have hQ : ∀ g : C.ring, Q (algebraMap C.ring K g) = Q₀ g := fun g => by
-    rw [IsFractionRing.liftAlgHom_apply, IsFractionRing.lift_algebraMap]
-    rfl
-  refine ⟨Q, fun f => ?_, fun f hf => ?_⟩
-  · rw [ofAmbient_of_mem (hR.model.localRing_subset f.2), ← hQ]
-    rfl
-  obtain ⟨a, b, hb0, rfl⟩ := hfrac f
-  have ha0 : (a : HahnSeries ℝ κ) ≠ 0 := fun h0 => hf (by
-    rw [show a = 0 from Subtype.ext h0, map_zero, zero_div])
+  obtain ⟨Q, hQ⟩ := exists_algHom_extend_of_injective hR Q₀ hinj
+  refine ⟨Q, hQ, fun f hf => ?_⟩
+  obtain ⟨a, b, hb0, rfl⟩ : ∃ a b : C.ring, (b : HahnSeries ℝ κ) ≠ 0 ∧
+      f = ⟨a, hR.model.localRing_subset a.2⟩ / ⟨b, hR.model.localRing_subset b.2⟩ := by
+    obtain ⟨a, ha, b, hb, hb0, hz⟩ := hR.model.2.2.1 f f.2
+    exact ⟨⟨a, mem_localRing_of_mem ha⟩, ⟨b, mem_localRing_of_mem hb⟩, hb0,
+      Subtype.ext (by rw [IntermediateField.coe_div]; exact hz)⟩
+  have hQ' : ∀ g : C.ring, Q ⟨g, hR.model.localRing_subset g.2⟩ = Q₀ g := fun g => by
+    rw [← hQ, ofAmbient_of_mem (hR.model.localRing_subset g.2)]
+  have ha0 : (a : HahnSeries ℝ κ) ≠ 0 := fun h0 =>
+    hf (div_eq_zero_iff.2 (Or.inl (Subtype.ext h0)))
   have hpa : 0 < absVal (a : HahnSeries ℝ κ) := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 ha0)
   have hpb : 0 < absVal (b : HahnSeries ℝ κ) := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hb0)
   have hQb0 : Q₀ b ≠ 0 := fun h0 => by
     have := habs b
     rw [h0, map_zero] at this
     exact hpb.ne this
-  rw [map_div₀, hQ, hQ, IntermediateField.coe_div]
+  rw [map_div₀, hQ', hQ', IntermediateField.coe_div]
   change absVal (Q₀ a / Q₀ b - (a : HahnSeries ℝ κ) / (b : HahnSeries ℝ κ)) <
     absVal ((a : HahnSeries ℝ κ) / (b : HahnSeries ℝ κ))
   rw [div_sub_div _ _ hQb0 hb0, show Q₀ a * (b : HahnSeries ℝ κ) - Q₀ b * (a : HahnSeries ℝ κ) =
