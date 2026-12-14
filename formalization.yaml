@@ -112378,6 +112378,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F28-2: ExistsOrthonormalFrame (input F28) from FlagFrameInputAtLevels: the flow is passed on, and nonempty_orthonormalFlagFrame turns the generating family with the residue input into an orthonormal flag frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.fibreLinear
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28, unit-scale fibre hulls: the linear part of the motion of the fibre coordinates of level data under a lift of the hull square: the coefficient of each hull variable in the lift of the coordinate change of each fibre coordinate. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.UnitFibreHull
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28, unit-scale fibre hulls: a unit fibre hull of level data: a hull square of the level (the hull-square fields of HullSetting, over the same base field, in the fibre variables) whose lift moves the fibre coordinates by a linear map of determinant of absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.UnitFibreHull.HasIndependentCoordinatesOverBase
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28, unit-scale fibre hulls: integral combinations of the hull series with coefficients in the base field K'', one for each hull variable, that are independent on the closed unit polydisc: each coefficient of a polynomial is bounded by the sup norm of the polynomial at the combinations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.UnitFibreHull.ofHullSetting
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28, unit-scale fibre hulls: the hull square of the level data is a unit fibre hull when the determinant of its lift has absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.nonempty_unitFibreHull_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28, unit-scale fibre hulls: at the top level j = n there are no fibre variables, the determinant is empty, and the hull square of every level data is a unit fibre hull. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.UnitFibreHullIndependent
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28, unit-scale fibre hulls: open hypothesis stated as a definition, with the binders of FlagFrameInputAtLevels for s < n and an orthonormality-preserving tangent setting: a separating flow, or every unit fibre hull of the level data has independent coordinates over the base field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.ExistsUnitFibreHull
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28, unit-scale fibre hulls: open hypothesis stated as a definition, with the binders of FlagFrameInputAtLevels for s < n and an orthonormality-preserving tangent setting: a separating flow, or the level data has a unit fibre hull. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Hull.isValuedClosed_image
       kind: theorem
       status: proved
