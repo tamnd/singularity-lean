@@ -107514,6 +107514,98 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (the denominators of the change of variables of a ball and an axis): the denominators of the new variables: for a kept axis, the coefficient of X^x T^l in every monomial in T and the Y_i, times h^|x|, lies in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.map_taylorCoeffIdealLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): coefficient ideals of bounded degree commute with a ring map that intertwines the two expansions on coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.injective_mvPowerSeriesMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): an injective ring map stays injective on multivariable power series. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.descendFun
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the series over R whose image under an injective map R to K is a given series over K with coefficients in the image. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.map_descendFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the image of the descended series is the given series. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.descendRingHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the restriction to R of a ring map K to K[[X]] that maps R to series over R, along an injective map R to K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.map_descendRingHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the image of the restricted ring map is the given ring map on R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.iterBallFun
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the series whose coefficient at e is the iterated coefficient of a ball at e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeff_iterBallFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the coefficients of the series of iterated coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.iterBall
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the iterated coefficients of a ball theta_0, ..., theta_(r-1) as one ring map K to K[[X_0, ..., X_(r-1)]], a ring map by the Leibniz rule. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeff_iterBall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the coefficient of iterBall at e is the iterated coefficient at e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.constantCoeff_iterBall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the constant term of iterBall is the identity when each theta_i has constant term the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsBallIntegralAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): a ball is integral at a point z of an integral scheme: the iterated coefficients of every germ at z are germs. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isBallIntegralAt_of_frobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): a ball is integral at z when every germ at z is a sum of p-th powers times monomials in a family y and the ball maps each y_i to a series of germs. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.ballAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the ball on the local ring at a point where it is integral. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.map_ballAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the ball on the local ring followed by the map to the function field is iterBall. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.constantCoeff_ballAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the ball on the local ring has constant term the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_ballSections
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): on an affine open set where the ball is integral at every point, it maps sections to series of sections compatibly with the germ maps. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_stalkIdeal_ballCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): on a Noetherian integral scheme where the ball is integral at every point, the coefficient ideals of degree at most n of the stalks of an ideal sheaf are the stalks of an ideal sheaf. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.ballCoeffSheaf
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the ideal sheaf D_n of the coefficients of degree at most n of an ideal sheaf H along the ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.stalkIdeal_ballCoeffSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the stalk of D_n at z is the coefficient ideal of degree at most n of the stalk of H along the ball at z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.ballCoeffSheaf_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): D_0 = H. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.ballCoeffSheaf_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): D_m is contained in D_n for m at most n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_ballCoeff_stable
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the coefficient ideals of the stalks stabilize at one index for all points of a Noetherian scheme. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.hsum_eq_of_hasAntidiagonal
       kind: theorem
       status: proved
