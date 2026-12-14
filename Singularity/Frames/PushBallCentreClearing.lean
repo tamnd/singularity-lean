@@ -80,7 +80,7 @@ theorem exists_pushBallCentre_of_valuation {ι : Type*} [Fintype ι] [DecidableE
   set c := c₀ * (1 + ∑ i ∈ s, N i) with hc
   set j : R0.toSubring := π₀ ^ a * ∏ i, t i with hj
   have hj0 : (j : K) ≠ 0 := by
-    simp only [hj, Subring.coe_mul, SubmonoidClass.coe_pow, SubmonoidClass.coe_finset_prod]
+    simp only [hj, Subring.coe_mul, SubmonoidClass.coe_pow, SubmonoidClass.coe_finsetProd]
     exact mul_ne_zero (pow_ne_zero _ hπ₀) (Finset.prod_ne_zero_iff.2 fun i _ => ht i)
   -- The elements of `F` are the products `g₀ ∏_i g_i`.
   have hmemF : ∀ g ∈ F, ∃ g₀ : R0.toSubring, g₀ ∈ ({t i₀, π₀ ^ N i₀, π₀ ^ a} : Set _) ∧
@@ -101,19 +101,19 @@ theorem exists_pushBallCentre_of_valuation {ι : Type*} [Fintype ι] [DecidableE
       ((g₀ * ∏ i, gi i : R0.toSubring) : K) / j =
         (g₀ : K) / (π₀ : K) ^ a * ∏ i, ((gi i : K) / t i) := by
     intro g₀ gi
-    simp only [hj, Subring.coe_mul, SubmonoidClass.coe_pow, SubmonoidClass.coe_finset_prod]
+    simp only [hj, Subring.coe_mul, SubmonoidClass.coe_pow, SubmonoidClass.coe_finsetProd]
     rw [Finset.prod_div_distrib, mul_div_mul_comm]
   -- `j` has the largest value on `F`.
   have hvj : ∀ f ∈ F, v f ≤ v j := by
     intro f hf
     obtain ⟨g₀, hg₀, gi, hgi, rfl⟩ := hmemF f hf
-    simp only [hj, Subring.coe_mul, SubmonoidClass.coe_pow, SubmonoidClass.coe_finset_prod,
+    simp only [hj, Subring.coe_mul, SubmonoidClass.coe_pow, SubmonoidClass.coe_finsetProd,
       v.map_mul, map_pow, map_prod]
-    refine mul_le_mul' ?_ (Finset.prod_le_prod' fun i _ => ?_)
+    refine mul_le_mul' ?_ (Finset.prod_le_prod fun i _ => ?_)
     · rcases hg₀ with rfl | rfl | rfl
       · exact hu
       · rw [SubmonoidClass.coe_pow, map_pow]
-        exact pow_le_pow_of_le_one (zero_le _) (hvR _ π₀.2) ha
+        exact pow_le_pow_of_le_one (by positivity) (hvR _ π₀.2) ha
       · rw [SubmonoidClass.coe_pow, map_pow]
     · rcases hgi i with h | h <;> rw [h]
       · rw [SubmonoidClass.coe_pow, map_pow]
@@ -140,8 +140,8 @@ theorem exists_pushBallCentre_of_valuation {ι : Type*} [Fintype ι] [DecidableE
     have h := hdiv _ (hmem (π₀ ^ a) (fun i => if i = w then π₀ ^ N w else t i) (by simp)
       fun i => by split_ifs with hi <;> simp [hi])
     rwa [hratio, SubmonoidClass.coe_pow, div_self (pow_ne_zero _ hπ₀), one_mul,
-      Finset.prod_eq_single w (fun i _ hi => by rw [if_neg hi, div_self (ht i)])
-        (fun h => absurd (Finset.mem_univ w) h), if_pos rfl, SubmonoidClass.coe_pow] at h
+      Finset.prod_eq_single w (fun i _ hi => by rw [ite_eq_right hi, div_self (ht i)])
+        (fun h => absurd (Finset.mem_univ w) h), ite_eq_left rfl, SubmonoidClass.coe_pow] at h
   -- The clearing of `qb` on `R0` by `π₀^c` in `R'`: `h₀ | π₀^c` in `R'`.
   have hcl : ∀ x ∈ R0.toSubring, ∀ d,
       (π₀ : K) ^ (c * d.degree) * coeff d (qb x) ∈ R'.toSubring := by
@@ -165,7 +165,7 @@ theorem exists_pushBallCentre_of_valuation {ι : Type*} [Fintype ι] [DecidableE
   obtain ⟨m, hm⟩ : ∃ m, a - 1 = c + m := ⟨a - 1 - c, by omega⟩
   have hτR0 : ∀ x ∈ R0.toSubring, ∀ d, coeff d (τ x) ∈ R'.toSubring := by
     intro x hx d
-    rw [hτ, coeff_rescaleFlow, ← pow_mul, hm, add_mul, pow_add, mul_assoc]
+    rw [hτ, coeff_rescaleFlow, ← pow_mul, hm, add_mul, add_comm (c * _), pow_add, mul_assoc]
     exact R'.toSubring.mul_mem (R'.toSubring.pow_mem (hRR π₀.2) _) (hcl x hx d)
   -- `π₀`, the `t_i`, and so the elements of `F`, are unit multiples of `τ` over `R'`.
   have hπu : (π₀ : K) ∈ unitMultiples τ R'.toSubring :=
@@ -178,7 +178,7 @@ theorem exists_pushBallCentre_of_valuation {ι : Type*} [Fintype ι] [DecidableE
         (hdt i) (hcl _ (t i).2)
   have hFu : ∀ f ∈ F, (f : K) ∈ unitMultiples τ R'.toSubring := fun f hf => by
     obtain ⟨g₀, hg₀, gi, hgi, rfl⟩ := hmemF f hf
-    simp only [Subring.coe_mul, SubmonoidClass.coe_finset_prod]
+    simp only [Subring.coe_mul, SubmonoidClass.coe_finsetProd]
     refine Submonoid.mul_mem _ ?_ (Submonoid.prod_mem _ fun i _ => ?_)
     · rcases hg₀ with rfl | rfl | rfl
       · exact htu i₀

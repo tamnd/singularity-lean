@@ -124587,6 +124587,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (G15b), the Gauss formulas for the norm of the push: the value of the Gauss extension gamma(w, rho) of a valuative point on a sum of g_n t^n with g_n in the image of K and exponents in S to N with finite support is the largest of the values of g_n times the product of exp(rho_v) to the n_v: the input hvG of Singularity.Hartogs.valuation_eq_iSup_coeff_rescaleFlow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.mapsToUnitMultiple_of_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (B0b), the centre of the pushed ball: an element x fixed by the flow tau, tau x = C x, is a unit multiple of tau over any subring A, with U = 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.unitMultiples
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (B0b), the centre of the pushed ball: the submonoid of K of unit multiples of a flow tau over a subring A: the x with tau x = x U for a series U with coefficients in A and constant term 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.mapsToUnitMultiple_rescaleFlow_of_clearing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (B0b), the centre of the pushed ball: if pi^(c|d|) clears the coefficients of tau x into A and pi^N / x is in A, then x is a unit multiple over A of tau rescaled by pi^c1 for c + N <= c1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_div_mem_of_mapsToUnitMultiple
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (B0b), the centre of the pushed ball: if x and y, y nonzero, are unit multiples of tau over A and x / y is in A, then tau (x / y) has its coefficients in A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.coeff_mem_of_mem_blowupChartRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (B0b), the centre of the pushed ball: a flow that maps R0 and the ratios f / j, f in F, into series over A maps the chart ring R0[F/j] into series over A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hartogs.exists_pushBallCentre_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7 step (B0b), the centre of the pushed ball: ring form of exists_pushBallCentre: for a valuation v centred at R0 and F = {t0, pi0^N0, pi0^a} * prod_i {t_i, pi0^N_i}, the centre R1 of v on the normalized blowup of R0 along F in the chart of pi0^a prod_i t_i has t0 / pi0^a in R1, t_i dividing pi0^N_i in R1 (condition (ii) at R1), the clearing of qb on R1 by pi0^(a - 1), and qb rescaled by t0 keeps R1. The closure lemma (B0c) and the Noetherian normal centre are hypotheses. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.ConeComplex.Subdivision.exists_regularSupport
       kind: theorem
       status: proved
