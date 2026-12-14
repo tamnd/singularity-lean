@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Polydisc.AlgHomExt
+import Singularity.Flows.Proof.Polydisc.DeckRigidity
 import Singularity.Flows.Proof.Polydisc.Eval
 import Singularity.Flows.Proof.Polydisc.IntegralInjective
 import Singularity.Flows.Proof.Polydisc.IntegralInverse
@@ -41,4 +42,6 @@ system generates a finite separable extension is in `Polydisc/SmoothZeroSeparabl
 Jacobians and the local uniqueness of zeros of a family with a Jacobian of constant absolute value
 are in `Polydisc/RescaleUnique.lean`. A square polynomial system over a field has only finitely
 many zeros with nonzero Jacobian determinant, by `Polydisc/SmoothZeroFinite.lean` (item F23).
+Two polydisc automorphisms commuting with an integral family whose Jacobian has constant absolute
+value and agreeing at one point are equal, by `Polydisc/DeckRigidity.lean` (item F23).
 -/

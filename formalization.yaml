@@ -723,6 +723,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 of the plan for the proof of Statement F (finitely many smooth zeros). A square system g of polynomials over a field F has only finitely many zeros in L^j, for a field L over F, with nonzero Jacobian determinant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.eq_of_valueAt_eq_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 of the plan for the proof of Statement F (rigidity of deck transformations). Over a spherically complete field, an integral family with a Jacobian of constant absolute value |J| is injective on the points of the open unit polydisc at mutual distance less than |J|.'
+    - name: Singularity.Polydisc.eq_zero_of_valueAt_eq_zero_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 of the plan for the proof of Statement F (rigidity of deck transformations). Over a large valued field, a series with integral coefficients that vanishes at the points of the open unit polydisc within |c| of a point a, for some c with 0 < |c| <= 1, is 0.'
+    - name: Singularity.Polydisc.eq_of_valueAt_eq_of_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F23 of the plan for the proof of Statement F (rigidity of deck transformations). Over a large valued field, two automorphisms of the closed unit polydisc that commute with an integral family whose Jacobian has constant absolute value, and agree at one point of the open unit polydisc, are equal. It replaces the deck property eq_of_valueAt_map_eq in the assembly of item F23. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.isDomain_gaussRestricted
       kind: theorem
       status: proved
