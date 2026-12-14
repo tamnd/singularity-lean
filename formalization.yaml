@@ -106834,6 +106834,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (a ball and an axis commute up to a change of variables): the commutation of a ball and an axis in coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.axisSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (the denominators of the change of variables of a ball and an axis): the series in the variables X and T whose coefficient at X^x T^l, times h^|x|, lies in the ring R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsKeptAxis
+      kind: structure
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (the denominators of the change of variables of a ball and an axis): an axis that keeps R: coefficients in R, coordinates moved by series over R with no constant term, and h moved by a unit over R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.rename_inr_mem_axisSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (the denominators of the change of variables of a ball and an axis): a series in T with coefficients in R lies in the ring of series cleared by h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.inv_axisUnit_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (the denominators of the change of variables of a ball and an axis): the inverse of the unit 1 + [eps_i] w_i has coefficients in R when w_i does. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsKeptAxis.axisVars_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (the denominators of the change of variables of a ball and an axis): for a kept axis, the new variables lie in the ring of series cleared by h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsKeptAxis.coeff_prod_axisVars_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, glue G3b-1 (the denominators of the change of variables of a ball and an axis): the denominators of the new variables: for a kept axis, the coefficient of X^x T^l in every monomial in T and the Y_i, times h^|x|, lies in R. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.hsum_eq_of_hasAntidiagonal
       kind: theorem
       status: proved
