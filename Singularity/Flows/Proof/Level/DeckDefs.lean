@@ -31,6 +31,11 @@ This file is item F21a of the plan for Statement F (issue #1434). It sets up the
 
 * `Singularity.Polydisc.HasValuedSum.unique` and `Singularity.Polydisc.HasValueAt.valueAt_eq`: sums and values are unique.
 * `Singularity.Model.PowerSeriesModel.HasSameFibreNorms.sameBaseValue`: points with the same fibre norms have the same base value.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

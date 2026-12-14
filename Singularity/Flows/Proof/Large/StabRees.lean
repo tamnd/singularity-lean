@@ -23,6 +23,12 @@ injective.
 The point of `S` is integrality with degree weights. If `x` is a root of a monic `g` over `A` with
 `deg g_i ≤ (deg g - i) m`, then `x U^m` is a root of the monic polynomial with coefficients `g_i U^{(deg g - i) m}`,
 which lie in `S`. So `x U^m` is integral over `S` (`isIntegral_rees_of_weighted`).
+
+## Source
+
+The idea of bounding the residue degree through the integral closure of the Rees ring of the degree filtration follows
+the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János Kollár
+(https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.LargeField.Stab

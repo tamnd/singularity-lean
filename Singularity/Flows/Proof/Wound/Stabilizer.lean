@@ -32,6 +32,11 @@ At the generic point of the tower, woundness of `J` forces some reduced substitu
 * `Singularity.Wound.exists_isReducedEchelon_of_boundedTotalDegree`: the span of a set of bounded total degree has a reduced echelon basis.
 * `Singularity.Wound.IsReducedEchelon.stabilizes_iff`: a matrix stabilizes the span exactly when its reduced substitutions vanish.
 * `Singularity.Wound.characterVanishingOnStabilizer`: the proof of `Singularity.Wound.CharacterVanishingOnStabilizer`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

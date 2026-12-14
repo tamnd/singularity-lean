@@ -82,6 +82,11 @@ written with the real valuation `w`.
   members of the orthonormal `p`-basis of `K'` have absolute value `1`.
 * `Singularity.Hull.OrthonormalFlagFrame.valuation_vec`: the vectors of an orthonormal flag frame
   have absolute value `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Cardinal

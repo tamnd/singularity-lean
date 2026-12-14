@@ -29,6 +29,11 @@ position of a coefficient of largest absolute value, the largest one in the key 
 (`Singularity.Arc.IsLeadPosVec`). For each component `i`, Dickson's lemma gives finitely many
 minimal exponents among the leading positions in component `i`. Dividing a member with that
 leading position by its leading coefficient gives `g_β`, and restrictedness gives one `ε < 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

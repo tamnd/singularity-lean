@@ -39,6 +39,11 @@ The other results say that woundness depends only on the `κ`-span of `J`, holds
 * `Singularity.Wound.IsWoundOver.of_injective`: woundness descends along injective maps of algebras.
 * `Singularity.Wound.IsWound.isWoundOver`: a wound set is wound over every separable algebraic extension.
 * `Singularity.Wound.isWoundOver_image_linearSubst_iff`: invariance under unitriangular changes of coordinates.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

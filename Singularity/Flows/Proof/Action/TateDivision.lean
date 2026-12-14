@@ -41,6 +41,11 @@ leading position `π` of `x` lies in it and above some `β`, `π = β + ν`. Sub
 kills the coefficient at `π` and changes the coefficients above `π` only by terms of size at most
 `ε`. So `π` leaves `S` and only positions below `π` enter it: `S` decreases in the
 Dershowitz-Manna order, which is well founded.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

@@ -34,6 +34,11 @@ The inputs are stated here as propositions, so that their proofs can proceed in 
 
 * `Singularity.Wound.valuation_le_one_of_additivePolyEval`: an additive polynomial with integral coefficients whose principal part keeps the size of its arguments takes integral values only at integral arguments.
 * `Singularity.Wound.unitriangularNormLeOneOfWound_of_inputs`: the bound on wound transporters follows from the inputs.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

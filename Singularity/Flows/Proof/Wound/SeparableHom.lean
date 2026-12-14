@@ -24,6 +24,11 @@ The extensions of `κ` that are separable and algebraic give separable maps, by 
 * `Singularity.Wound.isSeparableHom_of_surjective`: surjective maps are separable.
 * `Singularity.Wound.IsSeparableHom.of_comp`: separability of `i ∘ T` gives that of `T`.
 * `Singularity.Wound.infinite_of_isSepClosed`: a separably closed field is infinite.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial
