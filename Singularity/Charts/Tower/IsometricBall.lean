@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.Letter.GoodRadius.Slack
 import Singularity.Charts.Proof.NearLift
 import Singularity.Charts.Proof.NearLiftNewton
 import Singularity.Charts.Tower.LogJacInf
@@ -87,15 +88,9 @@ theorem exists_lift_of_dominates_mul_logJacInf (hLM : HasLM L) (hC : IsRegularLo
     csInf_le (OrderBot.bddBelow _) (Bridge.one_mem_logJacInf_set hC')
   have hηε : η < Bridge.logJacInf L C' ^ 2 :=
     lt_of_mul_lt_mul_right (hηJ.trans_lt hδε) zero_le
-  have hε : ∀ Φ : Finset Ω, (∀ φ ∈ Φ, φ ∈ L ∧ φ ≠ 0) → ∃ D : Chart k κ,
-      IsMonomialChart L D ∧ D.Dominates C' ∧ (∀ φ ∈ Φ, IsAdapted D φ) ∧
-      ∀ (e' : C'.Idx ≃ D.Idx) (M' : Matrix C'.Idx C'.Idx L),
-        IsLogJacobianMatrix L C' D e' M' → Bridge.logJacInf L C' ≤ absVal ((M'.det : L) : Ω) :=
-    fun Φ hΦ => by
-      obtain ⟨D, hD, hdD, hΦD⟩ := hC'.exists_dominates_of_hasLM hLM Φ hΦ
-      exact ⟨D, hD, hdD, hΦD, fun _ _ hM' => Bridge.logJacInf_le_absVal_det hD hdD hM'⟩
   obtain ⟨Q', hQ', hQ'b⟩ := exists_lift_of_near hC'.toIsRegularLocalChart (pos_iff_ne_zero.2 h0)
-    hε1 hε hηε π₁ (fun g => (hπ₁1 g).trans_lt hη1) hπ₁ξ
+    hε1 (Letter.forall_exists_dominates_logJacInf_le_absVal_det hLM hC'.toIsRegularLocalChart)
+    hηε π₁ (fun g => (hπ₁1 g).trans_lt hη1) hπ₁ξ
   have hf : (f : Ω) ∈ L := hC'.model.localRing_subset f.2
   have e1 : π₁ f = Q' ⟨f, hf⟩ := (hQ' f f.2 hf).symm
   calc absVal (π₁ f - (f : Ω)) * Bridge.logJacInf L C' * absVal ((M.det : L) : Ω)
