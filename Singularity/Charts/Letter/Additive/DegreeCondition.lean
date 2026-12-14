@@ -244,7 +244,8 @@ theorem characterDegreeCondition_of_param
       by_cases h0 : r = 0
       · rw [h0, additiveComp_zero_left, coeff_zero]
       refine coeff_eq_zero_of_natDegree_lt ((natDegree_additiveComp_le p _ _).trans_lt ?_)
-      have h1 : r.natDegree ≤ D := natDegree_sub_le_of_le (hχD l) (natDegree_monomial_le (c l))
+      have h1 : r.natDegree ≤ D := by
+        rw [hr]; exact (natDegree_sub_le _ _).trans (max_le (hχD l) (natDegree_monomial_le (c l)))
       have h2 : r.natDegree ≠ D := fun h2 => h0 (leadingCoeff_eq_zero.1 (by
         rw [leadingCoeff, h2, hr, coeff_sub, coeff_monomial_same, hcl, sub_self]))
       have := hdQs l
