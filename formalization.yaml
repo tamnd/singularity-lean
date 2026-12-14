@@ -8664,6 +8664,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, dual derivations of a pushed chart). For a regular local chart C of K, u transcendental over K and Q(u) = u, a chart whose coordinates and normalizers are those of C pushed by Q together with u has dual k-derivations of Q(K(u)) that map the image of k[R_C, u] into itself.'
+    - name: Singularity.Charts.adjoinTuple_eq_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). K adjoined the one-element tuple u is K(u).'
+    - name: Singularity.Charts.pushField
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). The image Q(K) of K under a k-embedding Q of K(u).'
+    - name: Singularity.Charts.pushModelHom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). Q restricted to the affine model of a regular local chart C of K.'
+    - name: Singularity.Charts.pushImageChart
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). The image chart Q(C): the model Q(A) and the coordinates Q z, Q y, Q w.'
+    - name: Singularity.Charts.pushChart
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). The pushed chart Cu: the Gauss chart of Q(C) at u, with model Q(A)[Q z, u], monomial coordinates (Q z, u), non-monomial coordinates Q y and residue coordinates Q w.'
+    - name: Singularity.Charts.pushModelHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). Q on the model is Q applied to the element of K(u).'
+    - name: Singularity.Charts.absVal_push_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). If Q keeps the closed and the open unit ball on the ring of C, it maps elements of absolute value 1 there to elements of absolute value 1.'
+    - name: Singularity.Charts.isAffineModelIn_pushImageChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). The model Q(A) is an affine model of Q(K).'
+    - name: Singularity.Charts.push_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). Q maps the ring of C into the ring of Q(C).'
+    - name: Singularity.Charts.exists_push_eq_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). Every element of the ring of Q(C) is the image of an element of the ring of C.'
+    - name: Singularity.Charts.fieldRange_eq_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). If Q fixes u, then Q(K(u)) = Q(K)(u).'
+    - name: Singularity.Charts.exists_residue_push
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). The map residue f to residue (Q f) is a k-embedding of the residue field of C into the residue field.'
+    - name: Singularity.Charts.isRegularLocalChart_pushChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). For a regular local chart C of K, u transcendental over K with |u| < 1, and Q fixing u and keeping the closed and the open unit ball on the ring of C, the pushed chart is a regular local chart of Q(K(u)).'
     - name: Singularity.Charts.IsGaussTuple.algebraicIndependent
       kind: lemma
       status: proved
