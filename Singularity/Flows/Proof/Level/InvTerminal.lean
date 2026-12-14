@@ -39,7 +39,7 @@ variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k
 theorem quotientRel_inv_iff_top_of_eq [Fact p.Prime] (S : PowerSeriesModel p w η t j)
     (hj : j ≤ n) (hjn : j = n) (hsc : IsSphericallyComplete w) {a a' : Fin j → P} :
     S.QuotientRel hj .inv a a' ↔ S.QuotientRel hj .top a a' :=
-  ⟨fun h => ⟨h.1.1, S.eq_of_hasSameFibreNorms hj hjn hsc h⟩, quotientRel_mono.1⟩
+  ⟨fun h => ⟨h.1.1.1, S.eq_of_hasSameFibreNorms hj hjn hsc h.1⟩, quotientRel_mono.1⟩
 
 /-- **Quotient coordinates of the kind `inv` at the last level** (part of item F24). At `j = n`, over a spherically complete field, the variables and the base map are quotient coordinates of the kind `inv`. -/
 theorem isQuotientCoordinates_inv_of_eq [Fact p.Prime] (S : PowerSeriesModel p w η t j)

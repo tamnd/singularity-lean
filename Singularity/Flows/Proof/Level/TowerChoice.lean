@@ -211,9 +211,8 @@ theorem DeckProperties.isFreeHomogeneousAction [Fact p.Prime] [CharP P p]
       fun h => ⟨⟨δ, h.1⟩, rfl⟩⟩
   refine ⟨hD.isPGroup hsc, hD.group_one_val hsc, fun a b => hD.group_mul_val hsc a b,
     fun a => a.2.1, fun x hx a ha => ?_, hset ▸ hD.isHomogeneousEverywhere 1⟩
-  obtain ⟨_, -, huniq⟩ := hD.existsUnique x x (hasSameFibreNorms_refl hx)
-  exact Subtype.ext ((huniq a.1 ⟨a.2, ha.symm⟩).trans (huniq _
-    ⟨S.isDeckTransformation_X hj, funext fun m => (valueAt_X w x m).symm⟩).symm)
+  exact Subtype.ext (hD.free x hx _ _ a.2 (S.isDeckTransformation_X hj)
+    (ha.trans (funext fun m => (valueAt_X w x m).symm)))
 
 end PowerSeriesModel
 

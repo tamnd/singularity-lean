@@ -25,15 +25,15 @@ deck transformations, so does `S`
   the images of the deck transformations of `S`. This gives every field of the deck properties of
   `S₀` except `hasSameFibreNorms`
   (`Singularity.Model.PowerSeriesModel.DeckProperties.of_isBaseChange_of_hasSameFibreNorms`).
-  Homogeneity and base change of `S₀` use those of `S` at the composite extensions.
-* Fibre norms. By the field `baseChange` again, `a` and `δ(a)` have the same fibre norms for `S₀`
-  once `δ` is the only deck transformation of `S₀` taking `a` to `δ(a)`. Every deck transformation
-  `δ₁` of `S` has a left inverse `ε`, found by the uniqueness at `0`
-  (`Singularity.Model.PowerSeriesModel.DeckProperties.exists_comp_eq_X`). If `δ₂(a) = δ₁(a)`, then
-  `ε ∘ δ₂` fixes `a`, so it is the identity by the uniqueness at `a`, and a left inverse of `ε`
-  gives `δ₂(0) = δ₁(0)`, so `δ₂ = δ₁` by the uniqueness at `0`
-  (`Singularity.Model.PowerSeriesModel.DeckProperties.eq_of_valueAt_map_eq`). The values of
-  compositions come from `Singularity.Polydisc.valueAt_comp`.
+  Freeness over `E₀` is part of the field `baseChange`, inverses are the images of inverses, and
+  homogeneity and base change of `S₀` use those of `S` at the composite extensions.
+* Fibre norms. By the field `baseChange` again, deck transformations of `S₀` keep fibre norms
+  (`Singularity.Model.PowerSeriesModel.DeckProperties.hasSameFibreNorms_of_isBaseChange`), and two
+  deck transformations of `S` whose images agree at one point are equal
+  (`Singularity.Model.PowerSeriesModel.DeckProperties.eq_of_valueAt_map_eq`).
+* The relations of the three kinds get coarser from `top` to `inv` to `flat`
+  (`Singularity.Model.PowerSeriesModel.quotientRel_mono`), since the identity family is a deck
+  transformation.
 * Finiteness. The deck transformations of `S` embed into those of `S₀`.
 -/
 
@@ -213,7 +213,13 @@ theorem DeckProperties.of_isBaseChange_of_hasSameFibreNorms (hP : IsLargeValuedF
     (hsame : ∀ δ', S₀.IsDeckTransformation hj δ' → ∀ a, InOpenUnitPolydisc E₀.val a →
       S₀.HasSameFibreNorms hj a fun m => valueAt E₀.val a (δ' m)) :
     S₀.DeckProperties hj where
-  existsUnique a a' h := (((hD.baseChange E₀ S₀ h₀).2 a a').1 h).2
+  free := (hD.baseChange E₀ S₀ h₀).2.1
+  exists_inv δ' h := by
+    obtain ⟨δ, hδ, rfl⟩ := (hD.isDeckTransformation_iff h₀).1 h
+    obtain ⟨ε, hε, hδε⟩ := hD.exists_inv δ hδ
+    refine ⟨_, (hD.isDeckTransformation_iff h₀).2 ⟨ε, hε, rfl⟩, ?_⟩
+    rw [compFamily_map (E₀.i : P →+* E₀.Q) E₀.val_i hP.isSphericallyComplete, hδε]
+    exact funext fun m => MvPowerSeries.map_X _ m
   hasSameFibreNorms := hsame
   compFamily δ₁' δ₂' h₁ h₂ := by
     obtain ⟨δ₁, hδ₁, rfl⟩ := (hD.isDeckTransformation_iff h₀).1 h₁
@@ -264,6 +270,21 @@ theorem isDeckTransformation_X (S : PowerSeriesModel p w η t j) (hj : j ≤ n) 
     S.IsDeckTransformation hj fun m => X m :=
   ⟨isUnitPolydiscAutomorphism_X w, fun _ => comp_X _, fun r c h _ => by simp only [comp_X]⟩
 
+/-- The relations of the three kinds get coarser: a point of the open unit polydisc is related to
+itself for the kind `inv` by the identity family, and points related for the kind `inv` have the
+same base value. -/
+theorem quotientRel_mono {a a' : Fin j → P} :
+    (S.QuotientRel hj .top a a' → S.QuotientRel hj .inv a a') ∧
+      (S.QuotientRel hj .inv a a' → S.QuotientRel hj .flat a a') := by
+  refine ⟨?_, fun h => h.1.1⟩
+  rintro ⟨ha, rfl⟩
+  exact ⟨hasSameFibreNorms_refl ha, _, S.isDeckTransformation_X hj,
+    funext fun m => (valueAt_X w a m).symm⟩
+
+/-- For every model, the relation of the kind `inv` is reflexive on the open unit polydisc. -/
+example {a : Fin j → P} (ha : InOpenUnitPolydisc w a) : S.QuotientRel hj .inv a a :=
+  quotientRel_mono.1 ⟨ha, rfl⟩
+
 /-- The origin lies in the open unit polydisc. -/
 theorem inOpenUnitPolydisc_zero : InOpenUnitPolydisc w (0 : Fin j → P) := fun _ => by
   simp
@@ -286,90 +307,30 @@ theorem IsDeckTransformation.inOpenUnitPolydisc (hsc : IsSphericallyComplete w)
 
 /-- **Left inverses.** Every deck transformation `δ` has a deck transformation `ε` with `ε ∘ δ = X`.
 -/
-theorem DeckProperties.exists_comp_eq_X (hD : S.DeckProperties hj) (hsc : IsSphericallyComplete w)
+theorem DeckProperties.exists_comp_eq_X (hD : S.DeckProperties hj) (_hsc : IsSphericallyComplete w)
     {δ : Fin j → MvPowerSeries (Fin j) P} (hδ : S.IsDeckTransformation hj δ) :
-    ∃ ε, S.IsDeckTransformation hj ε ∧ Polydisc.compFamily w δ ε = fun m => X m := by
-  have h0 := inOpenUnitPolydisc_zero (w := w) (j := j)
-  obtain ⟨ε, ⟨hε, hε0⟩, -⟩ :=
-    hD.existsUnique _ 0 (hD.hasSameFibreNorms δ hδ 0 h0).symm
-  refine ⟨ε, hε, ?_⟩
-  obtain ⟨_, -, huniq⟩ := hD.existsUnique 0 0 (hasSameFibreNorms_refl h0)
-  have hc := hD.compFamily δ ε hδ hε
-  refine (huniq _ ⟨hc, ?_⟩).trans (huniq _ ⟨S.isDeckTransformation_X hj, ?_⟩).symm
-  · funext m
-    rw [valueAt_compFamily hsc hδ hε h0]
-    exact congrFun hε0 m
-  · funext m
-    exact (valueAt_X _ _ m).symm
+    ∃ ε, S.IsDeckTransformation hj ε ∧ Polydisc.compFamily w δ ε = fun m => X m :=
+  hD.exists_inv δ hδ
 
 /-- **Uniqueness over a big extension.** Two deck transformations of a model with the deck
 properties whose images take the same value at a point of the open unit polydisc of a base change
 are equal. -/
-theorem DeckProperties.eq_of_valueAt_map_eq (hP : IsLargeValuedField k w)
+theorem DeckProperties.eq_of_valueAt_map_eq (_hP : IsLargeValuedField k w)
     (hD : S.DeckProperties hj) (h₀ : S.IsBaseChange E₀ S₀)
     {δ₁ δ₂ : Fin j → MvPowerSeries (Fin j) P} (h₁ : S.IsDeckTransformation hj δ₁)
     (h₂ : S.IsDeckTransformation hj δ₂) {a : Fin j → E₀.Q} (ha : InOpenUnitPolydisc E₀.val a)
     (he : ∀ m, valueAt E₀.val a (MvPowerSeries.map (E₀.i : P →+* E₀.Q) (δ₁ m)) =
-      valueAt E₀.val a (MvPowerSeries.map (E₀.i : P →+* E₀.Q) (δ₂ m))) : δ₁ = δ₂ := by
-  have hsc := hP.isSphericallyComplete
-  have hsc₀ := E₀.isLarge.isSphericallyComplete
-  set φ : P →+* E₀.Q := (E₀.i : P →+* E₀.Q)
-  have hφ : ∀ x, E₀.val (φ x) = w x := E₀.val_i
-  -- the images of deck transformations are deck transformations of `S₀`
-  have hmap : ∀ δ, S.IsDeckTransformation hj δ →
-      S₀.IsDeckTransformation hj fun m => MvPowerSeries.map φ (δ m) := fun δ hδ =>
-    (hD.isDeckTransformation_iff h₀).2 ⟨δ, hδ, rfl⟩
-  obtain ⟨ε, hε, hε₁⟩ := hD.exists_comp_eq_X hsc h₁
-  -- `ε ∘ δ₂` fixes `a`, so it is the identity
-  have hε₂ : Polydisc.compFamily w δ₂ ε = fun m => X m := by
-    obtain ⟨-, _, -, huniq⟩ :=
-      ((hD.baseChange E₀ S₀ h₀).2 a a).1 (hasSameFibreNorms_refl ha)
-    have hc := hmap _ (hD.compFamily δ₂ ε h₂ hε)
-    have key := (huniq _ ⟨hc, ?_⟩).trans (huniq _ ⟨S₀.isDeckTransformation_X hj, ?_⟩).symm
-    · apply map_family_injective φ
-      refine key.trans (funext fun m => ?_)
-      simp
-    · have c : ∀ δ m, MvPowerSeries.map φ (Polydisc.compFamily w δ ε m) =
-          Polydisc.compFamily E₀.val (fun i => MvPowerSeries.map φ (δ i))
-            (fun i => MvPowerSeries.map φ (ε i)) m := fun δ m =>
-        (congrFun (compFamily_map φ hφ hsc δ ε) m).symm
-      funext m
-      rw [c, valueAt_compFamily hsc₀ (hmap _ h₂) (hmap _ hε) ha,
-        show (fun i => valueAt E₀.val a (MvPowerSeries.map φ (δ₂ i))) =
-          fun i => valueAt E₀.val a (MvPowerSeries.map φ (δ₁ i)) from funext fun i => (he i).symm,
-        ← valueAt_compFamily hsc₀ (hmap _ h₁) (hmap _ hε) ha, ← c]
-      simp [hε₁, valueAt_X]
-    · funext m
-      exact (valueAt_X _ _ m).symm
-  -- so `δ₁(0) = δ₂(0)`, using a left inverse of `ε`
-  obtain ⟨ζ, hζ, hζε⟩ := hD.exists_comp_eq_X hsc hε
-  have h0 := inOpenUnitPolydisc_zero (w := w) (j := j)
-  have hinv : ∀ δ, S.IsDeckTransformation hj δ → Polydisc.compFamily w δ ε = (fun m => X m) →
-      (fun m => valueAt w 0 (δ m)) = fun m => valueAt w 0 (ζ m) :=
-    fun δ hδ hδε => by
-      have hpt : (fun i => valueAt w (fun i => valueAt w 0 (δ i)) (ε i)) = 0 := by
-        funext i
-        rw [← valueAt_compFamily hsc hδ hε h0]
-        simp [hδε, valueAt_X]
-      funext m
-      have := valueAt_compFamily hsc hε hζ (hδ.inOpenUnitPolydisc hsc h0) m
-      simp only [hζε, valueAt_X, hpt] at this
-      exact this
-  have hval : (fun m => valueAt w 0 (δ₁ m)) = fun m => valueAt w 0 (δ₂ m) :=
-    (hinv δ₁ h₁ hε₁).trans (hinv δ₂ h₂ hε₂).symm
-  obtain ⟨_, -, huniq⟩ := hD.existsUnique 0 _ (hD.hasSameFibreNorms δ₁ h₁ 0 h0)
-  exact (huniq δ₁ ⟨h₁, rfl⟩).trans (huniq δ₂ ⟨h₂, hval⟩).symm
+      valueAt E₀.val a (MvPowerSeries.map (E₀.i : P →+* E₀.Q) (δ₂ m))) : δ₁ = δ₂ :=
+  map_family_injective (E₀.i : P →+* E₀.Q) ((hD.baseChange E₀ S₀ h₀).2.1 a ha _ _
+    ((hD.isDeckTransformation_iff h₀).2 ⟨δ₁, h₁, rfl⟩)
+    ((hD.isDeckTransformation_iff h₀).2 ⟨δ₂, h₂, rfl⟩) (funext he))
 
 /-- **Deck transformations of a base change keep fibre norms.** -/
-theorem DeckProperties.hasSameFibreNorms_of_isBaseChange (hP : IsLargeValuedField k w)
+theorem DeckProperties.hasSameFibreNorms_of_isBaseChange (_hP : IsLargeValuedField k w)
     (hD : S.DeckProperties hj) (h₀ : S.IsBaseChange E₀ S₀) :
     ∀ δ', S₀.IsDeckTransformation hj δ' → ∀ a, InOpenUnitPolydisc E₀.val a →
-      S₀.HasSameFibreNorms hj a fun m => valueAt E₀.val a (δ' m) := by
-  intro δ' hδ' a ha
-  refine ((hD.baseChange E₀ S₀ h₀).2 a _).2 ⟨ha, δ', ⟨hδ', rfl⟩, fun δ'' hδ'' => ?_⟩
-  obtain ⟨δ₁, h₁, rfl⟩ := (hD.isDeckTransformation_iff h₀).1 hδ'
-  obtain ⟨δ₂, h₂, rfl⟩ := (hD.isDeckTransformation_iff h₀).1 hδ''.1
-  rw [hD.eq_of_valueAt_map_eq hP h₀ h₁ h₂ ha fun m => congrFun hδ''.2 m]
+      S₀.HasSameFibreNorms hj a fun m => valueAt E₀.val a (δ' m) :=
+  (hD.baseChange E₀ S₀ h₀).2.2
 
 /-- **Deck properties of a base change.** A base change of a model with the deck properties over a
 large field to a big extension has the deck properties. -/

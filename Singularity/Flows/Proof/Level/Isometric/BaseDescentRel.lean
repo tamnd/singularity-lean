@@ -573,9 +573,11 @@ theorem quotientRel_valueAt (hS : StateFrame k p v t s) (hφ : ∀ x, E'.val (φ
     obtain ⟨-, rfl⟩ := hrel
     exact ⟨hra ha, rfl⟩
   | inv =>
-    refine ⟨hbase hrel.1, fun r c h => ?_⟩
+    obtain ⟨hf, δ, hδ, rfl⟩ := hrel
+    obtain ⟨δ', hδ', he⟩ := Y.exists_isDeckTransformation_map hS hφ hψ hφψ hρ0 hρ hρΦ hδ
+    refine ⟨⟨hbase hf.1, fun r c h => ?_⟩, δ', hδ', funext fun m => (he a ha m).symm⟩
     exact (Y.fibreNorm_map_valueAt hS hφ hψ hφψ hρ0 hρ hρΦ ha c h).trans
-      ((hrel.2 r c h).trans (Y.fibreNorm_map_valueAt hS hφ hψ hφψ hρ0 hρ hρΦ ha' c h).symm)
+      ((hf.2 r c h).trans (Y.fibreNorm_map_valueAt hS hφ hψ hφψ hρ0 hρ hρΦ ha' c h).symm)
   | flat => exact hbase hrel
 
 /-- **Lemma F3: `φ(W') ∘ r` is constant on the fibres of `ψ(W')`.** Under the hypotheses of

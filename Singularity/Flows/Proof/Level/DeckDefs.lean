@@ -15,8 +15,8 @@ This file is item F21a of the plan for Statement F (issue #1434). It sets up the
 * The base map. For `m < j`, `Φ(t_m)` involves only the base variables. Its series in the `j` base variables is `baseMap S hj m` (`Singularity.Model.PowerSeriesModel.baseMap`).
 * Fibres. Over a point `a` of the open unit polydisc in the base variables, the restriction of `Φ(h)` to the fibre is a series in the `n - j` fibre variables (`Singularity.Model.restrictFibreAt`). Two points have the same base value when the base map agrees on them, and the same fibre norms when, moreover, the sup norms of all combinations `∑_s c_s Φ(h_s)` restricted to the two fibres agree.
 * Deck transformations. A deck transformation (`Singularity.Model.PowerSeriesModel.IsDeckTransformation`) is a unit polydisc automorphism `δ` of the base polydisc that commutes with the base map and preserves the sup norms of all combinations `∑_s c_s(X) Φ(h_s)` with bounded coefficients in the base variables.
-* Quotient coordinates. For the kinds `top`, `inv` and `flat` (`Singularity.Model.QuotientKind`), quotient coordinates (`Singularity.Model.PowerSeriesModel.IsQuotientCoordinates`) are a quotient polydisc `W` from an Artin-Schreier tower, through which the base map factors, such that two points of the open unit polydisc have the same image under `W` exactly when they are equal (`top`), have the same fibre norms (`inv`) or have the same base value (`flat`), also after base change to big extensions, where the image of `W` is again a quotient polydisc.
-* The deck properties (`Singularity.Model.PowerSeriesModel.DeckProperties`): points with the same fibre norms are related by a unique deck transformation, deck transformations compose, move points by less than `1`, are finite up to every displacement `ρ < 1`, act homogeneously and commute with base change, uniquely over big extensions as well.
+* Quotient coordinates. For the kinds `top`, `inv` and `flat` (`Singularity.Model.QuotientKind`), quotient coordinates (`Singularity.Model.PowerSeriesModel.IsQuotientCoordinates`) are a quotient polydisc `W` from an Artin-Schreier tower, through which the base map factors, such that two points of the open unit polydisc have the same image under `W` exactly when they are equal (`top`), have the same fibre norms and are related by a deck transformation (`inv`), or have the same base value (`flat`), also after base change to big extensions, where the image of `W` is again a quotient polydisc.
+* The deck properties (`Singularity.Model.PowerSeriesModel.DeckProperties`): two deck transformations that agree at one point of the open unit polydisc are equal, every deck transformation has an inverse, deck transformations keep fibre norms, compose, move points by less than `1`, are finite up to every displacement `ρ < 1`, act homogeneously and commute with base change, where freeness and the fibre norms hold over big extensions as well.
 
 ## Main definitions
 
@@ -30,7 +30,7 @@ This file is item F21a of the plan for Statement F (issue #1434). It sets up the
 ## Main results
 
 * `Singularity.Polydisc.HasValuedSum.unique` and `Singularity.Polydisc.HasValueAt.valueAt_eq`: sums and values are unique.
-* `Singularity.Model.PowerSeriesModel.HasSameFibreNorms.sameBaseValue` and `Singularity.Model.PowerSeriesModel.quotientRel_mono`: the relations of the three kinds get coarser from `top` to `inv` to `flat`.
+* `Singularity.Model.PowerSeriesModel.HasSameFibreNorms.sameBaseValue`: points with the same fibre norms have the same base value.
 -/
 
 open MvPowerSeries NNReal
@@ -238,10 +238,11 @@ def IsDeckTransformation (δ : Fin j → MvPowerSeries (Fin j) P) : Prop :=
 def DeckTransformationsFinite : Prop :=
   {δ | S.IsDeckTransformation hj δ}.Finite
 
-/-- The relation on the open unit polydisc of the kind `κ`: equality for `top`, the same fibre norms for `inv`, and the same base value for `flat`. -/
+/-- The relation on the open unit polydisc of the kind `κ`: equality for `top`; for `inv`, the same fibre norms and related by a deck transformation; the same base value for `flat`. -/
 def QuotientRel : QuotientKind → (Fin j → P) → (Fin j → P) → Prop
   | .top => fun a a' => InOpenUnitPolydisc w a ∧ a = a'
-  | .inv => S.HasSameFibreNorms hj
+  | .inv => fun a a' => S.HasSameFibreNorms hj a a' ∧
+      ∃ δ, S.IsDeckTransformation hj δ ∧ a' = fun m => valueAt w a (δ m)
   | .flat => S.SameBaseValue hj
 
 /-- The model `S'` over a big extension `E` is the base change of `S`: it expands the same subfield, and its virtual coordinates are those of `S` with coefficients mapped to `E`. -/
@@ -313,14 +314,18 @@ variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k
 
 /-- The deck properties of the model `S` at level `j`.
 
-* Existence: two points with the same fibre norms are related by a unique deck transformation.
+* Freeness: two deck transformations that take the same value at a point of the open unit polydisc are equal.
+* Inverses: every deck transformation `δ` has a deck transformation `ε` with `ε ∘ δ = X`.
 * Deck transformations keep the fibre norms of points of the open unit polydisc, and they compose.
 * Displacement: every deck transformation moves by less than `1`, and for every `ρ < 1` only finitely many move by at most `ρ`.
 * Homogeneity: the base map with the deck transformations of displacement at most `ρ` is homogeneous everywhere.
-* Base change: over a big extension, the deck transformations of the base change are the images of those of `S`, and points with the same fibre norms are related by a unique one of them. -/
+* Base change: over a big extension, the deck transformations of the base change are the images of those of `S`, two of them that take the same value at a point of the open unit polydisc are equal, and they keep fibre norms. -/
 structure DeckProperties : Prop where
-  existsUnique : ∀ a a', S.HasSameFibreNorms hj a a' →
-    ∃! δ, S.IsDeckTransformation hj δ ∧ a' = fun m => valueAt w a (δ m)
+  free : ∀ a, InOpenUnitPolydisc w a → ∀ δ δ', S.IsDeckTransformation hj δ →
+    S.IsDeckTransformation hj δ' →
+    ((fun m => valueAt w a (δ m)) = fun m => valueAt w a (δ' m)) → δ = δ'
+  exists_inv : ∀ δ, S.IsDeckTransformation hj δ →
+    ∃ ε, S.IsDeckTransformation hj ε ∧ compFamily w δ ε = fun m => X m
   hasSameFibreNorms : ∀ δ, S.IsDeckTransformation hj δ → ∀ a, InOpenUnitPolydisc w a →
     S.HasSameFibreNorms hj a fun m => valueAt w a (δ m)
   compFamily : ∀ δ δ', S.IsDeckTransformation hj δ → S.IsDeckTransformation hj δ' →
@@ -334,8 +339,11 @@ structure DeckProperties : Prop where
     (S' : PowerSeriesModel p E.val (E.i.comp η) t j), S.IsBaseChange E S' →
     (∀ δ', S'.IsDeckTransformation hj δ' ↔ ∃ δ, S.IsDeckTransformation hj δ ∧
       δ' = fun m => MvPowerSeries.map (E.i : P →+* E.Q) (δ m)) ∧
-    ∀ a a', S'.HasSameFibreNorms hj a a' ↔ InOpenUnitPolydisc E.val a ∧
-      ∃! δ', S'.IsDeckTransformation hj δ' ∧ a' = fun m => valueAt E.val a (δ' m)
+    (∀ a, InOpenUnitPolydisc E.val a → ∀ δ₁' δ₂', S'.IsDeckTransformation hj δ₁' →
+      S'.IsDeckTransformation hj δ₂' →
+      ((fun m => valueAt E.val a (δ₁' m)) = fun m => valueAt E.val a (δ₂' m)) → δ₁' = δ₂') ∧
+    ∀ δ', S'.IsDeckTransformation hj δ' → ∀ a, InOpenUnitPolydisc E.val a →
+      S'.HasSameFibreNorms hj a fun m => valueAt E.val a (δ' m)
 
 end Properties
 
@@ -365,20 +373,12 @@ theorem hasSameFibreNorms_refl {a : Fin j → P} (ha : InOpenUnitPolydisc w a) :
     S.HasSameFibreNorms hj a a :=
   ⟨⟨ha, ha, fun _ => rfl⟩, fun _ _ _ => rfl⟩
 
-/-- The relations of the three kinds get coarser: equal points have the same fibre norms, and points with the same fibre norms have the same base value. -/
-theorem quotientRel_mono {a a' : Fin j → P} :
-    (S.QuotientRel hj .top a a' → S.QuotientRel hj .inv a a') ∧
-      (S.QuotientRel hj .inv a a' → S.QuotientRel hj .flat a a') := by
-  refine ⟨?_, fun h => h.1⟩
-  rintro ⟨ha, rfl⟩
-  exact hasSameFibreNorms_refl ha
-
 /-- Every relation of quotient coordinates relates only points of the open unit polydisc. -/
 theorem QuotientRel.inOpenUnitPolydisc {κ : QuotientKind} {a a' : Fin j → P}
     (h : S.QuotientRel hj κ a a') : InOpenUnitPolydisc w a ∧ InOpenUnitPolydisc w a' := by
   cases κ with
   | top => exact ⟨h.1, h.2 ▸ h.1⟩
-  | inv => exact ⟨h.1.1, h.1.2.1⟩
+  | inv => exact ⟨h.1.1.1, h.1.1.2.1⟩
   | flat => exact ⟨h.1, h.2.1⟩
 
 end Basic
