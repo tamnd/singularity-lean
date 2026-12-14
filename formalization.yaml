@@ -121099,6 +121099,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If a ring map φ from B to A sends J into I, a Henselian function g of (B, J) with residue b, read at the points π ∘ φ, is a Henselian function of (A, I) with residue φ b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFamily
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1). T is a Henselian family over τ for the ideals I and J: every coordinate of T is a Henselian function of (A, I) with any residue that reduces to τ of the coordinate, and τ kills J. The two clauses are the hypotheses of IsHenselFun.comp. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFamily.ofRingHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1). Restriction along a ring hom from B to A that maps J into I is a Henselian family, by point evaluation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFamily.isAdmissiblePoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1). A Henselian family sends admissible points of (A, I) to admissible points of (B, J), by IsHenselFun.comp. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFamily.isHenselFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1). A Henselian function of (B, J) composed with a Henselian family is Henselian, with any residue that reduces to τ of its residue, by IsHenselFun.comp. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFamily.exists_isHenselFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1). A Henselian function of (B, J) composed with a Henselian family is Henselian for some residue. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFamily.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1). Henselian families compose, over the residue map induced on B / J. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFamily.eval₂Hom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1). A Henselian family extends to the polynomial ring over B in n variables, with the variables sent to Henselian functions, by IsHenselFun.eval₂. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFamily.absVal_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1). At an admissible point a Henselian family has absolute value 1 on every element whose reduction under τ is a unit, by the ultrametric inequality. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.PresentedSystem
       kind: structure
       status: proved
