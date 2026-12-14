@@ -6,8 +6,10 @@ import Singularity.Charts.Proof.DerivationClosure
 import Singularity.Charts.Proof.GaussDer
 import Singularity.Charts.Proof.HenselRootLift
 import Singularity.Charts.Proof.LogJacPoint
+import Singularity.Charts.Proof.PushDerDet
 import Singularity.Charts.Proof.PushJacobian
 import Singularity.Charts.Proof.SeriesSum
+import Singularity.Charts.Tower.LogJacInf
 import Singularity.Monomialization.Main.ClosureExtension
 
 /-!
@@ -25,6 +27,8 @@ chart of `K` extend, killing `w`, `u` and `σ`, with the bound `|D x| λ ≤ |x|
 * `Charts.IsPushSeries.exists_derivation`: a bounded derivation of `F` extends to the closure of
   `F(u, σ)` with prescribed values on `(u, σ)`.
 * `Charts.IsPushSeries.exists_logDual_extension`: the extension of a log-dual derivation of `K`.
+* `Charts.absVal_le_one_of_mem_ring`: `|Q f| ≤ 1` on the ring of a regular local chart.
+* `Charts.exists_pushDer`: the derivations at a pushed embedding, with the determinant bound.
 -/
 
 open NNReal
@@ -149,6 +153,161 @@ theorem IsPushSeries.exists_logDual_extension {N : ℕ} {w : Fin N → HahnSerie
     (fun i => ?_) f
   · rw [hD₁K]; exact le_adjoinTuple K w (logDual hC.toIsRegularLocalChart a g).2
   · rw [hD₁w, Pi.zero_apply, mul_zero]; exact zero_mem _
+
+/-- An element `f` of `K(u)` in the ring of `C₁` has `|Q f| ≤ 1`. If `|f| = 1`, then `f` is a unit
+of the local ring of `C₁`, so a monomial of `C₁` and of `C₃`, and `|Q f| = |f|` by `hQabs`. If
+`|f| < 1`, then `|1 + f| = 1`, so `1 + f` is such a unit monomial and `|Q (1 + f)| = 1` by `hQabs`;
+as `Q` is a ring map, `Q (1 + f) = 1 + Q f`, and `|Q f| ≤ max (|Q (1 + f)|, 1) = 1`. -/
+theorem absVal_le_one_of_mem_ring (hC₁ : IsRegularLocalChart K C₁)
+    (hC₁₃ : (C₁.ring : Set (HahnSeries ℝ κ)) ⊆ C₃.ring)
+    (hmono : ∀ f, IsMonomial C₁ f → IsMonomial C₃ f)
+    (hQabs : ∀ f : adjoinTuple K ![u], (f : HahnSeries ℝ κ) ∈ C₃.ring → IsMonomial C₃ f →
+      absVal (Q f) = absVal (f : HahnSeries ℝ κ))
+    {f : adjoinTuple K ![u]} (hf : (f : HahnSeries ℝ κ) ∈ C₁.ring) : absVal (Q f) ≤ 1 := by
+  have key : ∀ g : adjoinTuple K ![u], (g : HahnSeries ℝ κ) ∈ C₁.ring →
+      absVal (g : HahnSeries ℝ κ) = 1 → absVal (Q g) = 1 := fun g hg h1 =>
+    (hQabs g (hC₁₃ hg) (hmono _ (isMonomial_of_isUnitIn
+      ((isUnitIn_localRing_iff fun a ha => hC₁.model.2.2.2 a ha).2 ⟨hg, h1⟩)))).trans h1
+  rcases (hC₁.model.absVal_le_one hf).lt_or_eq with hlt | h1
+  · have hg : ((1 + f : adjoinTuple K ![u]) : HahnSeries ℝ κ) = 1 + (f : HahnSeries ℝ κ) := by
+      push_cast; rfl
+    have h1 := key (1 + f) (hg ▸ add_mem (one_mem _) hf) (hg ▸ Valuation.map_one_add_of_lt _ hlt)
+    rw [show Q f = Q (1 + f) - 1 by rw [map_add, map_one]; ring]
+    exact (absVal.map_sub _ _).trans (max_le h1.le (map_one _).le)
+  · exact (key f hf h1).le
+
+/-- **Derivations for a pushed embedding.** For a monomial chart `C''` of `K` dominating `C₁` with
+`θ < λ = logJacInf K C''`, on the closure `E` of `F(u, σ)`, `F = K(w)`: the corestriction `P` of
+`P₀` is `θ`-near, the log-dual derivations `Dr_a` of `C''` extend to `E` killing `u` with
+`|Dr_a x| λ ≤ |x|`, a derivation `Du` of `Q(K(u))` has `Du u = u` with the same bound, and the
+matrix of `Dr` at `P` of the coordinates of `C₁` over their normalizers has determinant at most that
+at the pushed chart `Cu`. -/
+theorem exists_pushDer {N : ℕ} {w : Fin N → HahnSeries ℝ κ} {ρ : Fin N → ℝ≥0}
+    (hLM : HasLM K) (hC₁ : IsMonomialChart K C₁)
+    (hC₁₃ : (C₁.ring : Set (HahnSeries ℝ κ)) ⊆ C₃.ring)
+    (hmono : ∀ f, IsMonomial C₁ f → IsMonomial C₃ f)
+    (hQu : Q (adjoinParam K u) = u)
+    (hQabs : ∀ f : adjoinTuple K ![u], (f : HahnSeries ℝ κ) ∈ C₃.ring → IsMonomial C₃ f →
+      absVal (Q f) = absVal (f : HahnSeries ℝ κ))
+    (hw : IsGaussTuple K w ρ) (hρ : ∀ i, 0 < ρ i)
+    (hPS : IsPushSeries K (adjoinTuple K w) C₃ u Q σ r t θ P₀)
+    (R₁ Cu : Chart k κ) (eP : Option C₁.Idx ≃ Cu.Idx)
+    (hcoord : ∀ l (f : adjoinTuple K ![u]), (f : HahnSeries ℝ κ) = C₁.coord l →
+      Cu.coord (eP (some l)) = Q f)
+    (hnorm : ∀ l (f : adjoinTuple K ![u]), (f : HahnSeries ℝ κ) = C₁.normalizer l →
+      Cu.normalizer (eP (some l)) = Q f) :
+    ∀ C'' : Chart k κ, IsMonomialChart K C'' → C''.Dominates C₁ →
+      θ < Bridge.logJacInf K C'' →
+      ∃ (E : IntermediateField k (HahnSeries ℝ κ)) (hKE : K ≤ E) (hQE : Q.fieldRange ≤ E)
+        (P : K →ₐ[k] E) (Dr : C''.Idx → Derivation k E (HahnSeries ℝ κ)),
+        (∀ f : K, absVal (((P f : E) : HahnSeries ℝ κ) - (f : HahnSeries ℝ κ)) ≤
+          θ * absVal (f : HahnSeries ℝ κ)) ∧
+        (∀ a b, Dr a (IntermediateField.inclusion hKE (ofAmbient K (C''.coord b))) =
+          if a = b then C''.normalizer b else 0) ∧
+        (∀ a b, absVal (Dr a (P (ofAmbient K (C''.coord b)) -
+            IntermediateField.inclusion hKE (ofAmbient K (C''.coord b)))) *
+              Bridge.logJacInf K C'' ≤
+          absVal (((P (ofAmbient K (C''.coord b)) : E) : HahnSeries ℝ κ) - C''.coord b)) ∧
+        (∀ a m, absVal (Dr a (IntermediateField.inclusion hQE
+            (ofAmbient Q.fieldRange (R₁.coord m)))) * Bridge.logJacInf K C'' ≤
+          absVal (R₁.coord m)) ∧
+        (∀ a (g : E), (g : HahnSeries ℝ κ) = u → Dr a g = 0) ∧
+        (∃ Du : Derivation k Q.fieldRange (HahnSeries ℝ κ),
+          (∀ g : Q.fieldRange, (g : HahnSeries ℝ κ) = u → Du g = u) ∧
+          ∀ m, absVal (Du (ofAmbient Q.fieldRange (R₁.coord m))) * Bridge.logJacInf K C'' ≤
+            absVal (R₁.coord m)) ∧
+        ∀ eC : C₁.Idx ≃ C''.Idx,
+          absVal (Matrix.of fun a l => Dr (eC a) (P (ofAmbient K (C₁.coord l))) /
+              ((P (ofAmbient K (C₁.normalizer l)) : E) : HahnSeries ℝ κ)).det ≤
+            absVal (Matrix.of fun a l => Dr (eC a)
+              (IntermediateField.inclusion hQE (ofAmbient Q.fieldRange (Cu.coord (eP (some l)))))
+                / Cu.normalizer (eP (some l))).det := by
+  classical
+  intro C'' hC'' _ hθ
+  have hC₁' := hC₁.toIsRegularLocalChart
+  have hGE := limitClosure_mono (le_adjoinTuple (adjoinTuple K w) (Fin.cons u σ : Fin (e + 1) → _))
+  have hKE := (hPS.le.trans (le_adjoinTuple _ _)).trans (le_limitClosure
+    (adjoinTuple (adjoinTuple K w) (Fin.cons u σ : Fin (e + 1) → _)))
+  have hL : 0 < Bridge.logJacInf K C'' := zero_le.trans_lt hθ
+  have hL1 : Bridge.logJacInf K C'' ≤ 1 :=
+    csInf_le (OrderBot.bddBelow _) (Bridge.one_mem_logJacInf_set hC'')
+  have hamb : ∀ (L : IntermediateField k (HahnSeries ℝ κ)) x,
+      absVal ((ofAmbient L x : L) : HahnSeries ℝ κ) ≤ absVal x := fun L x => by
+    unfold ofAmbient; split_ifs <;> simp
+  obtain ⟨P, hP⟩ : ∃ P : K →ₐ[k] limitClosure (adjoinTuple (adjoinTuple K w)
+      (Fin.cons u σ : Fin (e + 1) → _)), ∀ f, (P f : HahnSeries ℝ κ) = P₀ f :=
+    ⟨P₀.codRestrict _ fun f => hGE (hPS.mem_limitClosure hC₁' hC₁₃ f).1, fun _ => rfl⟩
+  choose Dr hDK hDk hDb hDG using hPS.exists_logDual_extension hLM hw hρ hC'' hθ
+  obtain ⟨Du, -, hDuk, hDub, -⟩ := hPS.exists_derivation 0 hL (fun g => by simp)
+    (Fin.cons 1 0 : Fin (e + 1) → HahnSeries ℝ κ) fun i => by
+      refine Fin.cases ?_ (fun j => ?_) i <;> simp [hL1]
+  have hQE := hPS.fieldRange_le hC₁' hC₁₃ hQu
+  refine ⟨_, hKE, hQE, P, Dr, fun f => ?_, fun a b => ?_, fun a b => (hDb a _).trans_eq ?_,
+    fun a m => (hDb a _).trans (hamb Q.fieldRange (R₁.coord m)),
+    fun a g hg => hDk a g 0 (by simpa using hg),
+    ⟨restrictDerivation hQE Du, fun g hg => ?_, fun m =>
+      (hDub _).trans (hamb Q.fieldRange (R₁.coord m))⟩,
+    fun eC => ?_⟩
+  · rw [hP]; exact hPS.near f
+  · rw [hDK a _ (ofAmbient K (C''.coord b)) rfl, ofAmbient_coord hC''.toIsRegularLocalChart b,
+      logDual_coord]
+    by_cases h : a = b
+    · subst h; simp [coe_normalizerIn]
+    · simp [h, Ne.symm h]
+  · rw [AddSubgroupClass.coe_sub, ofAmbient_coord hC''.toIsRegularLocalChart b]; rfl
+  · show Du (IntermediateField.inclusion hQE g) = u
+    rw [hDuk _ 0 (by simpa using hg)]; simp
+  -- the series of `Q` at the coordinates of `C₁`, and the bound `|Q ξ_l| ≤ 1`
+  have hfl : ∀ l, ((ofAmbient K (C₁.coord l) : K) : HahnSeries ℝ κ) = C₁.coord l := fun l => by
+    rw [ofAmbient_coord hC₁' l]; rfl
+  have hcR := fun l => Monomialization.IsRegularLocalChart.coord_mem hC₁' l
+  choose c hcG _ _ hc0 hcs using fun l => hPS.series (ofAmbient K (C₁.coord l))
+    ((hfl l).symm ▸ hC₁₃ (hcR l))
+  have hxQ : ∀ l, ((IntermediateField.inclusion hQE (ofAmbient Q.fieldRange
+      (Cu.coord (eP (some l))))) : HahnSeries ℝ κ) =
+        Q (toAdjoinParam K u (ofAmbient K (C₁.coord l))) := fun l => by
+    rw [hcoord l (toAdjoinParam K u (ofAmbient K (C₁.coord l))) (hfl l),
+      ofAmbient_of_mem (AlgHom.mem_fieldRange.2 ⟨_, rfl⟩)]; rfl
+  have hσE : ∀ i, σ i ∈ limitClosure (adjoinTuple (adjoinTuple K w)
+      (Fin.cons u σ : Fin (e + 1) → _)) := fun i =>
+    le_limitClosure _ <| by
+      simpa using mem_adjoinTuple (adjoinTuple K w) (Fin.cons u σ : Fin (e + 1) → _) i.succ
+  have hσG : IsGaussTuple (limitClosure (adjoinTuple K w)) σ fun _ => t := by
+    simpa [Function.comp_def] using (hPS.gauss.comp (Fin.succ_injective e)).of_limit
+      fun f hf => Charts.mem_limitClosure.1 hf
+  have hdet := absVal_det_derivation_const_le hσG hGE hσE (fun a => Dr (eC a)) hL
+    (fun a => hDb (eC a)) (fun a i => hDk (eC a) _ i.succ (by simp)) (fun a g => hDG (eC a) _ g.2)
+    _ (fun l => (hxQ l).symm ▸ absVal_le_one_of_mem_ring hC₁' hC₁₃ hmono hQabs
+      ((hfl l).symm ▸ hcR l)) (fun l m => ⟨c l m, hcG l m⟩) fun l => (hxQ l).symm ▸ hcs l
+  have hc0' : ∀ l, IntermediateField.inclusion hGE ⟨c l 0, hcG l 0⟩ =
+      P (ofAmbient K (C₁.coord l)) := fun l => Subtype.ext ((hc0 l).trans (hP _).symm)
+  simp only [hc0'] at hdet
+  -- dividing the columns by the normalizers, which `P` and `Q` keep in absolute value
+  have hcol : ∀ (X : C₁.Idx → C₁.Idx → HahnSeries ℝ κ) (v : C₁.Idx → HahnSeries ℝ κ),
+      absVal (Matrix.of fun a l => X a l / v l).det =
+        (∏ l, absVal (v l))⁻¹ * absVal (Matrix.of X).det := fun X v => by
+    rw [show (Matrix.of fun a l => X a l / v l) = Matrix.of fun a l => (v l)⁻¹ * Matrix.of X a l
+      from Matrix.ext fun a l => by simp [div_eq_inv_mul], Matrix.det_mul_row, map_mul, map_prod]
+    simp [Finset.prod_inv_distrib]
+  have hn : ∀ l, absVal ((P (ofAmbient K (C₁.normalizer l)) : _) : HahnSeries ℝ κ) =
+      absVal (Cu.normalizer (eP (some l))) := fun l => by
+    have hnl : ((ofAmbient K (C₁.normalizer l) : K) : HahnSeries ℝ κ) = C₁.normalizer l := by
+      rw [ofAmbient_normalizer hC₁' l]; rfl
+    have hnl' : ((toAdjoinParam K u (ofAmbient K (C₁.normalizer l)) : adjoinTuple K ![u]) :
+        HahnSeries ℝ κ) = C₁.normalizer l := hnl
+    have hm : IsMonomial C₁ (C₁.normalizer l) := by
+      rcases l with i | l
+      exacts [isMonomial_z i, Monomialization.isMonomial_one]
+    have h := hPS.near (ofAmbient K (C₁.normalizer l))
+    change absVal (P₀ _ - _) ≤ θ * absVal (_ : HahnSeries ℝ κ) at h
+    rw [hP, hnorm l _ hnl', hQabs _ ?_ ?_]
+    · refine Valuation.map_eq_of_sub_lt _ (h.trans_lt (mul_lt_of_lt_one_left ?_ hPS.θ_lt))
+      exact (Charts.IsRegularLocalChart.absVal_normalizer_pos hC₁' l).trans_eq
+        (congrArg absVal hnl.symm)
+    · rw [hnl']; exact hC₁₃ (normalizer_mem_ring hC₁' l)
+    · rw [hnl']; exact hmono _ hm
+  rw [hcol, hcol, Finset.prod_congr rfl fun l _ => hn l]
+  exact mul_le_mul_of_nonneg_left hdet zero_le
 
 end Push
 

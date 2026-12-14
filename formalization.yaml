@@ -8932,6 +8932,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations for a pushed embedding). A log-dual derivation of a monomial chart C of K with theta < logJacInf K C extends to the limit closure of K(w)(u, sigma), killing u and sigma, with the bound |D x| logJacInf <= |x|, and maps the closure of K(w) into itself.'
+    - name: Singularity.Charts.absVal_le_one_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations for a pushed embedding). If Q keeps the absolute values of the monomials of C3 and the monomials of C1 are monomials of C3, then |Q f| <= 1 for f in K(u) in the ring of the regular local chart C1, through the units f or 1 + f of that local ring.'
+    - name: Singularity.Charts.exists_pushDer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations for a pushed embedding). For a monomial chart C of K dominating C1 with theta < logJacInf K C, on the closure E of K(w)(u, sigma): a theta-near point P of K in E, extensions Dr of the log-dual derivations of C killing u, a derivation Du of Q(K(u)) with Du u = u, both bounded by logJacInf, and the determinant of Dr at P of the coordinates of C1 over their normalizers bounded by that at the pushed chart.'
     - name: Singularity.Charts.IsGaussTuple.algebraicIndependent
       kind: lemma
       status: proved
