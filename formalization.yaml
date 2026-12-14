@@ -1767,6 +1767,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. One round of division with bounds: every member of a restricted ideal with coefficients at most 1 is sum_beta q_beta g_beta up to a remainder with coefficients at most a fixed eps < 1, with polynomials q_beta over the subfield.'
+    - name: Singularity.Arc.IsRestrictedSubmodule
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item L* of the plan for the proof of Statement F, part T1a. A restricted submodule over a subfield: d-tuples of series with coefficients in the subfield, restricted for the absolute value, closed under differences and under multiplication of all components by one monomial with coefficient in the subfield.'
+    - name: Singularity.Arc.IsLeadPosVec
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item L* of the plan for the proof of Statement F, part T1a. A leading position (mu, i) of a d-tuple of series: a nonzero coefficient of largest absolute value over all components, largest among those for the key toLex (m.toSyn mu, i).'
+    - name: Singularity.Arc.IsDivisionData
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item L* of the plan for the proof of Statement F, part T1a. Division data for a set of d-tuples: finitely many positions beta and members g_beta with coefficient 1 at beta, all coefficients at most 1 and at most eps < 1 at larger keys, such that every leading position of a member lies above some beta in the same component.'
+    - name: Singularity.Arc.finite_pos_of_forall_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item L* of the plan for the proof of Statement F, part T1a. For a d-tuple of restricted series and delta > 0, the positions with a coefficient of absolute value at least delta form a finite set.'
+    - name: Singularity.Arc.exists_isLeadPosVec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item L* of the plan for the proof of Statement F, part T1a. A d-tuple of restricted series with a nonzero coefficient has a leading position.'
+    - name: Singularity.Arc.IsRestrictedSubmodule.exists_leading_generators
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item L* of the plan for the proof of Statement F, part T1a. A restricted submodule of d-tuples of series in finitely many variables has division data with 1/2 <= eps < 1, from Dickson in each component.'
     - name: Singularity.Arc.IsRestrictedSeriesLE.mul
       kind: theorem
       status: proved
