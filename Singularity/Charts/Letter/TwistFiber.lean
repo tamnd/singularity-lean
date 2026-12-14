@@ -65,14 +65,14 @@ theorem finite_zeroSet_of_monic {F : Type*} [Field F] {e q : ℕ}
   have hT : T.Finite := (Finsupp.finite_of_degree_le (e * q)).subset fun c hc => by
     rw [Set.mem_setOf_eq, Finsupp.degree_eq_sum]
     simpa using Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => (hc i).le
-  haveI : Finite T := hT.to_subtype
+  have : Finite T := hT.to_subtype
   have hsurj : Function.Surjective
       ((Ideal.Quotient.mkₐ F I).toLinearMap ∘ₗ (restrictSupport F T).subtype) := by
     intro v
     obtain ⟨f₀, rfl⟩ := Ideal.Quotient.mk_surjective v
     obtain ⟨l, r, hfr, -, hr⟩ := degLex.div_set (B := Set.range f)
       (by rintro _ ⟨i, rfl⟩; rw [hlc]; exact isUnit_one) f₀
-    refine ⟨⟨r, (mem_restrictSupport_iff _ _).2 fun c hc i => ?_⟩, ?_⟩
+    refine ⟨⟨r, (mem_restrictSupport_iff _).2 fun c hc i => ?_⟩, ?_⟩
     · have := hr c hc (f i) ⟨i, rfl⟩
       rw [hdeg, Finsupp.single_le_iff] at this
       exact not_le.1 this
@@ -84,8 +84,8 @@ theorem finite_zeroSet_of_monic {F : Type*} [Field F] {e q : ℕ}
         (Finsupp.linearCombination (MvPolynomial (Fin e) F)
           (fun b : Set.range f => (b : MvPolynomial (Fin e) F))) l
       rwa [Finsupp.range_linearCombination, Subtype.range_coe] at hl
-  haveI : Module.Finite F (restrictSupport F T) := Module.Finite.of_basis (basisRestrictSupport F T)
-  haveI : Module.Finite F (MvPolynomial (Fin e) F ⧸ I) := Module.Finite.of_surjective _ hsurj
+  have : Module.Finite F (restrictSupport F T) := Module.Finite.of_basis (basisRestrictSupport F T)
+  have : Module.Finite F (MvPolynomial (Fin e) F ⧸ I) := Module.Finite.of_surjective _ hsurj
   have hI : ∀ x : Fin e → F, (∀ i, eval x (f i) = 0) → ∀ a ∈ I, aeval x a = 0 := by
     intro x hx a ha
     refine (Ideal.span_le (I := RingHom.ker (aeval x : MvPolynomial (Fin e) F →ₐ[F] F))).2 ?_ ha
@@ -114,7 +114,7 @@ theorem finite_twistFiber {κ : Type*} [Field κ] {p : ℕ} (hp : 1 < p) {e D : 
   have hpos : 0 < p ^ D := pow_pos (by omega) D
   have hdeg : ∀ i, (g i).totalDegree < p ^ D := by
     intro i
-    refine (totalDegree_add _ _).trans_lt (max_lt ?_ (by simpa using hpos))
+    refine (totalDegree_add _ _).trans_lt (max_lt ?_ (by rw [totalDegree_C]; exact hpos))
     refine (totalDegree_finsetSum _ _).trans_lt
       ((Finset.sup_lt_iff (by rw [Nat.bot_eq_zero]; exact hpos)).2 fun j _ => ?_)
     refine (totalDegree_finsetSum _ _).trans_lt
@@ -127,7 +127,8 @@ theorem finite_twistFiber {κ : Type*} [Field κ] {p : ℕ} (hp : 1 < p) {e D : 
     simp only [twistPoly, hg, map_sum, map_add, map_mul, map_pow, eval_C, eval_X,
       Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr]
     simp only [Fin.sum_univ_castSucc (n := D), htop, ite_mul, one_mul, zero_mul,
-      Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true, Fin.val_last]
+      Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, ite_true, Fin.val_last,
+      Fin.val_castSucc]
     ring
   exact (finite_zeroSet_of_monic g hdeg).subset fun s' hs' i => by rw [← key]; exact hs' i
 
