@@ -111570,6 +111570,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, fullness of the image of a push). Given PushedJacobianBound and its hypotheses for a full field K with local monomialization, and a regular local chart Cu of the image Q(K(u)) dominated by the monomial chart R1, the image Q(K(u)) is full, with the bound logJacInf K C1. Relative to PushedJacobianBound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.pushedJacobianBound_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, proof of positive radii: the Jacobian bound for a pushed embedding holds when the coefficient field of the push series is generated over K by a Gauss tuple with positive radii. The pushed coordinates and the coordinates of a monomial chart R1 of the image of the push are transcendence bases, so the log dual derivations of R1 give the log Jacobian matrix; the derivations near the push bound it below by the chart constant, and its determinant is a monomial of R1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.stableChartWith_of_polynomialConclusions
       kind: theorem
       status: proved
