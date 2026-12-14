@@ -38,6 +38,23 @@ admissible point. Its residue is `q(S)` when `p = q`, which gives the second res
 presentations of `f` differ by a relation, and sums and products of presentations are
 presentations, so the lift is well defined and a ring hom.
 
+## Design notes
+
+These choices differ from the first plan of this item, and are recorded here so that readers
+need not rederive them.
+
+* The data hold `w g`, a Henselian function with residue `1`, and `y g π := π g · w g π` is a
+  definition. So `π ↦ y g π` is Henselian with residue exactly `g`, and no separate residue
+  `r g` near `g` is needed. When the data are built, `w g` is `π c + f'` with `|c - 1| < 1`,
+  which has residue `1` because `c - 1` lies in the ideal of small constants.
+* The data also hold a regular local chart `C'`, a Gauss tuple `s₀` of radius `1` over `K` and
+  `ν ≠ 0`, so that the identity principle applies without further hypotheses.
+* The coefficients of `p` go through `π` and not through a fixed map from `k`. Admissible
+  points need not be `k`-linear, and constant functions are not Henselian, so this is what makes
+  `π ↦ p(y π)` Henselian with residue `p(S)`.
+* The lift takes neither the closure properties of Henselian functions nor overconvergent
+  evaluation. These enter only when the data are built.
+
 This is item B4.4 of route R1 for Statement C (issue #1435).
 -/
 
