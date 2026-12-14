@@ -1,16 +1,13 @@
 # singularity-lean
 
+> [!NOTE]
+> The current route of this project is modelled on an anonymous Lean proof of resolution of singularities in positive and mixed characteristic, which Bhargav Bhatt and János Kollár posted at https://www.math.ias.edu/~bhatt/resolutions/ in December 2026. Some of our files follow it closely. We did not write that proof, and we thank its author. This repository is our attempt to rebuild the argument piece by piece, in our own definitions, with every step written down and checked. [NOTICE.md](NOTICE.md) says what we took, how we credit it, and what our licence covers.
+
 This repository is where we try to prove resolution of singularities in characteristic $p > 0$ in Lean, and where we learn how such a proof is put together.
 
 Resolution of singularities says that every algebraic variety can be replaced by a smooth one without changing the part that was already smooth. Hironaka proved it in characteristic 0 in 1964. In characteristic $p$ it has been known only up to dimension 3, and dimension 4 and higher has been a famous open problem for sixty years.
 
-The rest of this README explains where we are, where the ideas come from, how the work is organized, and how to follow along if you are learning this material yourself. The mathematics that goes with the code is in [The Singularity Handbook](https://github.com/tamnd/singularity-handbook), mainly Volume 10. The map of the whole project is in [tamnd/singularity](https://github.com/tamnd/singularity) and on [singularity.tamnd.com](https://singularity.tamnd.com).
-
-## Where the ideas come from
-
-In December 2026, Bhargav Bhatt and János Kollár posted an anonymous Lean proof of resolution of singularities in positive and mixed characteristic at https://www.math.ias.edu/~bhatt/resolutions/. The current route of this repository is modelled on that proof, and some of our files follow it closely. [NOTICE.md](NOTICE.md) says exactly what we took, how we credit it, and what the licence does and does not cover. Please read it.
-
-We are not the authors of that proof, and this repository is not a copy of it. It is our attempt to rebuild the argument piece by piece, in our own definitions, with every step written down and checked, so that we and others can understand why it works.
+The rest of this README explains where we are, how the work is organized, and how to follow along if you are learning this material yourself. The mathematics that goes with the code is in [The Singularity Handbook](https://github.com/tamnd/singularity-handbook), mainly Volume 10. The map of the whole project is in [tamnd/singularity](https://github.com/tamnd/singularity) and on [singularity.tamnd.com](https://singularity.tamnd.com).
 
 ## Where we are
 
