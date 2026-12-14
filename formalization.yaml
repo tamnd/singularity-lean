@@ -10620,6 +10620,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, item B4.5c, the stages of a twist word). The theta stage of a Henselian family of points of H(C2, a) and Henselian inputs is a Henselian family of points of H(C, a), for the open unit balls, when T lifts a point action from a regular local chart C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsActionLift.restrictSource
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5c, twist words). A lift T from C to C2 restricts to a lift from every chart C0 that C dominates, by composing T at each point with the inclusion of chartSub K C0 into chartSub K C, when C0, C and C2 are regular local charts. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.twistWord
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5c, twist words). The twist word at a point beta of H(D4, a) and inputs x1, x3: the flow stage through Gt, the theta stage of T1 at the input beta(ut1) x1, the flow stage through Gf, and the theta stage of T3 at the input U x3, where U is beta(ut3) times y at the input point of T1 times the inner stage at uf. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.twistWordFun
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5c, twist words). The word function over R0: the twist word at the top point top0(pi) of a point pi of R0, with inputs pi(nu1) z and pi(nu3) z, at xi, minus pi(xi0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isHenselFamily_twistWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5c, twist words). For lifts T1 and T3 of point actions from regular local charts, isometric Gt and Gf and a Henselian y, the twist words of a Henselian family of points of H(D4, a) with Henselian inputs form a Henselian family, for the open unit balls. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_isHenselFun_twistWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5c, twist words). On the twist quotient over R, the twist word at a Henselian top family composed with the quotient map, with inputs the classes of r1 X and r3 Y, minus the class of xi0, is a Henselian function for the small constants. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_isHenselFun_eq_twistWordFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5c, twist words). If top0 sends points of R0 to points of H(D4, a) and omega to top0(omega C C f) is a Henselian family over R[X][Y] for the small constants, then some Henselian function on the twist quotient equals twistQuotWord of the word function, that is the word function at chi composed with f and the variables of chi divided by chi(nu), at every chi with chi(nu) non-zero. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.orderGroup
       kind: definition
       status: proved
