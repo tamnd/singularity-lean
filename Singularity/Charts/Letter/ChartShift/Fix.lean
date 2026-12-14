@@ -2,8 +2,10 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.Bridge.Defs
 import Singularity.Charts.MonomialChart
 import Singularity.Charts.Letter.ChartShift.Cover
+import Singularity.Charts.Letter.Defs
 
 /-!
 # Translates along a non-monomial coordinate fix an adjoined Gauss tuple
@@ -22,6 +24,8 @@ in `k(z, w)`, and `Charts.Letter.exists_chart_covers` gives such a chart of `K�
   `k(z, w)`.
 * `Singularity.Charts.Letter.eq_of_coord_eq_add`: a map that agrees with `P` on every coordinate
   except `y_j` agrees with `P` on `k(z, w)`.
+* `Singularity.Charts.Letter.existsChartShiftFixingAdjoinedTuple`: the statement
+  `Singularity.Charts.Letter.ExistsChartShiftFixingAdjoinedTuple` of item B3.1c.
 -/
 
 universe u
@@ -72,5 +76,29 @@ theorem eq_of_coord_eq_add {K : IntermediateField k (HahnSeries ℝ κ)} {C : Ch
     (f : K) (hf : (f : HahnSeries ℝ κ) ∈ C.zwField ∅) : Q f = P f :=
   eq_of_mem_zwField hC (fun i f h => by simpa using hQ (Sum.inl i) f h)
     (fun i f h => by simpa using hQ (Sum.inr (Sum.inr i)) f h) f hf
+
+/-- B3.1c. On `K = K₀(T)`, for a Gauss tuple `T` of nonzero elements over `K₀` and `cork K > 0`,
+there is a monomial chart `C` of `K` and a non-monomial coordinate `y_j` of `C` such that every
+translate `Q` of a point `P` along `y_j` by `b` with `|b| < 1` and the leading terms of `P` fixes
+every `T i`. -/
+def ExistsChartShiftFixingAdjoinedTuple : Prop := Bridge.StandingHypotheses₁.{u} fun k κ _ =>
+  ∀ (K₀ : IntermediateField k (HahnSeries ℝ κ)) (jT : ℕ) (T : Fin jT → HahnSeries ℝ κ),
+    Algebra.EssFiniteType k K₀ → IsGaussTuple K₀ T (fun i => absVal (T i)) → (∀ i, T i ≠ 0) →
+    HasLMAtAllEmbeddings K₀ →
+    ∀ K : IntermediateField k (HahnSeries ℝ κ), K = adjoinTuple K₀ T →
+      Monomialization.IsFunctionFieldIn K → HasLM K → IsFull K → 0 < Monomialization.corank K →
+      ∃ (C : Chart k κ) (_ : IsMonomialChart K C) (j : Fin C.c),
+        ∀ (P Q : K →ₐ[k] HahnSeries ℝ κ) (b : HahnSeries ℝ κ), IsPt P → absVal b < 1 →
+          IsTranslate C j P b Q → SameGraded P Q → ∀ i (f : K), (f : _) = T i → Q f = P f
+
+/-- Item B3.1c: the chart of `Charts.Letter.exists_chart_covers` has a non-monomial coordinate
+`y_j`, and a translate along `y_j` agrees with the point on `k(z, w)`, which contains every
+`T i` (`Charts.Letter.eq_of_coord_eq_add`). -/
+theorem existsChartShiftFixingAdjoinedTuple : ExistsChartShiftFixingAdjoinedTuple := by
+  intro k κ p _ _ _ _ _ _ _ _ _ K₀ jT T hK₀ hT hT0 hLM₀ K hK _ _ _ hc
+  subst hK
+  obtain ⟨C, hC, hc', hTC⟩ := exists_chart_covers hK₀ hT hT0 hLM₀ hc
+  refine ⟨C, hC, ⟨0, hc'⟩, fun P Q b _ _ hQ _ i f hf => ?_⟩
+  exact eq_of_coord_eq_add hC ⟨0, hc'⟩ hQ.2 f (hf ▸ hTC i)
 
 end Singularity.Charts.Letter

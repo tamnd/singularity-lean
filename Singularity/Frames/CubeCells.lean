@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Control.LogRefinement
+import Singularity.Control.LogRefinementOn
 import Singularity.Frames.DirectionConclusion
 
 /-!
@@ -10,7 +10,7 @@ import Singularity.Frames.DirectionConclusion
 
 This file is part of item PC.9 of Statement P on issue #1432 (Volume 10, Theorem 7.12 and Proposition 14.19). Let `C` be a cube frame of `A` for a finite set `S` of patching variables, `w` a point of the link of `A`, `Q` a set of log radii and `Ξ` an ideal of `C`. The cell decomposition of Theorem 7.12 is recorded as data, `CubeFrame.CellData C w Q Ξ`:
 
-* a stable ideal `Ξ₁` that is a log refinement of `Ξ` for the boundary of the cube;
+* a stable ideal `Ξ₁` that is a log refinement of `Ξ` for the boundary of the cube over the region (`CubeFrame.Region`): near the log regular points `z` of a normalized blowup `g` along `Ξ` at which `t_v` divides the extension of `π^(N_v)` for every `v`, the condition of a log refinement holds (`IsLogRefinementOn`);
 * finitely many cells `γ`, each with log radii `r_γ ∈ Q` in the box and a chart `σ_γ`, kept by the chain of `C`, whose ring is the centre of the Gauss point `ζ_γ = γ(w, r_γ)` on the normalized blowup along `Ξ₁`;
 * weights `e_{γ,l}` of the non-monomial coordinates, `0` on the monomial ones: the coordinate is `ι(g) ∏_v t_v^(e_{γ,l,v})` for some `g` in the function field of `A`;
 * constants `D ≥ 1` and `m > 0` with `m D³ < 1`, and for each cell a coordinate translation that moves `ζ_γ` at radius `m` (Theorem 7.12(ii));
@@ -22,6 +22,7 @@ A point is centred on a local subring `R` of the function field (`BethPoint.IsCe
 ## Main definitions
 
 * `Singularity.BethPoint.IsCentredOn`: the point is centred on a local subring of the function field.
+* `Singularity.LinkFrame.CubeFrame.Region`: the points of a normalized blowup at which `t_v` divides the extension of `π^(N_v)` for every `v`.
 * `Singularity.LinkFrame.CubeFrame.CellData`: the cell decomposition of Theorem 7.12.
 -/
 
@@ -46,13 +47,18 @@ namespace LinkFrame.CubeFrame
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k} {S : Finset Patching.Var}
 
+/-- The **region** of the cube frame `C` on `g : Z ⟶ X`: the points `z` of `Z` at which, for every `v ∈ S`, the coordinate `t_v` generates an ideal of the local ring at `z` that contains the extension of `π^(N_v)`. These are the centres of the points of the polyannulus (`pullbackIdealAt_boundary_pow_le_span_coord`). -/
+def Region (C : A.CubeFrame S) : ∀ ⦃Z : Scheme.{u}⦄, (Z ⟶ C.frame.X) → Z → Prop :=
+  fun _ g z => ∀ v : S, pullbackIdealAt g (C.frame.boundary ^ ⌈(v : Patching.Var).bound⌉₊) z ≤
+    Ideal.span {(g.stalkMap z).hom (C.frame.X.presheaf.germ ⊤ (g z) trivial (C.coord v))}
+
 /-- **Cell data** (Theorem 7.12 of Volume 10): the cell decomposition at the point `w` of the link of `A` over the set `Q` of log radii, for the ideal `Ξ` of the cube frame `C`. Here `t_v` is the coordinate `v` in the function field of `C` and `ζ_γ = γ(w, r_γ)` the Gauss point of the cell `γ`. -/
 structure CellData (C : A.CubeFrame S) (w : A.Link) (Q : Set (Patching.Var → ℝ))
     (Ξ : C.frame.X.IdealSheafData) where
   /-- The refined ideal `Ξ₁`. -/
   Ξ₁ : C.frame.X.IdealSheafData
   isStable_Ξ₁ : C.frame.IsStable Ξ₁
-  isLogRefinement : IsLogRefinement C.cubeBoundary Ξ Ξ₁
+  isLogRefinement : IsLogRefinementOn C.cubeBoundary Ξ Ξ₁ C.Region
   /-- The cells. -/
   Cell : Type
   [fintypeCell : Fintype Cell]

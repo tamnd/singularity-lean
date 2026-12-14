@@ -8,11 +8,11 @@ import Singularity.Charts.Proof.FarDistance
 /-!
 # Expansions of the chart tower at Gauss points
 
-This file is item Θ4-b2 of route Θ for Statement C. The push of Θ4 evaluates the chart tower at a Gauss tuple `s` of common radius `t` over `L(a)`, with `-log t` outside the `ℚ`-span of the orders of `L(a)`. When the tower over the inclusion is a convergent power series `Σ_n b_n s^n` with coefficients `b_n` that are limits of elements of `L(a)` and constant term `b_0 = f`, the value at `s` is the largest term `|b_n| t^{|n|}`. So if the value of `f` goes up, the largest term has `n ≠ 0`, and the order of the value is outside the span. This is the witness order that the corank drop of the push needs.
+This file is item Θ4-b2 of route Θ for Statement C. The push of Θ4 evaluates the chart tower at a Gauss tuple `s` of common radius `t` over `L(a)`, with `-log t` outside the `ℚ`-span of the orders of `L(a)`. When the tower over the inclusion is a convergent power series `Σ_n b_n s^n` with coefficients `b_n` that are limits of elements of `L(a)` and constant term `b_0` near `f`, so that `|b_0| = |f|`, the value at `s` is the largest term `|b_n| t^{|n|}`. So if the value of `f` goes up, the largest term has `n ≠ 0`, and the order of the value is outside the span. This is the witness order that the corank drop of the push needs.
 
 ## Main definitions
 
-* `Charts.ChartTowerθ.HasExpansion`: over the inclusion, the tower is a convergent power series in `s` on `|s| ≤ ρ`, with constant term `f` and coefficients in the closure of `L(a)`.
+* `Charts.ChartTowerθ.HasExpansion`: over the inclusion, the tower is a convergent power series in `s` on `|s| ≤ ρ`, with constant term near `f` and coefficients in the closure of `L(a)`.
 * `Charts.ChartTowerθ.HasLaurentExpansion`: over the inclusion, at Gauss tuples of common radius `t ∈ (1, ρ]`, the tower is one convergent Laurent series in `s`, with coefficients bounded by `|f|` and in the closure of `L(a)`; the same series converges on the region `|s_{i₀}| = t ≥ |s_j|` of each outer patch, axis points included. This is the form that the split tower of Θ3 gives; `HasExpansion` is kept until its consumers move to it.
 
 ## Main statements
@@ -21,6 +21,7 @@ This file is item Θ4-b2 of route Θ for Statement C. The push of Θ4 evaluates 
 * `Charts.IsGaussTuple.absVal_of_tendsto_sum`: the same for a convergent sum: every term is at most the value, and a non-zero value is attained by a term.
 * `Charts.IsGaussTuple.order_not_mem_span_of_tendsto_sum`: if the value of the sum is larger than its constant term and `-log t` is outside the `ℚ`-span of the orders of `F`, the order of the value is outside that span.
 * `Charts.IsGaussTuple.span_orders_adjoinTuple`: adjoining a Gauss tuple of radius `1` keeps the `ℚ`-span of the orders.
+* `Charts.absVal_eq_of_sub_le_mul`: an element near `y` has the absolute value of `y`.
 * `Charts.ChartTowerθ.absVal_eval_of_hasExpansion` and `Charts.ChartTowerθ.order_eval_not_mem_span`: the two statements for the chart tower.
 * `Charts.IsGaussTuple.absVal_laurentSum`, `Charts.IsGaussTuple.absVal_of_tendsto_laurentSum`, `Charts.IsGaussTuple.order_not_mem_span_of_tendsto_laurentSum`: the same for Laurent sums, `n ∈ ℤ^e`. The dominant term now needs `|b_n| ≤ c < |v|` to have `Σ n ≠ 0`.
 * `Charts.ChartTowerθ.absVal_eval_of_hasLaurentExpansion` and `Charts.ChartTowerθ.order_eval_not_mem_span_of_laurent`: the two statements for a chart tower with a Laurent expansion.
@@ -462,12 +463,22 @@ theorem IsGaussTuple.order_not_mem_span_of_tendsto_laurentSum {F : IntermediateF
   rw [heq]
   exact S.smul_mem _ hd
 
+/-- An element `x` within `θ |y|` of `y`, for some `θ < 1`, has the absolute value of `y`. -/
+theorem absVal_eq_of_sub_le_mul {x y : Ω} {θ : ℝ≥0} (hθ : θ < 1)
+    (h : absVal (x - y) ≤ θ * absVal y) : absVal x = absVal y := by
+  rcases eq_or_ne y 0 with rfl | hy
+  · rw [map_zero, mul_zero, sub_zero, nonpos_iff_eq_zero] at h
+    rw [h, map_zero]
+  exact Valuation.map_eq_of_sub_lt _
+    (h.trans_lt (mul_lt_of_lt_one_left ((absVal (κ := κ)).pos_iff.2 hy) hθ))
+
 /-- **The expansion of the chart tower.** Over the inclusion, the tower is a convergent power
-series in `s` on `|s| ≤ ρ`, with constant term `f` and coefficients that are limits of elements of
-`L(a)`. -/
+series in `s` on `|s| ≤ ρ`, with constant term `θ`-near `f` for some `θ < 1` and coefficients that
+are limits of elements of `L(a)`. -/
 def ChartTowerθ.HasExpansion {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} {e : ℕ}
     {ϑ : ℝ≥0} {Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)} (T : ChartTowerθ L a ϑ Θ) : Prop :=
-  ∀ f : chartHenselSubring T.H.C a, ∃ b : (Fin e → ℕ) → Ω, b 0 = f ∧
+  ∀ f : chartHenselSubring T.H.C a, ∃ b : (Fin e → ℕ) → Ω,
+    (∃ θ : ℝ≥0, θ < 1 ∧ absVal (b 0 - (f : Ω)) ≤ θ * absVal (f : Ω)) ∧
     (∀ n, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ adjoinTuple L a, absVal (b n - y) < ε) ∧
     ∀ s : Fin e → Ω, (∀ i, absVal (s i) ≤ T.ρ) → ∀ ε : ℝ≥0, 0 < ε →
       ∃ M : Finset (Fin e → ℕ), ∀ M' : Finset (Fin e → ℕ), M ⊆ M' →
@@ -476,18 +487,19 @@ def ChartTowerθ.HasExpansion {L : IntermediateField k Ω} {N : ℕ} {a : Fin N 
 
 /-- **The value of the tower at a Gauss point.** If the tower has an expansion, then at a Gauss
 tuple `s` of common radius `t ≤ ρ` over `L(a)` the coefficients `b` of `f` satisfy
-`|b_n| t^{|n|} ≤ |eval s f|`, with equality for some `n` when the value is non-zero. -/
+`|b_n| t^{|n|} ≤ |eval s f|`, with equality for some `n` when the value is non-zero, and
+`|b_0| = |f|`. -/
 theorem ChartTowerθ.absVal_eval_of_hasExpansion {L : IntermediateField k Ω} {N : ℕ}
     {a : Fin N → Ω} {e : ℕ} {ϑ : ℝ≥0} {Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)}
     {T : ChartTowerθ L a ϑ Θ} (hT : T.HasExpansion) (f : chartHenselSubring T.H.C a) {t : ℝ≥0}
     {s : Fin e → Ω} (hs : IsGaussTuple (adjoinTuple L a) s fun _ => t) (ht : t ≤ T.ρ) :
-    ∃ b : (Fin e → ℕ) → Ω, b 0 = f ∧
+    ∃ b : (Fin e → ℕ) → Ω, absVal (b 0) = absVal (f : Ω) ∧
       (∀ n, absVal (b n) * t ^ (∑ i, n i) ≤
         absVal (T.eval (chartHenselSubring T.H.C' a).subtype s f)) ∧
       (T.eval (chartHenselSubring T.H.C' a).subtype s f ≠ 0 → ∃ n,
         absVal (T.eval (chartHenselSubring T.H.C' a).subtype s f) = absVal (b n) * t ^ (∑ i, n i)) := by
-  obtain ⟨b, hb0, hcl, hsum⟩ := hT f
-  exact ⟨b, hb0, hs.absVal_of_tendsto_sum hcl
+  obtain ⟨b, ⟨θ, hθ, hb0⟩, hcl, hsum⟩ := hT f
+  exact ⟨b, absVal_eq_of_sub_le_mul hθ hb0, hs.absVal_of_tendsto_sum hcl
     (hsum s fun i => (hs.absVal_eq i).trans_le ht)⟩
 
 /-- **The witness order of the push.** If the tower has an expansion and its value at a Gauss tuple
@@ -502,9 +514,9 @@ theorem ChartTowerθ.order_eval_not_mem_span {L : IntermediateField k Ω} {N : �
     (hlt : absVal (f : Ω) < absVal (T.eval (chartHenselSubring T.H.C' a).subtype s f)) :
     (T.eval (chartHenselSubring T.H.C' a).subtype s f).order ∉
       Submodule.span ℚ {x : ℝ | ∃ g ∈ adjoinTuple L a, g ≠ 0 ∧ g.order = x} := by
-  obtain ⟨b, hb0, hcl, hsum⟩ := hT f
+  obtain ⟨b, ⟨θ, hθ, hb0⟩, hcl, hsum⟩ := hT f
   exact hs.order_not_mem_span_of_tendsto_sum hcl (hsum s fun i => (hs.absVal_eq i).trans_le ht)
-    (by rwa [hb0]) hlog
+    ((absVal_eq_of_sub_le_mul hθ hb0).trans_lt hlt) hlog
 
 /-- **The Laurent expansion of the chart tower.** Over the inclusion, at every Gauss tuple `s` of
 common radius `t ∈ (1, ρ]` over `L(a)`, the tower is the sum of one Laurent series

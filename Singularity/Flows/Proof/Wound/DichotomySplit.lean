@@ -245,7 +245,7 @@ def ExistsLineFlow : Prop :=
         Y.T.toTangentSetting.OrthonormalPreserved → Nonempty (LineFlow Y)
 
 /-- **(Vis) Visible flows.** A visible line flow and a wound orthonormal flag frame give a model
-at level `j` with fibre coordinates. -/
+at level `j` with fibre coordinates, unless `(K, v)` has a separating flow. -/
 def ModelOfVisible : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), StateFrame k p v t s → s ≤ j →
@@ -253,7 +253,7 @@ def ModelOfVisible : Prop :=
       (∀ g, w (η g) = v g) → ∀ (Y : LevelData p w η t (j + 1) hj .flat)
         (F : OrthonormalFlagFrame Y.T.toTangentSetting),
         Y.T.toTangentSetting.OrthonormalPreserved → F.IsWound →
-        ∀ L : LineFlow Y, L.IsVisible → ExistsPowerSeriesModel k p v t j
+        ∀ L : LineFlow Y, L.IsVisible → HasSeparatingFlow k v ∨ ExistsPowerSeriesModel k p v t j
 
 /-- **(Inv) Flows that are not visible.** A line flow that is not visible and a wound
 orthonormal flag frame give a separating flow. -/
@@ -266,26 +266,29 @@ def FlowOfInvisible : Prop :=
         Y.T.toTangentSetting.OrthonormalPreserved → F.IsWound →
         ∀ L : LineFlow Y, ¬ L.IsVisible → HasSeparatingFlow k v
 
-/-- **Fibre systems** (part of (Vis) and (Inv)). Every line flow has a fibre system. -/
+/-- **Fibre systems** (part of (Vis) and (Inv)). Every line flow has a fibre system, unless
+`(K, v)` has a separating flow. -/
 def ExistsFibreSystem : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), StateFrame k p v t s → s ≤ j →
     ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
       (∀ g, w (η g) = v g) → ∀ Y : LevelData p w η t (j + 1) hj .flat,
-        Y.T.toTangentSetting.OrthonormalPreserved → ∀ L : LineFlow Y, Nonempty (FibreSystem L)
+        Y.T.toTangentSetting.OrthonormalPreserved → ∀ L : LineFlow Y,
+          HasSeparatingFlow k v ∨ Nonempty (FibreSystem L)
 
 /-- **A model from a visible flow** (part of (Vis)). A visible line flow gives a power series
-model at level `j` over `η`. -/
+model at level `j` over `η`, unless `(K, v)` has a separating flow. -/
 def ModelOfVisibleFlow : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), StateFrame k p v t s → s ≤ j →
     ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
       (∀ g, w (η g) = v g) → ∀ Y : LevelData p w η t (j + 1) hj .flat,
         Y.T.toTangentSetting.OrthonormalPreserved → ∀ L : LineFlow Y, L.IsVisible →
-        Nonempty (PowerSeriesModel p w η t j)
+        HasSeparatingFlow k v ∨ Nonempty (PowerSeriesModel p w η t j)
 
 /-- **Fibre coordinates from a wound frame** (part of (Vis)). A wound orthonormal flag frame, start
-data and a fibre system turn a model at level `j` over `η` into one with fibre coordinates. -/
+data and a fibre system turn a model at level `j` over `η` into one with fibre coordinates, unless
+`(K, v)` has a separating flow. -/
 def FibreCoordinatesOfWound : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), StateFrame k p v t s → s ≤ j →
@@ -294,7 +297,7 @@ def FibreCoordinatesOfWound : Prop :=
         (F : OrthonormalFlagFrame Y.T.toTangentSetting),
         Y.T.toTangentSetting.OrthonormalPreserved → F.IsWound →
         ∀ (L : LineFlow Y), StartData L → FibreSystem L → PowerSeriesModel p w η t j →
-          ∃ S : PowerSeriesModel p w η t j, S.HasFibreCoordinates
+          HasSeparatingFlow k v ∨ ∃ S : PowerSeriesModel p w η t j, S.HasFibreCoordinates
 
 /-- **Start data** (part of (Vis) and (Inv)). Every line flow has start data. -/
 def ExistsStartData : Prop :=
@@ -304,7 +307,7 @@ def ExistsStartData : Prop :=
       (∀ g, w (η g) = v g) → ∀ Y : LevelData p w η t (j + 1) hj .flat,
         Y.T.toTangentSetting.OrthonormalPreserved → ∀ L : LineFlow Y, Nonempty (StartData L)
 
-/-- **A curve from a flow that is not visible** (part of (Inv)); an **open hypothesis** of the proof of Statement F. A line flow that is not visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve setting of `(K, v)` with a restricted series lift that is not uniformly small, and whose arc is moved by less than `1` by every isometry fixing `η(K)`.
+/-- **A curve from a flow that is not visible** (part of (Inv)); an **open hypothesis** of the proof of Statement F. A line flow that is not visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve setting of `(K, v)` with a restricted series lift that is not uniformly small, and whose arc is moved by less than `1` by every isometry fixing `η(K)`, unless `(K, v)` has a separating flow.
 
 This statement is not proved. At a wound frame the line flow gives only a formal one-parameter group, while a lift of an additive action on the residue ring needs a polynomial one, so no derivation can be built on the level's own ring. The known route goes through start data. It builds a formal flow in one more variable, passes to the subring of its constants with re-embedded constants, and unwinds the formal group by additive polynomials to reach a frame that is not wound. That route rests on the overconvergence input `ArcOverconvergent`, and it is long and uncertain. It is not formalized.
 
@@ -317,7 +320,7 @@ def CurveOfInvisible [Fact p.Prime] : Prop :=
         (F : OrthonormalFlagFrame Y.T.toTangentSetting),
         Y.T.toTangentSetting.OrthonormalPreserved → F.IsWound →
         ∀ L : LineFlow Y, ¬ L.IsVisible → StartData L → FibreSystem L →
-          ∃ (S : Arc.CurveSetting k p v) (φ₀ : S.A →+* PowerSeries S.P)
+          HasSeparatingFlow k v ∨ ∃ (S : Arc.CurveSetting k p v) (φ₀ : S.A →+* PowerSeries S.P)
             (hφ₀ : Arc.IsRestrictedSeriesLift S.w S.K' S.N S.A S.D φ₀),
             S.LiftNotUniformlySmall φ₀ ∧ S.LiftArcMovedLe hφ₀
 
@@ -354,18 +357,21 @@ theorem woundDichotomy_of_split (hLF : ExistsLineFlow k p) (hVis : ModelOfVisibl
   intro _ K _ _ _ v n t s j hj hs hsj P _ _ _ w η hη Y F hO hW
   obtain ⟨L⟩ := hLF K v t s j hj hs hsj P w η hη Y hO
   by_cases hL : L.IsVisible
-  · exact Or.inr (hVis K v t s j hj hs hsj P w η hη Y F hO hW L hL)
+  · exact hVis K v t s j hj hs hsj P w η hη Y F hO hW L hL
   · exact Or.inl (hInv K v t s j hj hs hsj P w η hη Y F hO hW L hL)
 
 /-- **(Vis) from its parts.** -/
 theorem modelOfVisible_of_split (hM : ModelOfVisibleFlow k p) (hZ : ExistsStartData k p)
     (hFS : ExistsFibreSystem k p) (hFC : FibreCoordinatesOfWound k p) : ModelOfVisible k p := by
   intro _ K _ _ _ v n t s j hj hs hsj P _ _ _ w η hη Y F hO hW L hL
-  obtain ⟨S₁⟩ := hM K v t s j hj hs hsj P w η hη Y hO L hL
+  obtain hf | ⟨⟨S₁⟩⟩ := hM K v t s j hj hs hsj P w η hη Y hO L hL
+  · exact Or.inl hf
   obtain ⟨Z⟩ := hZ K v t s j hj hs hsj P w η hη Y hO L
-  obtain ⟨Φ⟩ := hFS K v t s j hj hs hsj P w η hη Y hO L
-  obtain ⟨S, hS⟩ := hFC K v t s j hj hs hsj P w η hη Y F hO hW L Z Φ S₁
-  exact ⟨P, inferInstance, inferInstance, w, η, Y.T.isLarge, hη, S, hS⟩
+  obtain hf | ⟨⟨Φ⟩⟩ := hFS K v t s j hj hs hsj P w η hη Y hO L
+  · exact Or.inl hf
+  obtain hf | ⟨S, hS⟩ := hFC K v t s j hj hs hsj P w η hη Y F hO hW L Z Φ S₁
+  · exact Or.inl hf
+  exact Or.inr ⟨P, inferInstance, inferInstance, w, η, Y.T.isLarge, hη, S, hS⟩
 
 /-- In characteristic `p`, with a field of exponential characteristic `p`, `p` is prime. -/
 theorem prime_of_charP_expChar (K P : Type*) [Field K] [CharP K p] [Field P] [ExpChar P p] :
@@ -383,8 +389,11 @@ theorem flowOfInvisible_of_split (hZ : ExistsStartData k p) (hFS : ExistsFibreSy
   intro _ K _ _ _ v n t s j hj hs hsj P _ _ _ w η hη Y F hO hW L hL
   have : Fact p.Prime := ⟨prime_of_charP_expChar K P⟩
   obtain ⟨Z⟩ := hZ K v t s j hj hs hsj P w η hη Y hO L
-  obtain ⟨Φ⟩ := hFS K v t s j hj hs hsj P w η hη Y hO L
-  obtain ⟨S, φ₀, hφ₀, hnu, hmv⟩ := hC inferInstance K v t s j hj hs hsj P w η hη Y F hO hW L hL Z Φ
+  obtain hf | ⟨⟨Φ⟩⟩ := hFS K v t s j hj hs hsj P w η hη Y hO L
+  · exact hf
+  obtain hf | ⟨S, φ₀, hφ₀, hnu, hmv⟩ :=
+    hC inferInstance K v t s j hj hs hsj P w η hη Y F hO hW L hL Z Φ
+  · exact hf
   have : Algebra.EssFiniteType k K := IntermediateField.fg_top_iff.mp hs.isFunctionField
   exact Arc.hasSeparatingFlow_of_curveSetting hs.isThick S hφ₀ hnu hmv
 
@@ -394,7 +403,8 @@ theorem flowOfInvisible_of_top (hZ : ExistsStartData k p) (hFS : ExistsFibreSyst
     (hT : FlowOfInvisibleAtTop k p) (hB : FlowOfInvisibleBelowTop k p) : FlowOfInvisible k p := by
   intro _ K _ _ _ v n t s j hj hs hsj P _ _ _ w η hη Y F hO hW L hL
   obtain ⟨Z⟩ := hZ K v t s j hj hs hsj P w η hη Y hO L
-  obtain ⟨Φ⟩ := hFS K v t s j hj hs hsj P w η hη Y hO L
+  obtain hf | ⟨⟨Φ⟩⟩ := hFS K v t s j hj hs hsj P w η hη Y hO L
+  · exact hf
   rcases hj.eq_or_lt with h | h
   · exact hT K v t s j hj h.symm hs hsj P w η hη Y F hO hW L hL Z Φ
   · exact hB K v t s j hj h hs hsj P w η hη Y F hO hW L hL Z Φ
@@ -405,7 +415,9 @@ theorem flowOfInvisibleBelowTop_of_curve (hC : ∀ _ : Fact p.Prime, CurveOfInvi
     FlowOfInvisibleBelowTop k p := by
   intro _ K _ _ _ v n t s j hj _ hs hsj P _ _ _ w η hη Y F hO hW L hL Z Φ
   have : Fact p.Prime := ⟨prime_of_charP_expChar K P⟩
-  obtain ⟨S, φ₀, hφ₀, hnu, hmv⟩ := hC inferInstance K v t s j hj hs hsj P w η hη Y F hO hW L hL Z Φ
+  obtain hf | ⟨S, φ₀, hφ₀, hnu, hmv⟩ :=
+    hC inferInstance K v t s j hj hs hsj P w η hη Y F hO hW L hL Z Φ
+  · exact hf
   have : Algebra.EssFiniteType k K := IntermediateField.fg_top_iff.mp hs.isFunctionField
   exact Arc.hasSeparatingFlow_of_curveSetting hs.isThick S hφ₀ hnu hmv
 

@@ -21,7 +21,7 @@ This file collects the definitions that several parts of the proof of Statement 
 
 ## The choices
 
-The largeness of the model is not defined again: it is `Charts.IsLarge k κ` together with `CompleteSpace (HahnSeries ℝ κ)`. The group law of an isometric family is our `Charts.HasGroupLaw` applied to `g`, and its torus condition is our `Charts.IsTorusFlow`. The automorphism of an isometric family is a ring automorphism with a field saying that it fixes `k`, so that `Φ.g f` is the plain application to `f ∈ Ω`; `IsometricFamily.toAlgEquiv` gives the `k`-algebra automorphism.
+The largeness of the model is not defined again: it is `Charts.IsLarge k κ`. The completeness of `Ω` is not an assumption: `Ω` is spherically complete by `Charts.isSphericallyComplete_absVal`. The group law of an isometric family is our `Charts.HasGroupLaw` applied to `g`, and its torus condition is our `Charts.IsTorusFlow`. The automorphism of an isometric family is a ring automorphism with a field saying that it fixes `k`, so that `Φ.g f` is the plain application to `f ∈ Ω`; `IsometricFamily.toAlgEquiv` gives the `k`-algebra automorphism.
 -/
 
 open NNReal Polynomial
