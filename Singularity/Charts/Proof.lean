@@ -21,6 +21,7 @@ import Singularity.Charts.Proof.MvPushHensel
 import Singularity.Charts.Proof.MvPushFlow
 import Singularity.Charts.Proof.BallPushProduct
 import Singularity.Charts.Proof.BallPush
+import Singularity.Charts.Proof.BallPushValuation
 import Singularity.Charts.Proof.BallLawCoeff
 import Singularity.Charts.Proof.BallLawFamily
 import Singularity.Charts.Proof.BallRecentre
@@ -283,6 +284,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.MvPushHensel`: the push along a coordinate ball keeps the henselization (device A tuple, item T4). For an étale coordinate model `(ξ, θ, P)` of `L` with `k[ξ, θ]` in the subalgebra of the push, the push moves `ξ_i` to `ξ_i + λ_i X_i`, the Hensel property carries `θ` and `Q_X(θ)` across, and `L(X)` and `Q_X(L)(X)` have the same henselization.
 * `Singularity.Charts.Proof.MvPushFlow`: the flow of the push along a coordinate ball (device A tuple, item T4). For a Gauss tuple `(X, a)` over `L`, there is an isometric automorphism of `Ω` fixing `k` that agrees with the push `Q_X` on `L`, fixes `X` and is a generic flow over `(L(X), a)`; the henselizations of `L(X)` and of `Q_X(L)(X)` agree.
 * `Singularity.Charts.Proof.BallPushProduct`: products of pushes along a ball. The push along a ball is multiplicative, and it extends to the fractions of `L` whose denominators a power of `h` clears; the push of `h^n c` is `Q(h)^n` times the push of the fraction `c`.
+* `Singularity.Charts.Proof.BallPushValuation`: the push along a ball is injective. At a base that may have a kernel, the push of a coordinate is `π(ξ_i) + π(λ_i) X_i`; when the coordinates lie in `R`, the monomial ones are not in the kernel of the base and `L` is algebraic over `k(ξ)`, the push is injective and extends to `L`, and `|Q f| = |π f|` for every factor `f` of `h` when `m < |π h|^2`.
 * `Singularity.Charts.Proof.BallLawCoeff`: the coefficients of the law of a ball. The law is a polynomial with integer coefficients and no constant term, so the coefficients of a series at the law are finite integer combinations of its coefficients, and the coefficients of `q(f)` for `f ∈ R` are fractions whose denominators a power of `h` clears.
 * `Singularity.Charts.Proof.BallLawFamily`: the family of the push of a push. One small family on triples of multi-indices, built from the integer coefficients of the powers of the law, sums along one index to the terms of the push at the law and along the other to the terms of the push of the push.
 * `Singularity.Charts.Proof.BallRecentre`: the push of a push. On a separable chart, the push of the push `Q` of `π` along a coordinate ball at `X`, taken at `X′`, is the push of `π` at the law `X_i + X′_i + [ε_i] X_i X′_i`, when `|π| ≤ 1`, the tuples are small and `Q(h) ≠ 0`.
