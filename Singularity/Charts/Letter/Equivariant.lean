@@ -7,6 +7,7 @@ import Singularity.Charts.Letter.Equivariant.Compose
 import Singularity.Charts.Letter.Equivariant.Family
 import Singularity.Charts.Letter.Equivariant.NearLipschitz
 import Singularity.Charts.Letter.Equivariant.Points
+import Singularity.Charts.Letter.Equivariant.Realise
 import Singularity.Charts.Letter.Equivariant.SimpleRoot
 import Singularity.Charts.Letter.Equivariant.SimpleUnitRoot
 
@@ -27,6 +28,9 @@ families over a subfield of `Ω` finitely generated over `k`.
   near-Lipschitz.
 * `Singularity.Charts.Letter.Equivariant.Points`: the attached move system at points: graded data,
   index-preserving moves, and the inputs of `NonemptyRhoOfAdditive` from additive action data.
+* `Singularity.Charts.Letter.Equivariant.Realise`: an element multiplied by a parameter by every
+  isometric family is semi-invariant for their Gauss families, and additive action data realise the
+  moves of the Gauss family.
 * `Singularity.Charts.Letter.Equivariant.SimpleRoot`: an element of `F(Z)` in the closed unit ball,
   for a simple root `Z` of a unit-ball polynomial, as a quotient of two unit-ball polynomials in `Z`.
 * `Singularity.Charts.Letter.Equivariant.SimpleUnitRoot`: a simple unit root `Z` with `|Z + 1| < 1`
