@@ -1263,6 +1263,90 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F20 of the plan for the proof of Statement F. Part 3: a derivation f over eta that kills p-th powers satisfies f(h) = sum_i D_i(h) f(y_i), where D_i(h) is the coefficient of X_i in Phi(h) and Phi(y_i) agrees with X_i in the box p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.WeightLE
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), an element y of the monoid algebra P[F] has weight at most C when every term y_h [h] has |y_h| |eta(h)| at most C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.WeightLE.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), a weight bound passes to any larger bound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.weightLE_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), a single term a [h] has weight at most C when |a| |eta(h)| is at most C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.weightLE_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), the unit of the monoid algebra has weight at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.WeightLE.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), a sum of two elements of weight at most C has weight at most C, since the absolute value is non-archimedean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.WeightLE.sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), a finite sum of elements of weight at most C has weight at most C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.weightLE_sum_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), a sum of terms a_s [h_s] with |a_s| |eta(h_s)| at most C has weight at most C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.WeightLE.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), weights multiply: the product of elements of weights at most C and D has weight at most C D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.WeightLE.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), the e-th power of an element of weight at most C has weight at most C^e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.WeightLE.prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), a finite product of elements of weights at most C_i has weight at most the product of the C_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.linExt_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), the extension of Phi to the monoid algebra sends y to the sum of y_h Phi(h). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.valuation_coeff_linExt_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), every coefficient of Phi(y) has absolute value at most the weight of y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.exists_weightLE_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-1, tensor norm), for c > 1 every monomial X^J agrees in the box p^N with Phi(y) for some y in the monoid algebra of weight at most c^|J|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.valuation_det_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), a determinant with entries of absolute value at most 1 has absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.valuation_adjugate_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), the adjugate of a matrix with entries of absolute value at most 1 has entries of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.valuation_det_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), Cramer bound: if M has entries at most 1 and every entry of the row vector Z M is at most B, then |det M| |Z_J| is at most B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.exists_one_le_pow_mul_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), selection of rows: if the unit vectors are combinations of vectors u_t with coefficients at most C, some choice of rows has 1 at most C^|beta| |det|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.exists_det_ne_zero_valuation_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), some choice of rows u_(f J) is independent and every Z_J is at most C^|beta| times the largest entry of the combination of the rows with coefficients Z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.boxExp_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), distinct exponents in a box give distinct monomials. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.mul_coeff_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), eta(h) times coeff_u Phi(h) / eta(h) is coeff_u Phi(h), also when eta(h) is 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.IsVirtualCoordinates.exists_boxOrthogonal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41 (TN-2, tensor norm), for c0 > 1 there are g_J in F with eta(g_J) nonzero, one for each exponent J in the box p^D, such that |Z_J| |eta(g_J)| is at most c0 times the largest |sum_J Z_J coeff_I Phi(g_J)| over I in the box. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Model.coeff_subst_base
       kind: theorem
       status: proved
@@ -8384,6 +8468,26 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: the Gauss norm with positive radii vanishes only at the zero polynomial.'
+    - name: Singularity.Charts.IsNearOne
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). An element z of the Hahn field is near 1 when |z - 1| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNearOne.absVal_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). An element near 1 has absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNearOne.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). The product of two elements near 1 is near 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNearSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). An element t is near a subring S when |t| <= 1 and |t - s| < 1 for some s in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsNearSubring.div
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). If S contains the inverses of its elements of absolute value 1, then the quotient x / y of two elements near S, with |y| = 1, is near S. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.algebraicIndependent
       kind: lemma
       status: proved
@@ -9836,6 +9940,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, item B4.4, inputs of the action lift). When a Henselian point action keeps the graded data and acts on some nonzero g as P g times P c plus a Henselian function with residue 0, then |c - 1| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.orderGroup
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). The orders of the non-zero elements of a subfield L of the Hahn field form an additive subgroup of the reals, the value group of L in additive form. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ratRank_le_one_of_isAddCyclic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). If the orders of L form a cyclic group, then L has rational rank at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.dense_orderGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). For a subfield L of rational rank at least 2 the orders of the non-zero elements of L are dense in the reals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_mem_absVal_between
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). For a subfield L of rational rank at least 2 and radii x < y there is an element r of L with x < |r| < y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ExistsValueBetween
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). Dense values under the standing hypotheses: a function field K of rational rank at least 2 has, between any two radii x < y <= 1, the absolute value of an element of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.existsValueBetween
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). Dense values hold, from exists_mem_absVal_between. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
@@ -31770,6 +31898,18 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Corollary 1.2.7 of the handbook. The quotient of a regular local ring by the first i elements of a regular system of parameters is regular of dimension d - i.'
+    - name: Singularity.Algebra.isRegularLocalRing_quotient_span_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item R1 B1, coordinate ideals). Volume 1, Corollary 1.2.7 of the handbook for any set J of the parameters in place of the first i: the quotient of a regular local ring of dimension n by the elements of a regular system of parameters indexed by J is regular of dimension n - |J|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.isPrime_span_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item R1 B1, coordinate ideals). Volume 1, Corollary 1.2.7 of the handbook: the ideal of a regular local ring generated by the elements of a regular system of parameters indexed by a set J is prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.notMem_span_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item R1 B1, coordinate ideals). Volume 1, Corollary 1.2.7 of the handbook: the ideal of a regular local ring generated by the elements of a regular system of parameters indexed by a set J contains no parameter with index outside J. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.exists_finset_maximalIdeal_eq_sup_span
       kind: theorem
       status: proved
@@ -84534,6 +84674,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(a) of the handbook: the coordinates z, y of a regular local chart are r + c distinct elements of its ring. Used by Theorem 13.1.11.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.coe_coords
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item R1 B1, coordinate ideals). Volume 10, Lemma 13.1.8(a) of the handbook: the coordinates of a regular local chart, as elements of its ring, are z and y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.ringKrullDim_ring_eq_card
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item R1 B1, coordinate ideals). Volume 10, Lemma 13.1.8(a) of the handbook: the ring of a regular local chart has dimension r + c, the number of its coordinates z, y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.isPrime_span_coords
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item R1 B1, coordinate ideals). Statement C, coordinate ideals: for a set J of the coordinates z, y of a regular local chart, the ideal of its ring R generated by the coordinates in J is prime. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.coords_notMem_span_coords
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item R1 B1, coordinate ideals). Statement C, coordinate ideals: the ideal of R generated by the coordinates in J contains no coordinate outside J. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.mem_span_coords_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item R1 B1, coordinate ideals). Statement C, coordinate ideals: an element of R lies in the ideal generated by the coordinates in J exactly when it is a combination of them with coefficients in R, in the form InSpanIn. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.IsRegularLocalChart.coord_mem
       kind: theorem
       status: proved
@@ -101274,6 +101434,134 @@ status:
       kind: definition
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the degree of a character, the largest index of a coefficient over all coordinates, `characterDegree` in Singularity/Charts/Letter/Additive/Defs.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the coefficient list of the composite of two p-polynomials with lists `a` and `b`: the sum of the `aᵢ bⱼ ^ p ^ i X ^ (i + j)`. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyToPolyAddHom
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the polynomial of a coefficient list, as an additive map. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyToPolyAddHom_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the additive map `additivePolyToPolyAddHom` evaluates. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyToPoly_monomial
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the polynomial of the coefficient list `c X ^ n` is `c X ^ p ^ n`. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyToPoly_comp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): substituting `P` into the polynomial of `a` gives the sum of the `aᵢ P ^ p ^ i`. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp_zero_left
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): composing the zero list with any list gives zero. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp_zero_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): composing any list with the zero list gives zero. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyToPoly_injective
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): for `p` prime, a coefficient list is determined by its polynomial. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyToPoly_additiveComp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the polynomial of the composite list is the composite of the two polynomials. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyEval_additiveComp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the value of the composite list is the composite of the values. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp_assoc
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, composition of coefficient lists is associative. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp_add_left
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, composition of coefficient lists is additive on the left. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyToPoly_comp_add
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, substitution into the polynomial of a coefficient list is additive. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp_add_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, composition of coefficient lists is additive on the right. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.leadingCoeff_additiveComp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the leading coefficient of the composite of `a` and `b` is that of `a` times that of `b` to the power `p ^ deg a`. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the composite of two nonzero lists is nonzero. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.natDegree_additiveComp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the composite of two nonzero lists has degree the sum of their degrees. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.natDegree_additiveComp_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the composite of two lists has degree at most the sum of their degrees. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_zero_left
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the zero character vanishes. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_add_left
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the value of a character is additive in the character. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_smul_left
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the value of a character is homogeneous in the character. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_single_left
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the character with one nonzero coordinate `a` at `i` takes the value of `a` at the coordinate `i`. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_map
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a ring homomorphism applied to the character and the point is applied to the value. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterDegree_C
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a character with constant coordinates has degree zero. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_zero_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): for `p` prime, every character vanishes at zero. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_single_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): for `p` prime, a character at the vector with one nonzero coordinate `t` at `i` is its `i`-th coordinate at `t`. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_add_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, a character is additive in the point. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterAddHom
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, a character as an additive map. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterAddHom_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the additive map `characterAddHom` evaluates. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_neg_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, a character commutes with negation. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_sub_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, a character respects differences of points. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_additiveComp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, composing every coordinate of a character with `a` composes its value with `a`. In Singularity/Charts/Letter/Additive/Composition.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.CoeffsMem
       kind: definition
       status: proved
@@ -101458,6 +101746,30 @@ status:
       kind: statement
       status: open
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, proved in a later file of the block, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean.'
+    - name: Singularity.Charts.Letter.finite_support_coeff
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a vector `ι → κ[X]` of polynomials with finitely many indices has finitely many nonzero coefficients. In Singularity/Charts/Letter/Additive/Invariant.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.le_span_of_forall_map_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a `κ`-submodule of vectors `ι → κ[X]` that a group of automorphisms of `κ` over `L` maps into itself, acting on the coefficients, is spanned by its members with coefficients fixed by the group. In Singularity/Charts/Letter/Additive/Invariant.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eq_span_coeffsMem_of_isFlat
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): when `κ` is algebraically closed over `L`, a `κ`-submodule of vectors `ι → κ[X]` that the automorphisms fixing a flat `B` map into itself is spanned by its members with coefficients in `B`. In Singularity/Charts/Letter/Additive/Invariant.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_ne_zero_coeffsMem_of_isFlat
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): when `κ` is algebraically closed over `L`, a nonzero `κ`-submodule of vectors `ι → κ[X]` that the automorphisms fixing a flat `B` map into itself has a nonzero member with coefficients in `B`. In Singularity/Charts/Letter/Additive/Invariant.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eq_span_pow_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): when `κ` is algebraically closed over `L` of exponential characteristic `p`, a `κ`-submodule of vectors `ι → κ[X]` that the automorphisms fixing a set `S` map into itself is spanned by its members whose coefficients have a `p ^ n`-th power in the field generated by `S`. In Singularity/Charts/Letter/Additive/Invariant.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_ne_zero_pow_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): when `κ` is algebraically closed over `L` of exponential characteristic `p`, a nonzero such submodule for a set `S` has a nonzero member whose coefficients have a `p ^ n`-th power in the field generated by `S`. In Singularity/Charts/Letter/Additive/Invariant.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.exists_algEquiv_closure_apply_ne
       kind: theorem
       status: proved
@@ -101694,6 +102006,18 @@ status:
       kind: definition
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.0, Henselian point actions, Singularity/Charts/Letter/PointAction.lean). A Henselian point action is θ-Lipschitz: θ-close points relative to |P f| and θ-close parameters in the closed unit polydisc give θ-close values relative to |P f|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLetterOfFamily
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, additive action data, Singularity/Charts/Letter/ActionData.lean). A one-parameter Henselian point action is a letter of an isometric family along an axis j: the family is graded trivial on K, the action keeps the graded data, and at each point over k the move by a tuple that agrees with a off j, in the direction of the family, is the action at its j-th entry. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AdditiveActionData
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, additive action data, Singularity/Charts/Letter/ActionData.lean). Additive action data of an isometric family at an axis: two inverse one-parameter Henselian point actions that realize the moves in the two directions at points over k, keep the graded data, are additive up to nearness on the closed unit disc, and move the inclusion of K by a at the axis to a point not near it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AdditiveActionData.isLetterOfFamily
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.0, additive action data, Singularity/Charts/Letter/ActionData.lean). The first action of additive action data of a graded-trivial isometric family at an axis is a letter of the family along that axis. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.identityComponent_le
       kind: theorem
       status: proved
@@ -114818,6 +115142,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (9b-1c). The ray criterion: when the coordinates of a chart are monomials in the coordinates of a second chart whose ring contains the first ring, an element of the first ring is divisible by the n-th power of the j-th coordinate of the second chart exactly when its monomial order for the j-th column of the exponent matrix is at least n. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.isRegularLocalRing_centerRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18a). The ring of a regular local chart of a valued field is a regular local ring, since its maximal ideal is generated by the monomial and non-monomial coordinates and their number is its dimension. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.exists_flow_z_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18a). A flow whose coefficients keep the ring of a regular local chart, and which maps a nonzero element divisible by the product of the monomial coordinates to a multiple of itself by a series over the ring, maps each monomial coordinate to a multiple of itself by a series over the ring with constant term one. The ideal of each monomial coordinate is a minimal prime over the ideal of the element, hence invariant. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.IsRegularLocalChart.exists_flow_eq_mul_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18a). Under the same hypotheses, the flow maps every monomial of the chart to a multiple of itself by a series over the ring with constant term one. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
       kind: theorem
       status: proved
@@ -115554,6 +115890,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (points fixed by the Gauss points, for the Gauss extension of a point to a cube frame): on the preimage of an affine open set U, the germ of a section of a cube frame is a sum of b_d t^d with b_d pulled back from U and distinct exponents d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.normLE_coeff_flow_of_flowGaussLink_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by a flow is fixed by the extended flow): at a point w that is its own Gauss point along theta_i, the germ of a section b has |theta_(i,n)(b)|_w <= |b|_w / Lambda_i^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.flow_castAdd_coordFn
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by a flow is fixed by the extended flow): the flow of a cube frame that extends the flow theta_i of the base fixes the coordinates t_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.flow_castAdd_germMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by a flow is fixed by the extended flow): the flow of a cube frame that extends theta_i fixes the monomials t^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coeff_flow_castAdd_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by a flow is fixed by the extended flow): the coefficient of degree n of the extended flow on a sum of a_d t^d is the sum of theta_(i,n)(a_d) t^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.flowGaussLink_eq_of_liesOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by a flow is fixed by the extended flow): a point of the link of a cube frame that is graded in the monomials t^d and lies over a point fixed by theta_i is fixed by the extended flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.flowGaussLink_gaussExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the Gauss extension of a point fixed by a flow is fixed by the extended flow): the Gauss extension of a point fixed by theta_i is fixed by the extended flow; no tower of one variable extensions is needed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.gaussExt
       kind: definition
       status: proved
@@ -118051,6 +118411,38 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Θ3 as a statement: start data and a normal action give, for some block constants α, a chart tower on (a, α) of radius ρ with ρ r(F) < 1, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hensRing
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii c). The ring Hens(K(a)) of a datum, the subring generated by the henselization of K(a), on which the push point is defined. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ThetaPush
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii c). Push data over a chart tower of a datum: a new Gauss variable u of radius r, a push parameter s′, new coordinates c, a push point Q on Hens(K(a)), the later flows with the indices of the transported letters, the coordinate flows and the torus flow of u, a later model and a later finite set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.Qf
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii c). The push point Q as a function on the Hahn field, zero off Hens(K(a)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.later
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii c). The later datum X′ of a push: K₀′ = Q(K₀), T′ = (Q(T), u), a′ = (a, c), the later flows, and no translations. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.later_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii c). The field of the later datum X′ is Q(K)(u). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.IsThetaPush
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii c). Lemmas L3 and L4 for a push: Q is the chart tower at s′ / u and fixes a; (u, s′, c) is Gauss over K(a) with radii (r, 1, ..., 1), 0 < r < 1 < ρ r and -log r outside the divisible hull of the value group of K; u is Gauss over Q(K)(a′) with its torus flow; the letters are transported; the coordinate flows move c; X′ is a flat datum of smaller corank; and the model and the finite set are carried along. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ThetaPushStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii c). Θ4 as a statement: every chart tower of start data with T.ρ r(F) < 1 gives a push, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.StartFamilyBallMoves
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item Θ0-ii c). Θ6 as a statement: on every finite set of non-zero elements of the chart ring of the start flow there are 1 < ρ_S ≤ T.ρ and ϑ_S < 1 such that the chart tower along its first coordinate at σ is the realization of the start flow at σ u₀ up to ϑ_S, for |σ| ≤ ρ_S. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.outerTuple
       kind: definition
       status: proved
@@ -118531,6 +118923,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item P4 of block B2, route R1). Finitely many Henselian functions have representations over one common Hensel system. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_algHom_extend_of_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Let A be an affine model of L and P a k-algebra map from L to Ω. A k-algebra map φ from R_A to Ω with |φ b - P b| ≤ θ |P b| on R_A, for some θ < 1, extends to a k-algebra map ϑ from L to Ω with |ϑ f - P f| ≤ θ |P f| on L. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.PresentedSystem
       kind: structure
       status: proved
@@ -119899,6 +120295,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ2e, e-2a1). The join of any family of connected subgroups is connected and equals the join of a finite subfamily. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.commutator_eq_iSup_closure_range
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-1): the commutator subgroup of H and K is the join, over b in K, of the subgroup generated by the commutators of the elements of H with b, `commutator_eq_iSup_closure_range` in Singularity/Algebra/Dimension/CommutatorConnected.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.mul_inv_pow_mul_inv_mem_commutator
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-1): for y, z in H, the p-th power of y z⁻¹ and y^p (z^p)⁻¹ differ by an element of the commutator subgroup of H with itself, `mul_inv_pow_mul_inv_mem_commutator` in Singularity/Algebra/Dimension/CommutatorConnected.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.smul_commutatorElement_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-1): an element fixing the least support of b commutes with taking the commutator with b, `smul_commutatorElement_right` in Singularity/Algebra/Dimension/CommutatorConnected.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.relRank_mul_of_leastSupport_subset
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-1): left multiplication by an element supported in the closure of B keeps the relative rank over B, `relRank_mul_of_leastSupport_subset` in Singularity/Algebra/Dimension/CommutatorConnected.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.isGenericOver_of_relRank_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-1): an element of the orbit subgroup over A that is generic over a larger flat is generic over every flat in between, `isGenericOver_of_relRank_eq` in Singularity/Algebra/Dimension/CommutatorConnected.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.isConnectedSubgroup_closure_commutator_right
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-1): for a connected subgroup H and any b, the subgroup generated by the commutators of the elements of H with b is connected, `isConnectedSubgroup_closure_commutator_right` in Singularity/Algebra/Dimension/CommutatorConnected.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.isConnectedSubgroup_commutator
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-1): for a connected subgroup H and every subgroup K, the commutator subgroup of H and K is connected, `isConnectedSubgroup_commutator` in Singularity/Algebra/Dimension/CommutatorConnected.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.exists_finite_commutator_eq_closure
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-1): for a connected subgroup H and every subgroup K, the commutator subgroup of H and K is generated by the commutators of the elements of H with a finite subset of K, `exists_finite_commutator_eq_closure` in Singularity/Algebra/Dimension/CommutatorConnected.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.isConnectedSubgroup_closure_pow_sup_commutator
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-1): for a connected subgroup H and every p, the join of the subgroup generated by the p-th powers of elements of H with the commutator subgroup of H is connected, `isConnectedSubgroup_closure_pow_sup_commutator` in Singularity/Algebra/Dimension/CommutatorConnected.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.isNilpotent_sub_one_of_pow_eq_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-2): if p is prime, p^m = 0 in a ring and b^(p^m) = 1, then b - 1 is nilpotent, `isNilpotent_sub_one_of_pow_eq_one` in Singularity/Algebra/Dimension/NilpotentExponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.eq_top_of_sup_range_eq_top
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-2): if a nilpotent endomorphism T of an abelian group maps a subgroup W into itself and W together with the range of T is everything, then W is everything, `eq_top_of_sup_range_eq_top` in Singularity/Algebra/Dimension/NilpotentExponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.eq_top_of_sup_iSup_range_eq_top
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-2): if finitely many commuting nilpotent endomorphisms of an abelian group map a subgroup W into itself and W together with their ranges is everything, then W is everything, `eq_top_of_sup_iSup_range_eq_top` in Singularity/Algebra/Dimension/NilpotentExponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.abelian_eq_bot_of_le_closure_commutator
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-2): in a group of exponent dividing p^m, an abelian normal subgroup generated by its commutators with a finite set, whose commutators centralize it, is trivial, `abelian_eq_bot_of_le_closure_commutator` in Singularity/Algebra/Dimension/NilpotentExponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.eq_bot_of_le_commutator_top_of_isSolvable
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-2): in a solvable group of exponent dividing p^m, a normal subgroup N contained in its commutator with the whole group, whose commutators with every subgroup come from finitely many elements, is trivial, `eq_bot_of_le_commutator_top_of_isSolvable` in Singularity/Algebra/Dimension/NilpotentExponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Dimension.isNilpotent_of_pow_eq_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item T-2): a connected solvable subgroup H in which h^(p^m) = 1 for every h, with p prime, is nilpotent, `isNilpotent_of_pow_eq_one` in Singularity/Algebra/Dimension/NilpotentExponent.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_henselRoot_of_etale
       kind: theorem
       status: proved
@@ -121835,6 +122291,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT, triangular witnesses: the coefficient of the normalized expansion of n and u at (beta, alpha) is n^(-1) a^(sum N_i alpha_i) times the coefficient beta of the torus expansion of the iterated coefficient of n u at alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.iterCoeff_baseBall_xA
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT: the ball of amount 1 moves only its own coordinate: the iterated coefficient of x_j along the ball of amount 1 of A is 0 at every index with a positive entry off j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.coeff_normalizedExpansion_ball
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT: if n u is a germ of x_j, the normalized expansion of n and u has coefficient n^(-1) theta_(j,1)(x_j) at the ball variable of j, and 0 at every index with a positive entry at another ball variable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.ball_witness
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT: if T is a unit at z, the germ of x_j gives a boundary monomial n and a germ u (n = x_j, u = 1 for a log ball, n = 1, u = x_j otherwise) whose normalized expansion has coefficients in the local ring, the unit T at the ball variable of j, and coefficient 0 at every index with a positive entry at another ball variable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.trdeg_le_r
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT: for an F-finite field k, the p-basis x_1, ..., x_r of the function field of A gives trdeg_k K_A at most r, since r = pdeg K_A = trdeg_k K_A + pdeg k by Theorem 3.2.4(c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.codimLEAtPoint_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, UNIT: under the chain conditions on C and for an F-finite field k, at a point z of a ball tube where the amount T of the ball is a unit, the codimension of C is 0. The ball coordinates and the cube coordinates give r + q + 1 triangular witnesses, and trdeg_k K_C = trdeg_k K_A + q + 1 is at most r + q + 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.ConeComplex.Subdivision.exists_regularSupport
       kind: theorem
       status: proved
@@ -123771,6 +124247,58 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-0): Fact 3 of the move system under StandingHypotheses_1: GradedMoveFixingFlat kappa_0 for every intermediate field kappa_0 of kappa / k, `gradedMoveFixingFlat` in Singularity/Charts/Letter/System/FlatFact.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.toIso_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the isometry of an isometric k-automorphism g acts as g, `isometricAut.toIso_apply` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.toIso_mem_kIso
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the isometry of an isometric k-automorphism is an isometry over k: its residue map fixes k, `isometricAut.toIso_mem_kIso` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.toKIso
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): an isometric k-automorphism of Omega as an isometry over k, a group hom, `isometricAut.toKIso` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.res
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the residue map of an isometric k-automorphism of Omega, a group hom to the k-automorphisms of kappa, `isometricAut.res` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.res_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the residue map of g sends c in kappa to the residue of g applied to the constant c, `isometricAut.res_apply` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.res_residue
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): on the closed unit ball, the residue map of g sends the residue of z to the residue of g z, `isometricAut.res_residue` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.ofIso
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): an isometry of Omega that fixes the image of k, as an isometric k-automorphism, `isometricAut.ofIso` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.ofIso_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the isometric k-automorphism made from an isometry g acts as g, `isometricAut.ofIso_apply` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.toIso_ofIso
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the isometry of the isometric k-automorphism made from g is g, `isometricAut.toIso_ofIso` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.algebraMap_fix_of_smul_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): an isometry that carries a point over k to a point over k fixes the image of k, `algebraMap_fix_of_smul_eq` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.ofSmulEq
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): an isometry that carries a point over k to a point over k, as an isometric k-automorphism, `isometricAut.ofSmulEq` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isometricAut.toIso_ofSmulEq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the isometry of the isometric k-automorphism made from g by ofSmulEq is g, `isometricAut.toIso_ofSmulEq` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.smulPt_ofSmulEq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, 2b-1): the isometric k-automorphism made by ofSmulEq carries the first point over k to the second, `smulPt_ofSmulEq` in Singularity/Charts/Letter/System/Transport.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.BallTube.noBall
       kind: definition
       status: proved
@@ -123827,3 +124355,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS, the ratio of a chain: for a chain of flows with constant term the identity whose iterated coefficients at nonzero indices of elements of R are images of elements of P, and g with theta_(i, m)(g) = g s, s in P for m at least 1, the iterated coefficient of g x at a nonzero index is g y with y in P, by induction on the length of the chain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.BallVisible
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS: the ball of a ball tube C is visible at z if some germ at z has a pure ball iterated coefficient at a nonzero index that is the image of a unit of the local ring at z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.exists_isGroupLawCoaction_ball
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS: if T lies in the maximal ideal at z, every ball flow of C is a coaction of X + Y + c X Y with c the image of an element of the maximal ideal: c = 0 for a translation and c = T for a log translation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.exists_iterCoeff_ball
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS: under the chain conditions on C, the ball flows have radius 1, so level 0, and every pure ball iterated coefficient of a germ at z is a germ at z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.ballVisible_of_ratio
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, VIS: under the chain conditions on C, let T lie in the maximal ideal at z, let g be a nonzero germ whose pure ball iterated coefficients are g times germs, and let f in (g) have a pure ball iterated coefficient g s at a nonzero index with s a unit. Then the ball is visible at z. Otherwise every pure ball coefficient of positive degree of a germ lies in the maximal ideal, the ratios of g lie in it by mem_of_isGroupLawCoaction, and exists_mem_iterCoeff_mul puts s in it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.exists_coeff_mem_of_ball
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, RED, the ball part: at an index with a positive ball entry, the coefficient of the normalized expansion on C of the image of a witness n, u of A lies in the maximal ideal at z, when T and the boundary lie in it. The ball brings a factor T^(E - s) and the translation of T a factor a^(N_T s), with E at least 1 the total ball exponent, s the exponent of the translation of T and N_T at least 1; the rest is integral by S2.3 on A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.old_witness
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, RED, the old witnesses on C: if T and the boundary lie in the maximal ideal at z, the image of a witness n, u of A at the image of z has a normalized expansion on C that is a unit series at z and is congruent modulo the maximal ideal to the image of the normalized expansion on A, with the variables renamed along eOld. Off the ball this is the witness map to C without its ball. Axioms: propext, Classical.choice, Quot.sound.'
