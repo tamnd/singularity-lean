@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Charts.Letter.ActionData
 import Singularity.Charts.Letter.Additive
 import Singularity.Charts.Letter.ChartShift
+import Singularity.Charts.Letter.CommMoves
 import Singularity.Charts.Letter.Defs
 import Singularity.Charts.Letter.GaussFamily
 import Singularity.Charts.Letter.Lipschitz
@@ -24,6 +25,8 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
 
 * `Singularity.Charts.Letter.Additive`: additive covers of the values of a word family, block B3.3.
 * `Singularity.Charts.Letter.ChartShift`: the chart shift that fixes an adjoined tuple, item B3.1c.
+* `Singularity.Charts.Letter.CommMoves`: the moves of an isometric family by every tuple commute
+  with a Henselian point action up to nearness.
 * `Singularity.Charts.Letter.Defs`: points of a subfield over `k`, their classes and graded
   classes, and the `k`-automorphisms of `Ω` that keep the absolute value, acting on them,
   block B3.0.
