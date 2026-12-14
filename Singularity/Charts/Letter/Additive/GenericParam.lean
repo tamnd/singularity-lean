@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Charts.Letter.Additive.CoverParam
 import Singularity.Charts.Letter.Additive.GenericRange
 import Singularity.Charts.Letter.Additive.ParamCompare
+import Singularity.Charts.Proof.Words.ShapeInstantiate
 
 /-!
 # A parametrization with an invertible top matrix at a generic double frame
@@ -42,13 +43,6 @@ universe u v w
 section Helpers
 
 variable {L : Type u} {κ : Type v} [Field L] [Field κ] [Algebra L κ] {N : ℕ}
-
-private theorem isGenericFamilyOver_comp {J J' : Type*} {B : Set κ} {α : J → Fin N → κ}
-    (hα : Words.IsGenericFamilyOver L B α) (f : J' → J) (hf : Function.Injective f) :
-    Words.IsGenericFamilyOver L B (α ∘ f) := by
-  have := Words.IsGenericTupleOver.comp hα (fun x : J' × Fin N => (f x.1, x.2))
-    fun x y e => Prod.ext (hf (Prod.ext_iff.1 e).1) (Prod.ext_iff.1 e).2
-  exact this
 
 variable {G : Type w} [Group G] [MulDistribMulAction (κ ≃ₐ[L] κ) G] {u : MvPolynomial (Fin N) L}
   {h : (Fin N → κ) → κ → G} (hinf : ¬ (AlgebraicIndependent.matroid L κ).IsRkFinite univ)
@@ -163,7 +157,7 @@ private theorem exists_param_aux {γ : Fin N → κ} {β : Fin e → Fin N → �
   · rw [hQ, natDegree_zero]
     exact Nat.zero_le _
   obtain ⟨τ, -, hτ⟩ := hγβ.exists_algEquiv_map_eq
-    (isGenericFamilyOver_comp hγβ _ (Equiv.swap 0 l.succ).injective)
+    (hγβ.comp (Equiv.swap 0 l.succ).injective)
   have hτγ : ∀ k, τ (γ k) = β l k := fun k => by simpa using hτ 0 k
   have hτl : ∀ k, τ (β l k) = γ k := fun k => by simpa using hτ l.succ k
   have hτj : ∀ j, j ≠ l → (fun k => τ (β j k)) = β j := fun j hj => funext fun k => by
@@ -234,17 +228,17 @@ theorem exists_param_det_ne_zero {α β : Fin e → Fin N → κ}
       (∀ i l, (Q i l).natDegree ≤ (P i).natDegree) ∧
       (Matrix.of fun i l => (Q i l).coeff (P i).natDegree).det ≠ 0 := by
   have hα : Words.IsGenericFamilyOver L ∅ α := by
-    have := isGenericFamilyOver_comp hαβ Sum.inl Sum.inl_injective
+    have := hαβ.comp Sum.inl_injective
     exact this
   have hβ : Words.IsGenericFamilyOver L ∅ β := by
-    have := isGenericFamilyOver_comp hαβ Sum.inr Sum.inr_injective
+    have := hαβ.comp Sum.inr_injective
     exact this
   have hc : ∀ (γ : Fin N → κ) (δ : Fin e → Fin N → κ) (x : Fin e ⊕ Fin e)
       (g : Fin e → Fin e ⊕ Fin e), Function.Injective g → x ∉ range g →
       Sum.elim α β x = γ → (∀ j, Sum.elim α β (g j) = δ j) →
       Words.IsGenericFamilyOver L ∅ (Fin.cons γ δ : Fin (e + 1) → Fin N → κ) :=
     fun γ δ x g hg hx hγ hδ => by
-      have := isGenericFamilyOver_comp hαβ (Fin.cons x g : Fin (e + 1) → Fin e ⊕ Fin e)
+      have := hαβ.comp (f := (Fin.cons x g : Fin (e + 1) → Fin e ⊕ Fin e))
         (Fin.cons_injective_iff.2 ⟨hx, hg⟩)
       convert this using 1
       funext j
