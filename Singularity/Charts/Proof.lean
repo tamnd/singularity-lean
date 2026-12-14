@@ -47,6 +47,7 @@ import Singularity.Charts.Proof.PushJacobian
 import Singularity.Charts.Proof.PushCoord
 import Singularity.Charts.Proof.PushDual
 import Singularity.Charts.Proof.PushChart
+import Singularity.Charts.Proof.PushPoint
 import Singularity.Charts.Proof.CorankDrop
 import Singularity.Charts.Proof.LMField
 import Singularity.Charts.Proof.CorankZeroTight

@@ -8772,6 +8772,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). For a regular local chart C of K, u transcendental over K with |u| < 1, and Q fixing u and keeping the closed and the open unit ball on the ring of C, the pushed chart is a regular local chart of Q(K(u)).'
+    - name: Singularity.Charts.pushInclusion
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). The inclusion of the ring of a regular local chart C of K into K(u).'
+    - name: Singularity.Charts.pushEvalParam
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). The evaluation p to p(u) of polynomials over the ring of C, into K(u).'
+    - name: Singularity.Charts.pushEvalParam_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). pushEvalParam sends a constant a to a.'
+    - name: Singularity.Charts.pushEvalParam_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). pushEvalParam sends X to u.'
+    - name: Singularity.Charts.coe_pushEvalParam
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). pushEvalParam p, read in the Hahn field, is p(u).'
+    - name: Singularity.Charts.absVal_eval₂_sub_eval₂_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). Two evaluations of a polynomial at a point of the closed unit ball are near, |p^f(x) - p^g(x)| < 1, when the coefficient maps are near on every coefficient.'
+    - name: Singularity.Charts.absVal_push_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). If C has its ring inside that of a finer chart C3 whose monomials Q keeps in absolute value, and Q keeps the closed and the open unit ball on the ring of C3, then on the ring of C, |Q f| <= 1 and |Q f| < 1 exactly when |f| < 1.'
+    - name: Singularity.Charts.exists_pushChart_point
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). A point pi of the ring of C near a k-embedding Q'' with the absolute values of Q extends to a point pi_0 of the ring of the pushed chart with pi_0(Q f) = pi f, pi_0(u) = Q''(u) and |pi_0(Q g) - Q''(g)| < 1.'
     - name: Singularity.Charts.IsGaussTuple.algebraicIndependent
       kind: lemma
       status: proved
