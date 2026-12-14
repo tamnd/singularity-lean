@@ -102,7 +102,8 @@ theorem CellData.isBoundaryGen_ratioIdeal (CD : C.CellData w Q Ξ) (cp : CD.Cell
   rw [e]
   refine IsBoundaryGen.prod _ fun o _ => ?_
   rw [pullbackIdealAt_sup]
-  exact (B.isBoundaryGen_ballDenominatorIdeal g z _).sup (B.isBoundaryGen_ballDenominatorIdeal g z _)
+  exact (B.isBoundaryGen_ballDenominatorIdeal g z _).sup
+    (B.isBoundaryGen_ballDenominatorIdeal g z _)
 
 variable {p : ℕ} [Fact p.Prime] [CharP k p] {CD : C.CellData w Q Ξ} {J₀ : A.X.IdealSheafData}
   {C' : A.CubeFrame U} {ρ' : Patching.Var → ℝ} {hρ' : ∀ v ∈ U, -v.bound ≤ ρ' v ∧ ρ' v < 0}
