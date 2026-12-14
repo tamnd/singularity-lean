@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.FractionalIdeal.Operations
 import Mathlib.RingTheory.MvPowerSeries.LexOrder
+import Mathlib.SetTheory.Cardinal.Order
 import Singularity.Frames.Hartogs.Defs
 import Singularity.Frames.NormalizedChartStableCentre
 
@@ -33,7 +34,8 @@ theorem isIntegral_of_mul_pow_mem {R : Subring K} [IsNoetherianRing R] {δ c : K
     (h : ∀ m : ℕ, δ * c ^ m ∈ R) : IsIntegral R c := by
   have : IsNoetherian R (Submodule.span R {δ⁻¹}) :=
     isNoetherian_of_fg_of_noetherian _ (Submodule.fg_span_singleton _)
-  refine isIntegral_of_submodule_noetherian (Algebra.adjoin R {c}) (isNoetherian_of_le ?_) c
+  refine isIntegral_of_submodule_noetherian (Algebra.adjoin R {c})
+    (isNoetherian_of_le (t := Submodule.span R {δ⁻¹}) ?_) c
     (Algebra.self_mem_adjoin_singleton R c)
   rw [Algebra.adjoin_eq_span, Submodule.span_le]
   rintro _ hx
@@ -49,16 +51,17 @@ theorem coeff_mem_of_mul_pow {R : Subring K} [IsNoetherianRing R]
     (hD : constantCoeff D ≠ 0) (hDG : ∀ n : ℕ, ∀ d, coeff d (D * G ^ n) ∈ R) (d : σ →₀ ℕ) :
     coeff d G ∈ R := by
   classical
-  letI : LinearOrder σ := @OrderDual.instLinearOrder σ (IsWellOrder.linearOrder WellOrderingRel)
-  haveI : WellFoundedGT σ := ⟨IsWellFounded.wf (r := @WellOrderingRel σ)⟩
+  obtain ⟨_, _⟩ := exists_wellFoundedGT σ
   have hA := mem_range_map_subtype_iff (σ := σ) R
-  have hD0 : lexOrder D = toLex 0 := by
+  have hD0 : lexOrder D = ↑(toLex (0 : σ →₀ ℕ)) := by
     have hD' : coeff 0 D ≠ 0 := by rwa [coeff_zero_eq_constantCoeff_apply]
-    obtain ⟨p, hp⟩ := exists_finsupp_eq_lexOrder_of_ne_zero (ne_of_apply_ne (coeff 0) (by
-      rwa [map_zero]))
-    have hp0 := hp ▸ lexOrder_le_of_coeff_ne_zero hD'
-    rw [hp, le_antisymm (WithTop.coe_le_coe.1 hp0) (toLex_monotone (zero_le p))]
-  suffices ∀ e : Lex (σ →₀ ℕ), coeff (ofLex e) G ∈ R from this (toLex d)
+    obtain ⟨p, hp⟩ := exists_finsupp_eq_lexOrder_of_ne_zero (φ := D) (by
+      rintro rfl
+      exact hD' (map_zero _))
+    have hp0 := lexOrder_le_of_coeff_ne_zero hD'
+    rw [hp] at hp0
+    rw [hp, le_antisymm (WithTop.coe_le_coe.1 hp0) (Finsupp.toLex_monotone (zero_le : 0 ≤ p))]
+  suffices H : ∀ e : Lex (σ →₀ ℕ), coeff (ofLex e) G ∈ R from H (toLex d)
   refine fun e => WellFoundedLT.induction (motive := fun e => coeff (ofLex e) G ∈ R) e
     fun e ih => ?_
   by_contra hc
@@ -70,9 +73,9 @@ theorem coeff_mem_of_mul_pow {R : Subring K} [IsNoetherianRing R]
     exacts [ih _ hd, R.zero_mem]
   have hg : lexOrder (G - h) = toLex (ofLex e) := by
     refine le_antisymm (lexOrder_le_of_coeff_ne_zero ?_) (le_lexOrder_iff.2 fun d hd => ?_)
-    · rw [map_sub, hhd, if_neg (lt_irrefl _), sub_zero]
+    · rw [map_sub, hhd, toLex_ofLex, if_neg (lt_irrefl _), sub_zero]
       exact fun h0 => hc (h0 ▸ R.zero_mem)
-    · rw [map_sub, hhd, if_pos (WithTop.coe_lt_coe.1 hd), sub_self]
+    · rw [map_sub, hhd, if_pos (by simpa using hd), sub_self]
   -- The leading term of `D g^m` is `D₀ c^m` at `m e`.
   have hgm : ∀ m : ℕ, lexOrder (D * (G - h) ^ m) = toLex (m • ofLex e) ∧
       coeff (m • ofLex e) (D * (G - h) ^ m) = constantCoeff D * coeff (ofLex e) G ^ m := by
@@ -82,7 +85,8 @@ theorem coeff_mem_of_mul_pow {R : Subring K} [IsNoetherianRing R]
     | succ m ih =>
       rw [pow_succ, ← mul_assoc, succ_nsmul, pow_succ, ← mul_assoc]
       refine ⟨by rw [lexOrder_mul, ih.1, hg, ← WithTop.coe_add, ← toLex_add], ?_⟩
-      rw [coeff_mul_of_add_lexOrder ih.1 hg, ih.2, map_sub, hhd, if_neg (lt_irrefl _), sub_zero]
+      rw [coeff_mul_of_add_lexOrder ih.1 hg, ih.2, map_sub, hhd, toLex_ofLex,
+        if_neg (lt_irrefl _), sub_zero]
   -- `D g^m = Σ_i (m choose i) (D G^i) (-h)^(m-i)` is a series over `R`.
   have hmem : ∀ m : ℕ, D * (G - h) ^ m ∈ (MvPowerSeries.map R.subtype).range := fun m => by
     rw [sub_eq_add_neg, add_pow, Finset.mul_sum]
