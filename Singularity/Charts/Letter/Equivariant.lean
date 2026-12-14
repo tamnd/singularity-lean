@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Charts.Letter.Equivariant.Basic
 import Singularity.Charts.Letter.Equivariant.Family
 import Singularity.Charts.Letter.Equivariant.NearLipschitz
+import Singularity.Charts.Letter.Equivariant.Points
 import Singularity.Charts.Letter.Equivariant.SimpleRoot
 import Singularity.Charts.Letter.Equivariant.SimpleUnitRoot
 
@@ -21,6 +22,8 @@ families over a subfield of `Ω` finitely generated over `k`.
   transformed embeddings are the moves of the family.
 * `Singularity.Charts.Letter.Equivariant.NearLipschitz`: every Henselian point action is
   near-Lipschitz.
+* `Singularity.Charts.Letter.Equivariant.Points`: the attached move system at points: graded data,
+  index-preserving moves, and the inputs of `NonemptyRhoOfAdditive` from additive action data.
 * `Singularity.Charts.Letter.Equivariant.SimpleRoot`: an element of `F(Z)` in the closed unit ball,
   for a simple root `Z` of a unit-ball polynomial, as a quotient of two unit-ball polynomials in `Z`.
 * `Singularity.Charts.Letter.Equivariant.SimpleUnitRoot`: a simple unit root `Z` with `|Z + 1| < 1`
