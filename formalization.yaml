@@ -130087,6 +130087,50 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5, Lipschitz actions): a Henselian point action is equivariant and θ-Lipschitz for every 0 ≤ θ < 1, `Letter.HenselianPointAction.isAutEquivariant_and_isLipschitzWith` in Singularity/Charts/Letter/Lipschitz/Action.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.symbolLift
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): the symbol lift of a polynomial over R to the integer polynomials in the symbols R ⊕ Fin n, each coefficient c becoming the variable of c, `Letter.symbolLift` in Singularity/Charts/Letter/Lipschitz/Symbol.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.symbolLift_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): the symbol lift of 0 is 0, `Letter.symbolLift_zero` in Singularity/Charts/Letter/Lipschitz/Symbol.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eval₂_symbolLift
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): evaluating the symbol lift at symbols that agree with a ring map on the constants is evaluating the polynomial, `Letter.eval₂_symbolLift` in Singularity/Charts/Letter/Lipschitz/Symbol.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mvMapCoeffs
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): the polynomial with the coefficients mapped by a map φ with φ 0 = 0, `Letter.mvMapCoeffs` in Singularity/Charts/Letter/Lipschitz/Symbol.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeff_mvMapCoeffs
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): the coefficients of the polynomial with mapped coefficients, `Letter.coeff_mvMapCoeffs` in Singularity/Charts/Letter/Lipschitz/Symbol.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.map_mvMapCoeffs_eq_map
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): mapping the coefficients of a polynomial by φ and then by a ring map ψ is mapping by χ when ψ ∘ φ = χ, `Letter.map_mvMapCoeffs_eq_map` in Singularity/Charts/Letter/Lipschitz/Symbol.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.jacobianDet_map
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): the Jacobian determinant of a square system commutes with mapping the coefficients by a ring map, `Letter.jacobianDet_map` in Singularity/Charts/Letter/Lipschitz/Symbol.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eval₂_mvMapCoeffs_symbolLift
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): evaluating a polynomial with coefficients lifted to symbols through a ring map ψ is evaluating it through χ when ψ and χ agree on the lifts, `Letter.eval₂_mvMapCoeffs_symbolLift` in Singularity/Charts/Letter/Lipschitz/Symbol.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eval₂_jacobianDet_mvMapCoeffs_symbolLift
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): the same for the Jacobian determinant of a square system with coefficients lifted to symbols, `Letter.eval₂_jacobianDet_mvMapCoeffs_symbolLift` in Singularity/Charts/Letter/Lipschitz/Symbol.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.rename_mem_ballCIdeal
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): renaming the variables keeps the ideal of small constants, `Letter.rename_mem_ballCIdeal` in Singularity/Charts/Letter/Lipschitz/Symbol.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.evalPt_comp_rename
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): evaluation at s after renaming the variables by σ is evaluation at s ∘ σ, `Letter.evalPt_comp_rename` in Singularity/Charts/Letter/Lipschitz/Symbol.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.absVal_sub_le_of_mem_henselization
       kind: theorem
       status: proved
