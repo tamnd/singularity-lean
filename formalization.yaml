@@ -10180,6 +10180,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.0, pushed-action axioms). The pushed-action data for a list of isometric families: a Henselian point action with at least one parameter and its inverse, with the pushed-action clauses, and for each family a bounded top-normalized coefficient family on whose small zero locus the action conjugates the moves. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ExistsPushAxioms
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.1, pushed-action axioms). For the data of the equivariant flow letter (a function field, a Gauss tuple of radius 1, group-law isometric families with additive action data, and a fixed transcendental element multiplied by a parameter by every family) there is a pushed-action record whose action and inverse fix every element that every family multiplies by a parameter and the distinguished family fixes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.existsPushAxioms_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.1, pushed-action axioms). The equivariant flow letter gives ExistsPushAxioms: its clauses other than equivariance are the fields of PushAxioms, the twist coefficients are chosen family by family, and the fixing clause is returned alongside. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
@@ -102742,6 +102750,10 @@ status:
       kind: definition
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.0, pushed-action clauses, Singularity/Charts/Letter/PushClauses.lean). On the small zero locus of the twist system in the closed unit polydisc, acting by the first block on the move of the inclusion of K is near the move of the inclusion acted on by the second block. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ExistsEquivariantFlowLetter
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, Singularity/Charts/Letter/FlowLetter.lean). Under the standing hypotheses with the cardinality bound, group-law isometric families over a function field with additive action data and a fixed transcendental element give a Henselian point action with at least one parameter and its inverse that keep the graded data, are equivariant, near-Lipschitz, additive up to nearness, nontrivial at every point, commute up to nearness with graded trivial moves, fix the elements every family multiplies by a parameter, and carry a bounded top-normalized twist system for each family. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.identityComponent_le
       kind: theorem
       status: proved

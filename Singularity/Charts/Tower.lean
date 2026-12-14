@@ -16,6 +16,7 @@ import Singularity.Charts.Tower.LogJacInf
 import Singularity.Charts.Tower.PushAxioms
 import Singularity.Charts.Tower.OverChartBase
 import Singularity.Charts.Tower.RestrictPt
+import Singularity.Charts.Tower.ExistsPush
 
 /-!
 # The tower over monomial charts
@@ -36,4 +37,5 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.PushAxioms`: the pushed-action data and clauses for a list of isometric families, and the twist polynomials as an `addSysEval`.
 * `Singularity.Charts.Tower.OverChartBase`: monomials and monomial denominators along domination, the bottom chart of the tower over a chart, and the ceiling for the radius of the extra letters.
 * `Singularity.Charts.Tower.RestrictPt`: restriction of centred points of a product chart along monomial denominators is injective, and points close on generators are close.
+* `Singularity.Charts.Tower.ExistsPush`: the pushed-action data with the fixing clause, from the equivariant flow letter.
 -/
