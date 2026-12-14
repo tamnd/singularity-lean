@@ -200,7 +200,7 @@ theorem exists_pushBallCentre_of_valuation {ι : Type*} [Fintype ι] [DecidableE
   refine PreservesSubring.rescaleFlow_of_div_mem (h := (π₀ : K) ^ a) (fun f hf d => ?_)
     (pow_ne_zero _ hπ₀) ht₀
   rw [coeff_rescaleFlow, ← pow_mul, show a * d.degree = d.degree + (a - 1) * d.degree by
-    rw [← Nat.one_add_mul, Nat.add_sub_cancel' (by omega)], pow_add, mul_assoc]
+    rw [← one_add_mul, Nat.add_sub_cancel' (by omega : 1 ≤ a)], pow_add, mul_assoc]
   exact R'.toSubring.mul_mem (R'.toSubring.pow_mem (hRR π₀.2) _) (hqbR f hf d)
 
 end Singularity.Hartogs
