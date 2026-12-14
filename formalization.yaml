@@ -10876,6 +10876,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.9, stable tower). The stable tower from the pushed-action record, dense values and the tower over a chart, with the radius of the extra letters chosen below both the cap and the ceiling. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.EventuallyDom.over
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). A property far enough up over a chart holds far enough up over every monomial chart, when monomial charts have common dominating charts. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.restrictChartPt_restrictChartPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The restriction of a point of the product chart in two steps is the restriction in one step. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isAdmissiblePoint_comp_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). An admissible point over a larger chart subring restricts to an admissible point over a smaller one. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.liftUp
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). A map on the points of the polynomial ring over the chart subring of the second chart, read on the points over a higher chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.liftUp_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The unfolding of the map read on a higher chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsActionLift.liftUp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). A lift to a monomial chart read on a dominating monomial chart is a lift to that chart along the same element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.liftUp_extendPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). At the point of a point of the product chart of the higher chart, the map read on it is the map at the point of the restriction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ChartTower.shrink
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The chart tower with its radius lowered to any value in (1, rho]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ChartTower.shrink_ρ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The radius of the chart tower at a smaller radius. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ChartTowerA.shrink
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The chart tower with extra letters with its radius lowered, keeping the extra letters and their moves. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ChartTowerA.shrink_toChartTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The chart tower under the chart tower with extra letters at a smaller radius. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ChartTowerA.liftEqA_shrink
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). Lowering the radius keeps the lifts of the extra letters that the moves match. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
