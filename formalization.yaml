@@ -109170,6 +109170,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, Step 3 of the proof of positive radii: with local monomialization, every log-dual derivative of h times the chart constant logJacInf of the chart is at most the absolute value of h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsLogJacobianMatrix.det_mem_and_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-pos). Volume 10, Section 21.3, proof of positive radii, toward the Jacobian bound for a pushed embedding: the log Jacobian of a chart against a monomial chart R1 lies in the ring of R1 and is a monomial of R1, when the chart has dual derivations that preserve a set over which R1 has monomial denominators. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.stableChartWith_of_polynomialConclusions
       kind: theorem
       status: proved
