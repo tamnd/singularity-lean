@@ -7,6 +7,7 @@ import Singularity.Charts.Letter.System.FixingPair
 import Singularity.Charts.Letter.System.FlatFact
 import Singularity.Charts.Letter.System.Grade
 import Singularity.Charts.Letter.System.GradedOver
+import Singularity.Charts.Letter.System.Moves
 import Singularity.Charts.Letter.System.Transformed
 import Singularity.Charts.Letter.System.Transitive
 import Singularity.Charts.Letter.System.Transport
@@ -28,6 +29,8 @@ Block B3.2b of round R1 of Statement C (issue #1435): the move system on the poi
 * `Singularity.Charts.Letter.System.GradedOver`: item T-3, part a, the graded classes over `k` of a
   point, the fibre of the grade map through its class, and the permutations of them commuting
   with the graded-trivial subgroup, with the conjugation and coefficient actions.
+* `Singularity.Charts.Letter.System.Moves`: item 2b-5, the moves of the classes over `k` by
+  transformed embeddings, and the axioms `mv_smul`, `legal_mv`, `defField_mv` and `mv_inv`.
 * `Singularity.Charts.Letter.System.Transport`: item 2b-1, part 1, the isometric
   `k`-automorphisms as isometries over `k`, and their residue maps.
 * `Singularity.Charts.Letter.System.Transformed`: item 2b-4, Gauss tuples of radius `1` from
