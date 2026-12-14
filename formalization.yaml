@@ -104090,6 +104090,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3a: move chains). In a move system attached to Gauss families T, with a field F containing the block constants and dv legal at every point with residues in F, a shape legal at the class of a point Q with residues in F is run by a move chain from Q through points with residues in F, ending at a point of the class reached by the shape. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Letter.letterWeight
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3: weights of a shape). The weight of a shape letter in a direction b: chi i at the block constants of block j for a move letter ((i, b), j), and 1 for the other letters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.wordWeight
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3: weights of a shape). The weight of a shape in a direction b: the product of the weights of its letters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.wordWeight_true_eq_false_of_isBalanced
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3: weights of a shape). A balanced shape has the same weight in both directions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mul_wordWeight_of_isMoveChain
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3: weights of a shape). Along a move chain from Q to Q'', with f fixed by the automorphism of T i0 and each forward move of T i multiplying f by chi i, Q''(f) times the backward weight is Q(f) times the forward weight, and the forward weight is nonzero when f is. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsMoveChain.apply_eq_of_isBalanced
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3: weights of a shape). A move chain along a balanced shape fixes every semi-invariant fixed by the automorphism of T i0. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.ExtendsEquivariantly
       kind: definition
       status: proved

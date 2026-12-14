@@ -13,6 +13,7 @@ import Singularity.Charts.Letter.Spec.Interface
 import Singularity.Charts.Letter.Spec.MoveChain
 import Singularity.Charts.Letter.Spec.SmallInvIdeal
 import Singularity.Charts.Letter.Spec.Specialization
+import Singularity.Charts.Letter.Spec.WordWeight
 
 /-!
 # The Henselian specialization of a letter
@@ -40,4 +41,6 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
   Gauss point lies in `smallInvIdeal U`.
 * `Singularity.Charts.Letter.Spec.Specialization`: the statement of the specialization at a
   semi-invariant.
+* `Singularity.Charts.Letter.Spec.WordWeight`: weights of a shape, and a move chain along a
+  balanced shape fixes a semi-invariant.
 -/
