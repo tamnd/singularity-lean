@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.Proof.PatchCompose
 import Singularity.Charts.Proof.ThetaPushConjugate
 
 /-!
@@ -91,7 +92,7 @@ theorem letterPush_mem_henselizationField (hP : P.IsPushCore)
       exact mem_adjoinTuple D.field D.a i
   have hring : ∀ z ∈ C₁.ring, ∀ hz : z ∈ adjoinTuple D.field D.a,
       P.letterPush (hD.flow t) ⟨z, hz⟩ ∈ henselizationField (P.imageAdjoin hP) := fun z hz hzK => by
-    rw [letterPush_apply]
+    rw [P.letterPush_apply (hD.flow t)]
     exact P.Qf_mem_henselizationField hP (hE t z hz).1 (mem_hensRing_of_isGenericFlow (hD.flow t) hzK)
   suffices h : P.letterPush (hD.flow t) ⟨y, hSK hy⟩ ∈ henselizationField (P.imageAdjoin hP) from h
   clear hyK
@@ -102,19 +103,21 @@ theorem letterPush_mem_henselizationField (hP : P.IsPushCore)
     · obtain ⟨-, hfix, -⟩ := hD.flow t
       have hQ : P.Qf (D.a i) ∈ P.imageAdjoin hP :=
         P.mem_imageAdjoin hP ⟨D.a i, mem_adjoinTuple D.field D.a i⟩
-      rw [letterPush_apply]
-      show P.Qf (D.g t (D.a i)) ∈ _
-      rw [hfix i]
+      rw [P.letterPush_apply (hD.flow t), hfix i]
       exact le_henselizationField _ hQ
   | algebraMap c => exact hring _ (C₁.ring.algebraMap_mem c) _
   | add x z hx hz ihx ihz =>
     have h : P.letterPush (hD.flow t) ⟨x + z, hSK (add_mem hx hz)⟩ =
-        P.letterPush (hD.flow t) ⟨x, hSK hx⟩ + P.letterPush (hD.flow t) ⟨z, hSK hz⟩ := map_add _ _ _
+        P.letterPush (hD.flow t) ⟨x, hSK hx⟩ + P.letterPush (hD.flow t) ⟨z, hSK hz⟩ := by
+      rw [← map_add]
+      exact congrArg _ (Subtype.ext (by simp))
     rw [h]
     exact add_mem ihx ihz
   | mul x z hx hz ihx ihz =>
     have h : P.letterPush (hD.flow t) ⟨x * z, hSK (mul_mem hx hz)⟩ =
-        P.letterPush (hD.flow t) ⟨x, hSK hx⟩ * P.letterPush (hD.flow t) ⟨z, hSK hz⟩ := map_mul _ _ _
+        P.letterPush (hD.flow t) ⟨x, hSK hx⟩ * P.letterPush (hD.flow t) ⟨z, hSK hz⟩ := by
+      rw [← map_mul]
+      exact congrArg _ (Subtype.ext (by simp))
     rw [h]
     exact mul_mem ihx ihz
 
@@ -142,7 +145,7 @@ theorem push_letter_mem_henselization (hP : P.IsPushCore)
     rw [hxe, map_div₀]
     exact div_mem (P.letterPush_mem_henselizationField hP hD hC₁ hE t (hAS hr) _)
       (P.letterPush_mem_henselizationField hP hD hC₁ hE t (hAS hs) _)
-  rw [P.letterPush_apply] at hmem
+  rw [P.letterPush_apply (hD.flow t)] at hmem
   rw [← coe_henselizationField]
   exact hmem
 
