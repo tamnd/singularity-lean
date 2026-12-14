@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Frames.CubeCells
+import Singularity.Frames.StableLogResolution
 import Singularity.Frames.WallControl
 import Singularity.Link.ToricResolutionSnc
 
@@ -34,8 +35,10 @@ variable {k : Type u} [Field k] {A : LinkFrame.{u} k} {S : Finset Patching.Var}
 /-- The cube boundary `π_S = π ∏ t_v` extends into the extension of the boundary `π`. -/
 theorem pullbackIdealAt_cubeBoundary_le (g : Z ⟶ C.frame.X) (z : Z) :
     pullbackIdealAt g C.cubeBoundary z ≤ pullbackIdealAt g C.frame.boundary z := by
-  simp only [cubeBoundary, pullbackIdealAt, stalkIdeal_mul, Ideal.map_mul]
-  exact Ideal.mul_le_right
+  unfold pullbackIdealAt
+  refine Ideal.map_mono ?_
+  rw [cubeBoundary, stalkIdeal_mul]
+  exact Ideal.mul_le_left
 
 /-- In the region, the extensions of the cube boundary `π_S = π ∏ t_v` and of the boundary `π` have the same radical: `π^(N_v) ⊆ (t_v)` for every `v` gives `π^(1 + ∑ N_v) ⊆ π_S ⊆ π`. -/
 theorem radical_pullbackIdealAt_cubeBoundary {g : Z ⟶ C.frame.X} {z : Z} (hz : C.Region g z) :
@@ -55,7 +58,7 @@ theorem radical_pullbackIdealAt_cubeBoundary {g : Z ⟶ C.frame.X} {z : Z} (hz :
       stalkIdeal_ofIdealTop_span_singleton, Ideal.map_span, Set.image_singleton, map_prod,
       map_prod]
     rfl
-  calc P.radical = (P ^ (∑ v, n v + 1)).radical := (Ideal.radical_pow (by omega)).symm
+  calc P.radical = (P ^ (∑ v, n v + 1)).radical := (Ideal.radical_pow P (by omega)).symm
     _ ≤ _ := Ideal.radical_mono ?_
   rw [hcube, pow_succ', ← Finset.prod_pow_eq_pow_sum, ← Ideal.prod_span_singleton]
   exact Ideal.mul_mono_right (Finset.prod_le_prod fun v _ => hP v)
@@ -85,6 +88,6 @@ theorem IsLogRefinement.isLogRefinementOn_region {k : Type u} [Field k] {A : Lin
   · rw [← SetLike.mem_coe, hU]
     exact (C.isLogRegularAt_comap_cubeBoundary_iff hR).1 hz
   · obtain ⟨G, hG, hG'⟩ := h𝔞 z
-    exact ⟨G, fun a ha => (C.pullbackIdealAt_cubeBoundary_le _ z).trans (hG a ha), hG'⟩
+    exact ⟨G, fun a ha => (C.pullbackIdealAt_cubeBoundary_le (U.ι ≫ g) z).trans (hG a ha), hG'⟩
 
 end Singularity
