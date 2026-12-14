@@ -14,6 +14,9 @@ coefficient in `K'` (`Singularity.Arc.IsRestrictedSubmodule`). This file gives f
 members `g_β` of `M`, normalized at a position `β`, with all coefficients at most `1` and
 coefficients at most some `ε < 1` above `β`, such that every leading position of a member of `M`
 lies above some `β` (`Singularity.Arc.IsRestrictedSubmodule.exists_leading_generators`).
+Division data give one round of division with a bound `N`: a member with coefficients at most
+`N` is `∑ q_β g_β` up to a remainder in `M` with coefficients at most `ε N`
+(`Singularity.Arc.IsRestrictedSubmodule.exists_division_le`).
 
 This is the first part of item T1 of the Tate package for Statement F (issue #1434), the module
 form of `Singularity.Arc.IsRestrictedIdeal.exists_leading_generators`.
@@ -126,6 +129,19 @@ theorem exists_isLeadPosVec (m : MonomialOrder σ) {d : ℕ} {x : Fin d → MvPo
     simp only [T, Finset.mem_filter]
     exact ⟨hρS, (show v ρ = v π from hρ).trans hπ.2⟩
 
+/-- Shifting a position by `ν` keeps the key order: if `(b + ν, i)` has a smaller key than
+`(μ, j)` and `ν ≤ μ`, then `(b, i)` has a smaller key than `(μ - ν, j)`. -/
+private theorem toLex_lt_of_add_lt (m : MonomialOrder σ) {d : ℕ} {b μ ν : σ →₀ ℕ} {i j : Fin d}
+    (h : toLex (m.toSyn (b + ν), i) < toLex (m.toSyn μ, j)) (hν : ν ≤ μ) :
+    toLex (m.toSyn b, i) < toLex (m.toSyn (μ - ν), j) := by
+  obtain ⟨μ', rfl⟩ : ∃ μ', μ = μ' + ν := ⟨μ - ν, (tsub_add_cancel_of_le hν).symm⟩
+  rw [add_tsub_cancel_right]
+  rw [Prod.Lex.toLex_lt_toLex] at h ⊢
+  rcases h with h | ⟨h1, h2⟩
+  · rw [map_add, map_add] at h
+    exact Or.inl (lt_of_add_lt_add_right h)
+  · exact Or.inr ⟨by rw [add_right_cancel (m.toSyn.injective h1)], h2⟩
+
 namespace IsRestrictedSubmodule
 
 variable {K' : Subfield P} {d : ℕ} {M : Set (Fin d → MvPowerSeries σ P)}
@@ -192,6 +208,153 @@ theorem exists_leading_generators [Finite σ] (m : MonomialOrder σ)
   have hD : π.1 ∈ D π.2 := ⟨x, hx, hπ⟩
   obtain ⟨b, hb, hmin⟩ := (Set.isPWO_of_wellQuasiOrderedLE (D π.2)).exists_le_minimal hD
   exact ⟨(b, π.2), by simpa [Bs, Mn] using hmin, rfl, hb⟩
+
+/-- **One round of division with bound `N`.** Let `(B, g, ε)` be division data for a restricted
+submodule `M` with `ε > 0`, and let `x ∈ M` have all coefficients at most `N > 0`. Then `x` is
+`∑_{β ∈ B} q_β g_β` up to a remainder in `M` with coefficients at most `ε N`, for polynomials
+`q_β` with coefficients in `K'` of absolute value at most `N`. The proof is a well founded
+induction on the multiset of keys of the positions with a coefficient above `ε N`, in the order
+of Dershowitz and Manna. -/
+theorem exists_division_le (hM : IsRestrictedSubmodule w K' d M) {m : MonomialOrder σ}
+    {B : Finset ((σ →₀ ℕ) × Fin d)} {g : (σ →₀ ℕ) × Fin d → Fin d → MvPowerSeries σ P}
+    {ε : ℝ≥0} (hD : IsDivisionData w m M B g ε) (hε : 0 < ε) {N : ℝ≥0} (hN : 0 < N)
+    {x : Fin d → MvPowerSeries σ P} (hx : x ∈ M) (hxN : ∀ i μ, w (coeff μ (x i)) ≤ N) :
+    ∃ q : (σ →₀ ℕ) × Fin d → MvPolynomial σ P,
+      (∀ β μ, (q β).coeff μ ∈ K' ∧ w ((q β).coeff μ) ≤ N) ∧
+      (fun i => x i - ∑ β ∈ B, (q β : MvPowerSeries σ P) * g β i) ∈ M ∧
+      ∀ i μ, w (coeff μ (x i - ∑ β ∈ B, (q β : MvPowerSeries σ P) * g β i)) ≤ ε * N := by
+  classical
+  have hεN : 0 < ε * N := mul_pos hε hN
+  let κ : (σ →₀ ℕ) × Fin d → m.syn ×ₗ Fin d := fun ρ => toLex (m.toSyn ρ.1, ρ.2)
+  have hκ : Function.Injective κ := fun a b hab => by
+    have h' := Prod.mk.inj (toLex.injective hab)
+    exact Prod.ext (m.toSyn.injective h'.1) h'.2
+  -- The finite set of positions where the coefficient exceeds `ε N`.
+  let S : ∀ y ∈ M, Finset ((σ →₀ ℕ) × Fin d) := fun y hy =>
+    ((finite_pos_of_forall_finite (hM.finite y hy) hεN).subset
+      fun ρ (h : ε * N < w (coeff ρ.1 (y ρ.2))) => h.le).toFinset
+  have hS : ∀ y (hy : y ∈ M) ρ, ρ ∈ S y hy ↔ ε * N < w (coeff ρ.1 (y ρ.2)) := fun y hy ρ =>
+    Set.Finite.mem_toFinset _
+  -- The measure: the multiset of the keys of the positions of `S y`.
+  let meas : {y // y ∈ M} → Multiset (m.syn ×ₗ Fin d) := fun y => (S y.1 y.2).val.map κ
+  have hwf : WellFounded (InvImage Multiset.IsDershowitzMannaLT meas) :=
+    InvImage.wf _ Multiset.wellFounded_isDershowitzMannaLT
+  suffices H : ∀ y : {y // y ∈ M}, (∀ i μ, w (coeff μ (y.1 i)) ≤ N) →
+      ∃ q : (σ →₀ ℕ) × Fin d → MvPolynomial σ P,
+        (∀ β μ, (q β).coeff μ ∈ K' ∧ w ((q β).coeff μ) ≤ N) ∧
+        (fun i => y.1 i - ∑ β ∈ B, (q β : MvPowerSeries σ P) * g β i) ∈ M ∧
+        ∀ i μ, w (coeff μ (y.1 i - ∑ β ∈ B, (q β : MvPowerSeries σ P) * g β i)) ≤ ε * N from
+    H ⟨x, hx⟩ hxN
+  intro y
+  induction y using hwf.induction with
+  | _ y ih =>
+  intro hyN
+  by_cases hemp : ∀ i μ, w (coeff μ (y.1 i)) ≤ ε * N
+  · exact ⟨0, fun β μ => by simp [K'.zero_mem], by simp, by simpa using hemp⟩
+  obtain ⟨i₀, μ₀, hμ₀⟩ : ∃ i μ, ε * N < w (coeff μ (y.1 i)) := by simpa using hemp
+  have h₀ : coeff μ₀ (y.1 i₀) ≠ 0 := by
+    intro h; simp [h] at hμ₀
+  obtain ⟨π, hπ⟩ := exists_isLeadPosVec m (hM.finite _ y.2) (ρ₀ := (μ₀, i₀)) h₀
+  obtain ⟨β, hβB, hβi, hβπ⟩ := hD.lead y.1 y.2 π hπ
+  set c := coeff π.1 (y.1 π.2) with hc
+  set ν := π.1 - β.1 with hν
+  have hπeq : π.1 = β.1 + ν := by rw [hν, add_tsub_cancel_of_le hβπ]
+  have hcK : c ∈ K' := hM.coeff_mem _ y.2 π.2 π.1
+  have hcN : w c ≤ N := hyN π.2 π.1
+  obtain ⟨h, hh⟩ : ∃ h : Fin d → MvPowerSeries σ P, h = fun j => monomial ν c * g β j :=
+    ⟨_, rfl⟩
+  have hcoeffh : ∀ ρ : (σ →₀ ℕ) × Fin d,
+      coeff ρ.1 (h ρ.2) = if ν ≤ ρ.1 then c * coeff (ρ.1 - ν) (g β ρ.2) else 0 := fun ρ => by
+    rw [hh]; exact coeff_monomial_mul _ _ _ _
+  -- The coefficients of `h` are at most `N`, and at most `ε N` at keys above `π`.
+  have hhN : ∀ ρ : (σ →₀ ℕ) × Fin d, w (coeff ρ.1 (h ρ.2)) ≤ N := fun ρ => by
+    rw [hcoeffh]
+    split_ifs
+    · rw [Valuation.map_mul, ← mul_one N]
+      exact mul_le_mul' hcN (hD.coeff_le_one β hβB _ _)
+    · simp
+  have hhε : ∀ ρ : (σ →₀ ℕ) × Fin d, κ π < κ ρ → w (coeff ρ.1 (h ρ.2)) ≤ ε * N := fun ρ hρ => by
+    rw [hcoeffh]
+    split_ifs with hle
+    · rw [Valuation.map_mul, mul_comm ε]
+      refine mul_le_mul' hcN (hD.coeff_le_eps β hβB (ρ.1 - ν, ρ.2) ?_)
+      refine toLex_lt_of_add_lt m (b := β.1) (i := β.2) (μ := ρ.1) (j := ρ.2) ?_ hle
+      rw [← hπeq, hβi]; exact hρ
+    · simp
+  have hhπ : coeff π.1 (h π.2) = c := by
+    rw [hcoeffh]
+    split_ifs with hle
+    · rw [hπeq, add_tsub_cancel_right, ← hβi, hD.coeff_self β hβB, mul_one]
+    · exact absurd (by rw [hπeq]; exact le_add_self) hle
+  obtain ⟨y', hy'⟩ : ∃ y' : {y // y ∈ M}, y'.1 = y.1 - h :=
+    ⟨⟨y.1 - h, hM.sub_mem _ y.2 _ (by rw [hh]; exact hM.monomial_mul_mem _ _ hcK _ (hD.mem β hβB))⟩,
+      rfl⟩
+  have hy'N : ∀ i μ, w (coeff μ (y'.1 i)) ≤ N := fun i μ => by
+    rw [hy', Pi.sub_apply, map_sub]
+    exact (Valuation.map_sub w _ _).trans (max_le (hyN i μ) (hhN (μ, i)))
+  -- The measure decreases.
+  have hdec : Multiset.IsDershowitzMannaLT (meas y') (meas y) := by
+    have hπS : π ∈ S y.1 y.2 := (hS y.1 y.2 π).2 (hμ₀.trans_le (hπ.2.1 (μ₀, i₀)))
+    have hπS' : π ∉ S y'.1 y'.2 := by
+      rw [hS y'.1 y'.2, hy']
+      simp [hhπ, ← hc]
+    have hnew : ∀ ρ ∈ S y'.1 y'.2, ρ ∉ S y.1 y.2 → κ ρ < κ π := by
+      intro ρ hρ' hρ
+      rw [hS y'.1 y'.2] at hρ'
+      rw [hS y.1 y.2, not_lt] at hρ
+      rcases lt_trichotomy (κ ρ) (κ π) with hlt | heq | hgt
+      · exact hlt
+      · obtain rfl := hκ heq
+        exact absurd ((hS y'.1 y'.2 _).2 hρ') hπS'
+      · refine absurd hρ' (not_lt.2 ?_)
+        rw [hy', Pi.sub_apply, map_sub]
+        exact (Valuation.map_sub w _ _).trans (max_le hρ (hhε ρ hgt))
+    set S₀ := S y.1 y.2
+    set S₁ := S y'.1 y'.2
+    have hX : S₁.val.filter (· ∈ S₀) = S₀.val.filter (· ∈ S₁) := by
+      rw [Multiset.Nodup.ext (Multiset.Nodup.filter _ S₁.nodup) (Multiset.Nodup.filter _ S₀.nodup)]
+      intro a
+      simp only [Multiset.mem_filter, Finset.mem_val]
+      exact and_comm
+    have hπZ : κ π ∈ (S₀.val.filter (· ∉ S₁)).map κ :=
+      Multiset.mem_map.2 ⟨π, Multiset.mem_filter.2 ⟨hπS, hπS'⟩, rfl⟩
+    refine ⟨(S₁.val.filter (· ∈ S₀)).map κ, (S₁.val.filter (· ∉ S₀)).map κ,
+      (S₀.val.filter (· ∉ S₁)).map κ, fun hZ => by simp [hZ] at hπZ, ?_, ?_, ?_⟩
+    · change S₁.val.map κ = _
+      rw [← Multiset.map_add, Multiset.filter_add_not]
+    · change S₀.val.map κ = _
+      rw [hX, ← Multiset.map_add, Multiset.filter_add_not]
+    · intro z hz
+      obtain ⟨ρ, hρ, rfl⟩ := Multiset.mem_map.1 hz
+      rw [Multiset.mem_filter] at hρ
+      exact ⟨κ π, hπZ, hnew ρ hρ.1 hρ.2⟩
+  obtain ⟨q', hq'K, hq'M, hq'ε⟩ := ih y' hdec hy'N
+  have e : ∀ i, y.1 i - ∑ β' ∈ B, (((q' + Pi.single β (MvPolynomial.monomial ν c) :
+      (σ →₀ ℕ) × Fin d → MvPolynomial σ P) β' : MvPolynomial σ P) : MvPowerSeries σ P) * g β' i =
+      y'.1 i - ∑ β' ∈ B, (q' β' : MvPowerSeries σ P) * g β' i := fun i => by
+    have hsingle : ∑ b ∈ B, (((Pi.single β (MvPolynomial.monomial ν c) :
+        (σ →₀ ℕ) × Fin d → MvPolynomial σ P) b : MvPolynomial σ P) : MvPowerSeries σ P) *
+        g b i = monomial ν c * g β i := by
+      rw [Finset.sum_eq_single β (fun b _ hb => by simp [Pi.single_eq_of_ne hb])
+        (fun hn => absurd hβB hn), Pi.single_eq_same, MvPolynomial.coe_monomial]
+    simp only [hy', hh, Pi.sub_apply, Pi.add_apply, MvPolynomial.coe_add, add_mul,
+      Finset.sum_add_distrib, hsingle]
+    ring
+  refine ⟨q' + Pi.single β (MvPolynomial.monomial ν c), fun β' μ => ?_, ?_, fun i μ => ?_⟩
+  · by_cases hβ' : β' = β
+    · subst hβ'
+      have e' : ((q' + Pi.single β' (MvPolynomial.monomial ν c) :
+          (σ →₀ ℕ) × Fin d → MvPolynomial σ P) β').coeff μ =
+          (q' β').coeff μ + if ν = μ then c else 0 := by
+        simp [MvPolynomial.coeff_monomial]
+      rw [e']
+      split_ifs
+      · exact ⟨K'.add_mem (hq'K _ μ).1 hcK,
+          (Valuation.map_add w _ _).trans (max_le (hq'K _ μ).2 hcN)⟩
+      · simpa using hq'K _ μ
+    · simpa [Pi.single_eq_of_ne hβ'] using hq'K β' μ
+  · simp only [e]; exact hq'M
+  · rw [e]; exact hq'ε i μ
 
 end IsRestrictedSubmodule
 
