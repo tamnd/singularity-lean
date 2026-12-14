@@ -119223,6 +119223,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Let A be an affine model of L and P a k-algebra map from L to Ω. A k-algebra map φ from R_A to Ω with |φ b - P b| ≤ θ |P b| on R_A, for some θ < 1, extends to a k-algebra map ϑ from L to Ω with |ϑ f - P f| ≤ θ |P f| on L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.hensel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item X1 of block B2, route R1). Hensel closure: a square system over B with a root modulo I at which the Jacobian determinant is a unit has Henselian solution functions, when the coefficients are Henselian through T and reduce by τ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFun.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item X2 of block B2, route R1). If τ kills J, then T sends admissible points of (A, I) to admissible points of (B, J), and Henselian functions of (B, J) composed with T are Henselian. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.henselFun_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item X3 of block B2, route R1). The closure properties of the Henselian functions hold over every field κ, for every ring A and ideal I. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.PresentedSystem
       kind: structure
       status: proved

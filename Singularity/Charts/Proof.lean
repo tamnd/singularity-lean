@@ -210,6 +210,7 @@ import Singularity.Charts.Proof.HenselFunRing
 import Singularity.Charts.Proof.HenselFunIsometry
 import Singularity.Charts.Proof.HenselFunPresent
 import Singularity.Charts.Proof.NearExtend
+import Singularity.Charts.Proof.HenselFunClosure
 import Singularity.Charts.Proof.PatchSpec
 import Singularity.Charts.Proof.PatchCompose
 import Singularity.Charts.Proof.ThetaInterface
