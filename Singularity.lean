@@ -1595,6 +1595,7 @@ import Singularity.Frames.PushDescentNorm
 import Singularity.Frames.PushDescentGauss
 import Singularity.Frames.PushBallCentreRing
 import Singularity.Frames.PushBallCentreClearing
+import Singularity.Frames.PushBallCentre
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.CodimWitnessIntegral
 import Singularity.Frames.TorusStalk
