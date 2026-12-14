@@ -8,6 +8,7 @@ import Singularity.Charts.Tower.HensCharts
 import Singularity.Charts.Tower.Point
 import Singularity.Charts.Tower.Maps
 import Singularity.Charts.Tower.ValueBetween
+import Singularity.Charts.Tower.GaussCalculus
 import Singularity.Charts.Tower.ActionLift
 import Singularity.Charts.Tower.ActionLiftSeries
 import Singularity.Charts.Tower.LiftInputs
@@ -33,6 +34,7 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.Point`: points of product charts, their centring tuple, their restriction to smaller charts, and the inclusion into `H(C, a)`.
 * `Singularity.Charts.Tower.Maps`: inclusions of chart subrings, restriction of points of `K` to them, and the entries of `a` and the chart coordinates in the ring of a product chart.
 * `Singularity.Charts.Tower.ValueBetween`: a subfield of rational rank at least `2` has the absolute value of one of its elements between any two radii.
+* `Singularity.Charts.Tower.GaussCalculus`: for a Gauss pair `(a', a'')` of radius `1` over `K` and `c` in the ring of a monomial chart of `K`, the tuple `a' + a'' + c a' a''` is a Gauss tuple of radius `1` over `K`, and `a''` is one over `K(a')`.
 * `Singularity.Charts.Tower.ActionLift`: lifts of Henselian point actions of `K` to chart rings along a monomial.
 * `Singularity.Charts.Tower.ActionLiftSeries`: an action lift is, at the inclusion of `K`, a power series in the parameters on the closed unit polydisc, with coefficients in the closure of `K` tending to `0` and constant term the action at `0`; two lifts of the same action agree at the inclusion wherever both scaled points lie in the polydisc.
 * `Singularity.Charts.Tower.LiftInputs`: overconvergent evaluation as a statement, the polynomial ring over a chart subring as a setting for the identity principle, injectivity of scaled Gauss points, and finitely many generators of a chart subring.
