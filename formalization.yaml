@@ -131239,6 +131239,42 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.4b, part L1, Singularity/Charts/Letter/LetterAtIntegerConstants.lean). The interface statement ExistsLetterOfBaseAtIntegerConstants holds: the action is the transport where the pair is admissible, and each f = a / b with a and b in the algebra of the generators has transport f = P f * g_a / g_b with residue 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.residueSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). The residue subring of an admissible (P0, c0) for U: the residues of the elements of the admissible subring with absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_residueSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). A residue r lies in the residue subring exactly when it is the residue of an admissible element of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coe_residueSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). At an admissible (P0, c0), the residue subring is the set of residues of the values of O_K[Y, X] at (P0, U(P0, c0)^-1, c0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.residue_evalWithInv_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). At an admissible Gauss point (P0, c0) of U, the value of a polynomial a of O_K[Y, X] at (P0, U(P0, c0)^-1, c0) has residue 0 exactly when a lies in smallInvIdeal U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_mul_sub_one_of_residue
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). An admissible x whose residue has an inverse in the residue subring has an admissible y with |x y - 1| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_mul_sub_one_of_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). An x at distance less than 1 from P0 r, for r a unit of O_K, has the admissible y = P0 r^-1 with |x y - 1| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.inv_mem_of_mul_eq_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). If x w = U(P0, c0) with w admissible, then x^-1 is admissible. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_integral_isAdmissibleAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). A nonzero polynomial over K, times the inverse of a coefficient of largest absolute value, has coefficients in O_K, and it is admissible at constants (alpha0, t0) generic over the residues of the point P0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isAdmissibleAt_map_rename
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part C2: Hensel values, node: Statement C). Admissibility of an integral polynomial in the first variables does not depend on whether it is renamed before or after its coefficients are mapped into K. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.HenselFun.adjoinRing_le_integer
       kind: theorem
       status: proved
