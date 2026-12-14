@@ -15,6 +15,11 @@ The main result is that an element with a support of finite rank has a least one
 * `Singularity.Dimension.leastSupport`: the intersection of all flats of finite rank that support `y`, with `isFinFlat_leastSupport`, `supports_leastSupport`, `leastSupport_subset`, `leastSupport_subset_closure`, `eRk_leastSupport_le`, `leastSupport_smul` and `supports_inter` (the intersection of two supporting flats of finite rank supports `y`).
 * `Singularity.Dimension.HasBoundedSupport`: every element has a supporting flat of rank at most `n`.
 * Relative rank of sets: `eRk_union_tsub_le`, `eRk_union_tsub_anti`, `eRk_union_tsub_eq_zero_iff` and `eRk_smul_union_tsub_of_mem`, used again in `Dimension/RelRank.lean`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Dimension

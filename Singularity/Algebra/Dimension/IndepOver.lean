@@ -17,6 +17,11 @@ Mathlib has the rank `M.eRk` with values in `ℕ∞`, closures and flats, but no
 * `Singularity.Dimension.IsFinFlat`: a flat of finite rank, with `IsFinFlat.inter` and `isFinFlat_closure`.
 * `Singularity.Dimension.IsHomogeneousAction`: the axioms on the action of `Γ`. The action keeps the rank and commutes with the closure; a set of finite rank can be moved over `A` to be independent of `B` (free); two copies of `C` that are both independent of `B` over a finite-rank flat `A` are moved into each other by an element that fixes `A ∪ B` (stationary); and independence over two finite-rank flats gives independence over their intersection (canonical). The file proves `IsHomogeneousAction.isRkFinite_smul`, `IsHomogeneousAction.isFlat_smul`, `IsHomogeneousAction.isFinFlat_smul` and `IsHomogeneousAction.indepOver_smul`.
 * `Singularity.Dimension.smul_eq_of_mem_fixingSubgroup`: an element of the fixing subgroup of `A` maps `A` to itself.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Dimension

@@ -25,6 +25,11 @@ Let `R` be an F-finite Noetherian local ring of characteristic `p` and `Θ : R �
 ## The proof
 
 The ring `R[X]` is F-finite, so its relative Frobenius to its `X`-adic completion `R⟦X⟧` is bijective, and `R⟦X⟧` is a regular `R[X]`-algebra. Let `Q` be the kernel of `R⟦X⟧ → κ⟦X⟧` and `Q' = Φ⁻¹ Q`, where `Φ` is the extension of `Θ` to `R⟦X⟧`. Then `Q' ∩ R = 𝔭_Θ`, so `R[X]` is regular at `Q' ∩ R[X]`, and `R⟦X⟧_{Q'}` is regular by flat ascent along the regular map `R[X] → R⟦X⟧`. The automorphism `Φ` gives `R⟦X⟧_{Q'} ≅ R⟦X⟧_Q`. The map `R → R⟦X⟧_Q` is flat and local, since `Q ∩ R` is the maximal ideal, so `R` is regular by flat descent.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

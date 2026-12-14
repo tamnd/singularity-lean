@@ -23,6 +23,11 @@ The proof has three steps.
 The general case in characteristic `p` needs a purely inseparable extension of `Frac P`. It is in `Singularity/Algebra/NormalizationCharP.lean`, which uses `finite_integralClosure_of_finite_of_finite` from this file.
 
 The file also proves that a polynomial ring in finitely many variables over an integrally closed domain is integrally closed (`isIntegrallyClosed_mvPolynomial`), by induction on the number of variables from the case of one variable in Mathlib.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Module

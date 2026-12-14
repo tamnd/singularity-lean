@@ -19,6 +19,11 @@ This file proves Volume 1, Proposition 6.1.5 of the handbook for power series. L
 The proof is the proof of the handbook. Each exponent `β` is `qγ + α` in exactly one way with `α_i < q`, namely `α_i = β_i % q`. For `f ∈ S`, the coordinate of `f` at `α` is the series `f_α` with coefficient `c_{β + α}` at each `β ∈ q ℕ^n`.
 
 The handbook states the result for a field `K` of characteristic `p` and `q = p^e`. The proof uses neither hypothesis, so the Lean form is for each commutative ring `K` and each `q > 0`. The statement for the polynomial ring and Corollary 6.1.6 are not in this file.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

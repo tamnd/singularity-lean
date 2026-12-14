@@ -12,6 +12,11 @@ The third file of the field theory track of the dimension theory of connected su
 * `Singularity.Dimension.LinIndepCoeffs`: the family `m` has no nonzero linear relation supported in `J` with coefficients in a set `S`. For a subfield it is linear independence (`linearIndepOn_iff_linIndepCoeffs`), and algebraic independence is the case of monomials (`algebraicIndependent_iff_linIndepCoeffs`).
 * `Singularity.Dimension.LinIndepCoeffs.of_eRk_union_eq_add`: over an algebraically closed field, rank additivity carries the property from the base field to a larger set, by linear disjointness.
 * `Singularity.Dimension.LinIndepCoeffs.of_inter`: the property passes from the intersection of two subfields to a common overfield when it passes from each of them.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Dimension

@@ -13,6 +13,11 @@ This file continues the dimension theory of the folder (issue #1435, item Θ2c) 
 * Generic elements over every flat `B ⊇ A` of finite rank: `exists_isGenericOver_orbitSubgroup`, `IsConnectedSubgroup.exists_isGenericOver`, `relRank_le_dim`, `IsGenericOver.mem_typeOrbit` (two generic elements have the same type over `B`), `IsGenericOver.orbitSubgroup_eq` (a generic element generates the subgroup over `B`), `exists_eq_mul_inv_isGenericOver` and `orbitSubgroup_eq_of_indepOver`.
 * The dimension is monotone and strictly monotone on connected subgroups: `dim_mono`, `eq_of_le_of_dim_le` and `dim_lt_of_lt`; so a nonempty family of connected subgroups has minimal and maximal elements, `exists_minimal_isConnectedSubgroup` and `exists_maximal_isConnectedSubgroup`.
 * `orbitSubgroup_eq_bot`, `isConnectedSubgroup_bot`, `IsConnectedSubgroup.eq_bot_of_dim_eq_zero` and `IsConnectedSubgroup.eq_bot_of_finite`: a finite connected subgroup is trivial.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Dimension

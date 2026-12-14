@@ -34,6 +34,11 @@ The proof is local. Let `p` be a prime of `S` with `S_p` regular. Write `S` as a
 
 * [Har77] R. Hartshorne, *Algebraic Geometry*, Springer, 1977.
 * [Mat89] H. Matsumura, *Commutative Ring Theory*, Cambridge University Press, 1989.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

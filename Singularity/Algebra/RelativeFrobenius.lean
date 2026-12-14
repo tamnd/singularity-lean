@@ -38,6 +38,11 @@ This file proves the argument of Step 3 of the proof of Theorem 9.1.4 for any `A
 ## The proof
 
 Let `B → B/I` be a surjection of `A`-algebras with `I^2 = 0`, and let `f : R → B/I` be an `A`-algebra map. The ring `B` has characteristic `p`, and `(x + n)^p = x^p` for `n ∈ I`, so `x ↦ (lift of f x)^p` is a ring map `χ : R → B`. It satisfies `χ(a) = a^p` on `A`. The pushout property gives a ring map `u : R → B` with `u = id` on `A` and `u(g^p) = χ(g)`, and the uniqueness in the pushout property, applied in `B/I`, shows that `u` lifts `f`. Two lifts `u, u'` of `f` both satisfy `u(g^p) = u(g)^p = χ(g)`, so they are equal. These are the two infinitesimal lifting properties, and `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete` and `Algebra.FormallyUnramified.ext_of_iInf` give the lifting to complete rings.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open TensorProduct

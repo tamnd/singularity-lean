@@ -20,6 +20,11 @@ This file is a step to Target T5 (milestone S13, issue #678). It proves two fact
 
 * The note "tstar" of the Target T5 research (rational Krasner towers): Theorem 7.1, Steps 2 and 4, with the repair R2 of its referee report.
 * [Mat] H. Matsumura, *Commutative ring theory*, Theorem 7.2 (faithful flatness of a flat local homomorphism).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing

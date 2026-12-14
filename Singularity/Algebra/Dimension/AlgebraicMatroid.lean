@@ -16,6 +16,11 @@ This file starts the field theory track of the dimension theory of connected sub
 * `Singularity.Dimension.eRk_image_of_injective`, `Singularity.Dimension.closure_image_algEquiv`: an injective algebra map keeps the rank, and an automorphism commutes with the closure. The general forms for domains are `indep_image_algebraicMatroid`, `isBasis_image_algebraicMatroid` and `map_mem_closure_algebraicMatroid`.
 * `Singularity.Dimension.closureField`: the closure of `A` is an intermediate field (`coe_closureField`). The rank over `κ₀` of `A ∪ s` is the rank of `A` plus the rank of `s` over the closure field (`eRk_union_eq_add_closureField`), from a general matroid statement (`eRk_union_eq_add_of_closure_eq`) and the tower formula for the closure (`closure_algebraicMatroid_tower`). So finite rank over the closure field is finite rank of the union (`isRkFinite_closureField_iff`), and independence over `A` in the sense of `IndepOver` is additivity of the rank over the closure field (`indepOver_iff_eRk_union_eq_add`).
 * `Singularity.Dimension.exists_algEquiv_comp_eq_of_injective`: two embeddings over `κ₀` of a domain of finite transcendence degree into an algebraically closed field `κ` differ by an automorphism of `κ` over `κ₀`. The transcendence degrees of `κ` over the two images agree, and two algebraically closed fields of the same transcendence degree are isomorphic (`nonempty_algEquiv_of_trdeg_eq`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Dimension
