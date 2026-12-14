@@ -122023,6 +122023,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). For E ≤ D with D local and inside the closed unit ball, Hens(E) lies in the closed unit ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.comap_ballIdeal_inclusion
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (block B4, route R1, Lemma H). The open unit ball of D is the trace of that of Hens(E) along the inclusion. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.HenselFun.hensResMap
       kind: definition
       status: proved

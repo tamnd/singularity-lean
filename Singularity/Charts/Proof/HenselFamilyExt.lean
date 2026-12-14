@@ -68,18 +68,24 @@ include hED hD hloc in
 theorem hensClosure_le_integer_of_le : hensClosure E ≤ Valuation.integer (absVal (κ := κ)) :=
   (hensClosure_le_presentableSubring_of_le hED hD hloc).trans (presentableSubring_le_integer hD)
 
+/-- The open unit ball of `D` is the trace of that of `Hens(E)`. -/
+theorem comap_ballIdeal_inclusion :
+    (ballIdeal (hensClosure_le_integer_of_le hED hD hloc)).comap (Subring.inclusion hDH) =
+      ballIdeal hD :=
+  Ideal.ext fun _ => by simp only [Ideal.mem_comap, mem_ballIdeal, Subring.coe_inclusion]
+
 include hDH in
 /-- The map of residue rings for the open unit balls induced by the inclusion of `D` into
 `Hens(E)`. -/
 noncomputable def hensResMap :
     D ⧸ ballIdeal hD →+* hensClosure E ⧸ ballIdeal (hensClosure_le_integer_of_le hED hD hloc) :=
   Ideal.quotientMap (ballIdeal (hensClosure_le_integer_of_le hED hD hloc))
-    (Subring.inclusion hDH) (by intro x hx; exact hx)
+    (Subring.inclusion hDH) (comap_ballIdeal_inclusion hED hDH hD hloc).ge
 
 /-- The map of residue rings is bijective: the open unit ball of `D` is the trace of that of
 `Hens(E)`, and every element of `Hens(E)` is at distance `< 1` from an element of `D`. -/
 theorem hensResMap_bijective : Function.Bijective (hensResMap hED hDH hD hloc) := by
-  refine ⟨by unfold hensResMap; exact Ideal.quotientMap_injective' (by intro x hx; exact hx),
+  refine ⟨Ideal.quotientMap_injective' (comap_ballIdeal_inclusion hED hDH hD hloc).le,
     fun y => ?_⟩
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
   obtain ⟨S, hS⟩ := hensClosure_le_presentableSubring_of_le hED hD hloc x.2
@@ -168,6 +174,7 @@ theorem isHenselFamily_hensExt :
       refine (Valuation.map_add _ _ _).trans_lt (max_lt ?_ hxa)
       rwa [Valuation.map_sub_swap]
     · have hρ' := (isAdmissiblePoint_ballIdeal_iff (hB := hD)).1 hρ
+      beta_reduce
       rw [hensExt_eq_specialize hED hDH hD hloc hρ', RingHom.comp_apply]
       exact specialize_eq hρ' S q hq hy
   · show (hensResEquiv hED hDH hD hloc).symm (Ideal.Quotient.mk _ x) = 0
