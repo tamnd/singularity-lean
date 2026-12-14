@@ -19,6 +19,7 @@ import Singularity.Charts.Tower.OverChartBase
 import Singularity.Charts.Tower.OverChartLifts
 import Singularity.Charts.Tower.RestrictPt
 import Singularity.Charts.Tower.ExistsPush
+import Singularity.Charts.Tower.TowerData
 
 /-!
 # The tower over monomial charts
@@ -42,4 +43,5 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.OverChartLifts`: common dominating monomial charts, adapted charts far enough up, lifts of finitely many point actions along one element, and the next and upper charts of the tower over a chart.
 * `Singularity.Charts.Tower.RestrictPt`: restriction of centred points of a product chart along monomial denominators is injective, and points close on generators are close.
 * `Singularity.Charts.Tower.ExistsPush`: the pushed-action data with the fixing clause, from the equivariant flow letter.
+* `Singularity.Charts.Tower.TowerData`: the tower record, and the extension of a point of a product chart to `H(C, a)` that it reads.
 -/
