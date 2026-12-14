@@ -125319,6 +125319,26 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (cell data, Theorem 7.12 of Volume 10): the cell decomposition at a point of the link over a set of log radii: a stable log refinement Xi_1 of the ideal over the region of the cube (IsLogRefinementOn over CubeFrame.Region), finitely many cells with log radii in the box and a kept chart centred at the Gauss point on the normalized blowup along Xi_1, weights of the coordinates, D at least 1 and m > 0 with m D^3 < 1, a coordinate translation moving the Gauss point at radius m for each cell, the cover of the set of radii, and the homogeneous components of Xi_1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.closure
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (cube models, Definitions 14.4 and 14.13 of Volume 10): the integral closure of the refined ideal of the cell data times the product of the cube coordinates to the exponent n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.piece
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (cube models, Definitions 14.4 and 14.13 of Volume 10): the closure piece K_d of the cell data, the coefficient ideal on A of the closure for the coordinate monomial t^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.CellData.isStable_piece
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (cube models, Definitions 14.4 and 14.13 of Volume 10): if A has the chain conditions and the refined ideal times the power of the product of the coordinates is stable, every closure piece K_d is stable on A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsCubeModel
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (cube models, Definitions 14.4 and 14.13 of Volume 10): a stable ideal of a cube frame over A for the new variables is a cube model at a Gauss extension: its centre is log regular, the ideal J0 and every closure piece are principal there, and the rescaled extensions of the given k-linear coordinate translations preserve the centre, map boundary sections to unit multiples and move the centre visibly in the visible directions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsCubeConclusion
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (cube models, Definitions 14.4 and 14.13 of Volume 10): the cube conclusion in log form: auxiliary variables with log radii such that on every cube frame over the given one a stable ideal controls the pullback of J over the level fibre and is in the stable chart relation with the pullback of the given ideal over the set of log radii. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.degreeIdeal
       kind: definition
       status: proved
