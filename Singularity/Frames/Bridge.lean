@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Frames.Bridge.Separation
 import Singularity.Frames.Bridge.VertexDimension
 import Singularity.Frames.Bridge.VertexDimensionQuotient
+import Singularity.Frames.Bridge.VertexDimensionTrdeg
 
 /-!
 # The bridge to the localized frame
