@@ -12927,7 +12927,7 @@ status:
     - name: Singularity.LinkFrame.HasGlobalChain
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): every flow of the chain has domain all of X; every frame built without naming its flow domains has this property. AXIOMS_HasGlobalChain'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): every flow of the chain has domain all of X. A frame built fresh without naming its flow domains has this property; a frame built as a copy of another frame inherits it. AXIOMS_HasGlobalChain'
     - name: Singularity.LinkFrame.flowAt_of_mem
       kind: theorem
       status: proved
