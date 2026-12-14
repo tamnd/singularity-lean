@@ -122679,6 +122679,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item A2 of the axis clause, route Θ). A chart tower with expansions that is exact on an axis with F at b, |b| = r(F) > 0 and r(F) below the cap, is expanding: F is not norm-nonincreasing at ρ'' r(F), and the axis term of the expansion of a witness f bounds the tower value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.isExpanding_of_notNull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-low, route Θ). A chart tower with expansions of a normal action is expanding: the action moves the inclusion by more than θ = max(ϑ, θ₀, 1/ρ'') < 1 on some element of the chart ring, the tower follows the action up to ϑ on the unit polydisc and its constant term is θ₀-near the identity, so a coefficient b_n with n ≠ 0 exceeds θ|g| and the term of index n at a Gauss tuple of radius t > ρ'' exceeds |g|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_div_sub_div_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item K1-low, route Θ). If X is θ-near x and Y is θ-near y with θ < 1, then X / Y is θ-near x / y. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.absVal_le_one_of_absVal_sub_le
       kind: theorem
       status: proved
