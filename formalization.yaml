@@ -10700,10 +10700,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4, item S1a). A point of the product chart of a regular local chart C and a that is centred at the monomial coordinates of C followed by a keeps the absolute value of every monomial of C in the ring of C. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.IsBallPoint.nearSubring
-      kind: definition
-      status: proved
-      note: 'Milestone M5, issue #1435 (route R1, block B4, item S1a). The elements of the Hensel closure of D on which two ring homs into the closed unit ball differ by at most theta, as a subring of Omega; now public, shared by the ball point and local contraction nearness lemmas.'
     - name: Singularity.Charts.Tower.liftMove
       kind: definition
       status: proved
