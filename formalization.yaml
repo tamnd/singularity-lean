@@ -119703,6 +119703,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If the later tuple is a Gauss tuple of radius 1 over the later field, the later field of the push has local monomialization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.Qf_mem_limitClosure_of_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If the push point sends the ring of a monomial chart of K into the closure of K(u, s′), it sends all of K there, since K consists of quotients of elements of the affine model. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.isGaussTuple_a
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If Q(K) lies in the closure of K(u, s′), the tuple a is a Gauss tuple of radius 1 over Q(K)(u). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.isGaussTuple_later_a
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If Q(K) lies in the closure of K(u, s′), the later tuple (a, c) is a Gauss tuple of radius 1 over the later field Q(K)(u). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.outerTuple
       kind: definition
       status: proved
