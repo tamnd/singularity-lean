@@ -723,6 +723,7 @@ import Singularity.Frames.SeminormBallPush
 import Singularity.Frames.BallTubeWall
 import Singularity.Frames.BallTubeWallDatum
 import Singularity.Frames.BallFlowCommute
+import Singularity.Frames.BallCoeffStable
 
 /-!
 # The main line
