@@ -635,6 +635,7 @@ import Singularity.Frames.ProductCubeModel
 import Singularity.Frames.CubeModelCentre
 import Singularity.Frames.CubeModelExists
 import Singularity.Frames.CubeGaussValuative
+import Singularity.Control.LogChartPolynomialOrigin
 import Singularity.Frames.CubeAuxChart
 import Singularity.Frames.CubeAuxRadii
 import Singularity.Frames.CubeSkeletonRefine
