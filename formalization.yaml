@@ -130131,6 +130131,22 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). A finite subset of the unit ball of K whose k-algebra has K as its fraction field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordAtAdjoinConstantsPointwise
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: interface, node: Statement C). At every tuple alpha of k(omega)-constants of norm at most 1 where u does not vanish, the word h is realised by a pair of inverse same-graded Henselian letters that fix every semi-invariant f fixed by the move T i0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: interface, node: Statement C). The transport base attached to a word: the constant parameters (alpha0, t0) are generic over the residues of P0, and W0 is a point of the class of the shape word run at them from P0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ExistsSetupWithHenselianInverse
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: interface, node: Statement C). First half of the specialization: a word transport base, an integral form U0 of its denominator, a second base with the same Gauss point whose transport inverts the first, and a generating set of the unit ball whose values at both transported points are Hensel values; both agree with P0 on semi-invariants fixed by T i0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ExistsLetterOfBaseAtIntegerConstants
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: interface, node: Statement C). Second half of the specialization: at integer constants alpha where U0(alpha) is a unit, the transport of a base whose generators have Hensel values is a Henselian letter in the last parameter. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.HenselFun.adjoinRing_le_integer
       kind: theorem
       status: proved
