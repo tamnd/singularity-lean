@@ -116974,6 +116974,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-2, the Hahn bridge: for an isometric k-embedding iota of K into Omega, a regular local chart of iota(K) gives a regular local chart of K, read through iota. The residue conditions go through the residue embedding and separability is read back along it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isMonomialChart_toValuedField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-2, the Hahn bridge: for an isometric k-embedding iota of K into Omega, a monomial chart of iota(K) gives a monomial chart of K, read through iota. The logarithms of the values of the monomial coordinates are the negated orders, and the rational rank and residue transcendence degree agree with those of iota(K). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.apply_prod_z_toValuedField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-2, the Hahn bridge: iota sends the product of the monomial coordinates of the chart of K read through iota to the product of the monomial coordinates of the regular local chart C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isUnitIn_toValuedField_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-2, the Hahn bridge: for an isometric k-embedding iota, an element e of K is a unit of the ring of the chart read through iota exactly when iota e is a unit of the ring of the regular local chart C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isMonomial_toValuedField_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-2, the Hahn bridge: for an isometric k-embedding iota, an element f of K is a monomial of the chart read through iota exactly when iota f is a monomial of the regular local chart C, with the same exponents. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isAdapted_toValuedField_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-2, the Hahn bridge: for an isometric k-embedding iota, an element f of K is an adapted monomial of the chart read through iota exactly when iota f is an adapted monomial of the regular local chart C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hasMonomialDenominators_toValuedField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-2, the Hahn bridge: for an isometric k-embedding iota, if the regular local chart C has monomial denominators over the image iota(A) of a subset A of K, then the chart read through iota has monomial denominators over A. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
       kind: theorem
       status: proved
