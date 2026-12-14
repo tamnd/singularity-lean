@@ -115290,10 +115290,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item B3.1b). Part (i) of the good radius: if Omega is large and K is a full function field with local monomialization, every shift of a point P of K along y_j by some b with |b| at most the good radius has the leading terms of P. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.Letter.isGaussTuple_map_algEquiv
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item B3.1b). A k-automorphism g of Omega that keeps the absolute value maps a Gauss tuple over F to a Gauss tuple over g(F) with the same radii. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Letter.absVal_seriesCoeff_mul_le_point_sub
       kind: theorem
       status: proved

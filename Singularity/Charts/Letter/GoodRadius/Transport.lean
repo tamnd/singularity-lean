@@ -16,14 +16,12 @@ Let `C` be a monomial chart of a function field `K ⊆ Ω` and `r` the good radi
 
 * when `Ω` is large over `k`, every point `P` of `K` is the restriction of a `k`-automorphism `g` of `Ω` that keeps the absolute value, and `Ω` has Gauss elements of all radii;
 * every shift of size at most `r` along `y_j` of a point `P` has the leading terms of `P`: move by `g⁻¹ b` with the point of the translation along `y_j`, extend to `K`, and compose with `g`;
-* Gauss tuples move along the automorphisms of `Ω` that keep the absolute value;
 * for a Gauss element `b` of radius `s`, the terms of the point `Q_b` bound `Q_b(f) - f` from degree `1` on, and a map of `K` that shifts the coordinates of `C` like `Q_b` agrees with `Q_b` on the ring.
 
 ## Main results
 
 * `Charts.Letter.exists_algEquiv_extend`, `Charts.Letter.hasGaussElements_of_isLarge`.
 * `Charts.Letter.closedDiscShiftsSameGraded_goodRadius`.
-* `Charts.Letter.isGaussTuple_map_algEquiv`.
 * `Charts.Letter.absVal_seriesCoeff_mul_le_point_sub`, `Charts.Letter.restrict_eq_point`.
 -/
 
@@ -110,39 +108,6 @@ theorem closedDiscShiftsSameGraded_goodRadius (hκ : IsLarge k κ) (hK : IsFunct
 
 end Shift
 
-/-! ### Transport of Gauss tuples -/
-
-/-- **Gauss tuples move along isometric automorphisms.** If `g` keeps the absolute value and maps `F` onto `F'`, it maps a Gauss tuple of radii `c` over `F` to one over `F'`. -/
-theorem isGaussTuple_map_algEquiv {F F' : IntermediateField k (HahnSeries ℝ κ)} {ι : Type*}
-    {a : ι → HahnSeries ℝ κ} {c : ι → ℝ≥0} (g : HahnSeries ℝ κ ≃ₐ[k] HahnSeries ℝ κ)
-    (hg : IsIsometric g.toRingEquiv) (hFF' : ∀ x, x ∈ F' ↔ g.symm x ∈ F)
-    (ha : IsGaussTuple F a c) : IsGaussTuple F' (fun i => g (a i)) c := by
-  have hg' : ∀ x, absVal (g x) = absVal x := hg
-  have hgs : ∀ x, absVal (g.symm x) = absVal x := fun x => by
-    rw [← hg' (g.symm x), g.apply_symm_apply]
-  let φ : F' →+* F :=
-    { toFun := fun x => ⟨g.symm x, (hFF' x).1 x.2⟩
-      map_one' := Subtype.ext (map_one g.symm)
-      map_mul' := fun x y => Subtype.ext (map_mul g.symm x y)
-      map_zero' := Subtype.ext (map_zero g.symm)
-      map_add' := fun x y => Subtype.ext (map_add g.symm x y) }
-  have hφ : Function.Injective φ := fun x y hxy =>
-    Subtype.ext (g.symm.injective (congrArg Subtype.val hxy))
-  intro P'
-  have hP := ha (MvPolynomial.map φ P')
-  have heval : MvPolynomial.aeval (fun i => g (a i)) P' =
-      g (MvPolynomial.aeval a (MvPolynomial.map φ P')) := by
-    rw [MvPolynomial.aeval_def, MvPolynomial.aeval_def, MvPolynomial.eval₂_map]
-    change _ = (g : HahnSeries ℝ κ →+* HahnSeries ℝ κ) _
-    rw [MvPolynomial.eval₂_comp_left]
-    congr 1
-    ext x
-    exact (g.apply_symm_apply x).symm
-  rw [heval, hg', hP, MvPolynomial.support_map_of_injective _ hφ]
-  refine Finset.sup_congr rfl fun d _ => ?_
-  rw [MvPolynomial.coeff_map]
-  exact congrArg (· * _) (hgs _)
-
 /-! ### The point of a Gauss element -/
 
 section Point
@@ -176,11 +141,12 @@ theorem absVal_seriesCoeff_mul_le_point_sub {s : ℝ≥0}
     have h0f : ((PowerSeries.coeff 0 (ringSeries hR h f) : C.ring) : HahnSeries ℝ κ) = f := by
       rw [PowerSeries.coeff_zero_eq_constantCoeff_apply]
       exact coe_constantCoeff_ringSeries hR h f
-    rw [pow_zero, mul_one, h0f, add_sub_cancel_right, show a 0 = 0 from if_pos rfl,
-      ZeroMemClass.coe_zero, add_zero]
+    rw [pow_zero, mul_one, h0f, add_sub_cancel_right, show a 0 = 0 by simp [ha],
+      ZeroMemClass.coe_zero, zero_mul, add_zero]
     exact Finset.sum_congr rfl fun d _ => by
       rw [coe_coeff_ringSeries, hac (d + 1) d.succ_ne_zero]
-  have htail := absVal_truncEval_sub_seriesEval_le (fun _ hs => hR.model.absVal_le_one hs) hb
+  have htail := absVal_truncEval_sub_seriesEval_le (S := C.ring)
+    (fun _ hs => hR.model.absVal_le_one hs) hb
     (ringSeries hR h f) (max n (e + 1))
   rw [← sub_sub_sub_cancel_right _ _ (f : HahnSeries ℝ κ), htrunc, ← point_apply hR h hb,
     hbs] at htail
