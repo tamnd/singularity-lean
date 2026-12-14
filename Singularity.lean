@@ -101,6 +101,7 @@ import Singularity.Frames.CubeCells
 import Singularity.Frames.CubeHomogeneousParameters
 import Singularity.Frames.CubeAxisDiagonal
 import Singularity.Frames.CellDataOfCharts
+import Singularity.Frames.HomogeneousCentre
 import Singularity.Frames.CubeModel
 import Singularity.Frames.CubeRegionRefinement
 import Singularity.Frames.CubeDegreeIdeal

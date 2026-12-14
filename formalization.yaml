@@ -78742,6 +78742,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, cell data from charts at the centres): given kept charts with weights and moving translations on the local rings at the centres of the lifts, and the decomposition of the refined ideal into invariant components times monomials, there is cell data over the set of radii whose refined ideal is the given stable ideal and whose chart at each cell has as ring the local ring at the centre of the lift of the Gauss point of the cell to the given normalized blowup, carried to the function field; the cells are a finite net cut by the centre label. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LocalSubring.maximalIdeal_le_span_homogeneous
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, homogeneous centres): for a subring B of a field graded by additive subgroups, a local subring R containing B whose elements are quotients of elements of B by units of R, and a valuation at most 1 on R, less than 1 on its non-units and graded on B, the maximal ideal of R is spanned by its elements that lie in some graded piece. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.functionFieldValuation_sum_of_torusLink_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, homogeneous centres): at a valuative point of the link fixed by the torus, the valuation of a sum of elements of distinct weights is the largest valuation of its terms (Lemma 8.4.4(4)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.torusLink_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step 4, homogeneous centres): the Gauss extension of a point fixed by the torus to the link of a cube frame, with given log radii, is fixed by the torus of the cube frame. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Ideal.eq_span_singleton_of_map_eq
       kind: theorem
       status: proved
