@@ -61,7 +61,7 @@ include hED hloc in
 theorem hensClosure_le_presentableSubring_of_le : hensClosure E ≤ presentableSubring hD :=
   (hensClosure_mono hED).trans (hensClosure_le_presentableSubring hD hloc)
 
-include hED hloc in
+include hED hD hloc in
 /-- For a local `D`, `Hens(E) ≤ 𝒪`. -/
 theorem hensClosure_le_integer_of_le : hensClosure E ≤ Valuation.integer (absVal (κ := κ)) :=
   (hensClosure_le_presentableSubring_of_le hED hD hloc).trans (presentableSubring_le_integer hD)
