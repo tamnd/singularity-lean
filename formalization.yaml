@@ -112190,6 +112190,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-pdisc). Volume 10, Definition 20.2.3(a) and Lemma 20.2.9(b): automorphisms of the c-polydisc compose. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (group A, generic Gauss lemmas). Volume 10, Definition 20.2.3(a): if a is a Gauss tuple of radii c over F and n is not 0, then a^n is a Gauss tuple of radii c^n over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.of_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (group A, generic Gauss lemmas). Volume 10, Definition 20.2.3(a): in characteristic p, if a^q is a Gauss tuple of radii c^q over F with q = p^m, then a is a Gauss tuple of radii c over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isPolydiscAut_linear
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (group A, generic Gauss lemmas). Volume 10, Definition 20.2.3(a): a matrix over F with entries of absolute value at most 1 and determinant of absolute value 1 is an automorphism of every polydisc of constant radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isGaussTuple_of_pow_eq_mulVec_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (group A, generic Gauss lemmas). Volume 10, Definition 20.2.3(a): if y is a Gauss tuple of radius R over F, s^q = M y^q + delta with M as in isPolydiscAut_linear, q = p^D and |delta_i| < R^q, then s is a Gauss tuple of radius R over F. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ambientGaussNorm
       kind: definition
       status: proved
