@@ -1647,6 +1647,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F. The previous result when P is spherically complete, where conjugates over the closure of each subfield have the same value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.reesMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, row B-1 of route B of the stability step (residue degree bound, R1). The kappa-algebra map kappa[X_none, X_1, ..., X_e] -> kappa[X_1, ..., X_e][U] sending X_none to U and X_i to X_i U. Its image is the Rees ring of the filtration by total degree, not the Rees algebra of an ideal.'
+    - name: Singularity.LargeField.Stab.reesMap_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, row B-1 of route B of the stability step. The Rees map sends the monomial c X^s to c X^(s restricted to the X_i) U^|s|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.reesMap_of_isHomogeneous
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, row B-1 of route B of the stability step. The Rees map sends a homogeneous polynomial Q of degree d to the dehomogenization of Q times U^d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.coeff_reesMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, row B-1 of route B of the stability step. The coefficient of U^d in the image of a polynomial under the Rees map is the dehomogenization of its homogeneous component of degree d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.totalDegree_coeff_reesMap_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, row B-1 of route B of the stability step. The coefficient of U^d of an element of the Rees ring of the degree filtration has total degree at most d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.exists_reesMap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, row B-1 of route B of the stability step. A polynomial over kappa[X_1, ..., X_e] whose coefficient of U^d has total degree at most d for each d is in the image of the Rees map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.reesMap_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, row B-1 of route B of the stability step. The Rees map of the degree filtration is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.isIntegral_rees_of_weighted
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, row B-1 of route B of the stability step (R1 of the residue degree bound). If x is a root of a monic g over kappa[X_1, ..., X_e] with deg g_i <= (deg g - i) m for all i, then x U^m is integral over the Rees ring of the degree filtration. Used by the residue degree bound (row B-2). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
