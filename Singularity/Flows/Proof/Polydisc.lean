@@ -17,6 +17,7 @@ import Singularity.Flows.Proof.Polydisc.SmoothZeroSeparable
 import Singularity.Flows.Proof.Polydisc.SubringNewton
 import Singularity.Flows.Proof.Polydisc.Subst
 import Singularity.Flows.Proof.Polydisc.SupNorm
+import Singularity.Flows.Proof.Polydisc.ZeroFinite
 
 /-!
 # Polydisc analysis for the proof of Statement F
@@ -46,5 +47,6 @@ many zeros with nonzero Jacobian determinant, by `Polydisc/SmoothZeroFinite.lean
 Two polydisc automorphisms commuting with an integral family whose Jacobian has constant absolute
 value and agreeing at one point are equal, by `Polydisc/DeckRigidity.lean` (item F23).
 A zero of an integral family with a Jacobian of constant absolute value generates a finite
-separable closed extension, in `Polydisc/SeparableZero.lean`.
+separable closed extension, in `Polydisc/SeparableZero.lean`, and such a family has only finitely
+many zeros on each closed polydisc of radius less than `1`, in `Polydisc/ZeroFinite.lean` (item F23).
 -/
