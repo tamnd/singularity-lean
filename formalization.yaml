@@ -127739,6 +127739,66 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.2b, T-4): for kappa algebraically closed of characteristic p with transcendence degree over k above aleph_0, a point P whose values have coefficients in kappa_0, and K finitely generated over k, if the action of the automorphisms of kappa over kappa_0 on the equivariant permutations is the coefficient action, homogeneous and of bounded support, every connected subgroup is nilpotent, `isNilpotent_of_isConnectedSubgroup` in Singularity/Charts/Letter/System/ConnectedNilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_Gp_coeff_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): for kappa algebraically closed of characteristic p with transcendence degree over k above aleph_0 and K finitely generated over k, some graded-trivial isometric k-automorphism g puts every coefficient of every value of g composed with a point P over k in the closure over kappa_0 of a finite set, `exists_Gp_coeff_mem_closure` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.conjCoeffAut
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): the coefficient action over kappa_1 conjugated by g, sigma to g^-1 coeffAut sigma g, a group hom to the isometric k-automorphisms, `conjCoeffAut` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.conjCoeffAut_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): the conjugated coefficient action at sigma is g^-1 coeffAut sigma g, `conjCoeffAut_apply` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.conjCoeffAut_smul_mk
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): when every coefficient of every value of g composed with P lies in kappa_1, the conjugated coefficient action fixes the class of P, `conjCoeffAut_smul_mk` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.res_conjCoeffAut
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): for g in Gp, the conjugated coefficient action acts on kappa as the automorphism itself, `res_conjCoeffAut` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.closure_subset_closure_of_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): for kappa_0 contained in kappa_1, the closure in the algebraic matroid of kappa over kappa_0 lies in the closure over kappa_1, `closure_subset_closure_of_le` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.indep_of_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): for kappa_0 contained in kappa_1, a set independent over kappa_1 is independent over kappa_0, `indep_of_le` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eRk_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): for kappa_0 contained in kappa_1, the rank over kappa_1 is at most the rank over kappa_0, `eRk_le_of_le` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isFlat_of_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): for kappa_0 contained in kappa_1, a flat over kappa_0 that contains kappa_1 is a flat over kappa_1, `isFlat_of_le` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.fiberEquiv
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): for a move system with the grade of the classes over k, its fibre through y_0 is the set of graded classes over k of a point P with the grade of y_0, `fiberEquiv` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coe_fiberEquiv
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): fiberEquiv keeps the underlying class, `coe_fiberEquiv` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coe_fiberEquiv_symm
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): the inverse of fiberEquiv keeps the underlying class, `coe_fiberEquiv_symm` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.fiberGroupEmbedding
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): for a move system with the grade and the graded-trivial subgroup of the classes over k, conjugation by fiberEquiv sends its finite-rank-support group to the equivariant permutations, `fiberGroupEmbedding` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.fiberGroupEmbedding_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): the value of the fibre group embedding at a graded class is the value of the permutation at the same class, `fiberGroupEmbedding_apply` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.fiberGroupEmbedding_injective
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): the fibre group embedding is injective, `fiberGroupEmbedding_injective` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.BallTube.noBall
       kind: definition
       status: proved
