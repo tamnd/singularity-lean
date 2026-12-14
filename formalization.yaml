@@ -123219,6 +123219,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. A step of the quotient: from a stage (H, W) and a member c of G central modulo H, with Artin-Schreier coordinates V of the descent of c, the set of the h o c^i with i < p and h in H and the tower W(AS(V)) form a stage. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsFreeHomogeneousAction
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. A free homogeneous action of a finite p-group on the open unit polydisc through automorphisms rho a of the closed unit polydisc, with rho (a * b) the substitution of rho a into rho b, free on the points of the open unit polydisc and homogeneous everywhere with a base family beta.'
+    - name: Singularity.Polydisc.IsFreeHomogeneousAction.pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. The powers of a act through the iterates of composition with rho a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsFreeHomogeneousAction.valueAt_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. At a point of the open unit polydisc, rho (a * b) acts as rho a after rho b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsFreeHomogeneousAction.exists_next
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. For a stage (H, W) of the quotient by a free homogeneous action with H a proper normal subgroup, there is c outside H, central of order p modulo H, with a descent of rho c to W and coordinates V of the closed unit polydisc on which the descent acts by the translation of one coordinate by a nonzero pi of norm less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.isFreeHomogeneousAction
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F24 (Lemma Q) of the plan for the proof of Statement F. Over a spherically complete field of characteristic p, the deck transformations of a model with the deck properties form a free homogeneous action with the base map, the product of the deck group being substitution. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isIntegrallyClosed_subalgebra_toSubring
       kind: theorem
       status: proved
