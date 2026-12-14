@@ -48,7 +48,7 @@ theorem hensExt_eq (hED : E ≤ D) (hDH : D ≤ hensClosure E) {ρ : D →+* Hah
     (hσρ : ∀ x : D, σ (Subring.inclusion hDH x) = ρ x) : hensExt hDH ρ = σ := by
   have h : ∃ σ' : hensClosure E →+* HahnSeries ℝ κ, IsLocalContraction σ' ∧
       ∀ x : D, σ' (Subring.inclusion hDH x) = ρ x := ⟨σ, hσ, hσρ⟩
-  rw [hensExt, dif_pos h]
+  rw [hensExt, dite_eq_left h]
   exact ringHom_ext_hensClosure h.choose_spec.1 hσ fun x hx =>
     (h.choose_spec.2 ⟨x, hED hx⟩).trans (hσρ ⟨x, hED hx⟩).symm
 
