@@ -46,7 +46,7 @@ theorem LocalSubring.maximalIdeal_le_span_homogeneous {K Λ : Type*} [Field K]
     obtain ⟨y, hy⟩ := hu.exists_right_inv
     have h1 : x * (y : K) = 1 := congrArg Subtype.val hy
     calc (1 : ℝ≥0) = v x * v y := by rw [← map_mul, h1, map_one]
-      _ ≤ v x := mul_le_of_le_one_right (zero_le _) (hle _ y.2)
+      _ ≤ v x := mul_le_of_le_one_right (by positivity) (hle _ y.2)
   intro q hq
   obtain ⟨b, hb, s, hs, -, hqs⟩ := hloc q q.2
   have hbR : b ∈ R.toSubring := hBR hb
@@ -63,8 +63,9 @@ theorem LocalSubring.maximalIdeal_le_span_homogeneous {K Λ : Type*} [Field K]
   have hb' : b ∈ ⨆ μ, B.toAddSubgroup ⊓ W μ := by rw [← hB]; exact hb
   obtain ⟨g, hg, hgb⟩ : ∃ g : Λ →₀ K, (∀ μ, g μ ∈ B.toAddSubgroup ⊓ W μ) ∧
       b = g.sum fun _ a => a := by
-    refine AddSubgroup.iSup_induction _ hb' (fun μ x hx => ⟨Finsupp.single μ x, fun ν => ?_, by
-      simp⟩) ⟨0, fun _ => by simp, by simp⟩ ?_
+    refine AddSubgroup.iSup_induction (C := fun x => ∃ g : Λ →₀ K,
+      (∀ μ, g μ ∈ B.toAddSubgroup ⊓ W μ) ∧ x = g.sum fun _ a => a) _ hb'
+      (fun μ x hx => ⟨Finsupp.single μ x, fun ν => ?_, by simp⟩) ⟨0, fun _ => by simp, by simp⟩ ?_
     · rw [Finsupp.single_apply]
       split_ifs with h
       · exact h ▸ hx
@@ -74,7 +75,7 @@ theorem LocalSubring.maximalIdeal_le_span_homogeneous {K Λ : Type*} [Field K]
         (Finsupp.sum_add_index' (fun _ => rfl) fun _ _ _ => rfl).symm⟩
   have hgR : ∀ μ, g μ ∈ R.toSubring := fun μ => hBR (AddSubgroup.mem_inf.1 (hg μ)).1
   have hsum : (⟨b, hbR⟩ : R.toSubring) = ∑ μ ∈ g.support, (⟨g μ, hgR μ⟩ : R.toSubring) :=
-    Subtype.ext (by rw [AddSubmonoidClass.coe_finset_sum]; exact hgb)
+    Subtype.ext (by rw [AddSubmonoidClass.coe_finsetSum]; exact hgb)
   rw [hsum]
   refine Ideal.sum_mem _ fun μ hμ => Ideal.subset_span ⟨(IsLocalRing.mem_maximalIdeal _).2
     fun hu => ?_, μ, (AddSubgroup.mem_inf.1 (hg μ)).2⟩
