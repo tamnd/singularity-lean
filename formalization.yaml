@@ -125307,6 +125307,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The bound of exists_absVal_twistWord_le at a centred point of a product chart: with L = K(a) for a Gauss tuple a of radius 1 over K, there is ρ < 1 such that for every ν with ρ < |ν| there is a finite set S of the closed unit ball with this property: for each monomial chart C'' of K whose product chart with a has a ring R containing R_0, ν and S, and in which ϖ and ν are adapted monomials, for Henselian functions g_i of the twist quotient with scale ν that equal the words wherever χ(C ν) ≠ 0, at each centred point π of the product chart and each zero z of the twist system over π with |z_l| ≤ 1/|ν| for the parameters, the word at z has absolute value at most |ϖ| |π(x_i)|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Tower.IsActionLift.apply_comp_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 glue). An action lift commutes with an isometry iota of Omega at every admissible point pi: T (iota o pi) f = iota (T pi f). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isCentredPt_of_absVal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 glue). A k-algebra point of a subalgebra B of Omega that keeps every absolute value is centred, for every tuple of B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.coeff_mul_le_absVal_aeval_limitClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 glue). For a Gauss tuple a of radii c over F, each term of a polynomial P over the closure of F is bounded by its value: |P_d| c^d <= |P(a)|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.absVal_ν₂_mul_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 glue). For a tower record X, |nu_2 z| <= 1 whenever |z| <= rho, from the field rho |nu_2| <= 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_eval₂_sub_eval₂_eq_sum
       kind: theorem
       status: proved
