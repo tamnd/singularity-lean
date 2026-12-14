@@ -131747,3 +131747,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2b: transport properties, node: Statement C). If Q'' is theta-near Q and |c'' i - c i| <= theta for admissible pairs, the transports are theta-near, with the same theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.unitNorm_subst_X_inl
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, tangent-norm adapter: substituting X_m to X_(inl m), which views a series in the variables sigma as a series in the variables sigma plus tau, keeps the sup norm of a bounded series. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.preservesTangentNorm_of_isIsometryFixing
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, tangent-norm adapter: over a large valued field, an automorphism of P over k that keeps absolute values and fixes eta(K) pointwise preserves tangent norms. Axioms: propext, Classical.choice, Quot.sound.'
