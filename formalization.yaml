@@ -130431,6 +130431,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). Every value of a polynomial at (P0, U(P0, c0)^-1, c0) is a Hensel value, by point evaluation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.admissibleSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S1: Hensel values, node: Statement C). The admissible subring: the Hensel values at (P0, c0) form a subring of Omega, by the ring operations on Henselian functions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_admissibleSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S1: Hensel values, node: Statement C). x lies in the admissible subring if and only if x is a Hensel value at (P0, c0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.evalWithInv_mem_admissibleSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S1: Hensel values, node: Statement C). Every value at (P0, U(P0, c0)^-1, c0) of a polynomial over the integers of K lies in the admissible subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.apply_mem_admissibleSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S1: Hensel values, node: Statement C). The values of P0 on the integers of K lie in the admissible subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.param_mem_admissibleSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S1: Hensel values, node: Statement C). The parameters c0 lie in the admissible subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.inv_eval_mem_admissibleSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S1: Hensel values, node: Statement C). The inverse U(P0, c0)^-1 lies in the admissible subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isAdmissiblePoint_evalWithInv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S1: Hensel values, node: Statement C). At an admissible (P0, c0) the point (P0, U(P0, c0)^-1, c0) is admissible for the small constants and Y U - 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_le_one_of_mem_admissibleSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S1: Hensel values, node: Statement C). At an admissible (P0, c0) the admissible subring lies in the closed unit ball. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.IsUnitBallGenerating
       kind: definition
       status: proved
