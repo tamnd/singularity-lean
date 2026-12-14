@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.System.ClassOver
+import Singularity.Charts.Letter.System.ConnectedNilpotent
 import Singularity.Charts.Letter.System.FixingPair
 import Singularity.Charts.Letter.System.FlatFact
 import Singularity.Charts.Letter.System.Grade
@@ -18,6 +19,8 @@ Block B3.2b of round R1 of Statement C (issue #1435): the move system on the poi
 
 * `Singularity.Charts.Letter.System.ClassOver`: item 2b-1, part 2, the classes over `k` as classes
   residually over `k`, and the residue field of a point over `k`.
+* `Singularity.Charts.Letter.System.ConnectedNilpotent`: item T-4, the connected subgroups of the
+  equivariant permutations for the coefficient action are nilpotent.
 * `Singularity.Charts.Letter.System.FixingPair`: item T-3, part b, the pairs of an equivariant
   permutation and an automorphism fixing the base point and a set of values, the power and
   commutator step, and the step that adds one value to the fixed set.
