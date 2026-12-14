@@ -119427,6 +119427,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If the letters map the ring of a monomial chart of K into H(C, a), then Q(g_t x) lies in the henselization of Q(K(a)) for every x in K(a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.imageAdjoin_le_later
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Q(K(a)) lies in Q(K)(a′), since the later tuple a′ = (a, c) starts with a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.isGauss_u_over_conjugate
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If τ is an isometric embedding of Q(K(a)) with τ(Q x) = Q(g_t x), then |P^τ(u)| equals the Gauss norm of radius r for every polynomial P over Q(K(a)), because τ lands in the henselization of Q(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.IsCompatibleLetter.fixesGround
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A compatible letter fixes k when the letter g_t does, since Q fixes k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.exists_isCompatibleLetter
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Each letter of the datum has a compatible letter: the conjugate on Q(K(a)) extends by u to u and then to an isometric automorphism of the Hahn field, as Q(K(a))(u) has countable transcendence degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.exists_isCompatibleLetter_fixesGround
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The compatible letter fixes k when the allowed flows fix k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.IsCompatibleLetter.isTorusFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A compatible letter fixing k over a torus letter for T_i is a torus letter of the later datum for Q(T_i) over k(Q(K₀)) with the tuple (a, c). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.outerTuple
       kind: definition
       status: proved
