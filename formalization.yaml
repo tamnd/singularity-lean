@@ -108250,6 +108250,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, G21a, the entry of the push at a point of the link: for an injective k-algebra map iota from the local ring at z to the Hahn field with image R, there is a k-algebra map pi from R to the Hahn field with |pi(iota f)| = |f|_w, |pi| <= 1 on R, and |pi(iota f)| < 1 on the maximal ideal: the base that the push of a coordinate ball takes. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BethPoint.kernelPoint_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item L1 of the W-hom constructor: the kernel point of a point w of X^beth specializes to its centre, since every affine open set around the centre contains it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BethPoint.exists_mul_stalkMap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item L1 of the W-hom constructor: let f : Y -> X be an isomorphism over U with Y integral, and let v be a point of Y^beth whose restriction w to X has its kernel point in U. Then every germ g at the centre of v satisfies g f(b) = f(a) for germs a, b at the image of the centre with |b|_w nonzero. The point v need not be valuative. The local ring at the kernel point of w is a localization of the sections over an affine open set, and f is an isomorphism there. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BethPoint.exists_mul_stalkMap_eq_of_isNormalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item L1 of the W-hom constructor: the same for a normalized blowup f along I of an integral locally Noetherian scheme with integrally closed local rings, when the kernel point of the restriction of v is off the support of I. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.sum_filter_mem_of_coeff
       kind: theorem
       status: proved
