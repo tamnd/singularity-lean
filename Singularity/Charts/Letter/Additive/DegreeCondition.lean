@@ -98,7 +98,7 @@ theorem characterDegreeCondition_of_param
   intro B hB χ hχ χc αs hαs B' hB' s z hz hs a b ha hb hb0 hrel
   subst hB'
   obtain ⟨e', rfl⟩ : ∃ e', e = e' + 1 :=
-    ⟨e - 1, by have : e ≠ 0 := by rintro rfl; exact hχ (funext fun l => l.elim0); omega⟩
+    ⟨e - 1, by have : e ≠ 0 := (by rintro rfl; exact hχ (funext fun l => l.elim0)); omega⟩
   obtain ⟨l0, hl0⟩ := Function.ne_iff.1 hχ
   -- (i) The other rows: a family generic over `B`, `αs` and `s`, and the closure `E` of all.
   have hs1 : Words.IsGenericTupleOver L (B ∪ range αs) fun _ : Unit => s :=
@@ -126,7 +126,7 @@ theorem characterDegreeCondition_of_param
   have hγ : Words.IsGenericFamilyOver L B (Fin.cons αs γ' : Fin (e' + 1) → Fin N → κ) :=
     Words.isGenericFamilyOver_succ_iff.2 ⟨by rw [Fin.cons_zero]; exact hαs, by
       simp only [Fin.cons_zero, Fin.cons_succ]
-      exact hγ'.mono (subset_union_left.trans subset_union_left)⟩
+      exact hγ'.mono subset_union_left⟩
   obtain ⟨τ, -, hτ⟩ := hα.exists_algEquiv_map_eq (hγ.mono (empty_subset B))
   have hτE : ∀ x ∈ M.closure (⋃ i, range (α i)), τ x ∈ E := fun x hx => by
     have h1 : τ x ∈ M.closure (τ '' ⋃ i, range (α i)) := by
@@ -223,7 +223,7 @@ theorem characterDegreeCondition_of_param
         rw [_root_.map_sum, _root_.map_zero] at h2
         refine Eq.trans (Finset.sum_congr rfl fun l _ => ?_) h2
         rw [_root_.map_mul, _root_.map_pow, AlgEquiv.trans_apply,
-          hρB _ (M.subset_closure B (subset_univ _) (by rw [hcl]; exact χc l D))]
+          hρB (c l) (M.subset_closure B (subset_univ _) (by rw [hcl]; exact χc l D))]
     have e1 := RingHom.map_det (σ : κ →+* κ) (Matrix.of fun i l => (Q i l).coeff (P i).natDegree)
     have hA : (Matrix.of fun i l => σ ((Q i l).coeff (P i).natDegree)).det ≠ 0 := fun h0 =>
       hdet (σ.injective (by rw [_root_.map_zero]; exact e1.trans h0))
@@ -244,7 +244,7 @@ theorem characterDegreeCondition_of_param
       by_cases h0 : r = 0
       · rw [h0, additiveComp_zero_left, coeff_zero]
       refine coeff_eq_zero_of_natDegree_lt ((natDegree_additiveComp_le p _ _).trans_lt ?_)
-      have h1 : r.natDegree ≤ D := natDegree_sub_le_of_le (hχD l) natDegree_monomial_le
+      have h1 : r.natDegree ≤ D := natDegree_sub_le_of_le (hχD l) (natDegree_monomial_le (c l))
       have h2 : r.natDegree ≠ D := fun h2 => h0 (leadingCoeff_eq_zero.1 (by
         rw [leadingCoeff, h2, hr, coeff_sub, coeff_monomial_same, hcl, sub_self]))
       have := hdQs l
