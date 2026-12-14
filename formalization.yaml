@@ -116102,6 +116102,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18c′). Snc descends along one axis: for an F-finite Noetherian local subring W in characteristic p, a flow in one variable that keeps W, and a nonzero a in W sent to a times a series over W, if the radical of (a) is snc in the generic translate then it is snc in W. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.isSncAt_radical_of_genericTranslate_axes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18c′). Snc descends along the axes: for an F-finite Noetherian local subring z in characteristic p, kept by flows psi_i in one variable, a flow phi whose coefficients are the nested coefficients of the psi_i, and a nonzero a in z with psi_i a equal to a times a series over z for every i, if the radical of (a) is snc in the generic phi-translate of z then it is snc in z; the generic translate is the chain of one-axis translates. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
       kind: theorem
       status: proved
