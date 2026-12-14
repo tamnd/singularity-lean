@@ -1590,6 +1590,7 @@ import Singularity.Frames.BallCoeffBase
 import Singularity.Frames.BallCoeffSheaf
 import Singularity.Frames.PushDescentNorm
 import Singularity.Frames.PushDescentGauss
+import Singularity.Frames.PushBallCentreRing
 import Singularity.Frames.CodimWitnessPER
 import Singularity.Frames.CodimWitnessIntegral
 import Singularity.Frames.TorusStalk
