@@ -10592,6 +10592,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B1, item BL, part 1). An isometric isomorphism of subfields keeps the chart constant of a regular local chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.transferRingHom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item BL, part 2). The k-algebra map between subalgebras of the Hahn field induced by an isomorphism of subfields, f to its transfer. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_lift_of_dominates_mul_logJacInf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item BL, part 2). Item BL for the inclusion of L: a point of the ring of a regular local chart near the inclusion lifts to a dominating monomial chart, moving each f by at most delta |f| / (logJacInf |det M|). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_lift_of_dominates_of_isometric
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item BL, part 2). Item BL: a point near an isometric embedding P of L lifts from a regular local chart to a dominating monomial chart, with |pi f - P f| logJacInf |det M| at most delta |f|. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.eval_twistPoly
       kind: theorem
       status: proved
