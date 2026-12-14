@@ -185,12 +185,13 @@ theorem exists_gradedTrivial_coeff_mem_closure_insert (hfact3 : GradedMoveFixing
 
 /-- **Flat-support input.** Assume Fact 3 over `κ₀`. For a point `P` of a finitely generated `L`
 with the residues of `k`, some graded-trivial automorphism `ρ` puts every coefficient of every
-value of `P` in the closure of a finite set. -/
+value of `P` in the closure of a finite set, and sends the values of `P` on `k` to the constants. -/
 theorem exists_gradedTrivial_coeff_mem_closure_finite {p : ℕ} [Fact p.Prime] [CharP κ p]
     [IsAlgClosed κ] (h0 : ℵ₀ < Algebra.trdeg k κ) (hL : L.FG) (hfact3 : GradedMoveFixingFlat κ₀)
     (P : IsoPoint L) (hP : ∀ c : k, residue (P.1 (algebraMap k L c)) = algebraMap k κ c) :
-    ∃ ρ ∈ gradedTrivial (κ := κ), ∃ S : Finset κ, ∀ f : L, ∀ r,
-      (ρ (P.1 f)).coeff r ∈ (AlgebraicIndependent.matroid κ₀ κ).closure S := by
+    ∃ ρ ∈ gradedTrivial (κ := κ), ∃ S : Finset κ,
+      (∀ c : k, ρ (P.1 (algebraMap k L c)) = algebraMap k (HahnSeries ℝ κ) c) ∧
+      ∀ f : L, ∀ r, (ρ (P.1 f)).coeff r ∈ (AlgebraicIndependent.matroid κ₀ κ).closure S := by
   classical
   -- The values on `k`: the near-identity extension moves them to the constants.
   obtain ⟨g₀, hg₀, hg₀k⟩ := exists_gradedTrivial_comp_eq (k := k) h0
@@ -212,24 +213,29 @@ theorem exists_gradedTrivial_coeff_mem_closure_finite {p : ℕ} [Fact p.Prime] [
   -- The generators, one at a time.
   obtain ⟨t, ht⟩ := hL
   have hind : ∀ T : Finset L, ∃ ρ ∈ gradedTrivial (κ := κ), ∃ S : Finset κ,
+      (∀ c : k, ρ (Q₀ (algebraMap k L c)) = Q₀ (algebraMap k L c)) ∧
       (∀ c : k, ∀ r, (ρ (Q₀ (algebraMap k L c))).coeff r ∈
         (AlgebraicIndependent.matroid κ₀ κ).closure S) ∧
       ∀ x ∈ T, ∀ r, (ρ (Q₀ x)).coeff r ∈ (AlgebraicIndependent.matroid κ₀ κ).closure S := by
     intro T
     induction T using Finset.induction_on with
     | empty =>
-      refine ⟨1, one_mem _, ∅, fun c r => ?_, by simp⟩
+      refine ⟨1, one_mem _, ∅, fun c => rfl, fun c r => ?_, by simp⟩
       change (Q₀ (algebraMap k L c)).coeff r ∈ _
       rw [hQ₀k]
       exact coeff_algebraMap_mem_closure _ c r
     | insert x T _ ih =>
-      obtain ⟨ρ, hρ, S, hSk, hST⟩ := ih
+      obtain ⟨ρ, hρ, S, hk, hSk, hST⟩ := ih
       obtain ⟨ρ', hρ', S', hSS', hρ'A, hρ'x⟩ :=
         exists_gradedTrivial_coeff_mem_closure_insert hfact3 S (ρ (Q₀ x))
       have hmono : (AlgebraicIndependent.matroid κ₀ κ).closure (S : Set κ) ⊆
           (AlgebraicIndependent.matroid κ₀ κ).closure S' :=
         (AlgebraicIndependent.matroid κ₀ κ).closure_subset_closure (by exact_mod_cast hSS')
-      refine ⟨ρ' * ρ, mul_mem hρ' hρ, S', fun c r => ?_, fun y hy r => ?_⟩
+      refine ⟨ρ' * ρ, mul_mem hρ' hρ, S', fun c => ?_, fun c r => ?_, fun y hy r => ?_⟩
+      · rw [RingAut.mul_apply, hk c]
+        refine hρ'A _ ?_
+        rw [← hk c]
+        exact hSk c
       · rw [RingAut.mul_apply, hρ'A _ (hSk c)]
         exact hmono (hSk c r)
       · rw [RingAut.mul_apply]
@@ -237,8 +243,10 @@ theorem exists_gradedTrivial_coeff_mem_closure_finite {p : ℕ} [Fact p.Prime] [
         · exact hρ'x r
         · rw [hρ'A _ (hST y hy)]
           exact hmono (hST y hy r)
-  obtain ⟨ρ, hρ, S, hSk, hST⟩ := hind (t.subtype (· ∈ L) : Finset L)
-  refine ⟨ρ * g₀, mul_mem hρ hg₀, S, ?_⟩
+  obtain ⟨ρ, hρ, S, hk, hSk, hST⟩ := hind (t.subtype (· ∈ L) : Finset L)
+  refine ⟨ρ * g₀, mul_mem hρ hg₀, S, fun c => ?_, ?_⟩
+  · change ρ (Q₀ (algebraMap k L c)) = _
+    rw [hk c, hQ₀k]
   set Q : L →+* HahnSeries ℝ κ := (ρ : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ).toRingHom.comp Q₀
   have hQk : ∀ c : k, ∀ r, (Q (algebraMap k L c)).coeff r ∈
       (AlgebraicIndependent.matroid κ₀ κ).closure S := hSk
@@ -307,7 +315,7 @@ theorem isRkFinite_residueField {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClos
     (h0 : ℵ₀ < Algebra.trdeg k κ) (hL : L.FG) (hfact3 : GradedMoveFixingFlat κ₀)
     (P : IsoPoint L) (hP : ∀ c : k, residue (P.1 (algebraMap k L c)) = algebraMap k κ c) :
     (AlgebraicIndependent.matroid κ₀ κ).IsRkFinite (pointResidueField L P : Set κ) := by
-  obtain ⟨ρ, hρ, S, hS⟩ := exists_gradedTrivial_coeff_mem_closure_finite h0 hL hfact3 P hP
+  obtain ⟨ρ, hρ, S, -, hS⟩ := exists_gradedTrivial_coeff_mem_closure_finite h0 hL hfact3 P hP
   have hle : pointResidueField L P ≤ (closureField κ₀ (S : Set κ)).toSubfield := by
     refine Subfield.closure_le.2 ?_
     rintro _ ⟨f, hf1, rfl⟩
