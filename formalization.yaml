@@ -119083,6 +119083,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The transported letters of a push are compatible letters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.nil
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the push and the chart rings). A ball point with coordinates z is a ball point with no coordinates, with the same bound on k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.chartHenselSubring_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the push and the chart rings). H(C, a) is contained in H(C'', a) when the ring of C lies in the ring of C''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.chartHenselSubring_le_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the push and the chart rings). For a regular local chart C and |a| <= 1, H(C, a) lies in the closed unit ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.isLocalContraction_subtype
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the push and the chart rings). For a regular local chart C and |a| <= 1, the inclusion of H(C, a) is a local contraction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.Q_eq_of_Q_eq₂
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the push and the chart rings). If the push point is a second evaluation E at s′ / u on a larger ring H(C₂, a), and the chart tower at s′ / u over the inclusion is the restriction of E at s′ / u, then the push point is the chart tower at s′ / u on H(C, a), the field Q_eq of IsThetaPush. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.outerTuple
       kind: definition
       status: proved
