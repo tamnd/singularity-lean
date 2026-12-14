@@ -11,6 +11,7 @@ import Singularity.Charts.Letter.Defs
 import Singularity.Charts.Letter.GaussFamily
 import Singularity.Charts.Letter.GaussFiber
 import Singularity.Charts.Letter.GoodRadius
+import Singularity.Charts.Letter.IntegerLetter
 import Singularity.Charts.Letter.Lipschitz
 import Singularity.Charts.Letter.PointAction
 import Singularity.Charts.Letter.PushClauses
@@ -50,6 +51,8 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
   block B3.0.
 * `Singularity.Charts.Letter.ActionData`: letters and additive action data of isometric
   families, block B3.0.
+* `Singularity.Charts.Letter.IntegerLetter`: the substitution at integer constants and the
+  transport on the algebra of the generators as a Henselian function, block B3.4b.
 * `Singularity.Charts.Letter.Lipschitz`: Hensel solutions, Henselian functions and Henselian point
   actions are Lipschitz in the point, and the actions are equivariant, block B3.5.
 * `Singularity.Charts.Letter.Lipschitz`: Hensel solutions and Henselian functions are Lipschitz in
