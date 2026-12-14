@@ -101730,6 +101730,58 @@ status:
       kind: statement
       status: open
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, proved in a later file of the block, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean.'
+    - name: Singularity.Charts.Letter.translatePoly
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the translation of polynomials in the coordinates by a vector `c`, the algebra map sending each `X i` to `X i + c i`. In Singularity/Charts/Letter/Additive/Translate.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.translatePoly_X
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the translation by `c` sends `X i` to `X i + c i`. In Singularity/Charts/Letter/Additive/Translate.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.translatePoly_C
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the translation fixes constants. In Singularity/Charts/Letter/Additive/Translate.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eval_translatePoly
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the translate of `P` by `c` takes at `z` the value of `P` at `z + c`. In Singularity/Charts/Letter/Additive/Translate.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.translatePoly_comp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): translating by `b` and then by `a` is translating by `a + b`. In Singularity/Charts/Letter/Additive/Translate.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.translatePoly_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the translation by zero is the identity. In Singularity/Charts/Letter/Additive/Translate.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.translateAlgEquiv
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the translation by `c` as an automorphism of the polynomial algebra, with inverse the translation by `-c`. In Singularity/Charts/Letter/Additive/Translate.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.translateAlgEquiv_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the automorphism of translation by `c` acts as `translatePoly c`. In Singularity/Charts/Letter/Additive/Translate.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.finsuppSum_add_single_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the degree of an exponent grows by one when one coordinate grows by one. In Singularity/Charts/Letter/Additive/Translate.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_lt_of_mem_support_translatePoly_sub
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): every exponent of the translate of a monomial minus the monomial has smaller degree than the exponent of the monomial. In Singularity/Charts/Letter/Additive/Translate.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.totalDegree_translatePoly_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): when the translate of `P` differs from `P`, the difference has smaller total degree than `P`. In Singularity/Charts/Letter/Additive/Translate.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_characterEval_eq_zero_of_eventually
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an infinite field of characteristic `p`, for an additive map `φ` into the vectors and a filter preserved by translations, a nonzero polynomial vanishing at `φ x` for `x` near the filter gives a nonzero character vanishing on the range of `φ`. In Singularity/Charts/Letter/Additive/Translate.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_characterEval_eq_zero_of_forall_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an infinite field of characteristic `p`, a nonzero polynomial vanishing on a subgroup of the vectors gives a nonzero character vanishing on that subgroup. In Singularity/Charts/Letter/Additive/Translate.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.map_additivePolyEval_of_forall_coeff
       kind: theorem
       status: proved
