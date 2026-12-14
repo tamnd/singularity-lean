@@ -122367,6 +122367,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J3). Step (e), the start flow: for |s| ≤ r(F), some isometric automorphism of Ω fixes k and w, is Q_s on the ring of the chart, and moves each nonzero x of the henselization of L(w) by less than |x|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.lawConst_eq_zero_of_isCoordinateTranslation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J4). A formal flow that translates along a non-monomial or residue coordinate has law constant 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absValTendsToZero_realizeTerm_of_map_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J4). The realization of a formal flow converges at an element that the flow fixes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_isStartFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1, item J, part J4). Item J: for a translation F along a non-monomial coordinate of a monomial chart of K = K₀(T), with |y_j| below the cap and F fixing T, F has positive radius r below its cap and law constant 0, some u is Gauss over M ⊇ K(a) with radii (r, c, c) where c avoids the rational powers of r, and some family fixing k is a start family of F at u₀ a_{j₀}. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.StartFamilyStep
       kind: definition
       status: proved
