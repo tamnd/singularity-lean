@@ -10940,6 +10940,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, route R1, pin 2, level-2 evaluation). An evaluation of H(C, a) over the inclusion at a smaller radius. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.chartHensel_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, pin 2, level-2 evaluation). H(C_1, a) lies in H(C_2, a) for the two lower charts of a tower record. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.eval_eq_inclusionEval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, pin 2, level-2 evaluation). If a chart tower with the bottom chart of a tower record and a smaller radius agrees over the inclusion with the lift T_2, and an evaluation of H(C_2, a) agrees with the lift T_3, on the polydisc of the tower radius, then on that polydisc the chart tower over the inclusion is the restriction of the evaluation to H(C_1, a). The parameters may lie outside the unit polydisc; only the scaled parameters must lie in it. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.ChartTower
       kind: definition
       status: proved
