@@ -122335,6 +122335,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, fullness of the later field). The later field of a theta push of a flat datum with isometric automorphisms is full, given an extension Q prime of the push to K(u) fixing u, the unit ball conditions and series shape of Q prime on the ring of C3, local monomialization of the later field and PushedJacobianBound. This is the fullness hypothesis of ThetaPush.isFlatDatum_later. Relative to PushedJacobianBound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.closeImpliesUniformlyNear_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, uniform nearness at a push). A point of the ring of a monomial chart C1 that is close to an embedding Q prime with the absolute values of the push Q is uniformly near Q prime, with one theta prime < 1. Uses the ball lemma exists_lift_of_dominates_of_isometric and the fullness theorem isFull_fieldRange_of_push. Relative to PushedJacobianBound. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.outerTuple
       kind: definition
       status: proved
