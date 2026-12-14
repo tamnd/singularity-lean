@@ -8515,7 +8515,7 @@ status:
     - name: Singularity.Charts.IsPushSeries
       kind: structure
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The series shape of a pushed embedding Q of K(u): on the ring of a chart, Q f is a convergent Laurent series in a tuple sigma with coefficients in the closure of a field F containing K, over which (u, sigma) is a Gauss tuple, and with constant term P0 f for a ring hom P0 that is theta-near the inclusion of K.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The series shape of a pushed embedding Q of K(u): on the ring of a chart, Q f is a convergent power series in a tuple sigma with coefficients in the limit closure of a field F containing K, over which (u, sigma) is a Gauss tuple, with coefficients of absolute value at most 1 that tend to 0, and with constant term P0 f for a ring hom P0 that is theta-near the inclusion of K.'
     - name: Singularity.Charts.PushedJacobianBound
       kind: definition
       status: proved
