@@ -157,6 +157,7 @@ theorem isHenselFamily_hensExt :
   · show (hensResEquiv hED hDH hD hloc).symm (Ideal.Quotient.mk _ x) = 0
     rw [Ideal.Quotient.eq_zero_iff_mem.2 hx, map_zero]
 
+include hED hloc in
 /-- **The stage point is a ring hom at every admissible point.** This is the clause "the stage
 point is a ring hom at every admissible `π`" of item O-a of block B4.5c (FLAG 1). For a Henselian
 family `T` of points of `D` over `(A, I)`, at every admissible `π` the extension of `T π` to
