@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.System.ConnectedNilpotent
-import Singularity.Charts.Proof.Words.MoveSystem
+import Singularity.Charts.Proof.Words.FiberAction
 
 /-!
 # Connected subgroups of the move system on the classes over `k`
@@ -208,6 +208,191 @@ theorem fiberGroupEmbedding_injective (hgrade : S.grade = grade) (hGp : S.Gp = G
     {y₀ : PointClassOver K} {P : pointsOver K} (h : grade (mkPointClassOver P) = grade y₀) :
     Function.Injective (fiberGroupEmbedding hgrade hGp h) := fun _ _ hγ =>
   Subtype.ext ((fiberEquiv S hgrade h).permCongr.injective (congrArg Subtype.val hγ))
+
+/-! ### The coefficient action on the finite-rank-support group -/
+
+/-- Two stabilizer elements with the same action on the parameters act alike on the
+finite-rank-support group. -/
+theorem _root_.Singularity.Words.MoveSystem.smul_eq_smul_of_res_eq {F L 𝒜 Y Ξ J : Type*}
+    [Field F] [Field L] [Algebra F L] [Group 𝒜] [MulAction 𝒜 Y] [MulAction 𝒜 Ξ] {N n : ℕ}
+    {S : Words.MoveSystem F L 𝒜 Y Ξ J N n} {y₀ : Y} {g g' : S.Stab y₀}
+    (h : ∀ c : L, g • c = g' • c) (γ : S.finiteRankSupportSubgroup y₀) : g • γ = g' • γ := by
+  obtain ⟨-, Z, -, hZ⟩ := γ.2
+  have hσ : ∀ t ∈ Z, (g'⁻¹ * g) • t = t := fun t _ => by rw [mul_smul, h, inv_smul_smul]
+  refine Subtype.ext (Equiv.ext fun x => ?_)
+  change g • γ.1 (g⁻¹ • x) = g' • γ.1 (g'⁻¹ • x)
+  have e : g'⁻¹ • x = (g'⁻¹ * g) • g⁻¹ • x := by rw [mul_smul, smul_inv_smul]
+  rw [e, hZ _ hσ, mul_smul, smul_inv_smul]
+
+variable (S) in
+/-- The conjugated coefficient action as a map to the stabilizer of the class of `P`. -/
+def stabCoeff {g : isometricAut k κ} {P : pointsOver K}
+    (hP : ∀ f r, ((g : Ω ≃ₐ[k] Ω) (P.1 f)).coeff r ∈ κ₁) :
+    (κ ≃ₐ[κ₁] κ) →* S.Stab (mkPointClassOver P) where
+  toFun σ := Words.MoveSystem.Stab.mk S (conjCoeffAut κ₁ g σ) (conjCoeffAut_smul_mk hP σ)
+  map_one' := Subtype.ext (map_one (conjCoeffAut κ₁ g))
+  map_mul' σ τ := Subtype.ext (map_mul (conjCoeffAut κ₁ g) σ τ)
+
+theorem stabCoeff_smul (hres : S.res = isometricAut.res) {g : isometricAut k κ} (hg : g ∈ Gp k κ)
+    {P : pointsOver K} (hP : ∀ f r, ((g : Ω ≃ₐ[k] Ω) (P.1 f)).coeff r ∈ κ₁) (σ : κ ≃ₐ[κ₁] κ)
+    (c : κ) : stabCoeff S hP σ • c = σ c := by
+  rw [Words.MoveSystem.Stab.smul_def, hres]
+  exact res_conjCoeffAut hg σ c
+
+/-- The fibre group embedding carries the action through `stabCoeff` to the coefficient action
+on the equivariant permutations of the moved point. The conjugating automorphism `g` is in `Gp`,
+which commutes with the finite-rank-support group. -/
+theorem fiberGroupEmbedding_smul (hgrade : S.grade = grade) (hGp : S.Gp = Gp k κ)
+    {g : isometricAut k κ} (hg : g ∈ Gp k κ) {P : pointsOver K}
+    (hP : ∀ f r, ((g : Ω ≃ₐ[k] Ω) (P.1 f)).coeff r ∈ κ₁)
+    (h : grade (mkPointClassOver (smulPt g P)) = grade (mkPointClassOver P)) (σ : κ ≃ₐ[κ₁] κ)
+    (γ : S.finiteRankSupportSubgroup (mkPointClassOver P)) :
+    fiberGroupEmbedding hgrade hGp h (stabCoeff S hP σ • γ) =
+      coeffAutRestrict K κ₁ (P := smulPt g P) hP σ • fiberGroupEmbedding hgrade hGp h γ := by
+  refine Subtype.ext (Equiv.ext fun y => Subtype.ext ?_)
+  obtain ⟨hG, -⟩ := γ.2
+  have hτ : g⁻¹ * ((coeffAut κ₁ σ)⁻¹ * g * coeffAut κ₁ σ) ∈ S.Gp := by
+    rw [hGp]
+    refine mul_mem (inv_mem hg) ?_
+    simpa using (Gp_normal (k := k) (κ := κ)).conj_mem g hg (coeffAut κ₁ σ)⁻¹
+  have key := hG _ hτ
+    ((fiberEquiv S hgrade h).symm ((coeffAutRestrict K κ₁ (P := smulPt g P) hP σ)⁻¹ • y))
+    ((stabCoeff S hP σ)⁻¹ • (fiberEquiv S hgrade h).symm y) (by
+      change (conjCoeffAut κ₁ g σ)⁻¹ • (y : PointClassOver K) =
+        _ • (coeffAut κ₁ σ)⁻¹ • (y : PointClassOver K)
+      rw [conjCoeffAut_apply, smul_smul]
+      congr 1
+      group)
+  change conjCoeffAut κ₁ g σ •
+      (γ.1 ((stabCoeff S hP σ)⁻¹ • (fiberEquiv S hgrade h).symm y)).1 =
+    coeffAut κ₁ σ •
+      (γ.1 ((fiberEquiv S hgrade h).symm
+        ((coeffAutRestrict K κ₁ (P := smulPt g P) hP σ)⁻¹ • y))).1
+  rw [key, smul_smul, conjCoeffAut_apply]
+  congr 1
+  group
+
+/-- When the automorphisms of `κ` over `κ₁ ⊇ κ₀` act on the finite-rank-support group through
+stabilizer elements with the same action on `κ`, the supports of rank at most `n` over `κ₀` give
+supports of rank at most `n` over `κ₁`. -/
+theorem hasBoundedSupport_of_smul_eq {y₀ : PointClassOver K} (hκ : S.defField (S.grade y₀) ≤ κ₁)
+    [MulAction (κ ≃ₐ[κ₁] κ) (S.finiteRankSupportSubgroup y₀)] (ψ : (κ ≃ₐ[κ₁] κ) → S.Stab y₀)
+    (hψ : ∀ σ (c : κ), ψ σ • c = σ c)
+    (hact : ∀ σ (γ : S.finiteRankSupportSubgroup y₀), σ • γ = ψ σ • γ) :
+    HasBoundedSupport (κ ≃ₐ[κ₁] κ) (AlgebraicIndependent.matroid κ₁ κ)
+      (S.finiteRankSupportSubgroup y₀) n := by
+  intro γ
+  obtain ⟨A, -, hAn, hAγ⟩ := S.hasBoundedSupport_finiteRankSupportSubgroup y₀ γ
+  refine ⟨(AlgebraicIndependent.matroid κ₁ κ).closure A, Matroid.isFlat_closure _, ?_,
+    fun σ hσ => ?_⟩
+  · rw [Matroid.eRk_closure_eq]
+    exact (eRk_le_of_le hκ A).trans hAn
+  · rw [hact]
+    exact hAγ (ψ σ) fun a ha =>
+      (hψ σ a).trans (hσ (Matroid.subset_closure _ A (Set.subset_univ _) ha))
+
+/-- Under the same action, a connected subgroup for the stabilizer over `κ₀` is connected for the
+automorphisms of `κ` over `κ₁`, when `κ₁` has finite rank over `κ₀`. A generic element over the
+closure `B` of a defining flat and `κ₁` generates it over `B`, and the type orbits over `B` for
+the two groups agree. -/
+theorem isConnectedSubgroup_of_smul_eq [IsAlgClosed κ]
+    (hinf : ¬ (AlgebraicIndependent.matroid k κ).IsRkFinite Set.univ) {y₀ : PointClassOver K}
+    (hκ : S.defField (S.grade y₀) ≤ κ₁)
+    (hfin : (AlgebraicIndependent.matroid (S.defField (S.grade y₀)) κ).IsRkFinite (κ₁ : Set κ))
+    [MulDistribMulAction (κ ≃ₐ[κ₁] κ) (S.finiteRankSupportSubgroup y₀)]
+    (ψ : (κ ≃ₐ[κ₁] κ) → S.Stab y₀) (hψ : ∀ σ (c : κ), ψ σ • c = σ c)
+    (hact : ∀ σ (γ : S.finiteRankSupportSubgroup y₀), σ • γ = ψ σ • γ)
+    {H : Subgroup (S.finiteRankSupportSubgroup y₀)}
+    (hH : IsConnectedSubgroup (S.Stab y₀)
+      (AlgebraicIndependent.matroid (S.defField (S.grade y₀)) κ) H) :
+    IsConnectedSubgroup (κ ≃ₐ[κ₁] κ) (AlgebraicIndependent.matroid κ₁ κ) H := by
+  have hG := S.isHomogeneousAction_stab hinf y₀
+  have hF := S.hasBoundedSupport_finiteRankSupportSubgroup y₀
+  obtain ⟨A, g, hA, rfl⟩ := hH
+  set M := AlgebraicIndependent.matroid (S.defField (S.grade y₀)) κ
+  have hB : IsFinFlat M (M.closure (A ∪ κ₁)) := isFinFlat_closure (hA.2.union hfin)
+  have hAB : A ⊆ M.closure (A ∪ κ₁) :=
+    M.subset_closure_of_subset' Set.subset_union_left (Set.subset_univ _)
+  have hκB : (κ₁ : Set κ) ⊆ M.closure (A ∪ κ₁) :=
+    M.subset_closure_of_subset' Set.subset_union_right (Set.subset_univ _)
+  obtain ⟨x, hx⟩ := exists_isGenericOver_orbitSubgroup hG hF hA hB hAB g
+  refine ⟨M.closure (A ∪ κ₁), x, ⟨isFlat_of_le hκ hB.1 hκB, Matroid.eRk_lt_top_iff.1
+    ((eRk_le_of_le hκ _).trans_lt (Matroid.eRk_lt_top_iff.2 hB.2))⟩, ?_⟩
+  rw [← hx.orbitSubgroup_eq hG hF hA hB hAB]
+  have e : typeOrbit (S.Stab y₀) (M.closure (A ∪ κ₁)) x =
+      typeOrbit (κ ≃ₐ[κ₁] κ) (M.closure (A ∪ κ₁)) x := by
+    ext z
+    rw [mem_typeOrbit_iff, mem_typeOrbit_iff]
+    constructor
+    · rintro ⟨τ, hτ, rfl⟩
+      have hfix := (mem_fixingSubgroup_iff _).1 hτ
+      let σ : κ ≃ₐ[κ₁] κ := AlgEquiv.ofRingEquiv (f := (S.res τ.val).toRingEquiv) fun c =>
+        hfix c.1 (hκB c.2)
+      refine ⟨σ, (mem_fixingSubgroup_iff _).2 fun a ha => hfix a ha, ?_⟩
+      rw [hact]
+      exact Words.MoveSystem.smul_eq_smul_of_res_eq (fun c => hψ σ c) x
+    · rintro ⟨σ, hσ, rfl⟩
+      refine ⟨ψ σ, (mem_fixingSubgroup_iff _).2 fun a ha =>
+        (hψ σ a).trans ((mem_fixingSubgroup_iff _).1 hσ a ha), (hact σ x).symm⟩
+  simp only [orbitSubgroup, e]
+
+/-! ### Connected subgroups are nilpotent -/
+
+/-- **Item Θ2e.** Let `κ` be algebraically closed of characteristic `p` with `trdeg_k κ > ℵ₀`,
+and let `K` be generated over `k` by a finite set. A move system on the classes over `k` with the
+grade, the action on `κ` and the graded-trivial subgroup of the classes over `k` has nilpotent
+connected subgroups. At `y₀ = [P]`, a good base point `g • P` has its coefficients in a field
+`κ₁` of finite rank over the defining field of `y₀`. The automorphisms of `κ` over `κ₁` act on
+the finite-rank-support group through `stabCoeff`, and T-4 applies to the fibre group
+embedding. -/
+theorem connectedNilpotent {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
+    (h0 : ℵ₀ < Algebra.trdeg k κ) {T : Finset K}
+    (hT : IntermediateField.adjoin k (T : Set K) = ⊤)
+    (S : Words.MoveSystem k κ (isometricAut k κ) (PointClassOver K) (GradedEmbedding K) I N n)
+    (hgrade : S.grade = grade) (hres : S.res = isometricAut.res) (hGp : S.Gp = Gp k κ) :
+    S.ConnectedNilpotent := by
+  intro y₀ H hH
+  obtain ⟨P, rfl⟩ : ∃ P, mkPointClassOver P = y₀ := by
+    obtain ⟨P, hP⟩ := y₀.2
+    exact ⟨P, Subtype.ext hP⟩
+  set κ₀ := S.defField (S.grade (mkPointClassOver P))
+  have hK : K.FG := IntermediateField.essFiniteType_iff.1 (IntermediateField.fg_top_iff.1 ⟨T, hT⟩)
+  obtain ⟨g, hg, S₁, hS₁⟩ := exists_Gp_coeff_mem_closure h0 hK κ₀ P
+  set κ₁ : IntermediateField k κ := closureField k ((κ₀ : Set κ) ∪ S₁)
+  have hc : (κ₁ : Set κ) = (AlgebraicIndependent.matroid k κ).closure ((κ₀ : Set κ) ∪ S₁) :=
+    coe_closureField _
+  have hκ₁ : (κ₁ : Set κ) = (AlgebraicIndependent.matroid κ₀ κ).closure S₁ := by
+    rw [hc, closure_algebraicMatroid_tower (K := k) (L := κ₀),
+      Words.range_algebraMap_intermediateField]
+  have hP : ∀ f r, ((g : Ω ≃ₐ[k] Ω) (P.1 f)).coeff r ∈ κ₁ := fun f r => by
+    rw [← SetLike.mem_coe, hκ₁]
+    exact hS₁ f r
+  have hκ : κ₀ ≤ κ₁ := fun c hc' => by
+    rw [← SetLike.mem_coe, hc]
+    exact Matroid.subset_closure _ _ (Set.subset_univ _) (Or.inl hc')
+  have hinf : ¬ (AlgebraicIndependent.matroid k κ).IsRkFinite Set.univ := by
+    rw [← AlgebraicIndependent.matroid_e k κ, Matroid.isRkFinite_ground_iff_rankFinite,
+      Matroid.rankFinite_iff_cRank_lt_aleph0, AlgebraicIndependent.matroid_cRank_eq]
+    exact not_lt.2 h0.le
+  have hinf₁ : ¬ (AlgebraicIndependent.matroid κ₁ κ).IsRkFinite Set.univ :=
+    Words.not_isRkFinite_univ_intermediateField κ₁ (by
+      rw [hc]
+      exact ((S.defField_fin _).union (Matroid.isRkFinite_of_finite _ S₁.finite_toSet)).closure)
+      hinf
+  have hfin : (AlgebraicIndependent.matroid κ₀ κ).IsRkFinite (κ₁ : Set κ) := by
+    rw [hκ₁]
+    exact (Matroid.isRkFinite_of_finite _ S₁.finite_toSet).closure
+  have h : grade (mkPointClassOver (smulPt g P)) = grade (mkPointClassOver P) := by
+    rw [← smul_mkPointClassOver, grade_smul, Gp_grade hg]
+  let _ : MulDistribMulAction (κ ≃ₐ[κ₁] κ) (S.finiteRankSupportSubgroup (mkPointClassOver P)) :=
+    MulDistribMulAction.compHom _ (stabCoeff S hP)
+  exact isNilpotent_of_isConnectedSubgroup_of_injective κ₁ h0 (P := smulPt g P) hP hT
+    (fiberGroupEmbedding hgrade hGp h) (fiberGroupEmbedding_injective hgrade hGp h)
+    (fiberGroupEmbedding_smul hgrade hGp hg hP h) (isHomogeneousAction_algebraicMatroid hinf₁)
+    (hasBoundedSupport_of_smul_eq hκ (stabCoeff S hP) (stabCoeff_smul hres hg hP)
+      fun _ _ => rfl)
+    (isConnectedSubgroup_of_smul_eq hinf hκ hfin (stabCoeff S hP) (stabCoeff_smul hres hg hP)
+      (fun _ _ => rfl) hH)
 
 end
 

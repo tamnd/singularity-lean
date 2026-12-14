@@ -128499,6 +128499,34 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): the fibre group embedding is injective, `fiberGroupEmbedding_injective` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.smul_eq_smul_of_res_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): two stabilizer elements with the same action on the parameters act alike on the finite-rank-support group, `MoveSystem.smul_eq_smul_of_res_eq` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.stabCoeff
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): the coefficient automorphisms over a field containing the coefficients of a good base point, conjugated into the stabilizer of a class, `stabCoeff` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.stabCoeff_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): the stabilizer element `stabCoeff` acts on the parameters by the given automorphism, `stabCoeff_smul` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.fiberGroupEmbedding_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): the fibre group embedding is equivariant for `stabCoeff` and the coefficient action, `fiberGroupEmbedding_smul` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.hasBoundedSupport_of_smul_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): the finite-rank-support group has supports of bounded rank over a larger field, `hasBoundedSupport_of_smul_eq` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isConnectedSubgroup_of_smul_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): a connected subgroup for the stabilizer is connected for the automorphisms over a larger field of finite rank, `isConnectedSubgroup_of_smul_eq` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.connectedNilpotent
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.2b, item 2b-7): item Θ2e, the move system on the classes over `k` has nilpotent connected subgroups, `connectedNilpotent` in Singularity/Charts/Letter/System/Nilpotent.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.BallTube.noBall
       kind: definition
       status: proved
