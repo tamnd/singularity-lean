@@ -109262,6 +109262,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, the cube coordinates as boundary monomials: on the cube region frame every germ whose image in the function field is t_v is a boundary monomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundBase
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: the frame on the normalized blowup of the cube region frame along a stable ideal, restricted to a torus stable open set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: the map from the round base to the base frame, through the open set, the two blowups and the projection of the cube. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundCubeι
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: the map from the function field of the cube frame to that of the round base, through the four layers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundι
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: the map from the function field of the base frame to that of the round base. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundT
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: the cube coordinates as elements of the function field of the round base, indexed along the order of the translations of the cube. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundCubeWitnessMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: the witness map from the cube frame to the round base at a point, composed from the witness maps of the four layers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundWitnessMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: the witness map from the base frame to the round base at a point, through the witness map of the cube frame. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundWitnessMap_φ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: the map of stalks of the witness map from the base frame is the stalk map of the map to the base frame. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundWitnessMap_ι
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: the map of function fields of the witness map from the base frame is roundι. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundι_toFunctionField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: the map of function fields to the round base is a map over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isRegularRatAt_roundT
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: every cube coordinate is regular at every point of the round base. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isBoundaryMonomialAt_roundT
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: at every point of the round base, every germ whose image is a cube coordinate is a boundary monomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.trdeg_roundBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: the transcendence degree of the round base over k is that of the base frame plus the number of cube variables. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.one_le_level_roundBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: the translations of the cube have level at least 1 in the chain of the round base. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.iterCoeff_add
       kind: theorem
       status: proved

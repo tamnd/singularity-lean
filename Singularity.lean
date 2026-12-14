@@ -1631,3 +1631,4 @@ import Singularity.Frames.SeminormBallPush
 import Singularity.Frames.BallTubeTaylor
 import Singularity.Frames.BallTubeWall
 import Singularity.Frames.BallTubeWallDatum
+import Singularity.Frames.RegionRound
