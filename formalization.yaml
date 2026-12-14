@@ -112550,6 +112550,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the closure pieces K_d of a stable ideal): if A has the chain conditions, A_T restricts to A_S along q, d vanishes on S and J is a stable ideal of X_T that is integrally closed at every point, then the closure piece K_d = (J : (t^d)^n) restricted to X_S is stable on A_S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.SeparableLift.constantCoeff_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the factorization lemma, existence of a k-algebra map into power series with prescribed values on a separating basis): if each power series g_i has constant term t_i, then the constant term of P(g) is P(t) for every polynomial P over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.SeparableLift.isUnit_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the factorization lemma, existence of a k-algebra map into power series with prescribed values on a separating basis): if t is algebraically independent over k and each g_i has constant term t_i, then P(g) is a unit of the power series ring for every nonzero polynomial P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.SeparableLift.baseHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the factorization lemma, existence of a k-algebra map into power series with prescribed values on a separating basis): the ring map from the subfield k(t) to power series sending t_i to g_i, the extension of P to P(g) to fractions through the isomorphism of k(t) with the rational function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.SeparableLift.baseHom_aevalEquivField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the factorization lemma, existence of a k-algebra map into power series with prescribed values on a separating basis): the map from k(t) to power series sends the image of a polynomial P to P(g). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.SeparableLift.mk_eq_aevalEquivField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the factorization lemma, existence of a k-algebra map into power series with prescribed values on a separating basis): the member t_i of k(t) is the image of the variable X_i under the isomorphism of the rational function field with k(t). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.SeparableLift.baseHom_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the factorization lemma, existence of a k-algebra map into power series with prescribed values on a separating basis): the map from k(t) to power series sends t_i to g_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.SeparableLift.constantCoeff_comp_baseHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the factorization lemma, existence of a k-algebra map into power series with prescribed values on a separating basis): the constant term of the map from k(t) to power series is the inclusion of k(t) in K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.SeparableLift.exists_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the factorization lemma, existence of a k-algebra map into power series with prescribed values on a separating basis): if t is algebraically independent over k, K is finite and separable over k(t), and g_i are power series over K in finitely many variables with constant terms t_i, then some k-algebra map from K to power series with constant term the identity sends each t_i to g_i. The root comes from the Henselian property of power series for the ideal of the variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.SeparableLift.existsUnique_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (the factorization lemma, existence of a k-algebra map into power series with prescribed values on a separating basis): under the same hypotheses, exactly one k-algebra map from K to power series with constant term the identity sends each t_i to g_i. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.WallQuotient.IsFracEquiv
       kind: def
       status: proved

@@ -63,6 +63,7 @@ import Singularity.Control.PBasisSpread
 import Singularity.Control.PositiveForm
 import Singularity.Control.Refinement
 import Singularity.Control.PowerSeriesAdic
+import Singularity.Control.SeparableLift
 import Singularity.Control.Step
 import Singularity.Control.StepConstruction
 import Singularity.Control.StepPrincipal
