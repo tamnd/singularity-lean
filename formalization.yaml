@@ -122671,6 +122671,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item O2 of block B2, route R1). The rescaling holds for a polynomial whose coefficients are polynomials with small coefficients, uniformly in the coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.exists_newton
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item O2 of block B2, route R1). Newton iteration with a fixed inverse: a root modulo the small coefficients with Jacobian determinant a unit c modulo the small coefficients moves by small coefficients to a root up to any ε > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.exists_overconvergent_newton
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item O2 of block B2, route R1). Overconvergence of the Newton correction: after a better root y₁, the system at y₁ + ϖ W multiplied by the adjugate of its Jacobian matrix is ϖ times a system that is c W plus small terms in the variables scaled by any ν with |ν| close to 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HenselFun.hensExt
       kind: definition
       status: proved
