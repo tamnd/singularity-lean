@@ -10328,6 +10328,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, item B4.4, the lift from generator data is the action lift). The lift from generator data is an action lift, when C'' dominates C, nu is a monomial of C'' and the chart coordinates of C are generators. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ExistsActionLift
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.4, the action lift). A Henselian point action that keeps the graded data lifts along elements of absolute value close to 1: for a function field K with LM that is full, a monomial chart C of K and such an action, there is rho < 1 such that for every nu in K with rho < |nu| < 1 some monomial chart C0 dominates C, and every monomial chart over C0 in which nu is adapted carries a lift of the action from C along nu, under the standing hypotheses with the cardinality bound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.existsActionLift_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.4, the action lift). Proof of ExistsActionLift from the overconvergent evaluation: the generators of the chart ring, the units near 1 and the thresholds of the action give rho, the finite sets for nu lie in the ring of every monomial chart far enough up, and the lift from generator data is an action lift. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.orderGroup
       kind: definition
       status: proved
