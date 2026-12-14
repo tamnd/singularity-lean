@@ -72,7 +72,7 @@ theorem IsThetaPush.isPushCore {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) 
 
 /-- `Qf` is `Q` on `Hens(K(a))`. -/
 theorem Qf_apply_of_mem {x : HahnSeries ℝ κ} (h : x ∈ hensRing D) : P.Qf x = P.Q ⟨x, h⟩ :=
-  dif_pos h
+  dite_eq_left h
 
 /-- The push parameter lies strictly inside the disc of the tower: `|s′_i / u| = 1 / r < ρ`. -/
 theorem absVal_div_lt_ρ (hP : P.IsPushCore) (i : Fin e) : absVal (P.s' i / P.u) < T.ρ := by
