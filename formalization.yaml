@@ -130883,3 +130883,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3: graded-trivial match, node: Statement C). In characteristic p with kappa algebraically closed of transcendence degree above aleph0, a Gauss point c of absolute value at most 1 over P0(K) and a point W0 with the leading terms of P0 give a graded-trivial k-automorphism that carries P0 to W0 and fixes c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.SpecWordAtSemiInvariant
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G4a: the export statement, node: Statement C). At a semi-invariant omega fixed by T i0, the shape word extends equivariantly through some (u, h) whose word at every tuple of k[omega]-constants of norm at most 1 where u does not vanish is realised by a pair of inverse same-graded Henselian letters fixing every semi-invariant fixed by T i0. Axioms: propext, Classical.choice, Quot.sound.'
