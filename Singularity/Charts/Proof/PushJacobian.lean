@@ -24,7 +24,7 @@ the proof of the bound reads about `Q`, and nothing more:
 * on the ring of `C₃`, `Q` is a convergent power series in a tuple `σ`, with coefficients in
   the closure of a field `F ⊇ K` over which `(u, σ)` is a Gauss tuple, with coefficients of
   absolute value at most `1` that tend to `0`, and with constant term
-  `P₀ f` for a ring hom `P₀ : K → Ω` that is `θ`-near the inclusion for some `θ < 1`
+  `P₀ f` for a `k`-algebra map `P₀ : K → Ω` that is `θ`-near the inclusion for some `θ < 1`
   (`Charts.IsPushSeries`).
 
 The series hypothesis implies that `Q` does not decrease absolute values on the ring of `C₃`,
@@ -66,17 +66,17 @@ def toAdjoinParam (K : IntermediateField k (HahnSeries ℝ κ)) (u : HahnSeries 
 coefficients lie in the limit closure of a field `F ⊇ K`, have absolute value at most `1` and tend
 to `0` (only finitely many have absolute value at least a given `ε > 0`). Its constant term is
 `P₀ f`, and `(u, σ)` is a Gauss tuple over `F` with radius `r` for `u` and the common radius `t`
-for `σ`. The ring hom `P₀ : K → Ω` is `θ`-near the inclusion of `K`, with `θ < 1`. Convergence is
+for `σ`. The `k`-algebra map `P₀ : K → Ω` is `θ`-near the inclusion of `K`, with `θ < 1`. Convergence is
 in the absolute value of `Ω`, along the finite sets of exponents. -/
 structure IsPushSeries (K F : IntermediateField k (HahnSeries ℝ κ)) (C : Chart k κ)
     (u : HahnSeries ℝ κ) (Q : adjoinTuple K ![u] →ₐ[k] HahnSeries ℝ κ) {e : ℕ}
-    (σ : Fin e → HahnSeries ℝ κ) (r t θ : ℝ≥0) (P₀ : K →+* HahnSeries ℝ κ) : Prop where
+    (σ : Fin e → HahnSeries ℝ κ) (r t θ : ℝ≥0) (P₀ : K →ₐ[k] HahnSeries ℝ κ) : Prop where
   le : K ≤ F
   gauss : IsGaussTuple F (Fin.cons u σ) (Fin.cons r fun _ => t)
   r_pos : 0 < r
   t_pos : 0 < t
   θ_lt : θ < 1
-  near : PointNear K θ K.val.toRingHom P₀
+  near : PointNear K θ K.val.toRingHom P₀.toRingHom
   series : ∀ f : K, (f : HahnSeries ℝ κ) ∈ C.ring → ∃ c : (Fin e → ℕ) → HahnSeries ℝ κ,
     (∀ n, c n ∈ limitClosure F) ∧ (∀ n, absVal (c n) ≤ 1) ∧
     (∀ ε : ℝ≥0, 0 < ε → {n | ε ≤ absVal (c n)}.Finite) ∧ c 0 = P₀ f ∧
@@ -100,7 +100,7 @@ def PushedJacobianBound (K F : IntermediateField k (HahnSeries ℝ κ)) (C₁ C�
   Q (adjoinParam K u) = u →
   (∀ f : adjoinTuple K ![u], (f : HahnSeries ℝ κ) ∈ C₃.ring → IsMonomial C₃ f →
     absVal (Q f) = absVal (f : HahnSeries ℝ κ)) →
-  (∃ (e : ℕ) (σ : Fin e → HahnSeries ℝ κ) (r t θ : ℝ≥0) (P₀ : K →+* HahnSeries ℝ κ),
+  (∃ (e : ℕ) (σ : Fin e → HahnSeries ℝ κ) (r t θ : ℝ≥0) (P₀ : K →ₐ[k] HahnSeries ℝ κ),
     IsPushSeries K F C₃ u Q σ r t θ P₀) →
   ∀ R₁ : Chart k κ, IsMonomialChart Q.fieldRange R₁ →
   (∀ f : adjoinTuple K ![u], (f : HahnSeries ℝ κ) ∈ C₃.ring →
