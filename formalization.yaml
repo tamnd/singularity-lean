@@ -102734,6 +102734,30 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.3, step (8) of the existence of additive covers): over an infinite field k, finitely many nonzero polynomials over a domain over k are all nonzero at some point with coordinates in k, `exists_eval_algebraMap_ne_zero` in Singularity/Charts/Letter/Additive/KPoints.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.pRadicalSubring
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, step (8) of the existence of additive covers): the subring of the elements of a ring of characteristic p with some p-power in a given subring D, `pRadicalSubring` in Singularity/Charts/Letter/Additive/KPointSpecialize.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_pRadicalSubring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, step (8) of the existence of additive covers): membership in the subring of the elements with some p-power in D, `mem_pRadicalSubring` in Singularity/Charts/Letter/Additive/KPointSpecialize.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.le_pRadicalSubring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, step (8) of the existence of additive covers): a subring D lies in the subring of the elements with some p-power in D, `le_pRadicalSubring` in Singularity/Charts/Letter/Additive/KPointSpecialize.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isPRadical_inclusion_pRadicalSubring
+      kind: instance
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, step (8) of the existence of additive covers): the inclusion of D into the subring of the elements with some p-power in D is p-radical, `isPRadical_inclusion_pRadicalSubring` in Singularity/Charts/Letter/Additive/KPointSpecialize.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_aeval_div_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, step (8) of the existence of additive covers): an element of K(y) is a quotient A(y) / B(y) of two polynomials over K with B(y) nonzero, `exists_aeval_div_of_mem_adjoin` in Singularity/Charts/Letter/Additive/KPointSpecialize.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_subring_specialization
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, step (8) of the existence of additive covers): finitely many elements y of a perfect field of characteristic p, algebraically independent over K, specialize to a point y2 over an infinite field k by a ring homomorphism on a subring R that fixes K, is defined at finitely many given elements with a p-power in K(y), and whose elements all have a p-power in K(y), `exists_subring_specialization` in Singularity/Charts/Letter/Additive/KPointSpecialize.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.smul_mem_identityComponent_coverGraph
       kind: theorem
       status: proved
