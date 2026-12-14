@@ -130419,6 +130419,78 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: interface, node: Statement C). Second half of the specialization: at integer constants alpha where U0(alpha) is a unit, the transport of a base whose generators have Hensel values is a Henselian letter in the last parameter. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). The ring map psi from A to Omega is dominated by phi: |psi(a)| <= |phi(a)| for every a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.refl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). Every ring map dominates itself. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). Domination is transitive. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.ker_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). If phi dominates psi, the kernel of phi lies in the kernel of psi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.rangeLift
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). If phi dominates psi, the ring map psi o phi^-1 on the image of phi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.rangeLift_rangeRestrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). The map psi o phi^-1 sends phi(a) to psi(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.absVal_rangeLift_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). The map psi o phi^-1 does not increase absolute values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.exists_closureEval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). Extension by continuity: if phi dominates psi, the map psi o phi^-1 extends to a ring map on the absVal closure of the image of phi that does not increase absolute values (from Singularity.Arc.exists_ringHom_of_le_valuedClosure, since Omega is spherically complete). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.closureEval
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). The extension of psi o phi^-1 to the absVal closure of the image of phi, chosen once. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.absVal_closureEval_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). The extension does not increase absolute values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.apply_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). The value phi(a) lies in the absVal closure of the image of phi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.closureEval_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). The extension sends phi(a) to psi(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.absVal_closureEval_sub_closureEval_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). The extension F is 1-Lipschitz: |F(y) - F(z)| <= |y - z|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.absVal_closureEval_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). The approximation bound |F(y) - psi(a)| <= |y - phi(a)| for every a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.closureEval_eq_of_forall_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). The approximation bound characterizes the extension: if |z - psi(a)| <= |y - phi(a)| for every a, then F(y) = z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.closureEval_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). The value of the extension lies in the absVal closure of the image of psi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.closureEval_closureEval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). The extensions compose: extending psi o phi^-1 and then chi o psi^-1 is extending chi o phi^-1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.AbsDominates.closureEval_refl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D2a: extension by continuity, node: Statement C). The extension of phi o phi^-1 is the identity of the closure. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.HenselFun.adjoinRing_le_integer
       kind: theorem
       status: proved
