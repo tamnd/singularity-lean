@@ -102530,6 +102530,10 @@ status:
       kind: statement
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean. Proved as Singularity.Charts.Letter.componentOfCoverGraphZeroLocus (Singularity/Charts/Letter/Additive/CoverGraph.lean).'
+    - name: Singularity.Charts.Letter.exists_param_det_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): at a family of `2e` tuples generic over `L`, with `e` the frame length, each value map at the first `e` tuples is parametrized by the value word at the last `e`, with coefficients in the fixed field, every `Q i l` of degree at most the degree of `P i`, and an invertible matrix of the top coefficients. In Singularity/Charts/Letter/Additive/GenericParam.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.eq_zero_of_forall_eq_one_of_mem_closure
       kind: theorem
       status: proved

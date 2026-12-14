@@ -27,6 +27,7 @@ import Singularity.Charts.Letter.Additive.CoverParam
 import Singularity.Charts.Letter.Additive.ValueRange
 import Singularity.Charts.Letter.Additive.GenericRange
 import Singularity.Charts.Letter.Additive.ParamCompare
+import Singularity.Charts.Letter.Additive.GenericParam
 
 /-!
 # Additive covers
@@ -58,4 +59,5 @@ Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the valu
 * `Singularity.Charts.Letter.Additive.ValueRange`: the value words at a family where `u` does not vanish generate a connected subgroup, which is their range, and the frame length `e`, the dimension of these subgroups at generic families of length `e`.
 * `Singularity.Charts.Letter.Additive.GenericRange`: at a generic family of the frame length the value words have the generic values subgroup as their range, and a word equal to `1` has its values in the closure of the family when the family is long enough for the dimension.
 * `Singularity.Charts.Letter.Additive.ParamCompare`: two parametrizations of one map by an additive map `Θ` with no polynomial line in its kernel agree after composing on the right, and parametrizations in both directions between two additive maps with the degree bound give an invertible top matrix.
+* `Singularity.Charts.Letter.Additive.GenericParam`: at a generic family of twice the frame length, each value of `h` at a tuple of the first half is parametrized by the value word at the second half, with coefficients in the fixed field of the entries, every coordinate of degree at most that of the parametrizing polynomial, and an invertible top matrix.
 -/
