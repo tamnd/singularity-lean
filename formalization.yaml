@@ -109006,6 +109006,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, PR H6 of the attained supremum: let a, b and M > 0 be a radius datum of H and c at the restriction u of w, so r^M |b|_u <= |a|_u exactly when the supremum over the base ball of radius r of H is at most |c|_u, and let H <= K <= c with |H|_u > 0. If the wall |a|_w = Lambda^M |b|_w holds with |b|_w > 0 and Lambda = |T|_w, then the supremum of K over the ball of radius rho is not at most |K|_w for any rho in (Lambda, 1], the hypothesis of ballVisible_of_wall. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.idealNorm_comap_eq_of_wall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the wiring of the wall: the wall in norm form: if a O_(C,z) = (a0), b O_(C,z) = (b0) and a0 = T^M b0 s with s a unit, then |a|_w = |T|_w^M |b|_w at every point w of the link of C centred at z. Both norms are the values of the generators, and |s|_w = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.normLE_iterCoeff_of_radiusDatum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the wiring of the wall: let (a, b, M) be a radius datum of H and c at the restriction of every point of the link of C, with H stable. If the wall |a|_w = |T|_w^M |b|_w holds at every point w centred at z and H O_(C,z) = c O_(C,z), then the rescaled ball coefficients T^|e| of the images of the coefficients of the elements of H are bounded by |H|_w at every such w. The radius datum at r = |T|_w bounds the ball supremum of H by |c|, and the stalk equality turns |c| into |H|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.ballVisible_of_radiusDatum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the wiring of the wall: let (a, b, M) with M > 0 be a radius datum of H <= c at the restriction of every point of the link of C, with H and b stable. If at every point z where the amount T vanishes the wall a O_z = T^M b O_z holds, H O_z = c O_z, and c O_z is principal with a nonzero generator, then the ball is visible at every point of the link where T vanishes, the hypothesis of codimLE. It combines ballVisible_of_wall with not_ballSupLE_of_wall for K = H; for H = c this is the case K = c. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.normLE_coeff_of_normLE
       kind: theorem
       status: proved
