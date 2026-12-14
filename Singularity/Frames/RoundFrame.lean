@@ -169,6 +169,8 @@ noncomputable def roundFrame : LinkFrame.{u} k :=
     chainLength := A.chainLength + 1
     flow := A.roundFlows θ hθ v
     radius := A.roundRadii r
+    flowDomain := fun _ => Set.univ
+    isOpen_flowDomain := fun _ => isOpen_univ
     radius_pos := Fin.lastCases (by rw [roundRadii_last]; exact hr) fun i => by
       rw [roundRadii_castSucc]; exact A.radius_pos i
     constantCoeff_flow := Fin.lastCases (fun g => by

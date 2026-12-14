@@ -74,7 +74,7 @@ end FunctionField
 
 * `X` is a normal integral variety over `k` with an action of the split torus `T = Spec k[ℤ^r]`, given by the weight decomposition `K_ℓ` of the function field `K` and by a cover of `X` by affine open sets `U_x ∋ x` whose rings of sections are graded.
 * The boundary `π` is an invertible ideal sheaf, stable under the torus, and `X` is regular outside its support.
-* The chain `c` is a family of ring maps `θ_i : K → K⟦T⟧` with radii `Λ_i > 0`. Each `θ_i` has constant term the identity, maps `K_ℓ` into `K_{ℓ + m χ_i}` in degree `m` for a character `χ_i` (C1), and satisfies, for every point `w` of the link `L(X, π)` and every `m ≥ 1`, `|θ_{i,m}(g)|_w Λ_i^m ≤ |π|_w` for every germ `g` of `π` at the centre of `w` (C3). Condition (C2), `|θ_{i,m}(g)|_w Λ_i^m ≤ 1` for every `g` in the local ring at the centre of `w`, follows from (C3) and is not a field.
+* The chain `c` is a family of ring maps `θ_i : K → K⟦T⟧` with radii `Λ_i > 0`. Each `θ_i` has constant term the identity, maps `K_ℓ` into `K_{ℓ + m χ_i}` in degree `m` for a character `χ_i` (C1), and satisfies, for every point `w` of the link `L(X, π)` and every `m ≥ 1`, `|θ_{i,m}(g)|_w Λ_i^m ≤ |π|_w` for every germ `g` of `π` at the centre of `w` (C3). Condition (C2), `|θ_{i,m}(g)|_w Λ_i^m ≤ 1` for every `g` in the local ring at the centre of `w`, follows from (C3) and is not a field. Each flow `θ_i` carries an open domain, all of `X` by default; no condition of the frame refers to it.
 
 The condition of the book that `θ_i` normalizes the later flows is not part of the structure (see the module docstring). -/
 structure LinkFrame (k : Type u) [Field k] where
@@ -112,6 +112,10 @@ structure LinkFrame (k : Type u) [Field k] where
   /-- The radii `Λ_i` of the chain. -/
   radius : Fin chainLength → ℝ
   radius_pos : ∀ i, 0 < radius i
+  /-- The open set on which the flow `θ_i` is a flow of the frame (its chart). It is all of `X`
+  unless a construction says otherwise. -/
+  flowDomain : Fin chainLength → Set X := fun _ => Set.univ
+  isOpen_flowDomain : ∀ i, IsOpen (flowDomain i) := by intro; exact isOpen_univ
   constantCoeff_flow : ∀ i g, constantCoeff (flow i g) = g
   flow_weight : ∀ i, ∃ χ : Fin rank → ℤ, ∀ ℓ g (m : ℕ), g ∈ weight ℓ →
     coeff m (flow i g) ∈ weight (ℓ + (m : ℤ) • χ)

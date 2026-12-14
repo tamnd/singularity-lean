@@ -12920,6 +12920,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The bound of a stable ideal in every degree a >= 0, with theta_{i,0}(f) = f for a = 0. Used in the proof of Proposition 11.1.5.'
+    - name: Singularity.LinkFrame.flowAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): the flow theta_i seen at a point z, that is theta_i if z lies in the open domain of theta_i and the constant embedding K -> K[[T]] otherwise. AXIOMS_flowAt'
+    - name: Singularity.LinkFrame.HasGlobalChain
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): every flow of the chain has domain all of X; every frame built without naming its flow domains has this property. AXIOMS_HasGlobalChain'
+    - name: Singularity.LinkFrame.flowAt_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): at a point of the domain of theta_i, the flow seen at the point is theta_i. AXIOMS_flowAt_of_mem'
+    - name: Singularity.LinkFrame.flowAt_of_not_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): off the domain of theta_i, the flow seen at the point is the constant embedding. AXIOMS_flowAt_of_not_mem'
+    - name: Singularity.LinkFrame.HasGlobalChain.mem_flowDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): for a frame with a global chain, every point lies in the domain of every flow. AXIOMS_HasGlobalChain.mem_flowDomain'
+    - name: Singularity.LinkFrame.HasGlobalChain.flowAt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): for a frame with a global chain, the flows seen at any point are the flows of the chain. AXIOMS_HasGlobalChain.flowAt_eq'
+    - name: Singularity.LinkFrame.hasGlobalChain_of_chainLength_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): a frame with the empty chain has a global chain. AXIOMS_hasGlobalChain_of_chainLength_eq_zero'
+    - name: Singularity.LinkFrame.flow_boundary_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): condition (C3) of the frame at a point of the link whose centre lies in the domain of theta_i. AXIOMS_flow_boundary_of_mem'
+    - name: Singularity.LinkFrame.IsStable.normLE_coeff_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): the bound of a stable ideal in every degree at a point of the link whose centre lies in the domain of theta_i. AXIOMS_IsStable.normLE_coeff_of_mem'
     - name: Singularity.LinkFrame.isStable_top
       kind: theorem
       status: proved
