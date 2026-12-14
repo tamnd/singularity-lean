@@ -130435,6 +130435,22 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): evaluation at s after renaming the variables by σ is evaluation at s ∘ σ, `Letter.evalPt_comp_rename` in Singularity/Charts/Letter/Lipschitz/Symbol.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.PreservesSameGraded.exists_isHenselFun_act
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): if a Henselian point action keeps the leading terms, each value of the moved point on the closed unit ball of K is a Henselian function of the evaluation point with residue the constant itself, `Letter.PreservesSameGraded.exists_isHenselFun_act` in Singularity/Charts/Letter/Lipschitz/Compose.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.PreservesSameGraded.exists_isHenselFun_comp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): if the first action keeps the leading terms, a Henselian function of the evaluation point of the moved point is a Henselian function of the original evaluation point, by Hensel closure over the free ring on symbols, `Letter.PreservesSameGraded.exists_isHenselFun_comp` in Singularity/Charts/Letter/Lipschitz/Compose.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.HenselianPointAction.comp
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): the composite of two Henselian point actions, the second acting after the first on chosen parameters, when the first keeps the leading terms, `Letter.HenselianPointAction.comp` in Singularity/Charts/Letter/Lipschitz/Compose.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.HenselianPointAction.comp_act
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5, composition of actions): the composite action acts by the first action and then the second, `Letter.HenselianPointAction.comp_act` in Singularity/Charts/Letter/Lipschitz/Compose.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.absVal_sub_le_of_mem_henselization
       kind: theorem
       status: proved
