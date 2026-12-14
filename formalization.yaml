@@ -107666,6 +107666,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-1 (the coefficient ideals of a ball): the coefficient ideals of the stalks stabilize at one index for all points of a Noetherian scheme. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.unitBallVars
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-2a (the ball of a ball tube on the base): the variables of the ball of amount one in the Taylor variables: X_j, or x_j X_j in a log direction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.hasSubst_unitBallVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-2a (the ball of a ball tube on the base): the variables of the ball of amount one have no constant term, so they can be substituted. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.iterBall_pBasisBall_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-2a (the ball of a ball tube on the base): the ball of amount one along a p-basis x sends x_i to x_i + X_i, or to x_i + x_i X_i in a log direction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.iterBall_pBasisBall_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-2a (the ball of a ball tube on the base): the ball of amount one along a p-basis is the Taylor map of the p-basis followed by the substitution X_i to X_i, or X_i to x_i X_i in a log direction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.isBallIntegralAt_baseBall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-2a (the ball of a ball tube on the base): the ball of amount one of the base of a ball tube is integral at the image of every point of the tube. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.BallTube.iterBall_baseBall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9, step RD-2a (the ball of a ball tube on the base): the ball of amount one of the base of a ball tube is the Taylor map of the p-basis followed by the substitution of its variables. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.hsum_eq_of_hasAntidiagonal
       kind: theorem
       status: proved
