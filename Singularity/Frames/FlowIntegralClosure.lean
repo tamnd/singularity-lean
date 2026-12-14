@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.FractionalIdeal.Operations
+import Mathlib.RingTheory.IntegralClosure.IsIntegral.AlmostIntegral
 import Mathlib.RingTheory.MvPowerSeries.LexOrder
 import Mathlib.SetTheory.Cardinal.Order
 import Singularity.Frames.Hartogs.Defs
@@ -29,19 +30,12 @@ namespace Singularity.Hartogs
 variable {k K : Type*} [Field k] [Field K] [Algebra k K] {σ : Type*}
 
 /-- An element `c` with `δ c^m ∈ R` for every `m`, for some `δ ≠ 0`, is integral over the
-Noetherian subring `R`. -/
+Noetherian subring `R`. Since `δ = δ c^0 ∈ R`, this is `IsAlmostIntegral.isIntegral`. -/
 theorem isIntegral_of_mul_pow_mem {R : Subring K} [IsNoetherianRing R] {δ c : K} (hδ : δ ≠ 0)
-    (h : ∀ m : ℕ, δ * c ^ m ∈ R) : IsIntegral R c := by
-  have : IsNoetherian R (Submodule.span R {δ⁻¹}) :=
-    isNoetherian_of_fg_of_noetherian _ (Submodule.fg_span_singleton _)
-  refine isIntegral_of_submodule_noetherian (Algebra.adjoin R {c})
-    (isNoetherian_of_le (t := Submodule.span R {δ⁻¹}) ?_) c
-    (Algebra.self_mem_adjoin_singleton R c)
-  rw [Algebra.adjoin_eq_span, Submodule.span_le]
-  rintro _ hx
-  obtain ⟨m, rfl⟩ := Submonoid.mem_closure_singleton.1 hx
-  refine Submodule.mem_span_singleton.2 ⟨⟨_, h m⟩, ?_⟩
-  rw [Subring.smul_def, smul_eq_mul, mul_comm, inv_mul_cancel_left₀ hδ]
+    (h : ∀ m : ℕ, δ * c ^ m ∈ R) : IsIntegral R c :=
+  IsAlmostIntegral.isIntegral ⟨⟨δ, by simpa using h 0⟩,
+    mem_nonZeroDivisors_of_ne_zero fun h0 => hδ (congrArg Subtype.val h0),
+    fun n => ⟨⟨_, h n⟩, rfl⟩⟩
 
 /-- **The least bad coefficient.** Let `R` be a Noetherian subring of `K`, integrally closed in
 `K`, and `D` a series with nonzero constant term. If every `D G^n` is a series over `R`, so is
