@@ -116074,6 +116074,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18c′). A flow in coordinate form on a field separable over the subfield of its coordinates has one-variable axes, namely the flow with the other variables set to zero, and every coefficient of the flow is a nested coefficient of its axes, provided each scale has no terms in a later variable alone. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.axisFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18c′). A flow in one variable that keeps a subring A of the field, read as a ring map from A to power series over A. A proof-side definition; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.axisTranslate
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18c′). The generic translate of a local subring W under a flow in one variable that keeps it, the localization of W at the prime of the elements all of whose coefficients lie in the maximal ideal of W. A proof-side definition; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.le_axisTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18c′). A local subring W lies in its generic translate under a flow in one variable. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.mem_axisTranslate_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18c′). The elements of the generic translate of W under a flow in one variable are the fractions a / b with a and b in W and b outside the translate prime. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.coe_mem_maxSet_axisTranslate_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18c′). An element f of W lies in the maximal ideal of its generic translate under a flow in one variable exactly when every coefficient of the flow at f lies in the maximal ideal of W. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.preserves_axisTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18c′). Every flow in one variable that keeps a local subring W also keeps the generic translate of W under a flow in one variable. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.isSncAt_radical_of_axisTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18c′). Snc descends along one axis: for an F-finite Noetherian local subring W in characteristic p, a flow in one variable that keeps W, and a nonzero a in W sent to a times a series over W, if the radical of (a) is snc in the generic translate then it is snc in W. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
       kind: theorem
       status: proved

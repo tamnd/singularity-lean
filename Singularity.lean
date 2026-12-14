@@ -1594,6 +1594,7 @@ import Singularity.Frames.BallSupAttain
 import Singularity.Frames.ChartDescent
 import Singularity.Frames.ChartDescentCentre
 import Singularity.Frames.ChartDescentAxes
+import Singularity.Frames.ChartDescentAxisStep
 import Singularity.Frames.BallTubeRatio
 import Singularity.Frames.BallTubeAttain
 import Singularity.Frames.FixedRatio
