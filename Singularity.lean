@@ -93,6 +93,7 @@ import Singularity.Charts.ValuedFieldPush
 import Singularity.Frames.PushVisible
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
+import Singularity.Frames.NormalizedBlowupTrans
 import Singularity.Frames.CubeCells
 import Singularity.Frames.CubeHomogeneousParameters
 import Singularity.Frames.CubeAxisDiagonal
