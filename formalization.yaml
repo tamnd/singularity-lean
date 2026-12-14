@@ -101882,6 +101882,26 @@ status:
       kind: statement
       status: open
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, proved in a later file of the block, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean.'
+    - name: Singularity.Charts.Letter.characterSize
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the size of a character: the sum over its nonzero coordinates of the degree plus one. In Singularity/Charts/Letter/Additive/VectorZeroLocus.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_toAdd_additivePolyMatrixHom
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, a character after the homomorphism of a matrix of p-polynomials is again a character. In Singularity/Charts/Letter/Additive/VectorZeroLocus.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_of_characterEval_eq_zero_of_forall_ssubset
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the reduction step of the zero locus theorem: if the theorem holds for every proper subset of `s`, a nonzero character supported in `s` vanishing on a connected subgroup supported in `s` shows that the subgroup contains every vector at which its characters vanish. In Singularity/Charts/Letter/Additive/VectorZeroLocus.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_of_forall_characterEval_eq_zero_of_support
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an algebraically closed field of characteristic `p` and infinite rank over `L`, a connected subgroup of vectors vanishing outside a finite set of coordinates contains every vector at which all of its characters vanish. In Singularity/Charts/Letter/Additive/VectorZeroLocus.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_iff_forall_characterEval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an algebraically closed field of characteristic `p` and infinite rank over `L`, a connected subgroup of vectors is the common zero locus of the characters vanishing on it. In Singularity/Charts/Letter/Additive/VectorZeroLocus.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.additivePolyEval_one
       kind: theorem
       status: proved
