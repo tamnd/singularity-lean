@@ -127655,6 +127655,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3b1 (Theorem 7.12, the monomial clause): at a point invariant under the unit Taylor ball, every log chart with a log Taylor map at the centre of a point over the rescaled point has dimension 0, since the Taylor coefficient of a parameter in its own direction is 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.pow_sub_C_mem_lowVanishing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3b2 (Theorem 7.12, the monomial clause): in characteristic p, the p-th power of a power series minus the p-th power of its constant term vanishes at every exponent whose entries are below p. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.seminorm_eq_iSup_of_mem_frobeniusAdjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3b2 (Theorem 7.12, the monomial clause): for a seminorm at most 1 in characteristic p and a ring map to power series with x_a going to x_a (1 + X_a), b_m to the constant b_m and Taylor coefficients bounded by the seminorm, the value of a sum of g_alpha x^alpha over exponents below p with every g_alpha in R^p[b] is the maximum over alpha of the value of g_alpha times the value of x to the alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsLogTaylorMap.map_mono_of_coe_eq_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3b2 (Theorem 7.12, the monomial clause): a log Taylor map sends a monomial of the chart whose exponent is the j-th unit vector to the monomial times (1 + X_j). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsUnitBallInvariantAt.seminorm_eq_iSup_pBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3b2 (Theorem 7.12, the monomial clause): at a point invariant under the unit Taylor ball, at the centre of a point over the rescaled point with a log chart, lifts of a p-basis and a log Taylor map, the value of a sum of g_alpha x^alpha over exponents below p with every g_alpha in R^p[b] is the maximum over alpha of the value of g_alpha times the value of x to the alpha. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.maxSet
       kind: definition
       status: proved
