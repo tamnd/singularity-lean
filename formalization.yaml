@@ -10848,6 +10848,30 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): if Ω is large over k and K is finitely generated over k, the transformed embeddings of the Gauss family of an isometric family are its moves, `IsometricFamily.toGaussFamily_isTransformedEmbedding_iff` in Singularity/Charts/Letter/Equivariant/Family.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.CoeffsAbsLeOne
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ3a): a polynomial over Ω has coefficients of absolute value at most 1, `CoeffsAbsLeOne` in Singularity/Charts/Letter/Equivariant/SimpleRoot.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.CoeffsAbsLeOne.iff_mem_lifts
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ3a): a polynomial over Ω has coefficients of absolute value at most 1 if and only if it lifts to the closed unit ball of Ω, `CoeffsAbsLeOne.iff_mem_lifts` in Singularity/Charts/Letter/Equivariant/SimpleRoot.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.CoeffsAbsLeOne.derivative
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ3a): the derivative of a polynomial with coefficients of absolute value at most 1 has the same property, `CoeffsAbsLeOne.derivative` in Singularity/Charts/Letter/Equivariant/SimpleRoot.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.CoeffsAbsLeOne.divByMonic_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ3a): dividing a polynomial with coefficients of absolute value at most 1 by X - a with |a| <= 1 keeps this property, `CoeffsAbsLeOne.divByMonic_X_sub_C` in Singularity/Charts/Letter/Equivariant/SimpleRoot.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.modByMonic_mul_derivative_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ3a): for a monic split polynomial M with distinct roots, the remainder of R times the derivative of M modulo M is the sum of the R(w) M / (X - w) over the roots w, `modByMonic_mul_derivative_eq_sum` in Singularity/Charts/Letter/Equivariant/SimpleRoot.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_eq_eval_div_eval_of_minpoly
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ3a): if Z is separable over F with minimal polynomial M split in Ω, of coefficients of absolute value at most 1 and with derivative of absolute value 1 at Z, and θ₀ in F has |θ₀| <= 1 and |Z - θ₀| < 1, then every x in F(Z) with |x| <= 1 is P₁(Z) / P₂(Z) for polynomials over F with coefficients of absolute value at most 1 and |P₂(Z)| = 1, `exists_eq_eval_div_eval_of_minpoly` in Singularity/Charts/Letter/Equivariant/SimpleRoot.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.henselizationField_mono
       kind: theorem
       status: proved
