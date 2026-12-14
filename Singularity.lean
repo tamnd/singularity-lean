@@ -92,6 +92,7 @@ import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
 import Singularity.Frames.CubeCells
 import Singularity.Frames.CubeModel
+import Singularity.Frames.CubeRegionRefinement
 import Singularity.Frames.CubeDegreeIdeal
 import Singularity.Frames.CubePolyannulus
 import Singularity.Frames.CubeRelabel

@@ -10,7 +10,7 @@ import Singularity.Frames.DirectionConclusion
 
 This file is part of item PC.9 of Statement P on issue #1432 (Volume 10, Theorem 7.12 and Proposition 14.19). Let `C` be a cube frame of `A` for a finite set `S` of patching variables, `w` a point of the link of `A`, `Q` a set of log radii and `Ξ` an ideal of `C`. The cell decomposition of Theorem 7.12 is recorded as data, `CubeFrame.CellData C w Q Ξ`:
 
-* a stable ideal `Ξ₁` that is a log refinement of `Ξ` for the boundary of the cube over the region (`CubeFrame.Region`): near the log regular points `z` of a normalized blowup `g` along `Ξ` at which `t_v` divides the extension of `π^(N_v)` for every `v`, the condition of a log refinement holds (`IsLogRefinementOn`);
+* a stable ideal `Ξ₁` that is a log refinement of `Ξ` for the boundary of the cube over the region (`CubeFrame.Region`): near the log regular points `z` of a normalized blowup `g` along `Ξ` at which `t_v` divides the extension of `π^(N_v)` for every `v`, the condition of a log refinement holds (`IsLogRefinementOn`). A log refinement of `Ξ` for the boundary `π` gives one (`IsLogRefinement.isLogRefinementOn_region` in `Frames/CubeRegionRefinement.lean`), since in the region `π` and `π ∏ t_v` have the same radical;
 * finitely many cells `γ`, each with log radii `r_γ ∈ Q` in the box and a chart `σ_γ`, kept by the chain of `C`, whose ring is the centre of the Gauss point `ζ_γ = γ(w, r_γ)` on the normalized blowup along `Ξ₁`;
 * weights `e_{γ,l}` of the non-monomial coordinates, `0` on the monomial ones: the coordinate is `ι(g) ∏_v t_v^(e_{γ,l,v})` for some `g` in the function field of `A`;
 * constants `D ≥ 1` and `m > 0` with `m D³ < 1`, and for each cell a coordinate translation that moves `ζ_γ` at radius `m` (Theorem 7.12(ii));

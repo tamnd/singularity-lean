@@ -78286,6 +78286,26 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step T7c, log refinements over a region): the region of a cube frame on a morphism g: the points z at which, for every v, the coordinate t_v generates an ideal of the local ring that contains the extension of pi^(N_v); these are the centres of the points of the polyannulus. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.pullbackIdealAt_cubeBoundary_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step T7b, the cube boundary over the region): the extension of the cube boundary pi times the product of the t_v lies in the extension of the boundary pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.radical_pullbackIdealAt_cubeBoundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step T7b, the cube boundary over the region): at a point of the region, the extensions of the cube boundary and of the boundary pi have the same radical, since pi^(N_v) lies in (t_v) for every v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isLogRegularAt_comap_cubeBoundary_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step T7b, the cube boundary over the region): at a point of the region, the local ring is log regular for the cube boundary if and only if it is log regular for the boundary pi, since a log chart only sees the radical of its ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isSncPointOf_comap_cubeBoundary_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step T7b, the cube boundary over the region): at a point of the region, the point is an snc point of the cube boundary if and only if it is an snc point of the boundary pi, since the reduced supports have the same stalk. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsLogRefinement.isLogRefinementOn_region
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, step T7b, the cube boundary over the region): a log refinement of Xi for the boundary pi of a cube frame is a log refinement of Xi for the cube boundary over the region, with the same open set and ideal sheaf; a boundary section for pi is one for the cube boundary, which lies in pi. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Ideal.eq_span_singleton_of_map_eq
       kind: theorem
       status: proved
