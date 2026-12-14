@@ -15,6 +15,8 @@ The start family `φ` of a formal flow `F` of `L` realizes `F` on the ring of a 
 
 A chart tower is exact on an axis when, along that coordinate axis, it is the realization of a formal flow at `σ b` for `|σ| < 1`. Then the coefficients of its expansions along the axis are those of the flow (by the identity principle in one variable), and when `|b| = r(F)` is positive and below the cap, the tower is expanding: some element of the chart ring is smaller than its tower value at every Gauss tuple of common radius near `ρ` (item A2 of the axis clause).
 
+The same holds for every chart tower with expansions of a normal action, with no axis: the action moves the inclusion qualitatively, so some element of the chart ring has a coefficient of positive degree above the move bound, and that term dominates beyond the unit polydisc (item K1-low).
+
 ## Main statements
 
 * `Charts.FormalFlow.ExtendsTo.realize_eq_realize`: an extension of a formal flow has the same realizations on the smaller field.
@@ -23,6 +25,8 @@ A chart tower is exact on an axis when, along that coordinate axis, it is the re
 * `Charts.ChartTowerθ.IsExactOnAxis`: the chart tower is the realization of a formal flow along a coordinate axis.
 * `Charts.ChartTowerθ.axis_coeff_eq`: the coefficients of an expansion along an exact axis are those of the flow.
 * `Charts.ChartTowerθ.isExpanding_of_isExactOnAxis`: a chart tower with expansions that is exact on an axis, with `|b| = r(F) > 0` below the cap, is expanding.
+* `Charts.absVal_div_sub_div_le`: a quotient of `θ`-near values is `θ`-near the quotient.
+* `Charts.ChartTowerθ.isExpanding_of_notNull`: a chart tower with expansions of a normal action is expanding (item K1-low).
 -/
 
 open NNReal
@@ -339,6 +343,168 @@ theorem ChartTowerθ.isExpanding_of_isExactOnAxis {T : ChartTowerθ L a ϑ Θ} (
     _ ≤ absVal ((PowerSeries.coeff m (F.toAlgHom g) : L) : Ω) * F.radius ^ m * t ^ m := by
         rw [mul_assoc, ← mul_pow, mul_comm F.radius t]
         gcongr
+    _ ≤ _ := hterm
+
+
+/-- **The move of a quotient.** If `X` is `θ`-near `x` and `Y` is `θ`-near `y`, with `θ < 1`, then `X / Y` is `θ`-near `x / y`. -/
+theorem absVal_div_sub_div_le {x y X Y : Ω} {θ : ℝ≥0} (hθ : θ < 1)
+    (hx : absVal (X - x) ≤ θ * absVal x) (hy : absVal (Y - y) ≤ θ * absVal y) :
+    absVal (X / Y - x / y) ≤ θ * absVal (x / y) := by
+  rcases eq_or_ne y 0 with rfl | hy0
+  · rw [map_zero, mul_zero, sub_zero] at hy
+    rw [(Valuation.zero_iff _).1 (le_antisymm hy zero_le)]
+    simp
+  have hYy : absVal Y = absVal y := absVal_eq_of_sub_le_mul hθ hy
+  have hy' : absVal y ≠ 0 := (Valuation.ne_zero_iff _).2 hy0
+  have hY0 : Y ≠ 0 := by
+    rintro rfl
+    exact hy' (by rw [← hYy, map_zero])
+  have key : X / Y - x / y = ((X - x) * y - x * (Y - y)) / (Y * y) := by
+    rw [div_sub_div _ _ hY0 hy0]
+    congr 1
+    ring
+  have hnum : absVal ((X - x) * y - x * (Y - y)) ≤ θ * absVal x * absVal y := by
+    refine (Valuation.map_sub _ _ _).trans (max_le ?_ ?_)
+    · rw [map_mul]
+      exact mul_le_mul_of_nonneg_right hx zero_le
+    · rw [map_mul, mul_comm θ, mul_assoc]
+      exact mul_le_mul_of_nonneg_left hy zero_le
+  rw [key, map_div₀, map_mul, hYy, map_div₀]
+  calc absVal ((X - x) * y - x * (Y - y)) / (absVal y * absVal y)
+      ≤ θ * absVal x * absVal y / (absVal y * absVal y) := div_le_div_of_nonneg_right hnum zero_le
+    _ = θ * (absVal x / absVal y) := by rw [mul_div_mul_right _ _ hy', mul_div_assoc]
+
+/-- **Item K1-low of Statement C.** A chart tower with expansions of a normal action is expanding. The action moves the inclusion qualitatively: at some `s₁` of the unit polydisc and for `θ = max(ϑ, θ₀, 1 / ρ') < 1`, with `θ₀` the constant of E0 over the inclusion and `ρ' ∈ (1, ρ)`, some `f ∈ L` is moved by more than `θ |f|`. Writing `f = x / y` with `x, y` in the affine model of the chart, one of `x, y` is an element `g` of the chart ring moved by more than `θ |g|`. On the unit polydisc the tower is the action up to `ϑ`, so the tower value at `s₁` moves `g` by more than `θ |g|`, while its constant term `b₀` is `θ₀`-near `g`. So some coefficient `b_n` with `n ≠ 0` has `|b_n| > θ |g|`, and at a Gauss tuple of common radius `t > ρ'` the tower value is at least `|b_n| t^{|n|} > θ ρ' |g| ≥ |g|`. -/
+theorem ChartTowerθ.isExpanding_of_notNull {p D : ℕ}
+    {Θi : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)} {w : L} {letters : Set (Ω ≃+* Ω)}
+    (h : IsNormalActionθ p L a e D ϑ Θ Θi w letters) {T : ChartTowerθ L a ϑ Θ}
+    (hT : T.HasExpansion) : T.IsExpanding := by
+  classical
+  have hD : Subring.closure ((T.H.C'.ring : Set Ω) ∪ Set.range a) ≤ (absVal (κ := κ)).integer :=
+    Subring.closure_le.2 (Set.union_subset
+      (fun _ hx => T.H.chart'.toIsRegularLocalChart.absVal_le_one_of_mem_ring hx)
+      (by rintro _ ⟨i, rfl⟩; exact T.H.a_le i))
+  have hS := hensClosure_le_integer hD
+  have hπ : IsLocalContraction (chartHenselSubring T.H.C' a).subtype :=
+    ⟨fun x => hS x.2, fun _ hx => hx⟩
+  obtain ⟨θz, hθz, hz⟩ := T.eval_zero (chartHenselSubring T.H.C' a).subtype fun _ => rfl
+  obtain ⟨ρ', h1ρ', hρ'⟩ := exists_between T.one_lt_ρ
+  set θ : ℝ≥0 := max (max ϑ θz) ρ'⁻¹ with hθdef
+  have hθ1 : θ < 1 := max_lt (max_lt h.ϑ_lt_one hθz) (inv_lt_one_of_one_lt₀ h1ρ')
+  have hϑθ : ϑ ≤ θ := (le_max_left _ _).trans (le_max_left _ _)
+  have hθzθ : θz ≤ θ := (le_max_right _ _).trans (le_max_left _ _)
+  have hρθ : 1 ≤ θ * ρ' := by
+    calc (1 : ℝ≥0) = ρ'⁻¹ * ρ' := (inv_mul_cancel₀ (zero_lt_one.trans h1ρ').ne').symm
+      _ ≤ θ * ρ' := mul_le_mul_of_nonneg_right (le_max_right _ _) zero_le
+  obtain ⟨s₁, hs₁, hmove⟩ := h.exists_forall_lt_move
+  -- An element of the chart ring moved by more than `θ` by the action at the inclusion.
+  have hg : ∃ g ∈ T.H.C.ring, ∃ hgL : g ∈ L,
+      θ * absVal g < absVal (Θ L.val.toRingHom s₁ ⟨g, hgL⟩ - g) := by
+    obtain ⟨f, hf⟩ := hmove θ hθ1
+    have hM := T.H.chart.toIsRegularLocalChart.model
+    obtain ⟨x, hx, y, hy, -, hxy⟩ := hM.2.2.1 f f.2
+    by_contra hno
+    push Not at hno
+    have hxL : x ∈ L := hM.2.1 hx
+    have hyL : y ∈ L := hM.2.1 hy
+    have h1 := hno x (Monomialization.mem_localRing_of_mem hx) hxL
+    have h2 := hno y (Monomialization.mem_localRing_of_mem hy) hyL
+    have hfxy : f = ⟨x, hxL⟩ / ⟨y, hyL⟩ :=
+      Subtype.ext (by rw [IntermediateField.coe_div]; exact hxy)
+    have hψ : Θ L.val.toRingHom s₁ f =
+        Θ L.val.toRingHom s₁ ⟨x, hxL⟩ / Θ L.val.toRingHom s₁ ⟨y, hyL⟩ := by
+      rw [← map_div₀, ← hfxy]
+    have hq := absVal_div_sub_div_le hθ1 h1 h2
+    rw [← hψ, ← hxy] at hq
+    exact (not_le.2 hf) hq
+  obtain ⟨g, hgC, hgL, hgmove⟩ := hg
+  have hgH : g ∈ chartHenselSubring T.H.C a := mem_chartHenselSubring_of_mem_ring hgC
+  refine ⟨ρ', h1ρ', hρ', g, hgC, ?_⟩
+  obtain ⟨b, -, hcl, hsum⟩ := hT ⟨g, hgH⟩
+  -- The constant term is the value at `0`, which is `θ`-near `g`.
+  have hb0 : T.eval (chartHenselSubring T.H.C' a).subtype 0 ⟨g, hgH⟩ = b 0 := by
+    by_contra hne
+    have hpos : 0 < absVal (T.eval (chartHenselSubring T.H.C' a).subtype 0 ⟨g, hgH⟩ - b 0) :=
+      (absVal (κ := κ)).pos_iff.2 (sub_ne_zero.2 hne)
+    obtain ⟨M, hM⟩ := hsum 0 (fun i => by simp) _ hpos
+    have hlt := hM (insert 0 M) (Finset.subset_insert _ _)
+    have hs0 : ∑ n ∈ insert 0 M, b n * ∏ i, (0 : Fin e → Ω) i ^ n i = b 0 := by
+      rw [Finset.sum_eq_single_of_mem 0 (Finset.mem_insert_self 0 M)]
+      · simp
+      · intro n _ hn
+        obtain ⟨i, hi⟩ := Function.ne_iff.1 hn
+        rw [Finset.prod_eq_zero (Finset.mem_univ i) (by rw [Pi.zero_apply, zero_pow hi]),
+          mul_zero]
+    rw [hs0] at hlt
+    exact lt_irrefl _ hlt
+  have hb0g : absVal (b 0 - g) ≤ θ * absVal g := by
+    rw [← hb0]
+    exact (hz ⟨g, hgH⟩).trans (mul_le_mul_of_nonneg_right hθzθ zero_le)
+  -- On the unit polydisc the tower is the action up to `ϑ`.
+  obtain ⟨j, σ, hgood, hσ, hσπ, hστ, heq⟩ := T.eval_spec _ hπ le_rfl s₁ hs₁
+  have hspec := T.H.spec j _ (fun _ => rfl) L.val.toRingHom (fun _ _ => rfl) s₁ hs₁ hgood σ hσ
+    hσπ hστ ⟨g, hgH⟩ hgL
+  rw [← RingHom.comp_apply, ← heq] at hspec
+  have hevmove : θ * absVal g <
+      absVal (T.eval (chartHenselSubring T.H.C' a).subtype s₁ ⟨g, hgH⟩ - g) := by
+    by_contra hle
+    rw [not_lt] at hle
+    refine (not_le.2 hgmove) ?_
+    have hsplit : Θ L.val.toRingHom s₁ ⟨g, hgL⟩ - g =
+        (Θ L.val.toRingHom s₁ ⟨g, hgL⟩ -
+            T.eval (chartHenselSubring T.H.C' a).subtype s₁ ⟨g, hgH⟩) +
+          (T.eval (chartHenselSubring T.H.C' a).subtype s₁ ⟨g, hgH⟩ - g) := by ring
+    rw [hsplit]
+    refine (Valuation.map_add _ _ _).trans (max_le ?_ hle)
+    rw [Valuation.map_sub_swap]
+    exact hspec.trans (mul_le_mul_of_nonneg_right hϑθ zero_le)
+  -- So some coefficient `b_n` with `n ≠ 0` is larger than `θ |g|`.
+  have hn : ∃ n, n ≠ 0 ∧ θ * absVal g < absVal (b n) := by
+    by_contra hno
+    push Not at hno
+    have hsmall : absVal (T.eval (chartHenselSubring T.H.C' a).subtype s₁ ⟨g, hgH⟩ - b 0) ≤
+        θ * absVal g := by
+      by_contra hlt
+      rw [not_le] at hlt
+      have hpos := lt_of_le_of_lt zero_le hlt
+      obtain ⟨M, hM⟩ := hsum s₁ (fun i => (hs₁ i).trans T.one_lt_ρ.le) _ hpos
+      have h1 := hM (insert 0 M) (Finset.subset_insert _ _)
+      have h2 : absVal (∑ n ∈ insert 0 M, b n * ∏ i, s₁ i ^ n i - b 0) ≤ θ * absVal g := by
+        rw [← Finset.add_sum_erase _ _ (Finset.mem_insert_self 0 M)]
+        simp only [Pi.zero_apply, pow_zero, Finset.prod_const_one, mul_one, add_sub_cancel_left]
+        refine Valuation.map_sum_le _ fun n hn => ?_
+        rw [map_mul, map_prod]
+        calc absVal (b n) * ∏ i, absVal (s₁ i ^ n i) ≤ absVal (b n) * 1 :=
+              mul_le_mul_of_nonneg_left (Finset.prod_le_one
+                fun i _ => by rw [map_pow]; exact pow_le_one₀ zero_le (hs₁ i)) zero_le
+          _ ≤ θ * absVal g := by rw [mul_one]; exact hno n (Finset.ne_of_mem_erase hn)
+      have hsplit : T.eval (chartHenselSubring T.H.C' a).subtype s₁ ⟨g, hgH⟩ - b 0 =
+          (T.eval (chartHenselSubring T.H.C' a).subtype s₁ ⟨g, hgH⟩ -
+              ∑ n ∈ insert 0 M, b n * ∏ i, s₁ i ^ n i) +
+            (∑ n ∈ insert 0 M, b n * ∏ i, s₁ i ^ n i - b 0) := by ring
+      have h3 := (Valuation.map_add (absVal (κ := κ)) _ _).trans_lt
+        (max_lt h1 (h2.trans_lt hlt))
+      rw [← hsplit] at h3
+      exact lt_irrefl _ h3
+    refine (not_le.2 hevmove) ?_
+    have hsplit : T.eval (chartHenselSubring T.H.C' a).subtype s₁ ⟨g, hgH⟩ - g =
+        (T.eval (chartHenselSubring T.H.C' a).subtype s₁ ⟨g, hgH⟩ - b 0) + (b 0 - g) := by ring
+    rw [hsplit]
+    exact (Valuation.map_add _ _ _).trans (max_le hsmall hb0g)
+  obtain ⟨n, hn0, hnlt⟩ := hn
+  have hk : ∑ i, n i ≠ 0 := fun h0 =>
+    hn0 (funext fun i => (Finset.sum_eq_zero_iff.1 h0) i (Finset.mem_univ i))
+  -- At a Gauss tuple of common radius `t > ρ'` the term of index `n` exceeds `|g|`.
+  intro t s hρ't htρ hs _
+  have hterm := (hs.absVal_of_tendsto_sum hcl
+    (hsum s fun i => (hs.absVal_eq i).trans_le htρ)).1 n
+  have ht0 : 0 < t := (zero_lt_one.trans h1ρ').trans hρ't
+  have h1t : 1 ≤ t := (h1ρ'.trans hρ't).le
+  calc absVal g ≤ θ * ρ' * absVal g := le_mul_of_one_le_left zero_le hρθ
+    _ = θ * absVal g * ρ' := mul_right_comm _ _ _
+    _ ≤ θ * absVal g * t := mul_le_mul_of_nonneg_left hρ't.le zero_le
+    _ < absVal (b n) * t := mul_lt_mul_of_pos_right hnlt ht0
+    _ ≤ absVal (b n) * t ^ (∑ i, n i) := mul_le_mul_of_nonneg_left (le_self_pow₀ h1t hk) zero_le
     _ ≤ _ := hterm
 
 end Singularity.Charts
