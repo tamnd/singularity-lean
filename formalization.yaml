@@ -130839,3 +130839,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), a copy of the cube variables for each cell: from cell data, a cube frame on the copies of the variables for all cells, log radii equal to the radius of each cell on its copies, maps of cube frames to the relabelled cube frame of each cell that send each coordinate to its copy, and a list of the new variables of each cell, in the form asked by direction data from cell data. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_eval₂_sub_lt_of_isGaussPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3: graded-trivial match, node: Statement C). At a Gauss point c of absolute value at most 1 over P0(K), a point W0 with the leading terms of P0 moves a(c) by less than |a^P0(c)| for every nonzero polynomial a over K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_grTrivialAut_comp_eq_of_sameGraded
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S3: graded-trivial match, node: Statement C). In characteristic p with kappa algebraically closed of transcendence degree above aleph0, a Gauss point c of absolute value at most 1 over P0(K) and a point W0 with the leading terms of P0 give a graded-trivial k-automorphism that carries P0 to W0 and fixes c. Axioms: propext, Classical.choice, Quot.sound.'
