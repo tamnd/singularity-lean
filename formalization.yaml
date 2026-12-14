@@ -129827,6 +129827,98 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.5, item O-c). If every word difference over the Gauss point has the form W(c) - c for a point W theta-near the inclusion and an element c with absolute value at most that of x i, then the word difference has absolute value at most theta times that of x i, the fiber bound of the monic relation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.GaussFamily.RealisedBy
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). The Gauss family T realises its moves at the coordinate j0 by the Henselian letters rho (forward) and rho_i (backward): every transformed embedding by a2 is the action of the letter at a2(j0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsSemiInvariant
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). f is semi-invariant for a collection of Gauss families: each forward move multiplies the value of f by a factor that depends only on the move parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.evalAt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). Evaluation of a polynomial over K at a point Q of K and parameters c, as a ring map into Omega. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.evalAt_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). The evaluation at (Q, c) is eval2 along Q at c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAdmissibleAt
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). (Q, c) is admissible for U: Q is a point over k, |c_i| <= 1 for all i, and |U(Q, c)| = 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAdmissibleAt.ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). At an admissible pair the value U(Q, c) is nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.awayEval
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). The evaluation at an admissible pair extended to the localization K[X][1/U]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.awayEval_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). The extended evaluation agrees with the evaluation on polynomials. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.constParams
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). The constant parameters (alpha0, t0) as constant Hahn series. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.constParams_castSucc
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). The first coordinates of the constant parameters are the constants alpha0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.constParams_last
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). The last coordinate of the constant parameters is the constant t0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). Base data of a transport: an admissible Gauss point (P0, c0) and a same-graded point W0 whose values are fractions of elements of the absVal closure of K[X][1/U] evaluated at (P0, c0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.IsTransportTo
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). A point Q2 is a transport of W0 to the admissible pair (Q, c): for every a with W0(a) in the closure, |Q2(a) - psi(b)| <= |W0(a) - phi(b)| for every b of K[X][1/U], where phi and psi are the evaluations at (P0, c0) and (Q, c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.transport
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). The transport of W0 to an admissible pair, by choice, with Q as junk value when none exists. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.isTransportTo_transport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). If a transport exists, the chosen transport is one. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.smallInvIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). The ideal of the unit-ball polynomial ring in Y and X spanned by the small constants and Y U - 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.C_mem_smallInvIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). A small constant lies in the ideal of small constants and Y U - 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.X_none_mul_sub_one_mem_smallInvIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). The element Y U - 1 lies in the ideal of small constants and Y U - 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.evalWithInv
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). The evaluation of the unit-ball polynomial ring in Y and X at (Q, U(Q, c)^-1, c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.evalWithInv_X_none_mul_sub_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). The element Y U - 1 vanishes at (Q, U(Q, c)^-1, c) when U(Q, c) is nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsHenselValue
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). x is a Hensel value at (P0, c0): the value at (P0, U(P0, c0)^-1, c0) of a Henselian function for the ideal of small constants and Y U - 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isHenselValue_evalWithInv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). Every value of a polynomial at (P0, U(P0, c0)^-1, c0) is a Hensel value, by point evaluation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsUnitBallGenerating
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part D1: definitions, node: Statement C). A finite subset of the unit ball of K whose k-algebra has K as its fraction field. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.HenselFun.adjoinRing_le_integer
       kind: theorem
       status: proved
