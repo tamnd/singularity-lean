@@ -12,6 +12,7 @@ import Singularity.Charts.Tower.ActionLift
 import Singularity.Charts.Tower.ActionLiftSeries
 import Singularity.Charts.Tower.LiftInputs
 import Singularity.Charts.Tower.LiftNearOne
+import Singularity.Charts.Tower.LiftData
 import Singularity.Charts.Tower.LogJacInf
 import Singularity.Charts.Tower.PushAxioms
 import Singularity.Charts.Tower.OverChartBase
@@ -34,6 +35,7 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.ActionLiftSeries`: an action lift is, at the inclusion of `K`, a power series in the parameters on the closed unit polydisc, with coefficients in the closure of `K` tending to `0` and constant term the action at `0`; two lifts of the same action agree at the inclusion wherever both scaled points lie in the polydisc.
 * `Singularity.Charts.Tower.LiftInputs`: overconvergent evaluation as a statement, the polynomial ring over a chart subring as a setting for the identity principle, injectivity of scaled Gauss points, and finitely many generators of a chart subring.
 * `Singularity.Charts.Tower.LiftNearOne`: the value of a Henselian point action on an element is that element times a unit near `1` plus a Henselian function with residue `0` in scaled variables.
+* `Singularity.Charts.Tower.LiftData`: generator data for the lift of a Henselian point action from a chart to a dominating chart, relations among the generators at admissible points, and the lift as a ring hom at each admissible point.
 * `Singularity.Charts.Tower.LogJacInf`: the chart constant of a monomial chart grows along domination, is positive for a full field, and comes arbitrarily close to `1` on dominating monomial charts.
 * `Singularity.Charts.Tower.PushAxioms`: the pushed-action data and clauses for a list of isometric families, and the twist polynomials as an `addSysEval`.
 * `Singularity.Charts.Tower.OverChartBase`: monomials and monomial denominators along domination, the bottom chart of the tower over a chart, and the ceiling for the radius of the extra letters.

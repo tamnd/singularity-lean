@@ -10120,6 +10120,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, item B4.4, inputs of the action lift). When a Henselian point action keeps the graded data and acts on some nonzero g as P g times P c plus a Henselian function with residue 0, then |c - 1| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). Generator data for a lift of a Henselian point action from C to C'' along nu: a finite set S of the ring of C that generates chartSub K C with denominators of absolute value 1, and for each g in S a Henselian function w g with residue 1 such that P g times w g at the point scaled by P nu is the action at g, together with the hypotheses of the identity principle at the scaled Gauss point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.incl
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). A generator g in S as an element of chartSub K C''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.y
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). The value standing for the generator g at a point pi: pi g times w g pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.ev
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). Evaluation of polynomials over k in S at the values y pi, with the coefficients sent through pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.coe_eval₂_incl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). Evaluating a polynomial over k at the generators inside chartSub K C'' and then in K is evaluation at the generators in K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.isHenselFun_ev
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). For a polynomial p over k in S, the map sending pi to p(y pi) is Henselian with residue p(S). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). A polynomial relation among the generators in K holds among the values y pi at every admissible point pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.absVal_eval_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). A polynomial in the generators of absolute value 1 keeps absolute value 1 at the values y pi, at every admissible point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.ev_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). A denominator of absolute value 1 does not vanish at the values y pi, at every admissible point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.ev_div_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). Two presentations p / q of the same element give the same value at the values y pi, at every admissible point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.num
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). The numerator of a chosen presentation of an element of chartSub K C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.den
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). The denominator of a chosen presentation of an element of chartSub K C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.den_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). The chosen denominator has absolute value 1 and the chosen numerator and denominator present the element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.liftAt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). The lift at an admissible point pi, as a ring hom from chartSub K C: an element p(S) / q(S) goes to p(y pi) / q(y pi). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.lift
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). The lift of a Henselian point action from C to C'' along nu: the lift at admissible points and the inclusion elsewhere. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LiftData.lift_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.4, generator data for the action lift). At an admissible point, the lift of an element presented as p(S) / q(S) is p(y pi) / q(y pi), for every such presentation. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.orderGroup
       kind: definition
       status: proved
