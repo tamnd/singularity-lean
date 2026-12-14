@@ -16,6 +16,7 @@ import Singularity.Charts.Proof.Words.EvalShape
 import Singularity.Charts.Proof.Words.FiberAction
 import Singularity.Charts.Proof.Words.Generic
 import Singularity.Charts.Proof.Words.GoodShape
+import Singularity.Charts.Proof.Words.GoodShapeExists
 import Singularity.Charts.Proof.Words.LegalWord
 import Singularity.Charts.Proof.Words.MoveSystem
 import Singularity.Charts.Proof.Words.Shape
@@ -44,4 +45,5 @@ Item Θ2e of issue #1435, the abstract part of the producer of Θ2: words of mov
 * `Singularity.Charts.Proof.Words.ConjugateMembership`: conjugate words of the additive move give loops in its generic conjugate subgroup, that subgroup is not trivial, and it has central iterated commutators of some length inside the generic conjugate subgroup of the moves that keep the graded data.
 * `Singularity.Charts.Proof.Words.CommutatorShape`: commutator shapes of a given depth, whose loops are iterated commutators of a loop of the additive move with loops of the moves that keep the graded data. Depth `0` is the conjugate shape of the additive letter, and a commutator step raises the depth by one. Conjugating and renaming keep the depth and the nontrivial loops.
 * `Singularity.Charts.Proof.Words.GoodShape`: good shapes, whose runs at generic block constants act as the additive group on a fibre of `grade` and commute with each other and with the moves that keep the graded data, and conjugation-stable shapes, whose runs a legal move conjugates into runs at another generic family.
+* `Singularity.Charts.Proof.Words.GoodShapeExists`: some balanced shape is good and stable under conjugation: a commutator shape of central depth with a nontrivial loop, conjugated by an absorbing word.
 -/
