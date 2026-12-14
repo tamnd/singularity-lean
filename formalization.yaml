@@ -10532,6 +10532,22 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4, item S1a). The elements of the Hensel closure of D on which two ring homs into the closed unit ball differ by at most theta, as a subring of Omega; now public, shared by the ball point and local contraction nearness lemmas.'
+    - name: Singularity.Charts.Tower.liftMove
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.6, moves at centred points). The move of a Henselian point action at a point pi of the product chart of C'', read on K: a chosen lift T of the action into C'', from a chart whose ring holds f and along nu with |s_i| |nu| <= 1, evaluated at the base pi composed with the inclusion of chartSub K C'' and the tuple pi(nu) s_i, and 0 when no such lift exists. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelMovesMatchLifts
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.6, moves at centred points). Statement: under the standing hypotheses with the cardinality bound, for a function field K, monomial charts C and C'', a lift T of a Henselian point action from C to C'' along nu, a Gauss tuple a of radius 1 and a point pi of the product chart of C'' centred at the coordinates of C'' and a, the move of the action at pi and s is T at the base pi and the tuple pi(nu) s_i whenever |s_i| |nu| <= 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsCentredPt.isAdmissiblePoint_chartPtIncl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.6, moves at centred points). A centred point of the product chart of a regular local chart C'', read on chartSub K C'', is admissible for the ideal of small elements: it keeps the closed unit ball and sends the generators of the ideal into the open unit ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isCentredPt_restrictChartPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4, item B4.6, moves at centred points). If a regular local chart D2 dominates a regular local chart D1, the restriction of a point centred at the coordinates of D2 and a is centred at the coordinates of D1 and a, since the coordinates of D1 are monomials of D2 in the ring of D2. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Bridge.logJacInf_le_absVal_det
       kind: theorem
       status: proved
