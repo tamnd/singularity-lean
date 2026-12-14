@@ -83,7 +83,7 @@ theorem closedDiscShiftsSameGraded_goodRadius (hκ : IsLarge k κ) (hK : IsFunct
   obtain ⟨Q, hQR, hQ⟩ := exists_algHom_extend hR (point hR hα hb1)
     (absVal_point_sub_lt hR hα (goodFlow hk hC j).isNormNonincreasingAt_radius hnt hbr' hb1)
   have key : ∀ f : K, ((g : HahnSeries ℝ κ →ₐ[k] HahnSeries ℝ κ).comp Q) f - P f =
-      g (Q f - f) := fun f => by
+      g (Q f - (f : HahnSeries ℝ κ)) := fun f => by
     rw [map_sub, hgP f]
     rfl
   refine ⟨(g : HahnSeries ℝ κ →ₐ[k] HahnSeries ℝ κ).comp Q,
@@ -154,7 +154,7 @@ variable (hR : IsRegularLocalChart K C) {j : Fin C.c} {α : K →ₐ[k] PowerSer
 /-- **The Gauss bound of the move.** If `b` is a Gauss element of radius `s` over `K`, each term of `Q_b(f)` of degree `e ≥ 1` is bounded by the move: `|coeff_e α(f)| s^e ≤ |Q_b(f) - f|`. -/
 theorem absVal_seriesCoeff_mul_le_point_sub {s : ℝ≥0}
     (hu : IsGaussTuple K (fun _ : Fin 1 => b) fun _ => s) (f : C.ring) {e : ℕ} (he : e ≠ 0) :
-    absVal (seriesCoeff K α e f) * s ^ e ≤ absVal (point hR h hb f - f) := by
+    absVal (seriesCoeff K α e f) * s ^ e ≤ absVal (point hR h hb f - (f : HahnSeries ℝ κ)) := by
   have hbs : absVal b = s := hu.absVal_eq 0
   have hs : s < 1 := hbs ▸ hb
   have hRK : (C.ring : Set (HahnSeries ℝ κ)) ⊆ K := hR.model.localRing_subset
@@ -169,7 +169,7 @@ theorem absVal_seriesCoeff_mul_le_point_sub {s : ℝ≥0}
   obtain ⟨n, hn⟩ := NNReal.exists_pow_lt_of_lt_one (pos_iff_ne_zero.2 h0) hs
   have heN : e < max n (e + 1) := lt_of_lt_of_le (Nat.lt_succ_self e) (le_max_right _ _)
   have hT := hu.le_absVal_sum a heN
-  have htrunc : truncEval b (ringSeries hR h f) (max n (e + 1)) - f =
+  have htrunc : truncEval b (ringSeries hR h f) (max n (e + 1)) - (f : HahnSeries ℝ κ) =
       ∑ d ∈ Finset.range (max n (e + 1)), (a d : HahnSeries ℝ κ) * b ^ d := by
     rw [truncEval_eq_sum, ← Nat.succ_pred_eq_of_pos (heN.trans_le' (Nat.zero_le e)),
       Finset.sum_range_succ', Finset.sum_range_succ']
@@ -185,12 +185,12 @@ theorem absVal_seriesCoeff_mul_le_point_sub {s : ℝ≥0}
   rw [← sub_sub_sub_cancel_right _ _ (f : HahnSeries ℝ κ), htrunc, ← point_apply hR h hb,
     hbs] at htail
   have hlt : absVal (∑ d ∈ Finset.range (max n (e + 1)), (a d : HahnSeries ℝ κ) * b ^ d -
-      (point hR h hb f - f)) < absVal (a e : HahnSeries ℝ κ) * s ^ e :=
+      (point hR h hb f - (f : HahnSeries ℝ κ))) < absVal (a e : HahnSeries ℝ κ) * s ^ e :=
     htail.trans_lt ((pow_le_pow_of_le_one zero_le hs.le (le_max_left _ _)).trans_lt hn)
   refine hT.trans ?_
   have hmax := Valuation.map_add absVal
-    (∑ d ∈ Finset.range (max n (e + 1)), (a d : HahnSeries ℝ κ) * b ^ d - (point hR h hb f - f))
-    (point hR h hb f - f)
+    (∑ d ∈ Finset.range (max n (e + 1)), (a d : HahnSeries ℝ κ) * b ^ d - (point hR h hb f - (f : HahnSeries ℝ κ)))
+    (point hR h hb f - (f : HahnSeries ℝ κ))
   rw [sub_add_cancel] at hmax
   rcases le_max_iff.1 hmax with h1 | h1
   · exact absurd (hT.trans h1) (not_le.2 hlt)
@@ -198,7 +198,7 @@ theorem absVal_seriesCoeff_mul_le_point_sub {s : ℝ≥0}
 
 /-- **Identification of translates.** A `k`-algebra map `Q` of `K` that moves the ring of `C` by less than `1`, adds `b` to `y_j` and fixes the other coordinates agrees with `Q_b` on the ring. -/
 theorem restrict_eq_point {Q : K →ₐ[k] HahnSeries ℝ κ}
-    (hQ : ∀ f : C.ring, absVal (Q (ofAmbient K f) - f) < 1)
+    (hQ : ∀ f : C.ring, absVal (Q (ofAmbient K f) - (f : HahnSeries ℝ κ)) < 1)
     (hQc : ∀ (l : C.Idx) (f : K), (f : HahnSeries ℝ κ) = C.coord l →
       Q f = f + if l = Sum.inr (Sum.inl j) then b else 0) (f : C.ring) :
     Q (ofAmbient K f) = point hR h hb f := by
