@@ -2,7 +2,9 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Frames.CubeCentreContinuity
 import Singularity.Frames.CubeSkeletonTranslate
+import Singularity.Frames.NonValuativePatching
 import Singularity.Algebra.PBasisRing
 import Singularity.Control.CrossingVisible
 import Singularity.Control.Gauss
@@ -32,6 +34,9 @@ monomial clause of Theorem 7.12.
   `j`-th unit vector.
 * `Singularity.LinkFrame.CubeFrame.IsUnitBallInvariantAt.seminorm_eq_iSup_pBasis`: the monomial
   formula at an invariant point.
+* `Singularity.BethPoint.functionFieldValuation_rpowPos`: valuations at `w^s` are powers.
+* `Singularity.LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_eq_iSup_of_rescale`: the
+  homogeneous monomial formula at every radius.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing MvPowerSeries
@@ -171,6 +176,23 @@ theorem IsLogTaylorMap.map_mono_of_coe_eq_single (hτ : IsLogTaylorMap Ch b τ) 
 
 end Chart
 
+namespace BethPoint
+
+variable {X : Scheme.{u}} [IsIntegral X]
+
+/-- The valuation of the function field at `w^s` is the `s`-th power of the valuation at `w`. -/
+theorem functionFieldValuation_rpowPos (w : BethPoint X) (hw : w.IsValuative) {s : ℝ} (hs : 0 < s)
+    (q : X.functionField) :
+    ((w.rpowPos s hs).functionFieldValuation (hw.rpowPos hs) q : ℝ) =
+      (w.functionFieldValuation hw q : ℝ) ^ s := by
+  obtain ⟨a, t, -, rfl⟩ := IsFractionRing.div_surjective (A := X.presheaf.stalk w.centre) q
+  rw [map_div₀, map_div₀, NNReal.coe_div, NNReal.coe_div, functionFieldValuation_algebraMap,
+    functionFieldValuation_algebraMap, Real.div_rpow (apply_nonneg _ _) (apply_nonneg _ _)]
+  exact congr_arg₂ (· / ·) ((w.rpowPos s hs).functionFieldValuation_algebraMap _ a)
+    ((w.rpowPos s hs).functionFieldValuation_algebraMap _ t)
+
+end BethPoint
+
 namespace LinkFrame.CubeFrame
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k} {S : Finset Patching.Var} {C : A.CubeFrame S}
@@ -211,6 +233,96 @@ theorem IsUnitBallInvariantAt.seminorm_eq_iSup_pBasis {p : ℕ} [Fact p.Prime]
       (killCompl_X (R := Y.presheaf.stalk w'.centre) (e := e) a)
   · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, hτ.map_pBasis,
       map_add, killCompl_C, hZ, add_zero]
+
+/-- **The monomial clause at every radius (MCρ), homogeneous form.** If the monomial formula holds
+over the rescaled `ζ_ρ₀` and `g`, `g_α`, `x_a` are `ι(c) t^n` of matching weights, it holds at `ζ_ρ`. -/
+theorem functionFieldValuation_gaussExtOf_eq_iSup_of_rescale {p : ℕ} [NeZero p] {w : A.Link}
+    (hw : w.toBethPoint.IsValuative) {ρ₀ ρ : Patching.Var → ℝ} (hρ₀ : ρ₀ ∈ cubeBox S)
+    (hρ : ρ ∈ cubeBox S) {Ξ : C.frame.X.IdealSheafData} (hΞ : C.frame.IsStable Ξ) {Y : Scheme.{u}}
+    [IsIntegral Y] {f : Y ⟶ C.frame.X} (hf : IsNormalizedBlowup f Ξ) {w' : BethPoint Y}
+    (hw' : w'.LiesOver f (C.rescale (C.gaussExtOf w ρ₀ hρ₀))) {r : ℕ}
+    (x : Fin r → Y.presheaf.stalk w'.centre) (G : (Fin r → Fin p) → Y.presheaf.stalk w'.centre)
+    {g : Y.presheaf.stalk w'.centre}
+    (h0 : w'.seminorm g = ⨆ α, w'.seminorm (G α) * ∏ a, w'.seminorm (x a) ^ (α a : ℕ))
+    (cx : Fin r → A.X.functionField) (nx : Fin r → S → ℤ)
+    (hxh : ∀ a, (blowupFieldEquiv hΞ hf).symm (algebraMap _ Y.functionField (x a)) =
+      C.ι (cx a) * ∏ v, C.coordFn v ^ nx a v)
+    (cG : (Fin r → Fin p) → A.X.functionField) (nG : (Fin r → Fin p) → S → ℤ)
+    (hGh : ∀ α, (blowupFieldEquiv hΞ hf).symm (algebraMap _ Y.functionField (G α)) =
+      C.ι (cG α) * ∏ v, C.coordFn v ^ nG α v)
+    (cg : A.X.functionField) (ng : S → ℤ)
+    (hgh : (blowupFieldEquiv hΞ hf).symm (algebraMap _ Y.functionField g) =
+      C.ι cg * ∏ v, C.coordFn v ^ ng v)
+    (hn : ∀ α, nG α + ∑ a, (α a : ℤ) • nx a = ng) :
+    ((C.gaussExtOf w ρ hρ).toBethPoint.functionFieldValuation (C.isValuative_gaussExtOf hw ρ hρ)
+      ((blowupFieldEquiv hΞ hf).symm (algebraMap _ Y.functionField g)) : ℝ) =
+      ⨆ α, ((C.gaussExtOf w ρ hρ).toBethPoint.functionFieldValuation
+          (C.isValuative_gaussExtOf hw ρ hρ)
+          ((blowupFieldEquiv hΞ hf).symm (algebraMap _ Y.functionField (G α))) : ℝ) *
+        ∏ a, ((C.gaussExtOf w ρ hρ).toBethPoint.functionFieldValuation
+          (C.isValuative_gaussExtOf hw ρ hρ)
+          ((blowupFieldEquiv hΞ hf).symm (algebraMap _ Y.functionField (x a))) : ℝ) ^ (α a : ℕ) := by
+  set e := blowupFieldEquiv hΞ hf
+  set Q : Y.presheaf.stalk w'.centre → C.frame.X.functionField := fun y =>
+    e.symm (algebraMap _ Y.functionField y) with hQ
+  let V : ∀ σ : Patching.Var → ℝ, σ ∈ cubeBox S → C.frame.X.functionField → ℝ := fun σ hσ q =>
+    (C.gaussExtOf w σ hσ).toBethPoint.functionFieldValuation (C.isValuative_gaussExtOf hw σ hσ) q
+  let ab : A.X.functionField → ℝ := fun c => (w.toBethPoint.functionFieldValuation hw c : ℝ)
+  let E : (Patching.Var → ℝ) → (S → ℤ) → ℝ := fun σ n => Real.exp (∑ v, (n v : ℝ) * σ v)
+  let K : (Fin r → Fin p) → ℝ := fun α => ab (cG α) * ∏ a, ab (cx a) ^ (α a : ℕ)
+  have hmono : ∀ σ hσ (c : A.X.functionField) (n : S → ℤ),
+      V σ hσ (C.ι c * ∏ v, C.coordFn v ^ n v) = ab c * E σ n := fun σ hσ c n =>
+    C.functionFieldValuation_gaussExtOf_monomial hw hσ c n
+  have hterm : ∀ σ hσ α, V σ hσ (Q (G α)) * ∏ a, V σ hσ (Q (x a)) ^ (α a : ℕ) = K α * E σ ng := by
+    intro σ hσ α
+    simp only [hQ, hGh, hxh, hmono]
+    have hE : E σ (nG α + ∑ a, (α a : ℤ) • nx a) =
+        E σ (nG α) * ∏ a, E σ (nx a) ^ (α a : ℕ) := by
+      simp only [E, ← Real.exp_nat_mul, ← Real.exp_sum, ← Real.exp_add]
+      congr 1
+      simp only [Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Int.cast_add,
+        Int.cast_sum, Int.cast_mul, Int.cast_natCast, add_mul, Finset.sum_add_distrib,
+        Finset.sum_mul, Finset.mul_sum]
+      rw [Finset.sum_comm]
+      exact congrArg _ (Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun v _ => by ring)
+    rw [← hn α, hE]
+    simp only [K, mul_pow, Finset.prod_mul_distrib]
+    ring
+  have hlhs : ∀ σ hσ, V σ hσ (Q g) = ab cg * E σ ng := fun σ hσ => by simp only [hQ, hgh, hmono]
+  have hEpos : ∀ σ n, 0 < E σ n := fun σ n => Real.exp_pos _
+  have hK : ∀ α, 0 ≤ K α := fun α => mul_nonneg (NNReal.coe_nonneg _) (by positivity)
+  set t := 1 / (1 + C.shift (C.gaussExtOf w ρ₀ hρ₀))
+  have htp : 0 < t := by have := C.shift_nonneg (C.gaussExtOf w ρ₀ hρ₀); positivity
+  have hz := C.isValuative_gaussExtOf hw ρ₀ hρ₀
+  have hc : w'.comap f = (C.gaussExtOf w ρ₀ hρ₀).toBethPoint.rpowPos _ htp := hw'.eq_comap.symm
+  have hv : (w'.comap f).IsValuative := by rw [hc]; exact hz.rpowPos htp
+  have hval : ∀ y, w'.seminorm y = V ρ₀ hρ₀ (Q y) ^ t := fun y => by
+    rw [← BethPoint.functionFieldValuation_comap_eq f w' hv
+      (e : C.frame.X.functionField →+* Y.functionField)
+      (fun a => blowupFieldEquiv_algebraMap hΞ hf w'.centre a) (Q y) y
+      (e.apply_symm_apply _).symm,
+      BethPoint.functionFieldValuation_congr hc hv (hz.rpowPos htp),
+      BethPoint.functionFieldValuation_rpowPos]
+  simp only [hval] at h0
+  have hpow : ∀ α, V ρ₀ hρ₀ (Q (G α)) ^ t * ∏ a, (V ρ₀ hρ₀ (Q (x a)) ^ t) ^ (α a : ℕ) =
+      (K α * E ρ₀ ng) ^ t := fun α => by
+    have hV : ∀ q, 0 ≤ V ρ₀ hρ₀ q := fun q => NNReal.coe_nonneg _
+    rw [← hterm ρ₀ hρ₀ α, Real.mul_rpow (hV _) (Finset.prod_nonneg fun a _ => pow_nonneg (hV _) _),
+      ← Real.finsetProd_rpow _ _ fun a _ => pow_nonneg (hV _) _]
+    exact congrArg _ (Finset.prod_congr rfl fun a _ => Real.rpow_pow_comm (hV _) _ _)
+  simp only [hpow, hlhs] at h0
+  obtain ⟨α₀, hα₀⟩ := Finite.exists_max K
+  have hsup : (⨆ α, (K α * E ρ₀ ng) ^ t) = (K α₀ * E ρ₀ ng) ^ t :=
+    le_antisymm (ciSup_le fun α => Real.rpow_le_rpow (mul_nonneg (hK α) (hEpos _ _).le)
+      (mul_le_mul_of_nonneg_right (hα₀ α) (hEpos _ _).le) htp.le)
+      (le_ciSup (f := fun α => (K α * E ρ₀ ng) ^ t) (Finite.bddAbove_range _) α₀)
+  rw [hsup, Real.rpow_left_inj (mul_nonneg (NNReal.coe_nonneg _) (hEpos _ _).le)
+    (mul_nonneg (hK _) (hEpos _ _).le) htp.ne'] at h0
+  have hcg : ab cg = K α₀ := mul_right_cancel₀ (hEpos _ _).ne' h0
+  show V ρ hρ (Q g) = ⨆ α, V ρ hρ (Q (G α)) * ∏ a, V ρ hρ (Q (x a)) ^ (α a : ℕ)
+  simp only [hterm ρ hρ, hlhs ρ hρ, hcg]
+  exact le_antisymm (le_ciSup (f := fun α => K α * E ρ ng) (Finite.bddAbove_range _) α₀)
+    (ciSup_le fun α => mul_le_mul_of_nonneg_right (hα₀ α) (hEpos _ _).le)
 
 end LinkFrame.CubeFrame
 
