@@ -10284,6 +10284,26 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.0, tower record). The chart tower over a monomial chart for given pushed-action data: the fields of the tower record that do not mention the two upper charts or the extra letters, with the same names and types. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ChartTowerA
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.0, tower record). The chart tower with the radius and the level moves of the extra letters, which map levels down, keep the values at a and commute with the pushed moves up to closeness. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ChartTower.TopClauses
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The clauses of the chart tower that name the second chart, at a monomial chart whose ring contains the ring of the first chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ChartTower.LiftEqθ
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). Lifts of the pushed letter and its inverse to a monomial chart along an element, with the level moves equal to the lifts at restrictions of centred points. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ChartTowerA.LiftEqA
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). Lifts of the extra letters to a monomial chart along an element, with the level moves equal to the lifts at restrictions of centred points. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ChartTowerA.EqEventually
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The lifts with the moves equal to them, for monomials above a threshold, and the clauses that name the second chart hold far enough up over the second chart. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
