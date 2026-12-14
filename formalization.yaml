@@ -10616,6 +10616,46 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): a Gauss tuple of radius 1 over K is a Gauss point over K, `IsGaussTuple.isGaussPoint` in Singularity/Charts/Letter/Equivariant/Basic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_coeff_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): over a Gauss tuple of radius 1, no coefficient of a polynomial over K is larger than its value, `IsGaussTuple.absVal_coeff_le` in Singularity/Charts/Letter/Equivariant/Family.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_le_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): the entries of a Gauss tuple of radius 1 have absolute value at most 1, `IsGaussTuple.absVal_le_one` in Singularity/Charts/Letter/Equivariant/Family.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.le_henselizationField_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): K lies in the henselization of K(a), `le_henselizationField_adjoinTuple` in Singularity/Charts/Letter/Equivariant/Family.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_henselizationField_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): each entry of a lies in the henselization of K(a), `mem_henselizationField_adjoinTuple` in Singularity/Charts/Letter/Equivariant/Family.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.map_henselizationField
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): the automorphism of an isometric family maps the henselization of K(a) onto itself, `IsometricFamily.map_henselizationField` in Singularity/Charts/Letter/Equivariant/Family.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.toGaussFamily
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): the restriction of an isometric family over (K, a) to the henselization E of K(a) is a Gauss family over K inside E, with the inclusion of K and the tuple a, `IsometricFamily.toGaussFamily` in Singularity/Charts/Letter/Equivariant/Family.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.toGaussFamily_Φ_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): the automorphism of the Gauss family of an isometric family is the automorphism of the family on E, `IsometricFamily.toGaussFamily_Φ_apply` in Singularity/Charts/Letter/Equivariant/Family.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.toGaussFamily_Φ_symm_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): the inverse automorphism of the Gauss family of an isometric family is the inverse automorphism of the family on E, `IsometricFamily.toGaussFamily_Φ_symm_apply` in Singularity/Charts/Letter/Equivariant/Family.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.toGaussFamily_flow_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): the automorphism of the Gauss family in the direction b is the flow of the family in the direction b on E, `IsometricFamily.toGaussFamily_flow_apply` in Singularity/Charts/Letter/Equivariant/Family.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.toGaussFamily_isTransformedEmbedding_iff
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): if Ω is large over k and K is finitely generated over k, the transformed embeddings of the Gauss family of an isometric family are its moves, `IsometricFamily.toGaussFamily_isTransformedEmbedding_iff` in Singularity/Charts/Letter/Equivariant/Family.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.henselizationField_mono
       kind: theorem
       status: proved
