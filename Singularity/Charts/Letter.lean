@@ -9,6 +9,7 @@ import Singularity.Charts.Letter.Defs
 import Singularity.Charts.Letter.GaussFamily
 import Singularity.Charts.Letter.PointAction
 import Singularity.Charts.Letter.System
+import Singularity.Charts.Letter.Equivariant
 
 /-!
 # The letter layer
@@ -27,4 +28,5 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
 * `Singularity.Charts.Letter.ActionData`: letters and additive action data of isometric
   families, block B3.0.
 * `Singularity.Charts.Letter.System`: the move system on the points over a field, block B3.2b.
+* `Singularity.Charts.Letter.Equivariant`: the equivariant flow letter, block B3.5b.
 -/

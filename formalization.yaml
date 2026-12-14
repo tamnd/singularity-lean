@@ -10544,6 +10544,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(b), a helper: adjoining a finite tuple to a subfield of transcendence degree at most aleph0 keeps the transcendence degree at most aleph0.'
+    - name: Singularity.Charts.Letter.exists_absVal_lt_one_of_isFunctionFieldIn
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): a function field in Ω has a non-zero element of absolute value less than 1, `exists_absVal_lt_one_of_isFunctionFieldIn` in Singularity/Charts/Letter/Equivariant/Basic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.trdeg_henselizationField_adjoinTuple_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): if K is finitely generated over k, the henselization of K(a) has countable transcendence degree over k for every finite tuple a, `trdeg_henselizationField_adjoinTuple_le` in Singularity/Charts/Letter/Equivariant/Basic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.not_isRkFinite_matroid
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): if trdeg_k κ is uncountable, the algebraic matroid of κ over k does not have finite rank, `not_isRkFinite_matroid` in Singularity/Charts/Letter/Equivariant/Basic.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.isGaussPoint
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter): a Gauss tuple of radius 1 over K is a Gauss point over K, `IsGaussTuple.isGaussPoint` in Singularity/Charts/Letter/Equivariant/Basic.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.henselizationField_mono
       kind: theorem
       status: proved
