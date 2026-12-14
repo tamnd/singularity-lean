@@ -125475,6 +125475,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a2b (Theorem 7.12, homogeneous log charts on a normalized blowup of a cube frame): at a graded point, a log chart with a free monoid for the cube boundary can be replaced by one with the same rank and dimension whose monomials and parameters are cube monomials, with a p-basis of the residue field lifted by cube monomials and the log Taylor map of the new chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsCubeMonomial.exists_gaussExtOf_value
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2b (Theorem 7.12, the skeleton chart): a cube monomial e(iota(g) t^n) of the function field of a normalized blowup of a cube frame has value |g|_w exp(n . rho) at the Gauss extension of w with log radii rho, for every rho in the box. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.isGradedBy_centre_lift_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2b (Theorem 7.12, the skeleton chart): the prime of the centre of the lift of a Gauss extension to a normalized blowup of a cube frame is graded by the cube weights on a graded chart, since the Gauss value of a sum of Laurent monomials is the maximum of the values of its terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_homogeneousSkeletonChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2b (Theorem 7.12, the skeleton chart): at the centre of the lift of a Gauss extension, a log chart with a free monoid can be replaced by one with the same rank and dimension, a p-basis and its log Taylor map, whose monomials, parameters and p-basis lifts are cube monomials e(iota(g) t^n) with value |g|_w exp(n . rho) at every Gauss extension of the box. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.maxSet
       kind: definition
       status: proved
