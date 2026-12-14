@@ -533,6 +533,7 @@ import Singularity.Frames.CubeGaussCover
 import Singularity.Frames.CubeCentreContinuity
 import Singularity.Frames.CubeCentreGenerators
 import Singularity.Frames.CubeCentreLabel
+import Singularity.Frames.GradedMinimalPrime
 import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
 import Singularity.Frames.InvariantGraded

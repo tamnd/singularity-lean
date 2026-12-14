@@ -123047,6 +123047,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7a.4, T3b (Lemma 7.10, finiteness): given a graded chart cover of the normalized blowup along a stable ideal, there is a label of the radii with finitely many values such that radii with the same label give lifted Gauss extensions with the same centre. Only the support clause of stability is used. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.eq_span_isHomogeneousElem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a1a (Theorem 7.12, minimal primes over homogeneous ideals): a homogeneous ideal is spanned by its homogeneous elements. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isHomogeneous_of_mem_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a1a (Theorem 7.12, minimal primes over homogeneous ideals): for a grading by a linearly ordered cancellative monoid, a minimal prime over a homogeneous ideal is homogeneous, since its homogeneous core is a prime containing the ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isHomogeneous_of_mem_minimalPrimes_pi
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a1a (Theorem 7.12, minimal primes over homogeneous ideals): the same for a grading by Z^r, ordered lexicographically. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.eq_span_of_mem_minimalPrimes_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a1a (Theorem 7.12, minimal primes over homogeneous ideals): a minimal prime of the extension of a homogeneous ideal to a localization is spanned by the images of the homogeneous elements of its contraction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsGradedBy.of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a1a (Theorem 7.12, minimal primes over homogeneous ideals): coarsening: a subgroup graded by a family of weights is graded by any family that contains each of them. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.maxSet
       kind: definition
       status: proved
