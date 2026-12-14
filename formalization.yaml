@@ -119911,6 +119911,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). For a chart tower with Laurent expansions and a Gauss tuple s of common radius t in (1, ρ] over L(a) with -log t outside the rational span of the values of L(a), a tower value larger than |f| has its value outside that span. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.powerToLaurent
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B5 adapter 7, route Θ). The coefficients of a power series in e variables as the coefficients of a Laurent series: the same at tuples with non-negative entries, 0 elsewhere. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.powerToLaurent_natCast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B5 adapter 7, route Θ). At a tuple of natural numbers the Laurent coefficient is the power series coefficient. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.tendsto_laurentSum_of_tendsto_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B5 adapter 7, route Θ). A power series that converges along finite sets of exponents in ℕ^e converges, with the same limit, as the Laurent series with coefficients powerToLaurent b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.HasBoundedExpansion
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B5 adapter 7, route Θ). Over the inclusion, the chart tower is a convergent power series in s on |s| ≤ ρ, with coefficients bounded by |f| that are limits of elements of L(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.HasExpansion.hasBoundedExpansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B5 adapter 7, route Θ). An expansion of the chart tower has coefficients bounded by |f| when the tower does not raise absolute values at a Gauss tuple of radius 1 over L(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ChartTowerθ.HasBoundedExpansion.hasLaurentExpansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item B5 adapter 7, route Θ). A bounded power series expansion of the chart tower is a Laurent expansion, with the coefficients extended by 0. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.jacobianDet
       kind: definition
       status: proved
