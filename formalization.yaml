@@ -735,6 +735,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 of the plan for the proof of Statement F (rigidity of deck transformations). Over a large valued field, two automorphisms of the closed unit polydisc that commute with an integral family whose Jacobian has constant absolute value, and agree at one point of the open unit polydisc, are equal. It replaces the deck property eq_of_valueAt_map_eq in the assembly of item F23. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.constantCoeff_jacobian_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (zeros of integral families are separable). The constant term of the Jacobian of a family of series with coefficients in a subfield F lies in F.'
+    - name: Singularity.Polydisc.valueAt_pderiv_rescale_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (zeros of integral families are separable). For a polynomial g with integral coefficients and c x in the open unit polydisc, the value at x of the partial derivative of g(cX) is c times the partial derivative of g at c x.'
+    - name: Singularity.Polydisc.exists_newton_exponent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (zeros of integral families are separable). For 0 < s < 1, delta > 0 and j there is an exponent n with s^(n+1) <= delta such that A = (s^j delta)^-1 satisfies A (s^2)^(n+2) <= s, A (s^2)^(n+2) < delta and 2 A^2 (s^2)^(n+2) <= 1, the bounds needed by the Newton step.'
+    - name: Singularity.Polydisc.exists_smooth_zero_truncTotal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (zeros of integral families are separable). Step 1. A zero z with coordinates of absolute value at most s^2 of an integral family f with a Jacobian of constant absolute value delta has a partner a, a zero of the truncations of f in total degree below n+2 with nonzero Jacobian determinant, with |a_i| <= s^2, |a_i - z_i| <= (s^j delta)^-1 (s^2)^(n+2) and |f(a)| <= (s^2)^(n+2).'
+    - name: Singularity.Polydisc.exists_smooth_zero_truncTotal_uniform
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (zeros of integral families are separable). Step 1 with a uniform degree. For rho < 1 there is N such that every zero z of f with coordinates of absolute value at most rho is at distance less than the absolute value of the Jacobian from a zero of the truncations of f in total degree below N with nonzero Jacobian determinant.'
+    - name: Singularity.Polydisc.separable_adjoin_of_valueAt_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (zeros of integral families are separable). Over a spherically complete field with an absolute value onto the nonnegative reals, a zero in the open unit polydisc of an integral family with coefficients in a closed subfield F (with a nontrivial absolute value) and a Jacobian of constant absolute value generates a finite, separable and closed extension of F.'
     - name: Singularity.Polydisc.isDomain_gaussRestricted
       kind: theorem
       status: proved
