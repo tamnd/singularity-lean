@@ -51,12 +51,10 @@ def IsStableFactorization (p : ℕ) {Y W : Scheme.{u}} (D 𝒥 : Y.IdealSheafDat
     IsNormalizedBlowup ρ T ∧ IsGeneratedByBoundarySections ((D.comap p₁).comap g₀) T ∧
     IsNormalizedBlowup g' I' ∧ IsGeneratedByBoundarySections ((D.comap p₁).comap (ρ ≫ g₀)) I'
 
-/-- Steps 1 to 5 of the proof of **Theorem 12.3.1** of Volume 10 on one component, with the scheme form of Lemma 12.2.2 and the factorization of Theorem 12.3.1(3). Let `Y` be a normal integral variety over `k` (a component of the normalization), `D` an ideal sheaf on `Y` with nowhere dense support off which `Y` is regular (the ideal `π`), and `𝒥` an ideal sheaf with support in that of `D`. Let `k` be F-finite of characteristic `p`, and assume that the trivial frames over `(Y, D)` have global property (R) (`TrivialFramesHaveGlobalR`). Then there is a blowup `h : W ⟶ Y` along an ideal sheaf `L` with support in that of `D`, such that `W` is regular, the preimage of the support of `D` is the support of an snc divisor, and the inverse images of `D` and `𝒥` on `W` are invertible. Moreover `h` factors as in Theorem 12.3.1(3) (`IsStableFactorization`).
-
-The normalized blowup `p₁` is Step 1 (`exists_normalizedBlowup_model`). Global property (R) gives `I` (Step 2), Steps 2 to 4 (`exists_regular_model`) give `g₀`, `ρ` and `g'`, and Step 5 (`IsNormalizedBlowup.exists_oneNormalizedBlowup`) makes `h` the normalized blowup along an ideal `K` over the support of `D`. By Proposition 6.2.9(3) (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`), this is the blowup along the integral closure of a power of `K`, which has the support of `K`. -/
-theorem TrivialFramesHaveGlobalR.exists_isBlowup_of_isIntegral {p : ℕ} [Fact p.Prime]
+/-- Steps 1 to 5 of the proof of **Theorem 12.3.1** of Volume 10 on one component, from the absolute form of global property (R) of the trivial frames over `(Y, D)` (`TrivialFramesHaveAbsoluteGlobalR`). The conclusion is that of `TrivialFramesHaveGlobalR.exists_isBlowup_of_isIntegral`: Step 2 reads global property (R) only in its absolute form. -/
+theorem TrivialFramesHaveAbsoluteGlobalR.exists_isBlowup_of_isIntegral {p : ℕ} [Fact p.Prime]
     {k : Type u} [Field k] [CharP k p] {Y : Scheme.{u}} {f : Y ⟶ Spec (.of k)} [IsVariety Y f]
-    [IsIntegral Y] {D : Y.IdealSheafData} (hR : TrivialFramesHaveGlobalR p f D)
+    [IsIntegral Y] {D : Y.IdealSheafData} (hR : TrivialFramesHaveAbsoluteGlobalR p f D)
     (hk : IsFFiniteField k p) (hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y))
     (hDn : IsNowhereDense (D.support : Set Y))
     (hreg : (D.support : Set Y)ᶜ ⊆ regularLocus Y) {𝒥 : Y.IdealSheafData}
@@ -74,7 +72,7 @@ theorem TrivialFramesHaveGlobalR.exists_isBlowup_of_isIntegral {p : ℕ} [Fact p
   have hJ : IsAdmissible (D.comap p₁) (𝒥.comap p₁) := fun y hy =>
     (mem_support_comap p₁ D y).2 (h𝒥 ((mem_support_comap p₁ 𝒥 y).1 hy))
   obtain ⟨I, hI, hcontrol⟩ :=
-    LinkFrame.exists_controls_of_trivialFrame (hR X₁ p₁ hp₁ hX₁ hπ₁ hreg₁) hJ
+    LinkFrame.HasAbsoluteGlobalR.exists_controls_of_trivialFrame (hR X₁ p₁ hp₁ hX₁ hπ₁ hreg₁) hJ
   obtain ⟨Z₀, Y₁, W, g₀, ρ, g', T, I', hg₀, hρ, hTgen, hTD, hg', hI'gen, hI'D, hW, ⟨E, hE, hsnc⟩,
     hg𝒥⟩ := exists_regular_model hk X₁ (p₁ ≫ f) hX₁ hπ₁ hreg₁ hI hJ
       hcontrol
@@ -95,6 +93,23 @@ theorem TrivialFramesHaveGlobalR.exists_isBlowup_of_isIntegral {p : ℕ} [Fact p
     ext w
     exact mem_support_comap p₁ D (g₀ (ρ (g' w)))
 
+/-- Steps 1 to 5 of the proof of **Theorem 12.3.1** of Volume 10 on one component, with the scheme form of Lemma 12.2.2 and the factorization of Theorem 12.3.1(3). Let `Y` be a normal integral variety over `k` (a component of the normalization), `D` an ideal sheaf on `Y` with nowhere dense support off which `Y` is regular (the ideal `π`), and `𝒥` an ideal sheaf with support in that of `D`. Let `k` be F-finite of characteristic `p`, and assume that the trivial frames over `(Y, D)` have global property (R) (`TrivialFramesHaveGlobalR`). Then there is a blowup `h : W ⟶ Y` along an ideal sheaf `L` with support in that of `D`, such that `W` is regular, the preimage of the support of `D` is the support of an snc divisor, and the inverse images of `D` and `𝒥` on `W` are invertible. Moreover `h` factors as in Theorem 12.3.1(3) (`IsStableFactorization`).
+
+The normalized blowup `p₁` is Step 1 (`exists_normalizedBlowup_model`). Global property (R) gives `I` (Step 2), Steps 2 to 4 (`exists_regular_model`) give `g₀`, `ρ` and `g'`, and Step 5 (`IsNormalizedBlowup.exists_oneNormalizedBlowup`) makes `h` the normalized blowup along an ideal `K` over the support of `D`. By Proposition 6.2.9(3) (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`), this is the blowup along the integral closure of a power of `K`, which has the support of `K`. -/
+theorem TrivialFramesHaveGlobalR.exists_isBlowup_of_isIntegral {p : ℕ} [Fact p.Prime]
+    {k : Type u} [Field k] [CharP k p] {Y : Scheme.{u}} {f : Y ⟶ Spec (.of k)} [IsVariety Y f]
+    [IsIntegral Y] {D : Y.IdealSheafData} (hR : TrivialFramesHaveGlobalR p f D)
+    (hk : IsFFiniteField k p) (hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y))
+    (hDn : IsNowhereDense (D.support : Set Y))
+    (hreg : (D.support : Set Y)ᶜ ⊆ regularLocus Y) {𝒥 : Y.IdealSheafData}
+    (h𝒥 : (𝒥.support : Set Y) ⊆ D.support) :
+    ∃ (W : Scheme.{u}) (h : W ⟶ Y) (L : Y.IdealSheafData), IsBlowup h L ∧
+      (L.support : Set Y) ⊆ D.support ∧ IsRegularScheme W ∧
+      (∃ E : W.IdealSheafData, (E.support : Set W) = h.base ⁻¹' D.support ∧ IsSncDivisor E) ∧
+      IsInvertibleInverseImage h D ∧ IsInvertibleInverseImage h 𝒥 ∧
+      IsStableFactorization p D 𝒥 h :=
+  hR.absolute.exists_isBlowup_of_isIntegral hk hY hDn hreg h𝒥
+
 /-- Global property (R) of the trivial frames of the pair `(X, B)` (Definition 12.1.1 of Volume 10), the hypothesis of Theorem 12.3.1. Let `ν_Z : Y_Z ⟶ X_Z` be normalizations of the irreducible components `X_Z` of `X`, so that their disjoint union is the normalization `X̃` of `X` (`exists_isNormalization_sigmaDesc`). For every `Z`, the trivial frames over `Y_Z` with the inverse image of `B` have global property (R) (`TrivialFramesHaveGlobalR`). These are the trivial frames on the connected components of the model `X₁`, the normalized blowup of `X̃` along `B 𝒪_X̃`. -/
 def HasGlobalRTrivialFrames (p : ℕ) {k : Type u} [Field k] {X : Scheme.{u}} [IsNoetherian X]
     (f : X ⟶ Spec (.of k)) (B : X.IdealSheafData) : Prop :=
@@ -104,12 +119,38 @@ def HasGlobalRTrivialFrames (p : ℕ) {k : Type u} [Field k] {X : Scheme.{u}} [I
       ((ν Z ≫ X.irreducibleComponentι Z.1 Z.2) ≫ f)
       (B.comap (ν Z ≫ X.irreducibleComponentι Z.1 Z.2))
 
-/-- Global property (R) of the trivial frames over `k` in dimension at most `n` gives the hypothesis of Theorem 12.3.1 for every pair `(X, B)` with `X` of dimension at most `n`. A normalized blowup `X₁` of a component `Y_Z` of the normalization has dimension at most that of `Y_Z`, since it is an isomorphism over the complement of the support of `B 𝒪_{Y_Z}`, which is dense (`IsNormalization.componentVariety`). So `n(A) ≤ dim X₁ ≤ n` for the trivial frame `A` on `X₁` (`LinkFrame.n_le_of_topologicalKrullDim_le`). -/
-theorem GlobalRTrivialInDim.hasGlobalRTrivialFrames {p n : ℕ} {k : Type u} [Field k]
-    (hR : GlobalRTrivialInDim p n k) {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety X f]
-    [IsNoetherian X] (hX : topologicalKrullDim X ≤ n) {B : X.IdealSheafData}
-    (hint : interior (B.support : Set X) = ∅) : HasGlobalRTrivialFrames p f B := by
-  intro Y ν hν Z X₁ p₁ hp₁ _ _ hX₁ hπ hreg
+/-- The absolute form of global property (R) of the trivial frames of the pair `(X, B)`: for the normalizations `ν_Z : Y_Z ⟶ X_Z` of the irreducible components of `X`, the trivial frames over `Y_Z` with the inverse image of `B` have the absolute form of global property (R) (`TrivialFramesHaveAbsoluteGlobalR`). -/
+def HasAbsoluteGlobalRTrivialFrames (p : ℕ) {k : Type u} [Field k] {X : Scheme.{u}}
+    [IsNoetherian X] (f : X ⟶ Spec (.of k)) (B : X.IdealSheafData) : Prop :=
+  ∀ (Y : irreducibleComponents X → Scheme.{u})
+    (ν : ∀ Z : irreducibleComponents X, Y Z ⟶ X.irreducibleComponent Z.1 Z.2),
+    (∀ Z, IsNormalization (ν Z)) → ∀ Z, TrivialFramesHaveAbsoluteGlobalR p
+      ((ν Z ≫ X.irreducibleComponentι Z.1 Z.2) ≫ f)
+      (B.comap (ν Z ≫ X.irreducibleComponentι Z.1 Z.2))
+
+/-- Global property (R) of the trivial frames of a pair implies its absolute form. -/
+theorem HasGlobalRTrivialFrames.absolute {p : ℕ} {k : Type u} [Field k] {X : Scheme.{u}}
+    [IsNoetherian X] {f : X ⟶ Spec (.of k)} {B : X.IdealSheafData}
+    (hR : HasGlobalRTrivialFrames p f B) : HasAbsoluteGlobalRTrivialFrames p f B :=
+  fun Y ν hν Z => (hR Y ν hν Z).absolute
+
+/-- A property `P` of link frames that holds for every trivial frame of dimension at most `n` holds for the trivial frame on each normalized blowup `X₁` of a component `Y_Z` of the normalization of a variety `X` of dimension at most `n`, along the inverse image of a boundary `B` with empty interior. This is the dimension count of `GlobalRTrivialInDim.hasGlobalRTrivialFrames`. -/
+theorem forall_trivialFrame_of_dim_le {n : ℕ} {k : Type u} [Field k]
+    {P : LinkFrame.{u} k → Prop} (hP : ∀ A : LinkFrame.{u} k, A.IsTrivial → A.n ≤ n → P A)
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety X f] [IsNoetherian X]
+    (hX : topologicalKrullDim X ≤ n) {B : X.IdealSheafData}
+    (hint : interior (B.support : Set X) = ∅) (Y : irreducibleComponents X → Scheme.{u})
+    (ν : ∀ Z : irreducibleComponents X, Y Z ⟶ X.irreducibleComponent Z.1 Z.2)
+    (hν : ∀ Z, IsNormalization (ν Z)) (Z : irreducibleComponents X) (X₁ : Scheme.{u})
+    (p₁ : X₁ ⟶ Y Z) (hp₁ : IsNormalizedBlowup p₁ (B.comap (ν Z ≫ X.irreducibleComponentι Z.1 Z.2)))
+    [IsVariety X₁ (p₁ ≫ (ν Z ≫ X.irreducibleComponentι Z.1 Z.2) ≫ f)] [IsIntegral X₁]
+    (hX₁ : ∀ y : X₁, IsIntegrallyClosed (X₁.presheaf.stalk y))
+    (hπ : ∀ y : X₁, ∃ a ∈ nonZeroDivisors (X₁.presheaf.stalk y),
+      stalkIdeal ((B.comap (ν Z ≫ X.irreducibleComponentι Z.1 Z.2)).comap p₁) y = Ideal.span {a})
+    (hreg : (((B.comap (ν Z ≫ X.irreducibleComponentι Z.1 Z.2)).comap p₁).support : Set X₁)ᶜ ⊆
+      regularLocus X₁) :
+    P (LinkFrame.trivialFrame X₁ (p₁ ≫ (ν Z ≫ X.irreducibleComponentι Z.1 Z.2) ≫ f) hX₁
+      ((B.comap (ν Z ≫ X.irreducibleComponentι Z.1 Z.2)).comap p₁) hπ hreg) := by
   set g := (ν Z ≫ X.irreducibleComponentι Z.1 Z.2) ≫ f
   obtain ⟨_, hdim, hDn⟩ := (hν Z).componentVariety f hint
   have := IsVariety.reduced (f := f)
@@ -120,17 +161,55 @@ theorem GlobalRTrivialInDim.hasGlobalRTrivialFrames {p n : ℕ} {k : Type u} [Fi
   have hne : (supportCompl (B.comap (ν Z ≫ X.irreducibleComponentι Z.1 Z.2)) :
       Set (Y Z)).Nonempty :=
     (interior_eq_empty_iff_dense_compl.1 ((support _).isClosed.isNowhereDense_iff.1 hDn)).nonempty
-  exact hR _ (LinkFrame.isTrivial_trivialFrame _ _ hX₁ _ hπ hreg)
+  exact hP _ (LinkFrame.isTrivial_trivialFrame _ _ hX₁ _ hπ hreg)
     (LinkFrame.n_le_of_topologicalKrullDim_le _
       (((topologicalKrullDim_le_of_isIso_restrict (p₁ ≫ g) p₁ _ hne).trans hdim).trans hX))
 
-/-- Steps 1 to 5 of the proof of **Theorem 12.3.1** of Volume 10 on one component of the normalization. Let `X` be a variety over `k` whose trivial frames for the boundary `B` have global property (R), where `B` contains the singular locus and has empty interior, and `𝒥` an ideal sheaf with `V(𝒥) ⊆ B`. Let `ν : ∐ Y ⟶ X` restrict on `Y Z` to the normalization of the component `Z` of `X`, and be an isomorphism off `B`. Then over `Y Z` there is a blowup `W ⟶ Y Z` as in `TrivialFramesHaveGlobalR.exists_isBlowup_of_isIntegral` for the inverse images of `B` and `𝒥`, with the factorization of Theorem 12.3.1(3). The support of the inverse image of `B` on `Y Z` is nowhere dense (`IsNormalization.componentVariety`). -/
-theorem HasGlobalRTrivialFrames.exists_isBlowup_component {p : ℕ} [Fact p.Prime] {k : Type u}
-    [Field k] [CharP k p] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [IsVariety X f] [IsNoetherian X]
-    {B : X.IdealSheafData} (hR : HasGlobalRTrivialFrames p f B) (hk : IsFFiniteField k p)
-    (hB : (regularLocus X)ᶜ ⊆ B.support) (hint : interior (B.support : Set X) = ∅)
-    {𝒥 : X.IdealSheafData} (h𝒥B : (𝒥.support : Set X) ⊆ B.support)
-    {Y : irreducibleComponents X → Scheme.{u}}
+/-- Global property (R) of the trivial frames over `k` in dimension at most `n` gives the hypothesis of Theorem 12.3.1 for every pair `(X, B)` with `X` of dimension at most `n`. A normalized blowup `X₁` of a component `Y_Z` of the normalization has dimension at most that of `Y_Z`, since it is an isomorphism over the complement of the support of `B 𝒪_{Y_Z}`, which is dense (`IsNormalization.componentVariety`). So `n(A) ≤ dim X₁ ≤ n` for the trivial frame `A` on `X₁` (`LinkFrame.n_le_of_topologicalKrullDim_le`). -/
+theorem GlobalRTrivialInDim.hasGlobalRTrivialFrames {p n : ℕ} {k : Type u} [Field k]
+    (hR : GlobalRTrivialInDim p n k) {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety X f]
+    [IsNoetherian X] (hX : topologicalKrullDim X ≤ n) {B : X.IdealSheafData}
+    (hint : interior (B.support : Set X) = ∅) : HasGlobalRTrivialFrames p f B := by
+  intro Y ν hν Z X₁ p₁ hp₁ _ _ hX₁ hπ hreg
+  exact forall_trivialFrame_of_dim_le (P := (·.HasGlobalR p)) hR f hX hint Y ν hν Z X₁ p₁ hp₁
+    hX₁ hπ hreg
+
+/-- Every trivial link frame over `k` of dimension `n(A) ≤ n` has the absolute form of global property (R) for the characteristic `p` (`LinkFrame.HasAbsoluteGlobalR`).
+Open only when p is the exponential characteristic of k: for any other p it fails as soon as a trivial frame of
+dimension at most n has a nonempty link, because `Controls` needs `ExpChar` of the residue field (Control.lean:168).
+-/
+def AbsoluteGlobalRTrivialInDim (p n : ℕ) (k : Type u) [Field k] : Prop :=
+  ∀ A : LinkFrame.{u} k, A.IsTrivial → A.n ≤ n → A.HasAbsoluteGlobalR p
+
+/-- `AbsoluteGlobalRTrivialInDim` unfolded: it uses only the definitions of `Singularity/Statements`. -/
+theorem absoluteGlobalRTrivialInDim_iff {p n : ℕ} {k : Type u} [Field k] :
+    AbsoluteGlobalRTrivialInDim p n k ↔
+      ∀ A : LinkFrame.{u} k, A.IsTrivial → A.n ≤ n → ∀ J : A.X.IdealSheafData, A.IsStable J →
+        ∃ I : A.X.IdealSheafData, A.IsStable I ∧
+          ∀ w : A.Link, ControlsAt p A.boundary I J w.toBethPoint :=
+  Iff.rfl
+
+/-- Global property (R) of the trivial frames in dimension at most `n` implies its absolute form. -/
+theorem GlobalRTrivialInDim.absolute {p n : ℕ} {k : Type u} [Field k]
+    (hR : GlobalRTrivialInDim p n k) : AbsoluteGlobalRTrivialInDim p n k :=
+  fun A hA hn => (hR A hA hn).hasAbsoluteGlobalR
+
+/-- The absolute form of global property (R) of the trivial frames over `k` in dimension at most `n` gives that of the trivial frames of every pair `(X, B)` with `X` of dimension at most `n` (`forall_trivialFrame_of_dim_le`). -/
+theorem AbsoluteGlobalRTrivialInDim.hasAbsoluteGlobalRTrivialFrames {p n : ℕ} {k : Type u}
+    [Field k] (hR : AbsoluteGlobalRTrivialInDim p n k) {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    [IsVariety X f] [IsNoetherian X] (hX : topologicalKrullDim X ≤ n) {B : X.IdealSheafData}
+    (hint : interior (B.support : Set X) = ∅) : HasAbsoluteGlobalRTrivialFrames p f B := by
+  intro Y ν hν Z X₁ p₁ hp₁ _ _ hX₁ hπ hreg
+  exact forall_trivialFrame_of_dim_le (P := (·.HasAbsoluteGlobalR p)) hR f hX hint Y ν hν Z X₁ p₁
+    hp₁ hX₁ hπ hreg
+
+/-- Steps 1 to 5 of the proof of **Theorem 12.3.1** of Volume 10 on one component of the normalization, from the absolute form of global property (R) of the trivial frames of `(X, B)` (`HasAbsoluteGlobalRTrivialFrames`). The conclusion is that of `HasGlobalRTrivialFrames.exists_isBlowup_component`. -/
+theorem HasAbsoluteGlobalRTrivialFrames.exists_isBlowup_component {p : ℕ} [Fact p.Prime]
+    {k : Type u} [Field k] [CharP k p] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [IsVariety X f]
+    [IsNoetherian X] {B : X.IdealSheafData} (hR : HasAbsoluteGlobalRTrivialFrames p f B)
+    (hk : IsFFiniteField k p) (hB : (regularLocus X)ᶜ ⊆ B.support)
+    (hint : interior (B.support : Set X) = ∅) {𝒥 : X.IdealSheafData}
+    (h𝒥B : (𝒥.support : Set X) ⊆ B.support) {Y : irreducibleComponents X → Scheme.{u}}
     (νc : ∀ Z : irreducibleComponents X, Y Z ⟶ X.irreducibleComponent Z.1 Z.2)
     (hνc : ∀ Z, IsNormalization (νc Z)) {ν : ∐ Y ⟶ X} [IsIso (ν ∣_ supportCompl B)]
     (hι : ∀ Z, Sigma.ι Y Z ≫ ν = νc Z ≫ X.irreducibleComponentι Z.1 Z.2)
@@ -159,12 +238,32 @@ theorem HasGlobalRTrivialFrames.exists_isBlowup_component {p : ℕ} [Fact p.Prim
     (hνc Z).isIntegrallyClosed hDn hregZ fun y hy =>
       (mem_support_comap _ B y).2 (h𝒥B ((mem_support_comap _ 𝒥 y).1 hy))
 
-/-- **Theorem 12.3.1** of Volume 10 for one pair. Let `X` be a variety over `k` and `B` a boundary that contains the singular locus and has empty interior, such that every trivial frame of `(X, B)` has global property (R) (`HasGlobalRTrivialFrames`). Let `k` be F-finite of characteristic `p`. Then for an ideal sheaf `𝒥` with `V(𝒥) ⊆ B`, one blowup `σ : W ⟶ X` along an ideal sheaf with the support of `B` makes `X` regular, the preimage of `B` an snc divisor and `𝒥` monomial along it. Moreover (part (3)) `σ = b ≫ ν` for the normalization `ν : ∐ Y ⟶ X`, the disjoint union of the normalizations `Y Z` of the components of `X`, and `W` is the disjoint union of the open pieces `W Z = b⁻¹(Y Z)`, on each of which `b` factors as in `IsStableFactorization` for the inverse images of `B` and `𝒥`. These factorizations make up the factorization `W ⟶ X_{1,I} ⟶ X₁ ⟶ X̃ ⟶ X` of the book, whose `X₁` is the disjoint union of the normalized blowups of the `Y Z`.
-
-The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `Y_Z` of the components of `X`. On each `Y_Z`, `HasGlobalRTrivialFrames.exists_isBlowup_component` gives a blowup `W_Z ⟶ Y_Z` along an ideal `L_Z`. The `L_Z` glue to an ideal `J` on `X̃` (`exists_comap_eq_of_isOpenImmersion`), and over `Y_Z` the blowup `W ⟶ X̃` along `J` is isomorphic to `W_Z` (`IsBlowup.isBlowupOver_comp`). The properties of the `W_Z` and the snc divisors on them pass to `W`, and Proposition 12.2.6 with Lemma 12.3.3 (`OneBlowup.strongResolution_of_hasGlobalR`) finishes the proof. -/
-theorem HasGlobalRTrivialFrames.oneBlowupMonomial {p : ℕ} [Fact p.Prime] {k : Type u} [Field k]
-    [CharP k p] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [IsVariety X f] [IsNoetherian X]
+/-- Steps 1 to 5 of the proof of **Theorem 12.3.1** of Volume 10 on one component of the normalization. Let `X` be a variety over `k` whose trivial frames for the boundary `B` have global property (R), where `B` contains the singular locus and has empty interior, and `𝒥` an ideal sheaf with `V(𝒥) ⊆ B`. Let `ν : ∐ Y ⟶ X` restrict on `Y Z` to the normalization of the component `Z` of `X`, and be an isomorphism off `B`. Then over `Y Z` there is a blowup `W ⟶ Y Z` as in `TrivialFramesHaveGlobalR.exists_isBlowup_of_isIntegral` for the inverse images of `B` and `𝒥`, with the factorization of Theorem 12.3.1(3). The support of the inverse image of `B` on `Y Z` is nowhere dense (`IsNormalization.componentVariety`). -/
+theorem HasGlobalRTrivialFrames.exists_isBlowup_component {p : ℕ} [Fact p.Prime] {k : Type u}
+    [Field k] [CharP k p] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [IsVariety X f] [IsNoetherian X]
     {B : X.IdealSheafData} (hR : HasGlobalRTrivialFrames p f B) (hk : IsFFiniteField k p)
+    (hB : (regularLocus X)ᶜ ⊆ B.support) (hint : interior (B.support : Set X) = ∅)
+    {𝒥 : X.IdealSheafData} (h𝒥B : (𝒥.support : Set X) ⊆ B.support)
+    {Y : irreducibleComponents X → Scheme.{u}}
+    (νc : ∀ Z : irreducibleComponents X, Y Z ⟶ X.irreducibleComponent Z.1 Z.2)
+    (hνc : ∀ Z, IsNormalization (νc Z)) {ν : ∐ Y ⟶ X} [IsIso (ν ∣_ supportCompl B)]
+    (hι : ∀ Z, Sigma.ι Y Z ≫ ν = νc Z ≫ X.irreducibleComponentι Z.1 Z.2)
+    (Z : irreducibleComponents X) :
+    ∃ (W : Scheme.{u}) (h : W ⟶ Y Z) (L : (Y Z).IdealSheafData), IsBlowup h L ∧
+      (L.support : Set (Y Z)) ⊆ ((B.comap ν).comap (Sigma.ι Y Z)).support ∧ IsRegularScheme W ∧
+      (∃ E : W.IdealSheafData,
+        (E.support : Set W) = h.base ⁻¹' ((B.comap ν).comap (Sigma.ι Y Z)).support ∧
+        IsSncDivisor E) ∧
+      IsInvertibleInverseImage h ((B.comap ν).comap (Sigma.ι Y Z)) ∧
+      IsInvertibleInverseImage h ((𝒥.comap ν).comap (Sigma.ι Y Z)) ∧
+      IsStableFactorization p ((B.comap ν).comap (Sigma.ι Y Z)) ((𝒥.comap ν).comap (Sigma.ι Y Z))
+        h :=
+  hR.absolute.exists_isBlowup_component hk hB hint h𝒥B νc hνc hι Z
+
+/-- **Theorem 12.3.1** of Volume 10 for one pair, from the absolute form of global property (R) of the trivial frames of `(X, B)` (`HasAbsoluteGlobalRTrivialFrames`). The conclusion is that of `HasGlobalRTrivialFrames.oneBlowupMonomial`, with part (3). -/
+theorem HasAbsoluteGlobalRTrivialFrames.oneBlowupMonomial {p : ℕ} [Fact p.Prime] {k : Type u}
+    [Field k] [CharP k p] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [IsVariety X f] [IsNoetherian X]
+    {B : X.IdealSheafData} (hR : HasAbsoluteGlobalRTrivialFrames p f B) (hk : IsFFiniteField k p)
     (hB : (regularLocus X)ᶜ ⊆ B.support) (hint : interior (B.support : Set X) = ∅)
     {𝒥 : X.IdealSheafData}
     (h𝒥B : (𝒥.support : Set X) ⊆ B.support) :
@@ -215,14 +314,41 @@ theorem HasGlobalRTrivialFrames.oneBlowupMonomial {p : ℕ} [Fact p.Prime] {k : 
   exact ⟨W', b ≫ ν, 𝔞, h𝔞, hbl𝔞, hW', hp𝔞, hmono, Y, ν, b, hν, rfl,
     fun Z => ⟨W Z, φ Z, h Z, hφo Z, hφr Z, hφb Z, hfac Z⟩⟩
 
-/-- **Theorem 12.3.1** of Volume 10 over an F-finite field `k` of characteristic `p`, in dimension at most `n`, with no hypotheses: global property (R) of the trivial link frames over `k` of dimension at most `n` gives `OneBlowupMonomialInDim n k`, since for a variety `X` of dimension at most `n` every trivial frame of `(X, B)` has global property (R) (`GlobalRTrivialInDim.hasGlobalRTrivialFrames`). The results of Kato that the proof uses, A.3.2, Proposition 9.1.2(c) and Theorem 12.1.3, are proved in characteristic `p` (`katoChartNear`, `katoLogRefinement_of_field`, `toricResolutionOfLogRegularCharP`). -/
-theorem GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP {p n : ℕ} [Fact p.Prime] {k : Type u}
-    [Field k] [CharP k p] (hk : IsFFiniteField k p) (hR : GlobalRTrivialInDim p n k) :
-    OneBlowupMonomialInDim.{u} n k := by
+/-- **Theorem 12.3.1** of Volume 10 for one pair. Let `X` be a variety over `k` and `B` a boundary that contains the singular locus and has empty interior, such that every trivial frame of `(X, B)` has global property (R) (`HasGlobalRTrivialFrames`). Let `k` be F-finite of characteristic `p`. Then for an ideal sheaf `𝒥` with `V(𝒥) ⊆ B`, one blowup `σ : W ⟶ X` along an ideal sheaf with the support of `B` makes `X` regular, the preimage of `B` an snc divisor and `𝒥` monomial along it. Moreover (part (3)) `σ = b ≫ ν` for the normalization `ν : ∐ Y ⟶ X`, the disjoint union of the normalizations `Y Z` of the components of `X`, and `W` is the disjoint union of the open pieces `W Z = b⁻¹(Y Z)`, on each of which `b` factors as in `IsStableFactorization` for the inverse images of `B` and `𝒥`. These factorizations make up the factorization `W ⟶ X_{1,I} ⟶ X₁ ⟶ X̃ ⟶ X` of the book, whose `X₁` is the disjoint union of the normalized blowups of the `Y Z`.
+
+The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `Y_Z` of the components of `X`. On each `Y_Z`, `HasGlobalRTrivialFrames.exists_isBlowup_component` gives a blowup `W_Z ⟶ Y_Z` along an ideal `L_Z`. The `L_Z` glue to an ideal `J` on `X̃` (`exists_comap_eq_of_isOpenImmersion`), and over `Y_Z` the blowup `W ⟶ X̃` along `J` is isomorphic to `W_Z` (`IsBlowup.isBlowupOver_comp`). The properties of the `W_Z` and the snc divisors on them pass to `W`, and Proposition 12.2.6 with Lemma 12.3.3 (`OneBlowup.strongResolution_of_hasGlobalR`) finishes the proof. -/
+theorem HasGlobalRTrivialFrames.oneBlowupMonomial {p : ℕ} [Fact p.Prime] {k : Type u} [Field k]
+    [CharP k p] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [IsVariety X f] [IsNoetherian X]
+    {B : X.IdealSheafData} (hR : HasGlobalRTrivialFrames p f B) (hk : IsFFiniteField k p)
+    (hB : (regularLocus X)ᶜ ⊆ B.support) (hint : interior (B.support : Set X) = ∅)
+    {𝒥 : X.IdealSheafData}
+    (h𝒥B : (𝒥.support : Set X) ⊆ B.support) :
+    ∃ (W : Scheme.{u}) (π : W ⟶ X) (𝔞 : X.IdealSheafData),
+      (𝔞.support : Set X) = B.support ∧ IsBlowup π 𝔞 ∧ IsRegularScheme W ∧ IsProper π ∧
+        (∃ E : W.IdealSheafData, (E.support : Set W) = π.base ⁻¹' (B.support : Set X) ∧
+          IsSncDivisor E ∧ ∀ y : W, IsMonomialIn (stalkIdeal E y) (pullbackIdealAt π 𝒥 y)) ∧
+        ∃ (Y : irreducibleComponents X → Scheme.{u}) (ν : ∐ Y ⟶ X) (b : W ⟶ ∐ Y),
+          IsNormalization ν ∧ π = b ≫ ν ∧ ∀ Z, ∃ (V : Scheme.{u}) (φ : V ⟶ W) (h : V ⟶ Y Z),
+            IsOpenImmersion φ ∧ Set.range φ = b.base ⁻¹' Set.range (Sigma.ι Y Z) ∧
+            φ ≫ b = h ≫ Sigma.ι Y Z ∧
+            IsStableFactorization p ((B.comap ν).comap (Sigma.ι Y Z))
+              ((𝒥.comap ν).comap (Sigma.ι Y Z)) h :=
+  hR.absolute.oneBlowupMonomial hk hB hint h𝒥B
+
+/-- **Theorem 12.3.1** of Volume 10 over an F-finite field `k` of characteristic `p`, in dimension at most `n`, from the absolute form of global property (R) of the trivial link frames over `k` of dimension at most `n` (`AbsoluteGlobalRTrivialInDim`, unfolded in `absoluteGlobalRTrivialInDim_iff`). -/
+theorem AbsoluteGlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP {p n : ℕ} [Fact p.Prime]
+    {k : Type u} [Field k] [CharP k p] (hk : IsFFiniteField k p)
+    (hR : AbsoluteGlobalRTrivialInDim p n k) : OneBlowupMonomialInDim.{u} n k := by
   intro X f _ hX B hB hint 𝒥 h𝒥B
   have : IsNoetherian X := isNoetherian_of_isVariety f
   obtain ⟨W, π, 𝔞, h𝔞, hbl, hW, hπ, hE, -⟩ :=
-    (hR.hasGlobalRTrivialFrames f hX hint).oneBlowupMonomial hk hB hint h𝒥B
+    (hR.hasAbsoluteGlobalRTrivialFrames f hX hint).oneBlowupMonomial hk hB hint h𝒥B
   exact ⟨W, π, 𝔞, h𝔞, hbl, hW, hπ, hE⟩
+
+/-- **Theorem 12.3.1** of Volume 10 over an F-finite field `k` of characteristic `p`, in dimension at most `n`, with no hypotheses: global property (R) of the trivial link frames over `k` of dimension at most `n` gives `OneBlowupMonomialInDim n k`, since for a variety `X` of dimension at most `n` every trivial frame of `(X, B)` has global property (R) (`GlobalRTrivialInDim.hasGlobalRTrivialFrames`). The results of Kato that the proof uses, A.3.2, Proposition 9.1.2(c) and Theorem 12.1.3, are proved in characteristic `p` (`katoChartNear`, `katoLogRefinement_of_field`, `toricResolutionOfLogRegularCharP`). -/
+theorem GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP {p n : ℕ} [Fact p.Prime] {k : Type u}
+    [Field k] [CharP k p] (hk : IsFFiniteField k p) (hR : GlobalRTrivialInDim p n k) :
+    OneBlowupMonomialInDim.{u} n k :=
+  hR.absolute.oneBlowupMonomialInDim_of_charP hk
 
 end Singularity
