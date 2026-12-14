@@ -10276,6 +10276,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). Dense values hold, from exists_mem_absVal_between. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.GaussTupleCalculus
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.S2, Gauss pairs over a monomial chart). Under the standing hypotheses, for a monomial chart C of K, a Gauss pair (a1, a2) of radius 1 over K written as Fin.append a1 a2, and c with entries in the ring of C, the tuple a1 + a2 + c a1 a2 is a Gauss tuple of radius 1 over K and a2 is a Gauss tuple of radius 1 over K(a1). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.gaussTupleCalculus
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.S2, Gauss pairs over a monomial chart). Gauss pairs over a monomial chart hold, from IsGaussTuple.groupLaw and IsGaussTuple.of_sumElim after reindexing along finSumFinEquiv. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.ChartPt.ne_zero_of_isMonomial
       kind: theorem
       status: proved
