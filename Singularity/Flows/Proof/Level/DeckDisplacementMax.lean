@@ -19,6 +19,10 @@ norms of the series `W_m ∘ c - W_m`.
 
 ## Main results
 
+* `Singularity.Polydisc.exists_comp_eq_comp_of_isHomogeneousEverywhere`: homogeneity over the
+  field itself, for a set `G` of automorphisms homogeneous everywhere.
+* `Singularity.Polydisc.exists_point_displacement_max`: the point `b`, for a finite set `G` of
+  automorphisms homogeneous everywhere in place of the deck transformations.
 * `Singularity.Model.PowerSeriesModel.DeckProperties.exists_comp_eq_comp`: homogeneity over the
   field itself.
 * `Singularity.Model.PowerSeriesModel.DeckProperties.exists_point_displacement_max`: the point
@@ -41,6 +45,141 @@ universe u
 noncomputable section
 
 namespace Singularity
+
+namespace Polydisc
+
+variable {k P : Type u} [Field k] [Field P] [Algebra k P] {p : ℕ} {w : Valuation P ℝ≥0} {j : ℕ}
+
+open Model.PowerSeriesModel (IsHomogeneousEverywhere)
+
+/-- **Homogeneity over the field itself.** Over a large valued field, if `G` is homogeneous
+everywhere with `β`, every point `a` of the open unit polydisc is `τ(0)` for an automorphism `τ` of
+the closed unit polydisc which, with an isometric automorphism `g` of the field, matches every
+`δ' ∈ G` with some `δ ∈ G` by `δ' ∘ τ = τ ∘ g(δ)`. -/
+theorem exists_comp_eq_comp_of_isHomogeneousEverywhere (hP : IsLargeValuedField k w)
+    {G : Set (Fin j → MvPowerSeries (Fin j) P)} {β : Fin j → MvPowerSeries (Fin j) P}
+    (hhom : IsHomogeneousEverywhere k w β G) {a : Fin j → P} (ha : InOpenUnitPolydisc w a) :
+    ∃ (g : P ≃+* P) (τ : Fin j → MvPowerSeries (Fin j) P), (∀ x, w (g x) = w x) ∧
+      IsUnitPolydiscAutomorphism w τ ∧ (∀ m, constantCoeff (τ m) = a m) ∧
+      ∀ δ' ∈ G, ∃ δ ∈ G,
+        ∀ m, comp w τ (δ' m) = comp w (fun b => MvPowerSeries.map (g : P →+* P) (δ b)) (τ m) := by
+  obtain ⟨g, τ, hτa, hg, hτ, -, -, hconj⟩ := hhom (Hull.BigIsometricExtension.self hP) a ha
+  refine ⟨g, τ, hg, hτ, hτa, fun δ' hδ' => ?_⟩
+  obtain ⟨_, ⟨δ, hδ, rfl⟩, h⟩ := hconj _ ⟨δ', hδ', rfl⟩
+  exact ⟨δ, hδ, h⟩
+
+/-- **A point of largest displacement.** Over a large valued field of characteristic `p`, let `G`
+be a finite set of automorphisms of the closed unit polydisc, homogeneous everywhere with a family
+`β`. Let `H ⊆ G` and let `W` be an Artin-Schreier tower such that the bounded series fixed by `H`
+are the series `g(W)` with bounded `g` of the same sup norm. For every `c ∈ G` there is a point `b`
+of the open unit polydisc such that the sup norm of every `W_m ∘ c - W_m` is at most
+`max_m' |(W_m' ∘ c)(b) - W_m'(b)|`. -/
+theorem exists_point_displacement_max [Fact p.Prime] [CharP P p] (hP : IsLargeValuedField k w)
+    {G : Set (Fin j → MvPowerSeries (Fin j) P)} (hG : G.Finite)
+    (hGa : ∀ δ ∈ G, IsUnitPolydiscAutomorphism w δ) {β : Fin j → MvPowerSeries (Fin j) P}
+    (hhom : IsHomogeneousEverywhere k w β G) {H : Set (Fin j → MvPowerSeries (Fin j) P)}
+    (hH : H ⊆ G) {W : Fin j → MvPowerSeries (Fin j) P} (hWt : ∃ r, IsArtinSchreierTower w p r W)
+    (hW : ∀ f, IsUnitBounded w f → ((∀ h ∈ H, comp w h f = f) ↔
+      ∃ g, IsUnitBounded w g ∧ f = subst W g ∧ unitNorm w g = unitNorm w f))
+    {c : Fin j → MvPowerSeries (Fin j) P} (hc : c ∈ G) :
+    ∃ b, InOpenUnitPolydisc w b ∧ ∀ m, unitNorm w (comp w c (W m) - W m) ≤
+      ((Finset.univ.sup fun m' => w (valueAt w b (comp w c (W m')) - valueAt w b (W m')) :
+        ℝ≥0) : ℝ) := by
+  have hsc := hP.isSphericallyComplete
+  have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
+  obtain ⟨r, hWr⟩ := hWt
+  have hWi : ∀ m, HasIntegralCoeffs w (W m) := hWr.hasIntegralCoeffs hp0
+  have hW0 : ∀ m, constantCoeff (W m) = 0 := hWr.constantCoeff_eq_zero hp0
+  have hs : HasSubst W := hasSubst_of_constantCoeff_zero hW0
+  obtain ⟨l, hl, -, hlW⟩ := hWr.exists_towerSubst hp0
+  -- each `W_m` is fixed by `H`, and the integral series fixed by `H` are integral series in `W`
+  have hWH : ∀ m, ∀ δ ∈ H, comp w δ (W m) = W m := fun m => by
+    refine (hW (W m) (hWi m).isUnitBounded).2
+      ⟨X m, (hasIntegralCoeffs_X (w := w) m).isUnitBounded, (subst_X hs m).symm, ?_⟩
+    have e := unitNorm_subst_towerSubst (p := p) hl (hasIntegralCoeffs_X (w := w) m).isUnitBounded
+    rw [hlW, subst_X hs] at e
+    exact e.symm
+  have hW' : ∀ f, HasIntegralCoeffs w f → (∀ δ ∈ H, comp w δ f = f) →
+      ∃ g, HasIntegralCoeffs w g ∧ f = subst W g := fun f hf hinv => by
+    obtain ⟨g, hg, hfg, hn⟩ := (hW f hf.isUnitBounded).1 hinv
+    exact ⟨g, hg.hasIntegralCoeffs (hn.trans_le hf.unitNorm_le_one), hfg⟩
+  have hci : ∀ m, HasIntegralCoeffs w (c m) := (hGa c hc).1
+  have hco : ∀ {x : Fin j → P}, InOpenUnitPolydisc w x →
+      InOpenUnitPolydisc w fun m => valueAt w x (c m) :=
+    fun hx => inOpenUnitPolydisc_valueAt hsc hci (hGa c hc).2.1 hx
+  -- the displacement `D(x)` measured by `W`
+  obtain ⟨D, hDx⟩ : ∃ D : (Fin j → P) → ℝ≥0, ∀ x, D x = Finset.univ.sup fun m =>
+      w (valueAt w (fun i => valueAt w x (c i)) (W m) - valueAt w x (W m)) := ⟨_, fun _ => rfl⟩
+  -- the displacement of `c'` at `0` measured by the series fixed by `H'`
+  obtain ⟨Φ, hΦ⟩ : ∃ Φ : Set (Fin j → MvPowerSeries (Fin j) P) × (Fin j → MvPowerSeries (Fin j) P) →
+      ℝ≥0 → Prop, ∀ q ρ, Φ q ρ ↔ ∀ h, HasIntegralCoeffs w h → (∀ δ ∈ q.1, comp w δ h = h) →
+        w (valueAt w (fun m => valueAt w 0 (q.2 m)) h - valueAt w 0 h) ≤ ρ :=
+    ⟨_, fun _ _ => Iff.rfl⟩
+  -- `D(x)` is determined by a pair `(H', c')` of deck transformations
+  have hcls : ∀ x, InOpenUnitPolydisc w x → ∃ q ∈ {t | t ⊆ G} ×ˢ G, D x = sInf {ρ | Φ q ρ} := by
+    intro x hx
+    obtain ⟨g, τ, hg, hτ, hτa, hconj⟩ := exists_comp_eq_comp_of_isHomogeneousEverywhere hP hhom hx
+    obtain ⟨c', hc', hcc'⟩ := hconj c hc
+    obtain ⟨H', hH'⟩ : ∃ H' : Set (Fin j → MvPowerSeries (Fin j) P), ∀ δ, δ ∈ H' ↔
+        δ ∈ G ∧ ∃ δ' ∈ H, ∀ m, comp w τ (δ' m) =
+          comp w (fun b => MvPowerSeries.map (g : P →+* P) (δ b)) (τ m) :=
+      ⟨{δ | δ ∈ G ∧ ∃ δ' ∈ H, ∀ m, comp w τ (δ' m) =
+          comp w (fun b => MvPowerSeries.map (g : P →+* P) (δ b)) (τ m)}, fun _ => Iff.rfl⟩
+    have hHH' : ∀ δ' ∈ H, ∃ δ ∈ H', ∀ m, comp w τ (δ' m) =
+        comp w (fun b => MvPowerSeries.map (g : P →+* P) (δ b)) (τ m) := fun δ' hδ' => by
+      obtain ⟨δ, hδ, hR⟩ := hconj δ' (hH hδ')
+      exact ⟨δ, (hH' δ).2 ⟨hδ, δ', hδ', hR⟩, hR⟩
+    have hiff := forall_valuation_sub_le_iff_of_comp_eq_comp hP hτ hτa hg
+      (fun δ hδ => hGa δ (hH hδ)) (fun δ hδ => hGa δ ((hH' δ).1 hδ).1) hHH'
+      (fun δ hδ => ((hH' δ).1 hδ).2) (hGa c hc) (hGa c' hc') hcc'
+    refine ⟨(H', c'), Set.mk_mem_prod (show H' ⊆ G from fun δ hδ => ((hH' δ).1 hδ).1) hc', ?_⟩
+    have e : {ρ | Φ (H', c') ρ} = Set.Ici (D x) := Set.ext fun ρ => by
+      rw [Set.mem_ofPred_eq, Set.mem_Ici, hΦ, hDx x,
+        sup_valuation_sub_le_iff hsc hWi hW0 hWH hW' hx (hco hx) ρ]
+      exact (hiff ρ).symm
+    rw [e, csInf_Ici]
+  -- so `D` takes finitely many values and has a largest one
+  have h0 : InOpenUnitPolydisc w (0 : Fin j → P) := fun m => by
+    show w 0 < 1
+    rw [map_zero]
+    exact zero_lt_one
+  have hfin : (D '' {x | InOpenUnitPolydisc w x}).Finite := by
+    refine ((hG.finite_subsets.prod hG).image fun q => sInf {ρ | Φ q ρ}).subset ?_
+    rintro _ ⟨x, hx, rfl⟩
+    obtain ⟨q, hq, e⟩ := hcls x hx
+    exact ⟨q, hq, e.symm⟩
+  obtain ⟨b, hb, hbmax⟩ := Set.Nonempty.csSup_mem (Set.Nonempty.image D ⟨0, h0⟩) hfin
+  have hle : ∀ x, InOpenUnitPolydisc w x → D x ≤ D b := fun x hx => by
+    rw [hbmax]
+    exact le_csSup hfin.bddAbove ⟨x, hx, rfl⟩
+  refine ⟨b, hb, fun m => ?_⟩
+  have hsup : (Finset.univ.sup fun m' => w (valueAt w b (comp w c (W m')) - valueAt w b (W m'))) =
+      D b := by
+    rw [hDx b]
+    exact Finset.sup_congr rfl fun m' _ => by
+      rw [valueAt_comp hsc hci (hGa c hc).2.1 (hWi m').isUnitBounded hb]
+  rw [hsup]
+  -- the values of `W_m ∘ c - W_m` are at most `D(x) ≤ D(b)`
+  have hcW : HasIntegralCoeffs w (comp w c (W m)) := HasIntegralCoeffs.comp hci (hWi m)
+  have hd : HasIntegralCoeffs w (comp w c (W m) - W m) := fun u => by
+    rw [map_sub]
+    exact w.map_sub_le (hcW u) (hWi m u)
+  refine unitNorm_le_of_forall_hasValueAt hP hd.isUnitBounded fun z hz y hy => ?_
+  have hv : HasValueAt w z (comp w c (W m) - W m)
+      (valueAt w (fun i => valueAt w z (c i)) (W m) - valueAt w z (W m)) := by
+    rw [← valueAt_comp hsc hci (hGa c hc).2.1 (hWi m).isUnitBounded hz]
+    exact hasValueAt_iff_hasValuedSum.2 <|
+      ((hasValueAt_iff_hasValuedSum.1 (hcW.hasValueAt_valueAt hsc hz)).sub
+        (hasValueAt_iff_hasValuedSum.1 ((hWi m).hasValueAt_valueAt hsc hz))).congr
+        fun u => by rw [← sub_mul, ← map_sub]
+  rw [← hv.unique hy]
+  have h1 : w (valueAt w (fun i => valueAt w z (c i)) (W m) - valueAt w z (W m)) ≤ D z := by
+    rw [hDx z]
+    exact Finset.le_sup (f := fun m =>
+      w (valueAt w (fun i => valueAt w z (c i)) (W m) - valueAt w z (W m))) (Finset.mem_univ m)
+  exact_mod_cast h1.trans (hle z hz)
+
+end Polydisc
 
 namespace Model
 
@@ -86,101 +225,13 @@ theorem DeckProperties.exists_point_displacement_max [Fact p.Prime] [CharP P p]
     ∃ b, InOpenUnitPolydisc w b ∧ ∀ m, unitNorm w (comp w c (W m) - W m) ≤
       ((Finset.univ.sup fun m' => w (valueAt w b (comp w c (W m')) - valueAt w b (W m')) :
         ℝ≥0) : ℝ) := by
-  have hsc := hP.isSphericallyComplete
-  have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
-  obtain ⟨r, hWr⟩ := hWt
-  have hWi : ∀ m, HasIntegralCoeffs w (W m) := hWr.hasIntegralCoeffs hp0
-  have hW0 : ∀ m, constantCoeff (W m) = 0 := hWr.constantCoeff_eq_zero hp0
-  have hs : HasSubst W := hasSubst_of_constantCoeff_zero hW0
-  obtain ⟨l, hl, -, hlW⟩ := hWr.exists_towerSubst hp0
-  -- each `W_m` is fixed by `H`, and the integral series fixed by `H` are integral series in `W`
-  have hWH : ∀ m, ∀ δ ∈ H, comp w δ (W m) = W m := fun m => by
-    refine (hW (W m) (hWi m).isUnitBounded).2
-      ⟨X m, (hasIntegralCoeffs_X (w := w) m).isUnitBounded, (subst_X hs m).symm, ?_⟩
-    have e := unitNorm_subst_towerSubst (p := p) hl (hasIntegralCoeffs_X (w := w) m).isUnitBounded
-    rw [hlW, subst_X hs] at e
-    exact e.symm
-  have hW' : ∀ f, HasIntegralCoeffs w f → (∀ δ ∈ H, comp w δ f = f) →
-      ∃ g, HasIntegralCoeffs w g ∧ f = subst W g := fun f hf hinv => by
-    obtain ⟨g, hg, hfg, hn⟩ := (hW f hf.isUnitBounded).1 hinv
-    exact ⟨g, hg.hasIntegralCoeffs (hn.trans_le hf.unitNorm_le_one), hfg⟩
-  have hci : ∀ m, HasIntegralCoeffs w (c m) := hc.1.1
-  have hco : ∀ {x : Fin j → P}, InOpenUnitPolydisc w x →
-      InOpenUnitPolydisc w fun m => valueAt w x (c m) :=
-    fun hx => inOpenUnitPolydisc_valueAt hsc hci hc.1.2.1 hx
-  -- the displacement `D(x)` measured by `W`
-  obtain ⟨D, hDx⟩ : ∃ D : (Fin j → P) → ℝ≥0, ∀ x, D x = Finset.univ.sup fun m =>
-      w (valueAt w (fun i => valueAt w x (c i)) (W m) - valueAt w x (W m)) := ⟨_, fun _ => rfl⟩
-  -- the displacement of `c'` at `0` measured by the series fixed by `H'`
-  obtain ⟨Φ, hΦ⟩ : ∃ Φ : Set (Fin j → MvPowerSeries (Fin j) P) × (Fin j → MvPowerSeries (Fin j) P) →
-      ℝ≥0 → Prop, ∀ q ρ, Φ q ρ ↔ ∀ h, HasIntegralCoeffs w h → (∀ δ ∈ q.1, comp w δ h = h) →
-        w (valueAt w (fun m => valueAt w 0 (q.2 m)) h - valueAt w 0 h) ≤ ρ :=
-    ⟨_, fun _ _ => Iff.rfl⟩
-  have hG : ({δ | S.IsDeckTransformation hj δ} : Set _).Finite := hF
-  -- `D(x)` is determined by a pair `(H', c')` of deck transformations
-  have hcls : ∀ x, InOpenUnitPolydisc w x → ∃ q ∈ {t | t ⊆ {δ | S.IsDeckTransformation hj δ}} ×ˢ
-      {δ | S.IsDeckTransformation hj δ}, D x = sInf {ρ | Φ q ρ} := by
-    intro x hx
-    obtain ⟨g, τ, hg, hτ, hτa, hconj⟩ := hD.exists_comp_eq_comp hP hx
-    obtain ⟨c', hc', hcc'⟩ := hconj c hc
-    obtain ⟨H', hH'⟩ : ∃ H' : Set (Fin j → MvPowerSeries (Fin j) P), ∀ δ, δ ∈ H' ↔
-        S.IsDeckTransformation hj δ ∧ ∃ δ' ∈ H, ∀ m, comp w τ (δ' m) =
-          comp w (fun b => MvPowerSeries.map (g : P →+* P) (δ b)) (τ m) :=
-      ⟨{δ | S.IsDeckTransformation hj δ ∧ ∃ δ' ∈ H, ∀ m, comp w τ (δ' m) =
-          comp w (fun b => MvPowerSeries.map (g : P →+* P) (δ b)) (τ m)}, fun _ => Iff.rfl⟩
-    have hHH' : ∀ δ' ∈ H, ∃ δ ∈ H', ∀ m, comp w τ (δ' m) =
-        comp w (fun b => MvPowerSeries.map (g : P →+* P) (δ b)) (τ m) := fun δ' hδ' => by
-      obtain ⟨δ, hδ, hR⟩ := hconj δ' (hH δ' hδ')
-      exact ⟨δ, (hH' δ).2 ⟨hδ, δ', hδ', hR⟩, hR⟩
-    have hiff := forall_valuation_sub_le_iff_of_comp_eq_comp hP hτ hτa hg (fun δ hδ => (hH δ hδ).1)
-      (fun δ hδ => ((hH' δ).1 hδ).1.1) hHH' (fun δ hδ => ((hH' δ).1 hδ).2) hc.1 hc'.1 hcc'
-    refine ⟨(H', c'), Set.mk_mem_prod (show H' ⊆ {δ | S.IsDeckTransformation hj δ} from
-      fun δ hδ => ((hH' δ).1 hδ).1) hc', ?_⟩
-    have e : {ρ | Φ (H', c') ρ} = Set.Ici (D x) := Set.ext fun ρ => by
-      rw [Set.mem_ofPred_eq, Set.mem_Ici, hΦ, hDx x,
-        sup_valuation_sub_le_iff hsc hWi hW0 hWH hW' hx (hco hx) ρ]
-      exact (hiff ρ).symm
-    rw [e, csInf_Ici]
-  -- so `D` takes finitely many values and has a largest one
-  have h0 : InOpenUnitPolydisc w (0 : Fin j → P) := fun m => by
-    show w 0 < 1
-    rw [map_zero]
-    exact zero_lt_one
-  have hfin : (D '' {x | InOpenUnitPolydisc w x}).Finite := by
-    refine ((hG.finite_subsets.prod hG).image fun q => sInf {ρ | Φ q ρ}).subset ?_
-    rintro _ ⟨x, hx, rfl⟩
-    obtain ⟨q, hq, e⟩ := hcls x hx
-    exact ⟨q, hq, e.symm⟩
-  obtain ⟨b, hb, hbmax⟩ := Set.Nonempty.csSup_mem (Set.Nonempty.image D ⟨0, h0⟩) hfin
-  have hle : ∀ x, InOpenUnitPolydisc w x → D x ≤ D b := fun x hx => by
-    rw [hbmax]
-    exact le_csSup hfin.bddAbove ⟨x, hx, rfl⟩
-  refine ⟨b, hb, fun m => ?_⟩
-  have hsup : (Finset.univ.sup fun m' => w (valueAt w b (comp w c (W m')) - valueAt w b (W m'))) =
-      D b := by
-    rw [hDx b]
-    exact Finset.sup_congr rfl fun m' _ => by
-      rw [valueAt_comp hsc hci hc.1.2.1 (hWi m').isUnitBounded hb]
-  rw [hsup]
-  -- the values of `W_m ∘ c - W_m` are at most `D(x) ≤ D(b)`
-  have hcW : HasIntegralCoeffs w (comp w c (W m)) := HasIntegralCoeffs.comp hci (hWi m)
-  have hd : HasIntegralCoeffs w (comp w c (W m) - W m) := fun u => by
-    rw [map_sub]
-    exact w.map_sub_le (hcW u) (hWi m u)
-  refine unitNorm_le_of_forall_hasValueAt hP hd.isUnitBounded fun z hz y hy => ?_
-  have hv : HasValueAt w z (comp w c (W m) - W m)
-      (valueAt w (fun i => valueAt w z (c i)) (W m) - valueAt w z (W m)) := by
-    rw [← valueAt_comp hsc hci hc.1.2.1 (hWi m).isUnitBounded hz]
-    exact hasValueAt_iff_hasValuedSum.2 <|
-      ((hasValueAt_iff_hasValuedSum.1 (hcW.hasValueAt_valueAt hsc hz)).sub
-        (hasValueAt_iff_hasValuedSum.1 ((hWi m).hasValueAt_valueAt hsc hz))).congr
-        fun u => by rw [← sub_mul, ← map_sub]
-  rw [← hv.unique hy]
-  have h1 : w (valueAt w (fun i => valueAt w z (c i)) (W m) - valueAt w z (W m)) ≤ D z := by
-    rw [hDx z]
-    exact Finset.le_sup (f := fun m =>
-      w (valueAt w (fun i => valueAt w z (c i)) (W m) - valueAt w z (W m))) (Finset.mem_univ m)
-  exact_mod_cast h1.trans (hle z hz)
+  have hset : {δ | S.IsDeckTransformation hj δ ∧ displacementNorm w δ ≤ 1} =
+      {δ | S.IsDeckTransformation hj δ} :=
+    Set.ext fun δ => ⟨fun h => h.1, fun h => ⟨h, (hD.displacementNorm_lt δ h).le⟩⟩
+  have hhom := hD.isHomogeneousEverywhere 1
+  rw [hset] at hhom
+  exact Polydisc.exists_point_displacement_max hP hF (fun δ hδ => hδ.1) hhom (fun h hh => hH h hh)
+    hWt hW hc
 
 end PowerSeriesModel
 

@@ -18,6 +18,12 @@ import Singularity.Charts.Letter.Additive.VectorZeroLocus
 import Singularity.Charts.Letter.Additive.Twisted
 import Singularity.Charts.Letter.Additive.ClosureMembership
 import Singularity.Charts.Letter.Additive.LeadingDet
+import Singularity.Charts.Letter.Additive.GenericFamily
+import Singularity.Charts.Letter.Additive.CoverGraphChars
+import Singularity.Charts.Letter.Additive.CoverGraph
+import Singularity.Charts.Letter.Additive.Ore
+import Singularity.Charts.Letter.Additive.VectorParam
+import Singularity.Charts.Letter.Additive.CoverParam
 
 /-!
 # Additive covers
@@ -40,4 +46,10 @@ Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the valu
 * `Singularity.Charts.Letter.Additive.Twisted`: twisted combinations of characters on pairs of vectors, leading systems of the least total degree, the invertibility of their right top coefficients and the zero locus they cut out.
 * `Singularity.Charts.Letter.Additive.ClosureMembership`: membership in the closure of a flat through roots of p-polynomials and automorphisms, characters vanishing on images of small dimension, and the relation that a nonconstant cover value satisfies over the closure of a flat.
 * `Singularity.Charts.Letter.Additive.LeadingDet`: on the identity component of the graph of two additive covers, the left and right blocks of a vanishing character have the same degree, and generators of the characters with invertible left and right top matrices.
+* `Singularity.Charts.Letter.Additive.GenericFamily`: polynomial relations and relations between value words at a generic family pass to every family where the polynomial of a word family does not vanish; there `h` is additive with commuting values, and products of values are additive.
+* `Singularity.Charts.Letter.Additive.CoverGraphChars`: the automorphisms keep the identity component of the graph of two additive covers, its dimension is at most the number of coordinates of a block, and for every left index some character vanishing on it has that index as its only nonzero left coordinate.
+* `Singularity.Charts.Letter.Additive.CoverGraph`: the proof of `ComponentOfCoverGraphZeroLocus`, the identity component of the graph of two additive covers as the common zero locus of characters over `L` with invertible top matrices, also with one degree for all rows.
+* `Singularity.Charts.Letter.Additive.Ore`: coefficient lists over a subfield with all `p`-th roots, division on the left over it, and the Ore condition for one pair and for a finite family of pairs.
+* `Singularity.Charts.Letter.Additive.VectorParam`: a connected vector subgroup of dimension at most one with a coordinate onto `κ`, kept by the automorphisms fixing a set of finite rank, is the image of one vector of p-polynomials over the fixed field.
+* `Singularity.Charts.Letter.Additive.CoverParam`: an additive map with values in the range of an equivariant additive map `Θ` with kernel in the closure of `S` is parametrized as `f ∘ P = Θ ∘ Q` by p-polynomials over the field fixed by the automorphisms fixing `S`.
 -/

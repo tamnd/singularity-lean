@@ -4,6 +4,9 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.Equivariant.Basic
 import Singularity.Charts.Letter.Equivariant.Family
+import Singularity.Charts.Letter.Equivariant.NearLipschitz
+import Singularity.Charts.Letter.Equivariant.SimpleRoot
+import Singularity.Charts.Letter.Equivariant.SimpleUnitRoot
 
 /-!
 # The equivariant flow letter
@@ -16,4 +19,10 @@ families over a subfield of `Ω` finitely generated over `k`.
   Gauss tuples of radius `1` as Gauss points.
 * `Singularity.Charts.Letter.Equivariant.Family`: the Gauss family of an isometric family, whose
   transformed embeddings are the moves of the family.
+* `Singularity.Charts.Letter.Equivariant.NearLipschitz`: every Henselian point action is
+  near-Lipschitz.
+* `Singularity.Charts.Letter.Equivariant.SimpleRoot`: an element of `F(Z)` in the closed unit ball,
+  for a simple root `Z` of a unit-ball polynomial, as a quotient of two unit-ball polynomials in `Z`.
+* `Singularity.Charts.Letter.Equivariant.SimpleUnitRoot`: a simple unit root `Z` with `|Z + 1| < 1`
+  generating a given Hensel root, whose minimal polynomial is a unit-ball polynomial with `|M'(Z)| = 1`.
 -/

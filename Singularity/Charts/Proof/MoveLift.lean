@@ -43,6 +43,7 @@ through `Charts.exists_gradedTrivial_comp_eq`. No finiteness condition on `L` is
 * `Charts.residue_residueAut`: `residue (g x) = residueAut g (residue x)` for `|x| ≤ 1`.
 * `Charts.residueAut_eq_one_of_mem_gradedTrivial`: graded-trivial isometries have trivial residue map.
 * `Charts.residueAut_apply_of_smul_eq`: stabilizers of a point class fix its residue field.
+* `Charts.exists_isometry_smul_eq_self_residueAut`: the lift, with `g ∘ P = P` exactly.
 * `Charts.exists_isometry_smul_eq_residueAut`: the lift, at every point class.
 * `Charts.exists_isometry_smul_eq_residueAut_of_residue_eq`: for a point residually over `k`, the
   residue map of the lift fixes `k`, since `k` lies in the residue field of the point
@@ -360,13 +361,12 @@ theorem exists_character_lead [IsAlgClosed κ] (P : IsoPoint L) (τ : κ ≃+* �
 
 /-! ### The lift -/
 
-/-- **Export (lift), every class.** An automorphism of κ fixing the residue field of `P` is the
-residue map of an isometry fixing the class of `P`. -/
-theorem exists_isometry_smul_eq_residueAut {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClosed κ]
-    (h0 : ℵ₀ < Algebra.trdeg k κ) (P : IsoPoint L) (τ : κ ≃+* κ)
+/-- **The lift, at the point.** An automorphism of κ fixing the residue field of `P` is the
+residue map of an isometry `g` with `g ∘ P = P`. -/
+theorem exists_isometry_smul_eq_self_residueAut {p : ℕ} [Fact p.Prime] [CharP κ p]
+    [IsAlgClosed κ] (h0 : ℵ₀ < Algebra.trdeg k κ) (P : IsoPoint L) (τ : κ ≃+* κ)
     (hτ : ∀ c ∈ pointResidueField L P, τ c = c) :
-    ∃ g : isometryGroup (κ := κ), g • P.cls = P.cls ∧
-      residueAut g = τ := by
+    ∃ g : isometryGroup (κ := κ), g • P = P ∧ residueAut g = τ := by
   obtain ⟨χ, hχ⟩ := exists_character_lead P τ hτ
   let g₁ : Ω ≃+* Ω := (coeffEquiv τ).trans (twistEquiv χ)
   have hg₁ : IsIsometric g₁ := fun x =>
@@ -386,15 +386,23 @@ theorem exists_isometry_smul_eq_residueAut {p : ℕ} [Fact p.Prime] [CharP κ p]
       exact hχ f hf
   obtain ⟨ρ, hρ, hρP⟩ := exists_gradedTrivial_comp_eq h0 (g₁.toRingHom.comp P.1) P.1 hnear
   let g : isometryGroup (κ := κ) := ⟨ρ, gradedTrivial_le_isometryGroup hρ⟩ * ⟨g₁, hg₁⟩
-  refine ⟨g, ?_, ?_⟩
-  · have hgP : g • P = P := Subtype.ext <| RingHom.ext fun f => hρP f
-    rw [isometryGroup_smul_cls, hgP]
+  refine ⟨g, Subtype.ext <| RingHom.ext fun f => hρP f, ?_⟩
   · rw [map_mul, residueAut_eq_one_of_mem_gradedTrivial (g := ⟨ρ, _⟩) hρ, one_mul]
     refine RingEquiv.ext fun c => ?_
     rw [residueAut_apply]
     change (χ (Multiplicative.ofAdd 0) : κ) * τ ((HahnSeries.C c : Ω).coeff 0) = τ c
     rw [ofAdd_zero, map_one, Units.val_one, one_mul]
     exact congrArg τ (Monomialization.residue_C c)
+
+/-- **Export (lift), every class.** An automorphism of κ fixing the residue field of `P` is the
+residue map of an isometry fixing the class of `P`. -/
+theorem exists_isometry_smul_eq_residueAut {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClosed κ]
+    (h0 : ℵ₀ < Algebra.trdeg k κ) (P : IsoPoint L) (τ : κ ≃+* κ)
+    (hτ : ∀ c ∈ pointResidueField L P, τ c = c) :
+    ∃ g : isometryGroup (κ := κ), g • P.cls = P.cls ∧
+      residueAut g = τ := by
+  obtain ⟨g, hgP, hgτ⟩ := exists_isometry_smul_eq_self_residueAut h0 P τ hτ
+  exact ⟨g, by rw [isometryGroup_smul_cls, hgP], hgτ⟩
 
 /-! ### Points residually over `k` -/
 
