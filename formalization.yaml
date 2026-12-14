@@ -115750,10 +115750,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item B3.1b). An injective k-algebra map of the ring of a regular local chart of K extends to a k-algebra map of K, the fraction field of the ring. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.Letter.absVal_map_div_sub_le
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item B3.1b). If a k-algebra map Q of K moves a and b, b nonzero, by at most delta < 1 times their sizes, it moves a / b by at most delta |a / b|. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Chart.zwField
       kind: definition
       status: proved

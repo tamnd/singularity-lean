@@ -13,5 +13,5 @@ Part B3.1b of block B3 of round R1 of Statement C (issue #1435): every non-monom
 
 * `Singularity.Charts.Letter.GoodRadius.Disc`: the flow of the good radius, its bounds, the strict move of the points on the closed disc and its extension to the field.
 * `Singularity.Charts.Letter.GoodRadius.Transport`: points as restrictions of isometric automorphisms, part (i) of the good radius, the transport of Gauss tuples and the Gauss bound of the move.
-* `Singularity.Charts.Letter.GoodRadius.Near`: the extension of injective maps of the ring to the field, and maps near the identity on quotients.
+* `Singularity.Charts.Letter.GoodRadius.Near`: the extension of injective maps of the ring of a chart to the field.
 -/
