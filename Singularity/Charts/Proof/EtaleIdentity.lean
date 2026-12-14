@@ -31,6 +31,11 @@ The idempotent lemma: over the fraction field `K` of `A`, the algebra `K ⊗ E` 
 * The points are abstract: `A` is any normal domain, not a subring of `Ω`. Existence in Lemma A uses the base ring `localRing(D₀)[τ][δ₀⁻¹]` with the inclusion as the injective point and the specialization `τ ↦ t` as the other point.
 * No uniqueness of solutions is used or proved. Since the principle holds for every solution over every admissible point, a value `q(y)` defined with any chosen solution does not depend on the choice.
 * The étale algebra is the concrete localization `(A[Y] / (G))_J`, with its universal property stated for any target ring, so no universe or existential packaging is needed.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

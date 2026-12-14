@@ -25,6 +25,11 @@ the vectors `z` with `b l (z l) = 0` for all `l` are finitely many, and both are
 * `exists_characterEval_eq_zero_fixedField`: characters over `F` vanishing on coordinates of `C`.
 * `exists_param_of_surjective_coord` and `exists_param_option_of_surjective_none`: the
   parametrization, with the surjective coordinate any index or the index `none` of `Option ι`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

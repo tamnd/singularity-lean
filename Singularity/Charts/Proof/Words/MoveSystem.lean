@@ -38,6 +38,11 @@ data, and it is transitive on each fibre of `grade`. Point classes give an insta
 * `Words.MoveSystem.ConnectedNilpotent`: connected subgroups of these groups are nilpotent; this
   is item Θ2d in abstract form.
 * `Words.MoveSystem.evalWord`: run a word of moves with one parameter tuple per letter.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set

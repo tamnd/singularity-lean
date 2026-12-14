@@ -28,6 +28,11 @@ dimension the number of indices.
 * `leastSupport_pi_eq`: the least support of a vector is the closure of its coordinates.
 * `relRank_pi_eq`: the relative rank of a vector over `A`.
 * `dim_top_pi`: the vector group has dimension the number of indices.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

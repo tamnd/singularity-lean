@@ -19,6 +19,11 @@ Item Θ2e-4 of issue #1435. A shape `sh` with block constants `α` and a value `
 
 * `Words.MoveSystem.isLegalShape_iff`: legality, one move letter at a time.
 * `Words.MoveSystem.run_defectWord`: the defect word of a legal additive shape runs back to `y`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set

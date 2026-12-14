@@ -22,6 +22,11 @@ point of `C` over `t`. The parametrization of `C` then gives `P` and `Q`.
 * `mem_of_forall_apply_sub_mem`: an element that every automorphism fixing a flat `B` of finite
   rank moves by an element of `B` lies in `B`.
 * `exists_param_of_equivariant`: the parametrization `f ∘ P = Θ ∘ Q` over `F`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

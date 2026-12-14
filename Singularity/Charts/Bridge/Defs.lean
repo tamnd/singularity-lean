@@ -22,6 +22,11 @@ This file collects the definitions that several parts of the proof of Statement 
 ## The choices
 
 The largeness of the model is not defined again: it is `Charts.IsLarge k κ`. The completeness of `Ω` is not an assumption: `Ω` is spherically complete by `Charts.isSphericallyComplete_absVal`. The group law of an isometric family is our `Charts.HasGroupLaw` applied to `g`, and its torus condition is our `Charts.IsTorusFlow`. The automorphism of an isometric family is a ring automorphism with a field saying that it fixes `k`, so that `Φ.g f` is the plain application to `f ∈ Ω`; `IsometricFamily.toAlgEquiv` gives the `k`-algebra automorphism.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

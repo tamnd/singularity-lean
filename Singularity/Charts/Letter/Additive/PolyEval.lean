@@ -23,6 +23,11 @@ of `Singularity.IsPPolynomial`.
 * `finite_setOf_additivePolyEval_eq`, `additivePolyEval_ext` and `additivePolyEval_surjective`:
   fibres are finite, values determine the list over an infinite field, and over an algebraically
   closed field a nonzero list gives a surjective map.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

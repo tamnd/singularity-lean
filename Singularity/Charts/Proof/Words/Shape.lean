@@ -17,6 +17,11 @@ Item Θ2e-1 of issue #1435. A word of moves is data: a list of letters, each a m
 * `Words.Letter.inv`, `Words.wordInv`: the inverse letter and the inverse word, and `Words.Letter.map`, the image of a letter under an automorphism of the parameter field.
 * `Words.IsBalanced`: each move letter of a shape occurs as often as its inverse letter.
 * `Words.defectWord`: the word `sh(s + t)⁻¹ sh(s) sh(t)` of a shape `sh`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Words

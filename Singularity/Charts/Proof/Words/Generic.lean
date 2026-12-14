@@ -20,6 +20,11 @@ Item Θ2e-1 of issue #1435. A tuple `a` of elements of `κ` is generic over a se
 * `Words.IsGenericTupleOver.union_of_indepOver`: a generic tuple over `A` that is independent of `B` over `A` is generic over `A ∪ B`.
 * `Words.exists_isGenericTupleOver_of_not_isRkFinite`: generic tuples exist over a set of finite rank when `κ` has infinite rank.
 * `Words.IsGenericTupleOver.exists_algEquiv_map_eq`: two generic tuples over a set in an algebraically closed field differ by an automorphism fixing the closure of the set.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set Matroid

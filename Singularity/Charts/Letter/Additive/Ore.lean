@@ -21,6 +21,11 @@ a finite family of pairs at once.
 * `exists_eq_additiveComp_add_of_coeffsMem`: division on the left over the subfield.
 * `exists_additiveComp_eq_additiveComp` and `exists_additiveComp_eq_additiveComp_finite`: the Ore
   condition, for one pair and for a finite family of pairs.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

@@ -24,6 +24,11 @@ group, and it turns the action of the stabilizer of `y₀` into conjugation.
   quotient of two generic conjugate loops.
 * `Words.MoveSystem.permExtendHom`, `Words.MoveSystem.permExtendHom_injective`,
   `Words.MoveSystem.permExtendHom_smul`: the extension by the identity off the fibre.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set

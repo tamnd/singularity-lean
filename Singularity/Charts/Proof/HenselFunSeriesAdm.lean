@@ -23,6 +23,11 @@ Three facts about admissible points that the power series expansion of a Henseli
 
 For `exists_pow_le`, `θ` is the largest absolute value of a generator. The elements `a` with
 `|π a| ≤ θ^n` form an ideal, since `|π| ≤ 1`; these ideals multiply, so `I₀^n` lies in the `n`-th.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

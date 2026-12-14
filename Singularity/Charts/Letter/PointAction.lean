@@ -21,6 +21,11 @@ and that an action is `θ`-Lipschitz in the point and the parameter.
 * `Letter.HenselianPointAction`.
 * `Letter.PreservesSameGraded`, `Letter.IsInverseAction`.
 * `Letter.IsAutEquivariant`, `Letter.IsLipschitzWith`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

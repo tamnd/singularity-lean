@@ -25,6 +25,11 @@ in one or several variables that is additive as a function is a p-polynomial or 
   homomorphism of a matrix of p-polynomials.
 * `exists_additivePolyEval_of_eval_add` and `exists_characterEval_of_eval_add`: additive
   polynomials.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

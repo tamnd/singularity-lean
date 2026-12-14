@@ -23,6 +23,11 @@ gives a nonzero character, in those coordinates, that vanishes on all of `H`.
 * `algEquiv_eval_of_coeff_mem` and `eval_eq_zero_of_mem_typeOrbit`: conjugates over `B` satisfy the
   same relations with coefficients in `B`.
 * `exists_characterEval_eq_zero_of_eval_eq_zero`: the character from a relation.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

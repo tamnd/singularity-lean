@@ -24,6 +24,11 @@ A support of a word `u` at a class `y` over a base `B` is a set `T` such that ev
 * `Words.IsGenericTupleOver.union_of_indepOver_of_subset_closure`: a generic tuple stays generic after adding a base independent of everything in sight.
 * `Words.MoveSystem.exists_smul_evalWord_eq_evalWord_move`: the key lemma, for a word of largest least support rank.
 * `Words.MoveSystem.exists_isAbsorbingWord`: absorbing words exist.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set Pointwise
