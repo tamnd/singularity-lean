@@ -109,8 +109,18 @@ theorem existsIsometricLevel_of_steps (h : IsometricLevelSteps k p) :
   have hO := taylorDataOrthonormalPreserved k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀
     β₀ hS₀ E' L' Y' hs ha hg hpc
   have htr := baseFieldTranscendence k K t j hj hfr.isTranscendenceBasis hfr.isSeparable
+  have : Fact p.Prime :=
+    ⟨(expChar_is_prime_or_one E'.Q p).resolve_right fun h => CharP.char_ne_one K p h⟩
+  have hc : ∀ G : MvPowerSeries (Fin n) E'.Q, Polydisc.IsUnitBounded E'.val G →
+      Polydisc.unitNorm E'.val (MvPowerSeries.subst Y'.c G) = Polydisc.unitNorm E'.val G :=
+    fun G hG => by
+      have := Y'.unitNorm_subst_c (BigIsometricExtension.self E'.isLarge) (G := G) hG
+      refine (congrArg (fun F => Polydisc.unitNorm E'.val (MvPowerSeries.subst F G)) ?_).trans this
+      funext m
+      ext u
+      rfl
   refine ⟨E'.Q, inferInstance, inferInstance, inferInstance, E'.val, L'.η',
-    Y'.toLevelData E₀.isLarge hsmall hF₀ hQ₀ hs ha hg htr Z hI hC hF' hQ' V,
+    Y'.toLevelData E₀.isLarge hsmall hF₀ hQ₀ hs ha hg htr Z hI hC hF' hQ' V hc,
     fun g => by rw [L'.valuation_η', hη₀], hO, hD₀, hfin⟩
 
 end Model
