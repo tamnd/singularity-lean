@@ -57,7 +57,7 @@ theorem exists_finset_forall_mem_of_mem_henselization {N : ℕ} {b : Fin N → H
     exists_finset_forall_mem_of_mem_adjoinTuple hb (hT t ht).1 (hT t ht).2
   choose! Y hY hYS using h
   refine ⟨T.biUnion Y, fun x hx => ?_, fun S hS hbS hXS => hTS S hS fun t ht =>
-    hYS t ht S hS hbS fun x hx => hXS x (mem_biUnion.2 ⟨t, ht, hx⟩)⟩
+    hYS t ht S hS.1 hbS fun x hx => hXS x (mem_biUnion.2 ⟨t, ht, hx⟩)⟩
   obtain ⟨t, ht, hx⟩ := mem_biUnion.1 hx
   exact hY t ht x hx
 

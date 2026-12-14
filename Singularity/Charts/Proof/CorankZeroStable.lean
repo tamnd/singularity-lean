@@ -21,7 +21,7 @@ The proof has three steps.
 ## Main results
 
 * `Charts.IsMonomialChart.exists_mem_ring_of_mem`: step 1.
-* `Charts.exists_finset_forall_mem_of_mem_adjoinTuple`: the chart-free part of step 2, for any Hensel closed subring.
+* `Charts.exists_finset_forall_mem_of_mem_adjoinTuple`: the chart-free part of step 2, for any subring in which the elements of absolute value `1` are units (a Hensel closed subring, or the local ring of an affine model).
 * `Charts.IsMonomialChart.exists_mem_chartHensel`: step 2.
 * `Charts.isToricRefinement_toricChart`: the chart of `Monomialization.exists_toricRefinement` is a toric refinement in the sense of Definition 20.3.2.
 * `Charts.IsMonomialChart.exists_isToricRefinement_isStableAt`: a toric refinement of a monomial chart of corank zero at which finitely many automorphisms are stable.
@@ -201,13 +201,13 @@ theorem mul_aeval_mem {F : IntermediateField k (HahnSeries ℝ κ)} {ι : Type*}
   rw [← mul_assoc]
   exact mul_mem (hP d hd) (prod_mem fun i _ => pow_mem (ha i) _)
 
-/-- The chart-free part of step 2. Let `a` be a Gauss tuple of radius `1` over `L`. Every `f ∈ L(a)` with `|f| ≤ 1` lies in each Hensel closed subring of `Ω` that contains the `a_i` and a finite set `X ⊆ L` of elements of absolute value at most `1`, which depends only on `f`. Write `f = P(a) / Q(a)` and divide `P` and `Q` by a coefficient `c` of `Q` of largest absolute value: then `|Q(a)| = |c|` and `|P(a)| ≤ |c|`, so the quotients of the coefficients of `P` and `Q` by `c` have absolute value at most `1`; they form `X`, and `Q(a) / c` has absolute value `1`, so it is a unit of the ring. -/
+/-- The chart-free part of step 2. Let `a` be a Gauss tuple of radius `1` over `L`. Every `f ∈ L(a)` with `|f| ≤ 1` lies in each subring of `Ω` that contains the inverses of its elements of absolute value `1`, the `a_i` and a finite set `X ⊆ L` of elements of absolute value at most `1`, which depends only on `f`. Write `f = P(a) / Q(a)` and divide `P` and `Q` by a coefficient `c` of `Q` of largest absolute value: then `|Q(a)| = |c|` and `|P(a)| ≤ |c|`, so the quotients of the coefficients of `P` and `Q` by `c` have absolute value at most `1`; they form `X`, and `Q(a) / c` has absolute value `1`, so it is a unit of the ring. -/
 theorem exists_finset_forall_mem_of_mem_adjoinTuple {N : ℕ} {a : Fin N → HahnSeries ℝ κ}
     (ha : IsGaussTuple L a fun _ => 1) {f : HahnSeries ℝ κ} (hf : f ∈ adjoinTuple L a)
     (hf1 : absVal f ≤ 1) :
     ∃ X : Finset (HahnSeries ℝ κ), (∀ x ∈ X, x ∈ L ∧ absVal x ≤ 1) ∧
-      ∀ S : Subring (HahnSeries ℝ κ), IsHenselClosed S → (∀ i, a i ∈ S) → (∀ x ∈ X, x ∈ S) →
-        f ∈ S := by
+      ∀ S : Subring (HahnSeries ℝ κ), (∀ s ∈ S, absVal s = 1 → s⁻¹ ∈ S) → (∀ i, a i ∈ S) →
+        (∀ x ∈ X, x ∈ S) → f ∈ S := by
   classical
   obtain ⟨P, Q, hQ0, rfl⟩ := exists_eq_div_of_mem_adjoinTuple hf
   have hG : ∀ R : MvPolynomial (Fin N) L, absVal (MvPolynomial.aeval a R) =
@@ -265,7 +265,7 @@ theorem exists_finset_forall_mem_of_mem_adjoinTuple {N : ℕ} {a : Fin N → Hah
       c⁻¹ * MvPolynomial.aeval a P * (c⁻¹ * MvPolynomial.aeval a Q)⁻¹ := by
     field_simp
   rw [heq]
-  exact mul_mem hPS (hS.1 _ hQS hQ1)
+  exact mul_mem hPS (hS _ hQS hQ1)
 
 /-- Step 2. Let `C` be a monomial chart of `L` with `c = 0` and `a` a Gauss tuple of radius `1` over `L`. Every `f ∈ L(a)` with `|f| ≤ 1` lies in `H(C', a)` for every chart `C'` with `R ⊆ R'` whose ring contains finitely many monomials `z^m` with `|z^m| ≤ 1`. The finite set of `exists_finset_forall_mem_of_mem_adjoinTuple` lies in `R'` once finitely many such monomials do, by step 1, and `H(C', a)` is Hensel closed and contains `R'` and the `a_i`. -/
 theorem IsMonomialChart.exists_mem_chartHensel (hC : IsMonomialChart L C) (hc : C.c = 0)
@@ -280,7 +280,7 @@ theorem IsMonomialChart.exists_mem_chartHensel (hC : IsMonomialChart L C) (hc : 
   set D := Subring.closure ((C'.ring : Set (HahnSeries ℝ κ)) ∪ Set.range a)
   have hDH : ∀ x ∈ (C'.ring : Set (HahnSeries ℝ κ)) ∪ Set.range a, x ∈ hensClosure D :=
     fun x hx => le_hensClosure D (Subring.subset_closure hx)
-  exact hS _ (isHenselClosed_hensClosure D) (fun i => hDH _ (Or.inr ⟨i, rfl⟩))
+  exact hS _ (isHenselClosed_hensClosure D).1 (fun i => hDH _ (Or.inr ⟨i, rfl⟩))
     fun x hx => hDH _ (Or.inl (hmem C' hR hm x hx))
 
 /-- Step 2 for a finite set of elements of `L(a)` of absolute value at most `1`. -/
