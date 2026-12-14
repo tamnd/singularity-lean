@@ -56,7 +56,7 @@ theorem ChartPt.ne_zero_of_isMonomial {L : IntermediateField k (HahnSeries ℝ �
       ∏ i, ptTuple hC a (Sum.inl i) ^ (-m i).toNat =
         E * ∏ i, ptTuple hC a (Sum.inl i) ^ (m i).toNat := by
     apply Subtype.ext
-    simp only [MulMemClass.coe_mul, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow,
+    simp only [MulMemClass.coe_mul, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow,
       coe_ptTuple_inl, E]
     rw [hbm, mul_assoc, ← Finset.prod_mul_distrib]
     congr 1
@@ -108,8 +108,7 @@ theorem absVal_sub_lt_one_of_adjoin {C : Chart k κ} {N : ℕ} {a : Fin N → Ha
   have hlt : ∀ {u v w : HahnSeries ℝ κ}, absVal u < 1 → absVal v ≤ 1 → absVal w ≤ 1 →
       absVal (u * v) < 1 ∧ absVal (w * u) < 1 := fun hu hv hw => by
     rw [map_mul, map_mul]
-    exact ⟨mul_lt_one_of_nonneg_of_lt_one_left zero_le hu hv,
-      by rw [mul_comm]; exact mul_lt_one_of_nonneg_of_lt_one_left zero_le hu hw⟩
+    exact ⟨mul_lt_one_of_lt_of_le hu hv, by rw [mul_comm]; exact mul_lt_one_of_lt_of_le hu hw⟩
   let S : Subalgebra k (HahnSeries ℝ κ) :=
     { carrier := {x | ∃ hx : x ∈ R, absVal (π₁ ⟨x, hx⟩) ≤ 1 ∧ absVal (π₂ ⟨x, hx⟩) ≤ 1 ∧
         absVal (π₁ ⟨x, hx⟩ - π₂ ⟨x, hx⟩) < 1}
@@ -125,8 +124,8 @@ theorem absVal_sub_lt_one_of_adjoin {C : Chart k κ} {N : ℕ} {a : Fin N → Ha
       add_mem' := by
         rintro x y ⟨hx, hx₁, hx₂, hxd⟩ ⟨hy, hy₁, hy₂, hyd⟩
         refine ⟨R.add_mem hx hy, ?_⟩
-        rw [show (⟨x + y, R.add_mem hx hy⟩ : R) = ⟨x, hx⟩ + ⟨y, hy⟩ from rfl, map_add, map_add,
-          add_sub_add_comm]
+        rw [show (⟨x + y, R.add_mem hx hy⟩ : R) = ⟨x, hx⟩ + ⟨y, hy⟩ from rfl, map_add π₁,
+          map_add π₂, add_sub_add_comm]
         exact ⟨Valuation.map_add_le _ hx₁ hy₁, Valuation.map_add_le _ hx₂ hy₂,
           Valuation.map_add_lt _ hxd hyd⟩
       algebraMap_mem' := fun c => by
@@ -148,8 +147,8 @@ theorem absVal_sub_lt_one_of_adjoin {C : Chart k κ} {N : ℕ} {a : Fin N → Ha
     · rintro _ ⟨j, rfl⟩
       exact hgen (aPt C a j) (ha1 j) (ha j)
   obtain ⟨x, hx, s, hs, hs1, hf⟩ := f.2
-  obtain ⟨-, hx₁, hx₂, hxd⟩ := hB hx
-  obtain ⟨-, hs₁, hs₂, hsd⟩ := hB hs
+  obtain ⟨_, hx₁, hx₂, hxd⟩ := hB hx
+  obtain ⟨_, hs₁, hs₂, hsd⟩ := hB hs
   have hs0 : s ≠ 0 := fun h0 => by simp [h0] at hs1
   let X : R := ⟨x, Monomialization.mem_localRing_of_mem hx⟩
   let Sx : R := ⟨s, Monomialization.mem_localRing_of_mem hs⟩
@@ -162,7 +161,8 @@ theorem absVal_sub_lt_one_of_adjoin {C : Chart k κ} {N : ℕ} {a : Fin N → Ha
     show π₁ X * π₁ T - π₂ X * π₂ T = π₁ T * π₂ T * ((π₁ X - π₂ X) * π₂ Sx +
       π₂ X * (π₂ Sx - π₁ Sx)) by linear_combination (π₂ T * π₂ X) * e₁ - (π₁ T * π₁ X) * e₂,
     map_mul, map_mul]
-  refine mul_lt_one_of_nonneg_of_lt_one_right (mul_le_one' (h₁ T hT) (h₂ T hT)) zero_le ?_
+  rw [mul_comm]
+  refine mul_lt_one_of_lt_of_le ?_ (mul_le_one' (h₁ T hT) (h₂ T hT))
   have hsd' : absVal (π₂ Sx - π₁ Sx) < 1 := by rw [Valuation.map_sub_swap]; exact hsd
   exact Valuation.map_add_lt _ (hlt hxd hs₂ hx₂).1 (hlt hsd' hs₂ hx₂).2
 
