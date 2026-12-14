@@ -17,6 +17,7 @@ import Singularity.Charts.Letter.Additive.Elementary
 import Singularity.Charts.Letter.Additive.VectorZeroLocus
 import Singularity.Charts.Letter.Additive.Twisted
 import Singularity.Charts.Letter.Additive.ClosureMembership
+import Singularity.Charts.Letter.Additive.LeadingDet
 
 /-!
 # Additive covers
@@ -38,4 +39,5 @@ Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the valu
 * `Singularity.Charts.Letter.Additive.VectorZeroLocus`: over an algebraically closed field of characteristic `p` and infinite rank, a connected subgroup of vectors is the common zero locus of the characters vanishing on it.
 * `Singularity.Charts.Letter.Additive.Twisted`: twisted combinations of characters on pairs of vectors, leading systems of the least total degree, the invertibility of their right top coefficients and the zero locus they cut out.
 * `Singularity.Charts.Letter.Additive.ClosureMembership`: membership in the closure of a flat through roots of p-polynomials and automorphisms, characters vanishing on images of small dimension, and the relation that a nonconstant cover value satisfies over the closure of a flat.
+* `Singularity.Charts.Letter.Additive.LeadingDet`: on the identity component of the graph of two additive covers, the left and right blocks of a vanishing character have the same degree, and generators of the characters with invertible left and right top matrices.
 -/
