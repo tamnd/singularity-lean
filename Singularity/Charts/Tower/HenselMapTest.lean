@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Charts.Tower.LiftInputs
 import Singularity.Charts.Proof.HenselFamily
 import Singularity.Charts.Proof.HenselFunGauss
+import Singularity.Charts.Proof.TorusRefine
 
 /-!
 # Lifts of point actions at their test points
@@ -22,7 +23,6 @@ determine Henselian functions, and reads off two consequences for lifts.
 
 ## Main results
 
-* `Tower.isAdmissiblePoint_testPt`: the test points are admissible.
 * `Tower.eq_of_forall_isPt`: two Henselian functions that agree at the test points agree at every
   admissible point.
 * `Tower.IsActionLift.isHenselFamily`: a lift is a Henselian family, over the residue map `f ↦ f`.
@@ -50,26 +50,6 @@ open HenselFun
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
   {K : IntermediateField k (HahnSeries ℝ κ)} {e : ℕ}
-
-/-- A monomial of a regular local chart is not zero. -/
-theorem coe_ne_zero_of_isMonomial {C : Chart k κ} (hC : IsRegularLocalChart K C)
-    {ν : chartSub K C} (hν : IsMonomial C ((ν : K) : HahnSeries ℝ κ)) : (ν : K) ≠ 0 := by
-  intro h0
-  obtain ⟨u, hu, m, hm⟩ := hν
-  rw [h0, IntermediateField.coe_zero] at hm
-  exact mul_ne_zero hu.2.1 (Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (hC.z_ne_zero i))
-    hm.symm
-
-/-- A test point is admissible for the small constants. -/
-theorem isAdmissiblePoint_testPt {C' : Chart k κ} (hC' : IsRegularLocalChart K C')
-    {P : K →ₐ[k] HahnSeries ℝ κ} (hP : Letter.IsPt P) (ν : chartSub K C')
-    {s : Fin e → HahnSeries ℝ κ} (hs : ∀ i, absVal (s i) ≤ 1) :
-    IsAdmissiblePoint (ballCIdeal (chartSub K C') e)
-      (extendPt (restrictPt P C') fun i => P (ν : K) * s i) := by
-  have hR := absVal_le_one_of_mem_chartSub hC'
-  refine isAdmissiblePoint_evalPt hR (fun r => hP r) fun i => ?_
-  rw [map_mul]
-  exact mul_le_one' ((hP _).trans_le (hR ν)) (hs i)
 
 /-- **The identity principle at the test points.** Over a regular local chart `C'`, with `ν ≠ 0`
 in `chartSub K C'` and a Gauss tuple of radius `1` over `K`, two Henselian functions for the small
@@ -161,7 +141,8 @@ theorem apply_chartScale {C₁ C₂ : Chart k κ} (hC₂ : IsRegularLocalChart K
     (hπ : IsAdmissiblePoint (ballCIdeal (chartSub K C₂) e) π) :
     T₁ (π.comp (chartScale K h₁₂ r)) f = T₂ π f := by
   refine eq_of_forall_isPt (f := fun π => T₁ (π.comp (chartScale K h₁₂ r)) f)
-    (g := fun π => T₂ π f) hC₂ (coe_ne_zero_of_isMonomial hC₂ h₂.mono) hs₀
+    (g := fun π => T₂ π f) hC₂ (fun h0 => IsMonomial.ne_zero hC₂.z_ne_zero h₂.mono
+      (by rw [h0, IntermediateField.coe_zero])) hs₀
     ((IsHenselFamily.ofRingHom (κ := κ) (chartScale K h₁₂ r)
       (ballCIdeal_le_comap_chartScale h₁₂ r)).isHenselFun (h₁.hens f) rfl)
     (h₂.hens f) (fun P s hP hs => ?_) hπ
