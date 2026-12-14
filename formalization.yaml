@@ -10328,6 +10328,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, item B4.4, the lift from generator data is the action lift). The lift from generator data is an action lift, when C'' dominates C, nu is a monomial of C'' and the chart coordinates of C are generators. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.coe_ne_zero_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5a, Henselian maps at test points). A monomial of a regular local chart is not zero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isAdmissiblePoint_testPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5a, Henselian maps at test points). A test point, which is a point P of K on chartSub K C'' and sends X_i to P nu times s_i with |s_i| at most 1, is admissible for the small constants. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.eq_of_forall_isPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5a, Henselian maps at test points). The identity principle at the test points: over a regular local chart, with nu nonzero and a Gauss tuple of radius 1 over K, two Henselian functions that agree at every test point agree at every admissible point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.chartScale
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5a, Henselian maps at test points). The map of polynomial rings that includes chartSub K C1 into chartSub K C2 on constants and sends X_i to r X_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ballCIdeal_le_comap_chartScale
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5a, Henselian maps at test points). chartScale maps small constants to small constants. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.extendPt_comp_chartScale
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5a, Henselian maps at test points). A test point of C2 read through chartScale is the test point of C1 with the same point and tuple, when nu1 = r nu2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsActionLift.isHenselFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5a, Henselian maps at test points). A lift of a point action is a Henselian family over the residue map sending f to the class of the constant f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsActionLift.apply_chartScale
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, item B4.5a, Henselian maps at test points). Two lifts of one point action along nu1 = r nu2 agree: the first at pi composed with chartScale is the second at pi, at every admissible point pi. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.orderGroup
       kind: definition
       status: proved
