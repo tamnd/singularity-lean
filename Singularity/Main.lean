@@ -644,7 +644,7 @@ import Singularity.Frames.CubeAuxChart
 import Singularity.Frames.CubeAuxRadii
 import Singularity.Frames.CubeAuxWalls
 import Singularity.Frames.CubeAuxOrigin
-import Singularity.Frames.CubeAuxTaylor
+import Singularity.Frames.CubeAuxFunctionField
 import Singularity.Frames.CubeSkeletonRefine
 import Singularity.Frames.StratumClosure
 import Singularity.Frames.CubeGaussValue

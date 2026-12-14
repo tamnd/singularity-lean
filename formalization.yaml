@@ -119338,10 +119338,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (the chart at the origin): the lift of the Gauss point with log radii rho'' to the base change of a normalized blowup has a centre over that of the lift of the Gauss point with log radii rho, and every log chart below gives the chart at the origin there, with the monomials e^c times the product of the t_u^(b_u). Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_logTaylorMap_originChart
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.functionField_pullback_fst
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (the log Taylor map at the origin): given the outputs of the chart at the origin at a point of the base change, the map to the normalized blowup below carries units times monomials of K_S to the same units times monomials of K_T, and a log Taylor map tau of a chart with no parameters gives the log Taylor map tau'' of the chart at the origin, which is tau with the variables renamed and sends t_u to t_u (1 + X_u). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.3c1 (function field values over the base change): the map from the base change of a normalized blowup to the blowup below carries a germ with value a unit times a monomial of K_S to a germ with the same unit times monomial of K_T, and the coordinates t_u of the base change are those of X_T. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.region_of_liesOver_rescale
       kind: theorem
       status: proved
