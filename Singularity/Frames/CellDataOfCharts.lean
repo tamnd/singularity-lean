@@ -66,7 +66,7 @@ private theorem isCentredOn_map_stalkRing (hJ : A.IsStable J) (hf : IsNormalized
       ((stalkRing v.centre).map (blowupFieldEquiv hJ hf).symm.toRingHom).toSubring := by
     rw [mem_map_stalkRing_iff, RingEquiv.apply_symm_apply]
     exact ⟨g', rfl⟩
-  refine isUnit_of_mul_eq_one _ ⟨_, hq'⟩ (Subtype.ext ((blowupFieldEquiv hJ hf).injective ?_))
+  refine isUnit_iff_exists_inv.2 ⟨⟨_, hq'⟩, Subtype.ext ((blowupFieldEquiv hJ hf).injective ?_)⟩
   change blowupFieldEquiv hJ hf (q * _) = blowupFieldEquiv hJ hf 1
   rw [map_mul, RingEquiv.apply_symm_apply, ← hg, ← map_mul, hg', map_one, map_one]
 
@@ -147,7 +147,7 @@ theorem exists_cellData_of_centreCharts (hw : w.IsValuative) {Q : Set (Patching.
         (LinkPoint.lift (C.frame.isModel_of_isStable hΞ₁ hf) (C.gaussExtOf w r' (hQ hr'))).centre := by
     intro r hr r' hr' h
     have hext : ∀ r : Patching.Var → ℝ, ∀ v ∈ S, (if h : v ∈ S then res r ⟨v, h⟩ else 0) = r v :=
-      fun r v hv => dif_pos hv
+      fun r v hv => dite_eq_left hv
     have hb : ∀ r ∈ Q, (fun v => if h : v ∈ S then res r ⟨v, h⟩ else 0) ∈ cubeBox S :=
       fun r hr v hv => by simp only [hext r v hv]; exact hQ hr v hv
     have := hlab _ (hb r hr) _ (hb r' hr') h
@@ -173,8 +173,9 @@ theorem exists_cellData_of_centreCharts (hw : w.IsValuative) {Q : Set (Patching.
       (LinkPoint.lift (C.frame.isModel_of_isStable hΞ₁ hf) (C.gaussExtOf w r (hQ hr))).centre =
         (LinkPoint.lift (C.frame.isModel_of_isStable hΞ₁ hf)
           (C.gaussExtOf w (rT (xc γ)) (hQ (hrT (xc γ)).1))).centre :=
-    fun r hr γ h => hcen r hr _ _ (h.trans (hrT (xc γ)).2.symm)
-  refine ⟨{ Ξ₁ := Ξ₁, isStable_Ξ₁ := hΞ₁, isLogRefinement := hlog, Cell := Γ, r := rc,
+    fun r hr γ h => hcen r hr _ (hrT (xc γ)).1 (h.trans (hrT (xc γ)).2.symm)
+  refine ⟨{
+    Ξ₁ := Ξ₁, isStable_Ξ₁ := hΞ₁, isLogRefinement := hlog, Cell := Γ, r := rc,
     r_bound := fun γ => hQ (hrcQ γ), r_mem := hrcQ, chart := fun γ => Ch (xc γ),
     chart_kept := fun γ => hkept _, chart_le := fun γ => ?_, chart_centre := fun γ => ?_,
     weight := fun γ => e (xc γ), weight_monomial := fun γ => hmono _,
