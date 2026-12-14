@@ -122299,6 +122299,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The later datum of a push is a flat datum, given IsFull of the later field, the Gauss tuple a′, the later flows with group laws and torus flows, the later model and the later finite set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsFlatDatum.hasLM_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, fullness of the later field). The field of a datum of C flat has local monomialization when the allowed automorphisms are isometric, through the datum without translations. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.fieldRange_eq_later_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, fullness of the later field). An extension Q prime of the push to K(u) that agrees with Qf on K and fixes u has field range Q(K)(u), the later field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isFull_fieldRange_of_push
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, fullness of the later field). The image Q(K(u)) of a push is full, given local monomialization of K and of the image, 0 < logJacInf K C1, the unit ball conditions on the ring of C3, the series shape, |u| < 1 and PushedJacobianBound. Relative to PushedJacobianBound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.isFull_later
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, fullness of the later field). The later field of a theta push of a flat datum with isometric automorphisms is full, given an extension Q prime of the push to K(u) fixing u, the unit ball conditions and series shape of Q prime on the ring of C3, local monomialization of the later field and PushedJacobianBound. This is the fullness hypothesis of ThetaPush.isFlatDatum_later. Relative to PushedJacobianBound. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.outerTuple
       kind: definition
       status: proved
