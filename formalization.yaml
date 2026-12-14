@@ -122719,6 +122719,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). For f_i with every f_i - X_i^q of total degree below q, A[X]/(f) is a finite A-module, from monicQuotientBasis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.pivVar
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). The variables of the twist system over R[X]: the parameter X_l of the base ring for inl l and the pivoted variable X_l for inr l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.homTwistPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). The i-th twist polynomial homogenized by a scale ν: the sum over j and d of c i j d times ν^(p^D - p^d) times the variable of j to the power p^d, in the pivoted variables over R[X]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TwistQuot
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). The quotient of the polynomial ring over R[X] in the pivoted variables by the homogenized twist system, an algebra over R[X]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eval₂_homTwistPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). Along a ring hom φ from R and a point z, with the parameters sent to z on inl and the pivoted variables to z on inr, the homogenized twist polynomial takes the value of the sum over j and d of φ(c i j d) φ(ν)^(p^D - p^d) z_j^(p^d). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eval₂_homTwistPoly_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). At ν = 1 the value of the homogenized twist polynomial along φ and z is the value at z of twistPoly for the coefficients φ(c i j d). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.twistQuotBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). When 1 < p and the inr block of c at the top p-degree D is the identity, the basis of the twist quotient over R[X] given by the standard monomials X^α with every α_i below p^D, from monicQuotientBasis: the i-th polynomial is X_i^(p^D) plus terms of total degree below p^D in the pivoted variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.twistQuotBasis_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). The basis vector of twistQuotBasis at α is the class of the monomial X^α. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.twistQuot_free
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). When 1 < p and the inr block of c at the top p-degree is the identity, the twist quotient is a free R[X]-module. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.twistQuot_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 series). When 1 < p and the inr block of c at the top p-degree is the identity, the twist quotient is a finite R[X]-module. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_eval₂_sub_eval₂_eq_sum
       kind: theorem
       status: proved
