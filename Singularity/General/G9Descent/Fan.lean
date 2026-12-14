@@ -18,7 +18,7 @@ import Mathlib.Tactic.Ring
 This file is issue G9-3 (#1353) of milestone "G9. Descent and alterations". It proves Theorem 2.6 of note 41 as a statement on fans. Let `q` be a fixed point in the state (E2') with eigenvalues `(l₁, l₂)` (the `λ₁, λ₂` of note 41) and ratio `ρ = l₂ / l₁`. By Lemma 2.5 of note 41, the fixed point ideal can be made invertible over `q` by equivariant blowups if and only if some smooth subdivision of the quadrant has a special ray in each 2-dimensional cone. A ray `w` is special if `ω(w) = w₂ l₁ - w₁ l₂ = 0`. This file proves the fan statement: for `p ≥ 5` and `ρ ≠ 1`, each smooth subdivision of the quadrant has a cone without a special ray. It also proves the two positive cases: `ρ = 1` (one blowup) and `p = 3`, `ρ = 2` (three blowups).
 
 * Target: G9.5 on surfaces, note 41, Section 2.2. Part 2 of Theorem 9.2.9 of the handbook is the step that refutes the old G9.5(a) for surfaces and `p ≥ 5` (handbook Theorem 9.2.13). The corrected target is G9.5(a)' (handbook Conjecture 9.2.14).
-* Handbook: Volume 10, Section 9.2, Theorem 9.2.9 (this is Theorem 2.6 of note 41) and Lemma 9.2.8 (this is Lemma 2.5 of note 41).
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Section 9.2 (the order p core), Theorem 9.2.9 (this is Theorem 2.6 of note 41) and Lemma 9.2.8 (this is Lemma 2.5 of note 41).
 * Status: proved, as a statement on fans. Lemma 9.2.8 of the handbook (the reduction to fans) needs toric modifications and is not in this file. This file does not use Lemma 2.3 of note 41 ((E1) is stable under blowups). That lemma is false (handbook Example 9.2.6).
 * Source: note 41 of the target tree, Theorem 2.6 and Section 6.4, item 3; tracking issue #1240.
 

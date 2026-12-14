@@ -11,7 +11,7 @@ import Singularity.Valuation.T0OpenInDim
 This file proves the short relations between the statements of `Singularity.General.G7GroundField.Statements`, the case `m ≤ 3` of the ground field step, and the link between `Singularity.General.G7` and the field `ground` of the assembly `Singularity.T0OpenInDim.T0OpenKernelsInDim`. It does not prove `GF_m(p)` for any `m ≥ 4`.
 
 * Target: G7, G7.2.
-* Handbook: Volume 9, Section 14.5 and Section 14.10; Volume 10, Chapter 7.
+* Handbook: Volume 9, Section 14.5 and Section 14.10; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 7 (The ground field).
 * Status: the relations of this file are proved. The case `m ≤ 3` uses the cited theorems in transcendence degree 2 and 3 as hypotheses.
 * Source: the target tree, Section 8 (G7); tracking issue #1238; issue #1258.
 

@@ -21,7 +21,7 @@ A curve germ `C` through the point with `O_C ≅ k[[s]]` is a surjective `k`-alg
 The exceptional patterns of note 37, Theorem 4.2 (b), are stated with the congruences `K ≡ -1/2` and `K ≡ -1/3` multiplied out (`IsExceptionalPattern`). This is the same condition for `p ≥ 5`, the case of that theorem.
 
 * Target: G5.2 (sub-target of G5).
-* Handbook: Volume 10, Chapter 5.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 5 (The degree p step).
 * Status: proved, except Lemma 2.1 (b) and the last sentence of Corollary 2.3 (see below). The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 48, Section 1.3, Lemmas 2.1 and 2.2, Corollary 2.3 and Section 3; referee report 48a; note 37, Theorem 4.2; tracking issue #1236.
 

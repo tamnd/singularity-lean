@@ -24,7 +24,7 @@ This is the root file of the folder `Singularity/General/G7GroundField`, the Lea
 * `Singularity.General.G7GroundField.InseparableModel`: the theorem of Kimura and Niitsuma as the named hypothesis `KimuraNiitsuma`, and the directions (1 ⇒ 2), (2 ⇒ 1) and (4 ⇒ 1) of note 32, Theorem 4.3 (sub-target G7.2.2).
 
 * Target: G7.
-* Handbook: Volume 10, Chapter 7.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 7 (The ground field).
 * Status: statements; open for each `m ≥ 4`.
 * Source: the target tree, Section 8 (G7); tracking issue #1238.
 -/

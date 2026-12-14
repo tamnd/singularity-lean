@@ -18,7 +18,7 @@ If `c ≡ c₀` modulo `J` for a scalar `c₀ ∈ k`, then `L ^ p = c₀ L` (`li
 The file also proves the linear algebra of the fix F1 of the referee report 46a (to note 46, Theorem 3.1, step (1)): a field `h D''` with `h ∈ m` has a linear part of rank at most `1` (`finrank_range_linearPart_smul_le_one`). So a derivation whose linear part has rank at least `2` is not of the form `h D''` with `h ∈ m` (`not_exists_smul_of_two_le_finrank_range`).
 
 * Target: G5.2 (sub-target of G5).
-* Handbook: Volume 10, Chapter 5.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 5 (The degree p step).
 * Status: proved. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 43, Section 1.1; note 46, Theorem 3.1; referee report 46a, Section 6.1; tracking issue #1236.
 

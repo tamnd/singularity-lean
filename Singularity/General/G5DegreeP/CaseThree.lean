@@ -16,7 +16,7 @@ In note 46, Theorem 3.1, the transform `H` at the tie point is `p`-closed with `
 This file proves step (4) and the claim `B ≠ 0` of note 43, Theorem 5.2, step (3). The fix F1 of the referee report 46a for step (1) (a linear part of rank at least `2` is not the linear part of `h D''` with `h ∈ m`) is `not_exists_smul_of_two_le_finrank_range` in `Singularity/General/G5DegreeP/LinearPart.lean`. Steps (1) to (3) themselves (the tie field `H`, its linear part and the matrix of `Λ`) use the explicit form of the tie field of note 43, Proposition 5.1, which is not formalized. They are hypotheses here.
 
 * Target: G5.2 (sub-target of G5).
-* Handbook: Volume 10, Chapter 5.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 5 (The degree p step).
 * Status: proved. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 46, Theorem 3.1; note 43, Theorem 5.2, step (3); referee report 46a, Sections 6.1 and 6.2; tracking issue #1236.
 

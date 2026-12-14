@@ -14,7 +14,7 @@ import Mathlib.Tactic.NormNum.Prime
 /-!
 # A type (4) point that is not flag adapted
 
-This file formalizes the degree 2 obstruction to a flag at a type (4) point (note 51, Lemma 3.1; handbook Volume 10, Lemma 5.9.17) and the point `D₇` of note 51, Example 3.4 (handbook Volume 10, Example 5.9.18).
+This file formalizes the degree 2 obstruction to a flag at a type (4) point (note 51, Lemma 3.1; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Lemma 5.9.17 (the degree 2 obstruction)) and the point `D₇` of note 51, Example 3.4 (the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Example 5.9.18 (the point D₇)).
 
 The setting is the formal setting of `TraceLemma.lean`. The ring `k[[z₁, z₂, z₃, z₄]]` is `MvPowerSeries (Fin 4) k`, the parameter `z_i` of the note is `X (i - 1)`, and the field `D` is given by its values `F i = D(z_{i+1})`. Here `fieldDerivation F = ∑ i, F i ∂_i` is the field as a derivation.
 
@@ -23,7 +23,7 @@ The setting is the formal setting of `TraceLemma.lean`. The ring `k[[z₁, z₂,
 A type (4) point in companion parameters has `D = z₂ ∂₁ + z₃ ∂₂ + z₄ ∂₃ + φ ∂₄` with `φ ∈ 𝔪²` (note 51, Section 3.1). The quotient `Q = Sym² V / (z₄ V + L̄ Sym² V)` of Lemma 3.1 has the basis `[z₁²], [z₁ z₃]`, and the class of the quadratic part `∑ c_ij z_i z_j` of `φ` is `c₁₁ [z₁²] + (c₁₃ - c₂₂) [z₁ z₃]`. `degTwoObstruction φ` is the pair of coordinates `(c₁₁, c₁₃ - c₂₂)` of this class. Lemma 3.1 says that the class is `0` at a flag adapted point. Here the proof needs less than a flag: a smooth formal hypersurface `V(y)` through the point with `D(y) ∈ (y)` is enough (`degTwoObstruction_eq_zero_of_invariant`). The last parameter of a flag gives such a `y`.
 
 * Target: G5.2 (sub-target of G5).
-* Handbook: Volume 10, Section 5.9 (Lemma 5.9.17, Example 5.9.18).
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Section 5.9, the class B points (Lemma 5.9.17, Example 5.9.18).
 * Status: proved. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 51, Section 3.1, Lemma 3.1 and Example 3.4; referee report 51a; tracking issue #1236.
 
@@ -51,7 +51,7 @@ A type (4) point in companion parameters has `D = z₂ ∂₁ + z₃ ∂₂ + z�
 
 ## References
 
-* Note 51, Sections 3.1 and 3.3, Lemma 3.1 and Example 3.4; referee report 51a; handbook Volume 10, Section 5.9.
+* Note 51, Sections 3.1 and 3.3, Lemma 3.1 and Example 3.4; referee report 51a; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Section 5.9 (the class B points).
 -/
 
 namespace Singularity.General.G5DegreeP
@@ -172,7 +172,7 @@ private theorem eq_zero_or_eq_single_of_degree_lt_two {d : Fin 4 →₀ ℕ} (hd
 
 /-! ### The degree 2 obstruction -/
 
-/-- **The degree 2 obstruction** (note 51, Lemma 3.1; handbook Volume 10, Lemma 5.9.17). For `D = z₂ ∂₁ + z₃ ∂₂ + z₄ ∂₃ + φ ∂₄` with `φ ∈ 𝔪²` and quadratic part `∑ c_ij z_i z_j` of `φ`, the class of the quadratic part in `Q = Sym² V / (z₄ V + L̄ Sym² V)` is `c₁₁ [z₁²] + (c₁₃ - c₂₂) [z₁ z₃]`. This is the pair of its coordinates `(c₁₁, c₁₃ - c₂₂)` in the basis `[z₁²], [z₁ z₃]`. -/
+/-- **The degree 2 obstruction** (note 51, Lemma 3.1; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Lemma 5.9.17 (the degree 2 obstruction)). For `D = z₂ ∂₁ + z₃ ∂₂ + z₄ ∂₃ + φ ∂₄` with `φ ∈ 𝔪²` and quadratic part `∑ c_ij z_i z_j` of `φ`, the class of the quadratic part in `Q = Sym² V / (z₄ V + L̄ Sym² V)` is `c₁₁ [z₁²] + (c₁₃ - c₂₂) [z₁ z₃]`. This is the pair of its coordinates `(c₁₁, c₁₃ - c₂₂)` in the basis `[z₁²], [z₁ z₃]`. -/
 noncomputable def degTwoObstruction (φ : MvPowerSeries (Fin 4) k) : k × k :=
   (coeff (single 0 2) φ, coeff (single 0 1 + single 2 1) φ - coeff (single 1 2) φ)
 
@@ -313,7 +313,7 @@ private theorem exists_ne_zero_of_det_ne_zero {M : Matrix (Fin 4) (Fin 4) k} (h 
   push Not at hc
   exact h (Matrix.det_eq_zero_of_row_eq_zero i hc)
 
-/-- **Lemma 3.1 of note 51** (handbook Volume 10, Lemma 5.9.17). If `D = z₂ ∂₁ + z₃ ∂₂ + z₄ ∂₃ + φ ∂₄` with `φ ∈ 𝔪²` is flag adapted of type (4) in some formal regular system of parameters `z`, then the degree 2 obstruction of `φ` is `0`. -/
+/-- **Lemma 3.1 of note 51** (the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Lemma 5.9.17 (the degree 2 obstruction)). If `D = z₂ ∂₁ + z₃ ∂₂ + z₄ ∂₃ + φ ∂₄` with `φ ∈ 𝔪²` is flag adapted of type (4) in some formal regular system of parameters `z`, then the degree 2 obstruction of `φ` is `0`. -/
 theorem degTwoObstruction_eq_zero_of_isFlagIn {φ : MvPowerSeries (Fin 4) k}
     {z : Fin 4 → MvPowerSeries (Fin 4) k} {a : Fin 4 → Fin 4 → MvPowerSeries (Fin 4) k}
     (hφ : 2 ≤ φ.order) (h : IsFlagIn ![X 1, X 2, X 3, φ] z a) : degTwoObstruction φ = 0 :=
@@ -330,7 +330,7 @@ noncomputable def phiSeven : MvPowerSeries (Fin 4) k :=
 noncomputable def fieldSeven : Fin 4 → MvPowerSeries (Fin 4) k :=
   ![X 1, X 2, X 3, phiSeven]
 
-/-- The derivation `D₇` of `k[[z₁, ..., z₄]]` (note 51, Example 3.4; handbook Volume 10, Example 5.9.18). -/
+/-- The derivation `D₇` of `k[[z₁, ..., z₄]]` (note 51, Example 3.4; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Example 5.9.18 (the point D₇)). -/
 noncomputable def derivSeven : Derivation k (MvPowerSeries (Fin 4) k) (MvPowerSeries (Fin 4) k) :=
   fieldDerivation fieldSeven
 
@@ -391,7 +391,7 @@ theorem not_invariant_fieldSeven (h3 : (3 : k) ≠ 0) {y a : MvPowerSeries (Fin 
   rw [degTwoObstruction_phiSeven] at this
   exact h3 (neg_eq_zero.mp this)
 
-/-- **`D₇` is not flag adapted** (note 51, Example 3.4; handbook Volume 10, Example 5.9.18): if `3 ≠ 0` in `k`, there is no flag of type (4) in any formal regular system of parameters. An algebraic flag is a formal one, so there is no algebraic flag either. -/
+/-- **`D₇` is not flag adapted** (note 51, Example 3.4; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Example 5.9.18 (the point D₇)): if `3 ≠ 0` in `k`, there is no flag of type (4) in any formal regular system of parameters. An algebraic flag is a formal one, so there is no algebraic flag either. -/
 theorem not_isFlagIn_fieldSeven (h3 : (3 : k) ≠ 0) (z : Fin 4 → MvPowerSeries (Fin 4) k)
     (a : Fin 4 → Fin 4 → MvPowerSeries (Fin 4) k) : ¬IsFlagIn fieldSeven z a := by
   intro h
@@ -675,7 +675,7 @@ private theorem exists_vanishBelow_sub_coe (f : MvPowerSeries (Fin 4) k) (B : �
 
 variable [CharP k 7]
 
-/-- **`D₇⁷ = 0` in characteristic 7** (note 51, Example 3.4; handbook Volume 10, Example 5.9.18). -/
+/-- **`D₇⁷ = 0` in characteristic 7** (note 51, Example 3.4; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Example 5.9.18 (the point D₇)). -/
 theorem iterate_derivSeven_eq_zero (f : MvPowerSeries (Fin 4) k) :
     (⇑derivSeven)^[7] f = 0 := by
   ext m

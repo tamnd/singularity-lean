@@ -12,7 +12,7 @@ This is the root file of the folder `Singularity/General/G11Arcs`, the Lean work
 * `Singularity.General.G11Arcs.PthPower`: the arcs of `z ^ p = f` over a perfect field of characteristic `p` (G11.3(a)), and the statement `Singularity.General.G11`.
 
 * Target: G11.
-* Handbook: Volume 10, Chapter 11.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 11 (Arcs).
 * Status: G11.3(a) for `z ^ p = f` is proved in Lean. The other sub-targets are open.
 * Source: note 11 and note 20, Section 12; tracking issue #1242.
 -/

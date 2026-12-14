@@ -11,7 +11,7 @@ import Mathlib.GroupTheory.Sylow
 This file is issue G9-1 (#1351) of milestone "G9. Descent and alterations". It proves the group theory of note 41, Section 1.1: the Sylow normal form (Lemma 1.1), the condition (NpS) as a statement on the `p`-elements, and the local Sylow normal form (Lemma 1.3) from the Schur-Zassenhaus theorem of Mathlib. It also proves the group part of Lemma 1.4: (NpS) passes to each subgroup.
 
 * Target: G9.4 (the wild-tame splitting, note 04 Proposition 2.5).
-* Handbook: Volume 10, Section 9.1, Lemma 9.1.2 (this is Lemma 1.1 of note 41), Definition 9.1.1 (NpS), Lemma 9.1.4 (this is Lemma 1.3 of note 41) and Lemma 9.1.5 (this is Lemma 1.4 of note 41).
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Section 9.1 (the wild-tame splitting), Lemma 9.1.2 (this is Lemma 1.1 of note 41), Definition 9.1.1 (NpS), Lemma 9.1.4 (this is Lemma 1.3 of note 41) and Lemma 9.1.5 (this is Lemma 1.4 of note 41).
 * Status: proved.
 * Source: note 41 of the target tree, Section 1.1 and Section 6.4, item 1; tracking issue #1240.
 

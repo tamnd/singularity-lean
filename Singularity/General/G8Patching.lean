@@ -18,7 +18,7 @@ This is the root file of the folder `Singularity/General/G8Patching`, the Lean w
 * `Singularity.General.G8Patching.HImpliesRes`: the proof of Theorem 7.1 of note 45 (`H_n(K)` gives `Res_n(K)`) from one cited standard fact, `ExtensionOfModification` (the extension of a modification over a regular open set). It also proves that an integral affine scheme of finite type over a field is quasi-projective.
 
 * Target: G8.
-* Handbook: Volume 10, Chapter 8.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 8 (Patching).
 * Status: the step form and its relation to `Patch(p, n)` are proved. The algebraic layer of the codimension 2 lemma is proved, and its base change (note 31, Lemma 3.5, Step 3) is open. The projective induction (note 45, Corollary 8.3) is proved from named hypotheses. Theorem 7.1 of note 45 is proved from the cited fact `ExtensionOfModification`. `Patch(p, n)` is open for each `n ≥ 4`.
 * Source: the target tree, Section 9 (G8); notes 31 and 45; tracking issue #1239.
 -/

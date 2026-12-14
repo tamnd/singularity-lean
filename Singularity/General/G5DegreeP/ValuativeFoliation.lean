@@ -10,7 +10,7 @@ import Singularity.General.G5DegreeP.Statements
 This file proves the lemmas on the definitions of `Singularity/General/G5DegreeP/Statements.lean` (note 02, Section 7.2: `p`-closed derivations, the saturation of a foliation and the two final forms), and the arrow G5.2 to G5.1 (note 02, Lemmas 7.2.1 and 7.2.2) from three named hypotheses. The statements G5.1 (`InsDescInDim`) and G5.2 (`ValFolInDim`) and the three hypotheses are in the statement file.
 
 * Target: G5.1, G5.2.
-* Handbook: Volume 10, Chapter 5.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 5 (The degree p step).
 * Status: the cheap lemmas are proved. G5.1 and G5.2 are open for each `m ≥ 4`. G5.2 is a conjecture [Q]. The arrow `insDesc_of_valFol` is proved from the Jacobson correspondence in degree `p` (classical, not in Mathlib), Lemma 7.2.1 (classical) and Lemma 7.2.2 ([U] in note 02). These three are explicit hypotheses.
 * Source: note 02, Sections 7.1, 7.2 and 11.3; note 20, Section 6; issue #1270 (G5.2-1); tracking issue #1236.
 

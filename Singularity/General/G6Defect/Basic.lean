@@ -17,7 +17,7 @@ This file proves easy facts on the definitions of `Singularity.General.G6Defect.
 * `levelCut_mono`: in characteristic `p` the level cuts increase with the level. On paper this is `σ_j ≤ σ_{j+1}` of note 33, Corollary 6.1.
 
 * Target: G6, G6.1.
-* Handbook: Volume 10, Chapter 6.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 6 (Defect).
 * Status: proved. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 33, Sections 4 and 6.3; tracking issue #1237.
 -/

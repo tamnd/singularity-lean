@@ -13,7 +13,7 @@ import Singularity.General.G9Descent.Fan
 This is the root file of the folder `Singularity/General/G9Descent`, the Lean work on target G9 (resolution through regular alterations and descent along the steps of order `p`). It imports each module of the folder. The statement `Singularity.General.G9` is in `Singularity/General/Targets.lean`. It is the order `p` reduction core G9.5(a)' for `ℤ/p` in valuative local form.
 
 * Target: G9.
-* Handbook: Volume 10, Chapter 9.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 9 (Descent and alterations).
 * Status: open. G9.5(a)' is a conjecture [Q].
 * Source: notes 20 and 41 of the target tree, tracking issue #1240.
 

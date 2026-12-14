@@ -11,7 +11,7 @@ import Singularity.General.G3Known.KnownInputs
 This file is issue G8-1 (#1283) of milestone "G8. Patching". It states the step form `PatchStep(p, n)` of the patching statement and proves that the step forms in the dimensions `4 ≤ m ≤ n` give the patching statement `Patch(p, m)` in each dimension `m ≤ n` (note 31, Lemma 3.1). So an induction on the dimension needs only the step form. This removes the problem of handbook Remark 14.7.10: `Patch(p, n)` does not formally give `Patch(p, n - 1)`.
 
 * Target: G8 (top level).
-* Handbook: Volume 9, Remark 14.7.10; Volume 10, Chapter 8.
+* Handbook: Volume 9, Remark 14.7.10; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 8 (Patching).
 * Status: proved, with the cited resolution in dimension 3 of Cossart and Piltant as an explicit hypothesis.
 * Source: note 31 (G8 patching), Section 3.1 and Section 5.1, item 1; tracking issue #1239.
 

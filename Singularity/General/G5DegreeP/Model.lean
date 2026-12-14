@@ -12,7 +12,7 @@ import Singularity.Valuation.T7Proof
 This file is issue G5-1 (#1305) of milestone "G5. The degree p step". It proves the arrows between the target `Singularity.General.G5` (the ascent along one purely inseparable step of degree `p` in the model form, `Singularity.RegularCenterPthRootStep p m`) and Layer I (`Singularity.General.G4`, the kernel K3 and the cells with `s ≥ 2`). G5 and G4 are open for each `m ≥ 4`. This file proves neither of them.
 
 * Target: G5, G2.3.
-* Handbook: Volume 10, Section 5.1, Theorem 5.1.11, parts 3 and 4.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Section 5.1 (the tower equivalence), Theorem 5.1.11, parts 3 and 4.
 * Status: the arrows are proved. Their open hypotheses are G5 (or G4) and G7; the cited hypotheses are the theorem of Temkin and local uniformization in transcendence degree 2 and 3.
 * Source: notes 20 (Section 6) and 36 (Section 4.3) of the target tree; tracking issue #1236.
 
@@ -36,7 +36,7 @@ G5 is open for each prime `p` and each `m ≥ 4` (the cell 5 of T7), and G7 and 
 
 ## References
 
-* The handbook, Volume 10, Section 5.1 (Definition 5.1.5, Theorem 5.1.11, Proposition 5.1.12); Volume 9, Theorem 11.1.8.
+* The archived Volume 10 (handbook tag archive/vol10-2026-12-07), Section 5.1, the tower equivalence (Definition 5.1.5, Theorem 5.1.11, Proposition 5.1.12); Volume 9, Theorem 11.1.8.
 * [Tem13] M. Temkin, *Inseparable local uniformization*, J. Algebra 373 (2013), arXiv:0804.1554.
 * [KK09] H. Knaf and F.-V. Kuhlmann, *Every place admits local uniformization in a finite extension of the function field*, Adv. Math. 221 (2009), Theorem 1.5.
 -/
@@ -51,7 +51,7 @@ variable {p m n : ℕ}
 
 section Cells
 
-/-- **G5 at one transcendence degree gives the cell `(r, s)`, with the theorem of Temkin** (handbook Volume 10, Theorem 5.1.11, part 4). Let `p` be a prime. Assume the theorem of Temkin (`Singularity.localUniformization_inseparable`, cited) and the model form `Singularity.RegularCenterPthRootStep p (r + s)`. Then local uniformization holds in the cell `(r, s)` over the algebraically closed fields of characteristic `p`. A valuation of the cell has residue field `k`, so its pair is in the class `C(r + s, k)`, and `Singularity.hasLocalUniformization_of_regularCenterPthRootStep` applies. -/
+/-- **G5 at one transcendence degree gives the cell `(r, s)`, with the theorem of Temkin** (the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Theorem 5.1.11 (the tower equivalence), part 4). Let `p` be a prime. Assume the theorem of Temkin (`Singularity.localUniformization_inseparable`, cited) and the model form `Singularity.RegularCenterPthRootStep p (r + s)`. Then local uniformization holds in the cell `(r, s)` over the algebraically closed fields of characteristic `p`. A valuation of the cell has residue field `k`, so its pair is in the class `C(r + s, k)`, and `Singularity.hasLocalUniformization_of_regularCenterPthRootStep` applies. -/
 theorem localUniformizationCellAlgClosed_of_regularCenterPthRootStep (hp : p.Prime)
     (htem : localUniformization_inseparable.{u}) {r s : ℕ}
     (h5 : RegularCenterPthRootStep.{u} p (r + s)) : LocalUniformizationCellAlgClosed.{u} p r s := by
@@ -83,7 +83,7 @@ end Cells
 
 section Converse
 
-/-- **Local uniformization over the algebraically closed fields gives the model form** (handbook Volume 10, Theorem 5.1.11, part 3; Volume 9, Theorem 11.1.8, part 2). Let `p` be a prime. `Singularity.LocalUniformizationAlgClosedInDim p n` gives `Singularity.RegularCenterPthRootStep p n`. The field `L = K(a ^ (1/p))` is a function field of transcendence degree `n` over `k` (`Singularity.T7Assembly.hasLocalUniformization_of_step`), so `w` has local uniformization, and it gives a regular center that contains the image of `s` (`Singularity.T7Proof.hasRegularCenter_image_of_hasLocalUniformization`). -/
+/-- **Local uniformization over the algebraically closed fields gives the model form** (the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Theorem 5.1.11 (the tower equivalence), part 3; Volume 9, Theorem 11.1.8, part 2). Let `p` be a prime. `Singularity.LocalUniformizationAlgClosedInDim p n` gives `Singularity.RegularCenterPthRootStep p n`. The field `L = K(a ^ (1/p))` is a function field of transcendence degree `n` over `k` (`Singularity.T7Assembly.hasLocalUniformization_of_step`), so `w` has local uniformization, and it gives a regular center that contains the image of `s` (`Singularity.T7Proof.hasRegularCenter_image_of_hasLocalUniformization`). -/
 theorem regularCenterPthRootStep_of_algClosedInDim (hp : p.Prime)
     (h : LocalUniformizationAlgClosedInDim.{u} p n) : RegularCenterPthRootStep.{u} p n := by
   have : Fact p.Prime := ⟨hp⟩
@@ -117,7 +117,7 @@ theorem localUniformizationInDim_of_regularCenterPthRootStep (hp : p.Prime)
       exact hg m h4m (localUniformizationAlgClosedInDim_of_lt_of_cells_two_le hp ih
         (cellsTwoLeInDim_of_regularCenterPthRootStep hp htem (h5 m h4m)))
 
-/-- **G5 gives G4, with the cited theorems and G7** (handbook Volume 10, Theorem 5.1.11, part 4, in every dimension). Assume local uniformization in transcendence degree 2 and 3 for each prime `p` (cited: Lipman, Cossart and Piltant), the theorem of Temkin (cited) and `Singularity.General.G7` (open for `m ≥ 4`). Then `Singularity.General.G5` gives `Singularity.General.G4`. The complete case [KK09, Theorem 1.5] is not used. -/
+/-- **G5 gives G4, with the cited theorems and G7** (the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Theorem 5.1.11 (the tower equivalence), part 4, in every dimension). Assume local uniformization in transcendence degree 2 and 3 for each prime `p` (cited: Lipman, Cossart and Piltant), the theorem of Temkin (cited) and `Singularity.General.G7` (open for `m ≥ 4`). Then `Singularity.General.G5` gives `Singularity.General.G4`. The complete case [KK09, Theorem 1.5] is not used. -/
 theorem G4_of_G5 (h2 : ∀ p : ℕ, p.Prime → LocalUniformizationInDim.{u} p 2)
     (h3 : ∀ p : ℕ, p.Prime → LocalUniformizationInDim.{u} p 3)
     (htem : localUniformization_inseparable.{u}) (h7 : G7.{u}) (h5 : G5.{u}) : G4.{u} :=
@@ -130,7 +130,7 @@ theorem G4_of_G3_G5_G7 (h3 : G3.{u}) (h5 : G5.{u}) (h7 : G7.{u}) : G4.{u} := by
   exact G4_of_G5 (fun p _ => K.localUniformizationInDim_two p)
     (fun _ hp => K.localUniformizationInDim_three hp) K.inseparable h7 h5
 
-/-- **G4 is G5, given G3 and G7** (handbook Volume 10, Theorem 5.1.11, parts 3 and 4, in every dimension). Assume `Singularity.General.G3` (cited) and `Singularity.General.G7` (open for `m ≥ 4`). Then `Singularity.General.G4` holds if and only if `Singularity.General.G5` holds. The direction from G4 to G5 needs no hypothesis (`G5_of_G4`). -/
+/-- **G4 is G5, given G3 and G7** (the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Theorem 5.1.11 (the tower equivalence), parts 3 and 4, in every dimension). Assume `Singularity.General.G3` (cited) and `Singularity.General.G7` (open for `m ≥ 4`). Then `Singularity.General.G4` holds if and only if `Singularity.General.G5` holds. The direction from G4 to G5 needs no hypothesis (`G5_of_G4`). -/
 theorem G4_iff_G5 (h3 : G3.{u}) (h7 : G7.{u}) : G4.{u} ↔ G5.{u} :=
   ⟨G5_of_G4, fun h5 => G4_of_G3_G5_G7 h3 h5 h7⟩
 
