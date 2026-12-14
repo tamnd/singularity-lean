@@ -180,8 +180,7 @@ letter over a torus letter of the datum for `Q(T_i)`, and the torus flow of `u` 
 theorem isGaussTuple_later_T {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
     (hP : P.IsPushCore) {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {n : ℕ}
     (hD : D.IsFlatDatum G n) (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ)
-    {C₁ : Chart k κ} (hC₁ : IsMonomialChart D.field C₁) (hE : T.LettersEnter C₁)
-    (hIso : P.IsIsometricOnChartAdjoin C₁)
+    {C₁ : Chart k κ} (hC₁ : IsMonomialChart D.field C₁) (hIso : P.IsIsometricOnChartAdjoin C₁)
     (hIII : IsGaussTuple P.later.field P.later.a fun _ => 1) :
     IsGaussTuple P.later.K₀ P.later.T fun i => absVal (P.later.T i) := by
   have : CharP κ p := charP_of_injective_algebraMap (algebraMap k κ).injective p
@@ -190,7 +189,7 @@ theorem isGaussTuple_later_T {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed �
   | last => exact P.exists_isometric_isTorusFlow_u (p := p) hP hD h0 h1 hIII
   | cast j =>
     obtain ⟨t, htor⟩ := hD.torus j
-    obtain ⟨g, hg⟩ := P.exists_isCompatibleLetter (p := p) hP hD h0 h1 hC₁ hE hIso t
+    obtain ⟨g, hg⟩ := P.exists_isCompatibleLetter (p := p) hP hD h0 h1 hC₁ hIso t
     have hk : FixesGround k (D.g t) := fun c => htor.1 _ (D.K₀.algebraMap_mem c)
     exact ⟨g, hg.1, hg.isTorusFlow P hP (hg.fixesGround P hP hk) htor⟩
 
@@ -200,12 +199,11 @@ the finitely generated field `K₀′`). -/
 theorem hasLM_later {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
     (hP : P.IsPushCore) {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {n : ℕ}
     (hD : D.IsFlatDatum G n) (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ)
-    {C₁ : Chart k κ} (hC₁ : IsMonomialChart D.field C₁) (hE : T.LettersEnter C₁)
-    (hIso : P.IsIsometricOnChartAdjoin C₁)
+    {C₁ : Chart k κ} (hC₁ : IsMonomialChart D.field C₁) (hIso : P.IsIsometricOnChartAdjoin C₁)
     (hIII : IsGaussTuple P.later.field P.later.a fun _ => 1) :
     HasLM P.later.field :=
   hasLM_gaussExtension (P.hasLM_later_K₀ hP hD) (P.later_K₀_fg hP hD)
-    (P.isGaussTuple_later_T (p := p) hP hD h0 h1 hC₁ hE hIso hIII)
+    (P.isGaussTuple_later_T (p := p) hP hD h0 h1 hC₁ hIso hIII)
     fun i => pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 (P.later_T_ne_zero hP hD i))
 
 end ThetaPush

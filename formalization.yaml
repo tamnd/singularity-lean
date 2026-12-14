@@ -122427,10 +122427,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Q(K(a)) lies in Q(K)(a′), since the later tuple a′ = (a, c) starts with a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.Qf_mem_algHull_imageAdjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push point Q maps Hens(K(a)) into the algebraic hull of Q(K(a)): an element of Hens(K(a)) is separable, hence integral, over K(a), and Q carries a monic polynomial that kills it to a monic polynomial over Q(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.isGauss_u_over_conjugate
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If τ is an isometric embedding of Q(K(a)) with τ(Q x) = Q(g_t x), then |P^τ(u)| equals the Gauss norm of radius r for every polynomial P over Q(K(a)), because τ lands in the henselization of Q(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If τ is an isometric embedding of Q(K(a)) with τ(Q x) = Q(g_t x), then |P^τ(u)| equals the Gauss norm of radius r for every polynomial P over Q(K(a)), because τ lands in the algebraic hull of Q(K(a)), over which u stays Gauss. No hypothesis on the letters entering a chart ring is needed. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.IsCompatibleLetter.fixesGround
       kind: theorem
       status: proved
