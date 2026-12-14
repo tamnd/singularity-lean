@@ -17,6 +17,7 @@ import Singularity.Charts.Letter.Spec.MoveChain
 import Singularity.Charts.Letter.Spec.SmallInvIdeal
 import Singularity.Charts.Letter.Spec.Specialization
 import Singularity.Charts.Letter.Spec.UnitBallGen
+import Singularity.Charts.Letter.Spec.WordOnClasses
 import Singularity.Charts.Letter.Spec.WordWeight
 
 /-!
@@ -53,6 +54,7 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
   semi-invariant.
 * `Singularity.Charts.Letter.Spec.UnitBallGen`: finite unit-ball generators of a subfield of
   essentially finite type, and residues kept by graded-trivial automorphisms.
+* `Singularity.Charts.Letter.Spec.WordOnClasses`: the class map and the group.
 * `Singularity.Charts.Letter.Spec.WordWeight`: weights of a shape, and a move chain along a
   balanced shape fixes a semi-invariant.
 -/
