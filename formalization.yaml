@@ -663,6 +663,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (smooth zeros are separable). The value of a polynomial, seen as a power series, at a point is its evaluation at that point.'
+    - name: Singularity.Polydisc.hasValueAt_rescale_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (rescaled Jacobians and local uniqueness of zeros). The series phi(cX) has the value y at x if and only if phi has the value y at c x.'
+    - name: Singularity.Polydisc.valueAt_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (rescaled Jacobians and local uniqueness of zeros). The value of phi(cX) at x is the value of phi at c x.'
+    - name: Singularity.Polydisc.prod_const_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (rescaled Jacobians and local uniqueness of zeros). The product of c^(u_i) over the support of u is c raised to the total degree of u.'
+    - name: Singularity.Polydisc.pderiv_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (rescaled Jacobians and local uniqueness of zeros). The partial derivative of phi(cX) is c times the rescaled partial derivative of phi.'
+    - name: Singularity.Polydisc.jacobian_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (rescaled Jacobians and local uniqueness of zeros). The Jacobian of the family X -> g(cX) of j series is c^j times the rescaled Jacobian of g.'
+    - name: Singularity.Polydisc.pderiv_mem_lowIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (rescaled Jacobians and local uniqueness of zeros). A partial derivative of a series without terms below degree n + 1 has no terms below degree n.'
+    - name: Singularity.Polydisc.jacobian_sub_mem_lowIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (rescaled Jacobians and local uniqueness of zeros). Families that agree below degree n + 1 have Jacobians that agree below degree n.'
+    - name: Singularity.Polydisc.hasConstantNorm_jacobian_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (rescaled Jacobians and local uniqueness of zeros). If an integral family g has a Jacobian agreeing below degree n + 1 with a Jacobian of constant absolute value |J_0|, and 0 < |c| <= 1 with |c|^(n + 1) <= |J_0|, then the Jacobian of X -> g(cX) has constant absolute value and constant term c^j J_0.'
+    - name: Singularity.Polydisc.valuation_sub_le_of_sub_mem_lowIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (rescaled Jacobians and local uniqueness of zeros). Values of two integral series that agree below degree n, at a point of the polydisc of radius t <= 1, differ by at most t^n.'
+    - name: Singularity.Polydisc.eq_of_valueAt_eq_zero_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (rescaled Jacobians and local uniqueness of zeros). Over a spherically complete field, two zeros in the open unit polydisc of an integral family with a Jacobian of constant absolute value |J_0| whose coordinates are at distance less than |J_0| are equal.'
     - name: Singularity.Polydisc.isDomain_gaussRestricted
       kind: theorem
       status: proved

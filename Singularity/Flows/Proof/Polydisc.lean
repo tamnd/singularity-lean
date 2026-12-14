@@ -9,6 +9,7 @@ import Singularity.Flows.Proof.Polydisc.IntegralInverse
 import Singularity.Flows.Proof.Polydisc.Inverse
 import Singularity.Flows.Proof.Polydisc.LineInverse
 import Singularity.Flows.Proof.Polydisc.Reduction
+import Singularity.Flows.Proof.Polydisc.RescaleUnique
 import Singularity.Flows.Proof.Polydisc.SmoothZeroSeparable
 import Singularity.Flows.Proof.Polydisc.SubringNewton
 import Singularity.Flows.Proof.Polydisc.Subst
@@ -35,5 +36,7 @@ The integral bound for the formal inverse of item F25, `|s_u| |J|^(2|u|) ≤ |J|
 of an integral family with constant terms `0` whose linear part has determinant `J ≠ 0`, is in
 `Polydisc/IntegralInverse.lean`, and the injectivity of such a family on the polydisc `|z_i| < |J|`
 is in `Polydisc/IntegralInjective.lean`. The Jacobian criterion that a smooth zero of a polynomial
-system generates a finite separable extension is in `Polydisc/SmoothZeroSeparable.lean`.
+system generates a finite separable extension is in `Polydisc/SmoothZeroSeparable.lean`. Rescaled
+Jacobians and the local uniqueness of zeros of a family with a Jacobian of constant absolute value
+are in `Polydisc/RescaleUnique.lean`.
 -/
