@@ -103218,6 +103218,30 @@ status:
       kind: definition
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.0, pushed-action clauses, Singularity/Charts/Letter/PushClauses.lean). On the small zero locus of the twist system in the closed unit polydisc, acting by the first block on the move of the inclusion of K is near the move of the inclusion acted on by the second block. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isGaussTuple_fieldRange_of_hasSameLeadingTerms
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, Gauss tuples along moves, Singularity/Charts/Letter/GaussFiber.lean). If the k-embedding psi2 of K has the leading terms of psi1, a Gauss tuple of radii c over psi1(K) is a Gauss tuple of radii c over psi2(K). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_eq_gaussNorm_of_hasSameLeadingTerms
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, Gauss tuples along moves, Singularity/Charts/Letter/GaussFiber.lean). A Gauss tuple of radius 1 over an isometric k-embedding P of K, in terms of the Gauss norm, is one over every k-embedding with the leading terms of P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.isIsometric_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, Gauss tuples along moves, Singularity/Charts/Letter/GaussFiber.lean). The automorphism of an isometric family keeps the absolute value in both directions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.flow_param
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, Gauss tuples along moves, Singularity/Charts/Letter/GaussFiber.lean). The automorphism of an isometric family fixes each a_i in both directions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.absVal_eval₂_eq_gaussNorm_of_moves
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, Gauss tuples along moves, Singularity/Charts/Letter/GaussFiber.lean). A Gauss tuple a of radius 1 over K is a Gauss tuple of radius 1 over every point that an isometric family over (K, a) moves some point to by a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLetterCharacterBound.absVal_le_one_of_twist_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1, Gauss tuples along moves, Singularity/Charts/Letter/GaussFiber.lean). For 1 < p and a bounded top-normalized coefficient family, every zero (s0, s1) of the twist system with |s0| at most 1 has |s1| at most 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.ExistsEquivariantFlowLetter
       kind: definition
       status: proved
