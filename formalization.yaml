@@ -122943,6 +122943,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item O3 of block B2, route R1). Overconvergent evaluation: a Henselian function f on the closed unit polydisc with |f| at most θ < |ϖ| at one Gauss point equals ϖ f'' on all isometric points of the closed polydisc, for a Henselian f'' with residue 0 in the variables scaled by any ν with |ν| close to 1, over every subring of the closed unit ball that contains a fixed finite set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HenselFun.overconvergentEvaluation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item O3 of block B2, route R1). The statement HenselFun.OverconvergentEvaluation holds: overconvergent evaluation of Henselian functions on the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HenselFun.hensExt
       kind: definition
       status: proved
