@@ -10016,6 +10016,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). Dense values hold, from exists_mem_absVal_between. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.logJacInf_le_absVal_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1 item 6, chart constant). The chart constant logJacInf L C is at most |logJac(C, C1)| for every monomial chart C1 of L that dominates C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.absVal_det_mul_submatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1 item 6, chart constant). The absolute value of the determinant of a composed logarithmic Jacobian matrix M1 (M2 reindexed by e) is the product of the absolute values of det M1 and det M2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.absVal_det_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1 item 6, chart constant). The logarithmic Jacobian of a regular local chart with respect to another chart has positive absolute value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.one_mem_logJacInf_set
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1 item 6, chart constant). For a monomial chart C, the value 1 = |logJac(C, C)| is in the set whose infimum is logJacInf L C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.logJacInf_div_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1 item 6, chart constant). If the monomial chart C1 dominates the monomial chart C, then logJacInf L C / |logJac(C, C1)| <= logJacInf L C1, by composing logarithmic Jacobians. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.logJacInf_le_logJacInf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1 item 6, chart constant). The chart constant grows along domination: logJacInf L C <= logJacInf L C1 when the monomial chart C1 dominates the monomial chart C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.logJacInf_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1 item 6, chart constant). For a full field L with local monomialization, the chart constant logJacInf L C of every monomial chart C is positive. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.exists_dominates_lt_logJacInf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1 item 6, chart constant). For a full field L with local monomialization, a monomial chart C and theta < 1, some monomial chart C2 dominates C and has theta < logJacInf L C2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.exists_dominates_adapted_lt_logJacInf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B1 item 6, chart constant). For a full field L with local monomialization, a monomial chart C, theta < 1 and a finite set of non-zero elements of L, some monomial chart C2 dominates C, adapts the set and has theta < logJacInf L C2. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
