@@ -101786,6 +101786,66 @@ status:
       kind: statement
       status: open
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, proved in a later file of the block, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean.'
+    - name: Singularity.Charts.Letter.additivePolyEval_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the coefficient list `1` has value `x` at `x`. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_eq_additiveComp_add
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an algebraically closed field of characteristic `p`, a coefficient list `f` divides on the left by a nonzero list `b`: `f` is the composite of `b` with some `q` plus a list of smaller degree than `b`. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.elementaryMatrix
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the matrix of p-polynomials of the elementary map that adds `q (z j)` to coordinate `i`. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_elementaryMatrix
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the rows of the elementary matrix evaluate to the coordinates of the elementary map. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.toAdd_additivePolyMatrixHom_elementaryMatrix
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the elementary map adds `q (z j)` at coordinate `i` of `z`. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_additivePolyMatrixHom_elementaryMatrix
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, a character `χ` after the elementary map for `i`, `j` and `q` is the character with `χ i` composed with `q` added at coordinate `j`. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additiveComp_monomial_one_left
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): composing on the left with `X ^ p ^ k` sends the coefficient `d` at `j` to `d ^ p ^ k` at `k + j`. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeff_additiveComp_monomial_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): composing on the left with `X ^ p ^ k` puts the coefficient `b n ^ p ^ k` at `k + n`. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.natDegree_additiveComp_monomial_one_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): composing on the left with `X ^ p ^ k` raises the degree by at most `k`. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_pow_frobenius
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, composing every coordinate of a character with `X ^ p ^ k` raises its values to the power `p ^ k`. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyMatrixHom_elementaryMatrix_injective
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, the elementary map for `i ≠ j` is injective. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isConnectedSubgroup_map_additivePolyMatrixHom
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an algebraically closed field of characteristic `p` and infinite rank over `L`, a matrix of p-polynomials maps connected subgroups of vectors onto connected subgroups. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.characterEval_eq_zero_of_finite
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an algebraically closed field of characteristic `p` and infinite rank over `L`, a character taking finitely many values on a connected subgroup of vectors vanishes on it. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.toAdd_eq_zero_of_additivePolyEval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): over an algebraically closed field of characteristic `p` and infinite rank over `L`, if a nonzero p-polynomial vanishes at coordinate `i` of every element of a connected subgroup, that coordinate is zero on the subgroup. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.algebraicIndependent_add_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): shifting an algebraically independent tuple by constants from the base field keeps it algebraically independent. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.genericFilter
       kind: definition
       status: proved
