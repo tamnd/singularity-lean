@@ -119559,6 +119559,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). An isometric torus flow for u over the later datum, in the form used by the Gauss property of torus flows. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.Qf_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push point Q takes quotients of elements of K to quotients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.Qf_mem_limitClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push point sends K into the closure of K(a)(s′ / u): on the affine model of the chart it is the chart tower at s′ / u, and every element of K is a quotient of model elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.isGaussTuple_split
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The Gauss tuple (u, s′, c) of the push over K(a), split as ((u, s′), c). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.isGaussTuple_c_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The tuple c is a Gauss tuple of radius 1 over K(a)(u, s′), read off the Gauss tuple (u, s′, c) of the push. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.isGaussTuple_c
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The tuple c is a Gauss tuple of radius 1 over Q(K)(u)(a), whose elements are limits from K(a)(u, s′). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.hasLM_later_K₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The later ground field K₀′ = Q(K₀) has local monomialization, as the image of K₀ under a k-embedding. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.later_K₀_fg
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The later ground field K₀′ = Q(K₀) is finitely generated over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.later_T_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The later variables (Q ∘ T, u) are nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.isGaussTuple_later_T
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If the later tuple is a Gauss tuple of radius 1 over the later field, the later variables are a Gauss tuple over K₀′ with radii their absolute values. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ThetaPush.hasLM_later
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). If the later tuple is a Gauss tuple of radius 1 over the later field, the later field of the push has local monomialization. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.outerTuple
       kind: definition
       status: proved
