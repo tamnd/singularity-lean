@@ -7596,6 +7596,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (monomials separating finitely many points). If n points of k^N are pairwise distinct, then some n monomials have a nonzero determinant of their values at the points. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsValuedClosed.valuation_algHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (embeddings over a closed subfield). Let P be spherically complete and F a closed subfield on which the absolute value is not trivial. Every embedding over F of an algebraic extension of F inside P keeps the absolute value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_basis_of_separated
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (orthogonal bases of separated separable extensions). Let P be algebraically closed and spherically complete of characteristic p, F a closed subfield and H / F finite and separable. If z_1, ..., z_N in H have |z_m| <= |pi| and two embeddings of H over F that move every z_m by less than |pi| are equal, then H has a basis over F of monomials in z that is orthogonal together with its p-th powers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsOrthonormalPBasis.adjoin_of_separated
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (orthonormal p-bases under separated separable adjunction). In the setting of exists_basis_of_separated with H = F(z), every orthonormal p-basis of F is an orthonormal p-basis of F(z). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.exists_isModelField
       kind: theorem
       status: proved
