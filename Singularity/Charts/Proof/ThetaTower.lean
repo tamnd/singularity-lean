@@ -114,10 +114,11 @@ structure HenselianFormθ (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → 
       ∃ σ : patchRing (chartHenselSubring C' a) τ (δ j) →+* Ω, IsLocalContraction σ ∧
         (∀ f : chartHenselSubring C' a, σ ⟨f, patchRing.left_le f.2⟩ = π f) ∧
         ∀ i, σ ⟨τ i, patchRing.τ_mem i⟩ = π ⟨ν₀, ν₀_mem⟩ * s i
-  /-- **The scale.** Over an isometric `π` of `H(C', a)`, which need not fix `a`, and a point `P` of `L` that agrees with `π` on `L ∩ H(C, a)`, a good patch at `s` is `Θ P s` up to `ϑ`. -/
+  /-- **The scale.** Over an isometric `π` of `H(C', a)`, which need not fix `a`, and a `k`-linear point `P` of `L` that agrees with `π` on `L ∩ H(C, a)`, a good patch at `s` is `Θ P s` up to `ϑ`. The point `P` is `k`-linear because the action fixes `k`: over a `P` that moves `k`, such as a coefficientwise Frobenius when `k ≠ F_p`, no good patch is near `Θ P s`. -/
   spec : ∀ j (π : chartHenselSubring C' a →+* Ω),
     (∀ f : chartHenselSubring C' a, absVal (π f) = absVal (f : Ω)) →
     ∀ P : L →+* Ω, (∀ (f : chartHenselSubring C a) (hf : (f : Ω) ∈ L), P ⟨f, hf⟩ = π ⟨f, le f.2⟩) →
+    (∀ c : k, P (algebraMap k L c) = algebraMap k Ω c) →
     ∀ s : Fin e → Ω, (∀ i, absVal (s i) ≤ 1) → goodθ δ ν₀_mem j π s →
     ∀ σ : patchRing (chartHenselSubring C' a) τ (δ j) →+* Ω, IsLocalContraction σ →
       (∀ f : chartHenselSubring C' a, σ ⟨f, patchRing.left_le f.2⟩ = π f) →

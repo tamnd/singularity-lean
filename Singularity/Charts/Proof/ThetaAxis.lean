@@ -442,8 +442,8 @@ theorem ChartTowerθ.isExpanding_of_notNull {p D : ℕ}
     exact (hz ⟨g, hgH⟩).trans (mul_le_mul_of_nonneg_right hθzθ zero_le)
   -- On the unit polydisc the tower is the action up to `ϑ`.
   obtain ⟨j, σ, hgood, hσ, hσπ, hστ, heq⟩ := T.eval_spec _ hπ le_rfl s₁ hs₁
-  have hspec := T.H.spec j _ (fun _ => rfl) L.val.toRingHom (fun _ _ => rfl) s₁ hs₁ hgood σ hσ
-    hσπ hστ ⟨g, hgH⟩ hgL
+  have hspec := T.H.spec j _ (fun _ => rfl) L.val.toRingHom (fun _ _ => rfl) L.val.commutes s₁ hs₁
+    hgood σ hσ hσπ hστ ⟨g, hgH⟩ hgL
   rw [← RingHom.comp_apply, ← heq] at hspec
   have hevmove : θ * absVal g <
       absVal (T.eval (chartHenselSubring T.H.C' a).subtype s₁ ⟨g, hgH⟩ - g) := by

@@ -122298,7 +122298,7 @@ status:
     - name: Singularity.Charts.HenselianFormθ
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Exact Henselian formulas of a normal action Θ: patches gen j from H(C, a) into the patch ring of δ_j over H(C′, a) at a Gauss tuple τ, with patch 0 the inclusion, good sets that cover the closed unit polydisc over local contractions, specializations on good patches, and agreement with Θ up to ϑ over isometric points; the normalizer ν₀ is a monomial of the chart C′. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Exact Henselian formulas of a normal action Θ: patches gen j from H(C, a) into the patch ring of δ_j over H(C′, a) at a Gauss tuple τ, with patch 0 the inclusion, good sets that cover the closed unit polydisc over local contractions, specializations on good patches, and agreement with Θ up to ϑ over isometric points and k-linear points P of L (the k-linear condition makes the structure satisfiable for Θ = toThetaAction when k is not F_p); the normalizer ν₀ is a monomial of the chart C′. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.HenselianFormθ.good
       kind: definition
       status: proved
@@ -122310,11 +122310,11 @@ status:
     - name: Singularity.Charts.ExactFormulasStep
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). H3 as a statement: start data and a normal action give the formulas HenselianFormθ₁ for some block constants α, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). H3 as a statement: start data and a normal action give the formulas HenselianFormθ₁ for some block constants α, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound. Before #4646, HenselianFormθ.spec did not ask P to be k-linear, which made this conclusion empty at actions of ringHomAction type (Θ = toThetaAction) on characteristic p models with k not F_p; #4646 fixed that.'
     - name: Singularity.Charts.DominatingChartExtension
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). The dominating chart extension as a statement: from HenselianFormθ₁ there is ρ₀ < 1 such that every ν in L with ρ₀ < |ν| < 1 is the normalizer of exact formulas of radius below 1 on the same chart with as many patches. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). The dominating chart extension as a statement: from HenselianFormθ₁ there is ρ₀ < 1 such that every ν in L with ρ₀ < |ν| < 1 is the normalizer of exact formulas of radius below 1 on the same chart with as many patches. Axioms: propext, Classical.choice, Quot.sound. Before #4646, HenselianFormθ.spec did not ask P to be k-linear, so this statement was vacuous at actions of ringHomAction type (Θ = toThetaAction) on characteristic p models with k not F_p, where no HenselianFormθ₁ existed; #4646 fixed that.'
     - name: Singularity.Charts.ChartTowerθ
       kind: definition
       status: proved
@@ -122326,7 +122326,7 @@ status:
     - name: Singularity.Charts.ChartTowerStep
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Θ3 as a statement: start data and a normal action give, for some block constants α, a chart tower on (a, α) of radius ρ with ρ r(F) < 1, when the allowed flows are isometric. Deprecated, superseded by Singularity.Charts.Bridge.NormalTowerStep. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii b, route Θ). Θ3 as a statement: start data and a normal action give, for some block constants α, a chart tower on (a, α) of radius ρ with ρ r(F) < 1, when the allowed flows are isometric. Deprecated, superseded by Singularity.Charts.Bridge.NormalTowerStep. Axioms: propext, Classical.choice, Quot.sound. Before #4646, HenselianFormθ.spec did not ask P to be k-linear, which made this conclusion empty at actions of ringHomAction type (Θ = toThetaAction) on characteristic p models with k not F_p; #4646 fixed that.'
     - name: Singularity.Charts.hensRing
       kind: definition
       status: proved
@@ -122354,11 +122354,11 @@ status:
     - name: Singularity.Charts.ThetaPushStep
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii c). Θ4 as a statement: every chart tower of start data with T.ρ r(F) < 1 gives a push, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii c). Θ4 as a statement: every chart tower of start data with T.ρ r(F) < 1 gives a push, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound. Before #4646, HenselianFormθ.spec did not ask P to be k-linear, so this statement was vacuous at toThetaAction on characteristic p models with k not F_p; since #4646 it is a real claim there.'
     - name: Singularity.Charts.StartFamilyBallMoves
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii c). Θ6 as a statement: on every finite set of non-zero elements of the chart ring of the start flow there are 1 < ρ_S ≤ T.ρ and ϑ_S < 1 such that the chart tower along its first coordinate at σ is the realization of the start flow at σ u₀ up to ϑ_S, for |σ| ≤ ρ_S. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii c). Θ6 as a statement: on every finite set of non-zero elements of the chart ring of the start flow there are 1 < ρ_S ≤ T.ρ and ϑ_S < 1 such that the chart tower along its first coordinate at σ is the realization of the start flow at σ u₀ up to ϑ_S, for |σ| ≤ ρ_S. Axioms: propext, Classical.choice, Quot.sound. Before #4646, HenselianFormθ.spec did not ask P to be k-linear, so this statement was vacuous at toThetaAction on characteristic p models with k not F_p; since #4646 it is a real claim there.'
     - name: Singularity.Charts.adjoinTuple_le_hensRing
       kind: theorem
       status: proved
@@ -122730,7 +122730,7 @@ status:
     - name: Singularity.Charts.OuterExtension
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). H2′ as a statement: from HenselianFormθ₁ there is ρ₀ < 1 such that for every ν in L with ρ₀ < |ν| < 1 and every b in L with |b| ≤ |ν| there is an outer tower with normalizer ν and b / ν in its base. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ3 H2′, route Θ). H2′ as a statement: from HenselianFormθ₁ there is ρ₀ < 1 such that for every ν in L with ρ₀ < |ν| < 1 and every b in L with |b| ≤ |ν| there is an outer tower with normalizer ν and b / ν in its base. Axioms: propext, Classical.choice, Quot.sound. Before #4646, HenselianFormθ.spec did not ask P to be k-linear, so this statement was vacuous at actions of ringHomAction type (Θ = toThetaAction) on characteristic p models with k not F_p, where no HenselianFormθ₁ existed; #4646 fixed that.'
     - name: Singularity.Charts.IsGaussTuple.absVal_mul_prod
       kind: theorem
       status: proved
@@ -125018,7 +125018,7 @@ status:
     - name: Singularity.Charts.Bridge.NormalTowerStep
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, route R1, pin 2). Θ2 and Θ3 as one statement: start data give pushed-action data over the flows of the start datum and a tower record with the same action, built from the start data alone; its action on ring homs is a normal action, and some chart tower for it with rho r(F) < 1, power series and Laurent expansions, the bottom chart of the record and radius at most its radius agrees exactly over the inclusion with the first lift of the action, while an evaluation of H(C2, a) agrees exactly with the second lift. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, route R1, pin 2). Θ2 and Θ3 as one statement: start data give pushed-action data over the flows of the start datum and a tower record with the same action, built from the start data alone; its action on ring homs is a normal action, and some chart tower for it with rho r(F) < 1, power series and Laurent expansions, the bottom chart of the record and radius at most its radius agrees exactly over the inclusion with the first lift of the action, while an evaluation of H(C2, a) agrees exactly with the second lift. Axioms: propext, Classical.choice, Quot.sound. Before #4646, HenselianFormθ.spec did not ask P to be k-linear, which made this statement false on characteristic p models with k not F_p; #4646 fixed that.'
     - name: Singularity.Charts.exists_radius_avoid
       kind: theorem
       status: proved
