@@ -9,7 +9,7 @@ import Singularity.General.G2Reductions.QuasiOrdinary
 /-!
 # G2. Reductions
 
-This module collects the Lean files of target G2 of the target tree, the reductions of resolution in every dimension. The text is in Volume 10, Chapter 2 of the handbook.
+This module collects the Lean files of target G2 of the target tree, the reductions of resolution in every dimension. The text is in the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 2 (Reductions).
 
 ## Files
 

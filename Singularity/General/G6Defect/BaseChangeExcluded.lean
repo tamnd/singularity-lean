@@ -32,7 +32,7 @@ The proved results.
 * `exists_isPerfectionLevel`: in a field of characteristic `p` each level `E^{1/p^j}` exists.
 
 * Target: G6 (note 50, Theorem 4.1, Corollary 5.1 and Section 7).
-* Handbook: Volume 10, Chapter 6 (Theorem 6.6.10, Corollary 6.6.12, Remark 6.6.14, Problem 6.6.17 and Definition 6.7.4).
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 6, Defect (Theorem 6.6.10, Corollary 6.6.12, Remark 6.6.14, Problem 6.6.17 and Definition 6.7.4).
 * Status: `BaseChangeTestCaseAllData` and `BaseChangeTestCaseAllDataGenerators` are proved on paper (note 50, checked in 50a). They are not proved in Lean. The forms (A), (B) and (0) of G6.1(c'') stay open for a prime `p` and `m ≥ 3`. The lemma on steps of note 50 (Lemma 2.1 and Corollary 2.2) is not in Lean, because the degree theory of handbook Lemma 6.1.2 and Theorem 6.3.2 is not in Lean. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 50 and the referee report 50a; tracking issue #1237; issue #1387.
 -/
@@ -571,7 +571,7 @@ end EveryJ
 3. `(E', w)` is a step of `F`, the level `J - 1` is dependent of degree `p` (letter `D`), and for `i ≤ J - 2` the level `i` has degree `p^e` with `2 ≤ e ≤ J - i` (letter `H`). So the perfection word begins with `H^{J-1} D`.
 4. `w` is not in the completion of `E'`, and `w` is not a limit of a pseudo Cauchy sequence in `E'` of transcendental type. So `(E', w)` is not a witness of `D_3`.
 
-For `J = 1` it gives `BaseChangeTestCase` (`baseChangeTestCase_of_allData`); the two are equivalent there, not literally the same (note 50, Section 7.1). It is weaker than Theorem 4.1: it has no explicit `c_J` and no monotonicity of the degrees. The conjuncts (3) use the identification of the Lean degree with the degree of handbook Lemma 6.1.2, as `BaseChangeTestCase` does. It is proved on paper (note 50, Theorem 4.1, checked in 50a; handbook Volume 10, Chapter 6). It is not proved in Lean. -/
+For `J = 1` it gives `BaseChangeTestCase` (`baseChangeTestCase_of_allData`); the two are equivalent there, not literally the same (note 50, Section 7.1). It is weaker than Theorem 4.1: it has no explicit `c_J` and no monotonicity of the degrees. The conjuncts (3) use the identification of the Lean degree with the degree of handbook Lemma 6.1.2, as `BaseChangeTestCase` does. It is proved on paper (note 50, Theorem 4.1, checked in 50a; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 6 (Defect)). It is not proved in Lean. -/
 def BaseChangeTestCaseAllData (p : ℕ) : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] (γ g b : ℕ → ℝ) (gInf β M : ℝ)
     (η s ζ ψ : HahnSeries ℝ k) (J : ℕ),
@@ -602,7 +602,7 @@ def BaseChangeTestCaseAllData (p : ℕ) : Prop :=
           IsPseudoLimit (hahnValuationSubring k) c (η ^ p) →
             ¬ IsOfTranscendentalType (hahnValuationSubring k) (testBase s ζ ψ) c)
 
-/-- **Corollary 5.1 of note 50, all generators over `k(u, v, t)` for all admissible data.** In the setting of `BaseChangeTestCaseAllData`, let `w' ∈ F` with `F = E'(w')`. Then `(E', w')` is a step of `F`; for `J = 1` it has the letter `D` at level `0`, and for `J ≥ 2` the level `0` has degree `p^e` with `2 ≤ e ≤ J` (letter `H`); `w'` is not in the completion of `E'`, and `w'` is not a limit of a pseudo Cauchy sequence in `E'` of transcendental type. This is the corrected form of `BaseChangeTestCaseGenerators` of note 50, Section 7.2. It covers only generators (44a, Section 4, Fix 5). For `J = 1` it gives `BaseChangeTestCaseGenerators` (`baseChangeTestCaseGenerators_of_allData`). It is proved on paper (note 50, Corollary 5.1, checked in 50a; handbook Volume 10, Chapter 6). It is not proved in Lean. -/
+/-- **Corollary 5.1 of note 50, all generators over `k(u, v, t)` for all admissible data.** In the setting of `BaseChangeTestCaseAllData`, let `w' ∈ F` with `F = E'(w')`. Then `(E', w')` is a step of `F`; for `J = 1` it has the letter `D` at level `0`, and for `J ≥ 2` the level `0` has degree `p^e` with `2 ≤ e ≤ J` (letter `H`); `w'` is not in the completion of `E'`, and `w'` is not a limit of a pseudo Cauchy sequence in `E'` of transcendental type. This is the corrected form of `BaseChangeTestCaseGenerators` of note 50, Section 7.2. It covers only generators (44a, Section 4, Fix 5). For `J = 1` it gives `BaseChangeTestCaseGenerators` (`baseChangeTestCaseGenerators_of_allData`). It is proved on paper (note 50, Corollary 5.1, checked in 50a; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 6 (Defect)). It is not proved in Lean. -/
 def BaseChangeTestCaseAllDataGenerators (p : ℕ) : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharP k p] (γ g b : ℕ → ℝ) (gInf β M : ℝ)
     (η s ζ ψ : HahnSeries ℝ k) (J : ℕ),
@@ -656,7 +656,7 @@ theorem exists_lt_addVal_of_allData_excluded {p : ℕ} (h : BaseChangeTestCaseAl
 
 section Forms
 
-/-- **G6.1(c''), form (0) with `F' = F`** (note 50, Section 7.3; handbook Volume 10, Proposition 6.7.5(2)). Let `3 ≤ m`, and let `(E, t)` be a step of degree `p` of a pair `F` of `K3_m`. Then `F` itself has a step `(E', t')` with the letter `X` or `C` at level `0`. For `m = 4` this says that `F` is in `D_3` (`DThreeIffStepLetterXC`). It gives the forms (A), (B) and (0). It is open. -/
+/-- **G6.1(c''), form (0) with `F' = F`** (note 50, Section 7.3; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Proposition 6.7.5(2) (the forms compared)). Let `3 ≤ m`, and let `(E, t)` be a step of degree `p` of a pair `F` of `K3_m`. Then `F` itself has a step `(E', t')` with the letter `X` or `C` at level `0`. For `m = 4` this says that `F` is in `D_3` (`DThreeIffStepLetterXC`). It gives the forms (A), (B) and (0). It is open. -/
 def CDoublePrimeZeroSameField (p m : ℕ) : Prop :=
   ∀ (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed k] [CharP k p] [IsAlgClosed Ω]
     (W : ValuationSubring Ω) (F E : IntermediateField k Ω) (t : Ω),

@@ -18,7 +18,7 @@ This file formalizes note 53, Section 5: Lemma 5.1 and Proposition 5.2, the shar
 **The curve.** A curve `C` with ring `O_C = B` is a ring map `φ : A →+* B`. The curve is invariant and the field restricts to `g δ` on `C` (`RestrictsTo D φ δ g`) if `φ (D f) = g * δ (φ f)` for all `f`. In the note `δ = ∂_x` and `D_C = g ∂_x`.
 
 * Target: G5.2 (sub-target of G5).
-* Handbook: Volume 10, Section 5.10.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Section 5.10 (points with no flag).
 * Status: proved. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 53, Section 5 (Lemma 5.1, Proposition 5.2 and Remark (1)); note 51, Lemma 2.5 and Corollary 2.6; issue G5.2-12, #1426; tracking issue #1236.
 

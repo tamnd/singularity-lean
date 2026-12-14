@@ -17,7 +17,7 @@ field of characteristic `0` this holds by `Singularity.Algebra.isGRing_of_finite
 every finitely generated algebra over a field of characteristic `0` is excellent, with no
 hypothesis. The same holds for a finitely generated algebra over a finitely generated algebra over
 such a field, and for a localization of a finitely generated algebra over such a field
-(Theorem 5.2.8 of Volume 10, part 1).
+(Volume 10, Definition 1.1.2 and Theorem 1.1.6, Step 5).
 
 ## Main results
 

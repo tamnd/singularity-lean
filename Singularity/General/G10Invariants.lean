@@ -16,7 +16,7 @@ This is the root file of the folder `Singularity/General/G10Invariants`, the Lea
 * `Singularity.General.G10Invariants.LogJac`: Theorem A of note 39 on one chart of the blowup of a coordinate center, `Singularity.General.LogJac.theta_chart_eq`, and its two bounds; `Singularity.General.LogJac.theta_chart_ge` is the chart form of G10.3.
 
 * Target: G10.
-* Handbook: Volume 10, Chapter 10.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 10 (Invariants).
 * Status: statements, open for each `n ≥ 4`; Moh's bound (G10.8) proved; G10.3 proved on the charts of a coordinate center.
 * Source: the target tree, Section 11 (G10); tracking issue #1241.
 -/

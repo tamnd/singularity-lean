@@ -24,7 +24,7 @@ This is the root file of the folder `Singularity/General/G6Defect`, the Lean wor
 * `Singularity.General.G6Defect.BaseChangeExcluded`: Theorem 4.1 and Corollary 5.1 of note 50 (the base `k(u, v, t)` for all admissible data, with the excluded case `(p + 1) g_1 = p g_2`) as statements, which give Theorem 3.1 and Corollary 3.2 of note 44 for `J = 1`; the arithmetic of note 50 (the first block `J`, `a_J`, `V_J`, `N_J`, Proposition 5.3 for `g`); and the helpers of note 50, Section 7.3, for the forms of G6.1(c'').
 
 * Target: G6.
-* Handbook: Volume 10, Chapter 6.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 6 (Defect).
 * Status: statements. G6.2, G6.3, G6.4 and Gap 2 are open. G6.1(c) and Gap 1 are false in general (note 38, Theorems 2.1 and 3.4); they are recorded, not targets. The forms (A), (B) and (0) of G6.1(c'') are open for a prime `p` and hold vacuously for a non-prime `p`. The Taylor isometry of note 44 is proved.
 * Source: the target tree, Section 7 (G6); note 33; note 44; note 50; tracking issue #1237.
 -/

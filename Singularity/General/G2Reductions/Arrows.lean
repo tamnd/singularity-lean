@@ -13,7 +13,7 @@ import Singularity.Valuation.T6RankReduction
 This file proves the statement `Singularity.General.G2` of `Singularity/General/Targets.lean`: the conjunction of the arrows G2.1, G2.2, two arrows of G2.3, and G2.6. Each arrow is proved in another file. This file collects them.
 
 * Target: G2.
-* Handbook: Volume 10, Chapter 2.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 2 (Reductions).
 * Status: proved. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 20 of the target tree, G2; tracking issue #1233.
 

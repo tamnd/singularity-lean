@@ -11,7 +11,7 @@ import Mathlib.LinearAlgebra.Dimension.Free
 This file is issue G9-2 (#1352) of milestone "G9. Descent and alterations". It proves the finite part of note 41, Proposition 1.12. Let `P = (𝔽_{p^2}, +) ≅ (ℤ/p)^2` act on `𝔸^3` as in Example 1.13, and let `ζ` generate `𝔽_{p^2}^*`. The automorphism `φ` of Example 1.13 fixes the origin and acts on the stabilizer `P` by multiplication by `ζ`. So the fibre at the origin of a rule `𝒩` that is compatible with automorphisms is a `ζ`-stable subgroup of `𝔽_{p^2}`. This file proves that such a subgroup is `0` or `𝔽_{p^2}`. So the fibre is `1` or `P`, and no canonical step of order `p` exists at the origin.
 
 * Target: G9.6 (the wild quotient statement FWQ), note 41, Section 1.5.
-* Handbook: Volume 10, Section 9.1, Proposition 9.1.17 (this is Proposition 1.12 of note 41) and Example 9.1.16 (this is Example 1.13 of note 41).
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Section 9.1 (the wild-tame splitting), Proposition 9.1.17 (this is Proposition 1.12 of note 41) and Example 9.1.16 (this is Example 1.13 of note 41).
 * Status: proved.
 * Source: note 41 of the target tree, Proposition 1.12, Example 1.13 and Section 6.4, item 2; tracking issue #1240.
 

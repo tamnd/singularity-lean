@@ -27,7 +27,7 @@ The proved results.
 * `cDoublePrimeB_of_A` and `cDoublePrimeB_of_zero`: the form (A) implies the form (B), and the form (0) implies the form (B).
 
 * Target: G6 (note 44, Sections 3, 4 and 5).
-* Handbook: Volume 9, Definition 14.9.3; Volume 10, Chapter 6 and Remark 6.4.5.
+* Handbook: Volume 9, Definition 14.9.3; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 6 (Defect) and Remark 6.4.5.
 * Status: statements. Theorem 3.1, Corollary 3.2, Proposition 4.1 and Theorem 4.2 are proved on paper (note 44, checked in 44a), with cited results for Proposition 4.1 (handbook Lemma 14.9.4(2)) and Theorem 4.2 (note 33, Theorem C). They are not proved in Lean. The forms (A), (B) and (0) of G6.1(c'') are open for each `m ≥ 3`. Fact (F5) and the two implications between the forms are proved here. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 44 and the referee report 44a; tracking issue #1237; issue #1364.
 
@@ -248,7 +248,7 @@ def ReductionThroughChangedBase (p : ℕ) : Prop :=
       ∀ i, 1 ≤ i → i ≤ j → IsStep W (M i) E' (t' ^ (p ^ i)) ∧
         M (i - 1) = M i ⊔ IntermediateField.adjoin k {t' ^ (p ^ (i - 1))}
 
-/-- **G6.1(c''), form (A)** (note 44, Definition 5.1; handbook Volume 10, Remark 6.4.5). Let `3 ≤ m`, and let `(E, t)` be a step of degree `p` of a pair `F` of `K3_m`. Then `F` itself has a step `(E', t')` whose perfection word contains `I`, `X` or `C`: some level `E'_j = E'^{1/p^j}` is independent of degree `p` (letter `I`), of transcendental type (letter `X`), or has `t'` in its completion (letter `C`). It is open. -/
+/-- **G6.1(c''), form (A)** (note 44, Definition 5.1; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Remark 6.4.5 (what replaces part (c) of target G6.1)). Let `3 ≤ m`, and let `(E, t)` be a step of degree `p` of a pair `F` of `K3_m`. Then `F` itself has a step `(E', t')` whose perfection word contains `I`, `X` or `C`: some level `E'_j = E'^{1/p^j}` is independent of degree `p` (letter `I`), of transcendental type (letter `X`), or has `t'` in its completion (letter `C`). It is open. -/
 def CDoublePrimeA (p m : ℕ) : Prop :=
   ∀ (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed k] [CharP k p] [IsAlgClosed Ω]
     (W : ValuationSubring Ω) (F E : IntermediateField k Ω) (t : Ω),

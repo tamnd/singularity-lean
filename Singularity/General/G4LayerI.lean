@@ -12,7 +12,7 @@ import Singularity.General.G4LayerI.PartCount
 This is the root file of the folder `Singularity/General/G4LayerI`, the Lean work on target G4 (Layer I: local uniformization over the algebraically closed fields in every dimension, with the cells and their parts). The statement `Singularity.General.G4` is in `Singularity/General/Targets.lean`.
 
 * Target: G4.
-* Handbook: Volume 10, Chapter 4.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 4 (Layer I).
 * Status: G4 is open for each `m ≥ 4`.
 * Source: the target tree, tracking issue #1235.
 

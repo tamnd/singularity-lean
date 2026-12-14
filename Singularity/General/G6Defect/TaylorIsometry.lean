@@ -25,7 +25,7 @@ Let `v` be a valuation of an algebraically closed field `Ω`, let `K` be a field
 The proof factors `f` over `Ω` into linear factors `X - b`. Each root `b` is algebraic over `K`, so `v(τ) < a < v(η - b)`, and `v((η + τ - b) - (η - b)) < v(η - b)`. The product of the factors gives the bound for `f`. For the Hasse derivative, the coefficient of `X ^ n` in `Π (X + (η - b))` is an elementary symmetric function of the `η - b`, and each of its terms omits `n` factors of value larger than `a`.
 
 * Target: G6 (note 44, Section 2).
-* Handbook: Volume 10, Chapter 6.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 6 (Defect).
 * Status: proved. The hypothesis `[IsAlgClosed Ω]` is necessary: 44a, Section 8.3 gives a counterexample without it (`Ω = ℚ(η) ⊆ ℚ(√2)((y))`, `η = √2 + y`, `f = X ^ 2 - 2`). In note 44, `Ω` is an algebraic closure of `k((x^Γ))`. The Hasse derivative bound and the Taylor formula are proved for polynomials; the case of a rational function `y` with the series of Lemma 2.2(2) is not formalized. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 44, Lemma 2.2, and the referee report 44a, Section 2 and Section 8.3; tracking issue #1237; issue #1363.
 -/

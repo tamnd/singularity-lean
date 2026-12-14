@@ -11,7 +11,7 @@ import Singularity.Scheme.Projective
 handbook uses: `IsProjOver g` for `g : X ⟶ Spec R`, and `IsLocallyProjective f` for `f : X ⟶ Y`,
 which asks `IsProjOver` over every affine open set of `Y`. This file proves the formal properties
 of these notions that the book uses without comment, for Theorem 24.3.1, Corollary 25.1.2 and
-Theorem 6.5.4 of Volume 10.
+Corollary 6.5.4 of Volume 10.
 
 The key fact is the base change of `Proj`: `Proj A ×_{Spec R} Spec S = Proj (S ⊗[R] A)`
 (`isPullback_projToSpec` in `Singularity/Scheme/ProjBaseChange.lean`). If `A` is generated over

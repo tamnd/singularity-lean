@@ -19,7 +19,7 @@ This file formalizes note 51, Lemma 1.1, and the trace analogue of note 51, Sect
 **Corollary 2.6.** The setting is the formal setting of `TraceLemma.lean`: `k[[z₁, z₂, z₃, w]]` is `MvPowerSeries (Fin 4) k`, `z₁, z₂, z₃, w` are `X 0, X 1, X 2, X 3`, and the field is given by `F i = D(X i)`. A `(3,1)` flag (note 51, Definition 1.2) is `D(z₁) = a₁₁ z₁ + a₁₂ z₂ + a₁₃ z₃`, `D(z₂) = a₂₂ z₂ + a₂₃ z₃`, `D(z₃) = a₃₃ z₃`, `D(w) = b w` with `a₁₂(0) = a₂₃(0) = 1` (`IsFlagThreeOne`). Here `b` is `a 3 3`, so `flagPsi a i`, `flagOrder a`, `flagCoeff a i` and `traceLeading a` of `TraceLemma.lean` are `ψ_v(x, 0)`, `K`, `c_v` and `(K + 1) c₁ + c₂ + c₃ + c_w` along the head curve `C = V(z₂, z₃, w)`, the `z₁` axis. If `J ⊆ (x ^ K)` and `c ≠ 0` as in note 51, Theorem 2.4, then `K` is the order `flagOrder a` of the restrictions to `C`, and `c_v` is `flagCoeff a v`.
 
 * Target: G5.2 (sub-target of G5).
-* Handbook: Volume 10, Section 5.9.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Section 5.9 (the class B points).
 * Status: proved, except Lemma 2.5 (see below). The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 51, Lemma 1.1, Definition 1.2, Theorem 2.4, Lemma 2.5 and Corollary 2.6; referee report 51a; note 47, Lemma 6.1; tracking issue #1236.
 

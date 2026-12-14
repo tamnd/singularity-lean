@@ -19,7 +19,7 @@ Let `k` be a field and let `R = k[x_1, ..., x_n]`. The finset `E` gives the boun
 The proof of `theta_chart_eq` uses only the chain rule in the chart, through the transformation law `Singularity.map_centerChart_logJacobianCenter_le` and `Singularity.span_mul_logJacobian_centerChart_le` of `Singularity/Invariant/LogJacobianCenter.lean` with zero translations. With zero translations the unit `u` of that law is `1`, so the two inclusions give an equality. The proof uses no hypothesis on the characteristic of `k` and no hypothesis on `f`, as note 39 and the referee report 39a, Section 1.5, say.
 
 * Target: G10.3 (chart form), issue #1317 (G10-22).
-* Handbook: Volume 7, Section 3.4; Volume 10, Chapter 10.
+* Handbook: Volume 7, Section 3.4; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 10 (Invariants).
 * Status: proved on each chart of the blowup of a coordinate center of `k[x_1, ..., x_n]`.
 * Source: note 39, Sections 1, 2 and 6.6; referee report 39a, Sections 1 and 4; tracking issue #1241.
 

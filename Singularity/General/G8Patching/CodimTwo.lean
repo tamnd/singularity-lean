@@ -11,7 +11,7 @@ import Singularity.Scheme.PatchingChains
 This file is part (a) of issue G8-5 (#1287) of milestone "G8. Patching". It proves the algebraic part of the codimension 2 lemma (note 31, Lemma 3.5, Steps 1, 2 and 4; handbook Lemma 3.24.11 in each dimension). Let `R` be a two-dimensional regular local ring with fraction field `F`, let `I` be an ideal of `R`, and let `S` be a two-dimensional regular local ring that is a local ring of the normalized blowup of `I`. A sequence of point blowups whose centers lie in the locus where `I` is not invertible, and whose centers stay dominated by one local ring `W` that dominates `S`, follows the chain of quadratic transforms from `R` to `S` of Abhyankar's theorem. When `I` becomes invertible, the sequence is at `S`.
 
 * Target: G8.2 (`Princ^w(p, n)` and `(A^w)_n` give `Fund_n`), the codimension 2 part.
-* Handbook: Volume 9, Lemma 3.24.11; Volume 10, Chapter 8.
+* Handbook: Volume 9, Lemma 3.24.11; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 8 (Patching).
 * Status: proved: the algebraic layer (part (a) of the issue) and the first part of note 31, Corollary 3.6, in topological form (part (c)). The base change (part (b)) is not in this file.
 * Source: note 31 (G8 patching), Lemma 3.5 and Section 5.1, item 5; tracking issue #1239.
 

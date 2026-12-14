@@ -19,7 +19,7 @@ This file proves Lemma 3.2 and Theorem A(2) of note 33 from a valuation retracti
 * `isDependent_iff_of_coprime_degree`: Theorem A(2), given Lemma 3.1, the henselian property of `K^{1/p}` and `p ∤ [K'^{1/p} : K^{1/p}]`.
 
 * Target: G6 (note 33, Section 3).
-* Handbook: Volume 10, Chapter 6.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 6 (Defect).
 * Status: the abstract forms are proved. Lemma 3.1 (`NormalizedTraceValuationLe`) and the full Theorem A (`PrimeToPKeepsKind`) are stated in `Singularity.General.G6Defect.Statements` and not proved in Lean. On paper `K^{1/p}` is henselian and `[K'^{1/p} : K^{1/p}] = [K' : K]` (note 33, proof of Theorem A(2)). The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 33, Section 3; tracking issue #1237; issue #1299.
 -/

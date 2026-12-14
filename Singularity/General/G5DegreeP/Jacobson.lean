@@ -15,7 +15,7 @@ import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 This file proves the named hypothesis `JacobsonDegreeP p` of `Singularity/General/G5DegreeP/Statements.lean` for every `p` (issue #1271, G5.2-1b). Let `p` be a prime, let `k` be a field of characteristic `p`, and let `M'` be an intermediate field of `M/k` with `M ^ p ⊆ M'` and `[M : M'] = p`. Then there is a `p`-closed `k`-derivation `D ≠ 0` of `M` with kernel `M'`. With it, the arrow G5.2 to G5.1 needs only the two hypotheses `SmoothQuotientInDim` and `MultiplicativeQuotientInDim` (`insDesc_of_valFol_of_quotients`).
 
 * Target: G5.1, G5.2.
-* Handbook: Volume 10, Chapter 5.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 5 (The degree p step).
 * Status: proved. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 02, Section 7.2; issue #1271 (G5.2-1b); tracking issue #1236.
 

@@ -13,7 +13,7 @@ import Singularity.Valuation.DefectOneFinitelyGenerated
 This file proves the parts of sub-target G2.3 of the target tree that are true: note 08, Proposition 4.2.1, and the corrected form of Corollary 4.2.2. Local uniformization on a cell `(r, s)` follows from the theorem of Temkin (the field `inseparable` of `Singularity.General.KnownInputs`, G3.6) and the ascent along one `p`-th root on the same cell, in the form with a regular center. With the theorem of Temkin, the two are equivalent.
 
 * Target: G2.3.
-* Handbook: Volume 10, Chapter 2 and Section 5.1 (Theorem 5.1.11, Remark 5.1.13); Volume 9, Section 2.8; the textbook, Section 11.1 (Remark 11.1.9).
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 2 (Reductions) and Section 5.1, the tower equivalence (Theorem 5.1.11, Remark 5.1.13); Volume 9, Section 2.8; the textbook, Section 11.1 (Remark 11.1.9).
 * Status: proved, with the theorem of Temkin as a hypothesis. The form of Corollary 4.2.2 of note 08 with the ascent in the form with local uniformization is not proved. See the section on the gap.
 * Source: note 08, Section 4.2; note 20, Sections 3 (G2.3) and 6 (G5); note 34; issue G2.3-1; tracking issues #1233 and #1236.
 
@@ -23,7 +23,7 @@ Let `k` be an algebraically closed field of characteristic `p`. A valuation subr
 
 The ascent on the cell has two forms. Both are definitions of propositions in this file, not axioms.
 
-* `PthRootAscentCell p r s` (the form with a regular center, note 02 G5, `T7^rc`, handbook Volume 10, Definition 5.1.5). Let `(K, V)` be in the cell, let `a ∈ K` not be a `p`-th power, let `L = K(z)` with `z ^ p = a`, and let `W` be a valuation subring of `L` over `V`. For each finite set `t`: if `V` has a regular center on an affine model of `K/k` that contains `t`, then `W` has a regular center on an affine model of `L/k` that contains `t`. This is `Singularity.RegularCenterPthRootStep p (r + s)` with the extra condition that `V` is in the cell `(r, s)`.
+* `PthRootAscentCell p r s` (the form with a regular center, note 02 G5, `T7^rc`, the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Definition 5.1.5 (the ascent, the descent and their weaker forms)). Let `(K, V)` be in the cell, let `a ∈ K` not be a `p`-th power, let `L = K(z)` with `z ^ p = a`, and let `W` be a valuation subring of `L` over `V`. For each finite set `t`: if `V` has a regular center on an affine model of `K/k` that contains `t`, then `W` has a regular center on an affine model of `L/k` that contains `t`. This is `Singularity.RegularCenterPthRootStep p (r + s)` with the extra condition that `V` is in the cell `(r, s)`.
 * `PthRootAscentCellLU p r s` (the form with local uniformization, note 20 G5 as written). With the same data: if `V` has local uniformization, then `W` has local uniformization.
 
 ## The paper proof
@@ -34,7 +34,7 @@ Step 2 (`lu_transport_frobenius`). Let `k` be perfect of exponential characteris
 
 Step 3 (note 08, Proposition 4.2.1, `lu_of_lu_purelyInseparable_of_ascentLU`). Let `(F, V)` be in the cell, let `L/F` be finite and purely inseparable, and let `W` be the valuation subring of `L` over `V`. Assume that `W` has local uniformization. Let `q = p ^ N` be the exponent of `L/F`, so `y ^ q ∈ F` for each `y ∈ L`. Let `K₀ ⊆ F` be the image of `y ↦ y ^ q`. By Step 2, applied to the isomorphism `L ≅ K₀`, the restriction `V ∩ K₀` has local uniformization. The extension `F/K₀` is finite and purely inseparable, so it is a tower `K₀ = E₀ ⊆ E₁ ⊆ ... ⊆ E_t = F` of steps `E_{j+1} = E_j(c_j ^ (1/p))` with `c_j ∉ E_j ^ p` (`Singularity.exists_purelyInseparable_tower_from`). Each `F/E_j` is finite, so by Step 1 each `(E_j, V ∩ E_j)` is in the cell of `(F, V)`. If the ascent in the form with local uniformization holds on the cell, then an induction on `j` gives local uniformization of `V`. This step was checked as written in note 08 and is correct.
 
-Step 4 (the theorem of Temkin, the gap and the fix). Corollary 4.2.2 of note 08 says that the theorem of Temkin and the ascent on the cell give local uniformization on the cell, by Step 3. The theorem of Temkin (`Singularity.localUniformization_inseparable`, [Tem13, Theorem 1.3.2]) gives, for each finite set `s ⊆ V`, a finite purely inseparable extension `L_s` and a regular center of `W_s` on one affine model of `L_s` that contains `s`. The field `L_s` depends on `s`, and `W_s` gets one regular center, not local uniformization. So the hypothesis of Step 3 does not hold. Step 3 for `K' = L_s` would need local uniformization of `(L_s, W_s)`, which is in the same cell as `(F, V)` by Step 1, so that argument is circular. The Frobenius descent of the one regular center gives one regular center of `V ∩ K₀` that contains `s ^ q`, not local uniformization of `V ∩ K₀`. The ascent in the form with local uniformization needs local uniformization at the bottom of the tower, so it cannot start. This is the gap. Remark 11.1.9 of the textbook records the same gap for Target T7, and the handbook records it in Volume 10, Remark 5.1.13.
+Step 4 (the theorem of Temkin, the gap and the fix). Corollary 4.2.2 of note 08 says that the theorem of Temkin and the ascent on the cell give local uniformization on the cell, by Step 3. The theorem of Temkin (`Singularity.localUniformization_inseparable`, [Tem13, Theorem 1.3.2]) gives, for each finite set `s ⊆ V`, a finite purely inseparable extension `L_s` and a regular center of `W_s` on one affine model of `L_s` that contains `s`. The field `L_s` depends on `s`, and `W_s` gets one regular center, not local uniformization. So the hypothesis of Step 3 does not hold. Step 3 for `K' = L_s` would need local uniformization of `(L_s, W_s)`, which is in the same cell as `(F, V)` by Step 1, so that argument is circular. The Frobenius descent of the one regular center gives one regular center of `V ∩ K₀` that contains `s ^ q`, not local uniformization of `V ∩ K₀`. The ascent in the form with local uniformization needs local uniformization at the bottom of the tower, so it cannot start. This is the gap. Remark 11.1.9 of the textbook records the same gap for Target T7, and the handbook records it in the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Remark 5.1.13 (the statements of the plan).
 
 The fix is the ascent in the form with a regular center, with the finite set fixed through the tower (`lu_cell_of_inseparableLU_of_ascent`). Let `s ⊆ V` be finite. The theorem of Temkin and the Frobenius descent give `q = p ^ N`, a field `K₀ ⊆ F` with `F ^ q ⊆ K₀`, and a regular center of `V ∩ K₀` that contains `s ^ q` (`Singularity.IsInT7Class.exists_pthRoot_tower`). Each field `E_j` of the tower from `K₀` to `F` is in the cell, by Step 1. The ascent with a regular center moves the regular center up one step at a time, with the same finite set, to a regular center of `V` on an affine model `A` of `F/k` that contains `s ^ q` (`hasRegularCenter_of_pthRootAscentCell`). The local ring `T_A` of `A` at the center is regular, so it is integrally closed. It contains `x ^ q` for `x ∈ s`, so it contains `x`. So the model `k[A, s]` has the same local ring at the center, and it contains `s` (`Singularity.HasRegularCenter.union_of_pow_mem`). This gives local uniformization on the cell.
 
@@ -66,7 +66,7 @@ Step 5 (the converse, `pthRootAscentCell_of_lu_cell`). Assume local uniformizati
 ## References
 
 * Note 08, Section 4.2 (Proposition 4.2.1, Corollary 4.2.2).
-* The handbook, Volume 10, Section 5.1 (Theorem 5.1.11, Proposition 5.1.12, Remark 5.1.13), and Volume 9, Section 2.8.
+* The archived Volume 10 (handbook tag archive/vol10-2026-12-07), Section 5.1, the tower equivalence (Theorem 5.1.11, Proposition 5.1.12, Remark 5.1.13), and Volume 9, Section 2.8.
 * The textbook, Section 11.1 (Remark 11.1.9, Exercise 11.1.2).
 * [Tem13] M. Temkin, *Inseparable local uniformization*, J. Algebra 373 (2013).
 -/
@@ -281,7 +281,7 @@ end Frobenius
 
 section Ascent
 
-/-- **The ascent along one `p`-th root on the cell `(r, s)`, in the form with a regular center** (note 02 G5, `T7^rc`, restricted to one cell; the handbook, Volume 10, Definition 5.1.5). Let `k` be algebraically closed with `CharP k p`, let `K/k` be a function field, and let `V` be a valuation subring of `K` in the cell `(r, s)`. Let `a ∈ K` not be a `p`-th power, let `L` be an extension of `K` and of `k` with `z ∈ L`, `z ^ p = a` and `L = K[z]`, and let `W` be a valuation subring of `L` over `V`. Let `t ⊆ K` be finite. If `V` has a regular center on an affine model of `K/k` that contains `t`, then `W` has a regular center on an affine model of `L/k` that contains the image of `t`.
+/-- **The ascent along one `p`-th root on the cell `(r, s)`, in the form with a regular center** (note 02 G5, `T7^rc`, restricted to one cell; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Definition 5.1.5 (the ascent, the descent and their weaker forms)). Let `k` be algebraically closed with `CharP k p`, let `K/k` be a function field, and let `V` be a valuation subring of `K` in the cell `(r, s)`. Let `a ∈ K` not be a `p`-th power, let `L` be an extension of `K` and of `k` with `z ∈ L`, `z ^ p = a` and `L = K[z]`, and let `W` be a valuation subring of `L` over `V`. Let `t ⊆ K` be finite. If `V` has a regular center on an affine model of `K/k` that contains `t`, then `W` has a regular center on an affine model of `L/k` that contains the image of `t`.
 
 This is `Singularity.RegularCenterPthRootStep p (r + s)` with the extra hypothesis that `V` is in the cell `(r, s)`. It is a definition of a proposition, not an axiom. -/
 def PthRootAscentCell (p r s : ℕ) : Prop :=
@@ -294,7 +294,7 @@ def PthRootAscentCell (p r s : ℕ) : Prop :=
               ∀ t : Finset K, HasRegularCenter k V (t : Set K) →
                 HasRegularCenter k W (algebraMap K L '' (t : Set K))
 
-/-- **The ascent along one `p`-th root on the cell `(r, s)`, in the form with local uniformization** (note 20, G5, restricted to one cell; the handbook, Volume 10, Proposition 5.1.12). With the data of `PthRootAscentCell`: if `V` has local uniformization over `k`, then `W` has local uniformization over `k`. It is a definition of a proposition, not an axiom. The file does not prove that it gives local uniformization on the cell with the theorem of Temkin (see the module docstring). -/
+/-- **The ascent along one `p`-th root on the cell `(r, s)`, in the form with local uniformization** (note 20, G5, restricted to one cell; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Proposition 5.1.12 (the function field forms)). With the data of `PthRootAscentCell`: if `V` has local uniformization over `k`, then `W` has local uniformization over `k`. It is a definition of a proposition, not an axiom. The file does not prove that it gives local uniformization on the cell with the theorem of Temkin (see the module docstring). -/
 def PthRootAscentCellLU (p r s : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],
@@ -475,7 +475,7 @@ theorem lu_of_lu_purelyInseparable_of_ascentLU (hstep : PthRootAscentCellLU.{u} 
   have : FiniteDimensional K₀ F := finiteDimensional_of_isFunctionField hF K₀
   exact hasLocalUniformization_of_pthRootAscentCellLU hstep hF hV h₀
 
-/-- **The theorem of Temkin and the ascent with a regular center give local uniformization on the cell** (note 08, Corollary 4.2.2, corrected; the handbook, Volume 10, Theorem 5.1.11). Let `p` be prime. Assume the known inputs (`Singularity.General.KnownInputs`; only the field `inseparable`, the theorem of Temkin, is used) and the ascent along one `p`-th root on the cell `(r, s)` in the form with a regular center (`PthRootAscentCell p r s`). Then each valuation of the cell `(r, s)` over an algebraically closed field of characteristic `p` has local uniformization.
+/-- **The theorem of Temkin and the ascent with a regular center give local uniformization on the cell** (note 08, Corollary 4.2.2, corrected; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Theorem 5.1.11 (the tower equivalence)). Let `p` be prime. Assume the known inputs (`Singularity.General.KnownInputs`; only the field `inseparable`, the theorem of Temkin, is used) and the ascent along one `p`-th root on the cell `(r, s)` in the form with a regular center (`PthRootAscentCell p r s`). Then each valuation of the cell `(r, s)` over an algebraically closed field of characteristic `p` has local uniformization.
 
 Let `s ⊆ V` be finite. The theorem of Temkin and the Frobenius descent give `q = p ^ N`, a field `K₀` with `F ^ q ⊆ K₀ ⊆ F`, and a regular center of `V ∩ K₀` that contains `s ^ q`. The ascent moves this regular center up the tower from `K₀` to `F`, with the same finite set. Each field of the tower is in the cell, by `inCell_comap_iff`. Then the center takes in `s`, because a regular local ring is integrally closed. -/
 theorem lu_cell_of_inseparableLU_of_ascent (KI : KnownInputs.{u})
@@ -515,7 +515,7 @@ theorem pthRootAscentCell_of_lu_cell (h : LocalUniformizationCellAlgClosed.{u} p
   obtain ⟨y, hy, rfl⟩ := Finset.mem_image.1 hx
   exact hA ⟨y, htA hy⟩
 
-/-- **The Frobenius sandwich** (note 20, G2.3, the equivalence of (i) and (ii) in the form with a regular center; the handbook, Volume 10, Theorem 5.1.11). Let `p` be prime. With the theorem of Temkin, local uniformization on the cell `(r, s)` over algebraically closed fields of characteristic `p` is equivalent to the ascent along one `p`-th root on the cell, in the form with a regular center. -/
+/-- **The Frobenius sandwich** (note 20, G2.3, the equivalence of (i) and (ii) in the form with a regular center; the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Theorem 5.1.11 (the tower equivalence)). Let `p` be prime. With the theorem of Temkin, local uniformization on the cell `(r, s)` over algebraically closed fields of characteristic `p` is equivalent to the ascent along one `p`-th root on the cell, in the form with a regular center. -/
 theorem lu_cell_iff_ascent (KI : KnownInputs.{u}) :
     LocalUniformizationCellAlgClosed.{u} p r s ↔ PthRootAscentCell.{u} p r s :=
   ⟨pthRootAscentCell_of_lu_cell, lu_cell_of_inseparableLU_of_ascent KI⟩

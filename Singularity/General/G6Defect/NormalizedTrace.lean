@@ -22,7 +22,7 @@ This file proves Lemma 3.1 of note 33 for a prime `p`, over an algebraically clo
 * `primeToPKeepsKind_of_degree_le`: Theorem A of note 33, given the part of A(1) that each witness over `K'` has degree at least `p`.
 
 * Target: G6 (note 33, Section 3).
-* Handbook: Volume 10, Chapter 6.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 6 (Defect).
 * Status: Lemma 3.1 is proved for a prime `p` and an algebraically closed `Ω`. Theorem A is proved except one part of A(1): each witness over `K'` has degree at least `p`. That part is a hypothesis of `primeToPKeepsKind_of_degree_le`. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * Source: note 33, Section 3; tracking issue #1237; issue #1299.
 

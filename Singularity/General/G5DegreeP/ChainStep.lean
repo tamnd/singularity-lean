@@ -16,7 +16,7 @@ The blowup of `C = V(z₁, z₂)` along `V` has its center in the chart `R[z₂ 
 Note 43, Lemma 6.1 (the order `d` tie lemma for E-fields) is not stated here. Its statement uses the derivations `∂ / ∂uᵢ` of a regular system of parameters (the fields `θ_{uᵢ} = uᵢ ∂ / ∂uᵢ` of an E-field), the initial forms `in(f_v)` in `k[u_B]_d ≅ (u_B) ^ d / m (u_B) ^ d`, their values and their partial derivatives at the residue vector `τ` of the blowup, and the eigenvalues of the linear part of the transform. The repository has none of these for the local rings `centerAlgebra V B`.
 
 * Target: G5.2 (sub-target of G5).
-* Handbook: Volume 10, Chapter 5.
+* Handbook: the archived Volume 10 (handbook tag archive/vol10-2026-12-07), Chapter 5 (The degree p step).
 * Status: statement (open). It is a definition of a proposition, not an axiom.
 * Source: note 43, Lemma 1.1; note 30, Theorem B (B2); referee report 43a; tracking issue #1236.
 
