@@ -132496,3 +132496,59 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, leaf L3: the kernel point of a point of the link is not in the support of the boundary, since the boundary has norm e^(-1) at every point of the link. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.exists_mul_pow_mem_of_mem_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: if a prime m of a commutative ring is minimal over an ideal J, every x in m has u x^n in J for some u outside m and some n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.boundaryIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: the boundary ideal I_Q of a ring R for a map e from a submonoid Q of Z^r to R: the span of the e^a with a nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.boundaryIdeal_le_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: in a local ring, I_Q lies in the maximal ideal when no e^a with a nonzero is a unit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.monoHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: a map e from Q to R with e^0 = 1 and e^(a+b) = e^a e^b, as a monoid map from Multiplicative Q to R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.monoAlgHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: the k-algebra map psi from the monoid algebra k[Q] to R that sends t^a to e^a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.monoAlgHom_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: psi sends t^a to e^a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.monoAlgHom_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: psi(x) minus psi of the constant coefficient of x lies in I_Q, as LogBlowup.chartAtMonoMap_sub_mem. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.isUnit_single_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: a nonzero constant is a unit of k[Q]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.vertexIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: the vertex ideal: the preimage under psi of the maximal ideal of the local ring R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.coeff_zero_eq_zero_of_mem_vertexIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: an element of the vertex ideal has constant coefficient 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.isMaximal_vertexIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: the vertex ideal is a maximal ideal of k[Q], as LogBlowup.isMaximal_chartAtMonoIdeal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.map_vertexIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: psi maps the vertex ideal into I_Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.single_mem_vertexIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: t^a lies in the vertex ideal for a nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.isUnit_monoAlgHom_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: psi maps an element outside the vertex ideal to a unit of R. Axioms: propext, Classical.choice, Quot.sound.'
