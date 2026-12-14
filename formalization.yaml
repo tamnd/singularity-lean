@@ -131891,3 +131891,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, tangent-norm adapter: over a large valued field, an automorphism of P over k that keeps absolute values and fixes eta(K) pointwise preserves tangent norms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.exists_associated_isHomogeneousElem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a3 (Theorem 7.12, homogeneous associates): in a Noetherian domain graded by Z^r whose localization L at a prime is integrally closed, a nonzero b of L such that every prime of L containing b contains a fixed nonzero homogeneous ideal is associated in L to a homogeneous element. Axioms: propext, Classical.choice, Quot.sound.'
