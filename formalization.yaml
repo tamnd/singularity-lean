@@ -131207,3 +131207,23 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G4a: the export statement, node: Statement C). At a semi-invariant omega fixed by T i0, the shape word extends equivariantly through some (u, h) whose word at every tuple of k[omega]-constants of norm at most 1 where u does not vanish is realised by a pair of inverse same-graded Henselian letters fixing every semi-invariant fixed by T i0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.exists_pivot_span_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item L4-2. Pivot bases of a span: if finitely many bounded series f_s over P have the property that every combination of them has a coefficient whose absolute value is its sup norm, then their span has a basis e_b of members of the span, recorded by coefficients in both directions, with pivot exponents u_b such that the coefficient of X^(u_b'') in e_b is 1 for b = b'' and 0 otherwise, and with all coefficients integral. No spherical completeness is needed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_orthonormal_span_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item L4-2. Under the same hypotheses, the span of the f_s has an orthonormal basis of members of the span, recorded by coefficients in both directions: the sup norm of a combination of the basis is the max norm of its coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.unitNorm_sum_smul_eq_rowNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item L4-2. A family of series with Kronecker pivot coefficients and integral coefficients is orthonormal for the sup norm on the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.rowNorm_vecMul_of_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item L4-2. A square matrix with integral entries and a determinant of absolute value 1 keeps the max norm of row vectors. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.rowNorm_mulVec_of_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item L4-2. A square matrix with integral entries and a determinant of absolute value 1 keeps the max norm of column vectors. The axioms are propext, Classical.choice and Quot.sound.'
