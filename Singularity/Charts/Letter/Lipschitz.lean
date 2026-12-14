@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.Lipschitz.Action
+import Singularity.Charts.Letter.Lipschitz.Compose
 import Singularity.Charts.Letter.Lipschitz.Solution
 import Singularity.Charts.Letter.Lipschitz.Symbol
 
@@ -18,4 +19,6 @@ under the isometric automorphisms, Lipschitz in the point, and closed under comp
   the isometric `k`-automorphisms and are `θ`-Lipschitz for every `0 ≤ θ < 1`.
 * `Singularity.Charts.Letter.Lipschitz.Symbol`: coefficients lifted to symbols of a free ring, for
   solving Hensel systems with Henselian coefficients.
+* `Singularity.Charts.Letter.Lipschitz.Compose`: the composite of two Henselian point actions, when
+  the first keeps the leading terms.
 -/
