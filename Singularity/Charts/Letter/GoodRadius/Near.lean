@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.Proof.ChartNormal
 import Singularity.Charts.Proof.TranslationPoint
 
 /-!
@@ -34,16 +35,10 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 theorem exists_algHom_extend_of_injective (hR : IsRegularLocalChart K C)
     (Q₀ : C.ring →ₐ[k] HahnSeries ℝ κ) (hinj : Function.Injective Q₀) :
     ∃ Q : K →ₐ[k] HahnSeries ℝ κ, ∀ f : C.ring, Q (ofAmbient K f) = Q₀ f := by
-  let ι : C.ring →ₐ[k] K := subalgebraIncl hR.model.localRing_subset
+  let ι := IsRegularLocalChart.ringToField hR
   let _ : Algebra C.ring K := ι.toRingHom.toAlgebra
   have : IsScalarTower k C.ring K := IsScalarTower.of_algebraMap_eq fun x => (ι.commutes x).symm
-  have : FaithfulSMul C.ring K := (faithfulSMul_iff_algebraMap_injective _ _).2 fun a b hab =>
-    Subtype.ext (congrArg (fun x : K => (x : HahnSeries ℝ κ)) hab)
-  have : IsFractionRing C.ring K := IsFractionRing.of_field _ _ fun z => by
-    obtain ⟨a, ha, b, hb, -, hz⟩ := hR.model.2.2.1 z z.2
-    refine ⟨⟨a, mem_localRing_of_mem ha⟩, ⟨b, mem_localRing_of_mem hb⟩, Subtype.ext ?_⟩
-    rw [IntermediateField.coe_div]
-    exact hz
+  have : IsFractionRing C.ring K := IsRegularLocalChart.isFractionRing hR
   let Q : K →ₐ[k] HahnSeries ℝ κ := IsFractionRing.liftAlgHom (K := K) hinj
   have hQ : ∀ g : C.ring, Q (algebraMap C.ring K g) = Q₀ g := fun g => by
     rw [IsFractionRing.liftAlgHom_apply, IsFractionRing.lift_algebraMap]
