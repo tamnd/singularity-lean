@@ -16,6 +16,8 @@ deck transformations of a model with the deck properties is a `p`-group
 
 ## Main results
 
+* `Singularity.exists_central_orderP`: modulo a proper normal subgroup of a finite `p`-group
+  there is a central element of order `p`.
 * `Singularity.Polydisc.valuation_coeff_comp_sub_le`: if `δ` is integral and moves the variables by
   coefficients of absolute value at most `c`, then `f ∘ δ - f` has coefficients at most `B c` when
   those of `f` are at most `B`.
@@ -44,6 +46,34 @@ universe u
 noncomputable section
 
 namespace Singularity
+
+/-- **A central element of order `p` modulo a proper normal subgroup.** In a finite `p`-group `Γ`
+with a proper normal subgroup `H` there is an element `c ∉ H` with `c ^ p ∈ H` whose commutators
+with all of `Γ` lie in `H`. -/
+theorem exists_central_orderP {Γ : Type*} [Group Γ] [Finite Γ] {p : ℕ} [Fact p.Prime]
+    (hΓ : IsPGroup p Γ) (H : Subgroup Γ) [H.Normal] (hH : H ≠ ⊤) :
+    ∃ c : Γ, c ∉ H ∧ c ^ p ∈ H ∧ ∀ g, c * g * c⁻¹ * g⁻¹ ∈ H := by
+  have hQ : IsPGroup p (Γ ⧸ H) := hΓ.to_quotient H
+  obtain ⟨x, hx⟩ : ∃ x, x ∉ H := by
+    by_contra h
+    exact hH (eq_top_iff.2 fun x _ => not_not.1 fun hx => h ⟨x, hx⟩)
+  have : Nontrivial (Γ ⧸ H) :=
+    ⟨⟨(x : Γ ⧸ H), 1, fun e => hx ((QuotientGroup.eq_one_iff x).1 e)⟩⟩
+  have := hQ.center_nontrivial
+  have hdvd : p ∣ Nat.card (Subgroup.center (Γ ⧸ H)) :=
+    (hQ.to_subgroup _).card_eq_or_dvd.resolve_left Finite.one_lt_card.ne'
+  obtain ⟨z, hz⟩ := exists_prime_orderOf_dvd_card' p hdvd
+  obtain ⟨c, hc⟩ := QuotientGroup.mk_surjective (z : Γ ⧸ H)
+  have hz' : ∀ g : Γ ⧸ H, g * z = z * g := Subgroup.mem_center_iff.1 z.2
+  refine ⟨c, fun h => ?_, ?_, fun g => ?_⟩
+  · have e : z = 1 := Subtype.ext (hc ▸ (QuotientGroup.eq_one_iff c).2 h)
+    rw [e, orderOf_one] at hz
+    exact (Fact.out : p.Prime).one_lt.ne hz
+  · rw [← QuotientGroup.eq_one_iff, QuotientGroup.mk_pow, hc, ← Subgroup.coe_pow, ← hz,
+      pow_orderOf_eq_one, Subgroup.coe_one]
+  · rw [← QuotientGroup.eq_one_iff]
+    simp only [QuotientGroup.mk_mul, QuotientGroup.mk_inv, hc]
+    rw [← hz', mul_inv_cancel_right, mul_inv_cancel]
 
 namespace Polydisc
 
