@@ -14,6 +14,7 @@ import Singularity.Charts.Letter.Lipschitz
 import Singularity.Charts.Letter.PointAction
 import Singularity.Charts.Letter.PushClauses
 import Singularity.Charts.Letter.Rescale
+import Singularity.Charts.Letter.Spec
 import Singularity.Charts.Letter.TwistQuotient
 import Singularity.Charts.Letter.TwistMonic
 import Singularity.Charts.Letter.System
