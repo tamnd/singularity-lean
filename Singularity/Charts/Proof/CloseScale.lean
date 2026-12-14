@@ -124,9 +124,10 @@ theorem exists_uniform_of_forall_lt_ring {L : IntermediateField k (HahnSeries �
     exact h _ (mem_localRing_of_mem (hGm g hg))
   refine ⟨G.sup F, hlt, fun f hf => ?_⟩
   refine absVal_sub_le_of_mem_localRing_adjoin₂ hGL (fun g hg => hC.model.2.2.2 g (hGm g hg))
-    hlt P Q hP (fun g hg => (Finset.le_sup (f := F) hg).trans' (dif_pos g.2).symm.le) f ?_
-  rw [hG]
-  exact hf
+    hlt P Q hP (fun g hg => ?_) f (by rw [hG]; exact hf)
+  have h1 := Finset.le_sup (f := F) hg
+  simp only [F, dif_pos g.2] at h1
+  exact h1
 
 /-- With local monomialization, every `θ < logJacInf L C ^ 4` is a close scale of a regular local
 chart `C` of `L`, with `ε = logJacInf L C`. -/
@@ -138,9 +139,9 @@ theorem isCloseScale_of_lt_logJacInf {L : IntermediateField k (HahnSeries ℝ κ
   have hR' := hC'.toIsRegularLocalChart
   obtain ⟨e⟩ := hC.nonempty_idx_equiv hR'
   refine ⟨hC, _, hpos, ?_, hθ, fun Φ hΦ => ?_⟩
-  · exact (csInf_le (OrderBot.bddBelow _)
-      ⟨C', e, _, hC', hd, isLogJacobianMatrix_logDual hR' e, rfl⟩).trans
+  · refine le_trans (csInf_le (OrderBot.bddBelow _) ?_)
       (hR'.model.absVal_le_one (Chart.Dominates.det_logJacobian_mem hC hR' hd e))
+    exact ⟨C', e, _, hC', hd, isLogJacobianMatrix_logDual hR' e, rfl⟩
   · obtain ⟨C'', hC'', hd', -, had⟩ := hLM.exists_dominates_dominates hC hC Φ hΦ
     exact ⟨C'', hC'', hd', had, fun e M hM =>
       csInf_le (OrderBot.bddBelow _) ⟨C'', e, M, hC'', hd', hM, rfl⟩⟩
