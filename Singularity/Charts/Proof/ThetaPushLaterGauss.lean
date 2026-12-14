@@ -94,7 +94,7 @@ theorem isGaussTuple_later_a (hP : P.IsPushCore) {G : (HahnSeries ℝ κ ≃+* H
     funext j
     induction j using Fin.addCases <;> simp
   rw [hr] at h
-  rw [P.later_field_eq hP]
+  rw [P.later_field]
   exact h
 
 end ThetaPush
