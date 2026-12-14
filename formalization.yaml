@@ -128855,3 +128855,55 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.5, item O-c). If every word difference over the Gauss point has the form W(c) - c for a point W theta-near the inclusion and an element c with absolute value at most that of x i, then the word difference has absolute value at most theta times that of x i, the fiber bound of the monic relation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.adjoinRing_le_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). The ring D[a] lies in the valuation ring when D does and every entry of a has absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.range_eval₂Hom_eq_adjoinRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). D[a] is the image of evaluation at a of the polynomials over D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.adjoinEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). For a Gauss tuple a of radius 1 over a subfield containing D, the ring D[a] is the polynomial ring over D in the tuple a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.adjoinEquiv_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). The isomorphism onto D[a] is evaluation at a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.adjoinEquiv_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). The isomorphism onto D[a] sends a constant of D to itself. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.adjoinEquiv_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). The isomorphism onto D[a] sends the i-th variable to the i-th entry of a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.mem_ballIdeal_adjoinEquiv_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). By the Gauss norm, P(a) lies in the open unit ball of D[a] exactly when every coefficient of P lies in the open unit ball of D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.adjoinExt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). The point of D[a] that restricts to a given point on D and sends a to a given tuple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.adjoinExt_adjoinEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). The extended point sends P(a) to the evaluation of P at the given tuple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.adjoinExt_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). The extended point agrees with the given point on D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.adjoinExt_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). The extended point sends the i-th entry of a to the i-th entry of the given tuple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.adjoinRes
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). The residue map of D[a] over a residue map of D, sending a to the classes of a given tuple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.HenselFun.IsHenselFamily.adjoinExt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4). Adjoining a Gauss tuple of radius 1 to a Henselian family for the open unit ball of D, along Henselian functions, gives a Henselian family for the open unit ball of D[a]. Axioms: propext, Classical.choice, Quot.sound.'
