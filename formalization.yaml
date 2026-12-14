@@ -109386,6 +109386,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the round base over the cube region frame: the translations of the cube have level at least 1 in the chain of the round base. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundBase_flow_old
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the chain and the weights of the round base: an old flow of the round base on the image of the function field of A is the flow of A, mapped by the map of function fields. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundBase_radius_old
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the chain and the weights of the round base: an old flow of the round base has the radius of the flow of A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundBase_cube_old
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the chain and the weights of the round base: the translation of a cube coordinate fixes the image of the function field of A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundBase_flow_old_t
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the chain and the weights of the round base: an old flow of the round base fixes every cube coordinate. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundBase_cube_t
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the chain and the weights of the round base: the translation of a cube coordinate fixes the other cube coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundBase_cube_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the chain and the weights of the round base: the translation of a cube coordinate t sends t to t + X. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundBase_weight_old
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the chain and the weights of the round base: the image of K_l in the round base has weight l extended along eA. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.roundBase_weight_t
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the chain and the weights of the round base: a cube coordinate in the round base has the character of its coordinate along a split of the characters of the cube frame. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.iterCoeff_add
       kind: theorem
       status: proved
