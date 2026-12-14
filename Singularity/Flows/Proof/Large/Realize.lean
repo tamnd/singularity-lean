@@ -19,6 +19,11 @@ The extension is built one element at a time. A stage is an algebraically closed
 * `Singularity.LargeField.trdeg_le_add_of_le_adjoin`: `trdeg_k G ≤ trdeg_k F + #s` when `G ⊆ F(s)`.
 * `Singularity.LargeField.exists_valuation_sub_eq`: a point of `P` at the same distances from `τ(A)` as `z` from `A`.
 * `Singularity.LargeField.exists_realize`: the extension to a field containing a given sequence.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal Polynomial

@@ -40,6 +40,11 @@ gives coefficients of the right degree.
 * `Singularity.LargeField.exists_denominator_totalDegree_le` (Lat2): a common denominator of the solutions.
 * `Singularity.LargeField.exists_graded_generators` (Lat3): graded generators of the solutions.
 * `Singularity.LargeField.polynomialSolutionLatticeFG`: the solution lattice is finitely generated.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

@@ -43,6 +43,11 @@ of its own, since it need not be separable over `k`, but it lies between `K^(p^a
   `K^(p^a)`, satisfies `PDegreeLE k M p n`.
 * `Singularity.Model.PowerSeriesModel.pDegreeLE`: the subfield of a power series model over a
   state frame satisfies `PDegreeLE k M p n`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Module Singularity.Algebra

@@ -17,6 +17,12 @@ Let `S` be the Rees ring of the degree filtration and `w_1, …, w_r` the genera
 `x U^m = ∑ σ_k w_k` with `σ_k` in `S`. Take for `Δ` a common denominator of the `b`-coordinates of the coefficients of
 the `w_k`, and for `C` the largest total degree of the resulting numerators. The coefficient of `U^m` gives
 `x = ∑_k ∑_{j + l = m} σ_{k,j} w_{k,l}`, and `σ_{k,j}` has total degree at most `j` because `S` is graded.
+
+## Source
+
+The idea of bounding the residue degree through the integral closure of the Rees ring of the degree filtration follows
+the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János Kollár
+(https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

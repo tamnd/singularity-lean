@@ -18,6 +18,12 @@ The ring `S` is a polynomial ring in `e + 1` variables, so the integral closure 
 is such an extension. Indeed `Frac S` contains `U` and, since `C(a) U^d` lies in `S` for `d = deg a`, the image of `F`.
 So `L` is generated over `Frac S` by a basis of `ℓ` over `F`, and these elements are integral over `Frac S`. Then
 `S` is Noetherian, and the integral closure of `S` in `ℓ[U]` embeds into the one in `L`.
+
+## Source
+
+The idea of bounding the residue degree through the integral closure of the Rees ring of the degree filtration follows
+the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János Kollár
+(https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

@@ -40,6 +40,11 @@ This file is item F18 of the plan for Statement F (issue #1434). It sets up the 
 * `Singularity.Model.StateFrame.natCast_eq_trdeg`: the length `n` of the frame is `trdeg_k K`.
 * `Singularity.Model.PowerSeriesModel.restrictVars_Φ_base`: on the fibre over the base point, `Φ(t_m)` is the constant `η(t_m)` for `m < j`.
 * `Singularity.Model.PowerSeriesModel.map`: a power series model passes along an isometric embedding of `P`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

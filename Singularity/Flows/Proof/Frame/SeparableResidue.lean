@@ -24,6 +24,11 @@ The proof works in an algebraic closure `Ω` of `L`, with the algebraic closure 
 
 * `Singularity.pow_mem_adjoin_pow`: the `p^N`-th power of an element of `F[x]` lies in `F[x^(p^N)]`.
 * `Singularity.isSeparable_of_forall_mem_adjoin_pow`: an element of `F[x^(p^N)]` for every `N` is separable over `F`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 noncomputable section

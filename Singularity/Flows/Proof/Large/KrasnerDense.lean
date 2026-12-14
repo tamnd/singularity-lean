@@ -15,6 +15,11 @@ For the stability step of Statement F (#1434), a separable element `θ` over the
 ## The proof
 
 Let `μ` be the minimal polynomial of `θ` over `Kc` and `n` its degree. Take `δ` below the distances from `θ` to its other conjugates. Approximate each coefficient of `μ` by an element of `C`, so that the monic `G` has `‖μ - G‖ max(1, |θ|)^n < δ^n`. By the continuity of roots (`Singularity.Monomialization.exists_isRoot_valuation_sub_pow_le`), `G` has a root `t` with `|t - θ| < δ`. Krasner's lemma with degrees (`Singularity.T3Krasner.adjoin_eq_adjoin_of_isHenselianIn`) gives `Kc(t) = Kc(θ)`, since the minimal polynomial of `t` divides `G`. Then that minimal polynomial has degree `n`, so it is `G`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial IntermediateField

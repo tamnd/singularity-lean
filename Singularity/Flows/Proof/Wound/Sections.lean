@@ -18,6 +18,11 @@ This file is part of item F32b-B of the plan for the proof of Statement F (issue
 
 * `Singularity.Wound.exists_eq_sum_X_pow_of_additive`: additive polynomials in one variable.
 * `Singularity.Wound.UnipotentTower.build_points` and `Singularity.Wound.UnipotentTower.build_ξ_castAdd`: the tower built from a section of characters.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

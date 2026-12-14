@@ -82,6 +82,11 @@ element of `K'`, on which `φ₀` has small higher coefficients.
 * `Singularity.Arc.CurveSetting.preArcWithLargeResidueField_of_arc`: the arc of a lift is a
   pre-arc with `F = η(K)` and `a = 0` once it is non-null, has the group law at a generic pair
   and satisfies the isometry bound.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries NNReal Cardinal Filter Topology
