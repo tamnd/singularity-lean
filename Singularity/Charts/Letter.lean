@@ -9,6 +9,7 @@ import Singularity.Charts.Letter.CommMoves
 import Singularity.Charts.Letter.Defs
 import Singularity.Charts.Letter.GaussFamily
 import Singularity.Charts.Letter.GaussFiber
+import Singularity.Charts.Letter.GoodRadius
 import Singularity.Charts.Letter.Lipschitz
 import Singularity.Charts.Letter.PointAction
 import Singularity.Charts.Letter.PushClauses
@@ -37,6 +38,8 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
   move systems and equivariant extensions of shapes, block B3.0.
 * `Singularity.Charts.Letter.GaussFiber`: Gauss tuples over embeddings with the same leading
   terms and over move targets, and twist zeros in the closed unit polydisc.
+* `Singularity.Charts.Letter.GoodRadius`: the good radius of a coordinate and the strict move on
+  its closed disc, item B3.1b.
 * `Singularity.Charts.Letter.PointAction`: Henselian point actions and their clause predicates,
   block B3.0.
 * `Singularity.Charts.Letter.ActionData`: letters and additive action data of isometric
