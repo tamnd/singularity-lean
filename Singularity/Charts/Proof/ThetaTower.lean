@@ -27,7 +27,7 @@ Patch `j` is a ring hom `gen j` from `H(C, a)` to the patch ring of a polynomial
 * Specializations are local contractions, not ball points: the specialization at `τ ↦ π(ν₀) s` moves `τ`, of absolute value `r₀`, by `r₀`. Each patch has its own patch ring, so that it can invert `δ_j` without inverting `τ`.
 * Condition X1 is in the weak form `HenselianFormθ₁.dominates`: for every letter `g` and every chart `C''` that dominates the chart of the formulas, some chart `C_g` dominates `C''`, receives `g(H(C'', a))`, and holds the units `g(z''_i) / z''_i`.
 * The block constants `α` join `a` in the formulas, so every patch fixes them, and they are Gauss over `L(a)`.
-* E0 holds exactly (`HenselianFormθ.gen_zero`, `ChartTowerθ.eval_zero`). E1 is asked for every extension `π₂` (`ChartTowerθ.eval_add`), with one constant `ϑ' < 1` for the whole tower.
+* E0 holds exactly for the formulas (`HenselianFormθ.gen_zero`) and up to nearness for the tower over isometric points (`ChartTowerθ.eval_zero`). E1 is asked for every extension `π₂` (`ChartTowerθ.eval_add`), in the Close form on the chart of `L`: a bound below `1` on its ring and a bound `ϑ' |n_l|` on its coordinates, with one scale `ϑ'` for the whole tower, below the fourth power of a log Jacobian bound (`ChartTowerθ.scale`).
 * `ChartTowerθ.eval_spec` asks for a good patch and its specialization only on the closed unit polydisc, over local contractions with `|π(ν₀)| ≤ |ν₀|`. Beyond the unit polydisc the evaluation is not a specialization of a patch of `H`. A patch with `r₀ < 1` has `|δ_j(0)| = 1`, so it has no pole on the whole disc of radius `ρ`. So the continuation to `1 < |s| ≤ ρ` comes from other patch rings, and the tower only keeps its values there, with `ballPoint`, `eval_add` and `closure`.
 * Every `θ < 1`, and so the constant `ϑ`, is below some relative move of the action at the inclusion on the unit polydisc, by `IsNormalActionθ.exists_forall_lt_move` and `IsNormalActionθ.exists_lt_move`. So the largest relative move `ρ_disp` is `1`, and a relative bound `ρ_disp ρ^p < 1` is not available. The tower is an existential of Θ3, and `ChartTowerθ.shrink` lowers it to any `ρ' ∈ (1, ρ]`.
 -/
@@ -87,7 +87,7 @@ structure HenselianFormθ (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → 
   chart' : IsMonomialChart L C'
   le : chartHenselSubring C a ≤ chartHenselSubring C' a
   ν₀_mem : ν₀ ∈ chartHenselSubring C' a
-  ν₀_adapted : IsAdapted C' ν₀
+  ν₀_monomial : IsMonomial C' ν₀
   ν₀_ne : ν₀ ≠ 0
   ν₀_le : absVal ν₀ ≤ 1
   r₀_pos : 0 < r₀
@@ -178,19 +178,21 @@ def DominatingChartExtension : Prop :=
           ∃ H : HenselianFormθ L (Fin.append a α) ϑ Θ,
             H.C = H₁.H.C ∧ H.ν₀ = ν ∧ H.r₀ < 1 ∧ H.m' = H₁.H.m'
 
-/-- **The chart tower.** An evaluation of `H(C, a)` over each local contraction `π` of `H(C', a)` and each parameter `|s| ≤ ρ`, with `1 < ρ`. On the closed unit polydisc, when `|π(ν₀)| ≤ |ν₀|`, `eval π s` is `σ ∘ gen j` for a good patch `j`, with `σ` the specialization over `π` at `τ ↦ π(ν₀) s`. For `1 < |s| ≤ ρ` it is the continuation of the formulas, which the push uses. Over ball points the evaluation is a ball point, and E1 holds up to `ϑ'`. -/
+/-- **The chart tower.** An evaluation of `H(C, a)` over each local contraction `π` of `H(C', a)` and each parameter `|s| ≤ ρ`, with `1 < ρ`. On the closed unit polydisc, when `|π(ν₀)| ≤ |ν₀|`, `eval π s` is `σ ∘ gen j` for a good patch `j`, with `σ` the specialization over `π` at `τ ↦ π(ν₀) s`. For `1 < |s| ≤ ρ` it is the continuation of the formulas, which the push uses. Over ball points the evaluation is a ball point, and E1 holds in the Close form at the scale `ϑ'`. -/
 structure ChartTowerθ (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω) {e : ℕ}
     (ϑ : ℝ≥0) (Θ : (L →+* Ω) → (Fin e → Ω) → (L →+* Ω)) where
   /-- The formulas. -/
   H : HenselianFormθ L a ϑ Θ
   ρ : ℝ≥0
-  /-- The tower constant, for E1 and the ball correspondence. -/
+  /-- The tower constant: the scale of the Close form of E1. -/
   ϑ' : ℝ≥0
   /-- The evaluation over a local contraction of `H(C', a)` at a parameter. -/
   eval : (chartHenselSubring H.C' a →+* Ω) → (Fin e → Ω) → (chartHenselSubring H.C a →+* Ω)
   one_lt_ρ : 1 < ρ
   ϑ'_lt_one : ϑ' < 1
   ϑ_le : ϑ ≤ ϑ'
+  /-- `ϑ'` is below the fourth power of a log Jacobian bound of the chart of `L`. -/
+  scale : IsCloseScale L H.C ϑ'
   /-- On the unit polydisc, the evaluation is the specialization of a good patch. -/
   eval_spec : ∀ π, IsLocalContraction π → absVal (π ⟨H.ν₀, H.ν₀_mem⟩) ≤ absVal H.ν₀ →
     ∀ s, (∀ i, absVal (s i) ≤ 1) →
@@ -205,9 +207,11 @@ structure ChartTowerθ (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω)
   /-- The evaluation sends `a` where `π` does. -/
   eval_a : ∀ π, IsLocalContraction π → ∀ s, (∀ i, absVal (s i) ≤ ρ) →
     ∀ i (h : a i ∈ chartHenselSubring H.C a), eval π s ⟨a i, h⟩ = π ⟨a i, H.le h⟩
-  /-- **E0, exact.** At `s = 0` the evaluation is `π`. -/
-  eval_zero : ∀ π, IsLocalContraction π → eval π 0 = π.comp (Subring.inclusion H.le)
-  /-- **E1**, for every extension `π₂` of `eval π s` to `H(C', a)`. The multiplier `π₂(ν₀) / π(ν₀)` is a `1`-unit. -/
+  /-- **E0, near.** At `s = 0` the evaluation over an isometric `π` is near `π`, with a constant below `1` for each `π`. -/
+  eval_zero : ∀ π : chartHenselSubring H.C' a →+* Ω, (∀ f, absVal (π f) = absVal (f : Ω)) →
+    ∃ θ : ℝ≥0, θ < 1 ∧ ∀ f : chartHenselSubring H.C a,
+      absVal (eval π 0 f - π ⟨f, H.le f.2⟩) ≤ θ * absVal (f : Ω)
+  /-- **E1**, in the Close form on the chart of `L` at the scale `ϑ'`, for every extension `π₂` of `eval π s` to `H(C', a)`. The multiplier `π₂(ν₀) / π(ν₀)` is a `1`-unit. -/
   eval_add : ∀ π, IsBallPoint k (chartHenselSubring H.C' a) H.C'.z 0 π →
     (∀ i (h : a i ∈ chartHenselSubring H.C' a), π ⟨a i, h⟩ = a i) →
     ∀ s s', (∀ i, absVal (s i) ≤ ρ) → (∀ i, absVal (s' i) ≤ ρ) →
@@ -215,9 +219,8 @@ structure ChartTowerθ (L : IntermediateField k Ω) {N : ℕ} (a : Fin N → Ω)
       IsBallPoint k (chartHenselSubring H.C' a) H.C'.z 0 π₂ →
       (∀ i (h : a i ∈ chartHenselSubring H.C' a), π₂ ⟨a i, h⟩ = a i) →
       (∀ f : chartHenselSubring H.C a, π₂ ⟨f, H.le f.2⟩ = eval π s f) →
-      ∀ f : chartHenselSubring H.C a,
-        absVal (eval π₂ s' f - eval π (s + (π₂ ⟨H.ν₀, H.ν₀_mem⟩ / π ⟨H.ν₀, H.ν₀_mem⟩) • s') f) ≤
-          ϑ' * absVal (f : Ω)
+      IsCloseOn ((↑) : chartHenselSubring H.C a → Ω) H.C ϑ'
+        (eval π (s + (π₂ ⟨H.ν₀, H.ν₀_mem⟩ / π ⟨H.ν₀, H.ν₀_mem⟩) • s')) (eval π₂ s')
   /-- Over the inclusion, the values at `s` lie in the closure of `L(a)(s)`. -/
   closure : ∀ s f, ∀ ε : ℝ≥0, 0 < ε → ∃ x ∈ adjoinTuple (adjoinTuple L a) s,
     absVal (eval (chartHenselSubring H.C' a).subtype s f - x) < ε
@@ -233,6 +236,7 @@ def ChartTowerθ.shrink {L : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω
   one_lt_ρ := h₁
   ϑ'_lt_one := T.ϑ'_lt_one
   ϑ_le := T.ϑ_le
+  scale := T.scale
   eval_spec := T.eval_spec
   ballPoint π hπ s hs := T.ballPoint π hπ s fun i => (hs i).trans h
   eval_a π hπ s hs := T.eval_a π hπ s fun i => (hs i).trans h
