@@ -7592,6 +7592,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (orthonormal p-bases under separable extensions). Let H / F be separable, with absolute values that agree on F, and let b be a finite basis of H over F such that b and its p-th powers are orthogonal, |sum e_l b_l| = max |e_l| |b_l| and |sum e_l b_l^p| = max |e_l| |b_l|^p. Then an orthonormal p-basis of F is an orthonormal p-basis of H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_det_monomial_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (monomials separating finitely many points). If n points of k^N are pairwise distinct, then some n monomials have a nonzero determinant of their values at the points. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.exists_isModelField
       kind: theorem
       status: proved
