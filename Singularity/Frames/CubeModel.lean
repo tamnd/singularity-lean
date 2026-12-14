@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Frames.CubeCells
+import Singularity.Frames.CubeCentreContinuity
 import Singularity.Frames.CubeClosurePiecesStable
 import Singularity.Frames.ClassPartStable
 import Singularity.Frames.SelfCube
@@ -63,7 +64,7 @@ theorem CellData.isStable_piece (hA : A.ChainConditions) (CD : C.CellData w Q Ξ
     (isStable_integralClosurePowSheaf hΞ 1)
     (fun _ _ hf => mem_stalkIdeal_integralClosurePowSheaf_of_isIntegralOverIdeal _ 1 _ hf) 1
 
-/-- **Cube model** (Definition 14.13). The stable ideal `I` of the cube frame `C'` of `A` for the new variables `S'` is a cube model at the Gauss extension `η' = C'.gaussExtOf w ρ'` for the cell data `CD` and the ideal `J₀` of `A`. There are a point `y` of a normalized blowup `f` along `I`, centre of `η'` with ring `𝒪_z` in `K'`, and a boundary section `ϖ` of `A` at the centre of `w`, with `p = ϖ ∏_{v ∈ S'} u_v`, such that:
+/-- **Cube model** (Definition 14.13). The stable ideal `I` of the cube frame `C'` of `A` for the new variables `S'` is a cube model at the Gauss extension `η' = C'.gaussExtOf w ρ'` for the cell data `CD` and the ideal `J₀` of `A`. There are a point `y` of a normalized blowup `f` along `I`, the centre of the lift of `η'`, with ring `𝒪_z` in `K'`, and a boundary section `ϖ` of `A` at the centre of `w`, with `p = ϖ ∏_{v ∈ S'} u_v`, such that:
 * `𝒪_z` is log regular for the boundary of `C'`, and `J₀` and every piece `K_d`, `d ∈ CD.Jset`, are principal at `y`;
 * the copies `cp γ` are injective with `ρ'(cp γ b) = r_{γ,b}`, the directions `ℓ γ l` avoid the copies, and some `l₁` in the visible set `F` is the direction of a translation that moves `ζ_γ` at radius `m`, with `D c_{ℓ l₁} ≤ 1` and `D² c_{ℓ l₁} ≤ c_{ℓ l'}` for `l' ∉ F`, where `c = exp ρ'`;
 * the coordinate translations `α_{γ,l}` of `σ_γ` fix `k`;
@@ -83,6 +84,7 @@ def IsCubeModel (CD : C.CellData w Q Ξ) (J₀ : A.X.IdealSheafData) {S' : Finse
     let p := C'.ι (algebraMap (A.X.presheaf.stalk w.centre) A.X.functionField ϖ) *
       ∏ v, C'.coordFn v
     (C'.gaussExtOf w ρ' hρ').toBethPoint.IsCentredOn Oz ∧
+    (LinkPoint.lift (C'.frame.isModel_of_isStable hI hf) (C'.gaussExtOf w ρ' hρ')).centre = y ∧
     (Ideal.span {ϖ}).radical = (stalkIdeal A.boundary w.centre).radical ∧
     IsLogRegular (Y.presheaf.stalk y) (pullbackIdealAt f C'.cubeBoundary y) ∧
     Submodule.IsPrincipal (pullbackIdealAt (f ≫ C'.proj) J₀ y) ∧

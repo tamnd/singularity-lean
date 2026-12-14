@@ -161,7 +161,7 @@ theorem CellData.exists_isCubeModel (CD : C.CellData w Q Ξ) (J₀ : A.X.IdealSh
   have hcp' (γ) : Function.Injective (cp' γ) := fun b b' h =>
     hcp γ (Subtype.ext (congrArg Subtype.val h :))
   refine ⟨I, hI, Y, hY, f, hf, y, ϖ, cp', fun γ l => ν (DC.ℓ ⟨eC γ, eD γ l⟩),
-    {l | ⟨eC l.1, eD l.1 l.2⟩ ∈ DC.F}, α, isCentredOn_centre_lift C' hI hf ρ' hρ', hϖ, hlog,
+    {l | ⟨eC l.1, eD l.1 l.2⟩ ∈ DC.F}, α, isCentredOn_centre_lift C' hI hf ρ' hρ', rfl, hϖ, hlog,
     hfac J₀ (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left
       (dvd_mul_right _ _) _) _) _), fun d hd => hfac _ (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left
       (dvd_mul_of_dvd_left (dvd_mul_of_dvd_right (Finset.dvd_prod_of_mem
