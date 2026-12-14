@@ -68,7 +68,7 @@ noncomputable def pushOnto : adjoinTuple K ![u] →ₐ[k] Q.fieldRange where
 theorem coe_pushOnto (x : adjoinTuple K ![u]) : (pushOnto Q x : HahnSeries ℝ κ) = Q x :=
   rfl
 
-theorem pushOnto_injective : Function.Injective (pushOnto Q) := fun x y h =>
+theorem pushOnto_injective : Function.Injective (pushOnto Q) := fun _ _ h =>
   Q.toRingHom.injective (congrArg Subtype.val h)
 
 /-- The embedding `Q` on `K`, as a map onto the image of `K(u)`. -/
@@ -140,7 +140,7 @@ theorem isSeparable_pushBase (x : K) :
     rw [Polynomial.aeval_def, hev, ← Polynomial.aeval_def, minpoly.aeval, map_zero]
   exact (hp.map (f := pushAdjoin (Q := Q) (hC := hC))).of_dvd (minpoly.dvd E _ h0)
 
-theorem isSeparable_pushCoord (hu : Transcendental K u) :
+theorem isSeparable_pushCoord :
     Algebra.IsSeparable (IntermediateField.adjoin k (Set.range (pushCoord Q hC))) Q.fieldRange := by
   set E := IntermediateField.adjoin k (Set.range (pushCoord Q hC))
   let S := separableClosure E Q.fieldRange
