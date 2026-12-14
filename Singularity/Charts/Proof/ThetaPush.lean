@@ -246,7 +246,7 @@ The record is a hypothesis because the push reads the flow of `Θ` from its lift
 
 The step is stated in characteristic `p` over a perfect field, as `Bridge.NormalTowerStep` is. That is the case of the headline `resolution_of_perfect_of_codimPatchingFlat_charP` (MainTheorem/ConditionalCodimFlat.lean:93), which has `[PerfectField k] [CharP k p]`, and so `PerfectRing k p`; a later chain into `MarkedFlatPushStep` carries the binder from there. No characteristic `0` version is planned.
 
-The corank must be positive, as in Θ1 (`StartFamilyStep`), since the push lowers it. Corank `0` needs no push: in the marked push step (`MarkedFlatPushStep`, MarkedFlat.lean:113) the datum has corank `c + 1`, a start datum of corank at most `c` falls under the induction hypothesis (a start datum carries no marked translations, `withStart` has `m := 0`, so the induction hypothesis asks nothing of them), and the base `(I_0)` is the separate hypothesis `h0` of `markedFlatUpToCorank_of_pushStep` (MarkedFlat.lean:128). -/
+The corank must be positive, as in Θ1 (`StartFamilyStep`), since the push lowers it. Corank `0` needs no push: in the marked push step (`MarkedFlatPushStep`, MarkedFlat.lean:117) the datum has corank `c + 1`, a start datum of corank at most `c` falls under the induction hypothesis (a start datum carries no marked translations, `withStart` has `m := 0`, so the induction hypothesis asks nothing of them), and the base `(I_0)` is the separate hypothesis `h0` of `markedFlatUpToCorank_of_pushStep` (MarkedFlat.lean:133). -/
 def ThetaPushStep (p n : ℕ) [Fact p.Prime] [CharP k p] [PerfectRing k p]
     (G : ∀ (κ : Type u) [Field κ] [Algebra k κ], (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) :
     Prop :=

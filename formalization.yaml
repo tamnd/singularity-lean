@@ -118465,7 +118465,7 @@ status:
     - name: Singularity.Charts.MarkedFlatUpToCorank
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). The marked induction statement (I_c): every marked datum of C flat whose field K(a) has corank at most c has a marked solution. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). The marked induction statement (I_c): every marked datum of C flat whose field K(a) has corank at most c, and whose marked translations are coordinate translations of regular local charts, has a marked solution. Without the chart hypothesis (I_0) fails for every perfect k and n >= 2. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.MarkedFlatPushStep
       kind: definition
       status: proved
