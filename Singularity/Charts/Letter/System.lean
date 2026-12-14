@@ -8,6 +8,7 @@ import Singularity.Charts.Letter.System.FlatFact
 import Singularity.Charts.Letter.System.Grade
 import Singularity.Charts.Letter.System.GradedOver
 import Singularity.Charts.Letter.System.Transformed
+import Singularity.Charts.Letter.System.Transitive
 import Singularity.Charts.Letter.System.Transport
 
 /-!
@@ -33,4 +34,6 @@ Block B3.2b of round R1 of Statement C (issue #1435): the move system on the poi
   residues algebraically independent over the residue field image of a point, and the residues
   of the tuple and of the transformed point of a transformed embedding (T4), and the nearness
   of transformed embeddings of near points (T3), and their existence over a large model (T2).
+* `Singularity.Charts.Letter.System.Transitive`: item 2b-3, the axioms `trans`, over a large model,
+  and `lift` for the classes over `k`.
 -/
