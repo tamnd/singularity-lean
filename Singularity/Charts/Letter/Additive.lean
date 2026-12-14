@@ -25,6 +25,7 @@ import Singularity.Charts.Letter.Additive.Ore
 import Singularity.Charts.Letter.Additive.VectorParam
 import Singularity.Charts.Letter.Additive.CoverParam
 import Singularity.Charts.Letter.Additive.ValueRange
+import Singularity.Charts.Letter.Additive.GenericRange
 
 /-!
 # Additive covers
@@ -54,4 +55,5 @@ Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the valu
 * `Singularity.Charts.Letter.Additive.VectorParam`: a connected vector subgroup of dimension at most one with a coordinate onto `κ`, kept by the automorphisms fixing a set of finite rank, is the image of one vector of p-polynomials over the fixed field.
 * `Singularity.Charts.Letter.Additive.CoverParam`: an additive map with values in the range of an equivariant additive map `Θ` with kernel in the closure of `S` is parametrized as `f ∘ P = Θ ∘ Q` by p-polynomials over the field fixed by the automorphisms fixing `S`.
 * `Singularity.Charts.Letter.Additive.ValueRange`: the value words at a family where `u` does not vanish generate a connected subgroup, which is their range, and the frame length `e`, the dimension of these subgroups at generic families of length `e`.
+* `Singularity.Charts.Letter.Additive.GenericRange`: at a generic family of the frame length the value words have the generic values subgroup as their range, and a word equal to `1` has its values in the closure of the family when the family is long enough for the dimension.
 -/
