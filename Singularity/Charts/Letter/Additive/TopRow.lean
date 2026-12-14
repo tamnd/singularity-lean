@@ -13,8 +13,6 @@ Statement C, issue #1435 (R1 block B3.3). Let `Θ` be a map from `ι → κ` to 
 of the coefficients of the `Q l` at the degree of `P`. Here `κ` is algebraically closed of
 characteristic `p`.
 
-* `coeff_additiveComp_monomial_add`: the coefficient of `c X^D ∘ q` at `D + n` is
-  `c * (q.coeff n) ^ p ^ D`.
 * `sum_topRow_pow_eq_zero_iff`: when no nonzero vector of p-polynomials has all its values in the
   kernel of `Θ`, the sum of the `c l * q l ^ p ^ D` over the top row `q` vanishes for one
   parametrization of `f` exactly when it vanishes for any other. So the test does not depend on
@@ -32,15 +30,6 @@ universe v w w'
 section TopRow
 
 variable (p : ℕ) {κ : Type v} [Field κ] [hp : Fact p.Prime]
-
-/-- The coefficient of `c X^D ∘ q` at `D + n` is `c * (q.coeff n) ^ p ^ D`. -/
-theorem coeff_additiveComp_monomial_add (D n : ℕ) (c : κ) (q : κ[X]) :
-    (additiveComp p (monomial D c) q).coeff (D + n) = c * q.coeff n ^ p ^ D := by
-  rw [additiveComp, sum_monomial_index _ _ (by simp [Polynomial.sum_def]), Polynomial.sum_def,
-    finsetSum_coeff, Finset.sum_eq_single n (fun j _ hj => by
-      rw [coeff_monomial]; exact ite_eq_right (by omega)) (fun hn => by
-      rw [notMem_support_iff.1 hn, coeff_monomial_same,
-        zero_pow (pow_ne_zero _ hp.out.ne_zero), mul_zero]), coeff_monomial_same]
 
 variable {ι : Type w} [Fintype ι]
 

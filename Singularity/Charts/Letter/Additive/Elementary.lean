@@ -21,6 +21,7 @@ algebraically independent tuple by constants keeps it algebraically independent.
 * `elementaryMatrix`, `toAdd_additivePolyMatrixHom_elementaryMatrix`,
   `characterEval_additivePolyMatrixHom_elementaryMatrix` and
   `additivePolyMatrixHom_elementaryMatrix_injective`: the elementary maps.
+* `coeff_additiveComp_monomial_add`: the coefficient of `c X^D ∘ q` at `D + n`.
 * `coeff_additiveComp_monomial_one` and `characterEval_pow_frobenius`: raising a character to a
   power of `p`.
 * `isConnectedSubgroup_map_additivePolyMatrixHom`: matrices of p-polynomials keep subgroups
@@ -135,15 +136,21 @@ theorem additiveComp_monomial_one_left (k : ℕ) (b : κ[X]) :
   · simp [Polynomial.sum_def]
 
 omit [CharP κ p] in
+/-- The coefficient of `c X^D ∘ q` at `D + n` is `c * (q.coeff n) ^ p ^ D`. -/
+theorem coeff_additiveComp_monomial_add (D n : ℕ) (c : κ) (q : κ[X]) :
+    (additiveComp p (monomial D c) q).coeff (D + n) = c * q.coeff n ^ p ^ D := by
+  rw [additiveComp, sum_monomial_index _ _ (by simp [Polynomial.sum_def]), Polynomial.sum_def,
+    finsetSum_coeff, Finset.sum_eq_single n (fun j _ hj => by
+      rw [coeff_monomial]; exact ite_eq_right (by omega)) (fun hn => by
+      rw [notMem_support_iff.1 hn, coeff_monomial_same,
+        zero_pow (pow_ne_zero _ (Fact.out : p.Prime).ne_zero), mul_zero]), coeff_monomial_same]
+
+omit [CharP κ p] in
 /-- Composing on the left with `X ^ p ^ k` raises the coefficients to the power `p ^ k` and shifts
 them by `k`. -/
 theorem coeff_additiveComp_monomial_one (k n : ℕ) (b : κ[X]) :
     (additiveComp p (monomial k 1) b).coeff (k + n) = b.coeff n ^ p ^ k := by
-  rw [additiveComp_monomial_one_left, Polynomial.sum_def, finsetSum_coeff]
-  simp only [coeff_monomial, add_right_inj, Finset.sum_ite_eq', mem_support_iff]
-  split_ifs with hn
-  · rfl
-  · rw [show b.coeff n = 0 by simpa using hn, zero_pow (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)]
+  rw [coeff_additiveComp_monomial_add, one_mul]
 
 theorem natDegree_additiveComp_monomial_one_le (k : ℕ) (b : κ[X]) :
     (additiveComp p (monomial k 1) b).natDegree ≤ k + b.natDegree :=

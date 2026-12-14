@@ -102945,7 +102945,7 @@ status:
     - name: Singularity.Charts.Letter.coeff_additiveComp_monomial_add
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the coefficient of `c X^D` composed with `q` at `D + n` is `c` times the coefficient of `q` at `n` raised to the power `p ^ D`. In Singularity/Charts/Letter/Additive/TopRow.lean. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the coefficient of `c X^D` composed with `q` at `D + n` is `c` times the coefficient of `q` at `n` raised to the power `p ^ D`. In Singularity/Charts/Letter/Additive/Elementary.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.sum_topRow_pow_eq_zero_iff
       kind: theorem
       status: proved
@@ -115886,10 +115886,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item B3.1b). The strict move on the closed disc: if a coordinate translation is norm-nonincreasing and not tight at rho, and |b| is at most rho and below 1, the point Q_b moves each nonzero f of the chart ring by less than |f|. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Charts.Letter.absVal_eq_of_absVal_sub_lt
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item B3.1b). A k-algebra map of a subalgebra of Omega that moves each nonzero f by less than |f| keeps |f|. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Letter.exists_algHom_extend
       kind: theorem
       status: proved
