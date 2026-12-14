@@ -7640,6 +7640,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v), separated fibres of the base map). Over a big isometric extension, if every nonzero point of the fibre of the base map beta through 0 has norm at least rho, then two distinct points of one fibre of beta in the open unit polydisc are at distance at least rho. The proof uses the conjugation of Theorem H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasValueAt_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (values along isometric embeddings). Let H be an intermediate field of P over a subfield F and tau an isometric embedding of H into P over F. If a series with coefficients in F has the value c in F at a point z of H, it has the value c at tau(z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.algHom_mem_fibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (conjugates of fibre points). For a family of series with coefficients in F and a point z of H in the open unit polydisc at which every member takes its constant coefficient, the same holds at tau(z) for every isometric embedding tau of H over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.coeff_β_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F. The coefficients of the base map beta of level data lie in the base field K prime, since beta_m is the Taylor series of a member of K prime. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.exists_isModelField
       kind: theorem
       status: proved
