@@ -21,6 +21,7 @@ import Singularity.Charts.Letter.Additive.LeadingDet
 import Singularity.Charts.Letter.Additive.GenericFamily
 import Singularity.Charts.Letter.Additive.CoverGraphChars
 import Singularity.Charts.Letter.Additive.CoverGraph
+import Singularity.Charts.Letter.Additive.Ore
 
 /-!
 # Additive covers
@@ -46,4 +47,5 @@ Block B3.3 of round R1 of Statement C (issue #1435): additive covers of the valu
 * `Singularity.Charts.Letter.Additive.GenericFamily`: polynomial relations and relations between value words at a generic family pass to every family where the polynomial of a word family does not vanish; there `h` is additive with commuting values, and products of values are additive.
 * `Singularity.Charts.Letter.Additive.CoverGraphChars`: the automorphisms keep the identity component of the graph of two additive covers, its dimension is at most the number of coordinates of a block, and for every left index some character vanishing on it has that index as its only nonzero left coordinate.
 * `Singularity.Charts.Letter.Additive.CoverGraph`: the proof of `ComponentOfCoverGraphZeroLocus`, the identity component of the graph of two additive covers as the common zero locus of characters over `L` with invertible top matrices, also with one degree for all rows.
+* `Singularity.Charts.Letter.Additive.Ore`: coefficient lists over a subfield with all `p`-th roots, division on the left over it, and the Ore condition for one pair and for a finite family of pairs.
 -/

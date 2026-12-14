@@ -102110,6 +102110,50 @@ status:
       kind: statement
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the identity component of the graph of two equivariant additive covers is the zero locus of `e` characters with invertible top matrices. This is a definition of a proposition, `ComponentOfCoverGraphZeroLocus` in Singularity/Charts/Letter/Additive/Defs.lean. Proved as Singularity.Charts.Letter.componentOfCoverGraphZeroLocus (Singularity/Charts/Letter/Additive/CoverGraph.lean).'
+    - name: Singularity.Charts.Letter.coeffsMem_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the zero coefficient list is a list over a subfield `E`. In Singularity/Charts/Letter/Additive/Ore.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeffsMem_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the coefficient list `1` is a list over a subfield `E`. In Singularity/Charts/Letter/Additive/Ore.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeffsMem_monomial
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a monomial with coefficient in a subfield `E` is a list over `E`. In Singularity/Charts/Letter/Additive/Ore.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.CoeffsMem.add
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the sum of two coefficient lists over a subfield is a list over it. In Singularity/Charts/Letter/Additive/Ore.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.CoeffsMem.sub
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the difference of two coefficient lists over a subfield is a list over it. In Singularity/Charts/Letter/Additive/Ore.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.CoeffsMem.additiveComp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the composite of two coefficient lists over a subfield is a list over it. In Singularity/Charts/Letter/Additive/Ore.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_pow_eq_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in a perfect field of characteristic `p`, a subfield holding every element whose `p`-th power it holds has a `p`-th root of each of its elements. In Singularity/Charts/Letter/Additive/Ore.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_pow_pow_eq_of_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): a subfield with a `p`-th root of each of its elements has a `p ^ n`-th root of each of them. In Singularity/Charts/Letter/Additive/Ore.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_eq_additiveComp_add_of_coeffsMem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): in characteristic `p`, over a subfield `E` with all `p`-th roots, a list `f` over `E` is the composite of a nonzero list `b` over `E` with a list over `E`, plus a list over `E` of smaller degree than `b`. In Singularity/Charts/Letter/Additive/Ore.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_additiveComp_eq_additiveComp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the Ore condition: in characteristic `p`, over a subfield `E` with all `p`-th roots, for lists `a` and `b ≠ 0` over `E` there are a nonzero list `u` and a list `Q` over `E` with `a ∘ u = b ∘ Q`. In Singularity/Charts/Letter/Additive/Ore.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_additiveComp_eq_additiveComp_finite
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.3, additive covers): the Ore condition for a finite family: in characteristic `p`, over a subfield `E` with all `p`-th roots, for lists `a l` and `b l ≠ 0` over `E` there are one nonzero list `u` and lists `Q l` over `E` with `a l ∘ u = b l ∘ Q l` for every `l`. In Singularity/Charts/Letter/Additive/Ore.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.coeff_additiveComp_monomial_one_of_lt
       kind: theorem
       status: proved
