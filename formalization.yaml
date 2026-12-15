@@ -132604,3 +132604,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: both dimension fields of the log chart given by log coordinates: dim R/I_Q = c and c + r = dim R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsMaximalInFibre.kernelFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, leaf L3: at a point of the link maximal in its level fibre, the flow induced by a flow of the frame on a field L onto which the local ring at the kernel point maps surjectively. Its constant coefficient is the identity (constantCoeff_kernelFlow) and it satisfies the scaled clause (coeff_kernelFlow_scaled). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsMaximalInFibre.kernelFlow_unique
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, leaf L3: a ring map L to L[[T]] that satisfies the scaled clause for an element a of the local ring at the kernel point with nonzero image in L is the induced flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsMaximalInFibre.isGroupLawCoaction_kernelFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, leaf L3: if a flow of the frame is a coaction of the group law X + Y + c X Y with c regular at the kernel point, the induced flow on L is a coaction of the image group law. Axioms: propext, Classical.choice, Quot.sound.'
