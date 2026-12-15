@@ -132748,3 +132748,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: the stalk of the ideal of the closure of a point at a specialization y is the prime of the point in the local ring at y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isFlowInvariant_stalkIdeal_closureBadIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: a flow on the local ring at x that moves the boundary into its radical and keeps the stalk of the ideal of the closure of a point keeps the stalk of the bad ideal of that closure. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeffsIn_stalkIdeal_closureBadIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: a map from the function field to its power series with constant term the identity that keeps the local ring, the boundary and the ideal of the closure of a point at x keeps the stalk of the bad ideal of that closure at x. Axioms: propext, Classical.choice, Quot.sound.'
