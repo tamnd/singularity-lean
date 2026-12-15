@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.Letter.Flow.CoverChange
 import Singularity.Charts.Letter.Flow.Defs
 import Singularity.Charts.Letter.Flow.FiberAut
 import Singularity.Charts.Letter.Flow.WordFamily
@@ -18,4 +19,6 @@ Block B3.4a of round R1 of Statement C (issue #1435).
   fields.
 * `Singularity.Charts.Letter.Flow.WordFamily`: an equivariant extension of a good shape is a word
   family over the defining field at each class.
+* `Singularity.Charts.Letter.Flow.CoverChange`: additive covers move along an automorphism of `κ`
+  and up to an intermediate field of finite rank over the defining field.
 -/
