@@ -58,8 +58,10 @@ noncomputable def appendFlows : LinkFrame.{u} k :=
       fun i g => by simpa using hθ i g
     flow_weight := Fin.addCases (fun i => by simpa using A.flow_weight i)
       fun i => by simpa using hC1 i
-    flow_boundary := Fin.addCases (fun i => by simpa using A.flow_boundary i)
-      fun i z g hg m hm => by simpa using hC3 i z g hg m hm }
+    flow_boundary := OnDomain.of_mem <| Fin.addCases (fun i w hw => by
+        simpa using A.flow_boundary.apply (i := i) (w := w)
+          ((inDom_preimage (f := id) (D := A.flowDomain) (Fin.append_left _ _ i)).1 hw))
+      fun i z _ g hg m hm => by simpa using hC3 i z g hg m hm }
 
 @[simp]
 theorem appendFlows_flow :

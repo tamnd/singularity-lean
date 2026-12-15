@@ -78,7 +78,7 @@ noncomputable def trivialFrame (Y : Scheme.{u}) (f : Y ⟶ Spec (.of k)) [IsVari
   radius_pos i := i.elim0
   constantCoeff_flow i := i.elim0
   flow_weight i := i.elim0
-  flow_boundary i := i.elim0
+  flow_boundary := OnDomain.of_forall fun i => i.elim0
 
 /-- The trivial frame has the trivial torus and the trivial chain. -/
 theorem isTrivial_trivialFrame (Y : Scheme.{u}) (f : Y ⟶ Spec (.of k)) [IsVariety Y f]
