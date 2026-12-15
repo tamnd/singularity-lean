@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.IsometricEmbedding
+import Singularity.Frames.FlowDomain
 import Singularity.Frames.LocalMonomialCharts
 import Singularity.Frames.RationalRank
 
@@ -22,11 +23,12 @@ The function field `K` has finite transcendence degree over `k`, and a valuative
 ## Main definitions
 
 * `LinkFrame.FlowsFixBase`: every flow of the chain fixes the constants.
-* `LinkFrame.transportFlow`, `LinkFrame.transportFlowAlgHom`: a flow of `K` moved to `σ(K)`.
+* `LinkFrame.transportFlow`, `LinkFrame.transportFlowAlgHom`: a flow of `K` moved to `σ(K)`, and the flow of the chain read at a point `x` moved to `σ(K)`.
 
 ## Main results
 
 * `LinkFrame.flowsFixBase_of_perfectField`: over a perfect field every flow fixes the constants.
+* `LinkFrame.FlowsFixBase.chainAt`: the flows of the chain read at a point fix the constants.
 * `LinkFrame.exists_algHom_absVal_eq_functionFieldValuation`: the isometric embedding of `K` with the valuation of a valuative point.
 * `LinkFrame.coeff_transportFlow`: the coefficients of a moved flow.
 -/
@@ -68,6 +70,14 @@ theorem flowsFixBase_of_perfectField (p : ℕ) [Fact p.Prime] [CharP k p] [Perfe
   have hlt : n < p ^ n := Nat.lt_pow_self (Fact.out : p.Prime).one_lt
   rw [iterateFrobeniusEquiv_apply, iterateFrobenius_def, map_pow, map_pow, hu, add_pow_char_pow,
     mul_pow, map_add, ← map_pow C, coeff_X_pow_mul', ite_eq_right (not_le.2 hlt), add_zero]
+
+/-- If every flow of the chain fixes the constants, so does every flow of the chain read at `x`: on the domain it is `θ_i`, and off the domain it is the constant embedding. -/
+theorem FlowsFixBase.chainAt {A : LinkFrame.{u} k} (hA : A.FlowsFixBase) (x : A.X)
+    (i : Fin A.chainLength) (c : k) :
+    A.chainAt x i (toFunctionField A.toBase c) = C (toFunctionField A.toBase c) := by
+  by_cases h : InDom A.flowDomain i x
+  · rw [chainAt_apply_of_inDom h, hA i c]
+  · rw [chainAt_apply_of_not_inDom h]
 
 /-- The constants of `k` are units of the local ring at the centre of `w`, so they have valuation `1`. -/
 theorem functionFieldValuation_toFunctionField (w : A.Link) (hw : w.IsValuative) {c : k}
@@ -114,30 +124,30 @@ theorem coeff_transportFlow (θ : A.X.functionField →+* PowerSeries A.X.functi
       σ (coeff n (θ a)) := by
   simp [transportFlow, coeff_map]
 
-/-- The constant coefficient of a moved flow of the chain is the identity. -/
-theorem constantCoeff_transportFlow (i : Fin A.chainLength) (b : σ.fieldRange) :
-    constantCoeff (A.transportFlow σ (A.flow i) b) = b := by
+/-- The constant coefficient of a moved flow of the chain read at `x` is the identity. -/
+theorem constantCoeff_transportFlow (x : A.X) (i : Fin A.chainLength) (b : σ.fieldRange) :
+    constantCoeff (A.transportFlow σ (A.chainAt x i) b) = b := by
   obtain ⟨a, rfl⟩ := (A.fieldRangeEquiv σ).surjective b
   apply Subtype.ext
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_transportFlow, coeff_zero_eq_constantCoeff_apply,
-    A.constantCoeff_flow, coe_fieldRangeEquiv]
+    constantCoeff_chainAt, coe_fieldRangeEquiv]
 
-/-- If the flow `θ_i` fixes the constants, the moved flow is a `k`-algebra map
-`σ(K) → σ(K)⟦T⟧`. -/
-noncomputable def transportFlowAlgHom (hA : A.FlowsFixBase) (i : Fin A.chainLength) :
+/-- If the flows fix the constants, the flow `θ_i` read at `x`, moved to `σ(K)`, is a `k`-algebra
+map `σ(K) → σ(K)⟦T⟧`. -/
+noncomputable def transportFlowAlgHom (hA : A.FlowsFixBase) (x : A.X) (i : Fin A.chainLength) :
     σ.fieldRange →ₐ[k] PowerSeries σ.fieldRange :=
-  { A.transportFlow σ (A.flow i) with
+  { A.transportFlow σ (A.chainAt x i) with
     commutes' := fun c => by
       have h : (A.fieldRangeEquiv σ).symm (algebraMap k σ.fieldRange c) =
           toFunctionField A.toBase c := (A.fieldRangeEquiv σ).symm.commutes c
       change map (A.fieldRangeEquiv σ : A.X.functionField →+* σ.fieldRange)
-        (A.flow i ((A.fieldRangeEquiv σ).symm (algebraMap k σ.fieldRange c))) =
+        (A.chainAt x i ((A.fieldRangeEquiv σ).symm (algebraMap k σ.fieldRange c))) =
           algebraMap k (PowerSeries σ.fieldRange) c
-      rw [h, hA i c, map_C, PowerSeries.algebraMap_apply]
+      rw [h, hA.chainAt x i c, map_C, PowerSeries.algebraMap_apply]
       exact congrArg C ((A.fieldRangeEquiv σ).commutes c) }
 
-theorem transportFlowAlgHom_apply (hA : A.FlowsFixBase) (i : Fin A.chainLength)
-    (b : σ.fieldRange) : A.transportFlowAlgHom σ hA i b = A.transportFlow σ (A.flow i) b :=
+theorem transportFlowAlgHom_apply (hA : A.FlowsFixBase) (x : A.X) (i : Fin A.chainLength)
+    (b : σ.fieldRange) : A.transportFlowAlgHom σ hA x i b = A.transportFlow σ (A.chainAt x i) b :=
   rfl
 
 end Transport
