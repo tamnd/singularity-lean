@@ -108,16 +108,16 @@ theorem exists_isStableLogResolution [Fact p.Prime] [CharP k p] (hk : IsFFiniteF
       (fun i => liftSeries e (A.flow i)) (fun i q => liftSeries_apply e _ q) hinv hsuppt
       fun i => ?_
     obtain ⟨N, hN⟩ := hint i
-    refine ⟨N, hN, fun z _ g hg F hF => ?_⟩
+    refine ⟨N, hN, fun z hz g hg F hF => ?_⟩
     have hθ0 := constantCoeff_liftSeries e (A.constantCoeff_flow i)
-    have hΘ := hN.coeffsIn_top_lift hnorm hJ hg₀ z hg e (hι z) _
+    have hΘ := hN.coeffsIn_top_lift hnorm hJ hg₀ z hz hg e (hι z) _
       (fun q => liftSeries_apply e _ q) hθ0
     rw [ht z] at hF ⊢
     exact coeffsIn_mul_of_forall ((PowerSeries.rescale _).comp (liftSeries e (A.flow i)))
       (fun a ha => coeffsIn_pow_of_forall _ hΘ (fun b hb => hN.coeffsIn_pullbackIdealAt_lift
-        hnorm hJ hg₀ z hg e (hι z) _ (fun q => liftSeries_apply e _ q) hθ0 hb) d ha)
+        hnorm hJ hg₀ z hz hg e (hι z) _ (fun q => liftSeries_apply e _ q) hθ0 hb) d ha)
       (fun b hb => hN.coeffsIn_map_lift hnorm hJ hg₀ e hι _ (fun q => liftSeries_apply e _ q)
-        hθ0 U.ι 𝔞 hI z hg hb) hF
+        hθ0 U.ι 𝔞 hI z hz hg hb) hF
   have hIs := hJ.mul hts
   refine ⟨_, Y, ρ ≫ g₀, ⟨hIs, hg, ?_, fun y hy hG => ?_, fun U' hU' => ?_⟩⟩
   · -- The inverse image of `J` is invertible, as a factor of the invertible `J t`.

@@ -280,9 +280,9 @@ theorem stableStep_of_translationsKeepTaylorClosure [Fact p.Prime] [CharP k p]
     (fun i => liftSeries e (C.frame.flow i)) (fun i q => liftSeries_apply e _ q) hinv hsupp
     fun i => ?_
   obtain ⟨N, hN⟩ := C.integral hA i
-  refine ⟨N, hN, fun z _ g hg F hF => ?_⟩
+  refine ⟨N, hN, fun z hz g hg F hF => ?_⟩
   have hθ0 := constantCoeff_liftSeries e (C.frame.constantCoeff_flow i)
-  have hΘ := hN.coeffsIn_top_lift hnorm hs hg₀ z hg e (hι z) _
+  have hΘ := hN.coeffsIn_top_lift hnorm hs hg₀ z hz hg e (hι z) _
     (fun q => liftSeries_apply e _ q) hθ0
   have hfac : ∀ m, ∀ a ∈ stalkIdeal (Pm m) z, CoeffsIn (stalkIdeal (Pm m) z)
       (PowerSeries.rescale (algebraMap _ Z₀.functionField ((g₀.stalkMap z).hom g) ^ N)
@@ -293,11 +293,11 @@ theorem stableStep_of_translationsKeepTaylorClosure [Fact p.Prime] [CharP k p]
     cases i using Fin.addCases with
     | left i =>
       exact C.coeffsIn_map_integralClosurePow_lift_base i hN hnorm hs hg₀ e hι _
-        (fun q => liftSeries_apply e _ q) hθ0 U.ι _ (htest m) z hg ha
+        (fun q => liftSeries_apply e _ q) hθ0 U.ι _ (htest m) z hz hg ha
     | right v =>
       obtain ⟨v, rfl⟩ := C.order.surjective v
       refine hN.coeffsIn_map_lift_of_forall hnorm hs hg₀ e hι _ (fun q => liftSeries_apply e _ q)
-        hθ0 U.ι _ (fun u gu hgu F' hF' => ?_) z hg ha
+        hθ0 U.ι _ (fun u _ gu hgu F' hF' => ?_) z hz hg ha
       rw [stalkIdeal_map_integralClosurePowSheaf, stalkIdeal_map_comap_of_isOpenImmersion]
         at hF' ⊢
       obtain ⟨L⟩ := hchart u
@@ -311,7 +311,7 @@ theorem stableStep_of_translationsKeepTaylorClosure [Fact p.Prime] [CharP k p]
   rw [ht z, hPz] at hF ⊢
   exact coeffsIn_mul_of_forall ((PowerSeries.rescale _).comp (liftSeries e (C.frame.flow i)))
     (fun a ha => coeffsIn_pow_of_forall _ hΘ (fun b hb => hN.coeffsIn_pullbackIdealAt_lift hnorm
-      hs hg₀ z hg e (hι z) _ (fun q => liftSeries_apply e _ q) hθ0 hb) d ha)
+      hs hg₀ z hz hg e (hι z) _ (fun q => liftSeries_apply e _ q) hθ0 hb) d ha)
     (fun b hb => coeffsIn_prod_of_forall _ hΘ _ _ hfac hb) hF
 
 /-- **P1** (gluing, Question 11.3.4 of Volume 10 of the handbook) for the patching system `G(A)` of a link frame `A` over an F-finite field of characteristic `p`, for any choice of Gauss points, given `CubeControlBaseChange`, the chain conditions and the named input `TranslationsKeepTaylorClosure`, which give the stable step (`stableStep_of_translationsKeepTaylorClosure`). -/

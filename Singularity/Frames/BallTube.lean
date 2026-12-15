@@ -127,6 +127,12 @@ structure BallTube (A C : LinkFrame.{u} k) (p : ℕ) [Fact p.Prime] [CharP A.X.f
     stalkIdeal A.boundary (base z) = Ideal.span {a} →
       CoeffsIn (Ideal.span {a}) (pBasisBall hxA 1 (isLog j) j (algebraMap _ _ a))
   radius_ball : ∀ j, C.radius (ballIdx hlen j) = 1
+  /-- The old flow `θ_i` is read at `z` exactly when the flow `θ_i` of `A` is read at `base z`. This is a domain fact that the producer supplies, not an open hypothesis. -/
+  dom_old : ∀ i z, InDom C.flowDomain (oldIdx hlen i) z ↔ InDom A.flowDomain i (base z)
+  /-- The cube translations are read at every point. This is a domain fact that the producer supplies, not an open hypothesis. -/
+  cube_dom : ∀ w z, InDom C.flowDomain (cubeIdx hlen w) z
+  /-- The ball translations are read at every point. This is a domain fact that the producer supplies, not an open hypothesis. -/
+  ball_dom : ∀ j z, InDom C.flowDomain (ballIdx hlen j) z
   boundary : ∀ z, stalkIdeal C.boundary z = (stalkIdeal A.boundary (base z)).map (base.stalkMap z).hom
   monomial : ∀ z n, A.IsBoundaryMonomialAt (base z) n → C.IsBoundaryMonomialAt z ((base.stalkMap z).hom n)
   trdeg : (@Algebra.trdeg k C.X.functionField _ _ C.algebraFunctionField).toNat =

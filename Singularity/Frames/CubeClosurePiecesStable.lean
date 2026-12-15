@@ -62,7 +62,7 @@ theorem Restricts.exists_coeff_mem_coeffIdeal_of_section (hq : C'.Restricts C q)
       rw [Nat.mul_zero, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply,
         C.frame.constantCoeff_flow]⟩
   have : IsAffineHom q := hq.isAffineHom
-  obtain ⟨e₀, he₀⟩ := hM₀.2 y g₀ hg₀ e m
+  obtain ⟨e₀, he₀⟩ := hM₀.2 y hy g₀ hg₀ e m
   obtain ⟨V₁, hyV₁, hV₁, f₁, hf₁, rfl⟩ := exists_mem_ideal_germ_eq _
     (O := ⟨C.frame.Dom i₀, C.frame.isOpen_dom i₀⟩) (mem_dom_iff.2 hy) he
   obtain ⟨V₂, hyV₂, hV₂, g₁, hg₁, rfl⟩ := exists_mem_ideal_germ_eq _ (O := V₁.1) hyV₁

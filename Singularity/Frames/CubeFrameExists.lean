@@ -91,6 +91,11 @@ noncomputable def cubeLinkFrame : LinkFrame.{u} k where
     induction i using Fin.addCases with
     | left i => simpa using A.radius_pos i
     | right j => simpa using Real.exp_pos _
+  flowDomain := Fin.append (fun i => (𝔸(ULift.{u} S; A.X) ↘ A.X) ⁻¹' A.flowDomain i)
+    fun _ => Set.univ
+  isOpen_flowDomain := Fin.addCases (fun i => by
+      simpa using (A.isOpen_flowDomain i).preimage (𝔸(ULift.{u} S; A.X) ↘ A.X).continuous)
+    fun _ => by simp
   constantCoeff_flow i g := by
     induction i using Fin.addCases with
     | left i => simpa using A.constantCoeff_cubeFlow (ULift.{u} S) i g

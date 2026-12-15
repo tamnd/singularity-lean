@@ -179,7 +179,7 @@ theorem Restricts.exists_coeff_mem_coeffIdeal (hq : C.Restricts C₀ q)
       rw [Nat.mul_zero, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply,
         C₀.frame.constantCoeff_flow]⟩
   have : IsAffineHom q := hq.isAffineHom
-  obtain ⟨e₀, he₀⟩ := hM₀.2 y g₀ hg₀ e m
+  obtain ⟨e₀, he₀⟩ := hM₀.2 y hy g₀ hg₀ e m
   obtain ⟨V₁, hyV₁, hV₁, f₁, hf₁, rfl⟩ := exists_mem_ideal_germ_eq _
     (O := ⟨C₀.frame.Dom i₀, C₀.frame.isOpen_dom i₀⟩) (mem_dom_iff.2 hy) he
   obtain ⟨V₂, hyV₂, hV₂, g₁, hg₁, rfl⟩ := exists_mem_ideal_germ_eq _ (O := V₁.1) hyV₁
@@ -260,7 +260,7 @@ theorem Restricts.coeffsIn_classPartOf (hA : A.ChainConditions) (hq : C.Restrict
     rw [hΘ, RingHom.comp_apply, coeff_rescale, ← pow_mul]
   have htop (r : C.frame.X.presheaf.stalk x) :
       CoeffsIn (⊤ : Ideal (C.frame.X.presheaf.stalk x)) (Θ (algebraMap _ _ r)) := fun m => by
-    obtain ⟨y, hy⟩ := hM.2 x g hg r m
+    obtain ⟨y, hy⟩ := hM.2 x (mem_dom_iff.1 hx) g hg r m
     exact ⟨y, Submodule.mem_top, by rw [hc, hy]⟩
   -- The boundary: `Θ(g)` has coefficients in `(g)`.
   have hbd : CoeffsIn (Ideal.span {g}) (Θ (algebraMap _ _ g)) := fun m => by

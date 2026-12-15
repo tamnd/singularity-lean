@@ -45,13 +45,13 @@ theorem isIntegralFlow_blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegralFlow i N)
   have hθ : ∀ q, liftSeries e (A.flow i) ((e : A.X.functionField →+* Y.functionField) q) =
       PowerSeries.map (e : A.X.functionField →+* Y.functionField) (A.flow i q) :=
     fun q => liftSeries_apply e _ q
-  refine ⟨hN.1, fun (y : Y) (a : Y.presheaf.stalk y) ha (F : Y.presheaf.stalk y) m => ?_⟩
+  refine ⟨hN.1, fun (y : Y) hy (a : Y.presheaf.stalk y) ha (F : Y.presheaf.stalk y) m => ?_⟩
   have ha : stalkIdeal (A.boundary.comap f) y = Ideal.span {a} := ha
   obtain ⟨g, -, hg⟩ := A.boundary_invertible (f y)
   have hY := stalkIdeal_boundary_comap y hg
   have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
   obtain ⟨t, ht⟩ := (mem_range_map_iff _ _).1 (hN.flow_lift (.of_field A.toBase) hJ hf y
-    (mem_dom_iff.2 trivial) hg
+    (mem_dom_iff.2 ((inDom_preimage rfl).1 hy)) hg
     (e : A.X.functionField →+* Y.functionField) (blowupFieldEquiv_algebraMap hJ hf y)
     (liftSeries e (A.flow i)) hθ (constantCoeff_liftSeries e (A.constantCoeff_flow i)) F) m
   obtain ⟨u, hu⟩ := Ideal.span_singleton_eq_span_singleton.1 (ha.symm.trans hY)
@@ -152,7 +152,7 @@ theorem isInvariant_comap_blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegralFlow i
 /-- **The rescaled lifted flow on the inverse image of a stable ideal** (item PC.10g). Let the flow `θ_i` of `A` be integral of level `N` and `I` a stable ideal of `A`. Let `z ∈ Y` with `π_{f z} = (g)` and `G` the image of `g`. For every germ `F` of `I 𝒪_Y` at `z`, the coefficients of `∑ G^(N m) θ^Y_m(F) T^m` are integral over `I 𝒪_{Y,z}`. A germ of `I 𝒪_Y` is a sum of products `u ρ(a)` with `a` a germ of `I`; the coefficients for `ρ(a)` come from `IsIntegralFlow.exists_isIntegralOverIdeal_coeff`, and those for `u` lie in `𝒪_{Y,z}` (`IsIntegralFlow.flow_lift`). -/
 theorem coeffsIn_rescale_comap (hJ : A.IsStable J) (hf : IsNormalizedBlowup f J)
     {i : Fin A.chainLength} {N : ℕ} (hN : A.IsIntegralFlow i N) {I : A.X.IdealSheafData}
-    (hI : A.IsStable I) (z : Y) {g : A.X.presheaf.stalk (f z)}
+    (hI : A.IsStable I) (z : Y) (hz : f z ∈ A.Dom i) {g : A.X.presheaf.stalk (f z)}
     (hg : stalkIdeal A.boundary (f z) = Ideal.span {g}) {F : Y.presheaf.stalk z}
     (hF : F ∈ stalkIdeal (I.comap f) z) :
     CoeffsIn (Algebra.integralClosurePow (stalkIdeal (I.comap f) z) 1)
@@ -180,8 +180,7 @@ theorem coeffsIn_rescale_comap (hJ : A.IsStable J) (hf : IsNormalizedBlowup f J)
     · refine ⟨(f.stalkMap z).hom a, Algebra.le_integralClosurePow_one _
         (Ideal.subset_span ⟨a, ha, rfl⟩), ?_⟩
       rw [coeff_rescale, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply, hθ0]
-    · obtain ⟨t, ht, hti⟩ := hN.exists_isIntegralOverIdeal_coeff hI
-        (mem_dom_iff.2 trivial) hg ha hj
+    · obtain ⟨t, ht, hti⟩ := hN.exists_isIntegralOverIdeal_coeff hI hz hg ha hj
       exact ⟨(f.stalkMap z).hom t, Algebra.map_integralClosurePow_le _ _ 1
         (Ideal.mem_map_of_mem _ (Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hti)),
         coeff_rescale_lift (e : A.X.functionField →+* Y.functionField) hι θ hθ ht⟩
@@ -198,7 +197,7 @@ theorem coeffsIn_rescale_comap (hJ : A.IsStable J) (hf : IsNormalizedBlowup f J)
       rw [smul_eq_mul, map_mul (algebraMap _ _), map_mul θ, map_mul (rescale G), mul_comm]
     rw [hprod]
     exact exists_mem_coeff_mul_of_mem_ideal _ hx
-      (hN.flow_lift (.of_field A.toBase) hJ hf z (mem_dom_iff.2 trivial) hg
+      (hN.flow_lift (.of_field A.toBase) hJ hf z hz hg
         (e : A.X.functionField →+* Y.functionField) hι θ hθ hθ0 u) j
 
 /-- **Stable ideals pull back to stable ideals** (item PC.10g). Let every flow of `A` be integral, `J` a stable ideal and `f` the normalized blowup along `J`. For a stable ideal `I` of `A`, the inverse image `I 𝒪_Y` is a stable ideal of the frame `A_Y`. -/
@@ -207,8 +206,8 @@ theorem isStable_comap_blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegralFlow i N)
     (C : GradedChartCover (blowupWeight hJ hf) (A.boundary.comap f)) {I : A.X.IdealSheafData}
     (hI : A.IsStable I) : (blowupFrameOf hint hJ hf C).IsStable (I.comap f) := by
   refine ⟨isInvariant_comap_blowupFrameOf hint hJ hf C hI.1, fun y hy => ?_,
-    fun i (w : LinkPoint Y (A.boundary.comap f)) (F : Y.presheaf.stalk w.centre) hF m hm =>
-      ?_⟩
+    OnDomain.of_mem fun i (w : LinkPoint Y (A.boundary.comap f)) hw
+      (F : Y.presheaf.stalk w.centre) hF m hm => ?_⟩
   · exact (mem_support_comap f A.boundary y).2 (hI.2.1 ((mem_support_comap f I y).1 hy))
   obtain ⟨N, hN⟩ := hint i
   set θ := liftSeries (blowupFieldEquiv hJ hf) (A.flow i)
@@ -219,7 +218,8 @@ theorem isStable_comap_blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegralFlow i N)
   rw [hN.1]
   refine IsIntegralFlow.normLE_coeff_lift_of_isIntegralOverIdeal (A := A) w hgZ θ (I.comap f)
     (fun F hF m _ => ?_) hF hm
-  obtain ⟨t, ht, hteq⟩ := coeffsIn_rescale_comap hJ hf hN hI w.centre hg hF m
+  obtain ⟨t, ht, hteq⟩ :=
+    coeffsIn_rescale_comap hJ hf hN hI w.centre (mem_dom_iff.2 ((inDom_preimage rfl).1 hw)) hg hF m
   rw [coeff_rescale, ← pow_mul] at hteq
   exact ⟨t, hteq, Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.2 ht⟩
 
