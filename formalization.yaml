@@ -1364,6 +1364,34 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F20: in no variables the constant expansion h to eta(h) is a polydisc hull of every subfield over every subfield.'
+    - name: Singularity.Polydisc.IsUnitRestricted.tendsToZero_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: the coefficients of a series restricted on the closed unit polydisc tend to 0.'
+    - name: Singularity.Polydisc.TendsToZero.coeff_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: coefficients tending to 0 still tend to 0 after an isometric embedding of the field.'
+    - name: Singularity.Polydisc.TendsToZero.exists_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: a family tending to 0 is bounded by a positive constant.'
+    - name: Singularity.Polydisc.TendsToZero.exists_lt_forall_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: a family tending to 0 whose terms off one index are below c > 0 is bounded off that index by a single c'' < c.'
+    - name: Singularity.Polydisc.TendsToZero.terms_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: at a point of the closed unit polydisc the terms a_u z^u of a series whose coefficients tend to 0 tend to 0.'
+    - name: Singularity.Polydisc.exists_hasValueAt_of_tendsToZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: over a spherically complete field a series whose coefficients tend to 0 has a value at every point of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.HasValueAt.mul_of_tendsToZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: for series whose coefficients tend to 0, the value of a product at a point of the closed unit polydisc of a spherically complete field is the product of the values. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Model.ExistsHullOfModel
       kind: definition
       status: proved
