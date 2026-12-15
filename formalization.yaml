@@ -13257,14 +13257,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): a frame with the empty chain has a global chain. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.LinkFrame.flow_boundary_of_mem
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): condition (C3) of the frame at a point of the link whose centre lies in the domain of theta_i. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.LinkFrame.IsStable.normLE_coeff_of_mem
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): the bound of a stable ideal in every degree at a point of the link whose centre lies in the domain of theta_i. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.InDom
       kind: definition
       status: proved
@@ -13285,6 +13277,90 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1, reading every flow everywhere): the flows of the chain as the frame reads them at the point z. AXIOMS_S1_LinkFrame.chainAt'
+    - name: Singularity.inDom_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): a flow is read at every point of its domain. A kernel lemma: it looks inside the switch. AXIOMS_S1_inDom_of_mem'
+    - name: Singularity.inDom_of_eq_univ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): a flow whose domain is everything is read at every point. A kernel lemma: it looks inside the switch. AXIOMS_S1_inDom_of_eq_univ'
+    - name: Singularity.inDom_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): a flow whose domain is the preimage of the domain of another flow under f is read at y if and only if the other flow is read at f y. A kernel lemma: it looks inside the switch. AXIOMS_S1_inDom_preimage'
+    - name: Singularity.isOpen_setOf_inDom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): a flow with an open domain is read on an open set. A kernel lemma: it looks inside the switch. AXIOMS_S1_isOpen_setOf_inDom'
+    - name: Singularity.onDomain_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): a condition holds on the domain if and only if it holds at every point of the link at whose centre the flow is read. A kernel lemma: it looks inside the switch. AXIOMS_S1_onDomain_iff'
+    - name: Singularity.OnDomain.apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): a condition on the domain holds at a point of the link at whose centre the flow is read. AXIOMS_S1_OnDomain.apply'
+    - name: Singularity.OnDomain.of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): a condition that holds at every point of the link at whose centre the flow is read holds on the domain. AXIOMS_S1_OnDomain.of_mem'
+    - name: Singularity.OnDomain.of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): a condition that holds everywhere holds on the domain. AXIOMS_S1_OnDomain.of_forall'
+    - name: Singularity.OnDomain.mono_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): a condition on the domain implies, where the flow is read, a weaker one. AXIOMS_S1_OnDomain.mono_mem'
+    - name: Singularity.OnDomain.mono₂_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): two conditions on the domain imply, where the flow is read, a third one. AXIOMS_S1_OnDomain.mono₂_mem'
+    - name: Singularity.OnDomain.comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): a condition on the domain of one chain gives a condition on the domain of another chain along maps of links and of indices that preserve where the flows are read. AXIOMS_S1_OnDomain.comap'
+    - name: Singularity.LinkFrame.mem_dom_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): the flow theta_i is read at z exactly when z lies in Dom i. AXIOMS_S1_LinkFrame.mem_dom_iff'
+    - name: Singularity.LinkFrame.isOpen_dom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): the set of points at which a flow is read is open. AXIOMS_S1_LinkFrame.isOpen_dom'
+    - name: Singularity.LinkFrame.mem_dom_of_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): a flow read at a point is read at every generization of the point, since the set of points at which it is read is open. AXIOMS_S1_LinkFrame.mem_dom_of_specializes'
+    - name: Singularity.LinkFrame.chainAt_apply_of_inDom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): if the flow theta_i is read at z, the chain as the frame reads it at z has theta_i as its i-th flow. A kernel lemma: it looks inside the switch. AXIOMS_S1_LinkFrame.chainAt_apply_of_inDom'
+    - name: Singularity.LinkFrame.chainAt_apply_of_not_inDom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): if the flow theta_i is not read at z, the chain as the frame reads it at z has the constant embedding K -> K[[T]] as its i-th flow. A kernel lemma: it looks inside the switch. AXIOMS_S1_LinkFrame.chainAt_apply_of_not_inDom'
+    - name: Singularity.LinkFrame.constantCoeff_chainAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): the flows of the chain as the frame reads it at a point fix constant terms: the constant term of theta_i(g) is g, and so is that of the constant embedding. AXIOMS_S1_LinkFrame.constantCoeff_chainAt'
+    - name: Singularity.LinkFrame.IsStable.bound
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): the bound of a stable ideal at a point of the link whose centre lies in Dom i, in every degree m >= 1. AXIOMS_S1_LinkFrame.IsStable.bound'
+    - name: Singularity.LinkFrame.chainAt_bounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): condition (C2) along the chain as the frame reads it at the centre, at every point of the link and in every degree. AXIOMS_S1_LinkFrame.chainAt_bounded'
+    - name: Singularity.LinkFrame.IsStable.chainAt_bound
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): the bound of a stable ideal along the chain as the frame reads it at the centre, at every point of the link and in every degree m >= 1. Where theta_i is not read it is the constant embedding, whose coefficients of positive degree vanish. AXIOMS_S1_LinkFrame.IsStable.chainAt_bound'
+    - name: Singularity.LinkFrame.chainAt_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): condition (C3) along the chain as the frame reads it at the centre, at every point of the link and in every degree m >= 1. AXIOMS_S1_LinkFrame.chainAt_boundary'
     - name: Singularity.LinkFrame.isStable_top
       kind: theorem
       status: proved
