@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.Algebra.MvPolynomial.Basic
+import Singularity.Frames.FlowDomain
 import Singularity.Statements.LinkCodim
 
 /-!
@@ -14,7 +15,8 @@ This file defines the class of link frames on which the proof of the restated St
 
 * `LinkFrame.IsGroupLawCoaction θ c`: the flow `θ` is a coaction of the formal group law `X + Y + c X Y`.
 * `LinkFrame.IsRegularRatAt z c`: the rational function `c` is regular at `z`.
-* `LinkFrame.IsScaledIntegral A θ N`, `LinkFrame.IsIntegralFlow A i N`: the flow `θ` is integral after scaling by `π^N`, and the flow `θ_i` is, with radius `Λ_i = e^(-N)`.
+* `LinkFrame.IsScaledIntegralAt A θ N x`, `LinkFrame.IsScaledIntegral A θ N`: the flow `θ` is integral after scaling by `π^N` at the point `x`, and at every point.
+* `LinkFrame.IsIntegralFlow A i N`: the flow `θ_i` is integral after scaling by `π^N` on its domain, with radius `Λ_i = e^(-N)`.
 * `LinkFrame.ChainConditions A`: the frame `A` has a torus expansion, every flow of its chain is a coaction of a formal group law `X + Y + c X Y` with `c` regular at every point, and every flow is integral for some `N`.
 
 ## Main results
@@ -23,6 +25,7 @@ This file defines the class of link frames on which the proof of the restated St
 * `LinkFrame.isGaussOne_C`: a germ of norm `1` at the centre of `w` has Gauss norm `1` at `w`.
 * `LinkFrame.codimLE_trdeg`: a frame with a torus expansion has codimension at most `trdeg_k K` at every point of its link.
 * `LinkFrame.IsScaledIntegral.mono`: integrality after scaling by `π^N` passes to every `N' ≥ N`.
+* `LinkFrame.IsIntegralFlow.chainAt`: the chain read at `x` is integral after scaling at `x`.
 * `LinkFrame.chainConditions_of_isTrivial`: the trivial frames satisfy the chain conditions.
 * `LinkFrame.ChainConditions.exists_codimLE`: every frame with the chain conditions has a codimension bound.
 
@@ -66,25 +69,49 @@ def IsRegularRatAt (z : A.X) (c : A.X.functionField) : Prop :=
 theorem isRegularRatAt_zero (z : A.X) : A.IsRegularRatAt z 0 :=
   ⟨0, map_zero _⟩
 
-/-- The ring map `θ : K → K⟦T⟧` is integral after scaling by `π^N`: for every point `x`, every generator `a` of the boundary `π` at `x`, every germ `f` at `x` and every `m`, the rational function `a^(N m) θ_m(f)` is regular at `x`. So the series `∑_m a^(N m) θ_m(f) T^m` has coefficients in `𝒪_{X,x}`. -/
-def IsScaledIntegral (θ : A.X.functionField →+* PowerSeries A.X.functionField) (N : ℕ) : Prop :=
-  ∀ (x : A.X) (a : A.X.presheaf.stalk x), stalkIdeal A.boundary x = Ideal.span {a} →
+/-- The ring map `θ : K → K⟦T⟧` is integral after scaling by `π^N` at the point `x`: for every generator `a` of the boundary `π` at `x`, every germ `f` at `x` and every `m`, the rational function `a^(N m) θ_m(f)` is regular at `x`. So the series `∑_m a^(N m) θ_m(f) T^m` has coefficients in `𝒪_{X,x}`. -/
+def IsScaledIntegralAt (θ : A.X.functionField →+* PowerSeries A.X.functionField) (N : ℕ)
+    (x : A.X) : Prop :=
+  ∀ a : A.X.presheaf.stalk x, stalkIdeal A.boundary x = Ideal.span {a} →
     ∀ (f : A.X.presheaf.stalk x) (m : ℕ), A.IsRegularRatAt x
       (algebraMap _ A.X.functionField a ^ (N * m) *
         PowerSeries.coeff m (θ (algebraMap _ A.X.functionField f)))
 
-/-- The flow `θ_i` of the chain is integral of level `N`: its radius is `Λ_i = e^(-N)`, and it is integral after scaling by `π^N` (`IsScaledIntegral`). -/
-def IsIntegralFlow (i : Fin A.chainLength) (N : ℕ) : Prop :=
-  A.radius i = Real.exp (-(N : ℝ)) ∧ A.IsScaledIntegral (A.flow i) N
+/-- The ring map `θ : K → K⟦T⟧` is integral after scaling by `π^N`: it is so at every point (`IsScaledIntegralAt`). -/
+def IsScaledIntegral (θ : A.X.functionField →+* PowerSeries A.X.functionField) (N : ℕ) : Prop :=
+  ∀ x : A.X, A.IsScaledIntegralAt θ N x
 
-/-- Integrality after scaling by `π^N` passes to every `N' ≥ N`: `a^(N' m) θ_m(f) = a^((N' - N) m) a^(N m) θ_m(f)`. -/
-theorem IsScaledIntegral.mono {A : LinkFrame.{u} k}
-    {θ : A.X.functionField →+* PowerSeries A.X.functionField} {N N' : ℕ}
-    (h : A.IsScaledIntegral θ N) (hN : N ≤ N') : A.IsScaledIntegral θ N' := by
-  intro x a ha f m
-  obtain ⟨r, hr⟩ := h x a ha f m
+/-- The flow `θ_i` of the chain is integral of level `N`: its radius is `Λ_i = e^(-N)`, and it is integral after scaling by `π^N` at every point of its domain (`IsScaledIntegralAt`). -/
+def IsIntegralFlow (i : Fin A.chainLength) (N : ℕ) : Prop :=
+  A.radius i = Real.exp (-(N : ℝ)) ∧
+    ∀ x, InDom A.flowDomain i x → A.IsScaledIntegralAt (A.flow i) N x
+
+/-- Integrality at `x` after scaling by `π^N` passes to every `N' ≥ N`: `a^(N' m) θ_m(f) = a^((N' - N) m) a^(N m) θ_m(f)`. -/
+theorem IsScaledIntegralAt.mono {A : LinkFrame.{u} k}
+    {θ : A.X.functionField →+* PowerSeries A.X.functionField} {N N' : ℕ} {x : A.X}
+    (h : A.IsScaledIntegralAt θ N x) (hN : N ≤ N') : A.IsScaledIntegralAt θ N' x := by
+  intro a ha f m
+  obtain ⟨r, hr⟩ := h a ha f m
   refine ⟨a ^ ((N' - N) * m) * r, ?_⟩
   rw [map_mul, map_pow, hr, ← mul_assoc, ← pow_add, ← add_mul, Nat.sub_add_cancel hN]
+
+/-- Integrality after scaling by `π^N` passes to every `N' ≥ N` (`IsScaledIntegralAt.mono`). -/
+theorem IsScaledIntegral.mono {A : LinkFrame.{u} k}
+    {θ : A.X.functionField →+* PowerSeries A.X.functionField} {N N' : ℕ}
+    (h : A.IsScaledIntegral θ N) (hN : N ≤ N') : A.IsScaledIntegral θ N' :=
+  fun x => (h x).mono hN
+
+/-- The chain read at `x` is integral at `x` after scaling by `π^N` when the flow `θ_i` is integral of level `N`: on the domain of `θ_i` it is `θ_i`, and off the domain it is the constant embedding, whose coefficients are `f` and `0`. -/
+theorem IsIntegralFlow.chainAt {A : LinkFrame.{u} k} {i : Fin A.chainLength} {N : ℕ}
+    (hN : A.IsIntegralFlow i N) (x : A.X) : A.IsScaledIntegralAt (A.chainAt x i) N x := by
+  by_cases h : InDom A.flowDomain i x
+  · rw [chainAt_apply_of_inDom h]
+    exact hN.2 x h
+  · rw [chainAt_apply_of_not_inDom h]
+    intro a _ f m
+    rcases m with _ | m
+    · exact ⟨f, by simp⟩
+    · simpa [PowerSeries.coeff_C] using A.isRegularRatAt_zero x
 
 /-- The chain conditions on the frame `A`, the class of the restated Statement P: `A` has a torus expansion (`IsTorusExpansion`), every flow `θ_i` of its chain is a coaction of a formal group law `X + Y + c_i X Y` (`IsGroupLawCoaction`) where `c_i` is regular at every point of `X`, for instance zero, and every flow `θ_i` is integral of some level `N_i` (`IsIntegralFlow`): `Λ_i = e^(-N_i)`, and `θ_i` is integral after scaling by `π^(N_i)`. -/
 structure ChainConditions : Prop where

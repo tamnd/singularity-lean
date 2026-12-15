@@ -68,12 +68,12 @@ theorem level_eq_of_isIntegralFlow {i : Fin A.chainLength} {N : ℕ} (h : A.IsIn
     A.level i = N := by
   rw [level, h.1, Real.log_exp, neg_neg, Nat.ceil_natCast]
 
-/-- Under the chain conditions every flow of the chain is integral after scaling by `π` to the power of its level. -/
-theorem ChainConditions.isScaledIntegral_level (hA : A.ChainConditions) (i : Fin A.chainLength) :
-    A.IsScaledIntegral (A.flow i) (A.level i) := by
+/-- Under the chain conditions every flow of the chain read at `x` is integral at `x` after scaling by `π` to the power of its level. -/
+theorem ChainConditions.isScaledIntegralAt_level (hA : A.ChainConditions)
+    (i : Fin A.chainLength) (x : A.X) : A.IsScaledIntegralAt (A.chainAt x i) (A.level i) x := by
   obtain ⟨N, hN⟩ := hA.integral i
   rw [level_eq_of_isIntegralFlow hN]
-  exact hN.2
+  exact hN.chainAt x
 
 variable {τ τ' : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField}
 

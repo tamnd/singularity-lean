@@ -135,6 +135,7 @@ structure ClosureFrame where
   /-- The flow `θ_{i'}` of `A` that induces the flow `i` of `Z`. -/
   flowIndex : Fin frame.chainLength → Fin A.chainLength
   radius_le : ∀ i, frame.radius i ≤ A.radius (flowIndex i)
+  /-- At each point `z` of `Ỹ` over `y`, `θ_{i'}` maps `𝒪_{X,y}` into `𝒪_{X,y}⟦ε⟧`, and the flow of `Z` maps the image of a germ `g` to the image of `θ_{i'}(g)`. The field reads `θ_{i'}` at every point of `Ỹ`, not only on its domain, so the flows of `Z` stay integral everywhere (`ClosureFrame.isScaledIntegral_flow`); guarding it by the flow domains is left to its owner. -/
   flow_stalkMap : ∀ i (z : frame.X) (g : A.X.presheaf.stalk ((ν ≫ ideal.subschemeι) z)) (m : ℕ),
     ∃ h : A.X.presheaf.stalk ((ν ≫ ideal.subschemeι) z),
       coeff m (A.flow (flowIndex i) (algebraMap _ _ g)) = algebraMap _ _ h ∧

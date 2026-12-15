@@ -66,33 +66,35 @@ theorem fg_gaussBase : (A.gaussBase σ).FG := by
   rw [gaussBase, ← hS, Finset.coe_image, IntermediateField.adjoin_map]
 
 /-- The caps `min(Λ_l, e^(-1))` of the datum at `σ` are positive. -/
-theorem gaussDatum_cap_pos (hA : A.FlowsFixBase) (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop)
-    (Ψ : Finset (HahnSeries ℝ κ)) (l : Fin A.chainLength) : 0 < (A.gaussDatum σ hA G Ψ).cap l :=
+theorem gaussDatum_cap_pos (hA : A.FlowsFixBase) (x : A.X)
+    (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) (Ψ : Finset (HahnSeries ℝ κ))
+    (l : Fin A.chainLength) : 0 < (A.gaussDatum σ hA x G Ψ).cap l :=
   lt_min (Real.toNNReal_pos.2 (A.radius_pos l)) (Real.toNNReal_pos.2 (Real.exp_pos _))
 
-/-- **The model of the datum at `σ`.** If `σ` is isometric for a valuative point `w` and every flow of the chain is integral after scaling by the boundary, then the model of the datum is an affine model of `σ(K)` over which every translation has an integral model. -/
+/-- **The model of the datum at `σ`.** If `σ` is isometric for a valuative point `w` and every flow of the chain read at the centre of `w` is integral there after scaling by the boundary, then the model of the datum at the centre is an affine model of `σ(K)` over which every translation has an integral model. -/
 theorem gaussModel_spec_of_isometric (hA : A.FlowsFixBase) (w : A.Link) (hw : w.IsValuative)
     (hσ : ∀ a, absVal (σ a) = w.functionFieldValuation hw a)
-    (hint : ∀ l, ∃ N, A.IsScaledIntegral (A.flow l) N) :
-    IsAffineModelIn (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ)) (A.gaussModel σ hA) ∧
-      ∀ l, HasIntegralModel (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ)) (A.gaussModel σ hA)
-        (A.gaussTranslation σ hA l) := by
+    (hint : ∀ l, ∃ N, A.IsScaledIntegralAt (A.chainAt w.centre l) N w.centre) :
+    IsAffineModelIn (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ)) (A.gaussModel σ hA w.centre) ∧
+      ∀ l, HasIntegralModel (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ))
+        (A.gaussModel σ hA w.centre) (A.gaussTranslation σ hA w.centre l) := by
   obtain ⟨B, hB, hBint⟩ := A.exists_hasIntegralModel_transportFlowAlgHom hA w hw σ hσ
-  refine A.gaussModel_spec σ hA ⟨B, A.adjoinTuple_gaussBase σ ▸ hB, fun l => ?_⟩
+  refine A.gaussModel_spec σ hA w.centre ⟨B, A.adjoinTuple_gaussBase σ ▸ hB, fun l => ?_⟩
   obtain ⟨N, hN⟩ := hint l
   exact hasIntegralModel_equivOfEq (A.adjoinTuple_gaussBase σ) (hBint l N hN)
 
-/-- **A solution of C♭ at the datum of a torus Gauss point.** Let `k` have characteristic `p`, `κ ⊇ k` algebraically closed of transcendence degree over `k` larger than `ℵ₀` and than `#k`, and `G` a class of isometric automorphisms of `Ω` that contains the identity and is closed under composition on the right with isometric automorphisms fixing `k`. Let `w` be a valuative point of the link, `σ : K → Ω` an isometric `k`-embedding for `|·|_w`, and assume every flow of the chain is integral after scaling by the boundary. If `K₀ = σ(K^T)` has LM and `T = σ(t)` is a Gauss tuple of positive radii over `K₀`, then for every finite `Ψ ⊆ σ(K)^×` the datum at `σ` has a solution of C♭. The datum need not be full. -/
+/-- **A solution of C♭ at the datum of a torus Gauss point.** Let `k` have characteristic `p`, `κ ⊇ k` algebraically closed of transcendence degree over `k` larger than `ℵ₀` and than `#k`, and `G` a class of isometric automorphisms of `Ω` that contains the identity and is closed under composition on the right with isometric automorphisms fixing `k`. Let `w` be a valuative point of the link, `σ : K → Ω` an isometric `k`-embedding for `|·|_w`, and assume every flow of the chain read at the centre of `w` is integral there after scaling by the boundary. If `K₀ = σ(K^T)` has LM and `T = σ(t)` is a Gauss tuple of positive radii over `K₀`, then for every finite `Ψ ⊆ σ(K)^×` the datum at `σ` and the centre has a solution of C♭. The datum need not be full. -/
 theorem exists_isFlatSolution_gaussDatum {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
     (h₀ : Cardinal.aleph0 < Algebra.trdeg k κ) (h₁ : Cardinal.mk k < Algebra.trdeg k κ)
     {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} (hGiso : ∀ g, G g → IsIsometric g)
     (hG : ∀ g τ, G g → IsIsometric τ → FixesGround k τ → G (τ.trans g))
     (hG1 : G (RingEquiv.refl _)) (hA : A.FlowsFixBase) (w : A.Link) (hw : w.IsValuative)
     (hσ : ∀ a, absVal (σ a) = w.functionFieldValuation hw a)
-    (hint : ∀ l, ∃ N, A.IsScaledIntegral (A.flow l) N) (hlm : HasLM (A.gaussBase σ))
+    (hint : ∀ l, ∃ N, A.IsScaledIntegralAt (A.chainAt w.centre l) N w.centre)
+    (hlm : HasLM (A.gaussBase σ))
     {c : Fin A.j → ℝ≥0} (hc : ∀ i, 0 < c i) (hT : IsGaussTuple (A.gaussBase σ) (A.gaussCoord σ) c)
     {Ψ : Finset (HahnSeries ℝ κ)} (hΨ : ∀ ψ ∈ Ψ, ψ ∈ σ.fieldRange ∧ ψ ≠ 0) :
-    ∃ S : (A.gaussDatum σ hA G Ψ).Solution, S.IsFlatSolution G := by
+    ∃ S : (A.gaussDatum σ hA w.centre G Ψ).Solution, S.IsFlatSolution G := by
   have hfg := A.fg_gaussBase σ
   have hK₀ : Algebra.trdeg k (A.gaussBase σ) ≤ Cardinal.aleph0 :=
     (Monomialization.trdeg_lt_aleph0_of_fg hfg).le
@@ -108,10 +110,12 @@ theorem exists_isFlatSolution_gaussDatum {p : ℕ} [Fact p.Prime] [CharP k p] [I
         hc hT ha i 0
       exact ⟨g, hg, hgT⟩
   obtain ⟨hB, hBint⟩ := A.gaussModel_spec_of_isometric σ hA w hw hσ hint
-  exact Datum.exists_isFlatSolution_of_torusFlows (D := A.gaussDatum σ hA G Ψ) h₀ h₁ hGiso hG hG1
+  exact Datum.exists_isFlatSolution_of_torusFlows (D := A.gaussDatum σ hA w.centre G Ψ) h₀ h₁
+    hGiso hG hG1
     hfg hlm (hT.algebraicIndependent hc) (Nat.succ_pos _) ha (fun i => (hflow i).1)
-    (fun i => ⟨i, (hflow i).2⟩) (fun i => ⟨i, (hflow i).2⟩) (A.gaussDatum_cap_pos σ hA G Ψ)
-    hBint hB fun ψ hψ => A.gaussDatum_field σ hA G Ψ ▸ hΨ ψ hψ
+    (fun i => ⟨i, (hflow i).2⟩) (fun i => ⟨i, (hflow i).2⟩)
+    (A.gaussDatum_cap_pos σ hA w.centre G Ψ) hBint hB
+    fun ψ hψ => A.gaussDatum_field σ hA w.centre G Ψ ▸ hΨ ψ hψ
 
 end LinkFrame
 

@@ -21,13 +21,13 @@ Mathlib does not say that a subfield of a finitely generated field is finitely g
 
 ## The datum
 
-`LinkFrame.gaussDatum` has `K₀ = σ(K^T)`, `T_i = σ(t_i)`, `N = j + 1` parameters `a` forming a Gauss tuple of radius `1` over `K₀(T)` when one exists, `j` flows that are generic torus flows for the `T_i` when they exist, the moved chain flows `α_l` as translations, caps `min(Λ_l, e^(-1))`, `γ = 2`, an affine model over which the `α_l` have integral models when one exists, and a given set `Ψ`. Its field `K₀(T)` is `σ(K)` (`LinkFrame.gaussDatum_field`), and the coefficients of `α_l` are those of `θ_l` moved by `σ` (`LinkFrame.seriesCoeff_gaussDatum_α`). The hypotheses of C♭ are checked in a later file.
+`LinkFrame.gaussDatum` has `K₀ = σ(K^T)`, `T_i = σ(t_i)`, `N = j + 1` parameters `a` forming a Gauss tuple of radius `1` over `K₀(T)` when one exists, `j` flows that are generic torus flows for the `T_i` when they exist, the chain flows read at a point `x` and moved by `σ` as translations `α_l`, caps `min(Λ_l, e^(-1))`, `γ = 2`, an affine model over which the `α_l` have integral models when one exists, and a given set `Ψ`. Its field `K₀(T)` is `σ(K)` (`LinkFrame.gaussDatum_field`), and the coefficients of `α_l` are those of `θ_l` read at `x` and moved by `σ` (`LinkFrame.seriesCoeff_gaussDatum_α`). The hypotheses of C♭ are checked in a later file.
 
 ## Main definitions
 
 * `LinkFrame.weightBasis`, `LinkFrame.torusCoord`: a basis of the weight lattice and the torus coordinates.
 * `LinkFrame.invariantSubfield`: `K^T` as an intermediate field of `K/k`.
-* `LinkFrame.gaussDatum`: the datum of Statement C♭ attached to `σ`.
+* `LinkFrame.gaussDatum`: the datum of Statement C♭ attached to `σ` and a point `x`.
 
 ## Main results
 
@@ -269,43 +269,43 @@ theorem gaussFlow_spec (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop
       IsTorusFlow (A.gaussBase σ) (A.gaussCoord σ) i (A.gaussTuple σ) (A.gaussFlow σ G i) :=
   @Classical.epsilon_spec _ _ h
 
-/-- The `l`-th translation of the datum at `σ`: the flow `θ_l` moved to `σ(K) = K₀(T)`. -/
-noncomputable def gaussTranslation (hA : A.FlowsFixBase) (l : Fin A.chainLength) :
+/-- The `l`-th translation of the datum at `σ` and `x`: the flow `θ_l` read at `x` moved to `σ(K) = K₀(T)`. -/
+noncomputable def gaussTranslation (hA : A.FlowsFixBase) (x : A.X) (l : Fin A.chainLength) :
     adjoinTuple (A.gaussBase σ) (A.gaussCoord σ) →ₐ[k]
       PowerSeries (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ)) :=
   (mapAlgHom ((IntermediateField.equivOfEq (A.adjoinTuple_gaussBase σ)).symm :
       σ.fieldRange →ₐ[k] adjoinTuple (A.gaussBase σ) (A.gaussCoord σ))).comp
-    ((A.transportFlowAlgHom σ hA l).comp
+    ((A.transportFlowAlgHom σ hA x l).comp
       (IntermediateField.equivOfEq (A.adjoinTuple_gaussBase σ) :
         adjoinTuple (A.gaussBase σ) (A.gaussCoord σ) →ₐ[k] σ.fieldRange))
 
-/-- The coefficients of the translations of the datum at `σ` are those of the flows of the chain moved by `σ`. -/
-theorem seriesCoeff_gaussTranslation (hA : A.FlowsFixBase) (l : Fin A.chainLength)
+/-- The coefficients of the translations of the datum at `σ` and `x` are those of the flows of the chain read at `x` moved by `σ`. -/
+theorem seriesCoeff_gaussTranslation (hA : A.FlowsFixBase) (x : A.X) (l : Fin A.chainLength)
     (e : ℕ) (f : A.X.functionField) :
-    seriesCoeff (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ)) (A.gaussTranslation σ hA l) e
-      (σ f) = σ (coeff e (A.flow l f)) := by
+    seriesCoeff (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ)) (A.gaussTranslation σ hA x l) e
+      (σ f) = σ (coeff e (A.chainAt x l f)) := by
   have hmem : σ f ∈ adjoinTuple (A.gaussBase σ) (A.gaussCoord σ) := by
     rw [A.adjoinTuple_gaussBase σ]
     exact ⟨f, rfl⟩
   rw [seriesCoeff, ofAmbient, dite_eq_left_of_eq_true (eq_true hmem),
-    ← A.coeff_transportFlow σ (A.flow l) f e]
+    ← A.coeff_transportFlow σ (A.chainAt x l) f e]
   simp only [gaussTranslation, AlgHom.comp_apply, mapAlgHom_apply, coeff_map,
     transportFlowAlgHom_apply]
   rfl
 
-/-- The model of the datum at `σ`: an affine model of `σ(K)` over which the translations have integral models, when one exists. -/
-noncomputable def gaussModel (hA : A.FlowsFixBase) : Subalgebra k (HahnSeries ℝ κ) :=
+/-- The model of the datum at `σ` and `x`: an affine model of `σ(K)` over which the translations have integral models, when one exists. -/
+noncomputable def gaussModel (hA : A.FlowsFixBase) (x : A.X) : Subalgebra k (HahnSeries ℝ κ) :=
   Classical.epsilon fun B => IsAffineModelIn (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ)) B ∧
     ∀ l, HasIntegralModel (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ)) B
-      (A.gaussTranslation σ hA l)
+      (A.gaussTranslation σ hA x l)
 
-theorem gaussModel_spec (hA : A.FlowsFixBase)
+theorem gaussModel_spec (hA : A.FlowsFixBase) (x : A.X)
     (h : ∃ B, IsAffineModelIn (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ)) B ∧
       ∀ l, HasIntegralModel (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ)) B
-        (A.gaussTranslation σ hA l)) :
-    IsAffineModelIn (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ)) (A.gaussModel σ hA) ∧
-      ∀ l, HasIntegralModel (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ)) (A.gaussModel σ hA)
-        (A.gaussTranslation σ hA l) :=
+        (A.gaussTranslation σ hA x l)) :
+    IsAffineModelIn (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ)) (A.gaussModel σ hA x) ∧
+      ∀ l, HasIntegralModel (adjoinTuple (A.gaussBase σ) (A.gaussCoord σ)) (A.gaussModel σ hA x)
+        (A.gaussTranslation σ hA x l) :=
   Classical.epsilon_spec h
 
 variable (k κ) in
@@ -313,9 +313,9 @@ variable (k κ) in
 noncomputable def gaussChart : Chart k κ :=
   ⟨⊥, 1, 0, 0, fun _ => 1, Fin.elim0, Fin.elim0⟩
 
-/-- **The datum at `σ`** for the class `G` and the finite set `Ψ`: `K₀ = σ(K^T)`, `T_i = σ(t_i)`, a Gauss tuple `a` of length `j + 1` and radius `1` over `σ(K)`, generic torus flows `g_i` for the `T_i`, the moved chain flows as translations with caps `min(Λ_l, e^(-1))`, `γ = 2`, and an affine model over which the translations have integral models. -/
-noncomputable def gaussDatum (hA : A.FlowsFixBase) (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop)
-    (Ψ : Finset (HahnSeries ℝ κ)) : Datum k κ where
+/-- **The datum at `σ` and `x`** for the class `G` and the finite set `Ψ`: `K₀ = σ(K^T)`, `T_i = σ(t_i)`, a Gauss tuple `a` of length `j + 1` and radius `1` over `σ(K)`, generic torus flows `g_i` for the `T_i`, the chain flows read at `x` and moved by `σ` as translations with caps `min(Λ_l, e^(-1))`, `γ = 2`, and an affine model over which the translations have integral models. -/
+noncomputable def gaussDatum (hA : A.FlowsFixBase) (x : A.X)
+    (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) (Ψ : Finset (HahnSeries ℝ κ)) : Datum k κ where
   K₀ := A.gaussBase σ
   j := A.j
   T := A.gaussCoord σ
@@ -326,26 +326,27 @@ noncomputable def gaussDatum (hA : A.FlowsFixBase) (G : (HahnSeries ℝ κ ≃+*
   m := A.chainLength
   σ _ := gaussChart k κ
   dir _ := Sum.inl ⟨0, Nat.one_pos⟩
-  α := A.gaussTranslation σ hA
+  α := A.gaussTranslation σ hA x
   cap l := min (A.radius l).toNNReal (Real.exp (-1)).toNNReal
   γ := 2
-  A := A.gaussModel σ hA
+  A := A.gaussModel σ hA x
   Ψ := Ψ
 
-variable (hA : A.FlowsFixBase) (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop)
+variable (hA : A.FlowsFixBase) (x : A.X) (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop)
   (Ψ : Finset (HahnSeries ℝ κ))
 
-theorem gaussDatum_field : (A.gaussDatum σ hA G Ψ).field = σ.fieldRange :=
+theorem gaussDatum_field : (A.gaussDatum σ hA x G Ψ).field = σ.fieldRange :=
   A.adjoinTuple_gaussBase σ
 
-theorem mem_gaussDatum_field (f : A.X.functionField) : σ f ∈ (A.gaussDatum σ hA G Ψ).field := by
+theorem mem_gaussDatum_field (f : A.X.functionField) :
+    σ f ∈ (A.gaussDatum σ hA x G Ψ).field := by
   rw [gaussDatum_field]
   exact ⟨f, rfl⟩
 
 theorem seriesCoeff_gaussDatum_α (l : Fin A.chainLength) (e : ℕ) (f : A.X.functionField) :
-    seriesCoeff (A.gaussDatum σ hA G Ψ).field ((A.gaussDatum σ hA G Ψ).α l) e (σ f) =
-      σ (coeff e (A.flow l f)) :=
-  A.seriesCoeff_gaussTranslation σ hA l e f
+    seriesCoeff (A.gaussDatum σ hA x G Ψ).field ((A.gaussDatum σ hA x G Ψ).α l) e (σ f) =
+      σ (coeff e (A.chainAt x l f)) :=
+  A.seriesCoeff_gaussTranslation σ hA x l e f
 
 end Datum
 
