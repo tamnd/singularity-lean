@@ -1,6 +1,7 @@
 # The metadata of this formalization. The keys follow the formalization.yaml schema of version 0.4 that resolutionorg/hironaka uses.
 # An entry with the extra key `archive: true` is declared in a module of the archive, a file of the folder Archive (docs/layout.md). The default build does not build it.
 # An entry with the extra key `target` belongs to the general target tree G0 to G12 (tracking issue #1227). The value is the id of its target or sub-target, for example G2.1, and the key `status` gives its status.
+# Parts of the files of the entries whose note says R1 row 4 or R1, block B3 follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See NOTICE.md.
 version: "0.4"
 project:
   name: singularity-lean
@@ -8895,307 +8896,307 @@ status:
     - name: Singularity.Charts.IsNearOne
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). An element z of the Hahn field is near 1 when |z - 1| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, near units). An element z of the Hahn field is near 1 when |z - 1| < 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsNearOne.absVal_eq_one
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). An element near 1 has absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, near units). An element near 1 has absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsNearOne.mul
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). The product of two elements near 1 is near 1. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, near units). The product of two elements near 1 is near 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsNearSubring
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). An element t is near a subring S when |t| <= 1 and |t - s| < 1 for some s in S. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, near units). An element t is near a subring S when |t| <= 1 and |t - s| < 1 for some s in S. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsNearSubring.div
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, near units). If S contains the inverses of its elements of absolute value 1, then the quotient x / y of two elements near S, with |y| = 1, is near S. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, near units). If S contains the inverses of its elements of absolute value 1, then the quotient x / y of two elements near S, with |y| = 1, is near S. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.isGaussTuple_fieldRange_iff
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, Gauss tuples over the image of an embedding). For a k-embedding psi of a field L into the Hahn field, a is a Gauss tuple of radii c over psi(L) exactly when |p^psi(a)| = max_d |psi(p_d)| c^d for every polynomial p over L. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, Gauss tuples over the image of an embedding). For a k-embedding psi of a field L into the Hahn field, a is a Gauss tuple of radii c over psi(L) exactly when |p^psi(a)| = max_d |psi(p_d)| c^d for every polynomial p over L. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.absVal_eval₂_le_of_isGaussTuple_fieldRange
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, Gauss tuples over the image of an embedding). For a Gauss tuple a of radii c over psi(L) and a point z with |z_i| <= c_i, |p^psi(z)| <= |p^psi(a)| for every polynomial p over L. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, Gauss tuples over the image of an embedding). For a Gauss tuple a of radii c over psi(L) and a point z with |z_i| <= c_i, |p^psi(z)| <= |p^psi(a)| for every polynomial p over L. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.isGaussTuple_fieldRange_of_near
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, Gauss tuples and near embeddings). If two k-embeddings psi_1, psi_2 of L satisfy |psi_2 x - psi_1 x| <= theta |psi_1 x| for all x, with theta < 1, a Gauss tuple of radii c over psi_1(L) is a Gauss tuple of radii c over psi_2(L). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, Gauss tuples and near embeddings). If two k-embeddings psi_1, psi_2 of L satisfy |psi_2 x - psi_1 x| <= theta |psi_1 x| for all x, with theta < 1, a Gauss tuple of radii c over psi_1(L) is a Gauss tuple of radii c over psi_2(L). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.of_near
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, Gauss tuples and near embeddings). A Gauss tuple of radii c over a subfield F is a Gauss tuple of radii c over phi(F), for a k-embedding phi of F with |phi x - x| <= theta |x| for all x, theta < 1. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, Gauss tuples and near embeddings). A Gauss tuple of radii c over a subfield F is a Gauss tuple of radii c over phi(F), for a k-embedding phi of F with |phi x - x| <= theta |x| for all x, theta < 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.eval₂Hom_injective_of_isGaussTuple_fieldRange
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, extension across Gauss tuples). For a Gauss tuple a of positive radii over the image of a k-embedding psi of a field L, evaluation along psi at a is injective on polynomials over L. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, extension across Gauss tuples). For a Gauss tuple a of positive radii over the image of a k-embedding psi of a field L, evaluation along psi at a is injective on polynomials over L. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.exists_extend_adjoinTuple_of_isGaussTuple
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, extension across Gauss tuples). Let a be a Gauss tuple of positive radii c over a subfield F and P a k-embedding of F, not necessarily isometric. If a2 is a Gauss tuple of radii c over P(F), then P extends to a k-embedding of F(a) sending a to a2, through the field of rational functions over F. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, extension across Gauss tuples). Let a be a Gauss tuple of positive radii c over a subfield F and P a k-embedding of F, not necessarily isometric. If a2 is a Gauss tuple of radii c over P(F), then P extends to a k-embedding of F(a) sending a to a2, through the field of rational functions over F. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.adjoinParam
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The parameter u as an element of the field K(u).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). The parameter u as an element of the field K(u).'
     - name: Singularity.Charts.toAdjoinParam
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). An element of K as an element of the field K(u).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). An element of K as an element of the field K(u).'
     - name: Singularity.Charts.IsPushSeries
       kind: structure
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The series shape of a pushed embedding Q of K(u): on the ring of a chart, Q f is a convergent power series in a tuple sigma with coefficients in the limit closure of a field F containing K, over which (u, sigma) is a Gauss tuple, with coefficients of absolute value at most 1 that tend to 0, and with constant term P0 f for a k-algebra map P0 that is theta-near the inclusion of K.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). The series shape of a pushed embedding Q of K(u): on the ring of a chart, Q f is a convergent power series in a tuple sigma with coefficients in the limit closure of a field F containing K, over which (u, sigma) is a Gauss tuple, with coefficients of absolute value at most 1 that tend to 0, and with constant term P0 f for a k-algebra map P0 that is theta-near the inclusion of K.'
     - name: Singularity.Charts.PushedJacobianBound
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The Jacobian bound for a pushed embedding as a named proposition: for every monomial chart R1 of Q(K(u)) above C3 with monomial denominators over the image of A1[u], the logarithmic Jacobian of the pushed chart of C1 with respect to R1 has absolute value at least logJacInf K C1, lies in the ring of R1 and is a monomial of R1. Statement only.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). The Jacobian bound for a pushed embedding as a named proposition: for every monomial chart R1 of Q(K(u)) above C3 with monomial denominators over the image of A1[u], the logarithmic Jacobian of the pushed chart of C1 with respect to R1 has absolute value at least logJacInf K C1, lies in the ring of R1 and is a monomial of R1. Statement only.'
     - name: Singularity.Charts.IsPushSeries.transcendental
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, coordinates of a pushed chart). The parameter u of a push series is transcendental over K, from the Gauss tuple over F containing K.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, coordinates of a pushed chart). The parameter u of a push series is transcendental over K, from the Gauss tuple over F containing K.'
     - name: Singularity.Charts.pushOnto
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, coordinates of a pushed chart). A k-embedding Q of K(u) as a map onto its image field.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, coordinates of a pushed chart). A k-embedding Q of K(u) as a map onto its image field.'
     - name: Singularity.Charts.coe_pushOnto
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, coordinates of a pushed chart). The map onto the image agrees with Q in the ambient field.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, coordinates of a pushed chart). The map onto the image agrees with Q in the ambient field.'
     - name: Singularity.Charts.pushOnto_injective
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, coordinates of a pushed chart). The map onto the image is injective.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, coordinates of a pushed chart). The map onto the image is injective.'
     - name: Singularity.Charts.pushBase
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, coordinates of a pushed chart). The restriction of the map onto the image to K.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, coordinates of a pushed chart). The restriction of the map onto the image to K.'
     - name: Singularity.Charts.pushBase_apply
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, coordinates of a pushed chart). The restriction to K is the map onto the image applied to K inside K(u).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, coordinates of a pushed chart). The restriction to K is the map onto the image applied to K inside K(u).'
     - name: Singularity.Charts.pushCoord
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, coordinates of a pushed chart). The coordinates of the pushed chart in Q(K(u)): the images of the coordinates of a regular local chart of K, together with Q(u).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, coordinates of a pushed chart). The coordinates of the pushed chart in Q(K(u)): the images of the coordinates of a regular local chart of K, together with Q(u).'
     - name: Singularity.Charts.pushNorm
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, coordinates of a pushed chart). The normalizers of the pushed chart in Q(K(u)): the images of the normalizers of the chart, together with Q(u).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, coordinates of a pushed chart). The normalizers of the pushed chart in Q(K(u)): the images of the normalizers of the chart, together with Q(u).'
     - name: Singularity.Charts.algebraicIndependent_pushCoord
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, coordinates of a pushed chart). For u transcendental over K, the pushed coordinates are algebraically independent over k.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, coordinates of a pushed chart). For u transcendental over K, the pushed coordinates are algebraically independent over k.'
     - name: Singularity.Charts.isSeparable_pushBase
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, coordinates of a pushed chart). The image of every element of K is separable over the field generated by the pushed coordinates.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, coordinates of a pushed chart). The image of every element of K is separable over the field generated by the pushed coordinates.'
     - name: Singularity.Charts.isSeparable_pushCoord
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, coordinates of a pushed chart). For u transcendental over K, Q(K(u)) is separable over the field generated by the pushed coordinates.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, coordinates of a pushed chart). For u transcendental over K, Q(K(u)) is separable over the field generated by the pushed coordinates.'
     - name: Singularity.Charts.pushPartial
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, dual derivations of a pushed chart). The partial derivatives of Q(K(u)) along the pushed coordinates.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, dual derivations of a pushed chart). The partial derivatives of Q(K(u)) along the pushed coordinates.'
     - name: Singularity.Charts.pushDual
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, dual derivations of a pushed chart). The dual derivations of the pushed chart: the normalizer times the partial derivative along each pushed coordinate.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, dual derivations of a pushed chart). The dual derivations of the pushed chart: the normalizer times the partial derivative along each pushed coordinate.'
     - name: Singularity.Charts.pushDual_pushCoord
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, dual derivations of a pushed chart). The dual derivation j sends the pushed coordinate i to the pushed normalizer i if i = j, and to 0 otherwise.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, dual derivations of a pushed chart). The dual derivation j sends the pushed coordinate i to the pushed normalizer i if i = j, and to 0 otherwise.'
     - name: Singularity.Charts.pushDual_pushBase_aux
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, dual derivations of a pushed chart). On the image of K, the dual derivation of a chart coordinate is the image of the log-dual derivation of the chart, and the dual derivation of u is zero.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, dual derivations of a pushed chart). On the image of K, the dual derivation of a chart coordinate is the image of the log-dual derivation of the chart, and the dual derivation of u is zero.'
     - name: Singularity.Charts.pushDual_pushBase
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, dual derivations of a pushed chart). On the image of K, the dual derivation of a chart coordinate is the image of the log-dual derivation of the chart.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, dual derivations of a pushed chart). On the image of K, the dual derivation of a chart coordinate is the image of the log-dual derivation of the chart.'
     - name: Singularity.Charts.pushDual_none_pushBase
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, dual derivations of a pushed chart). On the image of K, the dual derivation of u is zero.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, dual derivations of a pushed chart). On the image of K, the dual derivation of u is zero.'
     - name: Singularity.Charts.pushDual_mem
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, dual derivations of a pushed chart). The dual derivations of the pushed chart map the image of k[R_C, u] into itself.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, dual derivations of a pushed chart). The dual derivations of the pushed chart map the image of k[R_C, u] into itself.'
     - name: Singularity.Charts.exists_pushDual
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, dual derivations of a pushed chart). For a regular local chart C of K, u transcendental over K and Q(u) = u, a chart whose coordinates and normalizers are those of C pushed by Q together with u has dual k-derivations of Q(K(u)) that map the image of k[R_C, u] into itself.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, dual derivations of a pushed chart). For a regular local chart C of K, u transcendental over K and Q(u) = u, a chart whose coordinates and normalizers are those of C pushed by Q together with u has dual k-derivations of Q(K(u)) that map the image of k[R_C, u] into itself.'
     - name: Singularity.Charts.adjoinTuple_eq_adjoinOne
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). K adjoined the one-element tuple u is K(u).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the pushed chart). K adjoined the one-element tuple u is K(u).'
     - name: Singularity.Charts.pushField
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). The image Q(K) of K under a k-embedding Q of K(u).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the pushed chart). The image Q(K) of K under a k-embedding Q of K(u).'
     - name: Singularity.Charts.pushModelHom
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). Q restricted to the affine model of a regular local chart C of K.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the pushed chart). Q restricted to the affine model of a regular local chart C of K.'
     - name: Singularity.Charts.pushImageChart
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). The image chart Q(C): the model Q(A) and the coordinates Q z, Q y, Q w.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the pushed chart). The image chart Q(C): the model Q(A) and the coordinates Q z, Q y, Q w.'
     - name: Singularity.Charts.pushChart
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). The pushed chart Cu: the Gauss chart of Q(C) at u, with model Q(A)[Q z, u], monomial coordinates (Q z, u), non-monomial coordinates Q y and residue coordinates Q w.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the pushed chart). The pushed chart Cu: the Gauss chart of Q(C) at u, with model Q(A)[Q z, u], monomial coordinates (Q z, u), non-monomial coordinates Q y and residue coordinates Q w.'
     - name: Singularity.Charts.pushModelHom_apply
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). Q on the model is Q applied to the element of K(u).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the pushed chart). Q on the model is Q applied to the element of K(u).'
     - name: Singularity.Charts.absVal_push_eq_one
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). If Q keeps the closed and the open unit ball on the ring of C, it maps elements of absolute value 1 there to elements of absolute value 1.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the pushed chart). If Q keeps the closed and the open unit ball on the ring of C, it maps elements of absolute value 1 there to elements of absolute value 1.'
     - name: Singularity.Charts.isAffineModelIn_pushImageChart
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). The model Q(A) is an affine model of Q(K).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the pushed chart). The model Q(A) is an affine model of Q(K).'
     - name: Singularity.Charts.push_mem_ring
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). Q maps the ring of C into the ring of Q(C).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the pushed chart). Q maps the ring of C into the ring of Q(C).'
     - name: Singularity.Charts.exists_push_eq_of_mem_ring
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). Every element of the ring of Q(C) is the image of an element of the ring of C.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the pushed chart). Every element of the ring of Q(C) is the image of an element of the ring of C.'
     - name: Singularity.Charts.fieldRange_eq_adjoinOne
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). If Q fixes u, then Q(K(u)) = Q(K)(u).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the pushed chart). If Q fixes u, then Q(K(u)) = Q(K)(u).'
     - name: Singularity.Charts.exists_residue_push
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). The map residue f to residue (Q f) is a k-embedding of the residue field of C into the residue field.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the pushed chart). The map residue f to residue (Q f) is a k-embedding of the residue field of C into the residue field.'
     - name: Singularity.Charts.isRegularLocalChart_pushChart
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the pushed chart). For a regular local chart C of K, u transcendental over K with |u| < 1, and Q fixing u and keeping the closed and the open unit ball on the ring of C, the pushed chart is a regular local chart of Q(K(u)).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the pushed chart). For a regular local chart C of K, u transcendental over K with |u| < 1, and Q fixing u and keeping the closed and the open unit ball on the ring of C, the pushed chart is a regular local chart of Q(K(u)).'
     - name: Singularity.Charts.pushInclusion
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). The inclusion of the ring of a regular local chart C of K into K(u).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, a point of the pushed chart). The inclusion of the ring of a regular local chart C of K into K(u).'
     - name: Singularity.Charts.pushEvalParam
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). The evaluation p to p(u) of polynomials over the ring of C, into K(u).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, a point of the pushed chart). The evaluation p to p(u) of polynomials over the ring of C, into K(u).'
     - name: Singularity.Charts.pushEvalParam_C
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). pushEvalParam sends a constant a to a.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, a point of the pushed chart). pushEvalParam sends a constant a to a.'
     - name: Singularity.Charts.pushEvalParam_X
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). pushEvalParam sends X to u.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, a point of the pushed chart). pushEvalParam sends X to u.'
     - name: Singularity.Charts.coe_pushEvalParam
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). pushEvalParam p, read in the Hahn field, is p(u).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, a point of the pushed chart). pushEvalParam p, read in the Hahn field, is p(u).'
     - name: Singularity.Charts.absVal_eval₂_sub_eval₂_lt_one
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). Two evaluations of a polynomial at a point of the closed unit ball are near, |p^f(x) - p^g(x)| < 1, when the coefficient maps are near on every coefficient.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, a point of the pushed chart). Two evaluations of a polynomial at a point of the closed unit ball are near, |p^f(x) - p^g(x)| < 1, when the coefficient maps are near on every coefficient.'
     - name: Singularity.Charts.absVal_push_of_mem_ring
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). If C has its ring inside that of a finer chart C3 whose monomials Q keeps in absolute value, and Q keeps the closed and the open unit ball on the ring of C3, then on the ring of C, |Q f| <= 1 and |Q f| < 1 exactly when |f| < 1.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, a point of the pushed chart). If C has its ring inside that of a finer chart C3 whose monomials Q keeps in absolute value, and Q keeps the closed and the open unit ball on the ring of C3, then on the ring of C, |Q f| <= 1 and |Q f| < 1 exactly when |f| < 1.'
     - name: Singularity.Charts.exists_pushChart_point
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, a point of the pushed chart). A point pi of the ring of C near a k-embedding Q'' with the absolute values of Q extends to a point pi_0 of the ring of the pushed chart with pi_0(Q f) = pi f, pi_0(u) = Q''(u) and |pi_0(Q g) - Q''(g)| < 1.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, a point of the pushed chart). A point pi of the ring of C near a k-embedding Q'' with the absolute values of Q extends to a point pi_0 of the ring of the pushed chart with pi_0(Q f) = pi f, pi_0(u) = Q''(u) and |pi_0(Q g) - Q''(g)| < 1.'
     - name: Singularity.Charts.pushChartIdx
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the reference chart of a push). The coordinates of the pushed chart indexed by Option C.Idx: none is the new monomial coordinate u, some l is the coordinate l of C moved by Q.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the reference chart of a push). The coordinates of the pushed chart indexed by Option C.Idx: none is the new monomial coordinate u, some l is the coordinate l of C moved by Q.'
     - name: Singularity.Charts.pushChart_coord_pushChartIdx_some
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the reference chart of a push). The coordinate some l of the pushed chart is Q f for any f in K(u) equal to the coordinate l of C.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the reference chart of a push). The coordinate some l of the pushed chart is Q f for any f in K(u) equal to the coordinate l of C.'
     - name: Singularity.Charts.pushChart_normalizer_pushChartIdx_some
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the reference chart of a push). The normalizer some l of the pushed chart is Q f for any f in K(u) equal to the normalizer l of C.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the reference chart of a push). The normalizer some l of the pushed chart is Q f for any f in K(u) equal to the normalizer l of C.'
     - name: Singularity.Charts.pushChart_coord_pushChartIdx_none
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the reference chart of a push). The coordinate none of the pushed chart is u.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the reference chart of a push). The coordinate none of the pushed chart is u.'
     - name: Singularity.Charts.pushChart_normalizer_pushChartIdx_none
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the reference chart of a push). The normalizer none of the pushed chart is u.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the reference chart of a push). The normalizer none of the pushed chart is u.'
     - name: Singularity.Charts.coe_adjoin_pushImageChart_model
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the reference chart of a push). If Q fixes u, the algebra Q(A)[u] for the affine model A of C is the image under Q of the elements of K(u) in A[u].'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the reference chart of a push). If Q fixes u, the algebra Q(A)[u] for the affine model A of C is the image under Q of the elements of K(u) in A[u].'
     - name: Singularity.Charts.exists_pushRefChart
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, the reference chart of a push). If Q(K(u)) has LM, Q fixes u and keeps the absolute value of the monomials of a finer chart C3 of the monomial chart C1, and 0 < |u| < 1, there is a monomial chart R1 of Q(K(u)) that dominates the pushed chart of C1, has monomial denominators over Q(A1)[u], contains Q of the ring of C3, and has u and Q of the monomials of C3 as monomials.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, the reference chart of a push). If Q(K(u)) has LM, Q fixes u and keeps the absolute value of the monomials of a finer chart C3 of the monomial chart C1, and 0 < |u| < 1, there is a monomial chart R1 of Q(K(u)) that dominates the pushed chart of C1, has monomial denominators over Q(A1)[u], contains Q of the ring of C3, and has u and Q of the monomials of C3 as monomials.'
     - name: Singularity.Charts.absVal_det_derivation_const_le
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, determinants of derivations along a series). Let sigma be a Gauss tuple over a subfield G of E, and D_a derivations of E with |D_a x| L <= |x|, L > 0, that kill sigma and map G into G. If x_l in E with |x_l| <= 1 is the sum of a series in sigma with coefficients c_{l,m} in G, then |det(D_a c_{l,0})| <= |det(D_a x_l)|.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, determinants of derivations along a series). Let sigma be a Gauss tuple over a subfield G of E, and D_a derivations of E with |D_a x| L <= |x|, L > 0, that kill sigma and map G into G. If x_l in E with |x_l| <= 1 is the sum of a series in sigma with coefficients c_{l,m} in G, then |det(D_a c_{l,0})| <= |det(D_a x_l)|.'
     - name: Singularity.Charts.limitClosure_dense
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations on the limit closure). Each point of the limit closure of a subfield L of the Hahn field is a limit of elements of L, in the form used to extend bounded derivations to the closure.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, derivations on the limit closure). Each point of the limit closure of a subfield L of the Hahn field is a limit of elements of L, in the form used to extend bounded derivations to the closure.'
     - name: Singularity.Charts.dualHom
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations across a Gauss tuple). The ring map g -> g + eps D g of a subfield L into the dual numbers over the Hahn field, for a derivation D of L.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, derivations across a Gauss tuple). The ring map g -> g + eps D g of a subfield L into the dual numbers over the Hahn field, for a derivation D of L.'
     - name: Singularity.Charts.dualHom_fst
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations across a Gauss tuple). The first component of dualHom D g is g.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, derivations across a Gauss tuple). The first component of dualHom D g is g.'
     - name: Singularity.Charts.dualHom_snd
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations across a Gauss tuple). The second component of dualHom D g is D g.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, derivations across a Gauss tuple). The second component of dualHom D g is D g.'
     - name: Singularity.Charts.exists_derivation_adjoinTuple
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations across a Gauss tuple). Let a be a Gauss tuple over L with positive radii and D a derivation of L into the Hahn field with |D g| c <= |g|. For s with |s_i| c <= 1, D extends to a derivation D'' of L(a) with D'' a_i = a_i s_i and |D'' g| c <= |g|.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, derivations across a Gauss tuple). Let a be a Gauss tuple over L with positive radii and D a derivation of L into the Hahn field with |D g| c <= |g|. For s with |s_i| c <= 1, D extends to a derivation D'' of L(a) with D'' a_i = a_i s_i and |D'' g| c <= |g|.'
     - name: Singularity.Charts.derivation_mem_of_adjoin
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations across a Gauss tuple). A derivation of k(S) into the Hahn field maps k(S) into a subfield M containing S once it maps S into M.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, derivations across a Gauss tuple). A derivation of k(S) into the Hahn field maps k(S) into a subfield M containing S once it maps S into M.'
     - name: Singularity.Charts.derivation_adjoinTuple_mem
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations across a Gauss tuple). A derivation of L(a) into the Hahn field maps L(a) into a subfield M containing L and a once it maps L and a into M.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, derivations across a Gauss tuple). A derivation of L(a) into the Hahn field maps L(a) into a subfield M containing L and a once it maps L and a into M.'
     - name: Singularity.Charts.IsPushSeries.mem_limitClosure
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations for a pushed embedding). For a push series of Q over F, the values of P0 on K lie in the limit closure of F and those of Q on K in the limit closure of F(u, sigma).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, derivations for a pushed embedding). For a push series of Q over F, the values of P0 on K lie in the limit closure of F and those of Q on K in the limit closure of F(u, sigma).'
     - name: Singularity.Charts.IsPushSeries.fieldRange_le
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations for a pushed embedding). The image Q(K(u)) lies in the limit closure of F(u, sigma).'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, derivations for a pushed embedding). The image Q(K(u)) lies in the limit closure of F(u, sigma).'
     - name: Singularity.Charts.IsPushSeries.exists_derivation
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations for a pushed embedding). A derivation D of F with |D g| c <= |g|, c > 0, extends to the limit closure of F(u, sigma) with the same bound and values (u, sigma)_i s_i for |s_i| c <= 1; it maps the closure of F into itself when D maps F into F.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, derivations for a pushed embedding). A derivation D of F with |D g| c <= |g|, c > 0, extends to the limit closure of F(u, sigma) with the same bound and values (u, sigma)_i s_i for |s_i| c <= 1; it maps the closure of F into itself when D maps F into F.'
     - name: Singularity.Charts.IsPushSeries.exists_logDual_extension
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations for a pushed embedding). A log-dual derivation of a monomial chart C of K with theta < logJacInf K C extends to the limit closure of K(w)(u, sigma), killing u and sigma, with the bound |D x| logJacInf <= |x|, and maps the closure of K(w) into itself.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, derivations for a pushed embedding). A log-dual derivation of a monomial chart C of K with theta < logJacInf K C extends to the limit closure of K(w)(u, sigma), killing u and sigma, with the bound |D x| logJacInf <= |x|, and maps the closure of K(w) into itself.'
     - name: Singularity.Charts.absVal_le_one_of_mem_ring
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations for a pushed embedding). If Q keeps the absolute values of the monomials of C3 and the monomials of C1 are monomials of C3, then |Q f| <= 1 for f in K(u) in the ring of the regular local chart C1, through the units f or 1 + f of that local ring.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, derivations for a pushed embedding). If Q keeps the absolute values of the monomials of C3 and the monomials of C1 are monomials of C3, then |Q f| <= 1 for f in K(u) in the ring of the regular local chart C1, through the units f or 1 + f of that local ring.'
     - name: Singularity.Charts.exists_pushDer
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, derivations for a pushed embedding). For a monomial chart C of K dominating C1 with theta < logJacInf K C, on the closure E of K(w)(u, sigma): a theta-near point P of K in E, extensions Dr of the log-dual derivations of C killing u, a derivation Du of Q(K(u)) with Du u = u, both bounded by logJacInf, and the determinant of Dr at P of the coordinates of C1 over their normalizers bounded by that at the pushed chart.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, derivations for a pushed embedding). For a monomial chart C of K dominating C1 with theta < logJacInf K C, on the closure E of K(w)(u, sigma): a theta-near point P of K in E, extensions Dr of the log-dual derivations of C killing u, a derivation Du of Q(K(u)) with Du u = u, both bounded by logJacInf, and the determinant of Dr at P of the coordinates of C1 over their normalizers bounded by that at the pushed chart.'
     - name: Singularity.Charts.IsGaussTuple.algebraicIndependent
       kind: lemma
       status: proved
@@ -10383,15 +10384,15 @@ status:
     - name: Singularity.Charts.Bridge.IsometricFamily.ofGenericFlow
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A generic flow of the perfect form over (L, a), as an isometric family over (L, a) with the same automorphism. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). A generic flow of the perfect form over (L, a), as an isometric family over (L, a) with the same automorphism. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Bridge.IsometricFamily.ofGenericFlow_g
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The automorphism of the family of a generic flow is the flow. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). The automorphism of the family of a generic flow is the flow. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Bridge.IsometricFamily.isGroupLaw_ofGenericFlow
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A group law of a generic flow is a group law of its family. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). A group law of a generic flow is a group law of its family. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Bridge.IsTransformedEmbedding
       kind: definition
       status: proved
@@ -87741,11 +87742,11 @@ status:
     - name: Singularity.Monomialization.localRing_algHom_ext
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Two k-algebra maps out of the local ring R_B of B that agree on B are equal. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). Two k-algebra maps out of the local ring R_B of B that agree on B are equal. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.productChart_algHom_ext
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Two k-algebra maps out of the ring of the product chart C × a that agree on the model of C and on the a_i are equal. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). Two k-algebra maps out of the ring of the product chart C × a that agree on the model of C and on the a_i are equal. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.mem_productChart_model
       kind: theorem
       status: proved
@@ -112089,15 +112090,15 @@ status:
     - name: Singularity.Charts.IsLogJacobianMatrix.absVal_det_eq
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, fullness of the image of a push). Volume 10, Definition 20.1.6(b): two logarithmic Jacobian matrices of C with respect to a regular local chart, for two bijections of the coordinates, have determinants of the same absolute value. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, fullness of the image of a push). Volume 10, Definition 20.1.6(b): two logarithmic Jacobian matrices of C with respect to a regular local chart, for two bijections of the coordinates, have determinants of the same absolute value. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.isFull_of_dominates
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, fullness of the image of a push). Volume 10, Definition 20.1.6: if a monomial chart C of L dominates a regular local chart Cu and some epsilon > 0 bounds |logJac(Cu, C prime)| from below for every monomial chart C prime of L dominating C, then L is full. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, fullness of the image of a push). Volume 10, Definition 20.1.6: if a monomial chart C of L dominates a regular local chart Cu and some epsilon > 0 bounds |logJac(Cu, C prime)| from below for every monomial chart C prime of L dominating C, then L is full. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.isFull_fieldRange_of_pushedJacobianBound
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port, fullness of the image of a push). Given PushedJacobianBound and its hypotheses for a full field K with local monomialization, and a regular local chart Cu of the image Q(K(u)) dominated by the monomial chart R1, the image Q(K(u)) is full, with the bound logJacInf K C1. Relative to PushedJacobianBound. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4, fullness of the image of a push). Given PushedJacobianBound and its hypotheses for a full field K with local monomialization, and a regular local chart Cu of the image Q(K(u)) dominated by the monomial chart R1, the image Q(K(u)) is full, with the bound logJacInf K C1. Relative to PushedJacobianBound. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.pushedJacobianBound_of_isGaussTuple
       kind: theorem
       status: proved
@@ -122614,67 +122615,67 @@ status:
     - name: Singularity.Charts.adjoinTuple_le_hensRing
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). K(a) lies in the ring Hens(K(a)) on which the push point is defined. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). K(a) lies in the ring Hens(K(a)) on which the push point is defined. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.IsPushCore
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The fields of a push that do not mention the later datum: Q is the chart tower at s′ / u and fixes a, (u, s′, c) is Gauss over K(a) with 0 < r < 1 < ρ r, and u is Gauss over Q(K)(a′). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). The fields of a push that do not mention the later datum: Q is the chart tower at s′ / u and fixes a, (u, s′, c) is Gauss over K(a) with 0 < r < 1 < ρ r, and u is Gauss over Q(K)(a′). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.IsThetaPush.isPushCore
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A push gives its core. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). A push gives its core. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.Qf_apply_of_mem
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The total map Qf is the push point Q on Hens(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). The total map Qf is the push point Q on Hens(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.absVal_div_lt_ρ
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push parameter s′ / u lies strictly inside the disc of radius ρ of the chart tower, since |s′_i / u| = 1 / r and r ρ > 1. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). The push parameter s′ / u lies strictly inside the disc of radius ρ of the chart tower, since |s′_i / u| = 1 / r and r ρ > 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.absVal_div_le_ρ
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push parameter s′ / u lies in the closed disc of radius ρ of the chart tower, a corollary of the strict bound. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). The push parameter s′ / u lies in the closed disc of radius ρ of the chart tower, a corollary of the strict bound. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.Qf_algebraMap
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push point fixes k: on the chart ring it is the tower over the inclusion, a ball point with bound 0 on k. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). The push point fixes k: on the chart ring it is the tower over the inclusion, a ball point with bound 0 on k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.pushAdjoin
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push point on K(a), as a k-algebra map. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). The push point on K(a), as a k-algebra map. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.pushAdjoin_apply
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The push point on K(a) is Qf. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). The push point on K(a) is Qf. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.imageAdjoin
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The image field Q(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). The image field Q(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.mem_imageAdjoin
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Q(x) lies in Q(K(a)) for x in K(a). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). Q(x) lies in Q(K(a)) for x in K(a). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.imageAdjoin_eq
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Q(K(a)) = Q(K)(a), since Q fixes a. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). Q(K(a)) = Q(K)(a), since Q fixes a. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.IsIsometricOnChartAdjoin
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Every letter keeps |Q| on the ring generated over k by a chart ring of K and by a. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). Every letter keeps |Q| on the ring generated over k by a chart ring of K and by a. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ChartTowerθ.LettersEnter
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). Every letter and its inverse map the ring of a chart of K into the henselized chart ring H(C, a) of the tower. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). Every letter and its inverse map the ring of a chart of K into the henselized chart ring H(C, a) of the tower. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.IsCompatibleLetter
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A compatible letter: an isometric automorphism of Ω that fixes u and commutes with Q and the letter on K. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). A compatible letter: an isometric automorphism of Ω that fixes u and commutes with Q and the letter on K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.mem_hensRing_of_isGenericFlow
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). A generic flow of the datum maps K(a) into Hens(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4). A generic flow of the datum maps K(a) into Hens(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.ThetaPush.IsThetaPush.isCompatibleLetter_transport
       kind: theorem
       status: proved
