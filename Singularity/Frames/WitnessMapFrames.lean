@@ -50,6 +50,7 @@ noncomputable def StableOpen.witnessMap (W : A.StableOpen) (z : W.U.toScheme) :
   eC := RelEmbedding.refl _
   flow_map i g := liftSeries_apply W.fieldEquiv (A.flow i) g
   flow_fix j hj := absurd ⟨j, rfl⟩ hj
+  dom_map _ := inDom_preimage rfl
   radius_eq _ := rfl
   boundary_map := stalkIdeal_comap A.boundary W.U.ι z
 
@@ -70,6 +71,7 @@ noncomputable def blowupFrame_witnessMap (hint : ∀ i, ∃ N, A.IsIntegralFlow 
   eC := RelEmbedding.refl _
   flow_map i g := liftSeries_apply (blowupFieldEquiv hJ hf) (A.flow i) g
   flow_fix j hj := absurd ⟨j, rfl⟩ hj
+  dom_map _ := inDom_preimage rfl
   radius_eq _ := rfl
   boundary_map := stalkIdeal_comap A.boundary f y
 

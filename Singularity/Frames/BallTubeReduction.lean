@@ -70,7 +70,7 @@ private theorem coeff_normalizedExpansion (B : LinkFrame.{u} k)
       (algebraMap _ B.X.functionField n)⁻¹ * (algebraMap _ B.X.functionField a ^
         (∑ i, B.level i * (Finsupp.sumFinsuppEquivProdFinsupp d).2 i) *
         MvPowerSeries.coeff (Finsupp.sumFinsuppEquivProdFinsupp d).1
-          (τ (iterCoeff B.flow (Finsupp.sumFinsuppEquivProdFinsupp d).2
+          (τ (iterCoeff (B.chainAt z) (Finsupp.sumFinsuppEquivProdFinsupp d).2
             (algebraMap _ B.X.functionField (n * u))))) := by
   rw [normalizedExpansion, MvPowerSeries.coeff_C_mul]
   rfl
@@ -93,12 +93,19 @@ theorem exists_coeff_mem_of_ball (hA : A.ChainConditions)
     ∃ y ∈ maximalIdeal (C.X.presheaf.stalk z), algebraMap _ C.X.functionField y =
       (algebraMap _ C.X.functionField ((Tb.base.stalkMap z).hom n))⁻¹ *
         (algebraMap _ C.X.functionField ((Tb.base.stalkMap z).hom a) ^ (∑ i, C.level i * d₂ i) *
-          MvPowerSeries.coeff d₁ (τC (iterCoeff C.flow d₂ (algebraMap _ C.X.functionField
+          MvPowerSeries.coeff d₁ (τC (iterCoeff (C.chainAt z) d₂ (algebraMap _ C.X.functionField
             ((Tb.base.stalkMap z).hom n * (Tb.base.stalkMap z).hom u))))) := by
   classical
   set φ := (Tb.base.stalkMap z).hom
   have hι : ∀ g, Tb.ι (algebraMap _ _ g) = algebraMap _ C.X.functionField (φ g) :=
     fun g => RingHom.congr_fun (Tb.hι z) g
+  rw [iterCoeff_chainAt]
+  split_ifs with hdom
+  swap
+  · exact ⟨0, zero_mem _, by simp⟩
+  have hAc : ∀ f, iterCoeff (A.chainAt (Tb.base z)) (fun i => d₂ (oldIdx Tb.hlen i)) f =
+      iterCoeff A.flow (fun i => d₂ (oldIdx Tb.hlen i)) f := fun f => by
+    rw [iterCoeff_chainAt, if_pos fun i hi => hdom _ (mt (Tb.dom_old i z).1 hi)]
   rw [← map_mul φ, ← hι (n * u), Tb.iterCoeff_ι]
   split_ifs with hcube
   swap
@@ -117,7 +124,7 @@ theorem exists_coeff_mem_of_ball (hA : A.ChainConditions)
         (d₁', Finsupp.equivFunOnFinite.symm fun i => d₂ (oldIdx Tb.hlen i)))
     refine ⟨y, Submodule.mem_top, ?_⟩
     rw [hy, coeff_normalizedExpansion, MvPowerSeries.coeff_C_mul]
-    simp only [Equiv.apply_symm_apply, Finsupp.coe_equivFunOnFinite_symm, mul_assoc]
+    simp only [Equiv.apply_symm_apply, Finsupp.coe_equivFunOnFinite_symm, mul_assoc, hAc]
   have hL : ∑ i, C.level i * d₂ i =
       ∑ i, A.level i * d₂ (oldIdx Tb.hlen i) + C.level (cubeIdx Tb.hlen Tb.iT) * s := by
     rw [sum_idx Tb.hlen]
@@ -203,20 +210,24 @@ theorem old_witness (hA : A.ChainConditions) (hC : C.ChainConditions)
     erw [coeff_normalizedExpansion Tb.noBall τC (φ a) (φ n) (φ u) d]
     by_cases hb : ∃ j, (Finsupp.sumFinsuppEquivProdFinsupp d).2 (ballIdx Tb.hlen j) ≠ 0
     · obtain ⟨j, hj⟩ := hb
-      have h0 : iterCoeff Tb.noBall.flow (Finsupp.sumFinsuppEquivProdFinsupp d).2
+      have h0 : iterCoeff (Tb.noBall.chainAt z) (Finsupp.sumFinsuppEquivProdFinsupp d).2
           (algebraMap _ C.X.functionField (φ n * φ u)) = 0 :=
-        iterCoeff_eq_zero_of_eq_C _ _ (Tb.noBall_flow_ballIdx j) _ hj _
+        iterCoeff_eq_zero_of_eq_C _ _ ((chainAt_apply_of_inDom (A := Tb.noBall)
+          (Tb.ball_dom j z)).trans (Tb.noBall_flow_ballIdx j)) _ hj _
       erw [h0, map_zero, map_zero, mul_zero, mul_zero, sub_zero]
       exact Tb.exists_coeff_mem_of_ball hA hτA hτC hz hT ha hn u _ ⟨j, hj⟩ _
     · simp only [not_exists, ne_eq, not_not] at hb
-      have hc : iterCoeff C.flow (Finsupp.sumFinsuppEquivProdFinsupp d).2
-          (algebraMap _ C.X.functionField (φ n * φ u)) = iterCoeff Tb.noBall.flow
-            (Finsupp.sumFinsuppEquivProdFinsupp d).2 (algebraMap _ C.X.functionField (φ n * φ u)) :=
-        iterCoeff_congr (fun i => by
+      have hc : iterCoeff (C.chainAt z) (Finsupp.sumFinsuppEquivProdFinsupp d).2
+          (algebraMap _ C.X.functionField (φ n * φ u)) = iterCoeff (Tb.noBall.chainAt z)
+            (Finsupp.sumFinsuppEquivProdFinsupp d).2
+            (algebraMap _ C.X.functionField (φ n * φ u)) := by
+        rw [iterCoeff_chainAt]
+        erw [iterCoeff_chainAt (A := Tb.noBall)]
+        refine if_congr Iff.rfl (iterCoeff_congr (fun i => by
           rcases idx_cases Tb.hlen i with ⟨i, rfl⟩ | ⟨w, rfl⟩ | ⟨j, rfl⟩
           · exact Or.inl (Tb.noBall_flow_oldIdx i).symm
           · exact Or.inl (Tb.noBall_flow_cubeIdx w).symm
-          · exact Or.inr ⟨hb j, C.constantCoeff_flow _, Tb.noBall.constantCoeff_flow _⟩) _
+          · exact Or.inr ⟨hb j, C.constantCoeff_flow _, Tb.noBall.constantCoeff_flow _⟩) _) rfl
       rw [hc]
       exact ⟨0, zero_mem _, by rw [map_zero]; exact (sub_self _).symm⟩
   have ha' : stalkIdeal C.boundary z = Ideal.span {φ a} := by

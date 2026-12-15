@@ -76,15 +76,19 @@ theorem coeff_normalizedExpansion_ball
           Finsupp.single (ballIdx Tb.hlen j) 1 := by
       ext i
       simp [Finsupp.single_apply]
-    rw [coeff_normalizedExpansion, h1, h2, hnu, Finsupp.single_eq_pi_single,
-      iterCoeff_pi_single C.flow C.constantCoeff_flow]
+    have hdom : ∀ i, ¬InDom C.flowDomain i z →
+        (Pi.single (ballIdx Tb.hlen j) 1 : Fin C.chainLength → ℕ) i = 0 :=
+      fun i hi => Pi.single_eq_of_ne
+        (fun h : i = ballIdx Tb.hlen j => hi (by rw [h]; exact Tb.ball_dom j z)) 1
+    rw [coeff_normalizedExpansion, h1, h2, hnu, Finsupp.single_eq_pi_single, iterCoeff_chainAt,
+      if_pos hdom, iterCoeff_pi_single C.flow C.constantCoeff_flow]
     simp [Pi.single_apply, Tb.level_ballIdx, MvPowerSeries.coeff_zero_eq_constantCoeff_apply,
       hτ.constantCoeff_eq]
   · have hz : iterCoeff Tb.baseBall
         (fun i => (Finsupp.sumFinsuppEquivProdFinsupp d).2 (ballIdx Tb.hlen i)) (Tb.xA j) = 0 :=
       Tb.iterCoeff_baseBall_xA j ⟨j', hj', by simpa using hd⟩
-    simp only [coeff_normalizedExpansion, hnu, Tb.iterCoeff_ι, hz, iterCoeff_zero, map_zero,
-      mul_zero, ite_self]
+    simp only [coeff_normalizedExpansion, iterCoeff_chainAt, hnu, Tb.iterCoeff_ι, hz,
+      iterCoeff_zero, map_zero, mul_zero, ite_self]
 
 /-- **The ball witness.** If `T` is a unit at `z`, the germ `x_j` gives boundary monomials `n`, `u` (`n = x_j`, `u = 1` for a logarithmic ball, `n = 1`, `u = x_j` otherwise) whose normalized expansion has coefficients in `𝒪_{C,z}`, the unit `T` at the ball variable of `j`, and coefficient `0` at every index with a positive entry at another ball variable. -/
 theorem ball_witness (hC : C.ChainConditions)

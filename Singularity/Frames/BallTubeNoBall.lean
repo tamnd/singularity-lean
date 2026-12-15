@@ -45,12 +45,12 @@ noncomputable def noBall : LinkFrame.{u} k :=
         split_ifs
         exacts [hg, zero_mem _]
       · exact C.flow_weight i
-    flow_boundary := fun i w g hg m hm => by
+    flow_boundary := OnDomain.of_mem fun i w hw g hg m hm => by
       split_ifs
       · rw [PowerSeries.coeff_C, ite_eq_right (Nat.pos_iff_ne_zero.1 hm)]
         exact BethPoint.normLE_zero (div_nonneg (w.idealNorm_nonneg _)
           (pow_nonneg (C.radius_pos i).le _))
-      · exact C.flow_boundary i w g hg m hm }
+      · exact C.flow_boundary.apply hw g hg m hm }
 
 theorem noBall_flow (i : Fin C.chainLength) : Tb.noBall.flow i =
     if A.chainLength + (Tb.q + 1) ≤ (i : ℕ) then PowerSeries.C else C.flow i :=
@@ -103,6 +103,7 @@ noncomputable def witnessMap (z : C.X) : A.WitnessMap Tb.noBall (Tb.base z) z wh
     · exact absurd ⟨i, rfl⟩ hj
     · exact (congrArg (fun θ => θ (Tb.ι g)) (Tb.noBall_flow_cubeIdx w)).trans (Tb.cube_old w g)
     · exact congrArg (fun θ => θ (Tb.ι g)) (Tb.noBall_flow_ballIdx j)
+  dom_map i := Tb.dom_old i z
   radius_eq := Tb.radius_old
   boundary_map := Tb.boundary z
 
