@@ -47,14 +47,15 @@ theorem normalizedExpansion_one_one
   simp only [mul_one, map_one, inv_one, one_mul]
   set e := Finsupp.sumFinsuppEquivProdFinsupp (α := Fin B.rank) (β := Fin B.chainLength)
     (γ := ℕ) with he
-  have hcoeff : ∀ d, MvPowerSeries.coeff d (B.scaledExpansion τ (algebraMap _ _ a) 1) =
+  have hcoeff : ∀ d,
+      MvPowerSeries.coeff d (B.scaledExpansion τ (algebraMap _ _ a) 1 (B.chainAt z)) =
       algebraMap _ B.X.functionField a ^ (∑ i, B.level i * (e d).2 i) *
-        MvPowerSeries.coeff (e d).1 (τ (iterCoeff B.flow (e d).2 1)) :=
+        MvPowerSeries.coeff (e d).1 (τ (iterCoeff (B.chainAt z) (e d).2 1)) :=
     fun _ => rfl
   have hit : ∀ d₂ : Fin B.chainLength →₀ ℕ,
-      iterCoeff B.flow d₂ (1 : B.X.functionField) = if d₂ = 0 then 1 else 0 := by
+      iterCoeff (B.chainAt z) d₂ (1 : B.X.functionField) = if d₂ = 0 then 1 else 0 := by
     intro d₂
-    rw [iterCoeff_of_forall_eq_C B.flow (f := 1) (fun i => by rw [map_one, map_one])]
+    rw [iterCoeff_of_forall_eq_C (B.chainAt z) (f := 1) (fun i => by rw [map_one, map_one])]
     exact if_congr Finsupp.coe_eq_zero rfl rfl
   have h00 : (0 : Fin B.rank ⊕ Fin B.chainLength →₀ ℕ) = e.symm (0, 0) := by
     ext (x | x) <;> simp [he]

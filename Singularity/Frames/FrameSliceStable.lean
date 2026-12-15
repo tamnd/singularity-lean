@@ -307,7 +307,8 @@ theorem Restricts.exists_flow_eq (hq : C'.Restricts C q)
     ∃ j, C'.frame.radius j = C.frame.radius i ∧
       (∀ x, C'.frame.flow j (κ x) = PowerSeries.map κ (C.frame.flow i x)) ∧
       C'.frame.flow j (C'.frame.X.presheaf.germ ⊤ (genericPoint C'.frame.X) trivial (C'.coord v)) =
-        PowerSeries.C (C'.frame.X.presheaf.germ ⊤ (genericPoint C'.frame.X) trivial (C'.coord v)) := by
+        PowerSeries.C (C'.frame.X.presheaf.germ ⊤ (genericPoint C'.frame.X) trivial (C'.coord v)) ∧
+      ∀ z, InDom C.frame.flowDomain i (q z) → InDom C'.frame.flowDomain j z := by
   have hι := hq.comp_ι hκ
   have hιg (g : A.X.functionField) : κ (C.ι g) = C'.ι g := DFunLike.congr_fun hι g
   have hcoord := hq.map_coord hκ
@@ -320,7 +321,7 @@ theorem Restricts.exists_flow_eq (hq : C'.Restricts C q)
       rw [C.radius_eq, C'.radius_eq], fun x => DFunLike.congr_fun
         (RingHom.eq_of_eqOn_of_field_closure_eq_top C.closure_eq_top
           (f := (C'.frame.flow _).comp κ) (g := (PowerSeries.map κ).comp (C.frame.flow _)) ?_) x,
-      C'.flow_coord i v⟩
+      C'.flow_coord i v, fun _ _ => by unfold InDom; trivial⟩
     rintro _ (⟨g, rfl⟩ | ⟨u, rfl⟩) <;> simp only [RingHom.comp_apply]
     · rw [hιg, C'.flow_map, C.flow_map, ← RingHom.comp_apply (PowerSeries.map κ),
         ← PowerSeries.map_comp, hι]
@@ -332,7 +333,7 @@ theorem Restricts.exists_flow_eq (hq : C'.Restricts C q)
       by rw [C.translation_radius, C'.translation_radius], fun x => DFunLike.congr_fun
         (RingHom.eq_of_eqOn_of_field_closure_eq_top C.closure_eq_top
           (f := (C'.frame.flow _).comp κ) (g := (PowerSeries.map κ).comp (C.frame.flow _)) ?_) x,
-      ?_⟩
+      ?_, fun _ _ => by unfold InDom; trivial⟩
     · rintro _ (⟨g, rfl⟩ | ⟨u, rfl⟩) <;> simp only [RingHom.comp_apply]
       · rw [hιg, C'.translation_map, C.translation_map, PowerSeries.map_C, hιg]
       · rw [hcoord u (h u.2), C'.translation_coord, C.translation_coord, map_add,

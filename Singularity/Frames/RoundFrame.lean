@@ -170,8 +170,11 @@ noncomputable def roundFrame : LinkFrame.{u} k :=
     chainLength := A.chainLength + 1
     flow := A.roundFlows θ hθ v
     radius := A.roundRadii r
-    flowDomain := fun _ => Set.univ
-    isOpen_flowDomain := fun _ => isOpen_univ
+    flowDomain := Fin.snoc (α := fun _ => Set _)
+      (fun i => (𝔸(ULift.{u} ({v} : Finset Patching.Var); A.X) ↘ A.X) ⁻¹' A.flowDomain i) Set.univ
+    isOpen_flowDomain := Fin.lastCases (by simp) fun i => by
+      simpa only [Fin.snoc_castSucc] using! (A.isOpen_flowDomain i).preimage
+        (𝔸(ULift.{u} ({v} : Finset Patching.Var); A.X) ↘ A.X).continuous
     radius_pos := Fin.lastCases (by rw [roundRadii_last]; exact hr) fun i => by
       rw [roundRadii_castSucc]; exact A.radius_pos i
     constantCoeff_flow := Fin.lastCases (fun g => by
@@ -243,9 +246,12 @@ theorem isStable_roundFrame {J : A.X.IdealSheafData} (hJ : A.IsStable J)
     -- the domain of the `i`th flow of `A_{v}` is the preimage of `D_i`, as for its flow
     have hD : (A.cubeLinkFrame {v}).flowDomain (Fin.cast rfl (Fin.castAdd _ i)) =
         (𝔸(ULift.{u} ({v} : Finset Patching.Var); A.X) ↘ A.X) ⁻¹' A.flowDomain i := by
-      exact Fin.append_left
-        (fun j => (𝔸(ULift.{u} ({v} : Finset Patching.Var); A.X) ↘ A.X) ⁻¹' A.flowDomain j)
-        (fun _ : Fin ({v} : Finset Patching.Var).card => Set.univ) i
+      first
+        | exact Fin.append_left
+            (fun j => (𝔸(ULift.{u} ({v} : Finset Patching.Var); A.X) ↘ A.X) ⁻¹' A.flowDomain j)
+            (fun _ : Fin ({v} : Finset Patching.Var).card => Set.univ) i
+        | exact (congrFun (show (A.cubeLinkFrame {v}).flowDomain = Fin.append _ _ from rfl) _).trans
+            (Fin.append_left _ _ i)
     have h := hc.2.2.apply (i := Fin.cast rfl (Fin.castAdd _ i)) (w := w)
       ((inDom_preimage hD).2
         ((inDom_preimage (D := A.flowDomain) (i := i) (i' := i)

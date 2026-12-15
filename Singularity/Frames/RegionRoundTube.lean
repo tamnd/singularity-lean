@@ -178,6 +178,8 @@ noncomputable def regionRoundFrame_ballTube :
         fun j => pBasisBall hxC (C.roundT hint hg hint' hρ hf V hq iT) (isLog j) (Sum.inr j) := rfl
   have hR : (C.regionRoundFrame hint hg hint' hρ hf V hq iT hxC isLog hC1 hC3).radius =
       Fin.append (C.roundBase hint hg hint' hρ hf V).radius fun _ => 1 := rfl
+  have hD : (C.regionRoundFrame hint hg hint' hρ hf V hq iT hxC isLog hC1 hC3).flowDomain =
+      Fin.append (C.roundBase hint hg hint' hρ hf V).flowDomain fun _ => Set.univ := rfl
   { base := C.roundMap hint hg hint' hρ hf V
     ι := C.roundι hint hg hint' hρ hf V
     hι := fun z => RingHom.ext fun g => by
@@ -221,6 +223,16 @@ noncomputable def regionRoundFrame_ballTube :
     ball_log := ball_log
     ball_boundary := ball_boundary
     radius_ball := fun j => by rw [hR, hball, Fin.append_right]
+    dom_old := fun i z => (inDom_preimage (D := (C.roundBase hint hg hint' hρ hf V).flowDomain)
+      (i := Fin.cast C.chainLength_eq.symm (Fin.castAdd S.card i)) (f := id)
+      (by rw [hD, hO]; erw [Fin.append_left]; rfl)).trans
+      ((C.roundWitnessMap hint hg hint' hρ hf V eA heA z).dom_map i)
+    cube_dom := fun w z => (inDom_preimage (D := C.frame.flowDomain)
+      (i := Fin.cast C.chainLength_eq.symm (Fin.natAdd A.chainLength (Fin.cast hq.symm w)))
+      (f := fun x => (V.U.ι ≫ f ≫ (C.regionOpen hint hg).U.ι ≫ g).base x)
+      (by rw [hD, hCu]; erw [Fin.append_left]; rfl)).2
+      (by simpa using C.inDom_translation (C.order.symm (Fin.cast hq.symm w)) _)
+    ball_dom := fun j _ => inDom_of_eq_univ (by rw [hD, hball, Fin.append_right]; rfl)
     boundary := fun z => by
       erw [← C.roundWitnessMap_φ hint hg hint' hρ hf V eA heA z]
       exact (C.roundWitnessMap hint hg hint' hρ hf V eA heA z).boundary_map
