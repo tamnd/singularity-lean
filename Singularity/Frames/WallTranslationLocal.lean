@@ -100,8 +100,8 @@ theorem coeffsIn_integralClosurePow_translation_of_not_isUnit {p : ℕ} [Fact p.
   refine C.coeffsIn_integralClosurePow_translation hs hρ ι hι v θ hθ hθ0 z N hint (ZMod p) hpz
     (fun L' _ b' hb' => hasLogLifting_stalk k hk (ρ ≫ C.frame.toBase) z L' b' hb') L hb hτ _
     (fun g' hg' L' _ b' τ' hτ' ℓ hℓ f hf j x hx => hJ.gaussValue_coeff_rescale_le ρ ι hι hN.1 θ
-      hθ z hg' (hint g' hg') L' (ZMod p) hτ' hℓ (C.pullbackIdealAt_cubeBoundary_le_radical ρ z hg')
-      (hu g' hg') hf j hx) g hg hF
+      hθ z (mem_dom_iff.2 (C.inDom_translation v (ρ z))) hg' (hint g' hg') L' (ZMod p) hτ' hℓ
+      (C.pullbackIdealAt_cubeBoundary_le_radical ρ z hg') (hu g' hg') hf j hx) g hg hF
 
 end LinkFrame.CubeFrame
 

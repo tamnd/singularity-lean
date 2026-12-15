@@ -214,10 +214,10 @@ namespace LinkFrame
 
 variable {k : Type u} [Field k] (A : LinkFrame.{u} k) (n : Type u)
 
-/-- Condition (C3) for the flow `θ_i^S` of the cube frame, at every point `w` of the link of `X × 𝔸^n` for `π 𝒪`. -/
+/-- Condition (C3) for the flow `θ_i^S` of the cube frame, at every point `w` of the link of `X × 𝔸^n` for `π 𝒪` lying over the domain of `θ_i`. -/
 theorem cubeFlow_boundary (i : Fin A.chainLength)
     (w : LinkPoint 𝔸(n; A.X) (A.boundary.comap (𝔸(n; A.X) ↘ A.X)))
-    {g : 𝔸(n; A.X).presheaf.stalk w.centre}
+    (hw : (𝔸(n; A.X) ↘ A.X) w.centre ∈ A.Dom i) {g : 𝔸(n; A.X).presheaf.stalk w.centre}
     (hg : g ∈ stalkIdeal (A.boundary.comap (𝔸(n; A.X) ↘ A.X)) w.centre) (m : ℕ) :
     w.NormLE (coeff m (A.cubeFlow n i (algebraMap _ _ g)))
       (w.idealNorm (A.boundary.comap (𝔸(n; A.X) ↘ A.X)) / A.radius i ^ m) := by
@@ -225,11 +225,11 @@ theorem cubeFlow_boundary (i : Fin A.chainLength)
   refine isBoundedSeries_algebraMap_stalkIdeal (A.radius_pos i) (A.constantCoeff_cubeFlow n i)
     (fun g m => ?_) (fun u => ?_) (w.idealNorm_nonneg _) (fun g hg m => ?_) hg m
   · rw [cubeFlow_map, coeff_map]
-    exact BethPoint.NormLE.comap hκ (A.flow_bounded i (LinkPoint.comap _ w) g m)
+    exact BethPoint.NormLE.comap hκ (A.flow_bounded i (LinkPoint.comap _ w) hw g m)
   · rw [cubeFlow_var]
     exact BethPoint.isBoundedSeries_C (A.radius_pos i) (normLE_affineSpaceVar w.toBethPoint u)
   · rw [cubeFlow_map, coeff_map]
-    have h := A.isStable_boundary.normLE_coeff i (LinkPoint.comap _ w) hg m
+    have h := A.isStable_boundary.normLE_coeff i (LinkPoint.comap _ w) hw hg m
     rw [LinkPoint.idealNorm_comap] at h
     exact BethPoint.NormLE.comap hκ h
 
