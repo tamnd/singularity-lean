@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Polydisc.AlgHomExt
+import Singularity.Flows.Proof.Polydisc.ContractionOrder
 import Singularity.Flows.Proof.Polydisc.DeckRigidity
 import Singularity.Flows.Proof.Polydisc.Eval
 import Singularity.Flows.Proof.Polydisc.IntegralInjective
@@ -49,4 +50,6 @@ value and agreeing at one point are equal, by `Polydisc/DeckRigidity.lean` (item
 A zero of an integral family with a Jacobian of constant absolute value generates a finite
 separable closed extension, in `Polydisc/SeparableZero.lean`, and such a family has only finitely
 many zeros on each closed polydisc of radius less than `1`, in `Polydisc/ZeroFinite.lean` (item F23).
+A finite group acting by unit polydisc automorphisms in characteristic `p`, faithfully and with
+every displacement below `1`, is a `p`-group, by `Polydisc/ContractionOrder.lean` (item F25).
 -/

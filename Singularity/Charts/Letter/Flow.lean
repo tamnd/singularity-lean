@@ -1,0 +1,18 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Charts.Letter.Flow.Defs
+import Singularity.Charts.Letter.Flow.FiberAut
+
+/-!
+# One parameter flows of words
+
+Block B3.4a of round R1 of Statement C (issue #1435).
+
+* `Singularity.Charts.Letter.Flow.Defs`: compatible integer constants, flows of words, conjugation
+  of a flow along characters by legal moves, and the statement `ExistsOneParameterFlowOfWords`.
+* `Singularity.Charts.Letter.Flow.FiberAut`: the automorphisms of `κ` over the defining field act
+  on the finite rank support group, with bounded supports, and the action pulled back to larger
+  fields.
+-/

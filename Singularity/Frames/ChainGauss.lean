@@ -30,6 +30,9 @@ Write `θ_0, ..., θ_(c-1)` for the flows of the chain. Starting from `w`, take 
 * `LinkFrame.chartNearFibreAt_congr`, `LinkFrame.chartNearFibreAt_iff_of_mem_levelFibre`: clause (R1) depends only on the level fibre.
 * `LinkFrame.chainGaussLink_mem_levelFibre`, `LinkFrame.chartNearFibreAt_iff_chainGaussLink`: `ŵ ∈ Fib(w)`, so (R1) at `w` is (R1) at `ŵ`.
 * `LinkFrame.FrameSystem.chartsNearFibreAt_of_chainGaussLink`: P8 at every point of `L_∅` from (R1) at every Gauss point `ŵ`.
+* `LinkFrame.chartNearFibreAt_iff_eventually`: clause (R1) at `w` holds if and only if, for every stable `J`, one stable `I` controls `J` near each point of `Fib(w)`.
+* `LinkFrame.isValuative_flowGaussLink`, `LinkFrame.isValuative_chainGaussLink`: the Gauss points of a valuative point are valuative.
+* `LinkFrame.FrameSystem.chartsNearFibreAt_of_chainGaussLink_of_isValuative`: P8 at the valuative points of `L_∅` from (R1) at the Gauss points `ŵ` of valuative points `w`.
 -/
 
 universe u
@@ -115,6 +118,49 @@ theorem FrameSystem.chartsNearFibreAt_of_chainGaussLink {p : ℕ} (G : A.FrameSy
     (h : ∀ w : A.Link, A.ChartNearFibreAt p (chainGaussLink w)) (z : G.sys.L ∅) :
     G.sys.ChartsNearFibreAt z :=
   G.chartsNearFibreAt ((chartNearFibreAt_iff_chainGaussLink p (G.link z)).2 (h _))
+
+/-- Clause (R1) at `w` in local form: for every stable `J` one stable `I` controls `J` on a neighbourhood of each point of the level fibre. The open set `N` is the interior of the set where `I ▷ J`. -/
+theorem chartNearFibreAt_iff_eventually {p : ℕ} {w : A.Link} :
+    A.ChartNearFibreAt p w ↔ ∀ J : A.X.IdealSheafData, A.IsStable J →
+      ∃ I : A.X.IdealSheafData, A.IsStable I ∧ ∀ w' ∈ A.levelFibre w,
+        ∀ᶠ w'' in nhds w', ControlsAt p A.boundary I J w''.toBethPoint := by
+  refine forall₂_congr fun J _ => exists_congr fun I => and_congr_right fun _ => ⟨?_, ?_⟩
+  · rintro ⟨N, hN, hfib, hc⟩ w' hw'
+    exact Filter.mem_of_superset (hN.mem_nhds (hfib hw')) hc
+  · intro h
+    exact ⟨interior {w'' : A.Link | ControlsAt p A.boundary I J w''.toBethPoint},
+      isOpen_interior, fun w' hw' => mem_interior_iff_mem_nhds.2 (h w' hw'),
+      fun w'' hw'' => by
+        have h : w'' ∈ {w'' : A.Link | ControlsAt p A.boundary I J w''.toBethPoint} :=
+          interior_subset hw''
+        exact h⟩
+
+/-- The Gauss point `w_i` along a flow is valuative when `w` is: `|f|_w ≤ |f|_(w,i)` by the constant coefficient, so `|f|_(w,i) = 0` forces `|f|_w = 0`. -/
+theorem isValuative_flowGaussLink {w : A.Link} (hw : w.IsValuative) (i : Fin A.chainLength) :
+    (flowGaussLink w i).IsValuative :=
+  BethPoint.isValuative_ofSeminorm _ _ _ fun f hf => by
+    rw [flowSeminorm_apply] at hf
+    exact AlgebraicGeometry.germ_injective_of_isIntegral A.X w.centre (A.mem_stableOpen w.centre)
+      ((hw _ (le_antisymm ((seminorm_le_flowGaussValue w i _).trans hf.le)
+        (apply_nonneg _ _))).trans (map_zero _).symm)
+
+/-- The Gauss point of a valuative point along the flows of a list is valuative. -/
+theorem isValuative_flowsGaussLink {w : A.Link} (hw : w.IsValuative) :
+    ∀ l : List (Fin A.chainLength), (flowsGaussLink w l).IsValuative
+  | [] => hw
+  | i :: l => isValuative_flowGaussLink (isValuative_flowsGaussLink hw l) i
+
+/-- The Gauss point `ŵ` of a valuative point `w` is valuative (Lemma 8.4.4(3) for the torus step). -/
+theorem isValuative_chainGaussLink {w : A.Link} (hw : w.IsValuative) :
+    (chainGaussLink w).IsValuative :=
+  isValuative_torusLink (isValuative_flowsGaussLink hw _)
+
+/-- P8 at the valuative points of `L_∅`, from clause (R1) at the Gauss points `ŵ` of the valuative points `w` of the link. The points that are not valuative are clause (d) of Statement P (Question 11.4.2). -/
+theorem FrameSystem.chartsNearFibreAt_of_chainGaussLink_of_isValuative {p : ℕ}
+    (G : A.FrameSystem p)
+    (h : ∀ w : A.Link, w.IsValuative → A.ChartNearFibreAt p (chainGaussLink w))
+    {z : G.sys.L ∅} (hz : (G.link z).IsValuative) : G.sys.ChartsNearFibreAt z :=
+  G.chartsNearFibreAt ((chartNearFibreAt_iff_chainGaussLink p (G.link z)).2 (h _ hz))
 
 end LinkFrame
 

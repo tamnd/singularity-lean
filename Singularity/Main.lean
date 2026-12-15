@@ -614,6 +614,9 @@ import Singularity.Frames.WallFracModel
 import Singularity.Frames.FlowGauss
 import Singularity.Frames.ChainGauss
 import Singularity.Frames.MaxGauss
+import Singularity.Frames.MaxGaussKernel
+import Singularity.Frames.VisibleClosed
+import Singularity.Frames.MaxGaussFlow
 import Singularity.Frames.GaussEmbedding
 import Singularity.Frames.GaussIntegralModel
 import Singularity.Frames.GaussDatum
@@ -739,6 +742,9 @@ import Singularity.Frames.BallTubeWall
 import Singularity.Frames.BallTubeWallDatum
 import Singularity.Frames.BallFlowCommute
 import Singularity.Frames.BallCoeffStable
+import Singularity.Frames.GaussReduction
+import Singularity.Frames.GaussReductionCodim
+import Singularity.Frames.CubeConclusionBoxes
 
 /-!
 # The main line

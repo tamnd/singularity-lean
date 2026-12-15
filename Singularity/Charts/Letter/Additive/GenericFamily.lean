@@ -24,6 +24,11 @@ commute with the automorphisms.
 * `IsWordFamily.smul_valueWord`: the automorphisms act on value words through tuples and values.
 * `valueWord_one_succ`, `valueWord_one_zero`, `valueWord_one_add` and `valueWord_one_single`:
   products of values.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

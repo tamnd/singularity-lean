@@ -21,6 +21,11 @@ coordinate `i`, with coefficients that have a `p ^ n`-th power in `L`.
 * `smul_mem_identityComponent_coverGraph`: the automorphisms keep the identity component.
 * `dim_identityComponent_coverGraph_le`: its dimension is at most `e`.
 * `exists_mem_charAnnihilator_coverGraph_single`: characters with one nonzero left coordinate.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

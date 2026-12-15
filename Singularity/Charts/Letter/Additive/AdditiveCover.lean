@@ -24,6 +24,11 @@ parametrization at its image in `κ` comes from `exists_kPoint_param`. This prov
 * `isAdditiveCover_valueWord`: the value word at a family with entries in `L` that parametrizes
   `h` at a generic family is an additive cover.
 * `existsAdditiveCover`: the statement `ExistsAdditiveCover`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter
