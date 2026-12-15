@@ -132051,3 +132051,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B1 of the bridge, the clause sep of the log coordinates at a local ring: if W are elements of a local k-algebra R whose residues are algebraically independent over k, with the residue field separable over the field they generate, then for every f in R some polynomial q over k has q(f, W) in the maximal ideal and its derivative in the extra variable at (f, W) a unit of R. No perfectness of k is used. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.algebraicIndependent_snoc_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, corank step). If a tuple T is algebraically independent over L, its entries lie in a field E containing L, and u is transcendental over E, then T with u added at the end is algebraically independent over L. ThetaPush.later_algebraicIndependent uses it to add the Gauss variable u of a push. The axioms are propext, Classical.choice and Quot.sound.'

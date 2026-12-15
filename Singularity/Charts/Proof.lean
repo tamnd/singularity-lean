@@ -275,6 +275,7 @@ import Singularity.Charts.Proof.ThetaPushHensel
 import Singularity.Charts.Proof.ThetaPushLetter
 import Singularity.Charts.Proof.ThetaPushTorusU
 import Singularity.Charts.Proof.ThetaPushHasLM
+import Singularity.Charts.Proof.SnocIndependent
 import Singularity.Charts.Proof.ThetaPushLaterGauss
 import Singularity.Charts.Proof.ThetaPushLater
 import Singularity.Charts.Proof.ThetaPushFull
