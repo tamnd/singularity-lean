@@ -104683,6 +104683,50 @@ status:
       kind: definition
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.4a, the one parameter flow of words, Singularity/Charts/Letter/Flow/Defs.lean). For a connected nilpotent move system with composing moves, an additive family, compatible integer constants and a predicate that every balanced good shape has an equivariant extension with, there are such an extension and constants whose value words form a flow of words with at least one parameter that legal moves conjugate along characters. This is a definition of a proposition, proved in later files of the folder. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.algEquivRestrictHom
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, automorphisms of the parameter field acting on the finite rank support group, Singularity/Charts/Letter/Flow/FiberAut.lean). Restriction of automorphisms of kappa along an inclusion of intermediate fields: an automorphism over the larger field is one over the smaller field, as a monoid hom. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.algEquivRestrictHom_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, automorphisms of the parameter field acting on the finite rank support group, Singularity/Charts/Letter/Flow/FiberAut.lean). The restricted automorphism has the same values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.finiteRankSupportSubgroup.smul_eq_of_res_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, automorphisms of the parameter field acting on the finite rank support group, Singularity/Charts/Letter/Flow/FiberAut.lean). Two stabilizer elements that act alike on kappa act alike on the finite rank support group. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.algEquivLift
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, automorphisms of the parameter field acting on the finite rank support group, Singularity/Charts/Letter/Flow/FiberAut.lean). A chosen lift to the stabilizer of a class of an automorphism of kappa over the defining field of the class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.algEquivLift_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, automorphisms of the parameter field acting on the finite rank support group, Singularity/Charts/Letter/Flow/FiberAut.lean). The chosen lift acts on kappa as the automorphism. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.instAlgEquivAction
+      kind: instance
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, automorphisms of the parameter field acting on the finite rank support group, Singularity/Charts/Letter/Flow/FiberAut.lean). The automorphisms of kappa over the defining field of a class act on the finite rank support group at the class through their lifts. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.algEquiv_smul_eq_stab_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, automorphisms of the parameter field acting on the finite rank support group, Singularity/Charts/Letter/Flow/FiberAut.lean). An automorphism over the defining field acts on the finite rank support group as any of its lifts. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.hasBoundedSupport_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, automorphisms of the parameter field acting on the finite rank support group, Singularity/Charts/Letter/Flow/FiberAut.lean). Every element of the finite rank support group has a support of rank at most n for the action of the automorphisms over the defining field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.not_isRkFinite_univ_sup_adjoin
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, automorphisms of the parameter field acting on the finite rank support group, Singularity/Charts/Letter/Flow/FiberAut.lean). With finitely many parameters adjoined to the defining field, kappa keeps infinite rank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.algEquivActionOfLE
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, automorphisms of the parameter field acting on the finite rank support group, Singularity/Charts/Letter/Flow/FiberAut.lean). The action of the automorphisms of kappa over a field containing the defining field, through restriction; a definition installed with letI. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.algEquivActionOfLE_smul_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, automorphisms of the parameter field acting on the finite rank support group, Singularity/Charts/Letter/Flow/FiberAut.lean). For the pulled back action, an automorphism acts as any of its lifts to the stabilizer. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.rescaleCoeff
       kind: definition
       status: proved
