@@ -419,7 +419,7 @@ noncomputable def withRadius (r : Fin A.chainLength → ℝ) (hr : ∀ i, 0 < r 
   { A with
     radius := r
     radius_pos := hr
-    flow_boundary := fun i w g hg m hm => (A.flow_boundary i w g hg m hm).mono
+    flow_boundary := A.flow_boundary.mono_mem fun i w _ h g hg m hm => (h g hg m hm).mono
       (div_le_div_of_nonneg_left (w.idealNorm_nonneg _) (pow_pos (hr i) m)
         (pow_le_pow_left₀ (hr i).le (hle i) m)) }
 

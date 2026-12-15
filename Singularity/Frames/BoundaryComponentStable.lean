@@ -143,9 +143,9 @@ theorem isInvariant_componentIdeal {D : Set A.X} (hD : D ∈ boundaryComponents 
 
 variable {A}
 
-/-- The rescaled flows preserve the stalks of the ideal of a component of the boundary. Let the flow `θ_i` be integral of level `N` and `π_x = (g)`. For every `F` in the stalk of `E_D` at `x`, the series `∑ g^(N m) θ_{i,m}(F) T^m` has coefficients in that stalk. It sends `𝒪_{X,x}` into `𝒪_{X,x}⟦T⟧` and `g` into `g 𝒪_{X,x}⟦T⟧`, since the boundary is stable and `𝒪_{X,x}` is normal; at a point of `D` the stalk of `E_D` is a minimal prime over `(g)` (`coeffsIn_of_mem_minimalPrimes`), and off `D` it is the unit ideal. -/
+/-- The rescaled flows preserve the stalks of the ideal of a component of the boundary. Let the flow `θ_i` be integral of level `N` and read at `x`, and `π_x = (g)`. For every `F` in the stalk of `E_D` at `x`, the series `∑ g^(N m) θ_{i,m}(F) T^m` has coefficients in that stalk. It sends `𝒪_{X,x}` into `𝒪_{X,x}⟦T⟧` and `g` into `g 𝒪_{X,x}⟦T⟧`, since the boundary is stable and `𝒪_{X,x}` is normal; at a point of `D` the stalk of `E_D` is a minimal prime over `(g)` (`coeffsIn_of_mem_minimalPrimes`), and off `D` it is the unit ideal. -/
 theorem coeffsIn_rescale_componentIdeal {D : Set A.X} (hD : D ∈ boundaryComponents A.boundary)
-    {i : Fin A.chainLength} {N : ℕ} (hN : A.IsIntegralFlow i N) (x : A.X)
+    {i : Fin A.chainLength} {N : ℕ} (hN : A.IsIntegralFlow i N) (x : A.X) (hxi : x ∈ A.Dom i)
     {g : A.X.presheaf.stalk x} (hg : stalkIdeal A.boundary x = Ideal.span {g})
     {F : A.X.presheaf.stalk x} (hF : F ∈ stalkIdeal (componentIdeal D) x) :
     CoeffsIn (stalkIdeal (componentIdeal D) x)
@@ -167,8 +167,8 @@ theorem coeffsIn_rescale_componentIdeal {D : Set A.X} (hD : D ∈ boundaryCompon
           rw [hc, Nat.mul_zero, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply,
             A.constantCoeff_flow]⟩
       have := A.isIntegrallyClosed x
-      obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff A.isStable_boundary
-        (mem_dom_iff.2 trivial) hg (hg ▸ Ideal.mem_span_singleton_self g) hm
+      obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff A.isStable_boundary hxi hg
+        (hg ▸ Ideal.mem_span_singleton_self g) hm
       have hmem := Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hyi
       rw [hg, Algebra.integralClosurePow_span_singleton (ne_zero_of_stalkIdeal_boundary_eq hg),
         pow_one] at hmem
@@ -204,10 +204,10 @@ theorem isStable_componentIdeal (hint : ∀ i, ∃ N, A.IsIntegralFlow i N) {D :
     A.flow (fun i q => by rw [PowerSeries.map_id]; rfl) (A.isInvariant_componentIdeal hD) hsupp
     fun i => ?_
   obtain ⟨N, hN⟩ := hint i
-  refine ⟨N, hN, fun z _ g hg F hF => ?_⟩
+  refine ⟨N, hN, fun z hz g hg F hF => ?_⟩
   rw [hpb] at hF ⊢
   erw [stalkMap_id_apply]
-  exact coeffsIn_rescale_componentIdeal hD hN z hg hF
+  exact coeffsIn_rescale_componentIdeal hD hN z hz hg hF
 
 variable (A)
 

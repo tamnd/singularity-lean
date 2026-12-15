@@ -122,11 +122,12 @@ theorem Restricts.flow_restrict_or_fix (hq : C.Restricts C₀ q)
       (C.frame.flow i (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial (C.coord v)) =
           PowerSeries.C (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial (C.coord v)) ∧
         ∃ i₀, C₀.frame.radius i₀ = C.frame.radius i ∧
-          ∀ z, C.frame.flow i (κ z) = PowerSeries.map κ (C₀.frame.flow i₀ z)) := by
+          (∀ z, C.frame.flow i (κ z) = PowerSeries.map κ (C₀.frame.flow i₀ z)) ∧
+          ∀ z, InDom C.frame.flowDomain i z ↔ InDom C₀.frame.flowDomain i₀ (q z)) := by
   have hι := hq.comp_ι hκ
   have hιg (g : A.X.functionField) : κ (C₀.ι g) = C.ι g := DFunLike.congr_fun hι g
   have hcoord := hq.map_coord hκ
-  have hcases := hq.flow_cases hκ i
+  have hcases := hq.inDom hκ i
   obtain ⟨h, -, -, -⟩ := hq
   obtain ⟨i, rfl⟩ : ∃ i', Fin.cast C.chainLength_eq.symm i' = i :=
     ⟨Fin.cast C.chainLength_eq i, by simp⟩
@@ -150,7 +151,7 @@ theorem Restricts.flow_restrict_or_fix (hq : C.Restricts C₀ q)
       · exact .inr ⟨by rw [C.translation_coord, ite_eq_right fun h => absurd h (Ne.symm huv), add_zero], h'⟩
       · exact .inl h'
 
-/-- **The coefficient ideals are saturated for the restricted flows.** Let `θ_i` be a flow of `A_T` that fixes `t = t_v` and restricts on `K_S` to the flow `θ'` of `A_S`, both integral of level `M`, and let `J` be a stable ideal of `X_T` that is integrally closed at every point. Let `g_0` generate the boundary of `X_S` at `y`. For a germ `e` of `J_n` at `y`, the coefficient `g_0^(M k) θ'_k(e)` is the image of a germ of `J_n` at `y`. It is the germ of a section `h` of `X_S` on an affine open `V`, and `h` lies in `J_n = (J : t^n) 𝒪_{X_S}` since at each point `z` of `q⁻¹ V` the germ of `q^* h t^n` is `b^(M k)` times the coefficient `g''^(M k) θ_{i,k}(q^* f t^n)` for a germ `q^* f t^n` of `J` and a generator `g''` of the boundary at `z`, which lies in `J_z` (Lemma A and `hJc`). -/
+/-- **The coefficient ideals are saturated for the restricted flows.** Let `θ_i` be a flow of `A_T` that fixes `t = t_v` and restricts on `K_S` to the flow `θ'` of `A_S`, both integral of level `M`, with `θ_i` read wherever `θ'` is read below, and let `J` be a stable ideal of `X_T` that is integrally closed at every point. Let `θ'` be read at `y` and `g_0` generate the boundary of `X_S` at `y`. For a germ `e` of `J_n` at `y`, the coefficient `g_0^(M k) θ'_k(e)` is the image of a germ of `J_n` at `y`. It is the germ of a section `h` of `X_S` on an affine open `V`, and `h` lies in `J_n = (J : t^n) 𝒪_{X_S}` since at each point `z` of `q⁻¹ V` the germ of `q^* h t^n` is `b^(M k)` times the coefficient `g''^(M k) θ_{i,k}(q^* f t^n)` for a germ `q^* f t^n` of `J` and a generator `g''` of the boundary at `z`, which lies in `J_z` (Lemma A and `hJc`). -/
 theorem Restricts.exists_coeff_mem_coeffIdeal (hq : C.Restricts C₀ q)
     (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) C₀.frame.X.functionField) =
       (algebraMap (C.frame.X.presheaf.stalk z) C.frame.X.functionField).comp (q.stalkMap z).hom)
@@ -160,9 +161,11 @@ theorem Restricts.exists_coeff_mem_coeffIdeal (hq : C.Restricts C₀ q)
     {i : Fin C.frame.chainLength} {i₀ : Fin C₀.frame.chainLength} {M : ℕ}
     (hM : C.frame.IsIntegralFlow i M) (hM₀ : C₀.frame.IsIntegralFlow i₀ M)
     (hrest : ∀ z, C.frame.flow i (κ z) = PowerSeries.map κ (C₀.frame.flow i₀ z))
+    (hdom : ∀ z, InDom C₀.frame.flowDomain i₀ (q z) → InDom C.frame.flowDomain i z)
     (ht : C.frame.flow i (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial (C.coord v)) =
       PowerSeries.C (C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial (C.coord v)))
-    (n : ℕ) {y : C₀.frame.X} {g₀ : C₀.frame.X.presheaf.stalk y}
+    (n : ℕ) {y : C₀.frame.X} (hy : InDom C₀.frame.flowDomain i₀ y)
+    {g₀ : C₀.frame.X.presheaf.stalk y}
     (hg₀ : stalkIdeal C₀.frame.boundary y = Ideal.span {g₀}) {e : C₀.frame.X.presheaf.stalk y}
     (he : e ∈ stalkIdeal (coeffIdeal q (C.coord v) J n) y) (m : ℕ) :
     ∃ e' ∈ stalkIdeal (coeffIdeal q (C.coord v) J n) y,
@@ -177,7 +180,8 @@ theorem Restricts.exists_coeff_mem_coeffIdeal (hq : C.Restricts C₀ q)
         C₀.frame.constantCoeff_flow]⟩
   have : IsAffineHom q := hq.isAffineHom
   obtain ⟨e₀, he₀⟩ := hM₀.2 y g₀ hg₀ e m
-  obtain ⟨V₁, hyV₁, -, f₁, hf₁, rfl⟩ := exists_mem_ideal_germ_eq _ (O := ⊤) trivial he
+  obtain ⟨V₁, hyV₁, hV₁, f₁, hf₁, rfl⟩ := exists_mem_ideal_germ_eq _
+    (O := ⟨C₀.frame.Dom i₀, C₀.frame.isOpen_dom i₀⟩) (mem_dom_iff.2 hy) he
   obtain ⟨V₂, hyV₂, hV₂, g₁, hg₁, rfl⟩ := exists_mem_ideal_germ_eq _ (O := V₁.1) hyV₁
     (hg₀ ▸ Ideal.mem_span_singleton_self _)
   obtain ⟨V₃, hyV₃, hV₃, s, hs⟩ := exists_affineOpen_germ_eq (O := V₂.1) hyV₂ fun _ : Unit => e₀
@@ -200,8 +204,8 @@ theorem Restricts.exists_coeff_mem_coeffIdeal (hq : C.Restricts C₀ q)
     rw [← hg₂, hq.stalkIdeal_boundary, pullbackIdealAt]
     exact Ideal.mem_map_of_mem _ (map_ideal_le_stalkIdeal _ V₂ hzV₂ (Ideal.mem_map_of_mem _ hg₁))
   obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 hG
-  obtain ⟨y₁, hy₁, hy₁i⟩ := hM.exists_isIntegralOverIdeal_coeff hJ (mem_dom_iff.2 trivial) hg₂
-    hF hm
+  obtain ⟨y₁, hy₁, hy₁i⟩ := hM.exists_isIntegralOverIdeal_coeff hJ
+    (mem_dom_iff.2 (hdom z (mem_dom_iff.1 (hV₁ hzV₁)))) hg₂ hF hm
   have hS : algebraMap _ C₀.frame.X.functionField
       ((C₀.frame.X.presheaf.germ V₃.1 (q z) hz).hom (s ())) =
         algebraMap _ _ G₀ ^ (M * m) * coeff m (C₀.frame.flow i₀ (algebraMap _ _ F₀)) := by
@@ -231,7 +235,7 @@ theorem Restricts.exists_coeff_mem_coeffIdeal (hq : C.Restricts C₀ q)
   rw [heq]
   exact Ideal.mul_mem_left _ _ (hJc z y₁ hy₁i)
 
-/-- **The rescaled flow preserves the twisted class parts.** Let `θ_i` be a flow of `A_T`, integral of level `M`, and let `x` be a point with `π_x = (g)`. For `F` in the stalk at `x` of the twisted class part `R` of a stable ideal `J` that is integrally closed at every point, `∑ g^(M m) θ_{i,m}(F) T^m` has coefficients in `R_x`. -/
+/-- **The rescaled flow preserves the twisted class parts.** Let `θ_i` be a flow of `A_T`, integral of level `M`, and let `x` be a point at which `θ_i` is read with `π_x = (g)`. For `F` in the stalk at `x` of the twisted class part `R` of a stable ideal `J` that is integrally closed at every point, `∑ g^(M m) θ_{i,m}(F) T^m` has coefficients in `R_x`. -/
 theorem Restricts.coeffsIn_classPartOf (hA : A.ChainConditions) (hq : C.Restricts C₀ q)
     (hκ : ∀ z : C.frame.X, κ.comp (algebraMap (C₀.frame.X.presheaf.stalk (q z)) C₀.frame.X.functionField) =
       (algebraMap (C.frame.X.presheaf.stalk z) C.frame.X.functionField).comp (q.stalkMap z).hom)
@@ -239,7 +243,7 @@ theorem Restricts.coeffsIn_classPartOf (hA : A.ChainConditions) (hq : C.Restrict
     (hJc : ∀ (x : C.frame.X) (f : C.frame.X.presheaf.stalk x),
       IsIntegralOverIdeal (stalkIdeal J x) f → f ∈ stalkIdeal J x)
     (N : ℕ) (j : ZMod N) {i : Fin C.frame.chainLength} {M : ℕ} (hM : C.frame.IsIntegralFlow i M)
-    {x : C.frame.X} {g : C.frame.X.presheaf.stalk x}
+    {x : C.frame.X} (hx : x ∈ C.frame.Dom i) {g : C.frame.X.presheaf.stalk x}
     (hg : stalkIdeal C.frame.boundary x = Ideal.span {g}) {F : C.frame.X.presheaf.stalk x}
     (hF : F ∈ stalkIdeal (classPartOf q (C.coord v) (C.coordIdeal v) J N j) x) :
     CoeffsIn (stalkIdeal (classPartOf q (C.coord v) (C.coordIdeal v) J N j) x)
@@ -265,8 +269,8 @@ theorem Restricts.coeffsIn_classPartOf (hA : A.ChainConditions) (hq : C.Restrict
         rw [hc, Nat.mul_zero, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply,
           C.frame.constantCoeff_flow]⟩
     have := C.frame.isIntegrallyClosed x
-    obtain ⟨y, hy, hyi⟩ := hM.exists_isIntegralOverIdeal_coeff C.frame.isStable_boundary
-      (mem_dom_iff.2 trivial) hg (hg ▸ Ideal.mem_span_singleton_self g) hm
+    obtain ⟨y, hy, hyi⟩ := hM.exists_isIntegralOverIdeal_coeff C.frame.isStable_boundary hx hg
+      (hg ▸ Ideal.mem_span_singleton_self g) hm
     have hmem := Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hyi
     rw [hg, Algebra.integralClosurePow_span_singleton (ne_zero_of_stalkIdeal_boundary_eq hg),
       pow_one] at hmem
@@ -322,7 +326,7 @@ theorem Restricts.coeffsIn_classPartOf (hA : A.ChainConditions) (hq : C.Restrict
     have hmem : (q.stalkMap x).hom e ∈
         Ideal.span ((q.stalkMap x).hom '' stalkIdeal (coeffIdeal q (C.coord v) J n) (q x)) :=
       Ideal.subset_span ⟨e, he, rfl⟩
-    rcases hq.flow_restrict_or_fix hκ hv i with hfix | ⟨ht, i₀, hr, hrest⟩
+    rcases hq.flow_restrict_or_fix hκ hv i with hfix | ⟨ht, i₀, hr, hrest, hdom⟩
     · have e1 : Θ (algebraMap _ _ ((q.stalkMap x).hom e)) =
           PowerSeries.rescale (algebraMap _ _ (g ^ M))
             (PowerSeries.C (algebraMap _ C.frame.X.functionField ((q.stalkMap x).hom e))) := by
@@ -343,7 +347,8 @@ theorem Restricts.coeffsIn_classPartOf (hA : A.ChainConditions) (hq : C.Restrict
       obtain ⟨r, hr'⟩ := Ideal.mem_span_singleton'.1 hgg
       intro m
       obtain ⟨e', he', he'm⟩ :=
-        hq.exists_coeff_mem_coeffIdeal hκ v hJ hJc hM hM₀ hrest ht n hg₀ he m
+        hq.exists_coeff_mem_coeffIdeal hκ v hJ hJc hM hM₀ hrest (fun z => (hdom z).2) ht n
+          ((hdom x).1 (mem_dom_iff.1 hx)) hg₀ he m
       refine ⟨r ^ (M * m) * (q.stalkMap x).hom e',
         Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨e', he', rfl⟩), ?_⟩
       rw [hc, hκ' x e, hrest, coeff_map, map_mul, map_pow, hκ' x e', he'm, map_mul, map_pow,
@@ -365,7 +370,7 @@ theorem Restricts.isStable_classPartOf (hA : A.ChainConditions) (hq : C.Restrict
     (N : ℕ) [NeZero N] (j : ZMod N) :
     C.frame.IsStable (classPartOf q (C.coord v) (C.coordIdeal v) J N j) := by
   refine (C.frame.isStable_iff_isIntegralOverIdeal _).2 ⟨hq.isInvariant_classPartOf v hJ.1 N j,
-    hq.support_classPartOf_subset v hJ.2.1 N j, fun i x _ _ g hg f hf m _ a b c _ habc => ?_⟩
+    hq.support_classPartOf_subset v hJ.2.1 N j, fun i x _ hx g hg f hf m _ a b c _ habc => ?_⟩
   obtain ⟨-, -, -, κ, hκ⟩ := id hq
   obtain ⟨M, hM⟩ := C.integral hA i
   have hle : M * m * b + c ≤ a := by
@@ -374,7 +379,7 @@ theorem Restricts.isStable_classPartOf (hA : A.ChainConditions) (hq : C.Restrict
       push_cast
       linarith
     exact_mod_cast this
-  obtain ⟨y₀, hy₀, e⟩ := hq.coeffsIn_classPartOf hA hκ hv hJ hJc N j hM hg hf m
+  obtain ⟨y₀, hy₀, e⟩ := hq.coeffsIn_classPartOf hA hκ hv hJ hJc N j hM hx hg hf m
   rw [coeff_rescale, ← pow_mul] at e
   refine ⟨y₀ ^ b * g ^ (a - M * m * b), ?_, isIntegralOverIdeal_of_mem
     (Ideal.mul_mem_mul (Ideal.pow_mem_pow hy₀ b) (Ideal.mem_span_singleton.2
