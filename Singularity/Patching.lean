@@ -10,6 +10,7 @@ import Singularity.Patching.Cutoff
 import Singularity.Patching.Collar
 import Singularity.Patching.Glue
 import Singularity.Patching.Slice
+import Singularity.Patching.FibreCharts
 import Singularity.Patching.Four
 import Singularity.Patching.HypersurfaceJoin
 import Singularity.Patching.PointFilling
@@ -31,6 +32,7 @@ This folder formalizes Chapter 10 of Volume 10 of the handbook, the abstract pat
 * `PatchingSystem.exists_collar`, `PatchingSystem.exists_collarFn`: Lemma 10.3.4.
 * `PatchingSystem.glue_interior_of`, `PatchingSystem.glue_collar`: Lemma 10.3.5, from P1 alone.
 * `PatchingSystem.slice_one`, `PatchingSystem.slice`, `PatchingSystem.slice_interior`: Lemma 10.3.6, from P2 (`PatchingSystem.SliceGluingProperty`) alone.
+* `PatchingSystem.exists_levelFibre_subset_interior_vis`: P8 at one point from a model that sees the log function over the level fibre with finitely many coordinates frozen, from P2 and P6.
 * `PatchingSystem.hypersurfaceJoin_of_sphereFilling`, `Patching.hypersurfaceJoinOfSphereFilling`: Proposition 10.4.2, from P1 and P2 alone.
 * `PatchingSystem.sphereFilling_of_pointFilling`, `Patching.sphereFillingOfPointFilling`: Proposition 10.4.3, from P1, and P7 on `L_{[i+1]}` (`PatchingSystem.FamilyPrincipalizationAt`), alone.
 * `PatchingSystem.pointFilling`, `Patching.pointFillingHolds`: Proposition 10.4.4, from P1, P2, P4, P5 and P6 (`PatchingSystem.PointFillingHypotheses`) alone.

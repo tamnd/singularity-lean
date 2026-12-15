@@ -132235,3 +132235,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B1 of the bridge, the clause sep of the log coordinates at a local ring: if W are elements of a local k-algebra R whose residues are algebraically independent over k, with the residue field separable over the field they generate, then for every f in R some polynomial q over k has q(f, W) in the maximal ideal and its derivative in the extra variable at (f, W) a unit of R. No perfectness of k is used. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.exists_subset_linearIndependent_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, P8 from a frozen slice: given values c_u for u in a finite set U, some subset U1 of U has -1 and the c_u for u in U1 linearly independent over Q, with every c_u for u in U in their span. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.exists_isUnivSeen_eval_eq_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, P8 from a frozen slice: on a set of L_S where each coordinate l_u, u in S, takes the value c_u, every element of the Q-span of -1 and the c_u is the value on the set of a universally seen PL function. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.exists_levelFibre_subset_interior_vis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, P8 from a frozen slice: if a model on L_U sees a log function f of L_0 at every point over the level fibre of w where each coordinate l_u, u in U, equals c_u in (-N_u, 0), then with slice gluing P2 and independent thickening P6 some model on L_0 sees f on a neighbourhood of the level fibre of w. Axioms: propext, Classical.choice, Quot.sound.'
