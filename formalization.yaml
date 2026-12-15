@@ -13465,6 +13465,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1a, reading every flow everywhere): a flow whose domain is the preimage of the domain of another flow under f is read at y if and only if the other flow is read at f y. A kernel lemma: it looks inside the switch. AXIOMS_S1_inDom_preimage'
+    - name: Singularity.inDom_snoc_castSucc
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F2, reading every flow everywhere): the first n flows of a chain extended by one flow with domain X are read where the old flows are. AXIOMS_inDom_snoc_castSucc'
+    - name: Singularity.inDom_snoc_last
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F2, reading every flow everywhere): the flow added with domain X is read everywhere. AXIOMS_inDom_snoc_last'
     - name: Singularity.isOpen_setOf_inDom
       kind: theorem
       status: proved

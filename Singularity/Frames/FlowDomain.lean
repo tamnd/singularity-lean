@@ -12,7 +12,7 @@ unless a construction says otherwise. This file proves the basic facts about the
 (`LinkFrame.flowAt`) and the frames whose flows are all defined on all of `X`
 (`LinkFrame.HasGlobalChain`), and the interface of the domain switches `InDom`, `OnDomain` and
 `LinkFrame.chainAt`, all defined in `Singularity.Statements.Frame`. The kernel lemmas
-`inDom_of_mem`, `inDom_of_eq_univ`, `inDom_preimage`, `isOpen_setOf_inDom`, `onDomain_iff`,
+`inDom_of_mem`, `inDom_of_eq_univ`, `inDom_preimage`, `inDom_snoc_castSucc`, `inDom_snoc_last`, `isOpen_setOf_inDom`, `onDomain_iff`,
 `LinkFrame.chainAt_apply_of_inDom` and `LinkFrame.chainAt_apply_of_not_inDom` are the only proofs
 that look inside a switch.
 
@@ -52,6 +52,15 @@ theorem inDom_of_eq_univ (_h : D i = Set.univ) : InDom D i z := trivial
 /-- A flow with domain `f⁻¹(D i)` is read at `y` if and only if the flow `i` is read at `f y`. -/
 theorem inDom_preimage {Y : Type*} {n' : ℕ} {D' : Fin n' → Set Y} {i' : Fin n'} {f : Y → X}
     (_h : D' i' = f ⁻¹' D i) {y : Y} : InDom D' i' y ↔ InDom D i (f y) := Iff.rfl
+
+/-- The first `n` flows of a chain extended by one flow with domain `X` are read where the old flows are. -/
+theorem inDom_snoc_castSucc :
+    InDom (Fin.snoc (α := fun _ => Set X) D Set.univ) i.castSucc z ↔ InDom D i z :=
+  Iff.rfl
+
+/-- The flow added with domain `X` is read everywhere. -/
+theorem inDom_snoc_last : InDom (Fin.snoc (α := fun _ => Set X) D Set.univ) (Fin.last n) z :=
+  trivial
 
 /-- A flow with an open domain is read on an open set. -/
 theorem isOpen_setOf_inDom [TopologicalSpace X] (_hD : IsOpen (D i)) :
