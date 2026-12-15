@@ -736,6 +736,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. The norm valuation of an ultrametric normed field is spherically complete exactly when every nonempty family of closed balls that meet pairwise has a common point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.exists_generators_supNorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, a submodule of s-tuples of restricted series in r variables has finitely many members such that every member is a combination of them whose terms have sup norm at most the sup norm of the member. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.finite_setOf_valueAt_eq_zero
       kind: theorem
       status: proved
