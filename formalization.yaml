@@ -128128,6 +128128,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P 21a (stable log resolutions and partial principalization): for invariant phi and sigma and a point z of a torus stable open set with phi inside sigma at z, a homogeneous section on the chart at z that is a unit at z has a basic open set on which phi is inside sigma at every point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_closureLogResolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L10 of the closure frames: step 3 of the closure argument: for a stable ideal J and an ideal b with b + pi^M stable, the ideal J (b + pi^M) has a stable log resolution, by Lemma 11.3 (exists_isStableLogResolution). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.isIso_restrict_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L10 of the closure frames: a stable log resolution of J (b + pi^M) is an isomorphism over the complement of the boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.invertible_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L10 of the closure frames: the inverse image of b + pi^M under a stable log resolution of J (b + pi^M) is invertible, and so is that of J (invertible_left). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.modelFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L10 of the closure frames: the frame A_2 on the normalized blowup Y of a stable log resolution of J (b + pi^M), with boundary pi O_Y (boundary_modelFrame). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.localOpen
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L10 of the closure frames: the torus stable open set V of A_2: the wall of pi^M O_Y + b O_Y and b O_Y in the whole of Y. It is not empty since it holds the generic point of Y (nonempty_wallLocus). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.mem_localOpen_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L10 of the closure frames: a point y of Y lies in V if and only if the stalk of pi^M O_Y at y lies in that of b O_Y. The points over the complement of the support of b lie in V (mem_localOpen_of_notMem). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.localFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L10 of the closure frames: the frame A_V, the restriction of A_2 to V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.chainConditions_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L10 of the closure frames: if A satisfies the chain conditions then so does A_V, and A_V has the effective dimension and the torus rank of A (n_localFrame, j_localFrame). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.fixesBoundaryPow_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L10 of the closure frames: if A fixes the powers of its boundary then so does A_V. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.hasIntegralCoeffs_map_iff_of_isometry
       kind: theorem
       status: proved
