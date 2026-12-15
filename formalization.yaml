@@ -132503,15 +132503,15 @@ status:
     - name: Singularity.Bridge.VertexDimension.boundaryIdeal
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: the boundary ideal I_Q of a ring R for a map e from a submonoid Q of Z^r to R: the span of the e^a with a nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: the boundary ideal I_Q of a ring R for a map e from a submonoid Q of Z^r to R: the span of the e^a with a nonzero. Axioms: propext, Quot.sound.'
     - name: Singularity.Bridge.VertexDimension.boundaryIdeal_le_maximalIdeal
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: in a local ring, I_Q lies in the maximal ideal when no e^a with a nonzero is a unit. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: in a local ring, I_Q lies in the maximal ideal when no e^a with a nonzero is a unit. Axioms: propext, Quot.sound.'
     - name: Singularity.Bridge.VertexDimension.monoHom
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: a map e from Q to R with e^0 = 1 and e^(a+b) = e^a e^b, as a monoid map from Multiplicative Q to R. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: a map e from Q to R with e^0 = 1 and e^(a+b) = e^a e^b, as a monoid map from Multiplicative Q to R. Axioms: propext, Quot.sound.'
     - name: Singularity.Bridge.VertexDimension.monoAlgHom
       kind: definition
       status: proved
