@@ -127227,6 +127227,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (LD-2): A(θ) = A(θ'') for A with a nonzero linear coefficient and θ, θ'' without constant terms forces θ = θ''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.eq_X_of_displacementNorm_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v), quotient tail M1). An integral family of power series whose displacement is 0 is the identity family. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.pow_eq_iterate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v), quotient tail M1). If a monoid acts on families of power series with 1 acting as the identity and products acting by substitution, then the n-th power of a acts as the n-th iterate of composition with the action of a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.displacementNorm_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v), quotient tail M1). For such an action by unit polydisc automorphisms over a spherically complete field of characteristic p, the displacement of the action of a^(p^e) is at most the p^e-th power of the displacement of the action of a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.isPGroup_of_displacementNorm_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v), quotient tail M1). A finite group acting in this way with only 1 acting as the identity, in which every element acts with displacement less than 1, is a p-group. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.IsLeafDisc.of_integral
       kind: theorem
       status: proved
