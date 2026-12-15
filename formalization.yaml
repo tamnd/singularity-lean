@@ -122366,7 +122366,7 @@ status:
     - name: Singularity.Charts.ThetaPush
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii c). Push data over a chart tower of a datum: a new Gauss variable u of radius r, a push parameter s′, new coordinates c, a push point Q on Hens(K(a)), the later flows with the indices of the transported letters, the coordinate flows and the torus flow of u, a later model and a later finite set. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii c). Push data over a chart tower of a datum: a new Gauss variable u of radius r, a push parameter s′, new coordinates c, a push point Q on Hens(K(a)), the later flows with the indices of the transported letters, the flow of Θ and the torus flow of u, a later model and a later finite set. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.ThetaPush.Qf
       kind: definition
       status: proved
@@ -122382,11 +122382,11 @@ status:
     - name: Singularity.Charts.ThetaPush.IsThetaPush
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii c). Lemmas L3 and L4 for a push: Q is the chart tower at s′ / u and fixes a; (u, s′, c) is Gauss over K(a) with radii (r, 1, ..., 1), 0 < r < 1 < ρ r and -log r outside the divisible hull of the value group of K; u is Gauss over Q(K)(a′) with its torus flow; the letters are transported; the coordinate flows move c; X′ is a flat datum of smaller corank; and the model and the finite set are carried along. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii c). Lemmas L3 and L4 for a push: Q is the chart tower at s′ / u and fixes a; (u, s′, c) is Gauss over K(a) with radii (r, 1, ..., 1), 0 < r < 1 < ρ r and -log r outside the divisible hull of the value group of K; u is Gauss over Q(K)(a′) with its torus flow; the transported letters commute with Q on K(a) and fix u; Q is a centred point of the product chart of the chart C₂ of the tower record; the flow of Θ is the lift T₂ true of the record at the point Q with parameter c / u, and fixes u, so it fixes a′ = (a, c) as the later flat datum asks; X′ is a flat datum of smaller corank, over k; and the model and the finite set are carried along. The old form, with coordinate flows moving c, was unsatisfiable for e ≥ 1. The centring is a field since nothing else forces it; with it, the inverse lift of the record gives that the flow of Θ preserves the later henselization. Witness: the bottom push y ↦ y + u₀s′/u (e = 1) of K = k(z₁, z₂, y, u₀, u₁, u₂), Model B_p with k = F̄_p, the algebraic closure of F_p, with the record T₂ = (y ↦ y ± (u₀/ν₂)X), Θ flow y′ ↦ y′ + u₀c/u, corank 1 to 0, and r = e^(-ε), ε transcendental, chosen after the record, A and ρ. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.ThetaPushStep
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item Θ0-ii c). Θ4 as a statement: every chart tower of start data with T.ρ r(F) < 1 gives a push, when the allowed flows are isometric. Axioms: propext, Classical.choice, Quot.sound. Before #4646, HenselianFormθ.spec did not ask P to be k-linear, so this statement was vacuous at toThetaAction on characteristic p models with k not F_p; since #4646 it is a real claim there.'
+      note: 'Milestone M5, issue #1435 (item Θ0-ii c). Θ4 as a statement, in characteristic p over a perfect field as in NormalTowerStep and the headline: every chart tower of start data of positive corank, as in Θ1, given with the tower record of NormalTowerStep, with T.ρ r(F) < 1 gives a push, when the allowed flows are isometric. On corank 0 (Model C) it was false, and the push step of the marked induction only uses positive corank. The record is a hypothesis since the push reads the flow of Θ from its lift T₂. Its only inhabitant model is B_p: Model B is excluded by the characteristic, and Model C by the corank. Axioms: propext, Classical.choice, Quot.sound. Before #4646, HenselianFormθ.spec did not ask P to be k-linear, so this statement was vacuous at toThetaAction on characteristic p models with k not F_p; since #4646 it is a real claim there.'
     - name: Singularity.Charts.StartFamilyBallMoves
       kind: definition
       status: proved
@@ -122458,7 +122458,7 @@ status:
     - name: Singularity.Charts.ThetaPush.IsThetaPush.isCompatibleLetter_transport
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The transported letters of a push are compatible letters. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (Statement C, R1 row 4 port). The transported letters of a push are compatible letters, read directly from the transport clause on K(a). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsBallPoint.nil
       kind: theorem
       status: proved
