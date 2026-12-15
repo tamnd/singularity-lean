@@ -10,13 +10,13 @@ import Singularity.Frames.TorusStalk
 /-!
 # Integrality of the scaled flows and of the scaled expansion
 
-This file is part of item PC.9, step 3, of the route for Statement P on issue #1432. Let `A` satisfy the chain conditions, and let `a` generate the boundary `π` at a point `z`. The flow `θ_i`, scaled by `a` to the power of its level `N_i`, maps `a` to a series with coefficients in `a 𝒪_{X,z}` (`Singularity.LinkFrame.ChainConditions.coeffsIn_span_scaledFlow`).
+This file is part of item PC.9, step 3, of the route for Statement P on issue #1432. Let `A` satisfy the chain conditions, and let `a` generate the boundary `π` at a point `z`. The flow `θ_i` as the frame reads it at `z` (`Singularity.LinkFrame.chainAt`), scaled by `a` to the power of its level `N_i`, maps `a` to a series with coefficients in `a 𝒪_{X,z}` (`Singularity.LinkFrame.ChainConditions.coeffsIn_span_scaledFlow`).
 
 For a torus expansion `τ`, the scaled expansion `Θ♮(f)` of a germ `f` at `z` then has germ coefficients (`Singularity.LinkFrame.ChainConditions.coeffsIn_scaledExpansion`). More generally, if `I` is an ideal of `𝒪_{X,z}` whose elements the scaled flows and `τ` map to series with coefficients in `I`, then `Θ♮(f)` has coefficients in `I` for every `f ∈ I` (`Singularity.LinkFrame.ChainConditions.exists_coeff_scaledExpansion_mem`). The proof goes by induction along the word of the chain (`Singularity.LinkFrame.iterCoeff_induction`): if `a^n h ∈ I`, then `a^(n + N_i m) θ_{i,m}(h) ∈ I`, since `θ_i(a)(a^(N_i) T) = a U` with `U` a unit series of germs.
 
 ## The proof
 
-The constant term is `a`. Fix `m ≥ 1`.
+Where `θ_i` is not read at `z`, the frame reads it as the constant embedding, and the series is `a`. Otherwise the constant term is `a`. Fix `m ≥ 1`.
 
 * If `z` is off the boundary, `a` is a unit, and `a^(N m) θ_{i,m}(a)` lies in `𝒪_{X,z}` by integrality of level `N` (`LinkFrame.IsIntegralFlow`).
 * If `z` is on the boundary and `a ≠ 0`, condition (C3) of the frame gives `|θ_{i,m}(a)|_w ≤ |π|_w / Λ_i^m = e^(N m - 1)` at every point `w` of the link centred at `z`, since `Λ_i = e^(-N)`. With `|a|_w = e^(-1)`, the quotient `θ_{i,m}(a) / a` has `|θ_{i,m}(a) / a|_w ≤ e^(N m)`. Since `𝒪_{X,z}` is normal, `a^(N m) θ_{i,m}(a) / a` lies in `𝒪_{X,z}` (`Singularity.BethPoint.exists_algebraMap_eq_mul_pow_of_normLE`).
@@ -37,15 +37,23 @@ namespace LinkFrame
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
 
-/-- **The scaled flows preserve the boundary.** Under the chain conditions, for a generator `a` of the boundary `π` at `z`, the series `θ_i(a)(a^(N_i) T)`, where `N_i` is the level of `θ_i`, has coefficients in `a 𝒪_{X,z}`. -/
+/-- **The scaled flows preserve the boundary.** Under the chain conditions, for a generator `a` of the boundary `π` at `z`, the series `θ_i(a)(a^(N_i) T)`, where `θ_i` is the flow as the frame reads it at `z` (`LinkFrame.chainAt`) and `N_i` is its level, has coefficients in `a 𝒪_{X,z}`. Where `θ_i` is not read at `z`, the series is `a`. -/
 theorem ChainConditions.coeffsIn_span_scaledFlow (hA : A.ChainConditions) {z : A.X}
     {a : A.X.presheaf.stalk z} (ha : stalkIdeal A.boundary z = Ideal.span {a})
     (i : Fin A.chainLength) :
     CoeffsIn (Ideal.span {a})
       (PowerSeries.rescale (algebraMap _ A.X.functionField a ^ A.level i)
-        (A.flow i (algebraMap _ A.X.functionField a))) := by
+        (A.chainAt z i (algebraMap _ A.X.functionField a))) := by
   have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
   have : IsLocallyNoetherian A.X := LocallyOfFiniteType.isLocallyNoetherian A.toBase
+  by_cases hzi : InDom A.flowDomain i z
+  swap
+  · intro m
+    rw [chainAt_apply_of_not_inDom hzi, PowerSeries.coeff_rescale, PowerSeries.coeff_C]
+    split_ifs with hm
+    · exact ⟨a, Ideal.mem_span_singleton_self a, by rw [hm, pow_zero, one_mul]⟩
+    · exact ⟨0, Ideal.zero_mem _, by rw [map_zero, mul_zero]⟩
+  rw [chainAt_apply_of_inDom hzi]
   obtain ⟨N, hN⟩ := hA.integral i
   rw [level_eq_of_isIntegralFlow hN]
   intro m
@@ -53,7 +61,8 @@ theorem ChainConditions.coeffsIn_span_scaledFlow (hA : A.ChainConditions) {z : A
   by_cases hz : z ∈ A.boundary.support
   swap
   · have hu : Ideal.span {a} = ⊤ := ha ▸ stalkIdeal_eq_top_of_notMem hz
-    obtain ⟨r, hr⟩ := hN.2 z a ha a m
+    obtain ⟨r, hr⟩ := hN.chainAt z a ha a m
+    rw [chainAt_apply_of_inDom hzi] at hr
     exact ⟨r, hu ▸ Submodule.mem_top, hr⟩
   by_cases ha0 : a = 0
   · subst ha0
@@ -69,7 +78,8 @@ theorem ChainConditions.coeffsIn_span_scaledFlow (hA : A.ChainConditions) {z : A
         (algebraMap _ A.X.functionField a)⁻¹) (Real.exp (N * m)) := by
     intro w hw
     subst hw
-    have h1 := A.flow_boundary i w a (ha ▸ Ideal.mem_span_singleton_self a) m hm
+    have h1 := A.flow_boundary.apply (i := i) (w := w) hzi a
+      (ha ▸ Ideal.mem_span_singleton_self a) m hm
     have hs := w.seminorm_eq_exp_of_stalkIdeal_eq ha
     have h2 : w.NormLE (algebraMap _ A.X.functionField a)⁻¹ (Real.exp 1) :=
       ⟨1, a, by rw [hs]; exact Real.exp_pos _, by rw [map_one, inv_mul_cancel₀ hK],
@@ -153,29 +163,30 @@ end Word
 
 variable {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField}
 
-/-- **One flow of the chain.** Under the chain conditions, let `a` generate the boundary at `z`, and let `I` be an ideal of `𝒪_{X,z}` such that the scaled flow `S` of `θ_i` maps every element of `I` to a series with coefficients in `I`. If `a^n h` lies in `I`, then so does `a^(n + N_i m) θ_{i,m}(h)`, where `N_i` is the level of `θ_i`. Indeed `S(a) = a U` with `U` a unit series of germs (`ChainConditions.coeffsIn_span_scaledFlow`), so `a^n S(h) = S(a^n h) U^(-n)`. -/
+/-- **One flow of the chain.** Under the chain conditions, let `a` generate the boundary at `z`, and let `I` be an ideal of `𝒪_{X,z}` such that the scaled flow `S` of `θ_i`, read at `z`, maps every element of `I` to a series with coefficients in `I`. If `a^n h` lies in `I`, then so does `a^(n + N_i m) θ_{i,m}(h)`, where `N_i` is the level of `θ_i`. Indeed `S(a) = a U` with `U` a unit series of germs (`ChainConditions.coeffsIn_span_scaledFlow`), so `a^n S(h) = S(a^n h) U^(-n)`. -/
 theorem ChainConditions.exists_scaledFlow_step (hA : A.ChainConditions) {z : A.X}
     {a : A.X.presheaf.stalk z} (ha : stalkIdeal A.boundary z = Ideal.span {a})
     (i : Fin A.chainLength) {I : Ideal (A.X.presheaf.stalk z)}
     (hI : ∀ g ∈ I, CoeffsIn I (PowerSeries.rescale (algebraMap _ A.X.functionField a ^ A.level i)
-      (A.flow i (algebraMap _ _ g))))
+      (A.chainAt z i (algebraMap _ _ g))))
     {h : A.X.functionField} {n : ℕ}
     (hh : ∃ g ∈ I, algebraMap _ A.X.functionField g = algebraMap _ _ a ^ n * h) (m : ℕ) :
     ∃ g ∈ I, algebraMap _ A.X.functionField g =
-      algebraMap _ _ a ^ (n + A.level i * m) * PowerSeries.coeff m (A.flow i h) := by
+      algebraMap _ _ a ^ (n + A.level i * m) * PowerSeries.coeff m (A.chainAt z i h) := by
   obtain ⟨g, hgI, hg⟩ := hh
   have hinj := IsFractionRing.injective (A.X.presheaf.stalk z) A.X.functionField
   obtain ⟨V, hV, hΦa⟩ := exists_isUnit_eq_C_mul_map_of_coeffsIn hinj
     (hA.coeffsIn_span_scaledFlow ha i) (by
       rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_rescale, pow_zero,
-        one_mul, PowerSeries.coeff_zero_eq_constantCoeff_apply, A.constantCoeff_flow])
+        one_mul, PowerSeries.coeff_zero_eq_constantCoeff_apply, constantCoeff_chainAt])
   choose r hrI hr using hI g hgI
-  have hG : ((PowerSeries.rescale (algebraMap _ A.X.functionField a ^ A.level i)).comp (A.flow i))
+  have hG : ((PowerSeries.rescale (algebraMap _ A.X.functionField a ^ A.level i)).comp
+      (A.chainAt z i))
       (algebraMap _ _ g) = PowerSeries.map (algebraMap _ _) (PowerSeries.mk r) := by
     refine PowerSeries.ext fun m => ?_
     rw [PowerSeries.coeff_map, PowerSeries.coeff_mk, hr, RingHom.comp_apply]
   have e := congrArg (PowerSeries.coeff m) (mul_pow_eq_map_of_unit
-    ((PowerSeries.rescale (algebraMap _ A.X.functionField a ^ A.level i)).comp (A.flow i))
+    ((PowerSeries.rescale (algebraMap _ A.X.functionField a ^ A.level i)).comp (A.chainAt z i))
     (PowerSeries.map (algebraMap _ _)) hV hΦa hG hg)
   rw [← map_pow PowerSeries.C, PowerSeries.coeff_C_mul, RingHom.comp_apply,
     PowerSeries.coeff_rescale, PowerSeries.coeff_map] at e
@@ -183,21 +194,21 @@ theorem ChainConditions.exists_scaledFlow_step (hA : A.ChainConditions) {z : A.X
   rw [PowerSeries.coeff_mul]
   exact Ideal.sum_mem _ fun p _ => Ideal.mul_mem_right _ _ (by rw [PowerSeries.coeff_mk]; exact hrI _)
 
-/-- **The scaled expansion along an ideal.** Under the chain conditions, let `τ` be a torus expansion, `a` a generator of the boundary at `z`, and `I` an ideal of `𝒪_{X,z}` such that the scaled flows and `τ` map elements of `I` to series with coefficients in `I`. Then every coefficient of the scaled expansion `Θ♮(f)` of an element `f` of `I` lies in `I`. Along the word `α` of the chain, `a^(∑ N_i α_i)` times the iterated coefficient lies in `I` (`iterCoeff_induction`, `ChainConditions.exists_scaledFlow_step`). Then `τ(a) = a V` with `V` a unit series of germs (`Frames/TorusStalk.lean`), so `a^K τ(h) = τ(g) V^(-K)`. -/
+/-- **The scaled expansion along an ideal.** Under the chain conditions, let `τ` be a torus expansion, `a` a generator of the boundary at `z`, and `I` an ideal of `𝒪_{X,z}` such that the scaled flows read at `z` and `τ` map elements of `I` to series with coefficients in `I`. Then every coefficient of the scaled expansion `Θ♮(f)` along the chain read at `z` of an element `f` of `I` lies in `I`. Along the word `α` of the chain, `a^(∑ N_i α_i)` times the iterated coefficient lies in `I` (`iterCoeff_induction`, `ChainConditions.exists_scaledFlow_step`). Then `τ(a) = a V` with `V` a unit series of germs (`Frames/TorusStalk.lean`), so `a^K τ(h) = τ(g) V^(-K)`. -/
 theorem ChainConditions.exists_coeff_scaledExpansion_mem (hA : A.ChainConditions)
     (hτ : A.IsTorusExpansion τ) {z : A.X} {a : A.X.presheaf.stalk z}
     (ha : stalkIdeal A.boundary z = Ideal.span {a}) {I : Ideal (A.X.presheaf.stalk z)}
     (hI : ∀ i, ∀ g ∈ I, CoeffsIn I
       (PowerSeries.rescale (algebraMap _ A.X.functionField a ^ A.level i)
-        (A.flow i (algebraMap _ _ g))))
+        (A.chainAt z i (algebraMap _ _ g))))
     (hIτ : ∀ g ∈ I, ∀ d, ∃ y ∈ I,
       algebraMap _ A.X.functionField y = MvPowerSeries.coeff d (τ (algebraMap _ _ g)))
     {f : A.X.presheaf.stalk z} (hf : f ∈ I) (d : Fin A.rank ⊕ Fin A.chainLength →₀ ℕ) :
-    ∃ g ∈ I, algebraMap _ _ g =
-      MvPowerSeries.coeff d (A.scaledExpansion τ (algebraMap _ _ a) (algebraMap _ _ f)) := by
+    ∃ g ∈ I, algebraMap _ _ g = MvPowerSeries.coeff d
+      (A.scaledExpansion τ (algebraMap _ _ a) (algebraMap _ _ f) (A.chainAt z)) := by
   obtain ⟨g, hgI, hg⟩ := iterCoeff_induction
     (P := fun n h => ∃ g ∈ I, algebraMap _ A.X.functionField g = algebraMap _ _ a ^ n * h)
-    A.flow A.level (fun i _ _ hh m => hA.exists_scaledFlow_step ha i (hI i) hh m)
+    (A.chainAt z) A.level (fun i _ _ hh m => hA.exists_scaledFlow_step ha i (hI i) hh m)
     (Finsupp.sumFinsuppEquivProdFinsupp d).2 (algebraMap _ A.X.functionField f) 0
     ⟨f, hf, by rw [pow_zero, one_mul]⟩
   rw [zero_add] at hg
@@ -217,16 +228,16 @@ theorem ChainConditions.exists_coeff_scaledExpansion_mem (hA : A.ChainConditions
   rw [MvPowerSeries.coeff_mul]
   exact Ideal.sum_mem _ fun p _ => Ideal.mul_mem_right _ _ (hGI p.1)
 
-/-- **Integrality of the scaled expansion** (item PC.9, step 3). Under the chain conditions, let `τ` be a torus expansion and `a` a generator of the boundary at `z`. Then every coefficient of the scaled expansion `Θ♮(f)` of a germ `f` at `z` is a germ at `z`: take `I = 𝒪_{X,z}` in `ChainConditions.exists_coeff_scaledExpansion_mem`, where the scaled flows are integral by the chain conditions and the coefficients of `τ` are germs (`IsTorusExpansion.exists_coeff_stalk`). -/
+/-- **Integrality of the scaled expansion** (item PC.9, step 3). Under the chain conditions, let `τ` be a torus expansion and `a` a generator of the boundary at `z`. Then every coefficient of the scaled expansion `Θ♮(f)` of a germ `f` at `z`, along the chain as the frame reads it at `z` (`LinkFrame.chainAt`), is a germ at `z`: take `I = 𝒪_{X,z}` in `ChainConditions.exists_coeff_scaledExpansion_mem`, where the scaled flows are integral by the chain conditions and the coefficients of `τ` are germs (`IsTorusExpansion.exists_coeff_stalk`). -/
 theorem ChainConditions.coeffsIn_scaledExpansion (hA : A.ChainConditions)
     (hτ : A.IsTorusExpansion τ) {z : A.X} {a : A.X.presheaf.stalk z}
     (ha : stalkIdeal A.boundary z = Ideal.span {a}) (f : A.X.presheaf.stalk z)
     (d : Fin A.rank ⊕ Fin A.chainLength →₀ ℕ) :
-    ∃ g : A.X.presheaf.stalk z, algebraMap _ _ g =
-      MvPowerSeries.coeff d (A.scaledExpansion τ (algebraMap _ _ a) (algebraMap _ _ f)) := by
+    ∃ g : A.X.presheaf.stalk z, algebraMap _ _ g = MvPowerSeries.coeff d
+      (A.scaledExpansion τ (algebraMap _ _ a) (algebraMap _ _ f) (A.chainAt z)) := by
   obtain ⟨g, -, hg⟩ := hA.exists_coeff_scaledExpansion_mem hτ ha (I := ⊤) (fun i g _ m => by
       obtain ⟨N, hN⟩ := hA.integral i
-      obtain ⟨r, hr⟩ := hN.2 z a ha g m
+      obtain ⟨r, hr⟩ := hN.chainAt z a ha g m
       refine ⟨r, Submodule.mem_top, ?_⟩
       rw [hr, PowerSeries.coeff_rescale, level_eq_of_isIntegralFlow hN, ← pow_mul])
     (fun g _ d => by
@@ -239,15 +250,15 @@ example (hA : A.ChainConditions) {z : A.X} {a : A.X.presheaf.stalk z}
     (ha : stalkIdeal A.boundary z = Ideal.span {a}) (i : Fin A.chainLength) :
     ∃ y ∈ Ideal.span {a}, algebraMap _ A.X.functionField y =
       PowerSeries.coeff 0 (PowerSeries.rescale (algebraMap _ A.X.functionField a ^ A.level i)
-        (A.flow i (algebraMap _ A.X.functionField a))) :=
+        (A.chainAt z i (algebraMap _ A.X.functionField a))) :=
   hA.coeffsIn_span_scaledFlow ha i 0
 
 /-- A check of `coeffsIn_scaledExpansion`: the constant term of the scaled expansion of a germ is a germ. -/
 example (hA : A.ChainConditions) (hτ : A.IsTorusExpansion τ) {z : A.X}
     {a : A.X.presheaf.stalk z} (ha : stalkIdeal A.boundary z = Ideal.span {a})
     (f : A.X.presheaf.stalk z) :
-    ∃ g : A.X.presheaf.stalk z, algebraMap _ _ g =
-      MvPowerSeries.coeff 0 (A.scaledExpansion τ (algebraMap _ _ a) (algebraMap _ _ f)) :=
+    ∃ g : A.X.presheaf.stalk z, algebraMap _ _ g = MvPowerSeries.coeff 0
+      (A.scaledExpansion τ (algebraMap _ _ a) (algebraMap _ _ f) (A.chainAt z)) :=
   hA.coeffsIn_scaledExpansion hτ ha f 0
 
 end LinkFrame

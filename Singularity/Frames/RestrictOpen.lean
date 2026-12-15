@@ -217,9 +217,10 @@ theorem boundary_graded_chartRestrict (z : W.U.toScheme) :
     (W.mem_chart _ _)]
   exact (W.graded_of_isInvariant _ A.boundary_graded _ _).map _
 
-/-- Condition (C3) for the carried chain: a point of the link of the restriction restricts to a point of the link of `A` with the same values. -/
+/-- Condition (C3) for the carried chain, where `θ_i` is read at the image of the centre: a point of the link of the restriction restricts to a point of the link of `A` with the same values. -/
 theorem flow_boundary (i : Fin A.chainLength) (w : LinkPoint W.U.toScheme (A.boundary.comap W.U.ι))
-    (g) (hg : g ∈ stalkIdeal (A.boundary.comap W.U.ι) w.centre) (m : ℕ) (hm : 0 < m) :
+    (hw : W.U.ι w.centre ∈ A.Dom i) (g) (hg : g ∈ stalkIdeal (A.boundary.comap W.U.ι) w.centre)
+    (m : ℕ) (hm : 0 < m) :
     w.NormLE (coeff m (liftSeries W.fieldEquiv (A.flow i) (algebraMap _ _ g)))
       (w.idealNorm (A.boundary.comap W.U.ι) / A.radius i ^ m) := by
   rw [stalkIdeal_comap, pullbackIdealAt] at hg
@@ -227,7 +228,7 @@ theorem flow_boundary (i : Fin A.chainLength) (w : LinkPoint W.U.toScheme (A.bou
     (ConcreteCategory.bijective_of_isIso (W.U.ι.stalkMap w.centre)).2).1 hg
   rw [← W.fieldEquiv_algebraMap, liftSeries_apply, coeff_map, ← LinkPoint.idealNorm_comap]
   exact BethPoint.NormLE.comap (W.fieldEquiv_comp_algebraMap w.centre)
-    (A.flow_boundary i (LinkPoint.comap W.U.ι w) g' hg' m hm)
+    (A.flow_boundary.apply (w := LinkPoint.comap W.U.ι w) (mem_dom_iff.1 hw) g' hg' m hm)
 
 end StableOpen
 
@@ -262,6 +263,8 @@ noncomputable def restrictOpen (W : A.StableOpen) : LinkFrame.{u} k where
   flow i := liftSeries W.fieldEquiv (A.flow i)
   radius := A.radius
   radius_pos := A.radius_pos
+  flowDomain i := W.U.ι ⁻¹' A.flowDomain i
+  isOpen_flowDomain i := (A.isOpen_flowDomain i).preimage W.U.ι.continuous
   constantCoeff_flow i := constantCoeff_liftSeries _ (A.constantCoeff_flow i)
   flow_weight i := by
     obtain ⟨χ, hχ⟩ := A.flow_weight i
@@ -271,9 +274,15 @@ noncomputable def restrictOpen (W : A.StableOpen) : LinkFrame.{u} k where
     change _ = coeff m (liftSeries W.fieldEquiv (A.flow i) (W.fieldEquiv g))
     rw [liftSeries_apply, coeff_map]
     rfl
-  flow_boundary := W.flow_boundary
+  flow_boundary := OnDomain.of_mem fun i w hw =>
+    W.flow_boundary i w (mem_dom_iff.2 ((inDom_preimage rfl).1 hw))
 
 variable {A}
+
+/-- The flow `θ_i` of `A|W` is read at a point of `U` exactly when the flow `θ_i` of `A` is read at its image in `X`. -/
+theorem dom_restrictOpen (W : A.StableOpen) (i : Fin A.chainLength) :
+    (A.restrictOpen W).Dom i = W.U.ι ⁻¹' A.Dom i :=
+  rfl
 
 /-- **The chain conditions on a torus stable open set.** If `A` has the chain conditions then so has `A|W`. -/
 theorem chainConditions_restrictOpen (hA : A.ChainConditions) (W : A.StableOpen) :
@@ -282,7 +291,8 @@ theorem chainConditions_restrictOpen (hA : A.ChainConditions) (W : A.StableOpen)
     inferInstanceAs (IsOpenImmersion W.U.ι)
   exact @ChainConditions.of_isOpenImmersion k _ A (A.restrictOpen W) hA W.U.ι hι
     W.fieldEquiv.toRingHom W.fieldEquiv_comp_algebraMap rfl (fun i g => liftSeries_apply _ _ g)
-    (fun z => (stalkIdeal_comap A.boundary W.U.ι z).le) fun _ => rfl
+    (fun z => (stalkIdeal_comap A.boundary W.U.ι z).le) (fun _ => rfl)
+    fun _ _ hz => (inDom_preimage rfl).1 hz
 
 /-- The effective dimension does not change: `n(A|W) = n(A)`, since `e` maps `K^T` of `A` onto `K^T` of `A|W` over `k`. -/
 theorem n_restrictOpen (W : A.StableOpen) : (A.restrictOpen W).n = A.n := by
