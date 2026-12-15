@@ -57,7 +57,7 @@ theorem IsStable.seminorm_coeff_rescale_le (hJ : A.IsStable J) (ρ : Z ⟶ A.X)
       algebraMap _ Z.functionField ((ρ.stalkMap z).hom f))
     {i : Fin A.chainLength} {N : ℕ} (hr : A.radius i = Real.exp (-(N : ℝ)))
     (θ : Z.functionField →+* PowerSeries Z.functionField)
-    (hθ : ∀ q, θ (ι q) = PowerSeries.map ι (A.flow i q)) (z : Z)
+    (hθ : ∀ q, θ (ι q) = PowerSeries.map ι (A.flow i q)) (z : Z) (hz : ρ z ∈ A.Dom i)
     {g : A.X.presheaf.stalk (ρ z)} (hg : stalkIdeal A.boundary (ρ z) = Ideal.span {g})
     (hΘ : ∀ r : Z.presheaf.stalk z, CoeffsIn (⊤ : Ideal (Z.presheaf.stalk z))
       (rescale (algebraMap _ Z.functionField ((ρ.stalkMap z).hom g) ^ N)
@@ -127,7 +127,8 @@ theorem IsStable.seminorm_coeff_rescale_le (hJ : A.IsStable J) (ρ : Z ⟶ A.X)
       exact Ideal.mem_map_of_mem _ hf
     have h₁ : (w.comap ρ).NormLE
         (coeff n (A.flow i (algebraMap _ _ ((A.X.presheaf.stalkSpecializes hρc).hom f))))
-        (v.idealNorm J / A.radius i ^ n) := hJ.normLE_coeff i v hf' n
+        (v.idealNorm J / A.radius i ^ n) :=
+      hJ.normLE_coeff i v (mem_dom_of_specializes hρc hz) hf' n
     have h₂ := BethPoint.NormLE.comap hκ h₁
     rw [← PowerSeries.coeff_map, ← hθ, algebraMap_stalkSpecializes hρc, hι z, hJv,
       hrad] at h₂
@@ -183,7 +184,7 @@ theorem IsStable.gaussValue_coeff_rescale_le (hJ : A.IsStable J) (ρ : Z ⟶ A.X
       algebraMap _ Z.functionField ((ρ.stalkMap z).hom f))
     {i : Fin A.chainLength} {N : ℕ} (hr : A.radius i = Real.exp (-(N : ℝ)))
     (θ : Z.functionField →+* PowerSeries Z.functionField)
-    (hθ : ∀ q, θ (ι q) = PowerSeries.map ι (A.flow i q)) (z : Z)
+    (hθ : ∀ q, θ (ι q) = PowerSeries.map ι (A.flow i q)) (z : Z) (hz : ρ z ∈ A.Dom i)
     [IsNoetherianRing (Z.presheaf.stalk z)]
     {g : A.X.presheaf.stalk (ρ z)} (hg : stalkIdeal A.boundary (ρ z) = Ideal.span {g})
     (hΘ : ∀ r : Z.presheaf.stalk z, CoeffsIn (⊤ : Ideal (Z.presheaf.stalk z))
@@ -224,7 +225,7 @@ theorem IsStable.gaussValue_coeff_rescale_le (hJ : A.IsStable J) (ρ : Z ⟶ A.X
       (pow_lt_one₀ (by norm_num) (by norm_num) ?_)
     have h := hℓ a.1 a.2 fun h => ha (Subtype.ext h)
     omega
-  have h := hJ.seminorm_coeff_rescale_le ρ ι hι hr θ hθ z hg hΘ
+  have h := hJ.seminorm_coeff_rescale_le ρ ι hι hr θ hθ z hz hg hΘ
     (taylorGaussSeminorm (L.levelSeminorm 𝕜 hℓ) τ hw hτ₀) (taylorGaussSeminorm_le_one hw hτ₀)
     hG0 hG1 hF m hy
   rwa [taylorGaussSeminorm_apply, seminormIdeal_taylorGaussSeminorm] at h

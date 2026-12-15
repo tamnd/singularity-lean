@@ -75,7 +75,7 @@ variable {k : Type u} [Field k] {A : LinkFrame.{u} k} (w : A.Link) (i : Fin A.ch
 /-- The coefficient `θ_{i,m}(g)` of a germ `g` at the centre of `w` is a quotient `a / b` with `|b|_w > 0`, by (C2) (`LinkFrame.flow_bounded`). -/
 theorem coeff_flow_mem_ratSubring (g : A.X.presheaf.stalk w.centre) (m : ℕ) :
     coeff m (A.flow i (algebraMap _ A.X.functionField g)) ∈ w.toBethPoint.ratSubring :=
-  ((w.toBethPoint.normLE_iff_ratSeminorm).1 (A.flow_bounded i w g m)).1
+  ((w.toBethPoint.normLE_iff_ratSeminorm).1 (A.flow_bounded i w trivial g m)).1 -- F2-SHIM
 
 /-- The coefficient `θ_{i,m}(g)` as an element of `BethPoint.ratSubring w`. -/
 noncomputable def flowRatCoeff (g : A.X.presheaf.stalk w.centre) (m : ℕ) : w.toBethPoint.ratSubring :=
@@ -112,7 +112,8 @@ theorem ratSeminorm_flowRatCoeff_zero (g : A.X.presheaf.stalk w.centre) :
 /-- Condition (C2): `|θ_{i,m}(g)|_w Λ_i^m ≤ 1`. -/
 theorem ratSeminorm_flowRatCoeff_mul_le_one (g : A.X.presheaf.stalk w.centre) (m : ℕ) :
     w.toBethPoint.ratSeminorm (flowRatCoeff w i g m) * A.radius i ^ m ≤ 1 := by
-  obtain ⟨_, hle⟩ := (w.toBethPoint.normLE_iff_ratSeminorm).1 (A.flow_bounded i w g m)
+  obtain ⟨_, hle⟩ := -- F2-SHIM
+    (w.toBethPoint.normLE_iff_ratSeminorm).1 (A.flow_bounded i w trivial g m) -- F2-SHIM
   have hΛ := pow_pos (A.radius_pos i) m
   calc _ ≤ 1 / A.radius i ^ m * A.radius i ^ m := mul_le_mul_of_nonneg_right hle hΛ.le
     _ = 1 := by field_simp
@@ -243,7 +244,8 @@ theorem idealNorm_flowPoint {J : A.X.IdealSheafData} (hJ : A.IsStable J) :
       rw [stalkIdeal_eq_map_germ J (A.stableOpen w.centre) hx]
       exact Ideal.mem_map_of_mem _ hf
     refine flowGaussValue_le w i fun m => ?_
-    obtain ⟨_, hle⟩ := (w.toBethPoint.normLE_iff_ratSeminorm).1 (hJ.normLE_coeff i w hg m)
+    obtain ⟨_, hle⟩ := -- F2-SHIM
+      (w.toBethPoint.normLE_iff_ratSeminorm).1 (hJ.normLE_coeff i w trivial hg m) -- F2-SHIM
     have hΛ := pow_pos (A.radius_pos i) m
     calc _ ≤ w.idealNorm J / A.radius i ^ m * A.radius i ^ m :=
           mul_le_mul_of_nonneg_right hle hΛ.le

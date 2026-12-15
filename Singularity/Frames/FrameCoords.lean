@@ -109,7 +109,7 @@ theorem flow_coord_cases (C : A.CubeFrame S) (v : S) (j : Fin C.frame.chainLengt
 theorem isStable_coordIdeal (C : A.CubeFrame S) (v : S) : C.frame.IsStable (C.coordIdeal v) := by
   have hP := (isStable_boundary C.frame).pow ⌈(v : Patching.Var).bound⌉₊
   refine ⟨fun x => ?_, fun y hy => hP.2.1 (Scheme.IdealSheafData.support_antitone le_sup_right hy),
-    fun j w f hf m hm => ?_⟩
+    OnDomain.of_mem fun j w hw f hf m hm => ?_⟩
   · change IsGradedBy _ (((Scheme.IdealSheafData.ofIdealTop (Ideal.span {C.coord v})).ideal _ ⊔
       (C.frame.boundary ^ ⌈(v : Patching.Var).bound⌉₊).ideal _).toAddSubgroup.map _)
     rw [Submodule.sup_toAddSubgroup, AddSubgroup.map_sup]
@@ -119,7 +119,7 @@ theorem isStable_coordIdeal (C : A.CubeFrame S) (v : S) : C.frame.IsStable (C.co
   rw [coordIdeal, stalkIdeal_sup, Submodule.mem_sup] at hf
   obtain ⟨g, hg, h, hh, rfl⟩ := hf
   rw [map_add, map_add, map_add]
-  refine BethPoint.NormLE.add ?_ ((hP.normLE_coeff j w hh m).mono
+  refine BethPoint.NormLE.add ?_ ((hP.normLE_coeff j w hw hh m).mono
     ((div_le_div_iff_of_pos_right (pow_pos hΛ m)).2 (w.idealNorm_mono le_sup_right)))
   rw [stalkIdeal_ofIdealTop_span_singleton] at hg
   obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.1 hg
@@ -139,7 +139,7 @@ theorem isStable_coordIdeal (C : A.CubeFrame S) (v : S) : C.frame.IsStable (C.co
   have hfirst : w.NormLE (PowerSeries.coeff (m + 1) (C.frame.flow j (algebraMap _ _ r)) *
       C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial (C.coord v))
         (w.idealNorm (C.coordIdeal v) / C.frame.radius j ^ (m + 1)) := by
-    convert (flow_bounded j w r (m + 1)).mul htK using 1
+    convert (flow_bounded j w hw r (m + 1)).mul htK using 1
     ring
   rcases C.flow_coord_cases v j with h | ⟨h, hr⟩
   · rw [h, PowerSeries.coeff_mul_C]
@@ -149,7 +149,7 @@ theorem isStable_coordIdeal (C : A.CubeFrame S) (v : S) : C.frame.IsStable (C.co
       rw [hr, ← Patching.Var.natCeil_bound, ← mul_neg_one, Real.exp_nat_mul, ← w.idealNorm_boundary,
         ← BethPoint.idealNorm_pow]
       exact w.idealNorm_mono le_sup_right
-    refine hfirst.add ((flow_bounded j w r m).mono ?_)
+    refine hfirst.add ((flow_bounded j w hw r m).mono ?_)
     rw [div_le_div_iff₀ (pow_pos hΛ m) (pow_pos hΛ (m + 1)), one_mul, pow_succ,
       mul_comm (w.idealNorm _)]
     exact mul_le_mul_of_nonneg_left hΛK (pow_pos hΛ m).le

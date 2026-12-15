@@ -88,10 +88,10 @@ variable (V : A.StableOpen)
 /-- **Integral flows restrict.** A flow of `A` integral of level `N` is integral of level `N` on the restriction `A|V`, since the maps of local rings along the inclusion are isomorphisms and the boundary of `A|V` is the inverse image of the boundary of `A`. -/
 theorem isIntegralFlow_restrictOpen {i : Fin A.chainLength} {N : ℕ} (hN : A.IsIntegralFlow i N) :
     (A.restrictOpen V).IsIntegralFlow i N :=
-  ⟨hN.1, isScaledIntegral_of_map (B := A.restrictOpen V) V.U.ι V.fieldEquiv.toRingHom
-    V.fieldEquiv_comp_algebraMap
-    (fun z : V.U.toScheme => (ConcreteCategory.bijective_of_isIso (V.U.ι.stalkMap z)).2)
-    (fun z => (stalkIdeal_comap A.boundary V.U.ι z).le) (fun g => liftSeries_apply _ _ g) hN.2⟩
+  ⟨hN.1, fun z hz => isScaledIntegralAt_of_map (B := A.restrictOpen V) V.U.ι V.fieldEquiv.toRingHom
+    (V.fieldEquiv_comp_algebraMap z) (ConcreteCategory.bijective_of_isIso (V.U.ι.stalkMap z)).2
+    (stalkIdeal_comap A.boundary V.U.ι z).le (fun g => liftSeries_apply _ _ g)
+    (hN.2 _ ((inDom_preimage rfl).1 hz))⟩
 
 /-- The maximal extension `j_* σ̄` of an ideal sheaf `σ` on the open set `U` of `V`: the push-forward of its integral closure along the inclusion `j : U ⟶ X`. -/
 noncomputable def maxExt (σ : V.U.toScheme.IdealSheafData) : A.X.IdealSheafData :=
