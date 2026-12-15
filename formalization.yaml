@@ -744,6 +744,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. A subfield K of an ultrametric normed field E that is spherically complete for the restricted norm is the image of a K-linear retraction of E of norm at most one, by Zorn on contractive partial maps extended one vector at a time. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussField.isBoundedSeries_and_supNorm_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. If u is an orthonormal p-basis of a field N of characteristic p and a sum of monomials in u and in the digits of the variables times p-th powers of series is bounded, then each series is bounded and the p-th power of its sup norm is at most the sup norm of the sum. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.finite_setOf_valueAt_eq_zero
       kind: theorem
       status: proved
