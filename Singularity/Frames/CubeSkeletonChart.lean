@@ -89,8 +89,8 @@ theorem isGradedBy_centre_lift_gaussExtOf {ρ : Patching.Var → ℝ} (hρ : ρ 
         simpa using congrFun h (C.order.symm j)) g hm
   subst hy
   set u := LinkPoint.lift (C.frame.isModel_of_isStable hΞ hf) (C.gaussExtOf w ρ hρ) with hu
-  let _ := chartGrading hw G u.centre
-  refine (isHomogeneous_iff_isGradedBy (iSupIndep_cubeWeight hΞ hf hw)
+  let _ := chartGrading G u.centre
+  refine (isHomogeneous_iff_isGradedBy (iSupIndep_cubeWeight hΞ hf)
     (sectionsToFunctionField_injective _ _ _) (weightComap (C.cubeWeight hΞ hf)
       (sectionsToFunctionField (G.V u.centre : Y.Opens) u.centre (G.mem u.centre)))
     (fun _ _ => Iff.rfl) _).1 ?_
@@ -161,7 +161,7 @@ theorem exists_homogeneousSkeletonChart {p : ℕ} [Fact p.Prime] [CharP k p] (hk
               ((blowupFieldEquiv hΞ hf).symm (algebraMap _ Y.functionField x)) : ℝ) =
               w.toBethPoint.functionFieldValuation hw g * Real.exp (∑ v, (n v : ℝ) * ρ v) := by
   obtain ⟨Ch', s, b, τ, hr, hd, hiso, hb, hτ, hmono, hparam, hbH, hstd⟩ :=
-    exists_homogeneous_logChart hw G hk (isGradedBy_centre_lift_gaussExtOf hw G hρ₀ hy) Ch φ
+    exists_homogeneous_logChart G hk (isGradedBy_centre_lift_gaussExtOf hw G hρ₀ hy) Ch φ
   refine ⟨Ch', s, b, τ, hr, hd, hiso, hb, hτ, hstd, fun x hx => ?_⟩
   obtain (⟨a, rfl⟩ | ⟨l, rfl⟩) | ⟨m, rfl⟩ := hx
   · exact (hmono a).exists_gaussExtOf_value hw
