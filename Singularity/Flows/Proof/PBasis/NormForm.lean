@@ -59,8 +59,8 @@ norm seminorm, and the unit polydisc notions are the Gauss notions for that semi
 
 ## Source
 
-Parts of this file follow the anonymous Lean proof of resolution of singularities posted by
-Bhargav Bhatt and János Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026).
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal
