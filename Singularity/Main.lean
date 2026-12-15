@@ -743,6 +743,7 @@ import Singularity.Frames.BallFlowCommute
 import Singularity.Frames.BallCoeffStable
 import Singularity.Frames.GaussReduction
 import Singularity.Frames.GaussReductionCodim
+import Singularity.Frames.CubeConclusionBoxes
 
 /-!
 # The main line
