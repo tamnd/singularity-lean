@@ -132396,3 +132396,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: the clause h8 (P8) of framePatchingCodimFlatOver_of_codimClauses from property (R) at the valuative points (PropertyRAtInDim) and GaussNonValuativeCodimFlatOver. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isClosed_visibleSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B4: the visible set Vis_I(J) is closed in the link L(X, π), for X integral, normal and Noetherian of finite type over an F-finite field of characteristic p, π with nowhere dense support and I admissible. On a normalized blowup along I it is the valid locus intersected with the set where the Taylor ideal sheaf has norm at most that of J, through the restriction homeomorphism of Theorem 7.3.5. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.controlsAt_of_subset_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B4: for a stable ideal I of a link frame, if I controls J at every valuative point of a set N of the link and those points are dense in N, then I controls J at every point of N, since the visible set is closed. The density is a hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
