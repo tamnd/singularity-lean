@@ -104650,6 +104650,38 @@ status:
       kind: definition
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, Singularity/Charts/Letter/FlowLetter.lean). Under the standing hypotheses with the cardinality bound, group-law isometric families over a function field with additive action data and a fixed transcendental element give a Henselian point action with at least one parameter and its inverse that keep the graded data, are equivariant, near-Lipschitz, additive up to nearness, nontrivial at every point, commute up to nearness with graded trivial moves, fix the elements every family multiplies by a parameter, and carry a bounded top-normalized twist system for each family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.ConstantsCompatible
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, one parameter flows of words, Singularity/Charts/Letter/Flow/Defs.lean). Integer constants compatible with the group: the residue of g takes the constant c at a class y to the constant c at g y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.ConstantsCompatible.coe_eq_of_grade_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, one parameter flows of words, Singularity/Charts/Letter/Flow/Defs.lean). Compatible constants agree on two classes with the same graded data, since the classes differ by an element of Gp, whose residue is trivial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.ExtensionPredicate
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, one parameter flows of words, Singularity/Charts/Letter/Flow/Defs.lean). The type of properties of a shape with M block constants together with an extension (u, h) of it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.flowConstants
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, one parameter flows of words, Singularity/Charts/Letter/Flow/Defs.lean). The constants alpha with entries in k0, read in kappa through the integer constants at a class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsFlowOfWords
+      kind: structure
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, one parameter flows of words, Singularity/Charts/Letter/Flow/Defs.lean). The seven clauses of a flow of words: u does not vanish at the constants, on each fibre Theta is the value word of h at the constants, it keeps the graded data, is additive, moves every class, is equivariant and commutes with the legal moves that keep the graded data. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsFlowOfWords.one_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, one parameter flows of words, Singularity/Charts/Letter/Flow/Defs.lean). A flow of words on a nonempty set of classes has at least one parameter, since with none the value word is empty and no class moves. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsCharacterConjugate
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, one parameter flows of words, Singularity/Charts/Letter/Flow/Defs.lean). Each legal move conjugates Theta at the right block into Theta at the left block on the common zero locus of e characters, with coefficients over the defining field and the parameters, one degree bound and invertible top coefficient matrices. The connectedness of the zero locus is not stated. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ExistsOneParameterFlowOfWords
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the one parameter flow of words, Singularity/Charts/Letter/Flow/Defs.lean). For a connected nilpotent move system with composing moves, an additive family, compatible integer constants and a predicate that every balanced good shape has an equivariant extension with, there are such an extension and constants whose value words form a flow of words with at least one parameter that legal moves conjugate along characters. This is a definition of a proposition, proved in later files of the folder. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.rescaleCoeff
       kind: definition
       status: proved
