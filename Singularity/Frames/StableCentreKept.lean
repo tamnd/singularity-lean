@@ -84,12 +84,14 @@ def IsBoundaryGenAt (R : LocalSubring C.frame.X.functionField) (g : C.frame.X.fu
   ∃ (x : C.frame.X) (g₀ : C.frame.X.presheaf.stalk x), stalkRing x ≤ R ∧
     stalkIdeal C.frame.boundary x = Ideal.span {g₀} ∧ algebraMap _ _ g₀ = g
 
-/-- **`R` is kept by the flows of `C`** (item PC.9, Definition 14.4), with a boundary generator `g ≠ 0` at `R`: every flow `θ_i` integral of level `N` has `g^(N m) θ_{i,m}(q) ∈ R` for `q ∈ R`; if `g^n = h x` with `h, x ∈ R`, then `∑ g^(N m) θ_{i,m}(x) T^m = x u` with `u` a series over `R` of constant coefficient `1`; the axes of every torus expansion keep `R`; and if `g^n = h x` as before, every axis of every torus expansion sends `x` to `x u` with `u` a series over `R` of constant coefficient `1` (lemma (d) of the sub-ball form of 7.15(b)). -/
+/-- **`R` is kept by the flows of `C`** (item PC.9, Definition 14.4), with a boundary generator `g ≠ 0` at `R`: every flow `θ_i` integral of level `N` and read at the points that `R` dominates has `g^(N m) θ_{i,m}(q) ∈ R` for `q ∈ R`; if `g^n = h x` with `h, x ∈ R`, then `∑ g^(N m) θ_{i,m}(x) T^m = x u` with `u` a series over `R` of constant coefficient `1`; the axes of every torus expansion keep `R`; and if `g^n = h x` as before, every axis of every torus expansion sends `x` to `x u` with `u` a series over `R` of constant coefficient `1` (lemma (d) of the sub-ball form of 7.15(b)). -/
 def IsKeptRing (R : LocalSubring C.frame.X.functionField) : Prop :=
   ∃ g, C.IsBoundaryGenAt R g ∧ g ≠ 0 ∧
-    (∀ i N, C.frame.IsIntegralFlow i N → ∀ q ∈ R.toSubring, ∀ m,
+    (∀ i N, C.frame.IsIntegralFlow i N → (∀ z, stalkRing z ≤ R → z ∈ C.frame.Dom i) →
+      ∀ q ∈ R.toSubring, ∀ m,
       g ^ (N * m) * coeff m (C.frame.flow i q) ∈ R.toSubring) ∧
-    (∀ i N, C.frame.IsIntegralFlow i N → ∀ x ∈ R.toSubring, ∀ n, ∀ h ∈ R.toSubring,
+    (∀ i N, C.frame.IsIntegralFlow i N → (∀ z, stalkRing z ≤ R → z ∈ C.frame.Dom i) →
+      ∀ x ∈ R.toSubring, ∀ n, ∀ h ∈ R.toSubring,
       g ^ n = h * x → ∃ u : PowerSeries C.frame.X.functionField,
         (∀ m, coeff m u ∈ R.toSubring) ∧ constantCoeff u = 1 ∧
           PowerSeries.rescale (g ^ N) (C.frame.flow i x) = PowerSeries.C x * u) ∧
@@ -151,15 +153,17 @@ theorem IsStableCentre.isKeptRing {R : LocalSubring C.frame.X.functionField}
       simp only [coeff_map, coeff_C_mul, RingHom.coe_coe] at this
       rw [this]
       simp only [coeff_C_mul, coeff_map, map_mul, RingHom.coe_coe, RingEquiv.apply_symm_apply]
-  refine ⟨algebraMap _ _ g₀, ⟨f y, g₀, stalkRing_le_map_blowupFieldEquiv hJ hf y, hg₀, rfl⟩,
+  have hle := stalkRing_le_map_blowupFieldEquiv hJ hf y
+  refine ⟨algebraMap _ _ g₀, ⟨f y, g₀, hle, hg₀, rfl⟩,
     (map_ne_zero_iff _ (IsFractionRing.injective _ _)).2 hg₀0, ?_, ?_, ?_, ?_⟩
-  · intro i N hN q hq m
+  · intro i N hN hd q hq m
     obtain ⟨F, rfl⟩ := hof q hq
-    exact (hmem _).2 (hN.blowupFieldEquiv_coeff_rescale_flow_mem hJ hf y hg₀ F m)
-  · intro i N hN q hq n h hh hgn
+    exact (hmem _).2 (hN.blowupFieldEquiv_coeff_rescale_flow_mem hJ hf y (hd _ hle) hg₀ F m)
+  · intro i N hN hd q hq n h hh hgn
     obtain ⟨x, rfl⟩ := hof q hq
     obtain ⟨h', rfl⟩ := hof h hh
-    obtain ⟨V, hV0, hV⟩ := hN.exists_map_rescale_flow_eq_mul hJ hf y hg₀ (hrad x h' n hgn)
+    obtain ⟨V, hV0, hV⟩ := hN.exists_map_rescale_flow_eq_mul hJ hf y (hd _ hle) hg₀
+      (hrad x h' n hgn)
     exact hunit x V _ hV0 hV
   · intro τ hτ j q hq m
     obtain ⟨F, rfl⟩ := hof q hq

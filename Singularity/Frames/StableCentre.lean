@@ -52,8 +52,9 @@ variable {i : Fin A.chainLength} {N : ℕ}
 
 /-- **The rescaled flow keeps the local ring of a stable centre** (item PC.9, Definition 14.4). Let `f : Y ⟶ X` be the normalized blowup along a stable ideal `J`, `e : K(X) ≅ K(Y)`, `y ∈ Y` and `g` a generator of the boundary at `f y`, and let the flow `θ_i` be integral of level `N`. For every germ `F` at `y` and every `m`, the function `g^(N m) θ_{i,m}(e⁻¹ F)` is carried by `e` into `𝒪_{Y,y}`. This is `IsIntegralFlow.flow_lift` for the flow carried along `e`. -/
 theorem IsIntegralFlow.blowupFieldEquiv_coeff_rescale_flow_mem (hN : A.IsIntegralFlow i N)
-    (hJ : A.IsStable J) (hf : IsNormalizedBlowup f J) (y : Y) {g : A.X.presheaf.stalk (f y)}
-    (hg : stalkIdeal A.boundary (f y) = Ideal.span {g}) (F : Y.presheaf.stalk y) (m : ℕ) :
+    (hJ : A.IsStable J) (hf : IsNormalizedBlowup f J) (y : Y) (hy : f y ∈ A.Dom i)
+    {g : A.X.presheaf.stalk (f y)} (hg : stalkIdeal A.boundary (f y) = Ideal.span {g})
+    (F : Y.presheaf.stalk y) (m : ℕ) :
     blowupFieldEquiv hJ hf (algebraMap _ A.X.functionField g ^ (N * m) *
         coeff m (A.flow i ((blowupFieldEquiv hJ hf).symm (algebraMap _ Y.functionField F)))) ∈
       (algebraMap (Y.presheaf.stalk y) Y.functionField).range := by
@@ -64,7 +65,7 @@ theorem IsIntegralFlow.blowupFieldEquiv_coeff_rescale_flow_mem (hN : A.IsIntegra
       PowerSeries.map (e : A.X.functionField →+* Y.functionField) (A.flow i (e.symm q)) :=
     liftSeries_blowupFieldEquiv_apply hJ hf _
   have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
-  obtain ⟨t, ht⟩ := (mem_range_map_iff _ _).1 (hN.flow_lift (.of_field A.toBase) hJ hf y hg
+  obtain ⟨t, ht⟩ := (mem_range_map_iff _ _).1 (hN.flow_lift (.of_field A.toBase) hJ hf y hy hg
     (e : A.X.functionField →+* Y.functionField) (blowupFieldEquiv_algebraMap hJ hf y)
     (liftSeries e (A.flow i)) (fun q => liftSeries_apply e _ q)
     (constantCoeff_liftSeries e (A.constantCoeff_flow i)) F) m
@@ -74,8 +75,9 @@ theorem IsIntegralFlow.blowupFieldEquiv_coeff_rescale_flow_mem (hN : A.IsIntegra
 
 /-- **The rescaled flow of a monomial part is the monomial part times a one-unit** (item PC.9, Definition 14.4). In the setting of `IsIntegralFlow.blowupFieldEquiv_coeff_rescale_flow_mem`, let `x` be a germ at `y` such that the image `G` of `g` lies in `√(x)`. Then the rescaled flow `∑ g^(N m) θ_{i,m}(e⁻¹ x) T^m`, carried by `e`, is `x V` with `V` a series over `𝒪_{Y,y}` of constant coefficient `1`. The rescaled flow keeps `(x)` by `IsIntegralFlow.coeffsIn_span_lift`, since `π 𝒪_{Y,y} = (G) ⊆ √(x)`; so its coefficients are `x c_m`, and `c_0 = 1` as the constant coefficient is `x`. -/
 theorem IsIntegralFlow.exists_map_rescale_flow_eq_mul (hN : A.IsIntegralFlow i N)
-    (hJ : A.IsStable J) (hf : IsNormalizedBlowup f J) (y : Y) {g : A.X.presheaf.stalk (f y)}
-    (hg : stalkIdeal A.boundary (f y) = Ideal.span {g}) {x : Y.presheaf.stalk y}
+    (hJ : A.IsStable J) (hf : IsNormalizedBlowup f J) (y : Y) (hy : f y ∈ A.Dom i)
+    {g : A.X.presheaf.stalk (f y)} (hg : stalkIdeal A.boundary (f y) = Ideal.span {g})
+    {x : Y.presheaf.stalk y}
     (hx : (f.stalkMap y).hom g ∈ (Ideal.span {x}).radical) :
     ∃ V : PowerSeries (Y.presheaf.stalk y), constantCoeff V = 1 ∧
       PowerSeries.map (blowupFieldEquiv hJ hf : A.X.functionField →+* Y.functionField)
@@ -101,7 +103,7 @@ theorem IsIntegralFlow.exists_map_rescale_flow_eq_mul (hN : A.IsIntegralFlow i N
   have hrad : pullbackIdealAt f A.boundary y ≤ (Ideal.span {x}).radical := by
     rw [pullbackIdealAt, hg, Ideal.map_span, Set.image_singleton, Ideal.span_singleton_le_iff_mem]
     exact hx
-  have hM := hN.coeffsIn_span_lift (.of_field A.toBase) hJ hf y hg
+  have hM := hN.coeffsIn_span_lift (.of_field A.toBase) hJ hf y hy hg
     (e : A.X.functionField →+* Y.functionField) (blowupFieldEquiv_algebraMap hJ hf y)
     (liftSeries e (A.flow i)) (fun q => liftSeries_apply e _ q) hθ0 (M := {x})
     (fun μ hμ => hμ ▸ hrad) (Ideal.mem_span_singleton_self x)
