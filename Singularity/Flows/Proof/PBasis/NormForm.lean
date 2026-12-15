@@ -101,7 +101,7 @@ theorem Wound.IsAlmostOrthonormalPBasis.isOrthonormalPBasis (hp : 1 < p) {τ : �
     simpa using hbd a J
   have hmon : ∀ I : σ → Fin p, v (∏ s, τ s ^ (I s : ℕ)) ≤ 1 := fun I => by
     rw [map_prod]
-    exact Finset.prod_le_one (fun _ _ => zero_le) fun s _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => zero_le) fun s _ => by
       rw [map_pow]
       exact pow_le_one₀ zero_le (hle s)
   -- the monomials are linearly independent over `K^p`
