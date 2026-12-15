@@ -3,11 +3,14 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.GaussField.PowerSums
+import Singularity.Flows.Proof.GaussField.Reexpand
 
 /-!
 # Fields of bounded series in the proof of Statement F
 
 In characteristic `p`, a bounded series is a sum `∑_I ∑_J u^I T^J f_{I,J}^p` over an orthonormal
 `p`-basis `u` of the coefficients, with `|f_{I,J}|^p` at most its sup norm
-(`GaussField/PowerSums.lean`).
+(`GaussField/PowerSums.lean`). Re-expanding a product of powers of shifted variables `u_s + β_s^p` in the
+monomials `u^K` gives coefficients `C_{I,K}^p` whose matrix can be inverted without losing norm
+when `‖β_s‖ ≤ 1` (`GaussField/Reexpand.lean`).
 -/
