@@ -101,9 +101,9 @@ theorem Wound.IsAlmostOrthonormalPBasis.isOrthonormalPBasis (hp : 1 < p) {τ : �
     simpa using hbd a J
   have hmon : ∀ I : σ → Fin p, v (∏ s, τ s ^ (I s : ℕ)) ≤ 1 := fun I => by
     rw [map_prod]
-    exact Finset.prod_le_one (fun _ _ => zero_le _) fun s _ => by
+    exact Finset.prod_le_one (fun _ _ => zero_le) fun s _ => by
       rw [map_pow]
-      exact pow_le_one₀ (zero_le _) (hle s)
+      exact pow_le_one₀ zero_le (hle s)
   -- the monomials are linearly independent over `K^p`
   have hind : LinearIndependent (frobenius K p).fieldRange
       (fun α : σ → Fin p => ∏ i, τ i ^ (α i : ℕ)) := by
@@ -117,7 +117,7 @@ theorem Wound.IsAlmostOrthonormalPBasis.isOrthonormalPBasis (hp : 1 < p) {τ : �
     have h0 := hbd' b J
     rw [hsum, map_zero] at h0
     have hbJ : b J = 0 :=
-      (Valuation.zero_iff v).1 ((pow_eq_zero_iff hp0).1 (le_antisymm h0 (zero_le _)))
+      (Valuation.zero_iff v).1 ((pow_eq_zero_iff hp0).1 (le_antisymm h0 zero_le))
     apply Subtype.ext
     rw [← hb J, hbJ, frobenius_def, zero_pow hp0]
     rfl
@@ -130,7 +130,8 @@ theorem Wound.IsAlmostOrthonormalPBasis.isOrthonormalPBasis (hp : 1 < p) {τ : �
     have hmem : a I ^ p ∈ (frobenius K p).fieldRange :=
       RingHom.mem_fieldRange.2 ⟨a I, by rw [frobenius_def]⟩
     have h := Submodule.smul_mem _ (⟨a I ^ p, hmem⟩ : (frobenius K p).fieldRange)
-      (Submodule.subset_span (R := (frobenius K p).fieldRange) ⟨I, rfl⟩)
+      (Submodule.subset_span (R := (frobenius K p).fieldRange)
+        (Set.mem_range_self (f := fun α : σ → Fin p => ∏ i, τ i ^ (α i : ℕ)) I))
     simpa [Subfield.smul_def] using h
   -- the value of a combination is the largest value of a term
   have horth : ∀ a : (σ → Fin p) → K, v (∑ α, a α ^ p * ∏ i, τ i ^ (α i : ℕ)) =
@@ -141,7 +142,7 @@ theorem Wound.IsAlmostOrthonormalPBasis.isOrthonormalPBasis (hp : 1 < p) {τ : �
     refine Finset.sup_le fun α _ => ?_
     rw [map_mul, map_pow]
     calc v (a α) ^ p * v (∏ i, τ i ^ (α i : ℕ)) ≤ v (a α) ^ p * 1 :=
-          mul_le_mul_of_nonneg_left (hmon α) (zero_le _)
+          mul_le_mul_of_nonneg_left (hmon α) zero_le
       _ ≤ v (∑ α, a α ^ p * ∏ i, τ i ^ (α i : ℕ)) := by
           rw [mul_one]
           exact hbd' a α
@@ -155,12 +156,12 @@ theorem Wound.IsAlmostOrthonormalPBasis.isOrthonormalPBasis (hp : 1 < p) {τ : �
         (fun h => absurd (Finset.mem_univ i) h)]
       simp [δ]
     have hsum : ∑ I, (if I = δ then (1 : K) else 0) ^ p * ∏ s, τ s ^ (I s : ℕ) = τ i := by
-      rw [Finset.sum_eq_single δ (fun I _ hI => by rw [if_neg hI, zero_pow hp0, zero_mul])
-        (fun h => absurd (Finset.mem_univ δ) h), if_pos rfl, one_pow, one_mul, hδ]
+      rw [Finset.sum_eq_single δ (fun I _ hI => by rw [ite_eq_right hI, zero_pow hp0, zero_mul])
+        (fun h => absurd (Finset.mem_univ δ) h), ite_eq_left rfl, one_pow, one_mul, hδ]
     have h1 : v (if δ = δ then (1 : K) else 0) ^ p ≤
         v (∑ I, (if I = δ then (1 : K) else 0) ^ p * ∏ s, τ s ^ (I s : ℕ)) :=
       hbd' (fun I => if I = δ then 1 else 0) δ
-    rwa [hsum, if_pos rfl, map_one, one_pow] at h1
+    rwa [hsum, ite_eq_left rfl, map_one, one_pow] at h1
   exact ⟨⟨⟨hind, hsp⟩, horth⟩, hval⟩
 
 /-- For `1 < p`, the almost orthonormal `p`-bases with constant `1` are exactly the orthonormal
