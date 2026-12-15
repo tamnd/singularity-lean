@@ -132656,6 +132656,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, leaf L3: if a flow of the frame is a coaction of the group law X + Y + c X Y with c regular at the kernel point, the induced flow on L is a coaction of the image group law. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.algebraicIndependent_snoc_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, corank step). If a tuple T is algebraically independent over L, its entries lie in a field E containing L, and u is transcendental over E, then T with u added at the end is algebraically independent over L. ThetaPush.later_algebraicIndependent uses it to add the Gauss variable u of a push. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Letter.ExtendsEquivariantly.apply_eq_of_grade_eq
       kind: theorem
       status: proved
