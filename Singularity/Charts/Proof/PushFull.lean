@@ -32,7 +32,12 @@ For the push, every monomial chart `R″` of the image that dominates `R₁` aga
 hypotheses of the Jacobian bound, since rings, monomials and monomial denominators pass along
 domination, so `ε = logJacInf K C₁` works; it is positive since `K` is full.
 
-This file is part of the row 4 port of route R1 for Statement C (issue #1435).
+This file is part of row 4 of route R1 for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

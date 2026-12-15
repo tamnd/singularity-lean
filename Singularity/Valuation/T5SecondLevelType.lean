@@ -34,7 +34,7 @@ Let `(x, t₁, t₂)` be the data of Part T5-R (`Singularity.IsRationalSecondLev
 ## What is not proved
 
 * Target T5 is not proved. Box H2 (`Singularity.T5TameSecondLevel.TameDescentSecondLevel`) and box A4 stay open.
-* Proposition Q.20 (HRAB_t implies A4 without the tame descent) is not proved. Its proof is Theorem Q.7 of the note, a port of the whole first level descent (Proposition 4.6.2) to the base `h(k(x, t₁'))(y)`, with the type condition in the place of `Singularity.T1Perturbation.MonomialBaseMaximal` (point R4 of the referee).
+* Proposition Q.20 (HRAB_t implies A4 without the tame descent) is not proved. Its proof is Theorem Q.7 of the note, a transfer of the whole first level descent (Proposition 4.6.2) to the base `h(k(x, t₁'))(y)`, with the type condition in the place of `Singularity.T1Perturbation.MonomialBaseMaximal` (point R4 of the referee).
 * HRAB_t is open. It is A4 together with a type condition, and it can fail where A4 holds if the base `B(y)` has a pseudo Cauchy sequence of algebraic type without a limit.
 
 ## References

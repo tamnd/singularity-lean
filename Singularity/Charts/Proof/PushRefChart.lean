@@ -22,7 +22,12 @@ has the coordinates of `C₁` moved by `Q` and the new monomial coordinate `u`.
   to `Q(A₁)[u]`, adapting `u` and the images of the coordinates `z` and of the non-zero
   generators of the model of a finer chart `C₃`.
 
-This is part of the row 4 port of route R1 for Statement C (issue #1435).
+This is part of row 4 of route R1 for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

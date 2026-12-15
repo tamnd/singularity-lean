@@ -39,8 +39,13 @@ enough for the bound and is not a hypothesis.
   `C₁`, together with `u`) with respect to `R₁` has absolute value at least the chart constant
   `logJacInf K C₁`, lies in the ring of `R₁` and is a monomial of `R₁`.
 
-This file only states the proposition. It is part of the row 4 port of route R1 for
-Statement C (issue #1435).
+This file only states the proposition. It is part of row 4 of route R1 for Statement C
+(issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

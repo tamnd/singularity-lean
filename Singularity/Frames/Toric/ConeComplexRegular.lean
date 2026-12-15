@@ -11,7 +11,7 @@ import Singularity.Frames.Toric.Termination
 /-!
 # Regular projective subdivisions of a complex of toric monoids
 
-The toric step of Theorem 12.1.3 of Volume 10 of the handbook needs a regular subdivision of a finite complex of toric monoids (`ConeComplex`) that is projective and compatible with the face maps. This file builds one (`ConeComplex.exists_regular_subdivision`) by star subdivisions (`ConeComplex.Subdivision.exists_starFan`), porting the proof of Theorem 6.5.3(3) for fans (`IsStarSequence.exists_isRegularFan_of_isFan`).
+The toric step of Theorem 12.1.3 of Volume 10 of the handbook needs a regular subdivision of a finite complex of toric monoids (`ConeComplex`) that is projective and compatible with the face maps. This file builds one (`ConeComplex.exists_regular_subdivision`) by star subdivisions (`ConeComplex.Subdivision.exists_starFan`), adapting the proof of Theorem 6.5.3(3) for fans (`IsStarSequence.exists_isRegularFan_of_isFan`).
 
 ## The proof
 

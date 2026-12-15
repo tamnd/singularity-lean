@@ -38,7 +38,12 @@ extensions. The residue map of `C` factors through the residue field of `C`, so
 `residue f ↦ residue (Q f)` is a `k`-embedding of that field into `κ`; it carries (C3) from `C`
 to `Cu`. The count `r + 1 + c + s = trdeg_k K(u)` holds since `u` is transcendental over `K`.
 
-This is part of the row 4 port of route R1 for Statement C (issue #1435).
+This is part of row 4 of route R1 for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u
