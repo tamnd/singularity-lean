@@ -88,8 +88,8 @@ theorem IsIntegralFlow.exists_mem_span_coeff_lift_boundary {Z : Scheme.{u}} [IsI
     obtain ⟨a, ha, hag⟩ := A.boundary_invertible (ρ z)
     rw [hg, Ideal.span_singleton_eq_bot.2 rfl] at hag
     exact nonZeroDivisors.ne_zero ha (Ideal.span_singleton_eq_bot.1 hag.symm)
-  obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff A.isStable_boundary hg
-    (hg ▸ Ideal.mem_span_singleton_self g) hm
+  obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff A.isStable_boundary
+    (mem_dom_iff.2 trivial) hg (hg ▸ Ideal.mem_span_singleton_self g) hm
   have hmem := Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hyi
   rw [hg, Algebra.integralClosurePow_span_singleton hg0, pow_one] at hmem
   obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton'.1 hmem
@@ -188,7 +188,8 @@ theorem blowup_flow_boundary (hint : ∀ i, ∃ N, A.IsIntegralFlow i N) (hJ : A
     obtain ⟨y, hy, hyeq⟩ := hN.exists_mem_span_coeff_lift_boundary ha _ hι θ hθ hθ0 j
     exact ⟨y, hy, by rw [hyeq, coeff_rescale, pow_mul]⟩
   have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
-  have hQ := hN.flow_lift (.of_field A.toBase) hJ hf w.centre ha _ hι θ hθ hθ0 u
+  have hQ := hN.flow_lift (.of_field A.toBase) hJ hf w.centre (mem_dom_iff.2 trivial) ha _ hι θ hθ
+    hθ0 u
   obtain ⟨y, hy, hyeq⟩ := exists_mem_coeff_mul_of_mem_ideal _ hP hQ m
   have hprod : rescale c (θ (algebraMap _ _ (u * (f.stalkMap w.centre).hom a))) =
       rescale c (θ (algebraMap _ _ ((f.stalkMap w.centre).hom a))) *

@@ -153,7 +153,7 @@ theorem exists_stableSncRefinement [Fact p.Prime] [CharP k p] (hk : IsFFiniteFie
       (fun i => liftSeries e (A.flow i)) (fun i q => liftSeries_apply e _ q) hinv hsuppt
       fun i => ?_
     obtain ⟨N, hN⟩ := hint i
-    refine ⟨N, hN, fun z g hg F hF => ?_⟩
+    refine ⟨N, hN, fun z _ g hg F hF => ?_⟩
     have hθ0 := constantCoeff_liftSeries e (A.constantCoeff_flow i)
     have hΘ := hN.coeffsIn_top_lift hnorm hJ hg₀ z hg e (hι z) _
       (fun q => liftSeries_apply e _ q) hθ0

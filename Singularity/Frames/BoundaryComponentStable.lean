@@ -167,8 +167,8 @@ theorem coeffsIn_rescale_componentIdeal {D : Set A.X} (hD : D ∈ boundaryCompon
           rw [hc, Nat.mul_zero, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply,
             A.constantCoeff_flow]⟩
       have := A.isIntegrallyClosed x
-      obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff A.isStable_boundary hg
-        (hg ▸ Ideal.mem_span_singleton_self g) hm
+      obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff A.isStable_boundary
+        (mem_dom_iff.2 trivial) hg (hg ▸ Ideal.mem_span_singleton_self g) hm
       have hmem := Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hyi
       rw [hg, Algebra.integralClosurePow_span_singleton (ne_zero_of_stalkIdeal_boundary_eq hg),
         pow_one] at hmem
@@ -204,7 +204,7 @@ theorem isStable_componentIdeal (hint : ∀ i, ∃ N, A.IsIntegralFlow i N) {D :
     A.flow (fun i q => by rw [PowerSeries.map_id]; rfl) (A.isInvariant_componentIdeal hD) hsupp
     fun i => ?_
   obtain ⟨N, hN⟩ := hint i
-  refine ⟨N, hN, fun z g hg F hF => ?_⟩
+  refine ⟨N, hN, fun z _ g hg F hF => ?_⟩
   rw [hpb] at hF ⊢
   erw [stalkMap_id_apply]
   exact coeffsIn_rescale_componentIdeal hD hN z hg hF

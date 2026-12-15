@@ -312,7 +312,7 @@ theorem exists_isStable_of_isFlowClosed (hint : ∀ i, ∃ N, A.IsIntegralFlow i
         rfl)
       A.flow (fun i q => by rw [PowerSeries.map_id]; rfl) hinv hsupp fun i => ?_
     obtain ⟨N, hN⟩ := hint i
-    refine ⟨N, hN, fun z g hg F hF => ?_⟩
+    refine ⟨N, hN, fun z _ g hg F hF => ?_⟩
     rw [hpb] at hF ⊢
     erw [stalkMap_id_apply]
     have h := hN.coeffsIn_map_lift_of_forall (.of_field A.toBase) A.isStable_top
