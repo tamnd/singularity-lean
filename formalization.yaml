@@ -110895,6 +110895,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, the ball of a ball tube keeps a principal ideal: on the function field of the base A, the iterated coefficient of the ball of the tube C at e of the image of F is T^|e| times the image of the iterated coefficient of F along the ball of amount 1 of A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_chainAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F2, reading every flow everywhere): the iterated coefficient at alpha along the chain read at z is that along the flows if alpha vanishes at every index whose flow is not read at z, and 0 otherwise. AXIOMS_LinkFrame.iterCoeff_chainAt'
     - name: Singularity.LinkFrame.BallTube.iterCoeff_mem_of_normLE
       kind: theorem
       status: proved
