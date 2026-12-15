@@ -132368,3 +132368,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, leaf L2 of the closure frame plan: for a point m of the link that is maximal in its level fibre, the vanishing ideal of the closure Y of its kernel point is invariant under the torus. The prime of the kernel point in the chart at the centre is graded, the axes preserve the maximal ideal of the local ring at the kernel point, and on each chart a section lies in the ideal of Y exactly when it vanishes at the kernel point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.localBoxAt_and_chartsNearFibreAt_of_maximal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: Proposition 11.4.1 at maximal points, P4 and P8 at every point of L_empty from property (R) at the valuative points of the link and clauses (R1) and (R2) at the maximal points of the level fibres that are not valuative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.GaussNonValuativeCodimOver
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: clause (d) of the restated Statement P_n(k) at the maximal points that are not valuative, (R1) and (R2) there for the frames with the chain conditions under the codimension bound m and the induction hypothesis CodimSmallerR, from Statements M, F and C. This is a definition of a proposition.'
+    - name: Singularity.GaussNonValuativeCodimFlatOver
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: GaussNonValuativeCodimOver with Statement C flat (LinkInputsFlatOver) in place of Statement C. This is a definition of a proposition.'
+    - name: Singularity.localBoxAt_of_gaussNonValuativeCodimOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: the clause h4 (P4) of framePatchingCodimOver_of_codimClauses from property (R) at the valuative points (PropertyRAtInDim) and GaussNonValuativeCodimOver. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.chartsNearFibreAt_of_gaussNonValuativeCodimOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: the clause h8 (P8) of framePatchingCodimOver_of_codimClauses from property (R) at the valuative points (PropertyRAtInDim) and GaussNonValuativeCodimOver. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.localBoxAt_of_gaussNonValuativeCodimFlatOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: the clause h4 (P4) of framePatchingCodimFlatOver_of_codimClauses from property (R) at the valuative points (PropertyRAtInDim) and GaussNonValuativeCodimFlatOver. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.chartsNearFibreAt_of_gaussNonValuativeCodimFlatOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: the clause h8 (P8) of framePatchingCodimFlatOver_of_codimClauses from property (R) at the valuative points (PropertyRAtInDim) and GaussNonValuativeCodimFlatOver. Axioms: propext, Classical.choice, Quot.sound.'

@@ -741,6 +741,7 @@ import Singularity.Frames.BallTubeWallDatum
 import Singularity.Frames.BallFlowCommute
 import Singularity.Frames.BallCoeffStable
 import Singularity.Frames.GaussReduction
+import Singularity.Frames.GaussReductionCodim
 
 /-!
 # The main line
