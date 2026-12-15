@@ -66,9 +66,9 @@ theorem isInvariant_badIdeal (hk : IsFFiniteField k p) : A.IsInvariant A.badIdea
 
 variable {A}
 
-/-- The rescaled flows preserve the stalks of the bad ideal. Let the flow `θ_i` be integral of level `N` and `π_x = (g)`. For every `F` in the stalk of the bad ideal at `x`, the series `∑ g^(N m) θ_{i,m}(F) T^m` has coefficients in that stalk. It sends `𝒪_{X,x}` into `𝒪_{X,x}⟦T⟧` and `g` into `g 𝒪_{X,x}⟦T⟧`, since the boundary is stable and `𝒪_{X,x}` is normal, so `coeffsIn_stalkIdeal_badIdeal` applies. -/
+/-- The rescaled flows preserve the stalks of the bad ideal. Let the flow `θ_i` be integral of level `N` and read at `x`, and `π_x = (g)`. For every `F` in the stalk of the bad ideal at `x`, the series `∑ g^(N m) θ_{i,m}(F) T^m` has coefficients in that stalk. It sends `𝒪_{X,x}` into `𝒪_{X,x}⟦T⟧` and `g` into `g 𝒪_{X,x}⟦T⟧`, since the boundary is stable and `𝒪_{X,x}` is normal, so `coeffsIn_stalkIdeal_badIdeal` applies. -/
 theorem coeffsIn_rescale_badIdeal (hk : IsFFiniteField k p) {i : Fin A.chainLength} {N : ℕ}
-    (hN : A.IsIntegralFlow i N) (x : A.X) {g : A.X.presheaf.stalk x}
+    (hN : A.IsIntegralFlow i N) (x : A.X) (hx : x ∈ A.Dom i) {g : A.X.presheaf.stalk x}
     (hg : stalkIdeal A.boundary x = Ideal.span {g}) {F : A.X.presheaf.stalk x}
     (hF : F ∈ stalkIdeal A.badIdeal x) :
     CoeffsIn (stalkIdeal A.badIdeal x)
@@ -88,8 +88,8 @@ theorem coeffsIn_rescale_badIdeal (hk : IsFFiniteField k p) {i : Fin A.chainLeng
         rw [hc, Nat.mul_zero, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply,
           A.constantCoeff_flow]⟩
     have := A.isIntegrallyClosed x
-    obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff A.isStable_boundary
-      (mem_dom_iff.2 trivial) hg (hg ▸ Ideal.mem_span_singleton_self g) hm
+    obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff A.isStable_boundary hx hg
+      (hg ▸ Ideal.mem_span_singleton_self g) hm
     have hmem := Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hyi
     rw [hg, Algebra.integralClosurePow_span_singleton (ne_zero_of_stalkIdeal_boundary_eq hg),
       pow_one] at hmem
@@ -120,9 +120,9 @@ theorem isStable_badIdeal (hk : IsFFiniteField k p) (hint : ∀ i, ∃ N, A.IsIn
     A.flow (fun i q => by rw [PowerSeries.map_id]; rfl) (A.isInvariant_badIdeal hk) hsupp
     fun i => ?_
   obtain ⟨N, hN⟩ := hint i
-  refine ⟨N, hN, fun z _ g hg F hF => ?_⟩
+  refine ⟨N, hN, fun z hz g hg F hF => ?_⟩
   rw [hpb] at hF ⊢
   erw [stalkMap_id_apply]
-  exact coeffsIn_rescale_badIdeal hk hN z hg hF
+  exact coeffsIn_rescale_badIdeal hk hN z hz hg hF
 
 end Singularity.LinkFrame
