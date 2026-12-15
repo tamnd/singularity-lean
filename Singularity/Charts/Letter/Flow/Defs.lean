@@ -26,8 +26,9 @@ constants coming from `k₀`.
   degree bound and invertible top coefficient matrices.
 * `ExistsOneParameterFlowOfWords`: the statement of block B3.4a. It is proved in later files.
 
-The zero locus in `Words.IsCharacterConjugate` is a subgroup by construction, as a common zero
-locus of characters. Its connectedness is not part of the definition: no later step uses it.
+The zero locus in `Words.IsCharacterConjugate` is a subgroup when `κ` has characteristic `p`,
+as a common zero locus of characters. Its connectedness is not part of the definition: no later
+step uses it.
 
 ## Source
 
@@ -108,7 +109,8 @@ move `(i, true)` by `b` takes `Θ` at the right block to `Θ` at the left block,
 with the graded data of `y`.
 
 Nothing more is asked of `Θ`: a `Θ` with this property need not be a full flow. The zero locus
-is a subgroup, as a common zero locus of characters; its connectedness is not stated. -/
+is a subgroup when `κ` has characteristic `p`, as a common zero locus of characters; its
+connectedness is not stated. -/
 def IsCharacterConjugate (S : MoveSystem F κ 𝒜 Y Ξ I N n) (p : ℕ) {e : ℕ}
     (Θ : (Fin e → κ) → Y → Y) : Prop :=
   ∀ (i : I) (y : Y) (b : Fin N → κ), S.IsLegal y b →
