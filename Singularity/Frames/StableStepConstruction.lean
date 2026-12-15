@@ -110,7 +110,7 @@ namespace LinkFrame
 
 variable {k : Type u} [Field k] {p : ℕ}
 
-/-- **Stability from coefficients in the inverse image** (item PC.4s.3c). This is `isStable_of_lift` with the bound for the flow `θ_i` of level `N` given in the form: at every point `z` over `x` with `π_x = (g)` and for every germ `F` of `J 𝒪_{Z,z}`, the rescaled flow `∑ G^(N m) θ^Z_{i,m}(F) T^m` has coefficients in `J 𝒪_{Z,z}`, where `G` is the image of `g`. Each coefficient then lies in `J 𝒪_{Z,z}`, so it is integral over it. -/
+/-- **Stability from coefficients in the inverse image** (item PC.4s.3c). This is `isStable_of_lift` with the bound for the flow `θ_i` of level `N` given in the form: at every point `z` over a point `x` at which `θ_i` is read with `π_x = (g)` and for every germ `F` of `J 𝒪_{Z,z}`, the rescaled flow `∑ G^(N m) θ^Z_{i,m}(F) T^m` has coefficients in `J 𝒪_{Z,z}`, where `G` is the image of `g`. Each coefficient then lies in `J 𝒪_{Z,z}`, so it is integral over it. -/
 theorem isStable_of_coeffsIn_lift {A : LinkFrame.{u} k} {s : A.X.IdealSheafData}
     (hs : A.IsStable s) [IsIntegral Z] {ρ : Z ⟶ A.X} (hρ : IsNormalizedBlowup ρ s)
     (ι : A.X.functionField →+* Z.functionField)
@@ -119,16 +119,16 @@ theorem isStable_of_coeffsIn_lift {A : LinkFrame.{u} k} {s : A.X.IdealSheafData}
     (θ : Fin A.chainLength → Z.functionField →+* PowerSeries Z.functionField)
     (hθ : ∀ i q, θ i (ι q) = PowerSeries.map ι (A.flow i q)) {J : A.X.IdealSheafData}
     (hinv : A.IsInvariant J) (hsupp : (J.support : Set A.X) ⊆ A.boundary.support)
-    (H : ∀ i, ∃ N, A.IsIntegralFlow i N ∧ ∀ (z : Z) (g : A.X.presheaf.stalk (ρ z)),
-      stalkIdeal A.boundary (ρ z) = Ideal.span {g} → ∀ F ∈ pullbackIdealAt ρ J z,
-        CoeffsIn (pullbackIdealAt ρ J z)
+    (H : ∀ i, ∃ N, A.IsIntegralFlow i N ∧ ∀ (z : Z), ρ z ∈ A.Dom i →
+      ∀ (g : A.X.presheaf.stalk (ρ z)), stalkIdeal A.boundary (ρ z) = Ideal.span {g} →
+        ∀ F ∈ pullbackIdealAt ρ J z, CoeffsIn (pullbackIdealAt ρ J z)
           (PowerSeries.rescale (algebraMap _ Z.functionField ((ρ.stalkMap z).hom g) ^ N)
             (θ i (algebraMap _ Z.functionField F)))) :
     A.IsStable J :=
   isStable_of_lift hs hρ ι hι θ hθ hinv hsupp fun i => by
     obtain ⟨N, hN, HN⟩ := H i
-    refine ⟨N, hN, fun z g hg F hF m _ => ?_⟩
-    obtain ⟨y, hy, e⟩ := HN z g hg F hF m
+    refine ⟨N, hN, fun z hz g hg F hF m _ => ?_⟩
+    obtain ⟨y, hy, e⟩ := HN z hz g hg F hF m
     refine ⟨y, ?_, Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.2
       (Algebra.le_integralClosurePow_one _ hy)⟩
     rw [e, coeff_rescale, ← pow_mul]
@@ -285,9 +285,9 @@ theorem stableStep_of_translationsKeepTaylorClosure [Fact p.Prime] [CharP k p]
     (fun i => liftSeries e (C.frame.flow i)) (fun i q => liftSeries_apply e _ q) hinv hsupp
     fun i => ?_
   obtain ⟨N, hN⟩ := C.integral hA i
-  refine ⟨N, hN, fun z g hg F hF => ?_⟩
+  refine ⟨N, hN, fun z hz g hg F hF => ?_⟩
   have hθ0 := constantCoeff_liftSeries e (C.frame.constantCoeff_flow i)
-  have hΘ := hN.coeffsIn_top_lift hnorm hs hg₀ z hg e (hι z) _
+  have hΘ := hN.coeffsIn_top_lift hnorm hs hg₀ z hz hg e (hι z) _
     (fun q => liftSeries_apply e _ q) hθ0
   have hfac : ∀ m, ∀ a ∈ stalkIdeal (Pm m) z, CoeffsIn (stalkIdeal (Pm m) z)
       (PowerSeries.rescale (algebraMap _ Z₀.functionField ((g₀.stalkMap z).hom g) ^ N)
@@ -298,11 +298,11 @@ theorem stableStep_of_translationsKeepTaylorClosure [Fact p.Prime] [CharP k p]
     cases i using Fin.addCases with
     | left i =>
       exact C.coeffsIn_map_integralClosurePow_lift_base i hN hnorm hs hg₀ e hι _
-        (fun q => liftSeries_apply e _ q) hθ0 U.ι _ (htest m) z hg ha
+        (fun q => liftSeries_apply e _ q) hθ0 U.ι _ (htest m) z hz hg ha
     | right v =>
       obtain ⟨v, rfl⟩ := C.order.surjective v
       refine hN.coeffsIn_map_lift_of_forall hnorm hs hg₀ e hι _ (fun q => liftSeries_apply e _ q)
-        hθ0 U.ι _ (fun u gu hgu F' hF' => ?_) z hg ha
+        hθ0 U.ι _ (fun u _ gu hgu F' hF' => ?_) z hz hg ha
       rw [stalkIdeal_map_integralClosurePowSheaf, stalkIdeal_map_comap_of_isOpenImmersion]
         at hF' ⊢
       obtain ⟨L⟩ := hchart u
@@ -316,7 +316,7 @@ theorem stableStep_of_translationsKeepTaylorClosure [Fact p.Prime] [CharP k p]
   rw [ht z, hPz] at hF ⊢
   exact coeffsIn_mul_of_forall ((PowerSeries.rescale _).comp (liftSeries e (C.frame.flow i)))
     (fun a ha => coeffsIn_pow_of_forall _ hΘ (fun b hb => hN.coeffsIn_pullbackIdealAt_lift hnorm
-      hs hg₀ z hg e (hι z) _ (fun q => liftSeries_apply e _ q) hθ0 hb) d ha)
+      hs hg₀ z hz hg e (hι z) _ (fun q => liftSeries_apply e _ q) hθ0 hb) d ha)
     (fun b hb => coeffsIn_prod_of_forall _ hΘ _ _ hfac hb) hF
 
 /-- **P1** (gluing, Question 11.3.4 of Volume 10 of the handbook) for the patching system `G(A)` of a link frame `A` over an F-finite field of characteristic `p`, for any choice of Gauss points, given `CubeControlBaseChange`, the chain conditions and the named input `TranslationsKeepTaylorClosure`, which give the stable step (`stableStep_of_translationsKeepTaylorClosure`). -/

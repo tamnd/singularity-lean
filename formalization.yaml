@@ -15680,7 +15680,7 @@ status:
     - name: Singularity.LinkFrame.blowup_flow_boundary
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432, checklist item PC.10c (P6, Question 11.4.9, node SG0V10110Y). Condition (C3) on the normalized blowup Y along a stable ideal, at the same radii, for the chain carried along K(X) = K(Y), when every flow of the frame is integral of some level: for a germ G = u a of pi O_Y the rescaled series of theta(G) is the product of a series with coefficients in O_Y and one with coefficients in (a). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432, checklist item PC.10c (P6, Question 11.4.9, node SG0V10110Y). Condition (C3) on the normalized blowup Y along a stable ideal, at the same radii, for the chain carried along K(X) = K(Y), when every flow of the frame is integral of some level, at the points of Y over the domain of the flow: for a germ G = u a of pi O_Y the rescaled series of theta(G) is the product of a series with coefficients in O_Y and one with coefficients in (a). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.GradedChartCover
       kind: definition
       status: proved
@@ -15689,6 +15689,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432, checklist item PC.10c (P6, Question 11.4.9, node SG0V10110Y). The frame A_Y on the normalized blowup Y along a stable ideal J of a link frame A whose flows are all integral, given a graded chart cover: Y with the boundary pi O_Y, the grading and the chain of A carried along K(X) = K(Y), and the same radii.'
+    - name: Singularity.LinkFrame.dom_blowupFrameOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F2, reading every flow everywhere): the flow theta_i of the blowup frame A_Y is read at a point y of Y exactly when the flow theta_i of A is read at f y. AXIOMS_LinkFrame.dom_blowupFrameOf'
     - name: Singularity.sectionsToFunctionField_eq_of_mem
       kind: theorem
       status: proved
@@ -16643,7 +16647,7 @@ status:
     - name: Singularity.LinkFrame.coeffsIn_rescale_componentIdeal
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b), PR9c: if the flow theta_i is integral of level N and pi_x = (g), the rescaled flow sum g^(N m) theta_(i,m)(F) T^m has coefficients in the stalk at x of the reduced ideal of a component of the boundary, for every F in that stalk. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b), PR9c: if the flow theta_i is integral of level N and read at x, and pi_x = (g), the rescaled flow sum g^(N m) theta_(i,m)(F) T^m has coefficients in the stalk at x of the reduced ideal of a component of the boundary, for every F in that stalk. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.isStable_componentIdeal
       kind: theorem
       status: proved
@@ -107078,7 +107082,7 @@ status:
     - name: Singularity.LinkFrame.coeffsIn_rescale_badIdeal
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C2c (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): For a link frame over an F-finite field of characteristic p, an integral flow of level N and a generator g of the boundary at x, the rescaled flow with coefficients g^(N m) times those of the flow preserves the stalk of the bad ideal at x. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item pbad-C2c (the snc bad locus is cut out by a stable ideal, Lemma 11.1(d) of Volume 10 of the handbook): For a link frame over an F-finite field of characteristic p, an integral flow of level N read at x and a generator g of the boundary at x, the rescaled flow with coefficients g^(N m) times those of the flow preserves the stalk of the bad ideal at x. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.isStable_badIdeal
       kind: theorem
       status: proved
@@ -111418,11 +111422,11 @@ status:
     - name: Singularity.LinkFrame.IsStable.exists_isIntegralOverIdeal_coeff
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1d, the lift of integral flows to normalized blowups along stable ideals: for a stable ideal s, a flow of radius exp(-N), a point x of the support of pi with pi_x = (g) and f in s_x, the function g^(N m) theta_m(f), m >= 1, is regular at x and integral over s_x (isStable_iff_isIntegralOverIdeal with a = N m, b = 1, c = 0). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1d, the lift of integral flows to normalized blowups along stable ideals: for a stable ideal s, a flow of radius exp(-N), a point x of the support of pi at which the flow is read (LinkFrame.Dom) with pi_x = (g) and f in s_x, the function g^(N m) theta_m(f), m >= 1, is regular at x and integral over s_x (isStable_iff_isIntegralOverIdeal with a = N m, b = 1, c = 0). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.IsIntegralFlow.exists_isIntegralOverIdeal_coeff
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1d, the lift of integral flows to normalized blowups along stable ideals: for a stable ideal s and a flow integral of level N, at every point x with pi_x = (g) and f in s_x, the function g^(N m) theta_m(f), m >= 1, is regular at x and integral over s_x: the hypothesis of IsNormalizedBlowup.flow_mem_range_map. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1d, the lift of integral flows to normalized blowups along stable ideals: for a stable ideal s and a flow integral of level N, at every point x at which the flow is read (LinkFrame.Dom) with pi_x = (g) and f in s_x, the function g^(N m) theta_m(f), m >= 1, is regular at x and integral over s_x: the hypothesis of IsNormalizedBlowup.flow_mem_range_map. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.coeff_rescale_lift
       kind: theorem
       status: proved
@@ -111430,11 +111434,11 @@ status:
     - name: Singularity.LinkFrame.IsIntegralFlow.flow_lift
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1d, the lift of integral flows to normalized blowups along stable ideals: an extension to K(Z), with constant term the identity, of a flow integral of level N sends every germ at a point z of a normalized blowup Z along a stable ideal to a series whose rescaling by g^N, for a generator g of pi at the image of z, has coefficients in the local ring at z. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1d, the lift of integral flows to normalized blowups along stable ideals: an extension to K(Z), with constant term the identity, of a flow integral of level N sends every germ at a point z of a normalized blowup Z along a stable ideal, lying over a point at which the flow is read (LinkFrame.Dom), to a series whose rescaling by g^N, for a generator g of pi at the image of z, has coefficients in the local ring at z. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.ChainConditions.flow_lift
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1d, the lift of integral flows to normalized blowups along stable ideals: every flow of a frame with the chain conditions has a level N with radius exp(-N) for which the conclusion of IsIntegralFlow.flow_lift holds on every normalized blowup along a stable ideal. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1d, the lift of integral flows to normalized blowups along stable ideals: every flow of a frame with the chain conditions has a level N with radius exp(-N) for which the conclusion of IsIntegralFlow.flow_lift holds on every normalized blowup along a stable ideal, at every point over a point at which the flow is read (LinkFrame.Dom). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.IsIntegralFlow.normLE_coeff_lift
       kind: theorem
       status: proved
@@ -111910,7 +111914,7 @@ status:
     - name: Singularity.LinkFrame.IsIntegralFlow.coeffsIn_pullbackIdealAt_lift
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3a part 2, lifted flows preserve saturated ideals: the lifted integral flow rescaled by the boundary preserves the inverse image of the stable ideal s at every point of the normalized blowup, since its coefficients are integral over s and the stalks are normal. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3a part 2, lifted flows preserve saturated ideals: the lifted integral flow rescaled by the boundary preserves the inverse image of the stable ideal s at every point of the normalized blowup over a point at which the flow is read (LinkFrame.Dom), since its coefficients are integral over s and the stalks are normal. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.IsIntegralFlow.coeffsIn_span_lift
       kind: theorem
       status: proved
@@ -118287,6 +118291,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a point of the link along one flow of the chain: the point w_i of the Berkovich space built from that seminorm on the sections over the torus stable affine open set of the centre of w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ratSeminorm_flowRatCoeff_mul_le_of_not_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a point of the link along one flow of the chain: where the flow is not read at the centre of w, the chain read there is the constant embedding, so |θ_{i,m}(g)|_w Λ_i^m ≤ |g|_w for every m. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.idealNorm_flowPoint
       kind: theorem
       status: proved
@@ -127844,6 +127852,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, fix (b): an ideal P of the local ring at x is flow closed when, for every flow integral of level N and every generator a of the boundary at x, the series sum a^(N m) theta_(i,m)(F) T^m has coefficients in P for every F in P. This is a definition of a proposition.'
+    - name: Singularity.LinkFrame.IsFlowClosedOff
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F2, reading every flow everywhere): the ideal P of the local ring at x is closed under the flows that are off at x, read at the points u of U_x through the scaled series sum g^(N m) theta_(i,m)(F) T^m. AXIOMS_LinkFrame.IsFlowClosedOff'
     - name: Singularity.LinkFrame.IsTorusClosed
       kind: definition
       status: proved

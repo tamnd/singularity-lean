@@ -133,13 +133,13 @@ theorem isStable_compositeIdeal_blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegral
     · exact hJ.2.1 h
     · exact (mem_support_comap f A.boundary y).1 (hJ'.2.1 hy)
   obtain ⟨N, hN⟩ := hint i
-  refine ⟨N, hN, fun z g hg F hF m _ => ?_⟩
+  refine ⟨N, hN, fun z hz g hg F hF m _ => ?_⟩
   set θ := liftSeries e (A.flow i)
   set G := algebraMap _ Y.functionField ((f.stalkMap z).hom g) ^ N with hG
   have hθ0 : ∀ q, constantCoeff (θ q) = q := constantCoeff_liftSeries e (A.constantCoeff_flow i)
   have hR : ∀ r : Y.presheaf.stalk z,
       CoeffsIn (⊤ : Ideal (Y.presheaf.stalk z)) ((rescale G).comp θ (algebraMap _ _ r)) :=
-    fun r => coeffsIn_top_iff.2 (hN.flow_lift (.of_field A.toBase) hJ hf z hg
+    fun r => coeffsIn_top_iff.2 (hN.flow_lift (.of_field A.toBase) hJ hf z hz hg
       (e : A.X.functionField →+* Y.functionField) (blowupFieldEquiv_algebraMap hJ hf z) θ
       (fun q => liftSeries_apply e _ q) hθ0 r)
   -- The rescaled flow preserves `J 𝒪_{Y,z}`, which is integrally closed.
@@ -150,7 +150,7 @@ theorem isStable_compositeIdeal_blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegral
     obtain ⟨_, _⟩ := hf.isDomain_isIntegrallyClosed z
     have hc' : stalkIdeal (J.comap f) z = Ideal.span {c} := by
       rw [stalkIdeal_comap, pullbackIdealAt, hc]
-    have h := coeffsIn_rescale_comap hJ hf hN hJ z hg ha
+    have h := coeffsIn_rescale_comap hJ hf hN hJ z hz hg ha
     rw [hc', Algebra.integralClosurePow_span_singleton (nonZeroDivisors.ne_zero hc0),
       pow_one] at h
     rw [hc']
@@ -165,6 +165,7 @@ theorem isStable_compositeIdeal_blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegral
         coeff_zero_eq_constantCoeff_apply, hθ0]
     · obtain ⟨t, ht, hti⟩ :=
         (isIntegralFlow_blowupFrameOf hint hJ hf C hN).exists_isIntegralOverIdeal_coeff hJ'
+          (by rw [dom_blowupFrameOf]; exact hz)
           (stalkIdeal_boundary_comap z hg) hb hj
       refine ⟨t, Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hti, ?_⟩
       rw [RingHom.comp_apply, coeff_rescale, hG, ← pow_mul]

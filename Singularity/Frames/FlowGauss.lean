@@ -18,7 +18,7 @@ So every point of the link has a Gauss point along each flow in its level fibre,
 
 ## The choices
 
-The coefficients `θ_{i,m}(g)` are rational functions. They are measured at `w` through `BethPoint.ratSeminorm`, the extension of `|·|_w` to the quotients `a / b` with `|b|_w > 0`. Condition (C2), `|θ_{i,m}(g)|_w Λ_i^m ≤ 1` (`LinkFrame.flow_bounded`), says that each coefficient is such a quotient and bounds the supremum by `1`.
+The coefficients `θ_{i,m}(g)` are rational functions. They are measured at `w` through `BethPoint.ratSeminorm`, the extension of `|·|_w` to the quotients `a / b` with `|b|_w > 0`. Condition (C2), `|θ_{i,m}(g)|_w Λ_i^m ≤ 1` (`LinkFrame.flow_bounded`), says that each coefficient is such a quotient and bounds the supremum by `1`. The flow is read along the chain at the centre (`LinkFrame.chainAt`), which is `θ_i` where `θ_i` is read and the constant embedding elsewhere (`LinkFrame.chainAt_bounded`). Off the domain of `θ_i` the Gauss point is `w` itself.
 
 As for the torus (`LinkFrame.torusPoint`), the point `w_i` is built by `BethPoint.ofSeminorm` from the seminorm on the sections over the torus stable affine open set `U_x` of the centre `x` of `w`. Its centre is the prime `{f | |f|_(w,i) < 1}` of these sections, which can differ from `x`.
 
@@ -26,7 +26,7 @@ As for the torus (`LinkFrame.torusPoint`), the point `w_i` is built by `BethPoin
 
 The seminorm axioms hold coefficientwise, because `θ_i` is a ring map and the constant coefficient of `θ_i(g)` is `g`. The supremum is at most `|f|_(w,i) |g|_(w,i)` at `f g`, since the coefficient of `f g` of degree `n` is `∑_{a + b = n} θ_{i,a}(f) θ_{i,b}(g)` and the seminorm is non-archimedean. It is at least that product by the Gauss lemma in bounded form (`seminorm_mul_le_of_sum_antidiagonal`), with bound `1` from (C2).
 
-For a stable ideal `J` and a section `f` of `J`, stability gives `|θ_{i,m}(f)|_w Λ_i^m ≤ |J|_w` for every `m` (`LinkFrame.IsStable.normLE_coeff`), so `|J|_(w,i) ≤ |J|_w`. The constant coefficient gives the other inequality. The norms of `J` at both points are suprema over the sections of `J` on `U_x` (`seminormIdeal_map_eq`), as in Lemma 8.4.4.
+For a stable ideal `J` and a section `f` of `J`, stability gives `|θ_{i,m}(f)|_w Λ_i^m ≤ |J|_w` for every `m > 0` (`LinkFrame.IsStable.chainAt_bound`), so `|J|_(w,i) ≤ |J|_w`. The constant coefficient gives the other inequality. The norms of `J` at both points are suprema over the sections of `J` on `U_x` (`seminormIdeal_map_eq`), as in Lemma 8.4.4.
 
 ## Main definitions
 
@@ -72,10 +72,11 @@ namespace LinkFrame
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k} (w : A.Link) (i : Fin A.chainLength)
 
-/-- The coefficient `θ_{i,m}(g)` of a germ `g` at the centre of `w` is a quotient `a / b` with `|b|_w > 0`, by (C2) (`LinkFrame.flow_bounded`). -/
+/-- The coefficient `θ_{i,m}(g)` of a germ `g` at the centre of `w`, read along the chain at the centre (`LinkFrame.chainAt`), is a quotient `a / b` with `|b|_w > 0`, by (C2) (`LinkFrame.chainAt_bounded`). -/
 theorem coeff_flow_mem_ratSubring (g : A.X.presheaf.stalk w.centre) (m : ℕ) :
-    coeff m (A.flow i (algebraMap _ A.X.functionField g)) ∈ w.toBethPoint.ratSubring :=
-  ((w.toBethPoint.normLE_iff_ratSeminorm).1 (A.flow_bounded i w trivial g m)).1 -- F2-SHIM
+    coeff m (A.chainAt w.centre i (algebraMap _ A.X.functionField g)) ∈
+      w.toBethPoint.ratSubring :=
+  ((w.toBethPoint.normLE_iff_ratSeminorm).1 (A.chainAt_bounded i w g m)).1
 
 /-- The coefficient `θ_{i,m}(g)` as an element of `BethPoint.ratSubring w`. -/
 noncomputable def flowRatCoeff (g : A.X.presheaf.stalk w.centre) (m : ℕ) : w.toBethPoint.ratSubring :=
@@ -106,17 +107,28 @@ theorem ratSeminorm_flowRatCoeff_zero (g : A.X.presheaf.stalk w.centre) :
     w.toBethPoint.ratSeminorm (flowRatCoeff w i g 0) = w.seminorm g := by
   change w.toBethPoint.ratValue _ = _
   rw [w.toBethPoint.ratValue_eq (a := g) (b := 1) (by simp) (by
-    simp [flowRatCoeff, coeff_zero_eq_constantCoeff_apply, A.constantCoeff_flow])]
+    simp [flowRatCoeff, coeff_zero_eq_constantCoeff_apply, A.constantCoeff_chainAt])]
   simp
 
 /-- Condition (C2): `|θ_{i,m}(g)|_w Λ_i^m ≤ 1`. -/
 theorem ratSeminorm_flowRatCoeff_mul_le_one (g : A.X.presheaf.stalk w.centre) (m : ℕ) :
     w.toBethPoint.ratSeminorm (flowRatCoeff w i g m) * A.radius i ^ m ≤ 1 := by
-  obtain ⟨_, hle⟩ := -- F2-SHIM
-    (w.toBethPoint.normLE_iff_ratSeminorm).1 (A.flow_bounded i w trivial g m) -- F2-SHIM
+  obtain ⟨_, hle⟩ := (w.toBethPoint.normLE_iff_ratSeminorm).1 (A.chainAt_bounded i w g m)
   have hΛ := pow_pos (A.radius_pos i) m
   calc _ ≤ 1 / A.radius i ^ m * A.radius i ^ m := mul_le_mul_of_nonneg_right hle hΛ.le
     _ = 1 := by field_simp
+
+/-- Where `θ_i` is not read at the centre of `w`, `|θ_{i,m}(g)|_w Λ_i^m ≤ |g|_w`: the chain read there is the constant embedding, so the only nonzero coefficient is `g` in degree `0`. -/
+theorem ratSeminorm_flowRatCoeff_mul_le_of_not_mem (hd : w.centre ∉ A.Dom i)
+    (g : A.X.presheaf.stalk w.centre) (m : ℕ) :
+    w.toBethPoint.ratSeminorm (flowRatCoeff w i g m) * A.radius i ^ m ≤ w.seminorm g := by
+  rcases m.eq_zero_or_pos with rfl | hm
+  · rw [ratSeminorm_flowRatCoeff_zero, pow_zero, mul_one]
+  have h0 : flowRatCoeff w i g m = 0 := Subtype.ext (by
+    change coeff m (A.chainAt w.centre i _) = 0
+    rw [chainAt_apply_of_not_inDom fun h => hd (mem_dom_iff.2 h), coeff_C, if_neg hm.ne'])
+  rw [h0, map_zero, zero_mul]
+  exact apply_nonneg _ _
 
 /-- The Gauss value `sup_m |θ_{i,m}(g)|_w Λ_i^m` of a germ `g` at the centre of `w`. -/
 noncomputable def flowGaussValue (g : A.X.presheaf.stalk w.centre) : ℝ :=
@@ -244,8 +256,10 @@ theorem idealNorm_flowPoint {J : A.X.IdealSheafData} (hJ : A.IsStable J) :
       rw [stalkIdeal_eq_map_germ J (A.stableOpen w.centre) hx]
       exact Ideal.mem_map_of_mem _ hf
     refine flowGaussValue_le w i fun m => ?_
-    obtain ⟨_, hle⟩ := -- F2-SHIM
-      (w.toBethPoint.normLE_iff_ratSeminorm).1 (hJ.normLE_coeff i w trivial hg m) -- F2-SHIM
+    rcases m.eq_zero_or_pos with rfl | hm
+    · rw [ratSeminorm_flowRatCoeff_zero, pow_zero, mul_one]
+      exact w.toBethPoint.seminorm_le_idealNorm hg
+    obtain ⟨_, hle⟩ := (w.toBethPoint.normLE_iff_ratSeminorm).1 (hJ.chainAt_bound i w hg hm)
     have hΛ := pow_pos (A.radius_pos i) m
     calc _ ≤ w.idealNorm J / A.radius i ^ m * A.radius i ^ m :=
           mul_le_mul_of_nonneg_right hle hΛ.le
