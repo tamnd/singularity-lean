@@ -201,13 +201,21 @@ theorem normalizedExpansion_coord (v : S) {y : C.frame.X} (a : C.frame.X.preshea
   set e := Finsupp.sumFinsuppEquivProdFinsupp (α := Fin C.frame.rank)
     (β := Fin C.frame.chainLength) (γ := ℕ) with he
   have hcoeff : ∀ d, MvPowerSeries.coeff d (C.frame.scaledExpansion τ (algebraMap _ _ a)
-      (C.coordField v)) = algebraMap _ _ a ^ (∑ i, C.frame.level i * (e d).2 i) *
-        MvPowerSeries.coeff (e d).1 (τ (iterCoeff C.frame.flow (e d).2 (C.coordField v))) :=
+      (C.coordField v) (C.frame.chainAt y)) =
+      algebraMap _ _ a ^ (∑ i, C.frame.level i * (e d).2 i) *
+        MvPowerSeries.coeff (e d).1 (τ (iterCoeff (C.frame.chainAt y) (e d).2 (C.coordField v))) :=
     fun _ => rfl
-  have hit : ∀ d₂ : Fin C.frame.chainLength →₀ ℕ, iterCoeff C.frame.flow d₂ (C.coordField v) =
+  have hflow : ∀ i, C.frame.chainAt y i (C.coordField v) =
+      PowerSeries.C (C.coordField v) + if i = C.transIdx v then PowerSeries.X else 0 := fun i => by
+    by_cases hi : InDom C.frame.flowDomain i y
+    · rw [chainAt_apply_of_inDom hi, C.flow_coordField v i]
+    · rw [chainAt_apply_of_not_inDom hi,
+        ite_eq_right fun (h : i = C.transIdx v) => hi (h ▸ C.inDom_translation v y), add_zero]
+  have hit : ∀ d₂ : Fin C.frame.chainLength →₀ ℕ,
+      iterCoeff (C.frame.chainAt y) d₂ (C.coordField v) =
       if d₂ = 0 then C.coordField v else if d₂ = Finsupp.single (C.transIdx v) 1 then 1 else 0 := by
     intro d₂
-    rw [iterCoeff_of_eq_C_add_X _ _ (C.flow_coordField v), ← Finsupp.single_eq_pi_single]
+    rw [iterCoeff_of_eq_C_add_X _ _ hflow, ← Finsupp.single_eq_pi_single]
     exact if_congr Finsupp.coe_eq_zero rfl (if_congr DFunLike.coe_fn_eq rfl rfl)
   have h00 : (0 : Fin C.frame.rank ⊕ Fin C.frame.chainLength →₀ ℕ) = e.symm (0, 0) := by
     ext (x | x) <;> simp [he]

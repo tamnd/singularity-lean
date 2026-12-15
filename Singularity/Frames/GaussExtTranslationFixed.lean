@@ -80,8 +80,12 @@ theorem flowGaussLink_eq_of_isBoundedSeries {w : A.Link} {i : Fin A.chainLength}
         (A.X.presheaf.germ _ w.centre (A.mem_stableOpen w.centre) f)))) :
     flowGaussLink w i = w :=
   flowGaussLink_eq_of_le fun f n => by
-    obtain ⟨_, h'⟩ := (BethPoint.normLE_div_pow_iff (A.radius_pos i) n).1 (h f n)
-    exact h'
+    by_cases hd : w.centre ∈ A.Dom i
+    · have h' := h f n
+      rw [← chainAt_apply_of_inDom (mem_dom_iff.1 hd)] at h'
+      obtain ⟨_, h'⟩ := (BethPoint.normLE_div_pow_iff (A.radius_pos i) n).1 h'
+      exact h'
+    · exact ratSeminorm_flowRatCoeff_mul_le_of_not_mem w i hd _ n
 
 namespace CubeFrame
 
