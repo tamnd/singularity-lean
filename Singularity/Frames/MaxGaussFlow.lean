@@ -2,15 +2,18 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Frames.ChainConditionsClosure
 import Singularity.Frames.MaxGaussKernel
 import Singularity.Link.ModelRatio
 
 /-!
-# The flows preserve the local ring at the kernel point
+# The flows induced at the kernel point of a maximal point
 
-This file is the first half of leaf L3 of the closure frame plan for item PC.8 of Statement P on issue #1432. Let `m` be a point of the link with centre `c` and kernel point `ξ`, so that `ξ` specializes to `c`. The flows `θ_i` of the frame act on the function field `K`. We show that they preserve the local ring `𝒪_ξ`, and its maximal ideal when `m` is maximal in its level fibre.
+This file is leaf L3 of the closure frame plan for item PC.8 of Statement P on issue #1432. Let `m` be a point of the link with centre `c` and kernel point `ξ`, so that `ξ` specializes to `c`. The flows `θ_i` of the frame act on the function field `K`. We show that they preserve the local ring `𝒪_ξ`, and its maximal ideal when `m` is maximal in its level fibre.
 
 An element `b` of the local ring at `c` has `|b|_m = 0` exactly when its image in `𝒪_ξ` is not a unit: on an affine open set around `c` this is the description of the kernel point by basic open sets. So a rational function `a / b` with `|b|_m > 0`, an element of `ratSubring`, lies in `𝒪_ξ`, and in its maximal ideal when moreover `|a|_m = 0`. By (C2) the coefficients of `θ_i(g)`, for `g` in the local ring at `c`, lie in `ratSubring`, and at a maximal point they have seminorm `0` when `|g|_m = 0`. The local ring `𝒪_ξ` is the localization of the sections of the chart `U_c` at the prime of `ξ`, and `coeffsIn_of_mul_unit` divides by the denominator.
+
+So `θ_i` restricts to a ring map `Θ_i : 𝒪_ξ → 𝒪_ξ⟦T⟧`. At a maximal point, for a surjective ring map `φ` from `𝒪_ξ` onto a field `L`, the kernel of `φ` is the maximal ideal, and `Θ_i` descends to a ring map `θ^L_i : L → L⟦T⟧` with constant coefficient the identity. It is determined by a scaled clause: for `a, g ∈ 𝒪_ξ`, the element `a^(N n) θ_{i,n}(g)` of `K` is the image of some `h ∈ 𝒪_ξ` with `φ(a)^(N n) θ^L_{i,n}(φ(g)) = φ(h)`, and any other ring map with this property for `φ(a) ≠ 0` is `θ^L_i`. If `θ_i` is a coaction of a group law `X + Y + c X Y` with `c` regular at `ξ`, so is `θ^L_i`.
 
 Finally the kernel point is not on the boundary, since `|π|_m = e⁻¹ ≠ 0`.
 
@@ -21,6 +24,9 @@ Finally the kernel point is not on the boundary, since `|π|_m = e⁻¹ ≠ 0`.
 * `Singularity.LinkFrame.coeffsIn_top_flow_kernelPoint`: the flows preserve the local ring at the kernel point.
 * `Singularity.LinkFrame.IsMaximalInFibre.coeffsIn_maximalIdeal_flow`: at a maximal point the flows preserve its maximal ideal.
 * `Singularity.LinkFrame.kernelPoint_notMem_boundary`: the kernel point is not on the boundary.
+* `Singularity.LinkFrame.IsMaximalInFibre.kernelFlow`: the flow induced on a field quotient of the local ring at the kernel point.
+* `Singularity.LinkFrame.IsMaximalInFibre.kernelFlow_unique`: the induced flow is determined by the scaled clause.
+* `Singularity.LinkFrame.IsMaximalInFibre.isGroupLawCoaction_kernelFlow`: the induced flow is a coaction of the induced group law.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries
@@ -154,6 +160,64 @@ theorem kernelPoint_notMem_boundary (m : A.Link) : m.kernelPoint ∉ A.boundary.
   rw [← m.idealNorm_eq_zero_iff_kernelPoint_mem, m.idealNorm_boundary]
   exact (Real.exp_pos _).ne'
 
+/-- The series over the local ring `𝒪_ξ` at the kernel point are isomorphic to their image in `K⟦T⟧`, since `𝒪_ξ → K` is injective. -/
+noncomputable def kernelSeriesEquiv (m : A.Link) :
+    PowerSeries (A.X.presheaf.stalk m.kernelPoint) ≃+*
+      (PowerSeries.map (algebraMap (A.X.presheaf.stalk m.kernelPoint) A.X.functionField)).range :=
+  RingEquiv.ofBijective
+    (PowerSeries.map (algebraMap (A.X.presheaf.stalk m.kernelPoint)
+      A.X.functionField)).rangeRestrict
+    ⟨fun _ _ h => PowerSeries.map_injective _ (IsFractionRing.injective _ _)
+      (congrArg Subtype.val h), RingHom.rangeRestrict_surjective _⟩
+
+/-- The flow `θ_i` on `𝒪_ξ`, with values in the image of `𝒪_ξ⟦T⟧` (`coeffsIn_top_flow_kernelPoint`). -/
+noncomputable def kernelFlowRange (m : A.Link) (i : Fin A.chainLength) :
+    A.X.presheaf.stalk m.kernelPoint →+*
+      (PowerSeries.map (algebraMap (A.X.presheaf.stalk m.kernelPoint) A.X.functionField)).range :=
+  ((A.flow i).comp (algebraMap (A.X.presheaf.stalk m.kernelPoint) A.X.functionField)).codRestrict
+    _ fun F => coeffsIn_top_iff.1 (coeffsIn_top_flow_kernelPoint m i F)
+
+/-- **The flow on the local ring at the kernel point.** The coefficients of `θ_i(F)` lie in the local ring `𝒪_ξ` at the kernel point for `F ∈ 𝒪_ξ` (`coeffsIn_top_flow_kernelPoint`), and `𝒪_ξ → K` is injective, so `θ_i` restricts to a ring map `Θ_i : 𝒪_ξ → 𝒪_ξ⟦T⟧`. -/
+noncomputable def kernelFlowLift (m : A.Link) (i : Fin A.chainLength) :
+    A.X.presheaf.stalk m.kernelPoint →+* PowerSeries (A.X.presheaf.stalk m.kernelPoint) :=
+  (kernelSeriesEquiv m).symm.toRingHom.comp (kernelFlowRange m i)
+
+/-- The image of `Θ_i(F)` in `K⟦T⟧` is `θ_i(F)`. -/
+theorem map_kernelFlowLift (m : A.Link) (i : Fin A.chainLength)
+    (F : A.X.presheaf.stalk m.kernelPoint) :
+    PowerSeries.map (algebraMap _ A.X.functionField) (kernelFlowLift m i F) =
+      A.flow i (algebraMap _ A.X.functionField F) :=
+  congrArg Subtype.val ((kernelSeriesEquiv m).apply_symm_apply (kernelFlowRange m i F))
+
+theorem algebraMap_coeff_kernelFlowLift (m : A.Link) (i : Fin A.chainLength)
+    (F : A.X.presheaf.stalk m.kernelPoint) (n : ℕ) :
+    algebraMap _ A.X.functionField (coeff n (kernelFlowLift m i F)) =
+      coeff n (A.flow i (algebraMap _ A.X.functionField F)) := by
+  rw [← map_kernelFlowLift, coeff_map]
+
+/-- The constant coefficient of `Θ_i(F)` is `F`, by `constantCoeff_flow`. -/
+theorem constantCoeff_kernelFlowLift (m : A.Link) (i : Fin A.chainLength)
+    (F : A.X.presheaf.stalk m.kernelPoint) : constantCoeff (kernelFlowLift m i F) = F :=
+  IsFractionRing.injective _ A.X.functionField (by
+    rw [← coeff_zero_eq_constantCoeff_apply, algebraMap_coeff_kernelFlowLift,
+      coeff_zero_eq_constantCoeff_apply, A.constantCoeff_flow])
+
+/-- **`Θ_i` is a coaction.** If `θ_i` is a coaction of `X + Y + c X Y` with `c` the image of `c₀ ∈ 𝒪_ξ`, then `Θ_i` satisfies the coaction identity for `c₀`, since both sides have the same image in `K`. -/
+theorem coeff_kernelFlowLift_coeff (m : A.Link) (i : Fin A.chainLength)
+    {c : A.X.functionField} (hθ : IsGroupLawCoaction (A.flow i) c)
+    {c₀ : A.X.presheaf.stalk m.kernelPoint} (hc : algebraMap _ A.X.functionField c₀ = c)
+    (g : A.X.presheaf.stalk m.kernelPoint) (p q : ℕ) :
+    coeff p (kernelFlowLift m i (coeff q (kernelFlowLift m i g))) =
+      ∑ n ∈ Finset.range (p + q + 1), coeff n (kernelFlowLift m i g) *
+        ((MvPolynomial.X 0 + MvPolynomial.X 1 + MvPolynomial.C c₀ * MvPolynomial.X 0 *
+          MvPolynomial.X 1 : MvPolynomial (Fin 2) _) ^ n).coeff
+          (Finsupp.single 0 p + Finsupp.single 1 q) := by
+  subst hc
+  refine IsFractionRing.injective _ A.X.functionField ?_
+  rw [algebraMap_coeff_kernelFlowLift, algebraMap_coeff_kernelFlowLift, hθ, map_sum]
+  refine Finset.sum_congr rfl fun n _ => ?_
+  rw [map_mul, algebraMap_coeff_kernelFlowLift, coeff_groupLaw_map]
+
 namespace IsMaximalInFibre
 
 variable {m : A.Link} (hm : IsMaximalInFibre m)
@@ -179,6 +243,75 @@ theorem coeffsIn_maximalIdeal_flow (i : Fin A.chainLength) {F : A.X.presheaf.sta
   exact coeffsIn_flow_of_mem_map m i (J := A.kernelSectionIdeal m)
     (fun s hs => hm.coeffsIn_maximalIdeal_flow_of_centre i
       ((A.mem_kernelSectionIdeal_iff m s).1 hs)) hF
+
+/-- At a maximal point, `Θ_i` sends the maximal ideal of `𝒪_ξ` to series with coefficients in it. -/
+theorem coeff_kernelFlowLift_mem (i : Fin A.chainLength) {F : A.X.presheaf.stalk m.kernelPoint}
+    (hF : F ∈ IsLocalRing.maximalIdeal _) (n : ℕ) :
+    coeff n (kernelFlowLift m i F) ∈ IsLocalRing.maximalIdeal _ := by
+  obtain ⟨y, hy, e⟩ := hm.coeffsIn_maximalIdeal_flow i hF n
+  rw [← algebraMap_coeff_kernelFlowLift] at e
+  rwa [← IsFractionRing.injective _ A.X.functionField e]
+
+variable {L : Type*} [Field L] (i : Fin A.chainLength)
+  (φ : A.X.presheaf.stalk m.kernelPoint →+* L) (hφ : Function.Surjective φ)
+
+/-- **The flow induced on a residue field of the kernel point.** For a surjective ring map `φ` from `𝒪_ξ` onto a field `L`, the kernel of `φ` is the maximal ideal, which `Θ_i` preserves at a maximal point. So `Θ_i` descends to a ring map `θ^L_i : L → L⟦T⟧` with `θ^L_i ∘ φ = φ ∘ Θ_i`. -/
+noncomputable def kernelFlow : L →+* PowerSeries L :=
+  RingHom.liftOfSurjective φ hφ ⟨(PowerSeries.map φ).comp (kernelFlowLift m i), fun x hx => by
+    have hk := IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective φ hφ)
+    rw [hk] at hx
+    rw [RingHom.mem_ker, RingHom.comp_apply]
+    ext n
+    rw [coeff_map, map_zero, ← RingHom.mem_ker, hk]
+    exact hm.coeff_kernelFlowLift_mem i hx n⟩
+
+theorem kernelFlow_apply (F : A.X.presheaf.stalk m.kernelPoint) :
+    hm.kernelFlow i φ hφ (φ F) = PowerSeries.map φ (kernelFlowLift m i F) :=
+  RingHom.liftOfSurjective_comp_apply φ hφ _ F
+
+/-- The constant coefficient of `θ^L_i` is the identity. -/
+theorem constantCoeff_kernelFlow (x : L) : constantCoeff (hm.kernelFlow i φ hφ x) = x := by
+  obtain ⟨F, rfl⟩ := hφ x
+  rw [kernelFlow_apply, ← coeff_zero_eq_constantCoeff_apply, coeff_map,
+    coeff_zero_eq_constantCoeff_apply, constantCoeff_kernelFlowLift]
+
+/-- **The scaled clause.** For `a, g ∈ 𝒪_ξ` and all `N, n` there is `h ∈ 𝒪_ξ` with `a^(N n) θ_{i,n}(g) = h` in `K` and `φ(a)^(N n) θ^L_{i,n}(φ(g)) = φ(h)`. -/
+theorem coeff_kernelFlow_scaled (a g : A.X.presheaf.stalk m.kernelPoint) (N n : ℕ) :
+    ∃ h : A.X.presheaf.stalk m.kernelPoint,
+      algebraMap _ A.X.functionField a ^ (N * n) * coeff n (A.flow i (algebraMap _ _ g)) =
+          algebraMap _ A.X.functionField h ∧
+        φ a ^ (N * n) * coeff n (hm.kernelFlow i φ hφ (φ g)) = φ h :=
+  ⟨a ^ (N * n) * coeff n (kernelFlowLift m i g),
+    by rw [map_mul, map_pow, algebraMap_coeff_kernelFlowLift],
+    by rw [kernelFlow_apply, coeff_map, map_mul, map_pow]⟩
+
+/-- **Uniqueness.** If `φ(a) ≠ 0`, a ring map `θ' : L → L⟦T⟧` that satisfies the scaled clause for `a` and some `N` is `θ^L_i`: the two elements `h` agree in `𝒪_ξ`, and `φ(a)^(N n)` cancels in the field `L`. -/
+theorem kernelFlow_unique {a : A.X.presheaf.stalk m.kernelPoint} (ha : φ a ≠ 0) {N : ℕ}
+    {θ' : L →+* PowerSeries L}
+    (hθ' : ∀ (g : A.X.presheaf.stalk m.kernelPoint) (n : ℕ),
+      ∃ h : A.X.presheaf.stalk m.kernelPoint,
+      algebraMap _ A.X.functionField a ^ (N * n) * coeff n (A.flow i (algebraMap _ _ g)) =
+          algebraMap _ A.X.functionField h ∧ φ a ^ (N * n) * coeff n (θ' (φ g)) = φ h) :
+    θ' = hm.kernelFlow i φ hφ := by
+  refine RingHom.ext fun x => ?_
+  obtain ⟨g, rfl⟩ := hφ x
+  ext n
+  obtain ⟨h, h1, h2⟩ := hθ' g n
+  obtain ⟨h', h1', h2'⟩ := hm.coeff_kernelFlow_scaled i φ hφ a g N n
+  exact mul_left_cancel₀ (pow_ne_zero _ ha) (h2.trans ((congrArg φ
+    (IsFractionRing.injective _ A.X.functionField (h1.symm.trans h1'))).trans h2'.symm))
+
+/-- **The induced flow is a coaction.** If `θ_i` is a coaction of `X + Y + c X Y` with `c` the image of `c₀ ∈ 𝒪_ξ`, then `θ^L_i` is a coaction of `X + Y + φ(c₀) X Y`. -/
+theorem isGroupLawCoaction_kernelFlow {c : A.X.functionField}
+    (hθ : IsGroupLawCoaction (A.flow i) c) {c₀ : A.X.presheaf.stalk m.kernelPoint}
+    (hc : algebraMap _ A.X.functionField c₀ = c) :
+    IsGroupLawCoaction (hm.kernelFlow i φ hφ) (φ c₀) := by
+  intro x p q
+  obtain ⟨g, rfl⟩ := hφ x
+  rw [kernelFlow_apply, coeff_map, kernelFlow_apply, coeff_map,
+    coeff_kernelFlowLift_coeff m i hθ hc, map_sum]
+  refine Finset.sum_congr rfl fun n _ => ?_
+  rw [map_mul, coeff_map, coeff_groupLaw_map]
 
 end IsMaximalInFibre
 
