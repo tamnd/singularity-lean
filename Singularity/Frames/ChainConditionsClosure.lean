@@ -240,7 +240,7 @@ theorem chainConditions (hA : A.ChainConditions)
     obtain ⟨a, ha⟩ := hc ((C.ν ≫ C.ideal.subschemeι) (genericPoint C.frame.X))
     exact ⟨_, C.isRegularRatAt_germMap hc a ha, C.isGroupLawCoaction_flow i hθ a ha⟩
   · obtain ⟨N, hN⟩ := hrad i
-    exact ⟨N, hN, C.isScaledIntegral_flow i N⟩
+    exact ⟨N, hN, fun z _ => C.isScaledIntegral_flow i N z⟩
 
 end ClosureFrame
 
