@@ -79,7 +79,7 @@ theorem coeffsIn_rescale_badIdeal (hk : IsFFiniteField k p) {i : Fin A.chainLeng
     fun q m => by rw [RingHom.comp_apply, coeff_rescale, ← pow_mul]
   have htop : ∀ r, CoeffsIn (⊤ : Ideal (A.X.presheaf.stalk x)) (Θ (algebraMap _ _ r)) :=
     fun r m => by
-      obtain ⟨y, hy⟩ := hN.2 x g hg r m
+      obtain ⟨y, hy⟩ := hN.2 x (mem_dom_iff.1 hx) g hg r m
       exact ⟨y, Submodule.mem_top, by rw [hc, hy]⟩
   have hgg : CoeffsIn (Ideal.span {g}) (Θ (algebraMap _ _ g)) := by
     intro m

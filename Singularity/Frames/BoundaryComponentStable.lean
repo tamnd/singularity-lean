@@ -156,7 +156,7 @@ theorem coeffsIn_rescale_componentIdeal {D : Set A.X} (hD : D ∈ boundaryCompon
     fun q k => by rw [RingHom.comp_apply, coeff_rescale, ← pow_mul]
   have htop : ∀ r, CoeffsIn (⊤ : Ideal (A.X.presheaf.stalk x)) (Θ (algebraMap _ _ r)) :=
     fun r k => by
-      obtain ⟨y, hy⟩ := hN.2 x g hg r k
+      obtain ⟨y, hy⟩ := hN.2 x (mem_dom_iff.1 hxi) g hg r k
       exact ⟨y, Submodule.mem_top, by rw [hc, hy]⟩
   change CoeffsIn _ (Θ (algebraMap _ _ F))
   by_cases hx : x ∈ D

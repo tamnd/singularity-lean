@@ -184,7 +184,7 @@ theorem exists_flow_coeff_mem_taylorCoeffIdealLE (hE : E.ChainConditions)
     rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, hc, mul_zero, pow_zero, one_mul,
       PowerSeries.coeff_zero_eq_constantCoeff_apply, E.constantCoeff_flow]
   obtain ⟨Θ, hΘ⟩ := exists_map_eq_flow hι ΘK fun f m => by
-    obtain ⟨y, hy⟩ := hN.2 z g hg f m
+    obtain ⟨y, hy⟩ := hN.2 z (mem_dom_iff.1 hz) g hg f m
     exact ⟨y, by rw [hy, hc, hl]⟩
   have hΘc : ∀ f m, algebraMap _ E.X.functionField (PowerSeries.coeff m (Θ f)) =
       PowerSeries.coeff m (ΘK (algebraMap _ _ f)) := fun f m => by
@@ -194,9 +194,11 @@ theorem exists_flow_coeff_mem_taylorCoeffIdealLE (hE : E.ChainConditions)
   choose y hy using fun j => RingHom.mem_range.1 (hreg j z)
   have hU : ∀ j, b j = true → ∃ U, PowerSeries.constantCoeff U = 1 ∧
       Θ (y j) = PowerSeries.C (y j) * U := fun j hj => by
+    have hS := hE.coeffsIn_span_scaledFlow hg i
+    rw [chainAt_apply_of_inDom (mem_dom_iff.1 hz)] at hS
     have h := coeffsIn_span_of_forall_mem_radical ΘK hΘK0
       (fun f m => ⟨_, Submodule.mem_top, hΘc f m⟩) (ne_zero_of_stalkIdeal_boundary_eq hg)
-      (hE.coeffsIn_span_scaledFlow hg i) (G := {y j})
+      hS (G := {y j})
       (fun μ hμ => by
         rw [Set.mem_singleton_iff.1 hμ]
         exact (hlog j hj z (y j) (hy j)).mem_radical hg) (Ideal.mem_span_singleton_self _)

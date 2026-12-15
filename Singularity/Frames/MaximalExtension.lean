@@ -16,7 +16,7 @@ import Singularity.Scheme.NormalizedBlowupProduct
 
 This file is item PC.9c, steps E1, E2 and X0, of Statement P on issue #1432 (Question 11.4.6). Let `A` be a link frame whose flows are all integral, `V` a torus stable open set of `A` with inclusion `j : U ⟶ X`, and `σ` a stable ideal of the restriction `A|V` (`LinkFrame.restrictOpen`). The maximal extension of `σ` is the push-forward `j_* σ̄` of the integral closure of `σ`. Its stalk at a point of `U` is the integral closure of the stalk of `σ`, and at any point `x` of `X` it is the set of germs whose restriction to `U` near `x` is integral over `σ`.
 
-The maximal extension is a stable ideal of `A`. Its support is the closure of the support of `σ`, which lies in the support of `π`. For the flows, stability is tested on `X` itself, the normalized blowup of `X` along the unit ideal (`LinkFrame.isStable_of_coeffsIn_lift`): at every point `x` with `π_x = (g)`, the rescaled flow `∑ g^(N m) θ_m(F) T^m` must have coefficients in the stalk of `j_* σ̄` for every `F` in it. At a point of `U` this is Lemma SS for `A|V`: the coefficient `g^(N m) θ_m(F)` is integral over `σ̄`, hence lies in it, since `σ̄` is stable and integrally closed. The saturation argument (`LinkFrame.IsIntegralFlow.coeffsIn_map_lift_of_forall`) carries this to every point of `X`.
+The maximal extension is a stable ideal of `A`. Its support is the closure of the support of `σ`, which lies in the support of `π`. For the flows, stability is tested on `X` itself, the normalized blowup of `X` along the unit ideal (`LinkFrame.isStable_of_coeffsIn_lift`): at every point `x` of the domain of the flow with `π_x = (g)`, the rescaled flow `∑ g^(N m) θ_m(F) T^m` must have coefficients in the stalk of `j_* σ̄` for every `F` in it. At a point of `U` this is Lemma SS for `A|V`: the coefficient `g^(N m) θ_m(F)` is integral over `σ̄`, hence lies in it, since `σ̄` is stable and integrally closed. The saturation argument (`LinkFrame.IsIntegralFlow.coeffsIn_map_lift_of_forall`) carries this to every point of `X` in the domain.
 
 The maximal extension is invariant: the closure `σ̄` is invariant on `A|V`, the axes of a torus expansion of `A` carried to `K(U)` preserve its stalks, and push-forwards of preserved ideals are invariant (`LinkFrame.IsTorusExpansion.isInvariant_map`).
 
@@ -32,7 +32,7 @@ Step E2 applies this to the frame `A_Y` of the normalized blowup `f : Y ⟶ X` a
 * `Singularity.LinkFrame.StableOpen.stalkIdeal_maxExt`: the stalk at a point of `U` is the integral closure of the stalk of `σ`.
 * `Singularity.LinkFrame.StableOpen.support_maxExt_subset`: the support lies in the support of `π`.
 * `Singularity.LinkFrame.StableOpen.isInvariant_maxExt`: the maximal extension is invariant.
-* `Singularity.LinkFrame.StableOpen.coeffsIn_maxExt`: the rescaled flows preserve the stalks of the maximal extension at every point of `X`.
+* `Singularity.LinkFrame.StableOpen.coeffsIn_maxExt`: the rescaled flows preserve the stalks of the maximal extension at every point of `X` in the domain of the flow.
 * `Singularity.LinkFrame.StableOpen.isStable_maxExt`: the maximal extension is a stable ideal of `A`.
 * `Singularity.LinkFrame.exists_isStable_compositeIdeal_maxExt`: for the frame of a normalized blowup along a stable ideal `J`, the push-forwards `f_*((J 𝒪_Y)^d j_* σ̄)` are stable for large `d`, with the pull-back (P1) and the composite blowup (P3) (step E2).
 * `Singularity.LinkFrame.idealNorm_comap_compositeIdeal_maxExt`: the norms `|K_d|_u = |J|_u^d |σ|_w` (step X0).
@@ -83,10 +83,10 @@ variable (V : A.StableOpen)
 /-- **Integral flows restrict.** A flow of `A` integral of level `N` is integral of level `N` on the restriction `A|V`, since the maps of local rings along the inclusion are isomorphisms and the boundary of `A|V` is the inverse image of the boundary of `A`. -/
 theorem isIntegralFlow_restrictOpen {i : Fin A.chainLength} {N : ℕ} (hN : A.IsIntegralFlow i N) :
     (A.restrictOpen V).IsIntegralFlow i N :=
-  ⟨hN.1, isScaledIntegral_of_map (B := A.restrictOpen V) V.U.ι V.fieldEquiv.toRingHom
-    V.fieldEquiv_comp_algebraMap
-    (fun z : V.U.toScheme => (ConcreteCategory.bijective_of_isIso (V.U.ι.stalkMap z)).2)
-    (fun z => (stalkIdeal_comap A.boundary V.U.ι z).le) (fun g => liftSeries_apply _ _ g) hN.2⟩
+  ⟨hN.1, fun z hz => isScaledIntegralAt_of_map (B := A.restrictOpen V) V.U.ι V.fieldEquiv.toRingHom
+    (V.fieldEquiv_comp_algebraMap z) (ConcreteCategory.bijective_of_isIso (V.U.ι.stalkMap z)).2
+    (stalkIdeal_comap A.boundary V.U.ι z).le (fun g => liftSeries_apply _ _ g)
+    (hN.2 _ ((inDom_preimage rfl).1 hz))⟩
 
 /-- The maximal extension `j_* σ̄` of an ideal sheaf `σ` on the open set `U` of `V`: the push-forward of its integral closure along the inclusion `j : U ⟶ X`. -/
 noncomputable def maxExt (σ : V.U.toScheme.IdealSheafData) : A.X.IdealSheafData :=
@@ -113,11 +113,11 @@ theorem support_maxExt_subset {σ : V.U.toScheme.IdealSheafData}
   rw [support_integralClosurePowSheaf σ one_ne_zero] at hu
   exact (mem_support_comap V.U.ι A.boundary u).1 (hσ hu)
 
-/-- **The rescaled flows preserve the maximal extension at the points of `U`** (Lemma SS for `A|V`). Let `σ` be stable for `A|V`, let the flow `θ_i` be integral of level `N`, and let `u` be a point of `U` with `π` generated by `g` at `j u`. Then for every `F` in the stalk of `j_* σ̄` at `j u`, the series `∑ g^(N m) θ_{i,m}(F) T^m` has coefficients in that stalk. Through the isomorphism of local rings at `u`, the coefficient `g^(N m) θ_{i,m}(F)` is integral over the stalk of `σ̄`, which is stable for `A|V`, so it lies in the stalk of `σ̄`. -/
+/-- **The rescaled flows preserve the maximal extension at the points of `U`** (Lemma SS for `A|V`). Let `σ` be stable for `A|V`, let the flow `θ_i` be integral of level `N`, and let `u` be a point of `U` such that `θ_i` is read at `j u` and `π` is generated by `g` at `j u`. Then for every `F` in the stalk of `j_* σ̄` at `j u`, the series `∑ g^(N m) θ_{i,m}(F) T^m` has coefficients in that stalk. Through the isomorphism of local rings at `u`, the coefficient `g^(N m) θ_{i,m}(F)` is integral over the stalk of `σ̄`, which is stable for `A|V`, so it lies in the stalk of `σ̄`. -/
 theorem coeffsIn_maxExt_of_mem {σ : V.U.toScheme.IdealSheafData}
     (hσ : (A.restrictOpen V).IsStable σ) {i : Fin A.chainLength} {N : ℕ}
-    (hN : A.IsIntegralFlow i N) (u : V.U.toScheme) {g : A.X.presheaf.stalk (V.U.ι u)}
-    (hg : stalkIdeal A.boundary (V.U.ι u) = Ideal.span {g})
+    (hN : A.IsIntegralFlow i N) (u : V.U.toScheme) (hu : V.U.ι u ∈ A.Dom i)
+    {g : A.X.presheaf.stalk (V.U.ι u)} (hg : stalkIdeal A.boundary (V.U.ι u) = Ideal.span {g})
     {F : A.X.presheaf.stalk (V.U.ι u)} (hF : F ∈ stalkIdeal (V.maxExt σ) (V.U.ι u)) :
     CoeffsIn (stalkIdeal (V.maxExt σ) (V.U.ι u))
       (rescale (algebraMap _ A.X.functionField g ^ N) (A.flow i (algebraMap _ _ F))) := by
@@ -140,7 +140,7 @@ theorem coeffsIn_maxExt_of_mem {σ : V.U.toScheme.IdealSheafData}
     rw [coeff_rescale, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply,
       A.constantCoeff_flow]
   obtain ⟨y, hy, hyi⟩ := (V.isIntegralFlow_restrictOpen hN).exists_isIntegralOverIdeal_coeff
-    (isStable_integralClosurePowSheaf hσ 1) (mem_dom_iff.2 trivial) hgC hFC hm
+    (isStable_integralClosurePowSheaf hσ 1) (by rw [dom_restrictOpen]; exact hu) hgC hFC hm
   obtain ⟨y, rfl⟩ := hbij.2 y
   replace hyi : e y ∈ Algebra.integralClosurePow
       (Algebra.integralClosurePow (stalkIdeal σ u) 1) 1 := by
@@ -158,10 +158,10 @@ theorem coeffsIn_maxExt_of_mem {σ : V.U.toScheme.IdealSheafData}
   rw [← V.fieldEquiv_algebraMap, liftSeries_apply, coeff_map]
   rfl
 
-/-- **The rescaled flows preserve the maximal extension** at every point of `X`. Let `σ` be stable for `A|V` and let the flow `θ_i` be integral of level `N`. At a point `x` with `π_x = (g)`, the series `∑ g^(N m) θ_{i,m}(F) T^m` has coefficients in the stalk of `j_* σ̄` at `x` for every `F` in it. At the points of `U` this is `StableOpen.coeffsIn_maxExt_of_mem`; the saturation argument `IsIntegralFlow.coeffsIn_map_lift_of_forall`, for the identity of `X` as the normalized blowup along the unit ideal, does the rest. -/
+/-- **The rescaled flows preserve the maximal extension** at every point of `X` in the domain of the flow. Let `σ` be stable for `A|V` and let the flow `θ_i` be integral of level `N`. At a point `x` of the domain of `θ_i` with `π_x = (g)`, the series `∑ g^(N m) θ_{i,m}(F) T^m` has coefficients in the stalk of `j_* σ̄` at `x` for every `F` in it. At the points of `U` this is `StableOpen.coeffsIn_maxExt_of_mem`; the saturation argument `IsIntegralFlow.coeffsIn_map_lift_of_forall`, for the identity of `X` as the normalized blowup along the unit ideal, does the rest. -/
 theorem coeffsIn_maxExt {σ : V.U.toScheme.IdealSheafData}
     (hσ : (A.restrictOpen V).IsStable σ) {i : Fin A.chainLength} {N : ℕ}
-    (hN : A.IsIntegralFlow i N) (x : A.X) {g : A.X.presheaf.stalk x}
+    (hN : A.IsIntegralFlow i N) (x : A.X) (hx : x ∈ A.Dom i) {g : A.X.presheaf.stalk x}
     (hg : stalkIdeal A.boundary x = Ideal.span {g}) {F : A.X.presheaf.stalk x}
     (hF : F ∈ stalkIdeal (V.maxExt σ) x) :
     CoeffsIn (stalkIdeal (V.maxExt σ) x)
@@ -170,9 +170,9 @@ theorem coeffsIn_maxExt {σ : V.U.toScheme.IdealSheafData}
   have h := hN.coeffsIn_map_lift_of_forall (.of_field A.toBase) A.isStable_top
     A.isNormalizedBlowup_id_top (RingHom.id _) (fun z f => by erw [stalkMap_id_apply]; rfl)
     (A.flow i) (fun q => by rw [PowerSeries.map_id]; rfl) (A.constantCoeff_flow i) V.U.ι
-    (integralClosurePowSheaf σ 1) (fun u gu hgu F' hF' => by
+    (integralClosurePowSheaf σ 1) (fun u hu gu hgu F' hF' => by
       erw [stalkMap_id_apply]
-      exact V.coeffsIn_maxExt_of_mem hσ hN u hgu hF') x hg hF
+      exact V.coeffsIn_maxExt_of_mem hσ hN u hu hgu hF') x hx hg hF
   erw [stalkMap_id_apply] at h
   exact h
 
@@ -219,10 +219,10 @@ theorem isStable_maxExt (hint : ∀ i, ∃ N, A.IsIntegralFlow i N)
     (V.support_maxExt_subset hσ.2.1)
     fun i => ?_
   obtain ⟨N, hN⟩ := hint i
-  refine ⟨N, hN, fun z _ g hg F hF => ?_⟩
+  refine ⟨N, hN, fun z hz g hg F hF => ?_⟩
   rw [hpb] at hF ⊢
   erw [stalkMap_id_apply]
-  exact V.coeffsIn_maxExt hσ hN z hg hF
+  exact V.coeffsIn_maxExt hσ hN z hz hg hF
 
 /-- **The maximal extension has the norms of `σ`** (item PC.9c, step X0). At the image in `X` of a point `w` of `U^beth`, the norm of `j_* σ̄` is `|σ|_w`: the pull-back of `j_* σ̄` to the centre of `w` is the integral closure of the stalk of `σ`, which has the same norm (Proposition 7.1.6(3)). -/
 theorem idealNorm_comap_maxExt (σ : V.U.toScheme.IdealSheafData) (w : BethPoint V.U.toScheme) :
