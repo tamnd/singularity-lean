@@ -174,10 +174,7 @@ theorem GlobalRTrivialInDim.hasGlobalRTrivialFrames {p n : ℕ} {k : Type u} [Fi
   exact forall_trivialFrame_of_dim_le (P := (·.HasGlobalR p)) hR f hX hint Y ν hν Z X₁ p₁ hp₁
     hX₁ hπ hreg
 
-/-- Every trivial link frame over `k` of dimension `n(A) ≤ n` has the absolute form of global property (R) for the characteristic `p` (`LinkFrame.HasAbsoluteGlobalR`).
-Open only when p is the exponential characteristic of k: for any other p it fails as soon as a trivial frame of
-dimension at most n has a nonempty link, because `Controls` needs `ExpChar` of the residue field (Control.lean:168).
--/
+/-- Every trivial link frame over `k` of dimension `n(A) ≤ n` has the absolute form of global property (R) for the characteristic `p` (`LinkFrame.HasAbsoluteGlobalR`). It is open only when `p` is the exponential characteristic of `k`: for any other `p` it fails as soon as a trivial frame of dimension at most `n` has a nonempty link, because `Controls` asks for `ExpChar` of the residue field at the centre. -/
 def AbsoluteGlobalRTrivialInDim (p n : ℕ) (k : Type u) [Field k] : Prop :=
   ∀ A : LinkFrame.{u} k, A.IsTrivial → A.n ≤ n → A.HasAbsoluteGlobalR p
 
