@@ -109,7 +109,9 @@ noncomputable def cubeLinkFrame : LinkFrame.{u} k where
         hχ _ g m hg
   flow_boundary i w g hg m _ := by
     induction i using Fin.addCases with
-    | left i => simpa only [Fin.append_left] using A.cubeFlow_boundary (ULift.{u} S) i w hg m
+    | left i =>
+      simpa only [Fin.append_left] using
+        A.cubeFlow_boundary (ULift.{u} S) i w (mem_dom_iff.2 trivial) hg m
     | right j =>
       simpa only [Fin.append_right] using A.cubeTranslation_boundary (ULift.{u} S) _
         (Real.exp_pos _) (Real.exp_le_one_iff.2 (neg_nonpos.2 (Patching.Var.bound_nonneg _)))

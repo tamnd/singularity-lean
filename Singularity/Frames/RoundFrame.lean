@@ -84,7 +84,8 @@ theorem normLE_coeff_flow_of_flowBounded (hθ : ∀ g, constantCoeff (θ g) = g)
       coeff m (θ g) ∈ A.weight (ℓ + (m : ℤ) • χ))
     (hC3 : ∀ z, FlowBounded θ Λ A.boundary z) (z : A.Link) (g : A.X.presheaf.stalk z.centre)
     (m : ℕ) : z.NormLE (coeff m (θ (algebraMap _ _ g))) (1 / Λ ^ m) := by
-  have h := (A.snocFlow θ Λ hΛ hθ hC1 hC3).flow_bounded (Fin.last _) z g m
+  have h := (A.snocFlow θ Λ hΛ hθ hC1 hC3).flow_bounded (Fin.last _) z
+    (mem_dom_iff.2 trivial) g m
   rw [snocFlow_flow_last, snocFlow_radius_last] at h
   exact h
 
@@ -204,7 +205,7 @@ noncomputable def roundFrame : LinkFrame.{u} k :=
           (fun z => (hC3 z).anti hr hrΛ) w hg m)
       fun i w g hg m _ => by
         rw [roundFlows_castSucc, roundRadii_castSucc]
-        exact A.cubeFlow_boundary _ i w hg m }
+        exact A.cubeFlow_boundary _ i w (mem_dom_iff.2 trivial) hg m }
 
 theorem roundFrame_flow_castSucc (i : Fin A.chainLength) :
     (A.roundFrame θ hθ v hr hrΛ hC1 hC3).flow i.castSucc = A.cubeFlow _ i :=
