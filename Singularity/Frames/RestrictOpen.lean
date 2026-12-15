@@ -258,6 +258,8 @@ noncomputable def restrictOpen (W : A.StableOpen) : LinkFrame.{u} k where
   flow i := liftSeries W.fieldEquiv (A.flow i)
   radius := A.radius
   radius_pos := A.radius_pos
+  flowDomain i := W.U.ι ⁻¹' A.flowDomain i
+  isOpen_flowDomain i := (A.isOpen_flowDomain i).preimage W.U.ι.continuous
   constantCoeff_flow i := constantCoeff_liftSeries _ (A.constantCoeff_flow i)
   flow_weight i := by
     obtain ⟨χ, hχ⟩ := A.flow_weight i
@@ -272,6 +274,11 @@ noncomputable def restrictOpen (W : A.StableOpen) : LinkFrame.{u} k where
 
 variable {A}
 
+/-- The flow `θ_i` of `A|W` is read at a point of `U` exactly when the flow `θ_i` of `A` is read at its image in `X`. -/
+theorem dom_restrictOpen (W : A.StableOpen) (i : Fin A.chainLength) :
+    (A.restrictOpen W).Dom i = W.U.ι ⁻¹' A.Dom i :=
+  rfl
+
 /-- **The chain conditions on a torus stable open set.** If `A` has the chain conditions then so has `A|W`. -/
 theorem chainConditions_restrictOpen (hA : A.ChainConditions) (W : A.StableOpen) :
     (A.restrictOpen W).ChainConditions := by
@@ -279,7 +286,8 @@ theorem chainConditions_restrictOpen (hA : A.ChainConditions) (W : A.StableOpen)
     inferInstanceAs (IsOpenImmersion W.U.ι)
   exact @ChainConditions.of_isOpenImmersion k _ A (A.restrictOpen W) hA W.U.ι hι
     W.fieldEquiv.toRingHom W.fieldEquiv_comp_algebraMap rfl (fun i g => liftSeries_apply _ _ g)
-    (fun z => (stalkIdeal_comap A.boundary W.U.ι z).le) fun _ => rfl
+    (fun z => (stalkIdeal_comap A.boundary W.U.ι z).le) (fun _ => rfl)
+    fun _ _ hz => (inDom_preimage rfl).1 hz
 
 /-- The effective dimension does not change: `n(A|W) = n(A)`, since `e` maps `K^T` of `A` onto `K^T` of `A|W` over `k`. -/
 theorem n_restrictOpen (W : A.StableOpen) : (A.restrictOpen W).n = A.n := by

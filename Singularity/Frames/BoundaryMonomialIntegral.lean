@@ -14,7 +14,7 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 ## The proof
 
 * The generator `a` lies in the radical of `n 𝒪_{X,z}` (`Singularity.LinkFrame.IsBoundaryMonomialAt.mem_radical`). Let `p` be a prime that contains `n` but not `a`. Then `p` does not contain the boundary, so `n` is a unit of the localization of `𝒪_{X,z}` at `p`, and `n ∉ p`.
-* Each scaled flow maps `a` to a series with coefficients in `a 𝒪_{X,z}` (`Singularity.LinkFrame.ChainConditions.coeffsIn_span_scaledFlow`), and so does `τ`. Since `a ∈ √(n)` and `𝒪_{X,z}` is a Noetherian normal local domain, the scaled flows and `τ` map `n` to series with coefficients in `n 𝒪_{X,z}` (`Singularity.coeffsIn_span_of_forall_mem_radical`, `Singularity.mvCoeffsIn_span_of_mem_radical`).
+* Each scaled flow, read at `z`, maps `a` to a series with coefficients in `a 𝒪_{X,z}` (`Singularity.LinkFrame.ChainConditions.coeffsIn_span_scaledFlow`), and so does `τ`. Since `a ∈ √(n)` and `𝒪_{X,z}` is a Noetherian normal local domain, the scaled flows and `τ` map `n` to series with coefficients in `n 𝒪_{X,z}` (`Singularity.coeffsIn_span_of_forall_mem_radical`, `Singularity.mvCoeffsIn_span_of_mem_radical`).
 * So the coefficients of `Θ♮(n u)` lie in `n 𝒪_{X,z}` (`Singularity.LinkFrame.ChainConditions.exists_coeff_scaledExpansion_mem`), and dividing by `n` gives germs.
 -/
 
@@ -69,16 +69,16 @@ theorem ChainConditions.coeffsIn_normalizedExpansion (hA : A.ChainConditions)
     exact u'.ne_zero
   have hI : ∀ i, ∀ g ∈ Ideal.span {n}, CoeffsIn (Ideal.span {n})
       (PowerSeries.rescale (algebraMap _ A.X.functionField a ^ A.level i)
-        (A.flow i (algebraMap _ _ g))) := fun i g hg => by
+        (A.chainAt z i (algebraMap _ _ g))) := fun i g hg => by
     obtain ⟨N, hN⟩ := hA.integral i
     refine coeffsIn_span_of_forall_mem_radical
-      ((PowerSeries.rescale (algebraMap _ A.X.functionField a ^ A.level i)).comp (A.flow i))
+      ((PowerSeries.rescale (algebraMap _ A.X.functionField a ^ A.level i)).comp (A.chainAt z i))
       (fun q => ?_) (fun r m => ?_) ha0 (hA.coeffsIn_span_scaledFlow ha i)
       (fun μ hμ => by rw [Set.mem_singleton_iff.1 hμ]; exact hrad) hg
     · rw [RingHom.comp_apply, ← PowerSeries.coeff_zero_eq_constantCoeff_apply,
         PowerSeries.coeff_rescale, pow_zero, one_mul, PowerSeries.coeff_zero_eq_constantCoeff_apply,
-        A.constantCoeff_flow]
-    · obtain ⟨y, hy⟩ := hN.2 z a ha r m
+        constantCoeff_chainAt]
+    · obtain ⟨y, hy⟩ := hN.chainAt z a ha r m
       refine ⟨y, Submodule.mem_top, ?_⟩
       rw [hy, RingHom.comp_apply, PowerSeries.coeff_rescale, level_eq_of_isIntegralFlow hN,
         ← pow_mul]

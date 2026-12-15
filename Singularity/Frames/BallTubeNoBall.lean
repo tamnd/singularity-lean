@@ -103,6 +103,7 @@ noncomputable def witnessMap (z : C.X) : A.WitnessMap Tb.noBall (Tb.base z) z wh
     · exact absurd ⟨i, rfl⟩ hj
     · exact (congrArg (fun θ => θ (Tb.ι g)) (Tb.noBall_flow_cubeIdx w)).trans (Tb.cube_old w g)
     · exact congrArg (fun θ => θ (Tb.ι g)) (Tb.noBall_flow_ballIdx j)
+  dom_map i := Tb.dom_old i z
   radius_eq := Tb.radius_old
   boundary_map := Tb.boundary z
 

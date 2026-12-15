@@ -145,7 +145,7 @@ theorem isStable_compositeIdeal_blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegral
     obtain ⟨_, _⟩ := hf.isDomain_isIntegrallyClosed z
     have hc' : stalkIdeal (J.comap f) z = Ideal.span {c} := by
       rw [stalkIdeal_comap, pullbackIdealAt, hc]
-    have h := coeffsIn_rescale_comap hJ hf hN hJ z hg ha
+    have h := coeffsIn_rescale_comap hJ hf hN hJ z hz hg ha
     rw [hc', Algebra.integralClosurePow_span_singleton (nonZeroDivisors.ne_zero hc0),
       pow_one] at h
     rw [hc']
@@ -160,7 +160,7 @@ theorem isStable_compositeIdeal_blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegral
         coeff_zero_eq_constantCoeff_apply, hθ0]
     · obtain ⟨t, ht, hti⟩ :=
         (isIntegralFlow_blowupFrameOf hint hJ hf C hN).exists_isIntegralOverIdeal_coeff hJ'
-          (mem_dom_iff.2 trivial)
+          (by rw [dom_blowupFrameOf]; exact hz)
           (stalkIdeal_boundary_comap z hg) hb hj
       refine ⟨t, Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hti, ?_⟩
       rw [RingHom.comp_apply, coeff_rescale, hG, ← pow_mul]

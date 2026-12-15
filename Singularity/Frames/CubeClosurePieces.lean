@@ -174,7 +174,8 @@ theorem Restricts.exists_flow_eq_coordMonomial (hq : C'.Restricts C q)
       (∀ x, C'.frame.flow j (κ x) = PowerSeries.map κ (C.frame.flow i x)) ∧
       C'.frame.flow j (C'.frame.X.presheaf.germ ⊤ (genericPoint C'.frame.X) trivial
         (C'.coordMonomial d)) = PowerSeries.C (C'.frame.X.presheaf.germ ⊤ (genericPoint C'.frame.X)
-          trivial (C'.coordMonomial d)) := by
+          trivial (C'.coordMonomial d)) ∧
+      ∀ z, InDom C.frame.flowDomain i (q z) → InDom C'.frame.flowDomain j z := by
   have hmono (j : Fin C'.frame.chainLength) (hj : ∀ v : T, (v : Patching.Var) ∉ S →
       C'.frame.flow j (C'.frame.X.presheaf.germ ⊤ (genericPoint C'.frame.X) trivial (C'.coord v)) =
         PowerSeries.C (C'.frame.X.presheaf.germ ⊤ (genericPoint C'.frame.X) trivial (C'.coord v))) :
@@ -198,7 +199,7 @@ theorem Restricts.exists_flow_eq_coordMonomial (hq : C'.Restricts C q)
       rw [C.radius_eq, C'.radius_eq], fun x => DFunLike.congr_fun
         (RingHom.eq_of_eqOn_of_field_closure_eq_top C.closure_eq_top
           (f := (C'.frame.flow _).comp κ) (g := (PowerSeries.map κ).comp (C.frame.flow _)) ?_) x,
-      hmono _ fun v _ => C'.flow_coord i v⟩
+      hmono _ fun v _ => C'.flow_coord i v, fun _ _ => by unfold InDom; trivial⟩
     rintro _ (⟨g, rfl⟩ | ⟨u, rfl⟩) <;> simp only [RingHom.comp_apply]
     · rw [hιg, C'.flow_map, C.flow_map, ← RingHom.comp_apply (PowerSeries.map κ),
         ← PowerSeries.map_comp, hι]
@@ -210,7 +211,7 @@ theorem Restricts.exists_flow_eq_coordMonomial (hq : C'.Restricts C q)
       by rw [C.translation_radius, C'.translation_radius], fun x => DFunLike.congr_fun
         (RingHom.eq_of_eqOn_of_field_closure_eq_top C.closure_eq_top
           (f := (C'.frame.flow _).comp κ) (g := (PowerSeries.map κ).comp (C.frame.flow _)) ?_) x,
-      hmono _ fun v hv => ?_⟩
+      hmono _ fun v hv => ?_, fun _ _ => by unfold InDom; trivial⟩
     · rintro _ (⟨g, rfl⟩ | ⟨u, rfl⟩) <;> simp only [RingHom.comp_apply]
       · rw [hιg, C'.translation_map, C.translation_map, PowerSeries.map_C, hιg]
       · rw [hcoord u (h u.2), C'.translation_coord, C.translation_coord, map_add,

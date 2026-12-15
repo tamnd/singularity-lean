@@ -222,7 +222,7 @@ theorem isStable_of_lift {s : A.X.IdealSheafData} (hs : A.IsStable s) {Z : Schem
     rw [LinkPoint.idealNorm_comap, ← coeff_map, ← hθ, hι']
     exact h1
   -- Some bound at `w`.
-  obtain ⟨r, hr⟩ := hN.2 (LinkPoint.comap ρ v).centre g hg f m
+  obtain ⟨r, hr⟩ := hN.2 (LinkPoint.comap ρ v).centre hd g hg f m
   have hw : 0 < (LinkPoint.comap ρ v).seminorm (g ^ (N * m)) := by
     rw [map_pow, (LinkPoint.comap ρ v).seminorm_eq_exp_of_stalkIdeal_eq hg]
     exact pow_pos (Real.exp_pos _) _

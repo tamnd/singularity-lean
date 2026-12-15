@@ -73,7 +73,7 @@ theorem exists_iterCoeff_ball (hC : C.ChainConditions) (z : C.X) (x : C.X.preshe
     obtain ⟨N, hN, hint⟩ := hC.integral (ballIdx Tb.hlen j)
     rw [Tb.radius_ball, eq_comm, Real.exp_eq_one_iff, neg_eq_zero, Nat.cast_eq_zero] at hN
     subst hN
-    obtain ⟨y', hy'⟩ := hint z a ha y m
+    obtain ⟨y', hy'⟩ := hint z (Tb.ball_dom j z) a ha y m
     exact ⟨y', by rw [hy', zero_mul, pow_zero, one_mul]⟩
   exact iterCoeff_induction (P := fun _ h => ∃ y : C.X.presheaf.stalk z, algebraMap _ _ y = h)
     (fun j => C.flow (ballIdx Tb.hlen j)) (fun _ => 0) (fun j h n hh m => hstep j h n hh m) e
