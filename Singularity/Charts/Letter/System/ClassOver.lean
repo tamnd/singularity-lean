@@ -24,6 +24,11 @@ of a point over `k` form a field over `k`: the residue field of the point.
 ## Main results
 
 * `toSubfield_residueFieldOver`: the residue field is the residue field of the point in ring form.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

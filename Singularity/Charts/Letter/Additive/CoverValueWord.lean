@@ -22,6 +22,11 @@ closure of the entries of `β`, which is the set of elements algebraic over `L`.
 * `dim_genericValuesSubgroup`: the generic values subgroup has dimension the frame length.
 * `range_valueWord_eq_genericValuesSubgroup`: the range of `Θ` is the generic values subgroup.
 * `isAlgebraic_of_valueWord_eq_one`: the kernel of `Θ` consists of vectors algebraic over `L`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

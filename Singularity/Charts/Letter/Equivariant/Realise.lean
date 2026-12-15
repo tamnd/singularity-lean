@@ -23,6 +23,11 @@ letters of additive action data realise the moves of the Gauss family.
   parameter by every family is semi-invariant for their Gauss families.
 * `Singularity.Charts.Letter.AdditiveActionData.realisedBy`: the letters of additive action data
   of `Φ` realise the moves of the Gauss family of `Φ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial
