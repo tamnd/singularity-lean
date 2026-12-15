@@ -187,8 +187,9 @@ noncomputable def snocFlow (ρ : ℝ) (hρ : 0 < ρ) (hθ : ∀ g, constantCoeff
     constantCoeff_flow := Fin.lastCases (fun g => by simpa using hθ g) fun i g => by
       simpa using A.constantCoeff_flow i g
     flow_weight := Fin.lastCases (by simpa using hC1) fun i => by simpa using A.flow_weight i
-    flow_boundary := Fin.lastCases (fun z g hg m hm => by simpa using hC3 z g hg m hm)
-      fun i => by simpa using A.flow_boundary i }
+    flow_boundary := OnDomain.of_mem <| Fin.lastCases
+      (fun z _ g hg m hm => by simpa using hC3 z g hg m hm) fun i w hw => by
+        simpa using A.flow_boundary.apply (i := i) (w := w) (inDom_snoc_castSucc.1 hw) }
 
 section Snoc
 
@@ -219,18 +220,19 @@ theorem isStable_snocFlow_iff {ρ : ℝ} (hρ : 0 < ρ) (hθ : ∀ g, constantCo
       coeff m (θ g) ∈ A.weight (ℓ + (m : ℤ) • χ))
     (hC3 : ∀ z, FlowBounded θ ρ A.boundary z) {J : A.X.IdealSheafData} :
     (A.snocFlow θ ρ hρ hθ hC1 hC3).IsStable J ↔ A.IsStable J ∧ ∀ z, FlowBounded θ ρ J z := by
-  refine ⟨fun h => ⟨⟨h.1, h.2.1, fun i z f hf m hm => ?_⟩, fun z f hf m hm => ?_⟩,
-    fun h => ⟨h.1.1, h.1.2.1, Fin.lastCases (fun z f hf m hm => ?_) fun i z f hf m hm => ?_⟩⟩
-  · have := h.2.2 i.castSucc z f hf m hm
+  refine ⟨fun h => ⟨⟨h.1, h.2.1, OnDomain.of_mem fun i z hz f hf m hm => ?_⟩,
+    fun z f hf m hm => ?_⟩, fun h => ⟨h.1.1, h.1.2.1, OnDomain.of_mem <|
+      Fin.lastCases (fun z _ f hf m hm => ?_) fun i z hz f hf m hm => ?_⟩⟩
+  · have := h.2.2.apply (i := i.castSucc) (w := z) (inDom_snoc_castSucc.2 hz) f hf m hm
     rw [snocFlow_flow_castSucc, snocFlow_radius_castSucc] at this
     exact this
-  · have := h.2.2 (Fin.last _) z f hf m hm
+  · have := h.2.2.apply (i := Fin.last _) (w := z) inDom_snoc_last f hf m hm
     rw [snocFlow_flow_last, snocFlow_radius_last] at this
     exact this
   · rw [snocFlow_flow_last, snocFlow_radius_last]
     exact h.2 z f hf m hm
   · rw [snocFlow_flow_castSucc, snocFlow_radius_castSucc]
-    exact h.1.2.2 i z f hf m hm
+    exact h.1.2.2.apply (i := i) (w := z) (inDom_snoc_castSucc.1 hz) f hf m hm
 
 /-- After Definition 11.4.3: if `(θ, Λ)` satisfies (C2) at every point of the link and `0 < ρ ≤ Λ`, then a stable ideal `J` of `A` is stable for the chain with `(θ, ρ)` appended if and only if `ρ ≤ ρ_J(z)` for every `z`. -/
 theorem isStable_snocFlow_iff_le_criticalRadius {Λ : ℝ} (hΛ : 0 < Λ) {ρ : ℝ} (hρ : 0 < ρ)
