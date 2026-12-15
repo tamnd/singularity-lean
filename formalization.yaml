@@ -7760,6 +7760,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (iv), Taylor maps compose along a displacement). Let u be an orthonormal p-basis of K'' and of a closed intermediate field H of a spherically complete field P. For points b of H and y of P in the open unit polydisc, the Taylor map of x in K'' has at y + T_H(b)(y) the value at y of T_H applied to the value of the Taylor map of x at b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.adjoin_fibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v), the field of a fibre point). Let b be a point of the open unit polydisc on the fibre through 0 of the base map beta of level data whose Jacobian has constant absolute value. Then the field K''(b) is finite, separable and closed over K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.algHom_eq_of_close_fibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v), rigidity on a fibre point). If every nonzero point of the fibre of beta through 0 has a coordinate of absolute value at least rho, then two embeddings of K''(b) over K'' that are rho-close on b agree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.isOrthonormalPBasis_adjoin_fibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (item (v), the p-basis of a fibre point field). If the largest coordinate b_m0 of b is nonzero and bounds every nonzero point of the fibre of beta through 0 from below, then the p-basis u of K'' is an orthonormal p-basis of K''(b). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.exists_isModelField
       kind: theorem
       status: proved
