@@ -1331,6 +1331,70 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F20: in no variables the constant expansion h to eta(h) is a polydisc hull of every subfield over every subfield.'
+    - name: Singularity.Polydisc.IsUnitRestricted.tendsToZero_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: the coefficients of a series restricted on the closed unit polydisc tend to 0.'
+    - name: Singularity.Polydisc.TendsToZero.coeff_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: coefficients tending to 0 still tend to 0 after an isometric embedding of the field.'
+    - name: Singularity.Polydisc.TendsToZero.exists_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: a family tending to 0 is bounded by a positive constant.'
+    - name: Singularity.Polydisc.TendsToZero.exists_lt_forall_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: a family tending to 0 whose terms off one index are below c > 0 is bounded off that index by a single c'' < c.'
+    - name: Singularity.Polydisc.TendsToZero.terms_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: at a point of the closed unit polydisc the terms a_u z^u of a series whose coefficients tend to 0 tend to 0.'
+    - name: Singularity.Polydisc.exists_hasValueAt_of_tendsToZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: over a spherically complete field a series whose coefficients tend to 0 has a value at every point of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.HasValueAt.mul_of_tendsToZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: for series whose coefficients tend to 0, the value of a product at a point of the closed unit polydisc of a spherically complete field is the product of the values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.IsStrictExpansion
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: a strict expansion of eta: every ex(h) is restricted on the closed unit polydisc, its constant term is eta(h), and for h nonzero every other coefficient is smaller than |eta(h)|.'
+    - name: Singularity.Hull.PolydiscHull.isStrictExpansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: the expansion of a polydisc hull is strict.'
+    - name: Singularity.Hull.IsStrictExpansion.tendsToZero_coeff_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: the coefficients of the image of ex(h) in a big extension tend to 0.'
+    - name: Singularity.Hull.IsStrictExpansion.hasValueAt_valueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: the image of ex(h) in a big extension has a value at every point of the closed unit polydisc.'
+    - name: Singularity.Hull.IsStrictExpansion.valueHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: the evaluation h to ex(h)(z) at a point z of the closed unit polydisc of a big extension, a k-algebra map.'
+    - name: Singularity.Hull.IsStrictExpansion.hasValueAt_valueHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: ex(h) has the value valueHom(h) at z.'
+    - name: Singularity.Hull.IsStrictExpansion.valuation_valueHom_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: for h nonzero the value ex(h)(z) at a point of the closed unit polydisc is within less than |eta(h)| of eta(h). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.IsStrictExpansion.exists_algEquiv_hasValueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: for a strict expansion over a field of characteristic p and a point z of the closed unit polydisc of a big extension, there is a k-automorphism g, trivial on the graded ring, with ex(h)(z) = g(eta(h)) for every h. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hull.PolydiscHull.exists_algEquiv_hasValueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20b: the values of a polydisc hull at a point of the closed unit polydisc of a big extension are g(eta(h)) for a k-automorphism g trivial on the graded ring: the first two parts of the field exists_equiv, from the strictness of the expansion and the extension theorem for large valued fields. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Model.ExistsHullOfModel
       kind: definition
       status: proved
