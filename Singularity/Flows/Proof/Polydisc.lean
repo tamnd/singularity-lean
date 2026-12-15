@@ -10,6 +10,7 @@ import Singularity.Flows.Proof.Polydisc.IntegralInjective
 import Singularity.Flows.Proof.Polydisc.IntegralInverse
 import Singularity.Flows.Proof.Polydisc.Inverse
 import Singularity.Flows.Proof.Polydisc.LineInverse
+import Singularity.Flows.Proof.Polydisc.NormSeries
 import Singularity.Flows.Proof.Polydisc.Reduction
 import Singularity.Flows.Proof.Polydisc.RescaleUnique
 import Singularity.Flows.Proof.Polydisc.SeparableZero
@@ -52,4 +53,7 @@ separable closed extension, in `Polydisc/SeparableZero.lean`, and such a family 
 many zeros on each closed polydisc of radius less than `1`, in `Polydisc/ZeroFinite.lean` (item F23).
 A finite group acting by unit polydisc automorphisms in characteristic `p`, faithfully and with
 every displacement below `1`, is a `p`-group, by `Polydisc/ContractionOrder.lean` (item F25).
+Over an ultrametric normed field, the sup norm `sup_t ‖a_t‖`, the weighted sup norm
+`sup_t ‖a_t‖ r^|t|` and the rings of bounded and of restricted series, as the cases of the Gauss norm
+with the norm of the field and constant radii, are in `Polydisc/NormSeries.lean`.
 -/
