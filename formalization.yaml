@@ -118522,6 +118522,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (marked C flat, MarkedFlat-1). The base case (I_0) and the marked push step give (I_c) for every c. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.IsFlatDatum.isDatum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, corank 0 base). A datum of C flat whose translations are coordinate translations of regular local charts is a datum of Statement C. A proof-side lemma for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.markedFlatUpToCorank_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (marked C flat, corank 0 base). The marked base case (I_0) over a perfect field, for flows that fix the ground field: the datum with only its marked translations is a datum of Statement C, its configuration has a conclusion in corank 0, and the unmarked translations are added back at tiny radius. A proof-side strengthening of C flat for the corank induction; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Datum.IsTightFlatDatum
       kind: definition
       status: proved
