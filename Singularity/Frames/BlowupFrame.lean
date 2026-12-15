@@ -68,10 +68,11 @@ namespace LinkFrame
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
 
-/-- Let the flow `θ_i` be integral of level `N`, let `ρ : Z ⟶ X` and `z ∈ Z` with `π_{ρ z} = (g)`, and let `θ^Z` extend `θ_i` along `ι : K(X) → K(Z)`, compatible with the stalk map at `z`, with constant term the identity. Then `G^(N m) θ^Z_m(G)` lies in `(G)` for the image `G` of `g` and every `m`. The boundary is stable, so for `m ≥ 1` the function `g^(N m) θ_{i,m}(g)` is integral over `(g)`, hence lies in `(g)` since `𝒪_{X,ρ z}` is normal. -/
+/-- Let the flow `θ_i` be integral of level `N`, let `ρ : Z ⟶ X` and `z ∈ Z` with `θ_i` read at `ρ z` and `π_{ρ z} = (g)`, and let `θ^Z` extend `θ_i` along `ι : K(X) → K(Z)`, compatible with the stalk map at `z`, with constant term the identity. Then `G^(N m) θ^Z_m(G)` lies in `(G)` for the image `G` of `g` and every `m`. The boundary is stable, so for `m ≥ 1` the function `g^(N m) θ_{i,m}(g)` is integral over `(g)`, hence lies in `(g)` since `𝒪_{X,ρ z}` is normal. -/
 theorem IsIntegralFlow.exists_mem_span_coeff_lift_boundary {Z : Scheme.{u}} [IsIntegral Z]
     {i : Fin A.chainLength} {N : ℕ} (hN : A.IsIntegralFlow i N) {ρ : Z ⟶ A.X} {z : Z}
-    {g : A.X.presheaf.stalk (ρ z)} (hg : stalkIdeal A.boundary (ρ z) = Ideal.span {g})
+    (hz : ρ z ∈ A.Dom i) {g : A.X.presheaf.stalk (ρ z)}
+    (hg : stalkIdeal A.boundary (ρ z) = Ideal.span {g})
     (ι : A.X.functionField →+* Z.functionField)
     (hι : ∀ f, ι (algebraMap _ _ f) = algebraMap _ Z.functionField ((ρ.stalkMap z).hom f))
     (θ : Z.functionField →+* PowerSeries Z.functionField)
@@ -88,8 +89,8 @@ theorem IsIntegralFlow.exists_mem_span_coeff_lift_boundary {Z : Scheme.{u}} [IsI
     obtain ⟨a, ha, hag⟩ := A.boundary_invertible (ρ z)
     rw [hg, Ideal.span_singleton_eq_bot.2 rfl] at hag
     exact nonZeroDivisors.ne_zero ha (Ideal.span_singleton_eq_bot.1 hag.symm)
-  obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff A.isStable_boundary
-    (mem_dom_iff.2 trivial) hg (hg ▸ Ideal.mem_span_singleton_self g) hm
+  obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff A.isStable_boundary hz hg
+    (hg ▸ Ideal.mem_span_singleton_self g) hm
   have hmem := Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hyi
   rw [hg, Algebra.integralClosurePow_span_singleton hg0, pow_one] at hmem
   obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton'.1 hmem
@@ -161,10 +162,10 @@ theorem blowup_boundary_invertible (hJ : A.IsStable J) (hf : IsNormalizedBlowup 
   rw [h0, map_zero, map_eq_zero_iff _ (blowupFieldEquiv hJ hf).injective] at h1
   exact (map_eq_zero_iff _ (IsFractionRing.injective _ A.X.functionField)).1 h1
 
-/-- Condition (C3) for the chain carried to the normalized blowup along a stable ideal, at the same radii, if every flow of `A` is integral. -/
+/-- Condition (C3) for the chain carried to the normalized blowup along a stable ideal, at the same radii, if every flow of `A` is integral, at the points over the domain of `θ_i`. -/
 theorem blowup_flow_boundary (hint : ∀ i, ∃ N, A.IsIntegralFlow i N) (hJ : A.IsStable J)
     (hf : IsNormalizedBlowup f J) (i : Fin A.chainLength) (w : LinkPoint Y (A.boundary.comap f))
-    (G) (hG : G ∈ stalkIdeal (A.boundary.comap f) w.centre) (m : ℕ) :
+    (hw : f w.centre ∈ A.Dom i) (G) (hG : G ∈ stalkIdeal (A.boundary.comap f) w.centre) (m : ℕ) :
     w.NormLE (coeff m (liftSeries (blowupFieldEquiv hJ hf) (A.flow i) (algebraMap _ _ G)))
       (w.idealNorm (A.boundary.comap f) / A.radius i ^ m) := by
   obtain ⟨N, hN⟩ := hint i
@@ -185,11 +186,10 @@ theorem blowup_flow_boundary (hint : ∀ i, ∃ N, A.IsIntegralFlow i N) (hJ : A
       algebraMap _ Y.functionField y =
         coeff j (rescale c (θ (algebraMap _ _ ((f.stalkMap w.centre).hom a)))) := by
     intro j
-    obtain ⟨y, hy, hyeq⟩ := hN.exists_mem_span_coeff_lift_boundary ha _ hι θ hθ hθ0 j
+    obtain ⟨y, hy, hyeq⟩ := hN.exists_mem_span_coeff_lift_boundary hw ha _ hι θ hθ hθ0 j
     exact ⟨y, hy, by rw [hyeq, coeff_rescale, pow_mul]⟩
   have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
-  have hQ := hN.flow_lift (.of_field A.toBase) hJ hf w.centre (mem_dom_iff.2 trivial) ha _ hι θ hθ
-    hθ0 u
+  have hQ := hN.flow_lift (.of_field A.toBase) hJ hf w.centre hw ha _ hι θ hθ hθ0 u
   obtain ⟨y, hy, hyeq⟩ := exists_mem_coeff_mul_of_mem_ideal _ hP hQ m
   have hprod : rescale c (θ (algebraMap _ _ (u * (f.stalkMap w.centre).hom a))) =
       rescale c (θ (algebraMap _ _ ((f.stalkMap w.centre).hom a))) *
@@ -254,7 +254,8 @@ noncomputable def blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegralFlow i N) (hJ 
     change _ = coeff m (liftSeries (blowupFieldEquiv hJ hf) (A.flow i) (blowupFieldEquiv hJ hf g))
     rw [liftSeries_apply, coeff_map]
     rfl
-  flow_boundary i w G hG m _ := blowup_flow_boundary hint hJ hf i w G hG m
+  flow_boundary := OnDomain.of_mem fun i w hw G hG m _ =>
+    blowup_flow_boundary hint hJ hf i w (mem_dom_iff.2 ((inDom_preimage rfl).1 hw)) G hG m
 
 end LinkFrame
 
