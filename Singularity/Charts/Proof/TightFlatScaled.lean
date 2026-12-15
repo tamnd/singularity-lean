@@ -9,7 +9,7 @@ import Singularity.Charts.Proof.TinyRadiusPrep
 /-!
 # Tight `C♭`: integral scaled coefficients at a pin
 
-Let `C` be a chart with ring `R`, `a` a tuple with `(C, a)` pole divisible (`Charts.IsPoleDivisible`), and `Φ` an isometric automorphism of `Ω` stable at `C`. Let `α : L → L⟦X⟧` be a ring map with constant coefficient the identity, `v ∈ R`, and `P ⊆ L` a set on which `Φ` is an axis family of `α` at the parameter `v a_{i₀}` (`Charts.IsAxisFamily`): for `f ∈ P`, `Φ(f) = Σ_e coeff_e α(f) (v a_{i₀})^e`. Suppose the coefficients `coeff_e α(f)` lie in `R` for `f ∈ P`, every tail of these sums divided by the matching power of `v` lies in `H(C, a)`, and every `f ∈ R` has a monomial denominator in `P`: a monomial `μ ∈ P` of `C` with `f μ ∈ P`. Then `v^e coeff_e α(f) ∈ R` for every `f ∈ R`, and `v^e coeff_e α(z_i) / z_i ∈ R` for every monomial coordinate `z_i`. These are clauses (3b) of a flat solution at a pin of the tight descent.
+Let `C` be a chart with ring `R`, `a` a tuple with `(C, a)` pole divisible (`Charts.IsPoleDivisible`), and `Φ` an isometric automorphism of `Ω` stable at `C`. Let `α : L → L⟦X⟧` be a ring map with constant coefficient the identity, `v ∈ R` with `|v| < 1`, and `P ⊆ L` a set on which `Φ` is an axis family of `α` at the parameter `v a_{i₀}` (`Charts.IsAxisFamily`): for `f ∈ P`, `Φ(f) = Σ_e coeff_e α(f) (v a_{i₀})^e`. Suppose the coefficients `coeff_e α(f)` lie in `R` for `f ∈ P`, every tail of these sums divided by the matching power of `v` lies in `H(C, a)`, and every `f ∈ R` has a monomial denominator in `P`: a monomial `μ ∈ P` of `C` with `f μ ∈ P`. Then `v^e coeff_e α(f) ∈ R` for every `f ∈ R`, and `v^e coeff_e α(z_i) / z_i ∈ R` for every monomial coordinate `z_i`. These are clauses (3b) of a flat solution at a pin of the tight descent.
 
 The proof applies pole divisibility to the sums `Φ(μ)` and `Φ(f μ)` over the denominator `μ`, and to `Φ(z_i μ)` over `z_i μ`. The needed quotients lie in `H(C, a)`: `Φ(μ) / μ` is a product of `Φ(e) / e` for a unit `e` of `R` and of powers of `Φ(z_i) / z_i`, which lie in `H(C, a)` by stability and have inverses there since `Φ` is isometric. The subgroup of rescaled units then removes the denominators.
 
@@ -71,15 +71,17 @@ theorem map_div_mem_chartHensel_of_isMonomial (hz : ∀ i, C.z i ≠ 0) (hΦ : I
 
 /-- **Clauses (3b) at a pin, from pole divisibility.** Let `(C, a)` be pole divisible, `Φ` isometric
 and stable at `C`, and `α : L → L⟦X⟧` a ring map with constant coefficient the identity, with
-`R ⊆ L` and `v ∈ R`. Let `P ⊆ L` be a set on which `Φ` is an axis family of `α` at `v a_{i₀}`,
-with coefficients in `R`, with every tail `(Φ(f) - Σ_{e < E} coeff_e α(f) (v a_{i₀})^e) / v^E` in
-`H(C, a)`, and such that every `f ∈ R` has a monomial `μ ∈ P` of `C` with `f μ ∈ P`. Then
-`v^e coeff_e α(f) ∈ R` for `f ∈ R`, and `v^e coeff_e α(z_i) / z_i ∈ R`. -/
+`R ⊆ L` and `v ∈ R` with `|v| < 1`. Let `P ⊆ L` be a set on which `Φ` is an axis family of `α` at
+`v a_{i₀}`, with coefficients in `R`, with every tail
+`(Φ(f) - Σ_{e < E} coeff_e α(f) (v a_{i₀})^e) / v^E` in `H(C, a)`, and such that every `f ∈ R` has
+a monomial `μ ∈ P` of `C` with `f μ ∈ P`. Then `v^e coeff_e α(f) ∈ R` for `f ∈ R`, and
+`v^e coeff_e α(z_i) / z_i ∈ R`. -/
 theorem scaled_mem_ring_of_isPoleDivisible (hz : ∀ i, C.z i ≠ 0) (hzR : ∀ i, C.z i ∈ C.ring)
     (hPD : IsPoleDivisible C a) (hΦ : IsStableAt C a Φ) (hΦi : IsIsometric Φ)
     {L : IntermediateField k Ω} {α : L →+* PowerSeries L}
     (hα0 : ∀ f : L, PowerSeries.constantCoeff (α f) = f) (hRL : ∀ f ∈ C.ring, f ∈ L) {v : Ω}
-    (hv : v ∈ C.ring) {i₀ : Fin N} {P : Set Ω} (hPL : P ⊆ L) (hax : IsAxisFamily L α P v a i₀ Φ)
+    (hv : v ∈ C.ring) (hv1 : absVal v < 1) {i₀ : Fin N} {P : Set Ω} (hPL : P ⊆ L)
+    (hax : IsAxisFamily L α P v a i₀ Φ)
     (hcoef : ∀ f ∈ P, ∀ e, seriesCoeff L α e f ∈ C.ring)
     (htail : ∀ f ∈ P, ∀ E : ℕ,
       (Φ f - ∑ e ∈ Finset.range E, seriesCoeff L α e f * (v * a i₀) ^ e) / v ^ E ∈
@@ -98,7 +100,7 @@ theorem scaled_mem_ring_of_isPoleDivisible (hz : ∀ i, C.z i ≠ 0) (hzR : ∀ 
     obtain ⟨hs, hΦx⟩ := hax.1 x hx
     have hs' : IsSmall fun e => seriesCoeff L α e x * (v * a i₀) ^ e := hs
     have hΦx' : Φ x = hs'.family.hsum := hΦx
-    refine hPD i₀ hv (hcoef x hx) hs' hμ (fun E => ?_) ?_
+    refine hPD i₀ hv hv1 (hcoef x hx) hs' hμ (fun E => ?_) ?_
     · rw [← hΦx']
       exact htail x hx E
     · rw [← hΦx']

@@ -121970,7 +121970,7 @@ status:
     - name: Singularity.Charts.IsPoleDivisible
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4b-5). Pole divisibility of a chart and a tuple: for v and coefficients d_e in the ring R of C with a small sum s of the terms d_e (v a_i)^e, and a monomial mu of C, if each tail of s over the matching power of v and the quotient s / mu lie in H(C, a), then each v^e d_e / mu lies in R. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4b-5). Pole divisibility of a chart and a tuple: for v in the ring R of C with |v| < 1 and coefficients d_e in R with a small sum s of the terms d_e (v a_i)^e, and a monomial mu of C, if each tail of s over the matching power of v and the quotient s / mu lie in H(C, a), then each v^e d_e / mu lies in R. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.pow_mul_div_one_mem_ring
       kind: theorem
       status: proved
@@ -121994,7 +121994,7 @@ status:
     - name: Singularity.Charts.scaled_mem_ring_of_isPoleDivisible
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4b-5). Clauses (3b) at a pin of the tight descent: under pole divisibility, for an isometric stable automorphism that is an axis family of a ring map alpha on a set P with coefficients in R, tails in H(C, a) and monomial denominators in P, the scaled coefficients v^e coeff_e alpha(f) lie in R for f in R, and v^e coeff_e alpha(z_i) / z_i lies in R. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (tight C flat, item RT-4b-5). Clauses (3b) at a pin of the tight descent: under pole divisibility, for v in R with |v| < 1 and an isometric stable automorphism that is an axis family of a ring map alpha on a set P with coefficients in R, tails in H(C, a) and monomial denominators in P, the scaled coefficients v^e coeff_e alpha(f) lie in R for f in R, and v^e coeff_e alpha(z_i) / z_i lies in R. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsLocalContraction
       kind: definition
       status: proved
