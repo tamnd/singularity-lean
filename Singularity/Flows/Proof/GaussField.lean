@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Flows.Proof.GaussField.AlmostBasis
 import Singularity.Flows.Proof.GaussField.PowerSums
 import Singularity.Flows.Proof.GaussField.Reexpand
+import Singularity.Flows.Proof.GaussField.Weighted
 
 /-!
 # Fields of bounded series in the proof of Statement F
@@ -15,5 +16,6 @@ In characteristic `p`, a bounded series is a sum `∑_I ∑_J u^I T^J f_{I,J}^p`
 monomials `u^K` gives coefficients `C_{I,K}^p` whose matrix can be inverted without losing norm
 when `‖β_s‖ ≤ 1` (`GaussField/Reexpand.lean`). A ring map from the bounded series with norm the weighted sup norm
 `|f|_r` sends the shifted variables `a_s + X_s` to an almost orthonormal `p`-basis
-(`GaussField/AlmostBasis.lean`).
+(`GaussField/AlmostBasis.lean`). Over an algebraically closed field such a map into a normed field exists, and the
+constant of the `p`-basis is `r^(-n p)` (`GaussField/Weighted.lean`).
 -/
