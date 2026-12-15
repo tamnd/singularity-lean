@@ -80,14 +80,18 @@ theorem map_foldr_eq_prod_apply {X : Type*} {e : ℕ} (hE : ExtendsEquivariantly
   induction l with
   | nil => rfl
   | cons j l ih =>
-    rw [List.foldr_cons, hφ, List.map_cons, List.prod_cons, Subgroup.coe_mul,
-      Equiv.Perm.mul_apply]
-    generalize (((l.map fun j => h y₀ (β (S.grade y₀) j) (t j)).prod :
-      S.finiteRankSupportSubgroup y₀) : Equiv.Perm (S.Fiber y₀)) ⟨π x, hx⟩ = p at ih
-    obtain ⟨c, hc⟩ := p
-    subst ih
-    rw [show β (S.grade (π (l.foldr φ x))) j = β (S.grade y₀) j by rw [hc]]
-    exact hE.apply_eq_of_grade_eq hc.symm (hβ y₀ j) (t j) _ hc rfl
+    set P : S.Fiber y₀ := (((l.map fun j => h y₀ (β (S.grade y₀) j) (t j)).prod :
+      S.finiteRankSupportSubgroup y₀) : Equiv.Perm (S.Fiber y₀)) ⟨π x, hx⟩
+    have hz : S.grade (π (l.foldr φ x)) = S.grade y₀ := by rw [ih]; exact P.2
+    have hPz : (⟨π (l.foldr φ x), hz⟩ : S.Fiber y₀) = P := Subtype.ext ih
+    have hβz : β (S.grade (π (l.foldr φ x))) j = β (S.grade y₀) j := by rw [hz]
+    calc π ((j :: l).foldr φ x)
+        = ((h (π (l.foldr φ x)) (β (S.grade y₀) j) (t j) :
+            Equiv.Perm (S.Fiber (π (l.foldr φ x)))) ⟨π (l.foldr φ x), rfl⟩).1 := by
+          rw [List.foldr_cons, hφ, hβz]
+      _ = ((h y₀ (β (S.grade y₀) j) (t j) : Equiv.Perm (S.Fiber y₀)) P).1 := by
+          rw [← hPz]; exact hE.apply_eq_of_grade_eq hz.symm (hβ y₀ j) (t j) _ hz rfl
+      _ = _ := rfl
 
 /-- **The fold along all indices is the flow.** If `Θ t` acts on every fibre as the value word of
 `h` with exponents `1`, parameters `β _` and `t`, then folding the one-step actions along
