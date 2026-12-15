@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Polydisc.AlgHomExt
+import Singularity.Flows.Proof.Polydisc.CoeffBound
 import Singularity.Flows.Proof.Polydisc.ContractionOrder
 import Singularity.Flows.Proof.Polydisc.DeckRigidity
 import Singularity.Flows.Proof.Polydisc.Eval
@@ -60,4 +61,6 @@ with the norm of the field and constant radii, are in `Polydisc/NormSeries.lean`
 Over an ultrametric normed field, valued sums for the norm valuation are sums, so the values and
 compositions of the level files are `tsum`s, and bounded series are evaluated on the open unit
 polydisc, in `Polydisc/NormEval.lean`.
+The coefficient bounds `‖a_u‖ ≤ C ρ^(n - |u|)` with their sums, products and powers, and the
+vanishing of a series with such a bound for every `n` when `ρ < 1`, are in `Polydisc/CoeffBound.lean`.
 -/
