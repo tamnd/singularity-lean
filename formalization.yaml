@@ -132552,3 +132552,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: psi maps an element outside the vertex ideal to a unit of R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.height_vertexIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: for a toric monoid Q in Z^r the vertex ideal has height r, by IsToricMonoid.height_eq_of_isMaximal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.isNoetherianRing_addMonoidAlgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: the monoid algebra k[Q] of a toric monoid is Noetherian. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.exists_finset_mem_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: the vertex ideal is minimal over the span of r elements of k[Q]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.radical_span_image_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: if the vertex ideal is minimal over the span of a finite set s, the images of s under psi span an ideal with the same radical as I_Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.ringKrullDim_le_quotient_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: for a Noetherian local ring R, dim R is at most dim R/I_Q + r, by the Krull bound ringKrullDim_le_ringKrullDim_quotient_add_card. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.ringKrullDim_quotient_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: if the maximal ideal of the Noetherian local ring R is I_Q + (y_1, ..., y_c), then dim R/I_Q is at most c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Bridge.VertexDimension.ringKrullDim_quotient_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item A1, bridge item B6b step ii, the dimension fields of a log chart from log coordinates: if the maximal ideal of the Noetherian local ring R is I_Q + (y_1, ..., y_c) and dim R = c + r, then dim R/I_Q = c, the field LogChart.ringKrullDim_quotient for a chart built from log coordinates. Axioms: propext, Classical.choice, Quot.sound.'
