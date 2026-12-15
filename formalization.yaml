@@ -112986,6 +112986,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). Volume 10, Section 21.3: the transport of a conclusion of a configuration along an isometric automorphism that fixes K(a)^h, when the class G is stable under the conjugation, is again a conclusion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.groundFixingFlows_conj
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14, G2). Volume 10, Section 21.3: the class of isometric flows that fix k is stable under g to j g j^-1 for an isometric automorphism j of Omega that fixes k. A proof-side lemma for the descent; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.Conclusion.IsConclusion.exists_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14, G2). Volume 10, Section 21.3: ball lifting of a conclusion. In the model over a field of characteristic p, with kappa algebraically closed of transcendence degree over k above aleph0 and #k, a conclusion of a configuration for the flows that fix k is replaced by a conclusion whose variables are Gauss over any M containing K(a) with trdeg of M at most aleph0. A proof-side lemma for the descent; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.exists_absVal_eval_sub_lt
       kind: theorem
       status: proved
