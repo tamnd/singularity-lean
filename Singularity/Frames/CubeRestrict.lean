@@ -384,7 +384,8 @@ theorem Restricts.isStable (hq : C'.Restricts C q)
     (hJ' : ∀ z, stalkIdeal J' z = pullbackIdealAt q J z) (hJ : C.frame.IsStable J) :
     C'.frame.IsStable J' := by
   obtain ⟨-, -, -, κ, hκ⟩ := id hq
-  refine ⟨hq.isInvariant hJ' hJ.1, hq.support_subset hJ' hJ.2.1, fun j u f hf m _ => ?_⟩
+  refine ⟨hq.isInvariant hJ' hJ.1, hq.support_subset hJ' hJ.2.1,
+    OnDomain.of_mem fun j u hu f hf m _ => ?_⟩
   have hc : ∀ m : ℕ, 0 ≤ u.idealNorm J' / C'.frame.radius j ^ m := fun m =>
     div_nonneg (u.idealNorm_nonneg _) (pow_nonneg (C'.frame.radius_pos j).le _)
   rw [hJ', pullbackIdealAt, Ideal.map] at hf
@@ -396,9 +397,10 @@ theorem Restricts.isStable (hq : C'.Restricts C q)
     have hg' : algebraMap _ C'.frame.X.functionField ((q.stalkMap u.centre).hom g) =
         κ (algebraMap _ _ g) := (DFunLike.congr_fun (hκ u.centre) g).symm
     rw [hg']
-    rcases hq.flow_cases hκ j with ⟨j', hr, hj'⟩ | ⟨-, hj⟩
+    rcases hq.inDom hκ j with ⟨j', hr, hj', hdom⟩ | ⟨-, hj⟩
     · rw [hj', PowerSeries.coeff_map, idealNorm_restrictLink hq u hJ', ← hr]
-      exact BethPoint.NormLE.comap (hκ u.centre) (hJ.normLE_coeff j' (restrictLink hq u) hg m)
+      exact BethPoint.NormLE.comap (hκ u.centre)
+        (hJ.normLE_coeff j' (restrictLink hq u) ((hdom u.centre).1 hu) hg m)
     · rw [hj, PowerSeries.coeff_C]
       split_ifs with hm
       · rw [hm, pow_zero, div_one, ← hg']
@@ -408,7 +410,7 @@ theorem Restricts.isStable (hq : C'.Restricts C q)
   · intro a x _ hx m
     rw [smul_eq_mul, map_mul, map_mul, PowerSeries.coeff_mul]
     refine BethPoint.NormLE.sum (hc m) fun p hp => ?_
-    convert (C'.frame.isStable_top.normLE_coeff j u (f := a) (by rw [stalkIdeal_top]; trivial)
+    convert (C'.frame.isStable_top.normLE_coeff j u hu (f := a) (by rw [stalkIdeal_top]; trivial)
       p.1).mul (hx p.2) using 1
     rw [BethPoint.idealNorm_top, ← Finset.mem_antidiagonal.1 hp, pow_add]
     ring
