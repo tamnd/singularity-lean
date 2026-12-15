@@ -132404,3 +132404,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B4: for a stable ideal I of a link frame, if I controls J at every valuative point of a set N of the link and those points are dense in N, then I controls J at every point of N, since the visible set is closed. The density is a hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.cubeRadiiSet
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8 (P4 at valuative points): the log radii on all patching variables whose cube coordinates lie in a set Q of log radii of the first i cube variables.'
+    - name: Singularity.LinkFrame.CubeFrame.IsCubeConclusion.chartsOverBox
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8 (P4 at valuative points): the cube conclusion (Definition 14.4) for the cube frame of [i] and the log radii with cube coordinates in Q gives the charts of clause (R2) over every box, on the cube frame for [i] and U of Definition 11.1.7. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.chartsOverBoxesAtDepth_of_isCubeConclusion
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8 (P4 at valuative points): clause (R2) at a point of the link at depth i, if the data of (R2) at depth i with its hypotheses always have a cube conclusion. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.chartsOverBoxesAt_of_isCubeConclusion
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8 (P4 at valuative points): clause (R2) at a point of the link from cube conclusions at every depth i at least 1; depth 0 holds at every point. Axioms: propext, Classical.choice, Quot.sound.'
