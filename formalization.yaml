@@ -110178,6 +110178,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item RT-2 of route Θ). With w = (x, a), the flow at the boundary is a generic flow over (L(x), a) for every class G holding the identity and closed under composing with isometric automorphisms fixing k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.isAffineModelIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). For a polynomial model L = k(t, θ) of a formal flow, the algebra k[t, θ] is an affine model of L: finitely generated, inside L with fraction field L, and its local ring lies in the unit ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.exists_axisFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The flow at the boundary of a polynomial model: for F a formal flow of L with a polynomial model, norm-nonincreasing at ρ_l ≤ cap, and (z, a) a finite Gauss tuple over L of radii (ρ, 1) with ρ > 0, some isometric automorphism Φ of Ω fixing k is a generic flow and has a group law over (L(z), a), fixes z, is the realization of F at z_l a_{i₀} at every element of L whose coefficients lie in the unit ball, and is an axis family of F on every subset of L with that bound. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.prod_single_add_single_pow_eq
       kind: theorem
       status: proved
