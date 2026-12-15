@@ -617,6 +617,8 @@ import Singularity.Frames.MaxGauss
 import Singularity.Frames.MaxGaussKernel
 import Singularity.Frames.VisibleClosed
 import Singularity.Frames.MaxGaussFlow
+import Singularity.Frames.ClosureBadIdeal
+import Singularity.Frames.ClosureBadInvariant
 import Singularity.Frames.GaussEmbedding
 import Singularity.Frames.GaussIntegralModel
 import Singularity.Frames.GaussDatum
@@ -679,6 +681,8 @@ import Singularity.Frames.CubeDegreeIdeal
 import Singularity.Frames.CubePolyannulus
 import Singularity.Frames.CubeRelabel
 import Singularity.Frames.CodimWitnessMap
+import Singularity.Frames.CodimWitnessMapSub
+import Singularity.Frames.CodimWitnessMapSubExpansion
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.TriangularResidue
 import Singularity.Frames.BallTubeUnit
@@ -702,6 +706,7 @@ import Singularity.Frames.BadLocus
 import Singularity.Frames.BadLocusInvariant
 import Singularity.Frames.BadLocusStable
 import Singularity.Frames.PartialPrincipalization
+import Singularity.Frames.ClosureLogResolution
 import Singularity.Frames.StableCentre
 import Singularity.Frames.StableCentreKept
 import Singularity.Frames.CodimWitnessIntegral

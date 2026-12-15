@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.Proof.SnocIndependent
 import Singularity.Charts.Proof.ThetaPushHasLM
 
 /-!
@@ -77,7 +78,8 @@ theorem later_lm (hP : P.IsPushCore) (h : HasLMAtAllEmbeddings D.K₀) :
 
 /-- **(H2) for `X′`.** `T′ = (Q(T), u)` is algebraically independent over `K₀′`. The tuple `Q(T)`
 is algebraically independent over `Q(K₀)` by transport along `Q`, and `u` is Gauss of positive
-radius over `Q(K)(a′)`, which contains `Q(K₀)` and `Q(T)`. -/
+radius over `Q(K)(a′)`, which contains `Q(K₀)` and `Q(T)`, so
+`Charts.algebraicIndependent_snoc_of_transcendental` adds `u`. -/
 theorem later_algebraicIndependent (hP : P.IsPushCore) (h : AlgebraicIndependent D.K₀ D.T) :
     AlgebraicIndependent P.later.K₀ P.later.T := by
   set E := adjoinTuple D.field D.a
@@ -105,38 +107,16 @@ theorem later_algebraicIndependent (hP : P.IsPushCore) (h : AlgebraicIndependent
       rw [MvPolynomial.eval₂_comp_left, map_zero, hι] at hv
       exact hv
     rw [h q h4, map_zero]
-  set M := adjoinTuple (IntermediateField.adjoin k (P.Qf '' D.field)) P.later.a
   have hK : P.later.K₀ ≤ IntermediateField.adjoin k (P.Qf '' D.field) :=
     IntermediateField.adjoin.mono k _ _ (Set.image_mono (le_adjoinTuple D.K₀ D.T))
-  have hM : ∀ x ∈ Algebra.adjoin P.later.K₀ (Set.range fun i => P.Qf (D.T i)), x ∈ M := by
-    intro x hx
-    induction hx using Algebra.adjoin_induction with
-    | mem x hx =>
-      obtain ⟨i, rfl⟩ := hx
-      exact le_adjoinTuple _ _ (IntermediateField.subset_adjoin k _
-        ⟨D.T i, mem_adjoinTuple D.K₀ D.T i, rfl⟩)
-    | algebraMap c => exact le_adjoinTuple _ _ (hK c.2)
-    | add x y _ _ hx hy => exact add_mem hx hy
-    | mul x y _ _ hx hy => exact mul_mem hx hy
-  have hu : Transcendental M P.u :=
+  have hu : Transcendental (adjoinTuple (IntermediateField.adjoin k (P.Qf '' D.field)) P.later.a)
+      P.u :=
     (hP.gauss_u.algebraicIndependent fun i => by
       rw [Fin.fin_one_eq_zero i]
       exact hP.r_pos).transcendental 0
-  let f : Algebra.adjoin P.later.K₀ (Set.range fun i => P.Qf (D.T i)) →+* M :=
-    { toFun := fun x => ⟨x, hM x x.2⟩
-      map_one' := rfl
-      map_mul' := fun _ _ => rfl
-      map_zero' := rfl
-      map_add' := fun _ _ => rfl }
-  have hS : Transcendental (Algebra.adjoin P.later.K₀ (Set.range fun i => P.Qf (D.T i))) P.u :=
-    Transcendental.of_ringHom_of_comp_eq f (RingHom.id (HahnSeries ℝ κ)) hu
-      (fun x y hxy => Subtype.ext (congrArg Subtype.val hxy :)) (RingHom.ext fun _ => rfl)
-  refine (algebraicIndependent_equiv' (finSuccEquivLast (n := D.j)) ?_).2
-    (AlgebraicIndependent.option_iff.2 ⟨h1, hS⟩)
-  funext i
-  refine Fin.lastCases ?_ (fun i => ?_) i
-  · simp [later, finSuccEquivLast_last]
-  · simp [later, finSuccEquivLast_castSucc]
+  exact algebraicIndependent_snoc_of_transcendental h1 (hK.trans (le_adjoinTuple _ _))
+    (fun i => le_adjoinTuple _ _ (IntermediateField.subset_adjoin k _
+      ⟨D.T i, mem_adjoinTuple D.K₀ D.T i, rfl⟩)) hu
 
 /-- **The later datum is a flat datum.** (H1) and (H2) for `K₀′` and `T′` come from `D` and the
 core of the push, and the translation clauses are vacuous since `X′` has no translations. The other
