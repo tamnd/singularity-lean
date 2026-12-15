@@ -104,10 +104,10 @@ theorem radical_span_image_eq {s : Finset (AddMonoidAlgebra k Q)}
       (isUnit_monoAlgHom_of_notMem k mono mono_zero mono_add not_isUnit hu)] at h
     exact ⟨n, h⟩
 
+include k mono_zero mono_add in
 /-- **Lower bound.** `dim R ≤ dim R / I_Q + r`, by
 `ringKrullDim_le_ringKrullDim_quotient_add_card` with `Ring.jacobson R = maximalIdeal R`, and
 `WallQuotient.ringKrullDim_quotient_eq_of_radical_eq`. -/
-include k mono_zero mono_add in
 theorem ringKrullDim_le_quotient_add [IsNoetherianRing R] (hQ : IsToricMonoid Q) :
     ringKrullDim R ≤ ringKrullDim (R ⧸ boundaryIdeal mono) + r := by
   classical
@@ -159,9 +159,9 @@ theorem ringKrullDim_quotient_le [IsLocalRing R] [IsNoetherianRing R] (mono : Q 
   rw [hmq]
   exact_mod_cast h1.trans h2
 
+include k in
 /-- **`dim R / I_Q = c`**, in the form of the field `LogChart.ringKrullDim_quotient`, from the two
 bounds and `c + r = dim R` (the field `LogChart.ringKrullDim_eq`). -/
-include k in
 theorem ringKrullDim_quotient_eq [IsLocalRing R] [IsNoetherianRing R] (hQ : IsToricMonoid Q)
     (mono : Q → R) (mono_zero : mono 0 = 1) (mono_add : ∀ a b, mono (a + b) = mono a * mono b)
     (not_isUnit : ∀ a, a ≠ 0 → ¬ IsUnit (mono a)) {c : ℕ} (y : Fin c → R)
