@@ -14917,6 +14917,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 11.3.6: if the patching system of a frame satisfies P1 to P8, the frame has global property (R), by the abstract patching theorem (Theorem 10.2.1).'
+    - name: Singularity.LinkFrame.CubeFrame.inDom_old
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F2, reading every flow everywhere): the cube frame reads an old flow at z only if A reads it at the projection of z. AXIOMS_LinkFrame.CubeFrame.inDom_old'
+    - name: Singularity.LinkFrame.CubeFrame.inDom_old'
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F2, reading every flow everywhere): the cube frame reads an old flow at z if A reads it at the projection of z. AXIOMS_LinkFrame.CubeFrame.inDom_old'''
     - name: Singularity.Patching.PatchingSystem.PLFun.shift
       kind: definition
       status: proved
@@ -107731,6 +107739,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: a flow scaled integral at N is scaled integral at every larger level. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsScaledIntegralAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F2, reading every flow everywhere): the ring map theta is integral after scaling by pi^N at the point x: for every generator a of the boundary at x, every germ f at x and every m, the rational function a^(N m) theta_m(f) is regular at x. AXIOMS_LinkFrame.IsScaledIntegralAt'
+    - name: Singularity.LinkFrame.IsScaledIntegralAt.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F2, reading every flow everywhere): integrality at x after scaling by pi^N passes to every N'' at least N. AXIOMS_LinkFrame.IsScaledIntegralAt.mono'
+    - name: Singularity.LinkFrame.IsIntegralFlow.chainAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F2, reading every flow everywhere): the chain read at x is integral at x after scaling by pi^N when the flow theta_i is integral of level N. AXIOMS_LinkFrame.IsIntegralFlow.chainAt'
     - name: Singularity.LinkFrame.ChainConditions
       kind: structure
       status: proved
@@ -120939,6 +120959,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, valuative points in the Hahn field: every flow of the chain fixes the constants of k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FlowsFixBase.chainAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F2, reading every flow everywhere): if every flow of the chain fixes the constants, so does every flow of the chain read at x. AXIOMS_LinkFrame.FlowsFixBase.chainAt'
     - name: Singularity.LinkFrame.flowsFixBase_of_perfectField
       kind: theorem
       status: proved
@@ -127908,10 +127932,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, codimension witnesses at a scheme point: a flow that is integral of level N has level N. Axioms: propext, Classical.choice, Quot.sound.'
-    - name: Singularity.LinkFrame.ChainConditions.isScaledIntegral_level
+    - name: Singularity.LinkFrame.ChainConditions.isScaledIntegralAt_level
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3, codimension witnesses at a scheme point: under the chain conditions every flow of the chain is integral after scaling by the boundary generator to the power of its level. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F2, reading every flow everywhere): under the chain conditions every flow of the chain read at x is integral at x after scaling by pi to the power of its level. AXIOMS_LinkFrame.ChainConditions.isScaledIntegralAt_level'
     - name: Singularity.LinkFrame.IsTorusExpansion.constantCoeff_eq
       kind: theorem
       status: proved
