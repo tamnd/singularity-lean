@@ -41,7 +41,7 @@ theorem IsStable.exists_isIntegralOverIdeal_coeff {s : A.X.IdealSheafData} (hs :
         algebraMap _ _ g ^ (N * m) * coeff m (A.flow i (algebraMap _ _ f)) ∧
       IsIntegralOverIdeal (stalkIdeal s x) y := by
   obtain ⟨-, -, H⟩ := (A.isStable_iff_isIntegralOverIdeal s).1 hs
-  obtain ⟨y, hy, hyi⟩ := H i x hx g hg f hf m hm (N * m) 1 0 one_pos
+  obtain ⟨y, hy, hyi⟩ := H i x hx trivial g hg f hf m hm (N * m) 1 0 one_pos -- F2-SHIM
     (le_of_eq (by rw [hrad, Real.log_exp]; push_cast; ring))
   refine ⟨y, by rw [hy, pow_one, mul_comm], ?_⟩
   rwa [pow_one, pow_zero, Ideal.span_singleton_one, Ideal.mul_top] at hyi

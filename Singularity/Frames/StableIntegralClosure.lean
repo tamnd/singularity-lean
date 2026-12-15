@@ -308,10 +308,11 @@ namespace LinkFrame
 
 variable {k : Type u} [Field k] (A : LinkFrame k)
 
-/-- **Stability as integral closure** for a link frame (item PC.4s.1). An ideal sheaf `J` is stable exactly when it is invariant, `V(J) ⊆ V(π)`, and for every flow `θ_i`, every point `x ∈ V(π)` with `π_x = (g)`, every germ `f ∈ J_x`, every `m ≥ 1` and all naturals `a`, `b`, `c` with `b > 0` and `-b m log Λ_i ≤ a - c`, the rational function `θ_{i,m}(f)^b g^a` lies in `𝒪_{X,x}` and is integral over `J_x^b g^c`. This is `BethPoint.normLE_iff_isIntegralOverIdeal` with `γ = -m log Λ_i`, since `e^γ |J|_w = |J|_w / Λ_i^m`. -/
+/-- **Stability as integral closure** for a link frame (item PC.4s.1). An ideal sheaf `J` is stable exactly when it is invariant, `V(J) ⊆ V(π)`, and for every flow `θ_i`, every point `x ∈ V(π)` at which `θ_i` is read with `π_x = (g)`, every germ `f ∈ J_x`, every `m ≥ 1` and all naturals `a`, `b`, `c` with `b > 0` and `-b m log Λ_i ≤ a - c`, the rational function `θ_{i,m}(f)^b g^a` lies in `𝒪_{X,x}` and is integral over `J_x^b g^c`. This is `BethPoint.normLE_iff_isIntegralOverIdeal` with `γ = -m log Λ_i`, since `e^γ |J|_w = |J|_w / Λ_i^m`. -/
 theorem isStable_iff_isIntegralOverIdeal (J : A.X.IdealSheafData) :
     A.IsStable J ↔ A.IsInvariant J ∧ (J.support : Set A.X) ⊆ A.boundary.support ∧
-      ∀ i, ∀ x ∈ A.boundary.support, ∀ g, stalkIdeal A.boundary x = Ideal.span {g} →
+      ∀ i, ∀ x ∈ A.boundary.support, x ∈ A.Dom i →
+        ∀ g, stalkIdeal A.boundary x = Ideal.span {g} →
         ∀ f ∈ stalkIdeal J x, ∀ m : ℕ, 0 < m → ∀ a b c : ℕ, 0 < b →
           -((b : ℝ) * m * Real.log (A.radius i)) ≤ a - c →
           ∃ y, algebraMap _ A.X.functionField y =
@@ -324,7 +325,7 @@ theorem isStable_iff_isIntegralOverIdeal (J : A.X.IdealSheafData) :
     rw [Real.exp_neg, ← Real.log_pow, Real.exp_log (pow_pos (A.radius_pos i) m), inv_mul_eq_div]
   constructor
   · rintro ⟨hinv, hsupp, hS⟩
-    refine ⟨hinv, hsupp, fun i x hx g hg f hf m hm a b c hb habc => ?_⟩
+    refine ⟨hinv, hsupp, fun i x hx hdx g hg f hf m hm a b c hb habc => ?_⟩
     have hg0 : g ≠ 0 := by
       rintro rfl
       obtain ⟨a', ha', ha'g⟩ := A.boundary_invertible x
@@ -338,16 +339,17 @@ theorem isStable_iff_isIntegralOverIdeal (J : A.X.IdealSheafData) :
         (γ := -(m * Real.log (A.radius i))) (fun w hw => ?_) (by linarith)
       subst hw
       rw [hexp]
-      exact hS i w f hf m hm
+      exact hS.apply (mem_dom_iff.1 hdx) f hf m hm
   · rintro ⟨hinv, hsupp, H⟩
-    refine ⟨hinv, hsupp, fun i w f hf m hm => ?_⟩
+    refine ⟨hinv, hsupp, OnDomain.of_mem fun i w hw f hf m hm => ?_⟩
     have hx : w.centre ∈ A.boundary.support := (BethPoint.idealNorm_lt_one_iff w.toBethPoint).1
       (by rw [w.idealNorm_boundary]; exact (Real.exp_lt_exp.2 (by norm_num : (-1 : ℝ) < 0)).trans_eq Real.exp_zero)
     obtain ⟨g, -, hg⟩ := A.boundary_invertible w.centre
     have h := w.toBethPoint.normLE_of_isIntegralOverIdeal (w.seminorm_eq_exp_of_stalkIdeal_eq hg)
       (J := stalkIdeal J w.centre) (q := coeff m (A.flow i (algebraMap _ _ f)))
       (γ := -(m * Real.log (A.radius i)))
-      (fun a b c hb habc => H i w.centre hx g hg f hf m hm a b c hb (by linarith))
+      (fun a b c hb habc => H i w.centre hx (mem_dom_iff.2 hw) g hg f hf m hm a b c hb
+        (by linarith))
     rw [hexp] at h
     exact h
 

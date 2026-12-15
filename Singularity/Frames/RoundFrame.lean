@@ -84,7 +84,8 @@ theorem normLE_coeff_flow_of_flowBounded (hθ : ∀ g, constantCoeff (θ g) = g)
       coeff m (θ g) ∈ A.weight (ℓ + (m : ℤ) • χ))
     (hC3 : ∀ z, FlowBounded θ Λ A.boundary z) (z : A.Link) (g : A.X.presheaf.stalk z.centre)
     (m : ℕ) : z.NormLE (coeff m (θ (algebraMap _ _ g))) (1 / Λ ^ m) := by
-  have h := (A.snocFlow θ Λ hΛ hθ hC1 hC3).flow_bounded (Fin.last _) z g m
+  have h := (A.snocFlow θ Λ hΛ hθ hC1 hC3).flow_bounded (Fin.last _) z
+    (mem_dom_iff.2 inDom_snoc_last) g m
   rw [snocFlow_flow_last, snocFlow_radius_last] at h
   exact h
 
@@ -169,8 +170,11 @@ noncomputable def roundFrame : LinkFrame.{u} k :=
     chainLength := A.chainLength + 1
     flow := A.roundFlows θ hθ v
     radius := A.roundRadii r
-    flowDomain := fun _ => Set.univ
-    isOpen_flowDomain := fun _ => isOpen_univ
+    flowDomain := Fin.snoc (α := fun _ => Set _)
+      (fun i => (𝔸(ULift.{u} ({v} : Finset Patching.Var); A.X) ↘ A.X) ⁻¹' A.flowDomain i) Set.univ
+    isOpen_flowDomain := Fin.lastCases (by simp) fun i => by
+      simpa only [Fin.snoc_castSucc] using! (A.isOpen_flowDomain i).preimage
+        (𝔸(ULift.{u} ({v} : Finset Patching.Var); A.X) ↘ A.X).continuous
     radius_pos := Fin.lastCases (by rw [roundRadii_last]; exact hr) fun i => by
       rw [roundRadii_castSucc]; exact A.radius_pos i
     constantCoeff_flow := Fin.lastCases (fun g => by
@@ -197,14 +201,15 @@ noncomputable def roundFrame : LinkFrame.{u} k :=
         have h := hχ (A.cubeIndexEquiv {v} ℓ) g m hg
         rw [← e ℓ] at h
         exact h
-    flow_boundary := Fin.lastCases (fun w g hg m _ => by
+    flow_boundary := OnDomain.of_mem <| Fin.lastCases (fun w _ g hg m _ => by
         rw [roundFlows_last, roundRadii_last]
         exact A.roundFlow_stalkIdeal _ _ θ hθ hr hrΛ
           (A.normLE_coeff_flow_of_flowBounded θ hθ (hr.trans_le hrΛ) hC1 hC3)
           (fun z => (hC3 z).anti hr hrΛ) w hg m)
-      fun i w g hg m _ => by
+      fun i w hw g hg m _ => by
         rw [roundFlows_castSucc, roundRadii_castSucc]
-        exact A.cubeFlow_boundary _ i w hg m }
+        exact A.cubeFlow_boundary _ i w
+          (mem_dom_iff.2 ((inDom_preimage rfl).1 (inDom_snoc_castSucc.1 hw))) hg m }
 
 theorem roundFrame_flow_castSucc (i : Fin A.chainLength) :
     (A.roundFrame θ hθ v hr hrΛ hC1 hC3).flow i.castSucc = A.cubeFlow _ i :=
@@ -229,7 +234,8 @@ theorem isStable_roundFrame {J : A.X.IdealSheafData} (hJ : A.IsStable J)
   have hc : (A.cubeLinkFrame {v}).IsStable
       (J.comap (𝔸(ULift.{u} ({v} : Finset Patching.Var); A.X) ↘ A.X)) :=
     CubeFrame.isStable_comap_proj (A.cubeFrame {v}) hJ
-  refine ⟨hc.1, hc.2.1, Fin.lastCases (fun w f hf m _ => ?_) fun i w f hf m hm => ?_⟩
+  refine ⟨hc.1, hc.2.1, OnDomain.of_mem <|
+    Fin.lastCases (fun w _ f hf m _ => ?_) fun i w hw f hf m hm => ?_⟩
   · rw [roundFrame_flow_last, roundFrame_radius_last]
     exact A.roundFlow_stalkIdeal _ _ θ hθ hr hrΛ
       (A.normLE_coeff_flow_of_flowBounded θ hθ (hr.trans_le hrΛ) hC1 hC3) hJr w hf m
@@ -237,7 +243,21 @@ theorem isStable_roundFrame {J : A.X.IdealSheafData} (hJ : A.IsStable J)
       A.cubeLinkFrame_flow_castAdd {v} i rfl
     have e' : (A.cubeLinkFrame {v}).radius (Fin.cast rfl (Fin.castAdd _ i)) = A.radius i :=
       A.cubeLinkFrame_radius_castAdd {v} i rfl
-    have h := hc.2.2 (Fin.cast rfl (Fin.castAdd _ i)) w f hf m hm
+    -- the domain of the `i`th flow of `A_{v}` is the preimage of `D_i`, as for its flow
+    have hD : (A.cubeLinkFrame {v}).flowDomain (Fin.cast rfl (Fin.castAdd _ i)) =
+        (𝔸(ULift.{u} ({v} : Finset Patching.Var); A.X) ↘ A.X) ⁻¹' A.flowDomain i := by
+      first
+        | exact Fin.append_left
+            (fun j => (𝔸(ULift.{u} ({v} : Finset Patching.Var); A.X) ↘ A.X) ⁻¹' A.flowDomain j)
+            (fun _ : Fin ({v} : Finset Patching.Var).card => Set.univ) i
+        | exact (congrFun (show (A.cubeLinkFrame {v}).flowDomain = Fin.append _ _ from rfl) _).trans
+            (Fin.append_left _ _ i)
+    have h := hc.2.2.apply (i := Fin.cast rfl (Fin.castAdd _ i)) (w := w)
+      ((inDom_preimage hD).2
+        ((inDom_preimage (D := A.flowDomain) (i := i) (i' := i)
+          (D' := fun j => (𝔸(ULift.{u} ({v} : Finset Patching.Var); A.X) ↘ A.X) ⁻¹' A.flowDomain j)
+          (f := 𝔸(ULift.{u} ({v} : Finset Patching.Var); A.X) ↘ A.X) rfl).1
+          (inDom_snoc_castSucc.1 hw))) f hf m hm
     rw [e, e'] at h
     rw [roundFrame_flow_castSucc, roundFrame_radius_castSucc]
     exact h

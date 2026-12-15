@@ -170,23 +170,25 @@ namespace LinkFrame
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
 
-/-- The bound of a stable ideal holds in every degree: `|θ_{i,a}(f)|_w Λ_i^a ≤ |J|_w` for every germ `f` of `J` at the centre of `w` and every `a ≥ 0`. For `a = 0` it is `|f|_w ≤ |J|_w`, since `θ_{i,0}(f) = f`. -/
+/-- The bound of a stable ideal holds in every degree: `|θ_{i,a}(f)|_w Λ_i^a ≤ |J|_w` for every germ `f` of `J` at the centre of a point `w` of the link at which `θ_i` is read and every `a ≥ 0`. For `a = 0` it is `|f|_w ≤ |J|_w`, since `θ_{i,0}(f) = f`. -/
 theorem IsStable.normLE_coeff {J : A.X.IdealSheafData} (hJ : A.IsStable J) (i : Fin A.chainLength)
-    (w : A.Link) {f : A.X.presheaf.stalk w.centre} (hf : f ∈ stalkIdeal J w.centre) (m : ℕ) :
+    (w : A.Link) (hw : w.centre ∈ A.Dom i) {f : A.X.presheaf.stalk w.centre}
+    (hf : f ∈ stalkIdeal J w.centre) (m : ℕ) :
     w.NormLE (coeff m (A.flow i (algebraMap _ _ f))) (w.idealNorm J / A.radius i ^ m) := by
   rcases m.eq_zero_or_pos with rfl | hm
   · rw [coeff_zero_eq_constantCoeff_apply, A.constantCoeff_flow, pow_zero, div_one]
     exact (w.normLE_algebraMap f).mono (w.seminorm_le_idealNorm hf)
-  · exact hJ.2.2 i w f hf m hm
+  · exact hJ.bound hw hf hm
 
 variable (A) in
 /-- Proposition 11.1.5(2): the boundary `π` is stable. This is condition (C3) of the frame. -/
 theorem isStable_boundary : A.IsStable A.boundary :=
   ⟨A.boundary_graded, subset_rfl, A.flow_boundary⟩
 
-/-- Condition (C2) of Definition 11.1.4 follows from (C3), because `π` is invertible and `|π|_w = e^(-1) > 0` on the link: `|θ_{i,m}(g)|_w Λ_i^m ≤ 1` for every germ `g` at the centre of a point `w` of the link and every `m ≥ 0`. Let `a` generate `π` at the centre, so that `|a|_w = |π|_w > 0`. Then `a θ_m(g) = θ_m(a g) - ∑ θ_b(a) θ_{m-b}(g)`, the sum over `1 ≤ b ≤ m`. By (C3) for `a g` and for `a`, and by induction on `m`, every term has norm at most `|a|_w Λ_i^(-m)`. -/
-theorem flow_bounded (i : Fin A.chainLength) (w : A.Link) (g : A.X.presheaf.stalk w.centre)
-    (m : ℕ) : w.NormLE (coeff m (A.flow i (algebraMap _ _ g))) (1 / A.radius i ^ m) := by
+/-- Condition (C2) of Definition 11.1.4 follows from (C3), because `π` is invertible and `|π|_w = e^(-1) > 0` on the link: `|θ_{i,m}(g)|_w Λ_i^m ≤ 1` for every germ `g` at the centre of a point `w` of the link at which `θ_i` is read and every `m ≥ 0`. Let `a` generate `π` at the centre, so that `|a|_w = |π|_w > 0`. Then `a θ_m(g) = θ_m(a g) - ∑ θ_b(a) θ_{m-b}(g)`, the sum over `1 ≤ b ≤ m`. By (C3) for `a g` and for `a`, and by induction on `m`, every term has norm at most `|a|_w Λ_i^(-m)`. -/
+theorem flow_bounded (i : Fin A.chainLength) (w : A.Link) (hw : w.centre ∈ A.Dom i)
+    (g : A.X.presheaf.stalk w.centre) (m : ℕ) :
+    w.NormLE (coeff m (A.flow i (algebraMap _ _ g))) (1 / A.radius i ^ m) := by
   obtain ⟨a, -, ha⟩ := A.boundary_invertible w.centre
   have hΛ := A.radius_pos i
   have hmem : a ∈ stalkIdeal A.boundary w.centre := by
@@ -210,21 +212,21 @@ theorem flow_bounded (i : Fin A.chainLength) (w : A.Link) (g : A.X.presheaf.stal
     ring
   have hc : 0 ≤ w.seminorm a * (1 / A.radius i ^ m) := by positivity
   rw [hsplit, sub_eq_add_neg]
-  refine BethPoint.NormLE.add (((A.isStable_boundary.normLE_coeff i w
+  refine BethPoint.NormLE.add (((A.isStable_boundary.normLE_coeff i w hw
     (Ideal.mul_mem_right g _ hmem) m).mono (le_of_eq (by rw [hna]; ring)))) ?_
   refine (BethPoint.NormLE.sum hc fun p hp => ?_).neg
   rw [Finset.mem_erase, Finset.mem_antidiagonal] at hp
   have hlt : p.2 < m := by
     have h1 : p.1 ≠ 0 := fun h0 => hp.1 (Prod.ext h0 (by simp only; omega))
     omega
-  convert (A.isStable_boundary.normLE_coeff i w hmem p.1).mul (ih p.2 hlt) using 1
+  convert (A.isStable_boundary.normLE_coeff i w hw hmem p.1).mul (ih p.2 hlt) using 1
   rw [hna, ← hp.2, pow_add]
   field_simp
 
 variable (A) in
 /-- Proposition 11.1.5(2): the unit ideal is stable. This is condition (C2) of the frame. -/
 theorem isStable_top : A.IsStable ⊤ := by
-  refine ⟨fun x => ?_, by simp, fun i w f _ m _ => ?_⟩
+  refine ⟨fun x => ?_, by simp, OnDomain.of_mem fun i w hw f _ m _ => ?_⟩
   · have h : ((⊤ : A.X.IdealSheafData).ideal (A.stableOpen x)).toAddSubgroup.map
         (sectionsToFunctionField (A.stableOpen x : A.X.Opens) x (A.mem_stableOpen x)).toAddMonoidHom =
         (sectionsToFunctionField (A.stableOpen x : A.X.Opens) x (A.mem_stableOpen x)).range.toAddSubgroup := by
@@ -234,13 +236,13 @@ theorem isStable_top : A.IsStable ⊤ := by
     rw [h]
     exact A.graded x
   · rw [BethPoint.idealNorm_top]
-    exact A.flow_bounded i w f m
+    exact A.flow_bounded i w hw f m
 
 /-- Proposition 11.1.5(3): the sum of two stable ideals is stable. -/
 theorem IsStable.sup {I J : A.X.IdealSheafData} (hI : A.IsStable I) (hJ : A.IsStable J) :
     A.IsStable (I ⊔ J) := by
   refine ⟨fun x => ?_, fun y hy => hI.2.1 (Scheme.IdealSheafData.support_antitone le_sup_left hy),
-    fun i w f hf m _ => ?_⟩
+    OnDomain.of_mem fun i w hw f hf m _ => ?_⟩
   · change IsGradedBy _ ((I.ideal _ ⊔ J.ideal _).toAddSubgroup.map _)
     rw [Submodule.sup_toAddSubgroup, AddSubgroup.map_sup]
     exact (hI.1 x).sup (hJ.1 x)
@@ -250,13 +252,13 @@ theorem IsStable.sup {I J : A.X.IdealSheafData} (hI : A.IsStable I) (hJ : A.IsSt
     have hle : ∀ K : A.X.IdealSheafData, K ≤ I ⊔ J →
         w.idealNorm K / A.radius i ^ m ≤ w.idealNorm (I ⊔ J) / A.radius i ^ m := fun K hK =>
       (div_le_div_iff_of_pos_right (pow_pos (A.radius_pos i) m)).2 (w.idealNorm_mono hK)
-    exact ((hI.normLE_coeff i w hg m).mono (hle I le_sup_left)).add
-      ((hJ.normLE_coeff i w hh m).mono (hle J le_sup_right))
+    exact ((hI.normLE_coeff i w hw hg m).mono (hle I le_sup_left)).add
+      ((hJ.normLE_coeff i w hw hh m).mono (hle J le_sup_right))
 
 /-- Proposition 11.1.5(3): the product of two stable ideals is stable. -/
 theorem IsStable.mul {I J : A.X.IdealSheafData} (hI : A.IsStable I) (hJ : A.IsStable J) :
     A.IsStable (I * J) := by
-  refine ⟨fun x => ?_, ?_, fun i w f hf m _ => ?_⟩
+  refine ⟨fun x => ?_, ?_, OnDomain.of_mem fun i w hw f hf m _ => ?_⟩
   · change IsGradedBy _ ((I.ideal _ * J.ideal _).toAddSubgroup.map _)
     exact isGradedBy_map_mul A.mul_mem_weight _ (hI.1 x) (hJ.1 x)
   · simp only [Scheme.IdealSheafData.support_mul, TopologicalSpace.Closeds.coe_sup,
@@ -272,7 +274,7 @@ theorem IsStable.mul {I J : A.X.IdealSheafData} (hI : A.IsStable I) (hJ : A.IsSt
       refine BethPoint.NormLE.sum
         (div_nonneg (mul_nonneg (w.idealNorm_nonneg _) (w.idealNorm_nonneg _)) (pow_nonneg hΛ.le _))
         fun p hp => ?_
-      convert (hI.normLE_coeff i w hg p.1).mul (hJ.normLE_coeff i w hh p.2) using 1
+      convert (hI.normLE_coeff i w hw hg p.1).mul (hJ.normLE_coeff i w hw hh p.2) using 1
       rw [← Finset.mem_antidiagonal.1 hp, pow_add]
       ring
     · simpa only [map_add] using hx.add hy
@@ -290,12 +292,11 @@ theorem IsStable.pow {J : A.X.IdealSheafData} (hJ : A.IsStable J) : ∀ n : ℕ,
 theorem chainAt_bounded (i : Fin A.chainLength) (w : A.Link) (g : A.X.presheaf.stalk w.centre)
     (m : ℕ) : w.NormLE (coeff m (A.chainAt w.centre i (algebraMap _ _ g))) (1 / A.radius i ^ m) := by
   rcases m.eq_zero_or_pos with rfl | hm
-  · have h0 := A.flow_bounded i w g 0
-    rw [coeff_zero_eq_constantCoeff_apply, A.constantCoeff_flow] at h0
-    rwa [coeff_zero_eq_constantCoeff_apply, constantCoeff_chainAt]
+  · rw [coeff_zero_eq_constantCoeff_apply, constantCoeff_chainAt, pow_zero, div_one]
+    exact (w.normLE_algebraMap g).mono (w.le_one g)
   by_cases h : InDom A.flowDomain i w.centre
   · rw [chainAt_apply_of_inDom h]
-    exact A.flow_bounded i w g m
+    exact A.flow_bounded i w h g m
   · rw [chainAt_apply_of_not_inDom h, coeff_C, if_neg hm.ne']
     exact BethPoint.normLE_zero (div_nonneg zero_le_one (pow_nonneg (A.radius_pos i).le _))
 
