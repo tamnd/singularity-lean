@@ -50,7 +50,8 @@ theorem isIntegralFlow_blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegralFlow i N)
   obtain ⟨g, -, hg⟩ := A.boundary_invertible (f y)
   have hY := stalkIdeal_boundary_comap y hg
   have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
-  obtain ⟨t, ht⟩ := (mem_range_map_iff _ _).1 (hN.flow_lift (.of_field A.toBase) hJ hf y hg
+  obtain ⟨t, ht⟩ := (mem_range_map_iff _ _).1 (hN.flow_lift (.of_field A.toBase) hJ hf y
+    (mem_dom_iff.2 trivial) hg
     (e : A.X.functionField →+* Y.functionField) (blowupFieldEquiv_algebraMap hJ hf y)
     (liftSeries e (A.flow i)) hθ (constantCoeff_liftSeries e (A.constantCoeff_flow i)) F) m
   obtain ⟨u, hu⟩ := Ideal.span_singleton_eq_span_singleton.1 (ha.symm.trans hY)
@@ -179,7 +180,8 @@ theorem coeffsIn_rescale_comap (hJ : A.IsStable J) (hf : IsNormalizedBlowup f J)
     · refine ⟨(f.stalkMap z).hom a, Algebra.le_integralClosurePow_one _
         (Ideal.subset_span ⟨a, ha, rfl⟩), ?_⟩
       rw [coeff_rescale, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply, hθ0]
-    · obtain ⟨t, ht, hti⟩ := hN.exists_isIntegralOverIdeal_coeff hI hg ha hj
+    · obtain ⟨t, ht, hti⟩ := hN.exists_isIntegralOverIdeal_coeff hI
+        (mem_dom_iff.2 trivial) hg ha hj
       exact ⟨(f.stalkMap z).hom t, Algebra.map_integralClosurePow_le _ _ 1
         (Ideal.mem_map_of_mem _ (Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hti)),
         coeff_rescale_lift (e : A.X.functionField →+* Y.functionField) hι θ hθ ht⟩
@@ -196,7 +198,7 @@ theorem coeffsIn_rescale_comap (hJ : A.IsStable J) (hf : IsNormalizedBlowup f J)
       rw [smul_eq_mul, map_mul (algebraMap _ _), map_mul θ, map_mul (rescale G), mul_comm]
     rw [hprod]
     exact exists_mem_coeff_mul_of_mem_ideal _ hx
-      (hN.flow_lift (.of_field A.toBase) hJ hf z hg
+      (hN.flow_lift (.of_field A.toBase) hJ hf z (mem_dom_iff.2 trivial) hg
         (e : A.X.functionField →+* Y.functionField) hι θ hθ hθ0 u) j
 
 /-- **Stable ideals pull back to stable ideals** (item PC.10g). Let every flow of `A` be integral, `J` a stable ideal and `f` the normalized blowup along `J`. For a stable ideal `I` of `A`, the inverse image `I 𝒪_Y` is a stable ideal of the frame `A_Y`. -/
