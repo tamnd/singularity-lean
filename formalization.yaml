@@ -132732,3 +132732,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, expansions along witness maps on a subring: when the inverse of the boundary monomial n lies in S, the normalized scaled expansion of the images of germs a, n, u is the image under iota of the normalized scaled expansion of a, n, u, with coefficients in S, with the variables renamed along eT and eC. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.closureBadIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: the bad ideal of the closure Y of a point: the reduced ideal sheaf of the points of Y on the boundary or at which Y is not regular. Its support is closed (isClosed_closureBadSet). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.notMem_support_closureBadIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: if the point is not on the boundary, the bad ideal of its closure is the unit ideal at the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isRegularLocalRing_quotient_of_notMem_support_closureBadIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: at a point y of the closure Y off the support of the bad ideal, O_{X,y} / I_{Y,y} is a regular local ring, and the boundary is the unit ideal at y (notMem_boundary_of_notMem_support_closureBadIdeal). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.stalkIdeal_componentIdeal_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: the stalk of the ideal of the closure of a point at a specialization y is the prime of the point in the local ring at y. Axioms: propext, Classical.choice, Quot.sound.'

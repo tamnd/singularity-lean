@@ -617,6 +617,7 @@ import Singularity.Frames.MaxGauss
 import Singularity.Frames.MaxGaussKernel
 import Singularity.Frames.VisibleClosed
 import Singularity.Frames.MaxGaussFlow
+import Singularity.Frames.ClosureBadIdeal
 import Singularity.Frames.GaussEmbedding
 import Singularity.Frames.GaussIntegralModel
 import Singularity.Frames.GaussDatum
