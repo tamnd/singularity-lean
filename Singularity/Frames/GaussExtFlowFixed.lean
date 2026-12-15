@@ -32,13 +32,15 @@ namespace LinkFrame
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
 
-/-- At a point `w` that is its own Gauss point along `θ_i`, the germ of a section `b` has `|θ_{i,n}(b)|_w ≤ |b|_w / Λ_i^n`. -/
+/-- At a point `w` that is its own Gauss point along `θ_i` and at which `θ_i` is read, the germ of a section `b` has `|θ_{i,n}(b)|_w ≤ |b|_w / Λ_i^n`. -/
 theorem normLE_coeff_flow_of_flowGaussLink_eq {w : A.Link} {i : Fin A.chainLength}
-    (hw : flowGaussLink w i = w) {U : A.X.Opens} (hU : w.centre ∈ U) (b : Γ(A.X, U)) (n : ℕ) :
+    (hw : flowGaussLink w i = w) (hd : w.centre ∈ A.Dom i) {U : A.X.Opens} (hU : w.centre ∈ U)
+    (b : Γ(A.X, U)) (n : ℕ) :
     w.toBethPoint.NormLE (coeff n (A.flow i (algebraMap _ A.X.functionField
       (A.X.presheaf.germ U w.centre hU b))))
-      (w.seminorm (A.X.presheaf.germ U w.centre hU b) / A.radius i ^ n) :=
-  (BethPoint.normLE_div_pow_iff (A.radius_pos i) n).2 ⟨_, flowGaussLink_eq_iff.1 hw _ n⟩
+      (w.seminorm (A.X.presheaf.germ U w.centre hU b) / A.radius i ^ n) := by
+  rw [← chainAt_apply_of_inDom (mem_dom_iff.1 hd)]
+  exact (BethPoint.normLE_div_pow_iff (A.radius_pos i) n).2 ⟨_, flowGaussLink_eq_iff.1 hw _ n⟩
 
 namespace CubeFrame
 
@@ -77,12 +79,16 @@ theorem flowGaussLink_eq_of_liesOver (C : A.CubeFrame S) {w : A.Link} {i : Fin A
     flowGaussLink γ (Fin.cast C.chainLength_eq.symm (Fin.castAdd S.card i)) = γ := by
   have hΛ := A.radius_pos i
   refine flowGaussLink_eq_of_le fun F n => ?_
+  by_cases hd : γ.centre ∈ C.frame.Dom (Fin.cast C.chainLength_eq.symm (Fin.castAdd S.card i))
+  swap
+  · exact ratSeminorm_flowRatCoeff_mul_le_of_not_mem γ _ hd _ n
   rw [C.radius_eq]
   have hV := C.stableOpen_eq γ.centre
   have hUa := (A.stableOpen (C.proj γ.centre)).2
   have hz' := A.mem_stableOpen (C.proj γ.centre)
   generalize (A.stableOpen (C.proj γ.centre) : A.X.Opens) = U at hV hUa hz'
   have hU : w.centre ∈ U := hL.1 ▸ hz'
+  have hdw : w.centre ∈ A.Dom i := hL.1 ▸ mem_dom_iff.2 (C.inDom_old i (mem_dom_iff.1 hd))
   obtain ⟨s, b, hF⟩ := C.exists_germ_eq_sum hUa hV (C.frame.mem_stableOpen γ.centre) hz' F
   suffices h : γ.toBethPoint.NormLE
       (coeff n (C.frame.flow (Fin.cast C.chainLength_eq.symm (Fin.castAdd S.card i))
@@ -90,6 +96,7 @@ theorem flowGaussLink_eq_of_liesOver (C : A.CubeFrame S) {w : A.Link} {i : Fin A
           (C.frame.X.presheaf.germ _ γ.centre (C.frame.mem_stableOpen γ.centre) F))))
       (γ.seminorm (C.frame.X.presheaf.germ _ γ.centre (C.frame.mem_stableOpen γ.centre) F) /
         A.radius i ^ n) by
+    rw [← chainAt_apply_of_inDom (mem_dom_iff.1 hd)] at h
     obtain ⟨_, h⟩ := (BethPoint.normLE_div_pow_iff hΛ n).1 h
     exact h
   have hK : ∀ (x : A.X) (hx : x ∈ U) (b : Γ(A.X, U)), x = w.centre →
@@ -103,7 +110,7 @@ theorem flowGaussLink_eq_of_liesOver (C : A.CubeFrame S) {w : A.Link} {i : Fin A
       (γ.seminorm (C.proj.stalkMap γ.centre (A.X.presheaf.germ U (C.proj γ.centre) hz' (b d))) /
         A.radius i ^ n) := by
     rw [hL.seminorm_stalkMap_germ hU hz', hK _ hz' (b d) hL.1]
-    have h := normLE_coeff_flow_of_flowGaussLink_eq hw hU (b d) n
+    have h := normLE_coeff_flow_of_flowGaussLink_eq hw hdw hU (b d) n
     generalize w.seminorm (A.X.presheaf.germ U w.centre hU (b d)) / A.radius i ^ n = c at h ⊢
     generalize algebraMap _ A.X.functionField (A.X.presheaf.germ U w.centre hU (b d)) = q at h ⊢
     rw [hL.eq_comap] at h
