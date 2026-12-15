@@ -49323,6 +49323,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The henselization does not move the distance. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.IsConjIsometric
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). Conjugates over F have the same value: if a is integral over F and b is a root of the minimal polynomial of a over F, then w b = w a.'
+    - name: Singularity.Hensel.IsConjIsometric.map_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). Over a conjugate isometric field, conjugates have the same distance to each element of the field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.isConjIsometric_of_isHenselianIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). A henselian field is conjugate isometric. This is Proposition 13.3.2 (H3) of Volume 10, the first half, for an algebraically closed Ω. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.isConjIsometric_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The henselization Singularity.henselization w F is conjugate isometric. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.isConjIsometric_sepLimits
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The separable limits of F, its henselization, are conjugate isometric. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.IsConjIsometric.sepLimits_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). A conjugate isometric field is its own henselization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.IsConjIsometric.isHenselianIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). A conjugate isometric field is henselian. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.IsConjIsometric.of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). Conjugate isometry goes up. If F is conjugate isometric and each element of L ⊇ F is integral over F, then L is conjugate isometric. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.isConjIsometric_iff_sepLimits_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). Conjugate isometry and henselization. A subfield of an algebraically closed Ω is conjugate isometric if and only if it is its own henselization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.restrictTo
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The restriction of w to the intermediate field F.'
+    - name: Singularity.Hensel.restrictTo_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The restriction of w to F takes the value w x at x ∈ F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.toAbsValue
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). For w trivial on k, the restriction of w to F as a rank one absolute value of F trivial on k, in the sense of Section 8.3.'
+    - name: Singularity.Hensel.toAbsValue_val
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The absolute value toAbsValue h F is the restriction of w to F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.mem_ring_toAbsValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The valuation ring of toAbsValue h F is the set of x ∈ F with w x ≤ 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.IsTerminalPresentation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). A terminal presentation of L inside Ω: a subfield l, essentially of finite type over k and of transcendence degree one less than L, and an element T, such that l(T) and L have the same separable limits (the same henselization when Ω is algebraically closed), and l and L have the same rational rank and residue transcendence degree for the restrictions of w.'
+    - name: Singularity.Hensel.IsRankOneFunctionField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The valuation v of the field K over k is of the kind the later files study: K is essentially of finite type over k, v is trivial on k, and some element has a value other than 0 and 1.'
     - name: Singularity.T1ChainTameDescent.TameComponent
       kind: statement
       status: open
