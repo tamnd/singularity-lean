@@ -133,7 +133,7 @@ theorem IsAdditiveCover.map_semilinear {L L' : IntermediateField F κ} {G G' : T
   · intro B hB χ hχ hχB α hα B' hB' s z hz hs a b ha hb hb0 hab
     subst hB'
     -- Pull everything back along `τ⁻¹`, apply the degree condition over `L`, and push forward.
-    set f : κ →+* κ := τ.symm with hf
+    set f : κ →+* κ := τ.symm.toRingEquiv.toRingHom
     have hcoeff : ∀ {C : Set κ} {c : κ[X]}, CoeffsMem C c → CoeffsMem (τ.symm '' C) (c.map f) :=
       fun hc n => by rw [coeff_map]; exact mem_image_of_mem _ (hc n)
     have hα₀ := (isGenericTupleOver_image_iff τ.symm hL').2 hα
@@ -152,7 +152,7 @@ theorem IsAdditiveCover.map_semilinear {L L' : IntermediateField F κ} {G G' : T
     have hab₀ : additivePolyEval p (a.map f) (f s) +
         additivePolyEval p (b.map f) (characterEval p (fun l => (χ l).map f) fun l => f (z l)) ∈
           τ.symm '' (AlgebraicIndependent.matroid L' κ).closure (B ∪ range α) := by
-      rw [hchar, additivePolyEval_map, additivePolyEval_map, ← map_add]
+      rw [hchar, additivePolyEval_map, additivePolyEval_map, ← f.map_add]
       exact mem_image_of_mem _ hab
     obtain ⟨ha₀, hdeg⟩ := hc.degree (τ.symm '' B) (isFinFlat_image τ.symm hL' hB)
       (fun l => (χ l).map f)
@@ -168,10 +168,10 @@ theorem IsAdditiveCover.map_semilinear {L L' : IntermediateField F κ} {G G' : T
 variable {L L' : IntermediateField F κ} (hle : L ≤ L')
   (hfin : (AlgebraicIndependent.matroid L κ).IsRkFinite (L' : Set κ))
 
-include hle
+include hle hfin
 
 /-- The degree condition moves up from `L` to an extension `L'` of finite rank over `L`. -/
-theorem CharacterDegreeCondition.of_le (hfin) {G : Type*} [Group G] {h : (Fin N → κ) → κ → G}
+theorem CharacterDegreeCondition.of_le {G : Type*} [Group G] {h : (Fin N → κ) → κ → G}
     {Θ : (Fin e → κ) → G} (hd : CharacterDegreeCondition p L h Θ) :
     CharacterDegreeCondition p L' h Θ := by
   intro B hB χ hχ hχB α hα B' hB'
@@ -201,7 +201,7 @@ variable [IsAlgClosed κ] (hinf : ¬ (AlgebraicIndependent.matroid L κ).IsRkFin
   (hF : HasBoundedSupport (κ ≃ₐ[L] κ) (AlgebraicIndependent.matroid L κ) G n)
   {u : MvPolynomial (Fin N) L} {h : (Fin N → κ) → κ → G} (hu : IsWordFamily L u h)
 
-include hfin hinf hF hu
+include hinf hF hu
 
 /-- The generic values subgroup does not change from `L` to an extension `L'` of finite rank over
 `L`. -/
@@ -224,9 +224,11 @@ theorem genericValuesSubgroup_eq_of_le :
       exact hβ.mono subset_union_right
     obtain ⟨z, hz⟩ := hval α β hcons s
     rw [← hz, valueWord]
-    refine Subgroup.list_prod_mem fun g hg => ?_
+    refine list_prod_mem fun g hg => ?_
     obtain ⟨j, rfl⟩ := List.mem_ofFn.1 hg
-    refine zpow_mem (Subgroup.subset_closure ⟨β j, z j, ?_, rfl⟩) _
+    refine zpow_mem (Subgroup.subset_closure
+      (show h (β j) (z j) ∈ {g | ∃ α s, Words.IsGenericTupleOver L' ∅ α ∧ h α s = g} from
+        ⟨β j, z j, ?_, rfl⟩)) _
     refine (isGenericTupleOver_iff_union L').2
       (((isGenericTupleOver_iff_union L).1 (hβ.apply j)).mono ?_)
     rw [union_empty]
