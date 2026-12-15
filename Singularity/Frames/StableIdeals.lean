@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Control.Step
+import Singularity.Frames.FlowDomain
 import Singularity.Statements.Frame
 
 /-!
@@ -23,6 +24,7 @@ The sections of `J + J'` and `JJ'` on a torus stable affine open set are the sum
 * `LinkFrame.flow_bounded`: condition (C2) of Definition 11.1.4 follows from (C3).
 * `LinkFrame.isStable_top`, `LinkFrame.isStable_boundary`: Proposition 11.1.5(2), `𝒪_X` and `π` are stable.
 * `LinkFrame.IsStable.sup`, `LinkFrame.IsStable.mul`, `LinkFrame.IsStable.pow`: Proposition 11.1.5(3).
+* `LinkFrame.chainAt_bounded`, `LinkFrame.IsStable.chainAt_bound`: (C2) and the bound of a stable ideal along the chain read at the centre, at every point of the link.
 
 Proposition 11.1.5(1), that a stable ideal is admissible for `(X, π)`, is the condition `π ⊆ √J` in the definition of a stable ideal (`LinkFrame.IsStable`): the library states the results of Chapter 9 for every ideal sheaf, so there is nothing more to prove.
 
@@ -288,6 +290,37 @@ theorem IsStable.pow {J : A.X.IdealSheafData} (hJ : A.IsStable J) : ∀ n : ℕ,
   | n + 1 => by
     rw [pow_succ]
     exact (hJ.pow n).mul hJ
+
+/-- Condition (C2) along `chainAt w.centre` at every point `w` of the link, in every degree. -/
+theorem chainAt_bounded (i : Fin A.chainLength) (w : A.Link) (g : A.X.presheaf.stalk w.centre)
+    (m : ℕ) : w.NormLE (coeff m (A.chainAt w.centre i (algebraMap _ _ g))) (1 / A.radius i ^ m) := by
+  rcases m.eq_zero_or_pos with rfl | hm
+  · have h0 := A.flow_bounded i w g 0
+    rw [coeff_zero_eq_constantCoeff_apply, A.constantCoeff_flow] at h0
+    rwa [coeff_zero_eq_constantCoeff_apply, constantCoeff_chainAt]
+  by_cases h : InDom A.flowDomain i w.centre
+  · rw [chainAt_apply_of_inDom h]
+    exact A.flow_bounded i w g m
+  · rw [chainAt_apply_of_not_inDom h, coeff_C, if_neg hm.ne']
+    exact BethPoint.normLE_zero (div_nonneg zero_le_one (pow_nonneg (A.radius_pos i).le _))
+
+/-- The bound of a stable ideal along `chainAt w.centre` at every point `w` of the link, `m ≥ 1`. -/
+theorem IsStable.chainAt_bound {J : A.X.IdealSheafData} (hJ : A.IsStable J)
+    (i : Fin A.chainLength) (w : A.Link) {f : A.X.presheaf.stalk w.centre}
+    (hf : f ∈ stalkIdeal J w.centre) {m : ℕ} (hm : 0 < m) :
+    w.NormLE (coeff m (A.chainAt w.centre i (algebraMap _ _ f))) (w.idealNorm J / A.radius i ^ m) := by
+  by_cases h : InDom A.flowDomain i w.centre
+  · rw [chainAt_apply_of_inDom h]
+    exact hJ.bound h hf hm
+  · rw [chainAt_apply_of_not_inDom h, coeff_C, if_neg hm.ne']
+    exact BethPoint.normLE_zero (div_nonneg (w.idealNorm_nonneg _) (pow_nonneg (A.radius_pos i).le _))
+
+/-- Condition (C3) along `chainAt w.centre` at every point `w` of the link, in every degree `m ≥ 1`. -/
+theorem chainAt_boundary (i : Fin A.chainLength) (w : A.Link) {g : A.X.presheaf.stalk w.centre}
+    (hg : g ∈ stalkIdeal A.boundary w.centre) {m : ℕ} (hm : 0 < m) :
+    w.NormLE (coeff m (A.chainAt w.centre i (algebraMap _ _ g)))
+      (w.idealNorm A.boundary / A.radius i ^ m) :=
+  A.isStable_boundary.chainAt_bound i w hg hm
 
 end LinkFrame
 
