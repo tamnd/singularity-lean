@@ -117166,6 +117166,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8a, the Gauss point of a link point along the chain and the torus: P8 at every point of the link of the frame system from clause (R1) at every Gauss point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.chartNearFibreAt_iff_eventually
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, P8 at the valuative points: clause (R1) of property (R) at w holds if and only if for every stable ideal J one stable ideal I controls J on a neighbourhood of each point of the level fibre of w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isValuative_flowGaussLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, P8 at the valuative points: the Gauss point of a valuative point of the link along a flow of the chain is valuative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isValuative_flowsGaussLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, P8 at the valuative points: the Gauss point of a valuative point of the link along the flows of a list is valuative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isValuative_chainGaussLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, P8 at the valuative points: the Gauss point of a valuative point of the link along the chain and the torus is valuative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.chartsNearFibreAt_of_chainGaussLink_of_isValuative
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, P8 at the valuative points: P8 at the valuative points of the link of the frame system from clause (R1) at the Gauss points of the valuative points. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.WallQuotient.HomChart.classSpan_eq_span_mono
       kind: theorem
       status: proved
