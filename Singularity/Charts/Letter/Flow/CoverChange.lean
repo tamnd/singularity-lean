@@ -16,6 +16,11 @@ over `F`, and covers move with them (`IsAdditiveCover.map_semilinear`). Up an in
 `L'` of finite rank over `L` the generic values subgroup does not change, since a value at a tuple
 generic over `L` is a value word at a family generic over `L'` (`exists_frameLength`), and a flat
 over `L'` contains `L'`. So covers move up as well (`IsAdditiveCover.of_le`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter
