@@ -285,7 +285,8 @@ theorem IsIntegralFlow.exists_mem_integralClosurePow_coeff (hN : A.IsIntegralFlo
       · refine ⟨a, Algebra.le_integralClosurePow_one _ ha, ?_⟩
         rw [hc, Nat.mul_zero, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply,
           A.constantCoeff_flow]
-      · obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff hs hg ha hk
+      · obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff hs
+          (mem_dom_iff.2 trivial) hg ha hk
         exact ⟨y, Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hyi, by rw [hc, hy]⟩
   obtain ⟨y, hy, e⟩ := coeffsIn_pow_of_forall_le Θ htop h1 n hf m
   have hle := Algebra.pow_le_integralClosurePow_mul (I := stalkIdeal s x) le_rfl n hy
@@ -305,7 +306,7 @@ theorem IsIntegralFlow.coeffsIn_top_lift (hN : A.IsIntegralFlow i N)
     CoeffsIn (⊤ : Ideal (Z.presheaf.stalk z))
       (rescale (algebraMap _ Z.functionField ((ρ.stalkMap z).hom g) ^ N)
         (θ (algebraMap _ Z.functionField F))) :=
-  coeffsIn_top_iff.2 (hN.flow_lift hnorm hs hρ z hg ι hι θ hθ hθ0 F)
+  coeffsIn_top_iff.2 (hN.flow_lift hnorm hs hρ z (mem_dom_iff.2 trivial) hg ι hι θ hθ hθ0 F)
 
 /-- **The rescaled lifted flow divides the boundary** (item PC.4s.3a). Let `ι : K(X) → K(Z)` be compatible with the map of stalks of `ρ : Z ⟶ X` at `z`, let `θ^Z` extend a flow `θ_i`, integral of level `N`, with constant term the identity, and let `G` be the image of a generator `g` of the boundary at `ρ z`. Then `∑ G^(N m) θ^Z_m(G) T^m` has coefficients in `G 𝒪_{Z,z}`. The boundary is stable, so `g^(N m) θ_{i,m}(g)` is integral over `(g)` for `m ≥ 1`, hence lies in `(g)` since `𝒪_{X,ρ z}` is normal. -/
 theorem IsIntegralFlow.coeffsIn_boundary_lift (hN : A.IsIntegralFlow i N) {ρ : Z ⟶ A.X}
@@ -322,8 +323,8 @@ theorem IsIntegralFlow.coeffsIn_boundary_lift (hN : A.IsIntegralFlow i N) {ρ : 
   · exact ⟨_, Ideal.mem_span_singleton_self _, by
       rw [coeff_rescale, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply, hθ0]⟩
   have := A.isIntegrallyClosed (ρ z)
-  obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff A.isStable_boundary hg
-    (hg ▸ Ideal.mem_span_singleton_self g) hm
+  obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff A.isStable_boundary
+    (mem_dom_iff.2 trivial) hg (hg ▸ Ideal.mem_span_singleton_self g) hm
   have hmem := Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hyi
   rw [hg, Algebra.integralClosurePow_span_singleton (ne_zero_of_stalkIdeal_boundary_eq hg),
     pow_one] at hmem
@@ -358,7 +359,7 @@ theorem IsIntegralFlow.coeffsIn_pullbackIdealAt_lift (hN : A.IsIntegralFlow i N)
   · exact ⟨_, Ideal.subset_span ⟨f, hf, rfl⟩, by
       rw [RingHom.comp_apply, coeff_rescale, pow_zero, one_mul,
         coeff_zero_eq_constantCoeff_apply, hθ0]⟩
-  obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff hs hg hf hm
+  obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff hs (mem_dom_iff.2 trivial) hg hf hm
   have hmem := Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1
     (hyi.map (ρ.stalkMap z).hom)
   rw [hsa, Algebra.integralClosurePow_span_singleton (nonZeroDivisors.ne_zero ha), pow_one,

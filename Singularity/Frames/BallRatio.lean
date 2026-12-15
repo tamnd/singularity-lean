@@ -66,6 +66,7 @@ theorem IsStable.ne_zero_of_stalkIdeal_eq {I : A.X.IdealSheafData} (hI : A.IsSta
 theorem IsStable.iterCoeff_mem_of_radius_eq_one {I : A.X.IdealSheafData} (hI : A.IsStable I)
     {r : ℕ} (ball : Fin r → Fin A.chainLength) (hrad : ∀ j, A.radius (ball j) = 1) {x : A.X}
     (hx : stalkIdeal A.boundary x ≤ maximalIdeal (A.X.presheaf.stalk x))
+    (hxd : ∀ j, x ∈ A.Dom (ball j))
     {g : A.X.presheaf.stalk x} (hg : stalkIdeal I x = Ideal.span {g})
     {f : A.X.presheaf.stalk x} (hf : f ∈ stalkIdeal I x) (e : Fin r → ℕ) :
     ∃ y ∈ stalkIdeal I x, algebraMap _ A.X.functionField y =
@@ -83,7 +84,7 @@ theorem IsStable.iterCoeff_mem_of_radius_eq_one {I : A.X.IdealSheafData} (hI : A
   rintro j _ n ⟨y, hy, rfl⟩ m
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · exact ⟨y, hy, by rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, A.constantCoeff_flow]⟩
-  obtain ⟨y', hy', hint⟩ := hS (ball j) x hxs π hπx y hy m hm 0 1 0 one_pos (by simp [hrad])
+  obtain ⟨y', hy', hint⟩ := hS (ball j) x hxs (hxd j) π hπx y hy m hm 0 1 0 one_pos (by simp [hrad])
   rw [pow_one, pow_zero, mul_one] at hy'
   rw [pow_one, pow_zero, Ideal.span_singleton_one, Ideal.mul_top, hg] at hint
   have hmem := Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hint
@@ -93,6 +94,7 @@ theorem IsStable.iterCoeff_mem_of_radius_eq_one {I : A.X.IdealSheafData} (hI : A
 /-- **The ball ratio** (item PC.9, step 3). Let `I` be stable with `I_z = (g)` at the centre `z` of a point `w` of the link, let the flows `θ_(ball j)` have radius `1`, and let `f ∈ I_z`. If the iterated coefficient of `f` at `e ≠ 0` along these flows is not bounded at `w` by any `c < |I|_w`, then `g ≠ 0`, every iterated coefficient of `g` is a multiple of `g`, `f ∈ (g)`, and the coefficient at `e` is `g` times a unit. -/
 theorem IsStable.exists_ballRatio {I : A.X.IdealSheafData} (hI : A.IsStable I) {r : ℕ}
     (ball : Fin r → Fin A.chainLength) (hrad : ∀ j, A.radius (ball j) = 1) (w : A.Link)
+    (hwd : ∀ j, w.centre ∈ A.Dom (ball j))
     {g : A.X.presheaf.stalk w.centre} (hg : stalkIdeal I w.centre = Ideal.span {g})
     {f : A.X.presheaf.stalk w.centre} (hf : f ∈ stalkIdeal I w.centre) {e : Fin r → ℕ}
     (he0 : e ≠ 0)
@@ -112,11 +114,11 @@ theorem IsStable.exists_ballRatio {I : A.X.IdealSheafData} (hI : A.IsStable I) {
     obtain ⟨s, rfl⟩ := Ideal.mem_span_singleton'.1 (hg ▸ hy)
     exact ⟨s, mul_comm _ _⟩
   refine ⟨hI.ne_zero_of_stalkIdeal_eq hg, fun e' => ?_, hg ▸ hf, e, he0, ?_⟩
-  · obtain ⟨y, hy, hye⟩ := hI.iterCoeff_mem_of_radius_eq_one ball hrad hx hg
+  · obtain ⟨y, hy, hye⟩ := hI.iterCoeff_mem_of_radius_eq_one ball hrad hx hwd hg
       (hg ▸ Ideal.mem_span_singleton_self g) e'
     obtain ⟨s, rfl⟩ := hmul y hy
     exact ⟨s, hye⟩
-  obtain ⟨y, hy, hye⟩ := hI.iterCoeff_mem_of_radius_eq_one ball hrad hx hg hf e
+  obtain ⟨y, hy, hye⟩ := hI.iterCoeff_mem_of_radius_eq_one ball hrad hx hwd hg hf e
   obtain ⟨s, rfl⟩ := hmul y hy
   refine ⟨s, ?_, hye⟩
   by_contra hs

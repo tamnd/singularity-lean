@@ -200,7 +200,8 @@ theorem Restricts.exists_coeff_mem_coeffIdeal (hq : C.Restricts C₀ q)
     rw [← hg₂, hq.stalkIdeal_boundary, pullbackIdealAt]
     exact Ideal.mem_map_of_mem _ (map_ideal_le_stalkIdeal _ V₂ hzV₂ (Ideal.mem_map_of_mem _ hg₁))
   obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 hG
-  obtain ⟨y₁, hy₁, hy₁i⟩ := hM.exists_isIntegralOverIdeal_coeff hJ hg₂ hF hm
+  obtain ⟨y₁, hy₁, hy₁i⟩ := hM.exists_isIntegralOverIdeal_coeff hJ (mem_dom_iff.2 trivial) hg₂
+    hF hm
   have hS : algebraMap _ C₀.frame.X.functionField
       ((C₀.frame.X.presheaf.germ V₃.1 (q z) hz).hom (s ())) =
         algebraMap _ _ G₀ ^ (M * m) * coeff m (C₀.frame.flow i₀ (algebraMap _ _ F₀)) := by
@@ -264,8 +265,8 @@ theorem Restricts.coeffsIn_classPartOf (hA : A.ChainConditions) (hq : C.Restrict
         rw [hc, Nat.mul_zero, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply,
           C.frame.constantCoeff_flow]⟩
     have := C.frame.isIntegrallyClosed x
-    obtain ⟨y, hy, hyi⟩ := hM.exists_isIntegralOverIdeal_coeff C.frame.isStable_boundary hg
-      (hg ▸ Ideal.mem_span_singleton_self g) hm
+    obtain ⟨y, hy, hyi⟩ := hM.exists_isIntegralOverIdeal_coeff C.frame.isStable_boundary
+      (mem_dom_iff.2 trivial) hg (hg ▸ Ideal.mem_span_singleton_self g) hm
     have hmem := Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hyi
     rw [hg, Algebra.integralClosurePow_span_singleton (ne_zero_of_stalkIdeal_boundary_eq hg),
       pow_one] at hmem
@@ -364,7 +365,7 @@ theorem Restricts.isStable_classPartOf (hA : A.ChainConditions) (hq : C.Restrict
     (N : ℕ) [NeZero N] (j : ZMod N) :
     C.frame.IsStable (classPartOf q (C.coord v) (C.coordIdeal v) J N j) := by
   refine (C.frame.isStable_iff_isIntegralOverIdeal _).2 ⟨hq.isInvariant_classPartOf v hJ.1 N j,
-    hq.support_classPartOf_subset v hJ.2.1 N j, fun i x _ g hg f hf m _ a b c _ habc => ?_⟩
+    hq.support_classPartOf_subset v hJ.2.1 N j, fun i x _ _ g hg f hf m _ a b c _ habc => ?_⟩
   obtain ⟨-, -, -, κ, hκ⟩ := id hq
   obtain ⟨M, hM⟩ := C.integral hA i
   have hle : M * m * b + c ≤ a := by

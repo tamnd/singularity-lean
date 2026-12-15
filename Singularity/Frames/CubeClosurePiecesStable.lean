@@ -85,7 +85,8 @@ theorem Restricts.exists_coeff_mem_coeffIdeal_of_section (hq : C'.Restricts C q)
     rw [← hg₂, hq.stalkIdeal_boundary, pullbackIdealAt]
     exact Ideal.mem_map_of_mem _ (map_ideal_le_stalkIdeal _ V₂ hzV₂ (Ideal.mem_map_of_mem _ hg₁))
   obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 hG
-  obtain ⟨y₁, hy₁, hy₁i⟩ := hM.exists_isIntegralOverIdeal_coeff hJ hg₂ hF hm
+  obtain ⟨y₁, hy₁, hy₁i⟩ := hM.exists_isIntegralOverIdeal_coeff hJ (mem_dom_iff.2 trivial) hg₂
+    hF hm
   have hS : algebraMap _ C.frame.X.functionField
       ((C.frame.X.presheaf.germ V₃.1 (q z) hz).hom (s ())) =
         algebraMap _ _ G₀ ^ (M * m) * coeff m (C.frame.flow i₀ (algebraMap _ _ F₀)) := by
@@ -125,7 +126,7 @@ theorem Restricts.isStable_coeffIdeal_coordMonomial (hA : A.ChainConditions)
   refine (C.frame.isStable_iff_isIntegralOverIdeal _).2
     ⟨hq.isInvariant_coeffIdeal_of_mem_weight _ hJ.1 n (C'.germ_coordMonomial_pow_mem_weight d n),
       hq.support_coeffIdeal_subset_of_section _ hJ.2.1 n,
-      fun i x _ g hg f hf m _ a b c _ habc => ?_⟩
+      fun i x _ _ g hg f hf m _ a b c _ habc => ?_⟩
   obtain ⟨-, -, -, κ, hκ⟩ := id hq
   obtain ⟨j, hr, hrest, hfix⟩ := hq.exists_flow_eq_coordMonomial hκ hd i
   obtain ⟨M, hM⟩ := C.integral hA i
