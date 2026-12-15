@@ -104851,6 +104851,50 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.4a, an equivariant extension of a good shape is a word family, Singularity/Charts/Letter/Flow/WordFamily.lean). At each class, an equivariant extension of a good shape is a word family over the defining field of the class: equivariant where u does not vanish, additive, nontrivial and commuting at generic tuples, with specialization of relations between value words. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.closure_intermediateField_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, moving additive covers, Singularity/Charts/Letter/Flow/CoverChange.lean). Over an intermediate field L, the closure of a set X in the algebraic matroid is the closure over the base field of L and X. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isGenericTupleOver_iff_union
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, moving additive covers, Singularity/Charts/Letter/Flow/CoverChange.lean). A tuple is generic over B relative to an intermediate field L exactly when it is generic over the union of L and B relative to the base field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isAlgebraic_iff_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, moving additive covers, Singularity/Charts/Letter/Flow/CoverChange.lean). An element is algebraic over an intermediate field L exactly when it lies in the closure of L in the algebraic matroid over the base field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.closure_image_intermediateField
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, moving additive covers, Singularity/Charts/Letter/Flow/CoverChange.lean). An automorphism over the base field carrying one intermediate field onto another carries closures over the first to closures over the second. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isGenericTupleOver_image_iff
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, moving additive covers, Singularity/Charts/Letter/Flow/CoverChange.lean). Along an automorphism over the base field carrying one intermediate field onto another, a tuple is generic over B relative to the first exactly when its image is generic over the image of B relative to the second. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isAlgebraic_image
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, moving additive covers, Singularity/Charts/Letter/Flow/CoverChange.lean). An automorphism over the base field carrying one intermediate field onto another carries elements algebraic over the first to elements algebraic over the second. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isFinFlat_image
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, moving additive covers, Singularity/Charts/Letter/Flow/CoverChange.lean). An automorphism over the base field carrying one intermediate field onto another carries flats of finite rank over the first to flats of finite rank over the second. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAdditiveCover.map_semilinear
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, moving additive covers, Singularity/Charts/Letter/Flow/CoverChange.lean). Additive covers move along an automorphism of kappa over the base field carrying L onto L prime, together with a group isomorphism that matches the two word families at generic tuples and the two covers. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.CharacterDegreeCondition.of_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, moving additive covers, Singularity/Charts/Letter/Flow/CoverChange.lean). The degree condition of an additive cover moves up from L to an intermediate field containing L of finite rank over L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.genericValuesSubgroup_eq_of_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, moving additive covers, Singularity/Charts/Letter/Flow/CoverChange.lean). For a word family over a field of infinite rank with bounded supports, the generic values subgroup over L equals the one over an intermediate field containing L of finite rank over L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAdditiveCover.of_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, moving additive covers, Singularity/Charts/Letter/Flow/CoverChange.lean). Additive covers of a word family move up from L to an intermediate field containing L of finite rank over L. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.rescaleCoeff
       kind: definition
       status: proved
