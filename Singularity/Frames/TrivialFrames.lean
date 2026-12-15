@@ -95,6 +95,20 @@ theorem n_le_of_topologicalKrullDim_le (A : LinkFrame.{u} k) {d : ℕ}
   have h' : A.n + A.j ≤ d := by exact_mod_cast h
   omega
 
+/-- The absolute form of global property (R) of the trivial frame on `(Y, π)` gives, for every ideal sheaf `J` whose support lies in the support of `π`, an ideal sheaf `I` whose support lies in the support of `π` and which controls `J` at every point of the link `L(Y, π)`. -/
+theorem HasAbsoluteGlobalR.exists_controls_of_trivialFrame {p : ℕ} {Y : Scheme.{u}}
+    {f : Y ⟶ Spec (.of k)} [IsVariety Y f] [IsIntegral Y]
+    {hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y)} {π : Y.IdealSheafData}
+    {hπ : ∀ y : Y, ∃ a ∈ nonZeroDivisors (Y.presheaf.stalk y), stalkIdeal π y = Ideal.span {a}}
+    {hreg : (π.support : Set Y)ᶜ ⊆ regularLocus Y}
+    (hA : (trivialFrame Y f hY π hπ hreg).HasAbsoluteGlobalR p) {J : Y.IdealSheafData}
+    (hJ : (J.support : Set Y) ⊆ π.support) :
+    ∃ I : Y.IdealSheafData, (I.support : Set Y) ⊆ π.support ∧
+      ∀ w : LinkPoint Y π, ControlsAt p π I J w.toBethPoint := by
+  have hT := isTrivial_trivialFrame Y f hY π hπ hreg
+  obtain ⟨I, hI, hIJ⟩ := hA J ((isStable_iff_of_isTrivial _ hT J).2 hJ)
+  exact ⟨I, (isStable_iff_of_isTrivial _ hT I).1 hI, hIJ⟩
+
 /-- The absolute form of global property (R) (the Remark after Definition 11.1.9) for the trivial frame on `(Y, π)`. If the trivial frame has global property (R), then for every ideal sheaf `J` whose support lies in the support of `π` there is an ideal sheaf `I` whose support lies in the support of `π` and which controls `J` at every point of the link `L(Y, π)`. The stable ideals of a trivial frame are the ideal sheaves with support in that of `π` (`isStable_iff_of_isTrivial`). -/
 theorem exists_controls_of_trivialFrame {p : ℕ} {Y : Scheme.{u}} {f : Y ⟶ Spec (.of k)}
     [IsVariety Y f] [IsIntegral Y] {hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y)}
@@ -104,10 +118,8 @@ theorem exists_controls_of_trivialFrame {p : ℕ} {Y : Scheme.{u}} {f : Y ⟶ Sp
     (hA : (trivialFrame Y f hY π hπ hreg).HasGlobalR p) {J : Y.IdealSheafData}
     (hJ : (J.support : Set Y) ⊆ π.support) :
     ∃ I : Y.IdealSheafData, (I.support : Set Y) ⊆ π.support ∧
-      ∀ w : LinkPoint Y π, ControlsAt p π I J w.toBethPoint := by
-  have hT := isTrivial_trivialFrame Y f hY π hπ hreg
-  obtain ⟨I, hI, hIJ⟩ := hA.exists_controls_univ ((isStable_iff_of_isTrivial _ hT J).2 hJ)
-  exact ⟨I, (isStable_iff_of_isTrivial _ hT I).1 hI, hIJ⟩
+      ∀ w : LinkPoint Y π, ControlsAt p π I J w.toBethPoint :=
+  hA.hasAbsoluteGlobalR.exists_controls_of_trivialFrame hJ
 
 end LinkFrame
 
@@ -122,5 +134,24 @@ def TrivialFramesHaveGlobalR (p : ℕ) {k : Type u} [Field k] {Y : Scheme.{u}}
         stalkIdeal (D.comap p₁) y = Ideal.span {a})
       (hreg : ((D.comap p₁).support : Set X₁)ᶜ ⊆ regularLocus X₁),
       (LinkFrame.trivialFrame X₁ (p₁ ≫ f) hX₁ (D.comap p₁) hπ hreg).HasGlobalR p
+
+open CategoryTheory in
+/-- The absolute form of global property (R) of the trivial frames over a normal integral variety `Y` with a boundary ideal sheaf `D`: for every normalized blowup `p₁ : X₁ ⟶ Y` along `D` the trivial frame on `(X₁, D 𝒪_{X₁})` has the absolute form of global property (R) (`LinkFrame.HasAbsoluteGlobalR`). -/
+def TrivialFramesHaveAbsoluteGlobalR (p : ℕ) {k : Type u} [Field k] {Y : Scheme.{u}}
+    (f : Y ⟶ Spec (.of k)) (D : Y.IdealSheafData) : Prop :=
+  ∀ (X₁ : Scheme.{u}) (p₁ : X₁ ⟶ Y), IsNormalizedBlowup p₁ D →
+    ∀ [IsVariety X₁ (p₁ ≫ f)], ∀ [IsIntegral X₁],
+      ∀ (hX₁ : ∀ y : X₁, IsIntegrallyClosed (X₁.presheaf.stalk y))
+      (hπ : ∀ y : X₁, ∃ a ∈ nonZeroDivisors (X₁.presheaf.stalk y),
+        stalkIdeal (D.comap p₁) y = Ideal.span {a})
+      (hreg : ((D.comap p₁).support : Set X₁)ᶜ ⊆ regularLocus X₁),
+      (LinkFrame.trivialFrame X₁ (p₁ ≫ f) hX₁ (D.comap p₁) hπ hreg).HasAbsoluteGlobalR p
+
+/-- Global property (R) of the trivial frames implies its absolute form. -/
+theorem TrivialFramesHaveGlobalR.absolute {p : ℕ} {k : Type u} [Field k] {Y : Scheme.{u}}
+    {f : Y ⟶ Spec (.of k)} {D : Y.IdealSheafData} (hR : TrivialFramesHaveGlobalR p f D) :
+    TrivialFramesHaveAbsoluteGlobalR p f D := by
+  intro X₁ p₁ hp₁ _ _ hX₁ hπ hreg
+  exact (hR X₁ p₁ hp₁ hX₁ hπ hreg).hasAbsoluteGlobalR
 
 end Singularity

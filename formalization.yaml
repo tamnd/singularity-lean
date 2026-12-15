@@ -12948,6 +12948,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The Remark after Definition 11.1.9: global property (R) gives one stable ideal that controls a given stable ideal at every point of the link. The unit ideal is stable by Proposition 11.1.5(2).'
+    - name: Singularity.LinkFrame.HasAbsoluteGlobalR
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The Remark after Definition 11.1.9, the absolute form of global property (R) of a link frame: every stable ideal J is controlled at every point of the link by one stable ideal I.'
+    - name: Singularity.LinkFrame.HasGlobalR.hasAbsoluteGlobalR
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Corollary 11.1.12: global property (R) of a link frame implies its absolute form (exists_controls_univ).'
     - name: Singularity.LinkFrame.HasGlobalR.exists_isLogRegular
       kind: theorem
       status: proved
@@ -16351,10 +16359,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The absolute form of global property (R) for one trivial frame on (Y, pi): if it has global property (R), every ideal J supported in V(pi) is controlled at every point of the link L(Y, pi) by one ideal I supported in V(pi).'
+    - name: Singularity.LinkFrame.HasAbsoluteGlobalR.exists_controls_of_trivialFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The absolute form of global property (R) of the trivial frame on (Y, pi) gives, for every ideal J supported in V(pi), one ideal I supported in V(pi) that controls J at every point of the link L(Y, pi). exists_controls_of_trivialFrame is its case for global property (R).'
     - name: Singularity.TrivialFramesHaveGlobalR
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 12.1.1 on a normal integral variety Y with an ideal D: for every normalized blowup X1 of Y along D that is a normal variety, regular off V(D O_X1), on which D is invertible, the trivial frame on (X1, D O_X1) has global property (R).'
+    - name: Singularity.TrivialFramesHaveAbsoluteGlobalR
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The absolute form of TrivialFramesHaveGlobalR: for every normalized blowup X1 of Y along D as in Definition 12.1.1, the trivial frame on (X1, D O_X1) has the absolute form of global property (R) (LinkFrame.HasAbsoluteGlobalR).'
+    - name: Singularity.TrivialFramesHaveGlobalR.absolute
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. TrivialFramesHaveGlobalR implies TrivialFramesHaveAbsoluteGlobalR, frame by frame (HasGlobalR.hasAbsoluteGlobalR).'
     - name: Singularity.isInvertibleInverseImage_id
       kind: theorem
       status: proved
