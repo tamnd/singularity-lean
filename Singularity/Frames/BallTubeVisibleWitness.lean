@@ -131,14 +131,17 @@ theorem visible_witness (hC : C.ChainConditions)
           ⟨⟨i - (A.chainLength + (Tb.q + 1)), by have := i.isLt; have := Tb.hlen; omega⟩,
             Fin.ext (by rw [hval]; dsimp only; omega)⟩
         rw [Tb.level_ballIdx, zero_mul]
-    have hit : iterCoeff C.flow c (algebraMap _ _ r) =
+    have hit : iterCoeff (C.chainAt z) c (algebraMap _ _ r) =
         iterCoeff (fun j => C.flow (ballIdx Tb.hlen j)) e (algebraMap _ _ r) := by
       rw [iterCoeff_append (A.chainLength + (Tb.q + 1)) Tb.hlen]
       have h0 : (fun i => c (Fin.cast Tb.hlen.symm (Fin.castAdd Tb.r i))) = 0 :=
         funext fun i => hc0 _ i.isLt
-      rw [h0, iterCoeff_eq_self _ fun i f => C.constantCoeff_flow _ f]
-      show iterCoeff (fun j => C.flow (ballIdx Tb.hlen j)) (fun j => c (ballIdx Tb.hlen j)) _ = _
-      simp only [hcb]
+      have hb : (fun j => C.chainAt z (ballIdx Tb.hlen j)) = fun j => C.flow (ballIdx Tb.hlen j) :=
+        funext fun j => chainAt_apply_of_inDom (Tb.ball_dom j z)
+      rw [h0, iterCoeff_eq_self _ fun i f => C.constantCoeff_chainAt z _ f]
+      show iterCoeff (fun j => C.chainAt z (ballIdx Tb.hlen j))
+        (fun j => c (ballIdx Tb.hlen j)) _ = _
+      simp only [hb, hcb]
     rw [coeff_normalizedExpansion, hd]
     simp only [Finsupp.coe_equivFunOnFinite_symm, hsum, one_mul, hit, pow_zero, map_one, inv_one,
       MvPowerSeries.coeff_zero_eq_constantCoeff_apply, hτ.constantCoeff_eq]

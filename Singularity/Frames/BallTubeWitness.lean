@@ -65,11 +65,11 @@ end BallTube
 
 variable {k : Type u} [Field k]
 
-/-- **One moving flow and one torus character.** If the flow `θ_j` moves the germ `n` as `n ↦ n + T`, the other flows fix `n`, and the torus expansion of `n` is `n (1 + X_v)`, then the normalized expansion `n⁻¹ Θ♮(n)` is `1 + X_v + (a^(N_j) / n) Y_j`. -/
+/-- **One moving flow and one torus character.** If the flow `θ_j` is read at `z` and moves the germ `n` as `n ↦ n + T`, the other flows fix `n`, and the torus expansion of `n` is `n (1 + X_v)`, then the normalized expansion `n⁻¹ Θ♮(n)` is `1 + X_v + (a^(N_j) / n) Y_j`. -/
 theorem normalizedExpansion_eq_of_flow {A : LinkFrame.{u} k}
     {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField} {z : A.X}
     (a n : A.X.presheaf.stalk z) (v : Fin A.rank) (j : Fin A.chainLength)
-    (hn : algebraMap _ A.X.functionField n ≠ 0)
+    (hj : InDom A.flowDomain j z) (hn : algebraMap _ A.X.functionField n ≠ 0)
     (hflow : ∀ i, A.flow i (algebraMap _ _ n) =
       PowerSeries.C (algebraMap _ _ n) + if i = j then PowerSeries.X else 0)
     (hτ : τ (algebraMap _ _ n) = MvPowerSeries.C (algebraMap _ _ n) * (1 + MvPowerSeries.X v)) :
@@ -82,13 +82,20 @@ theorem normalizedExpansion_eq_of_flow {A : LinkFrame.{u} k}
   set t := algebraMap _ A.X.functionField n
   set e := Finsupp.sumFinsuppEquivProdFinsupp (α := Fin A.rank) (β := Fin A.chainLength)
     (γ := ℕ) with he
-  have hcoeff : ∀ d, MvPowerSeries.coeff d (A.scaledExpansion τ (algebraMap _ _ a) t) =
+  have hcoeff : ∀ d,
+      MvPowerSeries.coeff d (A.scaledExpansion τ (algebraMap _ _ a) t (A.chainAt z)) =
       algebraMap _ _ a ^ (∑ i, A.level i * (e d).2 i) *
-        MvPowerSeries.coeff (e d).1 (τ (iterCoeff A.flow (e d).2 t)) := fun _ => rfl
-  have hit : ∀ d₂ : Fin A.chainLength →₀ ℕ, iterCoeff A.flow d₂ t =
+        MvPowerSeries.coeff (e d).1 (τ (iterCoeff (A.chainAt z) (e d).2 t)) := fun _ => rfl
+  have hflow' : ∀ i, A.chainAt z i t = PowerSeries.C t + if i = j then PowerSeries.X else 0 :=
+    fun i => by
+      by_cases hi : InDom A.flowDomain i z
+      · rw [chainAt_apply_of_inDom hi]
+        exact hflow i
+      · rw [chainAt_apply_of_not_inDom hi, ite_eq_right fun (h : i = j) => hi (h ▸ hj), add_zero]
+  have hit : ∀ d₂ : Fin A.chainLength →₀ ℕ, iterCoeff (A.chainAt z) d₂ t =
       if d₂ = 0 then t else if d₂ = Finsupp.single j 1 then 1 else 0 := by
     intro d₂
-    rw [iterCoeff_of_eq_C_add_X _ _ hflow, ← Finsupp.single_eq_pi_single]
+    rw [iterCoeff_of_eq_C_add_X _ _ hflow', ← Finsupp.single_eq_pi_single]
     exact if_congr Finsupp.coe_eq_zero rfl (if_congr DFunLike.coe_fn_eq rfl rfl)
   have h00 : (0 : Fin A.rank ⊕ Fin A.chainLength →₀ ℕ) = e.symm (0, 0) := by
     ext (x | x) <;> simp [he]
@@ -184,7 +191,8 @@ theorem cube_witness (hC : C.ChainConditions)
   classical
   have hg := Tb.algebraMap_tGerm z w
   have hN := normalizedExpansion_eq_of_flow (τ := τC) a (Tb.tGerm z w) (Tb.eT w)
-    (cubeIdx Tb.hlen w) (by rw [hg]; exact Tb.t_ne_zero w) (fun i => by rw [hg]; exact Tb.flow_t w i)
+    (cubeIdx Tb.hlen w) (Tb.cube_dom w z) (by rw [hg]; exact Tb.t_ne_zero w)
+    (fun i => by rw [hg]; exact Tb.flow_t w i)
     (by rw [hg]; exact Tb.torus_t hτC w)
   have h1 : MvPowerSeries.coeff (Finsupp.single (Sum.inl (Tb.eT w)) 1)
       (C.normalizedExpansion τC a (Tb.tGerm z w) 1) = 1 := by

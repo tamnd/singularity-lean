@@ -76,6 +76,7 @@ noncomputable def witnessMap (eT : Fin A.rank ↪ Fin C.frame.rank)
   flow_fix j hj g := by
     obtain ⟨v, rfl⟩ := C.exists_eq_translation hj
     exact C.translation_map v g
+  dom_map i := ⟨C.inDom_old i (z := z), C.inDom_old' i (z := z)⟩
   radius_eq i := C.radius_eq i
   boundary_map := C.stalkIdeal_boundary z
 

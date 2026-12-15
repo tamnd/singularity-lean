@@ -178,6 +178,20 @@ end Word
 
 variable {k : Type u} [Field k]
 
+open Classical in
+/-- **The chain read at a point.** The iterated coefficient at `α` along `chainAt z` is that along the flows if `α` vanishes at every index whose flow is not read at `z`, and `0` otherwise. -/
+theorem iterCoeff_chainAt {A : LinkFrame.{u} k} (z : A.X) (α : Fin A.chainLength → ℕ)
+    (f : A.X.functionField) : iterCoeff (A.chainAt z) α f =
+      if ∀ i, ¬InDom A.flowDomain i z → α i = 0 then iterCoeff A.flow α f else 0 := by
+  split_ifs with h
+  · refine iterCoeff_congr (fun i => ?_) f
+    by_cases hi : InDom A.flowDomain i z
+    · exact Or.inl (chainAt_apply_of_inDom hi)
+    · exact Or.inr ⟨h i hi, A.constantCoeff_chainAt z i, A.constantCoeff_flow i⟩
+  · obtain ⟨i, hi⟩ := not_forall.1 h
+    exact iterCoeff_eq_zero_of_eq_C _ i (chainAt_apply_of_not_inDom (not_imp.1 hi).1) α
+      (not_imp.1 hi).2 f
+
 namespace BallTube
 
 section Sum
