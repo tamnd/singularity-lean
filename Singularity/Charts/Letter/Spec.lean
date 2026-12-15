@@ -11,6 +11,7 @@ import Singularity.Charts.Letter.Spec.CoeffSeries
 import Singularity.Charts.Letter.Spec.CoefficientMapWords
 import Singularity.Charts.Letter.Spec.Defs
 import Singularity.Charts.Letter.Spec.EndPoint
+import Singularity.Charts.Letter.Spec.GenericClassMap
 import Singularity.Charts.Letter.Spec.GradedMatch
 import Singularity.Charts.Letter.Spec.HenselClosure
 import Singularity.Charts.Letter.Spec.HenselTransport
@@ -51,6 +52,8 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
   transport bases and Hensel values.
 * `Singularity.Charts.Letter.Spec.EndPoint`: the end point of a transport through the extension by
   continuity, and two transports with the same Gauss pair are inverse to each other.
+* `Singularity.Charts.Letter.Spec.GenericClassMap`: the class map at the initial constants is the
+  shape word there, and for a good shape at every tuple generic over the defining field.
 * `Singularity.Charts.Letter.Spec.GradedMatch`: graded-trivial automorphisms carrying a point to a
   same-graded point and fixing a Gauss point over it.
 * `Singularity.Charts.Letter.Spec.HenselClosure`: Hensel values lie in the closure of the
