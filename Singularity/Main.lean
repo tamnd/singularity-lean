@@ -680,6 +680,7 @@ import Singularity.Frames.CubePolyannulus
 import Singularity.Frames.CubeRelabel
 import Singularity.Frames.CodimWitnessMap
 import Singularity.Frames.CodimWitnessMapSub
+import Singularity.Frames.CodimWitnessMapSubExpansion
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.TriangularResidue
 import Singularity.Frames.BallTubeUnit
