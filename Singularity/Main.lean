@@ -614,6 +614,7 @@ import Singularity.Frames.WallFracModel
 import Singularity.Frames.FlowGauss
 import Singularity.Frames.ChainGauss
 import Singularity.Frames.MaxGauss
+import Singularity.Frames.MaxGaussKernel
 import Singularity.Frames.GaussEmbedding
 import Singularity.Frames.GaussIntegralModel
 import Singularity.Frames.GaussDatum

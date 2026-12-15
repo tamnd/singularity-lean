@@ -132320,3 +132320,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: Theorem 11.2.4 over a field k from Statement P_n(k) with clause (d) at Gauss points and property (R) at the valuative points of the links of the frames of effective dimension at most n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsMaximalInFibre.isInvariant_vanishingIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, leaf L2 of the closure frame plan: for a point m of the link that is maximal in its level fibre, the vanishing ideal of the closure Y of its kernel point is invariant under the torus. The prime of the kernel point in the chart at the centre is graded, the axes preserve the maximal ideal of the local ring at the kernel point, and on each chart a section lies in the ideal of Y exactly when it vanishes at the kernel point. Axioms: propext, Classical.choice, Quot.sound.'
