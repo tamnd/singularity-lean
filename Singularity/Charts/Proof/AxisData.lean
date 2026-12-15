@@ -114,11 +114,11 @@ theorem castSeriesHom_fix {x : Ω} (hx : β (ofAmbient L x) = PowerSeries.C (ofA
 
 namespace Configuration
 
-/-- **Axis data** of a configuration `Y`. For each formal flow `α_l`: a variable `T_{var l}` with
-`|T_{var l}|` the radius of `α_l` and fixed by `α_l`, a flow `g_{fam l}` of `Y`, and a parameter
-`a_{par}`, such that `g_{fam l}` is the axis family at `T_{var l} a_{par}` on a set `R_l` of a formal
-flow `β_l` of a subfield `L ≤ K` that extends to `α_l`. The set `R_l` holds an affine model `A_l` of
-`L`. Distinct formal flows have distinct variables. -/
+/-- **Axis data** of a configuration `Y`: for each formal flow `α_l`, a variable `T_{var l}` fixed
+by `α_l` with `|T_{var l}|` the radius of `α_l`, a flow `g_{fam l}` of `Y` and a parameter
+`a_{par}`, with `g_{fam l}` the axis family at `T_{var l} a_{par}` on a set `R_l` of a formal flow
+`β_l` of a subfield `L ≤ K` that extends to `α_l`. The set `R_l` holds an affine model `A_l` of `L`,
+and distinct formal flows have distinct variables. -/
 structure AxisData (Y : Configuration k κ) where
   /-- The base field `L`, a subfield of `K`. -/
   L : IntermediateField k Ω
