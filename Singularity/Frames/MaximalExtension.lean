@@ -140,7 +140,7 @@ theorem coeffsIn_maxExt_of_mem {σ : V.U.toScheme.IdealSheafData}
     rw [coeff_rescale, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply,
       A.constantCoeff_flow]
   obtain ⟨y, hy, hyi⟩ := (V.isIntegralFlow_restrictOpen hN).exists_isIntegralOverIdeal_coeff
-    (isStable_integralClosurePowSheaf hσ 1) hgC hFC hm
+    (isStable_integralClosurePowSheaf hσ 1) (mem_dom_iff.2 trivial) hgC hFC hm
   obtain ⟨y, rfl⟩ := hbij.2 y
   replace hyi : e y ∈ Algebra.integralClosurePow
       (Algebra.integralClosurePow (stalkIdeal σ u) 1) 1 := by
@@ -219,7 +219,7 @@ theorem isStable_maxExt (hint : ∀ i, ∃ N, A.IsIntegralFlow i N)
     (V.support_maxExt_subset hσ.2.1)
     fun i => ?_
   obtain ⟨N, hN⟩ := hint i
-  refine ⟨N, hN, fun z g hg F hF => ?_⟩
+  refine ⟨N, hN, fun z _ g hg F hF => ?_⟩
   rw [hpb] at hF ⊢
   erw [stalkMap_id_apply]
   exact V.coeffsIn_maxExt hσ hN z hg hF
