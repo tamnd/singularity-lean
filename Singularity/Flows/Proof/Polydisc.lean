@@ -21,6 +21,7 @@ import Singularity.Flows.Proof.Polydisc.SmoothZeroFinite
 import Singularity.Flows.Proof.Polydisc.SmoothZeroSeparable
 import Singularity.Flows.Proof.Polydisc.SubringNewton
 import Singularity.Flows.Proof.Polydisc.Subst
+import Singularity.Flows.Proof.Polydisc.SubstAlgHom
 import Singularity.Flows.Proof.Polydisc.SupNorm
 import Singularity.Flows.Proof.Polydisc.ZeroFinite
 
@@ -67,4 +68,6 @@ vanishing of a series with such a bound for every `n` when `ρ < 1`, are in `Pol
 Composition with a family of series with coefficients of norm at most `1` and constant terms of
 norm at most `ρ < 1` keeps these bounds and is additive and multiplicative on bounded series over a
 complete field, by `Polydisc/AdmissibleSubst.lean`.
+Such a composition is a `K`-algebra map of bounded series, commutes with evaluating polynomials and
+is associative, by `Polydisc/SubstAlgHom.lean`.
 -/
