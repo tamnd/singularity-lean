@@ -132484,3 +132484,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8 (P4 at valuative points): clause (R2) at a point of the link from cube conclusions at every depth i at least 1; depth 0 holds at every point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeffsIn_top_flow_kernelPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, leaf L3: for a point m of the link of a link frame, the flows preserve the local ring at the kernel point of m. By (C2) the coefficients of the flow of a germ at the centre are quotients a / b with |b| > 0, and the image of such b at the kernel point is a unit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsMaximalInFibre.coeffsIn_maximalIdeal_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, leaf L3: at a point of the link that is maximal in its level fibre, the flows preserve the maximal ideal of the local ring at the kernel point, since the coefficients of the flow of a germ of seminorm 0 have seminorm 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.kernelPoint_notMem_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, leaf L3: the kernel point of a point of the link is not in the support of the boundary, since the boundary has norm e^(-1) at every point of the link. Axioms: propext, Classical.choice, Quot.sound.'
