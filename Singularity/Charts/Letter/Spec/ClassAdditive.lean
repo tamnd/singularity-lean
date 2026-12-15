@@ -28,6 +28,11 @@ not vanish.
 * `WordTransportBase.isGenericFamilyOver_blocks_of_snoc`: the blocks of a generic tuple.
 * `WordTransportBase.reducedDenominator_ne_zero`: the reduced denominator is never zero.
 * `WordTransportBase.classMap_add`: additivity of the class map.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial Singularity.Dimension

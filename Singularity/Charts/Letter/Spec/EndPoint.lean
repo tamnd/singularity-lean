@@ -38,6 +38,11 @@ An inverse in the closure is a geometric series: if `|1 - u| < 1` then the parti
 `U(W₀, c₀) / U(P₀, c₀)` (by `B.sg` and the Gauss point). Both sides of the chain rule are ring maps
 on `K[X][1/U]` that agree on the constants and on the variables, and the extension at `(T, c)` is
 characterized by its approximation bound.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

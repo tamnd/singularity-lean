@@ -39,6 +39,11 @@ legal shape is run letter by letter by a move chain ending in the class given by
   a legal tuple `c` is the additive family at `-c j₀`.
 * `Singularity.Charts.Letter.exists_isMoveChain_of_isLegalShape`: a legal shape is run by a move
   chain through points whose residues stay in a field containing the constants.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set

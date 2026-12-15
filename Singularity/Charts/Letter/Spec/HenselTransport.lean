@@ -38,6 +38,11 @@ over `φ' ∘ ι`: `F` is a ring map that extends `φ' ∘ φ⁻¹`, and `|F (y 
 `|y i - φ (ι y₀ i)| < 1`. By uniqueness of solutions, `g (φ' ∘ ι) = z(F ∘ y) = F (z(y)) = F (g (φ ∘
 ι))`. This is the analogue for a contraction on the closure of the equivariance of Henselian
 functions under isometries of `Ω` (`HenselFun.IsHenselFun.apply_comp_isometry`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

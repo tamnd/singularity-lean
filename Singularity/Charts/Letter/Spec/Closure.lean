@@ -43,6 +43,11 @@ The closure is main's `Singularity.Polydisc.valuedClosure` for `absVal`, as a su
 and every later fact about it goes through the characterization
 `closureEval_eq_of_forall_le`. So a transport can be stated by the bound alone, with no proof of
 domination inside a definition.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Singularity.Polydisc

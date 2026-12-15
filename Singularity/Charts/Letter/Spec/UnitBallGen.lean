@@ -33,6 +33,11 @@ Mathlib's `Algebra.essFiniteType_iff` gives a finite set `σ` such that every `z
 `IntermediateField.mem_adjoin_iff_div` writes each `z` as a quotient over the `k`-algebra of `A`.
 A zero denominator only happens for `z = 0`, which is `0 / 1`. For the residues, `|g z - z| < |z|`
 is less than `1` on the unit ball, so `g z` and `z` have the same residue.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

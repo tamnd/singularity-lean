@@ -39,6 +39,11 @@ contains the generators. For the constants, the residues of a point have finite 
 infinite rank, so a generic tuple exists; the good shape is legal at its block part. For the match,
 the constant series of a generic tuple form a Gauss point, so a graded-trivial `γ` matches `P₀`
 with `W₀` and fixes them; it keeps the residues, so it carries the reversed chain.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set MvPolynomial

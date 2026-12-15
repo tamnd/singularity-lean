@@ -37,6 +37,11 @@ The bound of the last result is relative to the value `|φ(b)|` at the Gauss pai
 `|ψ(b)|`: for `p = X_i - f` with `c_i = Q f` the value `ψ(p)` is `0`, while `ψ'(p)` need not be.
 The hypothesis on the parameters is the absolute bound `|c' i - c i| ≤ ϑ`, and `ϑ` is any real
 number at least `0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

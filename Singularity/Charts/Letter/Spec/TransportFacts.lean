@@ -32,6 +32,11 @@ isometric automorphism of `Ω` moves the transport along.
 The nearness of the transports has no condition `ϑ < 1`: on a numerator `a` the three distances
 `|T a - ψ(b)|`, `|ψ(b) - ψ'(b)|` and `|ψ'(b) - T' a|` are small for `b` close to `a`, and on a
 fraction both transports keep the absolute value.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

@@ -30,6 +30,11 @@ Two transports agree, since each value `Q' a` is the limit of the values `ψ(b)`
   transport exists, so `transport` is one.
 * `Singularity.Charts.Letter.TransportBase.transport_unique`: two transports agree.
 * `Singularity.Charts.Letter.TransportBase.transport_self`: the transport to `(P₀, c₀)` is `W₀`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal
