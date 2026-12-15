@@ -143,6 +143,8 @@ structure WitnessMap (A A' : LinkFrame.{u} k) (z : A.X) (z' : A'.X) where
   eC : Fin A.chainLength ↪o Fin A'.chainLength
   flow_map : ∀ i g, A'.flow (eC i) (ι g) = PowerSeries.map ι (A.flow i g)
   flow_fix : ∀ j, j ∉ Set.range eC → ∀ g, A'.flow j (ι g) = PowerSeries.C (ι g)
+  /-- The flow `θ_i` of `A` is read at `z` exactly when its image is read at `z'`. Producers define the domains of the old indices as preimages, so a target where `z'` lies in the domain of an image flow while `z` is outside the domain of its source flow is excluded. -/
+  dom_map : ∀ i, InDom A'.flowDomain (eC i) z' ↔ InDom A.flowDomain i z
   radius_eq : ∀ i, A'.radius (eC i) = A.radius i
   boundary_map : stalkIdeal A'.boundary z' = (stalkIdeal A.boundary z).map φ
 
@@ -182,6 +184,7 @@ noncomputable def refl (A : LinkFrame.{u} k) (z : A.X) : A.WitnessMap A z z wher
   eC := RelEmbedding.refl _
   flow_map _ _ := (congrFun PowerSeries.map_id _).symm
   flow_fix j hj := absurd ⟨j, rfl⟩ hj
+  dom_map _ := Iff.rfl
   radius_eq _ := rfl
   boundary_map := (Ideal.map_id _).symm
 
@@ -210,6 +213,7 @@ noncomputable def comp (M' : A'.WitnessMap A'' z' z'') (M : A.WitnessMap A' z z'
       have hj' : j' ∉ Set.range M.eC := fun ⟨i, hi⟩ => hj ⟨i, by rw [← hi]; rfl⟩
       rw [M'.flow_map, M.flow_fix j' hj', PowerSeries.map_C]
     · exact M'.flow_fix j h _
+  dom_map i := (M'.dom_map (M.eC i)).trans (M.dom_map i)
   radius_eq i := (M'.radius_eq (M.eC i)).trans (M.radius_eq i)
   boundary_map := by rw [M'.boundary_map, M.boundary_map, Ideal.map_map]
 
@@ -328,13 +332,18 @@ private theorem sum_embDomain {r r' : ℕ} (e : Fin r ↪ Fin r') (g : Fin r' �
   rw [← hsub, Finset.sum_map]
   exact Finset.sum_congr rfl fun i _ => by rw [Finsupp.embDomain_apply_self]
 
-/-- **The scaled expansion of `ι(f)`** for the scale `ι(a)` is the scaled expansion of `f`, mapped by `ι`, with the variables renamed along `eT` and `eC`. -/
+/-- **The scaled expansion of `ι(f)`** for the scale `ι(a)` along a chain `θ'` is the scaled expansion of `f` along a chain `θ`, mapped by `ι`, with the variables renamed along `eT` and `eC`, if `θ'` carries `θ` along `eC` and fixes `ι(K)` off its image, as the flows do. -/
 theorem scaledExpansion_map
     {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField}
     {τ' : A'.X.functionField →+* MvPowerSeries (Fin A'.rank) A'.X.functionField}
-    (hτ : A.IsTorusExpansion τ) (hτ' : A'.IsTorusExpansion τ') (a f : A.X.functionField) :
-    A'.scaledExpansion τ' (M.ι a) (M.ι f) =
-      MvPowerSeries.rename M.eTC (MvPowerSeries.map M.ι (A.scaledExpansion τ a f)) := by
+    (hτ : A.IsTorusExpansion τ) (hτ' : A'.IsTorusExpansion τ') (a f : A.X.functionField)
+    (θ : Fin A.chainLength → (A.X.functionField →+* PowerSeries A.X.functionField))
+    (θ' : Fin A'.chainLength → (A'.X.functionField →+* PowerSeries A'.X.functionField))
+    (hmap : ∀ i g, θ' (M.eC i) (M.ι g) = PowerSeries.map M.ι (θ i g))
+    (hfix : ∀ j, j ∉ Set.range M.eC → ∀ g, θ' j (M.ι g) = PowerSeries.C (M.ι g)) :
+    A'.scaledExpansion τ' (M.ι a) (M.ι f) θ' =
+      MvPowerSeries.rename M.eTC (MvPowerSeries.map M.ι (A.scaledExpansion τ a f θ)) := by
+  have hit := iterCoeff_map_of_strictMono M.ι θ θ' M.eC M.eC.strictMono hmap hfix
   have hcomp : ∀ α : Fin A.chainLength →₀ ℕ,
       ⇑(Finsupp.embDomain M.eC.toEmbedding α) ∘ ⇑M.eC = ⇑α :=
     fun α => funext fun i => Finsupp.embDomain_apply_self M.eC.toEmbedding α i
@@ -345,25 +354,25 @@ theorem scaledExpansion_map
     show M.ι a ^ (∑ j, A'.level j *
           (Finsupp.sumFinsuppEquivProdFinsupp (Finsupp.embDomain M.eTC d)).2 j) *
         MvPowerSeries.coeff (Finsupp.sumFinsuppEquivProdFinsupp (Finsupp.embDomain M.eTC d)).1
-          (τ' (iterCoeff A'.flow
+          (τ' (iterCoeff θ'
             (Finsupp.sumFinsuppEquivProdFinsupp (Finsupp.embDomain M.eTC d)).2 (M.ι f))) =
       M.ι (a ^ (∑ i, A.level i * (Finsupp.sumFinsuppEquivProdFinsupp d).2 i) *
         MvPowerSeries.coeff (Finsupp.sumFinsuppEquivProdFinsupp d).1
-          (τ (iterCoeff A.flow (Finsupp.sumFinsuppEquivProdFinsupp d).2 f)))
+          (τ (iterCoeff θ (Finsupp.sumFinsuppEquivProdFinsupp d).2 f)))
     simp only [eTC, split_embDomain, sum_embDomain, RelEmbedding.coe_toEmbedding, M.level_eq]
     have hC : ∀ j, j ∉ Set.range M.eC → Finsupp.embDomain M.eC.toEmbedding
         (Finsupp.sumFinsuppEquivProdFinsupp d).2 j = 0 :=
       fun j hj => Finsupp.embDomain_of_notMem_range _ _ _ hj
-    rw [M.iterCoeff_map, ite_eq_left hC, hcomp,
+    rw [hit, ite_eq_left hC, hcomp,
       M.torus_map hτ hτ', MvPowerSeries.coeff_embDomain_rename, MvPowerSeries.coeff_map, map_mul,
       map_pow]
   · rw [MvPowerSeries.coeff_rename_eq_zero _ _ fun ⟨d, hd'⟩ =>
       hd ⟨d, (Finsupp.embDomain_eq_mapDomain _ _).trans hd'⟩]
     show M.ι a ^ (∑ j, A'.level j * (Finsupp.sumFinsuppEquivProdFinsupp d').2 j) *
         MvPowerSeries.coeff (Finsupp.sumFinsuppEquivProdFinsupp d').1
-          (τ' (iterCoeff A'.flow (Finsupp.sumFinsuppEquivProdFinsupp d').2 (M.ι f))) = 0
+          (τ' (iterCoeff θ' (Finsupp.sumFinsuppEquivProdFinsupp d').2 (M.ι f))) = 0
     by_cases hC : ∀ j, j ∉ Set.range M.eC → (Finsupp.sumFinsuppEquivProdFinsupp d').2 j = 0
-    · rw [M.iterCoeff_map, ite_eq_left hC, M.torus_map hτ hτ',
+    · rw [hit, ite_eq_left hC, M.torus_map hτ hτ',
         MvPowerSeries.coeff_rename_eq_zero, mul_zero]
       rintro ⟨β, hβ⟩
       let α := Finsupp.comapDomain M.eC (Finsupp.sumFinsuppEquivProdFinsupp d').2
@@ -378,7 +387,7 @@ theorem scaledExpansion_map
         Finsupp.sumFinsuppEquivProdFinsupp.injective ?_⟩
       rw [eTC, split_embDomain, Equiv.apply_symm_apply, hα, Finsupp.embDomain_eq_mapDomain]
       exact Prod.ext hβ rfl
-    · rw [M.iterCoeff_map, ite_eq_right hC, map_zero, map_zero, mul_zero]
+    · rw [hit, ite_eq_right hC, map_zero, map_zero, mul_zero]
 
 /-- **The normalized scaled expansion of images of germs** is the image of the normalized scaled expansion, with the variables renamed along `eT` and `eC`. -/
 theorem normalizedExpansion_map
@@ -387,9 +396,21 @@ theorem normalizedExpansion_map
     (hτ : A.IsTorusExpansion τ) (hτ' : A'.IsTorusExpansion τ') (a n u : A.X.presheaf.stalk z) :
     A'.normalizedExpansion τ' (M.φ a) (M.φ n) (M.φ u) =
       MvPowerSeries.rename M.eTC (MvPowerSeries.map M.ι (A.normalizedExpansion τ a n u)) := by
+  have hmap : ∀ i g, A'.chainAt z' (M.eC i) (M.ι g) = PowerSeries.map M.ι (A.chainAt z i g) :=
+    fun i g => by
+      by_cases h : InDom A.flowDomain i z
+      · rw [chainAt_apply_of_inDom h, chainAt_apply_of_inDom ((M.dom_map i).2 h), M.flow_map]
+      · rw [chainAt_apply_of_not_inDom h, chainAt_apply_of_not_inDom (mt (M.dom_map i).1 h),
+          PowerSeries.map_C]
+  have hfix : ∀ j, j ∉ Set.range M.eC → ∀ g, A'.chainAt z' j (M.ι g) = PowerSeries.C (M.ι g) :=
+    fun j hj g => by
+      by_cases h : InDom A'.flowDomain j z'
+      · rw [chainAt_apply_of_inDom h, M.flow_fix j hj]
+      · rw [chainAt_apply_of_not_inDom h]
   unfold normalizedExpansion
   rw [← map_mul M.φ, ← M.ι_algebraMap, ← M.ι_algebraMap, ← M.ι_algebraMap,
-    M.scaledExpansion_map hτ hτ', map_mul (MvPowerSeries.map M.ι),
+    M.scaledExpansion_map hτ hτ' _ _ (A.chainAt z) (A'.chainAt z') hmap hfix,
+    map_mul (MvPowerSeries.map M.ι),
     map_mul (MvPowerSeries.rename M.eTC), MvPowerSeries.map_C, MvPowerSeries.rename_C, map_inv₀ M.ι]
 
 /-- A check of the definitions: the identity witness map fixes the chain, and the composite of identities is the identity on germs. -/

@@ -124,7 +124,7 @@ theorem residueIndep_of_triangular {B : LinkFrame.{u} k} {z : B.X} {ρ : ℕ}
   · rw [hinj ((hc l' d).trans ((ht l l' hl d hd).trans (map_zero _).symm))]
     exact zero_mem _
 
-/-- **The coefficient of a normalized expansion**: `n⁻¹ a^(∑ N_i α_i)` times the coefficient `β` of the torus expansion of the iterated coefficient of `n u` at `α`. -/
+/-- **The coefficient of a normalized expansion**: `n⁻¹ a^(∑ N_i α_i)` times the coefficient `β` of the torus expansion of the iterated coefficient of `n u` at `α` along the chain read at `z`. -/
 theorem coeff_normalizedExpansion {B : LinkFrame.{u} k}
     (τ : B.X.functionField →+* MvPowerSeries (Fin B.rank) B.X.functionField) {z : B.X}
     (a n u : B.X.presheaf.stalk z) (d : Fin B.rank ⊕ Fin B.chainLength →₀ ℕ) :
@@ -132,7 +132,7 @@ theorem coeff_normalizedExpansion {B : LinkFrame.{u} k}
       (algebraMap _ B.X.functionField n)⁻¹ * (algebraMap _ B.X.functionField a ^
         (∑ i, B.level i * (Finsupp.sumFinsuppEquivProdFinsupp d).2 i) *
         MvPowerSeries.coeff (Finsupp.sumFinsuppEquivProdFinsupp d).1
-          (τ (iterCoeff B.flow (Finsupp.sumFinsuppEquivProdFinsupp d).2
+          (τ (iterCoeff (B.chainAt z) (Finsupp.sumFinsuppEquivProdFinsupp d).2
             (algebraMap _ B.X.functionField (n * u))))) := by
   unfold normalizedExpansion
   rw [MvPowerSeries.coeff_C_mul]
