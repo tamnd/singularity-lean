@@ -236,12 +236,13 @@ def CoeffBound (i : Fin A.chainLength) (w : A.Link) (J : A.X.IdealSheafData) (c 
 
 /-- A stable ideal `J` has the bound with the constant `|J|_w`. -/
 theorem IsStable.coeffBound {J : A.X.IdealSheafData} (hJ : A.IsStable J) (i : Fin A.chainLength)
-    (w : A.Link) : A.CoeffBound i w J (w.idealNorm J) :=
-  fun _ hf m => hJ.normLE_coeff i w hf m
+    (w : A.Link) (hw : w.centre ∈ A.Dom i) : A.CoeffBound i w J (w.idealNorm J) :=
+  fun _ hf m => hJ.normLE_coeff i w hw hf m
 
 /-- The unit ideal has the bound with the constant `1`, by condition (C2). -/
-theorem coeffBound_top (i : Fin A.chainLength) (w : A.Link) : A.CoeffBound i w ⊤ 1 :=
-  fun f _ m => A.flow_bounded i w f m
+theorem coeffBound_top (i : Fin A.chainLength) (w : A.Link) (hw : w.centre ∈ A.Dom i) :
+    A.CoeffBound i w ⊤ 1 :=
+  fun f _ m => A.flow_bounded i w hw f m
 
 namespace CoeffBound
 
@@ -277,13 +278,14 @@ theorem mul (hI : A.CoeffBound i w I c) (hJ : A.CoeffBound i w J c') :
   rw [← hp', pow_add]
   ring
 
-theorem pow (h : A.CoeffBound i w J c) : ∀ n : ℕ, A.CoeffBound i w (J ^ n) (c ^ n)
+theorem pow (h : A.CoeffBound i w J c) (hw : w.centre ∈ A.Dom i) :
+    ∀ n : ℕ, A.CoeffBound i w (J ^ n) (c ^ n)
   | 0 => by
     rw [pow_zero, pow_zero]
-    exact coeffBound_top i w
+    exact coeffBound_top i w hw
   | n + 1 => by
     rw [pow_succ, pow_succ]
-    exact (h.pow n).mul h
+    exact (h.pow hw n).mul h
 
 theorem sup' {ι : Type*} {s : Finset ι} (hs : s.Nonempty) {J : ι → A.X.IdealSheafData}
     (h : ∀ l ∈ s, A.CoeffBound i w (J l) c) : A.CoeffBound i w (s.sup' hs J) c :=
@@ -305,7 +307,8 @@ theorem Restricts.exists_flow_eq (hq : C'.Restricts C q)
     ∃ j, C'.frame.radius j = C.frame.radius i ∧
       (∀ x, C'.frame.flow j (κ x) = PowerSeries.map κ (C.frame.flow i x)) ∧
       C'.frame.flow j (C'.frame.X.presheaf.germ ⊤ (genericPoint C'.frame.X) trivial (C'.coord v)) =
-        PowerSeries.C (C'.frame.X.presheaf.germ ⊤ (genericPoint C'.frame.X) trivial (C'.coord v)) := by
+        PowerSeries.C (C'.frame.X.presheaf.germ ⊤ (genericPoint C'.frame.X) trivial (C'.coord v)) ∧
+      ∀ z, InDom C.frame.flowDomain i (q z) → InDom C'.frame.flowDomain j z := by
   have hι := hq.comp_ι hκ
   have hιg (g : A.X.functionField) : κ (C.ι g) = C'.ι g := DFunLike.congr_fun hι g
   have hcoord := hq.map_coord hκ
@@ -318,7 +321,7 @@ theorem Restricts.exists_flow_eq (hq : C'.Restricts C q)
       rw [C.radius_eq, C'.radius_eq], fun x => DFunLike.congr_fun
         (RingHom.eq_of_eqOn_of_field_closure_eq_top C.closure_eq_top
           (f := (C'.frame.flow _).comp κ) (g := (PowerSeries.map κ).comp (C.frame.flow _)) ?_) x,
-      C'.flow_coord i v⟩
+      C'.flow_coord i v, fun _ _ => by unfold InDom; trivial⟩
     rintro _ (⟨g, rfl⟩ | ⟨u, rfl⟩) <;> simp only [RingHom.comp_apply]
     · rw [hιg, C'.flow_map, C.flow_map, ← RingHom.comp_apply (PowerSeries.map κ),
         ← PowerSeries.map_comp, hι]
@@ -330,7 +333,7 @@ theorem Restricts.exists_flow_eq (hq : C'.Restricts C q)
       by rw [C.translation_radius, C'.translation_radius], fun x => DFunLike.congr_fun
         (RingHom.eq_of_eqOn_of_field_closure_eq_top C.closure_eq_top
           (f := (C'.frame.flow _).comp κ) (g := (PowerSeries.map κ).comp (C.frame.flow _)) ?_) x,
-      ?_⟩
+      ?_, fun _ _ => by unfold InDom; trivial⟩
     · rintro _ (⟨g, rfl⟩ | ⟨u, rfl⟩) <;> simp only [RingHom.comp_apply]
       · rw [hιg, C'.translation_map, C.translation_map, PowerSeries.map_C, hιg]
       · rw [hcoord u (h u.2), C'.translation_coord, C.translation_coord, map_add,
@@ -452,13 +455,13 @@ theorem Restricts.normLE_coeff_coeffIdeal (hq : C'.Restricts C q) {v : T}
     (hv : (v : Patching.Var) ∉ S) {Ξ : C'.frame.X.IdealSheafData} (hΞ : C'.frame.IsStable Ξ)
     (n : ℕ) (i : Fin C.frame.chainLength) {u : C'.frame.Link} {w : BethPoint C.frame.X}
     (hw : u.toBethPoint.LiesOver q w) (hu : 0 < C'.coordNorm v u ∨ n = 0)
-    {g : C.frame.X.presheaf.stalk w.centre}
+    (hwd : w.centre ∈ C.frame.Dom i) {g : C.frame.X.presheaf.stalk w.centre}
     (hg : g ∈ stalkIdeal (coeffIdeal q (C'.coord v) Ξ n) w.centre) (m : ℕ) :
     w.NormLE (coeff m (C.frame.flow i (algebraMap _ _ g)))
       (u.idealNorm Ξ / C'.coordNorm v u ^ n / C.frame.radius i ^ m) := by
   obtain rfl := hw.eq_comap
   obtain ⟨-, -, -, κ, hκ⟩ := id hq
-  obtain ⟨j, hr, hflow, hτ⟩ := hq.exists_flow_eq hκ hv i
+  obtain ⟨j, hr, hflow, hτ, hdom⟩ := hq.exists_flow_eq hκ hv i
   have hσ : 0 < u.seminorm (C'.frame.X.presheaf.germ ⊤ u.centre trivial (C'.coord v) ^ n) := by
     rw [map_pow]
     rcases hu with h | rfl
@@ -472,12 +475,12 @@ theorem Restricts.normLE_coeff_coeffIdeal (hq : C'.Restricts C q) {v : T}
     exact Scheme.algebraMap_germ_eq_germToFunctionField _ _ _
   have hg' : algebraMap _ C'.frame.X.functionField ((q.stalkMap u.centre).hom g) =
       κ (algebraMap _ _ g) := (DFunLike.congr_fun (hκ u.centre) g).symm
-  have hb := hΞ.normLE_coeff j u
+  have hb := hΞ.normLE_coeff j u (hdom u.centre hwd)
     (mul_pow_mem_stalkIdeal_of_mem_coeffIdeal q (C'.coord v) Ξ n u.centre hg) m
   rw [map_mul, hg', map_pow, ht, map_mul, map_pow, hflow, hτ, ← map_pow, coeff_mul_C,
     coeff_map, hr] at hb
   have h₀ : (u.toBethPoint.comap q).NormLE (coeff m (C.frame.flow i (algebraMap _ _ g)))
-      (1 / C.frame.radius i ^ m) := C.frame.flow_bounded i (restrictLink hq u) g m
+      (1 / C.frame.radius i ^ m) := C.frame.flow_bounded i (restrictLink hq u) hwd g m
   have := BethPoint.NormLE.of_comap_mul (hκ u.centre) h₀ hσ (c := u.idealNorm Ξ / C.frame.radius i ^ m)
     (by rwa [map_pow, ht])
   convert this using 1
@@ -488,9 +491,10 @@ theorem Restricts.normLE_coeff_coeffIdeal (hq : C'.Restricts C q) {v : T}
 theorem Restricts.coeffBound_coeffIdeal (hq : C'.Restricts C q) {v : T}
     (hv : (v : Patching.Var) ∉ S) {Ξ : C'.frame.X.IdealSheafData} (hΞ : C'.frame.IsStable Ξ)
     (n : ℕ) (i : Fin C.frame.chainLength) {u : C'.frame.Link} {w : C.frame.Link}
-    (hw : u.toBethPoint.LiesOver q w.toBethPoint) (hu : 0 < C'.coordNorm v u ∨ n = 0) :
+    (hw : u.toBethPoint.LiesOver q w.toBethPoint) (hu : 0 < C'.coordNorm v u ∨ n = 0)
+    (hwd : w.centre ∈ C.frame.Dom i) :
     C.frame.CoeffBound i w (coeffIdeal q (C'.coord v) Ξ n) (u.idealNorm Ξ / C'.coordNorm v u ^ n) :=
-  fun _ hg m => hq.normLE_coeff_coeffIdeal hv hΞ n i hw hu hg m
+  fun _ hg m => hq.normLE_coeff_coeffIdeal hv hΞ n i hw hu hwd hg m
 
 /-- The third step of P2 (slice gluing, Question 11.3.5): for `T = S ⊔ {v}` with `v ∉ S`, a stable ideal `Ξ = ∑_{i ≤ K} Ξ_i 𝒪 t_v^i` of `X_T` and stable ideals `a`, `b` of `A_S`, the cleared substitution `r = ∑_{i ≤ K} Ξ_i^N a^{M i} b'^{M (K - i)}` with `b' = a + b` is stable on `A_S`. The coefficient ideals `Ξ_i` need not be stable. On the slice `|a|_w ≤ |b|_w`, where `|b'|_w = |b|_w` (`BethPoint.idealNorm_sup_of_le`). -/
 theorem Restricts.isStable_sliceIdeal (hq : C'.Restricts C q) {v : T}
@@ -522,7 +526,7 @@ theorem Restricts.isStable_sliceIdeal (hq : C'.Restricts C q) {v : T}
       (fun _ h₁ _ h₂ y hy => h₁ (Scheme.IdealSheafData.support_antitone le_sup_left hy))
       fun l _ => hmul (hmul (hpow (hq.support_coeffIdeal_subset v hΞ.2.1 l) N)
         (hpow ha.2.1 _)) (hpow hab.2.1 _),
-    fun i w f hf m _ => ?_⟩
+    OnDomain.of_mem fun i w hwd f hf m _ => ?_⟩
   refine CoeffBound.sup' _ (fun l hl => ?_) f hf m
   have hlK : l ≤ K := Nat.lt_succ_iff.1 (Finset.mem_range.1 hl)
   obtain ⟨σ, hσ₀, hσ₁, hσl, hle⟩ := exists_slice_radius
@@ -533,8 +537,8 @@ theorem Restricts.isStable_sliceIdeal (hq : C'.Restricts C q) {v : T}
       fun j => w.idealNorm (coeffIdeal q (C'.coord v) Ξ j) * C'.coordNorm v u ^ j := by
     conv_lhs => rw [hK]
     exact C'.idealNorm_reesIdeal v _ K hu
-  refine ((((hq.coeffBound_coeffIdeal hv hΞ l i hu hσl).pow N).mul
-    ((ha.coeffBound i w).pow _)).mul ((hab.coeffBound i w).pow _)).mono ?_
+  refine ((((hq.coeffBound_coeffIdeal hv hΞ l i hu hσl hwd).pow hwd N).mul
+    ((ha.coeffBound i w hwd).pow hwd _)).mul ((hab.coeffBound i w hwd).pow hwd _)).mono ?_
   rw [hΞu, w.idealNorm_sliceIdeal]
   exact hle
 
