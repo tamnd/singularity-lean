@@ -132656,3 +132656,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, leaf L3: if a flow of the frame is a coaction of the group law X + Y + c X Y with c regular at the kernel point, the induced flow on L is a coaction of the image group law. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ExtendsEquivariantly.apply_eq_of_grade_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, folds along an equivariant extension, Singularity/Charts/Letter/NearFold.lean). If two classes have the same graded data and u does not vanish at alpha at the first, the extension h takes the same value at both, at every point of the common fibre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.map_foldr_eq_prod_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, folds along an equivariant extension, Singularity/Charts/Letter/NearFold.lean). If one-step actions move classes by h, the class of a fold of them along a list of indices is the ordered product of the corresponding values of h, applied in the fibre of any class with the same graded data. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.foldr_finRange_eq_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, folds along an equivariant extension, Singularity/Charts/Letter/NearFold.lean). If a flow acts on every fibre as the value word of h with exponents 1, the fold of the one-step actions along all indices moves a class by the flow. Axioms: propext, Classical.choice, Quot.sound.'

@@ -14,6 +14,7 @@ import Singularity.Charts.Letter.GoodRadius
 import Singularity.Charts.Letter.IntegerLetter
 import Singularity.Charts.Letter.LetterAtIntegerConstants
 import Singularity.Charts.Letter.Lipschitz
+import Singularity.Charts.Letter.NearFold
 import Singularity.Charts.Letter.PointAction
 import Singularity.Charts.Letter.PushClauses
 import Singularity.Charts.Letter.Rescale
@@ -59,6 +60,8 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
   constants, the interface statement `ExistsLetterOfBaseAtIntegerConstants`, block B3.4b.
 * `Singularity.Charts.Letter.Lipschitz`: Hensel solutions, Henselian functions and Henselian point
   actions are Lipschitz in the point, and the actions are equivariant, block B3.5.
+* `Singularity.Charts.Letter.NearFold`: classes of the same grade give the same value of an
+  equivariant extension, and a fold of one-step actions along value words is the flow.
 * `Singularity.Charts.Letter.PushClauses`: the pushed-action clauses and the twist polynomials
   of a coefficient family, block B3.0.
 * `Singularity.Charts.Letter.Rescale`: rescaling a top-normalized coefficient family by an
