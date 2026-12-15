@@ -17,7 +17,13 @@ map is the shape word at every tuple generic over the defining field.
 
 * `Words.MoveSystem.smul_evalShape`: a legal shape run moves with the group.
 * `WordTransportBase.classMap_initialParams_eq_evalShape`: the class map at the initial constants.
-* `WordTransportBase.genericClassMap_of`: the class map is the shape word at generic constants.
+* `WordTransportBase.genericClassMap_of`: for a good shape, with `κ` algebraically closed, the
+  class map is the shape word at generic constants.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal
@@ -86,7 +92,8 @@ theorem classMap_initialParams_eq_evalShape :
   rw [classMap, dite_eq_left hd, dite_eq_left hp]
   exact mkPointClassOver_eq_iff.2 ⟨ϑ, hϑ, hN⟩
 
-/-- The class map is the shape word at every tuple generic over the defining field. -/
+/-- For a good shape, with `κ` algebraically closed, the class map is the shape word at every tuple
+generic over the defining field. -/
 theorem genericClassMap_of [IsAlgClosed κ] (hsh : Words.IsGoodShape S R sh) :
     St.GenericClassMap hc := by
   have hsg : St.B.SameGradedTransport := fun _ _ h => St.B.sameGraded_transport h
