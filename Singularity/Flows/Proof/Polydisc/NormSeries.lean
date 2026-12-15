@@ -106,14 +106,14 @@ theorem gaussTerm_normSeminorm_one (f : MvPowerSeries σ K) (t : σ →₀ ℕ) 
   simp [gaussTerm, Finsupp.prod]
 
 /-- At the constant radius `r` the product of the radii is `r^|t|`. -/
-theorem prod_const_radius (r : ℝ) (t : σ →₀ ℕ) :
+theorem prod_constRadius_pow (r : ℝ) (t : σ →₀ ℕ) :
     t.prod ((fun _ : σ => r) · ^ ·) = r ^ t.degree := by
   simp only [Finsupp.prod, Finsupp.degree_apply, Finset.prod_pow_eq_pow_sum]
 
 /-- At the constant radius `r` the term of exponent `t` is `‖a_t‖ r^|t|`. -/
 theorem gaussTerm_normSeminorm_const (r : ℝ) (f : MvPowerSeries σ K) (t : σ →₀ ℕ) :
     gaussTerm (normSeminorm K) (fun _ => r) f t = ‖coeff t f‖ * r ^ t.degree := by
-  rw [gaussTerm, prod_const_radius, normSeminorm_apply]
+  rw [gaussTerm, prod_constRadius_pow, normSeminorm_apply]
 
 /-- The sup norm is the supremum of the norms of the coefficients. -/
 theorem supNorm_eq_iSup (f : MvPowerSeries σ K) : supNorm f = ⨆ t, ‖coeff t f‖ := by
