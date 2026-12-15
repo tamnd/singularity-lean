@@ -94927,6 +94927,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.4.2, its second conclusion over k (map node SG0V10170M): over a perfect field k of characteristic p > 0, Statement T_n gives a field kappa such that every field finitely generated over k of transcendence degree at most n with a real absolute value trivial on k has LM, through an isometric k-embedding into Omega = kappa((t^R)) whose image has LM (exists_lmInDim_of_perfect and exists_hasLM_of_lmInDim). Statements O and X come from statementO_of_perfect and statementX_of_perfect.'
+    - name: Singularity.Charts.hasLMAtAllEmbeddings_of_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432 (node SG0V10110G). Volume 10, Proposition 20.4.5 from Statement F: over a perfect field k of characteristic p > 0 and for a big field of constants kappa, Statement F in transcendence degree n (ApproximateAdditiveFlowOver) gives LM at all embeddings for every subfield of Omega finitely generated over k of transcendence degree at most n, the hypothesis IsDatum.lm of Statement C. Statement T_n comes from statementT_of_approximateAdditiveFlowOver, Statements O and X from statementO_of_perfect and statementX_of_perfect. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hasLMAtAllEmbeddings_of_flow_of_essFiniteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432 (node SG0V10110G). Volume 10, Proposition 20.4.5 from Statement F for a subfield of Omega essentially of finite type over k, which for a subfield is the same as finitely generated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.hasLM_of_hasLM_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432 (node SG0V10110G). Volume 10, Proposition 13.1.10(b) read back to K: if a k-embedding of K into Omega is isometric for a real absolute value v trivial on k and its image has LM, then (K, v) has LM in the sense of Section 8.3, with monomial denominators over every affine model. The charts are read through the embedding (Chart.toValuedField). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.hasLM_of_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432 (node SG0V10110G). Local monomialization outside Omega from Statement F: over a perfect field k of characteristic p > 0, Statement F in transcendence degree n gives LM in the sense of Section 8.3 for every function field K over k of transcendence degree at most n and every real absolute value of K trivial on k, the hypothesis of Proposition 8.4.8. Through exists_hasLM_of_statements and hasLM_of_hasLM_fieldRange. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_hasLM_of_trdeg_le_one
       kind: theorem
       status: proved
