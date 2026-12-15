@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.Flow.Defs
 import Singularity.Charts.Letter.Flow.FiberAut
+import Singularity.Charts.Letter.Flow.WordFamily
 
 /-!
 # One parameter flows of words
@@ -15,4 +16,6 @@ Block B3.4a of round R1 of Statement C (issue #1435).
 * `Singularity.Charts.Letter.Flow.FiberAut`: the automorphisms of `κ` over the defining field act
   on the finite rank support group, with bounded supports, and the action pulled back to larger
   fields.
+* `Singularity.Charts.Letter.Flow.WordFamily`: an equivariant extension of a good shape is a word
+  family over the defining field at each class.
 -/

@@ -104727,6 +104727,30 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.4a, automorphisms of the parameter field acting on the finite rank support group, Singularity/Charts/Letter/Flow/FiberAut.lean). For the pulled back action, an automorphism acts as any of its lifts to the stabilizer. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.isGenericTupleOver_empty_iff
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, an equivariant extension of a good shape is a word family, Singularity/Charts/Letter/Flow/WordFamily.lean). A tuple is generic over the empty set exactly when it is algebraically independent over the base field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isGenericFamilyOver_blocks_iff
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, an equivariant extension of a good shape is a word family, Singularity/Charts/Letter/Flow/WordFamily.lean). The M blocks of length N of a tuple of length M * N form a family generic over an intermediate field exactly when the tuple is algebraically independent over it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.fiberFamily_apply_congr
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, an equivariant extension of a good shape is a word family, Singularity/Charts/Letter/Flow/WordFamily.lean). A family of fibre permutations takes the same values at equal classes, on points of the two fibres with the same underlying class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ExtendsEquivariantly.stab_smul_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, an equivariant extension of a good shape is a word family, Singularity/Charts/Letter/Flow/WordFamily.lean). Where u does not vanish, the extension h at a class commutes with the stabilizer of the class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ExtendsEquivariantly.smul_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, an equivariant extension of a good shape is a word family, Singularity/Charts/Letter/Flow/WordFamily.lean). Where u does not vanish, the extension h at a class commutes with the automorphisms of kappa over the defining field of the class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ExtendsEquivariantly.isWordFamily
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, an equivariant extension of a good shape is a word family, Singularity/Charts/Letter/Flow/WordFamily.lean). At each class, an equivariant extension of a good shape is a word family over the defining field of the class: equivariant where u does not vanish, additive, nontrivial and commuting at generic tuples, with specialization of relations between value words. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.rescaleCoeff
       kind: definition
       status: proved
