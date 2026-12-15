@@ -706,6 +706,7 @@ import Singularity.Frames.BadLocus
 import Singularity.Frames.BadLocusInvariant
 import Singularity.Frames.BadLocusStable
 import Singularity.Frames.PartialPrincipalization
+import Singularity.Frames.ClosureLogResolution
 import Singularity.Frames.StableCentre
 import Singularity.Frames.StableCentreKept
 import Singularity.Frames.CodimWitnessIntegral
