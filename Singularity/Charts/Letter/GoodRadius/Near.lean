@@ -13,6 +13,11 @@ An injective `k`-algebra map of the ring `R` of a regular local chart of `K` ext
 ## Main results
 
 * `Charts.Letter.exists_algHom_extend_of_injective`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

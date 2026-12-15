@@ -22,6 +22,11 @@ built against it.
   `FF t` with additive action data at `(t₀, j₀)`, and an element `ω` of norm `1`, transcendental
   over `k`, multiplied by a parameter by every `FF t` and fixed by `FF t₀`, there is an
   equivariant flow letter for the families.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

@@ -30,6 +30,11 @@ as Gauss points.
   matroid of `κ` over `k` does not have finite rank.
 * `Singularity.Charts.IsGaussTuple.isGaussPoint`: a Gauss tuple of radius `1` over `K` is a
   Gauss point over `K`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set NNReal

@@ -19,6 +19,11 @@ injective, so some point of that box keeps the product nonzero.
 
 * `Letter.exists_eval_algebraMap_ne_zero`: a point with coordinates in `k` at which finitely many
   nonzero polynomials over `R` are nonzero.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

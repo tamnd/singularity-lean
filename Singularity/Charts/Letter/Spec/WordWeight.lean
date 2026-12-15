@@ -32,6 +32,11 @@ directions, so a move chain along a balanced shape fixes the value of `f`. No di
   move chain, times the backward weight, is the value at the start times the forward weight.
 * `Singularity.Charts.Letter.IsMoveChain.apply_eq_of_isBalanced`: a move chain along a balanced
   shape fixes every semi-invariant fixed by `T i₀`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

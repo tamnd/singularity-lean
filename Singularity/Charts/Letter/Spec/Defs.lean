@@ -24,6 +24,11 @@ values of Henselian functions of `(𝒪_K[Y, X], smallInvIdeal U)` at `(P₀, U(
 The closure is main's `Singularity.Arc.valuedClosureSubring` for `absVal`, so `Ω` needs no
 topology, and `IsTransportTo` is the bound `|Q' a - φ'(b)| ≤ |W₀ a - φ(b)|`, which characterizes
 the extension by continuity. The integers of `K` are B3.0's `unitBall K`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

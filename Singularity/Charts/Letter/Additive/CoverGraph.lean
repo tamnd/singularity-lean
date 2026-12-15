@@ -20,6 +20,11 @@ row `l` with `X ^ p ^ (D - D l)` gives one degree `D` for all rows.
 * `coeff_additiveComp_monomial_one_of_lt`: low coefficients after composing with `X ^ p ^ k`.
 * `componentOfCoverGraphZeroLocus`: the statement `ComponentOfCoverGraphZeroLocus`.
 * `exists_identityComponent_zeroLocus_common_degree`: the same with one degree for all rows.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter
