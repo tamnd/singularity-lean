@@ -65,7 +65,8 @@ theorem iterCoeff_mem_of_normLE {z : C.X}
       algebraMap _ C.X.functionField y =
         iterCoeff (fun j => C.flow (ballIdx Tb.hlen j)) β (algebraMap _ _ a) := fun a β => by
     obtain ⟨y, -, hy⟩ := (isStable_top C).iterCoeff_mem_of_radius_eq_one (ballIdx Tb.hlen)
-      Tb.radius_ball hz (g := 1) (by rw [stalkIdeal_top, Ideal.span_singleton_one])
+      Tb.radius_ball hz (fun _ => trivial) (g := 1) -- F2-SHIM
+      (by rw [stalkIdeal_top, Ideal.span_singleton_one]) -- F2-SHIM
       (f := a) (by rw [stalkIdeal_top]; exact Submodule.mem_top) β
     exact ⟨y, hy⟩
   let Q : Ideal (C.X.presheaf.stalk z) :=

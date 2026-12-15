@@ -96,6 +96,11 @@ noncomputable def cubeLinkFrame : LinkFrame.{u} k where
     induction i using Fin.addCases with
     | left i => simpa using A.radius_pos i
     | right j => simpa using Real.exp_pos _
+  flowDomain := Fin.append (fun i => (𝔸(ULift.{u} S; A.X) ↘ A.X) ⁻¹' A.flowDomain i)
+    fun _ => Set.univ
+  isOpen_flowDomain := Fin.addCases (fun i => by
+      simpa using (A.isOpen_flowDomain i).preimage (𝔸(ULift.{u} S; A.X) ↘ A.X).continuous)
+    fun _ => by simp
   constantCoeff_flow i g := by
     induction i using Fin.addCases with
     | left i => simpa using A.constantCoeff_cubeFlow (ULift.{u} S) i g
@@ -112,9 +117,11 @@ noncomputable def cubeLinkFrame : LinkFrame.{u} k where
       refine ⟨(A.cubeIndexEquiv S).symm χ, fun ℓ g m hg => ?_⟩
       simpa only [Fin.append_right, map_add, map_zsmul, AddEquiv.apply_symm_apply] using
         hχ _ g m hg
-  flow_boundary i w g hg m _ := by
+  flow_boundary := OnDomain.of_mem fun i w hw g hg m _ => by
     induction i using Fin.addCases with
-    | left i => simpa only [Fin.append_left] using A.cubeFlow_boundary (ULift.{u} S) i w hg m
+    | left i =>
+      simpa only [Fin.append_left] using A.cubeFlow_boundary (ULift.{u} S) i w
+        (mem_dom_iff.2 ((inDom_preimage (Fin.append_left _ _ i)).1 hw)) hg m
     | right j =>
       simpa only [Fin.append_right] using A.cubeTranslation_boundary (ULift.{u} S) _
         (Real.exp_pos _) (Real.exp_le_one_iff.2 (neg_nonpos.2 (Patching.Var.bound_nonneg _)))

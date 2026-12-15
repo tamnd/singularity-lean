@@ -40,7 +40,7 @@ namespace CubeFrame
 variable {S T : Finset Patching.Var} {C' : A.CubeFrame T} {C : A.CubeFrame S}
   {q : C'.frame.X ⟶ C.frame.X} {κ : C.frame.X.functionField →+* C'.frame.X.functionField}
 
-/-- **The coefficient ideals along a fixed section are saturated for the restricted flows.** This is `Restricts.exists_coeff_mem_coeffIdeal` with `t_v` replaced by a global section `τ` of `X_T`. Let `θ_i` be a flow of `A_T` that fixes `τ` and restricts on `K_S` to the flow `θ'` of `A_S`, both integral of level `M`, and let `J` be a stable ideal of `X_T` that is integrally closed at every point. For a germ `e` of `J_n = (J : τ^n) 𝒪_{X_S}` at `y` and a generator `g_0` of the boundary of `X_S` at `y`, the coefficient `g_0^(M m) θ'_m(e)` is the image of a germ of `J_n` at `y`. -/
+/-- **The coefficient ideals along a fixed section are saturated for the restricted flows.** This is `Restricts.exists_coeff_mem_coeffIdeal` with `t_v` replaced by a global section `τ` of `X_T`. Let `θ_i` be a flow of `A_T` that fixes `τ` and restricts on `K_S` to the flow `θ'` of `A_S`, both integral of level `M`, with `θ_i` read wherever `θ'` is read below, and let `J` be a stable ideal of `X_T` that is integrally closed at every point. For a germ `e` of `J_n = (J : τ^n) 𝒪_{X_S}` at a point `y` at which `θ'` is read and a generator `g_0` of the boundary of `X_S` at `y`, the coefficient `g_0^(M m) θ'_m(e)` is the image of a germ of `J_n` at `y`. -/
 theorem Restricts.exists_coeff_mem_coeffIdeal_of_section (hq : C'.Restricts C q)
     (hκ : ∀ z : C'.frame.X, κ.comp (algebraMap (C.frame.X.presheaf.stalk (q z)) C.frame.X.functionField) =
       (algebraMap (C'.frame.X.presheaf.stalk z) C'.frame.X.functionField).comp (q.stalkMap z).hom)
@@ -50,9 +50,10 @@ theorem Restricts.exists_coeff_mem_coeffIdeal_of_section (hq : C'.Restricts C q)
     {i : Fin C'.frame.chainLength} {i₀ : Fin C.frame.chainLength} {M : ℕ}
     (hM : C'.frame.IsIntegralFlow i M) (hM₀ : C.frame.IsIntegralFlow i₀ M)
     (hrest : ∀ z, C'.frame.flow i (κ z) = PowerSeries.map κ (C.frame.flow i₀ z))
+    (hdom : ∀ z, InDom C.frame.flowDomain i₀ (q z) → InDom C'.frame.flowDomain i z)
     (ht : C'.frame.flow i (C'.frame.X.presheaf.germ ⊤ (genericPoint C'.frame.X) trivial τ) =
       PowerSeries.C (C'.frame.X.presheaf.germ ⊤ (genericPoint C'.frame.X) trivial τ))
-    (n : ℕ) {y : C.frame.X} {g₀ : C.frame.X.presheaf.stalk y}
+    (n : ℕ) {y : C.frame.X} (hy : InDom C.frame.flowDomain i₀ y) {g₀ : C.frame.X.presheaf.stalk y}
     (hg₀ : stalkIdeal C.frame.boundary y = Ideal.span {g₀}) {e : C.frame.X.presheaf.stalk y}
     (he : e ∈ stalkIdeal (coeffIdeal q τ J n) y) (m : ℕ) :
     ∃ e' ∈ stalkIdeal (coeffIdeal q τ J n) y,
@@ -66,8 +67,9 @@ theorem Restricts.exists_coeff_mem_coeffIdeal_of_section (hq : C'.Restricts C q)
       rw [Nat.mul_zero, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply,
         C.frame.constantCoeff_flow]⟩
   have : IsAffineHom q := hq.isAffineHom
-  obtain ⟨e₀, he₀⟩ := hM₀.2 y g₀ hg₀ e m
-  obtain ⟨V₁, hyV₁, -, f₁, hf₁, rfl⟩ := exists_mem_ideal_germ_eq _ (O := ⊤) trivial he
+  obtain ⟨e₀, he₀⟩ := hM₀.2 y hy g₀ hg₀ e m
+  obtain ⟨V₁, hyV₁, hV₁, f₁, hf₁, rfl⟩ := exists_mem_ideal_germ_eq _
+    (O := ⟨C.frame.Dom i₀, C.frame.isOpen_dom i₀⟩) (mem_dom_iff.2 hy) he
   obtain ⟨V₂, hyV₂, hV₂, g₁, hg₁, rfl⟩ := exists_mem_ideal_germ_eq _ (O := V₁.1) hyV₁
     (hg₀ ▸ Ideal.mem_span_singleton_self _)
   obtain ⟨V₃, hyV₃, hV₃, s, hs⟩ := exists_affineOpen_germ_eq (O := V₂.1) hyV₂ fun _ : Unit => e₀
@@ -130,9 +132,9 @@ theorem Restricts.isStable_coeffIdeal_coordMonomial (hA : A.ChainConditions)
   refine (C.frame.isStable_iff_isIntegralOverIdeal _).2
     ⟨hq.isInvariant_coeffIdeal_of_mem_weight _ hJ.1 n (C'.germ_coordMonomial_pow_mem_weight d n),
       hq.support_coeffIdeal_subset_of_section _ hJ.2.1 n,
-      fun i x _ g hg f hf m _ a b c _ habc => ?_⟩
+      fun i x _ hx g hg f hf m _ a b c _ habc => ?_⟩
   obtain ⟨-, -, -, κ, hκ⟩ := id hq
-  obtain ⟨j, hr, hrest, hfix⟩ := hq.exists_flow_eq_coordMonomial hκ hd i
+  obtain ⟨j, hr, hrest, hfix, hdom⟩ := hq.exists_flow_eq_coordMonomial hκ hd i
   obtain ⟨M, hM⟩ := C.integral hA i
   obtain ⟨M', hM'⟩ := C'.integral hA j
   have hMM : M' = M := by
@@ -147,7 +149,8 @@ theorem Restricts.isStable_coeffIdeal_coordMonomial (hA : A.ChainConditions)
       linarith
     exact_mod_cast this
   obtain ⟨e', he', he'm⟩ :=
-    hq.exists_coeff_mem_coeffIdeal_of_section hκ _ hJ hJc hM' hM hrest hfix n hg hf m
+    hq.exists_coeff_mem_coeffIdeal_of_section hκ _ hJ hJc hM' hM hrest hdom hfix n
+      (mem_dom_iff.1 hx) hg hf m
   refine ⟨e' ^ b * g ^ (a - M * m * b), ?_, isIntegralOverIdeal_of_mem
     (Ideal.mul_mem_mul (Ideal.pow_mem_pow he' b) (Ideal.mem_span_singleton.2
       (pow_dvd_pow g (by omega))))⟩
