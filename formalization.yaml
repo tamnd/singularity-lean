@@ -2477,13 +2477,13 @@ status:
       status: proved
       note: 'Milestone M4, issue #1434, item F4 of the plan for the proof of Statement F. The conclusion of the internal statement for one valued field (K, v) over k: a k-algebra approximate flow that tends to 0 and is polynomial on a separating transcendence basis.'
     - name: Singularity.SeparatingFlowOver
-      kind: definition
-      status: proved
-      note: 'Milestone M4, issue #1434, item F4 of the plan for the proof of Statement F. The internal statement over k: for a function field K over k with trdeg at most n and a nontrivial rank one valuation trivial on k, thick over k, with rr(v) + s(v) < trdeg_k K, there is a k-algebra approximate flow that tends to 0 and is polynomial on a separating transcendence basis.'
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F4 of the plan for the proof of Statement F. The internal statement over k: for a function field K over k with trdeg at most n and a nontrivial rank one valuation trivial on k, thick over k, with rr(v) + s(v) < trdeg_k K, there is a k-algebra approximate flow that tends to 0 and is polynomial on a separating transcendence basis. This is a definition of a proposition.'
     - name: Singularity.SeparatingFlowPerfectInDim
-      kind: definition
-      status: proved
-      note: 'Milestone M4, issue #1434, item F4 of the plan for the proof of Statement F. The internal statement over every perfect field of characteristic p.'
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F4 of the plan for the proof of Statement F. The internal statement over every perfect field of characteristic p. This is a definition of a proposition.'
     - name: Singularity.approximateAdditiveFlowOver_of_separatingFlowOver
       kind: theorem
       status: proved
@@ -4202,33 +4202,33 @@ status:
       status: proved
       note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F41: an orthonormal flag frame of level data that is not wound gives a separating flow. Restated (R0): over perfect k and for s < n, which every call site in the descent provides; true over perfect k whenever Statement F is.'
     - name: Singularity.Model.DeckPropertiesAtLevels
-      kind: definition
-      status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F23: the model S of level data of the kind top has the deck properties. Restated (R0): over perfect k and for s < n, with a separating flow as a first alternative, which every call site in the descent provides; true over perfect k whenever Statement F is.'
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F23: the model S of level data of the kind top has the deck properties. Restated (R0): over perfect k and for s < n, with a separating flow as a first alternative, which every call site in the descent provides; true over perfect k whenever Statement F is. This is a definition of a proposition.'
     - name: Singularity.Model.FlowOfInfiniteDecks
-      kind: definition
-      status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F31: infinitely many deck transformations of S0 at level data of the kind top give a separating flow. Restated (R0): over perfect k and for s < n, which every call site in the descent provides; true over perfect k whenever Statement F is.'
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F31: infinitely many deck transformations of S0 at level data of the kind top give a separating flow. Restated (R0): over perfect k and for s < n, which every call site in the descent provides; true over perfect k whenever Statement F is. This is a definition of a proposition.'
     - name: Singularity.Model.InvLevelOfDeckFinite
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F24: a model with the deck properties and finitely many deck transformations has quotient coordinates of the kind inv. Restated (R0): over perfect k and for s < n, with a separating flow as a first alternative, which every call site in the descent provides; true over perfect k whenever Statement F is.'
     - name: Singularity.Model.FiniteZeroPairsOfWound
-      kind: definition
-      status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F34: at level data of the kind inv, a wound frame forces finitely many points with the base value of the origin. Restated (R0): over perfect k and for s < n, with a separating flow as a first alternative, which the call site in the descent provides; true over perfect k whenever Statement F is.'
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F34: at level data of the kind inv, a wound frame forces finitely many points with the base value of the origin. Restated (R0): over perfect k and for s < n, with a separating flow as a first alternative, which the call site in the descent provides; true over perfect k whenever Statement F is. This is a definition of a proposition.'
     - name: Singularity.Model.FlatLevelOfFinitePairs
-      kind: definition
-      status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F25: at level data of the kind inv whose model S0 has the deck properties and whose tangent setting preserves orthonormality, finitely many points with the base value of the origin give quotient coordinates of the kind flat for the model S. Restated from an arbitrary model, where it fails: a base map (x, y) -> (x, y (x - c)) with 0 < |c| < 1 has a finite fibre over the origin and an infinite one over (c, 0). Restated (R0): over perfect k and for s < n, with a separating flow as a first alternative, which every call site in the descent provides; true over perfect k whenever Statement F is.'
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F25: at level data of the kind inv whose model S0 has the deck properties and whose tangent setting preserves orthonormality, finitely many points with the base value of the origin give quotient coordinates of the kind flat for the model S. Restated from an arbitrary model, where it fails: a base map (x, y) -> (x, y (x - c)) with 0 < |c| < 1 has a finite fibre over the origin and an infinite one over (c, 0). Restated (R0): over perfect k and for s < n, with a separating flow as a first alternative, which every call site in the descent provides; true over perfect k whenever Statement F is. This is a definition of a proposition.'
     - name: Singularity.Model.WoundDichotomy
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F36: a wound frame of level data of the kind flat at level j + 1 gives a separating flow or a model at level j. Restated (R0): over perfect k; true over perfect k whenever Statement F is.'
     - name: Singularity.Model.NotWoundAtEnd
-      kind: definition
-      status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F33: at the level s < n of the state frame, frames of level data of the kind top are not wound. Restated (R0): over perfect k, with a separating flow as a first alternative, which the call site in the descent provides; true over perfect k whenever Statement F is.'
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F33: at the level s < n of the state frame, frames of level data of the kind top are not wound. Restated (R0): over perfect k, with a separating flow as a first alternative, which the call site in the descent provides; true over perfect k whenever Statement F is. This is a definition of a proposition.'
     - name: Singularity.Hull.TangentSetting.PreservesTangentNorm
       kind: definition
       status: proved
@@ -4277,10 +4277,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). The inputs of the descent over every perfect field of characteristic p give Statement F over perfect fields in every dimension.'
+    - name: Singularity.Model.TaylorDataPreservesState
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F (step F26-2, Taylor data keep the state). The model S'' of Taylor data has fibre coordinates, and W'' and beta'' are quotient coordinates of the kind kappa for it, given the deck properties and genericity of S when kappa = inv. An input of Singularity.Model.NamedInputs. This is a definition of a proposition.'
     - name: Singularity.Model.NamedInputs
-      kind: definition
-      status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open hypotheses). The open hypotheses of the proof of Statement F over k, bundled: TaylorDataPreservesState, FlagFrameInputAtLevels, FlowOfNotWoundNoGood, DeckPropertiesAtLevels, FlowOfInfiniteDecks, FiniteZeroPairsOfWound, FlatLevelOfFinitePairs, CurveOfInvisible, ExistsFibreSystem, ModelOfVisibleFlow, FibreCoordinatesOfWound and NotWoundAtEnd. Each is open.'
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open hypotheses). The open hypotheses of the proof of Statement F over k, bundled: TaylorDataPreservesState, FlagFrameInputAtLevels, FlowOfNotWoundNoGood, DeckPropertiesAtLevels, FlowOfInfiniteDecks, FiniteZeroPairsOfWound, FlatLevelOfFinitePairs, CurveOfInvisible, ExistsFibreSystem, ModelOfVisibleFlow, FibreCoordinatesOfWound and NotWoundAtEnd. Each is open. This is a definition of a proposition.'
     - name: Singularity.Model.NamedInputs.descentInputs
       kind: theorem
       status: proved
@@ -11046,9 +11050,9 @@ status:
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.0, pushed-action axioms). The pushed-action data for a list of isometric families: a Henselian point action with at least one parameter and its inverse, with the pushed-action clauses, and for each family a bounded top-normalized coefficient family on whose small zero locus the action conjugates the moves. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.ExistsPushAxioms
-      kind: definition
-      status: proved
-      note: 'Milestone M5, issue #1435 (route R1, block B4.1, pushed-action axioms). For the data of the equivariant flow letter (a function field, a Gauss tuple of radius 1, group-law isometric families with additive action data, and a fixed transcendental element multiplied by a parameter by every family) there is a pushed-action record whose action and inverse fix every element that every family multiplies by a parameter and the distinguished family fixes. Axioms: propext, Classical.choice, Quot.sound.'
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (route R1, block B4.1, pushed-action axioms). For the data of the equivariant flow letter (a function field, a Gauss tuple of radius 1, group-law isometric families with additive action data, and a fixed transcendental element multiplied by a parameter by every family) there is a pushed-action record whose action and inverse fix every element that every family multiplies by a parameter and the distinguished family fixes. Axioms: propext, Classical.choice, Quot.sound. This is a definition of a proposition.'
     - name: Singularity.Charts.Tower.existsPushAxioms_of
       kind: theorem
       status: proved
@@ -11174,17 +11178,17 @@ status:
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). Statement: the chart tower with extra letters over a monomial chart with its eventual clauses. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.ExistsTowerOverChart
-      kind: definition
-      status: proved
-      note: 'Milestone M5, issue #1435 (route R1, block B4.9, stable tower). The tower over a monomial chart: for a pushed-action record there are a bottom chart with monomial denominators over an affine model and a radius ceiling, and then for every admissible radius a tower record over that chart with the action of the record, the extra letter radius, the adapted elements and the floor. Axioms: propext, Classical.choice, Quot.sound.'
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (route R1, block B4.9, stable tower). The tower over a monomial chart: for a pushed-action record there are a bottom chart with monomial denominators over an affine model and a radius ceiling, and then for every admissible radius a tower record over that chart with the action of the record, the extra letter radius, the adapted elements and the floor. Axioms: propext, Classical.choice, Quot.sound. This is a definition of a proposition.'
     - name: Singularity.Charts.Tower.fixes_of_heq
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.9, stable tower). The fixing clause of a pair of point actions passes to another pair with an equal number of parameters that agrees with it up to that equality. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.ExistsStableTower
-      kind: definition
-      status: proved
-      note: 'Milestone M5, issue #1435 (route R1, block B4.9, stable tower). The stable tower: for the data of the equivariant flow letter with extra letters, an affine model, finite sets to be adapted, a radius cap and a floor there are a bottom chart and a radius, and then for every finite set a tower record whose action and inverse fix every element that every family multiplies by a parameter and the distinguished family fixes. Axioms: propext, Classical.choice, Quot.sound.'
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (route R1, block B4.9, stable tower). The stable tower: for the data of the equivariant flow letter with extra letters, an affine model, finite sets to be adapted, a radius cap and a floor there are a bottom chart and a radius, and then for every finite set a tower record whose action and inverse fix every element that every family multiplies by a parameter and the distinguished family fixes. Axioms: propext, Classical.choice, Quot.sound. This is a definition of a proposition.'
     - name: Singularity.Charts.Tower.existsStableTower_of
       kind: theorem
       status: proved
@@ -14470,9 +14474,9 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. In a local ring, D is the ideal of a divisor with simple normal crossings and g is generated by a monomial in its components.'
     - name: Singularity.GlobalRTrivialInDim
-      kind: definition
-      status: proved
-      note: 'Milestone M2, issue #1432. Every trivial link frame over k of dimension at most n has global property (R).'
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Every trivial link frame over k of dimension at most n has global property (R). This is a definition of a proposition.'
     - name: Singularity.AbsoluteGlobalRTrivialInDim
       kind: definition
       status: proved
@@ -14690,9 +14694,9 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Definition 8.4.1. Property (R) at a point of the link: (R1) a chart near the level fibre, (R2) charts over boxes on cube frames with the stable chart relation, (R3) a new approximate additive flow that raises the orbit rank of the centre when the codimension is positive.'
     - name: Singularity.PropertyRAtInDim
-      kind: definition
-      status: proved
-      note: 'Milestone M2, issue #1432. Every link frame over k of effective dimension at most n has property (R) at every valuative point of its link. The hypothesis of Theorems 8.5.1 and 11.2.4.'
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Every link frame over k of effective dimension at most n has property (R) at every valuative point of its link. The hypothesis of Theorems 8.5.1 and 11.2.4. This is a definition of a proposition.'
     - name: Singularity.ChartNearFibreOfLinkInputsFFiniteInDim
       kind: statement
       status: open
@@ -104728,9 +104732,9 @@ status:
       status: proved
       note: 'Statement C, issue #1435 (R1, Gauss tuples along moves, Singularity/Charts/Letter/GaussFiber.lean). For 1 < p and a bounded top-normalized coefficient family, every zero (s0, s1) of the twist system with |s0| at most 1 has |s1| at most 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.ExistsEquivariantFlowLetter
-      kind: definition
-      status: proved
-      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, Singularity/Charts/Letter/FlowLetter.lean). Under the standing hypotheses with the cardinality bound, group-law isometric families over a function field with additive action data and a fixed transcendental element give a Henselian point action with at least one parameter and its inverse that keep the graded data, are equivariant, near-Lipschitz, additive up to nearness, nontrivial at every point, commute up to nearness with graded trivial moves, fix the elements every family multiplies by a parameter, and carry a bounded top-normalized twist system for each family. Axioms: propext, Classical.choice, Quot.sound.'
+      kind: statement
+      status: open
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, Singularity/Charts/Letter/FlowLetter.lean). Under the standing hypotheses with the cardinality bound, group-law isometric families over a function field with additive action data and a fixed transcendental element give a Henselian point action with at least one parameter and its inverse that keep the graded data, are equivariant, near-Lipschitz, additive up to nearness, nontrivial at every point, commute up to nearness with graded trivial moves, fix the elements every family multiplies by a parameter, and carry a bounded top-normalized twist system for each family. Axioms: propext, Classical.choice, Quot.sound. This is a definition of a proposition.'
     - name: Singularity.Words.ConstantsCompatible
       kind: definition
       status: proved
@@ -112148,9 +112152,9 @@ status:
       status: proved
       note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3, item SC7d-b: on a Gauss extension L(b) with radii at most 1, a polynomial model (t, theta, P) becomes (t and b, theta, P). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.PolynomialPushStepK₀
-      kind: definition
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3, Part 4, item SC7d-c: the corank step for configurations with polynomial models, through Hensel pushes with free Gauss radii. The axioms are propext, Classical.choice and Quot.sound.'
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item SC7d). Volume 10, Section 21.3, Part 4, item SC7d-c: the corank step for configurations with polynomial models, through Hensel pushes with free Gauss radii. The axioms are propext, Classical.choice and Quot.sound. This is a definition of a proposition.'
     - name: Singularity.Charts.polynomialConclusions_of_step
       kind: theorem
       status: proved
@@ -113452,9 +113456,9 @@ status:
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F28-2, assembly: if generators h_0 = 1, ..., h_r of K over k have the residue input FlagFrameInput (the open hypothesis hR), then the tangent setting has an orthonormal flag frame, from the Gram-Schmidt flag, the multipliers of its span and one degree bound for its relations. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.FlagFrameInputAtLevels
-      kind: definition
-      status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F28-2, open hypothesis stated as a definition: the open hard problem hR (TangentSetting.FlagFrameInput) at every level, with the binders of ExistsOrthonormalFrame: a separating flow, or some family h_0 = 1, ..., h_r generating K over k with the residue input.'
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434. Statement F, item F28-2, open hypothesis stated as a definition: the open hard problem hR (TangentSetting.FlagFrameInput) at every level, with the binders of ExistsOrthonormalFrame: a separating flow, or some family h_0 = 1, ..., h_r generating K over k with the residue input. This is a definition of a proposition.'
     - name: Singularity.Model.existsOrthonormalFrame_of_flagFrameInputAtLevels
       kind: theorem
       status: proved
@@ -114672,25 +114676,25 @@ status:
       status: proved
       note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). (Inv): a line flow that is not visible and a wound orthonormal flag frame give a separating flow. The parts are priced with a shared core (start data, fibre systems, universal fibres, independent reductions). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.ExistsFibreSystem
-      kind: definition
-      status: proved
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis) and (Inv): every line flow has a fibre system, unless (K, v) has a separating flow. The axioms are propext, Classical.choice and Quot.sound.'
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis) and (Inv): every line flow has a fibre system, unless (K, v) has a separating flow. The axioms are propext, Classical.choice and Quot.sound. This is a definition of a proposition.'
     - name: Singularity.Model.ModelOfVisibleFlow
-      kind: definition
-      status: proved
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a visible line flow gives a power series model at level j over eta, with no wound frame, unless (K, v) has a separating flow. The axioms are propext, Classical.choice and Quot.sound.'
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a visible line flow gives a power series model at level j over eta, with no wound frame, unless (K, v) has a separating flow. The axioms are propext, Classical.choice and Quot.sound. This is a definition of a proposition.'
     - name: Singularity.Model.FibreCoordinatesOfWound
-      kind: definition
-      status: proved
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a wound orthonormal flag frame, start data and a fibre system turn a model at level j over eta into one with fibre coordinates, unless (K, v) has a separating flow. The axioms are propext, Classical.choice and Quot.sound.'
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a wound orthonormal flag frame, start data and a fibre system turn a model at level j over eta into one with fibre coordinates, unless (K, v) has a separating flow. The axioms are propext, Classical.choice and Quot.sound. This is a definition of a proposition.'
     - name: Singularity.Model.ExistsStartData
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis) and (Inv): every line flow has start data. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.CurveOfInvisible
-      kind: definition
-      status: proved
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Inv): a line flow that is not visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve setting of (K, v) with a restricted series lift that is not uniformly small, and whose arc is moved by less than 1 by every isometry fixing the image of K (LiftArcMovedLe), unless (K, v) has a separating flow. Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement. The axioms are propext, Classical.choice and Quot.sound.'
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Inv): a line flow that is not visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve setting of (K, v) with a restricted series lift that is not uniformly small, and whose arc is moved by less than 1 by every isometry fixing the image of K (LiftArcMovedLe), unless (K, v) has a separating flow. Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement. The axioms are propext, Classical.choice and Quot.sound. This is a definition of a proposition.'
     - name: Singularity.Model.woundDichotomy_of_split
       kind: theorem
       status: proved
@@ -114732,9 +114736,9 @@ status:
       status: proved
       note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the split of F41 by a good coordinate). Over a perfect field k of characteristic p, a good coordinate gives a separating flow, through the tame translation of eta y over C. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.FlowOfNotWoundNoGood
-      kind: definition
-      status: proved
-      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the split of F41 by a good coordinate). FlowOfNotWound with the extra hypothesis that (K, v) has no good coordinate. The axioms are propext, Classical.choice and Quot.sound.'
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F41 of the plan for the proof of Statement F (the split of F41 by a good coordinate). FlowOfNotWound with the extra hypothesis that (K, v) has no good coordinate. The axioms are propext, Classical.choice and Quot.sound. This is a definition of a proposition.'
     - name: Singularity.Model.flowOfNotWound_of_split
       kind: theorem
       status: proved
