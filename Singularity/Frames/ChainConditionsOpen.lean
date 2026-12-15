@@ -287,13 +287,15 @@ theorem ChainConditions.of_restrict {A B : LinkFrame.{u} k} (hA : A.ChainConditi
     (hflow : ∀ i g, B.flow (Fin.cast hlen.symm i) (ι g) = PowerSeries.map ι (A.flow i g))
     (hstalk : ∀ z, Function.Surjective (h.stalkMap z).hom)
     (hbd : ∀ z, stalkIdeal B.boundary z ≤ (stalkIdeal A.boundary (h z)).map (h.stalkMap z).hom)
-    (hrad : ∀ i, B.radius (Fin.cast hlen.symm i) = A.radius i) :
+    (hrad : ∀ i, B.radius (Fin.cast hlen.symm i) = A.radius i)
+    (hdom : ∀ i z, InDom B.flowDomain (Fin.cast hlen.symm i) z → InDom A.flowDomain i (h z)) :
     B.ChainConditions := by
   refine ⟨B.exists_isTorusExpansion, fun j => ?_, fun j => ?_⟩ <;>
   obtain ⟨i, rfl⟩ : ∃ i, Fin.cast hlen.symm i = j := ⟨Fin.cast hlen j, by simp⟩
   swap
   · obtain ⟨N, hN, hint⟩ := hA.integral i
-    exact ⟨N, (hrad i).trans hN, isScaledIntegral_of_map h ι hι hstalk hbd (hflow i) hint⟩
+    exact ⟨N, (hrad i).trans hN, fun z hz =>
+      isScaledIntegralAt_of_map h ι (hι z) (hstalk z) (hbd z) (hflow i) (hint (h z) (hdom i z hz))⟩
   obtain ⟨c, hc, hθ⟩ := hA.groupLaw i
   have hgen : Subfield.closure (Set.range ι) = ⊤ := by
     rw [hsurj.range_eq, Subfield.closure_univ]
@@ -328,10 +330,11 @@ theorem ChainConditions.of_isOpenImmersion {A B : LinkFrame.{u} k} (hA : A.Chain
     (hlen : B.chainLength = A.chainLength)
     (hflow : ∀ i g, B.flow (Fin.cast hlen.symm i) (ι g) = PowerSeries.map ι (A.flow i g))
     (hbd : ∀ z, stalkIdeal B.boundary z ≤ (stalkIdeal A.boundary (h z)).map (h.stalkMap z).hom)
-    (hrad : ∀ i, B.radius (Fin.cast hlen.symm i) = A.radius i) :
+    (hrad : ∀ i, B.radius (Fin.cast hlen.symm i) = A.radius i)
+    (hdom : ∀ i z, InDom B.flowDomain (Fin.cast hlen.symm i) z → InDom A.flowDomain i (h z)) :
     B.ChainConditions :=
   hA.of_restrict h ι hι (surjective_of_isOpenImmersion h ι hι) hlen hflow
-    (fun z => (CategoryTheory.ConcreteCategory.bijective_of_isIso (h.stalkMap z)).2) hbd hrad
+    (fun z => (CategoryTheory.ConcreteCategory.bijective_of_isIso (h.stalkMap z)).2) hbd hrad hdom
 
 end LinkFrame
 

@@ -88,7 +88,8 @@ theorem coeffsIn_integralClosurePow_translation_of_not_isUnit {p : ℕ} [Fact p.
   have hnorm := LocallyUniversallyFiniteNormalization.of_field C.frame.toBase
   have hint (g' : C.frame.X.presheaf.stalk (ρ z))
       (hg' : stalkIdeal C.frame.boundary (ρ z) = Ideal.span {g'}) (F' : Z.presheaf.stalk z) :=
-    hN.coeffsIn_top_lift hnorm hs hρ z hg' ι (hι z) θ hθ hθ0 F'
+    hN.coeffsIn_top_lift hnorm hs hρ z (mem_dom_iff.2 (C.inDom_translation v (ρ z))) hg' ι
+      (hι z) θ hθ hθ0 F'
   -- No generator of the boundary at `ρ z` maps to a unit.
   have hu (g' : C.frame.X.presheaf.stalk (ρ z))
       (hg' : stalkIdeal C.frame.boundary (ρ z) = Ideal.span {g'}) :

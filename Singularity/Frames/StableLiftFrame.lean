@@ -31,7 +31,7 @@ namespace LinkFrame
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
 
-/-- **Stable ideals and integral flows at the boundary** (item PC.4s.1d). Let `s` be a stable ideal and let the flow `θ_i` have radius `e^(-N)`. Let `x` lie in the support of `π`, with `π_x = (g)`, and let `f ∈ s_x`. For `m ≥ 1` the function `g^(N m) θ_{i,m}(f)` lies in `𝒪_{X,x}` and is integral over `s_x`: this is `isStable_iff_isIntegralOverIdeal` with `a = N m`, `b = 1` and `c = 0`. -/
+/-- **Stable ideals and integral flows at the boundary** (item PC.4s.1d). Let `s` be a stable ideal and let the flow `θ_i` have radius `e^(-N)`. Let `x` lie in the support of `π` and be a point at which `θ_i` is read (`LinkFrame.Dom`), with `π_x = (g)`, and let `f ∈ s_x`. For `m ≥ 1` the function `g^(N m) θ_{i,m}(f)` lies in `𝒪_{X,x}` and is integral over `s_x`: this is `isStable_iff_isIntegralOverIdeal` with `a = N m`, `b = 1` and `c = 0`. -/
 theorem IsStable.exists_isIntegralOverIdeal_coeff {s : A.X.IdealSheafData} (hs : A.IsStable s)
     {i : Fin A.chainLength} {N : ℕ} (hrad : A.radius i = Real.exp (-(N : ℝ))) {x : A.X}
     (hx : x ∈ A.boundary.support) (hx' : x ∈ A.Dom i) {g : A.X.presheaf.stalk x}
@@ -46,7 +46,7 @@ theorem IsStable.exists_isIntegralOverIdeal_coeff {s : A.X.IdealSheafData} (hs :
   refine ⟨y, by rw [hy, pow_one, mul_comm], ?_⟩
   rwa [pow_one, pow_zero, Ideal.span_singleton_one, Ideal.mul_top] at hyi
 
-/-- **The hypothesis of the lift for a stable ideal** (item PC.4s.1d). Let `s` be a stable ideal and let the flow `θ_i` be integral of level `N`. Let `x` be a point with `π_x = (g)` and let `f ∈ s_x`. For `m ≥ 1` the function `g^(N m) θ_{i,m}(f)` lies in `𝒪_{X,x}` and is integral over `s_x`. On the support of `π` this is `IsStable.exists_isIntegralOverIdeal_coeff`. Off it the stalk of `s` is the unit ideal, since the support of `s` lies in that of `π`, and the function is regular since the flow is integral. -/
+/-- **The hypothesis of the lift for a stable ideal** (item PC.4s.1d). Let `s` be a stable ideal and let the flow `θ_i` be integral of level `N`. Let `x` be a point at which `θ_i` is read (`LinkFrame.Dom`), with `π_x = (g)`, and let `f ∈ s_x`. For `m ≥ 1` the function `g^(N m) θ_{i,m}(f)` lies in `𝒪_{X,x}` and is integral over `s_x`. On the support of `π` this is `IsStable.exists_isIntegralOverIdeal_coeff`. Off it the stalk of `s` is the unit ideal, since the support of `s` lies in that of `π`, and the function is regular since the flow is integral. -/
 theorem IsIntegralFlow.exists_isIntegralOverIdeal_coeff {i : Fin A.chainLength} {N : ℕ}
     (hN : A.IsIntegralFlow i N) {s : A.X.IdealSheafData} (hs : A.IsStable s) {x : A.X}
     (hx : x ∈ A.Dom i) {g : A.X.presheaf.stalk x} (hg : stalkIdeal A.boundary x = Ideal.span {g})
@@ -57,7 +57,7 @@ theorem IsIntegralFlow.exists_isIntegralOverIdeal_coeff {i : Fin A.chainLength} 
   by_cases hb : x ∈ A.boundary.support
   · exact hs.exists_isIntegralOverIdeal_coeff hN.1 hb hx hg hf hm
   · have hsx : stalkIdeal s x = ⊤ := stalkIdeal_eq_top_of_notMem fun h => hb (hs.2.1 h)
-    obtain ⟨y, hy⟩ := hN.2 x g hg f m
+    obtain ⟨y, hy⟩ := hN.2 x (mem_dom_iff.1 hx) g hg f m
     exact ⟨y, hy, isIntegralOverIdeal_of_mem (by rw [hsx]; exact Submodule.mem_top)⟩
 
 variable {Z : Scheme.{u}} [IsIntegral Z]
@@ -75,7 +75,7 @@ theorem coeff_rescale_lift {ρ : Z ⟶ A.X} {z : Z} (ι : A.X.functionField →+
         (θ (algebraMap _ Z.functionField ((ρ.stalkMap z).hom f)))) := by
   rw [← hι f, hθ, coeff_rescale, coeff_map, ← hι y, hy, map_mul, map_pow, hι g, pow_mul]
 
-/-- **The lift of an integral flow to a normalized blowup along a stable ideal** (item PC.4s.1d). Let the flow `θ_i` of `A` be integral of level `N`, let `s` be a stable ideal and `ρ : Z ⟶ X` the normalized blowup along `s`, and let `z ∈ Z` lie over `x` with `π_x = (g)`. Let `ι : K(X) → K(Z)` be compatible with the stalk map of `ρ` at `z`, and let `θ^Z : K(Z) → K(Z)⟦T⟧` extend `θ_i` along `ι`, with constant term the identity. Then for every germ `F` at `z` the series `∑ g^(N m) θ^Z_m(F) T^m` has coefficients in `𝒪_{Z,z}`. This is `IsNormalizedBlowup.flow_mem_range_map` (item PC.4s.1c), whose hypotheses are the integrality of the flow and `IsIntegralFlow.exists_isIntegralOverIdeal_coeff`. -/
+/-- **The lift of an integral flow to a normalized blowup along a stable ideal** (item PC.4s.1d). Let the flow `θ_i` of `A` be integral of level `N`, let `s` be a stable ideal and `ρ : Z ⟶ X` the normalized blowup along `s`, and let `z ∈ Z` lie over a point `x` at which `θ_i` is read (`LinkFrame.Dom`), with `π_x = (g)`. Let `ι : K(X) → K(Z)` be compatible with the stalk map of `ρ` at `z`, and let `θ^Z : K(Z) → K(Z)⟦T⟧` extend `θ_i` along `ι`, with constant term the identity. Then for every germ `F` at `z` the series `∑ g^(N m) θ^Z_m(F) T^m` has coefficients in `𝒪_{Z,z}`. This is `IsNormalizedBlowup.flow_mem_range_map` (item PC.4s.1c), whose hypotheses are the integrality of the flow and `IsIntegralFlow.exists_isIntegralOverIdeal_coeff`. -/
 theorem IsIntegralFlow.flow_lift {i : Fin A.chainLength} {N : ℕ} (hN : A.IsIntegralFlow i N)
     (hnorm : LocallyUniversallyFiniteNormalization A.X) {s : A.X.IdealSheafData}
     (hs : A.IsStable s) {ρ : Z ⟶ A.X} (hρ : IsNormalizedBlowup ρ s) (z : Z) (hz : ρ z ∈ A.Dom i)
@@ -97,12 +97,12 @@ theorem IsIntegralFlow.flow_lift {i : Fin A.chainLength} {N : ℕ} (hN : A.IsInt
   · rw [RingHom.comp_apply, ← coeff_zero_eq_constantCoeff_apply, coeff_rescale, pow_zero, one_mul,
       coeff_zero_eq_constantCoeff_apply, hθ0]
   · refine (mem_range_map_iff _ _).2 fun m => ?_
-    obtain ⟨y, hy⟩ := hN.2 _ g hg f m
+    obtain ⟨y, hy⟩ := hN.2 _ (mem_dom_iff.1 hz) g hg f m
     exact ⟨(ρ.stalkMap z).hom y, coeff_rescale_lift ι hι θ hθ hy⟩
   · obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff hs hz hg hf hm
     exact ⟨y, coeff_rescale_lift ι hι θ hθ hy, hyi⟩
 
-/-- **The lift of the flows of a frame with the chain conditions** (item PC.4s.1d). Every flow `θ_i` of a frame with the chain conditions has a level `N` with radius `e^(-N)`, for which the conclusion of `IsIntegralFlow.flow_lift` holds on every normalized blowup along a stable ideal. -/
+/-- **The lift of the flows of a frame with the chain conditions** (item PC.4s.1d). Every flow `θ_i` of a frame with the chain conditions has a level `N` with radius `e^(-N)`, for which the conclusion of `IsIntegralFlow.flow_lift` holds on every normalized blowup along a stable ideal, at every point over a point at which `θ_i` is read (`LinkFrame.Dom`). -/
 theorem ChainConditions.flow_lift (hA : A.ChainConditions)
     (hnorm : LocallyUniversallyFiniteNormalization A.X) (i : Fin A.chainLength) :
     ∃ N : ℕ, A.IsIntegralFlow i N ∧ ∀ {s : A.X.IdealSheafData}, A.IsStable s →

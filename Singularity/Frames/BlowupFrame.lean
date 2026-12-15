@@ -245,6 +245,8 @@ noncomputable def blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegralFlow i N) (hJ 
   flow i := liftSeries (blowupFieldEquiv hJ hf) (A.flow i)
   radius := A.radius
   radius_pos := A.radius_pos
+  flowDomain i := f ⁻¹' A.flowDomain i
+  isOpen_flowDomain i := (A.isOpen_flowDomain i).preimage f.continuous
   constantCoeff_flow i := constantCoeff_liftSeries _ (A.constantCoeff_flow i)
   flow_weight i := by
     obtain ⟨χ, hχ⟩ := A.flow_weight i
@@ -256,6 +258,12 @@ noncomputable def blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegralFlow i N) (hJ 
     rfl
   flow_boundary := OnDomain.of_mem fun i w hw G hG m _ =>
     blowup_flow_boundary hint hJ hf i w (mem_dom_iff.2 ((inDom_preimage rfl).1 hw)) G hG m
+
+/-- The flow `θ_i` of `A_Y` is read at a point `y` of `Y` exactly when the flow `θ_i` of `A` is read at `f y`. -/
+theorem dom_blowupFrameOf (hint : ∀ i, ∃ N, A.IsIntegralFlow i N) (hJ : A.IsStable J)
+    (hf : IsNormalizedBlowup f J) (C : GradedChartCover (blowupWeight hJ hf) (A.boundary.comap f))
+    (i : Fin A.chainLength) : (blowupFrameOf hint hJ hf C).Dom i = f ⁻¹' A.Dom i :=
+  rfl
 
 end LinkFrame
 
