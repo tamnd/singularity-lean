@@ -179,7 +179,7 @@ namespace LinkFrame
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
 
-/-- **Stability from a normalized blowup** (item PC.4s.3c, piece c2). Let `ρ : Z ⟶ X` be a normalized blowup along a stable ideal `s`, `ι : K(X) → K(Z)` a map that extends the maps of local rings, and `θ^Z_i` ring maps with `θ^Z_i ∘ ι = map ι ∘ θ_i`. Let `J` be invariant with support in the support of `π`. Suppose that every flow `θ_i` is integral of some level `N` for which, at every point `z` over `x` with `π_x = (g)`, every germ `F` of `J 𝒪_{Z,z}` and every `m ≥ 1`, the function `g^(N m) θ^Z_{i,m}(F)` lies in `𝒪_{Z,z}` and is integral over `J 𝒪_{Z,z}`. Then `J` is stable.
+/-- **Stability from a normalized blowup** (item PC.4s.3c, piece c2). Let `ρ : Z ⟶ X` be a normalized blowup along a stable ideal `s`, `ι : K(X) → K(Z)` a map that extends the maps of local rings, and `θ^Z_i` ring maps with `θ^Z_i ∘ ι = map ι ∘ θ_i`. Let `J` be invariant with support in the support of `π`. Suppose that every flow `θ_i` is integral of some level `N` for which, at every point `z` over a point `x` at which `θ_i` is read with `π_x = (g)`, every germ `F` of `J 𝒪_{Z,z}` and every `m ≥ 1`, the function `g^(N m) θ^Z_{i,m}(F)` lies in `𝒪_{Z,z}` and is integral over `J 𝒪_{Z,z}`. Then `J` is stable.
 
 A point `w` of the link of `X` is the restriction of a point `v` of the link of `Z` (Theorem 7.3.5). At `v` the hypothesis gives the stability bound for `θ^Z_{i,m}(F) = ι(θ_{i,m}(f))`, and it descends to `w`, where `θ_{i,m}(f)` has a bound since `g^(N m) θ_{i,m}(f)` is regular. -/
 theorem isStable_of_lift {s : A.X.IdealSheafData} (hs : A.IsStable s) {Z : Scheme.{u}}
@@ -190,13 +190,14 @@ theorem isStable_of_lift {s : A.X.IdealSheafData} (hs : A.IsStable s) {Z : Schem
     (θ : Fin A.chainLength → Z.functionField →+* PowerSeries Z.functionField)
     (hθ : ∀ i q, θ i (ι q) = PowerSeries.map ι (A.flow i q)) {J : A.X.IdealSheafData}
     (hinv : A.IsInvariant J) (hsupp : (J.support : Set A.X) ⊆ A.boundary.support)
-    (H : ∀ i, ∃ N, A.IsIntegralFlow i N ∧ ∀ (z : Z) (g : A.X.presheaf.stalk (ρ z)),
-      stalkIdeal A.boundary (ρ z) = Ideal.span {g} → ∀ F ∈ pullbackIdealAt ρ J z,
+    (H : ∀ i, ∃ N, A.IsIntegralFlow i N ∧ ∀ (z : Z), ρ z ∈ A.Dom i →
+      ∀ (g : A.X.presheaf.stalk (ρ z)), stalkIdeal A.boundary (ρ z) = Ideal.span {g} →
+        ∀ F ∈ pullbackIdealAt ρ J z,
         ∀ m : ℕ, 0 < m → ∃ y, algebraMap _ Z.functionField y =
           algebraMap _ _ ((ρ.stalkMap z).hom g) ^ (N * m) * coeff m (θ i (algebraMap _ _ F)) ∧
             IsIntegralOverIdeal (pullbackIdealAt ρ J z) y) :
     A.IsStable J := by
-  refine ⟨hinv, hsupp, fun i w f hf m hm => ?_⟩
+  refine ⟨hinv, hsupp, OnDomain.of_mem fun i w hd f hf m hm => ?_⟩
   obtain ⟨N, hN, HN⟩ := H i
   have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
   have : IsLocallyNoetherian A.X := LocallyOfFiniteType.isLocallyNoetherian A.toBase
@@ -218,7 +219,7 @@ theorem isStable_of_lift {s : A.X.IdealSheafData} (hs : A.IsStable s) {Z : Schem
   have h1 := IsIntegralFlow.normLE_coeff_lift_of_isIntegralOverIdeal (A := A) v hgZ (θ i) (N := N)
     (J.comap ρ) (fun F hF m hm => by
       rw [stalkIdeal_comap] at hF ⊢
-      exact HN v.centre g hg' F hF m hm)
+      exact HN v.centre (mem_dom_iff.2 hd) g hg' F hF m hm)
     (F := (ρ.stalkMap v.centre).hom f)
     (by rw [stalkIdeal_comap]; exact Ideal.mem_map_of_mem _ hf) hm
   have h1' : v.NormLE (ι (coeff m (A.flow i (algebraMap _ _ f))))
@@ -226,7 +227,7 @@ theorem isStable_of_lift {s : A.X.IdealSheafData} (hs : A.IsStable s) {Z : Schem
     rw [LinkPoint.idealNorm_comap, ← coeff_map, ← hθ, hι']
     exact h1
   -- Some bound at `w`.
-  obtain ⟨r, hr⟩ := hN.2 (LinkPoint.comap ρ v).centre g hg f m
+  obtain ⟨r, hr⟩ := hN.2 (LinkPoint.comap ρ v).centre hd g hg f m
   have hw : 0 < (LinkPoint.comap ρ v).seminorm (g ^ (N * m)) := by
     rw [map_pow, (LinkPoint.comap ρ v).seminorm_eq_exp_of_stalkIdeal_eq hg]
     exact pow_pos (Real.exp_pos _) _

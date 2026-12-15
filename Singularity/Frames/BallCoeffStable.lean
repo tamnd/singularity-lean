@@ -214,7 +214,7 @@ theorem exists_flow_coeff_mem_taylorCoeffIdealLE (hE : E.ChainConditions)
   have hJ : ∀ f ∈ stalkIdeal H z, ∀ m, PowerSeries.coeff m (Θ f) ∈ stalkIdeal H z := fun f hf m => by
     rcases Nat.eq_zero_or_pos m with rfl | hm
     · rwa [PowerSeries.coeff_zero_eq_constantCoeff_apply, hΘc0]
-    · obtain ⟨w, hw, hwi⟩ := hN.exists_isIntegralOverIdeal_coeff hH hg hf hm
+    · obtain ⟨w, hw, hwi⟩ := hN.exists_isIntegralOverIdeal_coeff hH hz hg hf hm
       rw [hι (show algebraMap _ E.X.functionField (PowerSeries.coeff m (Θ f)) =
         algebraMap _ _ w by rw [hΘc, hc, hl, hw])]
       exact hHc z w hwi
