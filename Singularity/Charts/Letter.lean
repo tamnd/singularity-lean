@@ -23,6 +23,7 @@ import Singularity.Charts.Letter.TwistMonic
 import Singularity.Charts.Letter.TwistWordHensel
 import Singularity.Charts.Letter.System
 import Singularity.Charts.Letter.Equivariant
+import Singularity.Charts.Letter.Flow
 import Singularity.Charts.Letter.FlowLetter
 import Singularity.Charts.Letter.TwistFiber
 import Singularity.Charts.Letter.Words
@@ -76,6 +77,8 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
 * `Singularity.Charts.Letter.Words`: the two statements of block B3.2a on words of moves, good
   shapes and additive families, with their proofs.
 * `Singularity.Charts.Letter.Equivariant`: the equivariant flow letter, block B3.5b.
+* `Singularity.Charts.Letter.Flow`: one parameter flows of words, the vocabulary and the
+  statement of block B3.4a.
 * `Singularity.Charts.Letter.FlowLetter`: the statement of the equivariant flow letter, the
   export of block B3.5b.
 * `Singularity.Charts.Letter.WordNear`: the commutator word at the Gauss point is near the
