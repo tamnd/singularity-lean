@@ -259,7 +259,7 @@ theorem chainConditions_of_flowStalkMap (hC : C.FlowStalkMap) (hA : A.ChainCondi
     obtain ⟨a, ha⟩ := hc ((C.ν ≫ C.ideal.subschemeι) (genericPoint C.frame.X))
     exact ⟨_, C.isRegularRatAt_germMap hc a ha, C.isGroupLawCoaction_flow_of_flowStalkMap hC i hθ a ha⟩
   · obtain ⟨N, hN⟩ := hrad i
-    exact ⟨N, hN, C.isScaledIntegral_flow_of_flowStalkMap hC i N⟩
+    exact ⟨N, hN, fun z _ => C.isScaledIntegral_flow_of_flowStalkMap hC i N z⟩
 
 /-! ### The flow clause over `𝒪_{X,y}[1/b]` -/
 
