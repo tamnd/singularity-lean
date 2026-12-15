@@ -740,6 +740,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, a submodule of s-tuples of restricted series in r variables has finitely many members such that every member is a combination of them whose terms have sup norm at most the sup norm of the member. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.exists_retraction_norm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. A subfield K of an ultrametric normed field E that is spherically complete for the restricted norm is the image of a K-linear retraction of E of norm at most one, by Zorn on contractive partial maps extended one vector at a time. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.finite_setOf_valueAt_eq_zero
       kind: theorem
       status: proved
