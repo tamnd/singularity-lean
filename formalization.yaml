@@ -122524,6 +122524,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). A property of the old, axis and torus blocks holds for every flow of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.torus_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). Each variable of (T, b) has a torus flow over K₀ among the flows of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.isConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The enriched configuration is a configuration when X is one and K(b) is full. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.hasPolynomialModels
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The enriched configuration has polynomial models when X has: a model (t, θ, P) of α_l gives the model (t ⊕ b, θ, P) of its extension. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisData
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The axis data of the enriched configuration over the base field K: the variable of α_l is b_l, its flow is the l-th flow of the axis block, and the parameter is a_0. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsUnifGradedTrivialAt
       kind: definition
       status: proved
