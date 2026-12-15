@@ -719,6 +719,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 of the plan for the proof of Statement F (finitely many smooth zeros). A square system g of polynomials over a field K has only finitely many zeros in K^j with nonzero Jacobian determinant: each gives an idempotent, hence minimal, prime of K[X]/(g), and a Noetherian ring has finitely many minimal primes. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.supNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. With finitely many variables the sup norm sup_t |a_t| of power series over an ultrametric normed field is multiplicative on bounded series: the Gauss lemma for the Gauss norm with the norm of the field and all radii 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_weightedTerm_eq_weightedSupNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. For 0 < r < 1 and finitely many variables, a nonzero bounded series attains its weighted sup norm sup_t |a_t| r^|t| at some exponent, since it is restricted at radius r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isAlmostOrthonormalPBasis_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. For 1 < p and a valuation with values in the nonnegative reals, the almost orthonormal p-bases with constant 1 are exactly the orthonormal p-bases. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.PBasis.isSphericallyComplete_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. The norm valuation of an ultrametric normed field is spherically complete exactly when every nonempty family of closed balls that meet pairwise has a common point. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.finite_setOf_valueAt_eq_zero
       kind: theorem
       status: proved
