@@ -49215,6 +49215,114 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 4.5.1 of the handbook, with Section 3.45, fact (b). The hypothesis HenselizationDense of the assembly of the descent holds.'
+    - name: Singularity.Hensel.IsTrivialOn
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The valuation w is trivial on k: each nonzero element of k has value 1.'
+    - name: Singularity.Hensel.exists_pow_lt_valuationSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The value group of w is archimedean, in the form that Singularity.henselianLocalRing_valuationClosure and the results after it ask for. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.IsLimit
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The element a is a limit of elements of F: for each ε > 0 there is c ∈ F with w (a - c) < ε.'
+    - name: Singularity.Hensel.isLimit_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). An element of F is a limit of elements of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.IsLimit.of_approx
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). A limit of limits of elements of F is a limit of elements of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.isLimit_iff_isValuationLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). Limits with real bounds and with values. The element a is a limit of elements of F in the sense of IsLimit if and only if it is one in the sense of Singularity.IsValuationLimit for the valuation subring of w. For the converse, a limit a either lies in F, or a - c has value in (0, 1) for some c ∈ F, and the powers of a - c give elements of arbitrarily small value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.IsLimit.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The sum of two limits of elements of F is one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.IsLimit.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The product of two limits of elements of F is one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.IsLimit.inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The inverse of a limit of elements of F is one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.IsLimit.neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The negative of a limit of elements of F is one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.sepLimits
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The separable limits of F: the elements of Ω that are separable over F and are limits of elements of F, an intermediate field of Ω / k. If Ω is algebraically closed, this is the henselization of F in Ω (sepLimits_eq_henselization).'
+    - name: Singularity.Hensel.mem_sepLimits
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The separable limits of F are the elements separable over F that are limits of elements of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.le_sepLimits
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). F lies in its separable limits. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.isSeparable_of_mem_sepLimits
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). Each element of the separable limits of F is separable over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.isLimit_of_mem_sepLimits
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). Each element of the separable limits of F is a limit of elements of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.exists_sub_lt_of_mem_sepLimits
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The henselization is immediate. A nonzero separable limit a of F has an element c ∈ F with w (a - c) < w a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.sepLimits_eq_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). Proposition 13.3.2 (H1). If Ω is algebraically closed, the separable limits of F are its henselization Singularity.henselization w F in Ω. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.sepLimits_le_sepLimits
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). Monotonicity. If E lies in the separable limits of F, so do the separable limits of E. The separable limits of F form a henselian field that contains E, and the henselization of E lies in each such field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.sepLimits_sepLimits
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). Idempotence. The separable limits of the separable limits of F are those of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.sepLimits_eq_of_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). An element of Ω separable over the separable limits of F is separable over F if it lies in the separable limits of the separable limits of F. More simply: the separable limits of a field between F and F^h are those of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.distTo
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The distance from a to F: the infimum of w (a - c) over c ∈ F.'
+    - name: Singularity.Hensel.distTo_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The distance from a to F is at most w (a - c) for c ∈ F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.le_distTo
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). A lower bound for w (a - c) over c ∈ F bounds the distance from a to F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.exists_lt_of_distTo_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). Above the distance from a to F there is an element c ∈ F with w (a - c) below the bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.distTo_anti
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). A larger field is closer. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.distTo_eq_of_isLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). Limits do not move the distance. If F ≤ E and each element of E is a limit of elements of F, then a has the same distance to E as to F. An element c ∈ E closer to a than distTo w a F would give an element c'' ∈ F with w (c - c'') < distTo w a F, and so w (a - c'') < distTo w a F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.distTo_sepLimits
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The henselization does not move the distance. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T1ChainTameDescent.TameComponent
       kind: statement
       status: open
