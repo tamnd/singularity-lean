@@ -216,9 +216,10 @@ theorem normLE_coeff_flow (i : Fin A.chainLength)
 
 /-- An ideal `J` with `|θ_{i,m}(f)|_w ≤ |J|_w Λ_i^(-m)` for its germs `f` has `|T_i^m θ_{i,m}(f)|_w ≤ |J|_w` on `V`: the bound of a stable ideal for the pre-scaled flows, with radius `1`. -/
 theorem flow_normLE (J : A.X.IdealSheafData)
-    (hJ : ∀ i (w : A.Link), ∀ f ∈ stalkIdeal J w.centre, ∀ m : ℕ, 0 < m →
-      w.NormLE (coeff m (A.flow i (algebraMap _ _ f))) (w.idealNorm J / A.radius i ^ m))
-    (i : Fin A.chainLength) (w : LinkPoint P.V.U.toScheme (A.boundary.comap P.V.U.ι)) (g)
+    (hJ : OnDomain A.flowDomain fun i (w : A.Link) => ∀ f ∈ stalkIdeal J w.centre, ∀ m : ℕ,
+      0 < m → w.NormLE (coeff m (A.flow i (algebraMap _ _ f))) (w.idealNorm J / A.radius i ^ m))
+    (i : Fin A.chainLength) (w : LinkPoint P.V.U.toScheme (A.boundary.comap P.V.U.ι))
+    (hw : P.V.U.ι w.centre ∈ A.Dom i) (g)
     (hg : g ∈ stalkIdeal (J.comap P.V.U.ι) w.centre) (m : ℕ) (hm : 0 < m) :
     w.NormLE (coeff m (P.flow i (algebraMap _ _ g))) (w.idealNorm (J.comap P.V.U.ι) / (1 : ℝ) ^ m) := by
   rw [one_pow, div_one]
@@ -227,15 +228,15 @@ theorem flow_normLE (J : A.X.IdealSheafData)
     (ConcreteCategory.bijective_of_isIso (P.V.U.ι.stalkMap w.centre)).2).1 hg
   refine P.normLE_coeff_flow i w g' m ?_
   rw [← LinkPoint.idealNorm_comap]
-  exact hJ i (LinkPoint.comap P.V.U.ι w) g' hg' m hm
+  exact hJ.apply (w := LinkPoint.comap P.V.U.ι w) hw g' hg' m hm
 
 /-- Condition (C3) for the pre-scaled flows, with radius `1`. -/
 theorem flow_boundary (i : Fin A.chainLength)
-    (w : LinkPoint P.V.U.toScheme (A.boundary.comap P.V.U.ι)) (g)
-    (hg : g ∈ stalkIdeal (A.boundary.comap P.V.U.ι) w.centre) (m : ℕ) (hm : 0 < m) :
+    (w : LinkPoint P.V.U.toScheme (A.boundary.comap P.V.U.ι)) (hw : P.V.U.ι w.centre ∈ A.Dom i)
+    (g) (hg : g ∈ stalkIdeal (A.boundary.comap P.V.U.ι) w.centre) (m : ℕ) (hm : 0 < m) :
     w.NormLE (coeff m (P.flow i (algebraMap _ _ g)))
       (w.idealNorm (A.boundary.comap P.V.U.ι) / (1 : ℝ) ^ m) :=
-  P.flow_normLE A.boundary A.flow_boundary i w g hg m hm
+  P.flow_normLE A.boundary A.flow_boundary i w hw g hg m hm
 
 /-- The law of a pre-scaled flow: `X + Y + c T_i X Y`. This is where `flow_T` is used. -/
 theorem isGroupLawCoaction_flow (i : Fin A.chainLength) {c : A.X.functionField}
@@ -259,7 +260,8 @@ theorem exists_algebraMap_eq_law {c : A.X.functionField} (hc : ∀ z, A.IsRegula
 
 /-- The pre-scaled flows are integral of level `0`: `T_i^m θ_{i,m}(f) = u^m a^(N_i m) θ_{i,m}(f)` is regular, for a generator `a` of `π`. -/
 theorem exists_algebraMap_eq_coeff_flow (hA : A.ChainConditions) (i : Fin A.chainLength)
-    (y : P.V.U.toScheme) (f : P.V.U.toScheme.presheaf.stalk y) (m : ℕ) :
+    (y : P.V.U.toScheme) (hy : InDom A.flowDomain i (P.V.U.ι y))
+    (f : P.V.U.toScheme.presheaf.stalk y) (m : ℕ) :
     ∃ r : P.V.U.toScheme.presheaf.stalk y,
       algebraMap _ P.V.U.toScheme.functionField r = coeff m (P.flow i (algebraMap _ _ f)) := by
   obtain ⟨f', rfl⟩ := (ConcreteCategory.bijective_of_isIso (P.V.U.ι.stalkMap y)).2 f
@@ -269,7 +271,7 @@ theorem exists_algebraMap_eq_coeff_flow (hA : A.ChainConditions) (i : Fin A.chai
     exact_mod_cast neg_inj.1 h
   subst hN
   obtain ⟨b, -, hb⟩ := A.boundary_invertible (P.V.U.ι y)
-  obtain ⟨r, hr⟩ := hint _ b hb f' m
+  obtain ⟨r, hr⟩ := hint _ hy b hb f' m
   obtain ⟨u, hu⟩ := Ideal.mem_span_singleton'.1 (P.germ_mem_span_pow i (P.V.ι_mem y) hb)
   refine ⟨(P.V.U.ι.stalkMap y).hom (u ^ m * r), ?_⟩
   rw [← P.V.fieldEquiv_algebraMap, ← P.V.fieldEquiv_algebraMap, P.coeff_flow]
@@ -299,7 +301,7 @@ noncomputable def preScale (P : A.PreScaleChart) : LinkFrame.{u} k :=
       have h := A.mul_mem_weight _ _ _ _ (A.isWeightFamily.pow_mem hT m) (hχ ℓ g m hg)
       rw [show (m : ℤ) • ℓT + (ℓ + (m : ℤ) • χ) = ℓ + (m : ℤ) • (χ + ℓT) by rw [smul_add]; abel] at h
       exact h
-    flow_boundary := P.flow_boundary }
+    flow_boundary := OnDomain.of_mem fun i w hw => P.flow_boundary i w ((inDom_preimage rfl).1 hw) }
 
 theorem preScale_X (P : A.PreScaleChart) : (A.preScale P).X = P.V.U.toScheme :=
   rfl
@@ -325,11 +327,12 @@ theorem coeff_preScale_flow (P : A.PreScaleChart) (i : Fin A.chainLength) (f : A
 theorem chainConditions_preScale (hA : A.ChainConditions) (P : A.PreScaleChart) :
     (A.preScale P).ChainConditions := by
   refine ⟨(chainConditions_restrictOpen hA P.V).exists_torusExpansion, fun i => ?_,
-    fun i => ⟨0, by simp [preScale_radius], fun y _ _ f m => ?_⟩⟩
+    fun i => ⟨0, by simp [preScale_radius], fun y hy _ _ f m => ?_⟩⟩
   · obtain ⟨c, hc, hlaw⟩ := hA.groupLaw i
     exact ⟨P.V.fieldEquiv (c * P.V.toFunctionField (P.T i)),
       fun z => P.exists_algebraMap_eq_law hc i z, P.isGroupLawCoaction_flow i hlaw⟩
-  · obtain ⟨r, hr⟩ := P.exists_algebraMap_eq_coeff_flow hA i y f m
+  · obtain ⟨r, hr⟩ := P.exists_algebraMap_eq_coeff_flow hA i y
+      ((inDom_preimage rfl).1 hy) f m
     refine ⟨r, ?_⟩
     rw [zero_mul, pow_zero, one_mul]
     exact hr
@@ -337,14 +340,14 @@ theorem chainConditions_preScale (hA : A.ChainConditions) (P : A.PreScaleChart) 
 /-- **Stable ideals restrict to the pre-scaled frame.** A stable ideal `J` of `A` gives the stable ideal `J 𝒪_V` of `A^T`: the bound `|θ_{i,m}(f)|_w Λ_i^m ≤ |J|_w` and `|T_i|_w ≤ Λ_i` give `|T_i^m θ_{i,m}(f)|_w ≤ |J|_w`. -/
 theorem IsStable.preScale {J : A.X.IdealSheafData} (hJ : A.IsStable J) (P : A.PreScaleChart) :
     (A.preScale P).IsStable (J.comap P.V.U.ι) := by
-  refine ⟨fun z => ?_, fun z hz => ?_, fun i w f hf m hm => ?_⟩
+  refine ⟨fun z => ?_, fun z hz => ?_, OnDomain.of_mem fun i w hw f hf m hm => ?_⟩
   · have h := (P.V.graded_of_isInvariant J hJ.1 _ (P.V.ι_mem z)).map P.V.fieldEquiv.toAddEquiv
     rw [← P.V.map_ideal_comap J _ (P.V.chart_le _ (P.V.ι_mem z)) (P.V.chartRestrict z) rfl z
       (P.V.mem_chart _ _)] at h
     exact h
   · exact (mem_support_comap P.V.U.ι A.boundary z).2
       (hJ.2.1 ((mem_support_comap P.V.U.ι J z).1 hz))
-  · exact P.flow_normLE J hJ.2.2 i w f hf m hm
+  · exact P.flow_normLE J hJ.2.2 i w ((inDom_preimage rfl).1 hw) f hf m hm
 
 end LinkFrame
 
