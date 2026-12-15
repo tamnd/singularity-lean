@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Polydisc.AdmissibleSubst
 import Singularity.Flows.Proof.Polydisc.AlgHomExt
 import Singularity.Flows.Proof.Polydisc.CoeffBound
 import Singularity.Flows.Proof.Polydisc.ContractionOrder
@@ -63,4 +64,7 @@ compositions of the level files are `tsum`s, and bounded series are evaluated on
 polydisc, in `Polydisc/NormEval.lean`.
 The coefficient bounds `‖a_u‖ ≤ C ρ^(n - |u|)` with their sums, products and powers, and the
 vanishing of a series with such a bound for every `n` when `ρ < 1`, are in `Polydisc/CoeffBound.lean`.
+Composition with a family of series with coefficients of norm at most `1` and constant terms of
+norm at most `ρ < 1` keeps these bounds and is additive and multiplicative on bounded series over a
+complete field, by `Polydisc/AdmissibleSubst.lean`.
 -/
