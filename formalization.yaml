@@ -132280,3 +132280,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8, P8 from a frozen slice: if a model on L_U sees a log function f of L_0 at every point over the level fibre of w where each coordinate l_u, u in U, equals c_u in (-N_u, 0), then with slice gluing P2 and independent thickening P6 some model on L_0 sees f on a neighbourhood of the level fibre of w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.chartsOverBoxesAt_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8 (P4 at Gauss points): clause (R2) of property (R) at a point w of the link depends on w only through its level fibre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.chartsOverBoxesAt_iff_chainGaussLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8 (P4 at Gauss points): clause (R2) at w is clause (R2) at the Gauss point of w along the flows of the chain and the torus, which lies in the level fibre of w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.localBoxAt_of_chainGaussLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8 (P4 at Gauss points): Proposition 11.4.1, P4 at a point z of L_empty from clause (R2) at the Gauss point of the image of z in the link. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.GaussNonValuative
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: clause (d) of Statement P narrowed to Gauss points, P4 and P8 at the points of L_empty whose Gauss point is not valuative, under the induction hypothesis on the closure class. This is a definition of a proposition.'
+    - name: Singularity.LinkFrame.FrameSystem.localBoxAt_and_chartsNearFibreAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: Proposition 11.4.1 at Gauss points, P4 and P8 at every point of L_empty from property (R) at the valuative points of the link and the narrowed clause (d). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.FramePatchingGaussOver
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: Statement P_n(k) with clause (d) replaced by the clause at Gauss points, GaussNonValuative. This is a definition of a proposition.'
+    - name: Singularity.hasGlobalR_of_framePatchingGaussOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: Theorem 11.2.4 over a field k from Statement P_n(k) with clause (d) at Gauss points and property (R) at the valuative points of the links of the frames of effective dimension at most n. Axioms: propext, Classical.choice, Quot.sound.'
