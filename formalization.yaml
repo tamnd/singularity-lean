@@ -134103,4 +134103,4 @@ status:
     - name: Singularity.Charts.Tower.TowerData.psi_basePt
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (item C-S4, part U7 core I3: the inclusion point of a tower, Singularity/Charts/Proof/TowerBasePoint.lean). A zero (s, s') of the twist system of the family t gives the pushed twist relation Psi t at the base point, by psi_def at the inclusion with the identity in place of the extension. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I3: the inclusion point of a tower, Singularity/Charts/Proof/TowerBasePoint.lean). A zero (s, s′) of the twist system of the family t gives the pushed twist relation Psi t at the base point, by psi_def at the inclusion with the identity in place of the extension. Axioms: propext, Classical.choice, Quot.sound.'
