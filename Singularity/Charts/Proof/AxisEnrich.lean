@@ -10,18 +10,18 @@ import Singularity.Charts.Proof.SeparationBlock
 # The enrichment of a configuration by axis variables
 
 Item SC14 of the proof of Statement C (Volume 10, Section 21.3). In the corank step a configuration
-`X` with field `K = K₀(T)` and formal flows `α_1, …, α_m` gains one new variable `b_l` for each
-formal flow: `b` is a Gauss tuple over `K(a)` whose radii are the radii of the `α_l`. An enrichment
-(`Charts.Enrichment`) records `b` together with three blocks of flows of `Ω` on `K(b)`:
+`X` with field `K = K₀(T)` and formal flows `α_1, …, α_m` gains one new variable `b_l` for
+each formal flow: `b` is a Gauss tuple over `K(a)` whose radii are the radii of the `α_l`. An
+enrichment (`Charts.Enrichment`) records `b` together with three blocks of flows of `Ω` on `K(b)`:
 
 * the old block `g⁺_t`, which agrees with `g_t` on `K(a)^h` and fixes `b`;
 * the axis block, in which the flow of `α_l` is the axis family of `α_l` at `b_l a_0`
   (`Charts.IsAxisFamily`) on a set `R_l` that holds an affine model of `K`;
 * the torus block, where the flow of `l` is a torus flow for `b_l` over `K`.
 
-The enriched configuration `X⁺ = Charts.Enrichment.toConfiguration` keeps `K₀`, `a` and `γ`. Its
-elements are `(T, b)`, so its field is `K(b)`. Its flows are the three blocks, and its formal flows
-are the extensions of the `α_l` to `K(b)` that fix `b`, moved along `K₀(T)(b) = K₀(T, b)`
+The enriched configuration `X⁺ = Charts.Enrichment.toConfiguration` keeps `K₀`, `a` and `γ`.
+Its elements are `(T, b)`, so its field is `K(b)`. Its flows are the three blocks, and its formal
+flows are the extensions of the `α_l` to `K(b)` that fix `b`, moved along `K₀(T)(b) = K₀(T, b)`
 (`Charts.FormalFlow.cast`). Its model is `A[b]` and its finite set is `Ψ ∪ {b_l}`. On `K` its
 formal flows are those of `X`, they fix `b`, and they keep their radii, since `b` is a Gauss tuple
 of positive radii over `K`. That `X⁺` is a configuration is `Charts.Enrichment.isConfiguration`.
@@ -48,8 +48,8 @@ local notation "Ω" => HahnSeries ℝ κ
 
 /-- A tuple `T` that is algebraically independent over `K₀`, followed by a tuple `b` that is
 algebraically independent over `K₀(T)`, is algebraically independent over `K₀`. -/
-theorem algebraicIndependent_finAppend {K₀ : IntermediateField k Ω} {j m : ℕ} {T : Fin j → Ω}
-    {b : Fin m → Ω} (hT : AlgebraicIndependent K₀ T)
+theorem algebraicIndependent_finAppend {K₀ : IntermediateField k Ω} {j m : ℕ}
+    {T : Fin j → Ω} {b : Fin m → Ω} (hT : AlgebraicIndependent K₀ T)
     (hb : AlgebraicIndependent (adjoinTuple K₀ T) b) :
     AlgebraicIndependent K₀ (Fin.append T b) := by
   have hle : ∀ x ∈ Algebra.adjoin K₀ (Set.range T), x ∈ adjoinTuple K₀ T := by
@@ -72,7 +72,8 @@ theorem algebraicIndependent_finAppend {K₀ : IntermediateField k Ω} {j m : �
     AlgebraicIndependent.of_ringHom_of_comp_eq (x := b) f (RingHom.id Ω) hb
       (fun x y h => Subtype.ext (congrArg Subtype.val h :)) (RingHom.ext fun _ => rfl)
   have hs := (AlgebraicIndependent.sumElim_iff.2 ⟨hT, hb'⟩).comp
-    (Sum.swap ∘ finSumFinEquiv.symm) (Sum.swap_leftInverse.injective.comp finSumFinEquiv.symm.injective)
+    (Sum.swap ∘ finSumFinEquiv.symm)
+    (Sum.swap_leftInverse.injective.comp finSumFinEquiv.symm.injective)
   convert hs using 1
   funext x
   induction x using Fin.addCases with
@@ -88,8 +89,8 @@ theorem FormalFlow.seriesCoeff_extendTuple_self {L : IntermediateField k Ω} {ι
     ofAmbient_of_mem (mem_adjoinTuple L a i)]
   split_ifs <;> rfl
 
-/-- **An enrichment** of the configuration `X`, for the class `G`: a Gauss tuple `b` over `K(a)` with
-radii the radii of the formal flows, and three blocks of flows over `(K(b), a)`. The old block
+/-- **An enrichment** of the configuration `X`, for the class `G`: a Gauss tuple `b` over `K(a)`
+with radii the radii of the formal flows, and three blocks of flows over `(K(b), a)`. The old block
 extends the flows of `X` and fixes `b`, the flow of `α_l` in the axis block is its axis family at
 `b_l a_0` on `R_l`, and the flow of `l` in the torus block is a torus flow for `b_l` over `K`. -/
 structure Enrichment (G : (Ω ≃+* Ω) → Prop) (X : Configuration k κ) where
@@ -124,7 +125,8 @@ structure Enrichment (G : (Ω ≃+* Ω) → Prop) (X : Configuration k κ) where
 
 namespace Enrichment
 
-variable {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {X : Configuration k κ} {n : ℕ}
+variable {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+  {X : Configuration k κ} {n : ℕ}
 
 /-- The new variables are algebraically independent over `K`. -/
 theorem algebraicIndependent (E : Enrichment G X) (hX : X.IsConfiguration G n) :
@@ -132,9 +134,9 @@ theorem algebraicIndependent (E : Enrichment G X) (hX : X.IsConfiguration G n) :
   E.gaussK.algebraicIndependent hX.radius_pos
 
 open Classical in
-/-- **The enriched configuration `X⁺`.** The field `K₀`, the tuple `a` and the constant `γ` of `X`;
-the elements `(T, b)`; the flows of the old, axis and torus blocks; as formal flows the extensions
-of the `α_l` to `K(b)` that fix `b`; the model `A[b]` and the set `Ψ ∪ {b_l}`. -/
+/-- **The enriched configuration `X⁺`.** The field `K₀`, the tuple `a` and the constant `γ` of
+`X`; the elements `(T, b)`; the flows of the old, axis and torus blocks; as formal flows the
+extensions of the `α_l` to `K(b)` that fix `b`; the model `A[b]` and the set `Ψ ∪ {b_l}`. -/
 def toConfiguration (E : Enrichment G X) (hind : AlgebraicIndependent X.field E.b) :
     Configuration k κ where
   K₀ := X.K₀
@@ -183,8 +185,9 @@ theorem radius_toConfiguration (hX : X.IsConfiguration G n) (l : Fin X.m) :
   exact (X.α l).radius_extendTuple E.gaussK hX.radius_pos
 
 /-- A property of all three blocks of flows is a property of every flow of `X⁺`. -/
-theorem forall_g {P : (Ω ≃+* Ω) → Prop} (hold : ∀ t, P (E.gOld t)) (hax : ∀ l, P (E.gAx l))
-    (htor : ∀ l, P (E.gTor l)) : ∀ t, P ((E.toConfiguration hind).g t) := by
+theorem forall_g {P : (Ω ≃+* Ω) → Prop} (hold : ∀ t, P (E.gOld t))
+    (hax : ∀ l, P (E.gAx l)) (htor : ∀ l, P (E.gTor l)) :
+    ∀ t, P ((E.toConfiguration hind).g t) := by
   have h : ∀ t : Fin (X.q + (X.m + X.m)), P (Fin.append E.gOld (Fin.append E.gAx E.gTor) t) := by
     intro t
     induction t using Fin.addCases with
