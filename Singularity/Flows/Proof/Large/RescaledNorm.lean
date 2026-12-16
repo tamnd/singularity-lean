@@ -110,8 +110,8 @@ theorem surjective_mk_comp_inclusion :
     by_cases h : scaled normVal (oneExp ι) (y : ∀ n, H n) n ≤ C
     · have hcoe := NNReal.coe_le_coe.2 h
       rw [coe_scaled_normVal] at hcoe
-      simpa only [x, if_pos h] using hcoe
-    · simp only [x, if_neg h, norm_zero]
+      simpa only [x, h, ↓reduceIte] using hcoe
+    · simp only [x, h, ↓reduceIte, norm_zero]
       exact C.2⟩
   refine ⟨⟨x, hx⟩, ?_⟩
   show Ideal.Quotient.mk _ (Subring.inclusion (bddFamilies_le_growth U) ⟨x, hx⟩) =
@@ -120,7 +120,7 @@ theorem surjective_mk_comp_inclusion :
   refine (mem_infinitesimal _ _ U).2 (tendsto_const_nhds.congr' (hC.mono fun n hn => ?_))
   refine (scaled_eq_zero (show (0 : ℝ) < oneExp ι n from one_pos) ?_).symm
   show x n - (y : ∀ n, H n) n = 0
-  simp only [x, if_pos hn, sub_self]
+  simp only [x, hn, ↓reduceIte, sub_self]
 
 /-- **The ultralimit of normed fields.** Let `H n` be ultrametric normed fields indexed by `ι` and
 let `U` be an ultrafilter on `ι`. There are an ultrametric normed field `K` and a surjective ring
@@ -130,8 +130,8 @@ theorem exists_normedField_ultralimit :
     ∃ (K : Type u) (_ : NormedField K) (_ : IsUltrametricDist K) (R : Subring (∀ n, H n))
       (π : R →+* K), Function.Surjective π ∧ (∀ x, x ∈ R ↔ ∃ C : ℝ, ∀ n, ‖x n‖ ≤ C) ∧
       ∀ x : R, Tendsto (fun n => ‖(x : ∀ n, H n) n‖) U (𝓝 ‖π x‖) := by
-  let v := limVal normVal (oneExp ι) U
-  let a : AbsoluteValue (Lim normVal (oneExp ι) U) ℝ :=
+  let v := limVal (normVal (H := H)) (oneExp ι) U
+  let a : AbsoluteValue (Lim (normVal (H := H)) (oneExp ι) U) ℝ :=
     { toFun := fun q => v q
       map_mul' := fun q r => by simp only [map_mul, NNReal.coe_mul]
       nonneg' := fun q => (v q).2
@@ -139,14 +139,14 @@ theorem exists_normedField_ultralimit :
       add_le' := fun q r => by
         have hmax : (v (q + r) : ℝ) ≤ max (v q : ℝ) (v r) := by exact_mod_cast v.map_add q r
         exact hmax.trans (max_le_add_of_nonneg (v q).2 (v r).2) }
-  letI nf : NormedField (Lim normVal (oneExp ι) U) := a.toNormedField
-  have hnorm : ∀ q : Lim normVal (oneExp ι) U, ‖q‖ = (v q : ℝ) := fun _ => rfl
-  haveI uf : IsUltrametricDist (Lim normVal (oneExp ι) U) :=
+  letI nf : NormedField (Lim (normVal (H := H)) (oneExp ι) U) := a.toNormedField
+  have hnorm : ∀ q : Lim (normVal (H := H)) (oneExp ι) U, ‖q‖ = (v q : ℝ) := fun _ => rfl
+  haveI uf : IsUltrametricDist (Lim (normVal (H := H)) (oneExp ι) U) :=
     IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm fun q r => by
       rw [hnorm, hnorm, hnorm, ← NNReal.coe_max, NNReal.coe_le_coe]
       exact v.map_add q r
   let incl := Subring.inclusion (bddFamilies_le_growth (H := H) U)
-  refine ⟨Lim normVal (oneExp ι) U, nf, uf, bddFamilies,
+  refine ⟨Lim (normVal (H := H)) (oneExp ι) U, nf, uf, bddFamilies,
     (Ideal.Quotient.mk (infinitesimal normVal (oneExp ι) U)).comp incl,
     surjective_mk_comp_inclusion U, fun x => Iff.rfl, fun x => ?_⟩
   have hlim := (NNReal.continuous_coe.tendsto _).comp
