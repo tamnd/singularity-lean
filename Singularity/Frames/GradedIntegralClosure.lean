@@ -30,6 +30,11 @@ image `D` of the Rees algebra `R[I X]` is graded in the sense of `WallQuotient.I
 * `Singularity.Algebra.exists_addMonoidHom_injOn`: a form `ℤ^r → ℤ` injective on a finite set.
 * `Singularity.Algebra.coarseProj_mem_integralClosurePow`: the closure is stable under coarsening.
 * `Singularity.Algebra.isHomogeneous_integralClosurePow`: the closure of `I ^ m` is homogeneous.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial

@@ -24,6 +24,11 @@ If the flow `θ_i` is integral after scaling by `π^N`, take a generator `h` of 
 
 * `LinkFrame.exists_isAffineModel_localRing`: an affine model of `K` whose local ring at the centre of `w` is `𝒪_{X,x}`.
 * `LinkFrame.exists_hasIntegralModel_transportFlowAlgHom`: an affine model of `σ(K)` over which every scaled integral flow, moved to `σ(K)`, has an integral model.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries NNReal

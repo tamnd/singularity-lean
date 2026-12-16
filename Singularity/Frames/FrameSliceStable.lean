@@ -37,6 +37,11 @@ For the bound, let `w` be a point of the link of `A_S`, `θ_j` a flow of `A_S` w
 * `Singularity.LinkFrame.CubeFrame.Restricts.coeffBound_coeffIdeal`: the bound of the coefficient ideals at the Gauss points.
 * `Singularity.LinkFrame.CubeFrame.Restricts.isStable_sliceIdeal`: `r` is stable on `A_S`.
 * `Singularity.LinkFrame.FrameSystem.isStable_sliceIdeal`: the same for the cube frames of `G(A)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

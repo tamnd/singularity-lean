@@ -29,6 +29,11 @@ are the integral closure of the sections of `J ^ m` (`integralClosurePowSheaf_id
   graded when the image of `I` is.
 * `Singularity.LinkFrame.IsInvariant.integralClosurePowSheaf`: the integral closure of the powers
   of an invariant ideal sheaf are invariant.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

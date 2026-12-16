@@ -20,6 +20,11 @@ This file holds the definitions of step (G19) of item PC.7f of the plan for Stat
 * `Singularity.Hartogs.rescaleFlow c τ`: the flow `f ↦ τ f (c X)`, whose coefficient of `X^d` is `c^|d|` times that of `τ f` (`Singularity.Hartogs.coeff_rescaleFlow`).
 
 A series has all its coefficients in a subring `A` exactly when it is the image of a series over `A` (`Singularity.Hartogs.mem_range_map_subtype_iff`), and such a series whose constant term is a unit of `A` has an inverse over `A` (`Singularity.Hartogs.exists_mul_eq_one_of_mem_range`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

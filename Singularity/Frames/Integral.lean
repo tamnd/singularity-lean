@@ -28,6 +28,11 @@ Steps 1 to 3 run on each `Y_Z` (`NormalOneBlowupInDim.exists_isBlowup_of_isInteg
 * `Singularity.IsBlowup.isNormalizedBlowup`: a blowup with regular source is a normalized blowup.
 * `Singularity.NormalOneBlowupInDim.exists_isBlowup_of_isIntegral`: Steps 1 to 3 on a normal integral piece.
 * `Singularity.NormalOneBlowupInDim.oneBlowupInDim`: Proposition 8.1.10.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Topology TopologicalSpace

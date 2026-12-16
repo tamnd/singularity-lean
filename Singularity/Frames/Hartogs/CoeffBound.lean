@@ -15,6 +15,11 @@ Write `w_i = u y_i` with `y_i = 1` or `y_i = x_i`. Then `g_i - X_i = N T⁻¹ / 
 When the two double expansions agree up to the swap of the two blocks of variables, `g_i = X_i` (`Singularity.Hartogs.commuteSubst_eq_X_of_commute`).
 
 The helper `Singularity.Hartogs.sumFlatten_map_C_eq_rename` reads a series in `Y` with constant coefficients in `K[[X]]` as the same series in `K[[Y, X]]`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

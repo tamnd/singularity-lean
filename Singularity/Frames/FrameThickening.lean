@@ -22,6 +22,11 @@ This is `CubeThickening`. It is a statement about the cube frames of `A` only, n
 * `LinkFrame.mem_frameMt_iff`: `Mt(s, t)` of `G(A)` is the set of points where `s` and `t` control each other.
 * `LinkFrame.thickening_framePatchingSystemOf_iff`: P6 for `G(A)` is equivalent to `CubeThickening`.
 * `LinkFrame.thickening_frameSystemOf`: P6 for `frameSystemOf` from `CubeThickening`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

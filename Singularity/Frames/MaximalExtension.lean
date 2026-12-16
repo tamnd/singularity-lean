@@ -36,6 +36,11 @@ Step E2 applies this to the frame `A_Y` of the normalized blowup `f : Y ⟶ X` a
 * `Singularity.LinkFrame.StableOpen.isStable_maxExt`: the maximal extension is a stable ideal of `A`.
 * `Singularity.LinkFrame.exists_isStable_compositeIdeal_maxExt`: for the frame of a normalized blowup along a stable ideal `J`, the push-forwards `f_*((J 𝒪_Y)^d j_* σ̄)` are stable for large `d`, with the pull-back (P1) and the composite blowup (P3) (step E2).
 * `Singularity.LinkFrame.idealNorm_comap_compositeIdeal_maxExt`: the norms `|K_d|_u = |J|_u^d |σ|_w` (step X0).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

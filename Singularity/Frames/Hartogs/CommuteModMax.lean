@@ -18,6 +18,11 @@ This file starts step (G19b) of item PC.7f of the plan for Statement P (issue #1
 The proof of the second reads both sides of the commutation modulo `m_z`: the coefficient of `Y^a X^e` in the double expansion of `α` then `φ` is the coefficient of `X^e` in `φ` of the coefficient of `Y^a` of `α(f)`, and modulo `m_z` it equals the coefficient of `X^e Y^a` in the double expansion of `φ` then `α`, which is the coefficient of `Y^a` in `α` of a member of `z`.
 
 For `f = a / b` in `ξ`, with `a, b ∈ z` and `b ∉ P`, the element `b` is a unit of `ξ` and `α(b) = b T` with `T ≡ 1` modulo `m_ξ`, so `α(f) ≡ f` modulo `m_ξ`. For a unit multiple `m`, with `φ(m) = m V` and `α(m) = m U`, dividing the commutation of `m` by `m` gives `V(X) U(Y, X ↦ φ) = U(Y) V(X, Y ↦ α)(g)`. Modulo `m_z` the right side is `V`, so `U(Y, X ↦ φ) ≡ 1`, which puts the positive degree coefficients of `U` in `P`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

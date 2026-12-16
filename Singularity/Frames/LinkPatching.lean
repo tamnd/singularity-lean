@@ -21,6 +21,11 @@ This file proves the field `linkPatching` of `PatchedKernelsInDim` from two stat
 ## The proof
 
 Let `X` be an integral variety. Its regular locus is open, so the singular locus `Z` is closed, and `Z` is the support of its vanishing ideal `B`. The generic point is regular, and it lies in every nonempty open set, so `Z` has empty interior. Theorem 12.3.1 for `B` gives the strong resolution (`StrongResolutionOfGlobalRFFiniteInDim.isStrongResolution`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology

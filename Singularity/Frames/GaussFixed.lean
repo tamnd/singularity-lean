@@ -24,6 +24,11 @@ On the preimage `U × 𝔸^S` of an affine open set `U` of `X` a section is a po
 * `LinkFrame.torusLink_eq_iff`: `w` is its own Gauss point along the torus.
 * `LinkFrame.CubeFrame.exists_germ_eq_sum`: the germ of a section on `U × 𝔸^S` is `∑_d b_d t^d`.
 * `BethPoint.LiesOver.seminorm_stalkMap_germ`: `|f^* b|_γ = |b|_w` for `γ` over `w`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

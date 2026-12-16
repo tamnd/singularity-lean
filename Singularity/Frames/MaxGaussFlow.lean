@@ -27,6 +27,11 @@ Finally the kernel point is not on the boundary, since `|π|_m = e⁻¹ ≠ 0`.
 * `Singularity.LinkFrame.IsMaximalInFibre.kernelFlow`: the flow induced on a field quotient of the local ring at the kernel point.
 * `Singularity.LinkFrame.IsMaximalInFibre.kernelFlow_unique`: the induced flow is determined by the scaled clause.
 * `Singularity.LinkFrame.IsMaximalInFibre.isGroupLawCoaction_kernelFlow`: the induced flow is a coaction of the induced group law.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

@@ -17,6 +17,11 @@ This file proves step (G19a) of item PC.7f of the plan for Statement P (issue #1
 Then `τ` preserves `z`, and maps every boundary section `b` to `b U` with `U` over `z` and constant term `1` (`Singularity.Hartogs.preserves_of_hartogs`).
 
 The proof. Let `f ∈ z` and take `b` as in (ii). Since `b` divides a power of `p`, `b⁻¹ ∈ z[1/p]`, so `τ b`, a series over `z[1/p]` by (iii) with constant term `b`, has an inverse `H` over `z[1/p]`. Then `τ f = τ (f b) H` is a series over `z[1/p]`, and over `ξ` by (iv), so over `z` by (i). For a boundary section `b`, `U = b⁻¹ τ b` is then a series over `z[1/p]` and over `ξ`, so over `z`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

@@ -32,6 +32,11 @@ So at a maximal `m` the seminorm of `m` is its own Gauss seminorm along each flo
 * `LinkFrame.IsMaximalInFibre.flowGaussLink_eq`, `LinkFrame.IsMaximalInFibre.torusLink_eq`: a maximal point is fixed by every Gauss point.
 * `LinkFrame.IsMaximalInFibre.seminorm_eq_flowGaussValue`, `LinkFrame.IsMaximalInFibre.ratSeminorm_flowRatCoeff_eq_zero`, `LinkFrame.IsMaximalInFibre.seminorm_germ_decompose_le`: the seminorm at a maximal point, and the invariance of its support.
 * `LinkFrame.FrameSystem.chartsNearFibreAt_of_isMaximalInFibre`: P8 at every point of `L_∅` from (R1) at every maximal point.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

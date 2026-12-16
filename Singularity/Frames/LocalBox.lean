@@ -20,6 +20,11 @@ This file proves the P4 part of Proposition 11.4.1 of Volume 10 of the handbook:
 ## The proof
 
 A log function on `L_∅` is `f = q log |J|` for a stable ideal `J` of `A`. A point of `L_S` lies over its base point along the projection `X_S ⟶ X`, so `f ∘ p_{∅S} = q log |J 𝒪_{X_S}|` on `L_S`, and `J 𝒪_{X_S}` is stable on `A_S`. So `Vis_Ξ(f ∘ p_{∅S})` is the set where `Ξ ▷ J 𝒪_{X_S}` on the cube frame `A_S`, and the level fibre condition on `L_S` is the condition of lying over the level fibre in the link of `A`. The hypothesis of P4 asks for the interior in `L_{[i]}`, a closed subset of the link of `A_{[i]}`; points with cube coordinates in `(-1, 0)` lie in the open set `|t_v| > e^(-1)` inside it, so this interior gives the interior in the link of `A_{[i]}` that (R2) asks for. (R2) gives a cube frame `C'` for `[i] ∪ U` with a map to `A_{[i]}` and a stable ideal `W` of `C'`. The isomorphism of the cube frame `A_{[i] ∪ U}` of `G(A)` with `C'` (`LinkFrame.CubeFrame.cubeIso`) carries `W` to a model of `M_{[i] ∪ U}`, and control and the stable chart relation to those on `A_{[i] ∪ U}` (`LinkFrame.CubeFrame.controlsAt_restrictLink_iff`, `LinkFrame.CubeFrame.stableChartRel_restrictLink_iff`). The restriction `Ξ|` is carried to the pullback of `Ξ`, since a map of cube frames is the map `q_{ST}`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology

@@ -53,6 +53,11 @@ the blowup, which is of finite type over `k` (`isClosed_singleton_of_isAlgebraic
   part 1.
 * `LinkFrame.hasClosedChartsAt_of_hasLM`, `LinkFrame.chartNearFibreAt_of_hasLM`: Proposition
   8.4.8, part 2.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing Scheme.IdealSheafData

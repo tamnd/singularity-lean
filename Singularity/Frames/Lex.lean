@@ -17,6 +17,11 @@ This file proves the induction principle of Chapter 11 (Lemma 11.2.1): a propert
 ## The choices
 
 The invariant takes values in `ℕ ×ₗ ℕ ×ₗ ℕ`, the type `ℕ × ℕ × ℕ` with the lexicographic order on both factors. The order is a well-order, so the induction is well-founded induction along the inverse image of the order.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

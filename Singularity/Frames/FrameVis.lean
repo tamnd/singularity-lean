@@ -29,6 +29,11 @@ A model `I` of `G(A)` on `L_S` is a stable ideal of the cube frame `A_S`. The bo
 * `LinkFrame.mem_frameVis_iff`: `z ∈ Vis_I(q log |J|)` if and only if `I ▷_z J`.
 * `LinkFrame.CubeFrame.controlsAt_trans`: Proposition 9.3.7 on a cube `(X_S, π_S)`.
 * `LinkFrame.frameVis_res`: (V5), from `CubeControlBaseChange`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

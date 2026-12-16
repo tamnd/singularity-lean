@@ -12,6 +12,11 @@ import Singularity.Flows.Proof.Polydisc.AlgHomExt
 This file proves step (G19c) of item PC.7f of the plan for Statement P (issue #1432). Let `k ⊆ K` be fields and let `φ : K → K[[X]]` and `α : K → K[[Y]]` be `k`-algebra maps with constant term the identity, in finitely many variables `X_i` and `Y_j`. The double expansion `A₁ = α` then `φ` applies `α` and then `φ` to each coefficient, a map `K → K[[Y, X]]`; the double expansion `A₂ = φ` then `α` is the map `K → K[[X, Y]]` in the other order. In `K[[Y, X]]` the variables `Y_j` are `X (inl j)` and `X_i` is `X (inr i)`.
 
 Suppose that `K` is separable algebraic over `k(x, v)` for frame coordinates `x_i` and `v_j`, that `φ(x_i) = x_i + w_i X_i` with `w_i ≠ 0`, and that `φ` and `α` fix every `v_j`. Then `A₁` is obtained from `A₂` by a substitution that keeps `Y` and sends `X_i` to an explicit series `g_i = (A₁(x_i) - α(x_i)) α(w_i)⁻¹` (`Singularity.Hartogs.doubleExpand_eq_subst_commuteSubst`), where `α(x_i)` and `α(w_i)⁻¹` are read as series in `Y` alone. Indeed both sides are `k`-algebra maps `K → K[[Y, X]]` with constant term the identity, they agree on every `v_j`, and on `x_i` the right side is `α(x_i) + α(w_i) g_i = A₁(x_i)`. So they agree on `K` (`Singularity.Polydisc.algHom_ext_of_isSeparable`). The series `g_i` has no terms in `Y` alone (`Singularity.Hartogs.coeff_commuteSubst_of_X_eq_zero`), and its terms in `X` alone are those of `X_i` (`Singularity.Hartogs.coeff_commuteSubst_of_Y_eq_zero`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

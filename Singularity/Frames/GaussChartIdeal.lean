@@ -30,6 +30,11 @@ With Lemma S (`LinkFrame.realizesChart_of_le`) this gives the chart ring of `(g,
 * `Singularity.LinkFrame.exists_isStable_of_isFlowClosed`: the saturation, a stable ideal `J` with `I₀ ≤ J(U_x) = germ⁻¹(P)`.
 * `Singularity.span_mul_prod_pow_eq_iInf`: Lemma Q, `(u ∏ z_i^(e_i)) = ⋂ (z_i^(e_i))` for pairwise non associated primes in a domain.
 * `Singularity.LinkFrame.exists_isStable_realizesChart`: the chart ring is realized by a stable ideal (generalized Lemma 8.4.7, first part).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries DirectSum Scheme.IdealSheafData

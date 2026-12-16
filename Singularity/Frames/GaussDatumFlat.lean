@@ -23,6 +23,11 @@ The datum need not be full: `K₀` need only have LM, and no bound on `trdeg_k K
 ## Main results
 
 * `LinkFrame.exists_isFlatSolution_gaussDatum`: the datum at `σ` has a solution of C♭.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

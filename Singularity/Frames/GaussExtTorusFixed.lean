@@ -20,6 +20,11 @@ By `LinkFrame.torusLink_eq_iff` it is enough to show `|F_L|_u ≤ |F|_u` for a s
 * `LinkFrame.CubeFrame.seminorm_le_sum_ulift`: the graded inequality for the exponents of `LinkFrame.CubeFrame.exists_eq_eval₂`.
 * `LinkFrame.CubeFrame.torusLink_eq_of_liesOver`: a graded point over a point fixed by the torus is fixed by the torus.
 * `LinkFrame.CubeFrame.torusLink_gaussExt`: the Gauss extension of a point fixed by the torus is fixed by the torus.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory
