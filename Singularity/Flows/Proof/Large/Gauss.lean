@@ -16,6 +16,11 @@ For the extension of isometric embeddings into a large valued field `P` (item F1
 * `Singularity.LargeField.exists_extend_adjoin`: if `a` is algebraically independent over `M` and `v (G^σ(a')) = v (G(a))` for every polynomial `G` over `M`, then `σ` extends to an isometric embedding of `M(a)` that sends `a` to `a'`.
 * `Singularity.LargeField.valuation_eval₂_eq_sup_of_res`: the Gauss formula `v (G^σ(ω)) = max_d v (σ (G_d))` for a tuple `ω` of absolute value at most `1` whose residues are algebraically independent over the residues of `σ`.
 * `Singularity.LargeField.valuation_eval₂_eq_sup_of_linearIndependent`: the Gauss formula `v (G^σ(a)) = max_d v (σ (G_d)) v(a)^d` for a tuple `a` whose logarithmic values are linearly independent over `ℚ` modulo a subspace containing those of `σ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

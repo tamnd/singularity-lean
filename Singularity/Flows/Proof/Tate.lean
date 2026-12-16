@@ -17,4 +17,9 @@ families of restricted series and evaluation on the closed unit polydisc as `K`-
 Translation `f ↦ f(X + b)` by a point of the closed unit polydisc, a `K`-algebra endomorphism of
 `K⟨X⟩` that preserves the sup norm, with linear coefficients given by partial derivatives
 (`Tate/Translation.lean`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/

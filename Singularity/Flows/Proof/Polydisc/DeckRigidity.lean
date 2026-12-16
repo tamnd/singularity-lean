@@ -37,6 +37,11 @@ base map, which is a separate input of item F23.
 * `Singularity.Polydisc.eq_of_valueAt_eq_of_lt`: local injectivity of `β` at scale `|J|`.
 * `Singularity.Polydisc.eq_zero_of_valueAt_eq_zero_near`: the identity principle on a ball.
 * `Singularity.Polydisc.eq_of_valueAt_eq_of_comp_eq`: the rigidity lemma.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

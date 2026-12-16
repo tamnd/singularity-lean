@@ -36,6 +36,11 @@ If `|y| = 1` and some integral monic polynomial over `E` is small at `y`, take o
   an integral polynomial.
 * `Singularity.LargeField.exists_valuation_mul_eval_sub_one_lt`: integral approximate inverses
   from monic relations.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

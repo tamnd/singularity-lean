@@ -31,6 +31,11 @@ with displacement `r` has displacement at most `r ^ (p ^ e)`
 (`valuation_coeff_comp_iterate_sub_le`). The group is finite, so the positive displacements have
 a least element `ε`. Once `r ^ e < ε`, the displacement of `ρ (a ^ (p ^ e))` is below `ε`, so it
 is `0`, and `ρ (a ^ (p ^ e)) = X` gives `a ^ (p ^ e) = 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

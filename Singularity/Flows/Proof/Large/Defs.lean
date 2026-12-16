@@ -30,6 +30,11 @@ A rank one valuation `v : P → ℝ≥0` is written multiplicatively, as in `Sin
 Two closed balls of an ultrametric field meet if and only if the distance of their centres is at most the larger radius (`Singularity.IsSphericallyComplete.le_max_of_mem` and `exists_mem_of_le_max`), and then the smaller ball lies in the larger one. So a family of balls that meet pairwise is a chain, and spherical completeness is stated for a set of centres and radii with this distance condition. A set of pairs, not an indexed family, keeps the definition free of a universe for the index; the indexed forms are theorems.
 
 The residue field of `v` is not named. Its transcendence degree over `k` is uncountable when there is an uncountable set `S` of elements of `P` such that every nonzero polynomial over `k` in the elements of `S` has absolute value `1`. Since `v` is trivial on `k`, this says that the elements of `S` have absolute value `1` and that their residues are algebraically independent over the image of `k` in the residue field: a polynomial `G` over `k` has `|G(s)| ≤ 1`, with equality if and only if the residue of `G(s)`, the reduction of `G` evaluated at the residues, is not zero.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

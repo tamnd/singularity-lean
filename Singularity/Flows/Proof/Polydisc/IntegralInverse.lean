@@ -32,6 +32,11 @@ inverse of `f` is the substitution of the inverse of `e` into `NX`, of norm at m
 * `Singularity.Polydisc.gaussNorm_le_sq_of_two_le_order`: an integral series of order at least `2`
   has norm at most `ρ²` on the polydisc of radius `ρ ≤ 1`.
 * `Singularity.Polydisc.exists_integralInverse`: the integral bound for the formal inverse.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

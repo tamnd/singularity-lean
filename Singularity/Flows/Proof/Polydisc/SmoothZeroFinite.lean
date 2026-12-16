@@ -33,6 +33,11 @@ ring has only finitely many minimal primes.
 * `Singularity.Polydisc.mem_minimalPrimes_of_isIdempotentElem`: idempotent primes are minimal.
 * `Singularity.Polydisc.finite_setOf_smoothZero`: the smooth zeros in `K^j` form a finite set.
 * `Singularity.Polydisc.finite_setOf_smoothZero_aeval`: the same for points in an extension field.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

@@ -25,6 +25,11 @@ The bound `ρ < 1` cannot be dropped. In characteristic `p`, fix `0 < |π| < 1` 
 derivative `π`. Its Newton polygon has a vertex at each `(p^n, v(c_n))`, and every slope is
 negative. So over an algebraically closed spherically complete field, `f` has infinitely many
 zeros in the open unit disc, with absolute values tending to `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

@@ -30,6 +30,11 @@ of the inverse matrix reduces to the case above (`Singularity.Polydisc.inverseLi
   the norm bounds `|h_i|_r ≤ r_i` and `|h_i - X_i|_r ≤ |e_i|_r`.
 * `Singularity.Polydisc.inverseLinear_spec`: the two sided inverse of a series with invertible
   linear part.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

@@ -25,4 +25,9 @@ the images of the `p`-basis of the coefficients and of the variables keep norm o
 bound of a `p`-basis on finite sums (`GaussField/Completion.lean`).
 Every element of that field is then a sum `∑_I a_I^p gen^I` in these images, which therefore form an
 orthonormal `p`-basis of it (`GaussField/CompletionBasis.lean`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
