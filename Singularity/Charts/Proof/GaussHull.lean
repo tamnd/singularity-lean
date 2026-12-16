@@ -59,8 +59,7 @@ theorem algHull_fin {d : ℕ} {b : Fin d → Ω} {c : Fin d → ℝ≥0} (h : Is
   induction d with
   | zero =>
     have h0 := isGaussTuple_algHull_of_witness_zero (B := F) (y := 0) fun _ _ => by simp
-    convert h0.comp (f := fun _ : Fin 0 => ()) (fun i => i.elim0) using 1 <;> funext i <;>
-      exact i.elim0
+    convert h0.comp (f := fun _ : Fin 0 => ()) (fun i => i.elim0) using 1
   | succ d ih =>
     have hf : Function.Injective (Sum.elim Fin.castSucc fun _ : Unit => Fin.last d) := by
       rintro (i | ⟨⟩) (j | ⟨⟩) hij
