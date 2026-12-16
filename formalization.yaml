@@ -756,6 +756,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. For the norm valuation of an ultrametric normed field, a valued sum of a family (finite partial sums tending to y for the valuation) is a sum in the topology of the norm, so valuedSum is tsum and the coefficients of compositions are tsums. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsCoeffBoundedPow.eq_zero_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. For 0 <= rho < 1, a power series over a normed field whose coefficients satisfy |a_u| <= C rho^(n - |u|) for every n is zero. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.finite_setOf_valueAt_eq_zero
       kind: theorem
       status: proved
