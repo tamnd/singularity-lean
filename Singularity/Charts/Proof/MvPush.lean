@@ -34,6 +34,11 @@ identity, it moves each element of `R` by at most `m`, and it is isometric where
 * `Charts.mvPush_eq_realize`, `Charts.absVal_mvPush_sub_le`: on `R` it is the realization and
   moves each element by at most `m`.
 * `Charts.absVal_mvPush`: it is isometric where `|coeff_e ψ(f)| r^e ≤ |f|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

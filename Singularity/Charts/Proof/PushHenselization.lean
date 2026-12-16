@@ -21,6 +21,11 @@ The descent step of Statement C (Volume 10, Chapter 21) computes over the pushed
 * `Charts.FormalFlow.henselization_push_eq`: `L(u)^h = Q(L)(u)^h`.
 * `Charts.FormalFlow.henselization_adjoin_push_eq`: `L(a)(u)^h = Q(L)(a)(u)^h` for every finite tuple `a`.
 * `Charts.henselization_eq_of_le_henselizationField`: two subfields, each contained in the henselization of the other, have the same henselization.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

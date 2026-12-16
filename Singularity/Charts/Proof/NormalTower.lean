@@ -23,6 +23,11 @@ This file states Θ2 and Θ3 of route Θ together, for Statement C♭ with no tr
 * The action on ring homs is the point action on `k`-linear isometric embeddings with a parameter in the closed unit polydisc, and the ring hom itself elsewhere. The test is kept by every isometric automorphism of `Ω` that fixes `k`.
 * The inverse is the inverse action of the record, not the action at `-s`, so that it matches the exact inverse clause of the record on levels.
 * `NormalTowerStep` supersedes `NormalActionStep` and `ChartTowerStep`, which stay as deprecated statements.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

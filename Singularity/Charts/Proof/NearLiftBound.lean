@@ -44,6 +44,11 @@ closed under inverses for `δ < 1`, and it contains `Q e / e` and `Q z_i / z_i`,
 
 For (a3), both `Q₁ θ` and `Q₂ θ` are roots of the same `H` within `1` of `θ`, and a polynomial with
 coefficients in `𝒪` has at most one root near a point where its derivative has absolute value `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

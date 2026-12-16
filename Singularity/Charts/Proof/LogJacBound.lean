@@ -21,6 +21,11 @@ Step 3 of the proof that the translations of a datum of Statement C have positiv
 * `Charts.IsLogJacobianMatrix.det_ne_zero`: the logarithmic Jacobian between two regular local charts is non-zero.
 * `Charts.HasLM.exists_dominates_dominates`: a monomial chart that dominates two given regular local charts and has a given finite set among its adapted monomials.
 * `Charts.IsRegularLocalChart.exists_logJac_bound`: the uniform bound `ε` for a regular local chart of a full field with local monomialization.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

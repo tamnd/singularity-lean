@@ -28,6 +28,11 @@ compose with isometries and carry Gauss tuples.
 * `Charts.exists_letterMovesBy`: existence, for a large model (Proposition 20.2.4(c)).
 * `Charts.LetterMovesBy.inv`, `Charts.LetterMovesBy.isometric_comp`,
   `Charts.LetterMovesBy.gauss`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

@@ -25,6 +25,11 @@ gives `M Nᵀ = 1`. For every coordinate `ξ'_m` pick a monomial `β_m ∈ T` wi
 `β_m D_j(ξ'_m) = D_j(ξ'_m β_m) - ξ'_m D_j(β_m)` lies in `R₁`, so scaling the column `m` of `N`
 by `β_m n'_m` gives a matrix `N'` over `R₁`. Now `det M · det N' = ∏_m β_m n'_m` is a monomial,
 and a factor in `R₁` of a monomial is a monomial.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

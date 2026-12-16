@@ -29,6 +29,11 @@ chart of `K` extend, killing `w`, `u` and `σ`, with the bound `|D x| λ ≤ |x|
 * `Charts.IsPushSeries.exists_logDual_extension`: the extension of a log-dual derivation of `K`.
 * `Charts.absVal_le_one_of_mem_ring`: `|Q f| ≤ 1` on the ring of a regular local chart.
 * `Charts.exists_pushDer`: the derivations at a pushed embedding, with the determinant bound.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

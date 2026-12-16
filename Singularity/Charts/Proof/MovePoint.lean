@@ -24,6 +24,11 @@ action respects nearness, so it descends to point classes.
 * `Charts.IsNear.refl`, `Charts.IsNear.symm`, `Charts.IsNear.trans`, `Charts.nearSetoid`.
 * `Charts.PointClass`: the point classes of `L`.
 * The action of `Charts.isometryGroup` on `Charts.IsoPoint L` and on `Charts.PointClass L`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

@@ -35,6 +35,11 @@ at most `m^|e|`, so the families are small (`Charts.isSmall_of_le_mul_pow`) and 
   the coefficients have size at most `1`.
 * `Charts.absVal_mvRealize_sub_le`, `Charts.absVal_mvRealize_le`: on `R` it moves each element by
   at most `m`, and it does not increase absolute values where `|coeff_e ψ(f)| m^|e| ≤ |f|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

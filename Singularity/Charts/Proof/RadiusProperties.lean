@@ -18,6 +18,11 @@ This file proves the properties of the radius of a formal flow (`Singularity/Cha
 ## What is not here
 
 Positivity of the radius for a full field with local monomialization at all embeddings is Question 21.3.1, and tightness in corank `0` is the tightness lemma of Section 21.2. Both need charts and the log Jacobian, and are not proved here. The semicontinuity above is the form that the proof uses: the finite set `S` depends on the flow and on `g`, and the transport keeps the absolute values only on `S`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal ENNReal

@@ -24,6 +24,11 @@ Nearness gives `|φ b| = |P b|`, so `φ` is injective and extends to the fractio
 `α / β - u / v = ((α - u) v + u (v - β)) / (β v)`. The numerator has absolute value at most
 `θ |u| |v|` by the ultrametric inequality, and the denominator has absolute value `|v|²`, so the
 difference is at most `θ |u / v|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

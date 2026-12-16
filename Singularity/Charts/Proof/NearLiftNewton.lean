@@ -47,6 +47,11 @@ determinant keeps the absolute value `J`. Newton's method (`Monomialization.exis
 zero `v` with `J |v| ≤ δ`, and `η = |v| < J ≤ 1`. The zero `x` of `G'` gives the point `Q'` of `R'`
 (`Charts.exists_algHom_of_root`). The equations at `x` say that `Q'` and `Q` agree on the
 coordinates of `C`, so `Q'` extends `Q` by part (a3) (`Charts.IsRegularLocalChart.algHom_ext`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

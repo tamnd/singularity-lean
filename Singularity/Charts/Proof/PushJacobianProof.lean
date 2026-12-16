@@ -36,6 +36,11 @@ each bounded with constant `ε` at the coordinates of `R₁`. Since `Dr_a u = 0`
 block reduction leaves the matrix of `C₁`, whose determinant is at least `logJacInf K C₁` by the
 bound at a near point and the comparison in the hypothesis. The change of basis gives
 `logJacInf K C₁ · t^n ≤ |logJac(Cu, R₁)|` for all `t < 1`, so the bound holds.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

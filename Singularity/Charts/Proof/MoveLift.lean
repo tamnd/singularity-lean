@@ -48,6 +48,11 @@ through `Charts.exists_gradedTrivial_comp_eq`. No finiteness condition on `L` is
 * `Charts.exists_isometry_smul_eq_residueAut_of_residue_eq`: for a point residually over `k`, the
   residue map of the lift fixes `k`, since `k` lies in the residue field of the point
   (`Charts.algebraMap_mem_pointResidueField`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

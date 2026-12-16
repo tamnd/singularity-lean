@@ -33,6 +33,11 @@ degree over `⊥` as well. This gives the ring forms.
   `|σ a - a| < |a|` for `a ≠ 0` is the restriction of a graded-trivial automorphism.
 * `Charts.exists_gradedTrivial_comp_eq`: two ring homs `η, φ` of a field into `Ω` with
   `|φ x - η x| < |η x|` for `x ≠ 0` differ by a graded-trivial automorphism, `φ = g ∘ η`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

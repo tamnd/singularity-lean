@@ -41,6 +41,11 @@ since the coordinates `ξ` are algebraically independent (Lemma 13.3.3(a)).
 
 A zero `x` of `G` therefore defines a map `k[ξ, θ] → Ω`, `P(ξ, θ) ↦ P(x)`, and when `x` is near
 `(ξ, θ)` it extends to `R`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

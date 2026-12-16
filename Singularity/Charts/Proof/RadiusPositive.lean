@@ -28,6 +28,11 @@ For a datum, the field `K = K₀(T)` is full by (H2), has local monomialization 
 * `Charts.translationsHavePositiveRadius`: the translations of data have positive radius for every class of isometric flows.
 * `Charts.translationsHavePositiveRadius_groundFixingFlows`, `Charts.translationsHavePositiveRadius_nearIdentityFlows`: the two classes of Statement C.
 * `questionRadiusPos`: Question 21.3.1 has a positive answer, `QuestionRadiusPos p`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal
