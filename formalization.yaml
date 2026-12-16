@@ -792,6 +792,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. In a normed field the norm of a monomial of a family is the product of the norms of the members raised to the exponents. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.mem_closure_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. In a normed field, a root of a monic polynomial whose coefficients lie in the closure of an algebraically closed subfield C lies in the closure of C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.isAlgClosed_of_coe_eq_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. In an algebraically closed normed field, a subfield whose points form the closure of an algebraically closed subfield is algebraically closed. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.NormField.exists_retraction_norm_le
       kind: theorem
       status: proved
