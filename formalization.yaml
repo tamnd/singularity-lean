@@ -130555,11 +130555,11 @@ status:
     - name: Singularity.Spectrum.pairSpectrum
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the tensor spectrum of two valued fields N and N' over C: the multiplicative ultrametric functions on N ⊗ N' taking a ⊗ b to |a| |b|. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the tensor spectrum of two valued fields N and N'' over C: the multiplicative ultrametric functions on N ⊗ N'' taking a ⊗ b to |a| |b|. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Spectrum.pairSpectrum_self
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), for N' = N the tensor spectrum is the one of the frame over an étale extension. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), for N'' = N the tensor spectrum is the one of the frame over an étale extension. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Spectrum.map_zero_of_mem
       kind: theorem
       status: proved
@@ -130571,7 +130571,7 @@ status:
     - name: Singularity.Spectrum.toValuation
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a point of the tensor spectrum as a valuation on N ⊗ N'. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a point of the tensor spectrum as a valuation on N ⊗ N''. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Spectrum.toValuation_apply
       kind: theorem
       status: proved
@@ -130579,7 +130579,7 @@ status:
     - name: Singularity.Spectrum.comp_mem_pairSpectrum
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a valuation composed with a ring map out of N ⊗ N' with the right values on pure tensors is a point of the tensor spectrum. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a valuation composed with a ring map out of N ⊗ N'' with the right values on pure tensors is a point of the tensor spectrum. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Spectrum.exists_bound
       kind: theorem
       status: proved
@@ -130595,7 +130595,7 @@ status:
     - name: Singularity.Spectrum.exists_eq_one_tmul
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), if C maps onto N, every element of N ⊗ N' is 1 ⊗ b. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), if C maps onto N, every element of N ⊗ N'' is 1 ⊗ b. Axioms: propext, Quot.sound.'
     - name: Singularity.Spectrum.pairSpectrum_subsingleton
       kind: theorem
       status: proved

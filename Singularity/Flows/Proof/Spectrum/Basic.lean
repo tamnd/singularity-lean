@@ -103,7 +103,7 @@ variable (C N N' w w')
 ultrametric inequality. -/
 theorem exists_bound (t : N ⊗[C] N') :
     ∃ B : ℝ≥0, ∀ x ∈ pairSpectrum C N N' w w', x t ≤ B := by
-  induction t using TensorProduct.induction_on with
+  induction t using TensorProduct.inductionOn with
   | zero => exact ⟨0, fun x hx => (map_zero_of_mem hx).le⟩
   | tmul a b => exact ⟨w a * w' b, fun x hx => (hx.2.2 a b).le⟩
   | add s t hs ht =>
@@ -114,15 +114,15 @@ theorem exists_bound (t : N ⊗[C] N') :
 /-- The spectrum is closed for the topology of pointwise convergence. -/
 theorem isClosed_pairSpectrum : IsClosed (pairSpectrum C N N' w w') := by
   have hmul : IsClosed {x : N ⊗[C] N' → ℝ≥0 | ∀ s t, x (s * t) = x s * x t} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact isClosed_iInter fun s => isClosed_iInter fun t =>
       isClosed_eq (continuous_apply _) ((continuous_apply s).mul (continuous_apply t))
   have hadd : IsClosed {x : N ⊗[C] N' → ℝ≥0 | ∀ s t, x (s + t) ≤ max (x s) (x t)} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact isClosed_iInter fun s => isClosed_iInter fun t =>
       isClosed_le (continuous_apply _) ((continuous_apply s).max (continuous_apply t))
   have htmul : IsClosed {x : N ⊗[C] N' → ℝ≥0 | ∀ (a : N) (b : N'), x (a ⊗ₜ b) = w a * w' b} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact isClosed_iInter fun a => isClosed_iInter fun b =>
       isClosed_eq (continuous_apply _) continuous_const
   exact hmul.inter (hadd.inter htmul)

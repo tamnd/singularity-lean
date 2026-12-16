@@ -41,7 +41,7 @@ variable {C N N' : Type*} [Field C] [Field N] [Field N'] [Algebra C N] [Algebra 
 /-- If `algebraMap C N` is onto, every element of `N ⊗[C] N'` is `1 ⊗ b` for some `b`. -/
 theorem exists_eq_one_tmul (hs : Function.Surjective (algebraMap C N)) (z : N ⊗[C] N') :
     ∃ b : N', z = 1 ⊗ₜ b := by
-  induction z using TensorProduct.induction_on with
+  induction z using TensorProduct.inductionOn with
   | zero => exact ⟨0, by rw [TensorProduct.tmul_zero]⟩
   | tmul a b =>
     obtain ⟨c, rfl⟩ := hs a
