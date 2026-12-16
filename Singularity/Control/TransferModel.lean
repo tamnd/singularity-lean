@@ -15,6 +15,11 @@ Let `φ : R → R'` be a ring map to a Noetherian local ring `R'` with a log cha
 
 * `taylorCoeffIdeal_map_le_of_finiteType`: Lemma 9.3.6, `Tc_{R'}(φ(J) R') ⊆ φ(Tc_R(J)) R'`.
 * `seminormIdeal_taylorCoeffIdeal_map_le_of_finiteType`: Lemma 9.3.6, the inequality of values for a seminorm bounded by `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

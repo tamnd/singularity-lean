@@ -20,6 +20,11 @@ This file holds the commutative algebra behind Lemma 9.1.6(3) of Volume 10 of th
 * `extract`: the linear form that reads off one coefficient of a truncated power series after the substitution `X_j ↦ X_j - a_j`, with `extract_eq` on polynomials `∏ (a_j + X_j)^(ν_j)`.
 * `LogChart.exists_repr`: every element of `𝔪^d` is, modulo `𝔪^(d + j)`, a finite sum `∑ c_x e^q y^t` of monomials of the log chart with coefficients `c_x` in a subring that maps onto the residue field.
 * `iInf_sup_maximalIdeal_pow`: the Krull intersection theorem in the form `⋂ (J + 𝔪^n) = J` for a Noetherian local ring.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing MvPowerSeries

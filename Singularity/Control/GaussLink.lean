@@ -30,6 +30,11 @@ The structure is constructed (`GaussPointOnLink.ofFiniteType`) for an integral n
 * `GaussPointOnLink.idealNorm_eq_of_isGoodAt`: `|I|_η = |I|_w` for a good admissible `I`.
 * `GaussPointOnLink.idealNorm_eq_of_isPrincipal`: Proposition 9.2.2(3), `|J|_η = |J|_w` when `J` is admissible with principal pullback.
 * `GaussPointOnLink.controlsAt_mul_iff`, `GaussPointOnLink.controlsAt_sup`, `GaussPointOnLink.controlsAt_pow_iff`, `GaussPointOnLink.controlsAt_of_controlsAt`: Proposition 9.2.5, parts (1), (2), (3) and (5).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

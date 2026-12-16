@@ -18,6 +18,11 @@ The proof is the one in the handbook: `τ(∑ rᵢ fᵢ) = ∑ τ(rᵢ) τ(fᵢ)
 * `taylorCoeffIdeal_eq_span_generators`: `Tc(span s)` is spanned by the Taylor coefficients of the elements of `s`.
 * `taylorCoeffIdeal_sup`: `Tc(J ⊔ J') = Tc(J) ⊔ Tc(J')`.
 * `taylorCoeffIdeal_top`: `Tc(R) = R`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

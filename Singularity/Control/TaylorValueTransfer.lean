@@ -26,6 +26,11 @@ Proposition 6.2.5(1) and (2) is proved (`IsNormalizedBlowup.universalProperty`),
 
 * `taylorValueTransfer`: the remark after Proposition 9.3.7, `|Tc_t(J)|_w ≤ |Tc_s(J)|_w` if `t ▷_w s`.
 * `controlsAt_trans_of_finiteType`: Proposition 9.3.7, transitivity of control.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

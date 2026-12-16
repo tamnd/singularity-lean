@@ -36,6 +36,11 @@ Let `R` be a local ring with a log chart `C` (Definition 9.1.1 of Volume 10 of t
 * `LogBlowup.blowupAlg_le_chartAlg`, `LogBlowup.finite_chartAlg`: `R[I/e^{q_j}] ⊆ B_j`, a finite extension.
 * `LogBlowup.finiteType_chartAlg`: `B_j` is of finite type over `R`.
 * `LogBlowup.exists_mul_pow_eq_of_mem_chartAlg`: `B_j ⊆ R[1/e^{q_j}]`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

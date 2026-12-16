@@ -50,6 +50,11 @@ be a log chart of the local ring of `W` at `x`.
 * `Singularity.katoChartNear`: `KatoChartNear p` holds.
 * `Singularity.katoLogRegularLocusOpen`: Theorem 6.3.5(2) in characteristic `p`, the log regular
   locus of a scheme of finite type over an F-finite field is open.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing PrimeSpectrum Topology Singularity.Algebra

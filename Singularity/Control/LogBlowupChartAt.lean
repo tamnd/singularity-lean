@@ -24,6 +24,11 @@ Let `R` be a Noetherian local domain that contains a field `𝕜` with at most o
 
 * `LogBlowup.ringKrullDim_eq_chartAt`: `dim (B_j)_𝔮 = dim (B_j)_𝔮 / I_{Q'} + d`.
 * `LogBlowup.isLogRefinementMap_chartAt`: `R → (B_j)_𝔮` is a log refinement map for `C` and the chart of `(B_j)_𝔮`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

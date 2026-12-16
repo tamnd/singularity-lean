@@ -33,6 +33,11 @@ The local ring at a log regular point is a normal domain (`LogChart.isDomain`, `
 * `exists_notMem_forall_isDomain_isIntegrallyClosed`: the normal domain locus of a Noetherian ring with universally finite normalizations is open.
 * `exists_isAffineOpen_forall_isDomain_isIntegrallyClosed`: the same on a scheme locally of finite type over a field.
 * `katoLogRegularLocusOpen_of_katoChartNear`: Theorem 6.3.5(2) in characteristic `p` from `KatoChartNear p`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology

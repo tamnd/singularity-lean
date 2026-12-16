@@ -27,6 +27,11 @@ Let `R` be a local ring with a log chart `C`, with toric monoid `Q ⊆ ℤ^r` an
 * `Singularity.Toric.nonempty_map_equiv_of_isRegular`: if moreover `faceCone τ F` is regular, `φ(S_τ) ≅ ℕ^d` for every surjection `φ : ℤ^r → ℤ^d` with kernel `F - F`.
 * `Singularity.LogBlowup.chartMonoid_eq_monoid_normalCone`: `P_j = S_{τ_j}`.
 * `Singularity.LogBlowup.nonempty_chartAtMonoid_equiv`: the chart monoid of `(B_j)_𝔮` is free when the normal fan is regular.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

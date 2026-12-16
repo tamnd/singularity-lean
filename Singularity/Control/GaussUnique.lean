@@ -16,6 +16,11 @@ The book argues on one local ring `R`: by Lemma 9.1.6(1) two log Taylor maps `τ
 * `gaussValue_eq_seminormIdeal`: `|f|_η = |Tc_τ(f R)|_v`.
 * `gaussValue_eq_of_isLogTaylorMap`: Proposition 9.2.2(2) on one local ring, `|f|_η` does not depend on the log chart, the lifts of a `p`-basis or the log Taylor map.
 * `GaussChoice.gaussBeth_eq`: Proposition 9.2.2(2), the Gauss point `η_I(w)` does not depend on any of the choices.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing MvPowerSeries

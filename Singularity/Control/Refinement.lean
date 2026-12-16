@@ -32,6 +32,11 @@ The proof is the book's. The inclusion `⊆` is Lemma 9.3.6. For `⊇`, the log 
 * `map_taylorCoeffIdeal_le`: `φ(Tc_R(J)) R' ⊆ Tc_{R'}(φ(J) R')`.
 * `taylorCoeffIdeal_map_eq`: Proposition 9.3.3, `Tc_{R'}(φ(J) R') = φ(Tc_R(J)) R'`.
 * `seminormIdeal_taylorCoeffIdeal_map_eq`: the equality of values for seminorms bounded by `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries IsLocalRing

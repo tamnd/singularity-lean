@@ -28,6 +28,11 @@ Let `R` be a local ring with a log chart `C`, a toric monoid `Q ⊆ ℤ^r` and m
 * `LogBlowup.isLocalization_faceLocAlg`: `B'` is the localization of `B_j` at the monomials of `F`.
 * `LogBlowup.not_isUnit_chartAtMono` and `LogBlowup.chartAtMono_mem_nonZeroDivisors`: the monomials of `Q' \ 0` are non-units, and all monomials are non-zero-divisors when `R` is a domain.
 * `LogBlowup.radical_map_eq_span_chartAtMono`: `√(P (B_j)_𝔮) = √(e^{φ(a₀)})` for an interior element `φ(a₀)` of `Q'`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

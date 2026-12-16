@@ -32,6 +32,11 @@ Proposition 6.2.5(1) and (2) is proved (`IsNormalizedBlowup.universalProperty`),
 * `isStepAt_of_pullbackIdealAt_eq_mul`: Proposition 9.3.5(2) when `t 𝒪_{Z₀} = (s 𝒪_{Z₀})^d 𝔗₀ 𝔗'` at the log regular points, with a further factor `𝔗'`, as in the proof of Proposition 9.3.8.
 * `isStepAt_of_pullbackIdealAt_eq`: Proposition 9.3.5(2), a normalized blowup along `s t` has the property `IsStepAt` at every point of the link.
 * `exists_step_of_isNormalizedBlowup`: Proposition 9.3.5(1) and (2) over a given normalized blowup along `s` and a given Taylor ideal on it.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

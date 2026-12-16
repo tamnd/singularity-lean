@@ -28,6 +28,11 @@ To make `F` a toric monoid of a lattice `ℤ^d`, this file fixes a basis of the 
 * `Singularity.LogChart.isFaceOf_face`: `{a ∈ Q : e^a ∉ 𝔭}` is a face of `Q`.
 * `Singularity.LogChart.mono_mem_stratumIdeal_iff`: `e^a ∈ I_{Q \ F}` exactly when `a ∉ F`.
 * `Singularity.LogChart.stratumIdeal_maximalIdeal`: at the maximal ideal, `F = 0` and `I_{Q \ F} = I_Q`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

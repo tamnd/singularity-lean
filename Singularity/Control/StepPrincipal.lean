@@ -20,6 +20,11 @@ Proposition 9.1.2(c) is proved in characteristic `p` (`katoLogRefinement_of_fiel
 ## Main results
 
 * `controlsAt_of_isPrincipal`: Proposition 9.3.5(3), the "if" half.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

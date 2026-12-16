@@ -26,6 +26,11 @@ The file also proves that a factor of a nonzero principal ideal of a local domai
 * `IsLogTaylorMap.taylorCoeffIdeal_span_mul_of_le_radical`: `Tc(r J) = r Tc(J)` for a boundary section `r`.
 * `controls_iff_of_pullbackIdealAt_eq_span_mul`: control is unchanged by a boundary factor.
 * `exists_eq_span_singleton_of_mul_eq_span`: a factor of a nonzero principal ideal of a local domain is principal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry MvPowerSeries IsLocalRing

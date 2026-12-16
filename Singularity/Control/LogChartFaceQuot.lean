@@ -29,6 +29,11 @@ To avoid hypotheses in the definitions, the splitting is taken for the saturatio
 * `Singularity.Face.quotProj_eq_zero_iff`: the kernel of `φ` is `F - F`.
 * `Singularity.Face.isToricMonoid_quotMonoid`: `Q'` is a toric monoid.
 * `Singularity.LogChart.ofFace_mono_eq_unit_mul`: `e^a` is `e^{φ(a)}` times a unit.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

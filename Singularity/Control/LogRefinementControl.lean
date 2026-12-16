@@ -13,6 +13,11 @@ If `I'` is a log refinement of `I`, both admissible, then `I ▷_w J` implies `I
 
 * `controlsAt_of_isLogRefinement_of_isGoodAt`: if `I` is good at `w` and `I'` is a log refinement of `I`, then `I' ▷_w J` implies `I ▷_w J`.
 * `controlsAt_iff_of_isLogRefinement`: if `I` is good at `w`, then `I' ▷_w J` if and only if `I ▷_w J`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

@@ -24,6 +24,11 @@ This is the converse of Step 1 of Theorem 9.1.4 (`LogChart.flat_monoMap`), and i
 
 * `LogChart.ringKrullDim_eq_of_flat`: `dim T = dim T / I + d`.
 * `LogChart.single_mem_nonZeroDivisors`: the `ψ(t^a)` are non-zero-divisors.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

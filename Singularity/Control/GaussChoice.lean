@@ -31,6 +31,11 @@ If the stalks of `π` are principal and `w` is a point of `L(X, π)`, then `|π|
 * `GaussChoice.idealNorm_gaussBeth_eq`: Proposition 9.2.2(3), `|J|_η = |J|_w` for an admissible `J` with principal stalks, for example a boundary section.
 * `GaussChoice.exists_liesOver_gaussBeth`, `GaussChoice.gaussBeth_centre_specializes`: Proposition 9.2.2(3), the centre of `η` on `X_I` is a generization of the centre of `w'`, so its centre on `X` is a generization of the centre of `w`.
 * `GaussChoice.controlsAt_of_idealNorm_eq`: Proposition 9.2.4, the direction from `|J|_η = |J|_w` to `I ▷_w J`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

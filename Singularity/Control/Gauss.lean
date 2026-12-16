@@ -28,6 +28,11 @@ A multiplicative seminorm bounded by `1` is ultrametric (`seminorm_add_le_max` i
 * `gaussIdealValue_eq`: `|J|_η = |Tc(J)|_v` (Proposition 9.2.2(4)).
 * `taylorControls_iff_gaussIdealValue`: Proposition 9.2.4.
 * `taylorControls_sup`, `taylorControls_top`: Proposition 9.2.5(2) and (4).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

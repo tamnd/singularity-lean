@@ -30,6 +30,11 @@ This file proves the surjectivity half of Step 2, for a Noetherian `R` with `F_*
 * `LogChart.surjective_relativeFrobenius`: Theorem 9.1.4, Step 2, surjectivity of the relative Frobenius when the `b_m` lift an absolute `p`-basis of the residue field.
 * `LogChart.injective_relativeFrobenius`: Theorem 9.1.4, Step 2, injectivity of the relative Frobenius for a domain `R` flat over `𝔽_p[Q]` with `[K : K^p] = p^(r + c + s)`, given that it is surjective.
 * `LogChart.hasLogLifting_of_isLogPBasis`: Theorem 9.1.4, Step 3, the lifting property of `R` from a log `p`-basis.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

@@ -23,6 +23,11 @@ Proposition 9.3.3 says that if the local ring `R` of the centre of `w` on `X_I` 
 * `exists_liesOver_norm_taylorCoeffIdeal_eq`: Proposition 9.3.3 at a point over `w`, a point `w'` over `w` on the normalized blowup along `I'` with `|Tc_{R'}(J R')|_{w'} = |Tc_R(J R)|_{w₀}` and `|J R'|_{w'} = |J R|_{w₀}`.
 * `norm_taylorCoeffIdeal_eq_of_isLogRefinement`: Proposition 9.3.3, `|Tc_{I'}(J)|_w = |Tc_I(J)|_w` for every ideal sheaf `J`, for any normalized blowups, points over `w` and data at their centres.
 * `controlsAt_of_isLogRefinement`: Proposition 9.3.3, `I ▷_w J` implies `I' ▷_w J` for a log refinement `I'` of `I`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

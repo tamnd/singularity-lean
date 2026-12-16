@@ -41,6 +41,11 @@ Finally, a vector `x` with `λ(x) ≥ 0` for every positive `λ` lies in `Q`, by
 * `LogChart.level_spec`: every nonzero element has a level.
 * `LogChart.mem_monoid_of_forall_nonneg`: the dual cone of the positive forms is `Q`.
 * `LogChart.mem_span_mono_of_forall`: `v_λ(g) ≥ λ(a)` for all positive `λ` implies `e^a ∣ g`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing AddMonoidAlgebra

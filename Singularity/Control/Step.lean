@@ -23,6 +23,11 @@ The second paragraph is the value argument, which this file proves. Write `Tc_R(
 * `eq_span_of_le_span`: an ideal inside `(m)` whose value is at least `|m|` and positive is `(m)`.
 * `LinkPoint.idealNorm_pos`: `|J|_w > 0` for `π ⊆ √J` at a point of the link.
 * `isPrincipal_of_controlsAt`: Proposition 9.3.5(3), the "only if" half.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing

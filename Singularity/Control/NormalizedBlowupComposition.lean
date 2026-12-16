@@ -16,6 +16,11 @@ This file proves the first claim of Proposition 6.2.10 of Volume 10, `p_* 𝒪_{
 * `Singularity.IsNormalizedBlowup.isIso_c`: the first claim of Proposition 6.2.10, `p_* 𝒪_Z = 𝒪_X`.
 * `Singularity.IsNormalizedBlowup.map_compositeIdeal_ideal`: the ideal `J''_d` of Proposition 6.2.10 is the push forward `p_*((J 𝒪_Z)^d J')`.
 * `Singularity.normalizedBlowupComposition`: Proposition 6.2.10(1) for an integral normal Noetherian scheme with universally finite normalizations locally.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

@@ -20,6 +20,11 @@ The proof follows the book. Fix one normalized blowup `g₀ : Z₀ ⟶ X` along 
 * `IsBlowup.morphismRestrict`: the restriction `b⁻¹(V) ⟶ V` of the blowup along `D` over an open set `V` is the blowup of `V` along the inverse image of `D`.
 * `exists_step_taylorIdeal`: Proposition 9.3.5(1) and (2), the step `s'` is admissible, has the property `IsStepAt`, and for every normalized blowup `g : Z ⟶ X` along `s` the morphism `q⁻¹(U) ⟶ U` is the normalized blowup along the ideal sheaf `𝔗` whose stalks are the Taylor coefficient ideals of `J`.
 * `exists_isLogRefinement_step`: Proposition 9.3.5(2), the step `step(s, J)` is an admissible log refinement of `s` with the property `IsStepAt`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

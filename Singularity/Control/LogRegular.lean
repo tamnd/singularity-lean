@@ -29,6 +29,11 @@ Appendix A.3.2 (charts spread out, [Kat94, (7.1), (11.6)]), together with the op
 * `LogChart.le_radical_span_mono`: `P ⊆ √(e^a R)` for every `a ∈ Q`.
 * `LogChart.mono_mem_maximalIdeal`, `LogChart.param_mem_maximalIdeal`: the `e^a`, `a ≠ 0`, and the `y_l` lie in the maximal ideal.
 * `isOpen_logRegularLocus`: the log regular locus is open, given `KatoChartNear`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing

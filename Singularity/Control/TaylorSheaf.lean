@@ -17,6 +17,11 @@ The book takes for `𝔗₀` the kernel of `𝒪_{X_s} → j_*(𝒪_U/𝔗)`, wh
 * `comap_map_of_isOpenImmersion`: the restriction to `U` of the push-forward of an ideal sheaf on `U` along a quasi-compact open immersion is the ideal sheaf itself.
 * `stalkIdeal_map_of_isOpenImmersion`: the stalks of the push-forward at the points of `U`.
 * `taylorIdealSheaf_of_locus`: the ideal `𝔗₀` on every normalized blowup along `s`, from Proposition 9.3.5(1) on the normalized blowups when `X` is Noetherian.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
