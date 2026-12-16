@@ -75,13 +75,14 @@ def IsTorusExpansion (τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.
     τ f * ∏ i, (1 + MvPowerSeries.X i) ^ (-ℓ i).toNat =
       MvPowerSeries.C f * ∏ i, (1 + MvPowerSeries.X i) ^ (ℓ i).toNat
 
-/-- The expansion `Θ(f)` of `f` along the torus and the chain, for the torus expansion `τ`: the coefficient at `(β, α)` is the coefficient `β` of `τ` applied to the coefficient `α` of the expansion along the chain (`iterCoeff`). -/
+/-- The expansion `Θ(f)` of `f` along the torus and the flows `θ`, by default the chain, for the torus expansion `τ`: the coefficient at `(β, α)` is the coefficient `β` of `τ` applied to the coefficient `α` of the expansion along the flows (`iterCoeff`). -/
 noncomputable def expansion
     (τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField)
-    (f : A.X.functionField) :
+    (f : A.X.functionField)
+    (θ : Fin A.chainLength → (A.X.functionField →+* PowerSeries A.X.functionField) := A.flow) :
     MvPowerSeries (Fin A.rank ⊕ Fin A.chainLength) A.X.functionField :=
   fun d => MvPowerSeries.coeff (Finsupp.sumFinsuppEquivProdFinsupp d).1
-    (τ (iterCoeff A.flow (Finsupp.sumFinsuppEquivProdFinsupp d).2 f))
+    (τ (iterCoeff θ (Finsupp.sumFinsuppEquivProdFinsupp d).2 f))
 
 /-- The Gauss norm of `F` at `w`, with weight `Λ_i` on the chain variable `i` and weight `1` on the torus variables, is at most `c`: `|F_d|_w Λ^(d) ≤ c` for every index `d`. -/
 def GaussLE (w : A.Link) (F : MvPowerSeries (Fin A.rank ⊕ Fin A.chainLength) A.X.functionField)
@@ -142,21 +143,23 @@ noncomputable def codimLoc (z : A.X) : ℕ :=
 noncomputable def level (i : Fin A.chainLength) : ℕ :=
   ⌈-Real.log (A.radius i)⌉₊
 
-/-- The scaled expansion `Θ♮(f)` of `f` along the torus and the chain, for the torus expansion `τ` and the element `a`: the coefficient at `(β, α)` is `a^(∑ N_i α_i)` times the coefficient of the expansion `Θ(f)` (`LinkFrame.expansion`), where `N_i` is the level of `θ_i`. -/
+/-- The scaled expansion `Θ♮(f)` of `f` along the torus and the flows `θ`, by default the chain, for the torus expansion `τ` and the element `a`: the coefficient at `(β, α)` is `a^(∑ N_i α_i)` times the coefficient of the expansion `Θ(f)` (`LinkFrame.expansion`), where `N_i` is the level of the `i`-th flow of the chain. -/
 noncomputable def scaledExpansion
     (τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField)
-    (a f : A.X.functionField) :
+    (a f : A.X.functionField)
+    (θ : Fin A.chainLength → (A.X.functionField →+* PowerSeries A.X.functionField) := A.flow) :
     MvPowerSeries (Fin A.rank ⊕ Fin A.chainLength) A.X.functionField :=
   fun d => a ^ (∑ i, A.level i * (Finsupp.sumFinsuppEquivProdFinsupp d).2 i) *
-    MvPowerSeries.coeff d (A.expansion τ f)
+    MvPowerSeries.coeff d (A.expansion τ f θ)
 
-/-- The normalized scaled expansion `n⁻¹ Θ♮(n u)` of the germs `n` and `u` at `z`, for the torus expansion `τ` and the germ `a`. -/
+/-- The normalized scaled expansion `n⁻¹ Θ♮(n u)` of the germs `n` and `u` at `z`, for the torus expansion `τ` and the germ `a`, along the chain as the frame reads it at `z` (`LinkFrame.chainAt`). -/
 noncomputable def normalizedExpansion
     (τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField) {z : A.X}
     (a n u : A.X.presheaf.stalk z) :
     MvPowerSeries (Fin A.rank ⊕ Fin A.chainLength) A.X.functionField :=
   MvPowerSeries.C (algebraMap _ A.X.functionField n)⁻¹ *
     A.scaledExpansion τ (algebraMap _ A.X.functionField a) (algebraMap _ A.X.functionField (n * u))
+      (A.chainAt z)
 
 /-- Every coefficient of `F` is the image of a germ at `z`, and some coefficient is the image of a unit of `𝒪_{X,z}`. -/
 def IsUnitSeriesAt (z : A.X)
