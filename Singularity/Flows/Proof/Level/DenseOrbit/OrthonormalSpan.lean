@@ -30,6 +30,11 @@ coefficient whose absolute value is its sup norm on the closed unit polydisc.
 
 Gaussian elimination on coefficient positions adds the series one at a time. The part of a new
 series off the span of the pivots so far is scaled by its largest coefficient, which is a new pivot.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Matrix

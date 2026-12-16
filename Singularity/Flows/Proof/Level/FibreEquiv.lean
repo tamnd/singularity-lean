@@ -63,6 +63,11 @@ translation `T(f)(Y) = f(z + Y)` is a ring map (`Singularity.Hull.affineChange`)
   norms of the combinations of the expansion.
 * `Singularity.Model.PowerSeriesModel.FibreHullData.isHomogeneousExpansion`: the expansion of
   fibre hull data satisfies the field `exists_equiv` of a polydisc hull.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

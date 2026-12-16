@@ -39,6 +39,11 @@ the identity, so it has finitely many
   fibre norms are equal.
 * `Singularity.Model.PowerSeriesModel.DeckProperties.deckTransformationsFinite_of_eq`: finitely
   many deck transformations at `j = n`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

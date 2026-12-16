@@ -62,6 +62,11 @@ many residues. As in `Level/HullDefs.lean`, absolute values are given by real va
   hulls of models exist at the levels `j ≥ n`.
 * `Singularity.Model.PowerSeriesModel.isBaseChange_map`: a model mapped to a big extension is a
   base change.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

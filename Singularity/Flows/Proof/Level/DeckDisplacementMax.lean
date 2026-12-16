@@ -36,6 +36,11 @@ and `δ`. By the transport of step Q5b'2, `D(a)` depends only on the set `H'` of
 members of `H` and on the `c'` matching `c`. These pairs lie in a finite set, so `D` takes finitely
 many values and has a largest one, at a point `b`. Over a large valued field the sup norm of
 `W_m ∘ c - W_m` is the sup of the absolute values of its values, which are at most `D(x) ≤ D(b)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

@@ -37,6 +37,11 @@ Applied to the variables, this bounds the displacement of `δ^(p^e)` by `r^(p^e)
 the displacement of `δ`. The deck transformations with displacement at most `r` are finitely many,
 so their positive displacements are at least some `ε > 0`. For `r^(p^e) < ε` the displacement of
 `δ^(p^e)` is `0`, so `δ^(p^e)` is the identity.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

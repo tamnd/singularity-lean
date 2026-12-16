@@ -32,6 +32,11 @@ complete field, also after mapping to a big extension. The base map is fixed by 
 transformations, so it is a bounded series in `W`. Over a big extension the fibres of `W` are the
 orbits of the deck transformations, which are the images of those of the model, and since deck
 transformations keep fibre norms these orbits are the classes of the relation of the kind `inv`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

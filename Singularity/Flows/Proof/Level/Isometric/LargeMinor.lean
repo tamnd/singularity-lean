@@ -30,6 +30,11 @@ indices `I_1, ..., I_(m-1)` for the `u'_b`. Subtracting multiples of the column 
 other columns does not change the determinant, and makes the row of `I_0` equal to
 `(u_0(I_0), 0, ..., 0)`, so the determinant is `u_0(I_0)` times the minor of the `u'_b`. The
 indices are chosen one at a time, so no maximum over `ι` is needed and `ι` may be infinite.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

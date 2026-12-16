@@ -27,6 +27,11 @@ This file is part 1a of step F26-1 of item F26 of the plan for Statement F (issu
 For fact 1, let `κ` be an algebraic closure of a field of rational functions over `k` in a set of variables with more elements than `c`, `ℵ₀` and `Q₁`, as in `Singularity.Charts.exists_isModelField`. Then `κ((t^ℝ))` is large valued, its residue field `κ` has more than `c` elements, and `Q₁` embeds isometrically into it over `k` (`Singularity.Charts.exists_algHom_absVal_eq_of_trdeg_le_trdeg`), since the transcendence degree of `Q₁` is at most `#Q₁`.
 
 For fact 2, let `κ` be the residue field of `Q`, a `k`-algebra through the residues of `k`. It is algebraically closed and has transcendence degree `#κ` over `k`, which is more than the transcendence degree of `F`. So `F` embeds isometrically into the large valued field `Ω = κ((t^ℝ))` over `k`. The residue fields of `Ω` and `Q` are both `κ`, so they have the same transcendence degree over the residues of `k`, and the image of `M` in `Ω` has smaller transcendence degree. By `Singularity.LargeField.exists_algEquiv_of_trdeg_lt` the embedding of the image of `M` into `Q` given by `τ` extends to an isometric `k`-isomorphism `Ω → Q`. Its composite with the embedding of `F` is the embedding sought.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

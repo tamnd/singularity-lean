@@ -41,6 +41,11 @@ Fibre norms. Let `ρ'` be the series for `φ` and `ψ` exchanged (`Singularity.M
 Decks. The linear parts of `r` and `r'` are inverse matrices with integral entries, so their determinants are units and `r` is a unit polydisc automorphism. Substituting it keeps the sup norm (`Singularity.Model.unitNorm_subst_of_isUnitPolydiscAutomorphism`), and `F(ρ)` is the combination for `ψ` with coefficients `c(r)`, so the tensor norms of `S'.map φ` at `c` are those of `S'.map ψ` at `c(r)`. For a deck transformation `δ` of `S'.map ψ`, the composite `δ'' = r ∘ δ ∘ r'` satisfies `f(δ'')(r) = f(r)(δ)`. Since `r'` undoes `r`, this transports the base map and tensor norm conditions from `δ` to `δ''`, and evaluating gives `δ''(r(a)) = r(δ(a))`.
 
 F3. By the separation property of `W'` over `E'` with the embedding `ψ`, two points where `ψ(W')` agrees are related by `S'.map ψ`. By F2 their images under `r` are related by `S'.map φ`, and the separation property over `E'` with the embedding `φ` shows that `φ(W')` agrees at them. The values of `φ(W') ∘ r` are these values.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

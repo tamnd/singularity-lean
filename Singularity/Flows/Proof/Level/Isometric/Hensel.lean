@@ -17,6 +17,11 @@ This file is part a of step F26-11 of item F26 of the plan for Statement F (issu
 ## The proof
 
 For `N = 0` take `h` itself. For `N + 1`, the graded `p`-basis gives `h ≈ ∑_I t^I c_I^p` with each term at most `|h|`, and induction gives `c_I ≈ ∑_s b_{I,s} a_{I,s}^(p^N)`. Since Frobenius is additive, `t^I c_I^p - t^I (∑_s b_{I,s} a_{I,s}^(p^N))^p = t^I (c_I - ∑_s b_{I,s} a_{I,s}^(p^N))^p`, which is smaller than `|t^I c_I^p| ≤ |h|` when `c_I ≠ 0` and is `0` otherwise. So the family `t^I b_{I,s}^p`, `a_{I,s}` works, and `t^I` lies in the base field since `s ≤ j`. A graded `p`-basis forces `p ≠ 0`: for `p = 0` all its combinations are one element, so every nonzero element would have its absolute value, and `v` would be trivial.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

@@ -48,6 +48,11 @@ translate of `X_a^p - π^(p-1) X_a` is `(x_a + X_a)^p - π^(p-1) (x_a + X_a) - (
 = X_a^p - π^(p-1) X_a`. The linear coefficients of the translates are the values `ψ(∂_b τ_a)`, so
 their determinant is the value of the Jacobian determinant, a series with integral coefficients
 whose constant term has absolute value `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

@@ -21,6 +21,11 @@ At level `0` there are no base variables. A family of `0` series in `0` variable
 
 * `Singularity.Model.PowerSeriesModel.isDeckTransformation_of_level_zero`: at level `0` every family is a deck transformation.
 * `Singularity.Model.PowerSeriesModel.deckProperties_zero`: a model at level `0` has the deck properties.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

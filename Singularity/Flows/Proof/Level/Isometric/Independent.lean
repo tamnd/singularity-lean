@@ -29,6 +29,11 @@ norm is `|c|`, which bounds every coefficient of `G`.
 * `Singularity.Model.exists_independent_of_reduction`: the independent coordinates over any valued
   field.
 * `Singularity.Model.fullHullIndependentCoordinates`: the step `FullHullIndependentCoordinates`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

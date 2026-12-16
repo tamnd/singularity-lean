@@ -18,6 +18,11 @@ At `j = n` there are no fibre variables, and two points of the open unit polydis
 * `Singularity.Model.PowerSeriesModel.hasQuotientCoordinates_inv_of_eq`: at `j = n`, over a large field, the model has quotient coordinates of the kind `inv`.
 * `Singularity.Model.InvLevelOfDeckFiniteLt`: the case `j < n` of the input `Singularity.Model.InvLevelOfDeckFinite` (item F24).
 * `Singularity.Model.invLevelOfDeckFinite_of_lt`: the input `Singularity.Model.InvLevelOfDeckFinite` (item F24) follows from its case `j < n`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

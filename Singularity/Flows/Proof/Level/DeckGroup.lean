@@ -35,6 +35,11 @@ deck transformation `ε` with `ε ∘ δ = X`
 (`Singularity.Model.PowerSeriesModel.DeckProperties.exists_comp_eq_X`), which gives the left inverse
 axiom. Neither the prime `p`, the level `j` nor the residue field plays a role; at `j = 0` the group
 is trivial.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

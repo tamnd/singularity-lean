@@ -23,6 +23,11 @@ This file is part of step F26-8, part (c-ii), of item F26 of the plan for Statem
 ## Proof
 
 The exponents in `n` variables are the sums `J + I` of an exponent `J` in the base variables and an exponent `I` in the fibre variables, and the term of `F` at `(a, y)` of exponent `J + I` is `c_(J+I) a^J y^I`. These terms tend to `0`, since the coefficients are bounded and the coordinates of `(a, y)` have absolute value less than `1`. Over a spherically complete field the sum of such a family is the sum, over `I`, of its sums over the exponents with fibre part `I`, and the sum over `J` with `I` fixed is the value at `a` of the coefficient series of `I` times `y^I`. The bound on the sup norm follows from the bound of a value by the sup norm, and the converse from `Singularity.Polydisc.unitNorm_le_of_forall_hasValueAt`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

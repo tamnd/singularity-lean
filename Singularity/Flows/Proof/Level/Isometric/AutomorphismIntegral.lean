@@ -49,6 +49,11 @@ Exchanging `φ` and `ψ` gives an integral lift `τ'` with `ψ(δ) ∘ τ' = φ(
 satisfy `L(ψ(δ)) = L(φ(δ)) L(τ)` and `L(φ(δ)) = L(ψ(δ)) L(τ')`, and `L(φ(δ))` is invertible, so
 `det L(τ') det L(τ) = 1`. Both determinants have absolute value at most `1`, so both have absolute
 value `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Singularity.Algebra

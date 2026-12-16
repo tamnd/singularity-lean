@@ -36,6 +36,11 @@ Put `w = M⁻¹ (0, l Y)`, which is linear in `Y`, and `lift = G(w)`. Then
 `F(lift) = M w = (0, l Y)`. For `l = η'(a^N)` with `N` large, `w` has norm at most `r` on the
 polydisc of radius `2`, so `lift` is bounded there by `r ≤ |a|`. A series bounded on the polydisc
 of radius `2` is restricted on the unit polydisc.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Singularity.Algebra

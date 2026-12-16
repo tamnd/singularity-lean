@@ -28,6 +28,11 @@ This file is item F26-1b of the plan for Statement F (issue #1434). Let `E` be a
 Immediacy passes to unions of chains and is transitive, so Zorn's lemma gives a maximal `K'`. Let `B` be a family of closed balls of `K'` that meet pairwise. In `E` they have a common point `x`. If no point of `K'` is common to them, then `x` has no best approximation in `K'`: a point `b ∈ K'` lies outside some ball `(c, r)` of `B`, and then `|x - c| ≤ r < |b - c| = |x - b|`. Kaplansky's argument (`Singularity.Valuation.KaplanskyAlgebraic`) now gives an immediate extension of `K'` inside `E`. If some polynomial over `K'` has a root `β` with `|β - x| < |x - a|` for every `a ∈ K'`, take one of smallest degree. Then `K'(β)` is immediate (`Singularity.isImmediateIn_adjoin_of_limit_root`) and `β ∉ K'`. Otherwise the value of every polynomial `R` at `a ∈ K'` is constant for `a` near `x`, the lemma of Kaplansky on the Taylor expansion gives `|R(x) - R(a)| < |R(x)|` for `a` near `x` and `R(x) ≠ 0`, and so every quotient `r(x) / s(x)` is approximated by `r(a) / s(a)`. So `K'(x)` is immediate and `x ∉ K'`. In both cases, by transitivity, the larger field is immediate over `F`, against maximality.
 
 For the `p`-basis `u` of `F`, approximate each coefficient `a_I ∈ K'` of a combination `∑_I a_I^p u^I` by `b_I ∈ F` with `|a_I - b_I| < |a_I|`. The combination of the `b_I` has the value `max_I |a_I|^p`, and the combination of the differences has a smaller value, so `|∑_I a_I^p u^I| = max_I |a_I|^p`. This gives the linear independence over `K'^p`. Every `f ≠ 0` in `K'` is within less than `|f|` of some `y ∈ F`, which is a combination over `F^p`, so the monomials span `K'` over `K'^p` by spherical completeness (`Singularity.exists_eq_sum_pow_mul_of_isSphericallyComplete`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

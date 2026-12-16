@@ -48,6 +48,11 @@ collects the terms `a_v (δ^v)_(e_b)` with `|v| ≠ 1`, which vanish for `v = 0`
 For deck transformations, the base map and the sup norms of the combinations
 `∑_s c_s(X) Φ(h_s)` are kept by `δ'` and then by `δ`, since `f ∘ (δ' ∘ δ) = (f ∘ δ') ∘ δ`
 (`Singularity.Polydisc.comp_compFamily`), and `f ∘ δ'` is bounded when `f` is.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

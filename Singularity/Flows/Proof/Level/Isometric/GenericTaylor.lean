@@ -48,6 +48,11 @@ bounded series to `E[[X]]` with constant terms `ξ` and `β(X_i) = ξ(X_i) + X_i
 `α = tayj ∘ ξ`. The bounded series are generated over their `p`-th powers by the variables, since
 `P` is perfect: `f = ∑_c g_c^p X^c` with `g_c = ∑_u (a_{pu + c})^(1/p) X^u`. So `α = β` by the
 uniqueness of maps to power series of item F26-2, part 1.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal
