@@ -133784,3 +133784,27 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U4: the later Gauss tuple, Singularity/Charts/Proof/PushGauss.lean). On a push whose core conditions hold, (a, c) is Gauss of radius 1 over Q(K) when a is Gauss of radius 1 over K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.delta_algHull_adjoinTuple_add_trdeg_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U6: the corank of the ground field drops, Singularity/Charts/Proof/PushGround.lean). For E of finite transcendence degree over k and a finite tuple x, delta of the algebraic hull of E(x) over that of E, plus trdeg E, is at most trdeg E(x): one element at a time, an algebraic element adds 0 to both sides and a transcendental one adds at most 1 to delta and exactly 1 to trdeg. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.corank_le_corank_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U6: the corank of the ground field drops, Singularity/Charts/Proof/PushGround.lean). For E of finite transcendence degree over k and a finite tuple x, cork E is at most cork E(x): delta(E(x)/E) is the growth of rr + s, and it equals delta of the algebraic hulls, which is at most the growth of trdeg. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.QK_eq_pushFun
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U6: the corank of the ground field drops, Singularity/Charts/Proof/PushGround.lean). On K, the push Q agrees with the function pushFun Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.field_eq_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U6: the corank of the ground field drops, Singularity/Charts/Proof/PushGround.lean). The image Q(K) of K = K0(T) is Q(K0)(Q(T)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.laterK₀_eq_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U6: the corank of the ground field drops, Singularity/Charts/Proof/PushGround.lean). The pushed ground field Q(K0) is the image of K0 under Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.corank_laterK₀_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U6: the corank of the ground field drops, Singularity/Charts/Proof/PushGround.lean). On a push whose core conditions hold, of a configuration with isometric flows, cork Q(K0) < cork K0: cork Q(K0) is at most cork Q(K0)(Q(T)) = cork Q(K), which is below cork K = cork K0. Axioms: propext, Classical.choice, Quot.sound.'
