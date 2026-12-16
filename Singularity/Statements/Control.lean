@@ -49,6 +49,11 @@ The normalized blowup `X_I` is the normalization of the blowup of `X` along `I`.
 Control is stated for a model `f : Y ⟶ X` and a point `w` of `X^beth`. A point `w'` of `Y` lies over `w`; when `f` is a normalized blowup along an ideal `I` with `π ⊆ √I`, and `w` lies on the normalized link, there is exactly one such `w'`, because `f` is proper and an isomorphism over the generic point of the support of `w`. Its centre is the centre of `w` on `Y`. `f` controls `J` at `w` if the local ring `R` at this centre has a log chart for the boundary `π R`, a log Taylor map `τ` for the chart and a lift of an absolute `p`-basis of the residue field, and `|Tc_R(J)|_w' ≤ |J R|_w'`. By Theorem 9.1.4 and Lemma 9.1.6 the log Taylor map exists and the Taylor coefficient ideal does not depend on the choices, so asking for one chart and one log Taylor map is the same as asking for all of them.
 
 The residue field of `R` is F-finite when `X` is of finite type over an F-finite field, so its absolute `p`-basis is finite. The characteristic `p` is a parameter of `Controls`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing MvPowerSeries

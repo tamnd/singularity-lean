@@ -29,6 +29,11 @@ A blowup is projective, so proper, but the library does not prove that a morphis
 The divisor with simple normal crossings is asked for on the support only: some ideal sheaf `E` on `W` with the same support as the preimage of `J` is a divisor with simple normal crossings. This is the reduced exceptional divisor. The ideal sheaf `J` itself need not be reduced.
 
 The F-finite and perfect forms are stated for a prime `p`, given as an instance of `Fact p.Prime`, so that `CharP k p` gives the Frobenius of `k`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

@@ -27,6 +27,11 @@ Statement C in configuration form is false for general formal flows (#1435, comm
 * `Charts.StableChartFlatWith`, `StableChartFlatOver`, `StableChartFlatPerfectInDim`: Statement `C♭`.
 
 The main theorem still uses `StableChartOver`. The switch to `C♭` waits for the bridge from `C♭` to the consumers of `LinkInputsOver.charts`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

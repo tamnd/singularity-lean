@@ -29,6 +29,11 @@ The theorem holds for quasi-excellent rings ([Stacks, Tag 07QV]). The book state
 * [EGA4-7] A. Grothendieck, *Éléments de géométrie algébrique IV, seconde partie*, Publ. Math. IHÉS 24 (1965).
 * [Mat] H. Matsumura, *Commutative ring theory*, 1989.
 * [Stacks] The Stacks project authors, *The Stacks project*.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

@@ -33,6 +33,11 @@ The monomial is a Laurent monomial: the exponents are integers, and the elements
 The book (Statement M, node SG0V10010H) asks for a Laurent monomial in the first `r = rr(V)` members `x_1, ..., x_r` of the regular system of parameters. This is `RankOneMonomializationRatRankOver`, where these members form a subset `t` of `s` with `rr(V)` elements; the rational rank `rr(V)` is the dimension over `ℚ` of `ℚ ⊗[ℤ] Γ_V`. `RankOneMonomializationOver` is the weaker consequence that allows a monomial in all members of `s`, which is all that Chapters 8 to 12 use (`RankOneMonomializationRatRankOver.rankOneMonomializationOver`).
 
 Part IV proves Statement M over a perfect field from Statements O, X and T (Theorem 17.5.1), and over a field finitely generated over a perfect field by the shift (Theorem 17.6.3 and Corollary 17.6.4). Over the other F-finite fields, such as `𝔽_p((t))`, it is open even under these Statements (Remark 17.6.5), and the book records it as Question 25.2.4 (`QuestionMonomializationFFinite`). A field `k` is finitely generated over a perfect subfield when some subfield `F` of `k` is a perfect field and `k` is a function field over `F`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

@@ -65,6 +65,11 @@ The conclusion is strong. Corollary 21.1.5 of the book derives from Statement C 
 * The group law (Definition 20.2.7) is asked for every choice of the automorphisms `j` that realize the moves. The book speaks of "the" move; the values of a move on `L` do not depend on the choice of `j`.
 * A chart of a subfield `L`, also a regular local chart of a translation, is based on an affine model of `L`, as in Definition 20.1.2. Definition 20.1.7 does not say where the ring of a regular local chart comes from; the Lean statement reads it as `R_A` for an affine model `A`.
 * The vocabulary is not tested in Lean against the examples of Chapter 20. In particular the claim above that Example 21.1.9 gives a datum is the book's computation, not a Lean proof.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

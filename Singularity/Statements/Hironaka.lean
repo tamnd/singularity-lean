@@ -45,6 +45,11 @@ The book also says that in each form the morphism can be taken to be a composite
 * [BM97] E. Bierstone and P. Milman, *Canonical desingularization in characteristic zero by blowing up the maximum strata of a local invariant*, Invent. Math. 128 (1997).
 * [Kol07] J. Kollár, *Lectures on resolution of singularities*, Ann. of Math. Stud. 166, 2007.
 * [Wlo05] J. Włodarczyk, *Simple Hironaka resolution in characteristic zero*, J. Amer. Math. Soc. 18 (2005).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory
