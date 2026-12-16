@@ -17,6 +17,11 @@ A field `k` of characteristic `p > 0` is F-finite if `k` is a finite dimensional
 ## Main results
 
 * `isFFiniteField_of_perfectRing`: a perfect field is F-finite.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

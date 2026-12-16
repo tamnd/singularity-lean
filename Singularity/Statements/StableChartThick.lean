@@ -61,6 +61,11 @@ The proposal leaves some points open. Where it does, the reading closest to `Cha
 ## Warnings
 
 Over a perfect `k` the restated form and `StableChartPerfectInDim` are not known to imply each other: p-basis charts are then the monomial charts, but `K(a)^♯_k` is larger than `K(a)^h` and `(R[a])^♯` is larger than `Hens(R[a])`. So `StableChartFFiniteInDim.perfect` has no analogue here.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

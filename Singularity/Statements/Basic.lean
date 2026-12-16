@@ -18,6 +18,11 @@ import Mathlib.Topology.KrullDimension
 This file has the definitions that the main statements use: the regular locus of a scheme, a regular scheme, a resolution of singularities and a variety over a field. The text is in spec 06.1 of the project.
 
 Where Mathlib has a notion, this file uses it. `IsRegularLocalRing` is the class of Mathlib (Stacks tag 00KU): a Noetherian local ring whose maximal ideal has `dim R` generators.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory
