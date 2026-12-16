@@ -135,6 +135,7 @@ import Singularity.Frames.ClassChartRegular
 import Singularity.Frames.ClassChartRing
 import Singularity.Frames.ClassChartStalk
 import Singularity.Frames.WallIntegral
+import Singularity.Frames.AwayOfField
 import Singularity.Frames.ClosureFrame
 import Singularity.Frames.StableClosedSubset
 import Singularity.Frames.LocalBox
