@@ -22,6 +22,11 @@ For the direct implication the book turns each discrete valuation `v` of the fun
 * `Singularity.BethPoint.ofValuation`: the point of `X^beth` of a discrete valuation that dominates a local ring.
 * `Singularity.IsPair.isIntegralOverIdeal_of_idealNorm_eq`: Proposition 7.6.6, `I` and `J` have the same integral closure.
 * `Singularity.IsPair.exists_iso_of_idealNorm_eq`: Proposition 7.6.6, the normalized blowups along `I` and `J` are isomorphic over `X`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

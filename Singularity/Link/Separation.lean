@@ -19,6 +19,11 @@ This file proves Theorem 7.3.7 of Volume 10: two points of the normalized link `
 * `Singularity.BethPoint.t2Space`, `Singularity.LinkPoint.t2Space`: Theorem 7.4.1, the Hausdorff half. The topology of `X^beth` is induced by the norms of ideal sheaves, which separate points, and the link is a subspace.
 
 The book states the theorem for a separated scheme of finite type over a field. The proof only uses that `X` is locally Noetherian: then the ideal sheaves are coherent, every point of a scheme has a unique generic point of its closure, and a section over an affine open set extends to an ideal sheaf.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology

@@ -38,6 +38,11 @@ A point `w` of `X^beth` (`Singularity.BethPoint`) is a centre `x` and a multipli
 ## The choices
 
 The book defines `X^beth` by the morphisms `Spec κ(ξ_w)° ⟶ X`. The Lean structure records the centre and the seminorm on the local ring, which is the form of Proposition 7.1.5(4). This file goes back from the Lean form to morphisms, which is the direction that the valuative criterion needs. The field `κ(ξ_w)` is built from the local ring at the centre, not from the residue field of the scheme at `ξ_w`, which is the same field.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

@@ -24,6 +24,11 @@ morphism `Spec 𝒪_{X,x} ⟶ X` (`AlgebraicGeometry.SpecToEquivOfLocalRing`). T
 `𝒪_{X,x} → κ(ξ_w)`, and then the conditions say that `ψ` is local.
 
 With Proposition 7.1.5(2) this describes the centre `red_X(w)` (`Singularity.AnPoint.red_eq_iff`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

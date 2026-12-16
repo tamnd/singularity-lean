@@ -30,6 +30,11 @@ The homeomorphism is a continuous bijection from a compact space to a Hausdorff 
 * `Singularity.IsPair`, `Singularity.IsModel`: Definition 7.3.1, pairs and models.
 * `Singularity.IsModel.comap_bijective`, `Singularity.IsModel.comapHomeomorph`: Theorem 7.3.5(3) for a model of a pair.
 * `Singularity.LinkPoint.isOpen_setOf_liesOver_centre_mem`, `Singularity.LinkPoint.isClosed_setOf_liesOver_centre_mem`: Proposition 7.3.8 for models, the tube of a closed set of `Y` is open and the tube of an open set is closed.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

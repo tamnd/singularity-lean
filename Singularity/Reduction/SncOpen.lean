@@ -27,6 +27,11 @@ The open immersion of `U` is an isomorphism on stalks, so `D` restricts to an sn
 * `Singularity.isSncDivisor_comap_ι`: an ideal sheaf that is snc at every point of `U` restricts to an snc divisor on `U`.
 * `Singularity.exists_isOpen_isRegularScheme_subscheme`: Lemma 8.1.2(1), the irreducible components of `D ∩ U` are regular.
 * `Singularity.exists_isOpen_isSncDivisor_of_eq_span_prod`: Lemma 8.1.2(1) as in the book, with one open set `U` for the given `z_i`: `I_D|_U = (z_1 ⋯ z_r) 𝒪_U`, the `z_i` that vanish at a point of `U` are part of a regular system of parameters there, `D` is snc on `U` and the irreducible components of `D ∩ U` are regular.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing Ideal TopologicalSpace

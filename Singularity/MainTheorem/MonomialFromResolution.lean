@@ -41,6 +41,11 @@ system of parameters. The book's Step 3, the centre of `V` on `X₂` and its loc
 
 The book takes for `Ψ` the elements `f_1, ..., f_r` of `K` with multiplicatively independent
 values, and `g = f_1 ⋯ f_r`; the step to a monomial chart in `Ω` is Steps 4 and 5.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

@@ -17,6 +17,11 @@ This file proves Lemma 7.4.2(1) of Volume 10 and the part of Proposition 7.1.5 t
 * `Singularity.isCompact_range_coe_boundedSeminorm`: Lemma 7.4.2(1). The multiplicative seminorms on a ring `A` bounded by `1`, as functions `A → ℝ`, form a compact set for the product topology. It is closed by `Singularity.isClosed_range_coe_boundedSeminorm`, since the conditions on a function are closed (`Singularity.mem_range_coe_boundedSeminorm_iff`).
 * `Singularity.centreIdeal`: the centre `{f | v f < 1}` of a seminorm `v` bounded by `1`, a prime ideal (Definition 7.1.1(3)).
 * `Singularity.extendAtCentre`: a seminorm `v` bounded by `1` extends to the localization `A_p` at its centre `p` by `v(a / s) = v(a)`. The extension is bounded by `1` and smaller than `1` on the non-units, so it is a point of `X^beth` with centre `p` (Proposition 7.1.5(4)).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalization

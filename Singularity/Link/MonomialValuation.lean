@@ -57,6 +57,11 @@ The weights may vanish, as in the book; `α ≠ 0` is not needed. The book state
 is in `Singularity/Link/MonomialLocalExpansion.lean`. Part (3) is in
 `Singularity/Link/MonomialValueGroup.lean`, and part (4) in
 `Singularity/Link/MonomialResidueField.lean`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing MvPowerSeries

@@ -38,6 +38,11 @@ is `Singularity.AnPoint.bethEquiv` in `Singularity.Link.CentreBijection`. Part (
 `U^an`, with `U^an` identified with the points of `X^an` over `U`, is
 `Singularity.AnPoint.isBeth_iff_red_mem` and `Singularity.AnPoint.red_map` in
 `Singularity.Link.CentreOpen`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing

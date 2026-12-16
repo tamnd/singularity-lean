@@ -13,6 +13,11 @@ This file proves the first step of Step 4 of the proof of Corollary 22.2.5 of Vo
 
 * `Singularity.exists_valuationSubring_lift`: if `p : Y ⟶ X` is universally closed and an isomorphism over an open set `U`, then a morphism `Spec V ⟶ X` from a valuation ring `V` of a field `K` lifts to `Y` when `Spec K ⟶ Spec V ⟶ X` lands in `U`.
 * `Singularity.exists_valuationSubring_lift_spec`: the case `X = Spec A`, for a valuation ring `V ⊇ A` of the fraction field of `A`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

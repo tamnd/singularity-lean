@@ -30,6 +30,11 @@ A closed nowhere dense subset `E` of `X` is a closed set `E : TopologicalSpace.C
 The corollaries carry the hypotheses of `resolution_charP`, the hypotheses `MainInputsOver p n k` of the book, and no other: the results A.3.2, A.3.3 ([Kat94, (10.3)]) and A.3.4 that the book cites for Theorem 12.3.1 are proved in characteristic `p` (`katoChartNear`, `katoLogRefinement_of_field`, `toricResolutionOfLogRegularCharP`). As there, `k` is F-finite of characteristic `p`.
 
 Corollary 22.2.3 says that in each of the conclusions of Theorem 22.1.1 and Corollaries 22.2.1 and 22.2.2 the scheme `W` is smooth over `k` and every irreducible component of the snc divisor is smooth over `k`. In each of them `W` is regular and proper over a variety, and the divisor has simple normal crossings, and this is all the proof of the book uses. So `resolution_of_perfect_charP` states the conclusions of Theorem 22.1.1, from which Corollaries 22.2.1 and 22.2.2 follow, together with smoothness for every regular `W` proper over a variety over `k` and every snc divisor on it. This form implies the book's. The regularity of the components is Lemma 8.1.2(1) (`isRegularScheme_subscheme_of_isSncDivisor`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

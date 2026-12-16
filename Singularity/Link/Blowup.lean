@@ -35,6 +35,11 @@ The older forms of part (1) do not ask `(X, π)` to be a pair. For the blowup th
 * `Singularity.IsPair.link_of_isBlowup`, `Singularity.IsPair.link_of_isNormalizedBlowup`: Theorem 7.6.3 for a pair.
 * `Singularity.IsBlowup.isHomeomorph_comap`: Theorem 7.6.3(1) for the blowup, without the pair hypotheses.
 * `Singularity.IsNormalizedBlowup.isHomeomorph_comap`: Theorem 7.6.3(1) for the normalized blowup of an integral scheme with integrally closed local rings.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology

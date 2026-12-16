@@ -19,6 +19,11 @@ This file proves the second part of Step 4 of the proof of Corollary 22.2.5 of V
 * `Singularity.eq_genericPoint_of_lift`: `l` maps the generic point of `Spec V` to the generic point of `W`.
 * `Singularity.sectionVal_injective`: the pull back of sections along `l` is injective on an affine open set that contains `w`.
 * `Singularity.exists_stalk_equiv_centerLocalRing`: the affine model `B`, the image of `sectionVal` on `U'`, and the isomorphism of the stalk at `w` with the local ring of `B` at the center of `V`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

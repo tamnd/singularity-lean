@@ -25,6 +25,11 @@ and it is ultrametric when `|·|` is.
 * `Singularity.existsUnique_absoluteValue_of_ker_eq`: the extension to such a field `K`, unique.
 * `Singularity.existsUnique_absoluteValue_residueField`: Proposition 7.1.3(1), the extension to
   `κ(𝔭)`, ultrametric when the seminorm is.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity
