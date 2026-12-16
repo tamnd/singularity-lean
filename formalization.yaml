@@ -130592,6 +130592,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the tensor spectrum is compact. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isConnected_iInter_of_directed
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), in a Hausdorff space a directed intersection of compact connected sets is connected. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isConnected_of_image_of_fibres
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a compact set with connected image under a continuous map to a Hausdorff space and preconnected fibres over the image is connected. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Spectrum.exists_eq_one_tmul
       kind: theorem
       status: proved
