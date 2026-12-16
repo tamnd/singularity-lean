@@ -242,12 +242,7 @@ theorem extendsIsometries_of_isSmallSet (p : ℕ) [Fact p.Prime] [CharP P p]
     ExtendsIsometries k w N := by
   intro M x hMN hk hx hxk
   let M' : IntermediateField k P := M.toIntermediateField hk
-  let e : M' →+* M :=
-    { toFun := fun z => ⟨z.1, z.2⟩
-      map_one' := rfl
-      map_mul' := fun _ _ => rfl
-      map_zero' := rfl
-      map_add' := fun _ _ => rfl }
+  let e : M' →+* M := (M'.val : M' →+* P).codRestrict M fun z => z.2
   let σ : M' →ₐ[k] P :=
     { x.comp e with
       commutes' := fun c => hxk c (hk c) }
