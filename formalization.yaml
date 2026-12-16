@@ -134124,3 +134124,39 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U7 core I2: the base of a push and a generic twist zero, Singularity/Charts/Proof/PushSolve.lean). On a push, over the algebraically closed model in characteristic p, the twist system of each family t has a zero (s, tau) with |s_i| at most 1/r and |P^g(s)| equal to the Gauss norm of radius 1/r for every polynomial P over K(a), where g is the flow of t: s^(p^D) = M tau^(p^D) + delta with M over K(a) makes s Gauss over K(a), and the flow maps K(a) into its henselization, whose elements are limits from K(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.chartPt_ext
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I3: the inclusion point of a tower, Singularity/Charts/Proof/TowerBasePoint.lean). Two points of the product chart of a regular local chart C of L and a that agree on the ring of C in L and at each a_j are equal, since the model of C lies in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.extendToHensel_val
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I3: the inclusion point of a tower, Singularity/Charts/Proof/TowerBasePoint.lean). The extension to H(C, a) of the inclusion of the product chart of a regular local chart C is the inclusion of H(C, a): an extension forces |a_i| at most 1, so the inclusion is a local contraction, and otherwise the chosen extension is the inclusion by definition. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.extendToHensel_comp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I3: the inclusion point of a tower, Singularity/Charts/Proof/TowerBasePoint.lean). If a point pi of the product chart extends to a local contraction of H(C, a), then for an isometry j of Omega the extension of j after pi is j after the extension of pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsCentredPt.comp_isometry
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I3: the inclusion point of a tower, Singularity/Charts/Proof/TowerBasePoint.lean). An isometry j of Omega keeps a point centred: if pi is centred for x, so is j after pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.basePt
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I3: the inclusion point of a tower, Singularity/Charts/Proof/TowerBasePoint.lean). The base point of a tower record: the inclusion of the ring of the product chart of C2 and a, restricted to the product chart of C1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.basePt_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I3: the inclusion point of a tower, Singularity/Charts/Proof/TowerBasePoint.lean). The base point sends f to f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.basePt_mem_lev
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I3: the inclusion point of a tower, Singularity/Charts/Proof/TowerBasePoint.lean). The base point lies in the sixth level, by lev_six at the inclusion, which is centred. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.mφ_basePt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I3: the inclusion point of a tower, Singularity/Charts/Proof/TowerBasePoint.lean). The family move mphi t b at the base point sends f to the flow of the family t in the direction b, by mphi_pull at the inclusion and the extension of the inclusion. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.psi_basePt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I3: the inclusion point of a tower, Singularity/Charts/Proof/TowerBasePoint.lean). A zero (s, s') of the twist system of the family t gives the pushed twist relation Psi t at the base point, by psi_def at the inclusion with the identity in place of the extension. Axioms: propext, Classical.choice, Quot.sound.'
