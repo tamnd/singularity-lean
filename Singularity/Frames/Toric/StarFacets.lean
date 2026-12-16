@@ -27,6 +27,11 @@ The book also takes `n_G` integral. Here `n` is any real form in `σ^∨` that c
 * `Toric.exists_isFacet_of_isFace`: a face `τ` of a rational polyhedral cone and a point `x` of the cone outside `τ` give a facet that contains `τ` and not `x`.
 * `Toric.setOf_starSubdivision_le_of_mem_eq_facets`: the cones of `F^*(v)` inside `σ ∋ v` are the faces of the cones `⟨G, v⟩` for the facets `G ∌ v` of `σ`.
 * `Toric.starHeight_eq_div_of_isFace`: on `⟨τ, v⟩`, for `τ = σ ∩ n^⊥`, `φ_v = n / n(v)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

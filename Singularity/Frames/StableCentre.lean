@@ -26,6 +26,11 @@ Let `g` generate the boundary `π` at `f y` and let `θ_i` be a flow of `A`, int
 * `Singularity.LinkFrame.IsIntegralFlow.exists_map_rescale_flow_eq_mul`: the rescaled flow of a germ `x` with `G ∈ √(x)` is `x V` with `V(0) = 1`.
 * `Singularity.LinkFrame.IsTorusExpansion.blowupFieldEquiv_coeff_axis_mem`: the axes of the torus keep `𝒪_{Y,y}`.
 * `Singularity.LinkFrame.IsTorusExpansion.exists_map_axis_eq_mul`: an axis of the torus sends a germ `x` with `π 𝒪_{Y,y} ⊆ √(x)` to `x V` with `V(0) = 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

@@ -54,4 +54,9 @@ This folder proves the combinatorial theorems of toric resolution, Sections 6.4 
   gives a regular integral support function.
 * `ConeComplex.exists_regular_subdivision`, `ConeComplex.hasRegularExponents`: a complex of toric monoids has a projective subdivision by regular fans, hence compatible exponents with regular normal fans.
 * `ConeComplex.exists_regularExponents_principal`, `Toric.isRegular_monoidDual_of_addEquiv`: the exponents can be taken principal on the cells all of whose faces have regular cones, and a toric monoid isomorphic to `ℕ^m` has a regular dual cone.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/

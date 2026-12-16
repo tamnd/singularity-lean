@@ -33,6 +33,11 @@ compatible support function `φ` (`ConeComplex.Subdivision`).
   gives a regular integral support function.
 * `ConeComplex.Subdivision.exists_regularSupport`: the same, where the form of a cell `t` whose
   cone `σ_t` is a cone of `Σ_t` is the minimum of the forms of `t` on `σ_t`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

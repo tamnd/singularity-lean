@@ -40,6 +40,11 @@ monoid ideal `I_t = {m ∈ M_t : m ≥ φ_t on σ_t}`.
   a complex gives compatible exponents with regular normal fans.
 * `ConeComplex.exists_regularExponents_of_support`: the same, where the monoid ideal of a cell on
   whose cone one form of the support function is the minimum is principal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

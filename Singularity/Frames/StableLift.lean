@@ -29,6 +29,11 @@ The fraction field condition is needed: the coefficients of `θ(e)` may have unb
 ## The proof of the lift
 
 On the chart, the coefficients of `θ(z_i)` of positive degree are integral over `(z_i) S = (z_j)`, so they lie in `z_j S` because `S` is normal (`Algebra.integralClosurePow_span_singleton`). So `θ(z_i) = z_j Y_i` with `Y_i ∈ S⟦T⟧` and `Y_i(0) = w_i`. In particular `Y_j(0) = 1`, so `Y_j` is a unit, and `θ(w_i) = Y_i / Y_j ∈ S⟦T⟧`. So `θ(R[w_i]) ⊆ S⟦T⟧`, and the integral closure lemma and the unit step give `θ(S) ⊆ S⟦T⟧`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing PowerSeries

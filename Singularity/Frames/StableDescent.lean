@@ -29,6 +29,11 @@ Let `ρ` be a normalized blowup along a stable ideal `s`, and `J` an invariant i
 * `Singularity.IsNormalizedBlowup.functionFieldEquiv`: the function fields of a normalized blowup and of its target are isomorphic, compatibly with the local rings.
 * `Singularity.liftSeries`, `Singularity.liftSeries_apply`, `Singularity.constantCoeff_liftSeries`: the transport of a ring map into power series.
 * `Singularity.LinkFrame.isStable_of_lift`: stability of an ideal of a link frame from integral closure memberships on a normalized blowup along a stable ideal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

@@ -20,6 +20,11 @@ For `I = (s 𝒪_Z)^d J` the push-forward is the ideal `compositeIdeal ρ s J d`
 * `Singularity.mem_ideal_map_of_forall_stalkMap`: membership in the push-forward along a quasi-compact morphism is tested at the stalks.
 * `Singularity.LinkFrame.IsTorusExpansion.isInvariant_map`: the push-forward of an ideal sheaf preserved by the lifts of the axes is invariant.
 * `Singularity.LinkFrame.IsTorusExpansion.isInvariant_compositeIdeal`, `Singularity.LinkFrame.IsTorusExpansion.isInvariant_mul_compositeIdeal`: the ideals `compositeIdeal ρ s J d` and `s · compositeIdeal ρ s J d` are invariant.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

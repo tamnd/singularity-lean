@@ -22,6 +22,11 @@ Let `v ∉ S`, `T = S ∪ {v}`, `q : X_T ⟶ X_S` the map of cube frames, and wr
 
 * `Singularity.LinkFrame.cubeSliceGluing_of_chainConditions`: `CubeSliceGluing` for a link frame with the chain conditions.
 * `Singularity.LinkFrame.frameSystemOf_sliceGluing_of_chainConditions`: P2 for `frameSystemOf`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

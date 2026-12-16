@@ -28,6 +28,11 @@ A link frame `A = (X, π, c)` has an underlying graded pair (`LinkFrame.toGraded
 * `Singularity.TVariety.isWeightFamily`: the `K_ℓ` of a `T`-variety form a weight family, so the results of `Singularity.Frames.GradedPair` for weight families apply to them.
 * `Singularity.LinkFrame.boundary_ne_bot`: the boundary of a link frame is not zero.
 * `Singularity.LinkFrame.n_toGradedPair` and `Singularity.LinkFrame.j_toGradedPair`: `n` and `j` of the graded pair of a link frame are `n(A)` and `j(A)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

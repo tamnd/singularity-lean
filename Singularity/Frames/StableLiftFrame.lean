@@ -19,6 +19,11 @@ Let `θ = θ_i` be a flow of `A` with radius `e^(-N)` and integral after scaling
 * `LinkFrame.IsIntegralFlow.flow_lift`: let `ρ : Z ⟶ X` be a normalized blowup along a stable ideal `s` and `z ∈ Z` over `x` with `π_x = (g)`. A ring map `θ^Z : K(Z) → K(Z)⟦T⟧` that extends `θ` along a map `K(X) → K(Z)` compatible with the stalks, with constant term the identity, sends every germ `F` at `z` to a series whose rescaling `∑ g^(N m) θ^Z_m(F) T^m` has coefficients in `𝒪_{Z,z}`.
 * `LinkFrame.ChainConditions.flow_lift`: the same for each flow of a frame with the chain conditions, with the level `N` of the integrality field.
 * `LinkFrame.IsIntegralFlow.normLE_coeff_lift` (C2), `LinkFrame.IsIntegralFlow.normLE_coeff_lift_boundary` (C3) and `LinkFrame.IsIntegralFlow.normLE_coeff_lift_of_isIntegralOverIdeal` (stability): the norm forms on the link of `Z` for the boundary `π 𝒪_Z`, at the radius `e^(-N)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

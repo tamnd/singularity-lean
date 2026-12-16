@@ -26,6 +26,11 @@ Passing to `F^*(v)` removes `τ`. The new cones are `⟨τ', v⟩` for a face `�
 * `IsStarSequence.exists_isRegularFan_of_isFan`: a fan has a star sequence ending in a regular fan.
 * `regularSubdivisionExists`: Theorem 6.5.3(3).
 * `toric_resolution`: the combinatorial part of Theorem 24.3.1 of Volume 10. Every fan `F` has a regular fan that subdivides `F`, is projective over `F` and contains every regular cone of `F`. The rest of Theorem 24.3.1, on the toric varieties of the two fans, is not formalized: Mathlib has no toric varieties.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

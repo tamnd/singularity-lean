@@ -33,6 +33,11 @@ The cone of a cell is `σ_t = M_t^∨ ⊆ ℝ^{r_t}` (`ConeComplex.cone`). The g
 * `ConeComplex.HasRegularSupport`: a regular subdivision of the complex given by an integral support function, the step between the subdivision and the exponents.
 * `ConeComplex.incl`, `ConeComplex.isFace_map_incl`: the face map on cones.
 * `ConeComplex.exists_eq_map_incl`, `ConeComplex.le_of_map_incl_le`: the faces of `σ_t` are the images of the cones of the cells under `t`, ordered like the cells.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

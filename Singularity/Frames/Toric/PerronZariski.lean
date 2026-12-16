@@ -32,6 +32,11 @@ Finally `ℤ^m ≅ R × ker ℓ` by a section of `ℓ : ℤ^m → R`, which exis
 
 * `PerronZariski.core`: the case of an injective `L` on `ℤ^n`.
 * `perronZariskiBases`: Theorem 6.5.5.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Matrix

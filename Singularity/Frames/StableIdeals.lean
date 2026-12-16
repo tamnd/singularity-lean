@@ -25,6 +25,11 @@ The sections of `J + J'` and `JJ'` on a torus stable affine open set are the sum
 * `LinkFrame.IsStable.sup`, `LinkFrame.IsStable.mul`, `LinkFrame.IsStable.pow`: Proposition 11.1.5(3).
 
 Proposition 11.1.5(1), that a stable ideal is admissible for `(X, π)`, is the condition `π ⊆ √J` in the definition of a stable ideal (`LinkFrame.IsStable`): the library states the results of Chapter 9 for every ideal sheaf, so there is nothing more to prove.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

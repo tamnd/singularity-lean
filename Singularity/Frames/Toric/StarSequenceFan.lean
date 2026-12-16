@@ -19,6 +19,11 @@ The proof for simplicial fans (`IsStarSequence.simplicial`, `RegularSubdivisionE
 
 * `Toric.isProjectiveOver_self_of_isFan`: a fan is projective over itself.
 * `IsStarSequence.fan`: the fans of a star sequence of a fan.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

@@ -55,6 +55,11 @@ For part 4, the valuations of `w^T` and `w` agree on homogeneous sections, and s
 * `LinkFrame.idealNorm_torusPoint`: Lemma 8.4.4(2), `|J|_{w^T} = |J|_w` for invariant `J`.
 * `LinkFrame.isValuative_torusLink`, `LinkFrame.torusLink_mem_levelFibre`: Lemma 8.4.4(3).
 * `LinkFrame.torusValuation_of_mem`, `LinkFrame.torusValuation_sum`, `LinkFrame.torusValuation_gauss`: Lemma 8.4.4(4), the valuation of `w^T` on `K` agrees with that of `w` on each `K_ℓ`, is `max_i |g_i|_w` at `Σ_i g_i` with `g_i ∈ K_{ℓ_i}`, and is the Gauss norm `max_e |c_e|_w |t|_w^e` at `Σ_e c_e t^e`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry DirectSum

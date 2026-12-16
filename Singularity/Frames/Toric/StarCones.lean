@@ -26,6 +26,11 @@ The book states the case `v ∈ σ` with the facets of `σ`: the cones are the f
 * `Toric.setOf_starSubdivision_le_of_notMem`: the cones of `F^*(v)` inside a cone `σ ∌ v`.
 * `Toric.setOf_starSubdivision_le_of_mem`: the cones of `F^*(v)` inside a cone `σ ∋ v`.
 * `Toric.exists_starHeight_eq_dotProduct`: `φ_v` is linear on `⟨τ, v⟩`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

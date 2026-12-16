@@ -21,6 +21,11 @@ Write `x` for `v` as a real vector. The support function is the height `φ(u)`, 
 
 * `Toric.starHeight`: the support function of the star subdivision.
 * `StarSubdivisionProjective.simplicial`: Theorem 6.5.3(1) for simplicial fans.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

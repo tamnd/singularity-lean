@@ -21,6 +21,11 @@ A graded ideal `I` of the sections on `V` with a section that is a unit at a poi
 * `Singularity.sectionsToFunctionField_map_homOfLE`: restricting a section does not change its image in the function field.
 * `LinkFrame.isGradedBy_basicOpen`: the basic open set of a homogeneous section on a graded affine open set has graded sections.
 * `LinkFrame.exists_homogeneous_mem_basicOpen`: a graded ideal with a section that is a unit at `y` has a homogeneous one.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

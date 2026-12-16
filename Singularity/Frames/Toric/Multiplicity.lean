@@ -23,6 +23,11 @@ If `⟨s⟩` is regular, then `s` is part of a basis `b` of `ℤ^r` by uniquenes
 * `Toric.eq_sum_crd`: the coordinates of a point in the span of linearly independent integer vectors.
 * `Toric.latticePoints_finite`: there are finitely many lattice points in the half-open parallelepiped.
 * `Toric.isRegular_cone_iff`: the cone on primitive linearly independent vectors is regular exactly when the parallelepiped has no lattice point but `0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

@@ -26,6 +26,11 @@ The largest `λ` exists because `{λ ≥ 0 : u - λ x ∈ σ}` is closed and bou
 * `Toric.exists_greatest_of_pointed`: the largest `λ ≥ 0` with `u - λ x` in a cone that contains no line.
 * `Toric.faceOf`: the face `σ ∩ m^⊥` of a cone.
 * `starSubdivisionIsFan`: Theorem 6.4.5(1).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

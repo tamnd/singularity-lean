@@ -25,6 +25,11 @@ So the star subdivisions of the fan case can be done at `c` (`ConeComplex.Subdiv
 * `ConeComplex.Subdivision.exists_isRegularFan_at`: a projective subdivision can be refined to one with `Σ_c` regular, keeping `Σ_t` for `t` not above `c`, when all `Σ_w` with `w < c` are regular.
 * `ConeComplex.exists_regular_subdivision`: a complex of toric monoids has a projective subdivision by regular fans.
 * `ConeComplex.hasRegularSupport`, `ConeComplex.hasRegularExponents`: so it has a regular integral support function (`ConeComplex.Subdivision.hasRegularSupport`), and compatible exponents with regular normal fans (`ConeComplex.HasRegularSupport.hasRegularExponents`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

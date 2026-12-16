@@ -21,6 +21,11 @@ The snc property of the boundary moves along a morphism at each point where the 
 ## Main results
 
 * `Singularity.isSncPointOf_comap_iff`: at a point where the stalk map is bijective, the inverse image of `π` has an snc point exactly when `π` has one at the image.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory
