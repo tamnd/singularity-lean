@@ -20,6 +20,11 @@ The constant term is `a`. Fix `m ≥ 1`.
 
 * If `z` is off the boundary, `a` is a unit, and `a^(N m) θ_{i,m}(a)` lies in `𝒪_{X,z}` by integrality of level `N` (`LinkFrame.IsIntegralFlow`).
 * If `z` is on the boundary and `a ≠ 0`, condition (C3) of the frame gives `|θ_{i,m}(a)|_w ≤ |π|_w / Λ_i^m = e^(N m - 1)` at every point `w` of the link centred at `z`, since `Λ_i = e^(-N)`. With `|a|_w = e^(-1)`, the quotient `θ_{i,m}(a) / a` has `|θ_{i,m}(a) / a|_w ≤ e^(N m)`. Since `𝒪_{X,z}` is normal, `a^(N m) θ_{i,m}(a) / a` lies in `𝒪_{X,z}` (`Singularity.BethPoint.exists_algebraMap_eq_mul_pow_of_normLE`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

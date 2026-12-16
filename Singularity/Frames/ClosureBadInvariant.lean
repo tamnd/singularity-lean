@@ -16,6 +16,11 @@ The stalk of `b` is radical, so it is enough to show that each minimal prime `q`
 
 * `Singularity.LinkFrame.isFlowInvariant_stalkIdeal_closureBadIdeal`: a flow on `𝒪_{X,x}` that moves the boundary into its radical and keeps the stalk of the ideal of the closure of `ξ` keeps the stalk of the bad ideal.
 * `Singularity.LinkFrame.coeffsIn_stalkIdeal_closureBadIdeal`: the same for a map `K(X) → K(X)⟦T⟧` that keeps the local ring, the boundary and the ideal of the closure at `x`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing PowerSeries

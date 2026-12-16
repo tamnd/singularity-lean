@@ -20,6 +20,11 @@ Let `X` be a variety over a field `k`, possibly reducible, with irreducible comp
 * `Singularity.isNormalization_sigmaDesc`: the disjoint union of normalizations of the irreducible components of a reduced Noetherian scheme is a normalization.
 * `Singularity.exists_isNormalization_sigmaDesc`: a variety has a normalization, the disjoint union of normalizations of its irreducible components.
 * `Singularity.IsNormalization.componentVariety`: a normalization of an irreducible component is a variety of no larger dimension, on which a boundary with empty interior has nowhere dense inverse image.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Topology TopologicalSpace

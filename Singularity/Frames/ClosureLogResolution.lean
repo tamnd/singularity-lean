@@ -32,6 +32,11 @@ The normalized blowup `Y` carries the frame `A₂` of `LinkFrame.blowupFrame`, w
 * `LinkFrame.IsStableLogResolution.mem_localOpen_iff`: a point lies in `V` if and only if `π^M 𝒪_Y ≤ b 𝒪_Y` at it.
 * `LinkFrame.IsStableLogResolution.mem_localOpen_of_notMem`: the points over the complement of the support of `b` lie in `V`.
 * `LinkFrame.IsStableLogResolution.chainConditions_localFrame`, `fixesBoundaryPow_localFrame`, `n_localFrame` and `j_localFrame`: the frame `A_V` keeps the class, the fixed powers of the boundary, `n` and `j`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology

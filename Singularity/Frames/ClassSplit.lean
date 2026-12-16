@@ -43,6 +43,11 @@ the chart for `π` needs, and their weights are what (W0) needs.
   lie in `H_{y'}`.
 * `Singularity.WallQuotient.HomChart.exists_classZero_split`: the class zero split of the chart
   of `D'_{y'}`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

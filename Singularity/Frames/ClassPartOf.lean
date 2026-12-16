@@ -31,6 +31,11 @@ At a point `x` of `X`, the stalk of `classPartOf_j(J)` is `∑_{n ≡ j} (J_n)_{
 * `Singularity.stalkIdeal_comap_classPartOf_of_eq_span`: at a point where `c` pulls back to `(t)`, the twisted class part pulls back to the untwisted one.
 * `Singularity.LinkFrame.CubeFrame.Restricts.isInvariant_classPartOf`: the twisted class parts of an invariant ideal are invariant.
 * `Singularity.LinkFrame.CubeFrame.Restricts.support_classPartOf_subset`: they have their support in the boundary.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

@@ -29,6 +29,11 @@ the free parameters.
   that generates the maximal ideal together with the monomials.
 * `Singularity.WallQuotient.exists_homChart`: a log chart of `D_y` with homogeneous monomials is
   a homogeneous chart with free parameters taken among given homogeneous fractions.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial IsLocalRing

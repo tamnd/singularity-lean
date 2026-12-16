@@ -26,6 +26,11 @@ The colons `K k = (Q k 𝒪_Z : 𝔞^(k N) 𝒪_Z)` increase with `k`, since `Q 
 
 * `Singularity.LinkFrame.IsStable.classChain`: the class chain of stable ideals is stable.
 * `Singularity.exists_pullbackIdealAt_classChain_eq`: one step `k₀` at which the chain pulls back to `w^(k₀ N) I` at every point `z` as above.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

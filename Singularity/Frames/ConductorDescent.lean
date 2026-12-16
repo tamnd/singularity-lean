@@ -21,6 +21,11 @@ The key point is that the image of `𝔞` is already an ideal of `S`, and this p
 * `Singularity.OneBlowup.coe_pow_of_le_map_conductor`: `𝔟 ^ m` is the image of `𝔞 ^ m` for `m ≥ 1`.
 * `Singularity.OneBlowup.comap_pow_of_le_map_conductor`: `𝔟 ^ m ∩ R = 𝔞 ^ m` for `m ≥ 1` when `R → S` is injective.
 * `Singularity.OneBlowup.image_comap_zeroLocus`: for `S` integral over `R`, the image of `V(𝔟)` in `Spec R` is `V(𝔟 ∩ R)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.OneBlowup

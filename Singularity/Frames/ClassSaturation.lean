@@ -36,6 +36,11 @@ fraction of weight outside `H_y` lies in `J`, then `𝔪 = J + (κ t^d ∈ 𝔪 
 * `Singularity.WallQuotient.goodSubring`: the subring of sums of good homogeneous fractions.
 * `Singularity.WallQuotient.frac_mem_of_mul_eq`: the graded saturation.
 * `Singularity.WallQuotient.maximalIdeal_le_sup`: the maximal ideal at a homogeneous prime.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial IsLocalRing

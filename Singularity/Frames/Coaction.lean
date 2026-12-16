@@ -25,6 +25,11 @@ Part 1 holds because `α^*` is a ring map that fixes `k`: `K_ℓ K_m ⊆ K_{ℓ+
 ## Choices
 
 A link frame records the subgroups `K_ℓ` and not the action, and part 1 and the directness of the sum are fields of the structure (`Singularity.Statements.Frame`). This file proves that these fields hold for the semi-invariants of a coaction. The ring `L` may be any commutative ring with an injective map from `K[Γ]`, not only `Frac(K[Γ])`: the proofs use only that `ι` is injective.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AddMonoidAlgebra

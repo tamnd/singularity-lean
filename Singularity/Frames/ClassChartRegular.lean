@@ -28,6 +28,11 @@ Let `Ch` be a homogeneous chart of `D_y` and `B_j` a chart of a log blowup of `C
 * `Singularity.WallQuotient.HomChart.le_chartRegular`: every graded model of `D_y` lies in `D''`.
 * `Singularity.WallQuotient.HomChart.chartPrime_eq_comap`: the prime `y'` of `D'` is the preimage of
   the prime of `B_j` under `D' ⊆ D'' → B_j`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial IsLocalRing

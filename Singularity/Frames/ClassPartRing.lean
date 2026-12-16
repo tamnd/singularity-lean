@@ -18,6 +18,11 @@ The third gives the upper bound: if `w^m δ` is a monomial of degree `n` in `D_y
 * `exists_pow_mul_of_mem_closure`: if every generator `g` of a subring has `g w^E` in the image of `I^E` for some `E`, then so has every element of the subring.
 * `exists_mem_integralClosurePow_of_isIntegral`: an element integral over a ring whose elements times powers of `w` come from the powers of `I` gives, times `w^m` for every large `m`, an element of the integral closure of `I^m`. It differs from `Algebra.exists_mem_integralClosurePow_of_isIntegral`, which is about the chart `A[L/f]` inside `A_f`: here the ring and the element live in any ring mapping to the fraction field.
 * `WallQuotient.mem_map_classIdeal_of_mul_eq`: in a graded model `D_y`, if `w^m δ` is a monomial of degree `n`, then `δ` lies in the class ideal of class `n - m deg w`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

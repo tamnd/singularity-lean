@@ -18,6 +18,11 @@ The ideal `R'` is the class correction of PR 8d for a normalized blowup `ρ` alo
 ## Main results
 
 * `Singularity.LinkFrame.CubeFrame.Restricts.exists_classCorrection`: a stable `R'` with `(W0)` and goodness for `𝔟 c R'`, and control of `R'` by `𝔟 c` at points of class zero, at every graded point of the cube link with homogeneous charts at the centres.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology

@@ -13,6 +13,11 @@ This file is part of item PC.8 of the route for Statement P on issue #1432. It s
 
 * `Singularity.LinkFrame.SubWitnessMap.scaledExpansion_map`: the scaled expansion of `ι(f)` for the scale `ι(a)` is the scaled expansion of `f`, with coefficients in `S`, mapped by `ι`, with the variables renamed along `eT` and `eC`.
 * `Singularity.LinkFrame.SubWitnessMap.normalizedExpansion_map`: if the inverse of the boundary monomial `n` lies in `S`, the normalized scaled expansion of the images of germs is the image under `ι` of the normalized scaled expansion, with the variables renamed along `eT` and `eC`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

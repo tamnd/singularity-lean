@@ -36,6 +36,11 @@ The proof has two halves.
 * `Singularity.WallQuotient.HomChart.map_classIdeal_eq`: `I^{(j)} D_y` is the span of the chart
   monomials of class `j` mod `e`.
 * `Singularity.WallQuotient.HomChart.map_classProduct_eq`: the same for `𝓘`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial IsLocalRing

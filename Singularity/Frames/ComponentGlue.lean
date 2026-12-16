@@ -19,6 +19,11 @@ The normalization `X̃` of a variety `X` is the disjoint union of the normalizat
 * `Singularity.isInvertibleInverseImage_of_cover`: invertibility of an inverse image is local on the source.
 * `Singularity.IsBlowup.isBlowupOver_comp`: the blowup of an open subscheme is the blowup over that open set.
 * `Singularity.exists_isBlowup_sigma`: blowups of the pieces of a finite disjoint union glue to a blowup of the union.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Topology TopologicalSpace

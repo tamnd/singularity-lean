@@ -23,6 +23,11 @@ The stalk of `I_Y` at a point `y` of `Y` is the prime of `ξ` in `𝒪_{X,y}` (`
 * `Singularity.LinkFrame.isClosed_closureBadSet`: the bad set is closed.
 * `Singularity.LinkFrame.notMem_support_closureBadIdeal`: if `ξ` is not on the boundary, the bad ideal is the unit ideal at `ξ`.
 * `Singularity.LinkFrame.notMem_boundary_of_notMem_support_closureBadIdeal` and `Singularity.LinkFrame.isRegularLocalRing_quotient_of_notMem_support_closureBadIdeal`: at a point of the closure off the support of the bad ideal, the boundary is the unit ideal and the closure is regular.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
