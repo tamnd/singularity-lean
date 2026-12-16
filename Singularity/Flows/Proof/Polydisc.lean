@@ -24,6 +24,7 @@ import Singularity.Flows.Proof.Polydisc.SubringNewton
 import Singularity.Flows.Proof.Polydisc.Subst
 import Singularity.Flows.Proof.Polydisc.SubstAlgHom
 import Singularity.Flows.Proof.Polydisc.SupNorm
+import Singularity.Flows.Proof.Polydisc.SupNormValues
 import Singularity.Flows.Proof.Polydisc.ZeroFinite
 
 /-!
@@ -74,4 +75,7 @@ is associative, by `Polydisc/SubstAlgHom.lean`.
 Formal partial derivatives do not raise the norms of coefficients, so they keep the bounded and
 the restricted series and lower the exponent of the coefficient bounds by one, by
 `Polydisc/PartialDeriv.lean`.
+Over a large valued field the sup norm is the supremum of the norms of the values on the open
+unit polydisc, and units of the restricted series have values of constant norm on the closed unit
+polydisc, by `Polydisc/SupNormValues.lean`.
 -/

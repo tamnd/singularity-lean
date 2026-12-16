@@ -760,6 +760,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, for a restricted series f and b in the closed unit polydisc, the coefficient of X_k in f(X + b) is the value at b of the partial derivative of f in X_k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.exists_norm_eval_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over an ultrametric normed field with infinite residue field, a polynomial with coefficients of norm at most 1, one of them of norm 1, has a value of norm 1 at some point with coordinates of norm at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.supNorm_eq_iSup_norm_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over an ultrametric normed field that is a large valued field for its norm valuation, the sup norm of a bounded series in finitely many variables is the supremum of the norms of its values on the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.eq_zero_of_forall_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over an ultrametric normed field that is a large valued field for its norm valuation, a bounded series in finitely many variables that vanishes on the open unit polydisc is 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.norm_eval_eq_norm_constantCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, a restricted series with a restricted inverse has, at every point of the closed unit polydisc, a value whose norm is the norm of its constant term. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.NormField.exists_retraction_norm_le
       kind: theorem
       status: proved
