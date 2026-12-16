@@ -325,6 +325,7 @@ import Singularity.Charts.Proof.TwistSolve
 import Singularity.Charts.Proof.PushGaussLater
 import Singularity.Charts.Proof.PushFullInputs
 import Singularity.Charts.Proof.PushSolve
+import Singularity.Charts.Proof.TowerBasePoint
 
 /-!
 # The proof of Statement C
@@ -633,4 +634,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PushGaussLater`: the image of a push and its Gauss tuples. On a push, every element of `Q(K)` is a limit from `K(s′ / u)` (`Descent.PushView.IsPushCoreView.field_le_limitClosure`), `u` is Gauss of radius `r` over `Q(K)` (`Descent.PushView.IsPushCoreView.isGaussTuple_u`), `(a, c)` is Gauss of radius `1` over `Q(K)(u)` (`Descent.PushView.IsPushCoreView.isGaussTuple_later_adjoin`), and `Q(K(u)) = Q(K)(u)` (`Descent.PushView.IsPushCoreView.fieldRange_Q`).
 * `Singularity.Charts.Proof.PushFullInputs`: the inputs of the fullness theorem for a push. The top point is admissible (`Descent.PushView.IsPushCoreView.isAdmissiblePoint_top`), `Q` maps the ring of `C₃` into the closed unit ball and its centre into the open one (`Descent.PushView.IsPushCoreView.absVal_Q_le_one`), keeps the absolute value of the monomials of `C₃` (`Descent.PushView.IsPushCoreView.absVal_Q_of_isMonomial`) and has the series shape of `IsPushSeries` (`Descent.PushView.IsPushCoreView.isPushSeries`).
 * `Singularity.Charts.Proof.PushSolve`: the base of a push and a generic twist zero. On the ring of `C₁` the push `Q` is the lift `T₂` at `ν₂ τ`, with `τ = s′ / u` (`Descent.PushView.IsPushCoreView.QK_eq_T₂`), and each twist system has a zero `(s, τ)` with `s` Gauss of radius `1 / r` over the image of `K(a)` under the flow of its family (`Descent.PushView.IsPushCoreView.exists_twistPoly_eq_zero_gauss`).
+* `Singularity.Charts.Proof.TowerBasePoint`: the inclusion point of a tower. Points of a product chart are fixed by the chart ring and `a` (`Tower.chartPt_ext`), the extension to `H(C, a)` of the inclusion is the inclusion (`Tower.extendToHensel_val`) and commutes with isometries (`Tower.extendToHensel_comp`), and the base point `Tower.TowerData.basePt` lies in the sixth level, is moved by the families to their flows (`Tower.TowerData.mφ_basePt`), and carries the twist relation of any zero of a twist system (`Tower.TowerData.psi_basePt`).
 -/
