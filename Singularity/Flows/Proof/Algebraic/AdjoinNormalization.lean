@@ -141,8 +141,8 @@ theorem isIntegral_adjoin_range_of_algHom {R M : Type*} [CommRing R] [CommRing M
 /-- Let `y` and `z` lie in `κ[x]` with `κ[x]` finite over `κ[z]`. If every element of `z` is
 integral over `k₀[y]`, then `κ[x]` is finite over `κ[y]`. -/
 theorem finite_adjoin_range_of_isIntegral {s : ℕ} (y : Fin s → MvPolynomial (Fin m) κ)
-    (z : Set (MvPolynomial (Fin m) κ)) (hz : ∀ w ∈ z, IsIntegral (adjoin k₀ (Set.range y)) w)
-    (hfin : Module.Finite (adjoin κ z) (MvPolynomial (Fin m) κ)) :
+    {z : Set (MvPolynomial (Fin m) κ)} (hfin : Module.Finite (adjoin κ z) (MvPolynomial (Fin m) κ))
+    (hz : ∀ w ∈ z, IsIntegral (adjoin k₀ (Set.range y)) w) :
     Module.Finite (adjoin κ (Set.range y)) (MvPolynomial (Fin m) κ) := by
   -- `z` is integral over `Q = κ[y]`.
   let Q : Subalgebra κ (MvPolynomial (Fin m) κ) := adjoin κ (Set.range y)
@@ -203,7 +203,7 @@ theorem exists_noether_basis_in_adjoin (B : Subalgebra k₀ (MvPolynomial (Fin m
   have hzQ₀ : ∀ w ∈ z, IsIntegral (adjoin k₀ (Set.range y)) w := fun w hw =>
     isIntegral_adjoin_range_of_algHom g hgint y hgy w (subset_adjoin hw)
   have hPQ : Module.Finite (adjoin κ (Set.range y)) (MvPolynomial (Fin m) κ) :=
-    finite_adjoin_range_of_isIntegral y (z : Set _) hzQ₀ hfin
+    finite_adjoin_range_of_isIntegral y hfin hzQ₀
   have hQint : Algebra.IsIntegral (adjoin κ (Set.range y)) (MvPolynomial (Fin m) κ) :=
     .of_finite _ _
   -- Comparing transcendence degrees over `κ` gives `m ≤ s`.
