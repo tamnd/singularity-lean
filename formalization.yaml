@@ -133364,3 +133364,23 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U2a: the push on the base field, Singularity/Charts/Proof/PushBase.lean). For tau Gauss over K of radius 1/r with 0 < r and 1 < rho r, the top lift of a tower record at the inclusion of K and the parameters nu_4 tau is a k-embedding of K on the ring of the third chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.pushFun_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4a). A k-embedding Q of L(u), read as a function on the Hahn field that is zero off L(u), agrees with Q on L(u). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4a). A view of a push over a tower record R over (K, a): a new variable u of radius r, a point s'', new coordinates c, a k-embedding Q of K(u), the pushed families g1 and the pushed letter flow gTheta.'
+    - name: Singularity.Charts.Descent.PushView.IsPush
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4a). The conditions on a view: 0 < r < 1 < rho r with no positive power of r a value of K, (u, s'', c) Gauss over K(a), Q the top lift of R on the third chart and fixing u, the pushed families and letter flow isometric with the fixing and lift conditions, and a smaller corank of Q(K).'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4a). The core conditions on a view: those of IsPush that read only u, r, s'', c and Q.'
+    - name: Singularity.Charts.Descent.PushView.isPushCoreView_withFlows
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4a). Replacing the pushed families and the pushed letter flow of a view does not change its core conditions. Axioms: propext, Classical.choice, Quot.sound.'
