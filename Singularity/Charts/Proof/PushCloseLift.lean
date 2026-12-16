@@ -18,8 +18,8 @@ fixing `a` that is near the inclusion on `K` is near it on `K(a)`, and a Gauss t
 stays Gauss, in evaluated form, over a near image.
 
 The large model, local monomialization of `K`, the Gauss property of `a` over `K` and the bound
-`trdeg K(a) ≤ ℵ₀` are hypotheses here. They are discharged where this file is used: in the
-assembly of the push core and in the construction of the flows of a push.
+`trdeg K(a) ≤ ℵ₀` are hypotheses of the statements here; the later parts of item C-S4 supply
+them.
 
 ## Main statements
 
