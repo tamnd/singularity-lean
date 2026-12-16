@@ -133428,3 +133428,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item C-S4, part S4a). Replacing the pushed families and the pushed letter flow of a view does not change its core conditions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4b). A push of a configuration X: a tower record over (K, a) with families for the flows of X, a view of it, and formal flows of the later field Q(K0)(Q(T), u).'
+    - name: Singularity.Charts.Configuration.HasPushPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4b). The pushed families of a view come from a push point Q2 of the product chart of C2: Q2 is Q on the ring of C2, fixes a, and g1 t after Q on the ring of C1 is Q2, extended to the henselization, after the family FF t (the clause g1_eq).'
+    - name: Singularity.Charts.Configuration.IsPushFamilies
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4b). The conditions on the pushed families and the pushed letter flow of a view: those of PushView.IsPush on them, both allowed, a group law of gTheta over the later field and (a, c), gTheta fixing (a, c), and a push point on C2.'
+    - name: Singularity.Charts.Configuration.isPush_of_core_families
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4b). A view whose core conditions and family conditions hold is a push. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.later
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4b). The later configuration of a push, with K0'' = Q(K0), T'' = (Q(T), u), a'' = (a, c), the later formal flows, the same constant and the pushed Psi, for flows and a model chosen after the push.'
+    - name: Singularity.Charts.Configuration.PushData.IsPush
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4b). The conditions on a push of X: the view is a push, the families realize the flows of X, the pushed flows are allowed, gTheta has a group law and fixes (a, c), a push point on C2, the later formal flows move along Q and fix u, (a, c) is Gauss of radius 1 over Q(K), the later field is full, and the corank of K0 drops.'
