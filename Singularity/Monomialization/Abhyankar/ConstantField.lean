@@ -18,6 +18,11 @@ Let `t ⊆ S` be finite and linearly independent over `F`. A combination of the 
 * `exists_sum_eq_of_mem_span`: a combination of elements of `S` with coefficients in `E ⊇ F` is a combination of elements `t ∋ 1` of `S` independent over `F`.
 * `exists_absVal_eq_of_mem_span` and `exists_absVal_sub_lt_one_of_mem_span`: such a combination has the value of an element of `E`, and the residue of a combination with coefficients in `G`.
 * `mem_of_mem_span_of_trivial`: an element of `E` that is a combination of elements of `S` with coefficients in `H` lies in `H`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

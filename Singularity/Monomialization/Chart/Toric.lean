@@ -28,6 +28,11 @@ Proposition 13.2.2(a), the lattice part of toric refinement: for an injective ho
 ## Choices
 
 The lemmas state the parts of a monomial chart that they use: `|b| ≤ 1` on the models, which every affine model satisfies, non-zero monomial coordinates, and for (b) that the monomial coordinates lie in the rings. Every monomial chart (`IsMonomialChart`) has these properties. "Positive" in (b) means that every entry of `α_i` is at least `1`, as in Proposition 13.2.2(a). The monomial denominators of Definition 13.1.6 are `HasMonomialDenominators`, with `f b ∈ A`. Proposition 13.2.2(a) does not need the rank `r ≥ 1` of the book: for `r = 0` the empty basis will do.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

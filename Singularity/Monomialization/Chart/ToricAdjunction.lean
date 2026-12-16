@@ -23,6 +23,11 @@ Proposition 13.2.3(c) and (d) of Volume 10 of the handbook, Steps 5 and 6 of the
 * `exists_isMonomialChart_adjChart`: Proposition 13.2.3(c), `C'` is a monomial chart of `l(U)`.
 * `isMonomial_adjChart`, `isMonomial_adjMonomial_adjChart`, `hasMonomialDenominators_adjChart`: Proposition 13.2.3(d).
 * `exists_adjChart`: Proposition 13.2.3, with `r ≥ 1` and `h` the monic lift of the minimal polynomial of `ζ̄`, with a finite set `S` of exponents `a` with `|(U, x)^a| < 1` made positive in the new coordinates.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

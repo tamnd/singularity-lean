@@ -18,6 +18,11 @@ Steps 1, 2 and 3 of the proof of Proposition 13.2.4 of Volume 10 of the handbook
 * If `ζ = g₀ a^N` has absolute value `1` for some `g₀ ∈ F` and `N > 0`, and `N` divides every `n` with `|g a^n| = 1` for some `g ∈ F` (Case 2 of the book), then the residue `ζ̄` is transcendental over `κ_F` (`transcendental_residue_of_isGaussTuple`), `κ_{F(a)} = κ_F(ζ̄)`, and `s(F(a)) = s(F) + 1` (`residueTrdeg_adjoinOne_of_isGaussTuple_of_dvd`).
 * For `a ≠ 0` one of the two cases holds (`case_one_or_case_two`), Step 2 of the book: the integers `n` with `|a|^n ∈ |F^×|` form a subgroup of `ℤ`, and Case 2 takes its positive generator `N`.
 * The values of `F(a)` lie in the `ℚ`-span of those of `F` and `ord(a)` (`span_order_adjoinOne_le`). In Case 1, `ord(a)` is not in the `ℚ`-span of the values of `F`, so `rr(F(a)) = rr(F) + 1` (`ratRank_adjoinOne_of_isGaussTuple`); in Case 2, `N ord(a) = -ord(g₀)`, so `rr(F(a)) = rr(F)` (`ratRank_adjoinOne_of_isGaussTuple_of_absVal_eq_one`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

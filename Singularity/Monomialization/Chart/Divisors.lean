@@ -23,6 +23,11 @@ The proof follows the book. By Lemma 13.1.8(a) the ring `R_C` is a regular local
 ## Choices
 
 The book states (d) for a monomial `e z^a` with `a ≥ 0` and also bounds the exponents of the divisor. The form proved here is the one that Theorem 17.4.1 uses: the product `f g` is any monomial lying in `R_C`, with exponents in `ℤ`, and the conclusion is that `f` is a monomial.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

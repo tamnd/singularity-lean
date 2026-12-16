@@ -16,6 +16,11 @@ In the book `R' ∩ K = R` comes from faithful flatness [Mat, Theorem 7.5]. Here
 * `isMonomial_iff_of_isUnitIn_div`: the monomials of `C` in `K` are the monomials of `C'` in `K`.
 * `div_prod_mem_iff_of_isUnitIn_div`: `f ∈ x_1 ⋯ x_r R` if and only if `f ∈ x'_1 ⋯ x'_r R'`, for `f ∈ K`.
 * `isAdapted_iff_of_isUnitIn_div`: the adapted monomials of `C` in `K` are those of `C'` in `K`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

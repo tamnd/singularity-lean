@@ -20,6 +20,11 @@ By (H2), `K_0^h ⊆ K^h`. The value groups and residue fields of `K_0`, `K_0^h` 
 * `IsNormalForm.gaussTower_le_henselizationIn`, `IsNormalForm.valueGroup_gaussTower` and
   `IsNormalForm.residueField_gaussTower`: Proposition 13.4.2(d).
 * `IsNormalForm.henselizationIn_gaussTower_eq`: Corollary 13.4.4.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Cardinal Submodule

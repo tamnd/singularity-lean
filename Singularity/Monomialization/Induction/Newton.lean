@@ -29,6 +29,11 @@ Item (H6) of Proposition 14.1.4 of Volume 10 of the handbook, in the big field `
 The proof is the book's. The Newton iterates `a_{n+1} = a_n - DG(a_n)^{-1} G(a_n)`, with `DG(a_n)^{-1} = J(a_n)^{-1} adj DG(a_n)`, keep `|J(a_n)| = |J(a)|` and have `|G(a_n)| ≤ |J(a)|^2 q^{2^n}` with `q = ε / |J(a)|^2 < 1`. They converge because `Ω` is complete (`Charts.exists_limit_absVal`), and the limit is a common zero. Two zeros `θ`, `θ'` near `a` have `|J(θ)| |θ' - θ| ≤ |θ' - θ|^2` by Taylor's formula, which forces `θ' = θ`.
 
 The second half of (H6), that `θ_j` lies in the henselization `F^h` when the coefficients of the `G_i` and the `a_j` lie in a subfield `F`, is in `Singularity/Monomialization/Induction/NewtonHenselization.lean`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial Matrix

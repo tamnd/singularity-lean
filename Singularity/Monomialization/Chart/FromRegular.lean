@@ -30,6 +30,11 @@ are the coordinates `w`. Their residues lie in the residue field of `L`, so thei
 at most `s`; and the `s` given elements of `R` with independent residues give `s ≤ t`. The
 formula D1 (Lemma 3.43.2) gives `dim R + t = trdeg_k L`, and `dim R` is the number of members of
 `u`. So (C4) holds.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Cardinal

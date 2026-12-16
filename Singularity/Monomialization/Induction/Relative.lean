@@ -34,6 +34,11 @@ The henselization here is `Singularity.Charts.henselization` of Definition 20.2.
 ## Theorem 13.3.7 and Proposition 14.3.5
 
 Theorem 13.3.7 is proved for `Ω` algebraically closed as `henselizationInvariance` in `Chart/HenselizationInvariance.lean`, which imports this file, and Proposition 14.3.5 follows from it in `Induction/RelativeStatement.lean`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

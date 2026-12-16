@@ -26,6 +26,11 @@ The book applies Proposition 13.2.2(a) at once to the exponents of `(a, x)` and 
 * `isMonomial_aeval_of_dominant`, `isMonomial_aeval_of_isGaussTuple`: Step 7, `P(a)` is a monomial once its terms are monomials, one of them is dominant, and their quotients of absolute value at most `1` lie in the ring.
 * `exists_chart_isMonomial_aeval_caseOne` and `hasLM_adjoinOne_caseOne`: in Case 1, finitely many `P(a)` are monomials of one chart with monomial denominators over `A_F[a]`, so `F(a)` has LM. `hasLMWith_adjoinOne_caseOne` keeps a property of the charts (`HasLMWith`).
 * `hasMonomialDenominators_gaussChart`: if `S` has monomial denominators over an affine model `A_F` of `F`, then `(R'; x, a; y; W)` has monomial denominators over `A_F[a]`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

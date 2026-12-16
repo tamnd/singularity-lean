@@ -23,6 +23,11 @@ The proof follows the book. The image `σ(A)` is an affine model of `σ(K)`, and
 * `isAffineModelIn_map_of_isAffineModel`: an isometric embedding maps affine models to affine models (Proposition 13.1.10(b) for affine models).
 * `exists_monomialChart_of_hasLM`: Theorem 13.1.11, the monomial chart: `R = B_{m_V ∩ B}` is the ring `R_C` of a monomial chart `C` of `σ(K)`, read through `σ`, in which every `σ(ψ)` is an adapted monomial.
 * `statementM_of_hasLM`: Theorem 13.1.11, the regular local ring and its parameters: `R` is regular, with a regular system of parameters containing `rr(V)` members in which every `ψ` is a unit times a Laurent monomial.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal TensorProduct

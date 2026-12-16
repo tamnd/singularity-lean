@@ -26,6 +26,11 @@ The element `λ` exists as in the book. If `θ₁ ∈ F`, then `d = 1` and any `
 ## Choices
 
 The book assumes that `F` is finitely generated over `k`. The proof does not use this, and the statement here does not assume it.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial IntermediateField

@@ -26,6 +26,11 @@ The book also shows `r ≥ 1` from the nontriviality of `|·|` on `K`; here `r �
 * `isAffineModelIn_of_le_localRing_adjoin_insert`: Step 5, `Frac B = K`.
 * `HasMonomialMultiple.of_mem_adjoin`, `hasMonomialDenominators_of_adjoin`: Step 7.
 * `exists_isMonomialChart_descent`: Proposition 13.3.4(b).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

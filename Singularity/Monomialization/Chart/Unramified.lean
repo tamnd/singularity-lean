@@ -33,6 +33,11 @@ Lemma 13.3.3(b) of Volume 10 of the handbook that do not use flatness.
   over `P`.
 * `IsRegularLocalChart.essFiniteType_localRing_adjoin_coord`: `R` is essentially of finite type
   over `P`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

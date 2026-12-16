@@ -18,6 +18,11 @@ The book quotes Theorem 4.3.2 for the finite generation. Here it is proved direc
 * `linearIndependent_of_linearIndependent_residue`: lifts of residues linearly independent over a field containing the residues of `E` are linearly independent over `E`.
 * `fg_residueField`: Theorem 4.3.2 for the residues, the residue field of a function field of corank `0` is finitely generated over `k`.
 * `residueField_henselizationIn`: by (H1), `K^h` has the residue field of `K`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Cardinal

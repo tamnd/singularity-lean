@@ -28,6 +28,11 @@ The book proves (C1) for `C` by Nakayama's lemma in `R'` and faithful flatness. 
 * `isMonomial_iff_of_localRing_adjoin_insert`: the monomials of `C` and `C'` in `K` agree, and so do the adapted monomials and the multiples of the full monomial.
 * `isMonomialChart_of_localRing_adjoin_insert`: the descended chart `C` is a monomial chart of `K`.
 * `eq_zero_of_eval_zero`: the root of a unit Hensel datum with `H(0) = 0` is `0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

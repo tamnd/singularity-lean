@@ -14,6 +14,11 @@ Definitions 14.3.1 and 14.3.2 of Volume 10 of the handbook. A one variable state
 
 * `IsState l U`: Definition 14.3.1, `(l, U)` is a one variable state.
 * `OneVariableProperty k κ d`: Definition 14.3.2, the one variable property `OV_d`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

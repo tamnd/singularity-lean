@@ -30,6 +30,11 @@ every coordinate `x_i, y_j`, so by (C1) the maximal ideal of `R`, of height `r +
 
 Lemma 13.3.3(b) and (c) are `IsRegularLocalChart.standardEtalePresentation` in
 `Chart/EtaleOver.lean`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

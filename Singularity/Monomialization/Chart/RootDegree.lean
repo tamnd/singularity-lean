@@ -17,6 +17,11 @@ Proposition 13.3.4(b) of Volume 10 of the handbook assumes `deg H = [K(Z) : K]` 
 * `exists_ne_zero_mul_coeff_mem`: a polynomial with coefficients in `K` times some nonzero element of `R` has coefficients in `R`.
 * `le_of_natDegree_le_relfinrank`: Step 5, `F = K`.
 * `exists_C_mul_eq_mul_of_natDegree_eq_relfinrank`: Step 6, `c p = H q`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

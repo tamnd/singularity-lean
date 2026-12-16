@@ -23,6 +23,11 @@ The proof follows the book. The local ring `R_B` of an affine model `B` is local
 * `IsRegularLocalChart.isRegularLocalRing`, `IsRegularLocalChart.ringKrullDim_ring`, `IsRegularLocalChart.isRegularSystemOfParameters`: Lemma 13.1.8(a).
 * `IsRegularLocalChart.coords_injective`: the coordinates `z, y` are `r + c` distinct elements of `R`.
 * `IsRegularLocalChart.trdeg_residueField`: the residue field of `R` has transcendence degree `s` over `k`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal
