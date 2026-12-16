@@ -864,6 +864,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. A subfield K of an ultrametric normed field E that is spherically complete for the restricted norm is the image of a K-linear retraction of E of norm at most one, by Zorn on contractive partial maps extended one vector at a time. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.isUltrametricDist_of_norm_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (complete algebraically closed isometric extensions). A normed field in which every nonzero element has norm 1 is ultrametric. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.completeSpace_of_norm_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (complete algebraically closed isometric extensions). A normed field in which every nonzero element has norm 1 is complete, since its Cauchy sequences are eventually constant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.exists_isometry_completeAlgClosed_of_norm_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (complete algebraically closed isometric extensions). A normed field N in which every nonzero element has norm 1 embeds isometrically into a complete algebraically closed ultrametric normed field in the same universe: the algebraic closure of N with the trivial absolute value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.exists_isometry_completeAlgClosed_of_norm_ne_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (complete algebraically closed isometric extensions). An ultrametric normed field N with a nonzero element of norm different from 1 embeds isometrically into a complete algebraically closed ultrametric normed field in the same universe: the completion of an algebraically closed valued extension of N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.exists_isometry_completeAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (complete algebraically closed isometric extensions). Every ultrametric normed field N embeds isometrically into a complete algebraically closed ultrametric normed field in the same universe. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Seminorm.IsUltraMinorant
       kind: definition
       status: proved
@@ -134108,3 +134128,19 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U5a: the inputs of the fullness theorem for a push, Singularity/Charts/Proof/PushFullInputs.lean). On a push, Q has the series shape IsPushSeries over K(a) on the ring of C3, in the tuple s′ / u of radius 1/r, with base point the action Theta at K and 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isGaussTuple_div_u
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I2: the base of a push and a generic twist zero, Singularity/Charts/Proof/PushSolve.lean). On a push, tau = s′/u is a Gauss tuple of radius 1/r over K(a), from the Gauss tuple (u, s′) of radii (r, 1). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.inv_r_lt_ρ
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I2: the base of a push and a generic twist zero, Singularity/Charts/Proof/PushSolve.lean). On a push, 1/r < rho, since 1 < rho r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.QK_eq_T₂
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I2: the base of a push and a generic twist zero, Singularity/Charts/Proof/PushSolve.lean). On a push, Q on the ring of the chart C1 is the lift T2 at nu2 tau, with tau = s′/u: Q is the top lift T4 at nu4 tau on the ring of C3, and two lifts of the same action agree at the inclusion since |nu tau_i| is at most |nu|/r < rho |nu|, which is at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_twistPoly_eq_zero_gauss
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I2: the base of a push and a generic twist zero, Singularity/Charts/Proof/PushSolve.lean). On a push, over the algebraically closed model in characteristic p, the twist system of each family t has a zero (s, tau) with |s_i| at most 1/r and |P^g(s)| equal to the Gauss norm of radius 1/r for every polynomial P over K(a), where g is the flow of t: s^(p^D) = M tau^(p^D) + delta with M over K(a) makes s Gauss over K(a), and the flow maps K(a) into its henselization, whose elements are limits from K(a). Axioms: propext, Classical.choice, Quot.sound.'
