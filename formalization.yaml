@@ -49624,6 +49624,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). Power approximation. Let w be trivial on k of characteristic p, and let each conjugate of τ over E be closer to T than E is. Then for some j ≥ 1 with p^j at most the degree of τ, the power T^(p^j) is within distTo w T E ^ p^j of an element of E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.IsWeightedDegreeBounded
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). A polynomial Q over κ[σ] is weighted bounded by N if its coefficient of X^i has total degree at most (deg Q - i) N for each i ≤ deg Q.'
+    - name: Singularity.AlgebraAux.IsWeightedDegreeBounded.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). A weighted bound by N is a weighted bound by every N'' ≥ N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.exists_max_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). A monic Q has a nonzero coefficient of largest weight deg a_i + i N, with the largest index among the coefficients of that weight. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.IsWeightedDegreeBounded.of_mul_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Over a domain κ, if Q and Q'' are monic and Q Q'' is weighted bounded by N, then so is Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.IsWeightedIntegral
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). An element of a κ[σ]-algebra is weighted integral of weight N if it is a root of a monic polynomial over κ[σ] that is weighted bounded by N.'
+    - name: Singularity.AlgebraAux.IsWeightedIntegral.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Weighted integrality of weight N implies weighted integrality of each weight N'' ≥ N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.isWeightedIntegral_of_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Weighted integrality of weight N from an equation a^s + sum over i < s of f_i a^i = 0 with deg f_i ≤ (s - i) N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.exists_trace_totalDegree_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Trace bound. If y in a finite extension L of the fraction field K of κ[σ] is weighted integral of weight N over κ[σ], then the trace of y over K is the image of a polynomial of total degree at most N. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T1ChainTameDescent.TameComponent
       kind: statement
       status: open
