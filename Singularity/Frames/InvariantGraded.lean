@@ -19,6 +19,11 @@ Let `τ` be a torus expansion of `A` and `θ_i` its axes. The image `S` of `J(V)
 * `Singularity.isGradedBy_ideal_of_coeffsIn`: an ideal sheaf whose stalks are preserved by the axes is graded on every graded affine open set.
 * `Singularity.LinkFrame.IsInvariant.isGradedBy_of_isAffineOpen`: invariant ideals are graded on every graded affine open set.
 * `Singularity.LinkFrame.StableOpen.ofGraded`: a torus stable open set from graded affine charts alone.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

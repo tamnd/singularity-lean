@@ -20,6 +20,11 @@ By `LinkFrame.flowGaussLink_eq_of_le` it is enough to show `|θ'_{i,n}(F)|_γ Λ
 * `LinkFrame.CubeFrame.coeff_flow_castAdd_sum`: `θ'_{i,n}(∑_d b_d t^d) = ∑_d θ_{i,n}(b_d) t^d`.
 * `LinkFrame.CubeFrame.flowGaussLink_eq_of_liesOver`: a graded point over a point fixed by `θ_i` is fixed by `θ'_i`.
 * `LinkFrame.CubeFrame.flowGaussLink_gaussExt`: the Gauss extension of a point fixed by `θ_i` is fixed by `θ'_i`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

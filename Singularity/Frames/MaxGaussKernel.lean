@@ -24,6 +24,11 @@ On an affine open set `V`, a section lies in the ideal of `Y` exactly when it va
 * `Singularity.LinkFrame.IsMaximalInFibre.isGradedBy_kernelSectionIdeal`: at a maximal point the prime of the kernel point is graded.
 * `Singularity.LinkFrame.IsMaximalInFibre.coeffsIn_maximalIdeal`: the axes preserve the maximal ideal of the local ring at the kernel point.
 * `Singularity.LinkFrame.IsMaximalInFibre.isInvariant_vanishingIdeal`: the ideal of the closure of the kernel point is invariant.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

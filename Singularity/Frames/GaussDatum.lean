@@ -35,6 +35,11 @@ Mathlib does not say that a subfield of a finitely generated field is finitely g
 * `LinkFrame.adjoin_invariantSubfield_torusCoord`: `K = k(K^T, t_1, ..., t_j)`.
 * `LinkFrame.gaussDatum_field`: the field of the datum is `σ(K)`.
 * `LinkFrame.seriesCoeff_gaussDatum_α`: the coefficients of the translations.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries NNReal

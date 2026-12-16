@@ -17,6 +17,11 @@ This file proves the absolute form of global property (R) (the Remark after Defi
 ## The choices
 
 The book takes `a = b = I₀ = 𝒪`, `x' = 1/4` and `x = 1/2`. Then `|a|_w = |b|_w = 1`, so the region `|a|_w ≤ x |b|_w` is empty and the hypothesis of global property (R) holds. The unit ideal is stable by Proposition 11.1.5(2) (`LinkFrame.isStable_top`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

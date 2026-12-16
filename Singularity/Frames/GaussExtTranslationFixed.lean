@@ -21,6 +21,11 @@ Write `Λ = e^(-N_v)`. A series is bounded by `c` if its coefficient of degree `
 * `LinkFrame.flowGaussLink_eq_of_isBoundedSeries`: `w` is fixed by `θ_i` if `θ_i(f)` is bounded by `|f|_w` for the sections `f` over `U_x`.
 * `LinkFrame.CubeFrame.flowGaussLink_translation_eq`: a graded point with `|t_v| ≥ e^(-N_v)` is fixed by `τ_v`.
 * `LinkFrame.CubeFrame.flowGaussLink_translation_gaussExt`: the Gauss extension `γ(w, r)` is fixed by every translation.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

@@ -27,6 +27,11 @@ If the `ℓ_i` span `M_X`, every nonzero `f ∈ K_ℓ` is `c t^a / t^b` for `c �
 For part 5, an affine open set is torus stable if its ring of sections `B`, as a subring of `K`, is the sum of its intersections with the `K_ℓ` (`LinkFrame.IsTorusStable`). Write `f ∈ K_ℓ` as `a / b` with `a, b ∈ B`, and write `a` and `b` as sums of homogeneous elements of `B`. Since the sum of the `K_ℓ` is direct, `f b_ν = a_{ℓ+ν}` for every `ν` (`LinkFrame.exists_mul_eq_of_isGradedBy`).
 
 With `trdeg_k K = n(X) + j(X)`, the bound `trdeg_k K` of `LinkFrame.FrameSystem.rationalRank` becomes the bound `D = max(1, n(A) + j(A))` of Proposition 11.3.3 (`LinkFrame.FrameSystem.rationalRank_le_max`). It also gives the bound `m(A) ≤ n(A) + j(A)` of Definition 11.1.10 (`LinkFrame.m_le_n_add_j`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

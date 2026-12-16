@@ -42,6 +42,11 @@ On the patching system the slice is cut out by `N ℓ_v = M (log |a| - log |b|)`
 * `Singularity.LinkFrame.CubeFrame.idealNorm_sliceIdeal_eq`: `|r|_w = |b|_w^{M K} |Ξ|_u^N` on the slice.
 * `Singularity.LinkFrame.FrameSystem.idealNorm_sliceIdeal_eq`: the same on the slice `N ℓ_v = M (log |a| - log |b|)` of `G(A)`.
 * `Singularity.LinkFrame.isStable_sliceIdeal`: `r` is stable if the `Ξ_i`, `a` and `b` are.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

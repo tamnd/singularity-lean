@@ -15,6 +15,11 @@ Let `A` be a link frame. The tube `{w : centre of w ∈ U}` of an open set `U` o
 * `LinkFrame.isClosed_setOf_centre_mem`: the tube of an open set is closed in the link.
 * `LinkFrame.exists_finite_subcover_of_mem`: a set of points of `X`, each in a given open set, is covered by finitely many of them.
 * `LinkFrame.exists_compact_pieces`: a compact set of the link is a finite union of compact pieces, each centred in one of the given open sets.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry TopologicalSpace

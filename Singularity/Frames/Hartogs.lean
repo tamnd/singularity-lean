@@ -29,4 +29,9 @@ This folder proves step (G19) of item PC.7f of the plan for Statement P (issue #
 * `Singularity.Hartogs.movesVisibly_of_movesVisibly_genericTranslate`: step (G19e), 7.16(c), if the substitution `g` of step (G19c) is `≡ X` modulo `m_z` and `α` moves the generic translate `ξ` visibly through unit multiples of the elements of a boundary set `M ⊆ z`, then it moves `z` visibly through `M`.
 * `Singularity.Hartogs.mapsToUnitMultiple_of_isBoundarySection`: a flow that keeps a regular ring chart and maps `p` to a unit multiple maps every boundary section of `p` to a unit multiple, since a boundary section is a unit times a product of prime coordinates dividing `p` (`Singularity.exists_associated_prod_pow_of_dvd`) and each of them is a unit multiple by `Singularity.Hartogs.mapsToUnitMultiple_of_prime_dvd`.
 * `Singularity.Hartogs.isSeparable_adjoin_of_span_D`: the separability input of step (G19e), `K` is separable algebraic over `k(t)` when the differentials of the `t_i` span `Ω[K⁄k]`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/

@@ -26,6 +26,11 @@ Statement P (issue #1432), item PC.7f, step (G19 frame). Let `z` be a ring chart
 * `hasDirectionChart_D4_D5`: (D4), (D5) and the radii at the centre of the pushed chart, from the preservation step, the descent of step (G19e) and the boundary sections.
 
 For example, over `k = 𝔽₂` with `z = k[x, y]_(x, y)`, `ξ = (x, y)`, `p = x^2 y` and `x, y` both monomial, the boundary sections are the `u x^a y^b` with `u` a unit, and a flow with `τ(x) = x` and `τ(y) = y (1 + x X)` maps each of them to a unit multiple.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

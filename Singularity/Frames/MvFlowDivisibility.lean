@@ -14,6 +14,11 @@ This file extends `Singularity/Frames/FlowDivisibility.lean` from one variable t
 ## The proof
 
 A set of values in `ℤᵐ⁰` bounded above has a largest element, since `ℤᵐ⁰` is discrete (`Singularity.exists_forall_le_of_le_intWithZero`). Gauss lemma by reduction: let `v : K → ℤᵐ⁰` be a valuation and let `F, G` be series over `K` whose coefficients have value at most `1`, each with a coefficient of value `1`. Then `F` and `G` lie over the valuation ring of `v` with nonzero images over the residue field, and series over a field have no zero divisors, so some coefficient of `F G` has value `1` (`Singularity.valuation_exists_coeff_mul_eq_one`). Dividing by coefficients of largest value gives `v(F_d) v(G_e) ≤ c` when the coefficients of `F G` have values at most `c` (`Singularity.valuation_coeff_mul_le_of_forall_le`). This replaces the one-variable Gauss lemma in the proofs of `Singularity.coeffsIn_span_of_mul` and `Singularity.coeffsIn_span_of_mem_radical`, which otherwise carry over line by line to `Singularity.mvCoeffsIn_span_of_mul` and `Singularity.mvCoeffsIn_span_of_mem_radical`, for the predicate `Singularity.MvCoeffsIn`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing

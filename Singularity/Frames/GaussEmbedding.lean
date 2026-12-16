@@ -29,6 +29,11 @@ The function field `K` has finite transcendence degree over `k`, and a valuative
 * `LinkFrame.flowsFixBase_of_perfectField`: over a perfect field every flow fixes the constants.
 * `LinkFrame.exists_algHom_absVal_eq_functionFieldValuation`: the isometric embedding of `K` with the valuation of a valuative point.
 * `LinkFrame.coeff_transportFlow`: the coefficients of a moved flow.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry Cardinal PowerSeries

@@ -20,6 +20,11 @@ Clauses (R1) and (R2) of property (R) at a point `w` of the link mention `w` onl
 * `LinkFrame.FrameSystem.localBoxAt_and_chartsNearFibreAt_of_maximal`: P4 and P8 at every point of `L_∅`.
 * `localBoxAt_of_gaussNonValuativeCodimOver`, `chartsNearFibreAt_of_gaussNonValuativeCodimOver`: the clauses `h4` and `h8` of `framePatchingCodimOver_of_codimClauses`.
 * `localBoxAt_of_gaussNonValuativeCodimFlatOver`, `chartsNearFibreAt_of_gaussNonValuativeCodimFlatOver`: the clauses `h4` and `h8` of `framePatchingCodimFlatOver_of_codimClauses`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

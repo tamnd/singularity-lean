@@ -28,6 +28,11 @@ Step E3f: if `J = t t₂` and `σ` is good at `u`, then `K_d` controls `t` at `u
 * `Singularity.LinkFrame.StableOpen.comap_maxExt`: the restriction of `j_* σ̄` to `U` is `σ̄`.
 * `Singularity.LinkFrame.controlsAt_compositeIdeal_maxExt_iff`: step E3e.
 * `Singularity.LinkFrame.controlsAt_factor_of_isGoodAt`: step E3f.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

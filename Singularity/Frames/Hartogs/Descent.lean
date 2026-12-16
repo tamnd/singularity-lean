@@ -14,6 +14,11 @@ This file proves step (G19e) of item PC.7f of the plan for Statement P (issue #1
 * `Singularity.Hartogs.movesVisibly_of_movesVisibly_genericTranslate`: if the substitution `g` of step (G19c) is `≡ X` modulo `m_z` and `α` moves `ξ` visibly relative to a set `M′` of unit multiples in `ξ` of a set `M` of boundary factors in `z`, then `α` moves `z` visibly relative to `M`. Step (G19d), `Singularity.Hartogs.coeff_commuteSubst_sub_X_mem`, gives `g ≡ X` under its hypotheses.
 
 The proof is by contraposition. If `α` does not move `z` visibly, the positive degree coefficients of `α(f)`, `f ∈ z`, and of `α(m)/m`, `m ∈ M`, lie in `m_z`. Step (G19c) gives the commutation of the two double expansions with the substitution `g`, which is `≡ X` modulo `m_z` by hypothesis, and step (G19b) moves both facts to `m_ξ`. A unit `c` of `ξ` changes nothing, because `α(c) ≡ c` modulo `m_ξ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

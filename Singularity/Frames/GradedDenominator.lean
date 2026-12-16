@@ -21,6 +21,11 @@ This file is part of step 5 of item P6 of Statement P on issue #1432. It gives t
 * `Singularity.isGradedBy_denomIdeal`: the denominator ideal of a homogeneous element has graded image.
 * `LinkFrame.StableOpen.exists_homogeneous_mem_denomIdeal`: a homogeneous denominator that is a unit at the point.
 * `LinkFrame.StableOpen.exists_homogeneous_mem_colon_of_map_eq`: a homogeneous unit in the colon of two chart ideals with the same stalk.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Finset

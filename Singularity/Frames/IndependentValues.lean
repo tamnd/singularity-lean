@@ -18,6 +18,11 @@ On a cube frame `A_S` this says: if `Z ▷_z a_l` for stable ideals `a_0, ..., a
 * `Singularity.LogChart.card_le_rank_of_linearIndependent`: monomials of a log chart whose log values are linearly independent over `ℚ` number at most the rank of the chart.
 * `Singularity.GaussPointOnLink.exists_logChart_mono_eq`: at a point where `I` is good, one log chart over it gives the value of every admissible ideal controlled by `I` as the value of a monomial.
 * `Singularity.LinkFrame.CubeFrame.exists_logChart_card_le_rank`: the rank count on a cube frame.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

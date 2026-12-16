@@ -25,6 +25,11 @@ Let `f : Y ⟶ X_S` be the normalized blowup along `s` with the point `w₁` ove
 * `Singularity.sup'_slice_le`: the bound on the norms behind the last step.
 * `Singularity.seminormIdeal_taylorCoeffIdeal_sliceIdeal_le`: the bound on the Taylor coefficients of the cleared substitution.
 * `Singularity.LinkFrame.CubeFrame.Restricts.controlsAt_sliceIdeal`: `s ▷_w r` from `s ▷_w a`, `s ▷_w b` and `s 𝒪 ▷_u Ξ` on the slice.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits IsLocalRing MvPowerSeries

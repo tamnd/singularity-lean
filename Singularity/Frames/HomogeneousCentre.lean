@@ -19,6 +19,11 @@ The valuation of a valuative point of the link fixed by the torus is graded (`Li
 * `Singularity.LocalSubring.maximalIdeal_le_span_homogeneous`: the maximal ideal at the centre of a graded valuation is spanned by homogeneous elements.
 * `Singularity.LinkFrame.functionFieldValuation_sum_of_torusLink_eq`: at a valuative point fixed by the torus, the valuation of a sum of elements of distinct weights is the largest valuation of its terms.
 * `Singularity.LinkFrame.CubeFrame.torusLink_gaussExtOf`: the Gauss extension of a point fixed by the torus is fixed by the torus.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

@@ -35,6 +35,11 @@ The named input is global property (R). The dominating discrete valuation rings 
 * `Singularity.IsNormalizedBlowup.exists_iso`: two normalized blowups along the same ideal sheaf are isomorphic over the base.
 * `Singularity.IsNormalizedBlowup.isLogRegular_of_isGoodAt`: Steps 2 and 3 of the proof of Proposition 12.1.2, for an ideal that is good at every point of the link.
 * `Singularity.LinkFrame.exists_logRegular_model_of_trivialFrame`: Proposition 12.1.2.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

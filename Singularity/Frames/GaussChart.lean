@@ -20,6 +20,11 @@ Item PC.8a of the route change for Statement P (issue #1432), part 8. Let `A` be
 * `LinkFrame.isGaussTuple_gaussCoord`: `T` is a Gauss tuple over `K₀` at a torus Gauss point.
 * `LinkFrame.hasLM_gaussBase`: `K₀` has LM.
 * `LinkFrame.exists_isFlatSolution_torusLink`: at `ŵ` there is an isometric `σ`, and for every finite `Ψ ⊆ K ∖ {0}` the datum at `σ` with the set `σ(Ψ)` has a solution of C♭.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

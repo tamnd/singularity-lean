@@ -23,6 +23,11 @@ Let `R` be the ring of sections on `V` and `M = R^p[r]`. The images of `M` and o
 * `Singularity.isGradedBy_frobeniusColon`: so has the ideal of the `s` with `s^p R ⊆ M`, for `M` with graded image.
 * `LinkFrame.exists_basicOpen_frobeniusAdjoin_stalk`: a `p`-basis of the stalk at `x` by homogeneous sections is a `p`-basis of the stalks on `D(t)` for a homogeneous `t` that is a unit at `x`.
 * `LinkFrame.StableOpen.exists_isLocalPBasis_basicOpen`: the same on a chart of a torus stable open set, as a local `p`-basis of the frame restricted to `D(t)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Finset Singularity.Algebra Singularity.Algebra.FrobeniusPushforward
