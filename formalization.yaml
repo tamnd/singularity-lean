@@ -752,6 +752,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, composition with a family of series whose coefficients and constant terms have norm at most 1 is multiplicative on restricted series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.translateAlgHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, for b in the closed unit polydisc, f to f(X + b) is a K-algebra endomorphism of the Tate algebra; translation by -b undoes it, so it preserves the sup norm. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.coeff_single_translateAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, for a restricted series f and b in the closed unit polydisc, the coefficient of X_k in f(X + b) is the value at b of the partial derivative of f in X_k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.NormField.exists_retraction_norm_le
       kind: theorem
       status: proved
