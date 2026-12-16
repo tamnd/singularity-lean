@@ -160,7 +160,7 @@ theorem ratSeminorm_sum_eq_one {ρ ρ' : Patching.Var → ℝ} (hρ : ρ ∈ cub
     rw [← Finset.sum_fiberwise_of_maps_to (t := Finset.univ.image n)
       fun i _ => Finset.mem_image_of_mem n (Finset.mem_univ i)]
     refine Finset.sum_congr rfl fun a _ => ?_
-    rw [hG, AddSubmonoidClass.coe_finset_sum, map_sum, Finset.sum_mul]
+    rw [hG, AddSubmonoidClass.coe_finsetSum, map_sum, Finset.sum_mul]
     refine Finset.sum_congr rfl fun i hi => ?_
     rw [(Finset.mem_filter.1 hi).2]
   have hne : (Finset.univ.image n).Nonempty := by
