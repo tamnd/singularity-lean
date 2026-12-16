@@ -133012,3 +133012,7 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.4a, folds along an equivariant extension, Singularity/Charts/Letter/NearFold.lean). If a flow acts on every fibre as the value word of h with exponents 1, the fold of the one-step actions along all indices moves a class by the flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_pushRadius
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U1: the radius of a push, Singularity/Charts/Proof/PushRadius.lean). Over a finitely generated field K of Hahn series and for rho > 1, some r with 1/rho < r < 1 has no positive power equal to the absolute value of an element of K, since the Q-span of the orders of K is countable and a power r^m = |h| would put -log r in it. Axioms: propext, Classical.choice, Quot.sound.'
