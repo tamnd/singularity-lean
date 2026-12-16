@@ -320,6 +320,7 @@ import Singularity.Charts.Proof.ConfigurationPush
 import Singularity.Charts.Proof.PushQ
 import Singularity.Charts.Proof.PushCorank
 import Singularity.Charts.Proof.PushGauss
+import Singularity.Charts.Proof.PushGround
 
 /-!
 # The proof of Statement C
@@ -623,4 +624,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PushQ`: the push on `K(u)` (move 2 of the corank step). A Gauss tuple `(u, s)` of radii `(r, 1, …, 1)` gives the Gauss tuple `(u, s / u)` of radii `(r, r⁻¹, …, r⁻¹)` (`isGaussTuple_cons_div`), an injective evaluation extends an embedding along an algebraically independent tuple (`exists_ringHom_adjoinTuple_of_injective`), and the push of `K` at `τ = s′ / u` extends to a `k`-embedding of `K(u)` fixing `u` (`Tower.TowerData.exists_pushQ`).
 * `Singularity.Charts.Proof.PushCorank`: the corank drops under the push (move 2 of the corank step). A series moves its constant term by at most its other coefficients on the closed unit polydisc (`IsSeriesSum.absVal_sub_coeff_zero_le`), nearness on the ring of a chart gives nearness on `K` (`Tower.pointNear_of_chartSub`), and the push `Q` of `K(u)` at `τ = s′ / u` has `cork Q(K) < cork K` when no power of `r` is a value of `K` (`Tower.TowerData.corank_lt_of_pushQ`).
 * `Singularity.Charts.Proof.PushGauss`: the later Gauss tuple of a push. The push tuple `(u, s′, c)` splits as `((u, s′), c)` (`isGaussTuple_cons_append_split`), and `(a, c)` is Gauss of radius `1` over the image `Q(K)` of the push (`Descent.PushView.isGaussTuple_append_c`, `Descent.PushView.IsPushCoreView.isGaussTuple_later`).
+* `Singularity.Charts.Proof.PushGround`: the corank of the ground field drops under a push. Adjoining a finite tuple does not lower the corank (`corank_le_corank_adjoinTuple`, through `delta_algHull_adjoinTuple_add_trdeg_le`), the image of `K` is `Q(K₀)(Q(T))` (`Configuration.PushData.field_eq_adjoinTuple`), and so `cork Q(K₀) < cork K₀` on a push with isometric flows (`Configuration.PushData.corank_laterK₀_lt`).
 -/
