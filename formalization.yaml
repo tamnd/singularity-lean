@@ -740,6 +740,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, a submodule of s-tuples of restricted series in r variables has finitely many members such that every member is a combination of them whose terms have sup norm at most the sup norm of the member. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.tateAlgebra
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over an ultrametric normed field the restricted series, whose coefficients tend to 0, form a K-subalgebra of the power series, the Tate algebra. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.isRestrictedSeries_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, composing a restricted series with a family of restricted series whose coefficients and constant terms have norm at most 1 gives a restricted series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.comp_mul_of_restricted
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, composition with a family of series whose coefficients and constant terms have norm at most 1 is multiplicative on restricted series. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.NormField.exists_retraction_norm_le
       kind: theorem
       status: proved
