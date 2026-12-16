@@ -75,7 +75,7 @@ theorem extendToHensel_val (hC : IsRegularLocalChart L C) :
       rw [hσπ] at h
       exact h
     exact extendToHensel_eq _ _ (hC.isLocalContraction_subtype ha) fun _ => rfl
-  · rw [extendToHensel, dif_neg hex]
+  · rw [extendToHensel, dite_eq_right hex]
 
 end Points
 
@@ -117,7 +117,8 @@ noncomputable def basePt : ChartPt R.C₁ a :=
 @[simp]
 theorem basePt_apply (f : (Monomialization.productChart R.C₁ a).ring) :
     R.basePt f = (f : HahnSeries ℝ κ) :=
-  rfl
+  (restrictChartPt_apply (Monomialization.productChart R.C₂ a).ring.val _ f).trans
+    ((Subalgebra.val_apply _ _).trans (Subtype.coe_mk _ _))
 
 /-- The base point lies in the sixth level. -/
 theorem basePt_mem_lev : R.basePt ∈ R.Lev 6 :=
