@@ -39,6 +39,11 @@ fractions.
   at most `1`, the residues of `s` are algebraically independent over the residues of `K'`.
 * `Singularity.LargeField.IsGaussPoint.valuation_aeval_eq_sup`: the Gauss formula
   `|G(s)| = max_d |G_d|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

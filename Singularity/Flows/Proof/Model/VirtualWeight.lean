@@ -32,6 +32,11 @@ preserved by products (`Singularity.Model.boxEq_linExt_aeval`).
   is at most the weight of `y`.
 * `Singularity.Model.IsVirtualCoordinates.exists_weightLE_monomial`: the monomial `X^J` agrees in
   the box `p^N` with `Φ(y)` for some `y` of weight at most `c^|J|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 noncomputable section

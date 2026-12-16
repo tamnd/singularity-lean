@@ -53,6 +53,11 @@ The assembly takes a large field from item F12, the transitions `D_c` from a `c�
 * `Singularity.Model.ExistsInitialStateFrame k p`, `Singularity.Model.ExistsTaylorCharts k p`,
   `Singularity.Model.VirtualCoordinatesOfCharts k p`, `Singularity.Model.ExistsLimitLinearPart`
   and `Singularity.Model.ExistsLimitSubstitution`: the steps.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal TensorProduct

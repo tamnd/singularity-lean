@@ -57,6 +57,11 @@ gives `|f|_{sr} |g|_{sr} = |fg|_{sr} ≤ |fg|_r`. For exponents `i` and `j` this
 `s^{|i| + |j|} v(a_i) r^i v(b_j) r^j ≤ |fg|_r`, and letting `s` tend to `1` gives
 `v(a_i) r^i v(b_j) r^j ≤ |fg|_r`. Taking the supremum over `i` and `j` gives
 `|f|_r |g|_r ≤ |fg|_r`, and the other inequality is Mathlib's `MvPowerSeries.gaussNorm_mul_le`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Filter Topology

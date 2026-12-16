@@ -27,6 +27,11 @@ strictly smaller than `|η(g)|` (`Singularity.Model.PowerSeriesModel.valuation_c
 So the exact form of `exists_sum` with bound `1` fails for every model with `j < n`
 (`Singularity.Model.PowerSeriesModel.not_exists_sum_one`): the coefficient at `X_l` of a sum
 `∑_s a_s Φ(h_s)` with `|a_s| |η(h_s)| ≤ 1` has absolute value less than `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

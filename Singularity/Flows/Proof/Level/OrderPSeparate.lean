@@ -19,6 +19,11 @@ This file is step Q6b of Lemma Q of the plan for Statement F (issue #1434). Let 
 ## Proof
 
 The value of `W` at `a` is the Artin-Schreier substitution evaluated at `v = V(a)`. If `W(a) = W(a')` with `v' = V(a')`, then `v` and `v'` agree off `a₀`, and `t = v'_{a₀} - v_{a₀}` satisfies `t^p - π^(p-1) t = 0` in characteristic `p`. The polynomial `X^p - X` has degree `p` and vanishes at the `p` distinct elements of the prime field, so these are all its roots, and `t = k π` with `k < p`. Since `V(τ^k(a)) = V(a) + k π e_{a₀}`, the points `τ^k(a)` and `a'` have the same image under `V`, which is injective on points. Conversely `W` is fixed by `τ`, so it takes the same value at `a` and `τ^k(a)`. No root of unity or algebraic closure is needed.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

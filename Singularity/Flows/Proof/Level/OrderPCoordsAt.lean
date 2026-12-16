@@ -25,6 +25,11 @@ This file is step Q3r of Lemma Q of the plan for Statement F (issue #1434). It i
 ## Proof
 
 Conjugate `τ` by the translation `T = X + b`: the family `τ' = T⁻¹ ∘ τ ∘ T`, that is `τ'(x) = τ(x + b) - b`, is an automorphism of order `p` with `τ'(0)_(a₀) = π`, and `τ' - X = (τ - X) ∘ T` has the same bound `|π|` on its coefficients. Step Q3 gives coordinates `V'` for `τ'`, and `V = V' ∘ T⁻¹` minus its constant terms are coordinates for `τ`, since `T⁻¹ ∘ τ = τ' ∘ T⁻¹`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

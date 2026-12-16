@@ -41,6 +41,11 @@ a product of two monomials is a `p`-th power times a monomial, and `y⁻¹ = (y�
 contains the perfect field, whose members are `p`-th powers, and the image of `F`, whose members
 are `∑_α u^α a_α^p`. So `M = k₁`. Independence over `k₁^p` follows from independence over the
 `p`-th powers of the extension.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

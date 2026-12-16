@@ -20,6 +20,11 @@ For the homogeneity of a large valued field `P` (item F26-3 of the plan for the 
 * `Singularity.LargeField.valuation_aeval_eq_sup_of_res`: the Gauss formula at an element of absolute value `1` whose residue is a root of no nonzero polynomial of degree less than `N` over the residues of `F`, for polynomials of degree less than `N`.
 * `Singularity.LargeField.valuation_aeval_eq_sup_of_pow`: the Gauss formula at an element `x` such that no `v(x)^i` with `0 < i < N` is a value of `F`, for polynomials of degree less than `N`.
 * `Singularity.LargeField.exists_root_sub_lt_one`: in an algebraically closed valued field, a monic polynomial with coefficients of absolute value at most `1` that is small at `y` has a root close to `y`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

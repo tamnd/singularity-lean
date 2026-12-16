@@ -23,6 +23,11 @@ The coefficients of `c` of degree below `N` are the values at a point of `E` of 
   `Singularity.Wound.coeff_eq_zero_of_specialize`, `Singularity.Wound.HasLevel.of_specialize`,
   `Singularity.Wound.natDegree_le_of_specialize`: the specialisation keeps the constant term `1`,
   the zero coefficients, the level and the degree bounds of the entries.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

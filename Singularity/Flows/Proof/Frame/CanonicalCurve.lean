@@ -31,6 +31,11 @@ factor by which the twist of the canonical curve rescales the variable.
 * `Singularity.Hull.OrthonormalFlagFrame.isCanonicalCurve_canonicalCurve`: with an absolute
   `p`-basis `u` of the residue field, the canonical curve is canonical at its pivot for the maps
   sending `u` to an absolute `p`-basis.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

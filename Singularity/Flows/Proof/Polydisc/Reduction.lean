@@ -24,6 +24,11 @@ This file is item F9 of the plan for Statement F. Let `v` be a real valuation of
 ## Proof
 
 A restricted series has only finitely many coefficients of value at least `1`, so the reduction of a series of `unitRestricted v` has finite support. The coefficients of a product are finite sums of products of coefficients, and the residue map is a ring map, so the reduction is a ring map. The norm of a restricted series of positive norm is attained (`Singularity.IsGaussRestricted.finite_attained`), so it is less than `1` exactly when every coefficient has value less than `1`. The domain property is the Gauss lemma `Singularity.gaussNorm_mul_of_isGaussRestricted`, with Mathlib's `MvPowerSeries.gaussNorm_eq_zero_iff`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries IsLocalRing NNReal

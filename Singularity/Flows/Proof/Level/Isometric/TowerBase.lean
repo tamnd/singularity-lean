@@ -38,6 +38,11 @@ algebraically closed and spherically complete, so `F` lies in a spherically comp
 immediate over `F` (`Singularity.exists_isSphericallyComplete_isImmediateSubfield`), to which the
 orthonormal `p`-basis passes. Every nonzero `x ∈ K'` is within less than `|x|` of some `y ∈ F`, and
 `y` is a quotient of two values of `ψ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

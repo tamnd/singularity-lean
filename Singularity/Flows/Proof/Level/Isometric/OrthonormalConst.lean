@@ -49,6 +49,11 @@ The box lemma (`Singularity.Model.LevelTower.TaylorData.valuation_sum_pow_le`) f
 there is `c_b ∈ K'` with `|g_b - c_b| < 1`. With `c_0 = 1`, the constant terms give
 `|∑_b c_b y_b - G(0)| < 1`, so `|∑_b c_b y_b| < 1`, while orthonormality over `K'` gives
 `|∑_b c_b y_b| ≥ |c_0| = 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

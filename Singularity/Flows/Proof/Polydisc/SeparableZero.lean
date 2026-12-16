@@ -20,6 +20,11 @@ generates a finite, separable and closed extension of `F`.
    (Newton's method for `X ↦ g(πX)`). So `K = F(a')` is finite, separable and closed over `F`.
 2. Newton's method for `f` in `K`, started at `a'`, gives a zero `b ∈ K^j` near `a'`.
 3. The zeros `z` and `b` are closer than `|J₀|`, so `z = b` (`eq_of_valueAt_eq_zero_of_lt`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

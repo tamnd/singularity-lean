@@ -23,6 +23,11 @@ The proof of the first statement writes a polynomial `G` over `E` through a basi
 * `Singularity.Wound.sum_smul_map_basisCoordPoly`: a polynomial is the sum of the basis vectors times the images of its coordinate polynomials.
 * `Singularity.Wound.spanMap_inter_totalDegree_le`: the span of the image of the members of degree at most `N` of an ideal is the set of members of degree at most `N` of its extension.
 * `Singularity.Wound.carries_inter_totalDegree_le`: a matrix that carries the ideal carries its members of degree at most `N`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

@@ -18,6 +18,11 @@ This file is the first part of item D3-a of the split of item F33 of the plan fo
 * The same holds for identities in the values `a(s) / μ(s)` of rational functions with a denominator `μ` that does not vanish (`Singularity.Wound.aeval_div_eq_zero_of_forall`). The proof clears the denominator in the localization away from `μ`.
 
 The file also records the ring map between Hahn series given by a ring map of coefficients (`Singularity.Wound.hahnMap`), which carries the generic point to Hahn series over `K₁`, and the coefficients of `∑ b_β v_β` for Hahn series `v_β` over `κ` (`Singularity.Wound.coeff_sum_C_mul_hahnMap`): if the `b_β` are linearly independent over `κ`, such a sum vanishes, or has a vanishing coefficient, only if every `v_β` does.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

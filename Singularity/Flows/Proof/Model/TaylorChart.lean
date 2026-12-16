@@ -39,6 +39,11 @@ initial model, `Singularity.Model.ExistsTaylorCharts`: for a state frame of `(K,
 * `Singularity.Model.isTaylorChart_taylorChart`: under the Hasse bound with constant `c`, the map
   `taylorChart hτ η` is a `c`-chart.
 * `Singularity.Model.existsTaylorCharts`: step 2 of the initial model holds.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

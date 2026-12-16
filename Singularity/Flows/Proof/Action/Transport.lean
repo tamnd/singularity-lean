@@ -46,6 +46,11 @@ variables, for an isometry `h` of `P` and a pair `(τ, σ)` induced by `h`.
 * `Singularity.Arc.GenericFrameSetting.unitNorm_le_of_eq_sum`: integrality of coefficients.
 * `Singularity.Arc.GenericFrameSetting.exists_inverse_of_isInducedPair`: inverse twists.
 * `Singularity.Arc.GenericFrameSetting.subst_map_taylorK'_eq`: twisted coefficients.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

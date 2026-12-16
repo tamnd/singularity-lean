@@ -16,6 +16,11 @@ In characteristic `p` the `p ^ k`-th power of a polynomial `f` is `∑ m, (coeff
 * `Singularity.Wound.coeff_pow_char_pow`: the coefficients of `f ^ p ^ k` in characteristic `p`, through `Singularity.Wound.divCoeff`.
 * `Singularity.Wound.coeff_additivePolyEval`: the coefficients of an additive polynomial in high degree come from its principal part.
 * `Singularity.Wound.anisotropicKernelConstant`: the input `AnisotropicKernelConstant p` holds.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

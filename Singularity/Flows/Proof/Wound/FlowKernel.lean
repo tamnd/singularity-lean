@@ -27,6 +27,11 @@ This file is part of item A3 of the plan for the proof of Statement F (issue #14
 ## Proof
 
 By iterativity `θ_{p^e}(θ_{p^e (s - 1)}(f)) = C(p^e s, p^e) θ_{p^e s}(f)`, the left side is `θ_{p^e (s - 1)}(θ_{p^e}(f))` since the `θ_m` commute, and `C(p^e s, p^e) = s` modulo `p` by Lucas's theorem. Writing `m = p^e s` with `s` prime to `p` gives the vanishing off the multiples of `p^k`, and `m = p^k a` with `0 < a < p` gives the step from level `k` to level `k + 1`. In the Leibniz formula `θ_{p^k}(f g) = ∑ θ_a(f) θ_b(g)` over `a + b = p^k` only the terms with `a = 0` or `b = 0` survive on the kernel. Finally `D^a = a! θ_{p^k a}` on the kernel, and `p!` is `0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

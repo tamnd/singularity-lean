@@ -27,6 +27,11 @@ This file is step Q1 (first part) of Lemma Q of the plan for Statement F (issue 
 Linearity: composition is a valued sum, and valued sums are additive and commute with scalars.
 
 Integrality: the coefficient of `f ∘ τ - f` at `u` is the sum of the terms `a_v (τ^v - X^v)_u`, and the monomials `τ^v` and `X^v` differ by coefficients of absolute value at most `|π|`, since `τ_m` and `X_m` do.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

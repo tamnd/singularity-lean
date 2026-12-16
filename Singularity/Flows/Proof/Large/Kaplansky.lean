@@ -23,6 +23,11 @@ For the extension of isometric embeddings into a large valued field `P` (item F1
 ## The choices
 
 Characteristic `p` is the standing convention, as in `Singularity/Charts/LargeKaplansky.lean`: Kaplansky's theorem is stated for fields of characteristic `p`. The value group of `E` is `ℝ`, which is divisible, and its residue field is the residue field of `P`, which is algebraically closed, so hypothesis A holds.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial IsLocalRing Singularity.Monomialization

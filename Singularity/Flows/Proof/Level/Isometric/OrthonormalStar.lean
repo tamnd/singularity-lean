@@ -50,6 +50,11 @@ bounds the sup norm of `H_(i ρ) = ∑_b T'(x_(b i ρ)) g_b` by that of `h_i`. O
 `y_b` and the bound `|x_ρ|^(p^a) ≤ |∑_ρ x_ρ^(p^a) z_ρ|` show that the family `x` is isometric up to
 the constant `1`, so it has an `r × r` minor of determinant of absolute value `1`, and the matrix
 step bounds every `g_s`. The proof follows Section 19.3, subsection "The descent on levels".
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

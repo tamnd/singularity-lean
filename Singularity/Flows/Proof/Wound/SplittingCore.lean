@@ -18,6 +18,11 @@ This file is part of item F32b-C of the plan for the proof of Statement F (issue
 
 * `Singularity.Wound.UnipotentTower.isCharacterSplitting_of_section`: the normal form step.
 * `Singularity.Wound.UnipotentTower.isCharacterSplitting_of_aeval_subtower_eq_zero`: characters vanishing on the subtower split.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

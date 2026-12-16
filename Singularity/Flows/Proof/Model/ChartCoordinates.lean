@@ -41,6 +41,11 @@ coordinates.
   `c`-bounded substitution are at most `c^(2|u|) |η(h)|`.
 * `Singularity.Model.isVirtualCoordinates_of_forall_chart`: the criterion.
 * `Singularity.Model.virtualCoordinatesOfCharts`: step 3 of the initial model.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Filter Topology

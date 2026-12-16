@@ -24,6 +24,11 @@ Let `k` be a field of characteristic `p`. Every field `K ⊇ k` of countable tra
 The field `κ` is an algebraic closure of the field of rational functions over `k` in a set of variables indexed by `Set (ℕ ⊕ k)`. The variables are algebraically independent, and by Cantor's theorem there are more of them than `ℵ₀ + #k`. The model `κ((t^ℝ))` is large valued by `Singularity.Charts.isLargeValuedField_absVal`. The embedding is Kaplansky's, Proposition 20.2.2(c) (`Singularity.Charts.exists_algHom_absVal_eq`): extend `v` to an algebraic closure of `K`, choose an algebraically closed field of representatives `F` of the residue field, embed into `F((t^ℝ))` by Kaplansky's uniqueness of maximal immediate extensions, and map `F` into `κ` over `k`.
 
 An absolute value whose valuation ring `V` contains `k` is trivial on `k`: for `c ≠ 0` in `k` both `c` and `c⁻¹` lie in `V`, so `|c| ≤ 1` and `|c⁻¹| ≤ 1`, while `|c| |c⁻¹| = 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

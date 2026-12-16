@@ -35,6 +35,11 @@ and substitution into `W` is injective. At a point `b` where `c` moves `W` the m
 the displacement of `c̄` is at most `|π|`, because substitution into `W` keeps sup norms. If `π = 0`
 then `c` keeps the values of `W` at `b`, so by the fibre clause `c(b) = h(b)` for some `h ∈ H`, and
 by freeness `c = h ∈ H`. So `π ≠ 0`, and the coordinates centred at `y` give `V`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

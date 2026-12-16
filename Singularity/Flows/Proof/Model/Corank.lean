@@ -24,6 +24,11 @@ The members `t_0, ..., t_{s-1}` form a graded `p`-basis, so `e'(v) + s'(v) ≤ s
 `n = trdeg_k K` members and `pdeg k = 0`, so the Frobenius defect
 `δ(v) = n + pdeg k - e'(v) - s'(v)` is at least `n - s > 0`. A positive defect is a positive
 corank (`Singularity.frobeniusDefect_pos_iff`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal IsLocalRing TensorProduct

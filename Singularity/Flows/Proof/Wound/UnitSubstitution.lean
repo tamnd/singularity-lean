@@ -32,6 +32,11 @@ substitution, in two cases: at least two variables, or `|f_((e+1)v)| ≤ |f_v|` 
 * `Singularity.Model.exists_coeff_subst_shearSubst_eq`: the shear places a value in a coefficient.
 * `Singularity.Model.exists_isUnitSubst_coeff_subst_eq`: placing a value in a coefficient by a
   unit substitution.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

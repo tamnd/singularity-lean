@@ -50,6 +50,11 @@ condition that the bound forces on the lift `D` of the action (Lemma R).
   `Singularity.Arc.CurveSetting.liftArcMovedLe_of_coeff_mem` and
   `Singularity.Arc.CurveSetting.liftArcMovedLe_of_twist`.
 * `Singularity.Arc.CurveSetting.residue_moved_of_liftArcMovedLe` (Lemma R).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries NNReal

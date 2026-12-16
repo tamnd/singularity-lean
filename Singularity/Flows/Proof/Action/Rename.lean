@@ -26,6 +26,11 @@ file shows that renaming along a bijection `e` keeps everything that step 5 uses
 * `Singularity.Polydisc.IsUnitPolydiscAutomorphism.rename_equiv`: renaming the variables and the
   index of a unit polydisc automorphism gives a unit polydisc automorphism. The linear part is
   reindexed, so its determinant does not change.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

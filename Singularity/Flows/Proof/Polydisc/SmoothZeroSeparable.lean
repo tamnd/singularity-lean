@@ -32,6 +32,11 @@ is a finite-dimensional space over a complete nontrivially valued field.
 * `Singularity.Polydisc.isValuedClosed_adjoin_of_isIntegral`: finite extensions of closed fields
   are closed.
 * `Singularity.Polydisc.valueAt_coe`: the value of a polynomial is its evaluation.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

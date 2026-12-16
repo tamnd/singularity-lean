@@ -34,6 +34,11 @@ map are at most `|f(g)|`, so its values at `d` define a ring map `ψ : K → E`,
 `g = ∑_c g_c^p x^c`. Then `f'(g) - ψ(g) = ∑_c (f'(g_c) - ψ(g_c))^p f'(x)^c`, with
 `|f'(x_i)| ≤ 1` and `|f(g_c)|^p ≤ |f(g)|` by orthonormality, so
 `|f'(g) - ψ(g)| ≤ r^((n + 1) p) |f(g)| ≤ r^(n + 2) |f(g)|`. As `r < 1`, `f' = ψ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Singularity.Polydisc

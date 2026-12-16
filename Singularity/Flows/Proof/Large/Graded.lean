@@ -28,6 +28,11 @@ Zorn's lemma on the lifts `F → P` trivial on the graded ring gives a maximal o
 4. A residue algebraic over the residues of `F`, of degree `d`: it is the residue of a root `a` of a monic polynomial `f_0` of degree `d` with coefficients of absolute value at most `1`. Adjoin `a`, sent to a root `a'` of `f_0^σ` with `|a' - a| < 1`.
 
 In cases 2 and 4 the roots come from the factorization `g(a) = ∏ (a - ρ)` over the roots of `g` (`exists_root_sub_lt`), not from Hensel's lemma. Then Kaplansky's theorem (`Singularity.LargeField.exists_ringEquiv_of_kaplansky`) extends the maximal lift to an isometric automorphism `g` of `P`. Since `P` is an immediate extension of `F`, every `z ≠ 0` has `e ∈ F` with `|z - e| < |z|`, and `g(z) - z = g(z - e) + (σ(e) - e) - (z - e)` gives `|g(z) - z| < |z|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial IntermediateField

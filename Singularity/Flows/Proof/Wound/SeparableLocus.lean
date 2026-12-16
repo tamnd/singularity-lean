@@ -21,6 +21,11 @@ The input (`Singularity.Wound.ClopenContainsSeparableLocus w C`) is a predicate 
 
 * `Singularity.Wound.tensorSpectrum C N w`: the tensor spectrum.
 * `Singularity.Wound.ClopenContainsSeparableLocus w C`: clopen sets containing the diagonal contain a separable locus.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal TensorProduct

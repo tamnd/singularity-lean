@@ -22,6 +22,11 @@ This file is step Q2 of Lemma Q of the plan for Statement F (issue #1434). Let `
 ## Proof
 
 Write `x = X a₀` and `u = D x`, so that `u` is integral and `u(0) = 1`. The twisted Leibniz rule and `τ* g = g + π D g` give `D (x^(n+1) g) = (n+1) x^n u g` modulo `x^(n+1)` and `π`, and induction on `k` gives the formula for `D^k (x^(m+k))`. Let `s = D^(p-2) (x^(p-1))` and `c = D s = D^(p-1) (x^(p-1))`. Then `c(0) = (p-1)! = -1` modulo `π` (Wilson), so `c` is a unit with integral inverse, and `D c = D^p (x^(p-1)) = 0`, so `c` and `c⁻¹` are fixed by `τ`. Hence `D (s c⁻¹) = 1`, and `h = s c⁻¹ - (s c⁻¹)(0)` is the slice. Modulo `x^2` and `π`, `s = (p-1)! x u^(p-2)`, which gives the linear part of `h`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

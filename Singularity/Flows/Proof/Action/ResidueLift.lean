@@ -27,6 +27,11 @@ hypothesis of the curve setting of a level in `Singularity/Flows/Proof/Action/Re
   generated extension are algebraic.
 * `Singularity.LargeField.exists_lift_of_resSubfield`: lifting a polynomial over the residues of a
   subfield.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

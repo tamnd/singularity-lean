@@ -19,6 +19,11 @@ This file is step Q3 (second part) of Lemma Q of the plan for Statement F (issue
 ## Proof
 
 Take the slice `h` of `Singularity.Polydisc.exists_slice_of_orderP`, put `V a₀ = h` and `V b = Π (X b)` for `b ≠ a₀`, with the operator `Π` of `Level/OrderPRising.lean`. Then `τ* h = h + π` and `τ* (Π f) = Π f`. Since `h(0) = 0`, the linear part of `R_(i+2)` is divisible by `π`, so the linear part of `Π (X b)` is `X b - (D X b)(0) X a₀` modulo the open unit ball. The matrix of linear parts is then congruent to `1 + u e_(a₀)ᵀ` with `u a₀ = 0`, of determinant `1`, and the determinant of a perturbation by entries in the open unit ball keeps absolute value `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

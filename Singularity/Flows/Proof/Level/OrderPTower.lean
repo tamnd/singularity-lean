@@ -21,6 +21,11 @@ This file starts step Q6c of Lemma Q of the plan for Statement F (issue #1434). 
 ## Proof
 
 For `subst_aut`, the last step of the tower is `W(AS(V₁))`, and `W(AS(V₁))(V) = W(AS(V₁(V)))` by associativity of substitution. The family `V₁(V)` is again an automorphism of the closed unit polydisc fixing the origin, since over a spherically complete field automorphisms compose and composition agrees with substitution for families without constant terms. For the first stage, the identity family fixes every series, every series is a series in `X`, and two points have the same coordinates exactly when they are equal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

@@ -35,6 +35,11 @@ reductions form a normal basis of the initial reductions of `M` and `I`
   `linearSubst M` form a finitely generated subspace.
 * `Singularity.Wound.NormalBasis.reduction`: the reductions of integral lifts of a normal basis of
   that subspace form a normal basis of the initial reductions.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

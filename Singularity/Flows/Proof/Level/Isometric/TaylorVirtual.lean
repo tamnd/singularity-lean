@@ -33,6 +33,11 @@ so it sends `x^(p^N)` to a series whose coefficients vanish at the monomials wit
 divisible by `p^N`. The elements `i(c)` are `p^N`-th powers for every `N`, since `P` is perfect,
 so `taylorKK(i(c)) = i(c)`, and `Φ` is a `k`-algebra map. The comparisons with `tayj` and `tay'`
 are the uniqueness of Taylor maps under coordinate changes.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

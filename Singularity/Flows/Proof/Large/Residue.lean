@@ -28,6 +28,11 @@ For the extension of isometric embeddings into a large valued field `P` (item F1
 ## The choices
 
 The residue map is a total function `P → ResidueField v`, so that it can be applied to any element and the hypothesis `v x ≤ 1` appears only in the lemmas. The value group is handled through the logarithms `Real.log (v x)`, a `ℚ`-subspace of `ℝ` when the subfield is algebraically closed.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial IsLocalRing

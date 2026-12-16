@@ -39,6 +39,11 @@ the values of `ζ`. The base variables and the fibre variables form an orthonorm
 * `Singularity.Model.LevelBase.Kj_eq_of_extendVars`: the field `Kj` does not change when `ξ` is
   replaced by a map that agrees with it on the series in the base variables.
 * `Singularity.Model.LevelBase.nonempty_levelFibre`: the second stage exists when `K'` is small.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Cardinal

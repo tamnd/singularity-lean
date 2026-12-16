@@ -55,6 +55,11 @@ translates of a tower, the chain rule (`Singularity.Polydisc.translateFamily_sub
 of `V(AS(W))` as the translates of `W`, followed by an Artin-Schreier substitution and the
 translates of the automorphism `V` at contractive points, whose linear part has a unit
 determinant.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

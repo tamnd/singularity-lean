@@ -40,6 +40,11 @@ variables, so the conditions on the base members and the fibre coordinates are e
 * `Singularity.Model.PowerSeriesModel.hasFibreCoordinates_top`: at the top level there are fibre
   coordinates.
 * `Singularity.Model.initialModel_of_steps`: the initial model from the steps.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

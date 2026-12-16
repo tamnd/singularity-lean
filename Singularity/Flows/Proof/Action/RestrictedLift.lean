@@ -37,6 +37,11 @@ of `Proof/Action/RestrictedLiftDefs.lean` into `Singularity.Arc.ExistsRestricted
 * `Singularity.Arc.existsRestrictedSeriesLift_of_steps`: steps 2, 3 and 4 give restricted series
   lifts.
 * `Singularity.Arc.existsRestrictedSeriesLift`: the existence of restricted series lifts.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries NNReal Filter Topology

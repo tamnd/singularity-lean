@@ -29,6 +29,11 @@ The extension is built in three steps followed by Kaplansky's uniqueness theorem
 1. The residues. The residues of `M` and of `σ(M)` have countable transcendence degree, and the residue field of `P` has uncountable transcendence degree, so transcendence bases of the residue field over the two have the same cardinality (`Singularity.LargeField.exists_isTranscendenceBasis_pair`). Lifts `ω` and `ω'` of the two bases satisfy the Gauss formula, and `σ` extends to `M(ω)` with `ω ↦ ω'` (`Singularity.LargeField.exists_extend_res`).
 2. The values. A tuple `a` whose logarithmic values form a basis of a complement of the `ℚ`-span of the values of `M(ω)` satisfies the other Gauss formula, and the embedding extends to `M(ω, a)` with `a ↦ a` (`Singularity.LargeField.exists_extend_span`). The values of `M(ω, a)` span `ℝ` over `ℚ`.
 3. The algebraic closure. The embedding extends isometrically to the algebraic closure `E` of `M(ω, a)` in `P` (`Singularity.Charts.exists_ringHom_valuation_eq`). Then `E` and its image are algebraically closed subfields with all values and all residues of `P`, and Kaplansky's theorem gives the automorphism.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

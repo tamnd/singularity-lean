@@ -38,6 +38,11 @@ subring `A'` through an arc on a larger subring `A0` whose `q`-th powers lie in 
   arc.
 * `Singularity.Polydisc.valuation_coeff_subst_sub_C_le`: the bound for substitutions near the
   constant term.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

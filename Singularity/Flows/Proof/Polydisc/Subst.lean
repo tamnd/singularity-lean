@@ -25,6 +25,11 @@ coefficient of exponent `u` is the finite sum `∑_d a_d [S^u] g^d`, and since
   `f(g)`.
 * `Singularity.Polydisc.eval_subst`: over a complete ultrametric field, `f(g)(x) = f(g(x))` at
   every point `x` of the polydisc of radii `ρ`, for restricted `f` and `g_i`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Filter Topology

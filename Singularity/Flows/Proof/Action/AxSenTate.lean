@@ -25,6 +25,11 @@ Suppose that `dist(x, E) > r`. Then the minimal polynomial of `x` over `E` is mo
 For `M ⊆ E` the minimal polynomial of `x` over `E` divides the minimal polynomial of `x` over `M` (read over `E` with `Singularity.Monomialization.aeval_map_inclusion`), so its roots are conjugates of `x` over `M`. The perfect closure `M^perf` of `M` in `P` is closed under `p`-th roots and contains `M`.
 
 The family form and the supremum are Theorem 5.3.7 (`Singularity.Charts.distance_perfectClosure_le` and `isLUB_distance_perfectClosure`) for the fields `κ` of Definition 20.2.1.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal Polynomial

@@ -57,6 +57,11 @@ The Taylor data collect these with the Taylor maps of `KK`, `KKj` and `K'`, the 
 `K` and the coordinate changes of part 4. The exponent `p` is prime, being the characteristic of
 `K` and the exponential characteristic of the big extension, and `P` is algebraically closed of
 characteristic `p`, hence perfect.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

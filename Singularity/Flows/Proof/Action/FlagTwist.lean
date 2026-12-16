@@ -25,6 +25,11 @@ at displaced points and the diagonal of the Gauss residue.
 * `Singularity.Hull.isLowerTriangular_mul_inv`: quotients of lower triangular matrices.
 * `Singularity.Hull.flagVec_eq_mulVec`: flag vectors as a matrix times a vector.
 * `Singularity.Hull.map_flagVec`: twisting flag vectors.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

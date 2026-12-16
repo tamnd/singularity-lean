@@ -21,6 +21,11 @@ Let `F` be monic of degree `d` with coefficients of absolute value at most `R �
 * `Singularity.LargeField.valuation_le_of_isRoot`: the roots of a monic polynomial with coefficients of absolute value at most `R ≥ 1` have absolute value at most `R`.
 * `Singularity.LargeField.eq_of_valuation_sub_lt`: two roots `a`, `b` of such a polynomial over an algebraically closed field with `|a - b| R^(d - 2) < |F'(a)|` are equal.
 * `Singularity.LargeField.ringHom_eq_of_valuation_sub_lt`: two ring maps of a simple algebraic extension `M(y)` into an algebraically closed valued field that agree on `M` are equal when their values at `y` are close in the same sense for the minimal polynomial of `y`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial
