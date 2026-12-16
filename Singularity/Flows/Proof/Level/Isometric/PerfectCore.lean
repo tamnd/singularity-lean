@@ -68,6 +68,11 @@ of such a quotient: approximate each `A_e` by `ζ(a_e)/ζ(b_e)`, and note that t
 Finally write the element `c` of `Kj` near `u` as `∑ c_i b_i` with `|c_i| ≤ |c| ≤ 1`. Then
 `c^(p^e) = ∑ c_i^(p^e) b_i^(p^e)` is within less than `1` of `∑ c_i^(p^e) d_i ∈ K'`, where `d_i ∈ K'`
 is within less than `1` of `b_i^(p^e)`, and `x` is within less than `1` of this element.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

@@ -23,6 +23,11 @@ This file is step Q3 (first part) of Lemma Q of the plan for Statement F (issue 
 ## Proof
 
 Since `τ* h = h + π`, `τ* R_i = (h + π) ⋯ (h + i π) / i!`, and `R_(i+1)` and `τ* R_(i+1)` share the factors `h + k π` for `0 < k ≤ i`, so `τ* R_(i+1) - R_(i+1) = (i + 1) π τ* R_i / (i + 1) = π τ* R_i`. With the Leibniz rule `D (a b) = D a b + τ* a D b`, the sum `D (Π f)` telescopes to `± τ* R_(p-1) D^p f = 0`. The factors `1 / i!` lie in the prime field, so they have absolute value `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

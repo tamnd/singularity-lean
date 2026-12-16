@@ -22,6 +22,11 @@ This file is part b2a of step F26-11 of item F26 of the plan for Statement F (is
 * `Singularity.Polydisc.exists_redPoly` and `Singularity.Polydisc.exists_lift_monic`: the reduction of an integral polynomial over `K'`, and integral monic lifts of monic polynomials over the residues of `K'`.
 * `Singularity.Polydisc.isSeparable_res`: the residue of a simple root of an integral polynomial over `K'` is separable over the residues of `K'`.
 * `Singularity.Polydisc.mem_range_of_isSeparable_of_pow_mem` and `Singularity.Polydisc.exists_pow_mem_of_aeval_minpoly`: a separable element with a `q^n`-th power in the base field lies in it, and an integral element whose minimal polynomial has a root with a `q^n`-th power in the base field has a `q^m`-th power in it.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

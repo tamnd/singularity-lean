@@ -33,6 +33,11 @@ over `P` through `i`, and over `k` through `P`. Then the isometric `k`-embedding
 extends to `Q`, since `Q` has fewer elements than the residue field of `E`
 (`Singularity.LargeField.exists_algHom_extends_of_lt`). The valuation of `Q` is trivial on `k`
 because `i` is isometric and `P` is large over `k`, so no hypothesis on `Q` is needed.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

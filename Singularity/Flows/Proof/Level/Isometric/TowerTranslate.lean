@@ -51,6 +51,11 @@ is the translate `Z₀'_a + Z₀(x)_a` of `Z₀_a`. So the sum is `∑_ρ' G_ρ'
 For an automorphism step, `s'` is an automorphism of the closed unit polydisc fixing the origin
 (`Singularity.Polydisc.IsContractiveEval.isUnitPolydiscAutomorphism_translateFamily`), which keeps
 sup norms.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal
