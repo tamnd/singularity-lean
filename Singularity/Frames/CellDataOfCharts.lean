@@ -4,9 +4,8 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Frames.BlowupFrameCharts
 import Singularity.Frames.CubeCells
+import Singularity.Frames.CubeCentreKernel
 import Singularity.Frames.CubeCentreLabel
-import Singularity.Frames.StableCentreKept
-import Singularity.Link.ModelRatio
 
 /-!
 # Cell data from charts at the centres
@@ -39,28 +38,20 @@ variable {k : Type u} [Field k] {A : LinkFrame.{u} k} {J : A.X.IdealSheafData} {
 private theorem isCentredOn_map_stalkRing (hJ : A.IsStable J) (hf : IsNormalizedBlowup f J)
     (v : BethPoint Y) (hξ : (v.comap f).kernelPoint ∉ (J.support : Set A.X)) :
     (v.comap f).IsCentredOn ((stalkRing v.centre).map (blowupFieldEquiv hJ hf).symm.toRingHom) := by
-  have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
-  have : IsLocallyNoetherian A.X := LocallyOfFiniteType.isLocallyNoetherian A.toBase
   have key : ∀ q ∈ ((stalkRing v.centre).map (blowupFieldEquiv hJ hf).symm.toRingHom).toSubring,
-      ∃ (g : Y.presheaf.stalk v.centre) (a b : A.X.presheaf.stalk (f v.centre)),
-        0 < (v.comap f).seminorm b ∧ q * algebraMap _ _ b = algebraMap _ _ a ∧
-          (v.comap f).seminorm a = v.seminorm g * (v.comap f).seminorm b ∧
-            algebraMap _ Y.functionField g = blowupFieldEquiv hJ hf q := by
+      ∃ g : Y.presheaf.stalk v.centre, algebraMap _ Y.functionField g = blowupFieldEquiv hJ hf q ∧
+        ∀ c, v.seminorm g ≤ c → (v.comap f).NormLE q c := by
     intro q hq
     obtain ⟨g, hg⟩ := (mem_map_stalkRing_iff hJ hf _ q).1 hq
-    obtain ⟨a, b, hb, hab⟩ :=
-      BethPoint.exists_mul_stalkMap_eq_of_isNormalizedBlowup A.isIntegrallyClosed hf v hξ g
-    refine ⟨g, a, b, lt_of_le_of_ne (apply_nonneg _ _) (Ne.symm hb),
-      (blowupFieldEquiv hJ hf).injective ?_, ?_, hg⟩
-    · rw [map_mul, blowupFieldEquiv_algebraMap, blowupFieldEquiv_algebraMap, ← hg, ← map_mul, hab]
-    · change v.seminorm ((f.stalkMap v.centre).hom a) =
-        v.seminorm g * v.seminorm ((f.stalkMap v.centre).hom b)
-      rw [← hab, map_mul]
+    have hm := mem_ratSubring_of_blowupFieldEquiv_eq hJ hf v hξ g hg
+    refine ⟨g, hg, fun c hc => ((v.comap f).normLE_iff_ratSeminorm).2 ⟨hm, ?_⟩⟩
+    rw [ratSeminorm_of_blowupFieldEquiv_eq hJ hf v hξ g hg hm]
+    exact hc
   refine ⟨fun q hq => ?_, fun q hq hu => ?_⟩
-  · obtain ⟨g, a, b, hb, hqab, ha, -⟩ := key q hq
-    exact ⟨a, b, hb, hqab, by rw [ha]; exact mul_le_mul_of_nonneg_right (v.le_one g) hb.le⟩
-  obtain ⟨g, a, b, hb, hqab, ha, hg⟩ := key q hq
-  refine ⟨v.seminorm g, (v.seminorm_lt_one_iff g).2 fun hgu => hu ?_, a, b, hb, hqab, ha.le⟩
+  · obtain ⟨g, -, hc⟩ := key q hq
+    exact hc 1 (v.le_one g)
+  obtain ⟨g, hg, hc⟩ := key q hq
+  refine ⟨v.seminorm g, (v.seminorm_lt_one_iff g).2 fun hgu => hu ?_, hc _ le_rfl⟩
   obtain ⟨g', hg'⟩ := hgu.exists_right_inv
   have hq' : (blowupFieldEquiv hJ hf).symm (algebraMap _ _ g') ∈
       ((stalkRing v.centre).map (blowupFieldEquiv hJ hf).symm.toRingHom).toSubring := by
@@ -78,15 +69,6 @@ variable {k : Type u} [Field k] {A : LinkFrame.{u} k} {S : Finset Patching.Var} 
   {w : A.Link} {Y : Scheme.{u}} [IsIntegral Y] {f : Y ⟶ C.frame.X} {Ξ₁ : C.frame.X.IdealSheafData}
   (hΞ₁ : C.frame.IsStable Ξ₁) (hf : IsNormalizedBlowup f Ξ₁)
 
-include hΞ₁ in
-/-- The kernel point of a point of the link of `C` is off the support of a stable ideal: its support lies in that of `π`, and `|π| = e⁻¹ ≠ 0` (`LinkPoint.idealNorm_boundary`). -/
-private theorem kernelPoint_notMem_support (u : C.frame.Link) :
-    u.kernelPoint ∉ (Ξ₁.support : Set C.frame.X) := fun h => by
-  have h0 : u.idealNorm C.frame.boundary = 0 :=
-    (u.idealNorm_eq_zero_iff_kernelPoint_mem _).2 (hΞ₁.2.1 h)
-  rw [u.idealNorm_boundary] at h0
-  exact (Real.exp_pos _).ne' h0
-
 /-- The Gauss point `γ(w, ρ)` depends only on the radii `ρ_v` for `v ∈ S`. -/
 private theorem gaussExtOf_congr {ρ ρ' : Patching.Var → ℝ} (hρ : ρ ∈ cubeBox S)
     (hρ' : ρ' ∈ cubeBox S) (h : ∀ v ∈ S, ρ v = ρ' v) :
@@ -102,7 +84,7 @@ theorem isCentredOn_centre_lift (ρ : Patching.Var → ℝ) (hρ : ρ ∈ cubeBo
         (C.gaussExtOf w ρ hρ)).centre).map (blowupFieldEquiv hΞ₁ hf).symm.toRingHom) := by
   have key := isCentredOn_map_stalkRing hΞ₁ hf
     (LinkPoint.lift (C.frame.isModel_of_isStable hΞ₁ hf) (C.gaussExtOf w ρ hρ)).toBethPoint
-    (C.kernelPoint_notMem_support hΞ₁ (LinkPoint.comap f
+    (kernelPoint_notMem_support hΞ₁ (LinkPoint.comap f
       (LinkPoint.lift (C.frame.isModel_of_isStable hΞ₁ hf) (C.gaussExtOf w ρ hρ))))
   rwa [← LinkPoint.comap_toBethPoint, LinkPoint.comap_lift] at key
 
