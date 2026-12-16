@@ -72,9 +72,7 @@ section Chart
 
 variable {C : A.CubeFrame S} {Ξ : C.frame.X.IdealSheafData} {hΞ : C.frame.IsStable Ξ}
   {Y : Scheme.{u}} [IsIntegral Y] {f : Y ⟶ C.frame.X} {hf : IsNormalizedBlowup f Ξ}
-  {w : A.Link} (hw : w.toBethPoint.IsValuative)
 
-include hw in
 /-- **Sections of a graded chart are Laurent polynomials.** On the chart `G.V y` of a graded chart
 cover of a normalized blowup along a stable ideal, the image in `K(X_S)` of every section is a
 Laurent polynomial `∑_i ι(g_i) t^(n_i)` in the cube coordinates with distinct exponents: the sum of
@@ -87,7 +85,7 @@ theorem symm_sectionsToFunctionField_eq_sum
         (blowupFieldEquiv hΞ hf).symm (sectionsToFunctionField _ y (G.mem y) r) =
           ∑ i ∈ s, C.ι (g i) * ∏ v, C.coordFn v ^ n i v := by
   classical
-  let _ := chartGrading hw G y
+  let _ := chartGrading G y
   choose g hg using fun i => (C.mem_cubeWeight hΞ hf).1 (mem_weightComap.1
     (DirectSum.decompose (weightComap (C.cubeWeight hΞ hf)
       (sectionsToFunctionField (G.V y : Y.Opens) y (G.mem y))) r i).2)

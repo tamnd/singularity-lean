@@ -129411,7 +129411,7 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.iSupIndep_cubeWeight
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a1b (Theorem 7.12, homogeneous generators on a normalized blowup of a cube frame): the cube weights are independent, by the value of a Laurent polynomial in the coordinates at a Gauss extension of a valuative point. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a1b (Theorem 7.12, homogeneous generators on a normalized blowup of a cube frame): the cube weights are independent, since Laurent monomials in the coordinates are independent over the function field of the frame. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.blowupWeight_le_cubeWeight
       kind: theorem
       status: proved
@@ -133524,3 +133524,7 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M5, issue #1435 (item C-S4, part S4b). The conditions on a push of X: the view is a push, the families realize the flows of X, the pushed flows are allowed, gTheta has a group law and fixes (a, c), a push point on C2, the later formal flows move along Q and fix u, (a, c) is Gauss of radius 1 over Q(K), the later field is full, and the corank of K0 drops.'
+    - name: Singularity.LinkFrame.CubeFrame.eq_zero_of_sum_ι_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a1b (Theorem 7.12, homogeneous generators on a normalized blowup of a cube frame): Laurent monomials in the coordinates of a cube frame are independent over the function field of the frame, through the isomorphism with the affine space. Axioms: propext, Classical.choice, Quot.sound.'
