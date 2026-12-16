@@ -41,11 +41,13 @@ Parts of this file follow the anonymous Lean proof of resolution of singularitie
 Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
-open NNReal Monomialization
+open NNReal
 
 universe u
 
 namespace Singularity.Charts
+
+open Monomialization
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
