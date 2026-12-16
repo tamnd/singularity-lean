@@ -122472,6 +122472,58 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). Axis data of a configuration: for each formal flow α_l, a variable T_{var l} of radius the radius of α_l that α_l fixes, distinct for distinct l, and a flow g_{fam l} of the configuration that is the axis family at T_{var l} a_{par} of a formal flow β_l of a subfield L ≤ K extending α_l, on a set R_l that holds an affine model of L. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.algebraicIndependent_finAppend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A tuple T algebraically independent over K₀, followed by a tuple b algebraically independent over K₀(T), is algebraically independent over K₀. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.seriesCoeff_extendTuple_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The extension of a formal flow to L(a) fixing a has the coefficients of the constant series a_i at each a_i. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.fix_of_eq_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A formal flow of a configuration that is the cast of a flow F fixes every element that F fixes. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). An enrichment of a configuration X: a Gauss tuple b over K(a) with radii the radii of the formal flows, an old block of flows that agrees with X on K(a)^h and fixes b, an axis block whose l-th flow is the axis family of α_l at b_l a_0 on a set R_l that holds an affine model of K, and a torus block whose l-th flow is a torus flow for b_l over K. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The new variables of an enrichment are algebraically independent over K. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.toConfiguration
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The enriched configuration X⁺: K₀, a and γ of X, the elements (T, b), the three blocks of flows, the extensions of the α_l to K(b) fixing b, the model A[b] and the set Ψ ∪ {b_l}. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.field_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The field of the enriched configuration is K(b). Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.α_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flows of the enriched configuration, unfolded. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.α_toConfiguration_eq_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flows of the enriched configuration, as casts to its field along K(b) = K₀(T, b). Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.seriesCoeff_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). On K, the formal flows of the enriched configuration have the coefficients of those of X. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.toConfiguration_fix
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flows of the enriched configuration fix the new variables. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.radius_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flows of the enriched configuration have the radii of those of X. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.forall_g
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A property of the old, axis and torus blocks holds for every flow of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsUnifGradedTrivialAt
       kind: definition
       status: proved
