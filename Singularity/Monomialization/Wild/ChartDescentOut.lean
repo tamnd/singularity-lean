@@ -30,6 +30,11 @@ status is the same in both charts, and `g / β ∈ R_C` follows from `g / β ∈
   where `H(0)` need only be a combination of small monomials of the chart of `K(Z)`.
 * `exists_isResolvingChart_of_henselDescent`: the descent of resolving charts with the monomial
   `β` along the root of a unit Hensel datum over a subring of `l`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

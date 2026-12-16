@@ -51,6 +51,11 @@ hypothesis of Statement O on states of smaller potential, also through
 `exists_outsideNewState_basis`. The value transcendental branch (`ChartsUpDownValue`) is not
 used, since `|u|^q = |a - c_0^q|` lies in `|l^×|`. The field `k` need not be
 perfect for the proof; `statementO_of_perfect` keeps the hypothesis of the book.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

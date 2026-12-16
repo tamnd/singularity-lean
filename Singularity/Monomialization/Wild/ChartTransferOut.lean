@@ -32,6 +32,11 @@ they give the recentring constant `c'`.
   `k[θ_1, x', x_2, …, x_r, y, W]`.
 * `hasMonomialDenominators_of_hasMonomialMultiple`: monomial denominators over `E` from
   monomial denominators over `A''[U', Z]`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

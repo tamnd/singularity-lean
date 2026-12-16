@@ -59,6 +59,11 @@ property of `B[[X]]` for the ideal `(X)` gives a root `Φ` with constant term `�
 For the Gauss norm, the error of the second partial sum of `Θ(a)` gives
 `|T^q - a + a_1 x| ≤ |x|^2 < σ`, so `|a_1 x| = σ`, and every later term has
 `|a_n x^n| ≤ |x|^2 < σ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

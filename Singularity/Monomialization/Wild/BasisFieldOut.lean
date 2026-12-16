@@ -38,6 +38,11 @@ The proofs are those for the Bezout exchange, with `k(ζ, w, y, W) = k(u, x, y, 
 in `(u, x)^b` is the coordinate `B.repr b none`, and `(u, x)^b ζ^{-B.repr b none}` is a Laurent
 monomial in the `w_j`. The orders of the `w_j` are independent: if `∑ a_j ord(w_j) = 0`, then
 `∑ a_j B j` lies in the kernel `ℤ B none`, so every `a_j` is `0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

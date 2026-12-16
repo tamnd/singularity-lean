@@ -47,6 +47,11 @@ The data at `(l', U', ψ')` are `h' = Y`, the normalization `A''` in `l'` of
 coordinates and the generators of the centre of `A''`. A resolving chart for them gives the
 descent datum (`isInsideDescentDatum_of_exchange`) and then the chart for `(F, T, ψ; A, Ψ)`
 (`exists_resolvingChart_of_exchanged`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

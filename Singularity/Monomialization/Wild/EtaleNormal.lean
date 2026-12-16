@@ -37,6 +37,11 @@ The proof:
   over `A`.
 * `mem_localRing_adjoin_insert_of_isIntegral`: an element of `L(θ)` integral over `R` lies in `R`.
 * `isIntegrallyClosed_localRing_adjoin_insert`: `R` is integrally closed.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

@@ -63,6 +63,11 @@ The polynomial `G` is lifted to a monic polynomial over `k[X_z]`, the polynomial
 coordinates, and `G₀` is the image of the lift under `X_x ↦ 0`. No algebraic independence of the
 coordinates is used. The root `θ₁` is found among the roots of `G₀` in the algebraically closed
 field `Ω`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

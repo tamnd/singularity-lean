@@ -40,6 +40,11 @@ unit Hensel datum over `B = k[θ, coefficients of m] ⊆ R_S` with root `θ₁ -
 * `IsRegularLocalChart.exists_isUnitHenselDatumRoot_minpoly`: `m(X + θ)` is a unit Hensel datum
   with root `θ₁ - θ` over a finitely generated subring of `R`.
 * `IsRegularLocalChart.natDegree_minpoly_comp_eq_relfinrank`: its degree is `[K(θ₁ - θ) : K]`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

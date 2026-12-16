@@ -34,6 +34,11 @@ The proof follows the book. Take `γ_1, ..., γ_r` in `Γ_v`, independent over `
 
 * [Abh56] S. Abhyankar, *On the valuations centered in a local domain*, Theorem 1.
 * [AM69] M. F. Atiyah, I. G. Macdonald, *Introduction to Commutative Algebra*, Theorem 11.14.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing Filter Polynomial Module

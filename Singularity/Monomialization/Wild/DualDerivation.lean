@@ -30,6 +30,11 @@ Then `{a} ∪ Y` is a `p`-basis, so a `D` with `D(a) = 1` and `D(Y) = 0` exists,
 
 * `exists_pIndependent_derivation_bound`: the tower, by induction on the set of coordinates.
 * `pPowerDistance_le_sup_logDual`: `dist(a, l^p) ≤ max_j |d_j(a)|` for a regular local chart over a perfect field.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial Singularity.Algebra

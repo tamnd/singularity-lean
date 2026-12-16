@@ -35,6 +35,11 @@ and the monomials of the exchanged coordinates are multiples of `M` when the coo
   multiple of `M` when the `w_j` are.
 * `exists_isSmallIntegral_div_mem`: the small integral polynomial `h` over `l'` for which
   smallness of `h(ζ - c')` and of `θ - θ_1` gives smallness of `v ζ^n - α`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

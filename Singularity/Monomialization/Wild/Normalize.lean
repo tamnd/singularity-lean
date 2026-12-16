@@ -42,6 +42,11 @@ If `δ = |U|`, take `c = 0`. Otherwise `δ < |U|`, and since `σ_0 δ^q < δ^{2q
 ## What is not proved
 
 Everything stated is proved. The remaining claims after Statement 16.6.4 are items W8 to W12 of the plan.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial Filter Topology

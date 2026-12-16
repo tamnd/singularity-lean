@@ -16,6 +16,11 @@ An input of item W12 of Statement M in the inside case: the sets `P` and `Q` of 
 ## Proof
 
 Take `P = {a₁} ∪ P₀ ∪ {z_j : j ≠ i}`, with `w₀` added when `i` is a monomial coordinate. A coordinate `z_j` with `j ≠ i` lies in `P`. When `i` is the monomial coordinate `z_j`, then `n_i = z_j`, so `|w₀| = |z_j|`, in particular `w₀ ≠ 0`, and `m = a₁ U' / w₀` has `|m| = |z_j - w₀| / |z_j| < 1`; take `Q = {m}`, so that `z_j = w₀ (1 + m)` and `m = U' a₁ w₀⁻¹` are lifted monomials. Otherwise `Q` is empty.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

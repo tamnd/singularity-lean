@@ -28,6 +28,11 @@ small monomials. It is `∑ x_i r_i` with `r_i ∈ R`: the specialization satisf
 * `adjoinOne_adjoinOne_exchangedFieldOut`: `l(U)(θ_1) = l'(ζ)(θ)`.
 * `IsRegularLocalChart.exists_eval_minpoly_comp_eq_sum`: `m(X + θ)` at `0` is `∑ x_i r_i` with
   `r_i ∈ R`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

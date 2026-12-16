@@ -69,6 +69,11 @@ factorization is exact up to a factor `1 + E` with `|E|` as small as wanted, whi
 absolute value `1` and residue `1`. The terms `c_{n,α} x^α M_n` can carry negative powers of `ζ`,
 and the factor `Z^L` clears them, so the reduction is `Z^L ψ̄'` rather than `ψ̄'`; the extra
 factor does not change the multiplicity at the non-zero `ζ̄`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

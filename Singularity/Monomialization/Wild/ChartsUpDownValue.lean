@@ -33,6 +33,11 @@ not a monomial of `S` and `|c| > |u|`, `ψ(U) = c (1 + u / c)` is not a monomial
   in `u` with monomial coefficients monomials and given monomials of `S` adapted.
 * `exists_isResolvingChart_of_valueTranscendental`: the value transcendental branch, with the
   conclusion of the exchange branch of the charts up and down.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

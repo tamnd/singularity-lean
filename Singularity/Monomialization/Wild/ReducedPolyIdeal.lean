@@ -33,6 +33,11 @@ charts up and down.
 * `isMonomial_of_eq_mul_add_sum`: in a chart in which `ζ` is a unit, `P` and `β` are monomials,
   the `s_ν` are in the ring and every `x^ν / β` with `|ν| = N` is in the maximal ideal,
   `ψU ζ^L = P (β + ζ^L ∑_{|ν| = N} s_ν x^ν)` makes `ψU` a monomial.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal Finset

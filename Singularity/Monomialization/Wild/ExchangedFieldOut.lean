@@ -61,6 +61,11 @@ The upper bounds `rr(l') ≤ rr(l'(ζ)) = rr(l'(ζ)^h) = rr(l(U)^h) = rr(l(U)) =
 `(l, U)` is a state, and the same holds for `rtd`. The lower bounds come from the chart: the
 orders of `x', x_2, …, x_r` are independent (`exchangedOrder_injective`), and the residues of
 `W` are algebraically independent over `k`, with `rr(l) = r` and `rtd(l) = s` by (C4).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

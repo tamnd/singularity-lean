@@ -21,6 +21,11 @@ The inclusion `F(a)^h ⊆ F^h(a)` of Proposition 13.3.2 (H5) needs (H2), and it 
 ## Proof outline
 
 An `F'`-automorphism `σ` of `F'^s` maps an element separable over `F` to a root of the same minimal polynomial over `F`, so it restricts to an `F`-automorphism of `F^s`, which is bijective since `F^s` is algebraic over `F`. If `σ` lies in the decomposition group of `F'^s`, its restriction lies in that of `F^s`, and so it fixes every element of `F^h`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

@@ -21,6 +21,11 @@ integral over `R[1/J]` is `x / J^n` with `x ∈ R`: the ring `R[1/J]` is integra
 * `mem_of_isIntegral_of_isIntegrallyClosed`: an element of `K` integral over `R` lies in `R`.
 * `exists_pow_mul_mem_of_isIntegral_adjoin_insert_inv`: an element `y ∈ K` integral over
   `R[1/J]` has `J^n y ∈ R` for some `n`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial
