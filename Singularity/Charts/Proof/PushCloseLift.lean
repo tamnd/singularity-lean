@@ -118,6 +118,13 @@ theorem absVal_eval₂_eq_gaussNorm_of_near {F : IntermediateField k Ω} {ι : T
   rw [(isGaussTuple_fieldRange_iff φ τ c).1 (hτ.of_near φ hθ hn) P, gaussNorm]
   exact Finset.sup_congr rfl fun d _ => by rw [hval]
 
+/-- `j` after the inclusion of the product chart of `C'`, restricted to the product chart of `C`,
+is `j` on the product chart of `C`. -/
+theorem Tower.restrictChartPt_comp_val_apply {C C' : Chart k κ} {N : ℕ} {a : Fin N → Ω}
+    (h : C.ring ≤ C'.ring) (j : Ω →ₐ[k] Ω) (f : (Monomialization.productChart C a).ring) :
+    Tower.restrictChartPt (j.comp (Monomialization.productChart C' a).ring.val) h f = j f :=
+  (Tower.restrictChartPt_apply _ h f).trans ((AlgHom.comp_apply _ _ _).trans
+    (congrArg j ((Subalgebra.val_apply _ _).trans (Subtype.coe_mk _ _))))
 
 namespace Tower.TowerData
 
@@ -135,8 +142,10 @@ theorem eq_restrictChartPt_comp (W : ChartPt R.C₁ a) (σ : adjoinTuple K a →
     W = restrictChartPt (j.comp (Monomialization.productChart R.C₂ a).ring.val)
       (R.h₂ true).dom.ring_le := by
   refine chartPt_ext R.mono.1.toIsRegularLocalChart (fun f => ?_) fun i => ?_
-  · exact (hW f).trans (hj _).symm
-  · exact (hWa i).trans ((hj _).trans (hσa i)).symm
+  · rw [hW f, ← hj, IntermediateField.coe_inclusion, restrictChartPt_comp_val_apply,
+      coe_chartPtIncl]
+  · rw [hWa i, restrictChartPt_comp_val_apply, coe_aPt]
+    exact ((hj ⟨a i, mem_adjoinTuple K a i⟩).trans (hσa i)).symm
 
 end Tower.TowerData
 
@@ -172,12 +181,22 @@ theorem exists_isometry_of_close (hLM : HasLM K) (hk : IsLarge k κ)
   have hθ' : R.θ / ε < 1 :=
     (div_lt_one hε0).2 (hθ.trans_le (pow_le_of_le_one zero_le hε1 (by norm_num)))
   -- The part of `W` on the ring of `C₁` lifts to `K`.
-  let i₁ : R.C₁.ring →ₐ[k] (Monomialization.productChart R.C₁ a).ring :=
-    Subalgebra.inclusion Monomialization.ring_le_productChart
+  obtain ⟨i₁, hi₁⟩ : ∃ i₁ : R.C₁.ring →ₐ[k] (Monomialization.productChart R.C₁ a).ring,
+      ∀ f, (i₁ f : Ω) = f :=
+    ⟨Subalgebra.inclusion Monomialization.ring_le_productChart, Subalgebra.coe_inclusion _⟩
+  have hi₁' : ∀ x (h : x ∈ R.C₁.ring), (i₁ ⟨x, h⟩ : Ω) = x := fun x h => hi₁ ⟨x, h⟩
+  have hb : ∀ f, R.basePt (i₁ f) = (f : Ω) := fun f => (R.basePt_apply _).trans (hi₁ f)
+  have hξ : ∀ l (h : R.C₁.coord l ∈ R.C₁.ring), i₁ ⟨_, h⟩ = coordPt hC₁ a l := fun l h =>
+    Subtype.ext ((hi₁' _ h).trans (coe_coordPt hC₁ a l).symm)
   obtain ⟨P₁, hP₁R, hP₁⟩ := exists_lift_of_near hC₁ hε0 hε1
     (Letter.forall_exists_dominates_logJacInf_le_absVal_det hLM hC₁) hθ2 (W.comp i₁)
-    (fun f => (Valuation.map_sub_swap _ _ _).trans_lt (hW1 (i₁ f)))
-    fun l _ => (Valuation.map_sub_swap _ _ _).trans_le (hWξ l)
+    (fun f => by
+      rw [AlgHom.comp_apply, ← hb f, Valuation.map_sub_swap]
+      exact hW1 (i₁ f))
+    fun l h => by
+      rw [AlgHom.comp_apply, hξ l h, ← coe_coordPt hC₁ a l, ← R.basePt_apply (coordPt hC₁ a l),
+        Valuation.map_sub_swap]
+      exact hWξ l
   have hn : ∀ f : K, absVal (P₁ f - (f : Ω)) ≤ R.θ / ε * absVal (f : Ω) := fun f => by
     rw [div_mul_eq_mul_div, le_div_iff₀ hε0]
     exact hP₁ f
@@ -191,8 +210,11 @@ theorem exists_isometry_of_close (hLM : HasLM K) (hk : IsLarge k κ)
   let jA : Ω ≃ₐ[k] Ω := AlgEquiv.ofRingEquiv (f := j) fun c =>
     (hjF (algebraMap k _ c)).trans (P₂.commutes c)
   refine ⟨jA, hj, hjτ, R.eq_restrictChartPt_comp W P₂ (jA : Ω →ₐ[k] Ω) (fun x => hjF x)
-    (fun f => ?_) (fun i => (hWa i).symm) hP₂a⟩
-  exact (hP₁R _ (mem_chartSub.1 f.2) (f : K).2).symm.trans (hP₂K f).symm
+    (fun f => ?_) (fun i => (hWa i).symm.trans ((R.basePt_apply _).trans (coe_aPt _ _ _))) hP₂a⟩
+  have hf : chartPtIncl K R.C₁ a f = i₁ ⟨((f : K) : Ω), mem_chartSub.1 f.2⟩ :=
+    Subtype.ext ((coe_chartPtIncl K R.C₁ a f).trans (hi₁' _ _).symm)
+  exact (congrArg W hf).trans ((AlgHom.comp_apply W i₁ _).symm.trans
+    ((hP₁R _ (mem_chartSub.1 f.2) (f : K).2).symm.trans (hP₂K f).symm))
 
 /-- **The letter move at a close point.** On a push, with `τ = s′ / u`, the letter move with
 parameter `τ` at a point close to the base point is `j ∘ π₁` for an isometric `k`-automorphism
