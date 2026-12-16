@@ -134228,3 +134228,7 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U7 core I3: the inclusion point of a tower, Singularity/Charts/Proof/TowerBasePoint.lean). A zero (s, s′) of the twist system of the family t gives the pushed twist relation Psi t at the base point, by psi_def at the inclusion with the identity in place of the extension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.mΘ_comp_isometry
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I4: the letter move at an isometric point, Singularity/Charts/Proof/PushLetterMove.lean). On a push, with tau = s′/u and j an isometry of Omega, the letter move mTheta with parameter j tau at j after the inclusion of the product chart of C2, restricted to C1, is j after pi1, for every point pi1 of the product chart of C1 that is Q on the ring of C1 in K and fixes a: both sides agree at a by coord_eq, and on the ring the move is the lift T2 at j after nu2 tau by mTheta_eq, which commutes with j and is Q there. Axioms: propext, Classical.choice, Quot.sound.'
