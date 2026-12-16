@@ -25,6 +25,11 @@ The pair `(a, b)` is the tuple `Sum.elim a b` indexed by `ι ⊕ ι'`.
 ## The proof
 
 The book groups a polynomial `P` over `F` in `Y, Z` as `P = ∑_{d'} Q_{d'}(Y) Z^{d'}`. For the first assertion this file evaluates `Q_{d'}` at `a`, which gives a polynomial over `F(a)` with value `P(a, b)` at `b`; every term of `P` is bounded by a term of it. For the converse it clears the denominators of the coefficients of a polynomial over `F(a)` with one polynomial `D(a)` (`Charts.exists_mul_eq_aeval_of_mem_adjoinTuple`) and reads the Gauss property of `(a, b)` for the resulting polynomial over `F`. Every element of `F(a)^h` is a limit of elements of `F(a)`, so the last assertion is (G3).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

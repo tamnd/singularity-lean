@@ -17,6 +17,11 @@ This file proves Lemma 20.2.8 of Volume 10. A generic flow `g` over `(L, a)` has
 ## The choices
 
 Neither part uses that `(a', a'')` is a Gauss tuple, nor that `g` is a generic flow: part (a) uses only the torus flow conditions, and part (b) only the bound on `L`. The constant `e_l` is `Pi.single l 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

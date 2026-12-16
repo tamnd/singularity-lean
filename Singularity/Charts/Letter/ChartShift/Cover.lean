@@ -34,6 +34,11 @@ contains the new entry.
   nonzero and whose field `k(z, w)` contains every entry of `b`.
 * `Singularity.Charts.Letter.exists_chart_covers`: the field `K₀(T)` has a monomial chart with a
   non-monomial coordinate whose field `k(z, w)` contains every `T i`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

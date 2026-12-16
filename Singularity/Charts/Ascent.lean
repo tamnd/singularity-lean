@@ -18,6 +18,11 @@ Theorem 20.4.1: if `L` is finitely generated over `k` with LM and `b` is a finit
 Proposition 20.4.2: over a perfect `k`, a subfield finitely generated over `k` with the trivial absolute value has LM (`Charts.hasLM_of_trivial`). It has a separating transcendence basis over `k`, and Proposition 13.1.9 (`Monomialization.hasLM_of_isTranscendenceBasis`) gives the charts.
 
 Proposition 20.4.3: the image `Q(K₀)` of a field `K₀ ⊆ Ω` under a `k`-embedding `Q : K₀ → Ω` keeps what hypothesis (H1) of Statement C asks of `K₀`. It is finitely generated over `k` if `K₀` is (`Charts.fg_fieldRange`), it has the same transcendence degree (`Charts.trdeg_fieldRange`), and it has LM at all embeddings if `K₀` has (`Charts.HasLMAtAllEmbeddings.image`). An embedding `Q'` of `Q(K₀)` composed with `Q` is an embedding of `K₀` with the same image, isometric or not. Nothing in Proposition 20.4.3 asks that `k` is perfect.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

@@ -25,6 +25,11 @@ Step 4 of the proof of Theorem 5.2.5(b) of Volume 10 of the handbook, which Prop
 The field `R` of the first three results is any field with a ring map into `Ω`, given as an algebra, so that the two embeddings of `E` are two algebra structures on `Ω`. Its values and residues are those of the map, which need not fix `k`.
 
 Characteristic `p` is the standing convention: Kaplansky's theorem is stated for fields of characteristic `p` (`Monomialization.kaplanskyUniqueness`), and the hypothesis is `CharP κ p`. The book derives hypothesis A from `F₅` being algebraically closed. Here it is derived from what Step 4 already uses: the value group of `E` is `ℝ`, which is divisible, and its residue field is `κ`, which is algebraically closed.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial IsLocalRing

@@ -29,6 +29,11 @@ The proofs reuse what Chapter 13 proves for regular local charts. There `ξ` is 
 * `Charts.IsRegularLocalChart.existsUnique_isCoordinateTranslation`: the coordinate translation along `ξ_l` exists and is unique (Lemma 20.1.8(b)).
 * `Singularity.HasseSchmidtMap.extendCoeffwise_eq_subst_of_isRingPBasis`: the multiplicative law of the translation `x_{i₀} ↦ x_{i₀}(1 + t)` along a member of a finite `p`-basis.
 * `Charts.IsCoordinateTranslation.isIterative`, `Charts.IsCoordinateTranslation.extendCoeffwise_eq_subst`: the group laws of Lemma 20.1.8(c).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Singularity.Algebra

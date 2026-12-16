@@ -33,6 +33,11 @@ let `|s'_m| = M > 1` be the largest entry. By the top normalization the `m`-th t
 all smaller than `M ^ (p ^ D)`, so it does not vanish.
 
 This is part of the R1 route for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

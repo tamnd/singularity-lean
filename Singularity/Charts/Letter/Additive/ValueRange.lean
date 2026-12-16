@@ -25,6 +25,11 @@ dimension at most `e`, so it is `R β`, and every value `h α s` is a value word
 * `isConnectedSubgroup_valueWordRange` and `dim_valueWordRange_le`: it is connected, of dimension at
   most the length of `β`.
 * `exists_frameLength`: the frame length.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

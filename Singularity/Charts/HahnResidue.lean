@@ -31,6 +31,11 @@ Theorem 5.1.4 and Theorem 5.1.6(a) of Volume 10 of the handbook, for any ordered
 The book argues as in the remark after Theorem 5.1.6: the Hahn field is maximal (Theorem 5.1.5(a), `Singularity.HahnField.isMaximallyComplete_addVal`), its value group `Γ` is divisible and its residue field `κ` is algebraically closed, so it is algebraically closed by `Singularity.Monomialization.isAlgClosed_of_isMaximallyComplete`. For `Γ = ℝ` the field is also algebraically closed by the Newton polygon argument of `Singularity/Valuation/HahnAlgClosed/Basic.lean`.
 
 For the residue field, an element `a` of `O_v` differs from its constant coefficient `a_0` by an element of positive order, so `a` and `a_0` have the same residue. The constants form a copy of `κ` in `O_v`, and they map onto the residue field, injectively since `κ` is a field.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open HahnSeries IsLocalRing

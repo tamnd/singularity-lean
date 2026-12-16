@@ -26,6 +26,11 @@ Steps of the proof of Theorem 5.2.5(b) of Volume 10 of the handbook, which Propo
 The image `σ(F)` need not contain `k`, so its residues generate a subfield of `κ`, not an extension of `k`. The second basis is therefore taken over `Subfield.closure` of these residues. The book bounds the transcendence degrees of the residue fields over the prime field; here the size of a basis is read off from `#κ = #K₀ ⊔ #ι ⊔ ℵ₀`, which needs only `#F ≤ #k ⊔ ℵ₀`.
 
 In Step 3 the book takes the value group `Γ₃` of an algebraically closed `F₃`, which is a `ℚ`-subspace of `ℝ`. Here `F` is any subfield and `Γ₃` is replaced by the `ℚ`-span of the orders of `F`; after the algebraic closure of Step 1 the value group is this span, and the result says that the orders of `F(t^δ)` span `ℝ`, so the value group of its algebraic closure is `ℝ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

@@ -30,6 +30,11 @@ The book writes `g(F)` for the image of `F`, which is a subfield containing `k` 
 
 In (e) the book shows that a Hensel root `ϑ` over `F^h ∩ 𝒪` is a limit of elements of `F` by building a Newton sequence that converges, by the completeness of `Ω`, to a root `ϑ^*`, and then showing `ϑ = ϑ^*`. This file runs Newton's method from `ϑ_0` and compares the iterates with `ϑ` itself: Taylor expansion over `𝒪` gives `|ϑ_{m+1} - ϑ| ≤ |ϑ_m - ϑ|^2`, so the iterates, which lie in `F^h`, tend to `ϑ`, and completeness is not needed. Only `D ⊆ F` is used, not that `F` is the field of fractions of `D`.
 
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
+
 -/
 
 open NNReal

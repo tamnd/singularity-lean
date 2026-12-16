@@ -25,6 +25,11 @@ property `Q` and invertible top matrices cut out the common zero locus of these 
 * `additivePolyEval_mem_of_isFlat`: values over a flat.
 * `characterDegree_inl_eq_inr` and `mem_charDegreeLT_inl_iff_inr`: equal degrees on the graph.
 * `exists_leading_generators`: rows with invertible top matrices cutting out the zero locus.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

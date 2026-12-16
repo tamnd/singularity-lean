@@ -24,6 +24,11 @@ Theorem 5.2.5(a) of Volume 10 of the handbook, for a function field `K` over `k`
 Steps 1 to 3 are those of the book, as in `Charts.exists_algHom_absVal_eq`: `L` is an algebraic closure of `K` with a real valuation `w` extending `v`, `F ⊆ L` is an algebraically closed field of representatives, and `s` is a section of the valuation on the value group `Γ` of `w`. The fraction field `E` of the group algebra `F[Γ]` maps into `L` by `t^γ ↦ s(γ)` and into `F((t^Γ))` by `t^γ ↦ t^γ`, with the same values.
 
 Step 4 is different. Equality in Abhyankar's inequality makes `L` algebraic over `E`: let `r = rr(v)` and `d = td(v)`. Pick `f_1, …, f_r ∈ K` with values independent over `ℤ` and `y_1, …, y_d` in the valuation ring of `v` with residues algebraically independent over `k`. Then `E` contains elements `t_i` with the values of the `f_i`, and representatives `c_j ∈ F` of the residues of the `y_j`. The `t_i` and the `c_j` are algebraically independent over `k` (`Singularity.algebraicIndependent_sumElim_of_valuation`), and there are `r + d = trdeg_k L` of them, so they form a transcendence basis of `L`. Since `Ω = F((t^ℝ))` is algebraically closed, `L` embeds into `Ω` over `E`, and by the conjugation theorem (`Charts.exists_algEquiv_eq_comap`, Appendix A.4.8) it does so with the valuation ring of `w`. The two values agree on `E`, which has the whole value group `Γ`, so the embedding keeps the real values. This replaces Kaplansky's uniqueness theorem, so the characteristic plays no role.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal MvPolynomial

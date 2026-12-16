@@ -32,6 +32,11 @@ other roots `w`, so `|Z - w| = 1` for each of them. Put `q = M / (X - θ₀)`. T
 `|M(θ₀)|^N |p(w)| ≤ 1` for every root `w`. With `R = q^N p`, all the values `R(w)` have absolute
 value at most `1`, so the interpolation formula bounds the coefficients of `P₁ = (R M') mod M`. Put
 `P₂ = q^N M'`. Then `P₁(Z) = R(Z) M'(Z) = x P₂(Z)` and `|P₂(Z)| = 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

@@ -16,6 +16,11 @@ LM holds by Proposition 20.4.2 (`Charts.hasLM_of_trivial`) if the absolute value
 
 * `Charts.isFull_of_hasLM`: a finitely generated subfield with LM and `cork(L) = 0` is full.
 * `Charts.isFull_of_corank_eq_zero`: **Proposition 20.4.7(b)**, a finitely generated subfield with `cork(L) = 0` is full.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

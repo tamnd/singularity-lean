@@ -22,6 +22,11 @@ This file proves Theorem 5.2.6 of Volume 10 (generic points exist). Let `F` be a
 Step 2 of the book: the term `P_d u^d` is `ω^d` times a series `g_d` of absolute value `|P_d| c^d` whose leading coefficient is `lc(P_d)`. Let `μ` be the least order of a nonzero `g_d`. The coefficient of `t^μ` in `P(u)` is `∑ lc(P_d) ω^d` over the `d` of order `μ`, a polynomial in `ω` over `Λ` with a nonzero coefficient, so it is not `0`; the lower coefficients vanish. So `P(u)` has order `μ`.
 
 Step 1 of the book bounds `trdeg_k Λ` by `trdeg_k F` through the residue field and the value group. The existence here uses cardinalities instead: `#F ≤ #k ⊔ ℵ₀` when `trdeg_k F ≤ ℵ₀`, so `#Λ ≤ #k ⊔ ℵ₀ < #κ`, and a transcendence basis of `κ` over `Λ` has cardinality `#κ` (`Charts.cardinalMk_eq_of_isTranscendenceBasis`), so it is infinite.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

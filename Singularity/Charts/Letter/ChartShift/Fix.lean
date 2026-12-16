@@ -26,6 +26,11 @@ in `k(z, w)`, and `Charts.Letter.exists_chart_covers` gives such a chart of `K�
   except `y_j` agrees with `P` on `k(z, w)`.
 * `Singularity.Charts.Letter.existsChartShiftFixingAdjoinedTuple`: the statement
   `Singularity.Charts.Letter.ExistsChartShiftFixingAdjoinedTuple` of item B3.1c.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

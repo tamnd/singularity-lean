@@ -23,6 +23,11 @@ zero, since otherwise the top row test of `Singularity/Charts/Letter/Additive/To
 put a nonzero vector in the kernel of a conjugate of the invertible matrix.
 
 * `characterDegreeCondition_of_param`: the degree condition.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

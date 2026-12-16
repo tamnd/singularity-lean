@@ -27,6 +27,11 @@ the moved tuple still vanishes at `x'`.
   `κ₀`, every prime of `κ₀[X]` is the ideal of relations of a point of `κ`.
 * `Charts.Letter.exists_algEquiv_comp_eq_of_ker_eq`: two tuples with the same relations over `L`
   differ by an automorphism of `κ` over `L`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial Cardinal

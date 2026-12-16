@@ -23,6 +23,11 @@ Proposition 20.2.2(a) and (b) of Volume 10, for the model `Ω = κ((t^ℝ))` wit
 * `Charts.exists_absVal_eq`: every positive real number is the absolute value of an element of `Ω`.
 * `Charts.residueRingHom`, `Charts.residueRingHom_surjective`, `Charts.residueRingHom_eq_zero_iff`: the residue map from the valuation ring of `Ω` onto `κ`, with kernel the elements of absolute value less than `1`.
 * `Charts.IsNearIdentityOn.residue_eq`: an automorphism of `Ω` near the identity on `k` (Definition 20.3.6) induces the identity on `k` modulo the maximal ideal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal
