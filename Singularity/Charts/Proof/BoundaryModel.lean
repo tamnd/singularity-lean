@@ -101,8 +101,8 @@ theorem exists_axisFlow {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
     {a : Fin N → Ω} (hw : IsGaussTuple L (Sum.elim z a) (Sum.elim ρ 1)) (hρ : ∀ i, 0 < ρ i)
     (l₀ : ι) (i₀ : Fin N) (hcap : ρ l₀ ≤ F.cap)
     (hnni : IsNormNonincreasingAt L F.toAlgHom (ρ l₀)) :
-    ∃ Φ : Ω ≃+* Ω, IsIsometric Φ ∧ FixesGround k Φ ∧ IsGenericFlow G (adjoinTuple L z) a Φ ∧
-      HasGroupLaw (adjoinTuple L z) a Φ ∧
+    ∃ Φ : Ω ≃+* Ω, IsIsometric Φ ∧ FixesGround k Φ ∧
+      IsGenericFlow G (Charts.adjoinTuple L z) a Φ ∧ HasGroupLaw (Charts.adjoinTuple L z) a Φ ∧
       (∀ (R : Set Ω) (hRL : R ⊆ L), (∀ f (hf : f ∈ R) e,
           absVal ((PowerSeries.coeff e (F.toAlgHom ⟨f, hRL hf⟩) : L) : Ω) ≤ 1) →
         IsAxisFamily L F.toAlgHom R (z l₀) a i₀ Φ) ∧
