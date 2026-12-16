@@ -134116,6 +134116,10 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U7 core I5: a point close to the base point is isometric, Singularity/Charts/Proof/PushCloseLift.lean). If tau is a Gauss tuple of radii c over F and phi is a k-embedding of F with |phi x - x| at most theta |x|, theta < 1, then |P^phi(tau)| is the Gauss norm of radii c of P for every polynomial P over F, since tau stays Gauss over phi(F) and phi keeps absolute values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.restrictChartPt_comp_val_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I5: a point close to the base point is isometric, Singularity/Charts/Proof/PushCloseLift.lean). For charts C, C′ with the ring of C in the ring of C′ and a k-endomorphism j of Omega, j after the inclusion of the product chart of C′, restricted to the product chart of C, takes f to j f, by unfolding the restriction and the inclusion. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.TowerData.eq_restrictChartPt_comp
       kind: theorem
       status: proved
