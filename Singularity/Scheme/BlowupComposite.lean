@@ -22,6 +22,11 @@ This file proves the first properties of `K_d` that the proof of Proposition 6.1
 * `Singularity.pow_mul_compositeIdeal_le`, `Singularity.mul_mem_compositeIdeal`: `J^m K_d ⊆ K_{m + d}`.
 * `Singularity.comap_ι_compositeIdeal`: for `p` quasi-compact, `K_d` commutes with restriction to an open set of `X`.
 * `Singularity.mem_ideal_map_iff`: the sections of the push forward of an ideal sheaf on an affine open set, through an affine open cover of its preimage.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Scheme.IdealSheafData

@@ -72,6 +72,11 @@ of `R_𝔭` when `R_𝔭` is a domain. For a domain `R` the shorter proof is kep
   elements outside `𝔭`.
 * `Singularity.isDomain_and_isIntegrallyClosed_localization_iff`: Proposition 6.2.11(2), `V(𝔠)`
   is the non-normal locus, for a reduced Noetherian ring, as in the book.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

@@ -33,6 +33,11 @@ cubics `W(j)`. Mathlib has neither the dehomogenization nor this isomorphism.
 * `projDehomogenizeEquiv_mk`: the isomorphism sends the fraction `a / X_i ^ n`, for `a` homogeneous
   of degree `n`, to the class of the dehomogenization of `a`.
 * `projDehomogenizeEquiv_algebraMap`: the isomorphism is compatible with the maps from `R`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

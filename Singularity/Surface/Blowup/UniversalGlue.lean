@@ -60,6 +60,11 @@ algebra of a sheaf of algebras, and the plan states it after step B6.
 ## References
 
 * [Sta] The Stacks project authors, *The Stacks project*, Tags 0806, 01LH and 01OF.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

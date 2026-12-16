@@ -31,6 +31,11 @@ The second half is the statement in brackets. The book leaves it to the reader; 
 * `Singularity.IsBlowup.bijective_app`: `𝒪_X → p_* 𝒪_{X₁}` is an isomorphism on affine open sets, for `X` normal, integral and locally Noetherian and `J ≠ 0`.
 * `Singularity.IsBlowup.isIso_c`: `𝒪_X → p_* 𝒪_{X₁}` is an isomorphism of sheaves, under the same hypotheses.
 * `Singularity.IsBlowup.map_compositeIdeal_ideal`: Proposition 6.1.7, last clause, for `X` normal, integral and locally Noetherian and `J ≠ 0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Scheme.IdealSheafData

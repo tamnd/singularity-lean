@@ -27,6 +27,11 @@ A generization `s` of `t` at which `a` becomes a unit has the unit ideal as inve
 * `Singularity.IsBlowup.isIntegral`: the blowup of an integral locally Noetherian scheme along an ideal sheaf with nowhere dense support is integral.
 * `Singularity.LocallyUniversallyFiniteNormalization.exists_isNormalizedBlowup`: Theorem 6.2.4, normalized blowups exist.
 * `Singularity.exists_isNormalizedBlowup`: the case of a scheme locally of finite type over a field.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology TopologicalSpace IsLocalRing

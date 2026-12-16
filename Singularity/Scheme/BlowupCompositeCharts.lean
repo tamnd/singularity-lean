@@ -28,6 +28,11 @@ The blowup `p` restricted to `p⁻¹ U` is isomorphic over `X` to the blowup `Pr
 * `Singularity.IsBlowup.exists_blowupChartData_of_span`: the charts of a blowup over an affine open set, for given generators.
 * `Singularity.IsBlowup.nonempty_blowupChartData`: the charts of a blowup over an affine open set.
 * `Singularity.IsBlowup.exists_comap_compositeIdeal_eq`: Proposition 6.1.7(1), `K_d 𝒪_{X₁} = J^d J'` for `d ≥ d₀`, on a Noetherian scheme.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Scheme.IdealSheafData

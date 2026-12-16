@@ -26,6 +26,11 @@ The isomorphism holds over every locally Noetherian scheme (`IsNormalizedBlowup.
 * `Singularity.isNormalizedBlowup_id`: the identity of a normal scheme is the normalized blowup along an invertible ideal sheaf.
 * `Singularity.IsBlowup.isDomain_stalk`: the local rings of a blowup of a normal scheme along an ideal sheaf with nowhere dense support are domains.
 * `Singularity.IsNormalizedBlowup.mul_left`: Proposition 6.2.5(3), the normalized blowup along `K` of a normal scheme is the normalized blowup along `L K` for invertible `L`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology TopologicalSpace

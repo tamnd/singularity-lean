@@ -13,6 +13,11 @@ This file proves the two steps from the integral strong form over F-finite field
 
 * `IntegralStrongResolutionFFiniteInDim.resolutionFFiniteInDim`: `IntegralStrongResolutionFFiniteInDim p n` gives `ResolutionFFiniteInDim p n`.
 * `ResolutionFFiniteInDim.perfect`: `ResolutionFFiniteInDim p n` gives `ResolutionPerfectInDim p n`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

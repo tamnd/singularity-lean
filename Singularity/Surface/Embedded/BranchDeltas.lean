@@ -27,6 +27,11 @@ The delta invariants are finite on a variety. A domain `A` essentially of finite
 
 * [Lip78] J. Lipman, *Desingularization of two-dimensional schemes*, Annals of Mathematics 107 (1978), 151 to 207.
 * [CJS20] V. Cossart, U. Jannsen, S. Saito, *Desingularization: invariants and strategy*, Lecture Notes in Mathematics 2270, Springer, 2020, Theorem 0.3.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

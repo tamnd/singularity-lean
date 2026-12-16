@@ -27,6 +27,11 @@ A valuation ring of any rank with these properties exists in Mathlib (`Ideal.ima
 * `Singularity.exists_subring_of_not_isIntegralOverIdeal`: the ring `R[I/f]` and its proper ideal from the proof of Theorem 6.2.6.
 * `Singularity.isIntegralOverIdeal_iff_forall_valuationSubring`: Theorem 6.2.6 with all valuation rings that dominate `R`.
 * `Singularity.isIntegralOverIdeal_iff_forall_valuation`: Theorem 6.2.6, with discrete valuations.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing Polynomial

@@ -30,6 +30,11 @@ Let `X` be a variety over `k`, and let `X_1, ..., X_r` be the irreducible compon
   its irreducible components has one.
 * `resolution_of_integralResolution`: the reduction over one field `k`.
 * `reductionToIntegral`: the proof of `ReductionToIntegral`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
