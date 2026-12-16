@@ -20,6 +20,11 @@ In Lean the chart `C'` is `rootChart C Z`, the chart `C` with model `B[Z]`, wher
 ## Departure from the book
 
 The book identifies `R'` with the localization `S` of `R[X]/(H)` at `(m_R, X)` by a dimension count, and reads off `m_{R'} = (x, y)R'` and `κ(R') = κ(R)` from `S`. Here these two facts come first, from `(*)`: an element `f ∈ R'` is `g + H(0) ρ` with `g ∈ R`, and `|H(0)| < 1`. They give the conditions (C1) to (C4) for `C'`, hence `dim R' = r + c` by Lemma 13.1.8(a). The dimension count of the book then gives the faithful flatness (`faithfullyFlat_localRing_adjoin_insert_of_ringKrullDim`), and `R' ∩ K = R` and the monomial criterion follow as in Step 2. The book asks `H ∈ A[X]` for the last claim; the proof does not use it, since `Z ∈ A[Z]` and the model of `C'` is `B[Z]`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

@@ -12,6 +12,11 @@ Definition 13.1.7 of Volume 10 of the handbook. A valued function field has loca
 ## Main definitions
 
 * `LMInDim k κ d`: Definition 13.1.7, `LM_d(Ω)`, every function field in `Ω` of transcendence degree `d` has LM.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

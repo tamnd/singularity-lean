@@ -22,6 +22,11 @@ Together these give the algebraic independence of the tuple `(x, W)` over `k`, w
 * `absVal_eq_one_of_mem_adjoin`: Step 2, the absolute value is trivial on `k(W)`.
 * `residue_mem_adjoin`: Step 2, the residues of `k(W)` lie in `k(W̄)`.
 * `algebraicIndependent_sumElim`: the tuple `(x, W)` is algebraically independent over `k`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

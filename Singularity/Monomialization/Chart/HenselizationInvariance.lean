@@ -20,6 +20,11 @@ Theorem 13.3.7 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ))`
 The proof is the book's. The generators of `K'` lie in `K'^h = K^h`, so (H8) of Proposition 13.3.2 (`exists_isHenselRootNear_of_subset_henselizationIn`) gives a Hensel root `θ ∈ K^h` over `K` with `K' ⊆ L = K(θ)`, and `L` has LM by Lemma 13.3.5(a) (`hasLM_adjoinOne_of_hasLM`). As `K ⊆ L ⊆ K^h`, the generators of `L` lie in `K^h = K'^h`, and (H8) again gives a Hensel root `θ'` over `K'`, of a polynomial `G'` with `deg G' = [K'(θ') : K']`, with `L ⊆ K'(θ')`. Then `K'(θ') = L(θ')`, and `θ'` is also a Hensel root over `L`, so `K'(θ')` has LM by Lemma 13.3.5(a), and `K'` has LM by Lemma 13.3.5(b) (`hasLM_of_hasLM_adjoinOne`). The book shows `L^h = K^h` by (H2); the proof only uses `L ⊆ K^h`.
 
 The henselization in `HenselizationInvariance` is `Singularity.Charts.henselization` of Definition 20.2.5 (a), which is `henselizationIn` for `Ω` algebraically closed (`Singularity.Charts.henselization_eq_henselizationIn`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

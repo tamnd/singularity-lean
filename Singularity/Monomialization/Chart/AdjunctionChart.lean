@@ -25,6 +25,11 @@ This file proves Steps 3 to 5 of the proof, except the choice of `θ`, (C3) and 
 * `linearIndependent_order_adjChart`: the orders of the `x'_j` are linearly independent over `ℤ`.
 * `exists_isInCoordIdeal_adjChart_sub_aeval`: each `a` in the model has `ζ^n a ≡ ψ(ζ)` modulo `(x', θ, y)` for a polynomial `ψ` over `R_C`.
 * `adjChart_maximalIdeal`: (C1), the maximal ideal of `R_{C'}` is `(x', h(ζ), y)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

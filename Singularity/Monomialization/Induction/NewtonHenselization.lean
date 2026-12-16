@@ -25,6 +25,11 @@ The proof is the book's. The Newton iterates `a_n` lie in `l^m`, because each st
 ## Choices
 
 The book phrases the hypothesis on `G` as "the coefficients of the `G_i` lie in `F`"; here `G_i` is a polynomial over `𝒪`, as in `existsUnique_newton`, and the hypothesis says that each of its coefficients lies in `l`. The subfield `F` of the book is an intermediate field `l` of `Ω` over `k`, as in (H1), `mem_henselizationIn_of_forall_absVal_sub_lt`; taking `k` to be the prime field covers every subfield. The separability step is stated for any field extension `E / F` and any square system over `F`, since it is pure algebra.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

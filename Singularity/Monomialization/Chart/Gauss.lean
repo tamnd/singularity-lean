@@ -16,6 +16,11 @@ The first steps of the proof of Proposition 13.2.4 of Volume 10 of the handbook 
 * The values and residues of `F(a)` (Steps 1 and 3): every non-zero element of `F(a)` has the absolute value of some `g a^n` with `g ∈ F^×` and `n ∈ ℤ` (`exists_absVal_eq_of_mem_adjoinOne`), and the residue of every element of `F(a)` of absolute value at most `1` lies in the field generated over `k` by the residues of the elements `g a^n` of absolute value `1` (`residue_mem_of_mem_adjoinOne`).
 
 The proof of the last two follows the book. An element of `F(a)` is `P(a) / Q(a)` with polynomials `P, Q` over `F`. If `G_i a^i` is a term of `P` of largest absolute value, then `P(a) / (G_i a^i)` is a sum of elements `g a^n` of absolute value at most `1`, so it has absolute value `1` by the Gauss property, and its residue is the sum of the residues of the terms of absolute value `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

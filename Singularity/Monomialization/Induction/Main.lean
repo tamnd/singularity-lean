@@ -24,6 +24,11 @@ The book's proof, by induction on `m`. Let `K` be a function field in `Ω` of tr
 ## What is not proved
 
 Theorem 13.4.5 uses Theorem 13.4.3, which the book cites from [Kuh10, Theorem 1.1], only in the case that is proved (`mem_henselizationIn_gaussTower` of `Abhyankar/Defectless.lean`), and Theorem 13.3.7 (`henselizationInvariance` of `Chart/HenselizationInvariance.lean`), so Corollary 14.4.2 has no named input. The last sentence of Theorem 14.4.1, on abstract valued fields, needs Proposition 14.1.1(b) and is not stated here; Theorem 17.5.1 (`monomialization_of_perfect`) carries out that transfer.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

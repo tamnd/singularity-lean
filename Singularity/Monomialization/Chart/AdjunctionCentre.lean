@@ -24,6 +24,11 @@ For the chart `C' = adjChart C U B (h(ζ)) W'` with `ζ = (U, x)^ν`, the residu
 * `absVal_aeval_lt_one_iff`: `|ψ(ζ)| < 1` if and only if `ψ̄(ζ̄) = 0`.
 * `exists_monic_isInCoordIdeal_lift`: the monic lift `h` of the minimal polynomial of `ζ̄`.
 * `exists_adjChart_maximalIdeal`: (C1) for the chart of toric adjunction with `θ = h(ζ)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

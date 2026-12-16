@@ -11,6 +11,11 @@ import Singularity.Monomialization.Chart.Refinement
 Let `C = (R_C; z; y; w)` be a monomial chart of `L` and `a` a Gauss element of radius `1` over `L`. For a finite set `S` of exponents `n = (n_0, n_1, …, n_r)`, there is a toric refinement `C'` of the product chart `P = productChart C ![a]`, with new monomial coordinates `z'_i = ∏_j z_j ^ E_ij` and model `B_P[z']`, which is a monomial chart of `L(a)`, dominates `P`, and in which every `a^{n_0} z_1^{n_1} ⋯ z_r^{n_r}` with `n ∈ S` is an adapted monomial (`IsMonomialChart.exists_product_seeing`).
 
 Since `|a| = 1` and `a` lies in the model of `P`, the power `a^{n_0}` is a unit of the ring of `P`, so each `a^{n_0} z^{n'}` is a monomial of `P`. Toric refinement (`exists_toricRefinement`) of the monomial chart `P` of `L(a)` (`isMonomialChart_productChart`) then makes these monomials adapted, and the refined chart keeps the residue coordinates `w, a` and the coordinates `y` of `P`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

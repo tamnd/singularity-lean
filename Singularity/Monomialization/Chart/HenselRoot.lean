@@ -22,6 +22,11 @@ Definition 13.3.1 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ
 The book names the Hensel root as the limit of the Newton iterates `θ_{n + 1} = θ_n - G(θ_n) / G'(θ_n)` from `θ₀`, and the root of a unit Hensel datum as the root given by Newton's lemma. Newton's lemma, stated before the definition, shows that this limit is the only root of the polynomial in the open disc `D^-(θ₀, |G'(θ₀)|)`, or `D^-(0, 1)` for a unit Hensel datum. The definitions here name the root by this property: a root of the polynomial in the open disc.
 
 A polynomial over `A` is a polynomial over `Ω` whose coefficients lie in `A`, as in `Singularity.Charts.IsHenselClosed`. The conditions on `A` are the separate predicate `IsHenselBase`, since the book fixes `A` before parts (a) and (b).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

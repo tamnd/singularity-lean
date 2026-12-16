@@ -31,6 +31,11 @@ Lemma 13.3.5 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ))`. 
 The proof is the book's. Part (a) writes each `ψ` of a finite set `Ψ' ⊆ K(Z)^×` as a quotient of two elements `P(Z)` of the affine model `A_0[Z]`, with `P` over `A_0`. A Newton iterate `Z_n` (`exists_newton_iterate`) with `|H(Z_n)| < |P(Z)|` for all these `P` gives `|P(Z_n)| = |P(Z)|`, by the identity `(*)` of Proposition 13.3.4. LM of `K` gives a chart `C` of `K` with monomial denominators over `A_0` in which the `P(Z_n)` and the quotients `H(Z_n) / P(Z_n)` are adapted monomials. Proposition 13.3.4(a) (`isMonomialChart_rootChart`) lifts `C` to a chart `C'` of `K(Z)` with monomial denominators over `A_0[Z]` and the same monomials in `K`, and `(*)` in `R_{C'}` gives `P(Z) = P(Z_n) (1 + (H(Z_n) / P(Z_n)) t)` with `t ∈ R_{C'}`, a monomial times a unit. So each `ψ` is a monomial of `C'`, and Lemma 13.2.5 (`hasLM_of_oneModel`) concludes. The book writes `ψ = P(Z) / b` with `b ∈ A_0`; a quotient of two elements of `A_0[Z]` serves as well, since quotients of monomials are monomials.
 
 Part (b) applies LM of `K(θ) = K(Z)` to the affine model `A_0[Z]`, for an affine model `A_0 ⊇ A_1` of `K`, and to `Ψ` together with `H(0)`. In the chart `C'` of `K(Z)` so obtained, `H(0)` is a multiple of the full monomial, and Proposition 13.3.4(b) (`exists_isMonomialChart_descent`) gives a chart of `K` with monomial denominators over `A_0` with the same monomials in `K`. Lemma 13.2.5 (`hasLM_of_oneModel`) concludes.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

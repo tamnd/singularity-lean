@@ -19,6 +19,11 @@ The proof is Step 8 of the book. Put `δ = τ - a` and `μ' = x'_1 ⋯ x'_r`. Th
 
 * `eval_hasseDeriv_add_eq_sum`: the Hasse identity `f^[i](a + δ) = ∑_n binom(n + i, n) f^[n + i](a) δ^n`.
 * `exists_isMonomialChart_rescaledRoot`: Proposition 13.3.4(c), descent along a rescaled root.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

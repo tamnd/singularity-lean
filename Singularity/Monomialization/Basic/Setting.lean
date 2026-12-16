@@ -37,6 +37,11 @@ Proposition 14.1.1(a), that `Ω` is algebraically closed and complete, is `IsAlg
 ## What is not proved
 
 Proposition 14.1.1(b) is not proved here, and a result that uses it takes `HasIsometricEmbeddings k κ` as a named hypothesis. It is proved in `Singularity/Charts/IsometricEmbedding.lean` (`IsBigFieldConstants.hasIsometricEmbeddings`) for `k` of characteristic `p`, from Kaplansky's uniqueness theorem (`kaplanskyUniqueness`) and Krull's bound (`exists_forall_isImmediate_mk_le`), which are proved.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

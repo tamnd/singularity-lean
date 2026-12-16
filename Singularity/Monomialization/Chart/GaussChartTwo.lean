@@ -34,6 +34,11 @@ Steps 5 and 6 of the book: this is a monomial chart of `F(a)` (`isMonomialChart_
 * `exists_chart_isMonomial_aeval_caseTwo`, `hasLM_adjoinOne_caseTwo`: Step 7 in Case 2, `F(a)` has LM in Case 2.
 * `hasLM_adjoinOne_of_isGaussTuple`: Proposition 13.2.4, `F(a)` has LM for a Gauss element `a ≠ 0` over `F`.
 * `hasLMWith_adjoinOne_caseTwo`, `hasLMWith_adjoinOne_of_isGaussTuple`: the same, keeping a property of the charts that toric refinements keep and that the charts built on charts of `F` have (`HasLMWith`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

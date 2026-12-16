@@ -38,6 +38,11 @@ Since `Ω_{R/k}` is free on `dz`, the coordinate functional of `dz_j` is a deriv
 * `IsRegularLocalChart.derivation_eq_sum_logDual`: `∂ = ∑_j ν_j⁻¹ ∂(z_j) d_j`.
 * `IsRegularLocalChart.logDual_eq_neg_div`: `d_j(θ) = -ν_j (∂_{z_j} G)(θ) / G'(θ)` for the minimal
   polynomial `G` of `θ` over `k(z)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

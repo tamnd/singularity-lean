@@ -28,6 +28,11 @@ This file is algebraic: it gives the iterates as quotients in `A[e_n^{-1}]` with
 ## Choices
 
 The iterates are not given names: `exists_newton_iterate` states that for each `n` there are `a_n, e_n` with the properties above, which is what the proof of Proposition 13.3.4 uses. That `Z_n` converges to the root `Z` of `H` is not needed, since the root is given (`IsUnitHenselDatumRoot`) and `(*)` with `w = Z_n` replaces the estimate `|Z - Z_n| = |H(Z_n)|` of part 3.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

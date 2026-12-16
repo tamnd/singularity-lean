@@ -30,6 +30,11 @@ ring of `k[z, θ]`.
 * `IsRegularLocalChart.exists_standardEtalePair_algHom`: the map from a standard étale algebra.
 * `IsRegularLocalChart.exists_monic_root`: the element `θ` and the polynomial `f`.
 * `IsRegularLocalChart.exists_minpoly_root`: Lemma 13.3.3(c), with the minimal polynomial of `θ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

@@ -30,6 +30,11 @@ Corollary 13.5.3 follows the book with part (a) of Theorem 13.5.2 in place of pa
 A valuation ring of rank one is one with `Nonempty V.valuation.RankOne`, as in Statement M (`RankOneMonomializationOver`): its value group embeds into the positive reals and the valuation is not trivial. Function fields over `k` are taken in the universe of `k`, in the hypothesis and in the conclusion of Theorem 13.5.2(b).
 
 The book concludes Corollary 13.5.3 with monomial data, through part (b). Here it concludes local uniformization, through part (a), so it rests on no cited reduction. The name `localUniformization_of_perfect_of_reductionToRankOne` of Corollary 17.5.2(b) is kept, although the corollary no longer takes `ReductionToRankOne`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

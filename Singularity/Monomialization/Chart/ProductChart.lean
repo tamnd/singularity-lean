@@ -29,6 +29,11 @@ The proof adds the `a_i` one at a time (`stepChart`, `isMonomialChart_stepChart`
 * `productChart_ring`, `productChart_model`, `productChart_z`, `productChart_y`, `productChart_w`, `ring_le_productChart`: the shape of the product chart.
 * `isMonomial_productChart`, `isAdapted_productChart`: monomials and adapted monomials of `C` stay monomials and adapted monomials of the product chart.
 * `dominates_productChart`: if a monomial chart `C'` dominates `C`, then `productChart C' a` dominates `productChart C a`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

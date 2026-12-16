@@ -23,6 +23,11 @@ the model `A` of `C` and on the `a_i`.
 An element of `R_B` is `b / s` with `b, s ∈ B` and `|s| = 1`, and `s⁻¹` lies in `R_B`. So
 `φ (b / s) = φ b · φ (s⁻¹)`, and `φ (s⁻¹)` is the inverse of `φ s` because `s · s⁻¹ = 1`. For the
 product chart, the maps agree on a `k`-subalgebra containing `A` and the `a_i`, so on `k[A ∪ a]`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

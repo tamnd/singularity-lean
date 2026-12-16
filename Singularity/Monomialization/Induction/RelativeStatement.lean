@@ -22,6 +22,11 @@ Proposition 14.3.5 of Volume 10 of the handbook, in the big field `Ω = κ((t^�
 The proof is the book's. Part (a) is Theorem 13.3.7 in both directions, since `K` and `l(T)` are function fields in `Ω` with the same henselization. The direction "if" of part (b) is Lemma 14.3.4 (`IsTerminalPair.exists_isState`) and part (a). For the direction "only if", a state `(l, U)` is a terminal pair for `l(U)`, since `U` is transcendental over `l` (`trdeg_adjoinOne_of_transcendental`).
 
 The book assumes `d ≥ 1` throughout. The proofs do not use it.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u
