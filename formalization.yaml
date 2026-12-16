@@ -133836,3 +133836,43 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U3: the corank drops under the push, Singularity/Charts/Proof/PushCorank.lean). For (u, s) Gauss of radii (r, 1, ..., 1) over K finitely generated, with 0 < r < 1 < rho r and no positive power of r a value of K, a k-embedding Q of K(u) that is the top lift at nu4 s/u on the ring of C3 has cork Q(K) < cork K. The action is not near the identity, so some element of the ring of C3 has a series coefficient b_n, n other than 0, larger than r |b_0|, and its image under Q has order outside the span of the orders of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.mem_limitClosure_of_top
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U4: the push lands in the closure, Singularity/Charts/Proof/PushQ.lean). A k-embedding of K that is the top lift at tau on the ring of C3, with |tau_i| = 1/r and 1 < rho r, sends K into the closure of K(tau): on the ring of C3 its value is a series in tau with coefficients in the closure of K, and K is the fraction field of that ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isGaussTuple_cons_append_split
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U4: the later Gauss tuple, Singularity/Charts/Proof/PushGauss.lean). If (u, s, c) is a Gauss tuple of radii (r, 1, ..., 1) over F, then so is ((u, s), c), indexed by Fin (e + 1) + Fin e, by restricting along an injective map of the indices. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.isGaussTuple_append_c
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U4: the later Gauss tuple, Singularity/Charts/Proof/PushGauss.lean). If a is Gauss of radius 1 over K, (u, s, c) is Gauss of radii (r, 1, ..., 1) over K(a) with 1 < rho r, and Q is the top lift at s/u on the ring of C3, then (a, c) is Gauss of radius 1 over Q(K): with tau = s/u, a is Gauss over K(tau), c is Gauss over K(tau)(a), and every element of Q(K) is a limit from K(tau). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isGaussTuple_later
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U4: the later Gauss tuple, Singularity/Charts/Proof/PushGauss.lean). On a push whose core conditions hold, (a, c) is Gauss of radius 1 over Q(K) when a is Gauss of radius 1 over K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.delta_algHull_adjoinTuple_add_trdeg_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U6: the corank of the ground field drops, Singularity/Charts/Proof/PushGround.lean). For E of finite transcendence degree over k and a finite tuple x, delta of the algebraic hull of E(x) over that of E, plus trdeg E, is at most trdeg E(x): one element at a time, an algebraic element adds 0 to both sides and a transcendental one adds at most 1 to delta and exactly 1 to trdeg. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.corank_le_corank_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U6: the corank of the ground field drops, Singularity/Charts/Proof/PushGround.lean). For E of finite transcendence degree over k and a finite tuple x, cork E is at most cork E(x): delta(E(x)/E) is the growth of rr + s, and it equals delta of the algebraic hulls, which is at most the growth of trdeg. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.QK_eq_pushFun
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U6: the corank of the ground field drops, Singularity/Charts/Proof/PushGround.lean). On K, the push Q agrees with the function pushFun Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.field_eq_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U6: the corank of the ground field drops, Singularity/Charts/Proof/PushGround.lean). The image Q(K) of K = K0(T) is Q(K0)(Q(T)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.laterK₀_eq_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U6: the corank of the ground field drops, Singularity/Charts/Proof/PushGround.lean). The pushed ground field Q(K0) is the image of K0 under Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.corank_laterK₀_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U6: the corank of the ground field drops, Singularity/Charts/Proof/PushGround.lean). On a push whose core conditions hold, of a configuration with isometric flows, cork Q(K0) < cork K0: cork Q(K0) is at most cork Q(K0)(Q(T)) = cork Q(K), which is below cork K = cork K0. Axioms: propext, Classical.choice, Quot.sound.'
