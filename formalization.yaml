@@ -134132,3 +134132,27 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U7 core I5: a point close to the base point is isometric, Singularity/Charts/Proof/PushCloseLift.lean). On a push, with tau = s′/u, the letter move mTheta with parameter tau at a point close to the base point is j after pi1 for an isometric k-automorphism j of Omega, for every point pi1 of the product chart of C1 that is Q on the ring of C1 in K and fixes a, from the close point lemma and the letter move at an isometric point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.restrictChartPt_comp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I6: the flow at a point that is Q on K is isometric, Singularity/Charts/Proof/PushIsometry.lean). For charts C, C′ with the ring of C in the ring of C′, a k-endomorphism j of Omega and a point pi of the product chart of C′, the restriction of j after pi to the product chart of C is j after the restriction of pi, by unfolding the restriction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.restrictChartPt_apply_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I6: the flow at a point that is Q on K is isometric, Singularity/Charts/Proof/PushIsometry.lean). The restriction of a point pi of the product chart of C′ to the product chart of C takes y to pi x for every element x of the product chart of C′ with the same value in Omega as y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.mφ_basePt_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I6: the flow at a point that is Q on K is isometric, Singularity/Charts/Proof/PushIsometry.lean). In a tower, the family move mphi with flag true at the base point is j after the inclusion of the product chart of C2, restricted to C1, for every k-endomorphism j of Omega equal to the flow of the family on K(a), from the base point lemma for mphi and the coordinate axiom of the tower. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_flow_eq_twist
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I6: the flow at a point that is Q on K is isometric, Singularity/Charts/Proof/PushIsometry.lean). On a push, for each family t there is a zero (s, tau) of the twist system, with tau = s′/u and s of absolute value at most 1/r, and an isometric k-automorphism of Omega equal to the flow of t on K(a) and taking tau to s, from the generic twist zero and the extension of isometries of a large model over a Gauss tuple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_extendToHensel_flow_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I6: the flow at a point that is Q on K is isometric, Singularity/Charts/Proof/PushIsometry.lean). On a push, for a centred point pi of the product chart of C2 that is Q on the ring of C2 in K and fixes a, and a family t, there is an isometric k-automorphism J of Omega with the extension of pi to H(C2, a) at g y equal to J of pi y for y in the product chart of C1, from the close point axiom of the tower, the inverse axioms of the moves, the letter move at an isometric point and the pull axiom of mphi. The hypotheses on pi are forwarded to the later parts of item C-S4. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.absVal_extendToHensel_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I6: the flow at a point that is Q on K is isometric, Singularity/Charts/Proof/PushIsometry.lean). Under the same hypotheses, the extension of pi to H(C2, a) at g y has the absolute value of pi y, from the isometry of the previous statement. Axioms: propext, Classical.choice, Quot.sound.'
