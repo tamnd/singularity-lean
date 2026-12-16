@@ -134156,3 +134156,23 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U7 core I6: the flow at a point that is Q on K is isometric, Singularity/Charts/Proof/PushIsometry.lean). Under the same hypotheses, the extension of pi to H(C2, a) at g y has the absolute value of pi y, from the isometry of the previous statement. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsCentredPt.extendToHensel_mem_henselizationField
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I7: the flow at a point that is Q on K, on sums in u, Singularity/Charts/Proof/PushHenselValues.lean). For a regular local chart C of L, a Gauss tuple a of radius 1 over L and a centred point pi of the product chart with values in a field F, the extension of pi to H(C, a) has values in the henselization of F, since a local contraction of a Hensel closure that maps its base into a Hensel closed ring maps all of it there, and the integers of the henselization are Hensel closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.chartPt_mem_of_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I7: the flow at a point that is Q on K, on sums in u, Singularity/Charts/Proof/PushHenselValues.lean). A point of the product chart of C and a that sends the model of C and the entries of a into a field F sends the whole ring of the product chart into F, from the generators of the model and the quotients b/s with |s| = 1 of the local ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_sum_mul_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I7: the flow at a point that is Q on K, on sums in u, Singularity/Charts/Proof/PushHenselValues.lean). At a Gauss element u of radius r over F, a sum of y_d u^d over d < M with y_d in F has the absolute value of the largest term |y_d| r^d, from the formula for finite sums at a Gauss tuple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isGaussTuple_u_henselization
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I7: the flow at a point that is Q on K, on sums in u, Singularity/Charts/Proof/PushHenselValues.lean). On a push, when a is Gauss of radius 1 over K, u is Gauss of radius r over the henselization of Q(K)(a), from u Gauss over Q(K), (a, c) Gauss over Q(K)(u), the tower rule for Gauss tuples and the converse over the henselization. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.absVal_sum_extendToHensel_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I7: the flow at a point that is Q on K, on sums in u, Singularity/Charts/Proof/PushHenselValues.lean). On a push, for a centred point pi of the product chart of C2 that is Q on the ring of C2 in K and fixes a, and a family t with flow g, the sum over d < M of the extension of pi to H(C2, a) at g y_d times u^d has the absolute value of the sum of pi(y_d) u^d, since both sums have coefficients in the henselization of Q(K)(a), over which u is Gauss, and the terms have equal absolute values by the isometry of the flow. The hypotheses on pi are forwarded to the later parts of item C-S4. Axioms: propext, Classical.choice, Quot.sound.'
