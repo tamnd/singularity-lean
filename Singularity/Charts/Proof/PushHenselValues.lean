@@ -125,7 +125,7 @@ theorem IsGaussTuple.absVal_sum_mul_pow_eq {F : IntermediateField k Ω} {u : Ω}
     ((Finset.range M).map ⟨fun d _ => d, fun d d' h => congrFun h 0⟩) fun n => y (n 0)
   rw [Finset.sum_map, Finset.sup_map] at h
   simp only [Fin.prod_univ_one, Fin.sum_univ_one, Matrix.cons_val_fin_one,
-    Function.Embedding.coeFn_mk, Function.comp_def] at h
+    Function.comp_def] at h
   exact h
 
 namespace Descent
