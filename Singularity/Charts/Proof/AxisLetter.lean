@@ -34,6 +34,11 @@ result here applies to it unchanged.
 * `Charts.IsAxisFamily.isUnifGradedTrivialAt`: the letter is graded trivial at every `f ∈ L`, given
   an affine model of `L` inside `R`.
 * `Charts.IsAxisFamily.moves_eq`: the Moves realization of the letter.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

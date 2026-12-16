@@ -28,6 +28,11 @@ an isometry that carries a point over `k` to a point over `k` fixes the image of
 
 * `isometricAut.res_residue`: the residue map commutes with residues on the closed unit ball.
 * `smulPt_ofSmulEq`: the automorphism carries the first point to the second.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

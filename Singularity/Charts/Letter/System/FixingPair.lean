@@ -32,6 +32,11 @@ of this series is trivial is solvable of exponent a power of `p`.
 * `Letter.map_fst_fixingPair_empty`, `Letter.map_fst_fixingPair_eq_bot`: the two ends.
 * `Letter.powSupCommutator_le_fixingPair_insert`: the step from `T` to `insert t T`.
 * `Letter.isSolvable_and_pow_eq_one_of_iterate_eq_bot`: solvable of exponent a power of `p`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal Pointwise

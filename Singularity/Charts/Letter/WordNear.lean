@@ -25,6 +25,11 @@ bound of `Θi`.
 * `Singularity.Charts.Letter.pointNear_word`: the word is `ϑ`-near the inclusion.
 * `Singularity.Charts.Letter.hfib_of_pointNear`: the resulting bound on the word differences
   at the Gauss point, in the form read by the monic relation.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

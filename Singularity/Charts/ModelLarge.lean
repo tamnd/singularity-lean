@@ -28,6 +28,11 @@ Characteristic `p` is the standing convention. Part (a) is Theorem 5.2.5(b) for 
 
 * [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942).
 * [EP] A. J. Engler, A. Prestel, Valued Fields, Springer (2005).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

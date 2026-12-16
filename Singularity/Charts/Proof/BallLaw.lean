@@ -19,6 +19,11 @@ The law is stated for the flat series in the doubled variables `X ⊕ X′`. App
 * `Charts.ballLaw`: the law `X_i + X′_i + [ε_i] X_i X′_i`. It keeps a Gauss tuple of small radius a Gauss tuple (`Charts.isGaussTuple_ballLaw`).
 * `Charts.ballCompose`, `Charts.ballLawSubst`: `q` applied twice, flattened, and `q` followed by the substitution of the law.
 * `Charts.IsCoordinateBall.ballCompose_eq`: the two agree on a separable chart, and `Charts.IsCoordinateBall.coeff_coeff_eq` is the same law in coefficients.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Finsupp

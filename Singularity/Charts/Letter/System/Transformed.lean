@@ -72,6 +72,11 @@ isometric embedding of `ι(K)(a)`, and largeness of `Ω` extends that to an isom
 * `GaussFamily.IsTransformedEmbedding.isNear`: T3, near-uniqueness of transformed embeddings.
 * `GaussFamily.absVal_eval₂_eq_sup`: the value of a polynomial at the Gauss point.
 * `GaussFamily.exists_isTransformedEmbedding`: T2, existence of transformed embeddings.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

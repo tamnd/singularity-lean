@@ -26,6 +26,11 @@ constants and of `Y U - 1` into the ideal of small constants of `𝒪_K[X]`, and
   constants.
 * `Charts.Letter.evalWithInv_snoc_eq_comp`: the evaluation with the inverse is the evaluation of
   `𝒪_K[X]` after the substitution.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

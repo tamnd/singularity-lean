@@ -18,6 +18,11 @@ Item P3 of Lemma AB (Statement C, Section 21.3 of Volume 10) bounds the τ-degre
 * Every word of length `ℓ` has vanishing ideal containing `I_ℓ`, which contains `I_m`. So every value of every word is a zero of `I_m` (the block word is absorbing), and since the block word of length `m` has τ-degree at most `m n d₀`, every word does.
 
 The file also gives the rank of a family as the transcendence degree of its coordinates at algebraically independent parameters, the quantity P2 bounds, and the bridge from cocycles: under a trivial action the cocycle at a positive word is the product of its letters.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.AbsorbingWord

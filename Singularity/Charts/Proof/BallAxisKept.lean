@@ -14,6 +14,11 @@ Let `q` be a coordinate ball on the coordinates `ξ` of a chart (item PC.9 of #1
 * `Charts.axisSubring`: the series in `X ⊕ T` whose coefficient at `X^x T^l`, times `h^|x|`, lies in `R`.
 * `Charts.IsKeptAxis`: an axis that keeps `R`.
 * `Charts.IsKeptAxis.coeff_prod_axisVars_mem`: `h^|x|` clears the coefficients of the monomials in the new variables.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Finsupp

@@ -30,6 +30,11 @@ radius. After `T` is used up the iterate is trivial, so `H` is solvable of expon
 * `Letter.isNilpotent_of_isConnectedSubgroup`: connected subgroups are nilpotent.
 * `Letter.isNilpotent_of_isConnectedSubgroup_of_injective`: the same for a group embedded in the
   equivariant permutations.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal Pointwise HahnSeries Singularity.Dimension

@@ -41,6 +41,11 @@ The residues of the tuple and the residue field image of the transformed point (
 * `mv_smul`, `legal_mv`, `defField_mv`, `mv_inv`: the axioms of the moves.
 * `mv_mk_eq`, `exists_isTransformedEmbedding_mv_eq`: the moves of the class of a point are the
   classes of its transformed embeddings.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

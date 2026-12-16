@@ -9,6 +9,11 @@ import Singularity.Charts.Proof.BallPushProduct
 # The coefficients of the law of a ball
 
 The law of a coordinate ball (`Charts.IsCoordinateBall.coeff_coeff_eq`, item PC.9 of #1432) writes the coefficient of `X^x` in `q` of the coefficient of `X^y` in `q(f)` as the coefficient of `X^x X′^y` in `q(f)` at the law `X_i + X′_i + [ε_i] X_i X′_i`. The law is a polynomial with integer coefficients and no constant term (`Charts.lawPoly`), so its `g`-th power has integer coefficients that vanish in degree below `|g|`. Hence the coefficient of `X^E` of `q(f)` at the law is a finite sum `Σ_{|g| ≤ |E|} coeff_g q(f) · n_{g,E}` with integers `n_{g,E}` (`Charts.coeff_subst_lawVars`). Then `h^|E|` clears its denominators when `h` clears those of `q` on `R`: the coefficients of `q(f)` for `f ∈ R` are fractions of `R` with the power `|y|` of `h` (`Charts.IsCoordinateBall.isBallFraction_coeff`), which is what the push of a push needs.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPowerSeries

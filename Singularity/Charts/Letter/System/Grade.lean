@@ -34,6 +34,11 @@ point over `k` exactly to another, so it fixes `k` and is an isometric `k`-autom
 * `defField_fin`: for `K` essentially of finite type over `k`, the defining field has finite rank
   in the algebraic matroid of `κ` over `k` (item 2b-2b, from Abhyankar's inequality).
 * `Gp_trans`: two classes over `k` with the same grade differ by an element of `Gp`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

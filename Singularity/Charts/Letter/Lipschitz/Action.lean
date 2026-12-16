@@ -27,6 +27,11 @@ commutes with the isometric `k`-automorphisms, and is `θ`-Lipschitz for every `
 * `Letter.HenselianPointAction.isAutEquivariant_and_isLipschitzWith`: both together.
 
 This is item B3.5 of route R1 for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

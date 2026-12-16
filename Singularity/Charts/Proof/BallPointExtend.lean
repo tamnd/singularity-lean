@@ -45,6 +45,11 @@ with the same coordinates `z` and bound `η` (`Charts.IsBallPoint.existsUnique_e
 * `Charts.IsBallPoint.existsUnique_extend_chartHensel`: the unique extension.
 * `Charts.chartBaseRing_nil`, `Charts.IsBallPoint.existsUnique_extend_chartHensel_nil`: with no tuple
   adjoined, `D = R`, and ball points of `R` extend uniquely to `H(C, ∅)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

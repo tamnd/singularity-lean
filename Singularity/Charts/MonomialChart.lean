@@ -15,6 +15,11 @@ This file proves the first facts about the charts of Section 20.1 of Volume 10. 
 * `Charts.IsMonomialChart.card_y_eq_cork`: Lemma 20.1.3(a).
 
 Part (b) of Lemma 20.1.3 is in `Singularity/Charts/Regularity.lean`, which imports the Chapter 13 files that import this one. Part (c) is not proved.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

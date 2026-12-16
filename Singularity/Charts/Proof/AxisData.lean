@@ -34,6 +34,11 @@ are the inputs that the axis letter of a non-tight family reads (`Charts.IsAxisF
   coefficients, cap, radius, polynomial models, extensions and fixed elements.
 * `Charts.castSeriesHom`: a ring map `L → L⟦X⟧` moved along an equality of fields.
 * `Charts.Configuration.AxisData`: axis data of a configuration.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal
