@@ -100,7 +100,9 @@ theorem chartPt_mem_of_mem {C : Chart k κ} {N : ℕ} {a : Fin N → Ω} (π : C
     exact hz
   -- Write `f = b * s⁻¹` with `b, s` in the model and `|s| = 1`.
   obtain ⟨b, hb, s, hs, hs1, hf⟩ := mem_localRing.1 f.2
-  have hs0 : s ≠ 0 := fun h0 => by simp [h0] at hs1
+  have hs0 : s ≠ 0 := fun h0 => by
+    rw [h0, map_zero] at hs1
+    exact zero_ne_one hs1
   let b' : (Monomialization.productChart C a).ring := ⟨b, Monomialization.mem_localRing_of_mem hb⟩
   let s' : (Monomialization.productChart C a).ring := ⟨s, Monomialization.mem_localRing_of_mem hs⟩
   let t : (Monomialization.productChart C a).ring :=
@@ -119,10 +121,11 @@ theorem IsGaussTuple.absVal_sum_mul_pow_eq {F : IntermediateField k Ω} {u : Ω}
     (hu : IsGaussTuple F ![u] fun _ => r) (y : ℕ → F) (M : ℕ) :
     absVal (∑ d ∈ Finset.range M, (y d : Ω) * u ^ d) =
       (Finset.range M).sup fun d => absVal (y d : Ω) * r ^ d := by
-  set e : ℕ ↪ (Fin 1 → ℕ) := ⟨fun d _ => d, fun d d' h => congrFun h 0⟩
-  have h := hu.absVal_sum_eq ((Finset.range M).map e) fun n => y (n 0)
+  have h := hu.absVal_sum_eq
+    ((Finset.range M).map ⟨fun d _ => d, fun d d' h => congrFun h 0⟩) fun n => y (n 0)
   rw [Finset.sum_map, Finset.sup_map] at h
-  simp only [Fin.prod_univ_one, Fin.sum_univ_one] at h
+  simp only [Fin.prod_univ_one, Fin.sum_univ_one, Matrix.cons_val_fin_one,
+    Function.Embedding.coeFn_mk, Function.comp_def] at h
   exact h
 
 namespace Descent
@@ -176,7 +179,8 @@ theorem absVal_sum_extendToHensel_flow [Fact p.Prime] [CharP Ω p] [IsAlgClosed 
     refine chartPt_mem_of_mem π (fun x hx => ?_) fun i x hx => ?_
     · have hxR : (x : Ω) ∈ R.C₂.ring := Monomialization.mem_localRing_of_mem hx
       let f : chartSub K R.C₂ := ⟨⟨(x : Ω), hC.model.2.1 hx⟩, mem_chartSub.2 hxR⟩
-      rw [show π x = π (chartPtIncl K R.C₂ a f) from congrArg π (Subtype.ext rfl), hK f]
+      rw [show π x = π (chartPtIncl K R.C₂ a f) from
+        congrArg π (Subtype.ext (coe_chartPtIncl K R.C₂ a f).symm), hK f]
       exact le_adjoinTuple P.field a
         (show P.QK (f : K) ∈ P.field from AlgHom.mem_fieldRange.2 ⟨_, rfl⟩)
     · rw [ha₂ i x hx]
