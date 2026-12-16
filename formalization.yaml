@@ -776,6 +776,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, a restricted series with a restricted inverse has, at every point of the closed unit polydisc, a value whose norm is the norm of its constant term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_subst_inverse_of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. A tuple of n power series in n variables without constant terms, whose linear coefficients form a matrix M with M N = 1, has a right inverse for substitution without constant terms whose linear coefficients form N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.hasLinearPart_inverseLinear
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. If a tuple of series has linear part M and M N = 1, its substitution inverse built from N has linear part N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.PBasis.basisMonomial
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. The monomial of a family with bounded exponents, the product of the members raised to the exponents, as used for p-bases. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.PBasis.norm_basisMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. In a normed field the norm of a monomial of a family is the product of the norms of the members raised to the exponents. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.NormField.exists_retraction_norm_le
       kind: theorem
       status: proved
