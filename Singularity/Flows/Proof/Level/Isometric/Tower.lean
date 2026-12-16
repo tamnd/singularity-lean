@@ -54,6 +54,11 @@ Let `c₀ = (#P ⊔ ℵ₀) ^ ℵ₀`.
 * `Singularity.Model.LevelBase.LevelFibre.cardinalMk_KKj_le`: the size of the closed field of a
   second stage.
 * `Singularity.Model.existsLevelTower`: the step `ExistsLevelTower`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Cardinal

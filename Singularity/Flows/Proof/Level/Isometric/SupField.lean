@@ -46,6 +46,11 @@ quotients to series, and density and limits give the closure.
   `Singularity.Polydisc.unitNorm_pow_le_sum_pow_mul_pMon`: the expansion of bounded series.
 * `Singularity.Polydisc.isOrthonormalPBasis_closure_range` and
   `Singularity.Polydisc.isOrthonormalPBasis_of_dense`: the orthonormal `p`-bases.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

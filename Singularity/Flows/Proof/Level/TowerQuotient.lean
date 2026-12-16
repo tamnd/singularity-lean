@@ -20,6 +20,11 @@ The chain rule `pderiv_subst` turns the Jacobian of a substitution `F(a)` into t
 * `Singularity.Polydisc.jacobian_artinSchreierSubst`: in characteristic `p` the Artin-Schreier substitution has Jacobian `-π^(p-1)`.
 * `Singularity.Polydisc.IsUnitPolydiscAutomorphism.hasConstantNorm_jacobian`: the Jacobian of an automorphism of the closed unit polydisc has constant absolute value.
 * `Singularity.Polydisc.IsArtinSchreierTower.hasConstantNorm_jacobian`: the Jacobian of an Artin-Schreier tower has constant absolute value.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

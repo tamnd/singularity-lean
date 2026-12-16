@@ -12,6 +12,11 @@ The hull square of level data may contract the fibre. A unit fibre hull is a hul
 same level whose lift moves the fibre coordinates by a linear map of unit determinant. Two open
 hypotheses are stated at the levels of a state frame: `Singularity.Model.ExistsUnitFibreHull`
 (one exists) and `Singularity.Model.UnitFibreHullIndependent` (independent coordinates).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

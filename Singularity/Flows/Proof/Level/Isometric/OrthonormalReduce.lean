@@ -43,6 +43,11 @@ orthonormal over `K'`, then `y_b^q` is orthonormal over `K'^q`, since
 substitution of `c` keeps sup norms because `c` maps the open unit polydisc onto itself. Taking
 `q`-th roots of `|c_s|^q ≤ |∑_b c_b^(Fr)(Ω) tayj(y_b^q)| = |∑_b c_b(base) T(y_b)|^q` gives the
 step.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

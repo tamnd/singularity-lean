@@ -43,6 +43,11 @@ argument on the residue fields, where the residues of `εj` form a `p`-basis, gi
 `pdeg κ(KK) = n`. Lifts `ℓ(y)` of a `p`-basis `T` of `κ(KK)` are orthonormal by the initial form
 argument (Proposition 19.3.2(b)), so their `p^n` monomials are linearly independent over `KK^p`,
 and they span `KK` over `KK^p` since `[KK : KK^p] = p^n`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal IsLocalRing Module Singularity.Algebra

@@ -23,6 +23,11 @@ This file is step Q4 of Lemma Q of the plan for Statement F (issue #1434). Let `
 When the `W m` have constant terms `0`, the coefficient of `X^u` in `W^v` vanishes for `|v| > |u|`, so the family defining a coefficient of `f ∘ W` has finite support and its sum is the finite sum of the formal substitution. Then `(g ∘ W) ∘ τ = g ∘ (W ∘ τ) = g ∘ W` by associativity of composition. In characteristic `p`, `τ* (V a₀^p - π^(p-1) V a₀) = (V a₀ + π)^p - π^(p-1) (V a₀ + π) = V a₀^p - π^(p-1) V a₀`.
 
 For the converse, `W` is the substitution of the one-step tower `[AS_(a₀, π), V]`, so a bounded `f` is `Q(V a₀)` for a polynomial `Q` of degree below `p` with coefficients bounded series in `W`, and this expansion is unique. If `τ` fixes `f`, then `Q(V a₀ + π) = Q(V a₀)`, so by uniqueness `Q(x + π) = Q(x)`. Then `Q - Q(0)` has the `p` roots `k π`, `k < p`, in the domain of bounded series, so `Q` is the constant `Q(0)` and `f = Q(0)(W)`. The sup norm of `g(W)` is that of `g` since the tower is admissible.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

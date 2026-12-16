@@ -53,6 +53,11 @@ of infinite order is `0`. The other statements apply the uniqueness: the constan
 `subst c F` is that of `F` when the `c_i` have constant terms `0`, and the bound is the Hasse
 bound of item F17 with `c = 1`, since an orthogonal `p`-basis is `1`-near-orthogonal and
 `|x_i| = 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

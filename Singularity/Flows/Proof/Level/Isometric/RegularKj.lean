@@ -47,6 +47,11 @@ base variables, since `T(v) = ∑_e (ε + X)^e T(A_e)^q` in the base variables. 
 the coefficients of every `G_f` at base exponents below `q` by the sup norm `δ`. A large minor
 `D = det(v_(l, f_t))` of value at least `ρ^s` inverts `G_(f_t) = ∑_l h_l T(v_(l, f_t))`, and the
 coefficient of `h_k` at `I` is at most `δ / |D|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

@@ -26,6 +26,11 @@ upwards, which terminates since the group is finite. For a proper `H`, the next 
 Artin-Schreier coordinates give a step to the larger normal subgroup of the `h * c ^ i`, because
 `ρ (h * c ^ i)` is `ρ h` after the `i`-th iterate of `ρ c` and `c` commutes with every element up
 to a member of `H`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

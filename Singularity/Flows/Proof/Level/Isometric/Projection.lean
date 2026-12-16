@@ -60,6 +60,11 @@ translates are open surjective
 first `j` components of `c` by the hypothesis. Over the big extension `E` itself, open
 surjective families with integral coefficients and constant terms `0` keep sup norms
 (`Singularity.Polydisc.unitNorm_subst_of_isOpenSurjective`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

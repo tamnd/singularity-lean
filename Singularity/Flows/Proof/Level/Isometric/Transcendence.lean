@@ -14,6 +14,11 @@ This file is step F26-12 of item F26 of the plan for Statement F (issue #1434), 
 * `Singularity.Model.algebraicIndependent_baseField`: `t_j, ..., t_{n-1}` are algebraically independent over `k(t_0, ..., t_{j-1})`.
 * `Singularity.Model.restrictScalars_adjoin_baseField`: they generate `k(t)` over `k(t_0, ..., t_{j-1})`.
 * `Singularity.Model.baseFieldTranscendence`: the step `BaseFieldTranscendence k` holds.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

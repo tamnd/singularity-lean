@@ -51,6 +51,11 @@ The general argument, for any ring map `Φ` with constant terms `η` and coeffic
   combinations with linear part of determinant at least `1`.
 * `Singularity.Model.LevelTower.isVirtualCoordinates_of_coeff`: the Taylor coordinates of a level
   tower are virtual coordinates over `η'`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

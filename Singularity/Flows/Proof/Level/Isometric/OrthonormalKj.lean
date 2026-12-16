@@ -63,6 +63,11 @@ translates of `W^q` and `β_ρ` at `ξBase`. Part (W'2) of Lemma W' for the tran
 (`Singularity.Polydisc.IsContractiveEval.unitNorm_le_sum_translate_towerMonomial`) bounds the sup
 norm of `T'(x_ρ)`, which is at least its constant term `|x_ρ|^q`, by the sup norm of the Taylor
 series, which is at most the absolute value of the sum.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

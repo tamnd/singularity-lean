@@ -12,6 +12,11 @@ This file proves the step `Singularity.Model.ExistsSmallBaseChange` of item F26 
 
 * The big extension. By `Singularity.Hull.BigIsometricExtension.exists_lt_cardinalMk_residueField`, `P` lies in a big isometric extension `E₀` whose residue field has more elements than `K`. Then `η(K)` is a small set of `E₀`, since the residue field of a large valued field is uncountable (`Singularity.LargeField.aleph0_lt_cardinalMk_residueField`).
 * The model. `S₀` is `S` mapped along `P → E₀`, a base change of `S` (`Singularity.Model.PowerSeriesModel.isBaseChange_map`). It has fibre coordinates and quotient coordinates of the kind of `S` (`Singularity.Model.IsLevelModel.of_isBaseChange`), and the deck properties when `S` has them (`Singularity.Model.PowerSeriesModel.DeckProperties.of_isBaseChange`), and finitely many deck transformations of `S₀` give finitely many of `S` (`Singularity.Model.PowerSeriesModel.deckTransformationsFinite_of_isBaseChange`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Cardinal

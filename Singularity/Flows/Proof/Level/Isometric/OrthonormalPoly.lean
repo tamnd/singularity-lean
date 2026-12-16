@@ -43,6 +43,11 @@ integral monic products bounds every `|c_(b,I)|` by `max_J |μ_(b,J)|`.
 For one member `y`, the value of `T(y)` at a point of the open unit polydisc is within less than
 `1` of `y`, so it has absolute value `1`, and the base series map the open unit polydisc onto
 itself. For `j = 0` every series is a constant, a polynomial with exponents below `p^0 = 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal
