@@ -223,8 +223,8 @@ theorem mem_ratSubring_of_ι_mem (u : BethPoint C.frame.X) {g : A.X.functionFiel
         b * C.frame.X.presheaf.germ (C.proj ⁻¹ᵁ U) u.centre hzU tb *
           C.frame.X.presheaf.germ (C.proj ⁻¹ᵁ U) u.centre hzU ta := by
       rw [map_mul, ← hb']
-    rw [e, map_mul, map_mul, u.seminorm_eq_one_of_isUnit htb, u.seminorm_eq_one_of_isUnit hta,
-      mul_one, mul_one]
+    rw [e, map_mul, map_mul, seminorm_eq_one_of_isUnit u.le_one htb,
+      seminorm_eq_one_of_isUnit u.le_one hta, mul_one, mul_one]
     exact hb
   have hPQ : C.ι g * algebraMap _ C.frame.X.functionField
       (C.frame.X.presheaf.germ (C.proj ⁻¹ᵁ U) u.centre hzU (Fb * ta)) =
@@ -296,6 +296,8 @@ theorem mem_ratSubring_of_ι_mem (u : BethPoint C.frame.X) {g : A.X.functionFiel
       A.X.presheaf.germ U (C.proj u.centre) hzU (p d₀), hpos, hc₀.trans ?_⟩
   rw [hQ']
   split_ifs <;> simp
+  · rfl
+  · exact (map_zero _).symm
 
 /-- If `ι(g) t^n` lies in the ring of quotients of `ζ = γ(w, ρ)`, then `g` lies in that of `w`. -/
 theorem mem_ratSubring_of_monomial_mem_gaussExtOf {ρ : Patching.Var → ℝ} (hρ : ρ ∈ cubeBox S)
