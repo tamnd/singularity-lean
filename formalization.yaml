@@ -632,6 +632,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F25 of the plan for the proof of Statement F (integral bounds for the formal inverse). A family f with integral coefficients, constant terms 0 and a linear part of nonzero determinant J has a two sided inverse s for substitution, with constant terms 0 and |s_u| |J|^(2|u|) <= |J| for every exponent u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasIntegralCoeffs_jacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (integral series and their inverses). The Jacobian determinant det(d tau_a / d X_b) of a family tau with integral coefficients has integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.mem_integralSubring_valuation_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (integral series and their inverses). A series over an ultrametric normed field lies in the integral subring for the norm valuation if and only if all its coefficients have norm at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasIntegralCoeffs_valuation_iff_isCoeffBoundedPow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (integral series and their inverses). For the norm valuation, a series is integral if and only if it satisfies the coefficient bound with constant 1 and exponent 0, for any radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.norm_constantCoeff_le_one_of_hasIntegralCoeffs
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (integral series and their inverses). The constant term of an integral series over an ultrametric normed field has norm at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsAdmissibleSubst.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (integral series and their inverses). A family admissible with radius rho is admissible with every larger radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_admissibleInverse_of_norm_det_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (integral series and their inverses). A family tau of j series in j variables with coefficients of norm at most 1, constant terms 0 and a linear part of determinant of norm 1 has a two sided inverse G for composition, tau o G = X and G o tau = X, with G admissible with radius 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.valuation_pointMonomial_sub_le_mul
       kind: theorem
       status: proved
