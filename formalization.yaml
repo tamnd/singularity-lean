@@ -49768,6 +49768,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). An element integral over κ[σ] is weighted integral of some weight. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.expMonomial
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The monomial with a given exponent vector in elements a.'
+    - name: Singularity.AlgebraAux.binaryWeight
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The binary weight of an exponent vector, with a_s of weight 2^s.'
+    - name: Singularity.AlgebraAux.lowWeightSpan
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The span of the monomials of binary weight less than n.'
+    - name: Singularity.AlgebraAux.lowWeightSpan_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The spans of low weight increase with the bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.lowWeightSpan_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The span below weight zero is zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.expMonomial_mem_lowWeightSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). A monomial lies in each span whose bound exceeds its weight. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.lowWeightSpan_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Weights add under products of spans. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.generator_mem_lowWeightSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The generator a_t lies in each span whose bound exceeds 2^t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.IsStepDown
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). An element of weight at most w moved by g only by terms of weight less than w.'
+    - name: Singularity.AlgebraAux.IsStepDown.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Products of step-down elements are step-down, weights adding. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.isStepDown_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The unit is step-down of weight zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.isStepDown_generator
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). A generator moved into the span of earlier generators is step-down of weight 2^s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.isStepDown_expMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Each monomial is step-down of its binary weight once every generator is. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.isStepDown_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Every element of the span below w + 1 is step-down of weight w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.exists_mem_lowWeightSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). If the a_s generate the algebra, each element lies in the span below some bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.exists_ne_zero_fixed_of_triangular
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). A nonzero subspace stable under triangular automorphisms contains a nonzero fixed vector. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T1ChainTameDescent.TameComponent
       kind: statement
       status: open
