@@ -31,6 +31,11 @@ value at most `(θ / ε) |n''_b|` since `|ξ''_b| ≤ |n''_b|`. As `|P n'' - n''
 entry of `B - 1` has absolute value at most `η = max θ (θ / ε) < 1`, so `|det B - 1| ≤ η` and
 `|det B| = 1`. Since `P` keeps absolute values, `|det A| = |det M''|`, which is at least the chart
 constant of `C₁`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

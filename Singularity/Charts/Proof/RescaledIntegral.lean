@@ -27,6 +27,11 @@ Clause (3b) of a solution of Statement C (Volume 10, Definition 21.1.2) asks tha
 ## The choices
 
 The base case, that the coordinates of the chart of the corank `0` case have integral rescaled coefficients, is not proved here; it is the named hypothesis of item SC8d. Hensel lifting asks for the coefficients of `P` in `R` and their rescaled coefficients in `R`, as in the plan; it does not ask `P` to be monic. In clause (3b) at a chart, the coefficients of the polynomials of the roots lie in `k[S]`, which covers the standard étale presentation of `Charts.corankZero_model_etale`, where `S` is the set of coordinates. There, `v ∈ L` and `α` fixes `k`, as in Lemma 21.1.8(b) and (c). The monomial coordinates are written as in Definition 20.1.4, a unit times integer powers, with the elements `w_j` in place of the coordinates of a chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

@@ -24,6 +24,11 @@ the equivariant permutations by conjugation.
   classes.
 * `Charts.coeffActionRestrict`, `Charts.coeffMulDistribMulAction`: when `P` has its coefficients
   in `κ₀`, `Aut(κ / κ₀)` acts on the equivariant permutations of the graded classes of `P`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Pointwise

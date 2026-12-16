@@ -30,6 +30,11 @@ smaller than `|G_{d*}|`. So `‖H‖_s ≥ ‖G‖_s`. For general `G`, clear th
 * `Charts.absVal_eval₂_mvPush_le`: the value at `w` over the push is at most the Gauss norm.
 * `Charts.gaussNorm_le_absVal_eval₂_mvPush_of_mem`: the lower bound for coefficients in `R`.
 * `Charts.absVal_eval₂_mvPush`: `w` is a Gauss tuple of radii `s` over the image of the push.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

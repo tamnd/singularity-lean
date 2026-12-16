@@ -16,6 +16,11 @@ Let `C` be a chart with ring `R`, `a` a tuple, `v ∈ R` with `|v| < 1` and `d_e
 * `Charts.pow_mul_div_one_mem_ring`: the statement at `μ = 1` holds for every chart, since `v, d_e ∈ R`.
 * `Charts.z_mul_div_z_mem_ring`: for `s = z_i ε` with `ε ∈ R` and `μ = z_i`, the conclusion `s / μ ∈ R` holds, so the statement is not empty on such sums.
 * `Charts.inv_z_not_mem_chartHensel`: for a regular local chart and `|a| ≤ 1`, `1 / z_i ∉ H(C, a)`, so a pole of `s / μ` is not allowed by the hypotheses.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

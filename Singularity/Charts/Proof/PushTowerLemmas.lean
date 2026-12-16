@@ -21,6 +21,11 @@ centred points, Gauss tuples and tower records.
 * `IsGaussTuple.coeff_mul_le_absVal_aeval_limitClosure`: for a Gauss tuple over `F`, each term of
   a polynomial over the closure of `F` is bounded by its value.
 * `Tower.TowerData.absVal_ν₂_mul_le_one`: `|ν₂ z| ≤ 1` for `|z| ≤ ρ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

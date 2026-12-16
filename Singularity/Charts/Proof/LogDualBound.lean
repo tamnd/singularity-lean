@@ -30,6 +30,11 @@ takes the value `δ_{il} n_i` on the coordinate `ξ_i`, so it is `d_l`. Hence
 `d_l(h) det M = ∑_m adj(M)_{m l} d'_m(h)`. The entries of `M` lie in `R'`
 (`Charts.Chart.Dominates.logJacobian_mem`), so the adjugate has entries of absolute value at most
 `1`, and `|d'_m h| ≤ |h|` since `h` is a monomial of `C'`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

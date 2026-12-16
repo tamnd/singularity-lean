@@ -32,6 +32,11 @@ lies in `Q_X(L)(X)^h`. Each field is inside the henselization of the other.
 * `Charts.IsCoordinateBall.mvPush_fieldRange_le_henselizationField`: `Q_X(L) ⊆ L(X)^h`.
 * `Charts.IsCoordinateBall.le_henselizationField_mvPush`: `L ⊆ Q_X(L)(X)^h`.
 * `Charts.IsCoordinateBall.henselization_mvPush_eq`: `L(X)^h = Q_X(L)(X)^h`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

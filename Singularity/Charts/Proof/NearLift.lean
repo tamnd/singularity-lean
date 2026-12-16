@@ -44,6 +44,11 @@ At corank `0`, a monomial chart `C` of a field with LM is dominated by monomial 
 any finite set: apply LM to the model of `C`, adding the `z_i` to the set. Its log Jacobians with
 respect to them have absolute value `1` by Step 2 of the proof of Proposition 20.4.7(b)
 (`Charts.Chart.Dominates.absVal_det_eq_one`), so `ε = 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

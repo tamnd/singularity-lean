@@ -30,6 +30,11 @@ argument for `Y ↦ Y + e`.
 
 The Gauss norm is ultrametric and submultiplicative, so `‖G ∘ φ‖_c ≤ ‖G‖_c` when `‖φ_i‖_c ≤ c_i`,
 term by term. Applying this to the inverse gives `‖G‖_c = ‖(G ∘ φ) ∘ ψ‖_c ≤ ‖G ∘ φ‖_c`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

@@ -21,6 +21,11 @@ A translation `α` that is norm-nonincreasing at `ρ` but not tight there has `|
 ## The proof
 
 On polynomials `P(u)` the Gauss norm is a maximum over the finitely many terms of `P`, and each term of `coeff_e α'(P(u))` is strictly below the corresponding term of `P`. For a quotient `f = P / Q`, let `m ≥ 1`. The Leibniz formula gives `Q coeff_m α'(f) = coeff_m α'(P) − Σ_{i ≥ 1} coeff_i α'(Q) coeff_{m - i} α'(f)`, and every term on the right is strictly below `|Q| |f| ρ^{-m}`, by induction on `m`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

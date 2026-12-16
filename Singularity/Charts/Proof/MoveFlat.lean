@@ -31,6 +31,11 @@ system of item Θ2e.
 
 * `Singularity.Charts.isRkFinite_residueField`: the residue field of such a point (item b7) has
   finite rank, since a graded-trivial automorphism keeps the residues of units.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Cardinal Polynomial Singularity.Dimension

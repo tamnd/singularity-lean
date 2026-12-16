@@ -28,6 +28,11 @@ property. Products and inverses keep the strict bound, which gives the quotients
 of the henselization is a limit of elements of `L(a)`, which gives the rest. The hypothesis that
 `g` maps `L` into the henselization of `L(a)` cannot be dropped: a letter that moves a residue
 transcendental over `L(a)` can move a value by its full size.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

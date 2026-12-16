@@ -22,6 +22,11 @@ the push at `u` independent of the values of `K`, which is where the corank drop
 The `ℚ`-span of the values of a finitely generated `K` is countable (`Charts.countable_span_orders`),
 so some `r` in `(1 / ρ, 1)` has `-log r` outside it (`Charts.exists_lt_lt_neg_log_not_mem`). If
 `r ^ m = |h|` with `m > 0` and `h ∈ K`, then `h ≠ 0` and `-log r = ord h / m` lies in the span.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

@@ -30,6 +30,11 @@ A monomial coordinate of `Cu` equals its normalizer, which is `u` or the image o
 `C₁`, a monomial of `C₁` in its ring, so it is a monomial of `R₁`. Any other coordinate of `Cu` is
 `u` or the image of a coordinate of `C₁`, so it lies in the ring of `R₁`. Neither case needs `Cu`
 to keep the kind of each coordinate of `C₁`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

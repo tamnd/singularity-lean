@@ -31,6 +31,11 @@ derivations `d_j` of `C`; these map `R_C` into itself. The Leibniz rule then giv
 of the image of `k[R_C, u]`.
 
 This is part of the row 4 port of route R1 for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u
