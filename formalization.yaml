@@ -976,6 +976,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. For the norm valuation of an ultrametric normed field, a valued sum of a family (finite partial sums tending to y for the valuation) is a sum in the topology of the norm, so valuedSum is tsum and the coefficients of compositions are tsums. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormValuation.hasValueAt_valuation_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (norm forms of valuation hypotheses). For the norm valuation of an ultrametric normed field, a power series has the value y at a point exactly when its terms have the sum y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormValuation.valuedClosure_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (norm forms of valuation hypotheses). For the norm valuation of an ultrametric normed field, the closure of a set for the valuation is its metric closure, so a set is closed for the valuation exactly when it is closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormValuation.hasConstantNorm_valuation_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (norm forms of valuation hypotheses). For the norm valuation of an ultrametric normed field, a series has constant absolute value on the closed unit polydisc exactly when its constant term is nonzero and no coefficient has larger norm. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormValuation.isUnitPolydiscAutomorphism_valuation_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (norm forms of valuation hypotheses). For the norm valuation of an ultrametric normed field, a family of series is an automorphism of the closed unit polydisc exactly when its coefficients have norm at most 1, its constant terms have norm below 1 and its linear part has determinant of norm 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.IsCoeffBoundedPow.eq_zero_of_forall
       kind: theorem
       status: proved
