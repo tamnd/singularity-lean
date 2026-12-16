@@ -25,6 +25,11 @@ So the strata of the log structure are indexed by the faces of `Q`, each stratum
 * `Singularity.LogChart.isPrime_stratumIdeal`, `Singularity.LogChart.face_stratumIdeal`: the stratum ideal is prime with the same face.
 * `Singularity.LogChart.exists_isPrime_face_eq`: every face is the face of a prime.
 * `Singularity.LogChart.stratumIdeal_le_iff`: `I_{Q \ F_𝔭} ⊆ 𝔮` exactly when `F_𝔮 ⊆ F_𝔭`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

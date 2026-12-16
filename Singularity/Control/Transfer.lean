@@ -23,6 +23,11 @@ The lifting property of `R` is the hypothesis `C.HasLogLifting p b`, given for n
 * `seminormIdeal_taylorCoeffIdeal_map_le`: its consequence for seminorms bounded by `1`.
 * `exists_substAlgHom_comp_eq_of_isLogTaylorMap`: Lemma 9.1.6(1), the substitution `σ` with `τ₂ = σ ∘ τ₁`.
 * `taylorCoeffIdeal_eq_of_isLogTaylorMap`: Lemma 9.1.6(1), `Tc_R(J)` does not depend on the chart, the lifts of the `p`-basis and the log Taylor map.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

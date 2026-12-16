@@ -17,6 +17,11 @@ Pieces of the stable log resolution (item P6 step 1 of Statement P, the analogue
 * `Singularity.isIso_morphismRestrict_of_not_nonempty`: every morphism is an isomorphism over the empty open set.
 * `Singularity.isSncAt_stalkIdeal_vanishingIdeal_support_iff`: the support of `π` is snc at `x` exactly when `𝒪_x` is regular and the radical of the stalk of `π` is the ideal of an snc divisor.
 * `Singularity.exists_logChart_free_iff_isSncAt_vanishingIdeal`: so exactly when the stalk of `π` at `x` has a log chart with a free monoid (Proposition 6.3.4, `Singularity.exists_logChart_free_iff`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

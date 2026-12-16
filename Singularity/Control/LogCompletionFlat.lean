@@ -32,6 +32,11 @@ The proof follows the book. Choose a coefficient field `κ → R̂` (`exists_res
 * `LogChart.isDomain`: a Noetherian local ring that contains a field and has a log chart is a domain.
 * `nonempty_algebraRat_of_charZero_residueField`: a local ring whose residue field has characteristic `0` contains `ℚ`, so the results apply with `𝕜 = ℚ`.
 * `LogChart.flat_coordMap_comp_C`: the same, for the map `𝔽_p[Q] → A → R` of `LogChart.coordMap`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing AddMonoidAlgebra

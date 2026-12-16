@@ -27,6 +27,11 @@ Mathlib has neither Gordan's lemma for cones, nor the Minkowski-Weyl theorem, no
 * `IsToricMonoid.isIntegrallyClosed`: `A[Q]` is integrally closed for an integrally closed domain `A`.
 * `IsToricMonoid.isIntegrallyClosed_prod`: so is `A[Q ⊕ ℕ^c]`, the polynomial ring in `c` variables over `A[Q]`.
 * `LogChart.isIntegrallyClosed`: the normality part of Theorem 6.3.5(1) in equal characteristic: a Noetherian local ring that contains a field and has a log chart is integrally closed.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

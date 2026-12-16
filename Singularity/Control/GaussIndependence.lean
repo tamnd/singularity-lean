@@ -16,6 +16,11 @@ Let `X` be an integral normal locally Noetherian scheme of finite type over an F
 ## Main results
 
 * `norm_taylorCoeffIdeal_eq_of_liesOver`: Proposition 9.2.2(2), `|Tc_{R₁}(J R₁)|_{w₁} = |Tc_{R₂}(J R₂)|_{w₂}` for two normalized blowups along `I` with points `w₁`, `w₂` over `w` and data at their centres.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

@@ -21,6 +21,11 @@ On a normalized blowup `f : Y ⟶ X` along `I` the inverse image `I 𝒪_Y` is p
 * `exists_stalkIdeal_ofIdealTop_eq_span`: the stalks of `m 𝒪_X` are principal.
 * `taylorCoeffIdeal_pullbackIdealAt_eq_self`: `Tc_R(J R) = J R` on a model when `J` is admissible and its stalk is principal.
 * `controlsAt_self_of_isGoodAt`: Proposition 9.2.5(5) with `a = 𝒪_X`, if `I` is admissible and good at `w`, then `I ▷_w I`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry MvPowerSeries

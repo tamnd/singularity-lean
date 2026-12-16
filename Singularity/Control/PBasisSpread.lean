@@ -29,6 +29,11 @@ It then sets up the ring `A = 𝔽_p[Q][Y, B]` for Taylor data `D` (`TaylorData.
 * `TaylorData.isPBasis_toTaylorData_iff`: the data of a log chart form a `p`-basis exactly when the chart is a log `p`-basis.
 * `TaylorData.isPBasis_map_of_isLocalization`: a `p`-basis stays one in every localization.
 * `TaylorData.exists_isPBasis_away`: a `p`-basis at a prime `𝔭` is a `p`-basis on `R_f` for some `f ∉ 𝔭`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open TensorProduct

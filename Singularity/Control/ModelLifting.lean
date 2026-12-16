@@ -19,6 +19,11 @@ A log chart for an ideal `P` forces `P ≠ 0`, since `P` and a monomial that is 
 * `LogChart.ne_bot`: an ideal with a log chart is not zero.
 * `hasLogLifting_comap`: the lifting property at the local rings of a scheme of finite type over `k` whose local rings are domains, for a log chart of the inverse image of an ideal sheaf along any morphism.
 * `modelLogLifting`: `ModelLogLifting p π` when `X` is of finite type over an F-finite field of characteristic `p`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

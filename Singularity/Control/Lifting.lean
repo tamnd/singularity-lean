@@ -28,6 +28,11 @@ The hypothesis `LogChart.HasLogLifting p C b` is the lifting property of the rin
 * `LogChart.existsUnique_isLogTaylorMap`: Theorem 9.1.4, Step 4, from the lifting property.
 * `natCast_eq_zero_stalk`: `p = 0` in the local rings of a scheme over a field of characteristic `p`.
 * `natCast_stalk_eq_zero_of_hom`: `p = 0` in the local rings of a scheme over `X` when it holds on `X`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing MvPowerSeries

@@ -37,6 +37,11 @@ The chart comes from `LogChart.ofFlat`.
 * `LogChart.cubeChart_mono_inl`: the chart of `R'` has the monomials `e^a` of `C` on `Q × 0`.
 * `LogChart.exists_logChart_localization_mvPolynomial`: such a localization has a log chart whose monomials are the images of the products `e^c G` of a monomial of `C` and a monomial `G` in the `X_v`.
 * `LogChart.isLogRegular_localization_mvPolynomial`: the localization of `R[X_v : v ∈ n]`, `n` finite, at a prime over the maximal ideal of `R` is log regular for every ideal with the radical of `P R' · ∏_v X_v`. The variables in the prime are the `X_1, …, X_m` of `LogChart.cubeChart`, and the others are units.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

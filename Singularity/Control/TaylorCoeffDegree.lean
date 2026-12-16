@@ -25,6 +25,11 @@ This is item PC.9a of Statement P on issue #1432 (T6 of the plan, the model rela
 * `coeff_prod_pow_eq_zero_of_degree_lt`, `taylorCoeffIdealLE_subst_le`: a substitution of series without constant term does not raise the degree filtration of coefficient ideals.
 * `TaylorData.coeff_mem_map_taylorCoeffIdealLE`: the core of Lemma 9.3.6 in degree at most `n`.
 * `taylorCoeffIdealLE_eq_of_isLogTaylorMap`: `Tc^{≤n}_R(J)` does not depend on the choices.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

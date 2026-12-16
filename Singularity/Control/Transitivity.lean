@@ -22,6 +22,11 @@ The second step is the chain `|Tc_t(J)|_w ≤ |Tc_s(J)|_w ≤ |J|_w`, which read
 
 * `BethPoint.LiesOver.norm_pullbackIdealAt`: `|J 𝒪_Y|_w' = |J|_w` for `w'` over `w`.
 * `controls_iff_taylorValueLE`: `f` controls `J` at `w` exactly when `|Tc(J)| ≤ |J|_w` at some point over `w`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing

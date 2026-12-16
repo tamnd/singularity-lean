@@ -16,6 +16,11 @@ Here `R g z` is a condition on the points `z` of a normalized blowup `g : Z ⟶ 
 * `IsLogRefinementOn`, `IsLogRefinement.isLogRefinementOn`: log refinements over a region.
 * `exists_liesOver_norm_taylorCoeffIdeal_eq_of_isLogRefinementOn`, `norm_taylorCoeffIdeal_eq_of_isLogRefinementOn`: Proposition 9.3.3 at a point over `w` whose centre satisfies `R`.
 * `controlsAt_of_isLogRefinementOn`, `controlsAt_iff_of_isLogRefinementOn`: Proposition 9.3.3 and its converse at a point `w` of the link where `R` holds at the centre of every point over `w`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

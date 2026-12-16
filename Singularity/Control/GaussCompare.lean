@@ -32,6 +32,11 @@ If the Gauss points of `c₁` and `c₂` agree as points of `L(X, π)`, then `η
 * `BethPoint.seminorm_germ_ofStalk`: the seminorm of the point `ofStalk x η` at its centre on the germ of a section is `η` of its germ at `x`.
 * `GaussPointOnLink.point_toBethPoint_eq_gaussBeth`: the Gauss point of a `GaussPointOnLink` is the Gauss point of any choice of data.
 * `GaussChoice.gaussSeminorm_stalkHom`: Proposition 9.3.8(b) on elements, `η₁ ∘ φ = η₂` when the Gauss points agree.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

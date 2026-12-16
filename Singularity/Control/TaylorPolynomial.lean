@@ -22,6 +22,11 @@ The map `R[X] → R'[[N]]` that applies `τ` to the coefficients and keeps the `
 
 * `taylorCoeffIdeal_mul_le`, `taylorCoeffIdeal_pow_le`: `Tc(I J) ⊆ Tc(I) Tc(J)` and `Tc(J^n) ⊆ Tc(J)^n`.
 * `coeff_mul_mem_taylorCoeffIdeal`: `x G ∈ J` gives `τ(x)_m G ∈ Tc_{R'}(J)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries IsLocalRing

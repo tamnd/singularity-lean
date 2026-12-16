@@ -29,6 +29,11 @@ For part 2, `ψ(f) = ∑ τ(coeff_μ τ(f)) X^μ`, read as a power series in two
 * `exists_coeff_taylor_coeff_eq`: Lemma 9.1.6(2), `∂^(β) ∂^(α) f` is an integer combination of the `∂^(γ) f`.
 * `taylorCoeffIdeal_taylorCoeffIdeal`: Lemma 9.1.6(2), `Tc_R(Tc_R(J)) = Tc_R(J)`.
 * `taylorCoeffIdeal_eq_span_mono_of_hasLogLifting`: Lemma 9.1.6(3), first part.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing MvPowerSeries

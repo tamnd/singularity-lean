@@ -32,6 +32,11 @@ A `TaylorData R` is a submonoid `Q` of `ℤ^r` that generates `ℤ^r` with a mul
 * `TaylorData.coeff_mem_map_taylorCoeffIdeal`: the core of Lemma 9.3.6 and Proposition 9.3.3 for Taylor data.
 * `TaylorData.taylorCoeffIdeal_le`: Lemma 9.3.6 for `φ = id`. A ring map `ψ : R → R[[M]]` with constant term the identity that sends every `e^a` to `e^a` times a multiplicative unit up to units of `R` has `Tc_ψ(J) ⊆ Tc_τ(J)`.
 * `taylorCoeffIdeal_map_of_comp`: `Tc_{τ'}(g(J) R') = g(Tc_τ(J)) R'` when `τ' ∘ g` is `τ` followed by `g` on coefficients.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

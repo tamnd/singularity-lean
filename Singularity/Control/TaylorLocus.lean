@@ -33,6 +33,11 @@ The proof is the book's. Let `z ∈ U`, with a log chart `(Q, e)` and lifts `b` 
 * `exists_affineOpen_taylorCoeffIdealLE`, `exists_taylorIdealLE_of_forall_isLogRegularAt`, `exists_taylorIdealLE_logRegularLocus`: the same in degree at most `N`, for `Tc^{≤N}`. The comparisons of Lemma 9.3.6 keep the degree filtration, since the substitutions they use send every variable to a series without constant term.
 * `taylorIdealSheaf_of_finiteType`: Proposition 9.3.5(1) with the extension of 9.3.5(2) for a Noetherian scheme of finite type over an F-finite field.
 * `exists_isStepAt_of_finiteType`: Proposition 9.3.5(1) and (2), the step, for an integral normal Noetherian scheme of finite type over an F-finite field.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing MvPowerSeries

@@ -27,6 +27,11 @@ Let `R` be a Noetherian local ring that contains a field `𝕜` with at most one
 * `isLocalization_mapDomain`: `k[G]` is the localization of `k[S]` at its monomials when `S` generates `G`.
 * `LogChart.flat_monoAlgMap`: `R[e^c : c ∈ N]` is flat over `𝕜[N]`.
 * The instances `IsNoetherianRing` and, in characteristic `p`, `CharP p` on the chart `B_j` (`LogBlowup.chartAlg`) and on its local rings `(B_j)_𝔮` (the first from Mathlib's instance for localizations).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u
