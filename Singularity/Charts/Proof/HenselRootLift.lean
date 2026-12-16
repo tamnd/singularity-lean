@@ -22,6 +22,11 @@ for Route H of Section 21.3.
   of the elements of `S` do.
 * `Charts.absVal_sub_le_of_mem_localRing_adjoin`: if `|S| ≤ 1` and `Q` moves every element of `S`
   by at most `c < 1`, then `Q` moves the local ring of `k[S]` by at most `c`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

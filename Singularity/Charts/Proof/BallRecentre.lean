@@ -8,6 +8,11 @@ import Singularity.Charts.Proof.BallLawFamily
 # The push of a push
 
 Let `q` be a coordinate ball on a separable chart (item PC.9 of #1432), `Q` the push of a base `π` along `q` at `X`, and `Q′` the push of `Q` along `q` at `X′`. Then `Q′` is the push of `π` along `q` at the law `X_i + X′_i + [ε_i] X_i X′_i` (`Charts.IsCoordinateBall.push_push`). Both are sums of the small family `Charts.recentreTerm` on pairs `(g, E)`: summing along `g` first gives the push at the law, and summing along `E = (x, y)` and then along `x` gives the push of `Q` at `X′`, by the push of a fraction (`Charts.IsBallPushOf.map_pow_mul`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPowerSeries

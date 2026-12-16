@@ -26,6 +26,11 @@ The proof of Statement C (Volume 10, Chapter 21) needs, in Section 21.3, Part 6,
 ## The choices
 
 The plan asks for `r = hsRadius < 1` and `c ∉ √|L^×|`. Here the hypotheses are `r < cap`, which is the form used by `Charts.CorankZeroTight`, and `-log c` outside the `ℚ`-span of the orders of the nonzero elements of `L`, which is the additive form of `c ∉ √|L^×|`. The embedding is only claimed to exist, without the algebraicity of `L(u)` over `Q_u(L)(u)`, which Statement C does not need at this step.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal Topology

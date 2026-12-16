@@ -23,6 +23,11 @@ So the bottom field `L_0` has corank `0`, and `K` lies in the henselization of t
 ## The proof
 
 The minimal polynomial of `θ` over `k(z)` has coefficients in `k[z]` and a unit derivative at `θ` (Lemma 13.3.3(c), `IsRegularLocalChart.exists_minpoly_root`), so Proposition 17.2.12 applies to it. The estimates on `G`, `G₀`, `θ` and `θ₀` follow from `|θ - θ₀| < 1` and from the coefficients of `G - G₀` having absolute value less than `1`. For `j ≤ c` the field `L_j` is algebraic over `k` adjoined `r + j + s` algebraically independent coordinates, which gives its transcendence degree. Its rational rank is `r` and its residue transcendence degree is `s`: the upper bounds hold because `L_j ⊆ K^h`, and the lower bounds because `x` and `W` lie in `L_j`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

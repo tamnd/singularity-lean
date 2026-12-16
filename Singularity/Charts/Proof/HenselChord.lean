@@ -28,6 +28,11 @@ systems have the same solutions.
 The step is a first order divided difference (`exists_eval₂_sub_eval₂_eq_sum`): with
 `d = Y_{n+1} - Y_n = -G(Y_n) ∈ J^{n+1}`, `G_i(Y_{n+1}) = G_i(Y_n) + ∑ h_j d_j` with
 `h_j ≡ δ_ij` modulo `J`, so `G_i(Y_{n+1}) = -∑ (h_j - δ_ij) G_j(Y_n) ∈ J · J^{n+1}`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

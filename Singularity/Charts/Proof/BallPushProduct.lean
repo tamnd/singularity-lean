@@ -17,6 +17,11 @@ The product of two sums is the sum of the family of products (`HahnSeries.Summab
 * `Charts.fracPushTerm`: the terms of the push of a fraction; they are small (`Charts.isSmall_fracPushTerm`) and do not depend on the power of `h` chosen (`Charts.fracPushTerm_add`).
 * `Charts.hsum_fracPushTerm_mul`, `Charts.hsum_ballPushTerm_mul`: the sums are multiplicative.
 * `Charts.IsBallPushOf.map_pow_mul`: if `Q` is the push of `π` and `h^n c ∈ R`, then `Q(h^n c) = Q(h)^n` times the push of the fraction `c`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPowerSeries

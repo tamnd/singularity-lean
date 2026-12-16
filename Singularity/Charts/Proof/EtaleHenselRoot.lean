@@ -35,6 +35,11 @@ Since `E` is étale over `R` at `Q`, some `f ∉ Q` makes `E_f` standard étale 
 (`Algebra.IsEtaleAt.exists_isStandardEtale`, Stacks 00UE): `E_f = R[X]_g / (P)` with `P` monic and
 `P'` invertible. Since `|χ f| = 1`, the map `χ` extends to `E_f` with values of absolute value at
 most `1`. Units of `E_f` then go to elements of absolute value `1`, and `θ` is the image of `X`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

@@ -20,6 +20,11 @@ series).
 * `Charts.absVal_sub_le_of_eval₂_le`: the Hensel estimate `|y - x| ≤ max_i |G_i(x)|` for a solution
   `y` and a point `x` near `φ(y₀)`, when the Jacobian matrix at `y₀` is the identity modulo `J` and
   `φ` is admissible for `J`. It is proved with first order divided differences in `𝒪`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

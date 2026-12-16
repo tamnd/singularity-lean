@@ -27,6 +27,11 @@ lift the system of a representation over `B` in the same way and evaluate the po
 lifted solution (`HenselFun.IsHenselFun.eval₂`).
 
 This is items X1, X2 and X3 of block B2 of route R1 for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

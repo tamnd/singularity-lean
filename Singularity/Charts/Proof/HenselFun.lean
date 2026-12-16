@@ -38,6 +38,11 @@ polynomial `z` in its variables with `z(y₀) ≡ a mod I` such that `f π = z^�
 This is item B2 of route R1 for Statement C (issue #1435). The remaining closure properties are
 proved in later files; here they are only stated, so that their users can take them as a
 hypothesis.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

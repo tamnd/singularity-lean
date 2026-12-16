@@ -25,6 +25,11 @@ The proof has three steps.
 * `Charts.IsMonomialChart.exists_mem_chartHensel`: step 2.
 * `Charts.isToricRefinement_toricChart`: the chart of `Monomialization.exists_toricRefinement` is a toric refinement in the sense of Definition 20.3.2.
 * `Charts.IsMonomialChart.exists_isToricRefinement_isStableAt`: a toric refinement of a monomial chart of corank zero at which finitely many automorphisms are stable.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Finset

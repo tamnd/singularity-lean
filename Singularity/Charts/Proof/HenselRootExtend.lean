@@ -25,6 +25,11 @@ henselizations of each other.
 * `Charts.towerBase`, `Charts.map_towerBase`: the polynomial `q(0, 0, W)` over `k[z]`, whose image
   is the polynomial `G₀` of the tower, so the tower output can be passed in directly.
 * `Charts.exists_extend_of_henselRoot`: the extension.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

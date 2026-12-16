@@ -18,6 +18,11 @@ For a class `G` of automorphisms that holds the identity and is closed under com
 
 * `Charts.FormalFlow.IsPolynomialModel.exists_boundaryFlow`: the isometric automorphism extending the push at the boundary.
 * `Charts.FormalFlow.IsPolynomialModel.exists_boundaryFlow_isGenericFlow`: it is a generic flow over `(L(x), a)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

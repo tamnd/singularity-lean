@@ -15,6 +15,11 @@ Item RT-2 of the proof of Statement C (Volume 10, Section 21.3, Part 7). Let `w`
 
 * `Charts.isGaussTuple_aeval_monomial`: a monomial `w^μ ≠ 1` in a Gauss tuple is a Gauss element of radius `r^μ`.
 * `Charts.FormalFlow.IsPolynomialModel.absVal_eval₂_boundaryPush`: `w` stays a Gauss tuple of radii `r` over the push at the boundary.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

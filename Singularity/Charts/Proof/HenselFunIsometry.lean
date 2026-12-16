@@ -32,6 +32,11 @@ solution over `ι ∘ π`: `ι` keeps the zeros of the equations and the bounds 
 So `f (ι ∘ π) = z^(ι ∘ π)(ι ∘ y) = ι (z^π(y)) = ι (f π)`. For the values, `f π = z^π(y)` is a
 polynomial over `π(A)` in the coordinates `y i`, which lie in `S` by
 `HenselSystem.IsSolution.mem_of_isHenselClosed`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

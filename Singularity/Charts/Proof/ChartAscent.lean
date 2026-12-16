@@ -18,6 +18,11 @@ This is checked for each of the three kinds of chart that Proposition 13.2.4 bui
 * `Charts.Chart.ExtendsAlong.gaussChart`, `Charts.Chart.ExtendsAlong.gaussChartTwo` and `Charts.Chart.ExtendsAlong.toricChart`: the three kinds of chart keep the property.
 * `Charts.hasLMWith_extendsAlong`: `L(b)` has LM with charts that extend a monomial chart of `L` along the entries of `b`.
 * `Charts.Configuration.IsConfiguration.exists_extendsAlong`: the field `K₀(T)` of a configuration has a monomial chart that extends a monomial chart of `K₀` along `T`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

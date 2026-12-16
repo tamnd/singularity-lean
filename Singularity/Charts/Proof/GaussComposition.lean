@@ -24,6 +24,11 @@ Part 1 of the proof that a coordinate translation along a non-monomial coordinat
 * `Charts.IsTopAt.absVal_coeff_comp`: the coefficient of `X^{D n}` in a composition.
 * `Charts.one_le_absVal_aeval_of_isTopAt`: the bound `|ψ(u)| ≥ 1` near `Q(b)` for a Gauss element `b`.
 * `Charts.IsCoordinateTranslation.absVal_point_le`: `|Q_b(f)| ≤ |f|` on the ring of the chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

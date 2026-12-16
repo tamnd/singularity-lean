@@ -19,6 +19,11 @@ For the moves `j_1`, `j_2`, `j_3` of the group law, `j_3 g = Q_{z_l b_0}` and `j
 
 * `Charts.FormalFlow.map_realize_of_le_one`: the group law of realizations at the boundary, through an isometric automorphism.
 * `Charts.FormalFlow.hasGroupLaw_of_eq_realize`: the group law of the flow at the boundary over `(L(z), a)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

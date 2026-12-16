@@ -35,6 +35,11 @@ For the isometric automorphism `g`, `g(Q_{b''}(f)) = Σ_e g(a_e) g(b'')^e = Σ_e
 The book takes `(b', b'')` a Gauss pair. The proof needs only `|b'|, |b''| ≤ ρ`. The book composes `Q_{b'}` with `Q_{b''}` on `L(b'')`; here the composite is stated coefficientwise, and for every isometric automorphism that extends `Q_{b'}` and fixes `b''`. Such an automorphism exists when `(b', b'')` is a Gauss pair over `L`, by Proposition 20.2.4(c) as in `Charts.FormalFlow.exists_flow_realize`, applied to `L(b'')`; that step is not made here.
 
 Not in this file: the group law of Definition 20.2.7 (`Charts.HasGroupLaw`) for a generic flow, which is stated for one automorphism `g` over `(L, a)` and the moves of the inclusion of `L`. It needs the generic flow built from the family (item SC6 of the plan, parts (e) and after).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

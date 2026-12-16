@@ -27,6 +27,11 @@ Proposition 20.2.4(c) (`Charts.exists_isIsometric_of_isGaussTuple`) gives isomet
 ## The choices
 
 The plan states the lemma for a generic flow over `(K, a)`. The proof does not use that `g` is a generic flow, only the group law, that `g` is isometric and that `g(L) = L`. It needs that `a` is a Gauss tuple of radius `1` over `L` and that `trdeg_k L ≤ ℵ₀`, for Proposition 20.2.4(c). The largeness of the model enters through the hypotheses of `Charts.exists_isIsometric_of_isGaussTuple`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

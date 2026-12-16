@@ -17,6 +17,11 @@ The hypothesis on the monomial coordinates cannot be dropped. For `R = k[ξ]` lo
 The push of a coordinate is `Q(ξ_i) = π(ξ_i) + π(λ_i) X_i` (`Charts.ballPush_coord`), with `π(λ_i) ≠ 0`, an affine change of the tuple `X`. A Gauss tuple of positive radius is algebraically independent, and so is an affine change of it (`Charts.algebraicIndependent_affine`), so `Q` is injective on `k[ξ] ⊆ R`. The kernel of `Q` is an ideal of the domain `R` that meets `k[ξ]` only in `0`, and every element of `R` is algebraic over `k[ξ]`, since `L` is algebraic over its fraction field `k(ξ)`. So the kernel is `0` (`Ideal.comap_ne_bot_of_root_mem`). The extension to the fraction field of `R` is `IsFractionRing.liftAlgHom`.
 
 For the equality clause, `|π f| ≤ |Q f|` and `|π g| ≤ |Q g|`, and `|Q f| |Q g| = |Q h| = |π h| = |π f| |π g|` by `Charts.absVal_ballPush_self`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPowerSeries IntermediateField.algebraAdjoinAdjoin

@@ -21,6 +21,11 @@ Item RT-2 of the proof of Statement C (Volume 10, Section 21.3, Part 7) extends 
 * `Charts.FormalFlow.IsPolynomialModel.boundaryPush_eq_realize`: on `O` it is the realization.
 * `Charts.FormalFlow.IsPolynomialModel.absVal_boundaryPush_sub_le`: on `O` it moves elements by at most `c`.
 * `Charts.FormalFlow.IsPolynomialModel.absVal_boundaryPush`: for `c` at most the radius it is isometric.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

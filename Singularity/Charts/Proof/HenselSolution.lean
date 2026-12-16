@@ -54,6 +54,11 @@ residue of `π(J(y₀))`, a unit. Hence `det H` is a unit of `𝒪`, and the adj
   because the Jacobian is a unit modulo `𝔪`.
 * `PresentedSystem` is left unchanged. Its field `solvable` stays, and
   `PresentedSystem.exists_isSolution` shows that it is redundant.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

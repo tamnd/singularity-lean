@@ -23,6 +23,11 @@ For the second, Taylor expansion at `c` with `x = c + d y` gives `0 = P(c) + d^2
 
 For the third, scale the minimal polynomial of `e` over `F` so that its largest coefficient is `1`, call it `P`, and let `δ = |P'(e)|`, which is not `0` because `e` is separable over `F`. Choose `c ∈ F` with `|e - c| < δ^2`. Then `|P'(c)| = δ`, `|P(c)| < δ^2`, and the second applies with `T` the coefficients of `P`, `c` and `P(c)/P'(c)^2`.
 
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
+
 -/
 
 open NNReal Polynomial
