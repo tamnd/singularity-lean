@@ -900,6 +900,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (multiplicative seminorms below an ultrametric seminorm). A nonarchimedean ring seminorm nu with nu 1 = 1 dominates a multiplicative nonarchimedean ring seminorm with value 1 at 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.mul_infDist_le_norm_smul_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (linear functionals of almost norm one). For v in a subspace V of a normed space, the norm of c y + v is at least the norm of c times the distance from y to V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.isClosed_sup_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (linear functionals of almost norm one). Over a complete normed field, a closed subspace plus a line is closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.exists_le_sup_span_singleton_norm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (linear functionals of almost norm one). In an ultrametric normed space, a linear functional on a closed subspace bounded by C0 extends to the subspace plus a line with the bound C, for every C greater than C0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.exists_linearPMap_eq_one_of_finset
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (linear functionals of almost norm one). Over a complete normed field, for e of norm 1 in an ultrametric normed space, a finite set s and C greater than 1, a linear functional on a closed subspace containing e and s has value 1 at e and is bounded by C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.exists_functional_eq_one_norm_le_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (linear functionals of almost norm one). Over a complete normed field, for e of norm 1 in an ultrametric normed space, finitely many vectors a i and C greater than 1, a linear map phi to the field has phi e = 1 and norm of phi (a i) at most C times the norm of a i. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.GaussField.isBoundedSeries_and_supNorm_pow_le
       kind: theorem
       status: proved
