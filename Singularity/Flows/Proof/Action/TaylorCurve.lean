@@ -34,6 +34,11 @@ Taylor curve of `γ` into the Taylor curve of the rescaled `γ`.
 * `Singularity.Hull.TangentSetting.eq_taylorCurve`: every ring map `KK → P[[T]]` with constant
   terms the identity is a Taylor curve.
 * `Singularity.Hull.TangentSetting.taylorCurve_rescale`: the rescaling of a Taylor curve.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

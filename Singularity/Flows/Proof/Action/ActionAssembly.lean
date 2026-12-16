@@ -33,6 +33,11 @@ for the action core.
   setting.
 * `Singularity.Arc.exists_liftArcMovedLe_ofLevel`: the moved bound at the curve setting of a
   level.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

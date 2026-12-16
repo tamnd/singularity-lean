@@ -57,6 +57,11 @@ iteration of `φ₁`, scaled off the unit ball, is a ring map within `ε` of `φ
 * `Singularity.Arc.LiftData.limit_add`, `limit_mul`, `limit_coeff_zero` and `limit_eq_C`: `Φ`
   is a ring map on the unit ball with constant term the identity, and `C` on `P₀`.
 * `Singularity.Arc.existsTeichmullerLift`: the Teichmüller lift.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries NNReal Filter Topology

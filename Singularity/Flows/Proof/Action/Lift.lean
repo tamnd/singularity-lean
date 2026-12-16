@@ -25,6 +25,11 @@ Let `(P, w)` be the large field of the pre-arc, `η : K → P` the embedding, `�
 * `Singularity.Arc.PreArc.exists_arcCoeffsMovedLe`: the uniform stabilisation.
 * `Singularity.Arc.PreArc.arcCoeffsNear_range`: the coefficients of a pre-arc are near `η(K)`.
 * `Singularity.Arc.hasSeparatingFlow_of_preArc`: a pre-arc with large residue field gives `HasSeparatingFlow k v`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries NNReal Cardinal Filter Topology

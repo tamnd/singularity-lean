@@ -30,6 +30,11 @@ ring `A` with an affinoid presentation over `K'` and a lift `D` of an action.
   (`Singularity.Arc.exists_lift_of_pBasisLocalization`): `|f| = 1`, `|D_m f| < 1` for `m > 0`,
   the `z_i` are independent over `p`-th powers modulo the open unit ball, and every `y` of the unit
   ball of `A` is congruent to some `∑_I z^I c_I^p` after multiplying by `f^(p k)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial Singularity.LargeField

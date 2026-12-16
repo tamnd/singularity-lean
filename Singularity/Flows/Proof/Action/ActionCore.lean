@@ -34,6 +34,11 @@ action core at the frame settings of a level, which `Action/CanonicalTransition.
 
 * `Singularity.Arc.GenericFrameSetting.hasLiftedAct`: the action of isometries on points from
   transports and the residue transition.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

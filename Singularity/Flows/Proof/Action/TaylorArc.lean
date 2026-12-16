@@ -44,6 +44,11 @@ terms of `ψ(g) - φ(g)` tend to `0`.
 * `Singularity.Arc.eq_taylorShift`: `ψ` is the Taylor shift of `φ` by `d`.
 * `Singularity.Arc.valuation_coeff_sub_le`: the bound `|ψ_m(g) - φ_m(g)| Λ^m ≤ C ε |g|`.
 * `Singularity.Arc.tendsto_coeff_sub`: the terms of `ψ(g) - φ(g)` tend to `0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Filter Topology

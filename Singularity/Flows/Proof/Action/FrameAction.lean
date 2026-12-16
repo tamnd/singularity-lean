@@ -21,6 +21,11 @@ The substitution `X_a ↦ ∑_l δ_{al}(t) X_l` (`Singularity.Wound.curveSubst`,
 * `Singularity.Hull.OrthonormalFlagFrame.liftOfAdditiveCurve_flagVec`: the residue formula `D_m(x_a) ≡ ∑_l δ_{al,m} x_l`.
 * `Singularity.Hull.OrthonormalFlagFrame.isLiftOfGaAction_liftOfAdditiveCurve`: the lift of a nonconstant additive curve that stabilizes the reduced relations is a lift of an action of the additive group.
 * `Singularity.Hull.OrthonormalFlagFrame.exists_isLiftOfGaAction_of_isAdditiveCurve`: such a curve gives a lift of an action of the additive group with the residue formula.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

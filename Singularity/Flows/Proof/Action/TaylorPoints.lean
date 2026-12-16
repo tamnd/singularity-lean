@@ -29,6 +29,11 @@ curve, and computes it on the perfect field `P₀`.
   `P₀`.
 * `Singularity.Arc.GenericFrameSetting.taylor_of_mem_P₀`: the Taylor map of the ring of the curve
   is constant on `P₀`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

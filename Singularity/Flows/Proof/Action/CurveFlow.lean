@@ -30,6 +30,11 @@ The curve setting and the lift give a pre-arc with large residue field
 (`Singularity.Arc.existsLimitIsometry`) and Theorem 5.3.7 in a large field
 (`Singularity.Arc.axSenTateInLargeField`) are proved, so `Singularity.Arc.hasSeparatingFlow_of_preArc`
 gives the flow.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

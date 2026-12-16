@@ -46,6 +46,11 @@ that of `KK`, so that `ψ_γ(x) = subst c(γ) (tayj x)` for `x ∈ KKj`.
   uniformly small on `KK` is not uniformly small on `η(M)`.
 * `Singularity.Model.LevelData.exists_lt_coeff_of_ringHom`: the same for every ring map
   `KK → P[[T]]` with constant terms the identity and coefficients at most `|x|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal
