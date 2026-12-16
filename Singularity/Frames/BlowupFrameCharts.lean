@@ -22,6 +22,11 @@ For `d` large, `f` is the blowup along the integral closure `K_d` of `J ^ d` (Pr
 * `Singularity.IsBlowup.exists_blowupChartData_of_span`: the charts of a blowup for prescribed generators.
 * `Singularity.LinkFrame.le_iSup_blowupWeight_of_blowupChartData`: on the chart of a homogeneous generator the sections lie in the sum of the carried weights.
 * `Singularity.LinkFrame.blowupChartCover`, `Singularity.LinkFrame.blowupFrame`: the frame on the normalized blowup.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

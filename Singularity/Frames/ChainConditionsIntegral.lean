@@ -36,6 +36,11 @@ Integrality of level `N` passes to every level `N' ≥ N` (`LinkFrame.IsScaledIn
 * `LinkFrame.CubeFrame.integral`: the flows of a cube frame of a frame with the chain conditions are integral.
 * `LinkFrame.IsLocalPBasis.isScaledIntegral`: so are the ball flows on a chart with a local `p`-basis.
 * `LinkFrame.ChainConditions.withRadius`: the chain conditions hold with the radii lowered to `e^(-N_i)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

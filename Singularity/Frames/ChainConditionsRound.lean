@@ -29,6 +29,11 @@ For the integrality field (PC.1f), the carried flows keep the level of the flows
 * `LinkFrame.isGroupLawCoaction_translationFlow`, `LinkFrame.isGroupLawCoaction_logFlow`: the ball flows are coactions of `X + Y` and of `X + Y + T X Y`.
 * `LinkFrame.groupLaw_of_append`, `LinkFrame.integral_of_append`: the group law field and the integrality field for a carried chain followed by coactions.
 * `LinkFrame.ChainConditions.of_append`, `LinkFrame.ChainConditions.of_ballFamily`: the chain conditions for a carried chain followed by coactions, and for a chain followed by a ball family on a chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry MvPowerSeries

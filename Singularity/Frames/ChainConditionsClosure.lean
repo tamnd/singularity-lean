@@ -34,6 +34,11 @@ For the integrality field (item PC.1f), the theorem takes as hypothesis that eac
 * `LinkFrame.isIntegralElem_germ`, `LinkFrame.exists_germ_mul_eq`: along an integral morphism, the germs over the preimage of an affine open set are integral over the local ring below, and every germ is a quotient of two of them by a unit.
 * `LinkFrame.ClosureFrame.flow_mem_range_map`, `LinkFrame.ClosureFrame.isScaledIntegral_flow`: the flows of `Z` send germs to series of germs, so they are integral of every level.
 * `LinkFrame.ClosureFrame.chainConditions`: a closure frame of a frame with the chain conditions has the chain conditions, if its radii are of the form `e^(-N)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

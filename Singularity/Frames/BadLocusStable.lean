@@ -16,6 +16,11 @@ Let `Θ : K(X) → K(X)⟦T⟧` have constant term the identity, send the local 
 
 * `Singularity.LinkFrame.coeffsIn_stalkIdeal_badIdeal`: a map `K(X) → K(X)⟦T⟧` that preserves the local ring and the boundary at `x` preserves the stalk of the bad ideal at `x`.
 * `Singularity.LinkFrame.isInvariant_badIdeal`, `Singularity.LinkFrame.isStable_badIdeal`: the bad ideal is invariant, and stable when the flows are integral.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

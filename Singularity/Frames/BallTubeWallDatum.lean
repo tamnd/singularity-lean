@@ -24,6 +24,11 @@ Then the ball is visible at every point of the link where `T` vanishes (`Singula
 ## An example
 
 Over `k = 𝔽_p`, let `A` be the plane with coordinates `x, y` and boundary `(x)`, with ball logarithmic along `x` and a translation along `y`. Let `C` have coordinates `T, x', y'` with `x = T x'` and `y = T y'`, and `z` the point `T = x' = 0`, `y' = 1`. Take `H = c = a = (x, y)`, `b = (1)` and `M = 1`. Then `Bs((x, y), r) = max(|x|_u, |y|_u, r)`, so `(a, b, M)` is a radius datum. At `z`, `(x, y) 𝒪_{C,z} = (T)` since `y'` is a unit, so the wall holds with `a₀ = T` and `b₀ = s = 1`. The ball is visible at `z`: the coefficient of `y'` at the index of `y` is `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing MvPowerSeries

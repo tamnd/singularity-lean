@@ -13,6 +13,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 
 * `Singularity.LinkFrame.BallTube.exists_coeff_mem_of_ball`: the coefficients with a positive ball entry lie in the maximal ideal.
 * `Singularity.LinkFrame.BallTube.old_witness` (RED): the old witnesses on `C`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing

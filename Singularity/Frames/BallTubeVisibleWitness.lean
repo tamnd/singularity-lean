@@ -14,6 +14,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 
 * `Singularity.MvPowerSeries.HomResidueIndep.append`: the fresh variable lemma `HomResidueIndep.cons`, applied to several series in turn. It extends `homResidueIndep_of_triangular` (a single variable per series and no old family).
 * `Singularity.LinkFrame.BallTube.visible_witness`: a visible ball at `z` gives a germ `r` whose normalized expansion `Θ♮(r)` has coefficients in `𝒪_{C,z}` and a unit coefficient at a monomial in the ball variables alone.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing

@@ -21,6 +21,11 @@ Then `CubeFrame.exists_cellData_of_centreCharts` assembles cell data. The cells 
 * `Singularity.LinkFrame.CubeFrame.isCentredOn_centre_lift`: `ζ_ρ` is centred on the carried local ring at the centre of its lift.
 * `Singularity.LinkFrame.CubeFrame.stalkRing_centre_le_map`: that ring dominates the local ring at the centre of `ζ_ρ`.
 * `Singularity.LinkFrame.CubeFrame.exists_cellData_of_centreCharts`: cell data from charts at the centres.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

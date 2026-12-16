@@ -16,4 +16,9 @@ localized frame of a link frame.
 * `Singularity/Frames/Bridge/Separation.lean`: separating polynomials at a local ring, the clause `sep` of item B1.
 * `Singularity/Frames/Bridge/VertexDimension*.lean`: the dimension fields of a log chart built from log coordinates,
   step ii of the bridge item B6b of item A1.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/

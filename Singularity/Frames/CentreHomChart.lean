@@ -33,6 +33,11 @@ The point over `û` is unique: raising to the power `1 + c(u)` sends the points 
 * `LinkFrame.CubeFrame.isLogRegular_of_isGoodAt_of_liesOver`: if a stable ideal is good at `u`, the centres over `û` of the normalized blowups along it are log regular for `π_T`.
 * `LinkFrame.CubeFrame.Restricts.centreHasHomChart`: the condition `CentreHasHomChart` from goodness and (H2), (H3).
 * `LinkFrame.CubeFrame.Restricts.restrictLink_gaussLink`, `LinkFrame.CubeFrame.Restricts.gaussLink_mem_cubeLink`: the Gauss point over `w` restricts to `w`, and it lies in the link set `L_T` when `w ∈ L_S` and `σ ≥ e^(-N_v)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

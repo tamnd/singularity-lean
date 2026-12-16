@@ -23,6 +23,11 @@ from log coordinates.
 * `Singularity.Bridge.VertexDimension.isUnit_monoAlgHom_of_notMem`: `ψ` maps the elements outside `𝔪` to units of `R`.
 * `Singularity.Bridge.VertexDimension.exists_mul_pow_mem_of_mem_minimalPrimes`: if a prime `𝔪` is minimal over `J`,
   every `x ∈ 𝔪` has `u x ^ n ∈ J` for some `u ∉ 𝔪`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

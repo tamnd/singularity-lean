@@ -18,6 +18,11 @@ For a ball tube `C` over a frame `A`, the ball of amount one of `A` is integral 
 
 * `Singularity.iterBall_pBasisBall_eq`: the ball of amount one is a substitution of the Taylor map.
 * `Singularity.LinkFrame.BallTube.isBallIntegralAt_baseBall`: the ball of amount one of the base is integral at the base points.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry MvPowerSeries

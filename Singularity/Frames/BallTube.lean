@@ -16,6 +16,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 
 * `Singularity.LinkFrame.BallTube.torus_comp`: the torus expansion of `C` on the function field of `A` is that of `A`, with the variables renamed.
 * `Singularity.LinkFrame.BallTube.ball_comp`: on the function field of `A`, the ball of `C` is the ball of amount `1` of `A`, rescaled by `T`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

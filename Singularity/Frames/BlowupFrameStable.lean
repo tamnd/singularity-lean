@@ -25,6 +25,11 @@ For the flows, stability descends from `Y` (`LinkFrame.isStable_of_lift`). Let `
 * `Singularity.LinkFrame.IsInvariant.coeffsIn_stalkIdeal_of_axis`: a map with the axis relation preserves the stalks of an invariant ideal.
 * `Singularity.LinkFrame.isInvariant_compositeIdeal_blowupFrameOf`: `K_d` is invariant.
 * `Singularity.LinkFrame.isStable_compositeIdeal_blowupFrameOf`, `Singularity.LinkFrame.isStable_compositeIdeal`: `K_d` is stable for large `d`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

@@ -28,6 +28,11 @@ Let `C = (R; z; y; w)` be a regular local chart of a field `L` with an absolute 
 * `IsRegularLocalChart.exists_flow_z_eq`, `IsRegularLocalChart.exists_flow_eq_mul_of_isMonomial`: the flow maps coordinates and monomials to unit multiples.
 * `IsRegularLocalChart.exists_commonDenominator`: Step 1, the common monomial denominator `b`.
 * `IsRegularLocalChart.coeff_mem_chartIdeal`: Step 2, the flow keeps the canonical ideal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing PowerSeries

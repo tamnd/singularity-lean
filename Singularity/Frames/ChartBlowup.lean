@@ -38,6 +38,11 @@ The proof follows the book. The ideal `I` is the ideal sheaf `(g, f_1, …, f_q)
 * `LinkFrame.exists_isStable_stalkIso_chartRing`: Lemma 8.4.7, first part.
 * `LinkFrame.exists_controlsAt_of_realizesChart`: a stable ideal that realizes a log regular chart ring controls `J` on the tube of the lifted centre (Lemma 9.3.1(i)).
 * `LinkFrame.exists_isStable_controlsAt_chartRing`: Lemma 8.4.7, second part.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing Scheme.IdealSheafData

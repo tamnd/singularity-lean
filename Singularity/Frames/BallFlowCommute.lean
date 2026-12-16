@@ -20,6 +20,11 @@ The proof is an induction on the degree `m` in `T`. The coefficient of `X^e T^m`
 * `Singularity.map_swapMap`: `swapMap` commutes with base change.
 * `Singularity.coeff_flow_coeff_mem`: `Θ_m(B_e f) ∈ D_n` for `f ∈ J` and `|e| ≤ n`.
 * `Singularity.coeff_flow_mem_taylorCoeffIdealLE`: `Θ` maps `D_n` into `D_n⟦T⟧`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

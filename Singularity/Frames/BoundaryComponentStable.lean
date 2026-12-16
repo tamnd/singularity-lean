@@ -30,6 +30,11 @@ At a point `x` of `D` the stalk of `E_D` is the prime of the generic point of `D
 * `Singularity.stalkIdeal_componentIdeal_mem_minimalPrimes`: the stalk of the ideal of a component is a minimal prime over the stalk of `π`.
 * `Singularity.LinkFrame.isInvariant_componentIdeal`, `Singularity.LinkFrame.isStable_componentIdeal`: the ideal of a component of the boundary is invariant, and stable when the flows are integral.
 * `Singularity.LinkFrame.isStable_boundaryProduct`: the product `∏ E_D` is stable.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

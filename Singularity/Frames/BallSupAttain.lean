@@ -20,6 +20,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 ## The proof
 
 Write `f = ∑ a_h h` over the generators. By the Leibniz rule `θ_e(a_h h)` is a sum of `θ_β(a_h) θ_γ(h)` with `|γ| ≤ |e|`, and `|θ_β(a_h)|_w ≤ 1`, so the bound passes from the generators to `J`. Fix `r_0 = (Λ + 1) / 2` and `N` with `r_0^N < c`. For `|γ| ≥ N` and `r ≤ r_0` the bound `|θ_γ h|_w ≤ 1 ≤ c / r^|γ|` is automatic, and for `γ = 0` it is `|h|_w ≤ c`. If every one of the finitely many remaining pairs `(h, γ)` had `|θ_γ h|_w ≤ c' / Λ^|γ|` with `c' < c`, then the same bound with `c / r^|γ|` would hold for all `r` near `Λ`, and the hypothesis would fail at such an `r`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

@@ -33,6 +33,11 @@ Write `θ_0, ..., θ_(c-1)` for the flows of the chain. Starting from `w`, take 
 * `LinkFrame.chartNearFibreAt_iff_eventually`: clause (R1) at `w` holds if and only if, for every stable `J`, one stable `I` controls `J` near each point of `Fib(w)`.
 * `LinkFrame.isValuative_flowGaussLink`, `LinkFrame.isValuative_chainGaussLink`: the Gauss points of a valuative point are valuative.
 * `LinkFrame.FrameSystem.chartsNearFibreAt_of_chainGaussLink_of_isValuative`: P8 at the valuative points of `L_∅` from (R1) at the Gauss points `ŵ` of valuative points `w`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

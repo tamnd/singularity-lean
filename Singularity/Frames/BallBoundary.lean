@@ -18,6 +18,11 @@ The hypothesis on the log coordinates cannot be dropped. For the boundary `(x)` 
 * The ball direction maps every germ to a series of germs (`Singularity.coeff_mem_range_of_frobenius`), since it maps each `y_i` to `y_i`, `y_i + X` or `y_i (1 + X)`.
 * It maps `y^n` to `y^n (1 + X)^(n_j)` or to `y^n`, because `n_j ≠ 0` only for log coordinates. So `Θ(y^n)` has coefficients in `y^n 𝒪_{X,z}`.
 * Since `y^n ∈ √(a)` and `𝒪_{X,z}` is a Noetherian normal local domain, `Θ(a)` has coefficients in `a 𝒪_{X,z}` (`Singularity.coeffsIn_span_of_mem_radical`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

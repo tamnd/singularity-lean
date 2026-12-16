@@ -21,6 +21,11 @@ The codimension of the new frame at `z` is the codimension of Definition 11.1.10
 * `LinkFrame.codim_appendFlows`: its codimension is `codimWith A (Fin.append A.flow θ)`.
 * `LinkFrame.codimWith_append_le_codim_sub_one`: if the flows `θ` raise the orbit rank at `z`, the codimension at `z` drops by one.
 * `LinkFrame.codim_appendFlows_le`, `LinkFrame.codim_appendFlows_le_codim_sub_one`: the same for the codimension of `A.appendFlows θ ρ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

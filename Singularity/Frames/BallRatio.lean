@@ -16,6 +16,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 * For the radius `1` the test of `Singularity.LinkFrame.isStable_iff_isIntegralOverIdeal` with `a = c = 0` and `b = 1` says that `θ_{i,m}(f)` is a germ integral over `I_x = (g)`. Since `𝒪_{X,x}` is a normal domain and `g ≠ 0`, it lies in `(g)`. Induction along the word (`Singularity.LinkFrame.iterCoeff_induction`) gives every iterated coefficient.
 * The iterated coefficient is `g s` with `s` a germ. If `s` is not a unit, then `|s|_w < 1`, so `|g s|_w < |g|_w ≤ |I|_w` (or `|g s|_w = 0 < |I|_w`), which bounds the coefficient below `|I|_w`.
 * A boundary monomial is a unit at every prime off the boundary. If the boundary is not in the maximal ideal, the maximal ideal is such a prime, so the monomial is a unit.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing

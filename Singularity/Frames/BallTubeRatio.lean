@@ -15,6 +15,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 
 * The elements `f` of `𝒪_{C,z}` whose ball coefficients satisfy `|θ_e f|_w ≤ |J|_w` at every such `w` form an ideal: the iterated coefficients are additive, and by the Leibniz rule `θ_e(a f)` is a sum of `θ_β(a) θ_γ(f)`, where `θ_β(a)` is a germ since the ball has radius `1` (the unit ideal is stable). This ideal contains `φ(I)`, so it contains `I 𝒪_{C,z}`.
 * A bound `|q|_w ≤ |J|_w` at every point of the link centred at `z` makes `q` a germ integral over `J_z = (g)` (`Singularity.BethPoint.isIntegralOverIdeal_of_normLE`). As `𝒪_{C,z}` is normal and `g ≠ 0`, it lies in `(g)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing
