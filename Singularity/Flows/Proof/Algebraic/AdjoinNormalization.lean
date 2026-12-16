@@ -151,6 +151,7 @@ theorem exists_noether_basis_in_adjoin (B : Subalgebra k₀ (MvPolynomial (Fin m
   -- `z` is integral over `k₀[y]`, the image of the polynomial ring.
   let Q₀ : Subalgebra k₀ (MvPolynomial (Fin m) κ) := adjoin k₀ (Set.range y)
   have hmemQ₀ : ∀ p, aeval y p ∈ Q₀ := fun p => by
+    show aeval y p ∈ adjoin k₀ (Set.range y)
     rw [← aeval_range]
     exact AlgHom.mem_range_self _ p
   let φ₀ : MvPolynomial (Fin s) k₀ →+* Q₀ := (aeval y).toRingHom.codRestrict Q₀ hmemQ₀
