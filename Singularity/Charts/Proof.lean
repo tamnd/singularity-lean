@@ -318,6 +318,7 @@ import Singularity.Charts.Proof.PushBase
 import Singularity.Charts.Proof.PushView
 import Singularity.Charts.Proof.ConfigurationPush
 import Singularity.Charts.Proof.PushQ
+import Singularity.Charts.Proof.PushCorank
 
 /-!
 # The proof of Statement C
@@ -619,4 +620,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PushView`: the view of a push over a tower record (moves 2 and 3 of the corank step): a new variable `u` of radius `r`, a point `s'`, new coordinates `c`, a `k`-embedding `Q` of `K(u)`, the pushed families and the pushed letter flow (`Descent.PushView`), with its conditions (`Descent.PushView.IsPush`) and their core (`Descent.PushView.IsPushCoreView`).
 * `Singularity.Charts.Proof.ConfigurationPush`: the data and the conditions of a push of a configuration along a tower record (moves 2 and 3 of the corank step). A push (`Configuration.PushData`) is a tower record, a view of it and later formal flows; its conditions (`Configuration.PushData.IsPush`) include a push point on `C₂` behind the pushed families (`Configuration.HasPushPoint`), and the later configuration (`Configuration.PushData.later`) has `K₀' = Q(K₀)`, `T' = (Q(T), u)` and `a' = (a, c)`.
 * `Singularity.Charts.Proof.PushQ`: the push on `K(u)` (move 2 of the corank step). A Gauss tuple `(u, s)` of radii `(r, 1, …, 1)` gives the Gauss tuple `(u, s / u)` of radii `(r, r⁻¹, …, r⁻¹)` (`isGaussTuple_cons_div`), an injective evaluation extends an embedding along an algebraically independent tuple (`exists_ringHom_adjoinTuple_of_injective`), and the push of `K` at `τ = s′ / u` extends to a `k`-embedding of `K(u)` fixing `u` (`Tower.TowerData.exists_pushQ`).
+* `Singularity.Charts.Proof.PushCorank`: the corank drops under the push (move 2 of the corank step). A series moves its constant term by at most its other coefficients on the closed unit polydisc (`IsSeriesSum.absVal_sub_coeff_zero_le`), nearness on the ring of a chart gives nearness on `K` (`Tower.pointNear_of_chartSub`), and the push `Q` of `K(u)` at `τ = s′ / u` has `cork Q(K) < cork K` when no power of `r` is a value of `K` (`Tower.TowerData.corank_lt_of_pushQ`).
 -/
