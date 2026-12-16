@@ -120467,6 +120467,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the value of a Laurent polynomial with distinct exponents at the Gauss extension is the maximum over its terms of |g_i|_w e^(e_i . rho), with no valuative hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.kernelPoint_notMem_support
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the kernel point of a point of the link of a frame lies off the support of a stable ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.mem_ratSubring_of_blowupFieldEquiv_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), for the normalized blowup along a stable ideal, an element of the function field carried to a germ at the centre of a point v lies in the ring of quotients of the restriction of v, when the kernel point of the restriction is off the support of the ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ratSeminorm_of_blowupFieldEquiv_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), in the same setting, the seminorm of the restriction of v on the ring of quotients takes the value |g|_v at an element carried to the germ g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.mem_ratSubring_lift_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the image in the function field of the cube frame of a section over an open set containing the centre of the lifted Gauss extension lies in the ring of quotients of the Gauss extension, with no valuative hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.sectionValue_lift_gaussExtOf_eq_ratSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the norm of such a section at the lifted Gauss extension is the seminorm of the Gauss extension on the ring of quotients at its image, with no valuative hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.ratSeminorm_sum_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), for a sum of monomials iota(g_i) t^(n_i) with g_i in the ring of quotients of w, if each term of value 1 at a log radius rho has value 1 at a second log radius, then so does the sum, when it has value 1 at rho and value at most 1 at the second radius, with no valuative hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.supExp
       kind: definition
       status: proved
