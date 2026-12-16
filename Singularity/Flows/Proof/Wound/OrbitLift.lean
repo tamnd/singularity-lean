@@ -17,6 +17,11 @@ over `κ((t^ℝ))` and `y` is its image in `k₁((t^ℝ))` (`Singularity.Wound.a
 The file also computes the residue of such a lifted point
 (`Singularity.Wound.residue_sum_hahnMap_mul_C`), and writes an equation of `e_i` over the
 polynomials in `x` as a polynomial relation in `(x, e)` (`Singularity.Wound.aeval_eval₂_rename`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

@@ -50,6 +50,11 @@ on all of `K` is not needed for this, and no longer has a use here.
   of `Q` containing the image of `η`.
 * `Singularity.Model.StartData.eq_of_eq_on_pow`: two ring maps from `K` to `Q[[X]]` that agree on
   the subfield `M` of the model agree on `K`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

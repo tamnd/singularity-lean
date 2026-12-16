@@ -21,6 +21,11 @@ The substitution `y ↦ y + g`, for a series `g` with `|g_m| r^m → 0`, replace
   `Singularity.LineFlows.artinSchreierSplitsOn_iff_of_isPReduced`: the exact splitting criterion for `p`-reduced series.
 * `Singularity.LineFlows.exists_pow_sub_C_mul_eq_iff_sub`: splitting is unchanged by `y ↦ y + g`.
 * `Singularity.LineFlows.ordConnected_setOf_artinSchreierSplitsOn`: the splitting radii form an interval.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries Filter Topology

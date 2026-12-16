@@ -25,6 +25,11 @@ Its constant terms are the residue inclusion, and it sends the residue of a memb
 * `Singularity.Hull.TangentSetting.constantCoeff_residueTaylorK'`: its constant terms.
 * `Singularity.Hull.TangentSetting.residueTaylorK'_res_u`: its value on the `p`-basis.
 * `Singularity.Hull.TangentSetting.taylor_of_mem_P₀`: the Taylor map is constant on `P₀`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

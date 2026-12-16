@@ -26,6 +26,11 @@ The subtower of a tower of length `r + e` substitutes `0` for the first `r` coor
 * `Singularity.Wound.isIncreasingOnVariables_revLex`: the order `revLex m` is increasing on the variables.
 * `Singularity.Wound.fullTower_points`: the points of `fullTower κ m` are the lower unitriangular matrices.
 * `Singularity.Wound.UnipotentTower.subtower_points`: the points of the subtower are the points of the tower whose first `r` coordinates vanish.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

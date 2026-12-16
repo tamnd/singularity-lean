@@ -30,6 +30,11 @@ So `Φ` is a universal fibre over `k` for `y`.
 * `Singularity.Model.IsVirtualCoordinates.exists_subst_eq_of_isContractiveFibre`
 * `Singularity.Model.IsVirtualCoordinates.det_ne_zero`
 * `Singularity.Model.IsVirtualCoordinates.isUniversalFibre`
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

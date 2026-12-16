@@ -30,6 +30,11 @@ For a separable algebraic extension `L` of `K`, the `p`-th powers of `L` span `L
 For the separability of `T`, let `s` be a finite `κ`-linearly independent subset of `E` and `∑_(y ∈ s) g_y y^p = 0`. Expand `g_y = ∑_α u^α a_(yα)^p` in `κ`. Then `0 = ∑_α T(u)^α (∑_y T(a_(yα)) y)^p`, so the `p`-independence of `T ∘ u` gives `∑_y a_(yα) y = 0` for each `α`, hence all `a_(yα) = 0` and all `g_y = 0`.
 
 For the separable closures, `IsSepClosed.lift` extends the composite `κ → E → E^sep` to `κ^sep`. The images of `u` in `κ^sep` and of `T ∘ u` in `E^sep` are absolute `p`-bases by the second step, so the extension is separable by the third.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

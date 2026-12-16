@@ -27,6 +27,11 @@ The line flows of `Singularity.Model.LineFlow` are such flows of the base field,
 * `Singularity.Model.coeff_reducedFlowCoeff_one_of_iterative`: the identity `ψ_(p^N (m - 1))(Q_1) = m Q_m`.
 * `Singularity.Model.valuation_reducedFlowCoeff_le_of_iterative`: the bound `v(Q_m) ≤ v(Q_1)`.
 * `Singularity.Model.LineFlow.valuation_reducedFlowCoeff_le`: the bound for a line flow.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

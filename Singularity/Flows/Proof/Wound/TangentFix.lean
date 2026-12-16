@@ -34,6 +34,11 @@ Taylor map is the constant map on `P₀`, and sends `η(h)` to `Φ(h)` in the fi
   moves the Taylor series of `f(z)` by less than `|f(z)|`.
 * `Singularity.Model.LevelData.exists_taylor_eval₂`: the same at a level, with
   `c_i = i₀(η₀(t_i))`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Singularity.Polydisc

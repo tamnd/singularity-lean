@@ -29,6 +29,11 @@ Write `v_m = η(t_m)` for `m ≤ j` and `τ` for the Taylor map of the orthonorm
 The maximal line through the inverse of `F` (`Singularity.Polydisc.exists_lineInverse_maximal`) gives `λ' ∈ P₀` and series `Y_i` in one variable, and `ψ = Y ∘ τ` moves `v_j` along `v_j + λ X` with `λ = λ' / c_j` and fixes the other `v_m`. It is iterative since it fixes `λ ∈ P₀` (`Singularity.HasseSchmidtMap.isIterative_of_isRingPBasis`), it fixes the field generated over `k` by the `t_m` with `m < j`, and its coefficients are bounded since the `Y_i` are integral and `τ` is contractive. Since `ψ(u_i) = u_i + Y_i`, the maximality of the line says that `ψ` does not overconverge.
 
 On the base polydisc, `Θ(x) = Σ_m T^m tay'(ψ_m(x))` is a ring map with constant terms the inclusion, so it is the substitution of `φ_i = Θ(u_i) - u_i` into `tay'`, and `φ` is a line flow of the `tay'(v_m)` with speed `λ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal
