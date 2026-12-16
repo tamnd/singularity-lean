@@ -150,9 +150,9 @@ theorem exists_twistPoly_eq_zero_gauss [Fact p.Prime] [CharP Ω p] [IsAlgClosed 
   -- `s` is Gauss of radius `1 / r` over `F`.
   set M : Matrix (Fin R.e) (Fin R.e) F := -AF⁻¹
   have hMN : M.map ((↑) : F → Ω) = -Nm :=
-    Matrix.ext fun i j => IntermediateField.coe_neg (AF⁻¹ i j)
+    Matrix.ext fun i j => IntermediateField.coe_neg _ (AF⁻¹ i j)
   have hM : ∀ i j, absVal ((M i j : F) : Ω) ≤ 1 := fun i j => by
-    rw [show ((M i j : F) : Ω) = -Nm i j from IntermediateField.coe_neg (AF⁻¹ i j),
+    rw [show ((M i j : F) : Ω) = -Nm i j from IntermediateField.coe_neg _ (AF⁻¹ i j),
       Valuation.map_neg]
     exact hN1 i j
   have hdetM : absVal ((M.det : F) : Ω) = 1 := by
