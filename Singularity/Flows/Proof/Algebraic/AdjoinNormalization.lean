@@ -74,7 +74,9 @@ theorem exists_finset_indep_smul_mem_span {s : Set M} {n : ℕ}
   intro y hy
   rw [hfin.coe_toFinset]
   by_cases hyI : (⟨y, hy⟩ : s) ∈ I
-  · exact ⟨1, one_ne_zero, by simpa using subset_span ⟨⟨y, hy⟩, hyI, rfl⟩⟩
+  · refine ⟨1, one_ne_zero, ?_⟩
+    rw [one_smul]
+    exact subset_span ⟨⟨y, hy⟩, hyI, rfl⟩
   · exact hmax _ hyI
 
 end Independent
@@ -134,7 +136,7 @@ theorem exists_noether_basis_in_adjoin (B : Subalgebra k₀ (MvPolynomial (Fin m
   let A₀ : Subalgebra k₀ (MvPolynomial (Fin m) κ) := adjoin k₀ (z : Set _)
   have hA₀ : Algebra.FiniteType k₀ A₀ :=
     (Subalgebra.fg_iff_finiteType _).mp (Subalgebra.fg_adjoin_finset z)
-  obtain ⟨s, g, hginj, hgint⟩ := Algebra.exists_integral_inj_algHom_of_fg k₀ A₀
+  obtain ⟨s, g, hginj, hgint⟩ := exists_integral_inj_algHom_of_fg k₀ A₀
   set y : Fin s → MvPolynomial (Fin m) κ := fun i => (g (X i) : _) with hy
   have hyA : ∀ i, y i ∈ A₀ := fun i => (g (X i)).2
   have hgy : A₀.val.comp g = aeval y := algHom_ext fun i => by rw [aeval_X]; rfl
