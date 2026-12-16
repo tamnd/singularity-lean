@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Flows.Proof.Algebraic.Homogenization
 import Singularity.Flows.Proof.Algebraic.MonomialSpan
 import Singularity.Flows.Proof.Algebraic.SeparableRange
+import Singularity.Flows.Proof.Algebraic.UnipotentFinite
 import Singularity.Flows.Proof.Algebraic.WeightedDegree
 
 /-!
@@ -16,7 +17,9 @@ homogenization map, weighted integrality as integrality of `a X^N`, and products
 integral elements (`Proof/Algebraic/Homogenization.lean`). Nonzero fixed vectors of
 automorphism groups that are triangular on generators (`Proof/Algebraic/MonomialSpan.lean`). Criteria for
 separable elements and elements of the base field, and coefficients over a closure
-(`Proof/Algebraic/SeparableRange.lean`).
+(`Proof/Algebraic/SeparableRange.lean`). Integrality multipliers, and the finiteness of an
+algebra over a subalgebra preserved by a triangular group whose fixed elements are scalars
+(`Proof/Algebraic/UnipotentFinite.lean`).
 
 ## Source
 
