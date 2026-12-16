@@ -125,8 +125,8 @@ variable {k₀ κ : Type*} [Field k₀] [Field κ] [Algebra k₀ κ] {m : ℕ}
 `y i` be the image of `Xᵢ` in `M`. Then every element of `A` is integral over `R[y]`. -/
 theorem isIntegral_adjoin_range_of_algHom {R M : Type*} [CommRing R] [CommRing M] [Algebra R M]
     {s : ℕ} {A : Subalgebra R M} (g : MvPolynomial (Fin s) R →ₐ[R] A) (hg : g.IsIntegral)
-    (y : Fin s → M) (hgy : A.val.comp g = aeval y) (a : A) :
-    IsIntegral (adjoin R (Set.range y)) (a : M) := by
+    (y : Fin s → M) (hgy : A.val.comp g = aeval y) (x : M) (hx : x ∈ A) :
+    IsIntegral (adjoin R (Set.range y)) x := by
   let Q₀ : Subalgebra R M := adjoin R (Set.range y)
   have hmem : ∀ p : MvPolynomial (Fin s) R, aeval y p ∈ Q₀ := fun p => by
     show aeval y p ∈ adjoin R (Set.range y)
@@ -136,7 +136,7 @@ theorem isIntegral_adjoin_range_of_algHom {R M : Type*} [CommRing R] [CommRing M
   have hcomp : (algebraMap Q₀ M).comp φ₀ = A.val.toRingHom.comp g.toRingHom :=
     RingHom.ext fun p => (AlgHom.congr_fun hgy p).symm
   let _ : Algebra (MvPolynomial (Fin s) R) A := g.toRingHom.toAlgebra
-  exact IsIntegral.map_of_comp_eq φ₀ A.val.toRingHom hcomp (hg a)
+  exact IsIntegral.map_of_comp_eq φ₀ A.val.toRingHom hcomp (hg ⟨x, hx⟩)
 
 /-- Let `S` be an `R`-algebra and `M` an `S`-algebra of finite type, finite over `S[z]`. If every
 element of `z` is integral over `R[y]`, then `M` is finite over `S[y]`. -/
@@ -200,14 +200,14 @@ theorem exists_noether_basis_in_adjoin (B : Subalgebra k₀ (MvPolynomial (Fin m
       (hyk.comp _ (Fin.castLE_injective _))
   -- `z` is integral over `k₀[y]`, and `κ[x]` is finite over `κ[y]`.
   have hzQ₀ : ∀ w ∈ z, IsIntegral (adjoin k₀ (Set.range y)) w := fun w hw =>
-    isIntegral_adjoin_range_of_algHom g hgint y hgy ⟨w, subset_adjoin hw⟩
+    isIntegral_adjoin_range_of_algHom g hgint y hgy w (subset_adjoin hw)
   have hPQ : Module.Finite (adjoin κ (Set.range y)) (MvPolynomial (Fin m) κ) :=
     finite_adjoin_range_of_isIntegral y (z : Set _) hzQ₀ hfin
   have hQint : Algebra.IsIntegral (adjoin κ (Set.range y)) (MvPolynomial (Fin m) κ) :=
     .of_finite _ _
   -- Comparing transcendence degrees over `κ` gives `m ≤ s`.
   have hms : m ≤ s := by
-    have htr := (Algebra.IsAlgebraic.trdeg_le_cardinalMk κ (Set.range y)).trans
+    have htr := (lift_le.mpr (Algebra.IsAlgebraic.trdeg_le_cardinalMk κ (Set.range y))).trans
       (mk_range_le_lift (f := y))
     simp only [MvPolynomial.trdeg_of_isDomain, mk_fin, lift_natCast] at htr
     exact_mod_cast htr
