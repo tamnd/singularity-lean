@@ -40,6 +40,11 @@ Each field `L` of characteristic `p` is formally smooth over `𝔽_p`, so this c
 
 * [Coh46] I. S. Cohen, On the structure and ideal theory of complete local rings, Trans. Amer. Math. Soc. 59 (1946).
 * [EGA4-1] A. Grothendieck, Éléments de géométrie algébrique IV, Chapitre 0, Section 19, Publ. Math. IHES 20 (1964).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

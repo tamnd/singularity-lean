@@ -50,6 +50,11 @@ The chart `A[𝔪_A/x]` in `K` is `quadraticChartSubring`. The file transfers th
 * [HS06] C. Huneke and I. Swanson, *Integral closure of ideals, rings, and modules*, Cambridge University Press (2006), Theorem 14.5.2.
 * J. Lipman, *Rational singularities with applications to algebraic surfaces and unique factorization*, Publ. Math. IHES 36 (1969).
 * The handbook, Volume 9, Lemma 12.5.3 and Theorem 12.5.4 (`content/09-open/12-the-patching-statement/05-dimension-two-in-full.md`), and Volume 5, Definition 1.1.2 and Proposition 1.1.3.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

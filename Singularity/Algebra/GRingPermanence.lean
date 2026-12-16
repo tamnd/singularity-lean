@@ -46,6 +46,11 @@ For part 3, let `A` be a Noetherian local ring with completion `Â`. The map `A 
 
 * [EGA4] A. Grothendieck, J. Dieudonné, Éléments de géométrie algébrique IV, Section 7.
 * [Mat89] H. Matsumura, Commutative Ring Theory, Section 32.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing TensorProduct

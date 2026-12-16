@@ -23,6 +23,11 @@ In characteristic `p`, step 3 still applies, and `K[[X_1, ..., X_d]]` is Japanes
 
 * [Mat89] H. Matsumura, Commutative Ring Theory, Section 32.
 * [Stacks] The Stacks project, Section 10.162.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing

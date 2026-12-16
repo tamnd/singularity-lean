@@ -29,6 +29,11 @@ The ring map `Singularity.Algebra.relativeFrobenius` of `Singularity/Algebra/Rel
 ## The proof
 
 Put `S = T ⊗_R C`. The bijectivity says that the square `R → T`, `R → F_* R`, `T → F_* T`, `F_* R → F_* T` is a pushout. The square `F_* R → F_* T`, `F_* R → F_* C`, `F_* T → F_* S`, `F_* C → F_* S` is the pushout `S = T ⊗_R C` itself. Pasting the two gives that `F_* S` is `T ⊗_R F_* C`. Since `S = T ⊗_R C`, cancelling this pushout gives that `F_* S` is the base change `S ⊗_C F_* C`, so it is flat over `S` when `F_* C` is flat over `C`. For a field `C`, the module `F_* C` is free, and the theorem of Kunz with its converse turns the flat Frobenius into regularity. For a prime `q` of `R` and a finite extension `k'` of `κ(q)`, the fibre `(κ(q) ⊗_R T) ⊗_{κ(q)} k'` is `T ⊗_R k'`, which is essentially of finite type over the Noetherian ring `T`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

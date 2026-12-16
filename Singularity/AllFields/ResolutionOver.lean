@@ -20,6 +20,11 @@ Definition 23.1.1 of Volume 10 of the handbook. For a field `K` and `n ≥ 0`, `
 ## The choices
 
 A reduced separated scheme of finite type over `K` is a variety in the sense of `IsVariety`, and a strong resolution by one blowup is `IsStrongResolution`, as in `StrongResolutionInDim`. The coherent ideal `J` of the book is an ideal sheaf `X.IdealSheafData`; on a Noetherian scheme it is coherent.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory
