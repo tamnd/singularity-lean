@@ -314,6 +314,7 @@ import Singularity.Charts.Proof.MonicRootBound
 import Singularity.Charts.Proof.PushTowerLemmas
 import Singularity.Charts.Proof.PushRadius
 import Singularity.Charts.Proof.PushBase
+import Singularity.Charts.Proof.PushView
 
 /-!
 # The proof of Statement C
@@ -611,4 +612,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PushTowerLemmas`: small chart-generic lemmas for route R1. An action lift commutes with an isometry of `Ω` (`Tower.IsActionLift.apply_comp_isometry`), a point that keeps absolute values is centred (`Tower.isCentredPt_of_absVal_eq`), a Gauss tuple bounds the terms of a polynomial over the closure (`IsGaussTuple.coeff_mul_le_absVal_aeval_limitClosure`), and `|ν₂ z| ≤ 1` for `|z| ≤ ρ` (`Tower.TowerData.absVal_ν₂_mul_le_one`).
 * `Singularity.Charts.Proof.PushRadius`: the radius of a push (move 2 of the corank step). Over a finitely generated `K` and for `ρ > 1` some `r` with `1 / ρ < r < 1` has no positive power among the absolute values of `K` (`exists_pushRadius`), since the `ℚ`-span of the values of `K` is countable.
 * `Singularity.Charts.Proof.PushBase`: the push on the base field (move 2 of the corank step). An action lift at the inclusion of `K`, with the parameters scaled from a Gauss tuple over `K`, is injective (`Tower.IsActionLift.injective_of_isGaussTuple`) and extends to a `k`-embedding of `K` (`Tower.IsActionLift.exists_algHom_eq`), so the top lift of a tower record at `ν₄ τ` is a `k`-embedding of `K` on the ring of `C₃` (`Tower.TowerData.exists_pushBase`).
+* `Singularity.Charts.Proof.PushView`: the view of a push over a tower record (moves 2 and 3 of the corank step): a new variable `u` of radius `r`, a point `s'`, new coordinates `c`, a `k`-embedding `Q` of `K(u)`, the pushed families and the pushed letter flow (`Descent.PushView`), with its conditions (`Descent.PushView.IsPush`) and their core (`Descent.PushView.IsPushCoreView`).
 -/
