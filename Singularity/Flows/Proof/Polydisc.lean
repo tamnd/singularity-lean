@@ -10,6 +10,7 @@ import Singularity.Flows.Proof.Polydisc.DeckRigidity
 import Singularity.Flows.Proof.Polydisc.Eval
 import Singularity.Flows.Proof.Polydisc.IntegralInjective
 import Singularity.Flows.Proof.Polydisc.IntegralInverse
+import Singularity.Flows.Proof.Polydisc.IntegralSeries
 import Singularity.Flows.Proof.Polydisc.Inverse
 import Singularity.Flows.Proof.Polydisc.LineInverse
 import Singularity.Flows.Proof.Polydisc.NormEval
@@ -78,6 +79,9 @@ the restricted series and lower the exponent of the coefficient bounds by one, b
 Over a large valued field the sup norm is the supremum of the norms of the values on the open
 unit polydisc, and units of the restricted series have values of constant norm on the closed unit
 polydisc, by `Polydisc/SupNormValues.lean`.
+Integral series over an ultrametric normed field in the language of norms, the integrality of
+the Jacobian, and the inverse for composition of an integral family whose linear part has a
+determinant of norm `1` are in `Polydisc/IntegralSeries.lean`.
 
 ## Source
 
