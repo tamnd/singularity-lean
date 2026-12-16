@@ -14,6 +14,7 @@ import Singularity.Flows.Proof.Polydisc.Inverse
 import Singularity.Flows.Proof.Polydisc.LineInverse
 import Singularity.Flows.Proof.Polydisc.NormEval
 import Singularity.Flows.Proof.Polydisc.NormSeries
+import Singularity.Flows.Proof.Polydisc.PartialDeriv
 import Singularity.Flows.Proof.Polydisc.Reduction
 import Singularity.Flows.Proof.Polydisc.RescaleUnique
 import Singularity.Flows.Proof.Polydisc.SeparableZero
@@ -70,4 +71,7 @@ norm at most `ρ < 1` keeps these bounds and is additive and multiplicative on b
 complete field, by `Polydisc/AdmissibleSubst.lean`.
 Such a composition is a `K`-algebra map of bounded series, commutes with evaluating polynomials and
 is associative, by `Polydisc/SubstAlgHom.lean`.
+Formal partial derivatives do not raise the norms of coefficients, so they keep the bounded and
+the restricted series and lower the exponent of the coefficient bounds by one, by
+`Polydisc/PartialDeriv.lean`.
 -/
