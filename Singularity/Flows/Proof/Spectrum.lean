@@ -1,0 +1,20 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Flows.Proof.Spectrum.Basic
+import Singularity.Flows.Proof.Spectrum.Bijective
+
+/-!
+# Tensor spectra of valued fields
+
+The tensor spectrum of two valued fields over a common subfield, for input (f) of step ET of item
+F33 of the plan for the proof of Statement F (issue #1434): the spectrum, its points as
+valuations and its compactness (`Spectrum/Basic.lean`), and the case of a field equal to the
+base (`Spectrum/Bijective.lean`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
+-/
