@@ -150,7 +150,7 @@ theorem exists_noether_basis_in_adjoin (B : Subalgebra k₀ (MvPolynomial (Fin m
       (hyk.comp _ (Fin.castLE_injective _))
   -- `z` is integral over `k₀[y]`, the image of the polynomial ring.
   let Q₀ : Subalgebra k₀ (MvPolynomial (Fin m) κ) := adjoin k₀ (Set.range y)
-  have hmemQ₀ : ∀ p, aeval y p ∈ Q₀ := fun p => by
+  have hmemQ₀ : ∀ p : MvPolynomial (Fin s) k₀, aeval y p ∈ Q₀ := fun p => by
     show aeval y p ∈ adjoin k₀ (Set.range y)
     rw [← aeval_range]
     exact AlgHom.mem_range_self _ p
