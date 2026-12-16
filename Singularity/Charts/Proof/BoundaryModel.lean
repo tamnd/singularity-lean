@@ -36,6 +36,11 @@ converges (`Charts.FormalFlow.eq_realize_of_isFractionRing`).
 * `Charts.FormalFlow.IsPolynomialModel.isAffineModelIn`: `k[t, θ]` is an affine model of `L`.
 * `Charts.FormalFlow.IsPolynomialModel.exists_axisFlow`: the flow at the boundary of a polynomial
   model, an axis family on every subset of `L` where the coefficients lie in the unit ball.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

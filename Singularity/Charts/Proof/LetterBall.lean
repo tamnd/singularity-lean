@@ -35,6 +35,11 @@ less than `1`. Products use `g x g y - x y = g x (g y - y) + (g x - x) y`.
 For a coordinate, stability gives `g z_i = q z_i` with `q ∈ H(C, a)` and `|q| = 1`, so
 `π(g z_i) - g z_i = π q (π z_i - z_i) + (π q - q) z_i` has absolute value less than `|z_i|`, and
 so has `g z_i - z_i`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

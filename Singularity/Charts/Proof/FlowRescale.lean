@@ -30,6 +30,11 @@ which is the translate at the scale `1` and the parameter `t c'`.
 * `Charts.IsFlowTranslate.of_unit_scale`: for `|c| < |π(w)|`, a translate at the scale `v w` and
   the unit parameter `c / π(w)` is a translate at the scale `v` and the parameter `c`, with
   `π(w) (c / π(w)) = c` (`Charts.mul_div_of_absVal_lt`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

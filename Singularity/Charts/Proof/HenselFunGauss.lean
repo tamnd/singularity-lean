@@ -32,6 +32,11 @@ extended to `R[X₁, …, X_e]`, the kernel of the reduction to `(R / m)[X₁, �
 value at a Gauss point is `0`, every coefficient has absolute value `0`.
 
 This is a helper of item B4.5c of route R1 for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

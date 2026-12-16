@@ -24,6 +24,11 @@ Item L5-2 of the ball map descent in the proof of Statement C (Volume 10, Sectio
 Write `μ = e z^m` with `e` a unit of `R`. Then `g(μ) / μ = (g(e) / e) ∏_i (g(z_i) / z_i) ^ m_i`. Each factor lies in `H(C, a)` and has absolute value `1`, and the non-zero `x` with `g(x) / x ∈ H(C, a)` form a group, since `H(C, a)` is Hensel closed. With `q = g(μ) / μ`, `π(g μ) = π(q) π(μ)`, where `|π(q)| = 1` and `|π(μ)| = |μ|` for a ball point. Also `g(m) = g(m / μ) g(μ)` with `|g(m / μ)| = |m / μ| ≤ 1`.
 
 For the coordinate change, the pairs `(x, y)` with `|x - y| < |y|` are closed under products, by the ultrametric inequality. So `|π(z_i) - z_i| < |z_i|` follows from the same bound for each `z'_j`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

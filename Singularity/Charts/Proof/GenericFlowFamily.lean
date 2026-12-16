@@ -16,6 +16,11 @@ automorphism; a group law of the flow is a group law of the family.
 
 * `Charts.Bridge.IsometricFamily.ofGenericFlow`: the isometric family of a generic flow.
 * `Charts.Bridge.IsometricFamily.isGroupLaw_ofGenericFlow`: its group law.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

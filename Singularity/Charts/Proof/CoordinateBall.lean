@@ -20,6 +20,11 @@ The push of a base `π : R → Ω` along `q` at a tuple `X` is the sum `Σ_e π(
 * `Charts.IsCoordinateBall`: `q` has constant coefficient the identity and moves each coordinate additively or multiplicatively. Then `q(ξ_i) = ξ_i + λ_i X_i` (`Charts.IsCoordinateBall.map_coord_eq`), its coefficients vanish in degree at least `2` (`Charts.IsCoordinateBall.coeff_map_coord_eq_zero`) and lie in every subalgebra containing the coordinates (`Charts.IsCoordinateBall.coeff_map_coord_mem`), in particular in the local ring of an affine model at its centre.
 * `Charts.IsEtaleCoordModel`: the coordinates and a primitive element `θ` with a monic `P` of unit derivative at `(ξ, θ)`, the multi-variable form of the first part of `Charts.FormalFlow.IsPolynomialModel`.
 * `Charts.IsBallDenominator`, `Charts.ballPushTerm`, `Charts.IsBallPushOf`: the denominators of the ball, the terms of the push and the push. The push is unique (`Charts.IsBallPushOf.unique`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

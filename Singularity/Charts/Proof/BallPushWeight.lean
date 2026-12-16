@@ -15,6 +15,11 @@ Let `q` be a coordinate ball, `h` clear its denominators on `R`, `π : R → Ω`
 * `Charts.PushBound.mul`: weight bounds multiply.
 * `Charts.pushBound_X`: the variable `X_i` has weight at most `m`.
 * `Charts.pushBound_axisDiff`: the difference `q(w_i) - w_i(T)` has weight at most `m`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPowerSeries Finsupp

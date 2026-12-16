@@ -34,6 +34,11 @@ by at most `θ |ψ₁(p_d)|` with `θ < 1`. The difference `p^ψ₂(a) - p^ψ₁
 the last step is the Gauss property for `ψ₁`. So `|p^ψ₂(a)| = |p^ψ₁(a)| = max_d |ψ₂(p_d)| c^d`.
 
 This is part of the row 4 port of route R1 for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

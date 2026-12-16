@@ -29,6 +29,11 @@ the polydisc the Hensel estimate `|y - x| ≤ max_i |G_i(x)|` for `x` near `y₀
 order divided differences, the Jacobian matrix being the identity up to `< 1`) gives
 `|f - Z_n(σ)| ≤ θ^{n+1}`, and the series converges to `f`. The estimates are in
 `Charts.Proof.HenselEstimate`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

@@ -36,6 +36,11 @@ For the automorphism, Proposition 20.2.4(c) (`Charts.exists_isIsometric_of_isGau
 The book states isometry for `b` a Gauss element of radius `ρ`. The proof above needs only `|b| ≤ ρ`, so `Charts.FormalFlow.absVal_realize` asks only that. The realization is defined for every `b`, as `0` where the terms do not tend to `0`, so that it is a function `L → Ω` without hypotheses; the results hold under `|b| ≤ ρ` and `Charts.FormalFlow.IsBallRadius ρ`.
 
 Not in this file: the group law of the family (part (d) of item SC6 of the plan), that `Q_b` maps the henselization of `L(b)` onto itself (part (e), needed for `Charts.IsGenericFlow`), realization at `|b| = r` (item SC17), and uniqueness of realizations among bounded algebraic series.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal ENNReal Cardinal

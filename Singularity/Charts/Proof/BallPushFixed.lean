@@ -16,6 +16,11 @@ Proof: by the push of a push, `Q′` is the push of `π` at the law `X_i + Y_i +
 ## An example
 
 Take `k = F_p`, `L = k(t)` inside `Ω` with the ball `q(t) = t + X_1` (`ε = false`), `R = k[t]`, `h = 1`, and `π` the inclusion of `R`. For `0 < m < 1` and `X_1` Gauss of radius `m` over `k(t)`, the push is `Q(f) = f(t + X_1)` with `|Q f| = sup_e |D^e f(t)| m^e` (`D^e` the Hasse derivatives), the Gauss norm of radius `m` around `t`. With `Y_1` Gauss of radius `m` over `k(t, X_1)`, the second push is `f(t + X_1 + Y_1)`, and `t + X_1 + Y_1` is again Gauss of radius `m` around `t`, so the norm is the same.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

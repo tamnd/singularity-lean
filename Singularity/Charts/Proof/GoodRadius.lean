@@ -23,6 +23,11 @@ Let `C` be a monomial chart of `L` and `α` a translation along a coordinate `y_
 
 * `Charts.IsCoordinateTranslation.not_isTightWitness_of_mem_ring`: no element of `R` is a witness.
 * `Charts.FormalFlow.not_isTightAt_radius_of_isCoordinateTranslation`: a formal flow that translates along `y_j` with `|y_j|` below the cap has radius below the cap and is not tight there.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal Polynomial

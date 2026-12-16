@@ -26,6 +26,11 @@ For the relative form, work in `T = S ∩ 𝒪`, which contains `π(A)` and the 
 
 * The relative form takes no hypothesis `μ ≠ 0`: for `μ = 0` both sides of the division are `0` in Lean, and the claim holds trivially.
 * No completeness of `S` and no inclusion `S ⊆ 𝒪` is assumed; the unit argument runs in `S ∩ 𝒪`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

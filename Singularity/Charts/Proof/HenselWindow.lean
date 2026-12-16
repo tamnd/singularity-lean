@@ -33,6 +33,11 @@ Lemma HW' (the Hensel window) extends the push to a finite extension `L₁` of `
 ## The choices
 
 The coefficients of `Θ` lie in `L`, as for `Charts.FormalFlow`, so the Gauss condition over `L` applies to `Θ(x)(P)` directly. The push is defined only when `Θ` is polynomial on `B`. The general case, where `Θ(x)` is a power series that converges at `P`, is not needed by the step: there `Θ` is polynomial on the model (condition (Θ4) of the plan).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

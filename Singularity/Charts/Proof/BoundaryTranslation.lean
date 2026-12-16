@@ -17,6 +17,11 @@ Item RT-2 of the proof of Statement C (Volume 10, Section 21.3, Part 7). Let `α
 
 * `Charts.IsCoordinateTranslation.exists_boundaryFlow_of_formalFlow`: the flow at the boundary of a formal flow that is a coordinate translation, equal to the realization on the ring of the chart.
 * `Charts.IsCoordinateTranslation.exists_boundaryFlow`: the flow at the boundary of a coordinate translation.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

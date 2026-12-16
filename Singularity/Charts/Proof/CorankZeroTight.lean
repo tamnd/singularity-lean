@@ -19,6 +19,11 @@ The corank `0` case of the proof of Statement C (Volume 10, Chapter 21, `Charts.
 * `Charts.exists_lt_lt_neg_log_not_mem`: between two radii `a < b` there is `c` with `-log c` outside a given countable set.
 * `Charts.corankZeroTight`: the claim `Charts.CorankZeroTight` holds for every `n` and every class `G` of allowed automorphisms.
 * `Charts.polynomialConclusionsUpToCorank_zero`: with the base integrality `Charts.rescaledBaseCase`, the corank `0` case of the induction holds with no remaining hypothesis.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

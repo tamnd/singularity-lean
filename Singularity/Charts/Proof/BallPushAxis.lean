@@ -10,6 +10,11 @@ import Singularity.Charts.Proof.BallPushWeight
 Let `q` be a coordinate ball, `h` clear its denominators on `R`, `π : R → Ω` a base with `|π| ≤ 1`, and `Q` the push of `π` along `q` at a Gauss tuple of radius `m` (item PC.9 of #1432). Let `θ` be an axis that keeps `R`, with `θ(ξ_i) = ξ_i + λ_i w_i`. If the base does not grow along `θ`, `|π(coeff_l θ(f))| ≤ |π f|`, and the linear part of `q` on the coefficients of every `w_i` lies in `R` (hypothesis (J)), then the push does not grow either: `|Q(coeff_l θ(f))| ≤ |Q f|`.
 
 The proof bounds every coefficient by the weights of `Singularity.Charts.Proof.BallPushWeight`. Write `ρ = m / |π h|`. In the new variables `Y_i` of `Singularity.Charts.Proof.BallAxisCommute`, the coefficient of `X^x T^l` has weight at most `m^|y|` in the monomial `T^t Y^y`: the difference `q(w_i) - w_i(T)` has no constant term in `X`, its linear part lies in `R` by (J), and its terms of degree `n ≥ 2` have weight `ρ^n ≤ ρ^2 ≤ m` since `m < |π h|^2`. The constants `coeff_t θ(c_y)` are bounded by the base through `θ(h) = h v`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPowerSeries Finsupp

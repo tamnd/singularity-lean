@@ -29,6 +29,11 @@ The proof of Statement C runs by induction on the corank, and the induction need
 ## The choices
 
 The law constant `c` is part of the data, as an element of `L`, together with the facts that the flow fixes it and that `|c| ≤ 1`. For a coordinate translation it is `1` along a monomial coordinate and `0` otherwise. The radius is a real number in `[0, cap]` rather than a value in `[0, ∞]`, since the radius of Definition 18.3.2 is `∞` for the identity; the cap makes it finite. A formal flow is not asked to come from a chart, so the bounds of Lemma 20.1.9(a) in terms of the coordinates are not available; only the cap bounds the radius.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal ENNReal MvPowerSeries
