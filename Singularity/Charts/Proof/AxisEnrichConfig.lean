@@ -52,11 +52,11 @@ local notation "Ω" => HahnSeries ℝ κ
 
 namespace Enrichment
 
-variable {G : (Ω ≃+* Ω) → Prop} {X : Configuration k κ} {n : ℕ}
-  (E : Enrichment G X) (hind : AlgebraicIndependent X.field E.b)
+variable {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} {X : Configuration k κ}
+  {n : ℕ} (E : Enrichment G X) (hind : AlgebraicIndependent X.field E.b)
 
-/-- Each variable of `(T, b)` has a torus flow over `K₀` among the flows of `X⁺`: the old block for
-`T_i`, the torus block for `b_l`. -/
+/-- Each variable of `(T, b)` has a torus flow over `K₀` among the flows of `X⁺`: the old block
+for `T_i`, the torus block for `b_l`. -/
 theorem torus_toConfiguration (hX : X.IsConfiguration G n) :
     ∀ i, ∃ t, IsTorusFlow (E.toConfiguration hind).K₀ (E.toConfiguration hind).T i
       (E.toConfiguration hind).a ((E.toConfiguration hind).g t) := by
@@ -120,7 +120,7 @@ theorem isConfiguration (hX : X.IsConfiguration G n) (hfull : IsFull (adjoinTupl
       E.tor_law t
   torus := E.torus_toConfiguration hind hX
   radius_pos := fun l => by
-    rw [radius_toConfiguration E hind hX]
+    rw [radius_toConfiguration E hind hX l]
     exact hX.radius_pos l
   one_lt_γ := hX.one_lt_γ
   model := by
@@ -138,8 +138,8 @@ theorem isConfiguration (hX : X.IsConfiguration G n) (hfull : IsFull (adjoinTupl
     · refine ⟨mem_adjoinTuple _ _ l, fun h0 => (hX.radius_pos l).ne' ?_⟩
       rw [← E.gaussK.absVal_eq l, h0, map_zero]
 
-/-- **Polynomial models of `X⁺`.** A polynomial model `(t, θ, P)` of `α_l` gives the polynomial model
-`(t ⊕ b, θ, P)` of its extension to `K(b)`, which fixes `b`. -/
+/-- **Polynomial models of `X⁺`.** A polynomial model `(t, θ, P)` of `α_l` gives the polynomial
+model `(t ⊕ b, θ, P)` of its extension to `K(b)`, which fixes `b`. -/
 theorem hasPolynomialModels (hpoly : X.HasPolynomialModels) :
     (E.toConfiguration hind).HasPolynomialModels := by
   intro l
@@ -155,8 +155,19 @@ theorem hasPolynomialModels (hpoly : X.HasPolynomialModels) :
     · exact zero_mem _
   · rw [FormalFlow.seriesCoeff_extendTuple_self, if_neg he.ne']
 
-/-- **The axis data of `X⁺`**, over the base field `K` with the formal flows `α_l`: the variable of
-`α_l` is `b_l`, its flow is the `l`-th flow of the axis block, and the parameter is `a_0`. -/
+/-- The variable `T_{j + l}` of `X⁺` is `b_l`. -/
+theorem T_toConfiguration_natAdd (l : Fin (E.toConfiguration hind).m) :
+    (E.toConfiguration hind).T (Fin.natAdd X.j l) = E.b l :=
+  Fin.append_right X.T E.b l
+
+/-- The flow `g_{q + l}` of `X⁺` is the `l`-th flow of the axis block. -/
+theorem g_toConfiguration_natAdd_castAdd (l : Fin (E.toConfiguration hind).m) :
+    (E.toConfiguration hind).g (Fin.natAdd X.q (Fin.castAdd X.m l)) = E.gAx l :=
+  (Fin.append_right E.gOld (Fin.append E.gAx E.gTor) (Fin.castAdd X.m l)).trans
+    (Fin.append_left E.gAx E.gTor l)
+
+/-- **The axis data of `X⁺`**, over the base field `K` with the formal flows `α_l`: the variable
+of `α_l` is `b_l`, its flow is the `l`-th flow of the axis block, and the parameter is `a_0`. -/
 def axisData (hX : X.IsConfiguration G n) : (E.toConfiguration hind).AxisData where
   L := X.field
   le := by
@@ -166,7 +177,7 @@ def axisData (hX : X.IsConfiguration G n) : (E.toConfiguration hind).AxisData wh
   β := X.α
   extendsTo l := FormalFlow.ExtendsTo.cast (adjoinTuple_adjoinTuple_append X.K₀ X.T E.b)
     ((X.α l).extendsTo_extendTuple hind)
-  var := Fin.natAdd X.j
+  var l := Fin.natAdd X.j l
   var_injective := Fin.natAdd_injective X.m X.j
   fam l := Fin.natAdd X.q (Fin.castAdd X.m l)
   par := ⟨0, hX.N_pos⟩
@@ -175,19 +186,15 @@ def axisData (hX : X.IsConfiguration G n) : (E.toConfiguration hind).AxisData wh
   model := E.model
   model_le := E.model_le
   axis l := by
-    show IsAxisFamily X.field (X.α l).toAlgHom (E.R l) (Fin.append X.T E.b (Fin.natAdd X.j l)) X.a
-      ⟨0, hX.N_pos⟩ (Fin.append E.gOld (Fin.append E.gAx E.gTor) (Fin.natAdd X.q (Fin.castAdd X.m l)))
-    simp only [Fin.append_left, Fin.append_right]
-    exact E.ax_axis l hX.N_pos
-  var_norm l := by
-    show absVal (Fin.append X.T E.b (Fin.natAdd X.j l)) = ((E.toConfiguration hind).α l).radius
-    rw [Fin.append_right, radius_toConfiguration E hind hX, E.gaussK.absVal_eq l]
+    have h := E.ax_axis l hX.N_pos
+    rw [← T_toConfiguration_natAdd E hind l, ← g_toConfiguration_natAdd_castAdd E hind l] at h
+    exact h
+  var_norm l := (congrArg absVal (T_toConfiguration_natAdd E hind l)).trans
+    ((E.gaussK.absVal_eq l).trans (radius_toConfiguration E hind hX l).symm)
   var_fix l := by
-    show ((E.toConfiguration hind).α l).toAlgHom
-        (ofAmbient (E.toConfiguration hind).field (Fin.append X.T E.b (Fin.natAdd X.j l))) =
-      PowerSeries.C (ofAmbient (E.toConfiguration hind).field (Fin.append X.T E.b (Fin.natAdd X.j l)))
-    rw [Fin.append_right]
-    exact E.toConfiguration_fix hind l l
+    have h := E.toConfiguration_fix hind l l
+    rw [← T_toConfiguration_natAdd E hind l] at h
+    exact h
 
 end Enrichment
 

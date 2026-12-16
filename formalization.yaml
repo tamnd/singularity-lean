@@ -122536,6 +122536,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). The enriched configuration has polynomial models when X has: a model (t, θ, P) of α_l gives the model (t ⊕ b, θ, P) of its extension. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.T_toConfiguration_natAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The variable T_{j + l} of the enriched configuration is b_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.g_toConfiguration_natAdd_castAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The flow g_{q + l} of the enriched configuration is the l-th flow of the axis block. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Enrichment.axisData
       kind: definition
       status: proved
