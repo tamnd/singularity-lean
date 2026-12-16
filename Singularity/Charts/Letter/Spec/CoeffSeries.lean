@@ -41,6 +41,11 @@ Main's `Singularity.Charts.mapCoeff` and `absVal_mapCoeff` treat an injective ma
 The subalgebra is the range of main's `Singularity.Wound.hahnMap` along the inclusion of `Rs`, so
 its ring axioms come for free, and the action is `hahnMap φ` after the inverse of that injective
 map. The map `φ` need not be injective.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open HahnSeries

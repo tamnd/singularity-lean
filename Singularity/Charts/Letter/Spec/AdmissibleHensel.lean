@@ -33,6 +33,11 @@ the lift `a'` of the reduction has `|π₀ a'| < 1` by the residue bound, so lie
 (`Charts.HenselFun.IsHenselFun.hensel`) gives Henselian solutions, and their values at `π₀` are
 the root. Uniqueness is the uniqueness of solutions of the Hensel system over `adm` modulo its ball
 ideal, at the inclusion (`Charts.HenselSystem.IsSolution.unique`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

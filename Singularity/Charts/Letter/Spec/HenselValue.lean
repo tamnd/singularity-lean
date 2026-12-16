@@ -27,6 +27,11 @@ Part S1 of block B3.4b (the Henselian specialization of a letter) in the proof o
 
 Polynomials over `𝒪_K` evaluated at elements of the subring stay in it by
 `MvPolynomial.eval₂_mem`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

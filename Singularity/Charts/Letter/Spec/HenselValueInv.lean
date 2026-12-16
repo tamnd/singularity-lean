@@ -26,6 +26,11 @@ Write `π₀ = evalWithInv U P₀ c₀`, `x = f π₀` and `y = g π₀` with `f
 `a, b`. At the admissible point `π₀`, `|x - π₀ a| < 1` and `|y - π₀ b| < 1`, and everything is
 bounded by `1`. So `|π₀ (b a - 1)| < 1`, and `b a - 1` lies in `smallInvIdeal U` because `c₀` is a
 Gauss point. Then `π ↦ (f π)⁻¹` is Henselian of residue `b` (`HenselFun.IsHenselFun.inv`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

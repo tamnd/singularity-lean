@@ -31,6 +31,11 @@ algebraic specialization gives `τ` over `L` such that every `κ₀`-relation of
 algebra map `φ` on a subalgebra `Rs` containing `κ₀`, `τ ∘ x` and the inverses of the values of
 the denominators. The coefficient map of `φ` fixes `P`, carries the words at `τ ∘ x` to the words
 at `x'`, and keeps nearness.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial Cardinal Singularity.Dimension

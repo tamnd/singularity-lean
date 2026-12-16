@@ -32,6 +32,11 @@ with the constant parameters, and the class map sends `y` to the class of the tr
 * `WordTransportBase.residue_evalAt_constParams`: at a point with the graded data of `y`, the
   residue of `Ũ` at the constant parameters is the reduced denominator at `y`.
 * `WordTransportBase.isAdmissibleAt_constParams` and `WordTransportBase.classMap_eq_mk_transport`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal Singularity.Monomialization

@@ -35,6 +35,11 @@ and with `e = 0` its series (`IsHenselFun.exists_isSeriesSum`) has the single co
 which is a limit of values of `π`. The closure of `π(A)` is not Hensel closed in general (at a Gauss
 point the inverse of a coordinate is not a limit of values of `π`), so
 `IsHenselFun.apply_mem_of_isHenselClosed` does not apply.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal
