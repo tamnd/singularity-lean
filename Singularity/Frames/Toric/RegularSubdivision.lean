@@ -19,6 +19,11 @@ The existence of the sequence is `IsStarSequence.exists_isRegularFan`, and the c
 
 * `Toric.isProjectiveOver_self`: a fan of simplicial cones is projective over itself.
 * `RegularSubdivisionExists.simplicial`: Theorem 6.5.3(3) for fans of simplicial cones.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

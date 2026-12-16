@@ -29,6 +29,11 @@ Take `Ξ = 𝔟 c R'` with the class correction `R'` of PR 8f, and `K = K₀ + 1
 ## Main results
 
 * `Singularity.LinkFrame.CubeFrame.Restricts.exists_sliceIdeal_controlsAt`: a stable `Ξ` and `K` such that the slice ideal `r` is controlled at `w` by `J` and by `s` as above.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

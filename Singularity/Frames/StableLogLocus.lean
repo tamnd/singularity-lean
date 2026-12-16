@@ -24,6 +24,11 @@ On an integral Noetherian scheme `Z` of finite type over the field, with normal 
 * `Singularity.IsRegularMonomialIdealAt.map`: a regular monomial ideal moves along an open immersion.
 * `Singularity.exists_regularMonomialIdeal_principal`: the ideal `𝔞` on a log regular scheme.
 * `Singularity.exists_monomialIdeal_logRegularLocus`: the ideal on the log regular locus of `Z`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

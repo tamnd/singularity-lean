@@ -21,6 +21,11 @@ A point `x` in the relative interior of a cone `σ` can be moved a little away f
 * `Toric.IsFace.eq_of_mem_intrinsicInterior`: a face that meets the relative interior is the whole cone.
 * `Toric.IsRegular.of_isFace`: a face of a regular cone is regular.
 * `IsStarSequence.simplicial`: the fans of a star sequence of a simplicial fan.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

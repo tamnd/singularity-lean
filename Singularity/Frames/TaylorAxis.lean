@@ -19,6 +19,11 @@ This file is part of item PC.9 of Statement P on issue #1432 (Volume 10, Proposi
 * `Singularity.TaylorSplit.axis`: the axis along `X_l`, on the fraction field.
 * `Singularity.TaylorSplit.isTranslation_axis`: the axis is a coordinate translation.
 * `Singularity.TaylorSplit.exists_axis_movesAt`: some axis moves the point.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry MvPowerSeries

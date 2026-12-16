@@ -24,6 +24,11 @@ The generator `g` is part of the conclusion. To take any boundary generator at `
 * `Singularity.LinkFrame.stalkRing_le_map_blowupFieldEquiv`: the carried local ring at `y` dominates the local ring at `f y`.
 * `Singularity.LinkFrame.CubeFrame.IsStableCentre.isKeptRing`: a stable centre is kept.
 * `Singularity.LinkFrame.CubeFrame.DirectionData.isKeptRing_sharp`, `Singularity.LinkFrame.CubeFrame.DirectionData.isKeptRing_cell`: the rings of the charts of direction data are kept.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

@@ -26,6 +26,11 @@ The simplicial hypothesis enters twice. A face of the simplicial cone `σ₀ = �
 * `Toric.IsSimplicialFan`: a fan of simplicial cones.
 * `Toric.IsFace.exists_subset`, `Toric.isFace_cone_of_subset`: the faces of the cone spanned by linearly independent integer vectors are the cones spanned by its subsets.
 * `StarSubdivisionIsFan.simplicial`: Theorem 6.4.5(1) for simplicial fans.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

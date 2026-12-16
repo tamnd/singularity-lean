@@ -20,6 +20,11 @@ This file proves that every link frame has a torus expansion: a ring map `τ : K
 ## The proof
 
 Write `E_ℓ = ∏ (1 + X_i)^(ℓ_i)`, a unit of `L⟦X⟧`, so `E_{ℓ+m} = E_ℓ E_m`. The sum `B` of the `W_ℓ` is direct, so there is an additive map `T : B → L⟦X⟧` with `T(f) = f E_ℓ` for `f ∈ W_ℓ`. It is multiplicative, since it is on homogeneous elements, and the constant coefficient of `T(b)` is `b`. So `T(b)` is a unit for `b ≠ 0`. For `y ∈ L` choose `s ≠ 0` in `B` with `y s ∈ B` and set `τ(y) = T(y s) T(s)⁻¹`. It does not depend on `s`, since `T(y s) T(t) = T(y s t) = T(y t) T(s)`, and with a common `s` for two elements one sees that `τ` is a ring map. For `f ∈ W_ℓ` take `s = 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

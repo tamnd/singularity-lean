@@ -14,6 +14,11 @@ import Singularity.Scheme.ToricRegular
 * `Toric.isRegular_monoidDual_of_addEquiv`: a toric monoid `Q ⊆ ℤ^r` isomorphic to `ℕ^m` has a regular dual cone `Q^∨`.
 
 For the first, take a regular projective subdivision that keeps the faces of the cells all of whose faces are regular (`ConeComplex.exists_regular_subdivision_faces`). On such a cell `t` the cone `σ_t` is a cone of `Σ_t`, so some linear piece `ℓ_{t,i}` of the support function is least on all of `σ_t` (`ConeComplex.Subdivision.exists_regularSupport`), and the exponents built from the support function are then all multiples of one of them (`ConeComplex.exists_regularExponents_of_support`). For the second, the images `g_i ∈ Q` of the unit vectors of `ℕ^m` are linearly independent and span `ℤ^r`, since `Q` spans `ℤ^r` as a group, so they form a basis and `m = r`. The dual basis `b_i` generates `Q^∨`: an integer vector on which all `b_i` are nonnegative is a nonnegative combination of the `g_i`, so it lies in `Q`, and every `a ∈ Q` is a nonnegative combination of the `g_i`, so it is nonnegative on every `b_i`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

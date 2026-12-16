@@ -28,6 +28,11 @@ Let `s` and `J_1, ..., J_n` be stable ideals of `A_S`. Fix a normalized blowup `
 * `Singularity.LinkFrame.TranslationsKeepTaylorClosure`: the named input, a hypothesis `Prop`.
 * `Singularity.LinkFrame.stableStep_of_translationsKeepTaylorClosure`: the stable step from the named input.
 * `Singularity.LinkFrame.frameSystemOf_gluing`: P1 for `frameSystemOf` from the chain conditions and the named input.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries IsLocalRing

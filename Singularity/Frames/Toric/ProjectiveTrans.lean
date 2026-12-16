@@ -21,6 +21,11 @@ Each cone `κ ∈ F₂` meets `σ` in a face `κ ∩ σ = ⟨t⟩` spanned by fi
 
 * `Toric.isFace_inf_of_le`: a cone inside a cone of a fan meets each cone of the fan in a face.
 * `projectiveOverTrans`: Theorem 6.5.3(2).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

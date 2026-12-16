@@ -29,6 +29,11 @@ Let `ρ` be a cone of `Σ_c` that lies in no image `incl(σ_w)` with `w < c`, an
 * `ConeComplex.isFan_faces`: the faces of `σ_t` form a fan.
 * `ConeComplex.Subdivision`: a projective subdivision of a complex, and `ConeComplex.faceSubdivision`, the trivial one.
 * `ConeComplex.Subdivision.exists_starFan`: one star subdivision of a projective subdivision is a projective subdivision.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

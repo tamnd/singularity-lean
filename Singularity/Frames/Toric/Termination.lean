@@ -24,6 +24,11 @@ Passing to `F^*(v)` keeps the cones that do not contain `v` and replaces those t
 * `Toric.latticePoints_ncard_lt`: the new cones have smaller multiplicity.
 * `Toric.fanMult_lt`: one star subdivision lowers the measure of a simplicial fan.
 * `IsStarSequence.exists_isRegularFan`: a simplicial fan has a star sequence ending in a regular fan.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

@@ -35,6 +35,11 @@ norm of the integral closure of `J ^ m` (`BethPoint.idealNorm_integralClosurePow
   integral closure of `J ^ m`.
 * `Singularity.LinkFrame.isStable_integralClosurePowSheaf`: the integral closure of `J ^ m` is
   stable.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

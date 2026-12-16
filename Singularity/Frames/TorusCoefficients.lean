@@ -25,6 +25,11 @@ The argument holds in every characteristic and for all weights, including weight
 * `torusAxis`: the substitution `X_i ↦ T`, `X_j ↦ 0` for `j ≠ i`.
 * `LinkFrame.IsTorusExpansion.axis`: the maps `θ_i` of a torus expansion.
 * `LinkFrame.isInvariant_iff_forall_coeff`: invariant ideals are those whose sections on the torus stable affine open sets are closed under the coefficients of the `θ_i`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

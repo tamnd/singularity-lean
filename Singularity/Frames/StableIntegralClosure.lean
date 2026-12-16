@@ -26,6 +26,11 @@ A pole of `q` along a divisor through `x` that is not in `V(π)` is seen by the 
 * `BethPoint.normLE_of_isIntegralOverIdeal`, `BethPoint.isIntegralOverIdeal_of_normLE`, `BethPoint.normLE_iff_isIntegralOverIdeal`: norm bounds on the link as integral closure memberships.
 * `BethPoint.exists_algebraMap_eq_mul_pow_of_normLE`: bounded rational functions are regular up to a power of `g`.
 * `LinkFrame.isStable_iff_isIntegralOverIdeal`: stability of an ideal of a link frame as integral closure memberships.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing PowerSeries Filter Topology

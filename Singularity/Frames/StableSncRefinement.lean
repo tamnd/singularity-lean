@@ -16,6 +16,11 @@ The construction is the one of `exists_isStableLogResolution`. Let `g₀ : Z₀ 
 ## Main results
 
 * `Singularity.LinkFrame.exists_stableSncRefinement`: the stable log refinement.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

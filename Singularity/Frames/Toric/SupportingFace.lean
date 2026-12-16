@@ -19,6 +19,11 @@ For the supporting face write `x = ∑ a_w w` with `a_w ≥ 0` over `w ∈ s`, a
 
 * `Toric.farkas_fin`, `Toric.farkas_finset`: Farkas' lemma over `ℚ`.
 * `polyhedralSupportingFace`: `PolyhedralSupportingFace`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

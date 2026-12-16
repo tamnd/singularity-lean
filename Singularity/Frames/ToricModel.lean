@@ -32,6 +32,11 @@ The proof follows the book, on each irreducible component `Z` of `X` in turn, si
 * `Singularity.HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular_of_over`: Proposition 12.1.4 from `ToricResolutionOver k`.
 * `Singularity.HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular`: Proposition 12.1.4 from the cited `ToricResolutionOfLogRegular`.
 * `Singularity.HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular_charP`: Proposition 12.1.4 over an F-finite field of characteristic `p`, with no cited input.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
