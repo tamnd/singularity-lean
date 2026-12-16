@@ -134232,3 +134232,23 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U7 core I4: the letter move at an isometric point, Singularity/Charts/Proof/PushLetterMove.lean). On a push, with tau = s′/u and j an isometry of Omega, the letter move mTheta with parameter j tau at j after the inclusion of the product chart of C2, restricted to C1, is j after pi1, for every point pi1 of the product chart of C1 that is Q on the ring of C1 in K and fixes a: both sides agree at a by coord_eq, and on the ring the move is the lift T2 at j after nu2 tau by mTheta_eq, which commutes with j and is Q there. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_sub_le_of_near_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I5: a point close to the base point is isometric, Singularity/Charts/Proof/PushCloseLift.lean). If a is a Gauss tuple of radius 1 over K and phi is a k-embedding of K(a) fixing a with |phi f - f| at most theta |f| on K, theta < 1, then |phi x - x| is at most theta |x| on K(a): write x = P(a)/Q(a), bound each term of P^phi(a) - P(a) by theta times the Gauss norm, and pass to the quotient. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_eval₂_eq_gaussNorm_of_near
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I5: a point close to the base point is isometric, Singularity/Charts/Proof/PushCloseLift.lean). If tau is a Gauss tuple of radii c over F and phi is a k-embedding of F with |phi x - x| at most theta |x|, theta < 1, then |P^phi(tau)| is the Gauss norm of radii c of P for every polynomial P over F, since tau stays Gauss over phi(F) and phi keeps absolute values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.eq_restrictChartPt_comp
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I5: a point close to the base point is isometric, Singularity/Charts/Proof/PushCloseLift.lean). A point W of the product chart of C1 that agrees on the ring of C1 in K with an embedding sigma of K(a) fixing a, and fixes a, is j after the inclusion of the product chart of C2 restricted to C1, for every j equal to sigma on K(a), by the equality of points of a product chart from their values on the chart ring and at a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_isometry_of_close
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I5: a point close to the base point is isometric, Singularity/Charts/Proof/PushCloseLift.lean). On a push, with tau = s′/u, a point W of the product chart of C1 close to the base point is j after the inclusion of the product chart of C2, for an isometric k-automorphism j of Omega fixing tau, given local monomialization of K, a large model, a Gauss of radius 1 over K and trdeg K(a) at most aleph0: the part of W on the ring of C1 lifts to P1 on K near the inclusion, P1 extends to K(a) with a fixed, tau stays Gauss over the image, and the large model gives j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_mΘ_eq_of_close
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I5: a point close to the base point is isometric, Singularity/Charts/Proof/PushCloseLift.lean). On a push, with tau = s′/u, the letter move mTheta with parameter tau at a point close to the base point is j after pi1 for an isometric k-automorphism j of Omega, for every point pi1 of the product chart of C1 that is Q on the ring of C1 in K and fixes a, from the close point lemma and the letter move at an isometric point. Axioms: propext, Classical.choice, Quot.sound.'
