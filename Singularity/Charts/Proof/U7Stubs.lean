@@ -7,6 +7,7 @@ import Singularity.Charts.Henselization
 import Singularity.Charts.Proof.GaussExtend
 import Singularity.Charts.Proof.ThetaAxis
 import Singularity.Charts.Tower.CentredExtend
+import Singularity.Charts.Tower.ChartTowerEq
 import Singularity.Charts.Tower.TowerData
 
 /-!
@@ -109,7 +110,63 @@ theorem IsLocalContraction.apply_mem_of_isHenselClosed {D : Subring Ω}
     {σ : hensClosure D →+* Ω} (hσ : IsLocalContraction σ) {S : Subring Ω}
     (hS : IsHenselClosed S) (hD : ∀ x (hx : x ∈ D), σ ⟨x, le_hensClosure D hx⟩ ∈ S)
     (x : hensClosure D) : σ x ∈ S := by
-  sorry
+  have hH := isHenselClosed_hensClosure D
+  set E := (S.comap σ).map (hensClosure D).subtype
+  have hmem : ∀ {y : Ω}, y ∈ E ↔ ∃ hy : y ∈ hensClosure D, σ ⟨y, hy⟩ ∈ S := by
+    intro y
+    constructor
+    · rintro ⟨z, hz, rfl⟩
+      exact ⟨z.2, hz⟩
+    · rintro ⟨hy, h⟩
+      exact ⟨⟨y, hy⟩, h, rfl⟩
+  have hDE : D ≤ E := fun y hy => hmem.2 ⟨_, hD y hy⟩
+  have hE : IsHenselClosed E := by
+    refine ⟨fun u hu h1 => ?_, ?_⟩
+    · obtain ⟨hu, hσu⟩ := hmem.1 hu
+      have hu0 : u ≠ 0 := by rintro rfl; simp at h1
+      have hv : u⁻¹ ∈ hensClosure D := hH.1 u hu h1
+      have huv : (⟨u, hu⟩ : hensClosure D) * ⟨u⁻¹, hv⟩ = 1 := Subtype.ext (mul_inv_cancel₀ hu0)
+      have hinv : σ ⟨u⁻¹, hv⟩ = (σ ⟨u, hu⟩)⁻¹ :=
+        eq_inv_of_mul_eq_one_right (by rw [← map_mul, huv, map_one])
+      refine hmem.2 ⟨hv, ?_⟩
+      rw [hinv]
+      exact hS.1 _ hσu (hσ.absVal_map_eq_one huv)
+    · rintro P hP hc ϑ h0 hd ⟨ϑ₀, hϑ₀, hlt⟩
+      obtain ⟨hϑ₀H, hσϑ₀⟩ := hmem.1 hϑ₀
+      have hcH : ∀ i, P.coeff i ∈ hensClosure D := fun i => (hmem.1 (hc i)).1
+      have hϑ : ϑ ∈ hensClosure D := hH.2 P hP hcH ϑ h0 hd ⟨ϑ₀, hϑ₀H, hlt⟩
+      refine hmem.2 ⟨hϑ, ?_⟩
+      -- Move `P` to a polynomial `P₀` over `Hens(D)` and push it forward along `σ`.
+      have hcs : (P.coeffs : Set Ω) ⊆ hensClosure D := fun y hy => by
+        obtain ⟨n, -, rfl⟩ := Polynomial.mem_coeffs_iff.1 hy
+        exact hcH n
+      set P₀ := P.toSubring (hensClosure D) hcs
+      have hmap : P₀.map (hensClosure D).subtype = P := Polynomial.map_toSubring _ _ _
+      have heval : ∀ y : hensClosure D, P.eval (y : Ω) = ((P₀.eval y : hensClosure D) : Ω) :=
+        fun y => by
+          rw [← hmap]
+          exact Polynomial.eval_map_apply (f := (hensClosure D).subtype) y
+      have heval' : ∀ y : hensClosure D,
+          P.derivative.eval (y : Ω) = ((P₀.derivative.eval y : hensClosure D) : Ω) := fun y => by
+        rw [← hmap, Polynomial.derivative_map]
+        exact Polynomial.eval_map_apply (f := (hensClosure D).subtype) y
+      have hP₀ : P₀.eval ⟨ϑ, hϑ⟩ = 0 := Subtype.ext (by rw [← heval, h0]; rfl)
+      set w := P₀.derivative.eval ⟨ϑ, hϑ⟩
+      have hw : absVal (w : Ω) = 1 := by rw [← heval']; exact hd
+      have hw' : w * ⟨(w : Ω)⁻¹, hH.1 _ w.2 hw⟩ = 1 :=
+        Subtype.ext (mul_inv_cancel₀ (by intro h; rw [h, map_zero] at hw; exact zero_ne_one hw))
+      refine hS.2 (P₀.map σ) (((Polynomial.monic_toSubring _ _ _).2 hP).map σ) (fun i => ?_)
+        (σ ⟨ϑ, hϑ⟩) ?_ ?_ ⟨σ ⟨ϑ₀, hϑ₀H⟩, hσϑ₀, ?_⟩
+      · rw [Polynomial.coeff_map]
+        exact (hmem.1 (hc i)).2
+      · rw [Polynomial.eval_map_apply, hP₀, map_zero]
+      · rw [Polynomial.derivative_map, Polynomial.eval_map_apply]
+        exact hσ.absVal_map_eq_one hw'
+      · rw [← map_sub]
+        exact hσ.2 _ hlt
+  obtain ⟨y, hy, hyx⟩ := Subring.mem_map.1 (hensClosure_le hDE hE x.2)
+  obtain rfl : y = x := Subtype.ext hyx
+  exact hy
 
 namespace Tower
 
@@ -122,7 +179,17 @@ theorem IsCentredPt.extendToHensel_mem_henselizationField {L : IntermediateField
     {F : IntermediateField k Ω} (hF : ∀ f : (Monomialization.productChart C a).ring, π f ∈ F)
     (f : chartHenselSubring C a) :
     extendToHensel π f ∈ henselizationField F := by
-  sorry
+  obtain ⟨hσ, hσπ⟩ :=
+    extendToHensel_spec (hπ.existsUnique_extend_chartHensel hC ha ha1).exists
+  refine (Subring.mem_inf.1 (hσ.apply_mem_of_isHenselClosed
+    (isHenselClosed_henselization_integer F) (fun y hy => ?_) f)).1
+  have hyR : y ∈ (Monomialization.productChart C a).ring :=
+    (Subring.closure_le (t := (chartBaseRing C a).toSubring)).2
+      ring_union_range_subset_chartBaseRing hy
+  refine Subring.mem_inf.2 ⟨?_, (Valuation.mem_integer_iff _ _).2 (hσ.1 _)⟩
+  change extendToHensel π (inclHens C a ⟨y, hyR⟩) ∈ henselizationField F
+  rw [hσπ]
+  exact le_henselizationField F (hF _)
 
 end Tower
 
