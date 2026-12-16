@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.NormField.AlgClosedClosure
+import Singularity.Flows.Proof.NormField.IsometricClosure
 import Singularity.Flows.Proof.NormField.Residue
 import Singularity.Flows.Proof.NormField.Retraction
 
@@ -16,6 +17,8 @@ integral coefficients has a value of norm `1` when the residue field is infinite
 `NormField/Residue.lean`.
 In an algebraically closed normed field, the closure of an algebraically closed subfield is
 algebraically closed (`NormField/AlgClosedClosure.lean`).
+Every ultrametric normed field embeds isometrically into a complete algebraically closed
+ultrametric normed field in the same universe (`NormField/IsometricClosure.lean`).
 
 ## Source
 
