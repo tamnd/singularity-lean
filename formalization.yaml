@@ -49972,6 +49972,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). An algebra over a subalgebra preserved by a triangular group fixing only scalars is finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.exists_finset_indep_smul_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). If no n + 1 vectors of a set s are linearly independent, then s contains a linearly independent finite subset of at most n vectors whose span holds a nonzero multiple of every vector of s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.exists_finset_subset_span_of_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Over a Noetherian ring T, if a non-zero-divisor c carries a set B into the span of a finite set, then B lies in the span of a finite subset of B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.isIntegral_adjoin_range_of_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). If g from R[X_1, ..., X_s] to a subalgebra A is integral and y_i is the image of X_i, then every element of A is integral over R[y]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.finite_adjoin_range_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Let y and z lie in the polynomial ring κ[x] over a field κ that is an algebra over a field k₀. If κ[x] is finite over κ[z] and each element of z is integral over k₀[y], then κ[x] is finite over κ[y]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.exists_noether_basis_in_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Noether normalization inside a subalgebra. Let B be a k0-subalgebra of κ[x_1, ..., x_m] with no m + 1 elements algebraically independent over k0, and let z be a finite subset of B with κ[x] finite over κ[z]. Then k0[z] contains y_1, ..., y_m, algebraically independent over k0 and over κ, with z integral over k0[y] and κ[x] finite over κ[y]. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T1ChainTameDescent.TameComponent
       kind: statement
       status: open
