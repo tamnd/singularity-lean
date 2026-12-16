@@ -27,6 +27,11 @@ For `G(A)` the two sides of the presentation are log functions `q log |J|` and `
 * `LinkFrame.FrameSystem.exists_mul_eval_eq_log_sub_log`: `d ψ = log |a| - log |b|` on `L_S`.
 * `LinkFrame.FrameSystem.exists_idealNorm_eq_exp_mul`: for a rational level `c` in `(x, y)`, `|a| = e^{d (ψ - c)} |b|` on `L_S`.
 * `LinkFrame.FrameSystem.exists_rat_level`: P.b1, a rational level `c` in `(x, y)` with `ψ ≤ c` exactly where `|a| ≤ |b|` and `ψ < c` exactly where `|a| < |b|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

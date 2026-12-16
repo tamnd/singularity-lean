@@ -21,6 +21,11 @@ This file is part of item PC.7 of Statement P on issue #1432 (step B0c of the gl
 * `Singularity.Hartogs.preservesSubring_of_isLocalRingOfNormalizedBlowup`: `τ` preserves a Noetherian normal local ring `R′` of the normalized blowup of `R0` along `F` in the chart of `j` if it maps `R0[F/j]` into series over `R′`.
 
 The core is the least bad coefficient. Order `σ` by a well order, so the exponents are well ordered lexicographically (`MvPowerSeries.lexOrder`). Let `e` be the least exponent with `c = coeff e G ∉ R`. Cut `G` below `e` to a series `h` over `R` and put `g = G - h`. Then `D g^m` is a series over `R` with coefficient `D₀ c^m` at `m e`, so `R[c]` lies in the finite `R`-module `R D₀⁻¹`. Since `R` is Noetherian, `c` is integral over `R`, so `c ∈ R`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

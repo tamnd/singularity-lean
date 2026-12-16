@@ -15,6 +15,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 * `Singularity.LinkFrame.iterCoeff_eq_self`, `Singularity.LinkFrame.iterCoeff_pi_single`, `Singularity.LinkFrame.iterCoeff_cons_zero`: the iterated coefficient at `0`, at a single index, and with a first index `0`.
 * `Singularity.LinkFrame.mem_of_isGroupLawCoaction`: one flow.
 * `Singularity.LinkFrame.exists_mem_iterCoeff_mul`: a chain of flows.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

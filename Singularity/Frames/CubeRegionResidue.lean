@@ -22,6 +22,11 @@ This file is part of item PC.9 of the route for Statement P on issue #1432 (step
 * `Singularity.LinkFrame.WitnessMap.coeff_normalizedExpansion_eq_zero`.
 * `Singularity.LinkFrame.CubeFrame.coeff_single_normalizedExpansion_coord_regionFrame`, `Singularity.LinkFrame.CubeFrame.coeff_normalizedExpansion_coord_regionFrame_eq_zero`.
 * `Singularity.LinkFrame.CubeFrame.regionVar_notMem_range`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

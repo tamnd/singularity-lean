@@ -17,6 +17,11 @@ A nonzero germ whose ideal contains a power of the boundary lies outside every p
 
 * `LinkFrame.isBoundaryMonomialAt_of_pow_le`, `LinkFrame.isBoundaryMonomialAt_restrictOpen`: boundary monomials from the boundary.
 * `LinkFrame.CubeFrame.isBoundaryMonomialAt_coord_regionFrame`: the coordinates are boundary monomials on the cube region frame.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

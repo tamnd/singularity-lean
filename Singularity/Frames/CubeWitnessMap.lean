@@ -18,6 +18,11 @@ The map of stalks is the stalk map of the projection, extended by the map `ι : 
 
 * `LinkFrame.CubeFrame.chainEmb`: the chain of `A` as the first block of the chain of `A_S`.
 * `LinkFrame.CubeFrame.witnessMap`: the witness map from `A` at the projection of `z` to `A_S` at `z`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

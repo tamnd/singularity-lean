@@ -22,6 +22,11 @@ This file is part of step 5 of item P6 of Statement P on issue #1432. It shows t
 * `LinkFrame.fixesBoundaryPow_restrictOpen`: restrictions to torus stable open sets.
 * `LinkFrame.fixesBoundaryPow_blowupFrameOf`, `LinkFrame.fixesBoundaryPow_blowupFrame`: frames on normalized blowups along stable ideals.
 * `LinkFrame.fixesBoundaryPow_roundFrame`, `LinkFrame.fixesBoundaryPow_roundFrame_of_radius_one`: round frames.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

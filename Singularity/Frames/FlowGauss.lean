@@ -40,6 +40,11 @@ For a stable ideal `J` and a section `f` of `J`, stability gives `|θ_{i,m}(f)|_
 * `LinkFrame.flowSeminorm_le_one`, `LinkFrame.sectionSeminorm_le_flowSeminorm`: `|·|_w ≤ |·|_(w,i) ≤ 1`.
 * `LinkFrame.idealNorm_flowPoint`: `|J|_(w,i) = |J|_w` for every stable `J`.
 * `LinkFrame.flowGaussLink_mem_levelFibre`: the Gauss point along `θ_i` lies in the level fibre of `w`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

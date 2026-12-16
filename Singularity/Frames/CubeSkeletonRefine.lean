@@ -27,6 +27,11 @@ For Statement P (node SG0V10110G), item PC.7d.3 (Theorem 7.12 of Volume 10, clau
 
 * `LinkFrame.CubeFrame.region_of_liesOver_rescale`: the centres over `ẑ` on a blowup along `J R` lie in the region.
 * `LinkFrame.CubeFrame.exists_snc_refinement_of_isUnitBallInvariantAt`: the refinement with a free chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

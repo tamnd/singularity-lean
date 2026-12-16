@@ -65,6 +65,11 @@ Where `ψ < x` the inequality `|Q₂ (a^N)^M| < |Q₁ (b^N)^M|` holds by the cho
 * `Singularity.LinkFrame.CubeFrame.controlsAt_sup_iff_of_stableStep`: the sum of two steps is equivalent to the first one where it has the larger value.
 * `Singularity.LinkFrame.FrameSystem.gluing_of_stableStep`: P1 for a frame system from the stable step.
 * `Singularity.LinkFrame.frameSystemOf_gluing`, P1 for `frameSystemOf`, is in `Singularity.Frames.StableStepConstruction`, which proves the stable step from the chain conditions and a narrower named input.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

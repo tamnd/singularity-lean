@@ -16,6 +16,11 @@ This file is part of item PC.9 of the route for Statement P on issue #1432 (step
 
 * `Singularity.LinkFrame.CubeFrame.codimLEAtPoint_regionFrame`: the bound at a point.
 * `Singularity.LinkFrame.CubeFrame.codimLE_regionFrame`: the bound on the link.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

@@ -28,6 +28,11 @@ The projection `𝔸(n; X) ⟶ X` is smooth and affine, so `𝔸(n; X)` is a var
 * `Singularity.isIntegrallyClosed_stalk_affineSpace`: its local rings are integrally closed.
 * `Singularity.compl_support_comap_subset_regularLocus`: it is regular off `π 𝒪`.
 * `Singularity.exists_stalkIdeal_comap_eq_span`: `π 𝒪` is invertible.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

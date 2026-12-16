@@ -19,6 +19,11 @@ The identification of the characters of `A_S` sends `(ℓ, a)` to the concatenat
 * `LinkFrame.cubeFrame_weightEquiv_symm`: the identification of the characters of the cube frame, split along the two blocks.
 * `LinkFrame.exists_cubeFrame_weightEquiv_symm`: the same with disjoint embeddings of the two blocks.
 * `LinkFrame.CubeFrame.trdeg_regionFrame_le`: `trdeg_k K(region frame) ≤ trdeg_k K + |S|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

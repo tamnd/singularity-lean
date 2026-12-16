@@ -29,6 +29,11 @@ The map `ψ` lifts along `q` to the map `Spec R[t] ⟶ X_T` over `X` with the co
 * `Singularity.gaussNorm_mul_of_isNonarchimedean`: the Gauss norm of a non-archimedean multiplicative seminorm is multiplicative.
 * `Singularity.BethPoint.liesOver_gaussPoint`: the Gauss point lies over `w`.
 * `Singularity.LinkFrame.CubeFrame.Restricts.exists_liesOver_coordNorm_eq`: a point of the link of `A_T` over `w` with `|t_v| = σ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

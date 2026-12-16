@@ -25,6 +25,11 @@ This is `CubeSliceGluing`. It is a statement about the cube frames of `A` only, 
 * `LinkFrame.mem_frameVis_comp_frameProj_iff`: a model of `L_T` sees the pull back of `q log |J|` at `u` iff it controls `J 𝒪_{X_T}` at `u`.
 * `LinkFrame.sliceGluing_framePatchingSystemOf_iff`: P2 for `G(A)` is equivalent to `CubeSliceGluing`.
 * `LinkFrame.sliceGluing_frameSystemOf`: P2 for `frameSystemOf` from `CubeSliceGluing`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

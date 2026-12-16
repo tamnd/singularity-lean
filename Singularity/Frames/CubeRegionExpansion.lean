@@ -14,6 +14,11 @@ This file is part of item PC.9 of the route for Statement P on issue #1432 (step
 * `Singularity.LinkFrame.iterCoeff_of_forall_eq_C`, `Singularity.LinkFrame.iterCoeff_of_eq_C_add_X`: the iterated coefficients of an element fixed by every flow, or moved by one flow as `f ↦ f + T`.
 * `Singularity.LinkFrame.CubeFrame.torusExpansion_coordField`: the torus expansion of `t_v` is `t_v (1 + X_v)`.
 * `Singularity.LinkFrame.CubeFrame.normalizedExpansion_coord`: the normalized expansion of `t_v` is `1 + X_v + (a^(N_v) / t_v) Y_v`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

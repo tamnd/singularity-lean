@@ -40,6 +40,11 @@ For invariance, the torus stable affine open set `U_x × 𝔸^T` of `A_T` is the
 * `LinkFrame.CubeFrame.Restricts.map_mem_weight`: `κ` maps the weight `(ℓ, a)` of `K_S` into the weight `(ℓ, a)` of `K_T`.
 * `LinkFrame.CubeFrame.Restricts.isInvariant`: `J 𝒪_{X_T}` is invariant under the torus of `A_T` if `J` is invariant under the torus of `A_S`.
 * `LinkFrame.CubeFrame.Restricts.isStable`: `J 𝒪_{X_T}` is stable on `A_T` if `J` is stable on `A_S`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

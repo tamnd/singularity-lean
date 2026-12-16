@@ -20,6 +20,11 @@ unless a construction says otherwise. This file proves the basic facts about the
   chain.
 * `LinkFrame.flow_boundary_of_mem`, `LinkFrame.IsStable.normLE_coeff_of_mem`: condition (C3) and the
   bound of a stable ideal at a point of the link whose centre lies in the domain of the flow.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

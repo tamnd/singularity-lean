@@ -29,6 +29,11 @@ Statement P (issue #1432), the first part of the monomial clause of Theorem 7.12
   chart are Laurent polynomials in the cube coordinates.
 * `Singularity.LinkFrame.CubeFrame.IsUnitBallInvariantAt.dim_eq_zero`: log charts at an invariant
   point have dimension `0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

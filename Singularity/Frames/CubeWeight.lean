@@ -18,6 +18,11 @@ Products and inverses are clear. The image of `k` lies in `K_0 t^0`, since `ι` 
 
 * `Singularity.LinkFrame.cubeWeight`: the subgroup `K_ℓ t^a` of `K(t)`.
 * `Singularity.LinkFrame.mul_mem_cubeWeight`, `Singularity.LinkFrame.inv_mem_cubeWeight`, `Singularity.LinkFrame.toFunctionField_mem_cubeWeight`, `Singularity.LinkFrame.iSupIndep_cubeWeight`: the conditions of a link frame on the weights.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

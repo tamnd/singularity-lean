@@ -33,6 +33,11 @@ Stability of `Ξ` is used only as a hypothesis, for admissibility and for `|Ξ|_
 * `Singularity.seminormIdeal_taylorCoeffIdeal_le`: bounded Taylor coefficients give control of every ideal.
 * `LinkFrame.CubeFrame.controlsAt_of_isUnitBallInvariantAt`: Lemma GB1, an invariant point is controlled for every ideal sheaf.
 * `LinkFrame.CubeFrame.isUnitBallInvariantAt_of_forall_controlsAt`: Lemma GB1, the converse for stable `Ξ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory MvPowerSeries IsLocalRing
