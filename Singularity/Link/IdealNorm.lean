@@ -26,6 +26,11 @@ A multiplicative seminorm `v` bounded by `1` is nonarchimedean, since `v(a + b)^
 ## What is not proved
 
 A point of `X^beth` in `Singularity.BethPoint` has no field for the point `ξ_w` of its kernel. So the second half of Proposition 7.1.6(4) is stated here as `Singularity.BethPoint.idealNorm_eq_zero_iff`: `|J|_w = 0` if and only if `J_x` is in the kernel of the seminorm. The form with the point `ξ_w` is `Singularity.BethPoint.idealNorm_eq_zero_iff_kernelPoint_mem` in `Singularity/Link/ValuationRing.lean`. Proposition 7.1.6(3) is stated here for one integral equation. The form with the integral closure of an ideal sheaf is in `Singularity/Link/IdealNormIntegral.lean`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing

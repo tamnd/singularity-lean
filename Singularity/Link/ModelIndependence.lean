@@ -29,6 +29,11 @@ space `X^beth`. Near a point `w` with `|π|_w > ε` this shows that the restrict
   is a bijection between the points with `|π 𝒪_Y|_v ≠ 0` and the points with `|π|_w ≠ 0`.
 * `Singularity.BethPoint.comapHomeomorph`: Theorem 7.3.5(1), it is a homeomorphism.
 * `Singularity.IsModel.bethHomeomorph`: Theorem 7.3.5(1) for a model of a pair.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology

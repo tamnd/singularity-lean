@@ -47,6 +47,11 @@ lexicographically and take the least exponents `i` and `j` where `f` and `g` att
 Every other pair `(b, c)` with `b + c = i + j` has `b < i` or `c < j`, so its product of terms is
 smaller (`Singularity.exists_dominant_of_isGaussRestricted`), and Mathlib's
 `MvPowerSeries.gaussNorm_le_mul` gives `|f|_r |g|_r ≤ |fg|_r`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

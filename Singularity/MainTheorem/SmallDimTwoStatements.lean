@@ -31,6 +31,11 @@ The last sentence of Theorem 14.4.1 passes from `LM_m(Ω)` for `1 ≤ m ≤ n` t
 * `hasLMAtAllEmbeddings_of_trdeg_le_two`: Proposition 20.4.5 for `n = 2` with no open hypothesis, from `LM_1(Ω)` and `LM_2(Ω)`.
 * `exists_hasLM_of_trdeg_le_two`: Step 9 of Proposition 22.3.4, LM for function fields of transcendence degree at most two outside `Ω`, through an isometric embedding (Proposition 13.1.10(b)).
 * `lmInDim_le_three_of_statementOIn_two`, `monomialization_three_of_statementO_two`: Corollary 17.4.2 and Theorem 17.5.1 in transcendence degree three, with Statements O and X in transcendence degree two from Statements 16.5.6 and 16.6.4 and Statement `T_3` from Corollary 17.2.14(b). The names are kept, although Statements O and X are no longer hypotheses.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

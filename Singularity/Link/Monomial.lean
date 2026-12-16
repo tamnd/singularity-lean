@@ -21,6 +21,11 @@ That `|·|_α` is a multiplicative seminorm when `S` is as in the book is Theore
 * `Singularity.monomialIdeal`: the ideal `I_t`.
 * `Singularity.monomialOrder`: the order `ν_α`, with values in `[0, ∞]`.
 * `Singularity.monomialNorm`: the monomial seminorm `|·|_α`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped ENNReal NNReal

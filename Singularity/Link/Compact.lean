@@ -23,6 +23,11 @@ The topology of `X^beth` is the coarsest one for which the norm `w ↦ |J|_w` of
 * `Singularity.LinkPoint.isClosedEmbedding_toBethPoint`: Theorem 7.4.1, the link is the closed subset `{w : |π|_w = e⁻¹}` of `X^beth` with the subspace topology. Hence it is compact (`Singularity.LinkPoint.compactSpace`).
 
 The Hausdorff half of Theorem 7.4.1 is `Singularity.BethPoint.t2Space` and `Singularity.LinkPoint.t2Space` in `Singularity.Link.Separation`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 open AlgebraicGeometry CategoryTheory Filter Topology IsLocalRing
 

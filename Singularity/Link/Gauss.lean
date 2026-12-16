@@ -29,6 +29,11 @@ This file proves Theorem 7.2.4 of Volume 10 (the Gauss lemma) for polynomials. L
 Mathlib proves `gaussNorm (f g) ≤ gaussNorm f gaussNorm g` (`MvPowerSeries.gaussNorm_mul_le`), and the reverse inequality given a dominant pair of indices (`MvPowerSeries.gaussNorm_le_mul`). The dominant pair is the argument of the book. Order the exponents lexicographically, after a choice of a linear order on the variables. Let `β₀` be the least exponent where the norm of `f` is attained and `γ₀` the same for `g`. For any other pair `(β, γ)` with `β + γ = β₀ + γ₀`, either `β < β₀` or `γ < γ₀`, so the product of the terms at `(β, γ)` is smaller than at `(β₀, γ₀)`. The case where `f` or `g` has norm `0` is trivial.
 
 The book also treats the ring `A⟨T⟩_r` of restricted power series. Only polynomials are treated here.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

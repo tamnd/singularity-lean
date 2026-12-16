@@ -32,6 +32,11 @@ Proposition 22.3.4 of Volume 10 of the handbook, `LM_2(Ω)`: over a perfect fiel
 ## The proof
 
 Step 1 (the reduction to `cork(L) = 1`): if `cork(L) = 0`, Theorem 13.4.5 applies. Otherwise, since the absolute value of `L` is nontrivial, `rr(L) ≥ 1`, and Abhyankar's inequality gives `rr(L) = 1` and `s(L) = 0`. Let `V` be the valuation ring of `L`, of rational rank one, and `A₀ ⊆ V` an affine model with `Spec A₀` regular (Step 2, `exists_isRegularScheme_affineModel_of_localUniformizationTrdegTwo`, from local uniformization: the regular locus of an affine model with a regular local ring at the center of `V` is open). For each finite `Ψ ⊆ L^×`, Steps 3 to 6 (`exists_unitsMulZPowers_of_isRegularScheme`) give an affine model `B ⊇ A₀` in `V` and a regular system of parameters `s ∋ z` of the local ring `R` of `B` at the center of `V`, such that each `ψ ∈ Ψ` is a unit of `R` times a power of `z`, and each element of `B` has such a denominator in `A₀`. Since `s(L) = 0`, the residue field of `R` is algebraic over `k`, and the dimension formula gives `dim R = 2`; so `s = {z, y}`. Then `(R; z; y)` is a monomial chart of `L` (Step 7), with monomial denominators over `A₀` (Step 8), in which each `ψ ∈ Ψ` is a monomial. One model suffices (Lemma 13.2.5, `hasLM_of_oneModel`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal IsLocalRing
