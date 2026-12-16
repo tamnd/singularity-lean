@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Algebraic.Homogenization
 import Singularity.Flows.Proof.Algebraic.MonomialSpan
+import Singularity.Flows.Proof.Algebraic.SeparableRange
 import Singularity.Flows.Proof.Algebraic.WeightedDegree
 
 /-!
@@ -13,7 +14,9 @@ Weighted degree bounds for monic polynomials over a polynomial ring, weighted in
 and the total degree bound on their traces (`Proof/Algebraic/WeightedDegree.lean`). The
 homogenization map, weighted integrality as integrality of `a X^N`, and products of weighted
 integral elements (`Proof/Algebraic/Homogenization.lean`). Nonzero fixed vectors of
-automorphism groups that are triangular on generators (`Proof/Algebraic/MonomialSpan.lean`).
+automorphism groups that are triangular on generators (`Proof/Algebraic/MonomialSpan.lean`). Criteria for
+separable elements and elements of the base field, and coefficients over a closure
+(`Proof/Algebraic/SeparableRange.lean`).
 
 ## Source
 
