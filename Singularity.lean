@@ -139,6 +139,7 @@ import Singularity.Frames.CubeSkeletonModel
 import Singularity.Frames.CubeSkeletonRefine
 import Singularity.Frames.StratumClosure
 import Singularity.Frames.CubeGaussValue
+import Singularity.Frames.CubeKernelValue
 import Singularity.Frames.CubeGaussContinuity
 import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen

@@ -120375,6 +120375,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the value of a Laurent polynomial sum over n of iota(g_n) t^n at the Gauss extension is the maximum over n of |g_n|_w e^(n . rho). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.algebraMap_mem_ratSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the image in the function field of a germ at the centre lies in the ring of quotients of a Beth point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.ratSeminorm_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the seminorm of a Beth point on its ring of quotients extends its seminorm on the stalk at the centre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.inv_mem_ratSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the inverse of a germ of positive seminorm lies in the ring of quotients of a Beth point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.zpow_mem_ratSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), every integer power of an element of the ring of quotients whose inverse is also in it lies in the ring of quotients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.ratSeminorm_sum_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), a finite sum of elements of seminorm at most c >= 0 has seminorm at most c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.ratSeminorm_eq_functionFieldValuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), at a valuative point the seminorm on the ring of quotients is the valuation on the function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.ι_mem_ratSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the pullback iota(g) of an element g of the ring of quotients of the restriction of a point u lies in the ring of quotients of u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.monomial_mem_ratSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), at a point u with |t_v|_u > 0 for all v the monomial iota(g) t^n lies in the ring of quotients of u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.ratSeminorm_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), at a point u with |t_v|_u > 0 for all v the value of iota(g) t^n is |g|_w times the product of |t_v|_u^(n_v). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsGaussGraded.ratSeminorm_le_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), at a graded point with |t_v|_u > 0 for all v each term of a Laurent polynomial with distinct exponents has value at most that of the sum, with no valuative hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.seminorm_coord_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the value of the coordinate germ t_v at the Gauss extension with log radii rho is e^(rho_v). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.monomial_mem_ratSubring_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the monomial iota(g) t^n lies in the ring of quotients of the Gauss extension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.ratSeminorm_gaussExtOf_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the value of iota(g) t^n at the Gauss extension is |g|_w e^(n . rho), with no valuative hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.sum_mem_ratSubring_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), a Laurent polynomial sum over i of iota(g_i) t^(e_i) lies in the ring of quotients of the Gauss extension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.ratSeminorm_gaussExtOf_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the value of a Laurent polynomial with distinct exponents at the Gauss extension is the maximum over its terms of |g_i|_w e^(e_i . rho), with no valuative hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.supExp
       kind: definition
       status: proved
