@@ -31,6 +31,11 @@ Let `A` be the matrix of a valid run for the weight `γ`, and let `γ'` be the w
 ## References
 
 * Volume 5, Section 2.3 of the handbook.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Perron

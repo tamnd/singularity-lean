@@ -33,6 +33,11 @@ Let `L` be the algebraic closure of `H` in `Ω`. It is normal over `H`. Each `H`
 * The handbook, Volume 9, Section 7.4: Proposition 7.4.18, Step 1.
 * The handbook, Volume 9, Section 7.5: (H3).
 * The handbook, Volume 9, Section 6.9: Proposition 6.9.8, Step 1.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped NNReal

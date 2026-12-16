@@ -46,6 +46,11 @@ The proof has three steps.
 The scheme `T` of the universal property is affine here. The case of an arbitrary scheme `T`, and
 the statement `Singularity.IsBlowup (blowupSchemeToSpec I) (specIdealSheaf I)`, are in
 `Singularity.Surface.Blowup.UniversalLocal`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

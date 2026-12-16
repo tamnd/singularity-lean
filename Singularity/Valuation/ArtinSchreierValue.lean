@@ -13,6 +13,11 @@ Mathlib writes valuations multiplicatively. So `v(b) > 1` here is `v(b) < 0` in 
 
 1. If `v(b) > 1`, then `v(η)^n = v(b)` (`valuation_pow_eq_of_one_lt_valuation_pow_sub_self`). With `n = p` and `b = t^(-1/p^m)`, this is the first claim `w(η_m) = -1/p^(m+1)` of Lemma 3.2.4.
 2. If `v(b) = 1`, then `v(η) = 1` (`valuation_eq_one_of_valuation_pow_sub_self_eq_one`). This is the first step of Example 3.2.6 (2).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

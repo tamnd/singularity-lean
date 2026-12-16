@@ -41,6 +41,11 @@ The induction `Singularity.artinSchreier_tower_induction` takes the passage alon
 
 * The handbook, Volume 9, Chapter 4, Section 4.5, Proposition 4.5.14 and Remark 4.5.17.
 * The handbook, Volume 6, Proposition 2.1.4 (the tower of a Galois extension of degree `p ^ r`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IntermediateField Module

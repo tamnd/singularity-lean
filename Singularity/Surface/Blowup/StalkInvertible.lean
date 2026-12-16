@@ -68,6 +68,11 @@ open `Spec R` itself. Second, the stalk of `Spec B` at `p` is `B_p`, and the sta
 
 The file does not glue the maps on the open sets `D(s)`. So it does not prove the universal
 property of the blowup on schemes.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

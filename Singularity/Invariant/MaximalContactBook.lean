@@ -32,6 +32,11 @@ Let `k` have characteristic zero, let `f ∈ k[x_1, ..., x_{n-1}, z]` have order
 * `Singularity.notMem_localization_pow_succ_of_iterate_pderiv_notMem`: Proposition 1.3.3(1), in the local ring.
 * `Singularity.iterate_pred_pderiv_mem_of_mem_localization_pow`: Proposition 1.3.3(3), in the local ring.
 * `Singularity.MaximalContactCharZero`: the statement of Proposition 1.3.3(4), cited by the book [Kol07, Chapter 3], [Wlo05] and proved as `Singularity.maximalContactCharZero`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing MvPolynomial

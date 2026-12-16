@@ -28,6 +28,11 @@ Fix `P ∈ H[X]` with `deg P ≥ 1`, and let `F_a(γ) = gaussVal γ (P(X + a))` 
 * The handbook, Volume 9, Lemma 9.9.1, and Volume 10, Proposition 14.1.1(a).
 * S. MacLane, The universality of formal power series fields, Bull. Amer. Math. Soc. 45 (1939).
 * [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

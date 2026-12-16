@@ -35,6 +35,11 @@ This is the argument of the handbook in the dual form. The handbook first finds 
 * `Singularity.LatticeLemma.exists_isGoodCone_natAbs_det_lt`: Step 2, the index decreases.
 * `Singularity.latticeLemma_real_of_pos`: the lattice lemma for real weights `γ_i > 0`.
 * `Singularity.latticeLemma_real`: the lattice lemma for a subgroup of `ℝ` with a basis `γ_1, ..., γ_n`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Matrix

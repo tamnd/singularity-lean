@@ -28,6 +28,11 @@ Let `k` be a field, `σ` finite, `z ∈ σ`, `f ∈ k[X_i : i ∈ σ]` with `d �
 * `Singularity.germ_iterate_pred_pderiv_notMem_sq` and `Singularity.isPrime_span_germ_iterate_pred_pderiv`: at a point of `H`, the germ of `g` is not in `𝔪²` and generates a prime.
 * `Singularity.isRegularCodimOne_maximalContact`: `H` is regular of codimension one in `U`.
 * `Singularity.isMaximalContact_of_contact`: `H` is a hypersurface of maximal contact for `f` at the origin once the condition on the sequences of blowups holds.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing MvPolynomial

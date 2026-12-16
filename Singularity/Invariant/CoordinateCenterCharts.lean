@@ -62,6 +62,11 @@ the map `chartSubst S c`. A sequence of blowups is a list of chart steps.
   Theorem 1.1.8 only part (4), base change, is proved, in one chart.
 * Theorem 1.2.1 is not proved in general. Only the fact that a coordinate center of codimension
   at least `2` is not principal, and becomes principal after one blowup, is proved.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

@@ -53,6 +53,11 @@ with Proposition 1.3.3 in the form of the book.
   `g` is not a constant.
 * `Singularity.isRegularLocalRing_maximalContact`: Proposition 1.3.3(2), `V(g)` is regular at
   every point of `H`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

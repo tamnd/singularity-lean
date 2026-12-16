@@ -17,6 +17,11 @@ This file proves Volume 6, Proposition 1.2.5 of the handbook at the points with 
 The main result is `maximalContact_small_multiplicity`. The handbook asks that `m!` is a unit. The proof here needs only that `m` is a unit.
 
 The file does not treat the points that are not rational over `R`, for example the generic points of subvarieties. The file `Singularity/Invariant/Tschirnhausen.lean` has the same argument for a polynomial in Tschirnhausen form (`eq_zero_of_le_ord_translate`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial Finsupp

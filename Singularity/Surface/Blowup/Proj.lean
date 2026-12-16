@@ -32,6 +32,11 @@ We do not glue the charts by hand, and we do not prove the cocycle condition: th
 
 * [Har77] R. Hartshorne, Algebraic Geometry, Graduate Texts in Mathematics 52, Springer, 1977, II.2.5, II.7.
 * [Stacks] The Stacks project, Tag 0804 (the affine blowup algebra) and Tag 052P (the charts of the blowup).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

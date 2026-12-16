@@ -21,6 +21,11 @@ The proof of (2.2.1) takes `f ∈ I` and writes `π(f) = x_j^m g`. Then `g`, `x_
 The proof does not use the characteristic. In characteristic `p` the inclusion holds, but `D^m(I)` need not be the unit ideal, so Corollary 2.2.8 does not follow.
 
 The handbook states Theorem 2.2.7 for blowup sequences with smooth centers. This file proves the case of one blowup of a point, at the points of the exceptional divisor in the `x_j`-chart, which are the origins of the translated charts. Centers of positive dimension and sequences of blowups are not in Lean.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

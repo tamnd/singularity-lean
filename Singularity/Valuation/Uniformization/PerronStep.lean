@@ -37,6 +37,11 @@ A run is a list of steps. This file proves the basic facts about steps and runs.
 ## References
 
 * Volume 5, Section 2.3 of the handbook.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Perron

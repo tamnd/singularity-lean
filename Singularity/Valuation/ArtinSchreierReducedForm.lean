@@ -43,6 +43,11 @@ The Hasse derivatives of a `p`-th power are in `Singularity.Valuation.PthPowerNo
 
 * The handbook, Volume 5, Chapter 4, the Artin-Schreier step.
 * E. Artin and O. Schreier, "Eine Kennzeichnung der reell abgeschlossenen Körper", Abh. Math. Sem. Hamburg 5 (1927).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Finset Polynomial

@@ -16,6 +16,11 @@ This file proves Volume 2, Corollary 2.2.8 of the handbook for one blowup of the
 The proof takes `f ∈ I` with `ord f = m`. The chart sends `f` to `x_j^m f'` (`exists_pointChart_eq_X_pow_mul`), and `ord f' ≤ m` (`ord_le_of_pointChart`). The polynomial `f'` is in the controlled transform.
 
 The handbook states Corollary 2.2.8 for blowup sequences with smooth centers, at all points of `X_i`. This file proves the case of one point blowup, at the origins of the charts. The general case needs Theorem 2.2.7 of the handbook, which is not in Lean.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

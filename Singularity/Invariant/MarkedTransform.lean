@@ -46,6 +46,11 @@ hypothesis is `m ≤ ord I` at the origin.
 What is not proved. Lemma 2.2.4 (4) on cosupports is not in this file. The charts are the
 algebraic charts of affine space; local coordinates on a smooth variety and the gluing of the
 charts are not formalized. Proposition 3.2.3 itself, for sequences of blowups, is not proved.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

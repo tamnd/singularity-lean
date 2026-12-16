@@ -40,6 +40,11 @@ The Leibniz formula gives `(1 + A).det = ∑ σ, sign σ • ∏ i, (1 + A) (σ 
 
 * N. Bourbaki, Commutative Algebra, Chapter VI, Section 3 (the ultrametric inequality for valuations).
 * A. J. Engler and A. Prestel, Valued Fields, Springer (2005), Section 2.1.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

@@ -15,6 +15,11 @@ This file proves Volume 2, Lemma 3.2.2 (2) of the handbook for one blowup of the
 * `Singularity.chartTransformIdeal_iSup_pow`: Lemma 3.2.2 (2) in one chart.
 
 The handbook states the lemma for the blowup of a smooth center in the cosupport. This file proves the case of the blowup of a point, in one chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

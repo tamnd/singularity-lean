@@ -46,6 +46,11 @@ The formula for `Ψ_{n,A}(h)(c)` is `Polynomial.eval_finsetSum`. For the sum of 
 * The handbook, Volume 5, Chapter 4, Section 4.7 (the Artin-Schreier step) and Section 4.9 (the reduced form over the roots of the base).
 * F.-V. Kuhlmann, A classification of Artin-Schreier defect extensions and characterizations of defectless fields, Illinois J. Math. 54 (2010).
 * S. D. Cutkosky, F.-V. Kuhlmann and A. Rzepka, On the computation of Kähler differentials and characterizations of Galois extensions with independent defect, Math. Nachr. 298 (2025), Theorem 1.7.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Finset Polynomial

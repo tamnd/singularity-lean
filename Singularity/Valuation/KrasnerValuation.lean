@@ -56,6 +56,11 @@ The dense form uses the condition `v (x - c) < v y` for each `y ≠ 0` in `L`, a
 * Volume 9, Lemma 3.45.11 of the handbook (the Krasner step).
 * Volume 9, Theorem 3.57.5 of the handbook (Target T4 of the milestone HR3).
 * Mathlib, `Mathlib.Analysis.Normed.Field.Krasner` (Krasner's lemma for a complete normed field).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

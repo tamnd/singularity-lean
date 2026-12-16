@@ -36,6 +36,11 @@ The handbook proves the lemma with the cone lemma (Lemma 2.1.3) and a reduction 
 * `Singularity.LatticeLemma.exists_basis_of_split`: the induction step.
 * `Singularity.latticeLemma`: the lattice lemma, for a free abelian group of finite rank with a total order compatible with addition.
 * `Singularity.latticeLemma_of_injective`: the same result for `ℤ^n` with an order given by an injective map to an ordered group, in the form of two integer matrices `B` and `C` that are inverse to each other.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Module Matrix

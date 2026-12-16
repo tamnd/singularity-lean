@@ -17,6 +17,11 @@ The inequality of the local form is `Singularity.Monomialization.exists_valuatio
 
 * `Singularity.Monomialization.abhyankarInequality_local`: Theorem 4.3.2, the local form with its case of equality.
 * `Singularity.Monomialization.abhyankarInequality_functionField`: Theorem 4.3.2, the form for function fields with its case of equality.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing

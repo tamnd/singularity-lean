@@ -47,6 +47,11 @@ and only if `f ∈ m^n`, with `m = (x_i : i ∈ σ)`.
 
 * [Hau03] H. Hauser, *The Hironaka theorem on resolution of singularities*, Bull. AMS 40 (2003),
   §5 (the order of an ideal).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial Finsupp

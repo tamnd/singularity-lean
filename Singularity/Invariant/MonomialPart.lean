@@ -48,6 +48,11 @@ indices of the divisors through `y`. In Step `r` the rule blows up a set `B` wit
 
 Not proved: the blowups, the monomial form of the transforms, the formula for the order of a
 monomial ideal, and the termination of the rule.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity
