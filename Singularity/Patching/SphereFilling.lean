@@ -19,6 +19,11 @@ This file proves Proposition 10.4.3 of Volume 10 of the handbook: under P1, and 
 * `PatchingSystem.exists_join`: Step 4 of the proof, the successive joins.
 * `PatchingSystem.sphereFilling_of_pointFilling`: Proposition 10.4.3.
 * `Patching.sphereFillingOfPointFilling`: the statement `SphereFillingOfPointFilling` holds.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

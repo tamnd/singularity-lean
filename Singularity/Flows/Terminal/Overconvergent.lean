@@ -24,6 +24,11 @@ The flow `θ` fixes the perfect field `k` (Lemma 18.2.3, `Singularity.HasseSchmi
 The series `θ(c)` for `c ∈ k[τ]` are overconvergent at `Λ`, since `θ(τ_i)` is a polynomial. The flow is a contraction at `Λ` (`Singularity.IsApproximateAdditiveFlow.isSeriesContraction`), so Newton's method (`Singularity.IsSeriesContraction.isOverconvergent_of_eval_eq_zero`) makes `θ(g)` overconvergent for every `g ∈ K`. The same argument applies to the iterate `Θ = θ^{(t)} ∘ θ^{(s)}` (`Singularity.doubleFlow`), with `Θ(τ_i)` a finite sum of the overconvergent series `θ(θ_l τ_i)` times `s^l`.
 
 The algebra `A` is generated over `k` by the `τ_i`, generators of the field `K`, the coefficients of the polynomials `θ(τ_i)`, and the inverses `F_g'(g)⁻¹` for these elements `g`. Newton's method for coefficients (`Singularity.mem_coeffSubring_of_eval_eq_zero`) shows that the coefficients of `θ(g)` lie in `A` for each generator `g`, hence for every `g ∈ A`. The finitely many generators have overconvergent `Θ`, bounded at a common radius `Λ' > Λ`, and the series bounded at `Λ'` form a ring.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

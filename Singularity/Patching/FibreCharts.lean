@@ -18,6 +18,11 @@ The proof has three steps. Pick `U₁ ⊆ U` so that `-1` and the `c_u`, `u ∈ 
 * `PatchingSystem.exists_subset_linearIndependent_span`: the choice of `U₁`.
 * `PatchingSystem.exists_isUnivSeen_eval_eq_of_mem_span`: rational combinations of `-1` and the coordinates as universally seen PL functions.
 * `PatchingSystem.exists_levelFibre_subset_interior_vis`: the reduction of P8 at one point and one log function.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

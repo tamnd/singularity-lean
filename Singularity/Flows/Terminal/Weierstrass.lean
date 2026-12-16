@@ -27,6 +27,11 @@ Let `θ : K →+* K⟦X⟧` be a convergent stable family at radius `ρ` on a `k
 The terms `|θ_m g| ρ^m` of `g ∈ A` tend to `0`, so the largest one is reached, and it is reached at one index only because `ρ` is generic for `v`. For `g` with dominant index `i` and `l ≤ i` with `C(i, l)` a unit, the near coaction rule `θ_m θ_l ≈ C(m + l, l) θ_(m+l)` shows that `θ_l(g)` has dominant index `i - l`. Take `q > 0` least among the dominant indices of the elements of `A`, which exist since some element of `A` does not have index zero. If `q = p^a r` with `r > 1` prime to `p`, then `C(q, p^a) ≡ r` is a unit by Lucas' theorem, so `θ_(p^a)(W)` has dominant index `q - p^a`, against the minimality of `q`.
 
 Then `θ_q(W)` has index zero, so it has an inverse `α ∈ A`, and `θ(Wα) = T^q + E` with `‖E‖_ρ ≤ ϑ ρ^q` for some `ϑ < 1`. Division by `W` is the reduction of the terms of index at least `q`: for `M ≥ 1`, Lucas' theorem gives `C(r + qM, qM) ≡ 1` for `r < q`, so subtracting `θ_(qM)(h) (Wα)^M` from `h` makes the terms of indices `qM` to `qM + q - 1` small, and a descending induction on `M` makes all the terms of index at least `q` small. If the terms of index below `q` of `g` are small as well, the remainder has Gauss norm at most `max(c, ϑ, 1/2) ‖θ(g)‖_ρ`. Otherwise the largest term of index below `q` stays the largest term of the remainder, and by the minimality of `q` the remainder has index zero. Iterating gives the remainder of Gauss norm at most `ε`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries Filter Topology NNReal

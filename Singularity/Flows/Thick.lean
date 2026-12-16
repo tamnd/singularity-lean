@@ -32,6 +32,11 @@ The forms (iv) to (vii), about the completion of `K`, are not formalized here.
 
 * `Singularity.IsAbsolutelyThick.isThick`: an absolutely thick valuation is thick over every `k`.
 * `Singularity.isThick_tfae`: Proposition 18.4.4, forms (i), (ii) and (iii), relative to `k`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

@@ -28,6 +28,11 @@ For the double flow `Θ = θ^{(t)} ∘ θ^{(s)}` the chain rule gives the factor
 * `Singularity.IsRingPBasis.constantCoeff_det_flowJacobian`: the determinant has constant term `1`.
 * `Singularity.coeffDeriv_subst_add`: coefficientwise derivatives commute with `u ↦ s + t`.
 * `Singularity.IsNearOrthogonalPBasis.valuation_derivFun_mul_le`: the Hasse bound for `∂_j`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Finset

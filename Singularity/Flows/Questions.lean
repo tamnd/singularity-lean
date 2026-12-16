@@ -25,6 +25,11 @@ A valuation "to which Statement F applies" has the hypotheses of `ApproximateAdd
 Question 19.3.4 places `K` in the model `Ω = κ((t^ℝ))` of Definition 5.2.2, with `κ` as in `Charts.QuestionRadiusPos`: algebraically closed, of transcendence degree over `k` larger than `ℵ₀` and than the cardinality of `k`. The function field is a subfield `K ⊆ Ω` (`Monomialization.IsFunctionFieldIn`) with the restriction of `Charts.absVal`, and "not Abhyankar" is `0 < Monomialization.corank K`. The distance from `y` to the closure `C` of the algebraic closure `C₀` of `k(x_1, ..., x_{n-1})` in `Ω` equals its distance from `C₀`, so `dist(y, C) > 0` is stated as a positive lower bound for `|y - c|`, `c` algebraic over `k(x_1, ..., x_{n-1})`.
 
 An approximate additive flow `θ` of radius `Λ` is overconvergent (Section 19.3) if there are `Λ' > Λ` and a finitely generated `k`-subalgebra `A ⊆ K` with fraction field `K` such that `‖θ(g)‖_{Λ'} = sup_m |θ_m g| Λ'^m` is finite for every `g ∈ A`. The supremum is finite exactly when the set of the terms is bounded above, and the fraction field condition says that every element of `K` is a quotient of two elements of `A`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries NNReal TensorProduct

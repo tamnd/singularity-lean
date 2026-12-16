@@ -29,6 +29,11 @@ Here `θ : K →+* K⟦X⟧` is a ring map, `θ_m g` is the coefficient of `X^m`
 * `IsIndexZero.mul`: a product of elements of index zero has index zero.
 * `exists_isGenericRadius`: if `v` has countably many values, every open interval of radii contains a generic radius.
 * `countable_range_absVal_comap`: a subfield of `Ω` finitely generated over `k` has countably many absolute values.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries Filter Topology Cardinal

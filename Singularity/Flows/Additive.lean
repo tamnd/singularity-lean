@@ -42,6 +42,11 @@ For a finite additive subgroup `W` of a field, `P_W = ∏_{w ∈ W} (T - w)` sat
 * `Singularity.IsPPolynomial.exists_submodule_eq_rootSet`: Theorem 5.4.2(b) as stated in the book, the roots of a separable `p`-polynomial of degree `p^n` in an algebraically closed field `Ω ⊇ K` form an `𝔽_p`-subspace `W` of `Ω` of dimension `n`, and `A = a_n ∏_{w ∈ W} (T - w)`.
 * `Singularity.isAdditivePoly_prod_X_sub_C`, `Singularity.separable_prod_X_sub_C` and `Singularity.isPPolynomial_prod_X_sub_C`: Theorem 5.4.2(c), `P_W` is a separable additive polynomial, a `p`-polynomial in characteristic `p`, and `|W|` is a power of `p`.
 * `Singularity.prod_X_sub_C_mem_lifts`: Theorem 5.4.2(c), the Galois descent: if `L / K` is Galois and `W ⊆ L` is stable under `Gal(L / K)`, then `P_W ∈ K[T]`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

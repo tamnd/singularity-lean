@@ -20,6 +20,11 @@ A step of the route from Statement F to Statement T (Question 25.2.2 of Volume 1
 * `Singularity.indexZeroLocalization`: the subalgebra of the quotients `a / s` with `a, s ∈ A` and `s` of index zero.
 * `Singularity.coeff_mem_indexZeroLocalization`, `Singularity.tendsto_of_mem_indexZeroLocalization` and `Singularity.inv_mem_indexZeroLocalization`: the localization is stable under every `θ_m`, its series converge at `ρ`, and it contains the inverse of each of its elements of index zero.
 * `Singularity.exists_eq_div_indexZeroLocalization`: if `K` is the fraction field of `A`, it is the fraction field of the localization.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries Filter Topology

@@ -17,6 +17,11 @@ This file proves Proposition 10.4.2 of Volume 10 of the handbook: P1 and P2 alon
 * `PatchingSystem.mem_boxSet_succ`, `PatchingSystem.mem_boxBoundary_succ`: box sets in `L_{[i+1]}` and their images in `L_{[i]}`.
 * `PatchingSystem.hypersurfaceJoin_of_sphereFilling`: Proposition 10.4.2.
 * `Patching.hypersurfaceJoinOfSphereFilling`: the statement `HypersurfaceJoinOfSphereFilling` holds.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

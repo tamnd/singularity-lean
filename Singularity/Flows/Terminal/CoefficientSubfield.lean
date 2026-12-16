@@ -25,6 +25,11 @@ Let `j : F → Ω` be the coefficient field at the smaller radius `ρ'`, and `l 
 * Approximation: `|j(π(s)) - s| ≤ L ‖θ(s)‖_ρ = L |s| < |s|` for `s` of index zero.
 * Approximate division at `ρ'`: for `x ∈ A`, take a lift `a` of `π(x)` close to `j(π(x))` with `‖θ(a)‖_ρ' ≤ |x|_W`. Then `|x - a|_W = 0`, so `x - a - W x'` is small at `ρ` for some `x' ∈ A`, and `y = j(π(x))` works.
 * `W` is transcendental over `l`. The map `π` is injective on `k[b]`, since `j ∘ π` is the inclusion there, and `π(W) = 0`. A polynomial relation `Q(W) = 0` over `k[b]`, divided by the largest power of `X` and reduced by `π`, gives a constant term `0`. So `W` is transcendental over `k[b]`, hence over `k(b)` and over `l`, which is algebraic over `k(b)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial Filter Topology

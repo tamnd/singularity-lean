@@ -18,6 +18,11 @@ For a subfield `L` of `Ω` finitely generated over `k`, take nonzero elements of
 * `cardinalMk_le_residueTrdeg`: an algebraically independent family of residues of elements of `l` has at most `s(l)` members.
 * `exists_finset_determining_ranks_of_fg`: for `L` finitely generated over `k`, a finite set `S` of nonzero elements of `L` such that every subfield `l` whose elements are limits of elements of `L`, and which approximates each element of `S`, has `rr(l) = rr(L)` and `s(l) = s(L)`.
 * `exists_finset_determining_ranks`: the same for a function field `L` in `Ω` and the function fields `l ⊆ L^h`, item T7 of the plan.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Cardinal

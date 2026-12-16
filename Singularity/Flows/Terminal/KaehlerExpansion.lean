@@ -26,6 +26,11 @@ A step of the route from Statement F to Statement T (Question 25.2.2 of Volume 1
 ## The proof
 
 `Ω_{K/k} = K ⊗_B Ω_{B/k}` for the localization `B → K`, and a linear form `φ` on `Ω_{K/k}` gives the derivation `φ ∘ d` of `K`, so `φ(dy - ∑_i D_i(y) dτ_i) = 0` for every `φ` and the class dies in `Ω_{K/k}`. An element of the kernel of a localization map is killed by an element of the submonoid. The expansion is stable under sums, products and inverses by the Leibniz rule and the quotient rule, both in `Ω_{A/k}` and for the `D_i`. So it is enough to kill the torsion classes of the generators of `A_0`: the killing elements are taken of index zero, so they become units of `A`, and the expansion extends from the generators to all of `A`. The `τ_i` need no killing element, since `D_i τ_j = δ_{ij}` makes their expansion trivial.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open KaehlerDifferential

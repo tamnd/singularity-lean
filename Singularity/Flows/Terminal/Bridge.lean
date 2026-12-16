@@ -21,6 +21,11 @@ The first step of the reduction of Statement T to Statement F (issue #1433). Let
 * `0 < cork(L)` gives `rr(v) + s(v) < trdeg_k L` (`rank_add_trdeg_lt_of_corank_pos`).
 
 So Statement F gives an approximate additive flow `θ : L → L⟦X⟧`. An approximate flow is a Hasse-Schmidt map, and a Hasse-Schmidt map fixes the perfect field `k` (Lemma 18.2.3, `HasseSchmidtMap.map_algebraMap`), so the flow is a `k`-algebra map (`HasseSchmidtMap.toAlgHom`, `exists_flow_of_approximateAdditiveFlowOver`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

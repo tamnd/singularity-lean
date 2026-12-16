@@ -21,6 +21,11 @@ This file proves Lemma 10.1.3 of Volume 10 of the handbook, the matching calculu
 * `PatchingSystem.interior_mt_trans`, `PatchingSystem.interior_vis_of_mt`: the same for interiors.
 * `PatchingSystem.preimage_mt_subset`: `p_{ST}⁻¹ Mt(s, t) ⊆ Mt(s|_T, t|_T)`.
 * `PatchingSystem.const_mem`: a nonpositive rational constant is a log function, and `PatchingSystem.val_subset_const` says that it is seen on the valid locus.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

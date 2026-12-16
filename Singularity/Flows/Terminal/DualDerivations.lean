@@ -26,6 +26,11 @@ A step of the route from Statement F to Statement T (Question 25.2.2 of Volume 1
 ## Proof of the bound
 
 By the chain rule, `∂_j θ(g) = ∑_k θ(∂_k g) J_{kj}` with `J` the Jacobian of `θ` along `τ` (`Singularity.IsRingPBasis.coeffDeriv_eq_sum`). Slightly above `Λ`, `J` has an inverse `G` with `|G_{ji}|_ρ ≤ κ^{2n} |τ_j| / |τ_i|` (`Singularity.IsNearOrthogonalPBasis.eventually_exists_inverse`), so `θ(∂_i g) = ∑_j ∂_j θ(g) G_{ji}`. The Hasse bound gives `|τ_j ∂_j θ(g)|_ρ ≤ κ^2 ‖θ g‖_ρ`, and the bound follows.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Finset Filter Topology

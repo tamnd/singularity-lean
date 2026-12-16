@@ -14,6 +14,11 @@ This file proves Lemma 10.3.5 of Volume 10 of the handbook: the gluing hypothesi
 * `PatchingSystem.GluingProperty`: the gluing hypothesis P1 on its own, and `PatchingSystem.Hypotheses.gluingProperty`.
 * `PatchingSystem.glue_interior_of`: (a) from P1 alone, two models that see a PL function `ψ` on a neighbourhood of `K ∩ {ψ ≤ c}`, resp. of `K ∩ {ψ ≥ b}`, and match on a neighbourhood of the band, glue to one model.
 * `PatchingSystem.glue_collar`: (b) from P1 alone, gluing along a level of a universally seen PL function over a compact set.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

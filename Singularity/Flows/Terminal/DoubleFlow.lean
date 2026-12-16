@@ -24,6 +24,11 @@ is the flow at `s + t` followed by the translation of the `p`-basis by `ε`: it 
 * `Singularity.translatedFlow_zero_apply`: `Φ_0(g) = θ(g)(s + t)`.
 * `Singularity.IsRingPBasis.doubleFlow_eq_translatedFlow`: if `Θ` and `Φ_ε` agree on a finite `p`-basis, they are equal.
 * `Singularity.coeff_doubleFlow_sub_choose`: if `Θ = Φ_ε`, the defect `θ_m θ_l g - C(m + l, l) θ_{m + l} g` is the coefficient of `s^l t^m` in `Φ_ε(g) - Φ_0(g)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

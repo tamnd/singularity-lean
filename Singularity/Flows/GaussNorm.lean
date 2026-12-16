@@ -21,6 +21,11 @@ Definition 18.3.1 of Volume 10. Let `v` be a valuation of a field `K` with value
 ## The proof
 
 The proof is the book's. For `0 < ρ < Λ` the terms `|h_m| ρ^m ≤ ‖h‖_Λ (ρ/Λ)^m` tend to `0`, so `‖h‖_ρ` is reached, at a least index `i₀`, and `‖h'‖_ρ` at a least index `j₀`. In the coefficient of `t^{i₀ + j₀}` in `h h'` the term `h_{i₀} h'_{j₀}` is strictly larger than every other term, so `‖h h'‖_ρ ≥ ‖h‖_ρ ‖h'‖_ρ`. Letting `ρ` tend to `Λ` term by term gives `‖h h'‖_Λ ≥ ‖h‖_Λ ‖h'‖_Λ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Filter Topology NNReal PowerSeries

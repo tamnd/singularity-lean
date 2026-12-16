@@ -20,6 +20,11 @@ This file proves Lemma 10.3.1 of Volume 10 of the handbook.
 * `PatchingSystem.exists_level_indep`: (c), a generic level of a PL function adds an independent level.
 * `PatchingSystem.exists_indep_values`: (d), a point of a set with `k` independent levels has `k + 1` log functions with independent values.
 * `PatchingSystem.exists_bump`: (e), bumps near a level fibre.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

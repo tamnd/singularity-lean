@@ -26,6 +26,11 @@ Let `θ` be a convergent stable family at the radius `ρ` on a `k`-subalgebra `A
 ## The proof
 
 Shrink the radius to `ρ' < ρ` with a contraction `‖θ(g)‖_ρ' ≤ ϑ ‖θ(g)‖_ρ` on `I` (`Singularity.IsConvergentStableFamily.exists_contracting_radius`), and take `γ > 1` with `γ ^ 2 (ϑ γ) ^ (p - 1) < 1`. The valuation of `A / I` has bounded derivations, so `A / I` has a `γ`-near-orthogonal `p`-basis `u` that is a separating transcendence basis (`Singularity.IsThick.exists_isNearOrthogonalPBasis_isTranscendenceBasis`, through an algebraic closure). Lift every class `y` to `ℓ(y)`, which is `0` or of index zero, so that `‖θ(ℓ(y))‖_r = |ℓ(y)| = |y|_W` at every `r ≤ ρ`. The defects `ℓ(y + z) - ℓ(y) - ℓ(z)`, `ℓ(y z) - ℓ(y) ℓ(z)` and `∑_β ℓ(e_β y) ^ p ℓ(u)^β - ℓ(y)` lie in `I`, and their Gauss norms at `ρ` are at most `max(|y|_W, |z|_W)`, `|y|_W |z|_W` and `γ |y|_W`, so at `ρ'` they gain the factor `ϑ`. This is the hypothesis `Singularity.TeichmullerSection.Data` with `L = ϑ γ` and the norm `‖θ(·)‖_ρ'`, which gives the ring map `j`. It fixes the image of `k`, since `θ` fixes the constants, which have index zero, and `k` is perfect (`Singularity.TeichmullerSection.Data.eq_of_forall_pow`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries Filter Topology NNReal

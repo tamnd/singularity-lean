@@ -18,6 +18,11 @@ The dominance lemma says that the determinant `d` of the Jacobian of an approxim
 * `Singularity.SeriesBdd.det`, `Singularity.SeriesBdd.adjugate`, `Singularity.SeriesBdd.det_sub_det`: bounds on determinants and adjugates.
 * `Singularity.seriesBdd_inv`: the bound on the inverse of a power series close to `1`.
 * `Singularity.valuation_coeff_mul_pow_lt_one`: the dominance lemma.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Finset Filter Topology

@@ -18,6 +18,11 @@ This file proves Proposition 10.4.5 of Volume 10 of the handbook: P1, P7 on `L_�
 * `PatchingSystem.exists_bump_lt`: a bump with a negative bound on the fibre.
 * `PatchingSystem.exists_model_of_hypersurfaceJoin`: the first part of `Glob(k)`.
 * `PatchingSystem.globalModels_of_hypersurfaceJoin`: Proposition 10.4.5.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

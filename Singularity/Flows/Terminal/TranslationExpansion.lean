@@ -26,6 +26,11 @@ where `F_0` is the part of `F` without the `X_i`, `F_k` is the coefficient of `X
 * `Singularity.SeriesBdd.subst_translationSubst`: a bound on `F(s + t, ε)` at a radius, term by term.
 * `Singularity.seriesBdd_subst_quadPart_extendCoeffwise`: the remainder of `T(θ(g))` is bounded by `(c^2 ξ)^2 ‖θ g‖_ρ`.
 * `Singularity.IsRingPBasis.subst_translationSubst_taylor`: `Φ_ε(τ_j)` is `θ(τ_j)(s + t) + ∑_k J_{jk}(s + t) ε_k` plus the remainder.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

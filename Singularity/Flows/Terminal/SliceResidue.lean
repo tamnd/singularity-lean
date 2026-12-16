@@ -29,6 +29,11 @@ Let `θ : K →+* K⟦X⟧` be a convergent stable family at radius `ρ` on a `k
 ## The proof
 
 The Gauss lemma holds because the largest index at which each factor attains its Gauss norm gives a single dominant product. If `γ` has index zero and `‖θ(W x)‖_r ≥ |γ|`, then `|W x| < ‖θ(W)‖_r ‖θ(x)‖_r = ‖θ(W x)‖_r`, so the Gauss norm of `W x` is attained at a positive index, where the term of `γ` is smaller than `|γ|`; hence `‖θ(γ + W x)‖_r ≥ |γ|`, and `|γ + W x|_W = |γ|`. Weierstrass division with `ε = |g|_W / 2` writes every `g ∉ I` as `γ + W x` with `γ` of index zero, which gives multiplicativity (a product of elements of index zero has index zero), and maximality of `I` (`γ` is a unit of `A`). For the radius, take `λ < 1` with `λ^q > |W| / ‖θ(W)‖_ρ`, where `q` is the dominant index of `W`, and `ρ' = λ ρ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries Filter Topology NNReal

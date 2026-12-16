@@ -28,6 +28,11 @@ The variables `X, Y` are indexed by `ι ⊕ ι`, with `X_i = X (inl i)` and `Y_i
 * `Singularity.IsRingPBasis.coeff_taylor_coeff_taylor`: Corollary 18.2.6(a), the binomial form `D^{(J)} D^{(I)} = C(I + J, I) D^{(I + J)}`.
 * `Singularity.HasseSchmidtMap.isIterative_iff`: the equivalent form of Definition 18.2.2.
 * `Singularity.HasseSchmidtMap.isIterative_of_isRingPBasis`: Corollary 18.2.6(b), a translation along a member of a finite `p`-basis that fixes its step is iterative.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

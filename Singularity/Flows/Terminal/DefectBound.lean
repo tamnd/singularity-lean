@@ -29,6 +29,11 @@ This is the bound `almostAdditive` of a convergent stable family with the consta
 ## Proof
 
 Write `F = T_τ(θ(g))`, a series in a variable `u` for the flow and the variables `X_i` of the Taylor map, so that `Φ_ε(g) = F(s + t, ε)` and `Φ_0(g) = F(s + t, 0)`. The coefficient of `u^{m'} X^I` in `F` is `D^{(I)}(θ_{m'} g)`. The monomials with `I = 0` give the same series under both substitutions, and those with `I ≠ 0` vanish under the second one. Under the first one, `(s + t)^{m'} ε^I` is bounded by `ρ^{m'} ξ^{|I|} |τ|^I` at the radius `ρ`, so by the Hasse bound the term is bounded by `(c^2 ξ)^{|I|} |θ_{m'} g| ρ^{m'} ≤ c^2 ξ B`. By `Singularity.coeff_doubleFlow_sub_choose` the defect is the coefficient of `s^l t^m` in the difference.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries
