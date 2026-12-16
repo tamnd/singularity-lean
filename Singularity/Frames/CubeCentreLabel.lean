@@ -170,7 +170,8 @@ theorem sectionValue_eq_one_of_closure (V : Y.affineOpens) {y₀ : Y} (hy₀ : y
     (fun i => by rw [C.ratSeminorm_gaussExtOf_monomial]; exact hle i)
     (fun i => by
       rw [C.ratSeminorm_gaussExtOf_monomial, C.ratSeminorm_gaussExtOf_monomial]; exact himp i)
-    (by rw [← hbr ρ' hρ' hc' x _ (C.sum_mem_ratSubring_gaussExtOf hρ' Finset.univ n a) hsx]
+    (by
+      rw [← hbr ρ' hρ' hc' x _ (C.sum_mem_ratSubring_gaussExtOf hρ' Finset.univ n a) hsx]
       exact hsec ρ' hρ' hc' x)
     (by rw [← hbr ρ hρ hc x _ (C.sum_mem_ratSubring_gaussExtOf hρ Finset.univ n a) hsx]; exact hx)
   rw [hbr ρ' hρ' hc' x _ (C.sum_mem_ratSubring_gaussExtOf hρ' Finset.univ n a) hsx]
