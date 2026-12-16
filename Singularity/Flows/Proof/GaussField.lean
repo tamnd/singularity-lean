@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.GaussField.AlmostBasis
+import Singularity.Flows.Proof.GaussField.Completion
 import Singularity.Flows.Proof.GaussField.PowerSums
 import Singularity.Flows.Proof.GaussField.Reexpand
 import Singularity.Flows.Proof.GaussField.Weighted
@@ -18,4 +19,7 @@ when `‖β_s‖ ≤ 1` (`GaussField/Reexpand.lean`). A ring map from the bounde
 `|f|_r` sends the shifted variables `a_s + X_s` to an almost orthonormal `p`-basis
 (`GaussField/AlmostBasis.lean`). Over an algebraically closed field such a map into a normed field exists, and the
 constant of the `p`-basis is `r^(-n p)` (`GaussField/Weighted.lean`).
+The completion of the fraction field of the bounded series is a complete ultrametric field in which
+the images of the `p`-basis of the coefficients and of the variables keep norm one and the lower
+bound of a `p`-basis on finite sums (`GaussField/Completion.lean`).
 -/
