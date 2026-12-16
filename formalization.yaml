@@ -126980,6 +126980,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step Lat2: if every polynomial is a combination of a fixed finite family with p^d-th power coefficients of total degree at most its degree divided by p^d, there are a nonzero polynomial and a constant such that every solution of an injective system, multiplied by it, has polynomial coordinates of total degree at most the degree bound plus the constant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.spanWeight
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (power span families over a field that need not be perfect). The weight prod_k w(I_k)^(p^k) of a word I of length d in the letters of a finite family w.'
+    - name: Singularity.LargeField.spanWeight_snoc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (power span families over a field that need not be perfect). Appending the letter j to a word of length d multiplies its weight by w(j)^(p^d). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.powerSpanFamily
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (power span families over a field that need not be perfect). The family of monomials X^m with every m_k below p^d, with the weight of a word of length d as coefficient.'
+    - name: Singularity.LargeField.exists_eq_sum_spanWeight_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (power span families over a field that need not be perfect). If every element of a field of characteristic p is sum_j w_j c_j^p, then every element is sum_I weight(I) a_I^(p^d) over the words I of length d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.exists_monomial_eq_sum_powerSpanFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (power span families over a field that need not be perfect). Every monomial a X^s is sum_i b_i c_i^(p^d) over the power span family b, with every c_i of total degree at most deg s / p^d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.exists_eq_sum_powerSpanFamily_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (power span families over a field that need not be perfect). Every polynomial r is sum_i b_i c_i^(p^d) over the power span family b, with every c_i of total degree at most deg r / p^d; this is the spanning hypothesis of exists_denominator_totalDegree_le. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LargeField.exists_graded_generators
       kind: theorem
       status: proved
