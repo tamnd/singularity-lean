@@ -138,7 +138,7 @@ theorem ratSeminorm_monomial {u : C.frame.Link}
         u.seminorm (C.frame.X.presheaf.germ ⊤ u.centre trivial (C.coord v)) ^ N := fun v => by
     rw [← zpow_natCast, ← zpow_natCast _ N, ← zpow_add₀ (hc v).ne', hen]
   have hrep : (C.ι q * ∏ v, C.coordFn v ^ n v) * algebraMap _ C.frame.X.functionField
-      (C.proj.stalkMap u.centre b * C.germMonomial u.centre (extendExp fun _ => N)) =
+      (C.proj.stalkMap u.centre b * C.germMonomial u.centre (extendExp (S := S) fun _ => N)) =
         algebraMap _ C.frame.X.functionField
           (C.proj.stalkMap u.centre a * C.germMonomial u.centre (extendExp en)) := by
     simp only [map_mul, germMonomial_extendExp, map_prod, map_pow, algebraMap_germ_coord,
@@ -147,7 +147,7 @@ theorem ratSeminorm_monomial {u : C.frame.Link}
   have hY : ∏ v, u.seminorm (C.frame.X.presheaf.germ ⊤ u.centre trivial (C.coord v)) ^ N ≠ 0 :=
     (Finset.prod_pos fun v _ => pow_pos (hc v) _).ne'
   have hden : 0 < u.seminorm (C.proj.stalkMap u.centre b * C.germMonomial u.centre
-      (extendExp fun _ => N)) := by
+      (extendExp (S := S) fun _ => N)) := by
     rw [map_mul, germMonomial_extendExp, map_prod]
     exact mul_pos hb (Finset.prod_pos fun v _ => by rw [map_pow]; exact pow_pos (hc v) _)
   change u.toBethPoint.ratValue _ = (u.toBethPoint.comap C.proj).ratValue q * _
@@ -199,7 +199,7 @@ theorem IsGaussGraded.ratSeminorm_le_sum {u : C.frame.Link} (hgr : C.IsGaussGrad
     rw [← zpow_natCast, ← zpow_natCast _ N, ← zpow_add₀ (hcne v), hen,
       Int.toNat_of_nonneg (hN i hi v)]
   obtain ⟨D, hD⟩ : ∃ D, D = C.proj.stalkMap u.centre d *
-      C.germMonomial u.centre (extendExp fun _ => N) := ⟨_, rfl⟩
+      C.germMonomial u.centre (extendExp (S := S) fun _ => N) := ⟨_, rfl⟩
   have hDpos : 0 < u.seminorm D := by
     rw [hD, map_mul, germMonomial_extendExp, map_prod, hd, map_prod, map_prod]
     exact mul_pos (Finset.prod_pos fun i _ => hb i)
