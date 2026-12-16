@@ -65,7 +65,7 @@ theorem prod_single_add_single_pow_eq {M : Type*} [CommMonoid M] {ι : Type*} (f
 
 namespace FormalFlow.IsPolynomialModel
 
-variable {F : FormalFlow L} {D : ℕ} {t : Fin D → Ω} {θ : Ω}
+variable {F : FormalFlow L} {D : ℕ} {t : Fin D → HahnSeries ℝ κ} {θ : HahnSeries ℝ κ}
   {P : Polynomial (MvPolynomial (Fin D) k)}
 
 /-- The algebra `k[t, θ]` of a polynomial model `L = k(t, θ)` is an affine model of `L`. -/
