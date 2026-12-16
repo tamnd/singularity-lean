@@ -16,6 +16,7 @@ a `k`-embedding `Q` of `K(u)` with `Q u = u`.
 ## Main statements
 
 * `Charts.isGaussTuple_cons_div`: `(u, s / u)` is a Gauss tuple of radii `(r, r⁻¹, …, r⁻¹)`.
+* `Charts.isGaussTuple_div_sumElim`: the same tuple, split as `(s / u, u)`.
 * `Charts.exists_ringHom_adjoinTuple_of_injective`: an embedding `σ` of `F` and a tuple `a'` with
   `P ↦ P^σ(a')` injective give an embedding of `F(a)` sending `a` to `a'`, for `a` algebraically
   independent over `F`.
@@ -113,6 +114,37 @@ theorem isGaussTuple_cons_div {F : IntermediateField k (HahnSeries ℝ κ)} {e :
     Finset.prod_pow_eq_pow_sum]
   exact le_of_mul_le_mul_right ((le_of_eq (by ring)).trans (hG.trans_eq (by ring))) (pow_pos hr N)
 
+/-- **The Laurent tuple, split.** If `(u, s)` is Gauss of radii `(r, 1, …, 1)` over `F` with
+`r > 0`, then `(s / u, u)`, indexed by `Fin e ⊕ Fin 1`, is Gauss of radii `(r⁻¹, …, r⁻¹, r)`. -/
+theorem isGaussTuple_div_sumElim {F : IntermediateField k (HahnSeries ℝ κ)} {e : ℕ}
+    {u : HahnSeries ℝ κ} {s : Fin e → HahnSeries ℝ κ} {r : ℝ≥0} (hr : 0 < r)
+    (h : IsGaussTuple F (Fin.cons (α := fun _ => HahnSeries ℝ κ) u s)
+      (Fin.cons (α := fun _ => ℝ≥0) r 1)) :
+    IsGaussTuple F (Sum.elim (fun i => s i / u) ![u]) (Sum.elim (fun _ => r⁻¹) fun _ => r) := by
+  have hg : Function.Injective (Sum.elim Fin.succ fun _ : Fin 1 => (0 : Fin (e + 1))) := by
+    rintro (i | i) (j | j) h
+    · exact congrArg Sum.inl (Fin.succ_injective _ h)
+    · exact absurd h (Fin.succ_ne_zero i)
+    · exact absurd h.symm (Fin.succ_ne_zero j)
+    · exact congrArg Sum.inr (Subsingleton.elim i j)
+  have h' := (isGaussTuple_cons_div hr h).comp hg
+  have e1 : (Fin.cons (α := fun _ => HahnSeries ℝ κ) u fun i => s i / u) ∘
+      Sum.elim Fin.succ (fun _ : Fin 1 => (0 : Fin (e + 1))) =
+      Sum.elim (fun i => s i / u) ![u] := by
+    funext x
+    rcases x with i | i
+    · exact Fin.cons_succ _ _ _
+    · obtain rfl := Fin.fin_one_eq_zero i
+      rfl
+  have e2 : (Fin.cons (α := fun _ => ℝ≥0) r fun _ => r⁻¹) ∘
+      Sum.elim Fin.succ (fun _ : Fin 1 => (0 : Fin (e + 1))) =
+      Sum.elim (fun _ => r⁻¹) fun _ => r := by
+    funext x
+    rcases x with i | i
+    · exact Fin.cons_succ _ _ _
+    · rfl
+  rwa [e1, e2] at h'
+
 /-- **Embeddings along algebraically independent tuples.** Let `σ : F → Ω` be an embedding, `a`
 algebraically independent over `F`, and `a'` a tuple with `P ↦ P^σ(a')` injective. Then some
 embedding of `F(a)` extends `σ` and sends `a` to `a'`. -/
@@ -200,31 +232,7 @@ theorem exists_pushQ (R : TowerData p K a FF ℓA) {u : HahnSeries ℝ κ}
           fun i => ((R.ν₄ : K) : HahnSeries ℝ κ) * (s' i / u)) f := by
   classical
   -- The Laurent tuple, split as `(τ, u)`.
-  have hsplit : IsGaussTuple K (Sum.elim (fun i => s' i / u) ![u])
-      (Sum.elim (fun _ => r⁻¹) fun _ => r) := by
-    have hg : Function.Injective (Sum.elim Fin.succ fun _ : Fin 1 => (0 : Fin (R.e + 1))) := by
-      rintro (i | i) (j | j) h
-      · exact congrArg Sum.inl (Fin.succ_injective _ h)
-      · exact absurd h (Fin.succ_ne_zero i)
-      · exact absurd h.symm (Fin.succ_ne_zero j)
-      · exact congrArg Sum.inr (Subsingleton.elim i j)
-    have h := (isGaussTuple_cons_div hr hus).comp hg
-    have e1 : (Fin.cons (α := fun _ => HahnSeries ℝ κ) u fun i => s' i / u) ∘
-        Sum.elim Fin.succ (fun _ : Fin 1 => (0 : Fin (R.e + 1))) =
-        Sum.elim (fun i => s' i / u) ![u] := by
-      funext x
-      rcases x with i | i
-      · exact Fin.cons_succ _ _ _
-      · obtain rfl := Fin.fin_one_eq_zero i
-        rfl
-    have e2 : (Fin.cons (α := fun _ => ℝ≥0) r fun _ => r⁻¹) ∘
-        Sum.elim Fin.succ (fun _ : Fin 1 => (0 : Fin (R.e + 1))) =
-        Sum.elim (fun _ => r⁻¹) fun _ => r := by
-      funext x
-      rcases x with i | i
-      · exact Fin.cons_succ _ _ _
-      · rfl
-    rwa [e1, e2] at h
+  have hsplit := isGaussTuple_div_sumElim hr hus
   have hτ := hsplit.comp Sum.inl_injective
   rw [Sum.elim_comp_inl, Sum.elim_comp_inl] at hτ
   obtain ⟨Q₀, hQ₀⟩ := R.exists_pushBase hr hρr hτ

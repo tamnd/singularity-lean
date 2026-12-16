@@ -133976,3 +133976,27 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U7 core I1: small zeros of twist systems, Singularity/Charts/Proof/TwistSolve.lean). Over the algebraically closed model, with 1 < p, |c| at most 1 and the top inl block of |det| = 1, for every tau with |tau_j| at most R, 1 at most R, the twist system has a zero (s, tau) with |s_j| at most R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isGaussTuple_div_sumElim
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U5b: the image of a push and its Gauss tuples, Singularity/Charts/Proof/PushQ.lean). If (u, s) is Gauss of radii (r, 1, ..., 1) over F with r > 0, then (s / u, u), indexed by Fin e + Fin 1, is Gauss of radii (1/r, ..., 1/r, r). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isGaussTuple_us
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U5b: the image of a push and its Gauss tuples, Singularity/Charts/Proof/PushGaussLater.lean). On a push, (u, s'') is Gauss of radii (r, 1, ..., 1) over K(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.field_le_limitClosure
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U5b: the image of a push and its Gauss tuples, Singularity/Charts/Proof/PushGaussLater.lean). On a push, every element of Q(K) is a limit of elements of K(s'' / u). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isGaussTuple_u
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U5b: the image of a push and its Gauss tuples, Singularity/Charts/Proof/PushGaussLater.lean). On a push, u is Gauss of radius r over Q(K). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isGaussTuple_later_adjoin
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U5b: the image of a push and its Gauss tuples, Singularity/Charts/Proof/PushGaussLater.lean). On a push, (a, c) is Gauss of radius 1 over Q(K)(u) when a is Gauss of radius 1 over K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.fieldRange_Q
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U5b: the image of a push and its Gauss tuples, Singularity/Charts/Proof/PushGaussLater.lean). On a push, Q(K(u)) = Q(K)(u). Axioms: propext, Classical.choice, Quot.sound.'
