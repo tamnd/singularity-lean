@@ -133752,3 +133752,19 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U2c: the push on K(u), Singularity/Charts/Proof/PushQ.lean). For (u, s) Gauss of radii (r, 1, ..., 1) over K with 0 < r and 1 < rho r, the push of K at tau = s/u extends to a k-embedding of K(u) that fixes u, since the push sends K into the closure of K(tau) and u is Gauss over that closure. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsSeriesSum.absVal_sub_coeff_zero_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U3: the corank drops under the push, Singularity/Charts/Proof/PushCorank.lean). If v is the sum of the series of b_n sigma^n with |sigma_i| <= 1 and |b_n| <= c for every n other than 0, then |v - b_0| <= c, since every finite sum of the terms with n other than 0 has absolute value at most c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.neg_log_inv_not_mem_span
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U3: the corank drops under the push, Singularity/Charts/Proof/PushCorank.lean). If no positive power of r > 0 is the absolute value of an element of K, then -log(1/r) = log r is not in the Q-span of the orders of K, since a multiple d log r in that span is the order of an element of absolute value r^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.pointNear_of_chartSub
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U3: the corank drops under the push, Singularity/Charts/Proof/PushCorank.lean). If P'' is theta-near P on the ring of a regular local chart C of K, with theta < 1, then P'' is theta-near P on K, by writing each element of K as a quotient of elements of that ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.corank_lt_of_pushQ
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U3: the corank drops under the push, Singularity/Charts/Proof/PushCorank.lean). For (u, s) Gauss of radii (r, 1, ..., 1) over K finitely generated, with 0 < r < 1 < rho r and no positive power of r a value of K, a k-embedding Q of K(u) that is the top lift at nu4 s/u on the ring of C3 has cork Q(K) < cork K. The action is not near the identity, so some element of the ring of C3 has a series coefficient b_n, n other than 0, larger than r |b_0|, and its image under Q has order outside the span of the orders of K. Axioms: propext, Classical.choice, Quot.sound.'
