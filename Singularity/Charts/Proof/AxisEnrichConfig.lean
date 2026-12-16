@@ -12,8 +12,7 @@ import Singularity.Charts.Proof.PolynomialPush
 Item SC14 of the proof of Statement C (Volume 10, Section 21.3). Let `X` be a configuration and
 `X⁺` the configuration of an enrichment of `X` by the new variables `b`
 (`Charts.Enrichment.toConfiguration`). This file shows that `X⁺` satisfies the hypotheses of a
-configuration when `K(b)` is full, that it has polynomial models when `X` has, and that the axis
-block gives axis data of `X⁺`.
+configuration when `K(b)` is full and that it has polynomial models when `X` has.
 
 ## The proof
 
@@ -27,15 +26,12 @@ The hypotheses pass from `X` to `X⁺` field by field.
 * The polynomial models of the `α_l` give polynomial models of their extensions with the extra
   generators `b` (`Charts.FormalFlow.IsPolynomialModel.adjoinTuple`), since the extensions fix `b`.
 
-The axis data of `X⁺` (`Charts.Enrichment.axisData`) are over the base field `K` with the formal
-flows `α_l`: the variable of `α_l` is `b_l` and its flow is the `l`-th flow of the axis block.
 Fullness of `K(b)` is a hypothesis here.
 
 ## Main results
 
 * `Charts.Enrichment.isConfiguration`: `X⁺` is a configuration when `K(b)` is full.
 * `Charts.Enrichment.hasPolynomialModels`: `X⁺` has polynomial models when `X` has.
-* `Charts.Enrichment.axisData`: the axis data of `X⁺`.
 -/
 
 open NNReal
@@ -165,77 +161,17 @@ theorem hasPolynomialModel_toConfiguration (hpoly : X.HasPolynomialModels) (l : 
       (fun i => (X.α i).radius_lt_one.le) (F' := (X.α l).extendTuple hind)
       (fun f hf e => (X.α l).seriesCoeff_extendTuple hind hf e)
       fun j => ⟨fun e => ?_, 0, fun e he => ?_⟩).cast (field_toConfiguration E hind).symm⟩
-  · rw [FormalFlow.seriesCoeff_extendTuple_self]
+  · rw [FormalFlow.seriesCoeff_extendTuple_self (X.α l) hind j e]
     split_ifs
-    · exact mem_localRing_of_mem (Algebra.subset_adjoin
+    · exact Monomialization.mem_localRing_of_mem (Algebra.subset_adjoin
         (Set.mem_insert_of_mem _ ⟨Fin.natAdd D j, Fin.append_right t E.b j⟩))
     · exact zero_mem _
-  · rw [FormalFlow.seriesCoeff_extendTuple_self, if_neg he.ne']
+  · rw [FormalFlow.seriesCoeff_extendTuple_self (X.α l) hind j e, ite_eq_right he.ne']
 
 /-- **Polynomial models of `X⁺`.** `X⁺` has polynomial models when `X` has. -/
 theorem hasPolynomialModels (hpoly : X.HasPolynomialModels) :
     (E.toConfiguration hind).HasPolynomialModels :=
   fun l => E.hasPolynomialModel_toConfiguration hind hpoly l
-
-/-- The variable `T_{j + l}` of `X⁺` is `b_l`. -/
-theorem T_toConfiguration_natAdd (l : Fin (E.toConfiguration hind).m) :
-    (E.toConfiguration hind).T (Fin.natAdd X.j l) = E.b l :=
-  Fin.append_right X.T E.b l
-
-/-- The flow `g_{q + l}` of `X⁺` is the `l`-th flow of the axis block. -/
-theorem g_toConfiguration_natAdd_castAdd (l : Fin (E.toConfiguration hind).m) :
-    (E.toConfiguration hind).g (Fin.natAdd X.q (Fin.castAdd X.m l)) = E.gAx l :=
-  (Fin.append_right E.gOld (Fin.append E.gAx E.gTor) (Fin.castAdd X.m l)).trans
-    (Fin.append_left E.gAx E.gTor l)
-
-/-- The `l`-th flow of the axis block is an axis family for `α_l` at `b_l` on `R_l`. -/
-theorem axis_toConfiguration (hX : X.IsConfiguration G n) (l : Fin X.m) :
-    IsAxisFamily X.field (X.α l).toAlgHom (E.R l) ((E.toConfiguration hind).T (Fin.natAdd X.j l))
-      (E.toConfiguration hind).a ⟨0, hX.N_pos⟩
-      ((E.toConfiguration hind).g (Fin.natAdd X.q (Fin.castAdd X.m l))) := by
-  have h := E.ax_axis l hX.N_pos
-  rw [← T_toConfiguration_natAdd E hind l, ← g_toConfiguration_natAdd_castAdd E hind l] at h
-  exact h
-
-/-- The variable `b_l` of `α_l` in `X⁺` has norm the radius of `α_l`. -/
-theorem var_norm_toConfiguration (hX : X.IsConfiguration G n) (l : Fin X.m) :
-    absVal ((E.toConfiguration hind).T (Fin.natAdd X.j l)) =
-      ((E.toConfiguration hind).α l).radius :=
-  (congrArg absVal (T_toConfiguration_natAdd E hind l)).trans
-    ((E.gaussK.absVal_eq l).trans (radius_toConfiguration E hind hX l).symm)
-
-/-- The formal flow `α_l` of `X⁺` fixes its variable `b_l`. -/
-theorem var_fix_toConfiguration (l : Fin X.m) :
-    ((E.toConfiguration hind).α l).toAlgHom (ofAmbient (E.toConfiguration hind).field
-        ((E.toConfiguration hind).T (Fin.natAdd X.j l))) =
-      PowerSeries.C (ofAmbient (E.toConfiguration hind).field
-        ((E.toConfiguration hind).T (Fin.natAdd X.j l))) := by
-  have h := E.toConfiguration_fix hind l l
-  rw [← T_toConfiguration_natAdd E hind l] at h
-  exact h
-
-/-- **The axis data of `X⁺`**, over the base field `K` with the formal flows `α_l`: the variable
-of `α_l` is `b_l`, its flow is the `l`-th flow of the axis block, and the parameter is `a_0`. -/
-def axisData (hX : X.IsConfiguration G n) : (E.toConfiguration hind).AxisData where
-  L := X.field
-  le := by
-    show X.field ≤ (E.toConfiguration hind).field
-    rw [field_toConfiguration]
-    exact le_adjoinTuple X.field E.b
-  β := X.α
-  extendsTo l := Configuration.extendsTo_of_eq_cast (field_toConfiguration E hind).symm
-    (α_toConfiguration_eq_cast E hind l) ((X.α l).extendsTo_extendTuple hind)
-  var l := Fin.natAdd X.j l
-  var_injective := Fin.natAdd_injective X.m X.j
-  fam l := Fin.natAdd X.q (Fin.castAdd X.m l)
-  par := ⟨0, hX.N_pos⟩
-  R := E.R
-  A := E.A
-  model := E.model
-  model_le := E.model_le
-  axis l := E.axis_toConfiguration hind hX l
-  var_norm l := E.var_norm_toConfiguration hind hX l
-  var_fix l := E.var_fix_toConfiguration hind l
 
 end Enrichment
 

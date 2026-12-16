@@ -122548,30 +122548,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). The enriched configuration has polynomial models when X has. Axioms: at most propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.Enrichment.T_toConfiguration_natAdd
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC14). The variable T_{j + l} of the enriched configuration is b_l. Axioms: at most propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.Enrichment.g_toConfiguration_natAdd_castAdd
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC14). The flow g_{q + l} of the enriched configuration is the l-th flow of the axis block. Axioms: at most propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.Enrichment.axis_toConfiguration
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC14). The l-th flow of the axis block is an axis family for α_l at b_l on R_l. Axioms: at most propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.Enrichment.var_norm_toConfiguration
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC14). The variable b_l of α_l in the enriched configuration has norm the radius of α_l. Axioms: at most propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.Enrichment.var_fix_toConfiguration
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC14). The formal flow α_l of the enriched configuration fixes its variable b_l. Axioms: at most propext, Classical.choice, Quot.sound.'
-    - name: Singularity.Charts.Enrichment.axisData
-      kind: definition
-      status: proved
-      note: 'Milestone M5, issue #1435 (item SC14). The axis data of the enriched configuration over the base field K: the variable of α_l is b_l, its flow is the l-th flow of the axis block, and the parameter is a_0. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsUnifGradedTrivialAt
       kind: definition
       status: proved
