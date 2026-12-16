@@ -43,6 +43,11 @@ The radius is `ρ = |∂_i a|`, the absolute value of the Jacobian determinant, 
 ## What is not proved
 
 The field part of the claim, a primitive element `c'` of `F(w_0, θ_0)` over `F` that is an isolated simple zero of its minimal polynomial, is in `Wild/ExchangePrimitive.lean`. The evaluation `R_S → Ω` of the book is given here only through the polynomials: `P = T^q Q` and `|Q| = 1` at the new point, where `a = P/Q` at `(z, θ)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

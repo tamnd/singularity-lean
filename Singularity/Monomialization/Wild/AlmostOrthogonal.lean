@@ -18,6 +18,11 @@ The proof has three steps. If `z ∉ E`, then `X^p - z^p` is irreducible over `E
 * `aeval_ne_zero_of_pow_mem`: for `z ∉ E` with `z^p ∈ E`, a nonzero polynomial over `E` of degree less than `p` does not vanish at `z`.
 * `exists_absVal_sub_le_of_pow_mem`: the choice of the centre `h ∈ E`.
 * `exists_taylor_almostOrthogonal`: the almost orthogonal Taylor expansions at `h`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

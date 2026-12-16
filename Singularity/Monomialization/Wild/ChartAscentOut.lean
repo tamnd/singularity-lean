@@ -31,6 +31,11 @@ through the henselization.
   `θ - θ_1`.
 * `isMonomialChart_rootChart_of_residueSection`: the chart `D` of `K'(θ)` and what it inherits
   from `D'` and `S`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

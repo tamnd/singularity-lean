@@ -28,6 +28,11 @@ The book adjoins a transcendental `z` with the Gauss absolute value of radius `�
 ## Proof
 
 As in the book. Write `c_{α, i} = P_{α, i}(z) / h(z)` with polynomials over `L` and a common denominator `h`. Both sides of the inequality scale by `|h(z)|^p`, so we may take `c_{α, i} = P_{α, i}(z)`. In characteristic `p` the coefficient of `z^{pn + i}` in `F = ∑_{α, i} P_{α, i}(z)^p x^α z^i` is `∑_α P_{α, i, n}^p x^α`. Thickness of `L` bounds it below by `C |P_{α, i, n}^p x^α|`, and the Gauss condition gives `|F| ≥ |∑_α P_{α, i, n}^p x^α| |z|^{pn + i}` and `|P_{α, i}(z)| = |P_{α, i, n}| |z|^n` for some `n`. The `p`-monomials of `x_1, ..., x_r, z` are linearly independent over `L(z)^p` by thickness, and they span `L(z)` over `L(z)^p` because their span is a field containing `L` and `z`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

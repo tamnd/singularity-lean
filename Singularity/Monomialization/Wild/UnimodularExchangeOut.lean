@@ -33,6 +33,11 @@ powers of `ζ`.
 
 * `adjoin_insert_basisCoordOut`: `k(ζ, w_1, …, w_r, y, W) = k(u, x, y, W)`.
 * `adjoinOne_adjoinOne_basisFieldOut`: `l(U)(θ_1) = l'(ζ)(θ)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

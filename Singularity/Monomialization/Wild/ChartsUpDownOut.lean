@@ -71,6 +71,11 @@ descent from smallness `exists_isResolvingChart_of_henselDescent_of_chart_small`
   residue section chosen, without the input O6h-etale.
 * `exists_chartsUpDownOut`: the same with the unimodular exchange also chosen, without the inputs
   O6h-etale and O6x.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

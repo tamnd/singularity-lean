@@ -31,6 +31,11 @@ form the tail of order `N + 1`.
   `(x_1, ..., x_r)^N T`.
 * `exists_residueSection_ideal`: the first claim after Statement 16.5.6 with the error in the
   ideal, for a regular local chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal Finset

@@ -22,6 +22,11 @@ Item 8b of the Lean plan for the descent datum of the inside case (item W9b of S
 ## Proof
 
 Write `d = a₁ U'`. The point `(w₀, θ₀)` differs from `(x_i, θ)` by `d (-1, ρ)` with `ρ` in the lifted ring `R₀ = insideLiftRing A'' U' θ`: the first order expansion of `G` and `|G_Y| = 1` give `θ₀ - θ = d ρ`. The second order expansion of the Jacobian determinant gives `J = a₁ ε` with `|ε| = 1`, since the determinant at the exchange point is `-a₁ Q G_Y`, of absolute value `|a₁|`. So `g₁ = U' (1 + U' s₁) Q ε^{-2}` lies in `R₀` and is small. The scaled system of the exchange system over `N` (`Wild/ScaledSystem.lean`) has the root `Y` with `Y = -g - U'^2 ε^{-2} ρ'` for some `ρ'` in `R₀`, by the second order expansion, so `|Y| < 1`, and its Jacobian determinant `D` satisfies `ε D = -Q G_Y` at the exchange point, so `|D| = 1`. The local ring `R'` of `N[Y]` is integrally closed (`exists_monic_root_of_jacobian`), contains `w₀`, `θ₀`, `U' = -ε s₀` and `a₁ = J ε^{-1}`, hence `A''`, so `R₀ = R'`. Every `b ∈ N` is integral over `R_K[1/J]` for the integrally closed local ring `R_K` of `k[T, A_S]`, so `J^n b ∈ R_K` for some `n` (`exists_pow_mul_mem_of_isIntegral_adjoin_insert_inv`), and `J^n = ε^n a₁^n` is a lifted monomial. The assembly `isInsideDescentDatum_of_scaledRoot` then gives the datum.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Polynomial

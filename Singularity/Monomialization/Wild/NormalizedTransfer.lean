@@ -25,6 +25,11 @@ Since `F(T) = F(U)`, a monomial chart of `F(T)` is one of `F(U)`. Take a chart `
 * Monomial denominators over `A[U]`: `U = bT + c` with `|b|, |c| ≤ 1` adapted, so `A[U] ⊆ R_C`. Every generator of `A'[T]` has a monomial multiplier into `A[U]`: for an element of the model of `S` or of `E`, its denominator over `A` in `S`, a monomial of `C` since the coordinates of `S` are; for `T`, the product `b β_b β_c` of `b` with the denominators of `b` and `c`, since `T b = U - c`.
 * `ψ(U) = e^{-1} ψ'(T)` is a monomial.
 * If `|U| < 1`: for `c = 0`, `U / b = T`; otherwise `|c| = |U| > |b|` and `U / c = 1 + (b/c) T` with `|b/c| < 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

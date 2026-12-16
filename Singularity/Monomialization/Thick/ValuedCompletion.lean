@@ -25,6 +25,11 @@ Theorem 16.4.2 (`Singularity/Monomialization/Thick/Completion.lean`) is the case
 ## Proof
 
 If `∑_i e_i^p x_i = 0` with `e_i ∈ K̂` and a nonzero term of largest value `M`, take `c_i ∈ K` close to `e_i`. Then `∑_i c_i^p x_i` has value less than `C M`, while its largest term has value `M`, against the inequality. Conversely, the coordinates in a basis over the complete field `K̂^p` are bounded (`exists_valuation_coeff_le`). The span of the monomials in `K̂` is closed and contains the dense subfield `K` (`span_image_eq_top`), so it is `K̂`. Then `[K̂ : K̂^p]` is the number `p^{|B|} = [K : K^p]` of the monomials exactly when they are linearly independent. The last equivalence is Mac Lane's criterion for a `p`-basis (`preservesPIndep_of_isPBasis`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Monomialization

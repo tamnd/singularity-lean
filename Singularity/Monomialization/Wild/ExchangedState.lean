@@ -39,6 +39,11 @@ Newton's method for the exchange system over the henselian field `L(T)^h` puts `
 ## Choices
 
 The scale `ϖ` is left free: every `ϖ ∈ l'` with `|z_i - w_0| < |ϖ|` gives a state, for instance `ϖ = 1`; the Taylor map of the fourth claim fixes it. The henselization statement compares `L(T)(c')` and `l'(U')` for the field `L` of the chart, which is `l(a)` in the book.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

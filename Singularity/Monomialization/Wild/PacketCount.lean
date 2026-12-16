@@ -40,6 +40,11 @@ Let `b_0 ∈ Ω` with `b_0^q = a` and `r = |T - b_0|`, so `r^q = |T^q - a| = σ`
 ## What is not proved
 
 Everything stated is proved. The degree statement for a ring map `H` from a subring of `F[X]` into power series, which reads off `d_r H(ψ) = e m` from the same dominance, is `isGaussDominant_map_packetDegree` in `Wild/PacketDegree.lean`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

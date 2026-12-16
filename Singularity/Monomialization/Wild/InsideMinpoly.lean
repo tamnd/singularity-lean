@@ -29,6 +29,11 @@ Since `N` is integrally closed with field of fractions `K`, the minimal polynomi
 `f'(Z) = H'(Z) g(Z)`, both factors have absolute value at most `1`, and `|f'(Z)| = 1`, so
 `|H'(Z)| = 1`. Since `|Z| < 1`, the values `H(0)` and `H'(0)` are within less than `1` of
 `H(Z) = 0` and `H'(Z)`, which gives `|H(0)| < 1` and `|H'(0)| = 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

@@ -36,6 +36,11 @@ The `p`-basis is a finite set `B ⊆ l`, as in `IsThickValuation`, and the deriv
 Write `a = ∑_α c_α^p x^α`. The Euler identity gives `x_b ∂_b(a) = ∑_α (α_b c_α)^p x^α`, so thickness bounds each term `c_α^p x^α` with `α_b ≠ 0` by `C_0⁻¹ |x_b ∂_b(a)|`, and `a - c_0^p` is the sum of the terms with `α ≠ 0`. For the second inequality, `∂_b(a) = ∂_b(a - e^p)` for every `e ∈ l`, and the last claim of Theorem 16.4.2 bounds `|x_b ∂_b(a - e^p)|` by `C_0⁻¹ |a - e^p|`.
 
 For the last sentence, the coordinates of a regular local chart are a separating transcendence basis of `l` (Lemma 13.3.3(a), `isTranscendenceBasis_coord` and `isSeparable_adjoin_coord`, the input of Lemma 13.3.6), hence a `p`-basis (Proposition 6.2.5 of Volume 1, `isPBasis_of_algebraicIndependent`). A monomial chart is a regular local chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

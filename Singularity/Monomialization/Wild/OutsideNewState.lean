@@ -28,6 +28,11 @@ charts for that state from the induction hypothesis of Statement O.
 
 What is left of the fourth claim is to carry a resolving chart for the new state back to one for
 `(l, U, ψ; A, Ψ)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

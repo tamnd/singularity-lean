@@ -29,6 +29,11 @@ the ring only grows.
   `K` with monomial denominators over `A₀` makes `Ψ`, `ψ(U)`, `U` (when `|U| < 1`) and some `β`
   with `|β| < ε` and `g / β ∈ R_C` monomials, then for every affine model `A` of `l` and every
   finite `Ψ ⊆ l^×` there are a resolving chart `C` for `(l, U, ψ; A, Ψ)` and such a `β`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial
