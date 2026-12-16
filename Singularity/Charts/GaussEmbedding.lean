@@ -22,6 +22,11 @@ The first step of the proof of Proposition 20.2.4(c) in Volume 10 of the handboo
 ## The choices
 
 The image `σ(F)` need not contain `k`, since `σ` need not fix `k`, so it is not a subfield in the sense of `Charts.IsGaussTuple`. The condition that `a'` is Gauss over `σ(F)` is therefore stated directly, as `|P^σ(a')| = ‖P‖_c` for `P` over `F`. When `σ` is the inclusion this is `Charts.IsGaussTuple F a' c`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

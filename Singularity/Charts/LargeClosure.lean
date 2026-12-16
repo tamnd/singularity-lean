@@ -22,6 +22,11 @@ Two facts about an algebraically closed subfield `S` of the model `Ω = κ((t^�
 ## The proof
 
 For the value group, the values `exp(-r)` with `r` a ℚ-combination of orders are reached by products, inverses and roots, and `S` has all roots. For the residue field, lift a monic `P` with `P(c) = 0` to a monic `Q` over `S` with coefficients of absolute value at most `1`. Its roots `r` in `S` have `|r| ≤ 1`, and `Q = ∏ (X - r)`. With `ĉ` the constant series `c`, the residue of `Q(ĉ)` is `P(c) = 0`, so `|∏ (ĉ - r)| < 1`, and some factor has `|ĉ - r| < 1`, that is, `c` is the residue of `r`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

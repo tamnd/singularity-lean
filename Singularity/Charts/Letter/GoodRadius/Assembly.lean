@@ -18,6 +18,11 @@ Let `C` be a monomial chart of a full function field `K` with local monomializat
 
 * `Charts.Letter.not_isNear_of_isGaussTuple`: part (iii) of the good radius.
 * `Charts.Letter.ExistsGoodRadius`, `Charts.Letter.existsGoodRadius`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

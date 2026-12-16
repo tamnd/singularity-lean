@@ -25,6 +25,11 @@ applying this to `y` and to `y + z`, which have the same value, puts `z` in the 
 * `valueWordRange_eq_genericValuesSubgroup`: at a generic frame, `R β` is the generic values
   subgroup.
 * `mem_closure_of_valueWord_eq_one`: the kernel lies in the closure of the entries.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

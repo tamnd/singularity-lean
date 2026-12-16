@@ -31,6 +31,11 @@ character `χ` over `B` satisfies a relation `a(s) + b(χ(z)) ∈ B` over `B` wi
 * `dim_le_card_of_forall_mem_closure`: a bound on the dimension.
 * `map_mem_charAnnihilator_image` and `charAnnihilator_image_ne_bot`: characters of the image.
 * `exists_additivePolyEval_add_mem`: relations with `b ≠ 0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

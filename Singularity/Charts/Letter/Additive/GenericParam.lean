@@ -32,6 +32,11 @@ With the roles of `α` and `β` swapped, `det_topMatrix_ne_zero` shows that the 
 coefficients of `Q i l` at the degree of `P i` is invertible.
 
 * `exists_param_det_ne_zero`: the parametrization, the degree bound and the invertible matrix.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

@@ -23,6 +23,11 @@ Step 1 of the proof of Theorem 5.2.5(b) in Volume 10 of the handbook, which Prop
 The book compares the two absolute values through their valuations and reads the conjugation theorem as an equality of absolute values. The theorem gives only equal valuation rings, so the equality of the absolute values is proved here: when the absolute value of `F` is not trivial, every element of `F₁` is compared with the powers of one element of `F` of absolute value greater than `1`, and when it is trivial, both absolute values are trivial on the algebraic extension `F₁`.
 
 The embedding `σ` is a ring map, not a `k`-algebra map, as in `Charts.IsIsometricEmbedding`, and nothing in the proof uses `k`. The algebraic closure of `F` in `Ω` is `(algebraicClosure F Ω).restrictScalars k`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

@@ -20,6 +20,11 @@ by the residues `m` of `C c + C c' + σ(γ) C c C c'`, where `γ` is the constan
   algebraic independence.
 * `moves_trans_of_isIsometric`: moves transport along an isometric automorphism of `Ω`.
 * `IsAttachedSystem.movesCompose_of_isGroupLaw`: the moves of a group-law family compose.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set

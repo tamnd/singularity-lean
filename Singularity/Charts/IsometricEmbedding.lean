@@ -26,6 +26,11 @@ Theorem 5.2.5(a) of Volume 10 of the handbook, which is Proposition 20.2.2(c), a
 ## The proof
 
 This is the book's proof, Steps 1 to 4. Let `L` be an algebraic closure of `K`. Step 1 extends `v` to a real valuation `w` of `L` (`Charts.exists_comap_eq_of_isAlgebraic`). Step 2 gives an algebraically closed field of representatives `F ⊆ L` (`Charts.exists_fieldOfRepresentatives`). Steps 3 and 4 embed `L` isometrically into `F((t^ℝ))` over `F` (`Charts.exists_absVal_eq_of_representatives`). The transcendence degree of `F` over `k` is at most that of `L`, which is that of `K`, so at most `ℵ₀`, and `F` embeds into `κ` over `k`; applying this embedding to the coefficients gives `F((t^ℝ)) → κ((t^ℝ))`, which keeps the order.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

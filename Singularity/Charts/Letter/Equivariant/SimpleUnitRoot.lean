@@ -35,6 +35,11 @@ minimal polynomial `M` of `Z` divides the reverse `Q` of `H(aX)`, so each root `
 gives a root `a / w ≠ y` of `H`. That root lies outside the open unit disc, so `|w| ≤ |a| < 1`.
 Hence all roots of `M` lie in the closed unit disc, which bounds its coefficients, and
 `|M'(Z)|` is the product of the `|Z - w| = 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

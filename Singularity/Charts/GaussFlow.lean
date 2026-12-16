@@ -32,6 +32,11 @@ For (d), for `h ∈ D` with `|h| = 1`, the element `g(h)` of the Hensel closed r
 The book states (b) and (c) for the generic flows of a datum. Here the class `G` of generic flows is a hypothesis: its members are isometric, and it is closed under `g ↦ g ∘ τ` for isometric automorphisms `τ` that fix `k`; for (c) it contains the identity. The classes `Charts.nearIdentityFlows` and `Charts.groundFixingFlows` of Statement C have these properties (`Charts.nearIdentityFlows_trans`, `Charts.groundFixingFlows_trans` and the `refl` lemmas). The radii of `b` are positive, as for a Gauss tuple in the book, so that `b` is algebraically independent. The first assertion of (c) is stated for any subfield `F` in `Charts.exists_isTorusFlow` and as in the book in `Charts.exists_isTorusFlow_of_isGaussTuple`.
 
 For (d), the book asks that `C` is a monomial chart and that `a` is a Gauss tuple of radius `1` over `L`. The proof uses neither, so they are not hypotheses here. That `R` is the localization of `D` is stated as `R ⊆ R_D`, the local ring of `D` at its centre (`Charts.localRing`), which is all the proof uses.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

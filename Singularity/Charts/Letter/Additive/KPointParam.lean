@@ -28,6 +28,11 @@ the closure of `K` and `y` is a root of no nonzero polynomial over `R`, so
 * `exists_kPoint_param`: a generic family `α`, a point `a` over `k` and parametrizations of
   `h (α i)` by the value word at `a`, with coefficients in the closure of the entries of `α`, the
   degree bound and an invertible top matrix.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

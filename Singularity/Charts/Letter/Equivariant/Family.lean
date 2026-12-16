@@ -31,6 +31,11 @@ isometric automorphism of `Ω`, because `E` has countable transcendence degree o
   coefficient of a polynomial is larger than its value.
 * `Singularity.Charts.Bridge.IsometricFamily.toGaussFamily_isTransformedEmbedding_iff`: the
   transformed embeddings of the Gauss family of `Φ` are the moves of `Φ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set NNReal

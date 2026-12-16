@@ -24,6 +24,11 @@ of `Singularity/Charts/Letter/Additive/Ore.lean` holds over all of `κ`.
 * `det_topMatrix_ne_zero`: given parametrizations of the coordinates of `Θa` by `Θb` and of the
   coordinates of `Θb` by `Θa`, with `deg Q ≤ deg P` on both sides, the matrix of the
   coefficients of the `Q i l` at the degree of `P i` is invertible.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

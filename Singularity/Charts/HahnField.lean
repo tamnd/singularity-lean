@@ -25,6 +25,11 @@ The other parts of Section 5.1 are in Mathlib. Neumann's lemma (Lemma 5.1.3) is 
 ## The proof
 
 Let `(a ρ)` be pseudo Cauchy and write `γ ρ = v(a σ - a ρ)` for `ρ < σ`. This does not depend on `σ`, since `a σ' - a ρ = (a σ - a ρ) + (a σ' - a σ)` with `v(a σ' - a σ) > γ ρ` for `σ < σ'`. If `δ < γ ρ` and `ρ ≤ ρ'`, then `a ρ` and `a ρ'` have the same coefficient at `δ`. The limit `a` takes at `δ` the coefficient of any `a ρ` with `δ < γ ρ`, and `0` if there is none. A strictly decreasing sequence in its support would lie below one `γ ρ`, so in the support of `a ρ`, which is well ordered. Finally `a` and `a ρ` agree below `γ ρ`, and at `γ ρ` the coefficient of `a` is that of `a σ` for `σ > ρ`, which differs from that of `a ρ`. So `v(a - a ρ) = γ ρ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open HahnSeries

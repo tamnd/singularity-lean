@@ -24,6 +24,11 @@ word family then moves the parametrization to `φ`, at every parameter.
 * `valueWord_cons_rev`: the word with exponents `1, -1, ..., -1` at `α` followed by the tuples of
   `β` in reverse order is `h α s` times the inverse of the value word at `β`.
 * `IsWordFamily.param_specialize`: the parametrization moves from `ψ` to `φ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

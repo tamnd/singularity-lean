@@ -31,6 +31,11 @@ It also proves Lemma 20.2.9(b), the shift invariance of the Gauss norm: `‖P(Y 
 The book proves the translation part of (G1) and Lemma 20.2.9(b) by expanding `P(Y + e)` with binomial coefficients. This file argues with values for (G1). For Lemma 20.2.9(b), there may be no Gauss tuple over `F` to evaluate at, so it uses that the Gauss norm is ultrametric and submultiplicative, with `‖Y_i + e_i‖_c = c_i`; this gives `‖P(Y + e)‖_c ≤ ‖P‖_c`, and substituting `Y - e` back gives the other inequality. The bound `|P(b)| ≤ ‖P‖_c` for `|b_i| ≤ c_i` is the ultrametric inequality. With `Q = P(εY + e)` and `a' = ε^{-1}(a - e)`, which also has `|a'_i| ≤ c_i`, this gives `‖P‖_c = |P(a)| = |Q(a')| ≤ ‖Q‖_c = |Q(a)| = |P(εa + e)| ≤ ‖P‖_c`.
 
 (G2), towers of Gauss tuples, is in `Singularity.Charts.GaussTower`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

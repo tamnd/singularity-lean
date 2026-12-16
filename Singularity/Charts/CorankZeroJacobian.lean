@@ -18,6 +18,11 @@ The proof follows the book. Reduce the matrix `J = (n'_m ∂'_m(ξ_l) / n_l)` of
 * `Charts.absVal_logDual_inl_lt_one`: for a monomial index, `|d_i(f)| < 1` for `f ∈ R`.
 * `Charts.absVal_logDual_lt_one`: when `c = 0`, every `d_j` maps the maximal ideal `(z)` of `R` into the elements of absolute value less than `1`.
 * `Charts.Chart.Dominates.absVal_det_eq_one`: `|logJac(C, C')| = 1` for monomial charts with `c = c' = 0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Finset

@@ -27,6 +27,11 @@ and has smaller degree, so `P` is additive, and an additive polynomial is a char
 * `exists_characterEval_eq_zero_of_eventually` and
   `exists_characterEval_eq_zero_of_forall_eval_eq_zero`: a nonzero character vanishing on the
   range, or on a subgroup.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.Letter

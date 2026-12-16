@@ -25,6 +25,11 @@ The book proves this from the Gauss property of `b` and Abhyankar's inequality. 
 ## Lemma 20.2.9(c)
 
 Let `K = K₀(T_1, ..., T_j)` and `a` a Gauss tuple of radius `1` over `K`, and suppose that for every `i` some generic flow over `(K, a)` is a torus flow for `T_i` over `K₀`. Then `T` is a Gauss tuple of radii `(|T_1|, ..., |T_j|)` over `K₀`. The book argues by induction on a set of variables; this file inducts on the number of variables and splits off `T_0` with `MvPolynomial.finSuccEquiv`. The value `|P(T)| ≤ ‖P‖` is the ultrametric inequality (`Charts.absVal_aeval_le_gaussNorm`), and the induction gives `|P_d| |T|^d ≤ |P(T)|` for every `d` (`Charts.le_absVal_aeval_of_isTorusFlow`). The class of allowed automorphisms only needs to consist of isometric ones, and the hypothesis `trdeg_k K₀ ≤ ℵ₀` of the book is not used.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal
