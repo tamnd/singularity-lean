@@ -26,6 +26,11 @@ Statement F (issue #1434). Let `S` be a model at level `j` with the deck propert
   displacements tend to `1`.
 * `Singularity.Model.PowerSeriesModel.DeckProperties.exists_lt_displacementNorm`: with infinitely
   many deck transformations, some displacement exceeds any `ρ < 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Filter Topology

@@ -45,6 +45,11 @@ coefficients of `ex(y)` are at most `|η'(y)|` and its constant term is `η'(y)`
 distance `|φ(y) - ψ(y)|` is below the Krasner bound `|φ(F'(y))| / R^(d - 2)`, where `R` bounds the
 coefficients of `F`, so `φ = ψ` (`Singularity.LargeField.ringHom_eq_of_valuation_sub_lt`). For the
 countable covering take the single embedding `η'`, the identity of `E'`, and the point `z`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

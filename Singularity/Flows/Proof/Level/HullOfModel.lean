@@ -22,6 +22,11 @@ for every field `k` and every `p`.
   has fibre hull data (`Singularity.Model.PowerSeriesModel.exists_fibreHullData`), whose expansion
   is homogeneous and invariant over the state frame, so it is a polydisc hull lying over the shrunk
   fibre restriction (`Singularity.Model.PowerSeriesModel.FibreHullData.isFibreHull_toHull`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

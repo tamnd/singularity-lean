@@ -40,6 +40,11 @@ no longer fields of the steps: `TaylorDataAutomorphismLift`
 
 * `Singularity.Model.existsIsometricLevel_of_steps`: the input `ExistsIsometricLevel` from the
   steps, with `ExistsHullOfModel` proved as `Singularity.Model.existsHullOfModel`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

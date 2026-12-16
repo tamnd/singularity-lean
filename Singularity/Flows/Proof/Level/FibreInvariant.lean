@@ -51,6 +51,11 @@ equality.
   two isometric embeddings agreeing on `η(M)` differ by an integral substitution.
 * `Singularity.Model.PowerSeriesModel.FibreHullData.isInvariantExpansion`: the expansion of fibre
   hull data satisfies the field `unitNorm_invariant` of a polydisc hull.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

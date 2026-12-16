@@ -40,6 +40,11 @@ that they form a `p`-basis of `K'`, like the orthonormal `p`-basis `u` of `K'`.
 * `Singularity.Model.LevelData.det_coeff_taylor_base_ne_zero`: the same for the Taylor map of
   the `p`-basis `u` of `K'`, with values in `K'`.
 * `Singularity.Model.LevelData.isRingPBasis_baseK'`: the `v_m` form a `p`-basis of `K'`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Singularity.Algebra

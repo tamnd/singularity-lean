@@ -59,6 +59,11 @@ For a tower, induct on its construction. For an automorphism `V`, take `h = f(V�
 `z` and `z + π c e_a` have the same value under `AS`, and since `W` maps the open unit polydisc
 onto itself they are values of `W` at points where `V(AS(W))` has the same value, so `g` has the
 same value at both. So `g = H(AS)`, and `h = H(V⁻¹)` gives `f = h(V(AS(W)))`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

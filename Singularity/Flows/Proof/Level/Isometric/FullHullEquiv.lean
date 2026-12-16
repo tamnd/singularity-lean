@@ -40,6 +40,11 @@ are equal by `Singularity.Polydisc.algHom_ext_of_isSeparable`. Hence
 `(∑ g(c_s) ex(h_s))(z + u X) = g(∑ c_s ex(h_s))`, and the sup norms agree since the affine change
 (`Singularity.Hull.unitNorm_affineChange`) and `g` keep them. The hull is not contracted since
 `X_m = λ⁻¹ (ex(t_(j+m)) - η'(t_(j+m)))`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

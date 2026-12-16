@@ -25,6 +25,11 @@ Let `b` and `b'` be points of the open unit polydisc of `E` with `β(b) = β(b')
 The model `S` mapped to `E` is a base change of `S` (`Singularity.Model.PowerSeriesModel.isBaseChange_map`), and its base map is the image of the base map of `S`, which is `β(W)` mapped to `E`. Since `W` has integral coefficients and constant terms `0`, the value of `β(W)` at `a` is the value of `β` at `W(a) = b` (`Singularity.Model.valueAt_subst`). So `a` and `a'` have the same base value for the base change. By the separation property of flat quotient coordinates over `E`, `W(a) = W(a')`, that is, `b = b'`.
 
 The prime `p` is needed for the surjectivity of the tower: for `p = 1` the substitution `X_a ↦ X_a^p - π^(p-1) X_a` is `0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

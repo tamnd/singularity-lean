@@ -43,6 +43,11 @@ Taylor series of `K'` are the substitution of the base series `base` into the Ta
 parts of the `base_i`. So a vector killed by the linear part of the chart map is also killed by
 the linear part of `δ`, and is `0`. The rows `base_i` of the chart map are rows of an invertible
 matrix, hence linearly independent.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Singularity.Algebra

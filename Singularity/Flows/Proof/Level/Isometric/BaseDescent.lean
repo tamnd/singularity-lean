@@ -19,6 +19,11 @@ This file is part (c-ii) of step F26-8 of item F26 of the plan for Statement F (
 ## Proof
 
 Let `φ` and `ψ` be isometric embeddings of `E` into a big extension `E'` which agree on `η'(K)`, and let `ρ` be integral without constant terms with `φ(Φ'(h)) ∘ ρ = ψ(Φ'(h))`. The base components of `ρ` involve only the base variables, with parts `r` in the base variables (`Isometric/BaseDescentFibre.lean`), so `r` is integral without constant terms and `φ(W') ∘ ρ = extendVars (φ(W') ∘ r)`. The series `g = φ(W') ∘ r` have the same values at two points of the open unit polydisc where `ψ(W')` has the same values (`Isometric/BaseDescentRel.lean`). The family `ψ(W')` is an Artin-Schreier tower, so `g = σ ∘ ψ(W')` with `σ` of sup norm at most that of `g`, which is at most `1` (`Singularity.Polydisc.IsArtinSchreierTower.exists_eq_subst`). The constant terms of `σ` are those of `g`, which are `0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Singularity.Algebra

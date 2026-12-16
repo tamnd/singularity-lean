@@ -23,6 +23,11 @@ This file is a lemma for part (c) of step F26-8 of item F26 of the plan for Stat
 ## Proof
 
 Since `Φ'(t_b)` involves only the base variables, it is `extendVars hj (baseMap b)`. Substituting `ρ` into `extendVars hj f` is substituting the base components `ρ_m`, `m < j`, into `f`, so `φ(baseMap b) ∘ (ρ_m)_m = extendVars hj (ψ(baseMap b))` involves only the base variables. The linear part of the family `φ(baseMap b)` is `φ` of the transpose of the base Jacobian of `S'`, which is invertible over a state frame (`Singularity.Model.PowerSeriesModel.exists_mul_baseJacobian_eq_one`). So `Singularity.Model.extendVars_frameCoeff_of_subst` gives `ρ_m = extendVars hj σ_m`. Then `extendVars hj (φ(baseMap b) ∘ σ) = φ(baseMap b) ∘ (ρ_m)_m = extendVars hj (ψ(baseMap b))`, and `extendVars hj` is injective. Neither isometry nor integrality is used.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

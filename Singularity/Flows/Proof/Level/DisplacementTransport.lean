@@ -32,6 +32,11 @@ series `h` fixed by `H'` gives an integral `f` with `f ∘ τ = g(h)` on the ope
 integral `f` fixed by `H` gives `g⁻¹(f ∘ τ)`. The relation `δ' ∘ τ = τ ∘ g(δ)` shows that these are
 fixed by `H` and `H'`, since integral series with the same values are equal over a large valued
 field, and `c(a) = τ(g(c'(0)))` matches the moves.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

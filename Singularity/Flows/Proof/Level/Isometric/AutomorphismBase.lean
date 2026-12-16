@@ -39,6 +39,11 @@ Exchanging `φ` and `ψ` gives `ρ'` and `σ'`. The families `ρ ∘ ρ'` and th
 virtual coordinates `ψ(Φ')`, so `ρ ∘ ρ' = X`. Then `ψ(W') ∘ (σ ∘ σ') = ψ(W')`, and substitution into
 the quotient polydisc `ψ(W')` keeps sup norms, so `σ ∘ σ' = X`. The linear parts multiply, so
 `det L(σ') det L(σ) = 1`, and both determinants have absolute value `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Singularity.Algebra

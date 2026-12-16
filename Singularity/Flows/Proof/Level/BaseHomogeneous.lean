@@ -35,6 +35,11 @@ isometric `k`-automorphism of `E` (`Singularity.LargeField.exists_algEquiv_of_tr
 source and target `E`). For `θ_a`, the field `K'` lies in the small field `KK`, contains `k`
 through `P₀`, and `θ_a` fixes `P₀`. For Theorem H, take `τ = X + a`: the translate of `β_m =
 tay'(η(t_m))` by `a` is `g(β_m)` by H1, and the clauses on families are empty.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Cardinal

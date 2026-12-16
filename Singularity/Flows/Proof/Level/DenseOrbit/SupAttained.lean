@@ -27,6 +27,11 @@ series `f`, then some coefficient of `f` has absolute value `1`.
 * `Singularity.Polydisc.valuation_coeff_aeval_le`: coefficient bounds pass from a polynomial to
   its value at integral series.
 * `Singularity.Polydisc.exists_valuation_coeff_eq_one_of_eval_lt`: the step above.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

@@ -43,6 +43,11 @@ series, which `lift` kills. The variable `X_m` is `λ⁻¹ (ex(t_(j+m)) - η'(t_
 fixing `η'(K)` fixes `η'(t_i)` and `λ`, so `g` applied to the coefficients of `ex` agrees with `ex`
 on the separating transcendence basis `t` and on constant terms, hence everywhere by
 `Singularity.Polydisc.algHom_ext_of_isSeparable`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

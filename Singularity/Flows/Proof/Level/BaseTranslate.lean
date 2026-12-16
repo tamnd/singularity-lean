@@ -44,6 +44,11 @@ The map is additive and multiplicative by `Singularity.Polydisc.comp_add` and
 gives equality. If `x = d^(p^e)`, then `θ(x) - x = (θ(d) - d)^(p^e)` has order at least `p^e`.
 The two maps of the last result have the same constant terms and agree on the `x_m`, so they
 are equal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

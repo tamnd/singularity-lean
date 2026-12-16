@@ -53,6 +53,11 @@ above.
 For the lift, `τ` has constant terms `0` and turns `φ(δ)` into `ψ(δ)`. The two ring maps
 `h ↦ φ(taylor(η'(h)))(τ)` and `h ↦ ψ(taylor(η'(h)))` have the same constant terms and agree on `k`
 and on the `t_m`, so they are equal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Singularity.Algebra

@@ -34,6 +34,11 @@ among the series.
   of the lift is the constant map on the base field `K'`.
 * `Singularity.Model.LevelData.algebraicIndependent_η`: the images `η(y)` are algebraically
   independent over `K'`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Set

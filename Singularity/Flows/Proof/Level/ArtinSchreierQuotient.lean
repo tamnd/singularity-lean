@@ -19,6 +19,11 @@ Step Q6d of Lemma Q of the plan for Statement F (issue #1434): over a sphericall
 * `Singularity.Polydisc.exists_pow_sub_subst_artinSchreierSubst`: `g^p` is within `|π|^(p-1)` of a series in the Artin-Schreier substitution.
 * `Singularity.Polydisc.IsArtinSchreierTower.exists_pow_sub_subst`: the Frobenius clause, with `e = r`.
 * `Singularity.Polydisc.IsArtinSchreierTower.isQuotientPolydisc`: an Artin-Schreier tower is a quotient polydisc.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

@@ -35,6 +35,11 @@ deck transformations, so does `S`
   (`Singularity.Model.PowerSeriesModel.quotientRel_mono`), since the identity family is a deck
   transformation.
 * Finiteness. The deck transformations of `S` embed into those of `S₀`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

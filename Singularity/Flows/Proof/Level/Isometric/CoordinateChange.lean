@@ -44,6 +44,11 @@ satisfy `|σ(b^q) - τ(b)^q| ≤ δ |b|^q` for `δ = max(r, ρ^q) < 1`, where `�
 for `b`, so the difference is `0`. Hence `σ(y)^q = τ(y)^q` and `σ(y) = τ(y)` on `KKj`. Finally
 `taylor(εj_m) = εj_m + c_m` by `taylor = c ∘ tayj` on `KKj`, so the value of `φ(c_m)` at `x` is
 `τ(εj_m) - φ(εj_m) = σ(εj_m) - φ(εj_m) = z_m`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal
