@@ -43,6 +43,11 @@ For the binomial change, `(u - 1)^I = ∑_K e_IK u^K` with integer coefficients 
 unless `K ≤ I` and with `e_II = 1`. So `∑_I a_I^p (u - 1)^I = ∑_K b_K^p u^K` with
 `b_K = ∑_I e_IK a_I ∈ L`. Let `m` be the largest `|a_I|`, and take `J` of largest degree among the
 `I` with `|a_I| = m`. Every other `I ≥ J` has larger degree, so `|a_I| < m`, and `|b_J| = m`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

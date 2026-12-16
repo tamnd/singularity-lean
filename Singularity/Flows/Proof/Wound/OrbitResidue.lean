@@ -24,6 +24,11 @@ transporter is found (`Proof/Wound/GenericTransporter.lean`).
 * `Singularity.Wound.aeval_mulVec_ne_zero`: a lower unitriangular matrix over `k₁` stabilizing the
   relations of degree at most `D` of `x` keeps every polynomial of degree at most `D` that does not
   vanish at `x` nonzero at the transformed point.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

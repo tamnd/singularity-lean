@@ -29,6 +29,11 @@ coefficient of `X_b` in `Φ(h)`.
 * `Singularity.Model.IsVirtualCoordinates.span_range_linearCoeff_eq_top`
 * `Singularity.Model.IsVirtualCoordinates.isPBasis_image_of_det_ne_zero`
 * `Singularity.Model.IsVirtualCoordinates.isAbsolutePBasis_of_det_ne_zero`
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Module Singularity.Algebra

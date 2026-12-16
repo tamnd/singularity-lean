@@ -27,6 +27,11 @@ is `0`, and the action keeps the sup norm.
   `c Φ(h)` to `g(c) Φ(h)`.
 * `Singularity.Hull.TangentSetting.PreservesTangentNorm.unitNorm_tangentAction`: it keeps the
   sup norm.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Singularity.Polydisc

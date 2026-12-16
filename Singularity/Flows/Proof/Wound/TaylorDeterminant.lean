@@ -38,6 +38,11 @@ with constant terms the identity and coefficients at most the absolute value.
   absolute value of the determinant.
 * `Singularity.LargeField.taylor_eq_C_of_mem_perfect`: a Taylor map is constant on a perfect
   subfield.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Module IsLocalRing Singularity.Algebra

@@ -29,6 +29,11 @@ The general statement follows. Let `E` be an extension of a separably closed `κ
 * `Singularity.Wound.exists_ringHom_polynomial_of_dvd`: an extension of `ev` that kills every polynomial vanishing at `θ` and is nonzero on every polynomial invertible at `θ`.
 * `Singularity.Wound.exists_eval_ne_zero_of_finite_separable`: specialisation of a point of a finite separable extension of a field of fractions of a polynomial ring.
 * `Singularity.Wound.exists_eval_ne_zero_of_isSepClosed`: specialisation of a point of a separable extension of a separably closed field.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

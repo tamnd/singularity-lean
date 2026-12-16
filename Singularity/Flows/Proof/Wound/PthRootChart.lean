@@ -21,6 +21,11 @@ The construction. Let `h` be the series of `p`-th roots of the coefficients of `
 * `Singularity.Polydisc.coeff_single_subst`: the linear part of `f(a)` is the product of the linear parts of `f` and `a`.
 * `Singularity.LineFlows.exists_pthRootChart`: the `p`-th root chart.
 * `Singularity.LineFlows.exists_pthRootChart_of_isLargeValuedField`: the same over a large valued field of characteristic `p`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

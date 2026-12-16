@@ -28,6 +28,11 @@ with the same pivot, which contradicts maximality.
   than `1` has a pivot.
 * `Singularity.Wound.CurveLevel.exists_maxPivot`: the curve of maximal pivot, normalised at its
   pivot, and the maximality over every separable map.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial
