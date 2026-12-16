@@ -27,6 +27,11 @@ The proof that `L` is separable over `M` goes through derivations. Let `N = M(L)
 * `Singularity.Monomialization.henselization_adjoinOne_eq_of_le_limitClosure`: for `l ⊆ L^h` and `W ∈ L` transcendental over `l`, with every element of `L` a limit of elements of `l(W)`, `l(W)^h = L^h` and `trdeg_k l + 1 = trdeg_k L`.
 * `Singularity.Monomialization.mem_limitClosure_of_approxDvd`: under approximate division by `W`, every element of `A` is a limit of elements of `l(W)`.
 * `Singularity.Monomialization.henselization_adjoinOne_eq_of_approxDvd`: item T6c, `l(W)^h = L^h` and `trdeg_k l + 1 = trdeg_k L` under approximate division by `W`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

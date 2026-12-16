@@ -22,6 +22,11 @@ Item T8 of the passage from Statement F to Statement T, the answer to Question 2
 ## The proof
 
 Statement F gives an approximate additive flow `θ` on `L` for the absolute value of `Ω` (item T1, `exists_flow_of_approximateAdditiveFlowOver`). Item T7 gives a finite set `S` of nonzero elements of `L` that determines the ranks, and we add one element `f` of `L` with `|f| ≠ 1`. Item T4 makes `θ` a convergent stable family on the localization `A` of a finitely generated algebra at its elements of index zero, with bounded dual derivations and fraction field `L`, in which the elements of `S` and `f` lie and have index zero. Item T5 gives a Weierstrass divisor `W`, and item T6 a finitely generated subfield `l` of `L^h` with `trdeg_k l + 1 = trdeg_k L` and `l(W)^h = L^h` that approximates every element of index zero of `A`. So `l` approximates the elements of `S`, which gives `rr(l) = rr(L)` and `s(l) = s(L)`, and it approximates `f`, which gives an element of `l` with absolute value `|f|`, so `l` is a function field in `Ω`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

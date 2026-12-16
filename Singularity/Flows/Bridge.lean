@@ -18,6 +18,11 @@ The proof is the equivalence of the forms (i) and (iii) of Proposition 18.4.4 (`
 * `Singularity.Monomialization.derivation_eq_pBasisPartial`: the derivations dual to the `p`-basis are the partial derivatives `Singularity.pBasisPartial`.
 * `Singularity.Monomialization.mul_derivation_eq_sum_pBasis_repr`: the Euler identity `x_i ∂_i(∑_α c_α x^α) = ∑_α α_i c_α x^α` for the derivations dual to the `p`-basis.
 * `Singularity.Monomialization.IsThicknessConstant.absVal_mul_derivation_le`: the last claim of Theorem 16.4.2, `|x_i ∂_i g| ≤ C⁻¹ |g|` for a thickness constant `C`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

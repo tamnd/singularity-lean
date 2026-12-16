@@ -21,6 +21,11 @@ This file proves the facts on boxes that the proof uses and Lemma 10.3.4 of Volu
 * `PatchingSystem.IsSaturated.boxSet`: box sets over saturated sets are saturated.
 * `PatchingSystem.exists_collar`: Lemma 10.3.4.
 * `PatchingSystem.exists_collarFn`: Lemma 10.3.4 with the collar function written out.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

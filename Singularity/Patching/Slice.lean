@@ -21,6 +21,11 @@ This file proves Lemma 10.3.6 of Volume 10 of the handbook, the slicing lemma. A
 * `PatchingSystem.slice_one`: the case of one variable, with two models.
 * `PatchingSystem.slice`: the general case, with one model.
 * `PatchingSystem.slice_interior`: Lemma 10.3.6(b), the interior form.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

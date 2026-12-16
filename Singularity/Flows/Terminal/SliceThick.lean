@@ -21,6 +21,11 @@ Item T6 of the passage from Statement F to Statement T (Question 25.2.2 of Volum
 
 * Finite type: `F` is generated as a field by the images of the generators of `A_0`, since an element of index zero `s` has `s⁻¹ ∈ A`, so `π(s)` is a unit.
 * Thickness: let `δ` be a derivation of `F` over `k`. Composed with `π` it is a derivation of `A` into `F`, so it factors through `Ω_{A/k}`, and the expansion `dg = ∑_i D_i(g) dτ_i` gives `δ(π(g)) = ∑_i π(D_i g) δ(π(τ_i))`. Write `π(g) = π(γ)` with `γ` of index zero. Then `w(π(γ)) = |γ|`, and the bound on the dual derivations gives `w(π(D_i γ)) ≤ ‖θ(D_i γ)‖_ρ ≤ C |γ| / |τ_i|`. So `w(δ(π(g))) ≤ C' w(π(g))` with `C' = ∑_i C w(δ(π(τ_i))) / |τ_i|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped NNReal

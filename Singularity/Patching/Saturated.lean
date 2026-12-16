@@ -18,6 +18,11 @@ This file collects the facts on level fibres, saturated sets and sets with indep
 * `PatchingSystem.isSaturated_univ`, `PatchingSystem.isSaturated_levelFibre`, `PatchingSystem.IsSaturated.union`.
 * `PatchingSystem.HasIndepLevels.mono`: a subset of a set with `k` independent levels has `k` independent levels.
 * `PatchingSystem.hasIndepLevels_zero`: every set has `0` independent levels.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

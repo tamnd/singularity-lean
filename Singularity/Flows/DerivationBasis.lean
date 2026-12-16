@@ -22,6 +22,11 @@ The proof goes through the differentials. The `db` form a basis of `Ω_K` (`Sing
 * `Singularity.IsRingPBasis.derivationBasis_repr`: the basis is dual to `B`, the coordinate of `D` at `b` is `D b`.
 * `Singularity.IsRingPBasis.eq_sum_derivation`: every derivation is `D = ∑_b D(b) ∂_b`.
 * `Singularity.IsRingPBasis.coeff_single_taylor_eq_derivationBasis`: Corollary 18.2.6(c), the coefficient of `X_b` in `T_B` is the member at `b` of the basis.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

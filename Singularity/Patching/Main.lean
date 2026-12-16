@@ -20,6 +20,11 @@ Propositions 10.4.2, 10.4.3 and 10.4.4 are proved as `Patching.hypersurfaceJoinO
 * `PatchingSystem.globalModels_zero_of_steps`: `Glob(0)`.
 * `Patching.abstractPatchingTheorem`: Theorem 10.2.1, the abstract patching theorem.
 * `Patching.exists_visible_univ`: Corollary 10.2.2, the absolute form.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

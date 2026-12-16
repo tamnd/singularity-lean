@@ -24,6 +24,11 @@ This file proves Proposition 10.4.4 of Volume 10 of the handbook: under P1, P2, 
 * `PatchingSystem.exists_fill_of_fillInv`: Steps 7 and 8, thickening and slicing at rational values.
 * `PatchingSystem.pointFilling`: Proposition 10.4.4.
 * `Patching.pointFillingHolds`: the statement `PointFillingHolds` holds.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

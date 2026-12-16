@@ -23,6 +23,11 @@ This file develops the PL functions of a patching system (Definition 10.1.4 of V
 * `PatchingSystem.vis_weight_iff`: seeing `λ'` means seeing `λ` and `ψ`.
 * `PLFun.eval_const_on_levelFibre`: PL functions are constant on level fibres.
 * The closure properties of universally seen and dominated functions.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

@@ -18,6 +18,11 @@ A step of the route from Statement F to Statement T (Question 25.2.2 of Volume 1
 ## Proof
 
 By part 3c-3a, `Φ_ε(τ_j) = θ(τ_j)(s + t) + ∑_k J_{jk}(s + t) ε_k + Q_j(ε)`, with a remainder `Q_j` of degree at least `2` in `ε`. So `Θ(τ) = Φ_ε(τ)` is the equation `ε = G(s + t) (δ - Q(ε))`, where `δ_j = Θ(τ_j) - θ(τ_j)(s + t)`. The right side `𝓕(ε)` raises the order of differences by one, since `Q` does. If `ε` is bounded by `ξ |τ|`, then `Q_j(ε)` is bounded by `(κ^2 ξ)^2 |τ_j| ≤ c₁ |τ_j|`, so `𝓕(ε)` is bounded by `κ^{2n} c₁ |τ_i| = ξ |τ_i|`; this needs `κ^{4n + 4} c₁ ≤ 1`. The iterates `𝓕^k(0)` then converge coefficientwise to a fixed point bounded by `ξ |τ|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Filter Topology Matrix

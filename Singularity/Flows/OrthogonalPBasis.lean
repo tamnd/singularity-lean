@@ -25,6 +25,11 @@ This file completes Proposition 19.3.2 of Volume 10 of the handbook, whose parts
 ## Proof
 
 The book's. For (c), the monomials of the initial-form `p`-basis are linearly independent over `K^p` (`Singularity.linearIndependent_initialMonomial`), which makes the set of its elements `p`-independent, and a `p`-independent set lies in a `p`-basis (`Singularity.IsPIndependentSet.exists_isPBasisSet_superset`). For (d), the class of `v(f)` in `Γ_v / pΓ_v` is that of a monomial `τ^I`, so `f = τ^I c^p u` with `u` a unit, and the residue of `u` is a combination of the monomials of `T` with coefficients in `κ_v^p`. For (e), if `δ(v) = 0` the initial-form `p`-basis has `trdeg_k K + pdeg k` elements, so its monomials span `K` over `K^p` and it is an orthogonal `p`-basis by (b). Conversely, the monomials of an orthogonal `p`-basis with the same class in `Γ_v / pΓ_v` give residues that are linearly independent over `κ_v^p`, so there are at most `p^{e'(v)} p^{s'(v)}` monomials and `δ(v) ≤ 0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal IsLocalRing Module Singularity.Algebra

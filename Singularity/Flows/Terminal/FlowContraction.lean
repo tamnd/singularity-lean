@@ -24,6 +24,11 @@ The last result is algebraic: if `K` is separable algebraic over the subfield `k
 * `Singularity.IsApproximateAdditiveFlow.isSeriesContraction_doubleFlow`: the iterate of an approximate additive flow is a contraction at its radius.
 * `Singularity.seriesBdd_powerSeries_iff`, `Singularity.seriesBdd_doubleFlow_iff`: bounds on `θ(g)` and `Θ(g)` in terms of the coefficients `θ_m g` and `θ_m θ_l g`.
 * `Singularity.exists_eval_eq_zero_of_isSeparable`: a simple root polynomial with coefficients in `k[s]`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Filter Topology NNReal

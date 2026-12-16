@@ -26,6 +26,11 @@ This file states Definition 10.4.1 of Volume 10 of the handbook, the four statem
 
 * `PatchingSystem.boxSet_zero`, `PatchingSystem.boxBoundary_zero`: for `i = 0` the box set is the set itself and its boundary is empty.
 * `PatchingSystem.sphereFilling_of_le`: `Sph(i, k)` is vacuous for `k ≥ D`, by Lemma 10.3.1(b).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v

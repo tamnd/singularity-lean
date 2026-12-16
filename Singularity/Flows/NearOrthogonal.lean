@@ -34,6 +34,11 @@ The book's, written for a ring map `φ : K → K[[X_s : s ∈ σ]]` with constan
 For the last claim of (c), `θ_{b, λ}` is iterative when `θ_{b, λ}(λ) = λ` by Corollary 18.2.6(b), `Singularity.HasseSchmidtMap.isIterative_of_isRingPBasis`, so (F2) holds with `c₀ = 0`, and its values on `τ` are polynomials, which is (F5). Lemma 18.3.5, `Singularity.HasseSchmidtMap.isApproxFlow_radius_iff`, turns (F1) and (F3) into the conditions on the radius, and the lower bound of (c) makes the radius positive.
 
 Part (b) is the implication (i) ⇒ (iii) of Proposition 18.4.4, `Singularity.Monomialization.isAbsolutelyThick_tfae` with `Singularity.Monomialization.exists_repr_le_iff`, for the set of the members of `τ`. It is a `p`-basis over the prime field, since the members of a `p`-basis are distinct (`Singularity.IsAbsolutePBasis.injective`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPowerSeries Singularity.Algebra

@@ -24,6 +24,11 @@ Let `κ` be a field of characteristic `p` with a valuation `w`, and let `u` be a
 ## The proof
 
 The difference `s_{n+2} - s_{n+1}` is `∑_β (s_{n+1} - s_n)(e_β ·) ^ p U^β`, and the bound `B ↦ γ B^p` is a contraction near `0` since `γ L^(p-1) ≤ q < 1`. The limit `j` satisfies `j(y) = ∑_β j(e_β y) ^ p ι(U^β)`. For additivity, the defect `D(y, z) = j(y + z) - j(y) - j(z)` satisfies `D(y, z) = ∑_β D(e_β y, e_β z) ^ p ι(U^β)`, so a bound `B max(w y, w z)` improves to `γ B^p max(w y, w z)`, hence `D = 0`. For multiplicativity, write `u^α u^β = (u^C)^p u^J` with digits `J` and carries `C ∈ {0, 1}`; then the defect `E(y, z) = j(y z) - j(y) j(z)` is `∑_{α, β} (E(a b, u^C) + ι(U^C) E(a, b)) ^ p ι(U^J)` with `a = e_α y` and `b = e_β z`, and a bound `B w(y) w(z)` improves to `γ^2 B^p w(y) w(z)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped NNReal Topology

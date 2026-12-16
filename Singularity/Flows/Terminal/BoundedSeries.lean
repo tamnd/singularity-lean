@@ -27,6 +27,11 @@ The proof splits `Φ(g) = H + W`, where `H` keeps the terms of degree below a la
 * `Singularity.IsSeriesContraction`: the contraction property of a ring map `K → K[[σ]]` at a radius.
 * `Singularity.IsSeriesContraction.isOverconvergent_of_eval_eq_zero`: Newton's method for overconvergence.
 * `Singularity.mem_coeffSubring_of_eval_eq_zero`: Newton's method for the coefficients in a subring.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Filter Topology NNReal

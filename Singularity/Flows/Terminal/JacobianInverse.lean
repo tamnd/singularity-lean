@@ -25,6 +25,11 @@ If the `θ(τ_i)` are overconvergent, this persists slightly above `Λ`: for eve
 * `Singularity.IsNearOrthogonalPBasis.valuation_coeff_flowDet_lt_one`: `|d_m| Λ^m < 1` for `m > 0`.
 * `Singularity.IsNearOrthogonalPBasis.eventually_seriesBdd_inv_flowDet`: `d⁻¹` is bounded by `1` near `Λ`.
 * `Singularity.IsNearOrthogonalPBasis.eventually_exists_inverse`: the inverse of the Jacobian near `Λ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Finset Filter Topology

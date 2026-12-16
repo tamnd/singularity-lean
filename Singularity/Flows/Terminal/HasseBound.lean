@@ -23,6 +23,11 @@ This file is item T3 of the passage from Statement F to Statement T (Question 25
 Over a perfect field `k`, every additive derivation of `K` is a `k`-derivation, so bounded derivations over `k` make `v` absolutely thick (`Singularity.Monomialization.isThick_iff_isAbsolutelyThick`). The field `K` has a finite `p`-basis `σ` with `trdeg_k K` members (Proposition 3.2.5, `Singularity.exists_isPBasis_card_eq_trdeg`), and item F16 perturbs it to a `c`-near-orthogonal `p`-basis `τ` (`Singularity.IsAbsolutePBasis.exists_isNearOrthogonalPBasis_sub_mem`), using the isometric embedding in an algebraically closed field. The members of `τ` are distinct, so the set of the members is a `p`-basis of `K`, and by Proposition 3.2.5 again (`Singularity.isTranscendenceBasis_of_isPBasis`, `Singularity.isSeparable_of_isPBasis`) it is a separating transcendence basis.
 
 The Hasse bound is Proposition 19.3.3(a), `Singularity.IsNearOrthogonalPBasis.taylor_bound`, which gives the sharper exponent `2|I| - 1` for `I ≠ 0`. For `I = 0` the coefficient is the constant term `T_τ(g)_0 = g`, and both sides are `|g|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPowerSeries Singularity.Algebra
