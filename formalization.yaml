@@ -118106,23 +118106,23 @@ status:
     - name: Singularity.Charts.adjoinTuple_algHull_le
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (item C-S4, part F1: Gauss tuples over the algebraic hull, Singularity/Charts/Proof/GaussHull.lean). The field F^alg(u) lies in F(u)^alg. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item C-S4, part F1). The field F^alg(u) lies in F(u)^alg. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.algHull_fin
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (item C-S4, part F1: Gauss tuples over the algebraic hull, Singularity/Charts/Proof/GaussHull.lean). A Gauss tuple of length d and radii c over F is a Gauss tuple of radii c over F^alg, by induction on d: the last entry v is a Gauss element of radius |v| over F(u)^alg, which contains F^alg(u). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item C-S4, part F1). A Gauss tuple of length d and radii c over F is a Gauss tuple of radii c over F^alg, by induction on d: the last entry v is a Gauss element of radius |v| over F(u)^alg, which contains F^alg(u). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.algHull
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (item C-S4, part F1: Gauss tuples over the algebraic hull, Singularity/Charts/Proof/GaussHull.lean). A Gauss tuple of radii c over F, indexed by a finite type, is a Gauss tuple of radii c over F^alg. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item C-S4, part F1). A Gauss tuple of radii c over F, indexed by a finite type, is a Gauss tuple of radii c over F^alg. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.absVal_eval₂_eq_gaussNorm
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (item C-S4, part F1: Gauss tuples over the algebraic hull, Singularity/Charts/Proof/GaussHull.lean). If b is a Gauss tuple of radii c over F'' and the isometric embedding tau of E takes values in F''^alg, then |P^tau(b)| is the Gauss norm of P at c for every polynomial P over E. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item C-S4, part F1). If b is a Gauss tuple of radii c over F'' and the isometric embedding tau of E takes values in F''^alg, then |P^tau(b)| is the Gauss norm of P at c for every polynomial P over E. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.exists_isIsometric_fix_of_isGaussTuple
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (item C-S4, part F1: Gauss tuples over the algebraic hull, Singularity/Charts/Proof/GaussHull.lean). If F has countable transcendence degree, b is a finite Gauss tuple of radii c > 0 over F and tau is an isometric embedding of F with values in F^alg, then tau extends to an isometric automorphism of Omega that fixes b. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item C-S4, part F1). If F has countable transcendence degree, b is a finite Gauss tuple of radii c > 0 over F and tau is an isometric embedding of F with values in F^alg, then tau extends to an isometric automorphism of Omega that fixes b. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.sumElim_swap
       kind: theorem
       status: proved

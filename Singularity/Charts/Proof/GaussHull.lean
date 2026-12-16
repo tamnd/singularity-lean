@@ -51,7 +51,7 @@ theorem adjoinTuple_algHull_le {ι : Type*} (F : IntermediateField k Ω) (u : ι
 
 namespace IsGaussTuple
 
-variable [IsAlgClosed κ] {F : IntermediateField k Ω}
+variable [IsAlgClosed κ] {F : IntermediateField k (HahnSeries ℝ κ)}
 
 /-- A Gauss tuple of length `d` over `F` is a Gauss tuple over `F^alg` with the same radii. -/
 theorem algHull_fin {d : ℕ} {b : Fin d → Ω} {c : Fin d → ℝ≥0} (h : IsGaussTuple F b c) :
@@ -112,9 +112,9 @@ theorem absVal_eval₂_eq_gaussNorm {ι : Type*} [Finite ι] {F' E : Intermediat
 
 end IsGaussTuple
 
-/-- **Extensions that fix a Gauss tuple.** Let `F` have countable transcendence degree over `k`,
-`b` a finite Gauss tuple of radii `c > 0` over `F`, and `τ` an isometric embedding of `F` with
-values in `F^alg`. Then `τ` extends to an isometric automorphism of `Ω` that fixes `b`. -/
+/-- **Extensions that fix a Gauss tuple.** If `F` has countable transcendence degree, `b` is a
+finite Gauss tuple of radii `c > 0` over `F` and the isometric embedding `τ` of `F` takes values in
+`F^alg`, then `τ` extends to an isometric automorphism of `Ω` that fixes `b`. -/
 theorem exists_isIsometric_fix_of_isGaussTuple {p : ℕ} [Fact p.Prime] [CharP κ p]
     [IsAlgClosed κ] (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ)
     {F : IntermediateField k Ω} (hF : Algebra.trdeg k F ≤ ℵ₀) {τ : F →+* Ω}
