@@ -27,6 +27,11 @@ Condition (C3) for `(θ, ρ)` at `z` is the condition for `J = π`. So appending
 * `LinkFrame.flowBounded_iff_le_criticalRadius`: for `0 < ρ ≤ Λ`, `N_{J,z}(ρ) = |J|_z` if and only if `ρ ≤ ρ_J(z)`.
 * `LinkFrame.mul_idealNorm_le_criticalRadius`: `ρ_J(z) ≥ Λ |J|_z > 0` under (C2).
 * `LinkFrame.isChainExtension_iff`, `LinkFrame.isStable_snocFlow_iff_le_criticalRadius`: the two readings of the critical radius after Definition 11.4.3.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries Filter Topology

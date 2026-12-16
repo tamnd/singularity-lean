@@ -18,6 +18,11 @@ This file proves two steps of item 8e2c, (DS.4c) of the plan for P2 (item PC.5c.
 
 * `Singularity.WallQuotient.HomChart.exists_mul_mem_of_mem_chartRing`: elements of the chart ring have nonzero denominators in `D`.
 * `Singularity.LinkFrame.CubeFrame.IsFracModel.of_le`: a fraction model moves to a larger graded ring with such denominators.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

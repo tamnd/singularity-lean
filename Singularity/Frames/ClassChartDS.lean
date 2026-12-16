@@ -23,6 +23,11 @@ The proof factors `ρ₂` through `ρ`. The stalk of `R'` at the image of the ce
 ## Main results
 
 * `Singularity.LinkFrame.CubeFrame.Restricts.exists_fracModel_homChart`: item 8e of the plan.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory LaurentPolynomial IsLocalRing

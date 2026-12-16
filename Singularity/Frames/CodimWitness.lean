@@ -15,6 +15,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 * The level of a flow that is integral of level `N` is `N` (`Singularity.LinkFrame.level_eq_of_isIntegralFlow`), so under the chain conditions every flow is integral after scaling by its level.
 * A torus expansion has constant term the identity and is unique (`Singularity.LinkFrame.IsTorusExpansion.constantCoeff_eq`, `Singularity.LinkFrame.IsTorusExpansion.unique`). On a homogeneous `f` of weight `ℓ` this is read off from `τ(f) ∏ (1 + X_i)^(ℓ_i⁻) = f ∏ (1 + X_i)^(ℓ_i⁺)`, since the product on the left is a unit. Every `y` in the function field has `y s` in the sum of the weight spaces for a nonzero `s` there, which carries both facts to the whole field.
 * Residue independence at `z` (`Singularity.LinkFrame.ResidueIndep`) of series with coefficients in `𝒪_{X,z}` is residue independence over the local ring `𝒪_{X,z}` (`Singularity.MvPowerSeries.HomResidueIndep`), since `𝒪_{X,z} → K` is injective (`Singularity.LinkFrame.residueIndep_iff`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

@@ -20,6 +20,11 @@ Off the support of `B` the local rings of `X` are regular, so they are integrall
 * `Singularity.OneBlowup.support_conductorSheaf_subset`: the support of the conductor lies in the support of `B`.
 * `Singularity.OneBlowup.exists_pow_le_conductorSheaf`: `B ^ N ⊆ 𝔢` for some `N`.
 * `Singularity.OneBlowup.exists_pow_comap_le_comap_conductorSheaf`: `(B 𝒪_X̃) ^ s ⊆ 𝔢 𝒪_X̃` for some `s ≥ 1`, the form used in Proposition 12.2.6.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

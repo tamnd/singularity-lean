@@ -11,6 +11,11 @@ import Singularity.Frames.StableDescent
 # Function field values over a point of the base change
 
 Let `q : X_T ⟶ X_S` be a map of cube frames, `Y` the base change along `q` of a normalized blowup `Y₀` of `X_S`, and `y` a point of `Y`. The map `g : Y ⟶ Y₀` sends the generic point to the generic point, so it carries the function field of `Y₀` into that of `Y`, compatibly with `K_S ⟶ K_T`. So `g` carries a germ with value `ι(f) ∏ t_v^(n_v)` to a germ with the same value, and the `t_u` of `Y` are the coordinates `t_u` of `X_T` (item 7d.3 of Statement P).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits IsLocalRing

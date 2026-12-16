@@ -21,6 +21,11 @@ The support of a stable ideal `J` lies in the support of `π`, so `π` lies in t
 * `LinkFrame.flowBounded_iff_of_span_of_pow_le`: only the degrees `1 ≤ m < M` matter once `(ρ / Λ)^M ≤ |J|_z`.
 * `LinkFrame.exists_pow_boundary_le`, `LinkFrame.exists_exp_neg_le_idealNorm`: a stable ideal contains a power `π^N` of the boundary, so its norm is at least `e^(-N)` on the whole link.
 * `LinkFrame.exists_le_criticalRadius_iff`: one degree bound `M` for the whole link.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

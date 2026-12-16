@@ -32,6 +32,11 @@ For example, over `k = 𝔽₂` with `R0 = k[x, y]_(x, y)`, `p = x`, `φ y = y +
 * `isNoetherianRing_isFFinite_of_isLocalRingOfNormalizedBlowup`: `z` is Noetherian, normal and F-finite.
 * `exists_lt_one_of_maxSet`: the uniform bound `c < 1` of `w` on the maximal ideal of `z`.
 * `IsRegularLocalChart.exists_chartCentre`: Steps 1 to 4 of the chart descent.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries NNReal Singularity.Hartogs

@@ -20,6 +20,11 @@ The square of `Y ⟶ Y₀` over `𝔸^{T \ S} × X ⟶ X` is a pullback, so `exi
 ## Main results
 
 * `LinkFrame.CubeFrame.Restricts.exists_logChart_gaussLink`: the centre of the lift of the Gauss point and the log chart at it.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits IsLocalRing

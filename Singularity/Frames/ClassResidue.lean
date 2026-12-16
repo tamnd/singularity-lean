@@ -38,6 +38,11 @@ have weight in `H_{y'}`.
 * `Singularity.WallQuotient.HomChart.maximalIdeal_eq_sup`: (R).
 * `Singularity.WallQuotient.HomChart.exists_homChart_blowupChart`: the homogeneous chart of
   `D'_{y'}` with free weights in `H_{y'}`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

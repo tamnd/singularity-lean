@@ -21,6 +21,11 @@ A witness map from `A` at `z` to `A'` at `z'` (`Singularity.LinkFrame.WitnessMap
 * `Singularity.LinkFrame.WitnessMap.iterCoeff_map`: the iterated chain coefficients of `ι(g)` are those of `g`, renamed along `eC`, and vanish at exponents off the image of `eC`. The order of the chain matters here, since flows of a chain need not commute.
 * `Singularity.LinkFrame.torus_rename_of_weight`, `Singularity.LinkFrame.WitnessMap.torus_map`: the torus expansion of `ι(g)` is the torus expansion of `g` with the variables renamed along `eT`, for any map `ι` of function fields that respects the weights along `eT`.
 * `Singularity.LinkFrame.WitnessMap.normalizedExpansion_map`: the normalized scaled expansion of the images of germs is the image of the normalized scaled expansion, with the variables renamed along `eT` and `eC`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

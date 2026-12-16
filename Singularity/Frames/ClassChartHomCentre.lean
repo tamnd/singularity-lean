@@ -20,6 +20,11 @@ This is `HomChart.isHomogeneousPrime_chartPrime` with `w` the seminorm of `w'`. 
 
 * `Singularity.LinkFrame.CubeFrame.mem_stableModel_of_isIntegral`: the stable model is integrally closed in `K_S[T, T⁻¹]`.
 * `Singularity.LinkFrame.CubeFrame.isHomogeneousPrime_chartPrime_centre`: the chart prime is homogeneous.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

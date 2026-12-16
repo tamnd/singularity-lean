@@ -44,6 +44,11 @@ For `j(Z) ≤ j(A)`, the same sections show that the weights of `Z` are weights 
 * `Singularity.LinkFrame.ClosureFrame.weight_ne_bot_of_frame`: every weight of `Z` is a weight of `X`.
 * `Singularity.LinkFrame.ClosureFrame.j_le`: `j(Z) ≤ j(A)` (Proposition 11.2.3(2)).
 * `Singularity.LinkFrame.ClosureFrame.n_add_j_lt`: `n(Z) + j(Z) < n(A) + j(A)` (Proposition 11.2.3(2)).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries TopologicalSpace Topology

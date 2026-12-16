@@ -22,6 +22,11 @@ The argument is pointwise, so it does not use the openness of the normal locus. 
 * `Singularity.OneBlowup.isDomain_and_isIntegrallyClosed_of_notMem_support`: off `V(𝔢)` the local rings are integrally closed domains.
 * `Singularity.OneBlowup.notMem_support_conductorSheaf`: at a point with integrally closed local domain, `x` lies off `V(𝔢)`.
 * `Singularity.OneBlowup.mem_support_conductorSheaf_iff`: Lemma 12.2.1, `V(𝔢)` is the non-normal locus.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology TopologicalSpace

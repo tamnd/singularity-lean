@@ -19,6 +19,11 @@ Let `C` be a cube frame on `X_T`, `v ∈ T`, `t = t_v` and `c = (t) + π^(⌈N_v
 ## Main results
 
 * `Singularity.LinkFrame.CubeFrame.pullbackIdealAt_coordIdeal_eq_span`: `c 𝒪_z = (t)` at such a centre `z`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

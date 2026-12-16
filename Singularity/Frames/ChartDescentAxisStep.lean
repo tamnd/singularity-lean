@@ -25,6 +25,11 @@ Let `W` be a local subring of a field `L` and `ψ : L → L⟦X⟧` a flow in on
 
 * `mem_axisTranslate_iff`, `coe_mem_maxSet_axisTranslate_iff`, `preserves_axisTranslate`.
 * `isSncAt_radical_of_axisTranslate`: snc descends along one axis.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries IsLocalRing Ideal Singularity.Hartogs

@@ -14,6 +14,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 * Unit series go to unit series (`Singularity.LinkFrame.WitnessMap.isUnitSeriesAt`): each coefficient of the renamed image is `0` or `ι` of a coefficient, and `ι` of a germ is the germ of its image under `φ`.
 * Residue independence persists (`Singularity.LinkFrame.WitnessMap.residueIndep`), by the bridge to residue independence over the local ring (`Singularity.LinkFrame.residueIndep_iff`) and its persistence under a local map and a renaming (`Singularity.MvPowerSeries.HomResidueIndep.map_rename`).
 * With the normalized expansions moving along `M` (`Singularity.LinkFrame.WitnessMap.normalizedExpansion_map`), a bound on the codimension at `z` gives a bound at `z'`, shifted by the growth of the transcendence degree (`Singularity.LinkFrame.WitnessMap.codimLEAtPoint`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

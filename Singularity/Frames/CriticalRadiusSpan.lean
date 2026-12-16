@@ -18,6 +18,11 @@ The condition `N_{J,z}(ρ) = |J|_z` says that `θ(f)` is a series bounded by `|J
 
 * `LinkFrame.flowBounded_iff_isBoundedSeries`: `N_{J,z}(ρ) = |J|_z` as a bound on series.
 * `LinkFrame.flowBounded_iff_of_span`: under (C2), `N_{J,z}(ρ) = |J|_z` may be checked on a set of generators of the stalk of `J` at the centre.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

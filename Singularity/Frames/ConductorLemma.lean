@@ -16,6 +16,11 @@ The general form, for `ν` proper, affine and scheme-theoretically dominant, is 
 
 * `Singularity.IsNormalization.isDominant`: a normalization is dominant.
 * `Singularity.IsNormalization.isBlowup_comp_map`: Lemma 12.2.4 for the normalization of a reduced scheme.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

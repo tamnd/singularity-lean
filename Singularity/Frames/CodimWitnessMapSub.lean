@@ -16,6 +16,11 @@ This file is part of item PC.8 of the route for Statement P on issue #1432. A wi
 * `Singularity.LinkFrame.SubWitnessMap.iterCoeff_map`: the iterated chain coefficients of `ι(g)` are those of `g`, renamed along `eC`, and vanish at exponents off the image of `eC`.
 
 The expansions along such maps are in `Singularity.Frames.CodimWitnessMapSubExpansion`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

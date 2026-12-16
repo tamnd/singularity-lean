@@ -27,6 +27,11 @@ along such a power, the stalk data of `IsNormalizedBlowup.exists_stalk_data` for
   products `∏_k e^{q_{I_k}}` over `I : Fin (N / e) → Fin n`.
 * `Singularity.exists_stalkData_of_prod`: stalk data for `z_I = ω ∏_k z_{I_k}` give stalk data
   for the `z_i`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial IsLocalRing Pointwise

@@ -27,6 +27,11 @@ This file proves the algebra of Lemma 12.2.1 of Volume 10 on an affine open. Let
 * `Singularity.OneBlowup.isLocalization_atPrime_of_mem_conductor`: away from `V(𝔢)` the local rings of `S` are local rings of `R`.
 * `Singularity.OneBlowup.exists_pow_le_conductor`: if `V(𝔢) ⊆ V(I)` with `I` finitely generated, then `I ^ N ⊆ 𝔢` for some `N`.
 * `Singularity.OneBlowup.conductor_eq_map_conductor`: for `S` finite over `R`, the conductor of `S_f` over `R_f` is the image of the conductor of `S` over `R`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.OneBlowup

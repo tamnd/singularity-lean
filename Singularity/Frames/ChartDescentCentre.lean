@@ -33,6 +33,11 @@ A flow in several variables keeps `I` as soon as its coefficients are nested coe
 * `exists_centre_of_normalizedBlowup`: Step 4, the centre `z` of `η` on `s`.
 * `exists_pow_mul_mem_of_mem_normalizedBlowup`: Step 8, the denominators of `s` are powers of `j`.
 * `nestCoeff_mem`: nested coefficients of flows that keep a set stay in it.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries NNReal
