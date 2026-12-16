@@ -34,6 +34,11 @@ into the span of their image under the second
 * `Singularity.Wound.linearSubst_matLim_mem_spanMap`: the limit transition carries the image of
   the initial reductions under the first residue lift into the span of their image under the
   second.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Filter Topology MvPolynomial Singularity.LargeField.Rescaled

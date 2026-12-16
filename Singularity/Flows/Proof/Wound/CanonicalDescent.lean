@@ -40,6 +40,11 @@ twist of `γ` off that of `γ'`.
 * `Singularity.Wound.isCanonicalCurve_canonicalCurve`,
   `Singularity.Wound.isCanonicalCurve_canonicalCurve_of_isAbsolutePBasis`: the chosen curve is
   canonical at its pivot.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial
