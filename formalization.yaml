@@ -808,6 +808,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. In characteristic p, if a family psi of elements of a semiring satisfies psi i * psi j = C(i + j, i) psi (i + j), then psi n ^ p = 0 for every n > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Series.additiveCurve
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (additive curves in the closure of an infinite vector subgroup). The curve a ↦ (c_k(a))_k whose coordinates are the p-polynomials c_k evaluated at a.'
+    - name: Singularity.Series.additiveCurve_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (additive curves in the closure of an infinite vector subgroup). The coordinate k of the curve at a is the p-polynomial c_k evaluated at a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Series.HasAdditiveCurve
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (additive curves in the closure of an infinite vector subgroup). A set of vectors has an additive curve if some nonzero curve lies in the zero locus of its vanishing ideal.'
+    - name: Singularity.Series.map_mem_zeroLocus_vanishingIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (additive curves in the closure of an infinite vector subgroup). A polynomial map carrying S into T carries the zero locus of the vanishing ideal of S into that of T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Series.hasAdditiveCurve_of_shear
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (additive curves in the closure of an infinite vector subgroup). If a character vanishing on an infinite subgroup A has two nonzero coordinates, an elementary shear lowers its size, and a curve for the preimage gives a curve for A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Series.hasAdditiveCurve_of_coordinate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (additive curves in the closure of an infinite vector subgroup). If a nonzero p-polynomial vanishes at coordinate i on an infinite subgroup A, a curve for the vectors without coordinate i, extended by zero, gives a curve for A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Series.exists_additiveCurve_mem_zeroLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (additive curves in the closure of an infinite vector subgroup). Over an algebraically closed field of characteristic p, the Zariski closure of an infinite additive subgroup of a finite power of the field contains a nonzero additive curve. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.NormField.exists_retraction_norm_le
       kind: theorem
       status: proved
