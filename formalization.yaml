@@ -864,6 +864,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. A subfield K of an ultrametric normed field E that is spherically complete for the restricted norm is the image of a K-linear retraction of E of norm at most one, by Zorn on contractive partial maps extended one vector at a time. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.isUltrametricDist_of_norm_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (complete algebraically closed isometric extensions). A normed field in which every nonzero element has norm 1 is ultrametric. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.completeSpace_of_norm_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (complete algebraically closed isometric extensions). A normed field in which every nonzero element has norm 1 is complete, since its Cauchy sequences are eventually constant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.exists_isometry_completeAlgClosed_of_norm_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (complete algebraically closed isometric extensions). A normed field N in which every nonzero element has norm 1 embeds isometrically into a complete algebraically closed ultrametric normed field in the same universe: the algebraic closure of N with the trivial absolute value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.exists_isometry_completeAlgClosed_of_norm_ne_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (complete algebraically closed isometric extensions). An ultrametric normed field N with a nonzero element of norm different from 1 embeds isometrically into a complete algebraically closed ultrametric normed field in the same universe: the completion of an algebraically closed valued extension of N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.exists_isometry_completeAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (complete algebraically closed isometric extensions). Every ultrametric normed field N embeds isometrically into a complete algebraically closed ultrametric normed field in the same universe. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Seminorm.IsUltraMinorant
       kind: definition
       status: proved
