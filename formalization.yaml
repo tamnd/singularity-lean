@@ -122700,6 +122700,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). The enriched configuration has polynomial models when X has. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.baseFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flows α_l of X over K, indexed by the formal flows of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisVar
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The index j + l of the variable b_l among the variables of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisFam
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The index q + l of the l-th flow of the axis block among the flows of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisPar
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The index 0 of the parameter a_0 of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisSet
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The sets R_l of the axis block, indexed by the formal flows of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisModel
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The affine models A_l of the axis block, indexed by the formal flows of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.T_toConfiguration_natAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The variable T_{j + l} of the enriched configuration is b_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.T_toConfiguration_axisVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The variable of the enriched configuration at the index axisVar l is b_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.g_toConfiguration_natAdd_castAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The flow g_{q + l} of the enriched configuration is the l-th flow of the axis block. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.le_field_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The field K lies in the field K(b) of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.extendsTo_baseFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). α_l extends to the l-th formal flow of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisVar_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). Distinct formal flows of the enriched configuration have distinct variables. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.isAffineModelIn_axisModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A_l is an affine model of K. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisModel_le_axisSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A_l lies in R_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axis_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The l-th flow of the axis block is an axis family for α_l at b_l a_0 on R_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.var_norm_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The variable b_l of α_l in the enriched configuration has norm the radius of α_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.var_fix_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flow α_l of the enriched configuration fixes its variable b_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisData
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The axis data of the enriched configuration over the base field K: the variable of α_l is b_l, its flow is the l-th flow of the axis block, and the parameter is a_0. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsUnifGradedTrivialAt
       kind: definition
       status: proved
