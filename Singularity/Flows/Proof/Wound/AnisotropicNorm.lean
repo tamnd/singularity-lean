@@ -21,6 +21,11 @@ The proof is an induction for systems. A system is a finite family of rows `∑ 
 * `Singularity.Wound.valuation_pow_le_of_system`: the bound for anisotropic systems.
 * `Singularity.IsOrthonormalPBasis.valuation_pow_le_sum_inl`: the monomials in the first part of an orthonormal `p`-basis indexed by a sum are orthonormal.
 * `Singularity.Wound.anisotropicNormPreserving`: the input `AnisotropicNormPreserving p` holds.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

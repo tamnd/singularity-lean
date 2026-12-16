@@ -33,6 +33,11 @@ and at each Artin-Schreier step it solves `y^p - π^(p-1) y = H(e)` universally.
 * `Singularity.Model.IsArtinSchreierLeaf`, `Singularity.Model.IsArtinSchreierLeafAt`
 * `Singularity.Model.ArtinSchreierUniversal`, `Singularity.Model.TowerFiniteOrbits`,
   `Singularity.Model.BaseMapHomogeneousAtLevels`
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Filter Topology

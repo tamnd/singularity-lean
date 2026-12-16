@@ -31,6 +31,11 @@ The bound on wound transporters, applied over `M` with the empty `p`-bases of th
 * `Singularity.Wound.absVal_le_one_of_isWound`: the bound on wound transporters over the Hahn field, with `φ₁ = φ₂` the inclusion of `κ`.
 * `Singularity.Wound.finite_image_of_isWound`: finite orbits of wound stabilisers.
 * `Singularity.Wound.finite_orbit_of_isWound`: the same for `κ`-algebra maps of `L` acting on a point `x` whose relations of bounded degree are wound.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

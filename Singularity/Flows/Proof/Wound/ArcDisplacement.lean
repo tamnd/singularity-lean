@@ -38,6 +38,11 @@ This file reduces integral displacement on the model
 * `Singularity.Model.LevelData.subst_map_β_eq`: on the base members such a map is `β` of the disc
   `W(τ)`.
 * `Singularity.Model.integralDisplacement_of_arc`: arcs give integral displacement on the model.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 open MvPowerSeries NNReal
 

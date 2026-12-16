@@ -46,6 +46,11 @@ maximality of the pivot over `T₁`, which is the twist. The map `T₂` need not
   the twist of a canonical curve, on coefficients and as polynomials.
 * `Singularity.Wound.IsCanonicalCurve.mono`: a canonical curve for a class of maps is canonical for
   every smaller class.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

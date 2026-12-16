@@ -22,6 +22,11 @@ This is a step of item F33 of the plan for the proof of Statement F (issue #1434
 ## The proof
 
 Write `x_a = R_a(e) / D(e)` with a common denominator. Applying `g` gives `∑_l A_al R_l(e) D(B e) = R_a(B e) D(e)`. Both sides are combinations of finitely many monomials in `e` with coefficients polynomial in `B`, so coordinates in a basis of the span of those monomials turn the identity into a linear system `C(B) A_a = V_a(B)` over `K₁`, with polynomial entries. The columns of `C(B)` are linearly independent, since the `x_l` are, so a maximal minor of `C(B)` is nonzero, and Cramer's rule solves the system.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

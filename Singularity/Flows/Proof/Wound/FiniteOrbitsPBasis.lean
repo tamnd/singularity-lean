@@ -30,6 +30,11 @@ of absolute value at most `1`. The relations of `(x, e)` hold at `(A(y) x, z e)`
 `e_i` stays a unit at `A(y) x`, and the coordinate `∑_l z_{il} e_l` has absolute value at most
 `1`. Its coefficient of `t^{-1}` vanishes, so the coefficient of `t^{-1}` in `z_{i l₀}`, which is
 `1`, vanishes as well.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

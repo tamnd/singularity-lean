@@ -31,6 +31,11 @@ a Hasse-Schmidt map (Definition 18.2.1) of the ring of series in the base variab
 ## Proof
 
 Two ring maps out of `K'` with the same constant terms that agree on the `p`-basis `u` are equal. The maps `x ↦ θ(tay'(x))` and `x ↦ tay'(ψ(x))` have constant terms `x`, and on `u_i` both are `u_i + φ_i` by the choice of `φ`, so they agree: this is the intertwining. Iterativity then holds on `tay'(x)` by the iterativity of `ψ`, and on the constants, hence on all polynomials since `X_i = tay'(u_i) - u_i`. A series agrees with its truncation in low degrees, and `θ_m` lowers the order by at most `m`, so iterativity holds on all series.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

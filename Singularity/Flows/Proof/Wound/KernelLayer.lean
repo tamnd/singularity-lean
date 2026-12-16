@@ -39,6 +39,11 @@ Hence `G(c_0, F)` lies in `B_(k+1)` exactly when `∂_0 G = 0`, that is when `G 
 * `Singularity.Model.LineFlow.layerProj`: the projection `Σ_(i<p) (-y)^i E^i f / i!`.
 * `Singularity.Model.LineFlow.flowMap_coeff_layerProj`: `θ_(p^k)` kills the projection.
 * `Singularity.Model.LineFlow.exists_layer_succ`: coordinates `c_0^p, F_1, ..., F_r` of `B_(k+1)` from coordinates `c_0, ..., c_r` of `B_k`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

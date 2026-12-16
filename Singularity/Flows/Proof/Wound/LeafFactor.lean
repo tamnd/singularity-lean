@@ -28,6 +28,11 @@ constant term, and `S - c` is a unit.
 * `Singularity.Model.IsLeafDisc.of_integral`: a leaf disc from the formal data and the integrality
   of `θ`.
 * `Singularity.Model.IsArtinSchreierLeaf.of_integral`: the same for Artin-Schreier leaves.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

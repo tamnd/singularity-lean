@@ -33,6 +33,11 @@ image of a member is the combination of the images of the members with its pivot
   is the combination of the images of a normal basis with its pivot coefficients.
 * `Singularity.Wound.linearSubst_transition_mem`, `Singularity.Wound.linearSubst_transition_eq_sum`:
   the transition carries the image of `W` under `T₁` into its image under `T₂`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

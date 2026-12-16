@@ -27,6 +27,11 @@ Obstruction (`not_exists_pow_sub_C_mul_eq`): if `p` does not divide `m`, `|F_m| 
 * `Singularity.LineFlows.exists_pow_sub_eq_of_lt_one`: `z^p - z = F` has a convergent solution when `|F_n| r^n < 1` for `n ≥ 1`.
 * `Singularity.LineFlows.exists_pow_sub_C_mul_eq_of_lt`, `Singularity.LineFlows.artinSchreierSplitsOn_of_lt`: the splitting criterion.
 * `Singularity.LineFlows.not_exists_pow_sub_C_mul_eq`, `Singularity.LineFlows.not_artinSchreierSplitsOn`: the obstruction.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries Filter Topology

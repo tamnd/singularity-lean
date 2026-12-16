@@ -25,6 +25,11 @@ exactly `|λ|`, and no unit substitution is needed.
 * `Singularity.Model.ExistsUniversalFibre`, `Singularity.Model.DisplacementBound`,
   `Singularity.Model.IntegralDisplacement`: the three statements.
 * `Singularity.Model.existsFibreSystem_of_leaf`: the three statements give `ExistsFibreSystem`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 open MvPowerSeries NNReal
 
