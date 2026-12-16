@@ -22,6 +22,11 @@ SC-ext bypasses that step. By Criterion R, `σ = Q ∘ g ∘ Q⁻¹` is isometri
 * `Singularity.Charts.absVal_eq_of_approx`: the formal core. Let `R` be generated over `A` by `α`, and let `φ, ψ : R → Ω` be ring maps with `|φ(a)| = |ψ(a)|` for `a ∈ A`. If for every `ε > 0` some `a ∈ A` satisfies both `|φ(a) - φ(α)| < ε` and `|ψ(a) - ψ(α)| < ε`, then `|φ(y)| = |ψ(y)|` for every `y ∈ R`. `Singularity.Charts.absVal_eq_of_approx_of_pos` is the half where `|φ(y)| > 0`.
 * `Singularity.Charts.IsLimitImage`: `y` is a limit of `φ : M → Ω` at `f`. For isometric `φ` it exists on the closure of `M` (`Singularity.Charts.exists_isLimitImage`), is unique (`Singularity.Charts.IsLimitImage.eq`), keeps absolute values, sums, products and polynomials, and keeps separability (`Singularity.Charts.IsLimitImage.isSeparable_right`).
 * `Singularity.Charts.existsUnique_isometric_henselization`: SC-ext. An isometric `σ : M ≃ M'` extends uniquely to an isometric `τ : M^h ≃ M'^h`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 open NNReal Polynomial
 

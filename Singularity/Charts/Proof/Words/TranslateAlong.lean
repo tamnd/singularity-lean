@@ -22,6 +22,11 @@ generic over the defining field and `s`, then redoes it at that tuple plus `s e_
 
 * `Words.MoveSystem.mv_sub_mv_mv_false`: undoing at `u`, redoing at `x` and moving at
   `G - s e_{j₀}` is moving at `G`, for `G` generic over everything in sight.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set

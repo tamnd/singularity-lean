@@ -21,6 +21,11 @@ the move is not the identity everywhere (over a parameter field of infinite rank
 * `Words.MoveSystem.mv_mv_false_eq_translateAlong`: the translate does not depend on its tuples.
 * `Words.MoveSystem.mv_eq_translateAlong`: `(i₀, true)` at `c` is the translate by `c j₀`.
 * `Words.MoveSystem.nonempty_additiveFamily_of_isAdditiveMove`
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set

@@ -25,6 +25,11 @@ For example, take `L = k(t)`, the ring `S` of the chart with coordinate `t`, the
 ## The proof
 
 The terms are at most `|c|^e`, because a ball point keeps the closed unit ball. Additivity is additivity of the sum. Multiplicativity is the Cauchy product: `coeff_e α(f g)` is the sum of `coeff_i α(f) coeff_j α(g)` over `i + j = e`, so the family of `f g` is the family of products summed along the antidiagonals (`Charts.hsum_eq_of_antidiagonal`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

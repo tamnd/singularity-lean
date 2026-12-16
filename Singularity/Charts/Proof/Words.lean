@@ -50,4 +50,9 @@ Item Θ2e of issue #1435, the abstract part of the producer of Θ2: words of mov
 * `Singularity.Charts.Proof.Words.CommutatorShape`: commutator shapes of a given depth, whose loops are iterated commutators of a loop of the additive move with loops of the moves that keep the graded data. Depth `0` is the conjugate shape of the additive letter, and a commutator step raises the depth by one. Conjugating and renaming keep the depth and the nontrivial loops.
 * `Singularity.Charts.Proof.Words.GoodShape`: good shapes, whose runs at generic block constants act as the additive group on a fibre of `grade` and commute with each other and with the moves that keep the graded data, and conjugation-stable shapes, whose runs a legal move conjugates into runs at another generic family.
 * `Singularity.Charts.Proof.Words.GoodShapeExists`: some balanced shape is good and stable under conjugation: a commutator shape of central depth with a nontrivial loop, conjugated by an absorbing word.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/

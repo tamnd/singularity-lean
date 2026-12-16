@@ -32,6 +32,11 @@ If `h` fixes the coefficients of `c` and `h(u_i) = u_i (1 + σ_i)`, then `h(c(u)
 * The condition (Ad) is stated through the coefficients of `c(u(1 + Y))` rather than through Hasse derivatives. The coefficient of `Y^n` is `u^n ∂^(n) c(u)`, but the statement and the proofs never need that.
 * The coefficients are asked to lie in a subring `T`. The theorems take `T = H(C, a)`, which is what the twist step needs. A condition relative to the ring `R` of `C` passes to `H(C, a)` by `IsTwistAdapted.mono`.
 * `M` is a `k`-subalgebra, not a subfield. The flow fixing `M` gives `FixesGround k h`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

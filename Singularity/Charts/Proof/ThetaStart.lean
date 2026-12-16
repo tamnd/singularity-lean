@@ -37,6 +37,11 @@ The pieces are proved in their own files. Only what crosses their boundaries is 
 * The new variables `u₁` and `u₂` have the same radius `c`, so that the semi-invariant `u₁ / u₂` has absolute value `1`. The radius `c` avoids every rational power of `F.radius`, so that the monomials in `u₀` and `u₁` have values dense in `(0, ∞)`. This gives the window for the chart tower of Θ3 without a hypothesis on the value group of `K`.
 * The start family is tied to the start letter, not to the action: the moves of the start family at `s` are the start letter at `s / u₀`, where `u₀` has absolute value the radius of `F`. `NormalActionStep` carries no tie between the start family and `Θ`.
 * (L1) is in the correspondence form: `IsNormalActionθ.normal` relates the two halves of a zero of a twist system, not a parameter and a polynomial function of it.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

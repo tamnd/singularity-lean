@@ -28,6 +28,11 @@ automorphism of `Ω` that fixes `u` and satisfies `g ∘ Q = Q ∘ g_t` on `K`.
 * `Charts.ThetaPush.imageAdjoin_eq`: `Q(K(a)) = Q(K)(a)`.
 * `Charts.ThetaPush.IsThetaPush.isCompatibleLetter_transport`: the transported letters are
   compatible letters.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

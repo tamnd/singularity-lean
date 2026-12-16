@@ -27,6 +27,11 @@ A compatible letter over a torus letter of `D` is a torus letter of the later da
 * `Charts.ThetaPush.isGauss_u_over_conjugate`: `|P^τ(u)| = ‖P‖_r` over `Q(K(a))`.
 * `Charts.ThetaPush.exists_isCompatibleLetter`: each letter has a compatible letter.
 * `Charts.ThetaPush.IsCompatibleLetter.isTorusFlow`: compatible letters keep torus letters.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

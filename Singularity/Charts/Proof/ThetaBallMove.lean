@@ -23,6 +23,11 @@ For example, take `L = k(t)`, the ring `S` of the chart with coordinate `t`, the
 ## The proof
 
 `π'(f) - π(f)` is the sum of the terms of index `e ≥ 1`, and the sum of a summable family is at most its largest term (`Charts.absVal_hsum_le`). A ball point keeps the closed unit ball, so for `e ≥ 1` the term `π(v^e coeff_e α(f)) c^e` has absolute value at most `|c|^e ≤ |c|`. For a coordinate, write the scaled coefficient as `(v^e coeff_e α(z_i) / z_i) z_i`. Elements of `k` have no terms of positive degree, so the translate fixes them.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

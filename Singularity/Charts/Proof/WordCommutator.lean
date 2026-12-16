@@ -22,6 +22,11 @@ Item Θ2a of issue #1435. This is pure group theory. Let `W` be a subgroup of a 
 * `Charts.relativeLowerCentralSeries_le_closure`: generation by iterated commutators of generators.
 * `Charts.exists_multilinearCommutator`: the multilinear commutator in the nilpotent case.
 * `Charts.exists_multilinearCommutator_of_normal`: for a nontrivial normal subgroup `N` of a nilpotent group `W`, an iterated commutator that is a homomorphism from `N` to the center of `W` and is nontrivial on `N`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped commutatorElement

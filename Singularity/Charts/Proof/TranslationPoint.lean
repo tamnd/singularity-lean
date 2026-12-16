@@ -25,6 +25,11 @@ Steps 1 and 2 of the proof that the translations of a datum of Statement C have 
 * `Charts.IsCoordinateTranslation.absVal_point_sub_le`: `|Q_b(f) - f| ≤ |b|`.
 * `Charts.IsCoordinateTranslation.absVal_point_coord_sub_le`: `|Q_b(ξ_m) - ξ_m| ≤ δ |n_m|` for `|b| ≤ δ`.
 * `Charts.IsCoordinateTranslation.absVal_seriesCoeff_mul_le_point`: the Gauss bound `|coeff_e α(f)| s^e ≤ |Q_b(f)|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

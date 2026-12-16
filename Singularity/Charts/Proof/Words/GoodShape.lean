@@ -30,6 +30,11 @@ runs at one generic family into the runs at another one, on the whole fibre of `
 * `Words.ShapeConjugates`: the move `(i, true)` at `c` carries the runs at `α'` to the runs at `α`
   on the fibre of `grade` through `y`.
 * `Words.IsConjugationStable`: every generic family over `B` has a conjugate partner, both ways.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set

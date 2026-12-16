@@ -30,6 +30,11 @@ Patch `j` is a ring hom `gen j` from `H(C, a)` to the patch ring of a polynomial
 * E0 holds exactly for the formulas (`HenselianFormθ.gen_zero`) and up to nearness for the tower over isometric points (`ChartTowerθ.eval_zero`). E1 is asked for every extension `π₂` (`ChartTowerθ.eval_add`), in the Close form on the chart of `L`: a bound below `1` on its ring and a bound `ϑ' |n_l|` on its coordinates, with one scale `ϑ'` for the whole tower, below the fourth power of a log Jacobian bound (`ChartTowerθ.scale`).
 * `ChartTowerθ.eval_spec` asks for a good patch and its specialization only on the closed unit polydisc, over local contractions with `|π(ν₀)| ≤ |ν₀|`. Beyond the unit polydisc the evaluation is not a specialization of a patch of `H`. A patch with `r₀ < 1` has `|δ_j(0)| = 1`, so it has no pole on the whole disc of radius `ρ`. So the continuation to `1 < |s| ≤ ρ` comes from other patch rings, and the tower only keeps its values there, with `ballPoint`, `eval_add` and `closure`.
 * Every `θ < 1`, and so the constant `ϑ`, is below some relative move of the action at the inclusion on the unit polydisc, by `IsNormalActionθ.exists_forall_lt_move` and `IsNormalActionθ.exists_lt_move`. So the largest relative move `ρ_disp` is `1`, and a relative bound `ρ_disp ρ^p < 1` is not available. The tower is an existential of Θ3, and `ChartTowerθ.shrink` lowers it to any `ρ' ∈ (1, ρ]`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

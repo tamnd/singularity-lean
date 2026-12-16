@@ -22,6 +22,11 @@ This file collects small facts about ball points and the Henselian chart rings `
 
 * A ball point with no coordinates asks only the bounds on `S` and on `k`. Restrictions to smaller rings then need no coordinate in the smaller ring.
 * `ThetaPush.Q_eq_of_Q_eq₂` takes the second evaluation `E` as a bare family of ring homs, so it applies to any tower over a larger chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

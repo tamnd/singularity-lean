@@ -28,6 +28,11 @@ so `T′` is a Gauss tuple over `K₀′`, and local monomialization ascends to 
 * `Charts.ThetaPush.isGaussTuple_c`: `c` is a Gauss tuple of radius `1` over `Q(K)(u)(a)`.
 * `Charts.ThetaPush.isGaussTuple_later_T`: the later variables are a Gauss tuple over `K₀′`.
 * `Charts.ThetaPush.hasLM_later`: the later field has local monomialization.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

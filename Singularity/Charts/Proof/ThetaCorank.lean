@@ -35,6 +35,11 @@ So `cork Q(L) < cork L`. An expanding tower supplies the witness at every Gauss 
 * `Charts.ChartTowerθ.exists_corank_lt`: for an expanding tower with expansions there is `ρ' ∈ (1, ρ)`
   such that every such embedding at a Gauss tuple of radius in `(ρ', ρ]` lowers the corank.
 * `Charts.ChartTowerθ.exists_corank_lt_div`: the same at the push point `s′ / u`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

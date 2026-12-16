@@ -35,6 +35,11 @@ why the outer tower has its own tuple.
 * `Charts.IsTowerEvalAux`: a value of the split tower at `(π, s)`, inner or outer.
 * `Charts.OuterTowerθ`: the outer tower of formulas `H`.
 * `Charts.OuterExtension`: H2′, an outer tower of `H₁` for every normalizer in a window.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

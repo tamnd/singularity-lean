@@ -27,6 +27,11 @@ The parameter `s` may lie on the boundary `|s| = r(F)`. There the bound `|Q_s(f)
 * `Charts.FormalFlow.absVal_realize_sub_lt_of_mem_ring`: step (b).
 * `Charts.FormalFlow.absVal_realizeField_sub_lt`, `Charts.FormalFlow.absVal_realizeField`: step (c).
 * `Charts.absVal_eval₂_sub_aeval_lt`, `Charts.absVal_eval₂_eq_gaussNorm_of_absVal_sub_lt`: step (d).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

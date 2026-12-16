@@ -21,6 +21,11 @@ into the Hensel closed ring `Q(K(a))^h ∩ 𝒪`. Then `Q(g_t x)` lies in `Q(K(a
 
 * `Charts.ThetaPush.Qf_mem_henselizationField`: `Q` maps `H(C, a)` into `Q(K(a))^h`.
 * `Charts.ThetaPush.push_letter_mem_henselization`: `Q(g_t x) ∈ Q(K(a))^h` for `x ∈ K(a)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

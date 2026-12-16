@@ -22,6 +22,11 @@ Item J of block B1 of route R1 of Statement C, step (e), the automorphism `φ_s`
 * `Charts.FormalFlow.eq_realizeField_of_eq_realize`: a ring map of `Ω` that is the realization on the ring of the chart is the extension on `L`.
 * `Charts.FormalFlow.absVal_sub_lt_of_eq_realize`: an isometric automorphism that is the realization on the ring of the chart and fixes `w` moves each non-zero element of the henselization of `L(w)` by less than its absolute value.
 * `Charts.FormalFlow.exists_startFlow`: the automorphism `φ_s`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

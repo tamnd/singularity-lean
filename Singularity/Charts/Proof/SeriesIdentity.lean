@@ -18,6 +18,11 @@ So two such series with the same sum at `s₀` have the same coefficients. Two s
 
 * `Charts.IsGaussTuple.eq_of_isSeriesSum`: the identity principle at a Gauss tuple of radius `1`.
 * `Charts.coeff_mul_pow_eq_of_eqOn_polydisc`: the polydisc identity for scaled series.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

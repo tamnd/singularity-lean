@@ -29,6 +29,11 @@ Gauss tuples give, for every coordinate `a′_l`, a generic flow over `(Q(K)(u),
 * `Charts.ThetaPush.imageField_eq`: `Q(K) = Q(K₀)(Q(T))`.
 * `Charts.ThetaPush.exists_isTorusFlow_u`: a generic torus flow for `u` over the later datum.
 * `Charts.ThetaPush.exists_isometric_isTorusFlow_u`: an isometric torus flow for `u`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

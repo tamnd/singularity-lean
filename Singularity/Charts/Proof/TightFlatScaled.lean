@@ -18,6 +18,11 @@ The proof applies pole divisibility to the sums `Φ(μ)` and `Φ(f μ)` over the
 * `Charts.ne_zero_of_isMonomial`: a monomial of a chart with nonzero coordinates is nonzero.
 * `Charts.map_div_mem_chartHensel_of_isMonomial`: for `Φ` isometric and stable at `C`, `Φ(μ) / μ ∈ H(C, a)` for every monomial `μ` of `C`.
 * `Charts.scaled_mem_ring_of_isPoleDivisible`: the scaled coefficients of `α` on `R`, and those of the monomial coordinates divided by the coordinate, lie in `R`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

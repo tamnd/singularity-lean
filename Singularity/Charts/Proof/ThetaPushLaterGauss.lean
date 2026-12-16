@@ -24,6 +24,11 @@ elements of its affine model.
 * `Charts.ThetaPush.isGaussTuple_a`: `a` is a Gauss tuple of radius `1` over `Q(K)(u)`.
 * `Charts.ThetaPush.isGaussTuple_later_a`: the later tuple is a Gauss tuple of radius `1` over the
   later field.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

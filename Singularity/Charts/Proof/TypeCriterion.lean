@@ -16,6 +16,11 @@ Criterion R of the proof of Statement C (Volume 10, Section 21.3, item SC-R of t
 
 * `Charts.absVal_push_comp_iff_sameType`: Criterion R, with the coefficients twisted by `g`.
 * `Charts.absVal_push_comp_iff_sameType_of_fixes`: Criterion R when `g` fixes `F` pointwise.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

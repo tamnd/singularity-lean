@@ -43,6 +43,11 @@ tower are hypotheses here; they are to be discharged by clauses of the producers
 * `Charts.ChartTowerθ.isExpanding_of_seam`: one Laurent coefficient with `|g| < |c| ρ'^m` makes the
   tower expanding.
 * `Charts.ChartTowerθ.isExpanding_of_innerAxis`: item Θ4-c from the inner axis and the seam.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

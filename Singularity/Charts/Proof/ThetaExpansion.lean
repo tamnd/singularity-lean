@@ -25,6 +25,11 @@ This file is item Θ4-b2 of route Θ for Statement C. The push of Θ4 evaluates 
 * `Charts.ChartTowerθ.absVal_eval_of_hasExpansion` and `Charts.ChartTowerθ.order_eval_not_mem_span`: the two statements for the chart tower.
 * `Charts.IsGaussTuple.absVal_laurentSum`, `Charts.IsGaussTuple.absVal_of_tendsto_laurentSum`, `Charts.IsGaussTuple.order_not_mem_span_of_tendsto_laurentSum`: the same for Laurent sums, `n ∈ ℤ^e`. The dominant term now needs `|b_n| ≤ c < |v|` to have `Σ n ≠ 0`.
 * `Charts.ChartTowerθ.absVal_eval_of_hasLaurentExpansion` and `Charts.ChartTowerθ.order_eval_not_mem_span_of_laurent`: the two statements for a chart tower with a Laurent expansion.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

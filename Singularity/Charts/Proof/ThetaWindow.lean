@@ -16,6 +16,11 @@ This file proves that the field of the start datum of route Θ has values arbitr
 * `Charts.exists_radius_avoid`: for `0 < r < 1` some `c ∈ (0, 1)` has no positive power equal to an integer power of `r`.
 * `Charts.exists_pow_mul_pow_mem_Ioo`: for such `r` and `c`, every interval `(ρ', 1)` holds some `r ^ m c ^ n`.
 * `Charts.IsStartData.window`: every `ρ' < 1` has an element `ν` of the start datum with `ρ' < |ν| < 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

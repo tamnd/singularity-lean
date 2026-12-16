@@ -22,6 +22,11 @@ For stability, let `h` be `g` or `g⁻¹`. Since `h` fixes `k` and maps `S` into
 ## The choices
 
 Neither statement asks for a bound on `|σ|` or a condition on the corank of `C`. The ratios `g(z_j) / z_j` are asked only for `g`, since stability asks nothing of `g⁻¹(z_j) / z_j`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial
