@@ -776,6 +776,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, a restricted series with a restricted inverse has, at every point of the closed unit polydisc, a value whose norm is the norm of its constant term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_subst_inverse_of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. A tuple of n power series in n variables without constant terms, whose linear coefficients form a matrix M with M N = 1, has a right inverse for substitution without constant terms whose linear coefficients form N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.hasLinearPart_inverseLinear
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. If a tuple of series has linear part M and M N = 1, its substitution inverse built from N has linear part N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.PBasis.basisMonomial
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. The monomial of a family with bounded exponents, the product of the members raised to the exponents, as used for p-bases. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.PBasis.norm_basisMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. In a normed field the norm of a monomial of a family is the product of the norms of the members raised to the exponents. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Series.exists_not_dvd_choose_of_ne_pow
       kind: theorem
       status: proved
@@ -118143,6 +118159,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, Lemma AB, discharge of the witness hypothesis (H0), item R1(c), node: Statement C). Volume 10, Section 21.3, a Gauss element y of radius |y| over K has witness 0 over K: |y| ≤ |y - c| for every c in K^alg. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.adjoinTuple_algHull_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part F1). The field F^alg(u) lies in F(u)^alg. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.algHull_fin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part F1). A Gauss tuple of length d and radii c over F is a Gauss tuple of radii c over F^alg, by induction on d: the last entry v is a Gauss element of radius |v| over F(u)^alg, which contains F^alg(u). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.algHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part F1). A Gauss tuple of radii c over F, indexed by a finite type, is a Gauss tuple of radii c over F^alg. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_eval₂_eq_gaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part F1). If b is a Gauss tuple of radii c over F'' and the isometric embedding tau of E takes values in F''^alg, then |P^tau(b)| is the Gauss norm of P at c for every polynomial P over E. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_isIsometric_fix_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part F1). If F has countable transcendence degree, b is a finite Gauss tuple of radii c > 0 over F and tau is an isometric embedding of F with values in F^alg, then tau extends to an isometric automorphism of Omega that fixes b. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.sumElim_swap
       kind: theorem
       status: proved
@@ -122648,6 +122684,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). A property of the old, axis and torus blocks holds for every flow of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.extendsTo_of_eq_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A formal flow that extends to F extends to a formal flow of a configuration that is the cast of F. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.hasPolynomialModel_of_eq_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A formal flow of a configuration that is the cast of F has a polynomial model when the cast of F has one. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.torus_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). Each variable of (T, b) has a torus flow over K₀ among the flows of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.isConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The enriched configuration is a configuration when X is one and K(b) is full. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.hasPolynomialModel_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A polynomial model (t, θ, P) of α_l gives the polynomial model (t ⊕ b, θ, P) of its extension to K(b), which fixes b. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.hasPolynomialModels
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The enriched configuration has polynomial models when X has. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsUnifGradedTrivialAt
       kind: definition
       status: proved
@@ -133356,3 +133416,47 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U2a: the push on the base field, Singularity/Charts/Proof/PushBase.lean). For tau Gauss over K of radius 1/r with 0 < r and 1 < rho r, the top lift of a tower record at the inclusion of K and the parameters nu_4 tau is a k-embedding of K on the ring of the third chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.pushFun_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4a). A k-embedding Q of L(u), read as a function on the Hahn field that is zero off L(u), agrees with Q on L(u). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4a). A view of a push over a tower record R over (K, a): a new variable u of radius r, a point s'', new coordinates c, a k-embedding Q of K(u), the pushed families g1 and the pushed letter flow gTheta.'
+    - name: Singularity.Charts.Descent.PushView.IsPush
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4a). The conditions on a view: 0 < r < 1 < rho r with no positive power of r a value of K, (u, s'', c) Gauss over K(a), Q the top lift of R on the third chart and fixing u, the pushed families and letter flow isometric with the fixing and lift conditions, and a smaller corank of Q(K).'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4a). The core conditions on a view: those of IsPush that read only u, r, s'', c and Q.'
+    - name: Singularity.Charts.Descent.PushView.isPushCoreView_withFlows
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4a). Replacing the pushed families and the pushed letter flow of a view does not change its core conditions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4b). A push of a configuration X: a tower record over (K, a) with families for the flows of X, a view of it, and formal flows of the later field Q(K0)(Q(T), u).'
+    - name: Singularity.Charts.Configuration.HasPushPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4b). The pushed families of a view come from a push point Q2 of the product chart of C2: Q2 is Q on the ring of C2, fixes a, and g1 t after Q on the ring of C1 is Q2, extended to the henselization, after the family FF t (the clause g1_eq).'
+    - name: Singularity.Charts.Configuration.IsPushFamilies
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4b). The conditions on the pushed families and the pushed letter flow of a view: those of PushView.IsPush on them, both allowed, a group law of gTheta over the later field and (a, c), gTheta fixing (a, c), and a push point on C2.'
+    - name: Singularity.Charts.Configuration.isPush_of_core_families
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4b). A view whose core conditions and family conditions hold is a push. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.later
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4b). The later configuration of a push, with K0'' = Q(K0), T'' = (Q(T), u), a'' = (a, c), the later formal flows, the same constant and the pushed Psi, for flows and a model chosen after the push.'
+    - name: Singularity.Charts.Configuration.PushData.IsPush
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4b). The conditions on a push of X: the view is a push, the families realize the flows of X, the pushed flows are allowed, gTheta has a group law and fixes (a, c), a push point on C2, the later formal flows move along Q and fix u, (a, c) is Gauss of radius 1 over Q(K), the later field is full, and the corank of K0 drops.'
