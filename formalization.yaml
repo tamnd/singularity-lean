@@ -49656,6 +49656,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Trace bound. If y in a finite extension L of the fraction field K of κ[σ] is weighted integral of weight N over κ[σ], then the trace of y over K is the image of a polynomial of total degree at most N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.homogenization
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The homogenization map κ[Option σ] → κ[σ][X] sends the extra variable to X and each variable x_i to x_i X.'
+    - name: Singularity.AlgebraAux.totalDegree_coeff_homogenization_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The coefficient of X^D in a homogenization has total degree at most D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.homogenization_X_none
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The homogenization sends the extra variable to X. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.homogenization_rename_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The homogenization of a monomial c x^m in the old variables is c x^m X^|m|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.C_mul_X_pow_mem_range_homogenization
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Every f X^D with total degree of f at most D lies in the range of the homogenization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.IsWeightedDegreeBounded.totalDegree_coeff_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). A weighted bound by N on Q bounds the total degree of the coefficient of X^i by (deg Q - i) N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.homogenizationHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The homogenization map followed by the coefficient map κ[σ][X] → L[X] for a κ[σ]-algebra L.'
+    - name: Singularity.AlgebraAux.homogenizationHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The value of homogenizationHom is the image of the homogenization in L[X]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.C_mul_X_pow_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The power (a X^N)^i is a^i X^(N i). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.pow_add_sum_eq_zero_of_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). A root a of a monic Q of degree n satisfies a^n + the sum over i < n of q_i a^i = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.IsWeightedIntegral.isIntegralElem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). If a is weighted integral of weight N, then a X^N is integral over κ[Option σ] through the homogenization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.isWeightedIntegral_of_isIntegralElem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). If a X^N is integral over κ[Option σ] through the homogenization, then a is weighted integral of weight N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.isWeightedIntegral_iff_isIntegralElem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Weighted integrality of weight N is integrality of a X^N over κ[Option σ] through the homogenization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.IsWeightedIntegral.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The product of weighted integral elements of weights N and M is weighted integral of weight N + M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.exists_isWeightedIntegral_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). An element integral over κ[σ] is weighted integral of some weight. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T1ChainTameDescent.TameComponent
       kind: statement
       status: open
