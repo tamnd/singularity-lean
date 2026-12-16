@@ -800,6 +800,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. In an algebraically closed normed field, a subfield whose points form the closure of an algebraically closed subfield is algebraically closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Series.exists_not_dvd_choose_of_ne_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. If a positive integer n is not a power of the prime p, then p does not divide the binomial coefficient C(n, i) for some 0 < i < n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Series.pow_eq_zero_of_mul_eq_choose_nsmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. In characteristic p, if a family psi of elements of a semiring satisfies psi i * psi j = C(i + j, i) psi (i + j), then psi n ^ p = 0 for every n > 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.NormField.exists_retraction_norm_le
       kind: theorem
       status: proved
@@ -133660,3 +133668,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a1b (Theorem 7.12, homogeneous generators on a normalized blowup of a cube frame): Laurent monomials in the coordinates of a cube frame are independent over the function field of the frame, through the isomorphism with the affine space. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.awayOfField
+      kind: definition
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/AwayOfField.lean). For a domain R with fraction field K and a nonzero a in R, the subring R[1/a] of K, the localization of R at the powers of a as an R-subalgebra of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isLocalization_awayOfField
+      kind: instance
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/AwayOfField.lean). The subalgebra R[1/a] of K is a localization of R at the powers of a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mem_awayOfField
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/AwayOfField.lean). The elements of R[1/a] are the quotients b / a^n with b in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.inv_algebraMap_mem_awayOfField
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/AwayOfField.lean). The inverse of a lies in R[1/a]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.liftAwayOfField
+      kind: definition
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/AwayOfField.lean). The extension to R[1/a] of a ring map psi from R to a field with psi(a) nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.liftAwayOfField_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/AwayOfField.lean). The extension of psi to R[1/a] agrees with psi on R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.liftAwayOfField_unique
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/AwayOfField.lean). A ring map on R[1/a] that agrees with psi on R is the extension of psi. Axioms: propext, Classical.choice, Quot.sound.'
