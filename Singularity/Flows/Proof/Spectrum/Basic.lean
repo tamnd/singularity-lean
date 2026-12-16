@@ -104,7 +104,6 @@ ultrametric inequality. -/
 theorem exists_bound (t : N ⊗[C] N') :
     ∃ B : ℝ≥0, ∀ x ∈ pairSpectrum C N N' w w', x t ≤ B := by
   induction t using TensorProduct.inductionOn with
-  | zero => exact ⟨0, fun x hx => (map_zero_of_mem hx).le⟩
   | tmul a b => exact ⟨w a * w' b, fun x hx => (hx.2.2 a b).le⟩
   | add s t hs ht =>
     obtain ⟨B, hB⟩ := hs

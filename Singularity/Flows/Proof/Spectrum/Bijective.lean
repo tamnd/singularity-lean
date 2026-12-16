@@ -42,7 +42,6 @@ variable {C N N' : Type*} [Field C] [Field N] [Field N'] [Algebra C N] [Algebra 
 theorem exists_eq_one_tmul (hs : Function.Surjective (algebraMap C N)) (z : N ⊗[C] N') :
     ∃ b : N', z = 1 ⊗ₜ b := by
   induction z using TensorProduct.inductionOn with
-  | zero => exact ⟨0, by rw [TensorProduct.tmul_zero]⟩
   | tmul a b =>
     obtain ⟨c, rfl⟩ := hs a
     refine ⟨c • b, ?_⟩
