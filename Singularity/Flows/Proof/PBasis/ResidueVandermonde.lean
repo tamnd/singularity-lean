@@ -13,6 +13,11 @@ This file is part of item F25 of the proof of Statement F (issue #1434). Given `
 points of `k^N`, some `n` monomials have a nonzero determinant of values at the points. In F25 the
 points are the residues of the rescaled conjugates of finitely many elements, and the monomials give
 a basis that is orthogonal together with its `p`-th powers (`PBasis/SeparatedBasis.lean`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

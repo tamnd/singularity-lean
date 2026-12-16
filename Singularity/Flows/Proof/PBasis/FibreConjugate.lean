@@ -19,6 +19,11 @@ coefficients of the base map `β` lie in `K'`.
 * `Singularity.Polydisc.hasValueAt_algHom`: values in `F` move along isometric embeddings.
 * `Singularity.Polydisc.algHom_mem_fibre`: conjugates of fibre points are fibre points.
 * `Singularity.Model.LevelData.coeff_β_mem`: the coefficients of `β` lie in `K'`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

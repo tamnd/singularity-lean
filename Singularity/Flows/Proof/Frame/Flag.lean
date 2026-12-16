@@ -23,6 +23,11 @@ These are all the fields of an orthonormal flag frame (`Singularity.Hull.Orthono
 * `Singularity.Hull.TangentSetting.isGramSchmidtFlag_zero`: the empty flag.
 * `Singularity.Hull.TangentSetting.exists_extend_flag`: one step of the Gram-Schmidt process.
 * `Singularity.Hull.TangentSetting.exists_flag`: the Gram-Schmidt flag of `h_0 = 1, ..., h_r`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

@@ -20,6 +20,11 @@ steps into `Singularity.Model.initialModel_of_steps`: the state frame
 (`Singularity.Model.virtualCoordinatesOfCharts`) and the limit substitution, which follows from
 the limit linear part (`Singularity.Model.existsLimitSubstitution_of_linearPart` and
 `Singularity.Model.existsLimitLinearPart`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

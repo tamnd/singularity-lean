@@ -27,6 +27,11 @@ This file is item F14 of the proof of Statement F (issue #1434). Let `v` be a ra
 ## Proof
 
 Orthogonality is Proposition 19.3.2(b) (`Singularity.valuation_sum_initialMonomial`), and each `f ≠ 0` has a combination `s` of the monomials with `|f - s| < |f|` by Proposition 19.3.2(d) (`Singularity.exists_valuation_sub_sum_initialMonomial_lt`). Suppose that `f` is not a combination, and let `d` be the infimum of `|f - s|` over the combinations `s`. Choose combinations `s_n` with `|f - s_n| < d + 1/(n + 1)`. By orthogonality, the coefficients of the `s_n` at each monomial lie in a decreasing sequence of closed balls, which has a common point by spherical completeness. So there is a combination `w` with `|f - w| ≤ d`, and `f - w ≠ 0` has a combination `s` with `|f - w - s| < |f - w| ≤ d`, against the choice of `d`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal IsLocalRing Singularity.Algebra

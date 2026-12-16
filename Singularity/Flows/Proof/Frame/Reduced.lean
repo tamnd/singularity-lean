@@ -30,6 +30,11 @@ The degree bound `N` of the frame is such that every approximate relation is con
   ideal is the set of reductions of all approximate relations.
 * `Singularity.Hull.OrthonormalFlagFrame.exists_span_eq_reductionIdeal_not_isWound`: a frame that
   is not wound has non-wound generators of bounded degree of its reduction ideal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

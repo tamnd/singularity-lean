@@ -20,6 +20,11 @@ Let `v` be a rank one valuation of a field `K` of characteristic `p` containing 
 ## Proof
 
 The values of the `τ_i` form a basis of `Γ_v / pΓ_v`, so `e = e'(v) ≤ rr(v)` (`Singularity.frobeniusValueNumber_le`). Over a perfect field a finite `p`-independent subset of `κ_v` has at most `s(v)` elements (`Singularity.card_le_trdeg_of_isPIndependent`). For the strict bound, `|T| = pdeg κ_v`, so `trdeg_k K + pdeg k - g` is the Frobenius defect `δ(v)`, which is positive exactly when `rr(v) + s(v) < trdeg_k K` (`Singularity.frobeniusDefect_pos_iff`). Over a perfect field `pdeg k = 0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal IsLocalRing Module Singularity.Algebra TensorProduct

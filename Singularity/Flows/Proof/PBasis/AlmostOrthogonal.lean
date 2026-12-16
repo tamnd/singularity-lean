@@ -32,6 +32,11 @@ The distance lemma. Let `E^h` be the henselization of `E` in `L`. Every element 
 The coefficient bound. Write `G = a ∏_l (X - r_l)` over `L`. Each root satisfies `|s| ≤ c |s - r_l|` and `|r_l| ≤ max (|s|, |s - r_l|) ≤ c |s - r_l|`. An induction on the number of factors gives `|G_j| |s|^j ≤ |a| ∏_l c |s - r_l| = c^m |G(s)|`.
 
 The perturbation. Let `E_i = K^p(σ_j : j < i)`. The derivation `∂_i` of the `p`-basis kills `E_i` and has `∂_i σ_i = 1`. It is bounded, `|∂_i g| ≤ C |g|`, so `|σ_i - e| ≥ 1 / C` for all `e ∈ E_i`. Let `ρ_i > 0` be the infimum of these distances, choose `e_i ∈ E_i` with `|σ_i - e_i| < c' ρ_i` and put `τ_i = σ_i - e_i`. Then `τ_i^p ∈ E_i`, every element of `E_i` has distance at least `ρ_i` from `τ_i`, and `|τ_i| ≤ c' ρ_i`. Transported to `L`, the coefficient bound applies to each level. An element `∑_α a_α^p τ^α` with exponents in the first `i + 1` variables is `G(τ_i)` for a polynomial `G` over `E_i` of degree less than `p`, whose coefficients are elements of the same form in the first `i` variables. Induction on `i` gives `|a_α^p τ^α| ≤ c'^((p - 1) n) |∑_β a_β^p τ^β|`, and `c'^((p - 1) n) ≤ c` for a suitable `c' > 1`. This bound gives the linear independence of the monomials `τ^α`, and there are `p^n = [K : K^p]` of them, so `τ` is a `p`-basis.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial
