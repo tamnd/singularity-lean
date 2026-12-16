@@ -32,6 +32,11 @@ The series over `L` with coefficients in a subring `R` of `Ω` form a subring `R
 ## The choices
 
 The map `β'` of (a) is any ring map `L(u) → L(u)[[X]]` that agrees with `β` on `L` and fixes `u`, as in clause (3) of a solution, and `β` is any map `L → L[[X]]` with constant coefficient the identity. In (b) and (c), `β` is a ring map that fixes `k` and has constant coefficient the identity, and `v ∈ L`; the book's `v ∈ R` is not used. The conditions `β_v(f) ∈ R[[X]]` are stated as `v^e coeff_e β(f) ∈ R` for every `e`, the form of clause (3b). In (b), `R` is the local ring of an affine model `A = k[S]` contained in `L`, which is how the book's `R`, the localization of `B = k[ξ_1, …, ξ_M]` at its centre, is a ring of a chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

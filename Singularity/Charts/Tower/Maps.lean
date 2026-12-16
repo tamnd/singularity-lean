@@ -22,6 +22,11 @@ them and the restriction of a point of `K` to a chart subring.
   of `C` and `a`.
 * `Tower.aPt C a j` and `Tower.coordPt hC a l`: the entries of `a` and the coordinates of a
   regular local chart `C`, as elements of the ring of the product chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

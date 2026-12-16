@@ -25,6 +25,11 @@ A chart in Lean carries an affine model `A` and has the ring `R_A`. The chart `C
 The residue condition of (T3) is stated as in `Charts.IsRegularLocalChart`: the residues of `w'` are algebraically independent over `k`, and the residue of every element of `R'` is separable algebraic over the field they generate. The count `s = s(L)` of (C3) is part of `C` being a monomial chart, and `C.refine z' w'` keeps the number `s` of residue coordinates. The condition `det M = ±1` is that the determinant of `M`, read over `ℤ`, is a unit.
 
 The definition does not ask that `C` is a monomial chart of `L`; the book defines toric refinements only for monomial charts, and the results that use them take this as a hypothesis. For `M` the identity matrix, `z' = z` and `w' = w` the chart `C.refine z w` has the model `A[z]`, which lies in `R` and contains `A`, so its ring is `R` and it differs from `C` only in the choice of the model, as in the book, where `C' = C`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

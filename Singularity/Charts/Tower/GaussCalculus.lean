@@ -30,6 +30,11 @@ is `Charts.IsGaussTuple.groupLaw`, and the second half over `K(a')` is
 since the model of `C` is an affine model of `K`.
 
 This is block B4.S2 of route R1 for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

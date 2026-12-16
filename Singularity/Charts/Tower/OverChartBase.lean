@@ -41,6 +41,11 @@ denominators over `A` and `S₁` adapted. The chart constant tends to `1` along 
 a monomial chart `C₁` that dominates `C_A`, keeps `S₁` adapted and has `θ'^{1/4} < logJacInf K C₁`.
 Raising to the fourth power gives `θ' < logJacInf K C₁ ^ 4`, and the denominators pass from `C_A`
 to `C₁`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

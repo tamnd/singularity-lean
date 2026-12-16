@@ -22,6 +22,11 @@ its second chart in place of that lift.
 
 * `Tower.ExistsTowerLevels`: the tower levels over a chart (item B4.5c).
 * `Tower.ExistsChartTower`: the chart tower over a chart, with its eventual clauses (item B4.7).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

@@ -28,6 +28,11 @@ into the larger chart at every admissible point (`Tower.IsActionLift.apply_chart
 test point of the larger chart read through `chartScale` is the test point of the smaller one.
 
 This is part of item B4.6 of route R1 for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal Cardinal

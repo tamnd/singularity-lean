@@ -34,6 +34,11 @@ of `M`, this gives the identity for `σ(M)`. Since `σ` is isometric,
 `|det σ(M)| = |σ(det M)| = |det M|`, so the image of a triple `(C', e, M)` in the set whose infimum
 is `logJacInf L C` lies in the set for `σ(C)`. Applying this to `σ⁻¹` and `σ(C)`, and using
 `σ⁻¹(σ(C)) = C`, gives the other inclusion.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

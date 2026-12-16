@@ -28,6 +28,11 @@ more step of local monomialization.
   between the lift thresholds and `1`, and above a given element `μ`, together with a chart on
   which `ν` and `μ / ν` lie in the ring and the actions lift along `ν`.
 * `Tower.exists_upperCharts`: the two upper charts of the tower, from the next chart twice.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

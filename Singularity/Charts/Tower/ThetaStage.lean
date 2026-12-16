@@ -41,6 +41,11 @@ Both stages carry Henselian families to Henselian families, for the open unit ba
   Henselian.
 
 This is part of item B4.5c of route R1 for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

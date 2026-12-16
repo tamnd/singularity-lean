@@ -24,6 +24,11 @@ The argument has three steps, none of which looks at the chart `C` beyond its ri
 * `Tower.exists_finset_forall_mem_of_mem_henselization`: steps 1 and 2.
 * `Tower.eventuallyDom_forall_mem_ring`: step 3.
 * `Tower.memChartHenselEventually`: the proof.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Finset

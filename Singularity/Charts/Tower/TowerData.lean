@@ -22,6 +22,11 @@ extension of a point of a product chart to `H(C, a)` that the record reads.
 * `Tower.extendToHensel π`: a local-contraction extension of the point `π` of the product chart
   of `C` and `a` to `H(C, a)`, chosen when one exists.
 * `Tower.TowerData p K a FF ℓA`: the tower record.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

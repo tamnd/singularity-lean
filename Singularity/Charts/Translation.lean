@@ -24,6 +24,11 @@ This file proves Lemma 20.1.9 of Volume 10. Let `α` be a coordinate translation
 ## The choices
 
 The radius is the radius of Definition 18.3.2, `Singularity.HasseSchmidtMap.radius` of `Singularity/Flows/Radius.lean`, for the absolute value of `Ω` restricted to `L`, so it takes values in `[0, ∞]`. It is defined from the proof that `α` is a coordinate translation, which provides the constant term that a Hasse-Schmidt map needs; it depends only on `α`. Part (b) is proved for any Hasse-Schmidt map of a field and any ring with that fraction field, by induction on the degree, which avoids inverting `1 + G` in `L⟦X⟧`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal ENNReal

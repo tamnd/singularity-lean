@@ -25,6 +25,11 @@ Step 3 of the proof of Theorem 5.2.5(a) in Volume 10 of the handbook. Let `L` be
 ## The proof
 
 The book chooses elements whose values form a `ℚ`-basis of `Γ` and compatible systems of roots of them. Here the section comes from the injectivity of divisible groups instead. The kernel `U` of `x ↦ -log w(x)` is the group of units of value `1`. It is divisible: an `n`-th root of an element of value `1` has value `1`. A divisible abelian group is an injective `ℤ`-module (Baer's criterion, `Module.Baer.of_divisible`), so the identity of `U` extends to a retraction `r : L^× → U`. The homomorphism `x ↦ x r(x)^{-1}` is trivial on `U`, so it factors through `L^× / U ≅ Γ`, and this is `s`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal
