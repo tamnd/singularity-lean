@@ -130668,6 +130668,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET2 (distance bound of a wound frame), the rescaled ultralimit: the class of a sequence lying in K n along U lies in the limit subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.normVal
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F34 (finite zero pairs of a wound datum), the ultralimit of a family of ultrametric normed fields: the norm of H n as a valuation with values in the nonnegative reals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.oneExp
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F34 (finite zero pairs of a wound datum), the ultralimit of a family of ultrametric normed fields: the constant exponent 1 on the index type. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.fact_oneExp_pos
+      kind: instance
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F34 (finite zero pairs of a wound datum), the ultralimit of a family of ultrametric normed fields: the constant exponent 1 is positive. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.coe_scaled_normVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F34 (finite zero pairs of a wound datum), the ultralimit of a family of ultrametric normed fields: with the exponent 1 the rescaled value of x n is its norm. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.bddFamilies
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F34 (finite zero pairs of a wound datum), the ultralimit of a family of ultrametric normed fields: the subring of the families whose norms are bounded by one constant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.bddFamilies_le_growth
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F34 (finite zero pairs of a wound datum), the ultralimit of a family of ultrametric normed fields: a family bounded by one constant lies in the growth subring for the exponent 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.surjective_mk_comp_inclusion
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F34 (finite zero pairs of a wound datum), the ultralimit of a family of ultrametric normed fields: every class of the ultralimit for the exponent 1 is the class of a family bounded by one constant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.Rescaled.exists_normedField_ultralimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F34 (finite zero pairs of a wound datum), the ultralimit of a family of ultrametric normed fields: there are an ultrametric normed field K and a surjective ring map from the families bounded by one constant onto K such that the norm of x n tends along U to the norm of the image of x. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.Rescaled.evalAt
       kind: definition
       status: proved
