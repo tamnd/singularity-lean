@@ -122280,6 +122280,50 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item E1-L1). An axis family of α on a set R: an automorphism Φ of Ω that fixes z and sends each f ∈ R to the sum of the small family coeff_e α(f) · (z a_{i₀})^e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.cast
+      kind: def
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A formal flow of L read as a formal flow of L'' along an equality L = L''. The enrichment of a configuration uses it to move the extension of α_l from K₀(T)(b) to K₀(T, b). Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.seriesCoeff_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The cast of a formal flow along L = L'' has the same coefficients coeff_e α(f). Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.cap_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The cast of a formal flow has the same cap. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.radius_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The cast of a formal flow has the same radius. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.cast_fix
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). An element that a formal flow fixes is fixed by its cast. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A polynomial model of a formal flow is a polynomial model of its cast. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.ExtendsTo.cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A formal flow that extends to F extends to the cast of F. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.castSeriesHom
+      kind: def
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A ring map L → L⟦X⟧ read on L'' along an equality L = L''. It moves the extensions α''_l of a conclusion between equal fields. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.seriesCoeff_castSeriesHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The cast of a ring map L → L⟦X⟧ has the same coefficients. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.castSeriesHom_fix
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). An element that a ring map L → L⟦X⟧ fixes is fixed by its cast. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.AxisData
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). Axis data of a configuration: for each formal flow α_l, a variable T_{var l} of radius the radius of α_l that α_l fixes, distinct for distinct l, and a flow g_{fam l} of the configuration that is the axis family at T_{var l} a_{par} of a formal flow β_l of a subfield L ≤ K extending α_l, on a set R_l that holds an affine model of L. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsUnifGradedTrivialAt
       kind: definition
       status: proved
