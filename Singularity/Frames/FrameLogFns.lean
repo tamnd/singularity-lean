@@ -38,6 +38,11 @@ It proves the parts of the axioms (D1) to (D3) of Definition 10.1.2 that are abo
 * `LinkFrame.continuous_frameProj`, `LinkFrame.frameProj_self`, `LinkFrame.frameProj_frameProj`: (D1).
 * `LinkFrame.continuous_of_mem_frameLogFns`, `LinkFrame.nonpos_of_mem_frameLogFns`, `LinkFrame.zero_mem_frameLogFns`, `LinkFrame.neg_one_mem_frameLogFns`, `LinkFrame.add_mem_frameLogFns`, `LinkFrame.max_mem_frameLogFns`, `LinkFrame.smul_mem_frameLogFns`, `LinkFrame.comp_mem_frameLogFns`: (D2) without the coordinates.
 * `LinkFrame.frameLogFn_mem`, `LinkFrame.frameLogFn_frameRes`: (D3).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

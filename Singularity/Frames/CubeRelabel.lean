@@ -23,6 +23,11 @@ Let `C'` be a cube frame of `A` for `S'` and `e : S ≃ S'` a bijection with `N_
 * `LinkFrame.CubeFrame.restricts_relabelIso`: the isomorphism is a map of cube frames from `C` to `C'.relabel e`.
 * `LinkFrame.CubeFrame.relabelIso_hom_proj`, `LinkFrame.CubeFrame.relabelIso_hom_appTop_coord`: it lies over `X` and pulls back `t'_{e(v)}` to `t_v`.
 * `LinkFrame.CubeFrame.cubeLink_relabel`: the cube `L_S` of `C'.relabel e` is the cube `L_{S'}` of `C'`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

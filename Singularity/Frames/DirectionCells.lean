@@ -15,6 +15,11 @@ This file is part of item PC.9 of Statement P on issue #1432 (Theorem 7.12 of Vo
 ## Main results
 
 * `LinkFrame.CubeFrame.CellData.exists_directionData`: the direction data, together with the facts that `CellData.exists_isCubeModel` asks of it.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

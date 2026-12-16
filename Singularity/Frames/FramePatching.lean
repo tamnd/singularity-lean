@@ -24,6 +24,11 @@ This file proves Proposition 11.3.6 (global property (R) from P1 to P8 and the a
 ## The proofs
 
 A stable ideal `J` has support inside the support of `π`, so `π` lies in the radical of `J`. At a point `w` of the link `|π|_w = e⁻¹ > 0`, so some germ `f` of `π` has `|f|_w > 0`, a power of `f` lies in `J`, and `|J|_w > 0`. So `log |a|_w - log |b|_w ≤ log x` is `|a|_w ≤ x |b|_w`, which turns the region of Definition 11.1.9 into the region of Theorem 10.2.1. Proposition 11.3.6 then applies the abstract patching theorem, Theorem 10.2.1, which is `Patching.abstractPatchingTheorem`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry Topology

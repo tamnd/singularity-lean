@@ -17,6 +17,11 @@ This file is step FG-3 of item PC.7g of the plan for Statement P (issue #1432). 
 The rescaled map is `rescale (pullbackU l) ∘ pullbackα l`, the shape of `β` in `PushVisibleAt` (`Frames/PushVisible.lean`). Both proofs move each coefficient through `ι'` (`apply_coeff_rescale_pullbackα`) and the ring of the chart through `mem_chartRing_toValuedField_iff`.
 
 Example: `K' = k(x, y)` with the Gauss absolute value of `|x| = e^{-1}`, `|y| = 1`, and `ι'(x) = t`, `ι'(y) = w` with `u = t w` Gauss of radius `e^{-1}` over `k(t)`. Take `K = k(t)`, `α(f) = f(t + X)`, `α'` fixing `u`, cap `1/2`, and the chart `(k[t, w]_(t); t; ; w)` of `K(u) = k(t, w)`. Read on `K'`, `pullbackU = x y`, and the rescaled map sends `x` to `x (1 + y X)` and `y` to `y / (1 + y X)`. It is carried by `k[x, y]_(x)`, and it is visible at `e = 1` through `coeff_1 / x = y`, `|y| = 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

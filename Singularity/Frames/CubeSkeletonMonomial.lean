@@ -37,6 +37,11 @@ monomial clause of Theorem 7.12.
 * `Singularity.BethPoint.functionFieldValuation_rpowPos`: valuations at `w^s` are powers.
 * `Singularity.LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_eq_iSup_of_rescale`: the
   homogeneous monomial formula at every radius.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing MvPowerSeries

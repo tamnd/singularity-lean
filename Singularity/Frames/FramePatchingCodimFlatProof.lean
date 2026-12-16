@@ -19,6 +19,11 @@ This file assembles the restated Statement `P_n(k)` with Statement C♭ (`FrameP
 ## The proof
 
 As for `framePatchingCodimOver_of_codimClauses`: the trivial frames have the chain conditions (`LinkFrame.chainConditions_of_isTrivial`), a frame with the chain conditions has codimension at most some `m` at every point of its link (`LinkFrame.ChainConditions.exists_codimLE`), and P1 for `G(A)` is `LinkFrame.frameSystemOf_gluing_of_chainConditions`. The hypothesis `hS` of the old assembly is gone: P2 for `G(A)` is discharged by `LinkFrame.frameSystemOf_sliceGluing_of_chainConditions`, that is by `LinkFrame.cubeSliceGluing_of_chainConditions` (PR P2e of DS.4c). The clauses `CodimClauses` are the four hypotheses `h4`, `h57`, `h6` and `h8`, in the order of the old assembly, so that one proof of each clause feeds both.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

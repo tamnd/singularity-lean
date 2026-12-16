@@ -26,6 +26,11 @@ The patching system of a frame `A` is `G(A)` of Definition 11.3.1 (`LinkFrame.fr
 ## The proof
 
 The trivial frames have the chain conditions (`LinkFrame.chainConditions_of_isTrivial`), and a frame with the chain conditions has codimension at most some `m` at every point of its link (`LinkFrame.ChainConditions.exists_codimLE`). P1 for `G(A)` is `LinkFrame.frameSystemOf_gluing_of_chainConditions`, and P2 follows from its control form by `LinkFrame.sliceGluing_frameSystemOf`. The clauses `CodimClauses` are the four hypotheses `h4`, `h57`, `h6` and `h8`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

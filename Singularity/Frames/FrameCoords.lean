@@ -27,6 +27,11 @@ On `L_S`, `|t_v| ≥ e^(-N) = |π^N|`, so `|J| = max(|t_v|, |π^N|) = |t_v|` the
 * `LinkFrame.CubeFrame.isStable_coordIdeal`: `(t_v) + π^(N_v)` is stable.
 * `LinkFrame.CubeFrame.idealNorm_coordIdeal`: its norm on `L_S` is `|t_v|`.
 * `LinkFrame.frameCoord_mem`, `LinkFrame.frameCoord_frameProj`: (D2) for the coordinates of `G(A)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

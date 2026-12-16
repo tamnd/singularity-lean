@@ -36,6 +36,11 @@ For the converse inclusion, let `z` be a point of `X_{S ⊔ {v}}` over `x ∈ X`
 * `Singularity.LinkFrame.CubeFrame.Restricts.eq_reesIdeal`: an invariant ideal `Ξ` of `X_{S ⊔ {v}}` is `∑_{i ≤ K} Ξ_i 𝒪 t_v^i` for some `K`.
 * `Singularity.LinkFrame.CubeFrame.Restricts.exists_idealNorm_eq`: `|Ξ|_u = max_{i ≤ K} |Ξ_i|_w |t_v|_u^i` at every point `u` over `w`.
 * `Singularity.LinkFrame.FrameSystem.exists_idealNorm_cubeIdeal_eq`: the same for the stable ideals of the cube frames of `G(A)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

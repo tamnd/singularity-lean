@@ -24,6 +24,11 @@ The factor `(t_v) + π^(N_v)` and the ideal `(t_v)` are invariant, so their inve
 * `LinkFrame.CubeFrame.regionOpenSet`, `LinkFrame.CubeFrame.mem_regionOpenSet_iff`: the open set.
 * `LinkFrame.CubeFrame.regionOpen`: the open set as a torus stable open set.
 * `LinkFrame.CubeFrame.regionFrame`, `LinkFrame.CubeFrame.fixesBoundaryPow_regionFrame`: the cube region frame, which fixes the powers of its boundary when `A` does.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

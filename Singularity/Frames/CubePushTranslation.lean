@@ -21,6 +21,11 @@ This file is part of item PC.9 of Statement P on issue #1432, for Step 4 of the 
 ## An example
 
 Let `S = {a}` and `S′ = {a, a′}` with the new variable `t_{a′}`, and let `β` be the translation `t_a ↦ t_a + X` of the chart with the single coordinate `t_a`. Then `α` is the translation `t_a ↦ t_a + X`, `t_{a′} ↦ t_{a′}` of `K′ = K(t_{a′})`, and it is the translation along `t_a` of the chart of `K′` with coordinates `t_a, t_{a′}`. Nothing depends on the characteristic.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

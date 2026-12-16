@@ -32,6 +32,11 @@ Theorem 7.12.
   graded.
 * `Singularity.LinkFrame.CubeFrame.exists_homogeneousSkeletonChart`: the homogeneous chart at the
   centre of `ζ̂_ρ`, with the values of its coordinates over the whole box.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

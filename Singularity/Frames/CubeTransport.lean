@@ -34,6 +34,11 @@ For the stable chart relation the same normalized blowups `f ≫ q` and points o
 * `LinkFrame.CubeFrame.logCoord_restrictLink`: the functions `ℓ_v` correspond.
 * `LinkFrame.CubeFrame.controlsAt_restrictLink_iff`, `LinkFrame.CubeFrame.isGoodAt_restrictLink_iff`: control on the cube is invariant under an isomorphism of cube frames.
 * `LinkFrame.CubeFrame.stableChartRel_restrictLink_iff`: the stable chart relation is invariant under an isomorphism of cube frames.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

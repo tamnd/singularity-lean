@@ -28,6 +28,11 @@ The charts `C♯` and `σ_γ` live on normalized blowups of the cube frame along
 The word `P` of flows is not part of the data: it is the whole chain of the cube frame, with the torus and the coordinate tori (option O1 of the plan). The clause that these flows keep the chart `C♯` is a theorem of item PC.7e, not a field. In (D3) the torus enters through the generators of the ideal, which are semi-invariant. The coordinates of a kept chart are only asked to be homogeneous for `G_m^S` (7.12(i)), of the form `ι g · ∏_v t_v ^ n_v`, and not semi-invariant for the whole torus: a chart centred off the torus fixed locus of the base has no semi-invariant coordinates in general.
 
 The direction data is indexed by the base point `w` and the log radii `ρ`, with `η₁ = C.gaussExtOf w ρ hρ`, so that a Gauss extension of `η₁` along new variables is again `C'.gaussExtOf w ρ'` with `ρ'` extending `ρ`. The centre at which (D2) to (D5) are asked is the local ring of the cube frame at the centre of that point.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

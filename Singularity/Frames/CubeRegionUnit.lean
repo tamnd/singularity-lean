@@ -15,6 +15,11 @@ This file is part of item PC.9 of the route for Statement P on issue #1432 (step
 * `Singularity.LinkFrame.CubeFrame.normalizedExpansion_coord_map`: the normalized expansion of `t_v` along a witness map.
 * `Singularity.LinkFrame.CubeFrame.regionWitnessMap`: the witness map from the cube frame to the cube region frame.
 * `Singularity.LinkFrame.CubeFrame.isUnitSeriesAt_regionFrame`: the normalized expansion of `t_v` is a unit series on the cube region frame.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

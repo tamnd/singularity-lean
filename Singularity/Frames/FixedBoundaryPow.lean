@@ -28,6 +28,11 @@ A frame `B` built from `A` along a morphism `h : X_B ⟶ X_A` and a map `ι` of 
 * `LinkFrame.exists_homogeneous_boundary_generator`: a homogeneous generator of `π` at every point.
 * `LinkFrame.fixesBoundaryPow_of_generator`, `LinkFrame.fixesBoundaryPow_of_forall_radius`, `LinkFrame.fixesBoundaryPow_of_isTrivial`: the base cases.
 * `LinkFrame.FixesBoundaryPow.of_map`, `LinkFrame.FixesBoundaryPow.of_append`, `LinkFrame.FixesBoundaryPow.of_ballFamily`: the transport lemmas.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

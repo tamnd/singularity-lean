@@ -21,6 +21,11 @@ This file holds the definitions of the second half of step (G0) of item PC.7 of 
 ## The choices
 
 Flows and translations are ring maps `K → K[[X]]`, the convention of `LinkFrame.flow`, since the function field of a frame carries no `k`-algebra instance. (D4) and (D5) are stated for one rescaled translation at a time, in the shapes of `Hartogs.PreservesSubring` and `CriterionB.MovesVisibly` with one variable, read in `K`, so that the outputs of step (G19) give them after reading the restricted series in `K`. The visibility set is the set of boundary sections of `ϖ ∏ v` in the chart ring. The multivariable map `ψ` of Criterion B (item PC.7c) is built from these by item PC.7e and is not stored here.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

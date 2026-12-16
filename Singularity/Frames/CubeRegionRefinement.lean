@@ -19,6 +19,11 @@ So a log refinement `Ξ₁` of `Ξ` for `π` is a log refinement for `π_S` over
 * `CubeFrame.radical_pullbackIdealAt_cubeBoundary`: `√(π_S 𝒪_{Z,z}) = √(π 𝒪_{Z,z})` in the region.
 * `CubeFrame.isLogRegularAt_comap_cubeBoundary_iff`, `CubeFrame.isSncPointOf_comap_cubeBoundary_iff`: log regular points and snc points for `π_S` and for `π` agree in the region.
 * `IsLogRefinement.isLogRefinementOn_region`: a log refinement for `π` is a log refinement for `π_S` over the region.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

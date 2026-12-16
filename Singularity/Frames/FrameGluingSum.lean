@@ -19,6 +19,11 @@ It is a stable ideal of `A_S` (Proposition 11.1.5(3)), and `|r| = max(|s| |b|^N,
 * `Singularity.BethPoint.idealNorm_sup_mul_pow`: `|s b^N + t a^N| = max(|s| |b|^N, |t| |a|^N)`.
 * `Singularity.LinkFrame.FrameSystem.exists_exp_neg_le_idealNorm`: the norm of a model of `M_S` is bounded below by `e^{-M}` on `L_S`.
 * `Singularity.LinkFrame.FrameSystem.exists_sum_model`: P.b2, the model `r = s b^N + t a^N` with `|r| = |s| |b|^N` on `ψ ≤ c - ε` and `|r| = |t| |a|^N` on `ψ ≥ c + ε` once `N d ε ≥ M`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

@@ -10,6 +10,11 @@ import Singularity.Frames.CubeAuxFunctionField
 On `Y₀ ×_{X_S} X_T`, a chart built from a chart `Ch` at the image in `Y₀` and the coordinates
 `t_u`, `u ∈ T \ S`, inherits the monomial form `ι(g) t^n` of `Ch`, with `n` on `S` and extra
 powers of the `t_u` (item 7d.3).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

@@ -27,6 +27,11 @@ The map `X_{S′} ⟶ 𝔸(s; X_S)` given by `q` and the `t_{ν i}` is an isomor
 ## An example
 
 With no new variables (`s = 0`), `S′ = S`, the polynomial ring `K[T]` is `K`, and the results say that `κ` is an isomorphism. With `S = ∅` and `S′ = {v}`, they say that `K′ = K(t_v)` with `t_v` transcendental over `K`. Nothing depends on the characteristic.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

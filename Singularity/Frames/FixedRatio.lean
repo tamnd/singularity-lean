@@ -24,6 +24,11 @@ Take `k = F_p` and `X = A^3` with coordinates `x, y, z`, boundary `(x)`, and `θ
 
 * `LinkFrame.normLE_coeff_of_normLE`: `|θ_n(q)|_w ≤ c / Λ^n` when `|q|_w ≤ c` and `w` is fixed by `θ` at `Λ`.
 * `LinkFrame.ratSeminorm_coeff_le_of_isCentredOn`: the same on a local subring `R` on which `w` is centred, in the form of the seminorm on fractions.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

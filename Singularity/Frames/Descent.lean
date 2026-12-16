@@ -35,6 +35,11 @@ Lean has the algebra of Lemmas 12.2.2 and 12.2.4 (`veronese_eq_pow`, `comap_pow_
 * `Singularity.OneBlowup.support_eq_of_stalkIdeal_eq_pow`: a positive power has the same support.
 * `Singularity.OneBlowup.isInvertibleInverseImage_of_pow`: a power of an invertible inverse image is invertible.
 * `Singularity.OneBlowup.strongResolution_of_resolution_X1`: Proposition 12.2.6.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory
