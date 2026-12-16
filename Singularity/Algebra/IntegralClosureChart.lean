@@ -20,6 +20,11 @@ The proof is the following. The elements of `A[L/f]` are the fractions `c / f ^ 
 * `Singularity.Algebra.exists_mem_integralClosurePow_of_isIntegral`: an element of `A_f` integral over `A[L/f]` is `y / f ^ r` with `y` integral over `L ^ r`.
 * `Singularity.Algebra.mem_idealChart_of_isIntegral`: an element of `A_f` integral over `A[L/f]` is in `A[L/f]`.
 * `Singularity.Algebra.isIntegrallyClosed_idealChart`: the chart `A[L/f]` is integrally closed.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

@@ -52,6 +52,11 @@ The proof is by induction on the number of generators of `𝔪`.
 * [Ser55] J.-P. Serre, *Sur la dimension homologique des anneaux et des modules noethériens*,
   1956.
 * [Mat89] H. Matsumura, *Commutative Ring Theory*, Cambridge University Press, 1989.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

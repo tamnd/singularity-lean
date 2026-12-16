@@ -22,6 +22,11 @@ The second item rests on a fact about local rings: if `I ^ d = (g)` with `d ≥ 
 * `Singularity.Algebra.map_integralClosurePow_eq_span_pow`: Step 2.
 * `Singularity.Algebra.exists_eq_span_singleton_of_pow_eq`: a principal power in a local ring.
 * `Singularity.Algebra.exists_map_eq_span_singleton_of_map_integralClosurePow`: Step 5.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Algebra

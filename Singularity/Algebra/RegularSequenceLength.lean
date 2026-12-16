@@ -39,6 +39,11 @@ The dimension formula `ht P + dim R/P = dim R` for a Cohen-Macaulay local ring `
 
 * [Mat] H. Matsumura, Commutative Ring Theory, Section 16 and Section 17.
 * [BH] W. Bruns, J. Herzog, Cohen-Macaulay rings, Section 1.2.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe v u

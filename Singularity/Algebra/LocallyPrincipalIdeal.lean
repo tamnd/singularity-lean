@@ -34,6 +34,11 @@ unit of `Submodule R K` an invertible `R`-module, and `I` is isomorphic to its i
 
 For the second part, Mathlib shows that a finite stably free invertible module is free. A free
 invertible module is isomorphic to `R`, and the image of `1` generates `I`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Module nonZeroDivisors

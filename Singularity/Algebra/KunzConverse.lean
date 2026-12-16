@@ -43,6 +43,11 @@ The file `Singularity/Algebra/KunzConverseGeneral.lean` proves the converse of t
 
 * [Kun69] E. Kunz, Characterizations of regular local rings of characteristic p, Amer. J. Math. 91 (1969).
 * [Mat89] H. Matsumura, Commutative Ring Theory, Theorem 7.6 (the equational criterion of flatness) and Theorem 8.10 (the intersection theorem of Krull).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

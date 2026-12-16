@@ -22,6 +22,11 @@ The finiteness of `C` holds when `A` is a Noetherian domain, `I ≠ 0` and `S` h
 * `Singularity.Algebra.integralClosurePow_add_eq`: the integral closure of `I ^ (n + l)` is `I ^ l` times that of `I ^ n` for `n ≥ e`.
 * `Singularity.Algebra.integralClosurePow_integralClosurePow_eq_pow`: the powers of the integral closure of `I ^ d` are integrally closed for `d ≥ e`.
 * `Singularity.Algebra.finite_integralClosure_reesAlgebra`: the integral closure of the Rees algebra in `A[t]` is finite over it when the Rees algebra has a finite normalization.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

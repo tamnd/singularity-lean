@@ -36,6 +36,11 @@ Conversely an element of `A_g` integral over `A[J/g]` is `y / g ^ r` with `y` in
   integrally closed.
 * `Singularity.Algebra.normalizedChart_eq_idealChart`: if the powers of `J` are integrally closed,
   then `C = A[J/g]`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Algebra

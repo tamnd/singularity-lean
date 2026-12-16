@@ -30,6 +30,11 @@ The elements of `integralClosurePow I n` are the roots of equations `a ^ N + c_{
 * `Singularity.Algebra.integralClosurePow_map_equiv`: the closure commutes with ring isomorphisms.
 * `Singularity.Algebra.integralClosurePow_span_singleton`: in an integrally closed domain the closure of `(h) ^ n` is `(h ^ n)` for `h ≠ 0` (property (g)).
 * `Singularity.Algebra.pow_eq_span_singleton_of_mem_integralClosurePow`: in a local domain, if `I ^ d ⊆ (h)` and `h` is integral over `I ^ d` with `h ≠ 0`, then `I ^ d = (h)` (property (g)).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

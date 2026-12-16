@@ -19,6 +19,11 @@ The proof defines the derivation on the basis of the `p`-monomials. The `p`-mono
 * `Singularity.Algebra.finrank_kaehler_eq_card`: `dim_K Ω_{K/k} = |B|`, Corollary 6.2.4.
 
 The file takes `B` finite. The handbook states Theorem 6.2.3 for each `p`-basis, and the infinite case is not in Lean.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Algebra

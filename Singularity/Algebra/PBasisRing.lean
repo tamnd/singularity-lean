@@ -38,6 +38,11 @@ For a `p`-basis define `∂_i (∑_c g_c ^ p x^c) = ∑_c g_c ^ p c_i x^{c - e_i
 
 * Volume 1, Section 6.2 of the handbook: Definition 6.2.1 and Theorem 6.2.3.
 * Volume 5, Section 4.4 of the handbook: Lemma 4.4.1.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Finset

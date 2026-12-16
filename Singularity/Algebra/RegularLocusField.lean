@@ -61,6 +61,11 @@ need not exist. The proof here follows the Stacks project (Lemma 07PJ and its pr
 * [Mat89] H. Matsumura, *Commutative Ring Theory*, Theorem 23.7 and Section 24.
 * [Stacks] The Stacks project, Tags 07P7, 07PJ, 030W, 051R.
 * [EGA IV] A. Grothendieck, *Éléments de géométrie algébrique IV*, 6.12.5.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

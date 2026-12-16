@@ -34,6 +34,11 @@ the `p`-monomials in `B` are linearly independent over `L` (Definition 6.2.1).
 
 All sets in this file are finite. Part (2) for an infinite extension `K / L` needs `p`-independence
 for infinite sets and Zorn's lemma. This file does not prove that case.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Algebra

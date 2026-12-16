@@ -18,6 +18,11 @@ This file proves the uniqueness half of Volume 1, Theorem 6.2.3 of the handbook.
 * `Singularity.Algebra.finrank_kaehler_le_card`: `dim_K Ω_{K/k} ≤ |B|`.
 
 The file `Singularity/Algebra/PBasisExistence.lean` proves the existence half of Theorem 6.2.3. It says that the `db` are linearly independent, so it gives the equality `dim_K Ω_{K/k} = |B|` of Corollary 6.2.4.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Algebra

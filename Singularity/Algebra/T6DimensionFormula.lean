@@ -46,6 +46,11 @@ Let `R` be a local domain essentially of finite type over `k`. Then `R = C_Q`, w
 * The handbook, Volume 9, Section 3.43, Lemma 3.43.2.
 * [Har] R. Hartshorne, Algebraic Geometry, Chapter I, Theorem 1.8A.
 * [Mat] H. Matsumura, Commutative Ring Theory, Section 5 and Section 15.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u v w
