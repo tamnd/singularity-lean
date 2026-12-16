@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Tate.Algebra
 import Singularity.Flows.Proof.Tate.DivisionBound
+import Singularity.Flows.Proof.Tate.Translation
 
 /-!
 # Restricted series in the proof of Statement F
@@ -13,4 +14,7 @@ ultrametric field (`Tate/DivisionBound.lean`).
 The Tate algebra `K⟨X⟩` of restricted series as a `K`-subalgebra, with composition by admissible
 families of restricted series and evaluation on the closed unit polydisc as `K`-algebra maps
 (`Tate/Algebra.lean`).
+Translation `f ↦ f(X + b)` by a point of the closed unit polydisc, a `K`-algebra endomorphism of
+`K⟨X⟩` that preserves the sup norm, with linear coefficients given by partial derivatives
+(`Tate/Translation.lean`).
 -/
