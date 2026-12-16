@@ -138,32 +138,33 @@ theorem isIntegral_adjoin_range_of_algHom {R M : Type*} [CommRing R] [CommRing M
   let _ : Algebra (MvPolynomial (Fin s) R) A := g.toRingHom.toAlgebra
   exact IsIntegral.map_of_comp_eq φ₀ A.val.toRingHom hcomp (hg ⟨x, hx⟩)
 
-/-- Let `S` be an `R`-algebra and `M` an `S`-algebra of finite type, finite over `S[z]`. If every
-element of `z` is integral over `R[y]`, then `M` is finite over `S[y]`. -/
-theorem finite_adjoin_range_of_isIntegral {R S M ι : Type*} [CommRing R] [CommRing S]
-    [CommRing M] [Algebra R S] [Algebra S M] [Algebra R M] [IsScalarTower R S M]
-    [Algebra.FiniteType S M] (y : ι → M) (z : Set M)
-    (hz : ∀ w ∈ z, IsIntegral (adjoin R (Set.range y)) w) (hfin : Module.Finite (adjoin S z) M) :
-    Module.Finite (adjoin S (Set.range y)) M := by
-  -- `z` is integral over `Q = S[y]`.
-  let Q : Subalgebra S M := adjoin S (Set.range y)
-  have hQ₀Q : adjoin R (Set.range y) ≤ Q.restrictScalars R := adjoin_le subset_adjoin
-  let ι₀ : adjoin R (Set.range y) →+* Q :=
-    (adjoin R (Set.range y)).val.toRingHom.codRestrict Q fun q => hQ₀Q q.2
+/-- Let `y` and `z` lie in `κ[x]` with `κ[x]` finite over `κ[z]`. If every element of `z` is
+integral over `k₀[y]`, then `κ[x]` is finite over `κ[y]`. -/
+theorem finite_adjoin_range_of_isIntegral {s : ℕ} (y : Fin s → MvPolynomial (Fin m) κ)
+    (z : Set (MvPolynomial (Fin m) κ)) (hz : ∀ w ∈ z, IsIntegral (adjoin k₀ (Set.range y)) w)
+    (hfin : Module.Finite (adjoin κ z) (MvPolynomial (Fin m) κ)) :
+    Module.Finite (adjoin κ (Set.range y)) (MvPolynomial (Fin m) κ) := by
+  -- `z` is integral over `Q = κ[y]`.
+  let Q : Subalgebra κ (MvPolynomial (Fin m) κ) := adjoin κ (Set.range y)
+  have hQ₀Q : adjoin k₀ (Set.range y) ≤ Q.restrictScalars k₀ := adjoin_le subset_adjoin
+  let ι₀ : adjoin k₀ (Set.range y) →+* Q :=
+    (adjoin k₀ (Set.range y)).val.toRingHom.codRestrict Q fun q => hQ₀Q q.2
   have hzQ : ∀ w ∈ z, IsIntegral Q w := fun w hw =>
     IsIntegral.map_of_comp_eq ι₀ (RingHom.id _) (RingHom.ext fun _ => rfl) (hz w hw)
-  -- `S[z]` lies in the integral closure `I` of `Q`, and `M` is integral over `S[z]`.
-  let I : Subalgebra S M := (integralClosure Q M).restrictScalars S
+  -- `κ[z]` lies in the integral closure `I` of `Q`, and `κ[x]` is integral over `κ[z]`.
+  let I : Subalgebra κ (MvPolynomial (Fin m) κ) :=
+    (integralClosure Q (MvPolynomial (Fin m) κ)).restrictScalars κ
   have hQI : Q ≤ I := fun q hq => isIntegral_algebraMap (x := (⟨q, hq⟩ : Q))
-  have hKI : adjoin S z ≤ I := adjoin_le fun w hw => hzQ w hw
+  have hKI : adjoin κ z ≤ I := adjoin_le fun w hw => hzQ w hw
   let _ : Algebra Q I := (Subalgebra.inclusion hQI).toAlgebra
-  have hQIM : IsScalarTower Q I M := .of_algebraMap_eq fun _ => rfl
-  have hQIint : Algebra.IsIntegral Q I := ⟨fun a =>
-    (isIntegral_algHom_iff (IsScalarTower.toAlgHom Q I M) Subtype.val_injective).mp a.2⟩
-  have hint : Algebra.IsIntegral Q M := ⟨fun r =>
+  have hQIM : IsScalarTower Q I (MvPolynomial (Fin m) κ) := .of_algebraMap_eq fun _ => rfl
+  have hQIint : Algebra.IsIntegral Q I := ⟨fun a => (isIntegral_algHom_iff
+    (IsScalarTower.toAlgHom Q I (MvPolynomial (Fin m) κ)) Subtype.val_injective).mp a.2⟩
+  have hint : Algebra.IsIntegral Q (MvPolynomial (Fin m) κ) := ⟨fun r =>
     isIntegral_trans r <| IsIntegral.map_of_comp_eq (Subalgebra.inclusion hKI).toRingHom
-      (RingHom.id M) (RingHom.ext fun _ => rfl) (.of_finite (adjoin S z) r)⟩
-  have hft : Algebra.FiniteType Q M := .of_restrictScalars_finiteType S Q M
+      (RingHom.id _) (RingHom.ext fun _ => rfl) (.of_finite (adjoin κ z) r)⟩
+  have hft : Algebra.FiniteType Q (MvPolynomial (Fin m) κ) :=
+    .of_restrictScalars_finiteType κ Q _
   exact Algebra.IsIntegral.finite (R := Q)
 
 /-- **Noether normalization inside a subalgebra.** Let `B` be a `k₀`-subalgebra of `κ[x₁, …, xₘ]`
