@@ -89,13 +89,13 @@ theorem mφ_basePt_eq (t : Fin n) (j : Ω →ₐ[k] Ω)
     (fun i => ((R.coord_eq _ hlev i).2.2 t true).trans ((R.basePt_apply _).trans (coe_aPt _ _ _)))
     fun i => (FF t).map_param i
   rw [R.mφ_basePt, coe_chartPtIncl]
-  exact congrArg (FF t).g (IntermediateField.coe_inclusion _ _).symm
+  exact congrArg (FF t).g (IntermediateField.coe_inclusion (le_adjoinTuple K a) (f : K)).symm
 
 end Tower.TowerData
 
 namespace Descent
 
-open Tower
+open Tower Letter
 
 variable {p : ℕ} {K : IntermediateField k (HahnSeries ℝ κ)} {N : ℕ} {a : Fin N → HahnSeries ℝ κ}
   {n : ℕ} {FF : Fin n → Bridge.IsometricFamily K a} {nA : ℕ}
@@ -175,12 +175,14 @@ theorem exists_extendToHensel_flow_eq [Fact p.Prime] [CharP Ω p] [IsAlgClosed �
     ((restrictChartPt_comp (R.h₂ true).dom.ring_le (j₁ : Ω →ₐ[k] Ω) π).trans
       (congrArg (fun x => (j₁ : Ω →ₐ[k] Ω).comp x) hπ₁)).symm
   refine ⟨j₂.trans j₁.symm, fun z => ?_, fun y f' hf' => ?_⟩
-  · rw [AlgEquiv.trans_apply, ← hj₁, AlgEquiv.apply_symm_apply, hj₂]
+  · rw [AlgEquiv.trans_apply, ← hj₁ (j₁.symm (j₂ z)), AlgEquiv.apply_symm_apply, hj₂]
   have e : j₂ (π₁ y) = j₁ (extendToHensel π f') :=
-    (AlgHom.comp_apply _ _ _).symm.trans <| (DFunLike.congr_fun (hY₂.symm.trans hY) y).trans <|
+    (AlgHom.comp_apply (j₂ : Ω →ₐ[k] Ω) π₁ y).symm.trans <|
+      (DFunLike.congr_fun (hY₂.symm.trans hY) y).trans <|
       (DFunLike.congr_fun (congrArg (R.mφ t true) hres) y).trans <|
         (R.mφ_pull _ (hπ.comp_isometry (j₁ : Ω →ₐ[k] Ω) hj₁) t true y f' hf').trans <|
-          RingHom.congr_fun (extendToHensel_comp hπ' (j₁ : Ω →ₐ[k] Ω) hj₁) f'
+          (RingHom.congr_fun (extendToHensel_comp hπ' (j₁ : Ω →ₐ[k] Ω) hj₁) f').trans
+            (RingHom.comp_apply _ _ _)
   rw [AlgEquiv.trans_apply, e, AlgEquiv.symm_apply_apply]
 
 /-- **The norm form.** Under the hypotheses of `exists_extendToHensel_flow_eq`, the extension of
