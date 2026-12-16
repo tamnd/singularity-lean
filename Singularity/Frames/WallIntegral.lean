@@ -42,6 +42,11 @@ to `D` is homogeneous. Then the core of `Q` lies in `Q` and contains `y`, so bot
   is.
 * `Singularity.WallQuotient.IsGraded.isHomogeneousPrime_of_isIntegral`: a prime of an integral
   graded extension over a homogeneous prime is homogeneous.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial

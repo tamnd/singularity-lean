@@ -47,6 +47,11 @@ weight is not in `H_y`, and it expands again. After `e` steps the partial sums o
 `a_1, …, a_e` met on the way repeat a class mod `e`, so some nonempty block `a_i + … + a_j` has
 weight divisible by `e`, and the term is a degree `0` monomial times an element of `B₀`. The monoid
 of the chart is sharp, since its nonzero monomials are not units, so this block is nonzero.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial IsLocalRing

@@ -40,6 +40,11 @@ For the homogeneity, the point of `Z` with centre `z` gives a seminorm on `𝒪_
 * `Singularity.WallQuotient.isHomogeneousPrime_comap`: the preimage of the maximal ideal under a map to a local ring with a seminorm compatible with the grading is homogeneous.
 * `Singularity.LinkFrame.CubeFrame.Restricts.exists_homogeneous_span`: an invariant ideal is generated on `U_x` by sections whose images are images of monomials.
 * `Singularity.LinkFrame.CubeFrame.Restricts.exists_gradedModel`: the stalk of `Z` at `z` is the localization of a graded Noetherian subring of `K_S[T, T⁻¹]` at a prime, which is homogeneous when a point of the link graded in `t_v` lies under a point with centre `z`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

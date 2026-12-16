@@ -32,6 +32,11 @@ An element of a weight `(ℓ, a)` of `K_T` is `ι g ∏ t_u^{a_u}`, which is the
 * `Singularity.LinkFrame.CubeFrame.Restricts.range_sectionsToFunctionField`: the sections of `X_T` on `U_x` are the image of the stable model at `q x`.
 * `Singularity.LinkFrame.CubeFrame.Restricts.injective_laurentMap`, `Singularity.LinkFrame.CubeFrame.Restricts.isFractionRing_laurentMap`: `K_T` is the fraction field of `K_S[T, T⁻¹]`.
 * `Singularity.LinkFrame.CubeFrame.Restricts.isGraded_preimage`: the preimage of the sections of an invariant ideal is graded.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

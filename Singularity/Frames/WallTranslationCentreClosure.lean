@@ -32,6 +32,11 @@ The lifting property and the stable bound for the Gauss values move from `𝒪_{
 * `Singularity.LinkFrame.CubeFrame.Restricts.coeffsIn_integralClosurePow_of_isHomogeneousPrime`:
   the rescaled flow keeps the integral closure of every Taylor coefficient ideal at a homogeneous
   centre, under the stable bound for the Gauss values.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

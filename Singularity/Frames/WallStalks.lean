@@ -21,6 +21,11 @@ The local ring of `X_S` at `x` is a localization of the ring `A` of sections on 
 
 * `Singularity.ideal_sliceIdeal`: the sections of the cleared substitution on an affine open set.
 * `Singularity.LinkFrame.CubeFrame.exists_wallStalk`: the stalk of the normalized blowup of `X_S` along the cleared substitution at a point `z₀` over `x` is `B₀`, compatibly with `D_y ≅ 𝒪_{Z,z}`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

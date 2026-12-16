@@ -12,6 +12,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 
 * For `f ∈ K_ℓ`, `τ(f) = f ∏ (1 + X_i)^(ℓ_i)`, and `∏ (1 + X_i)^(ℓ_i)` has integer coefficients. So every additive subgroup of `K` graded by the `K_ℓ` is closed under the coefficients of `τ`. This applies to the sections on `U_x` and to the sections of the boundary on `U_x`.
 * The stalk at `x` is a localization of the sections on `U_x`. A germ is `s / b` with `b` a unit at `x`, and `τ(b)` has constant term `b`, so `τ(b)` is a unit series with germ coefficients.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

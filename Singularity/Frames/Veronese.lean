@@ -19,6 +19,11 @@ The proof uses only three properties of the family `J̄`: it contains the powers
 
 * `Singularity.OneBlowup.eq_pow_mul_of_stable`: `J̄ (m + k) = J ^ k J̄ m` for `m ≥ m₀`.
 * `Singularity.OneBlowup.veronese_eq_pow`: `J̄ (d m) = (J̄ d) ^ m` for `d ≥ m₀` and `m ≥ 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.OneBlowup

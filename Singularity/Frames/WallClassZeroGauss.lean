@@ -22,6 +22,11 @@ The proof applies `GaussChoice.dz_mem_unitDegrees` to the choice `c₁` of Gauss
 
 * `Singularity.GaussChoice.dz_mem_unitDegrees_prod`: the ring level step, for a product chart.
 * `Singularity.LinkFrame.CubeFrame.Restricts.classZeroAt_of_gaussPoint_eq`: (W0) at a point where the Gauss points of `Ξ` and `q^* s` agree.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

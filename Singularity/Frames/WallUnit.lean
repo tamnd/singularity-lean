@@ -33,6 +33,11 @@ For the log refinement, the inverse image of `L` is principal, since that of `Ξ
 * `Singularity.LinkFrame.CubeFrame.isFrac_slope`: (H3) on a wall model.
 * `Singularity.LinkFrame.CubeFrame.exists_wallStalk_of_principal`: `exists_wallStalk` with (H2) and (H3) in geometric form.
 * `Singularity.LinkFrame.CubeFrame.wallUnit_of_mul`: (H3) through the log refinement `L`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

@@ -56,6 +56,11 @@ controls `J 𝒪_{X_T}`, with log chart `C'` and log Taylor map `τ'` at its cen
   from `Ξ ▷_u J 𝒪_{X_T}`, (W0), (H2) and (H3).
 * `Singularity.LinkFrame.CubeFrame.Restricts.isGoodAt_sliceIdeal_of_classZeroAt`: `r₀` is good at
   `w` if `Ξ` is good at `u`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

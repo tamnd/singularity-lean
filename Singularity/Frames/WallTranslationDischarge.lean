@@ -27,6 +27,11 @@ and the integral closure of that, and the integrality of the rescaled flow
   conditions alone.
 * `Singularity.LinkFrame.frameSystemOf_gluing_of_chainConditions`: P1 for `G(A)` from
   `CubeControlBaseChange` and the chain conditions alone.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

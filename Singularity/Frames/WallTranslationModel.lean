@@ -27,6 +27,11 @@ This file proves the transport step of part (A) of item PC.4s.3c of issue #1432 
 * `Singularity.LinkFrame.CubeFrame.algebraMap_wallModel`: the model is compatible with the function fields.
 * `Singularity.LinkFrame.CubeFrame.isScaledTranslation_of_map_eq`: the conjugated rescaled flow is a scaled translation.
 * `Singularity.LinkFrame.CubeFrame.exists_isScaledTranslation`: the conjugated rescaled flow exists when the rescaled flow is integral.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

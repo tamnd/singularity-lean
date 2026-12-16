@@ -20,6 +20,11 @@ For Statement P (node SG0V10110G), item PC.9, on issue #1432. Let `A` be a link 
 * `Singularity.isGradedBy_colon`: the colon of two ideals with graded images has graded image.
 * `LinkFrame.exists_basicOpen_subset_wallLocus`: each point of the wall has a basic open neighbourhood of a homogeneous section inside the wall.
 * `LinkFrame.StableOpen.idealNorm_wall`: the two ideals have the same norm on the wall.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Finset

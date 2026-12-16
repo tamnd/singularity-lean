@@ -32,6 +32,11 @@ For the wall, a homogeneous ideal `q` of `D` has `Θ(q D_y) ⊆ q D_y⟦X⟧`, s
 * `LogChart.coeff_mem_integralClosurePow_taylorCoeffIdeal`: `Θ` keeps the integral closure of `Tc_R(J)`.
 * `WallQuotient.coeff_mem_map_of_isHomogeneousPrime`: a scaled translation keeps `q D_y` for a homogeneous ideal `q`.
 * `WallQuotient.coeff_mem_of_height_eq_one`: a scaled translation keeps every height one prime of `D_y` that contains a nonzero homogeneous element.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing
