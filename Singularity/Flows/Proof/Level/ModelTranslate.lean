@@ -37,6 +37,11 @@ Sums over exponents vanishing off the base exponents are sums over the base expo
 `extendVars` of the powers of `X + a`, and the coefficients of `extendVars f` vanish off the base
 exponents, so the composition with `X + (a, 0)` is computed on base exponents only. The rest
 follows H1 and H2 with `tayj`, its basis `εj` and the inclusions `P₀ ≤ K' ≤ Kj ≤ KKj ≤ KK`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Cardinal

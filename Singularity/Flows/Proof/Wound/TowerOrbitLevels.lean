@@ -47,6 +47,11 @@ so `b(g(y) + c) = g(b(y))`, and the points `g(y) + c` and `g(y') + c` have the s
 too, so the same value under `W`. Hence the pullback of `W_m` takes the same value at `y` and `y'`,
 and a bounded series constant on the fibres of the Artin-Schreier tower `W` is a series in `W`
 (`Singularity.Polydisc.IsArtinSchreierTower.exists_eq_subst`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

@@ -22,6 +22,11 @@ Let `κ` be an algebraically closed field which contains `k` and has uncountable
 The common point is built coefficient by coefficient, as the limit of a pseudo Cauchy sequence in `Singularity.HahnField.limit`. Two balls `(c, γ)` and `(c', γ')` that meet have `ord(c - c') ≥ min γ γ'`, so their centres have the same coefficient at each `g < min γ γ'`. The common point takes at `g` the coefficient of the centre of any ball with `g < γ`, and `0` if there is none. A strictly decreasing sequence in its support starts below some `γ`, so it lies in the support of the centre of that ball, which is well ordered.
 
 The algebraic closedness is Theorem 5.1.6(a) (`Singularity.T5HahnAlgClosed.instIsAlgClosedHahnSeries`). The constants `C a` with `a ≠ 0` have absolute value `1`, so `|·|` is trivial on `k`. A transcendence basis `s` of `κ` over `k` is uncountable, and a nonzero polynomial over `k` in the constants `C a`, `a ∈ s`, is a nonzero constant, so it has absolute value `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal HahnSeries

@@ -61,6 +61,11 @@ trivial on the graded ring, preserve tangent norms and fix the images of `t_m`, 
   third part gives `z` and `g`. The automorphism `g` fixes `η(t_m)`, since `ex(t_m)` is the
   constant `η(t_m)`. The value `y = f(z)` is integral and has distance at least `1` from `S`, while
   `|g⁻¹(y) - y| < 1`, so `g⁻¹(y) = ∑_a g⁻¹(c_a) η(h_a)` has distance at least `1` from `S` as well.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

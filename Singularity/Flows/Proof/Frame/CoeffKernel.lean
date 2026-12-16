@@ -27,6 +27,11 @@ with support in `B` killed by the image of `c` lies in the `R`-span of the image
 Let `R` be a `κ`-module through `φ` and write each coefficient of `Q` in a `κ`-basis `b` of `R`. The
 `i`-th coordinates form a polynomial `Q_i` over `κ`, and applying the coordinate map to the relation
 `∑_β c_βs Q_β = 0` puts `Q_i` in the kernel. Then `Q = ∑_i b_i φ(Q_i)`, coefficient by coefficient.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 noncomputable section

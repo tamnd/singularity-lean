@@ -45,6 +45,11 @@ Over an algebraically closed `P` a nonzero polynomial is `F = a ∏ (X - z)`, an
 avoids the finitely many residues of `τ / π`, for the roots `τ` of the shifted polynomials, gives
 `|π y - τ| = max(|π|, |τ|)` for every root, and the root count of the Gauss norm does the rest. The
 residue field is algebraically closed, hence infinite, so such a residue exists.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

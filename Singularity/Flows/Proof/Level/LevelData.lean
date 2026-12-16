@@ -34,6 +34,11 @@ This file is item F21b of the plan for Statement F (issue #1434). It bundles the
 * `Singularity.Polydisc.hasseDeriv_hasseDeriv`: the composition rule `D^J (D^I f) = (∏_s binom(I_s + J_s, I_s)) D^(I + J) f`, from the binomial identity `Singularity.Polydisc.choose_mul_choose_add`.
 * `Singularity.Model.LevelData.K'_le_Kj`, `Kj_le_KK` and `KKj_le_KK`: the inclusions of the fields of a level.
 * `Singularity.Model.LevelData.valuation_uj` and `valuation_εj`: the members of the orthonormal `p`-bases of `Kj` and `KKj` have absolute value `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

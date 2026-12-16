@@ -24,6 +24,11 @@ Together with item F16 (`Singularity.IsAbsolutePBasis.exists_isNearOrthogonalPBa
 ## Proof
 
 Since `c ≥ 1`, `c^{2|I| - 1} ≤ c^{2|I|}`; for `I = 0` the coefficient is `g` itself. For the substitution, `|h^I| = ∏_i |h_i|^{I_i} ≤ r^|I| |τ|^I`. The terms tend to `0` because there are only finitely many multi-indices of each degree. For the existence, apply F16 with `√c > 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPowerSeries Filter Topology

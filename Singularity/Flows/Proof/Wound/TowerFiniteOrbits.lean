@@ -40,6 +40,11 @@ in each class. For `a` in the class of `a₀`, the pair `(g, c) = (g_a₀, a₀)
 base map, and its extension fixes every `K(Ω)`. By (FIN2), its pullback sends the series in `Ω` to
 series in `Ω`, and so does the pullback of its inverse. The level clause (L) then gives the
 automorphisms `τ'` of the levels, with `τ = X + c`, and `g(a₀) + c = a`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

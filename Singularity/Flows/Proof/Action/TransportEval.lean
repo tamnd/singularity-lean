@@ -36,6 +36,11 @@ the displacement of a point of the curve, and bounds the values of a point of th
 * `Singularity.Arc.GenericFrameSetting.hasValueAt_inverse_point`: the inverse point of a
   transport.
 * `Singularity.Arc.GenericFrameSetting.valuation_sum_le_unitNorm`: the evaluation bound.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

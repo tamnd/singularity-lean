@@ -26,6 +26,11 @@ A curve is additive when `γ(s + t) = γ(s) γ(t)`. This is equivalent to the bi
 * `Singularity.Wound.coeffMatrix_C_mul_mul_C`: conjugation by constant matrices.
 * `Singularity.Wound.isAdditiveCurve_iff`: additivity is the binomial identities on coefficient matrices.
 * `Singularity.Wound.IsAdditiveCurve.coeffMatrix_eq_zero_of_not_dvd` and `Singularity.Wound.eq_map_expand_of_coeffMatrix`: the Frobenius lemma for additive curves whose coefficient of `t` vanishes.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

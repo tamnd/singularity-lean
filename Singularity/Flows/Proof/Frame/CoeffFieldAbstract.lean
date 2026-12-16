@@ -43,6 +43,11 @@ The proof has three steps.
 * `Singularity.Hull.eq_zero_of_sum_mul_eq_zero_of_natDegree_le`: and to `B₁(y, g)` under the
   degree bound.
 * `Singularity.Hull.exists_coefficientField`: the coefficient field `B₁`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial IntermediateField

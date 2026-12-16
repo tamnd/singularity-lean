@@ -32,6 +32,11 @@ translation of `tayj` of `Level/ModelTranslate.lean`. The expansion of a base me
 translating by `(a, 0)` commutes with `extendVars`, so the base map translated by `a` is `g` of the
 base map. Then `(g, X + a)` conjugates the base map to itself, and the clauses on families are
 empty.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

@@ -23,6 +23,11 @@ The substitution `X_o ↦ a_o T` for a direction `a : Option σ → P` and a ser
 * `Singularity.LineFlows.IsLineFlow.subst_line_eq`: the coordinates along a line through the origin.
 * `Singularity.LineFlows.IsLineFlow.subst_orbit`: the coordinates along the orbit of the origin.
 * `Singularity.LineFlows.IsLineFlow.sum_coeff_mul_coeff_none`: the velocity at the origin.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

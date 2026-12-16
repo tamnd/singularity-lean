@@ -41,6 +41,11 @@ the transport on the field `K'` of a curve setting.
 * `Singularity.Arc.CurveSetting.pointK'_u`: the point on `K'` at the `p`-basis.
 * `Singularity.Arc.CurveSetting.pointK'_displacement`: the point on `K'` at the displacement of a
   point of the curve.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

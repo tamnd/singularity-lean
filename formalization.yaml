@@ -13265,6 +13265,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F1, inert): the bound of a stable ideal in every degree at a point of the link whose centre lies in the domain of theta_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InDom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1, reading every flow everywhere): the flow theta_i of a chain with domains D is read at the point z. Today every point is read. AXIOMS_S1_InDom'
+    - name: Singularity.OnDomain
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1, reading every flow everywhere): a condition holds for every flow theta_i of a chain with domains D at every point of the link at whose centre theta_i is read. AXIOMS_S1_OnDomain'
+    - name: Singularity.LinkFrame.Dom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1, reading every flow everywhere): the set of points at which the frame reads its flow theta_i. AXIOMS_S1_LinkFrame.Dom'
+    - name: Singularity.LinkFrame.AllDom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1, reading every flow everywhere): the frame reads every flow at every point. AXIOMS_S1_LinkFrame.AllDom'
+    - name: Singularity.LinkFrame.chainAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1, reading every flow everywhere): the flows of the chain as the frame reads them at the point z. AXIOMS_S1_LinkFrame.chainAt'
     - name: Singularity.LinkFrame.isStable_top
       kind: theorem
       status: proved
@@ -120387,6 +120407,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the value of a Laurent polynomial sum over n of iota(g_n) t^n at the Gauss extension is the maximum over n of |g_n|_w e^(n . rho). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.algebraMap_mem_ratSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the image in the function field of a germ at the centre lies in the ring of quotients of a Beth point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.ratSeminorm_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the seminorm of a Beth point on its ring of quotients extends its seminorm on the stalk at the centre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.inv_mem_ratSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the inverse of a germ of positive seminorm lies in the ring of quotients of a Beth point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.zpow_mem_ratSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), every integer power of an element of the ring of quotients whose inverse is also in it lies in the ring of quotients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.ratSeminorm_sum_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), a finite sum of elements of seminorm at most c >= 0 has seminorm at most c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.ratSeminorm_eq_functionFieldValuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), at a valuative point the seminorm on the ring of quotients is the valuation on the function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.ι_mem_ratSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the pullback iota(g) of an element g of the ring of quotients of the restriction of a point u lies in the ring of quotients of u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.monomial_mem_ratSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), at a point u with |t_v|_u > 0 for all v the monomial iota(g) t^n lies in the ring of quotients of u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.ratSeminorm_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), at a point u with |t_v|_u > 0 for all v the value of iota(g) t^n is |g|_w times the product of |t_v|_u^(n_v). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsGaussGraded.ratSeminorm_le_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), at a graded point with |t_v|_u > 0 for all v each term of a Laurent polynomial with distinct exponents has value at most that of the sum, with no valuative hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.seminorm_coord_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the value of the coordinate germ t_v at the Gauss extension with log radii rho is e^(rho_v). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.monomial_mem_ratSubring_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the monomial iota(g) t^n lies in the ring of quotients of the Gauss extension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.ratSeminorm_gaussExtOf_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the value of iota(g) t^n at the Gauss extension is |g|_w e^(n . rho), with no valuative hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.sum_mem_ratSubring_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), a Laurent polynomial sum over i of iota(g_i) t^(e_i) lies in the ring of quotients of the Gauss extension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.ratSeminorm_gaussExtOf_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), the value of a Laurent polynomial with distinct exponents at the Gauss extension is the maximum over its terms of |g_i|_w e^(e_i . rho), with no valuative hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.supExp
       kind: definition
       status: proved
@@ -122484,6 +122564,58 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). Axis data of a configuration: for each formal flow α_l, a variable T_{var l} of radius the radius of α_l that α_l fixes, distinct for distinct l, and a flow g_{fam l} of the configuration that is the axis family at T_{var l} a_{par} of a formal flow β_l of a subfield L ≤ K extending α_l, on a set R_l that holds an affine model of L. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.algebraicIndependent_finAppend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A tuple T algebraically independent over K₀, followed by a tuple b algebraically independent over K₀(T), is algebraically independent over K₀. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.seriesCoeff_extendTuple_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The extension of a formal flow to L(a) fixing a has the coefficients of the constant series a_i at each a_i. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.fix_of_eq_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A formal flow of a configuration that is the cast of a flow F fixes every element that F fixes. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). An enrichment of a configuration X: a Gauss tuple b over K(a) with radii the radii of the formal flows, an old block of flows that agrees with X on K(a)^h and fixes b, an axis block whose l-th flow is the axis family of α_l at b_l a_0 on a set R_l that holds an affine model of K, and a torus block whose l-th flow is a torus flow for b_l over K. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The new variables of an enrichment are algebraically independent over K. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.toConfiguration
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The enriched configuration X⁺: K₀, a and γ of X, the elements (T, b), the three blocks of flows, the extensions of the α_l to K(b) fixing b, the model A[b] and the set Ψ ∪ {b_l}. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.field_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The field of the enriched configuration is K(b). Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.α_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flows of the enriched configuration, unfolded. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.α_toConfiguration_eq_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flows of the enriched configuration, as casts to its field along K(b) = K₀(T, b). Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.seriesCoeff_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). On K, the formal flows of the enriched configuration have the coefficients of those of X. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.toConfiguration_fix
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flows of the enriched configuration fix the new variables. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.radius_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flows of the enriched configuration have the radii of those of X. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.forall_g
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A property of the old, axis and torus blocks holds for every flow of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsUnifGradedTrivialAt
       kind: definition
       status: proved

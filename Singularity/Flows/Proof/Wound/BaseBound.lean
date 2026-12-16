@@ -25,6 +25,11 @@ This is a step of item F33 of the plan for the proof of Statement F (issue #1434
 ## The proof
 
 The residue field of `E₁` is `k₁`, so the residues of the constants `u_s` form a `p`-basis of it. Every value of `E₁` is a `p`-th power, and `E₁` is spherically complete, so lifts of a finite `p`-basis of the residue field form an orthonormal `p`-basis (`Singularity.isOrthonormalPBasis_of_isSphericallyComplete`). The lifts are chosen to be the constants. The values of the monomials `t^γ` have all `p`-power roots `t^(γ / p^e)`, which is the remaining hypothesis of the bound on wound transporters.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal HahnSeries

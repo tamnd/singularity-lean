@@ -36,6 +36,11 @@ a common point of the pulled back balls lies in all the balls. Inside `K'` the f
 image of `i₀` restricted to `K'`. The values and the `p`-th roots come with the tangent setting,
 and a field where every element is a `p`-th power has the empty orthonormal `p`-basis
 (`Singularity.isOrthonormalPBasis_of_forall_exp_eq_zero`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

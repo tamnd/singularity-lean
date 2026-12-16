@@ -78,4 +78,9 @@ the restricted series and lower the exponent of the coefficient bounds by one, b
 Over a large valued field the sup norm is the supremum of the norms of the values on the open
 unit polydisc, and units of the restricted series have values of constant norm on the closed unit
 polydisc, by `Polydisc/SupNormValues.lean`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/

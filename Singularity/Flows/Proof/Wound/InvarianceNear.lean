@@ -33,6 +33,11 @@ under such substitutions (`Singularity.Wound.isWoundOver_image_linearSubst_iff`)
 * `Singularity.Wound.initialReductions_eq_image`: the initial reductions of `M` are the image of
   those of `M'` under the substitution of the reduction of `h`.
 * `Singularity.Wound.woundInvarianceNear`: the input `Singularity.Wound.WoundInvarianceNear`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

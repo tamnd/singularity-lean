@@ -41,6 +41,11 @@ matrix `M_{jl} = q_j^{α_l}` with unit determinant. With `b_l = z^{α_l}` we get
 `τ_j(b_l) = π^{|α_l|} M_{jl}`, and the bound for the inverse matrix
 (`Polydisc.valuation_mul_det_le_of_mulVec`) gives `|π|^{|α_l|} |e_l| ≤ |∑ e_l b_l|`. Frobenius
 applied to `M` gives the same for the `p`-th powers.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

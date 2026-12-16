@@ -36,6 +36,11 @@ and `f(x) = ∑ a_t x^t` is defined as their sum.
 
 The norm of `K` enters the sup norm of item F5 as the multiplicative seminorm
 `Singularity.Polydisc.normSeminorm`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Filter Topology

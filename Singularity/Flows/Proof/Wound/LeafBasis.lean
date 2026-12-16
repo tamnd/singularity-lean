@@ -32,6 +32,11 @@ generate, and the fibre matrix `(D_{j+b}(y_a))_{a, b ≥ 1}` is invertible.
 * `Singularity.Model.essFiniteType_of_pow_mem`
 * `Singularity.Model.exists_det_ne_zero_of_span_eq_top`
 * `Singularity.Model.PowerSeriesModel.exists_leafBasis`
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

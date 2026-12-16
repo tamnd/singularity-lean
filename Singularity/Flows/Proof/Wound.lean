@@ -172,4 +172,9 @@ The frame over an étale extension of item F33 (step ET), that a wound triangula
 The distance of triangular matrices and the last step of the descent of a triangular frame from an immediate extension in track T-B of item F33, which turns a lower unitriangular correction over a subfield `K` that brings an approximation within less than `1` of the frame matrix into a lower triangular matrix over `K` with the same diagonal at distance at most `1`, are in `Proof/Wound/MatrixDistance.lean`.
 
 The invariance of woundness under a change of frame at distance at most `1` of item ET4 of item F33, that lower triangular matrices with the same nonzero diagonal at distance at most `1` have initial reductions that are wound together, since the initial reductions of one are the image of those of the other under a lower unitriangular substitution over the residue field, is in `Proof/Wound/InvarianceNear.lean`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/

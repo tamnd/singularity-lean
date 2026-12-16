@@ -30,6 +30,11 @@ inequality ends the proof. It uses neither the orthonormality nor the best appro
   of `Θ(T(κ)) - T(κ)` is at most `|κ - η(g)|`.
 * `Singularity.Arc.GenericFrameSetting.valuation_coeff_subst_map_taylorK'_sub_le`: every
   coefficient of `Θ(T(κ)) - T(κ)` is at most `|κ - η(g)|`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

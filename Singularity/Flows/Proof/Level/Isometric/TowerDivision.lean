@@ -53,6 +53,11 @@ automorphism `V` with inverse `c`, `g'_ρ'(Z) = g'_ρ'(c)(Ω)`. The upper bound 
 from the ultrametric inequality, since the `β_ρ` have integral coefficients. For the lower bound,
 the sum is `∑_ρ' G_ρ'(Z) β'_ρ'` with `G_ρ' = ∑_r X_a^r g_(r,ρ')(AS)`, and the bound for one step
 gives `|g_(r,ρ')| ≤ |G_ρ'|`, which is at most the sup norm of the sum by induction.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

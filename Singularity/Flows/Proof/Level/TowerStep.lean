@@ -25,6 +25,11 @@ This file is part of item F24 of the plan for Statement F (issue #1434). The quo
 The tower and invariant clauses are `IsArtinSchreierTower.step_subst` and `IsArtinSchreierTower.invariant_step`. For the descent clause, a member `δ` of `G` descends to `δ̄`. Since `c ∘ δ` and `h ∘ δ ∘ c` agree for some `h` fixing `W`, the descents `c̄` and `δ̄` commute, and `δ̄` is invertible with the descent of the inverse of `δ`. So `δ̄` descends through the Artin-Schreier coordinates of `c̄`.
 
 For the fibre clause over a big extension, map every series to the extension. The value of `W(AS(V))` at a point `a` is the value of `AS(V)` at `W(a)`, so two points have the same values exactly when `W(a') = c̄^i(W(a))` for some `i < p`, by the separation of the orbits of `c̄`. Since `c̄^i(W(a)) = W(c^i(a))`, this holds exactly when `a' = h(c^i(a))` with `h ∈ H`, by the fibre clause of the stage.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

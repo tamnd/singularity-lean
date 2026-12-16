@@ -20,6 +20,11 @@ The proof is an induction on a bound `M` for the numbers `p ^ d l * deg (f l)`. 
 
 * `Singularity.Wound.coeff_coboundary`: the coefficient of `δγ` at `m` is the coefficient of `γ` at the degree of `m` times that of `δ (t ^ deg m)`.
 * `Singularity.Wound.cocycleIsCoboundary`: the input `CocycleIsCoboundary p` holds.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

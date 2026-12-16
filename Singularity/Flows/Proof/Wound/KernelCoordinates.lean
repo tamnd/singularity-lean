@@ -39,6 +39,11 @@ The kernel field is the image in `P` of the equaliser of the ring maps `ψ` and 
 The map `D = ψ_{p^k}` is a derivation of `M_k`, because `ψ_m` vanishes on `M_k` for `0 < m < p^k`. Through `tay'` it is the derivation `θ_{p^k}` of the kernel of level `k` of the flow map, so `D^p = 0` and the kernel of `D` is `M_{k+1}`. If `D γ ≠ 0`, then `W = D / D(γ)` has `W γ = 1` and `W^p = 0`, and the Taylor formula for `W` gives the decomposition. If `γ` is part of an orthonormal `p`-basis with largest speed, then `|W y| ≤ |y|` by the orthonormal expansion, and `W^n` of `∑_{i ≤ n} a_i γ^i` is `n! a_n`, so `|a_n|` is at most the value of the sum.
 
 If `γ` is a layer and `γ'` is another orthonormal `p`-basis of `M_k`, then `tay'(y) = G(y)(c)` for a unique bounded series `G(y)` for each `y ∈ M_k`, and `G` is a ring map. The linear coefficients of `G` are derivations `D_b` of `M_k` with `D_b(γ_i) = δ_{b i}`, and a derivation is determined by its values on the `p`-basis `γ'`, so `D_b = ∑_a D_b(γ'_a) ∂'_a` for the dual derivations `∂'_a` of `γ'`. So the linear part of `V_a = G(γ'_a) - γ'_a` times the matrix `∂'_a(γ_i)` is the identity, and both have integral entries, so `V` is an automorphism of the closed unit polydisc. The coordinates of `γ'` are `V(c)`, which gives both conditions for `γ'`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

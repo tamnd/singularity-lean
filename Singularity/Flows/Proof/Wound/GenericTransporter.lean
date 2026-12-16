@@ -13,6 +13,11 @@ This file is the second part of item D3-a of the split of item F33 of the plan f
 The main result, `Singularity.Wound.exists_generic_transporter`, gives a generic point `z` of a subfamily, with coordinates in `κ((t^ℝ))` and one coordinate `t^{-1}`, such that `μ` does not vanish at the image `y` of `z` in `k₁((t^ℝ))` and the matrix `a(y) / μ(y)` has entries of absolute value at most `1`. The proof splits `μ` along elements of `k₁` linearly independent over `κ` to keep `μ(y) ≠ 0`, carries the identities of the family to `a(y) / μ(y)` through the transfer of `Proof/Wound/OrbitTransfer.lean`, so that this matrix is lower unitriangular and stabilizes the span of `J`, and concludes with the bound on wound transporters of `Proof/Wound/BaseBound.lean`.
 
 The file also shows that the ring map `hahnMap f` of Hahn series commutes with evaluation of polynomials (`Singularity.Wound.aeval_hahnMap_map`, `Singularity.Wound.aeval_hahnMap`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

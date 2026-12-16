@@ -38,6 +38,11 @@ integral coefficients and `Θ` multiplies the Taylor series of `y` into their tw
 (`Singularity.Arc.GenericFrameSetting.mem_spanMap_reducedRelations`) then put the reduction of
 `Q`, which is `Θ̄` substituted into `σR(T₁(Ḡ))`, into the span of the image of the reduced
 relations under `T₁`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

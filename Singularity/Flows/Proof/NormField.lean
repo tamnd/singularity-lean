@@ -13,4 +13,9 @@ retraction of norm at most `1` (`NormField/Retraction.lean`).
 The integers and residues of an ultrametric normed field, and points where a polynomial with
 integral coefficients has a value of norm `1` when the residue field is infinite, are in
 `NormField/Residue.lean`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/

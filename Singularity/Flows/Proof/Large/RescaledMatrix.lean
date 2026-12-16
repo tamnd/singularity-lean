@@ -36,6 +36,11 @@ and sequences of maps of valued fields into the rescaled ultralimit `Lim w t U` 
   inverses of lower unitriangular matrices.
 * `Singularity.LargeField.Rescaled.map_evalAt_map_toGrowth`,
   `map_mk_map_toGrowth`: the two bridges for polynomials over the valuation ring.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Filter Topology

@@ -50,6 +50,11 @@ and an isometric ring map `ζ` from the bounded series in one variable over `P` 
   of this basis. It sends `b₀` to `b₀ + X`, where `X` is the last variable. On `E.i(KK)` it is the
   Taylor map of `KK`, because two ring maps to power series with the same constant terms that
   agree on a `p`-basis are equal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Cardinal

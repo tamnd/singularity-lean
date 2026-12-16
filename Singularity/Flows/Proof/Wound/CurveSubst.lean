@@ -22,6 +22,11 @@ through `1`. For an additive curve the Hasse maps satisfy the iteration rule
 * `Singularity.Wound.Stabilizes.coeff_curveSubst_mem`: the Hasse maps of a stabilizing curve
   preserve the ideal.
 * `Singularity.Wound.IsAdditiveCurve.coeff_curveSubst_coeff`: the iteration rule.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

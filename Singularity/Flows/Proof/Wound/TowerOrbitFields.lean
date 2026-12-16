@@ -45,6 +45,11 @@ level, and `y = Z_a` is a root of `T^p - π^(p-1) T - Z'_a`, whose derivative is
 expansion along the tower shows that `K` is generated over `K(W)` by the finitely many monomials
 `β_ρ`, which are separable, hence integral, so `K` is finite over `K(W)`. By the primitive element
 theorem, `K` has finitely many intermediate fields over `K(W)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal IntermediateField

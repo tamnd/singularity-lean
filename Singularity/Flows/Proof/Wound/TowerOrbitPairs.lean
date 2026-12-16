@@ -47,6 +47,11 @@ the sum. For (TP3), the value of a composition is the value at the composed poin
 of the image of a series under `g⁻¹` at `y` is `g⁻¹` of its value at `g(y)`. For (TP4), the large
 field `P` is a big extension of itself, and the homogeneity of the base map of
 `Proof/Wound/LeafHomogeneous.lean` gives an automorphism `g` with `b(X + a) = g(b)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

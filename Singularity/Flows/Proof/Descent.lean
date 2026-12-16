@@ -29,6 +29,11 @@ In the proof, the step is the following chain at level `j + 1`. Quotient coordin
 * `Singularity.Model.existsPowerSeriesModel_of_le`: the step lowers a model at level `n` to every level `j` with `s ≤ j ≤ n`.
 * `Singularity.Model.separatingFlowOver_of_descent`: the three inputs over `k` give the internal statement over `k`.
 * `Singularity.Model.approximateAdditiveFlowPerfectInDim_of_descent`: the three inputs over every perfect field give Statement F over every perfect field.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal TensorProduct

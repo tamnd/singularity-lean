@@ -35,6 +35,11 @@ collects the named statements that are still open into one structure,
   `Singularity.resolution_of_perfect_of_codimPatchingFlat_charP`.
 * `Singularity.Model.approximateAdditiveFlowPerfectInDim_of_namedInputs`: Statement F over
   every perfect field from the open hypotheses over every perfect field.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

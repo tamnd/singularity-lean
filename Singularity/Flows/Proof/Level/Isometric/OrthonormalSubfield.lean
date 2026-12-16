@@ -45,6 +45,11 @@ into `tay'(c) - c`, and the base series keep sup norms, every coefficient of `ta
 most `δ₂`. Write `c = ∑_f z_f^(p^N) u^f` along the orthonormal `p`-basis `u` of `K'`. The box lemma
 for `tay'`, which has `tay'(u_i) = u_i + X_i`, gives `|z_f|^(p^N) ≤ δ₂` for `f ≠ 0`, and so
 `|c - z_0^(p^N)| ≤ δ₂` and `|g - z_0^(p^N)| < 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

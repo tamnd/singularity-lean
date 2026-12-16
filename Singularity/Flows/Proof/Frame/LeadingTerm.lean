@@ -25,6 +25,11 @@ The file also gives the field `exists_mul_mem` of a frame for the Gram-Schmidt f
 * `Singularity.Hull.OrthonormalFlagFrame.res_div_mem_adjoin_pow`: the residue of `η(h) / λ` lies in `κ'[x̄^(p^N)]` for every `N`.
 * `Singularity.Hull.OrthonormalFlagFrame.exists_sub_lt`: every `η(h)` with `h ≠ 0` has a leading term in `K'`.
 * `Singularity.Hull.TangentSetting.exists_mul_mem_of_span`: the field `exists_mul_mem` for a flag whose span contains the images of generators of `K`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

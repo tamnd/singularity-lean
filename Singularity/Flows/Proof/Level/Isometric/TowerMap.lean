@@ -35,6 +35,11 @@ Three fields are not a rewriting.
 * `Singularity.Hull.isValuedClosed_image` and `Singularity.Hull.IsSmallSet.image`.
 * `Singularity.Model.LevelTower.map`: the level tower carried along an isometric embedding of big
   extensions over `P`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Cardinal IsLocalRing

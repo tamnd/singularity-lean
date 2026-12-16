@@ -24,6 +24,11 @@ The proof is an induction on the length `1 + k` of the tower `T`. The case of a 
 
 * `Singularity.Wound.characterSplitting`: the input `CharacterSplitting p` holds.
 * `Singularity.Wound.unitriangularNormLeOneOfWound`: wound transporters are bounded.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

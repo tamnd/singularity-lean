@@ -45,6 +45,11 @@ Write `f(g)` for the tuple `i ↦ f_i(g)`, and a matrix for its linear substitut
 * `Singularity.Model.isAlmostAutomorphism_of_tangent`: a tuple tangent to the identity with
   coefficients at most `θ^(|u| - 1)` is a `θ`-automorphism.
 * `Singularity.Model.existsLimitSubstitution_of_linearPart`: step 4 implies step 5.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

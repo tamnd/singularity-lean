@@ -40,6 +40,11 @@ denominators `y`. Then the ring `A[1/d]^p` contains the coefficients of the elem
 the `p`-th powers of the elements of `C`, so every `y ∈ A` is in the span of the `p`-monomials of
 `C` over `A[1/d]^p` (`Singularity.Algebra.adjoin_le_span_pMonomial_of_pow_mem`). A common
 denominator `d^(p e)` gives the combination in `A`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Arc

@@ -29,6 +29,11 @@ runs over `{0, ..., p - 1}^s`.
   taken a multiple of `p` (`Singularity.Arc.exists_pow_mul_eq_pComb`): the elements with a
   multiple `f^(p k + r) y` of this form make `p` subgroups covering the ring, so one of them is
   everything.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Finset

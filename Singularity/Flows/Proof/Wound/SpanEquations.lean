@@ -20,6 +20,11 @@ For a `κ`-algebra `R` and a monomial `ν`, the span equation `B.eqn R ν P` is 
 * `Singularity.Wound.NormalBasis.mem_span_iff`, `Singularity.Wound.NormalBasis.mem_spanMap_iff`: membership in the span over a `κ`-algebra is given by the span equations.
 * `Singularity.Wound.NormalBasis.eqn_map`: the span equations commute with maps of `κ`-algebras.
 * `Singularity.Wound.sliceMap_mem`: slices of a polynomial in the span lie in `W`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

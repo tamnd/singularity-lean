@@ -10,6 +10,11 @@ import Singularity.Flows.Proof.Wound.TowerOrbitPairs
 
 Part of item F25 of Statement F (issue #1434). By Theorem H, the fibres of the base map `β` are
 separated, which gives the separation hypothesis of `IsOrthonormalPBasis.adjoin_of_separated`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

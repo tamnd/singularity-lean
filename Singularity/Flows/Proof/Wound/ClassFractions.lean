@@ -19,6 +19,11 @@ This file is PR 2 of row 3 of the plan for (O') in the proof of Statement F (iss
 ## The proof of the orthogonality
 
 Let `M = ‖A H₂‖_r` and let `ι = ι_r(A H₂) = ι_r(A) + ι_r(H₂)`. No root of `H₂` is in the closed disc, so `ι_r(H₂) = 0` and `ι < deg Qc`. Every root of `Qc` is in the open disc, so `i_r(E Qc) ≥ i_r(Qc) = deg Qc`. If `‖E Qc‖_r ≤ M`, the coefficient of index `ι` of `E Qc` is below `M r^(-ι)`, so the coefficient of index `ι` of the sum has size `M r^(-ι)`. Otherwise the coefficient of index `i_r(E Qc)` of the sum has size `‖E Qc‖_r r^(-i_r(E Qc)) > M r^(-i_r(E Qc))`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

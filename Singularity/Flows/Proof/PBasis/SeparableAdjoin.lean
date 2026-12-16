@@ -25,6 +25,11 @@ Write each coefficient `a_I ∈ H` in the basis, `a_I = ∑_l e_{I,l} b_l`. Sinc
 gives the value `max_l |c_l| |b_l|^p`, and the orthonormality of `u` gives
 `|c_l| = max_I |e_{I,l}|^p`. Exchanging the two maxima and using the orthogonality of the `b_l` gives
 `max_I |a_I|^p`. The `p`-basis property itself is `IsAbsolutePBasis.algebraMap_of_isSeparable`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

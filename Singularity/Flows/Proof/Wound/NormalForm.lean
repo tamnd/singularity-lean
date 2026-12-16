@@ -20,6 +20,11 @@ The proof follows the reduction of Tits. Call a variable live if its polynomial 
 
 * `Singularity.Wound.exists_reduces_isReduced`: every diagonal additive form with a live variable reduces to a form that is anisotropic on its live variables.
 * `Singularity.Wound.additiveNormalForm`: the input `AdditiveNormalForm p` holds.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

@@ -38,6 +38,11 @@ limit `B = A_c M_c` with `M_c` unitary up to `c` for every `c`.
 * `Singularity.Model.IsRowNorm.exists_eq_rowNorm`: such a norm is `x ↦ |x B|` for an invertible
   matrix `B`.
 * `Singularity.Model.existsLimitLinearPart`: step 4 of the initial model.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Matrix

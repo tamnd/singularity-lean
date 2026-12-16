@@ -29,6 +29,11 @@ roots of `f` in `Ω`, so the stabilizer of a root has finite index. The main res
 * `Singularity.Wound.exists_mem_liftSubgroup`: every element of `S` has a lift.
 * `Singularity.Wound.mem_rootSet_of_mem_liftSubgroup`: lifts permute the roots of `f`.
 * `Singularity.Wound.finite_image_of_finite_stabilizer_image`: the main result.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Wound

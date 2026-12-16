@@ -32,6 +32,11 @@ polynomial of `ȳ`.
 * `Singularity.Model.LevelTower.exists_sub_lt_one`: the field `exists_sub_lt_one` of a level tower
   over a level model.
 * `Singularity.Model.taylorDataHenselApproximation`: the step `TaylorDataHenselApproximation`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

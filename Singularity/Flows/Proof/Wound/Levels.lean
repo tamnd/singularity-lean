@@ -29,6 +29,11 @@ Finally `Singularity.Wound.Carries T₁ T₂ J A` says that the linear substitut
 * `Singularity.Wound.HasLevel.mul_sub_one_apply` and `Singularity.Wound.HasLevel.inv_sub_one_apply`: additivity on the subdiagonals `r, ..., 2r - 1`.
 * `Singularity.Wound.lowerTriangular_mul_mul_apply`: the first entry of `A N B` in the key order.
 * `Singularity.Wound.carries_iff` and `Singularity.Wound.Carries.mul`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

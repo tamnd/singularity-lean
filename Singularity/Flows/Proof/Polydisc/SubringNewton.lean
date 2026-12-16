@@ -32,6 +32,11 @@ The Newton step `z ↦ z - A(z)⁻¹ (β(z) - y)` moves by at most `L r` when th
 ## Characteristic `p`
 
 Nothing changes in characteristic `p`. The polynomials `Q_u` have integer coefficients, every term has degree at least `2` in `h`, and integers have absolute value at most `1`, so the bound `|Q_u| ≤ |h|^2` holds over every valued field. In characteristic `p` some first order terms vanish, as in `(x + h)^p - x^p = h^p`, but the bound is only an upper bound. The partial derivatives may also vanish identically, as for `X^p`, which is why the Jacobian is assumed to have constant absolute value: for `β = (X_1^p)` the Jacobian is `0` and the hypothesis fails, while for `β = (X_1 + X_2^p, X_2)` the Jacobian is the constant `1` and the step applies.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

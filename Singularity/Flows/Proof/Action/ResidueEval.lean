@@ -23,6 +23,11 @@ closure is within less than `1` of a finite partial sum of a restricted series a
 * `Singularity.Hull.OrthonormalFlagFrame.resEval_eq_zero_iff`: the kernel is the reduction ideal.
 * `Singularity.Hull.OrthonormalFlagFrame.exists_resEval_eq`: the residue evaluation is onto the
   residues of the unit ball.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

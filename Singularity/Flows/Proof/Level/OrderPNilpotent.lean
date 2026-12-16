@@ -22,6 +22,11 @@ The Leibniz rule: `f ∘ τ = f + π D f`, and composition is multiplicative.
 The `p`-th power: composition with `τ` is a linear endomorphism `T` of the bounded series, and its `p`-th power is composition with the `p`-th iterate of `τ` (associativity of composition), which is the identity. In characteristic `p`, `(T - 1)^p = T^p - 1 = 0`, and `D = π⁻¹ (T - 1)`.
 
 The inverse: the coefficients of an integral series lie in the valuation ring, where a series whose constant term is a unit is a unit.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

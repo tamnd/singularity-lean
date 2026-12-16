@@ -44,6 +44,11 @@ after multiplying by `a^(N p)`, a polynomial relation `∑_k S^k (∑_J w^J Q_{k
 `A`; it vanishes as a polynomial, its coefficients modulo `p` in the exponent separate the `k`,
 and the independence of `w` kills each `Q_{k,J}`. For the spanning, `a^(N p) y` is a sum of terms
 `x S^q` with `x ∈ A`, and `d^(p e) x S^q = ∑_J w^J S^(q mod p) (c_J S^(q / p))^p`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Arc

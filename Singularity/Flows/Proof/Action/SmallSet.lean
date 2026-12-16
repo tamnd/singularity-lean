@@ -31,6 +31,11 @@ fewer elements than the residue field of `P`, which is uncountable.
 * `Singularity.Hull.TangentSetting.hasGaussPoints`,
   `Singularity.Hull.HullSetting.extendsIsometries`: the Gauss points and extension hypotheses
   of `Singularity.Arc.CurveSetting.ofLevel` for the field `N` of a hull setting.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Cardinal NNReal

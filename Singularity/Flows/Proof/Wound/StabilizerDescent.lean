@@ -19,6 +19,11 @@ The images of the echelon basis under two ring maps `T₁, T₂ : κ → E` into
 * `Singularity.Wound.Stabilizes.of_map_polynomial`: from `E[t]` to `κ[t]`.
 * `Singularity.Wound.Stabilizes.inv_of_isDomain`: inverses of lower unitriangular stabilizers over a domain.
 * `Singularity.Wound.Carries.inv`: the inverse of an invertible carrying matrix carries back.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

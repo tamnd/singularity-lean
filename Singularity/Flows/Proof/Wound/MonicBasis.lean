@@ -19,6 +19,11 @@ The span of a set of bounded total degree over `κ` has a reduced echelon basis,
 * `Singularity.Wound.HasMonicTriangularBasisOver.map_linearSubst`: integral lower unitriangular substitutions keep integral monic triangular bases.
 * `Singularity.Wound.hasMonicTriangularBasisOver_spanMap`: the span of a set of bounded total degree has an integral monic triangular basis.
 * `Singularity.Wound.towersAndMonicBases`: the proof of `Singularity.Wound.TowersAndMonicBases`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

@@ -20,6 +20,11 @@ This file is step Q6a of Lemma Q of the plan for Statement F (issue #1434). Let 
 ## Proof
 
 Substitution into `W` keeps sup norms, since `W` is the substitution of an admissible tower, so it is injective. If `δ` commutes with `τ`, the series `W m ∘ δ` is fixed by `τ`, so it is `ε m (W)` with `ε m` of the same sup norm, at most `1`, by `Singularity.Polydisc.invariant_iff_of_orderP`. The constant term of `ε m` is the value of `W m` at `δ(0)`, which is small. The inverse `δ'` commutes with `τ` too, and descends to `ε'`. Then `(ε' ∘ ε)(W) = W ∘ δ' ∘ δ = W`, so `ε' ∘ ε = X` by injectivity. The determinant of the linear part of `ε' ∘ ε` is close to `det L(ε) det L(ε')`, both of absolute value at most `1`, so both have absolute value `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

@@ -29,6 +29,11 @@ result is stated with `Singularity.Wound.IsAlmostOrthonormalPBasis` from `Wound/
   rescaled inequality `|a_J|^p ≤ R |∑ a_I^p u^I|` passes to the limit, and the coefficients of an
   expansion lie in the growth subring, so `Singularity.Polydisc.isOrthonormalPBasis_of_pow_le`
   applies to the top subfield.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Filter Topology

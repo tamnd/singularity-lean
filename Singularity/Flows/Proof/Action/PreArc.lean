@@ -35,6 +35,11 @@ bound `|h(φ_m(g)) - φ_m(g)| |λ|^m ≤ c |η(g)|`.
 
 * `Singularity.Arc.CurveSetting.liftArcMovedLe_of_hasLiftedAct`.
 * `Singularity.Arc.preArcWithLargeResidueField_of_lift`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries NNReal Cardinal Filter Topology

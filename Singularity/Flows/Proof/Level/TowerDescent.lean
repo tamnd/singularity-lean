@@ -26,6 +26,11 @@ This file is a step of Q6c of Lemma Q of the plan for Statement F (issue #1434).
 ## Proof
 
 An Artin-Schreier tower is the composite of an admissible tower, whose substitution keeps sup norms, so the difference of two series with the same substitution has sup norm `0`. For a family `W` without constant terms, `subst W` is composition with `W`, and composition is associative for integral families over a spherically complete field: `(g ∘ W) ∘ δ = g ∘ (W ∘ δ) = g ∘ (ε ∘ W) = (g ∘ ε) ∘ W`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

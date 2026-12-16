@@ -22,6 +22,11 @@ The proof of Statement F compares the size `g` of a graded `p`-basis of a valued
 For the values, let `∑ n_i γ_i = 0` in additive notation, with `n ≠ 0` and `∑ |n_i|` least. Write `n_i = d_i + p q_i` with `0 ≤ d_i < p`. Then `∑ d_i γ_i = p (-∑ q_i γ_i)` is `p` times an element, so every `d_i` is `0`. Hence `n_i = p q_i`, and `p ∑ q_i γ_i = 0` gives `∑ q_i γ_i = 0`, since `Γ` is torsion-free. But `0 < ∑ |q_i| < ∑ |n_i|`, a contradiction. The rank of `ℚ ⊗ Γ` over `ℚ` is the rank of `Γ` over `ℤ`.
 
 For the residues, let `E = k(B)`, a finitely generated field over `k`. The set `B` stays `p`-independent in `E` (`Singularity.isPIndependent_of_map`), so `|B| ≤ pdeg E = trdeg_k E` (Theorem 3.2.4(e) and Proposition 3.2.5). The field `E` is algebraic over `k[B]`, so `B` contains a transcendence basis of `E`, and the count makes `B` itself a transcendence basis of `E`. So `B` is algebraically independent over `k`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Module Singularity.Algebra TensorProduct
