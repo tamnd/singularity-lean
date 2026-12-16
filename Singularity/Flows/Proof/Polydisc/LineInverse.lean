@@ -23,6 +23,11 @@ A step of the proof of (LF), item F36 of the plan for Statement F (issue #1434).
 Let `N = A⁻¹`, so that `|N_ij| ≤ δ⁻¹` with `δ = |det A| ≤ 1`, and let `G` be the inverse of `F` (`Singularity.Polydisc.inverseLinear_spec`). At radius `δ²` the linear substitution of `N` has norm at most `δ`, so `e = F(NX) - X` has norm at most `δ²` there, since the part of `F` of order at least `2` has norm at most `δ²` at radius `δ`. The inverse of `X + e` then has norm at most `δ²` (`Singularity.Polydisc.gaussNorm_inverse_le`), and `G` has norm at most `δ` at radius `δ²`.
 
 Put `c_(i,d)` for the coefficient of `X_(i₀)^d` in `G_i`. The radii `s` with `|c_(i,d)| s^d ≤ 1` for all `i` and `d` form a closed set, which contains `δ² > 0` and is bounded since some `c_(i,1)` is nonzero (the linear part of `F(G) = X`). Its largest element `R` is the value `|λ|` of some `λ ∈ S`, and `Y_i = G_i(lineSubst i₀ λ)` has the coefficients `λ^d c_(i,d)`. If the `Y_i` converged with `|coeff_d Y_i| r^d ≤ ρ < 1` for some `r > 1`, the radius `Rr > R` would be admissible.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

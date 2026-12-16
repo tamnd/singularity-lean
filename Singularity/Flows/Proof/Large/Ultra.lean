@@ -20,6 +20,11 @@ Let `w` be a valuation on a field `P` with values in `ℝ≥0` and let `U` be an
 - `Singularity.LargeField.Ultra.valuation_le_of_monic`: a root of a monic polynomial with coefficients of value at most `C ≥ 1` has value at most `C`.
 - `Singularity.LargeField.Ultra.instIsAlgClosedQ`: the ultrapower of an algebraically closed valued field is algebraically closed.
 - `Singularity.LargeField.Ultra.seqHom`: the ring map given by a sequence of isometries, with `mu_seqHom` and `tendsto_seqHom_sub`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Filter Topology Polynomial

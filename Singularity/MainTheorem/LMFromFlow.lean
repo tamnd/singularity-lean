@@ -26,6 +26,11 @@ Over a perfect field `k` of characteristic `p > 0`, Statement F in transcendence
 Statement F gives Statement `T_n` (`Monomialization.statementT_of_approximateAdditiveFlowOver`), and Statements O and X hold in every transcendence degree over a perfect field (`Monomialization.statementO_of_perfect`, `Monomialization.statementX_of_perfect`). Proposition 20.4.5 (`Charts.hasLMAtAllEmbeddings_of_statements`) then gives LM at all embeddings in `Ω`.
 
 Outside `Ω`, the last sentence of Theorem 14.4.1 (`Monomialization.exists_hasLM_of_statements`) gives an isometric `k`-embedding `ι : K → Ω` whose image has LM. An affine model `A` of `(K, v)` maps to the affine model `ι(A)` of `ι(K)` (`Monomialization.isAffineModelIn_map_of_isAffineModel`), and a finite set `Ψ ⊆ K^×` to `ι(Ψ)`. LM of `ι(K)` gives a monomial chart `C` of `ι(K)` with monomial denominators over `ι(A)` in which every `ι(ψ)` is adapted. Read through `ι` (`Charts.Chart.toValuedField`), `C` is a monomial chart of `K` with monomial denominators over `A` in which every `ψ` is adapted.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u
