@@ -133928,3 +133928,31 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U6: the corank of the ground field drops, Singularity/Charts/Proof/PushGround.lean). On a push whose core conditions hold, of a configuration with isometric flows, cork Q(K0) < cork K0: cork Q(K0) is at most cork Q(K0)(Q(T)) = cork Q(K), which is below cork K = cork K0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.twistRest
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I1: small zeros of twist systems, Singularity/Charts/Proof/TwistSolve.lean). The twist system at (s, tau) without the inl terms of top p-degree: the lower inl terms and all inr terms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.eval_twistPoly_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I1: small zeros of twist systems, Singularity/Charts/Proof/TwistSolve.lean). The i-th twist polynomial at (s, tau) is the i-th entry of the top inl block applied to s^(p^D), plus the rest of the system. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.pow_eq_neg_mulVec_twistRest
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I1: small zeros of twist systems, Singularity/Charts/Proof/TwistSolve.lean). At a zero (s, tau) of the twist system, a left inverse N of the top inl block gives s^(p^D) = -N applied to the rest of the system. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_twistPoly_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I1: small zeros of twist systems, Singularity/Charts/Proof/TwistSolve.lean). Over the algebraically closed model, with 1 < p and the top inl block A of the coefficients invertible, the twist system has a zero (s, tau) for every tau: solving for s^(p^D) with the inverse of A gives a system X_i^(p^D) plus terms of lower degree, whose quotient is free with a nonempty basis, so the ideal is proper and the Nullstellensatz gives a zero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_le_of_twistPoly_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I1: small zeros of twist systems, Singularity/Charts/Proof/TwistSolve.lean). If 1 < p, the coefficients have |c| at most 1, the top inl block has |det| = 1, and |tau_j| is at most R with 1 at most R, then every zero (s, tau) of the twist system has |s_i| at most R: at a maximizer of |s_j| above R the rest of the system is smaller than the top power, and the inverse of the block has entries of absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_pow_eq_mulVec_add_of_twistPoly_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I1: small zeros of twist systems, Singularity/Charts/Proof/TwistSolve.lean). If the top inr block is the identity, N is a left inverse of the top inl block with |N| at most 1, and (s, tau) is a zero with |s_j| and |tau_j| at most R, 1 < R, then s^(p^D) = -N tau^(p^D) + delta with |delta_i| < R^(p^D). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_twistPoly_eq_zero_absVal_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I1: small zeros of twist systems, Singularity/Charts/Proof/TwistSolve.lean). Over the algebraically closed model, with 1 < p, |c| at most 1 and the top inl block of |det| = 1, for every tau with |tau_j| at most R, 1 at most R, the twist system has a zero (s, tau) with |s_j| at most R. Axioms: propext, Classical.choice, Quot.sound.'
