@@ -16,6 +16,11 @@ The proof of Theorem 17.1.6 applies the bound on a subfield `M(T)` of `C(T)`, wi
 * `transcendental_of_distance_pos`: Lemma 17.1.4, `T` is transcendental over `C`.
 * `distance_mul_absVal_aeval_derivative_le`: Lemma 17.1.4 for `g = P(T)`, `ρ |P'(T)| ≤ |P(T)|` for every `P ∈ C[X]`.
 * `distance_mul_absVal_derivation_le`: Lemma 17.1.4, `ρ |D g| ≤ |g|` for every `g ∈ M(T)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

@@ -42,6 +42,11 @@ The book counts transcendence degrees: `trdeg F(U) = d + 1`, so `z_1, …, z_d, 
 ## What is not proved
 
 The exchanged field when the chart needs an étale generator is part of the sixth claim after Statement 16.6.4 and is open in the book.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

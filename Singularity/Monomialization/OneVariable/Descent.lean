@@ -30,6 +30,11 @@ The proof is the book's. Step 1 bounds the coefficients of `f` by Proposition 13
 * `IsSmallFor.of_ring_le`: smallness passes to a refinement in which the old full monomial is adapted.
 * `exists_data_resolvingChart_of_adjoin`: Lemma 15.5.2 pointwise, for one `h`, `A` and `Ψ`, with the model `A'` and the set `Ψ'` over `l(a)` at which a chart is needed.
 * `resolvingChartsExist_of_adjoin`: Lemma 15.5.2.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

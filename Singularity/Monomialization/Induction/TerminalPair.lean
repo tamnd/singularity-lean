@@ -14,6 +14,11 @@ The henselization `F^h` of a subfield `F` of `Ω` is `Singularity.Charts.henseli
 ## Main definitions
 
 * `IsTerminalPair K l T`: Definition 14.2.1, `(l, T)` is a terminal pair for `K`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

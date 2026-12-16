@@ -23,6 +23,11 @@ The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.
 ## What is not proved
 
 The file has no named input. Theorem 15.2.3 is proved in `OneVariable/PotentialZero.lean` (`exists_resolvingChart_of_potential_eq_zero`), Theorem 15.4.5 is proved from Theorem 15.3.5 (`exists_frobeniusBarycentre`), and Lemma 15.5.2 (`resolvingChartsExist_of_adjoin`) from Proposition 13.3.4(c) (`exists_isMonomialChart_rescaledRoot`). The tame step uses the inclusion (H1) of Proposition 13.3.2, which is proved (`exists_absVal_sub_lt_of_mem_henselizationIn`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

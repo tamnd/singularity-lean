@@ -24,6 +24,11 @@ Item M2 of issue #1433: over a perfect field `k` of characteristic `p`, Statemen
 Statements O and X over perfect fields come from `statementO_of_perfect` and `statementX_of_perfect` (items O7 and W12), so Statement F is the only hypothesis.
 
 These results are not in `Main/Monomialization.lean`, because the answer to Question 25.2.2 (`Flows/Terminal/Assembly.lean`) imports that file.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

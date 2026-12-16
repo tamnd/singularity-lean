@@ -23,6 +23,11 @@ Proposition 15.4.7 of Volume 10 of the handbook. Let `(l, U)` be a state and `(a
 ## Choices
 
 As in `OneVariable/Defect.lean`, the valuation of a subfield of `Ω` is the restriction of the valuation ring of the absolute value of `Ω`, and `F(U) / F` is immediate when `IsImmediate`, Definition 4.4.2, holds for the restriction to `F(U)`. Case T is the Krasner pair `(a, 0)`. The book proves (a) from Proposition 15.4.6, `Ū ∉ κ_l`; the proof here uses Theorem 4.6.4(a) and the state condition `|U - c| ≥ 1` for `c ∈ l` when `|U| = 1` directly, which is the same argument.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

@@ -18,6 +18,11 @@ Section 17.1 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))`: 
 ## Main results
 
 * `exists_isSeparatingBasisIn`: a function field in `Ω` over a perfect field has a separating transcendence basis.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

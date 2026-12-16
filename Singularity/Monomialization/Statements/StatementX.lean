@@ -23,6 +23,11 @@ As for `StatementT`, the statement over `k` asks for every big field. The book t
 ## What is not proved
 
 Statement X is open. This file states it and proves nothing.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

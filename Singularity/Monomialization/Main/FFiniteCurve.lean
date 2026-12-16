@@ -26,6 +26,11 @@ The proof here takes the same steps up to the discreteness and the residue field
 * `le_valuation_sum_liftMonomial`: the inequality of form (i) for the products `π^i ∏ ℓ(y)^{β(y)}`.
 * `isAbsolutelyThick_of_isPBasis_residueField`: a discrete valuation whose residue field has a finite `p`-basis `T` with `pdeg K = |T| + 1` is absolutely thick.
 * `isAbsolutelyThick_of_trdeg_eq_one`: Proposition 17.6.2(b).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

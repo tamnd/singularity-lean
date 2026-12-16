@@ -20,6 +20,11 @@ Section 15.5 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ))`: 
 * `IsKrasnerPair.resolvingChartsExist_of_tame`: the conclusion `RC(l, U, ψ)` of Theorem 15.5.3, for `κ` algebraically closed, using (H1).
 
 Lemma 15.5.2 is proved from Proposition 13.3.4(c) (`exists_isMonomialChart_rescaledRoot`). The tame step uses the inclusion (H1) of Proposition 13.3.2 (`exists_absVal_sub_lt_of_mem_henselizationIn`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

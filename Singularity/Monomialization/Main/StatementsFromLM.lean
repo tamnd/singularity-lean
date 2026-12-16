@@ -33,6 +33,11 @@ The proof is the book's. The ring `A[U]` is an affine model of `l(U)` (`isAffine
 ## What is not proved
 
 Everything stated is proved. Remark 17.3.6 explains that inside the induction on transcendence degree the reduction is circular, so these theorems do not prove Statements O and X.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

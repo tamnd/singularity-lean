@@ -51,6 +51,11 @@ The basis check is in additive form: the group `Γ_S + ℤ|u|` is the image of `
 ## What is not proved
 
 That `l'_0` has transcendence degree `d` is not stated, and the exchanged field when the chart needs an étale generator is open in the book. The residual count is in `OneVariable/ResidualCount.lean`. Examples 16.5.4 and 16.5.5 are in `OneVariable/OutsideRoot.lean` and `OneVariable/OutsideArtinSchreier.lean`. Statement O (Statement 16.5.6) is `StatementO` of `Statements/StatementO.lean`, an open statement that stays a hypothesis.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

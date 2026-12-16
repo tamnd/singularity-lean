@@ -17,6 +17,11 @@ Charts, monomials, adapted monomials and monomial denominators are those of `Sin
 * `IsSmallIntegral l U h`: Definition 15.2.2(a), `h ∈ l[Y]` is small integral at `U`.
 * `IsSmallFor C f`: Definition 15.2.2(b), applied to `f = h(U)`: `f` is a multiple of the full monomial of `C`.
 * `ResolvingChartsExist l U ψ`: Definition 15.2.2(c), the property `RC(l, U, ψ)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

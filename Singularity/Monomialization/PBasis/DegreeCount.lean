@@ -35,6 +35,11 @@ The proof of (a) has three steps. The set `{x_i}` is a `p`-basis of `K` over `k`
 Part (d) of Theorem 3.2.4 is in `Singularity.Monomialization.PBasis.LocalDegree`, since it uses the dimension formula of `Singularity.Algebra.T6DimensionFormula`.
 
 Part (a) for a `p`-basis `B` of any cardinality is in `Singularity.Monomialization.PBasis.DegreeCountInfinite`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Module Singularity.Algebra Singularity.Algebra.MacLaneCriterion

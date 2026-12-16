@@ -17,6 +17,11 @@ The fact (H3) of Proposition 13.3.2 of Volume 10 of the handbook, for the hensel
 ## The proof
 
 The henselization `l^h` is henselian (`Singularity.henselianLocalRing_henselizationOver`), and over a henselian field conjugate elements have the same values (`Singularity.valuation_aeval_eq_of_isConjRoot`). The book takes `Ω` algebraically closed (Proposition 14.1.1(a)), and so does this file: then the minimal polynomial of `x` splits in `Ω`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

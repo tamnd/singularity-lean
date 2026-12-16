@@ -31,6 +31,11 @@ For Theorem 3.3.5(c), apply the lemma to the maps `K[[T]]/(T)^{n+2} → K[[T]]/(
 ## What is not here
 
 The group law, Theorem 3.3.5(b), is proved in `Singularity/Flows/Taylor.lean` (`IsRingPBasis.taylor_comp` and `IsRingPBasis.coeff_taylor_coeff_taylor`). The Hasse derivatives `D_B^{(γ)}` of Definition 3.3.2 are the coefficients `coeff γ (taylor f)`; they are not given a separate name. Lemma 3.2.11 for a `p`-basis of any cardinality is `Singularity.IsPBasisSet.existsUnique_lift` in `Singularity/Monomialization/PBasis/RelativeFrobenius.lean`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Finset Singularity.Algebra

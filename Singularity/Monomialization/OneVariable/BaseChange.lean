@@ -18,6 +18,11 @@ The results hold for any subfields `F ⊆ F'` of `Ω` and any `U`; the book stat
 * `disc_sub`: Proposition 15.1.5(e), `B_F(U - a) = B_F(U) - a` for `a ∈ F`.
 * `pot_comp_X_add_C`: Proposition 15.1.5(e), `pot(F, U - a, ψ(Y + a)) = pot(F, U, ψ)`.
 * `rootDegreeSum_comp_X_add_C`: Proposition 15.1.5(e), `rds(F, ψ(Y + a)) = rds(F, ψ)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

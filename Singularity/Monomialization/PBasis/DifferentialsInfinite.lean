@@ -26,6 +26,11 @@ This file proves Theorem 3.3.4 of Volume 10 of the handbook for `p`-bases that n
 ## The proof
 
 Uniqueness in part (a) holds because `K = K^p(B)` and the differential of an element of `K^p(B)` lies in the span of the `db` (`Singularity.kaehlerD_mem_span_of_mem_adjoin`). For existence the book writes down `D` with the expansion `f = ∑_α f_α^p b^α`. Here a derivation `D : K → K` with `D b = c_b` is the second component of a ring map `K → K[ε] = K ⊕ K ε`, `ε^2 = 0`, that lifts the identity of `K` and sends `b` to `b + c_b ε`. Such a lift exists by Lemma 3.2.11 for a `p`-basis of any cardinality (`Singularity.IsPBasisSet.existsUnique_lift`), since `ε^p = 0`. These derivations show that the `db` are linearly independent, and they span `Ω_K` by uniqueness, so they are a basis. Part (b) follows as in the book: a `p`-independent set extends to a `p`-basis (Theorem 3.2.3(a)), and if `s ∈ K^p(S ∖ {s})` then `ds` lies in the span of the other `ds'`. For part (c), the `1 ⊗ db`, `b` in a `p`-basis `B` of `k`, are a basis of `K ⊗_k Ω_k`, so the map is injective if and only if the `db` are independent in `Ω_K`, that is, by part (b), if and only if the image of `B` is `p`-independent in `K`; by Mac Lane's criterion (Theorem 3.2.7, `Singularity.macLane_tfae_set`) this is separability.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Module Singularity.Algebra Cardinal

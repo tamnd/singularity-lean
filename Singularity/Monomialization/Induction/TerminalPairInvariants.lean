@@ -24,6 +24,11 @@ The proof is the book's. The henselization `F^h` of Definition 20.2.5 (a) consis
 ## Deviations from the book
 
 The field `K^h` in the displayed equalities is the henselization `henselizationIn K` of Definition 4.5.1. The statements on it ask that `Ω` be algebraically closed, which Proposition 14.1.1(a) gives for `κ` algebraically closed; then it is the henselization of Definition 20.2.5 (a) used in Definition 14.2.1 (`Singularity.Charts.henselization_eq_henselizationIn`). The statements on `l(T)` and `K` do not need this.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

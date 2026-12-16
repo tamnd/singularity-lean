@@ -27,6 +27,11 @@ The proof is the book's. Fix `x` in the separating transcendence basis `s` with 
 2. The henselization `F^h` lies in the closure of `F` by (H1), so `∂_x` extends to `F^h` with the same bound (Step 2, `exists_derivation_extension_of_approx`).
 3. `g` is separable over `F`, so over `F^h`. By (D1) the derivation extends to `F^h(g)`, and Lemma 17.1.5, with the conjugate invariance (H3) over `F^h`, bounds it there by the book's `B_i = K max(ϱ⁻¹ max_{j < d} |g|^j, max_{1 ≤ j < d} |g|^{j-1} |∂_x g|)`.
 4. A derivation of `L` is determined by its values on `F`, since `L` is separable over `F`, so the derivation of Step 3 restricts to `∂_x` on `L`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

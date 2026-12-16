@@ -26,6 +26,11 @@ A finite `p`-basis of the field `K` is a `p`-basis of the ring `K` (`Singularity
 ## Related files
 
 Part (c) of Theorem 3.3.4 is in `Singularity.Monomialization.PBasis.DifferentialsSeparable`. Parts (a), (b) and (c) for `p`-bases of any cardinality and infinite sets `S` are in `Singularity.Monomialization.PBasis.DifferentialsInfinite`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Module Singularity.Algebra

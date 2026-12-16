@@ -40,6 +40,11 @@ The book proves (H1) with the completion of `l`, which is henselian since the va
 ## Choices
 
 The book takes `Ω` algebraically closed (Proposition 14.1.1(a)), and (H1) needs this. For an arbitrary `κ` the inclusion fails: for `k = κ = ℚ` and `l = ℚ(t)`, the only cube root of unity in `Ω` is `1`, so every `l`-automorphism of the separable closure of `l` in `Ω` fixes `t^{1/3}`, which therefore lies in `henselizationIn l`, while `|t^{1/3} - c| ≥ e^{-1/3}` for every `c ∈ l`. So the lemmas that use (H1) ask that `Ω` be algebraically closed. This holds when `κ` is algebraically closed (Proposition 14.1.1(a), the instance `Singularity.T5HahnAlgClosed.instIsAlgClosedHahnSeries`), and it makes the separable closure of `l` in `Ω` a Galois extension of `l` and `henselizationIn l` the henselization of the book.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

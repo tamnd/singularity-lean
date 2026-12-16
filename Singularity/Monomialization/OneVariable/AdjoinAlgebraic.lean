@@ -24,6 +24,11 @@ The book reads the invariance of the rational rank and of the residue transcende
 * `exists_isAffineModelIn` and `isAffineModelIn_adjoin_insert`: every function field in `Ω` has an affine model, and `A[U]` is an affine model of `l(U)` when `A` is one of `l` and `|U| ≤ 1` (Step 1 of the proofs of Lemma 15.5.2 and Theorem 17.4.1).
 * `IsState.adjoin_algebraic_sub`: Proposition 15.1.5(c), `(l(a), U - a)` is a state if `|U - a| < 1`.
 * `adjoinOne_comm`: `l(U)(a) = l(a)(U)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

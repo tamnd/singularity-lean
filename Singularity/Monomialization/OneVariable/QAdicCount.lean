@@ -41,6 +41,11 @@ For Proposition 15.3.7(1), let `|U - τ| < ρ` and let `g` be the minimal polyno
 ## What is not proved
 
 Everything stated is proved; Proposition 15.3.7(1) and Corollary 16.3.3 use Theorem 15.3.5 (`exists_frobeniusBarycentre`). The closed disc count of Remark 16.3.4 is open in the book and is not stated. The worked example and Figure 16.3.1 are not formalized.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial
