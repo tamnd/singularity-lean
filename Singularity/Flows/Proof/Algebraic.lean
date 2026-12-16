@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Algebraic.Homogenization
 import Singularity.Flows.Proof.Algebraic.MonomialSpan
+import Singularity.Flows.Proof.Algebraic.UnipotentFinite
 import Singularity.Flows.Proof.Algebraic.WeightedDegree
 
 /-!
@@ -14,6 +15,8 @@ and the total degree bound on their traces (`Proof/Algebraic/WeightedDegree.lean
 homogenization map, weighted integrality as integrality of `a X^N`, and products of weighted
 integral elements (`Proof/Algebraic/Homogenization.lean`). Nonzero fixed vectors of
 automorphism groups that are triangular on generators (`Proof/Algebraic/MonomialSpan.lean`).
+Integrality multipliers, and the finiteness of an algebra over a subalgebra preserved by such
+a group whose fixed elements are scalars (`Proof/Algebraic/UnipotentFinite.lean`).
 
 ## Source
 
