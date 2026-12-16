@@ -134055,7 +134055,7 @@ status:
     - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isGaussTuple_div_u
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (item C-S4, part U7 core I2: the base of a push and a generic twist zero, Singularity/Charts/Proof/PushSolve.lean). On a push, tau = s'/u is a Gauss tuple of radius 1/r over K(a), from the Gauss tuple (u, s') of radii (r, 1). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I2: the base of a push and a generic twist zero, Singularity/Charts/Proof/PushSolve.lean). On a push, tau = s′/u is a Gauss tuple of radius 1/r over K(a), from the Gauss tuple (u, s′) of radii (r, 1). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Descent.PushView.IsPushCoreView.inv_r_lt_ρ
       kind: theorem
       status: proved
@@ -134063,7 +134063,7 @@ status:
     - name: Singularity.Charts.Descent.PushView.IsPushCoreView.QK_eq_T₂
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (item C-S4, part U7 core I2: the base of a push and a generic twist zero, Singularity/Charts/Proof/PushSolve.lean). On a push, Q on the ring of the chart C1 is the lift T2 at nu2 tau, with tau = s'/u: Q is the top lift T4 at nu4 tau on the ring of C3, and two lifts of the same action agree at the inclusion since |nu tau_i| is at most |nu|/r < rho |nu|, which is at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Statement C, issue #1435 (item C-S4, part U7 core I2: the base of a push and a generic twist zero, Singularity/Charts/Proof/PushSolve.lean). On a push, Q on the ring of the chart C1 is the lift T2 at nu2 tau, with tau = s′/u: Q is the top lift T4 at nu4 tau on the ring of C3, and two lifts of the same action agree at the inclusion since |nu tau_i| is at most |nu|/r < rho |nu|, which is at most 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_twistPoly_eq_zero_gauss
       kind: theorem
       status: proved
