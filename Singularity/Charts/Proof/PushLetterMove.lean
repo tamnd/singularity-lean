@@ -64,7 +64,9 @@ theorem mΘ_comp_isometry (j : Ω →ₐ[k] Ω) (hj : ∀ z, absVal (j z) = absV
     R.mΘ true (fun i => j (P.s' i / P.u))
         (restrictChartPt (j.comp (Monomialization.productChart R.C₂ a).ring.val)
           (R.h₂ true).dom.ring_le) = j.comp π₁ := by
-  set ψ : ChartPt R.C₂ a := j.comp (Monomialization.productChart R.C₂ a).ring.val
+  set ψ : ChartPt R.C₂ a := j.comp (Monomialization.productChart R.C₂ a).ring.val with hψdef
+  have hψK : ∀ r : chartSub K R.C₂, ψ (chartPtIncl K R.C₂ a r) = j ((r : K) : Ω) := fun r => by
+    rw [hψdef, AlgHom.comp_apply, Subalgebra.val_apply, coe_chartPtIncl]
   have hψ : IsCentredPt (ptTuple R.mono.2.1.toIsRegularLocalChart a) ψ :=
     (isCentredPt_val _ _).comp_isometry j hj
   have hτ : ∀ i, absVal (P.s' i / P.u) ≤ R.ρ := fun i =>
@@ -84,13 +86,17 @@ theorem mΘ_comp_isometry (j : Ω →ₐ[k] Ω) (hj : ∀ z, absVal (j z) = absV
         (j : Ω →+* Ω).comp
           (extendPt (restrictPt K.val R.C₂) fun i => ((R.ν₂ : K) : Ω) * (P.s' i / P.u)) := by
       refine MvPolynomial.ringHom_ext (fun r => ?_) fun i => ?_
-      · simp only [extendPt, RingHom.comp_apply, MvPolynomial.eval₂Hom_C] <;> rfl
-      · simp only [extendPt, RingHom.comp_apply, MvPolynomial.eval₂Hom_X', map_mul] <;> rfl
+      · simp only [extendPt, RingHom.comp_apply, MvPolynomial.eval₂Hom_C]
+        rw [AlgHom.coe_toRingHom, AlgHom.coe_toRingHom, hψK, restrictPt_apply,
+          IntermediateField.coe_val]
+      · simp only [extendPt, RingHom.comp_apply, MvPolynomial.eval₂Hom_X', map_mul]
+        rw [AlgHom.coe_toRingHom, hψK]
     rw [R.mΘ_eq ψ hψ true _ hs f]
     refine (congrArg (fun π => R.T₂ true π f) hpt).trans ?_
     refine ((R.h₂ true).apply_comp_isometry (j : Ω →+* Ω) hj hadm f).trans ?_
-    rw [← hP.QK_eq_T₂ f, AlgHom.comp_apply, hK f] <;> rfl
-  · rw [(R.coord_eq _ hlev i).1 true _ hs, AlgHom.comp_apply, ha] <;> rfl
+    rw [← hP.QK_eq_T₂ f, AlgHom.comp_apply, hK f, AlgHom.coe_toRingHom]
+  · rw [(R.coord_eq _ hlev i).1 true _ hs, AlgHom.comp_apply, ha, restrictChartPt_apply, hψdef,
+      AlgHom.comp_apply, Subalgebra.val_apply, Subtype.coe_mk, coe_aPt]
 
 end PushView.IsPushCoreView
 
