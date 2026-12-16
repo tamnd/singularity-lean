@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.GaussField.AlmostBasis
 import Singularity.Flows.Proof.GaussField.Completion
+import Singularity.Flows.Proof.GaussField.CompletionBasis
 import Singularity.Flows.Proof.GaussField.PowerSums
 import Singularity.Flows.Proof.GaussField.Reexpand
 import Singularity.Flows.Proof.GaussField.Weighted
@@ -22,4 +23,6 @@ constant of the `p`-basis is `r^(-n p)` (`GaussField/Weighted.lean`).
 The completion of the fraction field of the bounded series is a complete ultrametric field in which
 the images of the `p`-basis of the coefficients and of the variables keep norm one and the lower
 bound of a `p`-basis on finite sums (`GaussField/Completion.lean`).
+Every element of that field is then a sum `∑_I a_I^p gen^I` in these images, which therefore form an
+orthonormal `p`-basis of it (`GaussField/CompletionBasis.lean`).
 -/

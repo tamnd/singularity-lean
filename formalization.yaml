@@ -760,6 +760,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. If a map of the bounded series into an ultrametric field keeps the sup norm and u is an orthonormal p-basis of the coefficients, then for a sum of monomials in the images of u and of the variables times p-th powers, each p-th power of a coefficient norm is at most the norm of the sum. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussField.exists_eq_sum_pGen
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. If a map of the bounded series into a complete ultrametric field keeps the sup norm and has dense quotients, and u is an orthonormal p-basis of the coefficients, then every element of the field is a sum of p-th powers times monomials in the images of u and of the variables. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussField.exists_complete_boundedSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. For an orthonormal p-basis u of an ultrametric normed field of characteristic p, the bounded series map to a complete ultrametric field of characteristic p with norm equal to the sup norm and dense quotients, in which the images of u and of the variables form an orthonormal p-basis. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.hasValuedSum_valuation_iff
       kind: theorem
       status: proved
