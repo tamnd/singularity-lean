@@ -134011,11 +134011,11 @@ status:
     - name: Singularity.Charts.Descent.PushView.IsPushCoreView.absVal_ν₄_mul_le_one
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (item C-S4, part U5a: the inputs of the fullness theorem for a push, Singularity/Charts/Proof/PushFullInputs.lean). On a push, |nu4 s'_i / u| is at most 1 for every i. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Statement C, issue #1435 (item C-S4, part U5a: the inputs of the fullness theorem for a push, Singularity/Charts/Proof/PushFullInputs.lean). On a push, |nu4 s′_i / u| is at most 1 for every i. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isAdmissiblePoint_top
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (item C-S4, part U5a: the inputs of the fullness theorem for a push, Singularity/Charts/Proof/PushFullInputs.lean). On a push, the top point (K on C4, X_i to nu4 s'_i / u) is admissible for the ideal of small constants of the ring of C4. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Statement C, issue #1435 (item C-S4, part U5a: the inputs of the fullness theorem for a push, Singularity/Charts/Proof/PushFullInputs.lean). On a push, the top point (K on C4, X_i to nu4 s′_i / u) is admissible for the ideal of small constants of the ring of C4. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Descent.PushView.IsPushCoreView.absVal_Q_le_one
       kind: theorem
       status: proved
@@ -134027,4 +134027,4 @@ status:
     - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isPushSeries
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (item C-S4, part U5a: the inputs of the fullness theorem for a push, Singularity/Charts/Proof/PushFullInputs.lean). On a push, Q has the series shape IsPushSeries over K(a) on the ring of C3, in the tuple s' / u of radius 1/r, with base point the action Theta at K and 0. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Statement C, issue #1435 (item C-S4, part U5a: the inputs of the fullness theorem for a push, Singularity/Charts/Proof/PushFullInputs.lean). On a push, Q has the series shape IsPushSeries over K(a) on the ring of C3, in the tuple s′ / u of radius 1/r, with base point the action Theta at K and 0. Axioms: propext, Classical.choice, Quot.sound.'
