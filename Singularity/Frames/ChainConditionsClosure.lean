@@ -22,18 +22,19 @@ The conditions are proved one field of `ChainConditions` at a time. The torus ex
 
 For the integrality field (item PC.1f), the theorem takes as hypothesis that each radius of `Z` is `e^(-N)` for a natural number `N`: a closure frame only asks for `Λ^Z_i ≤ Λ_{i'}`. Item PC.10b gives it by taking the radius of `Z` equal to that of `θ_{i'}`, or by shrinking (`LinkFrame.ChainConditions.withRadius`). The flows of `Z` are then integral of every level, with no comparison of the boundaries. Let `z` be a point of `Ỹ` over `y ∈ X`.
 
-* A closure frame asks that `θ_{i'}` sends germs at `y` to series of germs at `y`, so the flow of `Z` sends the image of `𝒪_{X,y}` to series over `𝒪_{Ỹ,z}`.
-* The map `Ỹ → X` is integral, so every germ at `z` is `e / u` with `u` a unit and `e`, `u` integral over `𝒪_{X,y}`, and every rational function of `Ỹ` is a quotient of images of `𝒪_{X,y}`. The integral closure lemma of item PC.4s.1c (`flow_mem_range_map_of_isIntegral`) and the unit step (`flow_mem_range_map_of_unit`) give every germ at `z` (`LinkFrame.ClosureFrame.flow_mem_range_map`).
+* The book form of the flow clause (`LinkFrame.ClosureFrame.FlowStalkMap`) asks that `θ_{i'}` sends germs at `y` to series of germs at `y`, so the flow of `Z` sends the image of `𝒪_{X,y}` to series over `𝒪_{Ỹ,z}`. The results below that use it take it as a hypothesis, since a closure frame now only asks it over `𝒪_{X,y}[1/a]` for a generator `a` of `π` at `y`.
+* The map `Ỹ → X` is integral, so every germ at `z` is `e / u` with `u` a unit and `e`, `u` integral over `𝒪_{X,y}`, and every rational function of `Ỹ` is a quotient of images of `𝒪_{X,y}`. The integral closure lemma of item PC.4s.1c (`flow_mem_range_map_of_isIntegral`) and the unit step (`flow_mem_range_map_of_unit`) give every germ at `z` (`LinkFrame.ClosureFrame.flow_mem_range_map_of_forall`, for any `θ` with constant term the identity).
 
 ## Main results
 
 * `LinkFrame.algebraMap_stalkSpecializes`: the map of a stalk to the function field factors through specialization.
 * `LinkFrame.ClosureFrame.exists_germMap_eq`: every rational function of `Ỹ` is the image of a germ at `ξ` (`LinkFrame.ClosureFrame.germMap`).
 * `LinkFrame.ClosureFrame.isRegularRatAt_germMap`: the image of the germ at `ξ` of a function regular on `X` is regular on `Ỹ`.
-* `LinkFrame.ClosureFrame.isGroupLawCoaction_flow`: the flows of `Z` are coactions of the laws carried from `A`.
+* `LinkFrame.ClosureFrame.isGroupLawCoaction_flow_of_flowStalkMap`: under the book form of the flow clause, the flows of `Z` are coactions of the laws carried from `A`.
 * `LinkFrame.isIntegralElem_germ`, `LinkFrame.exists_germ_mul_eq`: along an integral morphism, the germs over the preimage of an affine open set are integral over the local ring below, and every germ is a quotient of two of them by a unit.
-* `LinkFrame.ClosureFrame.flow_mem_range_map`, `LinkFrame.ClosureFrame.isScaledIntegral_flow`: the flows of `Z` send germs to series of germs, so they are integral of every level.
-* `LinkFrame.ClosureFrame.chainConditions`: a closure frame of a frame with the chain conditions has the chain conditions, if its radii are of the form `e^(-N)`.
+* `LinkFrame.ClosureFrame.flow_mem_range_map_of_forall`: a map with constant term the identity that sends the germs at `y` to series over `𝒪_{Ỹ,z}` sends every germ at `z` to a series of germs.
+* `LinkFrame.ClosureFrame.flow_mem_range_map_of_flowStalkMap`, `LinkFrame.ClosureFrame.isScaledIntegral_flow_of_flowStalkMap`: under the book form of the flow clause, the flows of `Z` send germs to series of germs, so they are integral of every level.
+* `LinkFrame.ClosureFrame.chainConditions_of_flowStalkMap`: under the book form of the flow clause, a closure frame of a frame with the chain conditions has the chain conditions, if its radii are of the form `e^(-N)`.
 
 ## Source
 
@@ -135,8 +136,9 @@ theorem isRegularRatAt_germMap {c : A.X.functionField} (hc : ∀ x, A.IsRegularR
   exact ⟨((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom a',
     key.symm.trans (stalkSpecializes_refl_apply _ _).symm⟩
 
-/-- **The flows of a closure frame are coactions.** Let the flow `θ_{i'}` of `A` that induces the flow `i` of `Z` be a coaction of `X + Y + c X Y`, and let `a` be a germ of `c` at the image `ξ` of the generic point of `Ỹ`. Then the flow `i` of `Z` is a coaction of `X + Y + c_Z X Y`, with `c_Z` the image of `a` in `K(Ỹ)`. -/
-theorem isGroupLawCoaction_flow (i : Fin C.frame.chainLength) {c : A.X.functionField}
+/-- **The flows of a closure frame are coactions**, for the unscaled flow clause (`FlowStalkMap`). Let the flow `θ_{i'}` of `A` that induces the flow `i` of `Z` be a coaction of `X + Y + c X Y`, and let `a` be a germ of `c` at the image `ξ` of the generic point of `Ỹ`. Then the flow `i` of `Z` is a coaction of `X + Y + c_Z X Y`, with `c_Z` the image of `a` in `K(Ỹ)`. -/
+theorem isGroupLawCoaction_flow_of_flowStalkMap (hC : C.FlowStalkMap) (i : Fin C.frame.chainLength)
+    {c : A.X.functionField}
     (hθ : IsGroupLawCoaction (A.flow (C.flowIndex i)) c)
     (a : A.X.presheaf.stalk ((C.ν ≫ C.ideal.subschemeι) (genericPoint C.frame.X)))
     (ha : algebraMap _ A.X.functionField a = c) :
@@ -145,9 +147,9 @@ theorem isGroupLawCoaction_flow (i : Fin C.frame.chainLength) {c : A.X.functionF
   intro F p q
   obtain ⟨g, rfl⟩ := C.exists_germMap_eq F
   simp only [germMap_apply]
-  obtain ⟨hq, hq1, hq2⟩ := C.flow_stalkMap i _ g q
-  obtain ⟨h', h'1, h'2⟩ := C.flow_stalkMap i _ hq p
-  choose hm hm1 hm2 using C.flow_stalkMap i _ g
+  obtain ⟨hq, hq1, hq2⟩ := hC i _ g q
+  obtain ⟨h', h'1, h'2⟩ := hC i _ hq p
+  choose hm hm1 hm2 using hC i _ g
   have hR : algebraMap _ A.X.functionField h' = algebraMap _ A.X.functionField
       (∑ m ∈ Finset.range (p + q + 1), hm m *
         ((MvPolynomial.X 0 + MvPolynomial.X 1 + MvPolynomial.C a * MvPolynomial.X 0 *
@@ -200,28 +202,28 @@ theorem exists_mul_eq_algebraMap (z : C.frame.X) (F : C.frame.X.functionField) :
   · rw [algebraMap_stalkMap_eq_germMap, algebraMap_stalkMap_eq_germMap, hsp, hsp, ← map_mul,
       IsLocalization.mk'_spec']
 
-/-- **The flows of a closure frame are integral.** A closure frame asks that the flow `θ_{i'}` of `A` sends every germ of `X` at the image `y` of a point `z` of `Ỹ` to a series of germs at `y`, so the flow `i` of `Z` sends the image of `𝒪_{X,y}` to series over `𝒪_{Ỹ,z}`. Every germ at `z` is `e / u` with `u` a unit and `e`, `u` integral over `𝒪_{X,y}`, since `Ỹ → X` is integral, and every rational function of `Ỹ` is a quotient of images of `𝒪_{X,y}`. So the integral closure lemma (`flow_mem_range_map_of_isIntegral`, item PC.4s.1c) and the unit step (`flow_mem_range_map_of_unit`) give `θ^Z(f) ∈ 𝒪_{Ỹ,z}⟦T⟧` for every germ `f` at `z`. Scaling by a power of a generator of the boundary keeps the coefficients regular, so the flow is integral of every level. -/
-theorem flow_mem_range_map (i : Fin C.frame.chainLength) (z : C.frame.X)
+/-- **Germs go to series of germs.** Let `θ : K(Ỹ) → K(Ỹ)⟦T⟧` have constant term the identity and send the image of every germ of `X` at the image `y` of `z` to a series over `𝒪_{Ỹ,z}`. Every germ at `z` is `e / u` with `u` a unit and `e`, `u` integral over `𝒪_{X,y}`, since `Ỹ → X` is integral, and every rational function of `Ỹ` is a quotient of images of `𝒪_{X,y}`. So the integral closure lemma (`flow_mem_range_map_of_isIntegral`, item PC.4s.1c) and the unit step (`flow_mem_range_map_of_unit`) give `θ(f) ∈ 𝒪_{Ỹ,z}⟦T⟧` for every germ `f` at `z`. -/
+theorem flow_mem_range_map_of_forall (θ : C.frame.X.functionField →+* PowerSeries C.frame.X.functionField)
+    (hθ : ∀ g, PowerSeries.constantCoeff (θ g) = g) (z : C.frame.X)
+    (hA : ∀ g : A.X.presheaf.stalk ((C.ν ≫ C.ideal.subschemeι) z), θ (C.germMap z g) ∈
+      (PowerSeries.map (algebraMap (C.frame.X.presheaf.stalk z) C.frame.X.functionField)).range)
     (F : C.frame.X.presheaf.stalk z) :
-    C.frame.flow i (algebraMap _ C.frame.X.functionField F) ∈
+    θ (algebraMap _ C.frame.X.functionField F) ∈
       (PowerSeries.map (algebraMap (C.frame.X.presheaf.stalk z) C.frame.X.functionField)).range := by
   have : IsIntegralHom C.ν := C.isNormalization.isIntegralHom
   have := C.frame.isIntegrallyClosed z
   let := ((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom.toAlgebra
-  have hA : ∀ g : A.X.presheaf.stalk ((C.ν ≫ C.ideal.subschemeι) z),
-      C.frame.flow i (algebraMap _ C.frame.X.functionField
-        (algebraMap _ (C.frame.X.presheaf.stalk z) g)) ∈
+  have hA' : ∀ g : A.X.presheaf.stalk ((C.ν ≫ C.ideal.subschemeι) z),
+      θ (algebraMap _ C.frame.X.functionField (algebraMap _ (C.frame.X.presheaf.stalk z) g)) ∈
         (PowerSeries.map (algebraMap (C.frame.X.presheaf.stalk z) C.frame.X.functionField)).range :=
-    fun g => (mem_range_map_iff _ _).2 fun m => by
-      obtain ⟨h, -, h2⟩ := C.flow_stalkMap i z g m
-      exact ⟨_, h2.symm⟩
+    hA
   obtain ⟨U, hU, hzU, -⟩ :=
     exists_isAffineOpen_mem_and_subset (x := (C.ν ≫ C.ideal.subschemeι) z) (U := ⊤) trivial
   have hint : ∀ s : Γ(C.frame.X, (C.ν ≫ C.ideal.subschemeι) ⁻¹ᵁ U),
-      C.frame.flow i (algebraMap _ C.frame.X.functionField (C.frame.X.presheaf.germ _ z hzU s)) ∈
+      θ (algebraMap _ C.frame.X.functionField (C.frame.X.presheaf.germ _ z hzU s)) ∈
         (PowerSeries.map (algebraMap (C.frame.X.presheaf.stalk z) C.frame.X.functionField)).range :=
     fun s => by
-      refine flow_mem_range_map_of_isIntegral _ hA (isIntegralElem_germ _ hU hzU s) ?_
+      refine flow_mem_range_map_of_isIntegral _ hA' (isIntegralElem_germ _ hU hzU s) ?_
       obtain ⟨P, Q, hQ, hPQ⟩ := C.exists_mul_eq_algebraMap z
         (algebraMap _ C.frame.X.functionField (C.frame.X.presheaf.germ _ z hzU s))
       refine ⟨P, Q, fun h0 => hQ ?_, IsFractionRing.injective _ C.frame.X.functionField ?_⟩
@@ -229,23 +231,32 @@ theorem flow_mem_range_map (i : Fin C.frame.chainLength) (z : C.frame.X)
       · rw [map_mul]
         exact hPQ
   obtain ⟨e, t, ht, het⟩ := exists_germ_mul_eq _ hU hzU F
-  exact flow_mem_range_map_of_unit _ (C.frame.constantCoeff_flow i) ht het (hint e) (hint t)
+  exact flow_mem_range_map_of_unit _ hθ ht het (hint e) (hint t)
 
-/-- The flows of a closure frame are scaled integral of every level `N` (`flow_mem_range_map`). -/
-theorem isScaledIntegral_flow (i : Fin C.frame.chainLength) (N : ℕ) :
+/-- **The flows of a closure frame are integral**, for the unscaled flow clause (`FlowStalkMap`): the flow `i` of `Z` sends the image of `𝒪_{X,y}` to series over `𝒪_{Ỹ,z}`, so it sends every germ at `z` to a series of germs (`flow_mem_range_map_of_forall`). -/
+theorem flow_mem_range_map_of_flowStalkMap (hC : C.FlowStalkMap) (i : Fin C.frame.chainLength)
+    (z : C.frame.X) (F : C.frame.X.presheaf.stalk z) :
+    C.frame.flow i (algebraMap _ C.frame.X.functionField F) ∈
+      (PowerSeries.map (algebraMap (C.frame.X.presheaf.stalk z) C.frame.X.functionField)).range :=
+  C.flow_mem_range_map_of_forall _ (C.frame.constantCoeff_flow i) z (fun g => (mem_range_map_iff _ _).2 fun m => by
+    obtain ⟨h, -, h2⟩ := hC i z g m
+    exact ⟨_, h2.symm⟩) F
+
+/-- The flows of a closure frame with the unscaled flow clause are scaled integral of every level `N`. -/
+theorem isScaledIntegral_flow_of_flowStalkMap (hC : C.FlowStalkMap) (i : Fin C.frame.chainLength) (N : ℕ) :
     C.frame.IsScaledIntegral (C.frame.flow i) N :=
-  fun z _ _ F => mem_scaledSubring.1 (mem_scaledSubring_of_map (C.flow_mem_range_map i z F))
+  fun z _ _ F => mem_scaledSubring.1 (mem_scaledSubring_of_map (C.flow_mem_range_map_of_flowStalkMap hC i z F))
 
-/-- **The chain conditions on closure frames.** A closure frame `Z` of a frame `A` with the chain conditions has the chain conditions. The torus expansion exists for every link frame (PC.2). The flow `i` of `Z` is a coaction of the law `X + Y + c_Z X Y`, where `c_Z` is the image in `K(Ỹ)` of the germ of the constant `c` of the flow `θ_{i'}` of `A` at the image of the generic point of `Ỹ`. -/
-theorem chainConditions (hA : A.ChainConditions)
+/-- **The chain conditions on closure frames**, for the unscaled flow clause (`FlowStalkMap`). A closure frame `Z` of a frame `A` with the chain conditions has the chain conditions. The torus expansion exists for every link frame (PC.2). The flow `i` of `Z` is a coaction of the law `X + Y + c_Z X Y`, where `c_Z` is the image in `K(Ỹ)` of the germ of the constant `c` of the flow `θ_{i'}` of `A` at the image of the generic point of `Ỹ`. -/
+theorem chainConditions_of_flowStalkMap (hC : C.FlowStalkMap) (hA : A.ChainConditions)
     (hrad : ∀ i, ∃ N : ℕ, C.frame.radius i = Real.exp (-(N : ℝ))) :
     C.frame.ChainConditions := by
   refine ⟨C.frame.exists_isTorusExpansion, fun i => ?_, fun i => ?_⟩
   · obtain ⟨c, hc, hθ⟩ := hA.groupLaw (C.flowIndex i)
     obtain ⟨a, ha⟩ := hc ((C.ν ≫ C.ideal.subschemeι) (genericPoint C.frame.X))
-    exact ⟨_, C.isRegularRatAt_germMap hc a ha, C.isGroupLawCoaction_flow i hθ a ha⟩
+    exact ⟨_, C.isRegularRatAt_germMap hc a ha, C.isGroupLawCoaction_flow_of_flowStalkMap hC i hθ a ha⟩
   · obtain ⟨N, hN⟩ := hrad i
-    exact ⟨N, hN, C.isScaledIntegral_flow i N⟩
+    exact ⟨N, hN, C.isScaledIntegral_flow_of_flowStalkMap hC i N⟩
 
 end ClosureFrame
 
