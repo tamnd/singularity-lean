@@ -89,6 +89,15 @@ theorem FormalFlow.seriesCoeff_extendTuple_self {L : IntermediateField k Ω} {ι
     ofAmbient_of_mem (mem_adjoinTuple L a i)]
   split_ifs <;> rfl
 
+/-- A formal flow of a configuration that is the cast of a flow `F` fixes every element that `F`
+fixes. -/
+theorem Configuration.fix_of_eq_cast {Y : Configuration k κ} {L : IntermediateField k Ω}
+    (h : L = Y.field) {F : FormalFlow L} {l : Fin Y.m} (hα : Y.α l = F.cast h) {x : Ω}
+    (hx : F.toAlgHom (ofAmbient L x) = PowerSeries.C (ofAmbient L x)) :
+    (Y.α l).toAlgHom (ofAmbient Y.field x) = PowerSeries.C (ofAmbient Y.field x) := by
+  rw [hα]
+  exact FormalFlow.cast_fix h F hx
+
 /-- **An enrichment** of the configuration `X`, for the class `G`: a Gauss tuple `b` over `K(a)`
 with radii the radii of the formal flows, and three blocks of flows over `(K(b), a)`. The old block
 extends the flows of `X` and fixes `b`, the flow of `α_l` in the axis block is its axis family at
@@ -164,6 +173,12 @@ theorem α_toConfiguration (l : Fin X.m) :
       ((X.α l).extendTuple hind).cast (adjoinTuple_adjoinTuple_append X.K₀ X.T E.b) :=
   rfl
 
+/-- The formal flows of `X⁺`, as casts to the field of `X⁺` along `K(b) = K₀(T, b)`. -/
+theorem α_toConfiguration_eq_cast (l : Fin X.m) :
+    (E.toConfiguration hind).α l =
+      ((X.α l).extendTuple hind).cast (field_toConfiguration E hind).symm :=
+  rfl
+
 /-- On `K`, the formal flows of `X⁺` are those of `X`. -/
 theorem seriesCoeff_toConfiguration (l : Fin X.m) {f : Ω} (hf : f ∈ X.field) (e : ℕ) :
     seriesCoeff (E.toConfiguration hind).field ((E.toConfiguration hind).α l).toAlgHom e f =
@@ -175,14 +190,14 @@ theorem seriesCoeff_toConfiguration (l : Fin X.m) {f : Ω} (hf : f ∈ X.field) 
 theorem toConfiguration_fix (l i : Fin X.m) :
     ((E.toConfiguration hind).α l).toAlgHom (ofAmbient (E.toConfiguration hind).field (E.b i)) =
       PowerSeries.C (ofAmbient (E.toConfiguration hind).field (E.b i)) :=
-  FormalFlow.cast_fix (adjoinTuple_adjoinTuple_append X.K₀ X.T E.b) ((X.α l).extendTuple hind)
-    ((X.α l).extendTuple_fix hind i)
+  Configuration.fix_of_eq_cast (field_toConfiguration E hind).symm
+    (α_toConfiguration_eq_cast E hind l) ((X.α l).extendTuple_fix hind i)
 
 /-- The formal flows of `X⁺` have the radii of those of `X`. -/
 theorem radius_toConfiguration (hX : X.IsConfiguration G n) (l : Fin X.m) :
-    ((E.toConfiguration hind).α l).radius = (X.α l).radius := by
-  rw [α_toConfiguration, FormalFlow.radius_cast]
-  exact (X.α l).radius_extendTuple E.gaussK hX.radius_pos
+    ((E.toConfiguration hind).α l).radius = (X.α l).radius :=
+  (FormalFlow.radius_cast (adjoinTuple_adjoinTuple_append X.K₀ X.T E.b)
+    ((X.α l).extendTuple hind)).trans ((X.α l).radius_extendTuple E.gaussK hX.radius_pos)
 
 /-- A property of all three blocks of flows is a property of every flow of `X⁺`. -/
 theorem forall_g {P : (Ω ≃+* Ω) → Prop} (hold : ∀ t, P (E.gOld t))

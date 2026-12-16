@@ -122356,6 +122356,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). The extension of a formal flow to L(a) fixing a has the coefficients of the constant series a_i at each a_i. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.fix_of_eq_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A formal flow of a configuration that is the cast of a flow F fixes every element that F fixes. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Enrichment
       kind: structure
       status: proved
@@ -122376,6 +122380,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). The formal flows of the enriched configuration, unfolded. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.α_toConfiguration_eq_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flows of the enriched configuration, as casts to its field along K(b) = K₀(T, b). Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Enrichment.seriesCoeff_toConfiguration
       kind: theorem
       status: proved
