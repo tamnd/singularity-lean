@@ -22,6 +22,11 @@ On `R[ν]` this is a computation: `coeff_d ψ(Σ g_n ν^n) = ν_b^|d| Σ coeff_d
 * `Singularity.Hartogs.iSup_coeff_mul_eq`: `‖φ (f g)‖ = ‖φ f‖ ‖φ g‖` when the coefficients of `φ f` and `φ g` lie in a subring where `w` is a seminorm at most `1`.
 * `Singularity.Hartogs.valuation_sum_eq_iSup_coeff_rescaleFlow`: Proposition 7.15(d) on `R[ν]`.
 * `Singularity.Hartogs.valuation_eq_iSup_coeff_rescaleFlow`: Proposition 7.15(d) on `R′`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

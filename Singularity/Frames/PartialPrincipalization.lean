@@ -31,6 +31,11 @@ The next step localizes at the locus where `φ ≤ σ`. On a torus stable open s
 * `Singularity.le_or_le_of_sup_eq_span_singleton`: in a local ring, if the sum of two ideals is principal, one contains the other.
 * `LinkFrame.IsStableLogResolution.isPartialPrincipalization`: a stable log resolution of `φ + σ` is a partial principalization.
 * `LinkFrame.StableOpen.exists_basicOpen_stalkIdeal_le`: the locus where `φ ≤ σ` contains a basic open neighbourhood of a homogeneous section around each of its points.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology

@@ -26,6 +26,11 @@ The ball `qb`, its coordinates `x` and the set `mult` of its multiplicative coor
 ## An example
 
 With no new variables (`s = 0`), no directions and the empty ball (`σX` empty, so `qb` is the constant embedding), take `u = h₀ = 1` and `a = Σ_{v ∈ S} ⌈N_v⌉ + 2`. Then (W1) holds with `n₀ = c₀ = 0` (`h = π₀^a` divides a power of `p = κ(ϖ)` since `ϖ` is in the radical of the cube boundary, which lies in `(π₀)`), (W4) and (W5) range over the empty set, and the rest says that `v₁` is `η′` on `R0` and that `Cc` is a monomial chart of `v₁` over `R0` in which `κ(ϖ)` is a monomial dividing `∏ z_i` and whose ring the flows of the chain keep after scaling by `π₀` to their level. The scaling is needed: for `S = {v}`, `ρ_v = -1` and `π₀ = x` over the line `k[x]`, the unscaled translation `t ↦ t + X` keeps no monomial chart of `v₁`, while `x^m θ_m` keeps the chart `k[x, t/x]`. No clause involves the characteristic, so characteristic `2` is allowed.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

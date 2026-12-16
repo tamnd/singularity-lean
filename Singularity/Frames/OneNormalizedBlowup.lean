@@ -15,6 +15,11 @@ Step 5 applies this three times to the chain `W ⟶ Y₁ ⟶ Z₀ ⟶ X₁ ⟶ X
 
 * `Singularity.IsNormalizedBlowup.exists_comp_of_support_subset`: two normalized blowups over `F` compose to one (Step 2 of Proposition 12.1.4).
 * `Singularity.IsNormalizedBlowup.exists_oneNormalizedBlowup`: Step 5 of the proof of Theorem 12.3.1 on one component.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Scheme.IdealSheafData

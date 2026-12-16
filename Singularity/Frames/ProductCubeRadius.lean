@@ -24,6 +24,11 @@ For `Ξ₁`: `L` is a factor of `W`, so `L 𝒪_{x'} = (a)` with `a ≠ 0`. At `
 ## Example
 
 In the joint model of `Singularity.Frames.ProductCubeGood` (`A = (𝔸¹_x, (x))`, `S = {b}`, `U = {a₁, a₂}`, `r_{γ,b} = -1/2`, `ρ' = (-1/2, -1/4)`, `cp γ b = a₁`, `ℓ γ l = a₂`, `F = {(γ, l)}`, `D = 1`), take `r' = -1/2`. Then `log |v|_ζ = -1/4 + (-1/2 + 1/2) = -1/4 ≤ 0`, `l₀ = l` and `v = µ u₂ / u₁ ∈ 𝒪_{x'}`. Here `Ξ₁ = J_0 = K_0 = (x)` and `n = 0`, so `Ξ₁ 𝒪_{x'} = L 𝒪_{x'} = (x)`. The visible `l₁ = l` has `D c_l = e^(-1/4) ≤ 1`, and `ρ'(cp γ b) = -1/2 = r_{γ,b}`. For `D = 1` the cover forces `Q = {r_γ}`: at `r' = -1` the radius `|v|_ζ = e^(-3/4)` is not `c_l = e^(-1/4)`. Every hypothesis is met, and no conclusion is vacuous.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

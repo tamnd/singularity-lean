@@ -26,6 +26,11 @@ The open subscheme `U` is a variety, integral since it is a nonempty open set of
 
 * `LinkFrame.chainConditions_restrictOpen`: `A|W` has the chain conditions if `A` has them.
 * `LinkFrame.n_restrictOpen`, `LinkFrame.j_restrictOpen`: `n(A|W) = n(A)` and `j(A|W) = j(A)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

@@ -19,6 +19,11 @@ The remaining point is the monomial clause of Theorem 12.3.1: the inverse image 
 * `Singularity.OneBlowup.isMonomialIn_top`: the unit ideal is a monomial along an snc divisor.
 * `Singularity.OneBlowup.pullbackIdealAt_top`: the inverse image of the unit ideal is the unit ideal.
 * `Singularity.OneBlowup.strongResolution_of_hasGlobalR_top`: Theorem 12.3.1 for the unit ideal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

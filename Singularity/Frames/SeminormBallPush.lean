@@ -28,6 +28,11 @@ Take `k = F_p`, `X = A^2 = Spec k[x, y]` with boundary `V(x)`, and `w` centred a
 * `LinkFrame.exists_ballPush_algHom_of_seminorm`: the push at a point of the link.
 * `LinkFrame.CubeFrame.DirectionData.seminorm_ϖ_pos`, `seminorm_pos_of_dvd_pow`: positivity at `η₁`.
 * `LinkFrame.CubeFrame.DirectionData.pushHeight`, `isDirectionConclusion_of_seminorm`: the direction conclusion by one push at the height of a germ dividing a power of `ϖ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry Cardinal IsLocalRing

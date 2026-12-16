@@ -24,6 +24,11 @@ Step 6 is Proposition 12.2.6 (`strongResolution_of_resolution_X1`). Step 7 is Le
 * `Singularity.OneBlowup.exists_eq_unit_mul_prod_pow_of_radical_eq`: Proposition 1.2.10, an invertible ideal with snc support is a unit times a monomial with positive exponents.
 * `Singularity.OneBlowup.stalkIdeal_le_radical_of_support_subset`: if `V(𝒥) ⊆ V(I)`, then `I ⊆ √𝒥` at every stalk.
 * `Singularity.OneBlowup.strongResolution_of_hasGlobalR`: Theorem 12.3.1 from the output of Steps 1 to 5.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

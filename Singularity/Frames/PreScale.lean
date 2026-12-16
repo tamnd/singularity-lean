@@ -28,6 +28,11 @@ The law: since `θ_i(T_i) = T_i`, the coefficient of `S^a U^b` in the iterate of
 * `LinkFrame.PreScaleChart.isGroupLawCoaction_flow`: the law of a pre-scaled flow.
 * `LinkFrame.chainConditions_preScale`: `A^T` has the chain conditions if `A` has them.
 * `LinkFrame.IsStable.preScale`: a stable ideal of `A` restricts to a stable ideal of `A^T`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

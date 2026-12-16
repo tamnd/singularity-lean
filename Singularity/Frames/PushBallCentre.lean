@@ -19,6 +19,11 @@ This file is part of item PC.7 of Statement P on issue #1432 (step B0b of the gl
 ## Main results
 
 * `Singularity.LinkFrame.CubeFrame.exists_pushBallCentre`: the centre `R′`, with `t₀ / π₀^a ∈ R′`, `t_v | π₀^(N_v)`, the clearing of the ball `qb` by `π₀^(a - 1)`, and `qb` rescaled by `t₀` keeping `R′`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory MvPowerSeries NNReal Pointwise Singularity.Hartogs

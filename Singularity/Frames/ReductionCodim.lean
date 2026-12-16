@@ -18,6 +18,11 @@ This file proves Theorem 11.2.4 for the frames of the class of the restated Stat
 ## The proof
 
 The induction runs over the pairs `(A, m)` of a frame of the class with `n(A) ≤ n` and a bound `m` such that `A` has codimension at most `m` at every point of its link, ordered lexicographically by `(n(A), m, j(A))`. Every frame of the class has such a bound, by the statement. At `(A, m)` the induction hypothesis is `CodimSmallerR`: a frame `B` with `n(B) < n(A)` comes before `(A, m)` with any of its bounds, a frame with `n(B) = n(A)` and codimension at most `m - 1` comes before it with the bound `m - 1`, and a frame with `n(B) = n(A)`, `j(B) < j(A)` and codimension at most `m` comes before it with the bound `m`. The restated Statement P then gives a patching system with P1, P2 and P4 to P8, P3 is Proposition 11.3.3, and Proposition 11.3.6 gives global property (R).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

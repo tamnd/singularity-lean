@@ -30,6 +30,11 @@ The seminorm of `w` is an absolute value on `κ(ξ_w)`, the fraction field of th
 * `Singularity.BethPoint.isValuative_of_kernelPoint_eq_genericPoint`: a point of an integral scheme whose kernel point is the generic point is valuative.
 * `Singularity.BethPoint.LiesOver.rpowPos`: `w'^s` lies over `w^s` when `w'` lies over `w`.
 * `Singularity.LinkFrame.ClosureFrame.exists_isValuative_liesOver`: the valuative point of `L(Z)` over a power of `w`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology

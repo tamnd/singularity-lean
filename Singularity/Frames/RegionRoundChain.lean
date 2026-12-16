@@ -22,6 +22,11 @@ The witness map from the cube frame to `C♭` (`roundCubeWitnessMap`) keeps the 
 ## Example
 
 Take for `A` the plane over `F_p` with coordinates `x, y`, torus rank `1` and an empty chain, and `S = {u, v, T}`. The chain of `C♭` is the three translations. The translation of `t_u` sends `t_u` to `t_u + X` and fixes `t_v`, `T`, `x` and `y`. With `eA` the first coordinate and `eS` the next three, `x` has weight `e_0`, and `t_u`, `t_v`, `T` have weights `e_1`, `e_2`, `e_3`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

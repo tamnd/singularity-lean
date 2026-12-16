@@ -23,6 +23,11 @@ Statement P (issue #1432), item PC.7f, step (D4). Let `z` be a local ring of the
 * `preservesRing_of_isPushCarried`: (D4) at the centre `z`.
 
 Both inputs allow characteristic `2`: for `k = F₂`, `K = k(x, y)` and `θ(y) = y + x X`, `θ(x) = x`, the map fixes `F₂`, and in the chart `(x; y)` the factor `x` of `x^2 = x · x` is a monomial.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

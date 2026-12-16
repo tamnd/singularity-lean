@@ -25,6 +25,11 @@ Take `k = F_p`, `X = A^2 = Spec k[x, y]` with boundary `V(x)`, and `w` centred a
 
 * `LinkFrame.exists_algHom_absVal_eq_seminorm`: a point of the link as a `k`-algebra map `π : 𝒪_{X,z} → Ω` with `|π f| = |f|_w`.
 * `LinkFrame.exists_algHom_range_absVal_eq_seminorm`: the same on the image of an injective `ι : 𝒪_{X,z} → Ω`, in the form of the base of the push.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry Cardinal IsLocalRing

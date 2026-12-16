@@ -23,6 +23,11 @@ For `S = ∅` the boundary `π ∏ t_v` is `π`, the number `c(z)` is `0`, so th
 * `LinkFrame.restricts_selfCube`: the projection of a cube frame is a map of cube frames to `A`.
 * `LinkFrame.cubeBoundary_selfCube`, `LinkFrame.rescale_selfCube`, `LinkFrame.cubeLink_selfCube`: the boundary is `π`, `ẑ = z`, and the cube is the link.
 * `LinkFrame.controlsAt_selfCube_iff`: control on the cube frame `A` is control for `(X, π)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

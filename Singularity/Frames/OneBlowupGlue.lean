@@ -30,6 +30,11 @@ The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `
 * `Singularity.GlobalRTrivialInDim.hasGlobalRTrivialFrames`: global property (R) of the trivial frames in dimension at most `n` gives the hypothesis of Theorem 12.3.1 for every pair of dimension at most `n`.
 * `Singularity.HasGlobalRTrivialFrames.oneBlowupMonomial`: Theorem 12.3.1 for one pair, with the hypothesis of the book and part (3) on every component.
 * `Singularity.GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP`: Theorem 12.3.1 over an F-finite field `k` of characteristic `p` in dimension at most `n`, with no hypotheses beyond global property (R).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Topology TopologicalSpace

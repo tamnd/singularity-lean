@@ -20,6 +20,11 @@ The seminorm of a point `w` of `X^beth` lives on the local ring at its centre. S
 * `LinkFrame.CubeFrame.IsGaussGraded.seminorm_sum_eq_sup`: at a graded point the norm of a sum of germs `Σ_n a_n t^n` is the largest of the norms `|a_n| |t|^n`.
 * `LinkFrame.CubeFrame.IsGaussGraded.fieldNorm_sum_eq`: the same read on `K′` (the `hwG` of G15).
 * `LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_sum_finsupp`: the value of the Gauss extension `γ(w, ρ)` with exponents in `S →₀ ℕ` (the `hvG` of G15).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

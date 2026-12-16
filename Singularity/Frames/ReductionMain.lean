@@ -23,6 +23,11 @@ The results of Kato that Theorem 12.3.1 uses, Theorem 12.1.3, A.3.2 and Proposit
 * `oneBlowup_of_statements`: Corollary 8.5.2, Statements `M_n(k)`, `F_n(k)` and `C_n(k)` give `OB_n(k)`.
 * `exists_isStrongResolution_of_statements`: Corollary 8.5.2, Statements `M_n(k)`, `F_n(k)` and `C_n(k)` give, for every variety over `k` of dimension at most `n`, a closed nowhere dense singular locus and a strong resolution by one blowup along an ideal with the singular locus as support.
 * `linkPatchingInDim_of_statements`: the field `linkPatching` of `PatchedKernelsInDim` from Corollary 8.5.2.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

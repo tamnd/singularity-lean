@@ -26,6 +26,11 @@ This file proves Proposition 11.2.3(3), Theorem 11.2.4 from Statement P and the 
 ## The proof of Theorem 11.2.4
 
 The induction runs over the frames `A` with `n(A) ≤ n`. Statement P gives a patching system `G` of `A` with clauses (b) to (g); clause (a) is its field `vis_res`. P1 and P2 are clauses (b) and (c), and P3 is Proposition 11.3.3. At a valuative point of `L(A)`, property (R) gives P4 and P8 (Proposition 11.4.1); at the other points clause (d) gives them, since the frames of `B_cl(A)` have smaller `μ` and effective dimension at most `n`. Clause (f) gives P5 and P7 when `m(A) = 0`, and clause (e) when `m(A) ≥ 1`. Clause (g) gives P6. Then Proposition 11.3.6, which uses the abstract patching theorem (Theorem 10.2.1), gives global property (R) for `A`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

@@ -14,6 +14,11 @@ This file is part of item PC.9 of Statement P on issue #1432. On the cube region
 ## The proof
 
 Being a boundary monomial depends only on the image in the function field, and the germ of the section `t_v` at any point has image `regionCoord v`, so the first claim is `Singularity.LinkFrame.CubeFrame.isBoundaryMonomialAt_coord_regionFrame`. The pullbacks are `Singularity.LinkFrame.WitnessMap.isBoundaryMonomialAt` for the witness maps of a blowup frame and of a restriction.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

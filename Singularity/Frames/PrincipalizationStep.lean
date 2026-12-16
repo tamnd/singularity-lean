@@ -22,6 +22,11 @@ Appendix A.3.2, used to construct the step, is proved in characteristic `p` (`ka
 
 * `Singularity.IsLogRefinement.isLogRegular`: a normalized blowup along a log refinement of `I` is log regular along the support of `π` when the normalized blowup along `I` is.
 * `Singularity.IsBoundaryPair.exists_step_principalization`: Lemma 12.3.2 in the form of the book.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

@@ -31,6 +31,11 @@ set, a blowup and an open set. The two balls agree on the constant terms and on 
 so they are equal (`IsRingPBasis.ringHom_powerSeries_ext`). For the boundary, coefficient `m` of
 the ball along `ι x_j` at the image of `a` is `T^m` times the image of coefficient `m` of the ball
 along `x_j` at `a`, and `T` is regular at every point of `C♭`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

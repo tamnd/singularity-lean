@@ -24,6 +24,11 @@ Let `g_1, ..., g_N` be elements of `𝒪_{X,z}` with `v(g_i) > 0` whose logarith
 
 * `Singularity.algebraicIndependent_of_linearIndependent_log`: elements whose log seminorms are independent over `ℚ` are algebraically independent.
 * `Singularity.LinkFrame.FrameSystem.rationalRank`: P3 for the patching system of a frame with the bound `trdeg_k K` (Proposition 11.3.3). The bound `max(1, n(A) + j(A))` of the book is `FrameSystem.rationalRank_le_max` in `Singularity.Frames.GradedPair`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Cardinal

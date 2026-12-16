@@ -21,6 +21,11 @@ This file holds the assembly of step (G20) of item PC.7 of the plan for Statemen
 ## The choices
 
 The steps before the assembly (the datum, the witness and Statement `C♭`-tight at the pushed point, and the descent along the push) are named hypotheses. Case (b) and Statement `C♭`-tight are hypotheses of those steps and not of the assembly. The hand-off `V` from the radii to the descent (the visibility of the translations in `F` at the pushed point) is a parameter, so its shape is not fixed here. The step `PushDescentStep` is false for a hand-off that is too weak, so it is only ever a hypothesis for a given `V`. The point enters only through `0 < h ≤ 1`, the value of the denominator at `η₁`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

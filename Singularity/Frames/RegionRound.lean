@@ -28,6 +28,11 @@ Each layer (the blowup and the open set of the cube region, then `f` and `V`) ha
 ## Example
 
 Take for `A` the plane over `F_p` with coordinates `x, y`, boundary `(x)` and an empty chain, and `S = {u, v, T}`. Then `C♭` lies over the cube `A × 𝔸³`, the three coordinates `t_u`, `t_v`, `T` are boundary monomials at every point of `C♭`, and `trdeg_k K(C♭) = 2 + 3 = 5`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

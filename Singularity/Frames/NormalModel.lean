@@ -25,6 +25,11 @@ The normalization exists by the theorem of E. Noether (`exists_isNormalization_o
 * `Singularity.IsNormalizedBlowup.normalVariety`: a normalized blowup of an integral normal variety along a nowhere dense centre is an integral normal variety of no larger dimension.
 * `Singularity.exists_normalization_model`: the normalization of an integral variety with a boundary.
 * `Singularity.exists_normalizedBlowup_model`: the normalized blowup along the boundary, with an invertible inverse image of the boundary.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology
