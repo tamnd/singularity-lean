@@ -53,6 +53,11 @@ This file proves the existence of the blowup of a locally Noetherian scheme
 (`Singularity.exists_isUniversalBlowup`). For an arbitrary scheme and an ideal sheaf of finite type,
 `Singularity.Scheme.UniversalBlowupGlue` glues the blowups over the affine open sets
 (`Singularity.exists_isUniversalBlowup_of_isFiniteTypeIdeal`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

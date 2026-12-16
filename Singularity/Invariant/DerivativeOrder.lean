@@ -26,6 +26,11 @@ The proof is the proof of the handbook. A partial derivative lowers the order by
 * `Singularity.idealOrd_derivIdeal`, `Singularity.idealOrd_derivIdeal_iterate`: Lemma 2.1.4 in characteristic `0`.
 * `Singularity.le_idealOrd_iff_one_le_idealOrd_derivIdeal_iterate`: Corollary 2.1.5 (1) at the origin. The origin has order at least `m` for `I` if and only if it is in the zero set of `D^(m-1)(I)`.
 * `Singularity.exists_mem_derivIdeal_iterate_ord_eq_one`: if `ord I = m ≥ 1` in characteristic `0`, then `D^(m-1)(I)` has an element of order `1`. This is the algebraic part of the existence of a hypersurface of maximal contact (Volume 2, Lemma 2.3.2).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial Finsupp

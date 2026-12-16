@@ -17,6 +17,11 @@ import Singularity.Statements.Embedded
 * `Singularity.ideal_le_of_map_germ_le`: an ideal of the sections on an affine open is determined by its germs.
 * `Singularity.le_of_stalkIdeal_le`: an ideal sheaf lies in another if it does at every stalk.
 * `Singularity.isRadical_stalkIdeal_vanishingIdeal`: the stalk of the vanishing ideal of a closed set is a radical ideal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

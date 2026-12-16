@@ -64,6 +64,11 @@ For Lemma A6.2, let `z ^ q = b` and `v(b) = v(y ^ q)`. Then `u = b / y ^ q` is a
 
 * The handbook, Volume 9, Chapter 4, Section 4.5, Lemma 4.5.16 and Proposition 4.5.14, steps (b) and (c).
 * The proof of Target T1, stage A6, Lemmas A6.1, A6.2 and A6.3, and problem P6 of the audit.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IntermediateField Module

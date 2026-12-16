@@ -34,6 +34,11 @@ transcendence degree in towers, since `A` is algebraic over `k[X_1, ..., X_s]`.
 * `Singularity.ringKrullDim_localization_away_eq`: for a nonzero `f ∈ A`, `dim A_f = dim A`.
 * `Singularity.krullDim_isOpen_eq`: each nonempty open subset of `Spec A` has the dimension of `A`.
 * `Singularity.ringKrullDim_eq_toENat_trdeg_fractionRing`: `dim A` is the transcendence degree of the function field `Frac A` over `k`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

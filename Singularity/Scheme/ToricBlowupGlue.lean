@@ -17,6 +17,11 @@ Step 3 of the proof of Proposition 6.4.6(2) of Volume 10 of the handbook. Let `k
 The blowup is covered by the charts `D₊(χ^{a_j} t) = Spec S_(χ^{a_j} t)`, where `S` is the Rees algebra. By Step 2, `S_(χ^{a_j} t) ≅ R[I/χ^{a_j}] ≅ k[S_{τ_j}]` (`Singularity.Toric.blowupChartEquiv`). All these rings embed into the Laurent ring `k[M]`: the map `S → k[M]` that sends `b t^n` to `b` (`Singularity.Toric.reesLaurent`) sends `χ^{a_j} t` to a unit, so it extends to `S_(f) → k[M]` for each `f` that goes to a unit (`Singularity.Toric.awayReesLaurent`). These maps are compatible with the maps `S_(f) → S_(f g)` (`Singularity.Toric.awayReesLaurent_awayMap`).
 
 On the overlap, `S_(χ^{a_i} t χ^{a_j} t)` is the localization of `S_(χ^{a_i} t)` at `χ^{a_j}/χ^{a_i}`, and `k[S_{τ_i ∩ τ_j}]` is the localization of `k[S_{τ_i}]` at `χ^{a_j - a_i}`, since `τ_i ∩ τ_j` is the face of `τ_i` cut out by `a_j - a_i`. The isomorphism of Step 2 matches the two elements, so it extends to an isomorphism `S_(χ^{a_i} t χ^{a_j} t) ≅ k[S_{τ_i ∩ τ_j}]` (`Singularity.Toric.blowupOverlapEquiv`). Comparing in `k[M]`, it is also compatible with the chart of `τ_j`. So the maps `D₊(χ^{a_j} t) ≅ U_{τ_j} → X_{Σ_I}` glue to a morphism from the blowup to `X_{Σ_I}`. Conversely, a cone `ρ` of `Σ_I` is a face of some `τ_c`, and the maps `U_ρ → U_{τ_c} ≅ D₊(χ^{a_c} t)` into the blowup do not depend on the choice of `c` and are compatible with the faces, so they give a morphism from the colimit `X_{Σ_I}` to the blowup. The two morphisms are inverse on the charts.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

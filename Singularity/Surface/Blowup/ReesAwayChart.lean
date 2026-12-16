@@ -39,6 +39,11 @@ We do not construct `Proj S` or the blowup as a scheme. So we do not prove that 
 
 * [Har77] R. Hartshorne, Algebraic Geometry, Graduate Texts in Mathematics 52, Springer, 1977, II.7.
 * [dJ96] A. J. de Jong, Smoothness, semi-stability and alterations, Publications Mathématiques de l'IHÉS 83 (1996), 4.26.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Algebra

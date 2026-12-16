@@ -23,6 +23,11 @@ The stalk of an ideal sheaf, and of its inverse image, at a generization is the 
 * `Singularity.pullbackIdealAt_eq_map_stalkSpecializes`: the inverse image of an ideal sheaf at a generization is the image under the specialization map.
 * `Singularity.isInvertibleInverseImage_of_principal`: a principal inverse image is invertible when the local rings are domains and every point has a generization off the inverse image of the support.
 * `Singularity.PreservesGenericPoints.isInvertibleInverseImage_of_comp`: Proposition 6.2.5(2), the converse direction.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology TopologicalSpace

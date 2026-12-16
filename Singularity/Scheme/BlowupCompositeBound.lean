@@ -29,6 +29,11 @@ Step 3 (`Singularity.BlowupChartData.exists_le_comap_compositeIdeal`). The book 
 * `Singularity.BlowupChartData`: the charts of `p` over an affine open set.
 * `Singularity.BlowupChartData.exists_mem_compositeIdeal`: Step 2 of the proof of Proposition 6.1.7.
 * `Singularity.BlowupChartData.exists_le_comap_compositeIdeal`: Step 3, Proposition 6.1.7(1) over one affine open set.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Scheme.IdealSheafData

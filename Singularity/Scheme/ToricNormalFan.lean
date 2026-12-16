@@ -39,6 +39,11 @@ in the `τ_j` for which `a_j(u)` is smallest, so the support of `Σ_I` is `σ`.
   `Σ_I`.
 * `Singularity.Toric.isFan_normalFan`: `Σ_I` is a fan.
 * `Singularity.Toric.subdivides_normalFan`: for `q ≥ 1`, `Σ_I` subdivides the faces of `σ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open scoped Matrix

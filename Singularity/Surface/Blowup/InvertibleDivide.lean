@@ -30,6 +30,11 @@ the blowup of `X₁` along `K'` (`Singularity.IsBlowup.exists_iso_comp_of_comap_
 * `Singularity.exists_eq_pow_mul_of_charts`: the ideal sheaf `K'` with `K = L^d K'`.
 * `Singularity.comap_eq_specIdealSheaf_of_eq_pow_mul`: on an affine chart where `L = (t)` and
   `K = (t)^d I`, `K' = I`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Scheme.IdealSheafData Singularity.Algebra

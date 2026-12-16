@@ -31,6 +31,11 @@ The case `i ∈ S.erase c` cancels a factor `y_c` and assumes `R` is a domain. T
 hold over any commutative ring. The membership `∂_i f ∈ I_Z^(m-1)` holds for any ideal.
 The file treats the algebraic chart of affine space. Local coordinates on a smooth variety
 (the étale reduction of Lemma 2.2.2) are not formalized.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

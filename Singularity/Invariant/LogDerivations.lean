@@ -84,6 +84,11 @@ Lemma 4.4.18, part 1, in this model.
   `Singularity.Invariant.LogJacobianCenter` (`map_centerChart_logJacobianCenter_le`,
   `span_mul_logJacobian_centerChart_le`), and `logJacobianCenter_le` gives
   `J_{D,Z}(f) ⊆ J_D(f)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

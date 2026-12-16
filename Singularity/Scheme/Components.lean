@@ -10,6 +10,11 @@ import Mathlib.AlgebraicGeometry.IdealSheaf.IrreducibleComponent
 # The irreducible components of a reduced scheme
 
 Let `X` be a reduced Noetherian scheme. This file proves the facts about the irreducible components of `X` that the reduction to integral varieties uses.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

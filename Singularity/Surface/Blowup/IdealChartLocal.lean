@@ -51,6 +51,11 @@ be a morphism such that the inverse image of `I` is invertible, in the sense of
 The file does not glue the maps on the open sets `Spec B_s`. So it does not prove the universal
 property of the blowup on schemes, and it does not prove `Singularity.IsBlowup` for
 `Singularity.blowupSchemeToSpec`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

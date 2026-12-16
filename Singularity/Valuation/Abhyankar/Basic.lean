@@ -39,6 +39,11 @@ The relative value group is the image of the value group of `vL` in the quotient
 * [Abh56] S. Abhyankar, On the valuations centered in a local domain.
 * [ZS2] O. Zariski and P. Samuel, Commutative Algebra II, Chapter VI, Section 10.
 * [Kuh-book] F.-V. Kuhlmann, Valuation Theory.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u
