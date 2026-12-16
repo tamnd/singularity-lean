@@ -133696,3 +133696,15 @@ status:
       kind: theorem
       status: proved
       note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/AwayOfField.lean). A ring map on R[1/a] that agrees with psi on R is the extension of psi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isGaussTuple_cons_div
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U2c: the push on K(u), Singularity/Charts/Proof/PushQ.lean). If (u, s) is a Gauss tuple of radii (r, 1, ..., 1) over F with r > 0, then (u, s/u) is a Gauss tuple of radii (r, 1/r, ..., 1/r), since u^N P(u, s/u) is a polynomial in (u, s) with the same coefficients at shifted exponents. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_ringHom_adjoinTuple_of_injective
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U2c: the push on K(u), Singularity/Charts/Proof/PushQ.lean). An embedding sigma of F and a tuple b with P -> P^sigma(b) injective give an embedding of F(a) that extends sigma and sends a to b, for a algebraically independent over F, through the fraction field of the polynomial ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.exists_pushQ
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U2c: the push on K(u), Singularity/Charts/Proof/PushQ.lean). For (u, s) Gauss of radii (r, 1, ..., 1) over K with 0 < r and 1 < rho r, the push of K at tau = s/u extends to a k-embedding of K(u) that fixes u, since the push sends K into the closure of K(tau) and u is Gauss over that closure. Axioms: propext, Classical.choice, Quot.sound.'
