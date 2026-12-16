@@ -43,6 +43,11 @@ terms by `|S_N|`.
   at a generic pair is almost additive.
 * `Singularity.Arc.hasSeparatingFlow_of_arc`: a convergent, non-null arc with the group law at a
   generic pair and coefficients near `η(K)` gives a separating flow of `(K, v)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries NNReal Filter Topology

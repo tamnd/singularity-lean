@@ -35,6 +35,11 @@ product of the partial sums differs from the partial sum of the product by terms
 on `K'`. Elements of the open unit ball: both `x` and all `D_m` keep them small. Every `y` of the
 closed unit ball is congruent to a finite sum `∑ c_u a^u` with `c_u ∈ K'` and `|c_u| ≤ 1`, which
 lies in the subsemiring.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries NNReal

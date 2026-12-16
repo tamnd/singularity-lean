@@ -26,6 +26,11 @@ renaming along `finSumFinEquiv` (`Action/Rename.lean`), and the big extension us
 * `Singularity.Arc.GenericFrameSetting.ofTangentSetting`: the generic frame setting of `S` given
   by a tangent setting, with its Taylor map and base series
   (`ofTangentSetting_taylor`, `ofTangentSetting_base`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

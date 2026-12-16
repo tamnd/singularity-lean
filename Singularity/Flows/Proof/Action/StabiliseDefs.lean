@@ -22,6 +22,11 @@ Step 2. The proof of Theorem 5.3.7 for the model `κ((t^ℝ))` (`Singularity.Cha
 
 * `Singularity.Arc.ExistsLimitIsometry k p`: the limit of isometries along an ultrafilter.
 * `Singularity.Arc.AxSenTateInLargeField k p`: Theorem 5.3.7 in a large field.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal Filter Topology

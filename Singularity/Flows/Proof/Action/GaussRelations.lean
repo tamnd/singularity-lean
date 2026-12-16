@@ -42,6 +42,11 @@ orthonormality of `G`, every `Ψ_s` has sup norm below `1`, so `∑_β Q̄_β T�
 Step 3. The kernel of `c̄` extends by scalars along `T₁`
 (`Singularity.Wound.mem_spanMap_coeffKernel`, in `Frame/CoeffKernel.lean`), so `Q̄` lies in the
 span of the image of the kernel, which by step 1 consists of reduced relations.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

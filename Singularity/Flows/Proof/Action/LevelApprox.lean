@@ -22,6 +22,11 @@ Let `a` be the exponent of the model, so that `g^(p^a) ∈ M` for every `g ∈ K
 * `Singularity.Model.LevelData.map_mem_KKj`: `η(h)` lies in `KKj` for `h` in the subfield of the model.
 * `Singularity.Model.LevelData.Φ_eq_tayj`: the series of the model is the Taylor series in `KKj`, `Φ(h) = tayj(η(h))`.
 * `Singularity.Model.LevelData.happrox_of_hasTensorNorm`: the approximation condition of `Singularity.Arc.CurveSetting.ofLevel` from the tensor norm condition for `η(M)` inside `KKj`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

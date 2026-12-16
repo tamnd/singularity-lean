@@ -46,6 +46,11 @@ of `exists_gaussResidue` and pulled back to constant terms, gives `Γ_m^{h̄} Θ
 `r` the residue of `h(λ) / λ`. Hence `x̄'(y) = Γ(r h̄(t̄)) ȳ = Γ(s̄) ȳ` with `s = h(λ t) / λ`, which
 is the flow value `s` on the flag vectors. These generate the ring, so the flow has the value
 `s` at `x'`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

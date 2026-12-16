@@ -31,6 +31,11 @@ products. It holds on `K'` and on the generators, so on a partial sum `z` of a p
   same action are uniformly close.
 * `Singularity.Arc.CurveSetting.liftNotUniformlySmall_congr`: being not uniformly small on
   `η(K)` does not depend on the restricted series lift of the action of a curve setting.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries NNReal

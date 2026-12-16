@@ -29,6 +29,11 @@ Let `f` and `z` be given by the reduction step
   all `|c_I| < 1`, then `|c_J|^p ≤ |∑_I z^I c_I^p|` for all `c_I ∈ B`
   (`Singularity.Arc.pow_le_valuation_pComb`). This hypothesis holds in `B` because it holds in `A`
   and `A[1/f]` is dense in `B`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Finset

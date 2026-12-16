@@ -43,6 +43,11 @@ is the linear substitution of `Θ̄` in the image of `Ḡ` under `T₂`, in the 
 reduction ideal along `T₁`. Over the field `E` this carries the members of degree at most `N` of
 the reduction ideal (`Singularity.Wound.carries_inter_totalDegree_le`), and these are the reduced
 relations.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

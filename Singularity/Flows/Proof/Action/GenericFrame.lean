@@ -77,6 +77,11 @@ the curve of a curve setting `S`, and the steps that remain open as named propos
 * `Singularity.Arc.GenericFrameSetting.residueTransitionAt_withLift`,
   `Singularity.Arc.GenericFrameSetting.existsTransport_withLift`: the residue transition and the
   transports are unchanged by the rebuild.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal

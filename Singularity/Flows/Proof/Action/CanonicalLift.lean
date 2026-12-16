@@ -27,6 +27,11 @@ pivot ratio `A_{ll} / A_{aa}` of the matrix of the frame is a nonzero element of
 * `Singularity.Hull.OrthonormalFlagFrame.diag_div_diag_mem`,
   `Singularity.Hull.OrthonormalFlagFrame.diag_div_diag_ne_zero`: the ratio of two diagonal
   entries of the matrix of the frame is a nonzero element of `P₀`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

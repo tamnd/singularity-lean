@@ -24,6 +24,11 @@ argument uses only the clauses of a restricted series lift and the clause `ne` o
 
 * `Singularity.Arc.CurveSetting.liftNotUniformlySmall_of_smallLiftsAreSmallOnBall`: under the
   hypothesis, every restricted series lift of `D` is not uniformly small on `η(K)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries NNReal

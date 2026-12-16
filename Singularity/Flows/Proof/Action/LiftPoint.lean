@@ -54,6 +54,11 @@ a curve setting is non-null. All statements are written with a real valuation `w
   the point of the lift at `t`.
 * `Singularity.Arc.CurveSetting.isNonNullArc_arc_of_not_uniform`: the arc of a lift that is not
   uniformly small on `η(K)` (`Singularity.Arc.CurveSetting.LiftNotUniformlySmall`) is non-null.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries NNReal Cardinal Filter Topology
