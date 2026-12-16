@@ -10,6 +10,7 @@ import Singularity.Flows.Proof.Polydisc.IntegralInjective
 import Singularity.Flows.Proof.Polydisc.IntegralInverse
 import Singularity.Flows.Proof.Polydisc.Inverse
 import Singularity.Flows.Proof.Polydisc.LineInverse
+import Singularity.Flows.Proof.Polydisc.NormEval
 import Singularity.Flows.Proof.Polydisc.NormSeries
 import Singularity.Flows.Proof.Polydisc.Reduction
 import Singularity.Flows.Proof.Polydisc.RescaleUnique
@@ -56,4 +57,7 @@ every displacement below `1`, is a `p`-group, by `Polydisc/ContractionOrder.lean
 Over an ultrametric normed field, the sup norm `sup_t ‖a_t‖`, the weighted sup norm
 `sup_t ‖a_t‖ r^|t|` and the rings of bounded and of restricted series, as the cases of the Gauss norm
 with the norm of the field and constant radii, are in `Polydisc/NormSeries.lean`.
+Over an ultrametric normed field, valued sums for the norm valuation are sums, so the values and
+compositions of the level files are `tsum`s, and bounded series are evaluated on the open unit
+polydisc, in `Polydisc/NormEval.lean`.
 -/

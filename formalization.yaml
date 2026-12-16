@@ -752,6 +752,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. For an algebraically closed ultrametric normed field of characteristic p and 0 < r <= 1, the bounded series in n variables map to an ultrametric normed field with norm equal to the weighted sup norm, and the images of a_s + X_s with norm of a_s at most one form an almost orthonormal p-basis with constant r^(-n p). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasValuedSum_valuation_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. For the norm valuation of an ultrametric normed field, a valued sum of a family (finite partial sums tending to y for the valuation) is a sum in the topology of the norm, so valuedSum is tsum and the coefficients of compositions are tsums. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.finite_setOf_valueAt_eq_zero
       kind: theorem
       status: proved
