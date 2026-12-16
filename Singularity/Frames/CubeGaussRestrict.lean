@@ -22,6 +22,11 @@ A point of the link of `X_S` over `w` that is graded in the monomials `t^n` is d
 * `LinkFrame.CubeFrame.eq_of_isGaussGraded`: graded points over `w` with the same `|t_v|` are equal.
 * `LinkFrame.CubeFrame.Restricts.restrictLink_gaussExtOf`: the restriction of `γ(w, ρ')` is `γ(w, ρ)`.
 * `LinkFrame.CubeFrame.relabel_gaussExtOf`: the Gauss extension of a relabelled cube frame.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

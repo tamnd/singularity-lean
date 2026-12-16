@@ -24,6 +24,11 @@ On `K` the valuation `|·|_ζ ∘ ι` is `|·|_w`, since `ζ` lies over `w`, and
 * `LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_ι`: `|ι g|_ζ = |g|_w`.
 * `LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_monomial`: `|ι(g) t^n|_ζ = |g|_w e^(n · ρ)`.
 * `LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_sum`: the formula above.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

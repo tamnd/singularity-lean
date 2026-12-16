@@ -19,6 +19,11 @@ One variable at a time, as in the construction of `γ(w, r)`. Let `q : X_T ⟶ X
 * `Singularity.LinkFrame.CubeFrame.Restricts.seminorm_germ_le_gaussLink`: the step for one variable.
 * `Singularity.LinkFrame.idealNorm_le_gaussTower`: the bound at the point `γ_l` of the tower.
 * `Singularity.LinkFrame.CubeFrame.idealNorm_le_gaussExt`: `|I|_z ≤ |I|_γ(w, r)` for every point `z` of the link of `C` over `w` with `|t_v|_z ≤ e^(r_v)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

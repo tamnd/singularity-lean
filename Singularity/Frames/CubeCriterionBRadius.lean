@@ -29,6 +29,11 @@ The witness at `y` is the restriction of the point at `x` along `g`. A point ove
 * `Singularity.IsNormalizedBlowup.exists_stalkData`: generators of a stalk of the centre with stalk data for them.
 * `Singularity.IsNormalizedBlowup.eq_of_liesOver`: two points over `u` with the same centre on the normalized blowup along `Ξ` are equal when `|Ξ|_u > 0`.
 * `Singularity.taylorRadiusAt_of_movesVisibly`: Criterion B (Lemma 14.10) for the Taylor radius relation.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory MvPowerSeries IsLocalRing

@@ -20,6 +20,11 @@ The variety, the boundary and the regularity are the first stage (`Singularity.F
 
 * `Singularity.LinkFrame.cubeLinkFrame`: the link frame `A_S` on `X × 𝔸^S`.
 * `Singularity.LinkFrame.cubeFrame`: the cube frame of `A` for `S`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

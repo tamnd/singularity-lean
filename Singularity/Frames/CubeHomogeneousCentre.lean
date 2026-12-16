@@ -18,6 +18,11 @@ The proof applies `LocalSubring.maximalIdeal_le_span_homogeneous` to the section
 * `Singularity.BethPoint.NormLE.functionFieldValuation_le`: `|q|_w ≤ c` bounds the valuation of a valuative point `w` at `q` by `c`.
 * `Singularity.LinkFrame.CubeFrame.isHomogeneousRing_of_centre`: the local ring at the centre of a valuative point fixed by the torus is homogeneous.
 * `Singularity.LinkFrame.CubeFrame.isHomogeneousRing_of_gaussExtOf`: the same for the Gauss extensions of a valuative point fixed by the torus of `A`, the form used for the cells of Step 4.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

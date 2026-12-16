@@ -33,6 +33,11 @@ Let `f : Y ⟶ X_S` be the normalized blowup along `I` with a point `w₁` over 
 * `Singularity.LinkFrame.CubeFrame.Restricts.stalkIdeal_cubeBoundary_sdiff`: the boundary `π_T` of `A_T` is the pullback of `π_S` times the coordinates `t_v`, `v ∈ T \ S`.
 * `Singularity.LinkFrame.cubeControlBaseChange`: control is preserved by the base change of cube frames.
 * `Singularity.LinkFrame.frameVis_res_of_isFFiniteField`: (V5) of Definition 10.1.2 for the patching system `G(A)` of Definition 11.3.1, with no open hypothesis.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits IsLocalRing

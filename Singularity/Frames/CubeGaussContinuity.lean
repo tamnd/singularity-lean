@@ -22,6 +22,11 @@ Write `f = P(t) / Q(t)` for polynomials `P` and `Q` over `K`. The value of `P(t)
 
 * `LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_eval₂`: the value of a polynomial in the coordinates.
 * `LinkFrame.CubeFrame.continuousOn_gaussValue`: the value is continuous on the box.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

@@ -20,6 +20,11 @@ A cube frame of `A` for `S` (`LinkFrame.CubeFrame`) identifies the characters of
 * `Singularity.LinkFrame.CubeFrame.ι_toFunctionField`: `ι` is compatible with the maps from `k`.
 * `Singularity.LinkFrame.CubeFrame.n_eq`, `Singularity.LinkFrame.CubeFrame.j_eq`: `n(A_S) = n(A)` and `j(A_S) = j(A) + |S|` (Proposition 11.2.3(1)).
 * `Singularity.LinkFrame.n_roundFrame`, `Singularity.LinkFrame.j_roundFrame`: `n(A(θ, r)) = n(A)` and `j(A(θ, r)) = j(A) + 1` (Proposition 11.2.3(1)).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

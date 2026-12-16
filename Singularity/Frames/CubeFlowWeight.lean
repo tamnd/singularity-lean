@@ -19,6 +19,11 @@ Call a power series `P ∈ K'⟦ε⟧` homogeneous of weight `w` for the charact
 * `Singularity.IsHomogeneousSeries`: a power series homogeneous of weight `w` for a character `χ`.
 * `Singularity.LinkFrame.cubeFlow_weight`: (C1) for `θ_i^S`, with character `(χ_i, 0)`.
 * `Singularity.LinkFrame.cubeTranslation_weight`: (C1) for `τ_v`, with character `(0, -e_v)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

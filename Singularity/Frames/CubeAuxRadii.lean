@@ -17,6 +17,11 @@ For log radii `r₀` in the box of `S`, this file gives each `v ∈ S` a fresh a
 ## Main results
 
 * `LinkFrame.CubeFrame.auxRadii_spec`: `U` consists of auxiliary variables outside `S`, `c_u ∈ (-N_u, 0)`, `|U| ≤ |S|`, and `⟨n, r₀⟩` is an integer combination of the `c_u`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

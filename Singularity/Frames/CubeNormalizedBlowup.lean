@@ -29,6 +29,11 @@ The blowup commutes with flat base change (Theorem 6.1.3(3), `IsBlowup.pullback_
 * `Singularity.IsNormalizedBlowup.pullback_snd`: so does the normalized blowup.
 * `Singularity.LinkFrame.CubeFrame.isPullback_restrictMap`: `q_{ST} : X_T ⟶ X_S` is a base change of `𝔸^{T \ S} × X ⟶ X`.
 * `Singularity.LinkFrame.CubeFrame.isNormalizedBlowup_pullback_snd`: the normalized blowup of `X_T` along `I 𝒪_{X_T}` is the base change of the normalized blowup of `X_S` along `I`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits

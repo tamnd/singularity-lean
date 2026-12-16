@@ -27,6 +27,11 @@ The maps of links are the restrictions of points along `q_{ST}` (`LinkFrame.Cube
 * `LinkFrame.CubeFrame.restricts_restrictMap`: `q_{ST}` is a map of cube frames.
 * `LinkFrame.CubeFrame.continuous_restrictLink`: the map of links is continuous.
 * `LinkFrame.CubeFrame.restrictLink_self`, `LinkFrame.CubeFrame.restrictLink_restrictLink`: the maps of links compose.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

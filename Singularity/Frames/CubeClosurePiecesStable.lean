@@ -18,6 +18,11 @@ Invariance and support are in `Singularity.Frames.CubeClosurePieces`. For a flow
 
 * `Singularity.LinkFrame.CubeFrame.Restricts.exists_coeff_mem_coeffIdeal_of_section`: the coefficient ideals along a fixed section are saturated for the restricted flows.
 * `Singularity.LinkFrame.CubeFrame.Restricts.isStable_coeffIdeal_coordMonomial`: the closure pieces `K_d` are stable.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

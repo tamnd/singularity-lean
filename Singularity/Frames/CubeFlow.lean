@@ -21,6 +21,11 @@ The book argues as follows. The `t_v` are algebraically independent over `K`, so
 * `Singularity.ringHom_ext_affineSpaceField`: ring maps from `K'` are determined by their values on `ι K` and the `t_v`.
 * `Singularity.affineSpaceFlow`: the extension of a ring map `K → K'⟦ε⟧` to `K'`.
 * `Singularity.LinkFrame.cubeFlow`, `Singularity.LinkFrame.cubeTranslation`: the flows `θ_i^S` and `τ_v`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

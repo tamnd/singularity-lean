@@ -33,6 +33,11 @@ since `θ` has constant term the identity. It contains the germs of `A`, by the 
 coordinates, which `θ` fixes. So it is everything (`CubeFrame.subring_eq_top`). For the region
 ideal, `θ` keeps `(t_v)` since it fixes `t_v`, and it keeps `π = (a)` by the rescaling. Sums,
 powers and products of ideals that `θ` keeps are kept.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

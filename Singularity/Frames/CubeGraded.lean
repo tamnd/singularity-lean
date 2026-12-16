@@ -19,6 +19,11 @@ The sections over `U × 𝔸^n` are the polynomials `∑ b_a t^a` with `b_a ∈ 
 * `Singularity.LinkFrame.cubeStableOpen`: the affine open set `U_x × 𝔸^n` at a point over `x`.
 * `Singularity.LinkFrame.isGradedBy_cubeWeight_range`: its ring of sections is graded.
 * `Singularity.LinkFrame.isGradedBy_cubeWeight_boundary`: the ideal of `π 𝒪` on it is graded.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

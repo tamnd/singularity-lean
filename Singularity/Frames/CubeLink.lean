@@ -24,6 +24,11 @@ The variety of a link frame is of finite type over a field, so it is Noetherian 
 * `LinkFrame.CubeFrame.continuous_coordNorm`: `z ↦ |t_v|_z` is continuous.
 * `LinkFrame.CubeFrame.isCompact_cubeLink`: `L_S` is compact.
 * `LinkFrame.CubeFrame.continuous_cubeRestrict`, `LinkFrame.CubeFrame.cubeRestrict_self`, `LinkFrame.CubeFrame.cubeRestrict_cubeRestrict`: `p_{TS}` is continuous, `p_{SS} = id` and `p_{RS} p_{TS} = p_{RT}`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

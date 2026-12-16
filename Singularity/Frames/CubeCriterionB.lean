@@ -18,6 +18,11 @@ This file is item PC.7c of Statement P (P4 for `G(A)`, Proposition 11.4.1 of Vol
 * `CriterionB.ballSup_le_iff`: if `ψ` moves `S` visibly, then for `r ∈ [0, 1]` every Taylor coefficient of degree `d` of an element of `J` has `|τ(g)_d| r^|d| ≤ |z_j|` if and only if `r ≤ |v|`.
 
 Visibility (`CriterionB.MovesVisibly`) asks for a coefficient of positive degree that is a unit, or a unit times a boundary factor `m`, an element some power of a boundary section `ϖ` of `R` falls into.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Polynomial

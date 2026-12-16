@@ -23,6 +23,11 @@ It also gives the bookkeeping for the Gauss extensions. `gaussExtOf C w ρ hρ` 
 * `Singularity.LinkFrame.CubeFrame.gaussExtOf`, `Singularity.LinkFrame.CubeFrame.boxRadii`: the Gauss extension with radii on all variables, and the radii `(r, c)`.
 * `Singularity.LinkFrame.CubeFrame.cubeCoords_gaussExtOf`: the cube coordinates of the Gauss extension with radii `boxRadii i r c` are `r`.
 * `Singularity.LinkFrame.CubeFrame.gaussExtOf_mem_interior`: the hypothesis of `ChartsOverBoxesAtDepth` at the Gauss extensions with cube radii in `Q`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Topology

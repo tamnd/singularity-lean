@@ -23,6 +23,11 @@ The proof is that of `CubeGaussValue`. Write `g_i = a_i / b_i` with `|b_i|_w > 0
 * `LinkFrame.CubeFrame.ratSeminorm_monomial`: `|ι(g) t^n|_u = |g|_w ∏_v |t_v|_u^(n_v)` at a point `u` over `w`.
 * `LinkFrame.CubeFrame.IsGaussGraded.ratSeminorm_le_sum`: at a graded point each term of a Laurent polynomial with distinct exponents is at most the sum.
 * `LinkFrame.CubeFrame.ratSeminorm_gaussExtOf_sum`: the formula above.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

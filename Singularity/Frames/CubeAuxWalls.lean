@@ -30,6 +30,11 @@ It is stable (`isStable_auxWallIdeal`). This file shows two facts that the skele
 * `LinkFrame.CubeFrame.auxWallIdeal`, `LinkFrame.CubeFrame.isStable_auxWallIdeal`.
 * `LinkFrame.CubeFrame.pullbackIdealAt_auxWall_eq_span`.
 * `LinkFrame.CubeFrame.functionFieldValuation_gaussExtOf_auxSlice`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

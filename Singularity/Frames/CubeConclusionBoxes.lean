@@ -27,6 +27,11 @@ So (R2) at `w` holds once each depth `i ≥ 1` has a cube conclusion for the dat
 * `LinkFrame.CubeFrame.IsCubeConclusion.chartsOverBox`: a cube conclusion gives the charts of (R2) over every box.
 * `LinkFrame.chartsOverBoxesAtDepth_of_isCubeConclusion`: (R2) at depth `i` from cube conclusions.
 * `LinkFrame.chartsOverBoxesAt_of_isCubeConclusion`: (R2) from cube conclusions at every depth `i ≥ 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

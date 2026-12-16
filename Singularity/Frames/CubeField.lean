@@ -26,6 +26,11 @@ The projection `p : 𝔸(n; X) ⟶ X` is surjective, so it maps the generic poin
 * `Singularity.affineSpaceSections`: the map `B[t] → Γ(𝔸(n; X), p⁻¹ U)`, and `Singularity.bijective_affineSpaceSections`: it is bijective for `U` affine.
 * `Singularity.injective_eval₂Hom_affineSpaceVar`: the `t_i` are algebraically independent over `ι K`.
 * `Singularity.closure_affineSpaceFieldMap`: `K' = K(t)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

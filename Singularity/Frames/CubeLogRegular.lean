@@ -32,6 +32,11 @@ The chart comes from `LogChart.isLogRegular_localization_mvPolynomial`.
 * `Singularity.isLogRegular_stalk_affineSpace`: it is log regular for `√(P 𝒪 · ∏_v t_v)` if `𝒪_{Y,y}` is log regular for `P`.
 * `Singularity.isLogRegular_stalk_of_iso`, `Singularity.isLogRegular_stalk_of_isPullback`: the same for a scheme isomorphic to `𝔸(n; Y)` over `Y`, such as a base change of `𝔸(n; Z) ⟶ Z`.
 * `Singularity.isLocalization_stalk_of_isPullback`, `Singularity.exists_logChart_stalk_of_isPullback`: for a base change `W` of `𝔸(n; Z) ⟶ Z` along `V ⟶ Z`, the local ring of `W` is a localization of `𝒪_{V,p(w)}[t]`, and it has a log chart whose monomials are the images of the `e^c t^k`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

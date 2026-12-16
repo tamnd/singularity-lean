@@ -29,6 +29,11 @@ For the grading of `J_d`, write a section `g` of `J_d` on `U_x` as a sum of homo
 * `Singularity.LinkFrame.CubeFrame.support_degreeIdeal_subset`: the support of `J_d` lies in the boundary when the support of `Ξ` does.
 * `Singularity.LinkFrame.CubeFrame.exists_iSup_degreeIdeal_eq`: `Σ_d J_d t^d = Ξ` over a box of exponents.
 * `Singularity.LinkFrame.CubeFrame.exists_homogeneousComponents`: the homogeneous components of a stable ideal of `C` (Proposition 7.11(b)).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory
