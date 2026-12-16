@@ -39,6 +39,11 @@ composition, the ring map `f' = (T_H(·)(y)) ∘ (T'(·)(b))` is `r`-close to th
 with `r = max(|b|, |y|) < 1`, by the bound applied once on `K'` and once on `H`. So `f'` is the
 Taylor map at the displacement `f'(u_i) - u_i = y_i + T_H(b_i)(y)`
 (`IsOrthonormalPBasis.hasValueAt_taylorMap_of_close`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Singularity.Polydisc

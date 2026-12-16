@@ -35,6 +35,11 @@ shows that some choice `f : β → H` of rows has `1 ≤ C^|β| |det (u_{f J})|`
 * `Singularity.Model.exists_det_ne_zero_valuation_le`: the selection of rows, for any field.
 * `Singularity.Model.IsVirtualCoordinates.exists_boxOrthogonal`: the box orthogonal elements
   `g_J`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 noncomputable section

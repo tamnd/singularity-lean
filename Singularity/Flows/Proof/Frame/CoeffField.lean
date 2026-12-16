@@ -37,6 +37,11 @@ The result holds for every frame, since it only looks at the family `h` of the f
   of `K` at level data.
 * `Singularity.Hull.OrthonormalFlagFrame.hasCoefficientField`: every orthonormal flag frame of
   level data has a coefficient field over every `Kc` containing `η(B₀)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Set IntermediateField

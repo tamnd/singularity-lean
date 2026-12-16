@@ -27,6 +27,11 @@ The field `K` is finitely generated over `k`, hence essentially of finite type o
 it is algebraic over `k(t)` because `t` is a transcendence basis. So it is finite over `k(t)`.
 It is separable over `k(t)` by the definition of a state frame, and the primitive element theorem
 applies. A root of a separable polynomial is not a root of its derivative.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

@@ -36,6 +36,11 @@ The initial reductions of `M` and `I` (`Singularity.Wound.initialReductions v M 
 * `Singularity.Wound.isWound_span_iff`: woundness of a set is woundness of its span.
 * `Singularity.Wound.boundedTotalDegree_initialReductions`: the initial reductions of an invertible matrix and a set of bounded total degree have bounded total degree.
 * `Singularity.Wound.TriangularFrame.det_ne_zero` and `Singularity.Wound.TriangularFrame.linearSubst_inv_apply`: the matrix of a frame is invertible, and so is its linear substitution.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

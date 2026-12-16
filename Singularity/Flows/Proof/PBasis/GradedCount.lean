@@ -34,6 +34,11 @@ For `I ∈ F` the element `b_I = c_I a_I` has value at most `1`, and
 
 Every class of `Γ_v / pΓ_v` is the class of some `v(z)`, and `Γ_v / pΓ_v` has `p^{e'(v)}`
 classes. Counting the `p^s` monomials by class gives `p^{e'(v)} p^{s'(v)} ≤ p^s`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal IsLocalRing Module Singularity.Algebra

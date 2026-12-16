@@ -52,6 +52,11 @@ most `q^n` elements `b_i` such that every `h ∈ F` is a sum `∑_i ℓ_i b_i` w
 * `Singularity.Model.exists_basis_boxTrunc`: the truncations of the `Φ(b_i)` form a basis.
 * `Singularity.Model.boxEq_linExt_of_boxEq`: agreement in the box passes from `Φ` to `Φ'`.
 * `Singularity.Model.IsVirtualCoordinates.exists_subst_eq`: the key lemma.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal
