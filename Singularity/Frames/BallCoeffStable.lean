@@ -14,6 +14,11 @@ This file is part of item PC.9 of the route for Statement P on issue #1432, step
 
 Each flow `θ_i`, rescaled by a generator of the boundary, and each axis of the torus is a ring map `Θ : R → R⟦T⟧` on the local ring `R` at a point. Applying `B` to the coefficients of `Θ(f)` is applying `Θ` to the coefficients of `B(f)` followed by the substitution `X_j ↦ s_j` with `s_j = B(Θ(y_j)) - Θ(y_j)` for a germ `y_j` of `x_j`, or `s_j = B(U_j) U_j⁻¹ (1 + X_j) - 1` in a log direction where `Θ(y_j) = y_j U_j` (`exists_subst_swapMap`). Both sides are ring maps from `K`, so it suffices to compare them on the `p`-basis. So `Θ` preserves `D_n` (`coeff_flow_mem_taylorCoeffIdealLE`), and the stability bound follows as for the class parts.
 
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
+
 -/
 
 open AlgebraicGeometry MvPowerSeries

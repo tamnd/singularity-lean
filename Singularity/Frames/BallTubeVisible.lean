@@ -14,6 +14,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 ## Main results
 
 * `Singularity.LinkFrame.BallTube.ballVisible_of_ratio`: under the chain conditions on `C`, if `T` vanishes at `z`, `θ^(e)(g) = g s_e` with `s_e` a germ for every index `e`, and `f ∈ (g)` has `θ^(e)(f) = g s` with `s` a unit for some `e ≠ 0`, then the ball is visible at `z`. Otherwise every pure ball coefficient of positive degree of a germ lies in the maximal ideal, the ball flows are coactions of `X + Y` or `X + Y + T X Y` with `T` in the maximal ideal, and `Singularity.LinkFrame.exists_mem_iterCoeff_mul` puts `s` in the maximal ideal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

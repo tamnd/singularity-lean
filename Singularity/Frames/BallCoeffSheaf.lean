@@ -34,6 +34,11 @@ For an ideal sheaf `H` on a Noetherian `X` where the ball is integral at every p
 * `Singularity.isBallIntegralAt_of_frobenius`: the ball is integral at a point with a monomial basis over the `p`-th powers whose members it maps to series of germs.
 * `Singularity.stalkIdeal_ballCoeffSheaf`, `Singularity.ballCoeffSheaf_zero`, `Singularity.ballCoeffSheaf_mono`: the stalks of `D_n`, `D_0 = H`, and `D_m ≤ D_n` for `m ≤ n`.
 * `Singularity.exists_ballCoeff_stable`: there is `ν₀` with `Tc^{≤n}(H_z) = Tc^{≤ν₀}(H_z)` at every point `z` for every `n ≥ ν₀`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory MvPowerSeries

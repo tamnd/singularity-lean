@@ -24,6 +24,11 @@ The ball supremum is read through `ballAt`, whose coefficients are the iterated 
 ## An example
 
 Over `k = 𝔽_p`, let `A` be the plane with coordinates `x, y` and boundary `(x)`, with ball logarithmic along `x` and a translation along `y`. Let `C` have coordinates `T, x', y'` with `x = T x'` and `y = T y'`, let `z` be `T = x' = 0`, `y' = 1`, and `w` the monomial point with `|T| = |x'| = e^(-1/2)` and `|y'| = 1`. Then `|x|_u = e^(-1)` and `|y|_u = e^(-1/2) = Λ`. For `H = K = c = (y)`, `a = (y)`, `b = (1)` and `M = 1`, the ball supremum is `Bs((y), r) = max(|y|_u, r)`, so `r |b|_u ≤ |a|_u ⟺ Bs((y), r) ≤ |c|_u`, and the wall holds since `(y) 𝒪_{C,z} = (T)`. For `ρ ∈ (Λ, 1]`, `Bs((y), ρ) = ρ > |J|_w`, and the ball is visible at `z`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing MvPowerSeries

@@ -21,6 +21,11 @@ For Statement P (node SG0V10110G), item pbad-C, on issue #1432. The bad locus of
 * `Singularity.LinkFrame.coe_support_badIdeal`: the support of the bad ideal is the bad locus.
 * `Singularity.LinkFrame.badLocus_subset_boundary`: the bad locus lies in the boundary.
 * `Singularity.LinkFrame.isSncPointOf_of_notMem_support_badIdeal`: off the support of the bad ideal the boundary is snc.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

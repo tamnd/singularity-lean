@@ -23,6 +23,11 @@ The stalk is radical, so it is the intersection of its minimal primes, and it is
 * `Singularity.Algebra.coeff_flowLocalization_mem_map`: the flow on a localization moves the extension of an ideal into the extension of an ideal that the flow moves it into.
 * `Singularity.LinkFrame.isFlowInvariant_of_mem_minimalPrimes_stalkIdeal_badIdeal`: the minimal primes of the bad ideal at `x` are invariant.
 * `Singularity.LinkFrame.isFlowInvariant_stalkIdeal_badIdeal`: the bad ideal at `x` is invariant.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing PowerSeries Topology

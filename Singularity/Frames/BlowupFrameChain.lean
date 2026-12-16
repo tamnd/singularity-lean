@@ -23,6 +23,11 @@ For a stable ideal `I` of `A`, the carried axes preserve the stalks of `I 𝒪_Y
 * `Singularity.LinkFrame.coeffsIn_rescale_comap`: the rescaled lifted flow has coefficients integral over the inverse image of a stable ideal.
 * `Singularity.LinkFrame.isStable_comap_blowupFrameOf`: the inverse image of a stable ideal is stable on the frame of the normalized blowup.
 * `Singularity.LinkFrame.chainConditions_blowupFrame`, `Singularity.LinkFrame.n_blowupFrame`, `Singularity.LinkFrame.j_blowupFrame`, `Singularity.LinkFrame.isStable_comap_blowupFrame`: the same for `LinkFrame.blowupFrame`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry PowerSeries

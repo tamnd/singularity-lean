@@ -14,6 +14,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 ## Main results
 
 * `Singularity.LinkFrame.BallTube.codimLE`: the global form of `codimLEAtPoint`. The centre `z` of a point of the link of `C` lies on the boundary (`idealNorm_boundary_lt_one`), so its image in `A` does too (`BallTube.boundary`), and it is the centre of a point of the link of `A` (`BethPoint.exists_linkPoint_centre_of_isReduced`), since the local rings of `A` are domains and the boundary is invertible.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing

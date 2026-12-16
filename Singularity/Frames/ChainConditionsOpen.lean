@@ -35,6 +35,11 @@ The torus expansion comes from item PC.2: every link frame has one (`LinkFrame.e
 * `LinkFrame.isRegularRatAt_map`: regular rational functions pass to a frame over `A`.
 * `LinkFrame.CubeFrame.chainConditions`: the cube frames of a frame with the chain conditions have the chain conditions.
 * `LinkFrame.ChainConditions.of_restrict`, `LinkFrame.ChainConditions.of_isOpenImmersion`: so do its restrictions to open subsets.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry MvPowerSeries

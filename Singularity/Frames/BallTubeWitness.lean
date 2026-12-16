@@ -16,6 +16,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 * `Singularity.LinkFrame.BallTube.torus_t`, `Singularity.LinkFrame.BallTube.flow_t`: the torus expansion of `t_w` is `t_w (1 + X_w)`, and every flow of `C` fixes `t_w`, except the translation of `w`, which sends it to `t_w + T`.
 * `Singularity.LinkFrame.normalizedExpansion_eq_of_flow`: if one flow moves the germ `n` as `n ↦ n + T`, the other flows fix it, and `n` has a single torus character `v`, the normalized expansion of `n` is `1 + X_v + (a^N / n) Y`.
 * `Singularity.LinkFrame.BallTube.cube_witness`: the normalized expansion of the germ of `t_w` is a unit series, with coefficient `1` at the torus variable of `w`, and `0` at the indices with a positive entry at another torus variable or at a ball flow.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

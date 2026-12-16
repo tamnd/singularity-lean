@@ -29,6 +29,11 @@ Condition (C3) on `Y` holds at the same radius `e^(-N)`. Let `G` be a germ of `�
 * `LinkFrame.normalVariety_of_isNormalizedBlowup`: `Y` is an integral normal variety, regular off `π 𝒪_Y`.
 * `LinkFrame.blowup_boundary_invertible`: `π 𝒪_Y` is invertible.
 * `LinkFrame.blowup_flow_boundary`: condition (C3) for the carried chain.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

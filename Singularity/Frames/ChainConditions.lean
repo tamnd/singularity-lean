@@ -33,6 +33,11 @@ The chain of a `LinkFrame` is a list of ring maps `θ_i : K → K⟦T⟧` with n
 The integrality field is the fallback of item PC.4s.1 on issue #1432. For every flow `θ_i` there is `N_i` with `Λ_i = e^(-N_i)` such that, at every point `x` and for a generator `a` of `π` at `x`, the series `∑_m a^(N_i m) θ_{i,m}(f) T^m` has coefficients in `𝒪_{X,x}` for every germ `f` at `x`. Since `|π|_w = e^(-1)` on the link, this is condition (C2) in algebraic form. It is stated for every generator `a`, as two generators differ by a unit. It passes to a larger `N_i` (`LinkFrame.IsScaledIntegral.mono`), with the radius lowered to `e^(-N_i)` (`LinkFrame.ChainConditions.withRadius`), which is how frames with other radii are brought into the class.
 
 The class may gain more conditions when the proofs of P5 to P8 need them (items PC.3 and PC.9 on issue #1432), as long as the trivial frames keep them and the constructions of the triple induction preserve them.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

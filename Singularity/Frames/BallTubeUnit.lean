@@ -21,6 +21,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 * `Singularity.LinkFrame.BallTube.ball_witness`: if `T` is a unit, the normalized expansion of the germ of `x_j` has the unit `T` at the ball variable of `j` and no monomial in the other ball variables.
 * `Singularity.LinkFrame.BallTube.trdeg_le_r`: `trdeg_k K_A ≤ r`, by the rank count of Theorem 3.2.4(c).
 * `Singularity.LinkFrame.BallTube.codimLEAtPoint_of_isUnit`: the codimension of `C` at a point where `T` is a unit is `0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing

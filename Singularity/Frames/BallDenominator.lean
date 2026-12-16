@@ -23,6 +23,11 @@ This file holds step (G14) of item PC.7 of the plan for Statement P (issue #1432
 ## The ideals on the frame
 
 The ideal sheaf of a cube variable `t_v` alone is not stable, since the translation `τ_v` moves `t_v`; the stable form is `(t_v) + π^(N_v)` (`LinkFrame.CubeFrame.coordIdeal`). So `(h)` for `h = h₀ ∏ t_v^(e_v)`, with `h₀` a power of a generator of the boundary `π`, is read as `π^a ∏ ((t_v) + π^(N_v))^(e_v)` (`LinkFrame.CubeFrame.ballDenominatorIdeal`), and `(u_b) + (h)` as `(u_b) + π^(N_b) + (h)`. At a centre where `t_v` divides `π^(N_v)` these have the stalks `(h)` and `(u_b, h, ϖ₀^(N_b))`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

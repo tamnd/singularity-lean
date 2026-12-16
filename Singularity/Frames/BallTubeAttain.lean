@@ -19,6 +19,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 ## An example
 
 Over `k = 𝔽_p`, let `A` be the plane with coordinates `x, y` and boundary `(x)`, and `C` the space with coordinates `T, x', y'`, mapped by `x = T x'` and `y = T y'`. The ball of `C` along `y` is `y' ↦ y' + X`, so its base ball is `y ↦ y + X`. Let `z` be the point `T = x' = 0`, `y' = 1`, and let `w` be the monomial point with `|T| = |x'| = e^(-1/2)` and `|y'| = 1`. Take `I = (y)` and `J = (T y')`, so that `J_z = (T)`. By the Leibniz rule each `T^|e| ι(θ_e(y u))` has norm at most `|T| = |J|` over `z`. For `h = y` and `e` the index of `y`, the coefficient is `T`, which has norm `|J|_w`, and the ball is visible at `z`: the coefficient of `y'` at that index is `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing

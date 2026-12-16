@@ -14,6 +14,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 * `Singularity.LinkFrame.iterCoeff_append`: along a chain of length `m + n`, the iterated coefficient is that of the first `m` flows applied to that of the last `n` flows.
 * `Singularity.LinkFrame.iterCoeff_mul_map`, `Singularity.LinkFrame.iterCoeff_pow_mul`: a chain carried along a ring map and rescaled, and a chain that translates one element.
 * `Singularity.LinkFrame.BallTube.iterCoeff_ι`: the iterated coefficient of `ι(F)` along the chain of `C`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

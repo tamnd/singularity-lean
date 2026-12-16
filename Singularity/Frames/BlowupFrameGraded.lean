@@ -18,6 +18,11 @@ Let `τ` be a torus expansion of `A` with axes `θ_i`, and let `θ^Y_i = e ∘ �
 * `Singularity.LinkFrame.blowupAxis`: the axes of a torus expansion carried to `K(Y)`.
 * `Singularity.LinkFrame.isGradedBy_blowup_of_le_iSup`: an affine open set of `Y` whose sections lie in the sum of the carried weights has graded sections and graded sections of `π 𝒪_Y`.
 * `Singularity.LinkFrame.GradedChartCover.ofLeISup`: a graded chart cover from such affine open sets.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

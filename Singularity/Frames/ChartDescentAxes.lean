@@ -36,6 +36,11 @@ The condition on `w_l` cannot be dropped. In `k(x_0, x_1)` let `φ(x_0) = x_0 + 
 
 * `exists_axisFlows`: the axes of `φ` are flows, their coefficients are coefficients of `φ`, and the
   coefficients of `φ` are their nested coefficients.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries

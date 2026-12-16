@@ -16,6 +16,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 * The generator `a` lies in the radical of `n 𝒪_{X,z}` (`Singularity.LinkFrame.IsBoundaryMonomialAt.mem_radical`). Let `p` be a prime that contains `n` but not `a`. Then `p` does not contain the boundary, so `n` is a unit of the localization of `𝒪_{X,z}` at `p`, and `n ∉ p`.
 * Each scaled flow maps `a` to a series with coefficients in `a 𝒪_{X,z}` (`Singularity.LinkFrame.ChainConditions.coeffsIn_span_scaledFlow`), and so does `τ`. Since `a ∈ √(n)` and `𝒪_{X,z}` is a Noetherian normal local domain, the scaled flows and `τ` map `n` to series with coefficients in `n 𝒪_{X,z}` (`Singularity.coeffsIn_span_of_forall_mem_radical`, `Singularity.mvCoeffsIn_span_of_mem_radical`).
 * So the coefficients of `Θ♮(n u)` lie in `n 𝒪_{X,z}` (`Singularity.LinkFrame.ChainConditions.exists_coeff_scaledExpansion_mem`), and dividing by `n` gives germs.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

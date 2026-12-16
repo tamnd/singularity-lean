@@ -23,6 +23,11 @@ Both sides of the first identity are ring maps from `R`. The left one extends to
 ## An example
 
 Over `k = 𝔽_p`, let `A` be the plane with coordinates `x, y` and boundary `(x)`, and let the ball be logarithmic along `x` and a translation along `y`. At the origin, the log chart with monomial `x` and parameter `y` has the log Taylor map `τ(x) = x (1 + X)`, `τ(y) = y + Y`, and `e` matches `X` with `x` and `Y` with `y`. For `f = x y`, `τ(f) = x y + x y X + x Y + x X Y`, and the iterated coefficients of `x y` along the ball are `x y`, `x y`, `x` and `x` at `0`, `e_x`, `e_y` and `e_x + e_y`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry MvPowerSeries
