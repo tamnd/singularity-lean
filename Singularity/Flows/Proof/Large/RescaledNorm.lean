@@ -139,18 +139,18 @@ theorem exists_normedField_ultralimit :
       add_le' := fun q r => by
         have hmax : (v (q + r) : ℝ) ≤ max (v q : ℝ) (v r) := by exact_mod_cast v.map_add q r
         exact hmax.trans (max_le_add_of_nonneg (v q).2 (v r).2) }
-  letI nf : NormedField (Lim (normVal (H := H)) (oneExp ι) U) := a.toNormedField
+  let nf : NormedField (Lim (normVal (H := H)) (oneExp ι) U) := a.toNormedField
   have hnorm : ∀ q : Lim (normVal (H := H)) (oneExp ι) U, ‖q‖ = (v q : ℝ) := fun _ => rfl
-  haveI uf : IsUltrametricDist (Lim (normVal (H := H)) (oneExp ι) U) :=
+  have uf : IsUltrametricDist (Lim (normVal (H := H)) (oneExp ι) U) :=
     IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm fun q r => by
       rw [hnorm, hnorm, hnorm, ← NNReal.coe_max, NNReal.coe_le_coe]
       exact v.map_add q r
   let incl := Subring.inclusion (bddFamilies_le_growth (H := H) U)
   refine ⟨Lim (normVal (H := H)) (oneExp ι) U, nf, uf, bddFamilies,
-    (Ideal.Quotient.mk (infinitesimal normVal (oneExp ι) U)).comp incl,
+    (Ideal.Quotient.mk (infinitesimal (normVal (H := H)) (oneExp ι) U)).comp incl,
     surjective_mk_comp_inclusion U, fun x => Iff.rfl, fun x => ?_⟩
   have hlim := (NNReal.continuous_coe.tendsto _).comp
-    (tendsto_limVal normVal (oneExp ι) U (incl x))
+    (tendsto_limVal (normVal (H := H)) (oneExp ι) U (incl x))
   exact hlim.congr fun n => coe_scaled_normVal (x : ∀ n, H n) n
 
 end Singularity.LargeField.Rescaled
