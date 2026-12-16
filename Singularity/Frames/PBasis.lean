@@ -24,6 +24,11 @@ The limit of truncations is Theorem 3.3.5(c), `Singularity.IsRingPBasis.existsUn
 ## The proof of part 3
 
 Write `g ∈ R` as `∑_c g_c ^ p x^c` with `g_c ∈ R`. If the coefficients of `θ(g_c)` below `n + 1` lie in `R`, then so do those of `θ(g_c) ^ p` below `n + 2`: the series is `T + ε^{n + 1} H` with `T` a polynomial over `R`, and its `p`-th power is `T ^ p + ε^{(n + 1) p} H ^ p`. So induction on `n` puts every coefficient of `θ(g)` in `R`. The book's induction on `R = R^{p^e}[B]` is the same argument.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Singularity.Algebra

@@ -12,6 +12,11 @@ This file shows how Theorem 12.3.1 gives a strong resolution: when the support o
 ## Main results
 
 * `StrongResolutionOfGlobalRFFiniteInDim.isStrongResolution`: under the hypotheses of Theorem 12.3.1, a variety whose singular locus is the support of an ideal sheaf with empty interior has a strong resolution.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

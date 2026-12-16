@@ -28,6 +28,11 @@ of `qb` on `R'` by `π₀^(a - 1)`, and `qb` rescaled by `t₀` keeps `R'`.
 
 * `Singularity.Hartogs.exists_pushBallCentre_of_valuation`: the centre `R'`, with the clearing
   and the preservation.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries NNReal Pointwise

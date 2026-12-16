@@ -29,6 +29,11 @@ The factor `(β v_o) + (β v_{o'})` of `W` is principal at `x'` (`isPrincipal_of
 ## Example
 
 Let `A` be `𝔸¹_x` with boundary `(x)` and `w` the point `|x| = e^(-1)`; `S = {b}` with `µ = t_b`, `U = {a₁, a₂}`. Take `Ξ₁ = (x)`, `n = 0`, `Jset = {0}`, `K_0 = (x)`, one cell with one coordinate `l` of weight `1`, `cp γ b = a₁`, `ℓ γ l = a₂`, and `I = (x)`. Then `v = µ u₂ / u₁`, `β = µ u₁² u₂`, `β v = µ² u₁ u₂²` and `W = (x)(x) O`. At `u` with `|µ| = |u₁| = e^(-1/2)`, `|u₂| = e^(-1/4)`, on the normalized blowup along `W`, `|v| = e^(-1/4) ≤ 1` and the theorem gives `v ∈ 𝒪_{x'}`. At `|u₁| = e^(-1)`, `|µ| = |u₂| = e^(-1/4)`, `|v| = e^(1/2)`, the norm hypothesis fails, and indeed `v ∉ 𝒪_{x'}`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

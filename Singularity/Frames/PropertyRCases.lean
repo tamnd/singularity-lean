@@ -34,6 +34,11 @@ Proposition 8.4.8 has two parts. In part 1, local monomialization at `w` (Defini
 * `LinkFrame.levelFibre_eq_singleton`: Lemma 8.4.5, the level fibres of a trivial frame are points.
 * `LinkFrame.exists_controlsAt_of_hasChartsAt`: Proposition 8.4.8, part 1.
 * `LinkFrame.chartNearFibreAt_of_hasClosedChartsAt`: Proposition 8.4.8, part 2.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

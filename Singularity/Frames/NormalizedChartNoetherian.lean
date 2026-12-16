@@ -20,6 +20,11 @@ The proof clears denominators. Take an affine open `U ∋ x` whose ring of secti
 * `Singularity.isLocalization_of_subring`: a subring `T` of a field whose elements are quotients with denominators in a submonoid `M` invertible in `T` is the localization at `M`.
 * `Singularity.isNoetherianRing_normalizedBlowupChartRing`: the ring `normalizedBlowupChartRing R0 F j` is Noetherian and integrally closed when `R0` is a localization of a Noetherian subring with universally finite normalizations.
 * `Singularity.isNoetherianRing_isIntegrallyClosed_of_isLocalRingOfNormalizedBlowup`: the scheme form, for the stalk ring of a point.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

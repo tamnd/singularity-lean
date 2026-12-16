@@ -23,6 +23,11 @@ Fix a level `N ≥ 1` and let `T` be a homogeneous germ at `z` that generates `�
 * `LinkFrame.fixesBoundaryPow_preScale`: the pre-scaled frame fixes the powers of its boundary.
 * `LinkFrame.PreScaleChart.restrict`: the restriction of a pre-scaling chart.
 * `LinkFrame.PreScaleChart.exists_restrict_stalkIdeal_le`: a localized pre-scaling chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Opposite

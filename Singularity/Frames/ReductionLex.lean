@@ -19,6 +19,11 @@ This file proves Theorem 11.2.4 from the lexicographic form of Statement P (`Fra
 ## The proof
 
 The induction is the one of `hasGlobalR_of_hasPropertyRAt_over`: lexicographic induction on `μ(A)` over the frames with `n(A) ≤ n`. A frame `B` with `μ(B) < μ(A)` has `n(B) ≤ n(A) ≤ n`, so the induction hypothesis and the hypothesis on property (R) at valuative points give `LexSmallerR` at `A`. Then the clauses give P4 and P8 at the points that are not valuative, P5, P6 and P7, and Proposition 11.3.6 gives global property (R) for `A`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

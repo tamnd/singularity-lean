@@ -11,6 +11,11 @@ import Singularity.Monomialization.PBasis.DegreeCount
 This file is part of item PC.9, step 3, of the route for Statement P on issue #1432 (piece R6 of item 4 over the region frame). Let `L` be generated over `K` by algebraically independent elements `t_1, ..., t_n`, so `L = K(t)`. If `x` is a finite `p`-basis of the ring `K`, then the family `(t, x)` is a `p`-basis of the ring `L` (`Singularity.IsRingPBasis.sumElim_of_algebraicIndependent`). The round frame of item 4 uses this for its function field, with `t` the cube coordinates and `x` a `p`-basis of the base.
 
 The proof is Theorem 3.2.4(a) of the handbook (`Singularity.isPBasis_union_of_algebraicIndependent`), moved from finite sets to finite families. `L` is separable algebraic over `K(t) = L`, the images of `x` and of `t` are disjoint, and both families are injective, so the family `(t, x)` is injective with image the union.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

@@ -31,6 +31,11 @@ The chain `W ⟶ Y₁ ⟶ Z₀ ⟶ Y` is the factorization of Theorem 12.3.1(3),
 * `Singularity.stalkIdeal_eq_span_mono`: Lemma 9.1.6(3) for the ideal `𝔗₀` of Proposition 9.3.5(1).
 * `Singularity.IsNormalizedBlowup.isLogRegular_of_isGeneratedByBoundarySections`: Proposition 9.1.2(c) on a model that is log regular along `π` and regular off it.
 * `Singularity.exists_regular_model`: Steps 2 to 4 of the proof of Theorem 12.3.1 on one component.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

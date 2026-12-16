@@ -26,6 +26,11 @@ For (C3), let `z` be a point of the link of `X'` and `z_0` its restriction to `X
 * `Singularity.LinkFrame.roundFlow_weight`: (C1) for `φ`, with the character `(χ, e_u)`.
 * `Singularity.LinkFrame.roundFlow_stalkIdeal`: the bound for the germs of `J 𝒪_{X'}`, and (C3) for `φ`.
 * `Singularity.LinkFrame.isStable_roundFrame`, `Singularity.LinkFrame.isStable_roundFrame_of_le_criticalRadius`: the pullback of a stable ideal of `A` with `N_{J,z_0}(r) = |J|_(z_0)` everywhere, for instance with `r ≤ ρ_J(z_0)` everywhere, is stable for `A(θ, r)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

@@ -26,6 +26,11 @@ The hand-off quantifies over every `qb` with the clauses of `IsPushBall`, not ov
 ## An example
 
 With no new variables (`s = 0`), no directions and the empty ball (`σ` empty), the only `IsPushBall` is the constant embedding, and `pushRadii` says at each `C′` what `PushVisibleAt` says in the cell-free case: (W1) holds with `u = h₀ = 1`, `c₀ = 0` and `a ≥ Σ_{v ∈ S} ⌈N_v⌉ + 2`, (W4) and (W5) range over the empty set, and the rest is the chart clause at the centre, with the flows of the chain scaled by `π₀` to their level. The characteristic plays no role.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

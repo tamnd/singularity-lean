@@ -29,6 +29,11 @@ The codimension `codimWith A θ z = max(0, trdeg_k K - ω_θ(z))` is the codimen
 ## Implementation notes
 
 Dimensions are natural numbers in `Statements/Codim.lean`, with an infinite dimension counted as `0`, so the monotonicity of `orbitDim` needs the finiteness of the Krull dimension of the local rings of `X`. They are Noetherian, since `X` is of finite type over `k`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace

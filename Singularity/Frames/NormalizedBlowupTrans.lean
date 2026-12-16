@@ -14,6 +14,11 @@ Statement P (issue #1432), items PC.7f and PC.7g, step B0a.
 Let `R0` be a local subring of a field `K`, integrally closed in `K`. Let `R'` be a local ring of the normalized blowup of `R0` along a finite set `F₁`, in the chart of `j₁`, and `z` a local ring of the normalized blowup of `R'` along a finite set `F₂`, in the chart of `j₂`. Then `z` is a local ring of a normalized blowup of `R0` (`isLocalRingOfNormalizedBlowup_trans`).
 
 The proof stays at the level of rings. Write `B₁` for the integral closure of `R0[F₁/j₁]`, so that `R'` is a localization of `B₁`, and `B₂` for the integral closure of `R'[F₂/j₂]`, so that `z` is a localization of `B₂`. Every element of `R'` is a quotient of elements of `B₁`, and every element of `B₁` times a power of `j₁` lies in `R0`, since `R0` is integrally closed. So there is `c ∈ R0`, `c ≠ 0`, with `f c ∈ R0` for all `f ∈ F₂`. Put `a₁ = j₂ c`, `G = a₁ F₁ ∪ j₁ c F₂` and `g = j₁ a₁`. Then `R0[G/g]` is generated over `R0` by the `t / j₁`, `t ∈ F₁`, and the `f / j₂`, `f ∈ F₂`, so `B₁ ⊆ B ⊆ B₂ ⊆ z` for the integral closure `B` of `R0[G/g]`. Every element of `R'[F₂/j₂]`, and then by scaling the roots of an integral equation every element of `B₂`, becomes an element of `B` after multiplication by an element of `B` invertible in `z`. Hence `z` is the localization of `B` at the contraction of the maximal ideal of `z`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial IsLocalRing
