@@ -764,6 +764,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, composition with a family of series with coefficients of norm at most 1 and constant terms of norm at most rho < 1 is multiplicative on bounded series: the defect of the product rule has the coefficient bound of exponent N for every N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.comp_comp_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, composition with families of series with coefficients of norm at most 1 and constant terms of norm at most rho < 1 is associative on bounded series. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.finite_setOf_valueAt_eq_zero
       kind: theorem
       status: proved
