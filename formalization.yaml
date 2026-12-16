@@ -49768,6 +49768,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). An element integral over κ[σ] is weighted integral of some weight. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.eval₂_homogenization
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Evaluating the homogenization at s through g evaluates P at x₀ = s and xᵢ = g(xᵢ) s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.natDegree_homogenization_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The homogenization has degree at most the total degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.reflectFirst
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The reflection x₀ᴺ P(1/x₀, xᵢ/x₀) of a polynomial at degree N.'
+    - name: Singularity.AlgebraAux.totalDegree_reflectFirst_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The reflection at degree N has total degree at most N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.firstValue
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The image t of the first variable in the field.'
+    - name: Singularity.AlgebraAux.invertFirst
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The second embedding x₀ ↦ t⁻¹, xᵢ ↦ xᵢ t⁻¹ of the polynomial ring in the field.'
+    - name: Singularity.AlgebraAux.invertFirst_X_none
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The second embedding sends x₀ to t⁻¹. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.eval₂_homogenization_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The second embedding is the homogenization evaluated at t⁻¹. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.firstValue_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The first variable has a nonzero image. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.eval₂_homogenization_first
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The homogenization evaluated at t through the second embedding is the inclusion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.invertFirst_reflectFirst_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The second embedding undoes the reflection: φ(P^♭) tᴺ = P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.algebraMap_reflectFirst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The reflection is tᴺ φ(P) in the field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.invertFirst_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The second embedding is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.isFractionRing_of_forall_eq_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). An injective map to a field reaching every element as a quotient gives a fraction field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.isFractionRing_invertFirst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The field is a fraction field of the polynomial ring through the second embedding. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.totalDegree_le_of_algebraMap_eq_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). If c = φ(P) tᴺ in the field, then c has total degree at most N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.exists_monic_eval₂_invertFirst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). A weighted integral element of weight m divided by tᵐ is integral through the second embedding. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AlgebraAux.expMonomial
       kind: definition
       status: proved
