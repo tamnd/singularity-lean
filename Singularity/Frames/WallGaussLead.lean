@@ -22,6 +22,11 @@ This file collects the ring level steps of the condition (W0) at a Gauss point, 
 * `Singularity.exists_stalk_retraction`
 * `Singularity.LogChart.exists_lead_prod`
 * `Singularity.GaussChoice.stalkHom_stalkMap`
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

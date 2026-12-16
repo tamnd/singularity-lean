@@ -52,6 +52,11 @@ In the first case `ℓ' = ℓ`. In the second case `ℓ' = ℓ - m deg` is the r
   and level `0` gives `w(λ) ≤ 1`.
 * `Singularity.WallQuotient.coeff_mem_integralClosurePow`: scaled translations keep the integral
   closure of a monomial ideal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial

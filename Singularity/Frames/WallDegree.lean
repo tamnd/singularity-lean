@@ -38,6 +38,11 @@ expansion lemma `WallQuotient.exists_expansion` used in both directions.
   points at `w`, along a map `φ` of the local rings at the centres. The hypotheses `hφ` and
   `hgauss` have the form of the stalk map of Proposition 9.3.8(a) and of the comparison of the
   Gauss seminorms from Proposition 9.3.8(b), (G.3c) of the plan.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing LaurentPolynomial

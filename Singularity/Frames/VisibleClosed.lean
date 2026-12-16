@@ -20,6 +20,11 @@ Let `X` be an integral Noetherian scheme with integrally closed local rings, of 
 * `isClosed_visibleSet`: `Vis_I(J)` is closed in `L(X, π)`.
 * `controlsAt_of_subset_closure`: if `I ▷_v J` at every valuative point `v` of a set `N` and these points are dense in `N`, then `I ▷_u J` at every point `u` of `N`.
 * `LinkFrame.isClosed_visibleSet`, `LinkFrame.controlsAt_of_subset_closure`: the same for a stable ideal of a link frame.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

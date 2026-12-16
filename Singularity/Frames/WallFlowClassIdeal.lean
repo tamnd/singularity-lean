@@ -89,6 +89,11 @@ claim. The ideal is finitely generated, so finitely many of the `e^a` generate i
 * `Singularity.LinkFrame.CubeFrame.Restricts.flow_param_mem_integralClosure_classIdealAt`: Lemma C
   for a free parameter of a homogeneous chart.
 * `Singularity.WallQuotient.HomChart.exists_finset_classIdealAt`: the block form of `I_{d₀}`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

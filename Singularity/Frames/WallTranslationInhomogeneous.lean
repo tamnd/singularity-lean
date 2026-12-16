@@ -25,6 +25,11 @@ This file proves the case of part (A) of item PC.4s.3c of issue #1432 (comment 7
 * `Singularity.LinkFrame.CubeFrame.Restricts.exists_mul_eq_of_wallModel`: every Laurent polynomial is a quotient of two elements of `D`.
 * `Singularity.LinkFrame.CubeFrame.Restricts.exists_C_mul_T_mem_cubeBoundary`: `e⁻¹(π_T 𝒪_{Z,z})` contains a nonzero homogeneous element of `D`.
 * `Singularity.LinkFrame.CubeFrame.Restricts.coeffsIn_integralClosurePow_of_not_isHomogeneousPrime`: the rescaled flow keeps the integral closure of every Taylor coefficient ideal at a centre that is not homogeneous.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

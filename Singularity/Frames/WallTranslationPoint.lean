@@ -35,6 +35,11 @@ the rescaling by the image of `q^* g₀` by the powers of the image of `r`
   `R` keeps the coefficients in an ideal of `R`.
 * `Singularity.LinkFrame.CubeFrame.coeffsIn_integralClosurePow_translation`: the rescaled
   translation keeps the integral closure of the Taylor coefficient ideal at every point.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

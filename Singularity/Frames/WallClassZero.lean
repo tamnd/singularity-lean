@@ -22,6 +22,11 @@ The wall model is quantified universally, so a consumer applies (W0) to the mode
 ## Main results
 
 * `Singularity.LinkFrame.CubeFrame.Restricts.exists_isWallModel`: a wall model exists at the centre of every point over `û` when `u` is graded in `t_v`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

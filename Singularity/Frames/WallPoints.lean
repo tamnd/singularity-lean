@@ -30,6 +30,11 @@ For the restriction of points, the point `w'` has the centre `z₀` and the semi
 * `Singularity.LinkFrame.CubeFrame.Restricts.isCoordGraded_gaussLink`: the Gauss point is graded in `t_v`.
 * `Singularity.LinkFrame.CubeFrame.liesOver_wallPoint`: `w'` lies over `ŵ`.
 * `Singularity.LinkFrame.CubeFrame.wallPoint_seminorm`, `Singularity.LinkFrame.CubeFrame.norm_wallPoint`: `|f|_{w'} = |φ f|_{γ'}^λ` and `|I|_{w'} = |I 𝒪_{Z,z}|_{γ'}^λ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

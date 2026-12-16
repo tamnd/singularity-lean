@@ -53,6 +53,11 @@ coefficient of every element of `S[μ, μ⁻¹]` lies in `C`, and projecting an 
 degree `0` shows that a degree `0` element of `F[t, t⁻¹]` integral over `S[μ, μ⁻¹]` lies in `C`. For
 `x = κ / c ∈ B₀` with denominator `c t^e`, the elements `c^N (α / β)^{M e}` and
 `κ c^{N - 1} (α / β)^{M e}` are such degree `0` elements.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial

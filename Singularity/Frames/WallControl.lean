@@ -41,6 +41,11 @@ change of `τ'`.
   with the germs of `X_S` maps `J 𝒪_{Y,z₀}` onto `J 𝒪_{Z,z}`.
 * `Singularity.LinkFrame.CubeFrame.Restricts.radical_comap_pullbackIdealAt_cubeBoundary`: the
   radical identity `√(π_T 𝒪_{Z,z} ∩ 𝒪_{Y,z₀}) = √(π_S 𝒪_{Y,z₀})`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

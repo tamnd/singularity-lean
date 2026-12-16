@@ -28,6 +28,11 @@ The stable ideals of a trivial frame are the ideal sheaves whose support lies in
 * `Singularity.LinkFrame.isTrivial_trivialFrame`: the trivial frame has the trivial torus and the trivial chain.
 * `Singularity.LinkFrame.n_le_of_topologicalKrullDim_le`: `n(A) ≤ dim X` for every link frame.
 * `Singularity.LinkFrame.exists_controls_of_trivialFrame`: global property (R) of the trivial frame on `(Y, π)` gives an ideal sheaf that controls `J` at every point of the link.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry

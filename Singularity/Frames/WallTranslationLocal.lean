@@ -31,6 +31,11 @@ generator of the boundary is not a unit:
 * `Singularity.LinkFrame.CubeFrame.coeffsIn_integralClosurePow_translation_of_not_isUnit`: the
   rescaled translation keeps the integral closure of the Taylor coefficient ideal of `J 𝒪_{Z,z}`
   for a stable `J` at every point where `G` is not a unit.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

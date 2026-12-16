@@ -35,6 +35,11 @@ for the monomial valuations of `Ch`.
   degree `0`.
 * `Singularity.WallQuotient.coeff_mem_integralClosurePow_of_homChart`: the rescaled translation
   keeps the integral closure of `Tc_τ(J)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial IsLocalRing

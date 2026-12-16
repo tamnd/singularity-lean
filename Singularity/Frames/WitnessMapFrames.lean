@@ -19,6 +19,11 @@ Both frames have the same rank, chain and radii as `A`, with the grading and the
 
 * `LinkFrame.StableOpen.witnessMap`: the witness map from `A` at `W.U.ι z` to `A|W` at `z`.
 * `LinkFrame.blowupFrame_witnessMap`: the witness map from `A` at `f y` to `A_Y` at `y`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

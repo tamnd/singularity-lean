@@ -50,6 +50,11 @@ the same ideals, so `exists_homChart` applies.
 * `Singularity.WallQuotient.twistChart`: a log chart with monomials twisted by units.
 * `Singularity.WallQuotient.exists_homChart_of_isHomogeneousPrime`: a homogeneous chart at every
   homogeneous prime with an integrally closed local ring, for an ideal with homogeneous radical.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial IsLocalRing IsDiscreteValuationRing

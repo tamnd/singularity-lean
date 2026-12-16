@@ -51,6 +51,11 @@ point of `w`, for `f ∈ J`. For every `ℓ`:
   fractions of degree `0`.
 * `Singularity.WallQuotient.coeff_mem_integralClosurePow_of_isFrac_notMem`: Case B.
 * `Singularity.WallQuotient.coeff_mem_integralClosurePow_of_isSlope`: Case A.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial

@@ -24,6 +24,11 @@ This file proves the input of the first case of part (A) of item PC.4s.3c of iss
 * `Singularity.LinkFrame.CubeFrame.pullbackIdealAt_cubeBoundary_le_radical_coord`: the coordinate `t_v` is a boundary section for `π_S 𝒪_{Z,z}`.
 * `Singularity.LinkFrame.CubeFrame.stalkMap_germ_coord_ne_zero`: `t_v ≠ 0` in `𝒪_{Z,z}`.
 * `Singularity.LinkFrame.CubeFrame.exists_oneUnits_rescale`: `τ(G^N) = G^N U` and `τ(t_v) = t_v V`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

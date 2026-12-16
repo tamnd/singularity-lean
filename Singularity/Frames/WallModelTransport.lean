@@ -28,6 +28,11 @@ The argument uses only that `D'` is graded and the compatibility of `e` with `Λ
 * `Singularity.LinkFrame.CubeFrame.IsFracModel.isFracEquiv`, `Singularity.LinkFrame.CubeFrame.IsWallModel.isFracEquiv`: two fraction models, or two wall models, of the same stalk give such an isomorphism.
 * `Singularity.LinkFrame.CubeFrame.IsFracModel.exists_homChart_of_homChart`, `Singularity.LinkFrame.CubeFrame.IsWallModel.exists_homChart_of_homChart`: a homogeneous chart with weights in `H_y` at one fraction model gives one at every fraction model of the same stalk.
 * `Singularity.LinkFrame.CubeFrame.classZeroAt_of_exists_fracModel`, `Singularity.LinkFrame.CubeFrame.classZeroAt_of_exists`: (W0) holds once every centre over `û` has one fraction model, or one wall model, with such a chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

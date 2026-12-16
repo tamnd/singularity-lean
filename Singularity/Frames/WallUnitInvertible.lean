@@ -19,6 +19,11 @@ Let `q : Y ⟶ X` and `ρ : Z ⟶ Y` be morphisms of schemes and `J` an ideal sh
 * `Singularity.isPrincipal_pullbackIdealAt_comp_of_isInvertibleInverseImage`: `J 𝒪_{Z,z}` is principal and nonzero.
 * `Singularity.LinkFrame.CubeFrame.IsWallUnitAt.of_isInvertibleInverseImage`: (H2) from invertible inverse images of `q^* a` and `q^* b`, and (H3), give a wall unit.
 * `Singularity.LinkFrame.CubeFrame.Restricts.isWallUnitAt_of_isNormalizedBlowup`: at the Gauss point of radius `σ` over a point `w` of the cube link of `A_S` with `σ^N |a + b|_w^M = |a|_w^M`, every point over its rescaled point of a normalized blowup along `𝔟 c R` is a wall unit, where `𝔟 = Q₀ (q^* a) (q^* (a + b)) L` and `c` is the coordinate ideal of `v`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

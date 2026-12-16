@@ -18,6 +18,11 @@ The normalized blowup of `X_T` along `I 𝒪_{X_T}` is the base change `Y'` of `
 * `Singularity.exists_logChart_stalk_of_isPullback_equiv`: Statement P(a2) for a base change of an affine space, with the monoid `ℕ^V × Q` of the chart.
 * `Singularity.LogChart.seminorm_mono_pos`: a multiplicative seminorm `v ≤ 1` with `|P|_v > 0` is positive on the monomials of a log chart for `P`.
 * `Singularity.LinkFrame.CubeFrame.Restricts.exists_gaussChoice_prod`: a choice of data for the Gauss point of `I 𝒪_{X_T}` at `u` with a product chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits IsLocalRing

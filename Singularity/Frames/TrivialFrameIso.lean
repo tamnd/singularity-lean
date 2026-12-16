@@ -26,6 +26,11 @@ The projectivity of `ρ` in part (2) is `trivialFrame_isLocallyProjective` in `S
 * `Singularity.IsNormalizedBlowup.isIso_restrict_supportCompl_of_isDomain`: a normalized blowup along `I` is an isomorphism off the support of `I` where the local rings are integrally closed domains.
 * `Singularity.isIso_restrict_comp_of_isNormalizedBlowup`: Proposition 8.2.2(3).
 * `Singularity.trivialFrame_isIso`: the isomorphism claims of Proposition 8.2.2 and part (3).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

@@ -41,6 +41,11 @@ Lemma 9.3.6, since every `φ(e^a)` is a monomial times a unit.
 * `Singularity.taylorCoeffIdeal_map_eq_of_lattice`: `Tc_R(J R) = φ(Tc_{R₀}(J)) R`.
 * `Singularity.WallQuotient.HomChart.taylorCoeffIdeal_locMap_eq`: (T2),
   `Tc_{D_y}(J D_y) = Tc_{B₀}(J) D_y` for the chart `zeroChart` of `B₀`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries IsLocalRing LaurentPolynomial

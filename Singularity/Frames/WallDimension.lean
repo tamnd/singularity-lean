@@ -50,6 +50,11 @@ the chart is `κ^e υ^{-d} t^0` times the unit `υ^d t^{e d}`. This needs neithe
 * `Singularity.WallQuotient.HomChart.ringKrullDim_degZero`: `dim B₀ = dim D_y`.
 * `Singularity.WallQuotient.HomChart.ringKrullDim_degZero_quotient`: `dim B₀ / I = dim D_y / I D_y`.
 * `Singularity.WallQuotient.radical_comap_map_locMap`: `√(I D_y) ∩ B₀ = √I`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial IsLocalRing

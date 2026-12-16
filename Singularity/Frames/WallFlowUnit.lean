@@ -22,6 +22,11 @@ The proof: the generator `g` and the image `g₀` of a generator `a₀` of the b
 * `Singularity.LinkFrame.CubeFrame.IsWallModel.isFrac_of_comp`: fractions move along a map of wall models.
 * `Singularity.LinkFrame.CubeFrame.IsWallModel.unitDegrees_le_of_comp`: `H_y ⊆ H_{y'}`.
 * `Singularity.LinkFrame.CubeFrame.IsWallModel.unitDegrees_le_of_isNormalizedBlowup`: the same for normalized blowups along ideals with nowhere dense support.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

@@ -16,6 +16,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 * `Singularity.LinkFrame.residueIndep_of_triangular`: the same at a point of a link frame.
 * `Singularity.LinkFrame.iterCoeff_mem_of_fixed`: an element moved by one flow of a chain has iterated coefficient `0` at every index with a positive entry at another flow.
 * `Singularity.LinkFrame.coeff_normalizedExpansion`: the coefficient of a normalized expansion.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing

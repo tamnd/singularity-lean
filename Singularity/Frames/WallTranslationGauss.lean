@@ -54,6 +54,11 @@ numerator. The case `m = 0` is the coefficient `k = 0`. For `m > 0`, induct on t
 monomials `e^a` with `ℓ(a) ≥ t + K m` gives `κ_K t^K ∈ J_ℓ'(t)`, because the cofactors have
 degrees `K - deg a ≥ 0`. By the first statement, the coefficients of `Θ(κ_K t^K)` lie in `J_ℓ(t)`,
 so the lower part of `q` satisfies the hypothesis, and the induction goes on.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial

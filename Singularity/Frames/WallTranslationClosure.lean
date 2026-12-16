@@ -36,6 +36,11 @@ Writing `x = a' / s'` with `s' ∉ y` gives `a' = c t⁻¹ s'` in `D`, and a com
 * `Singularity.WallQuotient.exists_isFrac_pos_of_not_isHomogeneousPrime`: a homogeneous unit of
   positive degree at a prime that is not homogeneous.
 * `Singularity.WallQuotient.isFrac_of_not_isHomogeneousPrime`: the slope is a fraction.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial

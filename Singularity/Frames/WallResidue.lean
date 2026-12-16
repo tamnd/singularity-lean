@@ -47,6 +47,11 @@ This is the hypothesis on `b` of `WallQuotient.HomChart.taylorCoeffIdeal_locMap_
 * `Singularity.WallQuotient.eval₂_residue_injective`: `ū` is transcendental over `κ(B₀)`.
 * `Singularity.WallQuotient.exists_eval₂_residue`: `κ(D_y) = κ(B₀)(ū)`.
 * `Singularity.WallQuotient.isAbsolutePBasis_residue_cons`: the upstairs `p`-basis.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing

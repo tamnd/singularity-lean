@@ -32,6 +32,11 @@ For the Gauss corollary, `G` is a boundary section of the log chart, so `G = u e
 * `LinkFrame.IsStable.seminorm_coeff_rescale_le`: the bound `η(y) ≤ |J 𝒪_{Z,z}|_η` for a multiplicative seminorm `η ≤ 1` with `0 < η(G) < 1`.
 * `LinkFrame.CubeFrame.pullbackIdealAt_cubeBoundary_le_radical`: the image of a generator of `π` at `ρ z` is a boundary section for the cube boundary `π_S 𝒪_{Z,z}`.
 * `LinkFrame.IsStable.gaussValue_coeff_rescale_le`: the bound `|y|_{η_w} ≤ |Tc(J 𝒪_{Z,z})|_w` at the Gauss point of a monomial valuation.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries IsLocalRing

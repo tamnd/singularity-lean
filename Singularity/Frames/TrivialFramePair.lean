@@ -30,6 +30,11 @@ The normalization is the disjoint union of normalizations of the components (`ex
 * `Singularity.isBoundaryPair_opens`: a nonempty irreducible open subscheme of a normal variety regular off a nowhere dense boundary is a boundary pair.
 * `Singularity.trivialFrame_isLocallyProjective`: Proposition 8.2.2(2), `ρ` is projective, from Proposition 6.2.9(3).
 * `Singularity.trivialFrame_pair`: Proposition 8.2.2.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Topology TopologicalSpace

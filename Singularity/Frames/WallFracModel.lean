@@ -17,6 +17,11 @@ Then (W0), `ClassZeroAt κ v Ξ u`, holds: every wall model of the stalk is a fr
 ## Main results
 
 * `Singularity.LinkFrame.CubeFrame.Restricts.classZeroAt_isGoodAt_of_fracModel`: (W0) and goodness at `u` from fraction models with a homogeneous chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology
