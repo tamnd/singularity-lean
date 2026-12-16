@@ -26,6 +26,11 @@ This file is item L5-3a-2 of the ball-map descent (Statement C, route Θ), the s
 By Lemma 13.3.3 (`Charts.IsRegularLocalChart.exists_presentation`), `R` is the local ring of `k[ξ, θ]`, where every polynomial over `k` that vanishes at `(ξ, θ)` is a multiple of one polynomial `G(ξ, Y)` with `|∂_Y G(ξ, θ)| = 1`. Put `ξ' = (z, u, w)`. Then `|ξ' - ξ| ≤ η = max_j |u_j - y_j| < 1`, and since polynomials over `k` are `1`-Lipschitz on `𝒪`, the polynomial `H(Y) = G(ξ', Y)` over `𝒪` has `|H(θ)| ≤ η` and `|H'(θ)| = 1`. The lemma of Hensel gives a root `θ'` with `|θ' - θ| ≤ η`, and the zero `(ξ', θ')` of `G` gives the point `Q` with `|Q f - f| ≤ η` (`Charts.exists_algHom_of_root`). It fixes `z`, so it is a ball point.
 
 For the value of `h`, the leading form (`Charts.IsRegularLocalChart.exists_eq_add_eval_isHomogeneous`) writes `h = Σ g_i z_i + P(y)` with `P` homogeneous of degree `d` over `R` and a coefficient of absolute value `1`. The residue of `P` is a non-zero polynomial over the infinite field `κ`, so it has a non-zero value at some point `b`, and the constants `v = b` give `|P(v)| = 1`. Take `u = τ v` above. Then `Q(P(y)) = τ^d P^Q(v)`, where `P^Q` is `P` with `Q` applied to the coefficients; these move by less than `1`, so `|P^Q(v)| = 1`. The rest `Σ Q(g_i) z_i` has absolute value at most `max_i |z_i| < |τ|^d`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

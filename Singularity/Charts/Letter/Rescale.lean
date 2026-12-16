@@ -30,6 +30,11 @@ how a twist system at a point `z` meets a chart parameter `ν • z`.
 The identity is termwise: `ν ^ (p ^ D - p ^ d) * ν ^ p ^ d = ν ^ p ^ D` since `p ^ d ≤ p ^ D`
 when `0 < p`. At `d = D` the factor is `ν ^ 0 = 1`, so the top block is unchanged, and the
 coefficients stay in `K(a)` with absolute value at most `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

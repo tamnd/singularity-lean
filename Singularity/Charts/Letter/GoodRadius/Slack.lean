@@ -22,6 +22,11 @@ Let `α` be a coordinate translation along `y_j` of a monomial chart `C` of `K`,
 * `Charts.Letter.exists_gt_absVal_coeff_le`, `Charts.Letter.absVal_point_sub_le_of`.
 * `Charts.Letter.forall_exists_dominates_logJacInf_le_absVal_det`, `Charts.Letter.exists_dominates_forall_le_absVal_det`.
 * `Charts.Letter.exists_isNormNonincreasingAt_gt_of_slack`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

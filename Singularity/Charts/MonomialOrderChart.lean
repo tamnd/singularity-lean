@@ -17,6 +17,11 @@ This is steps 9b-1b and 9b-1c of Statement P, items PC.7f and PC.7g.
 * `chartCoord_mem_nonZeroDivisors`, `maximalIdeal_eq_span_chartCoord`, `ringKrullDim_eq_r`, `exists_primeField`: the hypotheses of `Singularity.OrthantOrder` for the ring of the chart.
 * `monoOrd_eq_neg_log`: when the `log |z_i|` are linearly independent over `ℤ`, `|b| = exp(-ord_{s₀}(b))` for `s₀ = (-log |z_i|)_i`.
 * `exists_eq_pow_mul_iff`: the ray criterion. If `z_i = ∏_l z'_l^(M_il)` for a second chart `C'` whose ring contains `R`, then `F ∈ R` lies in `z'_j^n R'` exactly when `n ≤ ord_s(F)` for the column `s = (M_ij)_i`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing Ideal Singularity.OrthantOrder

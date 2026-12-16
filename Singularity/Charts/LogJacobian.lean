@@ -17,6 +17,11 @@ The proof follows the book. The log-dual derivations `d_m = n'_m ∂'_m` of `C'`
 * `Charts.logDual_div_eq_of_isMonomial`: `d_m(f) / f = d_m(e) / e + a_m` for a monomial `f = e z'^a` of `C'`.
 * `Charts.Chart.Dominates.logJacobian_mem`: the entries of the logarithmic Jacobian matrix lie in `R'`.
 * `Charts.Chart.Dominates.det_logJacobian_mem`, `Charts.Chart.Dominates.absVal_det_le_one`: the logarithmic Jacobian lies in `R'`, and `|logJac(C, C')| ≤ 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

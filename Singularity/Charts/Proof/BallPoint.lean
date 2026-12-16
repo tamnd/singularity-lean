@@ -30,6 +30,11 @@ The extension to `R_A` is `π(a / s) = π₀ a / π₀ s`, well defined since `|
 * Ball points live on a `Subring`, so that both `C.ring.toSubring` and `chartHenselSubring C a` fit without coercion lemmas.
 * The field `k` is an explicit argument of `IsBallPoint`, since it occurs only in the bound on `k`.
 * The extension to the ring of a chart asks `z_i ∈ A` for the model `A`. A regular local chart only gives `z_i ∈ R_A`, and the bound `|π z_i - z_i| < |z_i|` does not pass from the model to `R_A` for a coordinate outside the model. Adjoining the coordinates to the model does not change `R_A` (`Monomialization.localRing_le_localRing`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

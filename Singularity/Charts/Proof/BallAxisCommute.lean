@@ -25,6 +25,11 @@ The integrality of the new variables over a kept ring is in `Singularity.Charts.
 * `Charts.axisBallVars`, `Charts.axisVars`: the new variables `Y_i`, and the substitution `T ↦ T`, `X_i ↦ Y_i`.
 * `Charts.axisCompose`, `Charts.axisSubst`: `q` applied after `θ`, and `θ` applied after `q` followed by the substitution.
 * `Charts.IsCoordinateBall.axisCompose_eq`: the two agree on a separable chart, and `Charts.IsCoordinateBall.coeff_axis_eq` is the same statement in coefficients.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Finsupp

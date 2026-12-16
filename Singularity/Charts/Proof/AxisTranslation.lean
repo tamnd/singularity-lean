@@ -15,6 +15,11 @@ Let `Q : L → L'` be an isomorphism of subfields of `Ω` over `k`, let `C` be a
 * `Charts.seriesTransport`: the map `Q α Q⁻¹ : L' → L'⟦X⟧`.
 * `Charts.IsCoordinateTranslation.transport`: `Q α Q⁻¹` is a coordinate translation of `L'` along the same coordinate of `Q(C)`.
 * `Charts.FormalFlow.transportOf`: the flow `Q α Q⁻¹` with the cap of `α`, when `|Q(c)| ≤ 1` for the law constant `c`. It is a pushforward of the flow along `Q` (`Charts.FormalFlow.isPushforward_transportOf`), so `Charts.FormalFlow.exists_finset_radius_lt_mul` bounds its radius once `Q` keeps the absolute values on a finite set.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

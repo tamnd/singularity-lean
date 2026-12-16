@@ -38,6 +38,11 @@ these residues is at most `trdeg_k K`.
 * `eRk_pointResidueField_pairField_le`: the residue field of the compositum has rank at most
   `trdeg_k K` over the defining field of `[P]`.
 * `bound`: the axiom `bound`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set

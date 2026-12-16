@@ -21,6 +21,11 @@ The twist system of a coefficient family `c` over a commutative ring `R` is homo
 
 * `Letter.eval₂_homTwistPoly`, `Letter.eval₂_homTwistPoly_one`: the values of the system along a ring hom.
 * `Letter.twistQuotBasis_apply`, `Letter.twistQuot_free`, `Letter.twistQuot_finite`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

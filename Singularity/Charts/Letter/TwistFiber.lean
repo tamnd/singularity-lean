@@ -26,6 +26,11 @@ quotient to `F`, and there are finitely many of those.
 * `Letter.finite_twistFiber`: for `1 < p`, a coefficient family whose second block is the identity
   in the top `p`-degree, and a fixed first block `s₀`, the zero set of the twist system in the
   second block is finite.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial MonomialOrder

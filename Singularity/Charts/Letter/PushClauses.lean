@@ -29,6 +29,11 @@ the identity and the `inl` block has a determinant of absolute value `1`.
   most `1`, and are normalized at the top `p`-degree `D`.
 * `Letter.ConjugatesMovesOnZeroLocus p Φ Θ c`: on the small zero locus of the twist system in the
   closed unit polydisc, `Θ` conjugates the move of the inclusion of `K` up to nearness.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

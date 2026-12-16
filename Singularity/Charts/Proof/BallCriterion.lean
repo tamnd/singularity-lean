@@ -24,6 +24,11 @@ The boundary decomposition does not use Krull's theorem. Among all representatio
 For the ball points, L5-3a-2 (`Charts.IsRegularLocalChart.exists_ballPoint_absVal_eq_pow`) gives a degree `d` and, for every `τ` with `|z_i| < |τ|^d` and `|τ| < 1`, a ball point `Q` that fixes `z` and has `|Q h| = |τ|^d`. The coefficients `Q c_q` stay in `𝒪`, so `|Q g| = |τ|^d |z^α|` once `|τ|^d |z^α| > |z^q|` for all `q ∈ F`. Values `|τ|` close to `1` give `|Q g| > t |z^α|`.
 
 For the criterion, the ball points give `|z^α| ≤ |w|` for `w ∈ s₁`, and `|z^α| ≤ |z^β|` for `(m, β) ∈ s₂`, where `α` is the exponent of the boundary decomposition. The toric refinement `C'` of Proposition 13.2.2(b) (`Monomialization.exists_toricRefinement`) for the monomials `z^α`, `z^q` and `z^β` puts every quotient of them with absolute value at most `1` in the ring of `C'`. Then `w / z^α = h + Σ c_q z^q / z^α` lies in the ring of `C'` and has absolute value `1`, so it is a unit, and `w` is a unit times the adapted monomial `z^α`. In the same way, `m / z^β = h z^α / z^β + Σ c_q z^q / z^β` lies in the ring of `C'`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

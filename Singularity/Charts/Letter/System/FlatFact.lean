@@ -35,6 +35,11 @@ Factoring a nonzero polynomial `g` over `F` into linear factors then shows that 
 * `Singularity.Charts.Letter.gradedMoveFixingFlat_of_aleph0_lt`: Fact 3 over every `κ₀`.
 * `Singularity.Charts.Letter.gradedMoveFixingFlat`: the same under the standing hypotheses with the
   cardinality bound.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal Polynomial HahnSeries Singularity.Dimension

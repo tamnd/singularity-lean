@@ -8,6 +8,11 @@ import Singularity.Charts.Proof.BallLawCoeff
 # The family of the push of a push
 
 The push of a push along a ball `q` (item PC.9 of #1432) is computed with one family of Hahn series on triples `(g, x, y)` of multi-indices: the term `π(h^|g| coeff_g q(f)) / π(h)^|g| · n_{g,x,y} X^x X′^y`, where `n_{g,x,y}` is the coefficient of `X^x X′^y` in the `g`-th power of the law (`Charts.lawPolyPow`). It vanishes unless `|g| ≤ |x| + |y|`, so it is small when `|π| ≤ 1` on `R` and `|X_i| ≤ m`, `|X′_i| ≤ m′` with `m, m′ < |π h|` (`Charts.isSmall_recentreTerm`). Its sums along `g` are the terms of the push at the law `X ⊕ X′` (`Charts.fiberSum_fst_recentreTerm`), since the law is a polynomial.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPowerSeries

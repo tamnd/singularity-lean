@@ -26,6 +26,11 @@ terms at a Gauss point; a general `f` is a quotient `a / b` of such elements.
   `ExistsLetterOfBaseAtIntegerConstants`, with the transport of Hensel values of part S4.
 
 This is part L1 of block B3.4b of route R1 for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

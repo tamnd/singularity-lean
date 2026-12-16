@@ -24,6 +24,11 @@ Put `Z = θ - θ₀` and `H(X) = P(X + θ₀)`. The coefficients of `H` lie in `
 ## The choices
 
 The chart `Ca` of `L(a)` is a hypothesis, so that this step does not depend on how that chart is built. Its coordinates enter only through an equivalence of the `z` and an embedding of the `y`, which pass unchanged to `Ĉ`. No hypothesis on `C` is needed, since `Ca` carries the bounds `|f| ≤ 1` on `R₀`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

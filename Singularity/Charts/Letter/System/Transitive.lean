@@ -29,6 +29,11 @@ For `lift`, the lift of `Charts.exists_isometry_smul_eq_self_residueAut` fixes a
 * `exists_smul_eq_self_and_res_eq`: an automorphism of `κ` over `k` fixing the defining field of
   the grade of `y` is the residue map of an isometric `k`-automorphism fixing `y` (the axiom
   `lift`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

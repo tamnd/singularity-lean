@@ -23,6 +23,11 @@ The model elements and the `a_i` have absolute value at most `1`, so `R₀` lies
 ## The choices
 
 The chart and the Gauss tuple enter only through the bound `|b| ≤ 1` on the generators of `k[A ∪ a]`: the model of a regular local chart lies in the closed unit ball, and a Gauss tuple with radii `1` lies on the unit sphere.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

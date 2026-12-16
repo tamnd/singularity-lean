@@ -25,6 +25,11 @@ Let `C` be a monomial chart of a subfield `K` of `Ω = κ((t^ℝ))` and `y_j` on
 * `Charts.Letter.goodRadius_pos_lt`.
 * `Charts.Letter.absVal_point_sub_lt`.
 * `Charts.Letter.exists_algHom_extend`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

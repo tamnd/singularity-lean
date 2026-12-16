@@ -49,6 +49,11 @@ A ball point of `Hens(D) ⊆ 𝒪` is a local contraction (`Charts.IsBallPoint.i
   product chart, which need not be ball points. The bounds `η`, `η'` of ball points may differ.
 * The agreement on `D` is stated through `Subring.inclusion (le_hensClosure D)`, so that it reads
   as an equation of ring homs on `D`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

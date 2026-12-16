@@ -28,6 +28,11 @@ This file is item SC14 of the proof of Statement C (Volume 10, Section 21.3, #14
 ## The choices
 
 The plan states ball lifting with `M'` finitely generated. The proof uses only `trdeg_k M' ≤ ℵ₀`, positive radii and largeness, so these are the hypotheses. The transport asks that `X` is a configuration: the flows `g_t` of `X` map `K` into `K(a)^h`, which `j` fixes, so `j g'_t j⁻¹ = g_t` on `K`, and the elements of `Ψ` lie in `K`, so `j` fixes them. Without these two facts `j` may move `g_t(f)` and `ψ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

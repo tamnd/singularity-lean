@@ -34,6 +34,11 @@ permutations.
   class of `P` and acts on `κ` as the automorphism itself.
 * `Letter.eRk_le_of_le`, `Letter.isFlat_of_le`: the algebraic matroids of `κ` over `κ₀ ≤ κ₁`.
 * `Letter.fiberGroupEmbedding_injective`: the embedding is injective.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Cardinal Singularity.Dimension

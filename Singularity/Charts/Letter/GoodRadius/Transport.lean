@@ -23,6 +23,11 @@ Let `C` be a monomial chart of a function field `K ⊆ Ω` and `r` the good radi
 * `Charts.Letter.exists_algEquiv_extend`, `Charts.Letter.hasGaussElements_of_isLarge`.
 * `Charts.Letter.closedDiscShiftsSameGraded_goodRadius`.
 * `Charts.Letter.absVal_seriesCoeff_mul_le_point_sub`, `Charts.Letter.restrict_eq_point`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

@@ -16,6 +16,11 @@ Part of the induction step of Statement C (item SC9 of #1435). For a configurati
 ## Main results
 
 * `Charts.Configuration.IsConfiguration.exists_auxGauss`: the auxiliary Gauss triple of radii `(r, 1/2, 1/2)` keeps the corank.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Cardinal

@@ -32,6 +32,11 @@ contains `ν`, at each zero `z` of the twist system with `|φ ν · z_l| ≤ 1` 
   adapted monomials of `C'`: the word is at most `|ϖ| |π (x i)|` at `|z_l| ≤ 1 / |ν|`.
 
 This is part of item RC-monic of block B4 of route R1 for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal
