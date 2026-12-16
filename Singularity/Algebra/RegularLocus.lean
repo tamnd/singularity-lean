@@ -43,6 +43,11 @@ The topological result uses the finitely many minimal primes of the closure of t
 ## References
 
 * [Mat89] H. Matsumura, *Commutative Ring Theory*, Cambridge University Press, 1989.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

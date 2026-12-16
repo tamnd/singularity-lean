@@ -34,6 +34,11 @@ The regular property is direct. Each local ring `A_p` is a field or a discrete v
 
 * [Mat89] H. Matsumura, Commutative Ring Theory, Section 32.
 * [EGA4] A. Grothendieck, J. Dieudonné, Éléments de géométrie algébrique IV, Section 7.8.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing

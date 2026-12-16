@@ -35,6 +35,11 @@ The uniqueness of the Cohen ring of a field that is not perfect is not proved. T
 * [Mat86] H. Matsumura, Commutative ring theory, Theorem 29.1.
 * [Bou83] N. Bourbaki, Commutative algebra, Chapter IX, Section 2.
 * [Stacks] The Stacks Project, Tag 0328.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing Polynomial

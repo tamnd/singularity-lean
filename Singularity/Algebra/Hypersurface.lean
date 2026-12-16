@@ -15,6 +15,11 @@ The ring `S` is a domain, so `f` is a nonzerodivisor, and the dimension drops by
 
 * `Singularity.Algebra.spanFinrank_maximalIdeal_le_spanFinrank_maximalIdeal_quotient_of_mem_sq`: if `x ∈ 𝔪²`, then the maximal ideal of `R/(x)` needs as many generators as `𝔪`.
 * `Singularity.Algebra.isRegularLocalRing_quotient_iff`: Proposition 1.2.10 of Volume 1.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing Ideal

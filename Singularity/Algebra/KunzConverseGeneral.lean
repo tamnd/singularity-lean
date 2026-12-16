@@ -38,6 +38,11 @@ The proof is elementary and follows the method of Lech. A family `f_1, ..., f_n`
 * [Lec64] C. Lech, Inequalities related to certain couples of local rings, Acta Math. 112 (1964).
 * [AIM06] L. L. Avramov, S. Iyengar, C. Miller, Homology over local homomorphisms, Amer. J. Math. 128 (2006).
 * [Mat89] H. Matsumura, Commutative Ring Theory, Theorem 7.6 (the equational criterion of flatness).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

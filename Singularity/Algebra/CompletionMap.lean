@@ -25,6 +25,11 @@ Let `S → T` be a map of Noetherian local rings with `m_S T = m_T`. This file g
 * `injective_of_ringKrullDim_le`: a surjection from a domain of finite dimension onto a ring of at least the same dimension is injective.
 * `flat_of_completionMap_bijective`, `isRegularLocalRing_of_completionMap_bijective`: if `Ŝ → T̂` is bijective, then `T` is flat over `S`, and `S` is regular when `T` is regular.
 * `completionMap_bijective`: if `Ŝ` is a domain and `S`, `Ŝ`, `T`, `T̂` have the same dimension, the map `Ŝ → T̂` is bijective.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing

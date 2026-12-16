@@ -73,6 +73,11 @@ catenary property of a field is not proved, and the G-ring property of a finitel
 is not proved. Corollary 5.2.9 is proved only for the J-2 property. Theorem 5.3.6 is not proved
 here; its J-2 part is `Singularity.isJ2_of_resolution` (Corollary 5.3.5). Proposition 5.3.8 and
 Example 5.3.9 are proved only in the steps listed above, and the ring of Nagata is not built.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing TensorProduct

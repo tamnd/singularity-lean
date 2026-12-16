@@ -19,6 +19,11 @@ Let `R` be a ring of prime characteristic `p`. The module `F_* R` of Volume 1, S
 ## Main results
 
 * `Singularity.Algebra.finite_frobeniusPushforward_of_isFFiniteField`: `F_* R` is a finite `R`-module if `R` is essentially of finite type over an F-finite field (Proposition 3.4.2).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

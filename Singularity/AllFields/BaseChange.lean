@@ -36,6 +36,11 @@ Section 23.1 of Volume 10 of the handbook passes from a field `K` to a subfield 
 Mathlib descends universally closed, finite type and smooth morphisms along faithfully flat quasi-compact morphisms, and descends the diagonal of a property that descends. A morphism is separated if and only if its diagonal is universally closed, which gives Appendix A.6.2 for separated and proper morphisms. Mathlib has neither the limit theorem for schemes of finite presentation, nor the regularity of separable field extensions, nor blowups. The statements are the ones of Appendix A.6, as definitions of propositions. The regularity of a separable base change is proved from formally smooth flat local homomorphisms in `Singularity/Algebra/SeparableRegular.lean` and `Singularity/AllFields/RegularStalkMap.lean`, the dimension of a base change from Noether normalization in `Singularity/AllFields/KrullDimBaseChange.lean`, its reducedness from separating transcendence bases and unramified algebras in `Singularity/AllFields/ReducedBaseChange.lean`, and Appendix A.6.5 from Theorem 6.1.3(3) in `Singularity/AllFields/BlowupBaseChange.lean`.
 
 A field extension `K / K₀` is separable in the sense of Appendix A.6.3 and [Stacks, Tag 030O] if it is `Algebra.IsTranscendentalSeparable K₀ K`: every finitely generated subextension is separably generated. A blowup is `IsBlowup`, the universal property of [Stacks, Tag 0806] among locally Noetherian schemes, so Appendix A.6.5 is stated for locally Noetherian schemes, where every quasi-coherent ideal is of finite type.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits TensorProduct

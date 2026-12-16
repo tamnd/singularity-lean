@@ -23,6 +23,11 @@ The module `F_* R` is finite over `R`, so `R̂ ⊗_R F_* R` is the `I`-adic comp
 ## References
 
 * [Kunz76] E. Kunz, On Noetherian rings of characteristic p, Amer. J. Math. 98 (1976).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AdicCompletion TensorProduct

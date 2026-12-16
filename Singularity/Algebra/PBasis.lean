@@ -21,6 +21,11 @@ The definition is Definition 6.2.1 of the handbook for a finite set `B`. The `p`
 * `Singularity.Algebra.IsPBasis.card_eq`: two finite `p`-bases have the same number of elements.
 
 The second claim of Corollary 6.2.4, `dim_K Ω_{K/k} = |B|`, needs Theorem 6.2.3. The file `Singularity/Algebra/PBasisDifferentials.lean` proves the inequality `dim_K Ω_{K/k} ≤ |B|`, and the file `Singularity/Algebra/PBasisExistence.lean` proves the equality.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Algebra

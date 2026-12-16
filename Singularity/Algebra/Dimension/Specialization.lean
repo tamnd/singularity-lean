@@ -21,6 +21,11 @@ subfield also holds at `x'`.
 * `Singularity.Dimension.exists_subalgebra_algHom_of_specialization`: a specialization `z ↦ z'`
   over `κ₀` extends to an algebra map on a subalgebra of `κ` that contains `κ₀`, the tuple `z`
   and the inverses of the values `g(z)` of polynomials `g` with `g(z') ≠ 0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial
