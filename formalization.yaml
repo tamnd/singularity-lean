@@ -780,6 +780,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. For an orthonormal p-basis u of an ultrametric normed field of characteristic p, the bounded series map to a complete ultrametric field of characteristic p with norm equal to the sup norm and dense quotients, in which the images of u and of the variables form an orthonormal p-basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.norm_coeff_pderiv_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over an ultrametric normed field, the coefficient of the partial derivative of a power series in X_i at t has norm at most the coefficient of the series at t + e_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.isRestrictedSeries_pderiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over an ultrametric normed field, the partial derivatives of a restricted series are restricted. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.hasValuedSum_valuation_iff
       kind: theorem
       status: proved
