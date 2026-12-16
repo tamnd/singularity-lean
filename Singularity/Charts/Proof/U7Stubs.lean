@@ -50,7 +50,7 @@ theorem absVal_sub_le_of_near_adjoinTuple {K : IntermediateField k Ω} {ι : Typ
     (ha' : ∀ i, φ ⟨a i, mem_adjoinTuple K a i⟩ = a i) (x : adjoinTuple K a) :
     absVal (φ x - (x : Ω)) ≤ θ * absVal (x : Ω) := by
   classical
-  set i₀ : K →+* adjoinTuple K a := (IntermediateField.inclusion (le_adjoinTuple K a) : _)
+  set i₀ : K →+* adjoinTuple K a := (IntermediateField.inclusion (le_adjoinTuple K a)).toRingHom
   set g : ι → adjoinTuple K a := fun i => ⟨a i, mem_adjoinTuple K a i⟩
   -- A polynomial over `K` evaluated at `a` inside `K(a)`.
   have hv : ∀ P : MvPolynomial ι K,
@@ -157,7 +157,8 @@ theorem IsLocalContraction.apply_mem_of_isHenselClosed {D : Subring Ω}
         Subtype.ext (mul_inv_cancel₀ (by intro h; rw [h, map_zero] at hw; exact zero_ne_one hw))
       refine hS.2 (P₀.map σ) (((Polynomial.monic_toSubring _ _ _).2 hP).map σ) (fun i => ?_)
         (σ ⟨ϑ, hϑ⟩) ?_ ?_ ⟨σ ⟨ϑ₀, hϑ₀H⟩, hσϑ₀, ?_⟩
-      · rw [Polynomial.coeff_map]
+      · rw [Polynomial.coeff_map, show P₀.coeff i = ⟨P.coeff i, hcH i⟩ from
+          Subtype.ext (Polynomial.coeff_toSubring _ _ _)]
         exact (hmem.1 (hc i)).2
       · rw [Polynomial.eval_map_apply, hP₀, map_zero]
       · rw [Polynomial.derivative_map, Polynomial.eval_map_apply]
