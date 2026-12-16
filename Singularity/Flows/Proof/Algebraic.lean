@@ -2,13 +2,16 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Algebraic.Homogenization
 import Singularity.Flows.Proof.Algebraic.WeightedDegree
 
 /-!
 # Noether normalization with degree bounds
 
 Weighted degree bounds for monic polynomials over a polynomial ring, weighted integral elements,
-and the total degree bound on their traces (`Proof/Algebraic/WeightedDegree.lean`).
+and the total degree bound on their traces (`Proof/Algebraic/WeightedDegree.lean`). The
+homogenization map, weighted integrality as integrality of `a X^N`, and products of weighted
+integral elements (`Proof/Algebraic/Homogenization.lean`).
 
 ## Source
 
