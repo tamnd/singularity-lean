@@ -20,6 +20,11 @@ Stability of `Ξ` is used only as a hypothesis, and only through its support cla
 
 * `Singularity.LinkFrame.CubeFrame.exists_finset_centre_lift_eq`: the label on one chart.
 * `Singularity.LinkFrame.CubeFrame.exists_centreLabel`: Lemma 7.10, finiteness.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

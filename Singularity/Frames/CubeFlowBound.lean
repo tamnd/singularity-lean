@@ -25,6 +25,11 @@ Fix a point `z` of the link of `X_S` with centre `x'` over `x ∈ X`, a flow `φ
 * `Singularity.BethPoint.IsBoundedSeries`: a series bounded by `c` at a point, for the radius `Λ`.
 * `Singularity.isBoundedSeries_algebraMap_stalk`: step 2, for a ring map `K' → K'⟦ε⟧` with bounded images of the germs of `X` and the coordinates.
 * `Singularity.LinkFrame.cubeFlow_boundary`, `Singularity.LinkFrame.cubeTranslation_boundary`: condition (C3) for the flows of the cube frame.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

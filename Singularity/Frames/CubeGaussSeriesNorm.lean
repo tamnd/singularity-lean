@@ -24,6 +24,11 @@ The bound `N_r(F G) ≤ N_r(F) N_r(G)` holds for any submultiplicative nonarchim
 * `Singularity.GaussSeries.gaussNorm_le_one_of_isIntegral`: if `F` has finite norm and satisfies a monic equation whose other coefficients have norm at most `1`, then `N_r(F) ≤ 1`.
 * `Singularity.GaussSeries.gaussNorm_eq_inv_of_mul_eq_one`: if `F H = 1` and every term of `F` is at most `v(F_0)`, then `H` has finite norm and `N_r(H) = v(F_0)⁻¹ = N_r(F)⁻¹`.
 * `Singularity.GaussSeries.exists_mul_eq_one_gaussNorm`: the same when `F_0` is a unit of `R`, with the inverse of `F`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Filter Topology

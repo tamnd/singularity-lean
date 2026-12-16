@@ -42,6 +42,11 @@ of its homogeneous elements.
 * `Singularity.LinkFrame.CubeFrame.pullbackIdealAt_cubeBoundary_eq_span_isCubeMonomial` and
   `Singularity.LinkFrame.CubeFrame.eq_span_isCubeMonomial_of_mem_minimalPrimes`: the boundary
   `π_S` and its minimal primes at any point are spanned by cube monomials.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing

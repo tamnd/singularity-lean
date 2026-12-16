@@ -26,6 +26,11 @@ One variable at a time. For a list `l` of variables, the point `γ_l` of the lin
 * `LinkFrame.CubeFrame.gaussExt_liesOver`: `γ(w, r)` lies over `w`.
 * `LinkFrame.CubeFrame.logCoord_gaussExt`: `ℓ_v(γ(w, r)) = r_v`.
 * `LinkFrame.CubeFrame.gaussExt_mem_cubeLink`: `γ(w, r)` lies in the cube `L_S`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

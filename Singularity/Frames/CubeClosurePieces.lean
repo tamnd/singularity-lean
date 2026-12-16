@@ -22,6 +22,11 @@ The ideal `K_d` is invariant if `J` is, since `t^d` is homogeneous of weight `(0
 * `Singularity.LinkFrame.CubeFrame.Restricts.isInvariant_coeffIdeal_of_mem_weight`: the coefficient ideals of an invariant ideal along a homogeneous section are invariant.
 * `Singularity.LinkFrame.CubeFrame.Restricts.support_coeffIdeal_subset_of_section`: the coefficient ideals along a section have their support in the boundary.
 * `Singularity.LinkFrame.CubeFrame.Restricts.exists_flow_eq_coordMonomial`: each flow of `A_S` is the restriction of a flow of `A_T` with the same radius that fixes `t^d`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory PowerSeries

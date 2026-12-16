@@ -22,6 +22,11 @@ Stability of `Ξ` is used only as a hypothesis, and only through its support cla
 * `Singularity.LinkFrame.CubeFrame.functionFieldValuation_sum_eq_one`: the step for sums of homogeneous elements.
 * `Singularity.LinkFrame.CubeFrame.exists_finset_homogeneous_closure`: finitely many homogeneous generators of a chart.
 * `Singularity.LinkFrame.CubeFrame.sectionValue_lift_gaussExtOf`: norms of sections at the lifts.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 

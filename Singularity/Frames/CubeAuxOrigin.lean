@@ -11,6 +11,11 @@ import Singularity.Frames.CubeGaussRestrict
 # The chart at the origin over the lift of a Gauss point
 
 Let `q : X_T ⟶ X_S` be a map of cube frames, `Y` the base change along `q` of a normalized blowup `Y₀` of `X_S`, and `ρ'` log radii on `T` that are `ρ` on `S`. The lift to `Y` of `γ(w, ρ')` has a centre `y` over the centre `y₀` of the lift of `γ(w, ρ)`, and every `t_u`, `u ∈ T \ S`, vanishes at `y`. So a log chart of `Y₀` at `y₀` gives the chart at the origin of `Y` at `y` (`LogChart.originChart`, item 7d.3 of Statement P): its monoid is `ℕ^(T \ S) × Q`, and a `p`-basis at `y₀` is one at `y`, since a polynomial is its constant term modulo the `t_u`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits IsLocalRing

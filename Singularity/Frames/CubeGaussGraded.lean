@@ -24,6 +24,11 @@ One variable at a time, along the tower of Gauss points that defines `γ`. For n
 * `LinkFrame.CubeFrame.IsGaussGraded.of_isCoordGraded`: the step of the tower.
 * `LinkFrame.isGaussGraded_gaussTower`: each point `γ_l` of the tower is graded.
 * `LinkFrame.CubeFrame.isGaussGraded_gaussExt`: the Gauss extension `γ(w, r)` is graded.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

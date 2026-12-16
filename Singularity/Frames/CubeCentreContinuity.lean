@@ -28,6 +28,11 @@ Stability of `Ξ` is used only as a hypothesis, and only through its support cla
 * `Singularity.LinkFrame.CubeFrame.isClosed_setOf_centre_lift_mem`: the radii with centre of `ζ̂_ρ` in an open set form a closed set.
 * `Singularity.LinkFrame.CubeFrame.seminorm_germ_lift_gaussExtOf`: there the norm of a section over the open set is a Gauss value on `X_S`.
 * `Singularity.LinkFrame.CubeFrame.continuousOn_sectionValue_lift_gaussExtOf`: hence it is continuous there.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology

@@ -22,6 +22,11 @@ The inverse image of `J ∏_v ((t_v) + π^(N_v))` is generated at `y` by one ele
 * `Ideal.span_singleton_sup_eq_or`: in a local domain, a principal ideal `(t) + P` is `(t)` or `(p)` for some `p ∈ P`.
 * `LinkFrame.CubeFrame.pullbackIdealAt_boundary_pow_le_span_coord`: `t_v` generates the extension of `π^(N_v)` at the centre.
 * `LinkFrame.CubeFrame.dvd_pow_of_isStableCentre_polyannulus`: `t_v` divides `a^(N_v)` for every `a` in the boundary ideal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry IsLocalRing

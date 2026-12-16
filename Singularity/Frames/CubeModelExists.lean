@@ -17,6 +17,11 @@ This file is part of item PC.7e of Statement P on issue #1432 (Volume 10, Steps 
 * `CellData.exists_isCubeModel`: Step 4 output gives a cube model (Definition 14.13).
 
 Joint model (all hypotheses of `CellData.exists_isCubeModel` at once). Let `k = ℚ`, `A = 𝔸⁶` on `z₁, z₂, u₀, u₁, u₂, y` with boundary `z₁` and `w` centred at the origin, `S = {a}` with `N_a = 2` and one cell with `r_a = -1/2`, chart `(z₁, y)` with `z₁` monomial, `α` the translations `z₁ ↦ z₁ + z₁ X` and `y ↦ y + X`. Take `S₁ = {a₁}` with `cp a = a₁`, `ρ₁ a₁ = -1/2`, `DD` with the one cell chart `(z₁, y, t_{a₁})` and `DD.α` the same translations fixing `t_{a₁}`, `DC` with `s = 1`, `c₁ = e^(-1/4)`, `ℓ = b₁`, `F` the direction `y`. Let `S' = {a₁, b₁}` with `N_{b₁} = 3`, `ρ' b₁ = -1/4`, `ϖ = z₁`, `J₀ = Ξ₁ = K_0 = (z₁)`. The ideal `I = s' (y, t_{b₁}, z₁³)` is stable, `s'` is invertible on its normalized blowup, the centre of `η'` has local ring the localization at the origin of `ℚ[z₂, u₀, u₁, u₂, y/t_{b₁}]` tensored with the toric ring `ℚ[z₁, t_{a₁}, t_{b₁}, z₁²/t_{a₁}, z₁³/t_{b₁}]`, which is log regular for `z₁ t_{a₁} t_{b₁}`, and the rescaled flow `y/t_{b₁} ↦ y/t_{b₁} + X` fixes the boundary sections and moves the ring visibly. The same data work over `𝔽_p` for every prime `p`, `p = 2` included.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

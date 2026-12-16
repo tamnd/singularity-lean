@@ -21,6 +21,11 @@ This file is part of item PC.7e of Statement P on issue #1432 (Volume 10, Step 1
 on `C₁` (`CellData.modelIdeal`) is stable when its factors are (`CellData.isStable_modelIdeal`). At every point of a normalized blowup along `s`, each of its factors is principal (`CellData.isPrincipal_modelIdeal_factors`): the inverse image of `s` is principal and nonzero there, and a factor of a nonzero principal ideal of a local domain is principal (`IsNormalizedBlowup.isPrincipal_pullbackIdealAt_of_dvd`).
 
 Example: `A = (𝔸¹_x, (x))`, `S = ∅`, `Ξ₁ = J₀ = (x)`, one cell, `Jset = {0}` with `K_0 = (x)`, `S₁ = {a}` with coordinate `u`, and `q γ` the projection. Then `s = (x)³ ((u) + (x))` on `𝔸²_{x,u}`, its normalized blowup is the blowup of the origin, and at each of its points `(x)`, `(x)` along `q γ` and `(u) + (x)` are principal.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

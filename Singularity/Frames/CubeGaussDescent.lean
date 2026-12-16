@@ -17,6 +17,11 @@ Write `κ y = A / B` with `A`, `B` sections of `X_{S′}` over the torus stable 
 ## Main results
 
 * `LinkFrame.CubeFrame.Restricts.normLE_restrictLink`: the bound `|y| ≤ c` descends from `η` to its restriction.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

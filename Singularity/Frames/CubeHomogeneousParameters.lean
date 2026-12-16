@@ -17,6 +17,11 @@ For a cube frame `C` and a homogeneous local subring `R` of the function field o
 
 * `Singularity.Algebra.GradedNakayama.exists_isRegularSystemOfParameters`: a regular system of parameters chosen in a generating set of the maximal ideal.
 * `Singularity.LinkFrame.CubeFrame.IsHomogeneousRing.exists_isRegularSystemOfParameters`: a regular homogeneous ring has a regular system of parameters of homogeneous elements.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing TensorProduct

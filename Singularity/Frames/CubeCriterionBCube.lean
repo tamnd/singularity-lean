@@ -19,6 +19,11 @@ When `Ξ 𝒪_{X_W}` is invertible, `X_W` is also the normalized blowup along `�
 * `Singularity.IsNormalizedBlowup.exists_factor_of_isInvertibleInverseImage`: the factorization `X_W ⟶ X_Ξ` as the normalized blowup along `W 𝒪_{X_Ξ}`, unique.
 * `Singularity.LinkFrame.CubeFrame.taylorRadiusAt_cube_of_movesVisibly`: Criterion B on a cube frame, over the rescaled points on the link of `(X_S, π_S)`.
 * `Singularity.LinkFrame.CubeFrame.stableChartRel_of_movesVisibly`: the same statement as the stable chart relation `ρ(Ξ, W; z)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory MvPowerSeries IsLocalRing

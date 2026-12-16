@@ -27,6 +27,11 @@ The points `v` are the seminorms at the centres of the points `uW` read on the l
 * `Singularity.seminorm_eq_of_dvd_of_eq`: the norms of `f ∣ g` agree everywhere once they agree at one point.
 * `Singularity.LogChart.exists_index_le`, `Singularity.LogChart.exists_index_forall_iff`: steps 2 and 3.
 * `Singularity.taylorRadiusAt_of_derivExpansion`: Criterion A from the expansion.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
