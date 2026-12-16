@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Algebraic.FirstVariable
 import Singularity.Flows.Proof.Algebraic.Homogenization
 import Singularity.Flows.Proof.Algebraic.MonomialSpan
 import Singularity.Flows.Proof.Algebraic.SeparableRange
@@ -19,7 +20,9 @@ automorphism groups that are triangular on generators (`Proof/Algebraic/Monomial
 separable elements and elements of the base field, and coefficients over a closure
 (`Proof/Algebraic/SeparableRange.lean`). Integrality multipliers, and the finiteness of an
 algebra over a subalgebra preserved by a triangular group whose fixed elements are scalars
-(`Proof/Algebraic/UnipotentFinite.lean`).
+(`Proof/Algebraic/UnipotentFinite.lean`). The second embedding of a polynomial ring in a field
+that inverts the first variable, the reflection linking it to the first, and the degree
+bounds and integrality they give (`Proof/Algebraic/FirstVariable.lean`).
 
 ## Source
 
