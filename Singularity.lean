@@ -36,6 +36,7 @@ import Singularity.Statements.Excellent
 import Singularity.Frames.GlobalR
 import Singularity.Frames.StableIdeals
 import Singularity.Frames.FlowDomain
+import Singularity.Frames.FlowDomainChecks
 import Singularity.Frames.CubeLink
 import Singularity.Frames.LinkCover
 import Singularity.Frames.CubeMaps
@@ -138,6 +139,7 @@ import Singularity.Frames.CubeSkeletonModel
 import Singularity.Frames.CubeSkeletonRefine
 import Singularity.Frames.StratumClosure
 import Singularity.Frames.CubeGaussValue
+import Singularity.Frames.CubeKernelValue
 import Singularity.Frames.CubeGaussContinuity
 import Singularity.Frames.OrbitRankMono
 import Singularity.Frames.RestrictOpen
