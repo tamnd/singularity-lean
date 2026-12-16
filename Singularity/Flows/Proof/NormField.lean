@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.NormField.Residue
 import Singularity.Flows.Proof.NormField.Retraction
 
 /-!
@@ -9,4 +10,7 @@ import Singularity.Flows.Proof.NormField.Retraction
 
 A spherically complete subfield `K'` of an ultrametric field `E` is the image of a `K'`-linear
 retraction of norm at most `1` (`NormField/Retraction.lean`).
+The integers and residues of an ultrametric normed field, and points where a polynomial with
+integral coefficients has a value of norm `1` when the residue field is infinite, are in
+`NormField/Residue.lean`.
 -/
