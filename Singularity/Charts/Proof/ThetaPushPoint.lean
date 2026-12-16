@@ -34,6 +34,11 @@ extends to the fraction field of `H(C, a)`, which contains `L(a)`.
   fraction field of `H(C, a)`.
 * `Charts.ChartTowerθ.exists_pushField`: with an expansion, the push point extends to an embedding
   of `L(a)` into `Ω`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

@@ -27,6 +27,11 @@ For example, take `t` with `|t| = 1` and a transcendental residue, `L = k(t)`, t
 ## The proof
 
 `π'(f) - π(f)` is the sum of the terms `π(co e) c^e` of positive degree. A small family attains the absolute value of its sum at one of its terms (`Charts.exists_absVal_hsum_le`), which gives the strict bound. A ball point moves the closed unit ball by less than `1`, so it keeps residues, and for `|c| = 1` the residue of the sum is the finite sum of the residues of the terms, that is `P(res c)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

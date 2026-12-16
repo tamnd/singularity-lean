@@ -37,6 +37,11 @@ statement of the commutation itself.
   graded trivial at every element of a finite set moves all of them by at most one `θm < 1`.
 * `Charts.IsAxisCommuting`: the commutation of the letters with the action, up to the larger of
   the tower constant and the perturbation constant.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

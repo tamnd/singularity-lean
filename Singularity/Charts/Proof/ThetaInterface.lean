@@ -24,6 +24,11 @@ Route Θ proves Statement C♭ with no translations by an induction on the coran
 ## The choices
 
 Points are ring homs `L →+* Ω`, not `k`-algebra homs, so that `g ∘ P` is a point for every automorphism `g` of `Ω`. Letters act on points through `Moves`, and nothing here speaks of the group that the letters generate inside the automorphisms of `Ω`. Nearness is relative, `|P' f - P f| ≤ ϑ |P f|`, as in `AreNear`, but with the constant `ϑ` explicit, so that several nearness statements can share it.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

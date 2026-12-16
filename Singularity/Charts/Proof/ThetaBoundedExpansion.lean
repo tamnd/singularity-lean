@@ -16,6 +16,11 @@ The push of route Θ reads the chart tower through `ChartTowerθ.HasLaurentExpan
 * `Charts.ChartTowerθ.HasBoundedExpansion`: over the inclusion, the tower is a convergent power series on `|s| ≤ ρ`, with coefficients bounded by `|f|` that are limits of elements of `L(a)`.
 * `Charts.ChartTowerθ.HasExpansion.hasBoundedExpansion`: an expansion gives a bounded expansion when the tower does not raise absolute values at a Gauss tuple of radius `1`.
 * `Charts.ChartTowerθ.HasBoundedExpansion.hasLaurentExpansion`: a bounded expansion is a Laurent expansion.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

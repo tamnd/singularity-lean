@@ -18,6 +18,11 @@ This file proves that the start datum `D₁ = D.withStart u g₁` of route Θ ha
 * `Charts.Datum.withStart_field`: the field of the start datum is `K(u)`.
 * `Charts.IsStartData.corank_eq`: `corank D₁ = corank D`.
 * `Charts.IsStartData.corank_pos`: positive corank passes from `D` to `D₁`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

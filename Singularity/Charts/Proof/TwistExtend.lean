@@ -30,6 +30,11 @@ tuple of radii `c` over `F(a)^h` because `φ` preserves the Gauss norm
 isometric automorphism `τ`, and `g' = g ∘ τ` sends `b` to `φ(b)`. It maps `K` onto `K`: `φ(b) ∈ K`,
 and `b = ψ(φ(b))` for the inverse `ψ` of `φ`, with coefficients in `F(a)^h = g'(F(a)^h)`. No
 non-tightness enters.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

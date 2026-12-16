@@ -27,6 +27,11 @@ The same holds for every chart tower with expansions of a normal action, with no
 * `Charts.ChartTowerθ.isExpanding_of_isExactOnAxis`: a chart tower with expansions that is exact on an axis, with `|b| = r(F) > 0` below the cap, is expanding.
 * `Charts.absVal_div_sub_div_le`: a quotient of `θ`-near values is `θ`-near the quotient.
 * `Charts.ChartTowerθ.isExpanding_of_notNull`: a chart tower with expansions of a normal action is expanding (item K1-low).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

@@ -29,6 +29,11 @@ loops of `W`. Conjugating it by an absorbing word makes it stable under conjugat
 * `Words.MoveSystem.IsCommutatorShape.isGoodShape`
 * `Words.MoveSystem.isConjugationStable_conjugateShape`
 * `Words.MoveSystem.exists_isBalanced_isGoodShape_isConjugationStable`
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set

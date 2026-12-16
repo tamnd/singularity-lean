@@ -18,6 +18,11 @@ of the two conjugate shapes `C ⬝ sh ⬝ C⁻¹` built on them, provided `sh` k
 * `Words.MoveSystem.evalWord_eq_runWord_conjugatingWord`
 * `Words.MoveSystem.evalShape_conjugateShape_mv`: a move that exchanges the conjugating words
   exchanges the conjugate shapes.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Set

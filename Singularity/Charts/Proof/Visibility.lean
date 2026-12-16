@@ -33,6 +33,11 @@ Clause (3c) of a solution of Statement C (Definition 21.1.2 of Volume 10, the fi
 ## The choices
 
 The map `α` is any map `L → L⟦X⟧`, and a ring map with constant coefficient the identity where products and sums are used, so the results serve the coordinate translations of a datum and the formal flows of a configuration alike. The reduction to the two shapes is proved for a monomial witness in every regular local chart, and for every witness in a monomial chart with `c = 0`. For a chart with non-monomial coordinates `y_j`, an element of `R` need not have a leading monomial, and the reduction is not proved; there the witness of the right shape is a hypothesis.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Finset

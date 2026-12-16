@@ -17,6 +17,11 @@ Let `w` be a Gauss tuple of positive radii `c` over `L` and `P` an isometric emb
 
 * `Charts.map_eval₂_adjoinTuple`: a ring map of `L(w)` sends the value of `R` at `w` to the value of `R` at the image of `w`, with coefficients mapped through its restriction to `L`.
 * `Charts.FormalFlow.exists_realizeAdjoinVia`: the embedding `τ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

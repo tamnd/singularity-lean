@@ -21,6 +21,11 @@ Item S0b of block B1 of route R1 of Statement C, step 1: the base of the start l
 * `Charts.FormalFlow.realizeVia`: the realization read through `σ`.
 * `Charts.FormalFlow.realizeRingVia`: the ring map on the ring of the chart, for `|b| < 1`.
 * `Charts.FormalFlow.realizeFieldVia`: its extension to `L`, for `|b| ≤ r(F)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

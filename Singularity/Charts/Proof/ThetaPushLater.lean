@@ -24,6 +24,11 @@ assumptions of `ThetaPush.isFlatDatum_later`.
 * `Charts.ThetaPush.trdeg_later_K₀`, `Charts.ThetaPush.later_lm`: (H1) for `K₀′`.
 * `Charts.ThetaPush.later_algebraicIndependent`: (H2), `T′` is algebraically independent over `K₀′`.
 * `Charts.ThetaPush.isFlatDatum_later`: the later datum is a flat datum.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal
