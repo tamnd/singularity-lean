@@ -19,6 +19,8 @@ a `k`-embedding `Q` of `K(u)` with `Q u = u`.
 * `Charts.exists_ringHom_adjoinTuple_of_injective`: an embedding `σ` of `F` and a tuple `a'` with
   `P ↦ P^σ(a')` injective give an embedding of `F(a)` sending `a` to `a'`, for `a` algebraically
   independent over `F`.
+* `Charts.Tower.TowerData.mem_limitClosure_of_top`: the top lift at `τ` sends `K` into the
+  closure of `K(τ)`.
 * `Charts.Tower.TowerData.exists_pushQ`: the push on `K(u)`.
 
 ## The proofs
@@ -158,6 +160,31 @@ variable {K : IntermediateField k (HahnSeries ℝ κ)} {p N : ℕ} {a : Fin N �
   {FF : Fin n → Bridge.IsometricFamily K a} {nA : ℕ}
   {ℓA : Fin nA → Letter.HenselianPointAction K 1}
 
+/-- **The push lands in the closure of `K(τ)`.** A `k`-embedding `Q′` of `K` that is the top lift
+at `τ` on the ring of `C₃`, with `|τ_i| = 1 / r` and `1 < ρ r`, sends `K` into the closure of
+`K(τ)`. -/
+theorem mem_limitClosure_of_top (R : TowerData p K a FF ℓA) {τ : Fin R.e → HahnSeries ℝ κ}
+    {r : ℝ≥0} (hr : 0 < r) (hρr : 1 < R.ρ * r) (hτ : ∀ i, absVal (τ i) = r⁻¹)
+    (Q' : K →ₐ[k] HahnSeries ℝ κ) (hQ : ∀ f : chartSub K R.C₃, Q' f =
+      R.T₄ (extendPt (restrictPt K.val R.C₄) fun i => ((R.ν₄ : K) : HahnSeries ℝ κ) * τ i) f)
+    (x : K) : Q' x ∈ limitClosure (adjoinTuple K τ) := by
+  have hR := absVal_le_one_of_mem_chartSub R.mono.2.2.2.toIsRegularLocalChart
+  have hν : absVal ((R.ν₄ : K) : HahnSeries ℝ κ) ≤ r :=
+    le_of_mul_le_mul_left (R.ν_le.2.2.trans hρr.le) (zero_lt_one.trans R.one_lt_ρ)
+  have hντ (i : Fin R.e) : absVal (((R.ν₄ : K) : HahnSeries ℝ κ) * τ i) ≤ 1 := by
+    rw [map_mul, hτ i]
+    calc absVal ((R.ν₄ : K) : HahnSeries ℝ κ) * r⁻¹ ≤ r * r⁻¹ := by gcongr
+      _ = 1 := mul_inv_cancel₀ hr.ne'
+  have hsub (f : chartSub K R.C₃) : Q' f ∈ limitClosure (adjoinTuple K τ) := by
+    obtain ⟨b, -, hb, hsum⟩ := R.h₄.exists_isSeriesSum_mul hR f
+    rw [hQ]
+    exact (hsum _ hντ).mem_limitClosure (fun n => limitClosure_mono (le_adjoinTuple K τ) (hb n))
+      fun i => le_limitClosure _ (IntermediateField.subset_adjoin k _ (Or.inr ⟨i, rfl⟩))
+  have := isFractionRing_chartSub R.mono.2.2.1.toIsRegularLocalChart
+  obtain ⟨f, g, -, rfl⟩ := IsFractionRing.div_surjective (chartSub K R.C₃) x
+  rw [map_div₀]
+  exact div_mem (hsub f) (hsub g)
+
 /-- **The push on `K(u)`.** Let `(u, s′)` be Gauss of radii `(r, 1, …, 1)` over `K` with `r > 0`
 and `1 < ρ r`; then `τ = s′ / u` has `|τ_i| = 1 / r`, which is what `exists_pushBase` asks. Some
 `k`-embedding `Q` of `K(u)` fixes `u` and is the top lift of `R` at `ν₄ τ` on the ring of `C₃`. -/
@@ -208,26 +235,8 @@ theorem exists_pushQ (R : TowerData p K a FF ℓA) {u : HahnSeries ℝ κ}
   have huK : IsGaussTuple K ![u] fun _ => r := huτ.of_limit fun f hf ε hε =>
     ⟨f, IntermediateField.subset_adjoin k _ (Or.inl hf), by rwa [sub_self, map_zero]⟩
   -- `Q₀` sends `K` into `L`.
-  have hR := absVal_le_one_of_mem_chartSub R.mono.2.2.2.toIsRegularLocalChart
-  have hν : absVal ((R.ν₄ : K) : HahnSeries ℝ κ) ≤ r :=
-    le_of_mul_le_mul_left (R.ν_le.2.2.trans hρr.le) (zero_lt_one.trans R.one_lt_ρ)
-  have hντ (i : Fin R.e) : absVal (((R.ν₄ : K) : HahnSeries ℝ κ) * (s' i / u)) ≤ 1 := by
-    have hτi : absVal (s' i / u) = r⁻¹ := hτ.absVal_eq i
-    rw [map_mul, hτi]
-    calc absVal ((R.ν₄ : K) : HahnSeries ℝ κ) * r⁻¹ ≤ r * r⁻¹ := by gcongr
-      _ = 1 := mul_inv_cancel₀ hr.ne'
-  have hsub (f : chartSub K R.C₃) : Q₀ f ∈ L := by
-    obtain ⟨b, -, hb, hsum⟩ := R.h₄.exists_isSeriesSum_mul hR f
-    rw [hQ₀]
-    have hK : K ≤ adjoinTuple K fun i => s' i / u :=
-      fun x hx => IntermediateField.subset_adjoin k _ (Or.inl hx)
-    exact (hsum _ hντ).mem_limitClosure (fun n => limitClosure_mono hK (hb n)) fun i =>
-      le_limitClosure _ (IntermediateField.subset_adjoin k _ (Or.inr ⟨i, rfl⟩))
-  have hmem (x : K) : Q₀ x ∈ L := by
-    have := isFractionRing_chartSub R.mono.2.2.1.toIsRegularLocalChart
-    obtain ⟨f, g, -, rfl⟩ := IsFractionRing.div_surjective (chartSub K R.C₃) x
-    rw [map_div₀]
-    exact div_mem (hsub f) (hsub g)
+  have hmem (x : K) : Q₀ x ∈ L :=
+    R.mem_limitClosure_of_top hr hρr (fun i => hτ.absVal_eq i) Q₀ hQ₀ x
   -- `P ↦ P^{Q₀}(u)` is injective, since `u` is algebraically independent over `L`.
   let Q₁ : K →+* L := (Q₀ : K →+* HahnSeries ℝ κ).codRestrict L hmem
   have hinj : Function.Injective (MvPolynomial.eval₂Hom (Q₀ : K →+* HahnSeries ℝ κ) ![u]) := by
