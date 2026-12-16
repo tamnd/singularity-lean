@@ -310,6 +310,7 @@ import Singularity.Charts.Proof.CloseScale
 import Singularity.Charts.Proof.MonicRootBound
 import Singularity.Charts.Proof.PushTowerLemmas
 import Singularity.Charts.Proof.PushRadius
+import Singularity.Charts.Proof.PushBase
 
 /-!
 # The proof of Statement C
@@ -603,4 +604,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.MonicRootBound`: root bounds for monic relations `z ^ N + ∑ j, c j * z ^ j = 0` over the Hahn field (route R1, RC-monic item a1). Over an algebraically closed field a root bound `B` gives `|c j| ≤ B ^ (N - j)` (`Charts.HenselFun.absVal_coeff_le_of_roots`), conversely such coefficient bounds give the root bound `B` (`Charts.HenselFun.absVal_le_of_monic_eq_zero`), and zero roots give zero coefficients (`Charts.HenselFun.coeff_eq_zero_of_roots_eq_zero`).
 * `Singularity.Charts.Proof.PushTowerLemmas`: small chart-generic lemmas for route R1. An action lift commutes with an isometry of `Ω` (`Tower.IsActionLift.apply_comp_isometry`), a point that keeps absolute values is centred (`Tower.isCentredPt_of_absVal_eq`), a Gauss tuple bounds the terms of a polynomial over the closure (`IsGaussTuple.coeff_mul_le_absVal_aeval_limitClosure`), and `|ν₂ z| ≤ 1` for `|z| ≤ ρ` (`Tower.TowerData.absVal_ν₂_mul_le_one`).
 * `Singularity.Charts.Proof.PushRadius`: the radius of a push (move 2 of the corank step). Over a finitely generated `K` and for `ρ > 1` some `r` with `1 / ρ < r < 1` has no positive power among the absolute values of `K` (`exists_pushRadius`), since the `ℚ`-span of the values of `K` is countable.
+* `Singularity.Charts.Proof.PushBase`: the push on the base field (move 2 of the corank step). An action lift at the inclusion of `K`, with the parameters scaled from a Gauss tuple over `K`, is injective (`Tower.IsActionLift.injective_of_isGaussTuple`) and extends to a `k`-embedding of `K` (`Tower.IsActionLift.exists_algHom_eq`), so the top lift of a tower record at `ν₄ τ` is a `k`-embedding of `K` on the ring of `C₃` (`Tower.TowerData.exists_pushBase`).
 -/

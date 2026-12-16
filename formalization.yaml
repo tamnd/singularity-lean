@@ -133060,3 +133060,19 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U1: the radius of a push, Singularity/Charts/Proof/PushRadius.lean). Over a finitely generated field K of Hahn series and for rho > 1, some r with 1/rho < r < 1 has no positive power equal to the absolute value of an element of K, since the Q-span of the orders of K is countable and a power r^m = |h| would put -log r in it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isFractionRing_chartSub
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U2a: the push on the base field, Singularity/Charts/Proof/PushBase.lean). For a regular local chart C of K, K is the fraction field of the chart subring of C, since every element of K is a quotient of elements of the affine model. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsActionLift.injective_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U2a: the push on the base field, Singularity/Charts/Proof/PushBase.lean). An action lift at the inclusion of K and the parameters nu tau, for tau Gauss over K with |nu tau_i| <= 1, is injective, since its value is a series with coefficients in the closure of K whose terms are bounded by the value and whose constant term is the action at 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsActionLift.exists_algHom_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U2a: the push on the base field, Singularity/Charts/Proof/PushBase.lean). An injective action lift at the inclusion of K and a tuple of the closed unit polydisc extends to a k-embedding of K, by the lift to the fraction field and the constant clause of the action lift. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.exists_pushBase
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U2a: the push on the base field, Singularity/Charts/Proof/PushBase.lean). For tau Gauss over K of radius 1/r with 0 < r and 1 < rho r, the top lift of a tower record at the inclusion of K and the parameters nu_4 tau is a k-embedding of K on the ring of the third chart. Axioms: propext, Classical.choice, Quot.sound.'
