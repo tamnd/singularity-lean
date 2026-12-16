@@ -16,6 +16,11 @@ Lemma 17.3.1 of Volume 10 of the handbook. The wild steps of the measure inducti
 * `fst_measure_lt_of_absVal_lt'`: Lemma 17.3.1(b), the step of case W-in.
 * `IsKrasnerPair.measure_comp_X_add_C_lt`: Lemma 17.3.1(c), the step of case T, the measure drop inside the proof of Theorem 15.5.3.
 * `measure_lt_of_fst_lt`: a smaller first entry gives a smaller measure.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

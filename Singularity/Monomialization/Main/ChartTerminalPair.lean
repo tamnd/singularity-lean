@@ -52,6 +52,11 @@ The uniqueness of the Hensel root is proved directly: if `G(θ') = 0` with `h = 
 
 The book assumes `cork(K) ≥ 1`. By (C4) this is `c ≥ 1`, and the main theorem assumes `c ≥ 1`;
 `exists_isTerminalPair_of_corank_pos_of_isMonomialChart` assumes `cork(K) ≥ 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

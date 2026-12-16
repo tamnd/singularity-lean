@@ -30,6 +30,11 @@ The book bounds the coefficients of `r` with Proposition 15.3.7 and the Gauss no
 * `exists_data_resolvingChart_isSmallFor`: Lemma 15.5.1(b) pointwise, for one `h`, `A` and `Ψ`, with the set `Ψ'` at which a chart is needed.
 * `resolvingChart_isSmallFor`: Lemma 15.5.1(b).
 * `resolvingChartsExist_of_absVal_lt_one`: Lemma 15.5.1(a).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

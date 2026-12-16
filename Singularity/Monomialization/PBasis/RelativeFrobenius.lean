@@ -37,6 +37,11 @@ Write an exponent `e` as `p q + r` with `r` reduced. As `c^p = c` in `𝔽_p`, `
 For Theorem 18.2.4, make `K[[X]]` an `A`-algebra by `X_b ↦ P_b`. As `P_b ≡ b` modulo `(X)`, the map `K → K[[X]]/(X)`, `g ↦ g`, is an `A`-algebra map, and `K[[X]]` is complete and separated for the `(X)`-adic topology. The lifting theorem gives exactly one `A`-algebra map `K → K[[X]]` over it, and an `A`-algebra map is a ring map that sends `b = X_b · 1` to `P_b`.
 
 For Lemma 3.2.11, the Frobenius of `A` kills the kernel of `π`, so it factors as `F ∘ π` with a ring map `F : A' → A`. The pushout property gives a ring map `φ : K → A` with `φ (X_b) = β b` on `𝔽_p[X_b : b ∈ B]` and `φ (g^p) = F (φ₀ g)`. The maps `π ∘ φ` and `φ₀` both send `X_b` to `φ₀ b` and `g^p` to `φ₀ g ^ p`, so they agree by the uniqueness of the pushout in `A'`. A ring map `φ'` with `π ∘ φ' = φ₀` and `φ' b = β b` has `φ' (g^p) = F (π (φ' g)) = F (φ₀ g)`, so it equals `φ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open TensorProduct MvPolynomial Singularity.Algebra

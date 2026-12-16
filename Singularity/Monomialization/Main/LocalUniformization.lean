@@ -25,6 +25,11 @@ The proof follows the book. A finite subset `S ⊆ V` lies in an affine model `A
 Statement M gives the local ring at the center as a subring `R` of `K`, and local uniformization (`HasLocalUniformization`) asks for the localization of `B` at the center. The two rings are isomorphic (`isRegularLocalRing_localization_of_coe_eq_centerLocalRing`), through the local ring `centerRing` of `MainTheorem/CenterRing.lean`.
 
 Part (b) of Corollary 17.5.2, for valuations of every rank, rests on the reduction to rank one of Novacoski and Spivakovsky (Theorem 13.5.2), which the book cites and does not prove. It is not formalized here.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

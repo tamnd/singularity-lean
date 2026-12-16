@@ -37,6 +37,11 @@ The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local 
 ## Inputs
 
 The proof has no named input. Corollary 17.4.2 (`lm_of_statements`) uses Theorem 13.4.5 (`lm_of_corank_eq_zero`) through Corollary 14.4.2 (`lm_of_oneVariable_terminal`), and Theorem 13.4.5 uses Theorem 13.4.3, which the book cites from [Kuh10, Theorem 1.1], only in the case that is proved (`mem_henselizationIn_gaussTower` of `Abhyankar/Defectless.lean`). Proposition 14.1.1(b) (`IsBigFieldConstants.hasIsometricEmbeddings` of `Charts/IsometricEmbedding.lean`) is proved: it uses Kaplansky's uniqueness theorem [Kap42, Theorem 5], Appendix A.4.15, which is proved (`kaplanskyUniqueness` of `Valuation/KaplanskyUnique.lean`), and Krull's bound on immediate extensions [Kru32], Appendix A.4.14, which is proved (`exists_forall_isImmediate_mk_le`). Theorem 17.3.2 (`resolvingChartsExist_of_statements`), which Corollary 17.4.2 also uses, has no named input, and Theorem 13.3.7 (`henselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), is proved.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

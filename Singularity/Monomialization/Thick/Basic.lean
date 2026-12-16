@@ -24,6 +24,11 @@ A function field `L` in `Ω` with a `p`-basis `x_1, ..., x_r` is thick (Definiti
 ## Choices
 
 The `p`-basis is a finite set `B ⊆ L` with `Singularity.Algebra.IsPBasis k p B`: the `p`-monomials `x^α = ∏_{b ∈ B} b^{α(b)}`, `α : B → Fin p`, are a basis of `L` over `k L^p`. The book takes `k` perfect, so that `k L^p = L^p`. The maximum over `α` is a supremum in `ℝ≥0`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

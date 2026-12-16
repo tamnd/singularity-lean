@@ -24,6 +24,11 @@ The proof is the book's. Choose `y_0 ∈ Ω` with `y_0^e = x^g`, so `|y_0| = |u|
 ## Choices
 
 The book reduces `f` coefficientwise. Here `f` is written over the valuation ring `{|f| ≤ 1}` of `Ω` and reduced by the residue map `residueRingHom` of `Charts/HahnModel.lean`, so that the reduction commutes with the shift `T ↦ T + t`. The count by reduction is then the Newton polygon count of Theorem 5.3.3(b), `card_roots_filter_lt`, at radius `1`, applied to `f(T + t)`. The potential is defined for every pair `(F, U)`, so `pot_eq_mul_rootMultiplicity` does not ask that `(F, U)` be a state; its disc is `D^-(U, δ)` by Lemma 15.1.3(d) since `δ` is attained at `c_0` (Lemma 16.5.1).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

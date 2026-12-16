@@ -22,6 +22,11 @@ Lemma 15.1.3 says that the disc of a state of distance `δ` is one of the two di
 * `disc_eq_of_isDense`: Lemma 15.1.3(c) for such `F'` with `U ∉ F'`, `B_F(U) = B_{F'}(U)`.
 * `disc_eq_of_attained` and `disc_eq_of_not_attained`: Lemma 15.1.3(d), `B_F(U)` is the open disc `D^-(U, δ)` if `δ` is attained in `F`, and the closed disc `D(U, δ)` otherwise.
 * `disc_anti`: the first half of Proposition 15.1.5(d), the disc shrinks when the field grows.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

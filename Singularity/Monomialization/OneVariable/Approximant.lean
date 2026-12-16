@@ -19,6 +19,11 @@ Lemma 15.4.4(a) applies Lemma 14.1.3 to `F = l`, `F' = l(U)` and `z = U - τ`.
 
 * `exists_isAlgebraic_absVal_sub_lt`: Lemma 14.1.3.
 * `IsState.exists_isAlgebraic_absVal_sub_lt`: Lemma 15.4.4(a).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal Cardinal

@@ -34,6 +34,11 @@ For the independence, the book passes to the completion and a coefficient field 
 
 * [Kunz69] E. Kunz, Characterizations of regular local rings of characteristic p, Amer. J. Math. 91 (1969).
 * [Mat] H. Matsumura, Commutative Ring Theory, Cambridge University Press (1986).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

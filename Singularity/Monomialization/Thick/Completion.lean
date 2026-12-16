@@ -42,6 +42,11 @@ The field `L^p` is `pthPowers L p` and `L̂^p` is `pthPowers L̂ p`, and the deg
 ## Proof
 
 (i) implies (iii): a relation `∑_α e_α^p x^α = 0` over `L̂^p` with a nonzero term of largest value `M` is approximated by `∑_α c_α^p x^α` with `c_α ∈ L` close to `e_α`, whose value is below `C M` while its largest term has value `M`, against thickness. (iii) implies (i): the coordinates in a basis over the complete field `L̂^p` are bounded (`exists_valuation_coeff_le`). The monomials span `L̂` over `L̂^p`, because their span is closed and contains the dense subfield `L` (`span_image_eq_top`), so (ii) and (iii) both say that their number `p^r` is the dimension. Form (iv) is (iii) by Mac Lane's criterion for a `p`-basis (`preservesPIndep_of_isPBasis`). Forms (i), (v) and (vi) are equivalent by Proposition 18.4.4 (`isThick_tfae`), since the dual derivations are the partial derivatives `pBasisPartial`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

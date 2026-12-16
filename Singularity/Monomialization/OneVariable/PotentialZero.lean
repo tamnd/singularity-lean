@@ -22,6 +22,11 @@ The book carries out Steps 7 and 8, the denominators over `A[U]` and the monomia
 * `exists_absVal_aeval_eq_of_le_absVal_sub`: Step 3, the Gauss norm computes `|φ(u)|`.
 * `exists_resolvingChart_of_le_absVal_sub`: Steps 4 to 6 and 8 for `c = 0`.
 * `exists_resolvingChart_of_potential_eq_zero`: Theorem 15.2.3.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial NNReal

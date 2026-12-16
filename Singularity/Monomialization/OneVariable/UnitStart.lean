@@ -29,6 +29,11 @@ Proposition 15.4.6 of Volume 10 of the handbook. Let `(l, U)` be a state with `|
 ## Choices
 
 The residue field `κ_l` is `residueField l`, the field of residues of the elements of `l` of absolute value at most `1`. The reduction of a polynomial with coefficients of absolute value at most `1` is taken through a lift to the ring `absVal.integer` of `Ω` and `integerResidueHom`. The book shows that the roots of the minimal polynomial `f` of `a` have pairwise distinct residues; the proof here uses only the simple root `a`: the bound of `IsIsolatedSimpleRoot.absVal_hasseDeriv_mul_pow_le` at radius `1` gives `|f'(a)| = 1`, so `ā` is a simple root of the reduction of `f`, and its minimal polynomial over `κ_l` is separable. In the lift, the reduction of `P` is stated coefficientwise, `P̄_i = (minpoly κ_l Ū)_i`, and the book's factorization argument for the irreducibility of `P` over `l^h` is replaced by the degree of the minimal polynomial of `a` over `l^h`, whose reduction over `κ_{l^h} = κ_l` has the root `Ū`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

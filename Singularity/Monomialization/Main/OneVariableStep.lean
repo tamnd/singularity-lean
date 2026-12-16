@@ -27,6 +27,11 @@ The proof of Corollary 17.4.2 checks the hypotheses of Corollary 14.4.2. The one
 ## What is not proved
 
 The file has no named input of its own; the hypotheses of `lm_of_statements` are the statements of Corollary 17.4.2, and the results it uses have no named input. Theorem 17.2.3 is `exists_isTerminalPair_of_not_hasBoundedDerivations` of `Main/ZeroDistance.lean`, from Theorem 17.1.6 (`hasBoundedDerivations_of_coordinateDistance_pos`) and Proposition 17.2.2 (`exists_isTerminalPair_of_coordinateDistance_eq_zero`), and it has no named input. Theorem 17.3.2 is `resolvingChartsExist_of_statements` of `Main/MeasureInduction.lean`, from Theorem 15.2.3 (`exists_resolvingChart_of_potential_eq_zero` of `OneVariable/PotentialZero.lean`), which needs `k` perfect, and the inclusion (H1) of Proposition 13.3.2 (`exists_absVal_sub_lt_of_mem_henselizationIn`). Corollary 14.4.2 is `lm_of_oneVariable_terminal` of `Induction/Main.lean`, from Theorem 13.4.5 (`lm_of_corank_eq_zero` of `Abhyankar/Main.lean`), which is proved from Theorem 13.3.7 (`henselizationInvariance` of `Chart/HenselizationInvariance.lean`) and the case of Theorem 13.4.3 (cited from [Kuh10, Theorem 1.1]) that it uses, which is proved (`mem_henselizationIn_gaussTower` of `Abhyankar/Defectless.lean`). Proposition 14.3.5(b) is proved from Theorem 13.3.7 in `Induction/Relative.lean` (`oneVariableProperty_of_states`). Theorems 13.3.7 and 13.4.3 belong to Chapter 13, Corollary 14.4.2 to Chapter 14.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

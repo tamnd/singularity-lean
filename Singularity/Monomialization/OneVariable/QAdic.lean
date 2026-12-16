@@ -25,6 +25,11 @@ Definition 16.3.1 of Volume 10 of the handbook. Let `a ∈ F` and `q = p^j`. A n
 ## Choices
 
 The expansion is defined over any field `F`; its properties need `0 < q`. The `q`-th root `b_0` of `a` is a parameter `b₀ ∈ Ω` with `b₀^q = a` in the uses; in characteristic `p` it is unique. Since `P_k = 0` for `k > deg ψ`, the maximum in the MacLane degree is taken over `k ≤ deg ψ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial

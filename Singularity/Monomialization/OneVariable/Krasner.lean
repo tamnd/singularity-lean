@@ -26,6 +26,11 @@ Theorem 15.4.5 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))`
 The proof is the book's. Put `E₀ = l^h` and `δ = dist(U, l)`. A power `t = τ^r`, `r = p^e`, is separable over `E₀`. Let `M` be the splitting field of the minimal polynomial of `t` over `E₀` in `Ω`, a finite Galois extension of `E₀`, and `H` the subgroup of the `σ ∈ Gal(M/E₀)` with `|σ t - t| < δ^r`; the elements of `Gal(M/E₀)` are isometries by (H3). Over the fixed field `E'` of `H`, the conjugates of `t` are the `σ t`, `σ ∈ H`, so the conjugates of `τ` stay within `δ` of `τ`. If `dist(U, E') < δ` there is a level `0` approximant in `E'`; otherwise the minimal polynomial of `τ` over `E'` is an open disc witness, and Theorem 15.3.5 (`exists_frobeniusBarycentre`) gives an approximant. A level `j` approximant `a₀ ∈ E'` of least level is moved to a root `a` of a monic `f ∈ l[Y]` by (H1) and continuity of roots, and Krasner's lemma (H4) over `E₀` gives `E₀(a) = E₀(a₀) ⊆ E'`. A conjugate `a'` of `a` with `|a' - a| < δ^q` is `σ a` for some `σ ∈ Gal(M/E₀)`; then `σ` moves `t` by less than `δ^r`, so `σ ∈ H` and `a' = a`. The last condition (K4) is Krasner's lemma applied to `τ'^q`.
 
 The book extends `σ` to the algebraic closure of `E₀` in Step 5. Here the computation is done inside `M` with the elements `t^q` and `a^r` of `M`, which avoids the extension.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

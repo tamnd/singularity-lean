@@ -34,6 +34,11 @@ Put `M = k(s ∖ {x})`, let `C` be the algebraic closure of `M` in `Ω` and `M^s
 Step 2 uses the closure `G` of `C` in place of the completion. It contains `M` and `x`, so `L`, which is algebraic over `M(x) = k(s)`, is algebraic over `G`, and A.5.3 for single elements (`exists_absVal_sub_lt_of_isAlgebraic`) makes every element of `L` a limit of elements of `C`, hence of `M^s`. It is separable over `M^s(x)`, so it lies in `(M^s(x))^h` by (H1). Step 3 is Lemma 17.2.1.
 
 Step 4 differs from the book in its route. Every element of `L` is a limit of elements of `C`, so its value and, when it has absolute value at most `1`, its residue are those of an element of `C`. Hence `rr(L) ≤ rr(C) = rr(M)` and `s(L) ≤ s(C) = s(M)`, and `l` is algebraic over `M`, so `rr(l) = rr(M) = rr(L)` and `s(l) = s(M) = s(L)`. The book compares `l(x)` with `l` instead.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

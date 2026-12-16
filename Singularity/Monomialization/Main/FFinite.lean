@@ -43,6 +43,11 @@ In Proposition 17.6.2(a), form (iii) is the linear independence of the `p`-monom
 Statement M over every F-finite field, the field `monomialization` of `PatchedKernelsInDim`, does not follow from Statements O, X and T by this section: an F-finite field such as `𝔽_p((t))` is not finitely generated over a perfect subfield, and the book leaves Statement M over such fields open (Remark 17.6.5, Question 25.2.4, `QuestionMonomializationFFinite`). `rankOneMonomializationFFiniteInDim_of_question` says that Question 25.2.4 is the only missing piece.
 
 Proposition 17.6.2(b), absolute thickness of a valuation of a function field of transcendence degree `1` over an F-finite field, is `Curve.isAbsolutelyThick_of_trdeg_eq_one` in `Singularity/Monomialization/Main/FFiniteCurve.lean`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

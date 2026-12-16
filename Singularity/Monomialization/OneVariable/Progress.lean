@@ -22,6 +22,11 @@ The degrees are full degrees, those of minimal polynomials. The field `E(x)` is 
 ## Proof outline
 
 Write `E = l^h`. Every zero `τ` of `ψ` has `[l(a)^h(τ) : l(a)^h] ≤ [E(τ) : E]`, since `E ⊆ l(a)^h` (Proposition 13.3.2, `henselizationIn_mono`). Some zero `τ` lies in the disc `B_{l(a)}(U)`, so `|U - τ| < |U - a| < δ` and `a ∈ E(τ)`. Then `E(τ) = E(a)(τ)`, and `[E(τ) : E] = [E(a)(τ) : E(a)] [E(a) : E]`. Here `[E(a) : E] ≥ 2`, since no element of `E` is closer to `U` than `δ` (Lemma 15.1.3(b)), and `E(a) ⊆ l(a)^h`. So the degree of `τ` drops strictly.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

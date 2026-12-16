@@ -26,6 +26,11 @@ The henselization `l^h` is `henselizationIn l` of `OneVariable/Measure.lean`, a 
 ## Choices
 
 The factorization `f(a + X) = f'(a) X ∏ (1 + X / (a - a'))` and the Hasse bounds `|f^[i](a)| ρ^(i - 1) ≤ |f'(a)|` that Definition 15.4.1 derives for an isolated simple root are proved in `OneVariable/Descent.lean`, which uses them (`IsIsolatedSimpleRoot.taylor_eq`, `IsIsolatedSimpleRoot.absVal_hasseDeriv_mul_pow_le`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal
