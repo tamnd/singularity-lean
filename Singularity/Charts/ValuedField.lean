@@ -31,6 +31,11 @@ The choices are those of `Singularity.Statements.StableChart`, with the absolute
 * Condition (C1), `m_R = (z, y)`, says: an element of `R` has absolute value less than `1` exactly when it is an `R`-linear combination of the `z_i` and the `y_j`. The residue field of `R` is read in `κ_L`, through the residue map. Condition (C2), that the `|z_i|` are multiplicatively independent, is the linear independence over `ℤ` of the `log |z_i|`.
 * The logarithmic Jacobian of `C` with respect to `C'` is the matrix that expresses the logarithmic differentials `dξ_l / n_l` of the coordinates of `C` in those of `C'`, in `Ω_{L/k}`, after a bijection of the coordinates. Fullness asks a bound `ε > 0` for its determinant over all dominating charts, and over all such matrices; the differentials of the coordinates of a monomial chart form a basis of `Ω_{L/k}` (Lemma 20.1.3(c)), so there is exactly one matrix.
 * A coordinate translation is a `k`-algebra map `α : L → L⟦X⟧` with constant coefficient the identity, so it fixes `k`, together with its cap, a number in `(0, 1)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

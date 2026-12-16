@@ -22,6 +22,11 @@ Let `X` be a tower record and `T` a chart tower whose bottom chart is the bottom
 ## The proof
 
 Both sides are ball points of `H(C₁, a)` that fix `a`, so they are equal once they agree on the chart ring of `C₁` (`IsBallPoint.eq_of_chartHensel`). There the two agreements turn them into the lifts `T₂` and `T₃` of the same action at the scaled parameters, and these agree by `IsActionLift.transport_eq`: the scaled parameters `ν σ` lie in the closed unit polydisc since `|σ| ≤ T.ρ ≤ ρ` and `ρ |ν| ≤ 1`. The parameters `σ` themselves may lie outside the unit polydisc.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

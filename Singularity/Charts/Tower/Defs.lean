@@ -21,6 +21,11 @@ This file holds the first definitions of the tower part of the proof of Statemen
 ## The choices
 
 There is no index set of charts with an order. Statements over "all charts far enough up" quantify over monomial charts ordered by domination, through `EventuallyDom`. Two such statements can be combined (`EventuallyDom.and`) when any two monomial charts have a common dominating one; that is a hypothesis here, and under local monomialization it holds.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

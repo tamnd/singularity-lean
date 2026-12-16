@@ -21,6 +21,11 @@ Let `L` be a subfield of `HahnSeries ℝ κ` with local monomialization. The cha
 ## The proof
 
 Logarithmic Jacobian matrices compose (`Charts.IsLogJacobianMatrix.trans`), so `|logJac(C, D)| = |logJac(C, C')| |logJac(C', D)|`, and `|logJac(C', D)| ≤ 1` when `D` dominates `C'`. If `C'` dominates `C`, every monomial chart `D` that dominates `C'` dominates `C`, so `logJacInf L C ≤ |logJac(C, C')| |logJac(C', D)|`, which gives `logJacInf L C / |logJac(C, C')| ≤ logJacInf L C'`. Fullness gives a monomial chart `C₀` and `ε₀ > 0` with `ε₀ ≤ |logJac(C₀, D)|` for every monomial chart `D` that dominates `C₀`. For `C'` dominating `C`, take `D` dominating both `C'` and `C₀`: then `|logJac(C, C')| ≥ |logJac(C, D)| = |logJac(C, C₀)| |logJac(C₀, D)| ≥ |logJac(C, C₀)| ε₀ > 0`. For `0 < θ < 1`, the infimum `λ = logJacInf L C` is less than `λ / θ`, so some `C''` dominating `C` has `|logJac(C, C'')| < λ / θ`, and then `logJacInf L C'' ≥ λ / |logJac(C, C'')| > θ`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

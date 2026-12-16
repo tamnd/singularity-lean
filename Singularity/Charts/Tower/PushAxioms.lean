@@ -21,6 +21,11 @@ polynomials to the evaluation `addSysEval` of the tower.
 
 * `Tower.eval_twistPoly`: the value of a twist polynomial at `(y on inl, x on inr)` is
   `addSysEval` of the one-variable `p`-polynomials `∑_d c i j d X ^ (p ^ d)` at `(x, y)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

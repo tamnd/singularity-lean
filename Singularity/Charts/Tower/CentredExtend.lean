@@ -18,6 +18,11 @@ A centred point of the product chart of a regular local chart `C` and a Gauss tu
 The ring of the product chart is the base ring `D`, which lies in the closed unit ball. So the first two centred clauses make the point a local contraction of `D`. The ring `D` is local and integrally closed, and a local contraction of `D` extends to a local contraction of `Hens(D)` (`Charts.exists_specialize_hensClosure`), which contains `H(C, a)`. Two local contractions of `H(C, a)` that agree on `D` are equal (`Charts.ringHom_ext_hensClosure`).
 
 The centred point need not be near the inclusion, so the ball point extension does not apply. For instance the point that fixes the model of `C` and sends a coordinate `a i` to `a i + 1` is centred, but moves `a i` by `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

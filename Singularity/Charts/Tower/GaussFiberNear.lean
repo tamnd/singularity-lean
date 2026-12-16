@@ -40,6 +40,11 @@ largest of these finitely many constants is the bound. For the moves by `a` with
 many.
 
 This is part of the R1 route for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

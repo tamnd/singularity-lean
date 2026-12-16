@@ -24,6 +24,11 @@ The Henselian clauses `hens` and `unit` ask for Henselian functions of `B2` for 
 small constants of `chartSub K C'[X₁, …, X_e]`. The residue in `hens` is `f` itself. The clauses
 `const` and `unit` are asked only at admissible points: an admissible point need not be
 `k`-linear, so `T π` on the image of `k` is `π` on that image and not the identity of `k`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

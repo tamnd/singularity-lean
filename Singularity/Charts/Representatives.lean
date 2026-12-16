@@ -20,6 +20,11 @@ Step 2 of the proof of Theorem 5.2.5(a) in Volume 10 of the handbook. Let `L ⊇
 ## The proof
 
 The union of a chain of subfields on which `w` is trivial is again one, so by Zorn's lemma there is a maximal one, `F`. If `x` is algebraic over `F` and nonzero, then `w(x)^n = w(c) = 1` for some `n ≥ 1` and `c ∈ F` (`Charts.exists_pow_valuation_eq_of_isAlgebraic`), so `w(x) = 1`. So `w` is trivial on `F(x)`, and `x ∈ F` by maximality. As `L` is algebraically closed, so is `F`. Let `y` be an element with `w(y) ≤ 1` and suppose that `w(y - c) = 1` for every `c ∈ F`. A nonzero polynomial `h` over `F` splits into linear factors, so `w(h(y)) = 1`. Every element of `F(y)` is a quotient of two such values, so `w` is trivial on `F(y)`, and `y ∈ F` by maximality. Then `c = y` gives `w(y - c) = 0`, a contradiction. The book phrases the last step with the residue field: the residue `ξ` of `y` would be transcendental over the residues of `F`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial IntermediateField

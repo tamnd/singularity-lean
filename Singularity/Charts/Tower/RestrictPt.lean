@@ -23,6 +23,11 @@ Closeness on the coordinates of `C` alone does not suffice: the two points induc
 For `f` in the ring of `C₂` take a monomial `b = e z^m` of `C₂` in the ring of `C₁` with `f b` in the ring of `C₁`. Clearing the negative exponents, `b ∏_{m_i < 0} z_i^{-m_i} = e ∏_{m_i > 0} z_i^{m_i}` in the ring of `C₂`. The centred point keeps `|z_i| > 0` and sends the unit `e` to a unit, so it does not vanish at `b`. Both points agree at `b` and at `f b`, hence at `f`. They agree at `a` too, and a point of the product chart is fixed by its values on the model of `C₂` and on `a` (`Monomialization.productChart_algHom_ext`).
 
 For close points, the elements `x` of the ring with `|π_i x| ≤ 1` and `|π₁ x - π₂ x| < 1` form a subalgebra, since `π₁(x y) - π₂(x y) = (π₁ x - π₂ x) π₁ y + π₂ x (π₁ y - π₂ y)`. It contains the generators, hence the model of the product chart. An element `f = x / s` with `|s| = 1` has `π₁ f - π₂ f = π₁(s⁻¹) π₂(s⁻¹) ((π₁ x - π₂ x) π₂ s + π₂ x (π₂ s - π₁ s))`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

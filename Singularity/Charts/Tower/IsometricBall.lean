@@ -36,6 +36,11 @@ the hypothesis on `δ` gives `η < ε^2`, and local monomialization gives monomi
 general `P`, move the charts, the matrix and `π` to the image `P(L)` by the isometric isomorphism
 `σ : L → P(L)`, which keeps local monomialization, domination, logarithmic Jacobian matrices,
 `|det M|` and the chart constant, apply the first case there, and move the lift back.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

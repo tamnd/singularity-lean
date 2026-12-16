@@ -33,6 +33,11 @@ Proposition 8.4.8 meets `R` as the local ring of a scheme.
 * `IsRegularLocalChart.isMonomial_prod`: products of monomials are monomials.
 * `IsRegularLocalChart.exists_prod_pow_div_mem`, `IsRegularLocalChart.exists_pow_div_mem`: a
   monomial divides a power of `z_1 ⋯ z_r`, and a power of every multiple of `z_1 ⋯ z_r`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing

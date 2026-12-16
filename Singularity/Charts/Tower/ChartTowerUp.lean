@@ -28,6 +28,11 @@ every clause that mentions it is antitone in it.
   `C'` is `T` at the point of the restriction of `π`.
 * `Tower.ChartTower.shrink`, `Tower.ChartTowerA.shrink`: the chart tower with its radius lowered to
   `ρ' ∈ (1, ρ]`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

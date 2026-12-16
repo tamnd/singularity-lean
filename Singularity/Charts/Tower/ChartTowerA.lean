@@ -21,6 +21,11 @@ the clauses that name the second chart for every monomial chart far enough up.
 * `Tower.ChartTower.LiftEqθ`, `Tower.ChartTowerA.LiftEqA`: the lifts of the pushed letters and
   of the extra letters to `C'`, with the moves on levels equal to the lifts.
 * `Tower.ChartTowerA.EqEventually`: these clauses hold far enough up over the second chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

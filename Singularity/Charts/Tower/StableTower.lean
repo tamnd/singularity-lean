@@ -25,6 +25,11 @@ element that every family multiplies by a parameter and the distinguished family
 * `Tower.fixes_of_heq`: the fixing clause passes along an equality of parameter counts.
 * `Tower.existsStableTower_of`: the assembly of `Tower.ExistsStableTower` from the pushed-action
   record, dense values and the tower over a chart.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

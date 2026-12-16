@@ -16,6 +16,11 @@ A finite family of properties that each hold far enough up holds jointly far eno
 
 * `Tower.eventuallyDom_mem_productChart_ring`: an element of `K(a)` of absolute value at most `1` lies in the ring of the product chart far enough up.
 * `Tower.EventuallyDom.forall_fintype`: a finite conjunction of properties that hold far enough up.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Finset

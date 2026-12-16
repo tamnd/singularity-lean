@@ -21,6 +21,11 @@ The level sets of the tower live in the points of a product chart: for a chart `
 ## The choices
 
 The centring tuple holds `z` and `a` only. The coordinates `w` and `a` have absolute value `1`, and a centred point of a dominating chart need not keep `|y_j|`, since `y_j` is in general not a monomial there.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

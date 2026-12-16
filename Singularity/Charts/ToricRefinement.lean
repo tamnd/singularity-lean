@@ -27,6 +27,11 @@ The monomials, adapted monomials and monomial denominators come from Lemma 13.2.
 * `Charts.IsToricRefinement.hasMonomialDenominators`, `Charts.IsToricRefinement.hasMonomialDenominators_of`: monomial denominators over `R` and over every ring over which `C` has them.
 * `Charts.IsToricRefinement.dominates`: `C'` dominates `C`.
 * `Charts.IsToricRefinement.trans`: a toric refinement of `C'` is a toric refinement of `C`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

@@ -17,6 +17,11 @@ Statement P (issue #1432), items PC.7f and PC.7g: the shapes of clauses (3b) and
 ## An example
 
 For the constant translation `β f = f`, (3b) holds, since the coefficient `0` of `β f` is `f`, that of `β(z_i) / z_i` is `1` or `0`, and the others are `0`; (3c) fails, since every coefficient `e ≥ 1` is `0`. A translation is visible only if it moves something at order at least `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity.Charts.ValuedField

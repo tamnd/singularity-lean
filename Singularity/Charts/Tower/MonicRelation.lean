@@ -28,6 +28,11 @@ by the identity principle on the base. Its roots are bounded by the absolute val
 * `HenselFun.absVal_le_of_monicRelation`: the root bound of such a relation.
 
 This is part of item RC-monic of block B4 of route R1 for Statement C (issue #1435).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial NNReal

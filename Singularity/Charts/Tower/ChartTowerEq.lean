@@ -24,6 +24,11 @@ of the families map the product chart of `C₁` into `H(C₂, a)`.
   restriction of `π` is the restriction of the extension of `π`.
 * `Tower.flow_mem_chartHenselSubring`: a flow that maps the ring of `C₁` into `H(C₂, a)` maps the
   ring of the product chart of `C₁` into `H(C₂, a)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal
