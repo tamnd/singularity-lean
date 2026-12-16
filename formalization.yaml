@@ -122524,6 +122524,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). A property of the old, axis and torus blocks holds for every flow of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.extendsTo_of_eq_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A formal flow that extends to F extends to a formal flow of a configuration that is the cast of F. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.hasPolynomialModel_of_eq_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A formal flow of a configuration that is the cast of F has a polynomial model when the cast of F has one. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Enrichment.torus_toConfiguration
       kind: theorem
       status: proved
@@ -122532,10 +122540,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). The enriched configuration is a configuration when X is one and K(b) is full. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.hasPolynomialModel_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A polynomial model (t, θ, P) of α_l gives the polynomial model (t ⊕ b, θ, P) of its extension to K(b), which fixes b. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Enrichment.hasPolynomialModels
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC14). The enriched configuration has polynomial models when X has: a model (t, θ, P) of α_l gives the model (t ⊕ b, θ, P) of its extension. Axioms: at most propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item SC14). The enriched configuration has polynomial models when X has. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Enrichment.T_toConfiguration_natAdd
       kind: theorem
       status: proved
@@ -122544,6 +122556,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). The flow g_{q + l} of the enriched configuration is the l-th flow of the axis block. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axis_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The l-th flow of the axis block is an axis family for α_l at b_l on R_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.var_norm_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The variable b_l of α_l in the enriched configuration has norm the radius of α_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.var_fix_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flow α_l of the enriched configuration fixes its variable b_l. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Enrichment.axisData
       kind: definition
       status: proved
