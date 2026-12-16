@@ -38,6 +38,11 @@ with `p + J adj(M) Y* = q`.
 * `scaledRoot`, `scaledPoint_scaledRoot`, `aeval_scaledSystem_scaledRoot`,
   `det_jacobianAt_scaledSystem_scaledRoot`: over a field, the root `Y* = M (q - p) / J^2` of `G~`
   for a root `q` of `G`, with `J det jac G~(Y*) = det jac G(q)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPolynomial

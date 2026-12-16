@@ -33,6 +33,11 @@ The norm and the degree are kept as data of a predicate, so that no supremum is 
 ## Proof
 
 By `P_k^q = ∑_i n_{k,i} G^i`, `H(P_k)^q = ∑_i H(n_{k,i}) H(G)^i`, and the summand `i` has norm `|n_{k,i}| σ^i` and degree `e i`. The dominance `|n_{k,i}| σ^i < |n_{k,0}|` for `i > 0` (`packetPoly_coeff_lt`) shows that `H(P_k)^q` has norm `|n_{k,0}|` and degree `0`, so `H(P_k)` has degree `0` and norm `M_k` with `M_k^q = |n_{k,0}|`. The summand `H(P_k) H(G)^k` of `H(ψ)` then has norm `M_k σ^k`, whose `q`-th power is `V_k`, and degree `e k`. The summands with `k > m` have smaller norm, and those with `k < m` of the same norm have smaller degree, so `H(ψ)` has degree `e m`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Polynomial Filter Topology

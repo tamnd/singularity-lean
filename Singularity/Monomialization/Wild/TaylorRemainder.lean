@@ -35,6 +35,11 @@ truncation of `Θ(θ)` at `x`, so that `|t - θ| ≤ |x|^M < 1`. With `p = g(z; 
 expansion gives `p(t) = (t - θ) ε` with `|ε - p'(θ)| < 1`, so `ε` is a unit of `R''`; and
 `p(t) ∈ I`, since `p(t) mod I` is the image of `p(θ) = 0` under `φ ∘ Θ`. Hence `t - θ ∈ I`. So
 the two maps agree on `k[z, θ]`, and then on its local ring, as both send inverses to inverses.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

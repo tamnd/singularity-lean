@@ -53,6 +53,11 @@ weights `|h_n| r^n` are at most their value at `n = m`, and smaller for `n > m`.
 `ψ'` at the radius `|U'|` are `|h_n ϖ^n| |U'|^n = |h_n| r^n` for `n < N'`, so the index of `ψ'`
 at `|U'|` is `m`, and Theorem 5.3.3(b) gives `m` zeros in the closed disc. The disc
 `B_{l'}(U')` lies in this closed disc, as `0 ∈ l'`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal Filter Topology

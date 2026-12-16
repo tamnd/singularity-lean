@@ -30,6 +30,11 @@ The remaining points have `|P_i| > 1` for some `i`, or a residue coordinate tran
 ## Choices
 
 The infinite case needs neither `|Q_ν| ≤ 1` nor the condition on the points with both differences less than `1`. The field `k` acts on `Ω` through `κ`, as in `Chart`. The residue level facts are in `Wild/SeparatingResidue.lean`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

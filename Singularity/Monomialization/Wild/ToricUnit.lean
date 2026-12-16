@@ -31,6 +31,11 @@ This is item O2 of the plan for Statement M. Definition 16.5.3 and its checks, i
 ## Choices
 
 The exchange exponents are the Bézout pair `A = gcdA g_m e`, `B = gcdB g_m e` of `newCoord`, and the hypothesis `A g_m + B e = 1` is stated as in `OneVariable/Outside.lean`. The group `Λ` enters only through the hypothesis that `|u^n x^α| = 1` forces `(n, α) ∈ ℤ(e, -g)`, which is one direction of `exists_unitMonomial`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal

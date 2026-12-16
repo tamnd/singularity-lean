@@ -24,6 +24,11 @@ The argument: since `Ω` is algebraically closed, the `F`-embeddings `φ` of `K 
 ## Choices
 
 `Ω = κ((t^ℝ))` is algebraically closed by Proposition 14.1.1(a); this is the hypothesis `IsAlgClosed (HahnSeries ℝ κ)`, an instance for algebraically closed `κ`. The radius of isolation of `c'` is the radius `ω` of isolation of the exchange point, which is `ρ_i` of the plan. The fields are intermediate fields of `Ω` over `F = insideExchangedField C T i`, so `l' = F(w_0, θ_0)` of item W9 is `IntermediateField.adjoin F {w₀, θ₀}`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

@@ -23,6 +23,11 @@ Existence, the bound and uniqueness are `exists_newton` and `newton_unique` in `
 ## Choices
 
 The statement is for any number `m` of equations, since nothing in the proof uses `m = 2`; the inside case takes `m = 2`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 universe u

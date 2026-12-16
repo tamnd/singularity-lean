@@ -27,6 +27,11 @@ The residue of `f(x)` is computed by induction on `f`, since the residue map is 
 For `exists_separating_of_isAlgebraic`, the kernel `M_z` of evaluation at a point `z` with algebraic coordinates is a maximal ideal, since the image `k[z]` is a field. If `M_z ≠ M_y`, the two ideals are coprime, so some `b_z` has `b_z(z) = 0` and `b_z(y) = 1`. If `M_z = M_y`, the point `z` is a conjugate of `y`. The field `k(y)` has a primitive element `θ = H(y)`, so `y_i = p_i(θ)` for polynomials `p_i`, and then `Y_i - p_i(H)` lies in `M_y = M_z`, so `z_i = p_i(H(z))`. Hence `H(z) = H(y)` forces `z = y`. Adding a constant to `H` makes `H(y) ≠ 0`, and `G = H ∏ b_z` separates.
 
 For `infinite_image_frobIdeal`, let `x_i` be transcendental and put `α = x_i^N - x_i` and `β = y_i^N - y_i`, so `α` is transcendental. If `α = β`, choose `j` with `x_j ≠ y_j`; then `E_i^n Y_j` gives the values `α^n (x_j - y_j)`, where `E_i = Y_i^N - Y_i`. If `α ≠ β` and the values `α^n - β^n` of `E_i^n` are not all different, some `g_0 = T^a - T^b` with `a ≠ b` has `g_0(α) = g_0(β) = γ`, which is transcendental, and `g_0(E_i)^e E_i` gives the values `γ^e (α - β)`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal MvPolynomial

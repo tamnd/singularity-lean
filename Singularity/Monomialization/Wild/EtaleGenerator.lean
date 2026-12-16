@@ -43,6 +43,11 @@ put `Z_0 = φ(x)`. Units go to elements of absolute value `1`, which gives `|f_0
 Since `|Y_j| < 1`, the residue of `Z_0` is the residue of `a / s` with `a, s ∈ N` and `|s| = 1`.
 Then `Z = s Z_0 - a` is a root of `f = f_0.scaleRoots s` composed with `X + a`, which is monic
 with coefficients in `N`, and `|Z| < 1` and `|f'(Z)| = |f_0'(Z_0)| = 1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

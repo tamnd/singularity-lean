@@ -23,6 +23,11 @@ The proof is lattice theory. The value `|u|^n` is `|f|` for some `f ∈ l`, and 
 * `exists_ker_adjOrder_of_pow_mem_valueSet`: the kernel of `adjOrder S u` is `ℤν` with `ν_0 > 0` when `|u|^n ∈ |l^×|` for some `n > 0`.
 * `exists_unimodularExchange`: item O6x, the unimodular exchange.
 * `exists_isUnimodularExchange`: the same in the form `IsUnimodularExchange` of `Wild/UnimodularExchangeOut.lean`, the input O6x of the charts up and down of the outside case.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal
