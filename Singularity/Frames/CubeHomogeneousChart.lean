@@ -19,9 +19,10 @@ monomials `e (ι g t^n)`, and so is the maximal ideal when the prime of `y` is g
 
 ## The proof
 
-The subgroups `e (ι K_A t^m)` are independent: if `∑_m ι(g_m) t^m = 0`, then at a Gauss extension
-`|∑_m ι(g_m) t^m| = max_m |g_m|_w e^(m · ρ)` (`functionFieldValuation_gaussExtOf_sum_of_injOn`), so
-every `g_m` is zero. They coarsen the weights `K_(ℓ, a) = K_ℓ t^a` of the cube frame, so a graded
+The subgroups `e (ι K_A t^m)` are independent: the isomorphism `X_S ≅ 𝔸(S; X)` identifies `ι` and
+the `t_v` with the inclusion of `K_A` and the coordinates of `𝔸(S; X)`, where Laurent monomials are
+independent over `K_A` (`eq_zero_of_sum_ι_mul_eq_zero`), so `∑_m ι(g_m) t^m = 0` forces every `g_m`
+to be zero. They coarsen the weights `K_(ℓ, a) = K_ℓ t^a` of the cube frame, so a graded
 chart cover `G` of `Y` makes the sections `B` of `G.V y` a graded ring with `B_m = B ∩ cubeWeight m`
 (`gradedRingWeightComap`), and the boundary of `A_S` on `G.V y` a homogeneous ideal. The section
 `∏ t_v` is homogeneous of degree `(1, …, 1)`, so `π_S` comes from the homogeneous ideal
@@ -68,6 +69,58 @@ namespace LinkFrame.CubeFrame
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k} {S : Finset Patching.Var}
 
+/-- **The Laurent monomials in the `t_v` are independent over `ι K`**: if `∑_{a ∈ s} ι(c_a) t^a = 0`
+in `K(X_S)`, then every `c_a` is zero. The isomorphism `X_S ≅ 𝔸(S; X)` maps the generic point to
+the generic point, and its map of function fields carries the map `ι` and the coordinates of
+`𝔸(S; X)` to `ι` and the `t_v`, where the claim is `eq_zero_of_sum_affineSpaceFieldMap_mul_eq_zero`. -/
+theorem eq_zero_of_sum_ι_mul_eq_zero (C : A.CubeFrame S) {s : Finset (S → ℤ)}
+    {c : (S → ℤ) → A.X.functionField} (h : ∑ a ∈ s, C.ι (c a) * ∏ v, C.coordFn v ^ a v = 0)
+    {a : S → ℤ} (ha : a ∈ s) : c a = 0 := by
+  classical
+  have hg := genericPoint_eq_of_isOpenImmersion C.toAffineSpace
+  obtain ⟨z⟩ := (inferInstance : Nonempty C.frame.X)
+  have hι : (functionFieldMap hg).comp (affineSpaceFieldMap (ULift.{u} S) A.X) = C.ι := by
+    have h1 := C.ι_comp_algebraMap z
+    rw [← C.toAffineSpace_over, Scheme.Hom.stalkMap_comp] at h1
+    refine IsLocalization.ringHom_ext (nonZeroDivisors
+      (A.X.presheaf.stalk ((𝔸(ULift.{u} S; A.X) ↘ A.X) (C.toAffineSpace z)))) ?_
+    rw [RingHom.comp_assoc, affineSpaceFieldMap_comp_algebraMap, ← RingHom.comp_assoc,
+      functionFieldMap_comp_algebraMap, RingHom.comp_assoc]
+    exact h1.symm
+  have hcoord (i : ULift.{u} S) :
+      functionFieldMap hg (affineSpaceVar (ULift.{u} S) A.X i) = C.coordFn i.down := by
+    have : Nonempty (⊤ : 𝔸(ULift.{u} S; A.X).Opens) := ⟨⟨C.toAffineSpace z, trivial⟩⟩
+    have : Nonempty (⊤ : C.frame.X.Opens) := ⟨⟨z, trivial⟩⟩
+    have h1 : algebraMap _ 𝔸(ULift.{u} S; A.X).functionField
+        (𝔸(ULift.{u} S; A.X).presheaf.germ ⊤ (C.toAffineSpace z) trivial (AffineSpace.coord A.X i)) =
+          affineSpaceVar (ULift.{u} S) A.X i :=
+      Scheme.algebraMap_germ_eq_germToFunctionField _ _ _
+    have h2 : (C.toAffineSpace.stalkMap z).hom (𝔸(ULift.{u} S; A.X).presheaf.germ ⊤
+        (C.toAffineSpace z) trivial (AffineSpace.coord A.X i)) =
+          C.frame.X.presheaf.germ ⊤ z trivial (C.toAffineSpace.appTop (AffineSpace.coord A.X i)) :=
+      Scheme.Hom.germ_stalkMap_apply C.toAffineSpace ⊤ z trivial _
+    have h3 : algebraMap (C.frame.X.presheaf.stalk z) C.frame.X.functionField
+        (C.frame.X.presheaf.germ ⊤ z trivial (C.toAffineSpace.appTop (AffineSpace.coord A.X i))) =
+          C.frame.X.presheaf.germ ⊤ (genericPoint C.frame.X) trivial
+            (C.toAffineSpace.appTop (AffineSpace.coord A.X i)) :=
+      Scheme.algebraMap_germ_eq_germToFunctionField _ _ _
+    rw [← h1, ← RingHom.comp_apply, functionFieldMap_comp_algebraMap, RingHom.comp_apply, h2, h3,
+      toAffineSpace_appTop_coord]
+    rfl
+  let E : (S → ℤ) ≃ (ULift.{u} S → ℤ) := Equiv.arrowCongr Equiv.ulift.symm (Equiv.refl ℤ)
+  have hsum : ∑ b ∈ s.map E.toEmbedding, affineSpaceFieldMap (ULift.{u} S) A.X (c (E.symm b)) *
+      ∏ i, affineSpaceVar (ULift.{u} S) A.X i ^ b i = 0 := by
+    apply (functionFieldMap hg).injective
+    rw [map_zero, ← h, map_sum, Finset.sum_map]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    simp only [Equiv.coe_toEmbedding, Equiv.symm_apply_apply]
+    rw [map_mul, map_prod, show functionFieldMap hg (affineSpaceFieldMap _ A.X (c b)) = C.ι (c b)
+      from DFunLike.congr_fun hι (c b)]
+    exact congrArg (C.ι (c b) * ·)
+      (Fintype.prod_equiv Equiv.ulift _ _ fun i => by rw [map_zpow₀, hcoord]; rfl)
+  simpa using eq_zero_of_sum_affineSpaceFieldMap_mul_eq_zero (ULift.{u} S) hsum
+    (Finset.mem_map_of_mem E.toEmbedding ha)
+
 section Weight
 
 variable (C : A.CubeFrame S) {Ξ : C.frame.X.IdealSheafData} (hΞ : C.frame.IsStable Ξ)
@@ -102,9 +155,6 @@ theorem isCubeMonomial_iff {ξ : Y.functionField} :
 theorem one_mem_cubeWeight : (1 : Y.functionField) ∈ C.cubeWeight hΞ hf 0 :=
   (C.mem_cubeWeight hΞ hf).2 ⟨1, by simp⟩
 
-variable {w : A.Link} (hw : w.toBethPoint.IsValuative)
-include hw
-
 theorem mul_mem_cubeWeight {m m' : Fin S.card → ℤ} {a b : Y.functionField}
     (ha : a ∈ C.cubeWeight hΞ hf m) (hb : b ∈ C.cubeWeight hΞ hf m') :
     a * b ∈ C.cubeWeight hΞ hf (m + m') := by
@@ -113,34 +163,31 @@ theorem mul_mem_cubeWeight {m m' : Fin S.card → ℤ} {a b : Y.functionField}
   refine (C.mem_cubeWeight hΞ hf).2 ⟨g * g', ?_⟩
   rw [← map_mul, map_mul C.ι, mul_mul_mul_comm, ← Finset.prod_mul_distrib]
   exact congrArg (fun z => blowupFieldEquiv hΞ hf (C.ι g * C.ι g' * z))
-    (Finset.prod_congr rfl fun v _ => zpow_add₀ (C.coordFn_ne_zero hw (half_mem_cubeBox S) v) _ _)
+    (Finset.prod_congr rfl fun v _ => zpow_add₀ (C.coordGerm_ne_zero v) _ _)
 
-/-- **The cube weights are independent**: if `∑_m ι(g_m) t^m = 0`, the Gauss formula at a Gauss
-extension of the valuative point `w` gives `max_m |g_m|_w e^(m · ρ) = 0`. -/
+/-- **The cube weights are independent**: if `∑_m ι(g_m) t^m = 0`, then every `g_m` is zero
+(`eq_zero_of_sum_ι_mul_eq_zero`). -/
 theorem iSupIndep_cubeWeight : iSupIndep (C.cubeWeight hΞ hf) := by
   classical
   refine iSupIndep_of_dfinsuppSumAddHom_injective' _ ((injective_iff_map_eq_zero _).2 fun x hx => ?_)
   choose g hg using fun m => (C.mem_cubeWeight hΞ hf).1 (x m).2
-  have hsum : ∑ m ∈ x.support, C.ι (g m) * ∏ v, C.coordFn v ^ m (C.order v) = 0 := by
+  let F : (Fin S.card → ℤ) ≃ (S → ℤ) := Equiv.arrowCongr C.order.symm (Equiv.refl ℤ)
+  have hsum : ∑ a ∈ x.support.map F.toEmbedding, C.ι (g (F.symm a)) * ∏ v, C.coordFn v ^ a v = 0 := by
     apply (blowupFieldEquiv hΞ hf).injective
-    rw [map_sum, map_zero]
+    rw [map_sum, map_zero, Finset.sum_map]
     refine Eq.trans ?_ hx
     rw [DFinsupp.sumAddHom_apply, DFinsupp.sum]
-    exact Finset.sum_congr rfl fun m _ => hg m
-  have hval := C.functionFieldValuation_gaussExtOf_sum_of_injOn hw (half_mem_cubeBox S) x.support
-    (fun m v => m (C.order v)) (fun m _ m' _ h => funext fun i => by
-      simpa using congrFun h (C.order.symm i)) g
-  rw [hsum, map_zero, eq_comm, ← (bot_eq_zero' : (⊥ : NNReal) = 0), Finset.sup_eq_bot_iff] at hval
+    refine Finset.sum_congr rfl fun m _ => ?_
+    simp only [Equiv.coe_toEmbedding, Equiv.symm_apply_apply]
+    exact hg m
   refine DFinsupp.ext fun m => ?_
   by_cases hm : m ∈ x.support
-  · obtain h0 | h0 := mul_eq_zero.1 ((hval m hm).trans bot_eq_zero')
-    · refine Subtype.ext ?_
-      rw [DFinsupp.zero_apply, ← hg m, (Valuation.zero_iff _).1 h0]
-      simp
-    · exact absurd (Real.toNNReal_eq_zero.1 h0) (not_le.2 (Real.exp_pos _))
+  · have h0 := C.eq_zero_of_sum_ι_mul_eq_zero hsum (Finset.mem_map_of_mem F.toEmbedding hm)
+    simp only [Equiv.coe_toEmbedding, Equiv.symm_apply_apply] at h0
+    refine Subtype.ext ?_
+    rw [DFinsupp.zero_apply, ← hg m, h0]
+    simp
   · exact DFinsupp.notMem_support_iff.1 hm
-
-omit hw
 
 /-- The weights `K_ℓ t^a` of the cube frame, carried to `K(Y)`, lie in the cube weights. -/
 theorem blowupWeight_le_cubeWeight (l : Fin C.frame.rank → ℤ) :
@@ -162,7 +209,6 @@ section Chart
 
 variable {C : A.CubeFrame S} {Ξ : C.frame.X.IdealSheafData} {hΞ : C.frame.IsStable Ξ}
   {Y : Scheme.{u}} [IsIntegral Y] {f : Y ⟶ C.frame.X} {hf : IsNormalizedBlowup f Ξ}
-  {w : A.Link} (hw : w.toBethPoint.IsValuative)
   (G : GradedChartCover (blowupWeight hΞ hf) (C.frame.boundary.comap f)) (y : Y)
 
 /-- The grading of the sections on the chart `G.V y` by the cube weights. -/
@@ -170,7 +216,7 @@ variable {C : A.CubeFrame S} {Ξ : C.frame.X.IdealSheafData} {hΞ : C.frame.IsSt
 noncomputable def chartGrading : GradedRing (weightComap (C.cubeWeight hΞ hf)
     (sectionsToFunctionField (G.V y : Y.Opens) y (G.mem y))) :=
   gradedRingWeightComap (one_mem_cubeWeight hΞ hf)
-    (fun _ _ _ _ => mul_mem_cubeWeight hΞ hf hw) (iSupIndep_cubeWeight hΞ hf hw)
+    (fun _ _ _ _ => mul_mem_cubeWeight hΞ hf) (iSupIndep_cubeWeight hΞ hf)
     (sectionsToFunctionField_injective _ _ _) (isGradedBy_cubeWeight hΞ hf (G.graded y))
 
 /-- The global section `∏ t_v`, pulled back to `Y` and restricted to `G.V y`. -/
@@ -201,12 +247,12 @@ theorem pullbackIdealAt_cubeBoundary_eq_map :
 
 /-- The ideal `π B * (∏ t_v)` is homogeneous. -/
 theorem isHomogeneous_cubeBoundaryChart :
-    letI := chartGrading hw G y
+    letI := chartGrading G y
     ((C.frame.boundary.comap f).ideal (G.V y) * Ideal.span {chartCoordProd G y}).IsHomogeneous
       (weightComap (C.cubeWeight hΞ hf) (sectionsToFunctionField (G.V y : Y.Opens) y (G.mem y))) := by
-  let _ := chartGrading hw G y
+  let _ := chartGrading G y
   refine Ideal.IsHomogeneous.mul ?_ (Ideal.homogeneous_span _ _ ?_)
-  · exact (isHomogeneous_iff_isGradedBy (iSupIndep_cubeWeight hΞ hf hw)
+  · exact (isHomogeneous_iff_isGradedBy (iSupIndep_cubeWeight hΞ hf)
       (sectionsToFunctionField_injective _ _ _) _ (fun _ _ => Iff.rfl) _).2
       (isGradedBy_cubeWeight hΞ hf (G.boundary_graded y))
   · rintro _ rfl
@@ -228,19 +274,19 @@ theorem eq_span_isCubeMonomial_of_eq_span {J : Ideal (Y.presheaf.stalk y)}
 /-- The extension to the stalk of a homogeneous ideal of the sections on `G.V y` is spanned by cube
 monomials. -/
 theorem map_eq_span_isCubeMonomial {I : Ideal Γ(Y, (G.V y : Y.Opens))}
-    (hI : letI := chartGrading hw G y
+    (hI : letI := chartGrading G y
       I.IsHomogeneous
         (weightComap (C.cubeWeight hΞ hf) (sectionsToFunctionField (G.V y : Y.Opens) y (G.mem y)))) :
     I.map (Y.presheaf.germ _ y (G.mem y)).hom = Ideal.span {r | r ∈ I.map
       (Y.presheaf.germ _ y (G.mem y)).hom ∧ IsCubeMonomial hΞ hf (algebraMap _ Y.functionField r)} := by
-  let _ := chartGrading hw G y
+  let _ := chartGrading G y
   refine eq_span_isCubeMonomial_of_eq_span G y (T := {x | x ∈ I ∧ SetLike.IsHomogeneousElem
     (weightComap (C.cubeWeight hΞ hf) (sectionsToFunctionField (G.V y : Y.Opens) y (G.mem y))) x}) ?_
     fun x hx => hx.2
   conv_lhs => rw [eq_span_isHomogeneousElem _ hI]
   rw [Ideal.map_span]
 
-include hw G in
+include G in
 /-- **The maximal ideal at a graded point is spanned by cube monomials.** -/
 theorem maximalIdeal_eq_span_isCubeMonomial
     (hy : IsGradedBy (C.cubeWeight hΞ hf)
@@ -248,7 +294,7 @@ theorem maximalIdeal_eq_span_isCubeMonomial
         (sectionsToFunctionField _ y (G.mem y)).toAddMonoidHom)) :
     maximalIdeal (Y.presheaf.stalk y) = Ideal.span {r | r ∈ maximalIdeal (Y.presheaf.stalk y) ∧
       IsCubeMonomial hΞ hf (algebraMap _ Y.functionField r)} := by
-  let _ := chartGrading hw G y
+  let _ := chartGrading G y
   let _ : Algebra Γ(Y, (G.V y : Y.Opens)) (Y.presheaf.stalk y) :=
     TopCat.Presheaf.algebra_section_stalk Y.presheaf ⟨y, G.mem y⟩
   have := (G.V y).2.isLocalization_stalk ⟨y, G.mem y⟩
@@ -256,31 +302,31 @@ theorem maximalIdeal_eq_span_isCubeMonomial
       (Y.presheaf.germ _ y (G.mem y)).hom = maximalIdeal (Y.presheaf.stalk y) :=
     IsLocalization.map_under ((G.V y).2.primeIdealOf ⟨y, G.mem y⟩).asIdeal.primeCompl _ _
   rw [← hmap]
-  exact map_eq_span_isCubeMonomial hw G y ((isHomogeneous_iff_isGradedBy
-    (iSupIndep_cubeWeight hΞ hf hw) (sectionsToFunctionField_injective _ _ _) _
+  exact map_eq_span_isCubeMonomial G y ((isHomogeneous_iff_isGradedBy
+    (iSupIndep_cubeWeight hΞ hf) (sectionsToFunctionField_injective _ _ _) _
     (fun _ _ => Iff.rfl) _).2 hy)
 
-include hw G in
+include G in
 /-- **The boundary `π_S` is spanned by cube monomials** at every point of `Y`. -/
 theorem pullbackIdealAt_cubeBoundary_eq_span_isCubeMonomial :
     pullbackIdealAt f C.cubeBoundary y = Ideal.span {r | r ∈ pullbackIdealAt f C.cubeBoundary y ∧
       IsCubeMonomial hΞ hf (algebraMap _ Y.functionField r)} := by
   rw [pullbackIdealAt_cubeBoundary_eq_map G y]
-  exact map_eq_span_isCubeMonomial hw G y (isHomogeneous_cubeBoundaryChart hw G y)
+  exact map_eq_span_isCubeMonomial G y (isHomogeneous_cubeBoundaryChart G y)
 
-include hw G in
+include G in
 /-- **The minimal primes of `π_S` are spanned by cube monomials** at every point of `Y`. -/
 theorem eq_span_isCubeMonomial_of_mem_minimalPrimes {q : Ideal (Y.presheaf.stalk y)}
     (hq : q ∈ (pullbackIdealAt f C.cubeBoundary y).minimalPrimes) :
     q = Ideal.span {r | r ∈ q ∧ IsCubeMonomial hΞ hf (algebraMap _ Y.functionField r)} := by
-  let _ := chartGrading hw G y
+  let _ := chartGrading G y
   let _ : Algebra Γ(Y, (G.V y : Y.Opens)) (Y.presheaf.stalk y) :=
     TopCat.Presheaf.algebra_section_stalk Y.presheaf ⟨y, G.mem y⟩
   have := (G.V y).2.isLocalization_stalk ⟨y, G.mem y⟩
   rw [pullbackIdealAt_cubeBoundary_eq_map G y] at hq
   refine eq_span_isCubeMonomial_of_eq_span G y (eq_span_of_mem_minimalPrimes_map _
     ((G.V y).2.primeIdealOf ⟨y, G.mem y⟩).asIdeal.primeCompl
-    (isHomogeneous_cubeBoundaryChart hw G y) hq) fun x hx => hx.2
+    (isHomogeneous_cubeBoundaryChart G y) hq) fun x hx => hx.2
 
 end Chart
 

@@ -792,6 +792,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. In a normed field the norm of a monomial of a family is the product of the norms of the members raised to the exponents. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.mem_closure_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. In a normed field, a root of a monic polynomial whose coefficients lie in the closure of an algebraically closed subfield C lies in the closure of C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NormField.isAlgClosed_of_coe_eq_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. In an algebraically closed normed field, a subfield whose points form the closure of an algebraically closed subfield is algebraically closed. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Series.exists_not_dvd_choose_of_ne_pow
       kind: theorem
       status: proved
@@ -49700,6 +49708,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Trace bound. If y in a finite extension L of the fraction field K of κ[σ] is weighted integral of weight N over κ[σ], then the trace of y over K is the image of a polynomial of total degree at most N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.homogenization
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The homogenization map κ[Option σ] → κ[σ][X] sends the extra variable to X and each variable x_i to x_i X.'
+    - name: Singularity.AlgebraAux.totalDegree_coeff_homogenization_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The coefficient of X^D in a homogenization has total degree at most D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.homogenization_X_none
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The homogenization sends the extra variable to X. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.homogenization_rename_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The homogenization of a monomial c x^m in the old variables is c x^m X^|m|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.C_mul_X_pow_mem_range_homogenization
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Every f X^D with total degree of f at most D lies in the range of the homogenization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.IsWeightedDegreeBounded.totalDegree_coeff_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). A weighted bound by N on Q bounds the total degree of the coefficient of X^i by (deg Q - i) N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.homogenizationHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The homogenization map followed by the coefficient map κ[σ][X] → L[X] for a κ[σ]-algebra L.'
+    - name: Singularity.AlgebraAux.homogenizationHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The value of homogenizationHom is the image of the homogenization in L[X]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.C_mul_X_pow_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The power (a X^N)^i is a^i X^(N i). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.pow_add_sum_eq_zero_of_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). A root a of a monic Q of degree n satisfies a^n + the sum over i < n of q_i a^i = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.IsWeightedIntegral.isIntegralElem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). If a is weighted integral of weight N, then a X^N is integral over κ[Option σ] through the homogenization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.isWeightedIntegral_of_isIntegralElem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). If a X^N is integral over κ[Option σ] through the homogenization, then a is weighted integral of weight N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.isWeightedIntegral_iff_isIntegralElem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). Weighted integrality of weight N is integrality of a X^N over κ[Option σ] through the homogenization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.IsWeightedIntegral.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). The product of weighted integral elements of weights N and M is weighted integral of weight N + M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AlgebraAux.exists_isWeightedIntegral_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Noether normalization with degree bounds). An element integral over κ[σ] is weighted integral of some weight. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T1ChainTameDescent.TameComponent
       kind: statement
       status: open
@@ -122708,6 +122776,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). The enriched configuration has polynomial models when X has. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.baseFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flows α_l of X over K, indexed by the formal flows of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisVar
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The index j + l of the variable b_l among the variables of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisFam
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The index q + l of the l-th flow of the axis block among the flows of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisPar
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The index 0 of the parameter a_0 of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisSet
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The sets R_l of the axis block, indexed by the formal flows of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisModel
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The affine models A_l of the axis block, indexed by the formal flows of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.T_toConfiguration_natAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The variable T_{j + l} of the enriched configuration is b_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.T_toConfiguration_axisVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The variable of the enriched configuration at the index axisVar l is b_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.g_toConfiguration_natAdd_castAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The flow g_{q + l} of the enriched configuration is the l-th flow of the axis block. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.le_field_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The field K lies in the field K(b) of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.extendsTo_baseFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). α_l extends to the l-th formal flow of the enriched configuration. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisVar_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). Distinct formal flows of the enriched configuration have distinct variables. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.isAffineModelIn_axisModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A_l is an affine model of K. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisModel_le_axisSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A_l lies in R_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axis_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The l-th flow of the axis block is an axis family for α_l at b_l a_0 on R_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.var_norm_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The variable b_l of α_l in the enriched configuration has norm the radius of α_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.var_fix_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flow α_l of the enriched configuration fixes its variable b_l. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.axisData
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The axis data of the enriched configuration over the base field K: the variable of α_l is b_l, its flow is the l-th flow of the axis block, and the parameter is a_0. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsUnifGradedTrivialAt
       kind: definition
       status: proved
@@ -129347,7 +129487,7 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.iSupIndep_cubeWeight
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a1b (Theorem 7.12, homogeneous generators on a normalized blowup of a cube frame): the cube weights are independent, by the value of a Laurent polynomial in the coordinates at a Gauss extension of a valuative point. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a1b (Theorem 7.12, homogeneous generators on a normalized blowup of a cube frame): the cube weights are independent, since Laurent monomials in the coordinates are independent over the function field of the frame. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.blowupWeight_le_cubeWeight
       kind: theorem
       status: proved
@@ -133460,3 +133600,7 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M5, issue #1435 (item C-S4, part S4b). The conditions on a push of X: the view is a push, the families realize the flows of X, the pushed flows are allowed, gTheta has a group law and fixes (a, c), a push point on C2, the later formal flows move along Q and fix u, (a, c) is Gauss of radius 1 over Q(K), the later field is full, and the corank of K0 drops.'
+    - name: Singularity.LinkFrame.CubeFrame.eq_zero_of_sum_ι_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7d.2a1b (Theorem 7.12, homogeneous generators on a normalized blowup of a cube frame): Laurent monomials in the coordinates of a cube frame are independent over the function field of the frame, through the isomorphism with the affine space. Axioms: propext, Classical.choice, Quot.sound.'

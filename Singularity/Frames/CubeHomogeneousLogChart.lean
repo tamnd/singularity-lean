@@ -46,10 +46,9 @@ namespace Singularity.LinkFrame.CubeFrame
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k} {S : Finset Patching.Var}
   {C : A.CubeFrame S} {Ξ : C.frame.X.IdealSheafData} {hΞ : C.frame.IsStable Ξ}
   {Y : Scheme.{u}} [IsIntegral Y] {f : Y ⟶ C.frame.X} {hf : IsNormalizedBlowup f Ξ}
-  {w : A.Link} (hw : w.toBethPoint.IsValuative)
   (G : GradedChartCover (blowupWeight hΞ hf) (C.frame.boundary.comap f))
 
-include hw G in
+include G in
 /-- Every element `x` of the stalk at `y` satisfies `x b = a`, where `a` and `b` are sums of cube
 monomials and `b` is a unit: `x = a / b` for sections `a`, `b` on `G.V y`, and a section is the sum
 of its homogeneous components. -/
@@ -58,7 +57,7 @@ theorem exists_mul_eq_isCubeMonomial (y : Y) (x : Y.presheaf.stalk y) :
       a ∈ AddSubmonoid.closure {r | IsCubeMonomial hΞ hf (algebraMap _ Y.functionField r)} ∧
       b ∈ AddSubmonoid.closure {r | IsCubeMonomial hΞ hf (algebraMap _ Y.functionField r)} := by
   classical
-  let _ := chartGrading hw G y
+  let _ := chartGrading G y
   let _ : Algebra Γ(Y, (G.V y : Y.Opens)) (Y.presheaf.stalk y) :=
     TopCat.Presheaf.algebra_section_stalk Y.presheaf ⟨y, G.mem y⟩
   have := (G.V y).2.isLocalization_stalk ⟨y, G.mem y⟩
@@ -75,7 +74,6 @@ theorem exists_mul_eq_isCubeMonomial (y : Y) (x : Y.presheaf.stalk y) :
     ((G.V y).2.primeIdealOf ⟨y, G.mem y⟩).asIdeal.primeCompl x
   exact ⟨_, _, IsLocalization.mk'_spec _ s t, IsLocalization.map_units _ t, hsum s, hsum t⟩
 
-include hw in
 /-- **The homogeneous log chart (Theorem 7.12, item 7d.2a, free case).** Let the prime of `y` be
 graded by the cube weights, and let `Ch` be a log chart for `π_S` at `y` with a free monoid. Then
 there is a log chart `Ch'` for `π_S` at `y` with the same rank and dimension and an isomorphic
@@ -113,11 +111,11 @@ theorem exists_homogeneous_logChart {p : ℕ} [Fact p.Prime] [CharP k p] (hk : I
     obtain ⟨m, hm⟩ := (isCubeMonomial_iff hΞ hf).1 ha
     obtain ⟨m', hm'⟩ := (isCubeMonomial_iff hΞ hf).1 hb
     rw [map_mul]
-    exact (isCubeMonomial_iff hΞ hf).2 ⟨_, mul_mem_cubeWeight hΞ hf hw hm hm'⟩
+    exact (isCubeMonomial_iff hΞ hf).2 ⟨_, mul_mem_cubeWeight hΞ hf hm hm'⟩
   obtain ⟨Ch', hr, hd, hiso, hmono, hparam, hstd⟩ :=
     LogChart.exists_logChart_of_free (C := Ch) h1 hmul φ
-    (maximalIdeal_eq_span_isCubeMonomial hw G y hy)
-    fun q hq => eq_span_isCubeMonomial_of_mem_minimalPrimes hw G y hq
+    (maximalIdeal_eq_span_isCubeMonomial G y hy)
+    fun q hq => eq_span_isCubeMonomial_of_mem_minimalPrimes G y hq
   -- the residue field is F-finite of characteristic `p`
   let φk : k →+* ResidueField (Y.presheaf.stalk y) := (residue _).comp
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (f ≫ C.frame.toBase).appTop ≫ Y.presheaf.germ ⊤ y trivial).hom
@@ -130,7 +128,7 @@ theorem exists_homogeneous_logChart {p : ℕ} [Fact p.Prime] [CharP k p] (hk : I
   have : CharP (ResidueField (Y.presheaf.stalk y)) p :=
     charP_of_injective_algebraMap (algebraMap k _).injective p
   obtain ⟨s, b, hbH, hb⟩ := exists_isAbsolutePBasis_residue_of_mul_eq
-    (isFFiniteField_of_essFiniteType hk) (exists_mul_eq_isCubeMonomial hw G y)
+    (isFFiniteField_of_essFiniteType hk) (exists_mul_eq_isCubeMonomial G y)
   obtain ⟨τ, hτ, -⟩ := existsUnique_isLogTaylorMap_stalk k hk (f ≫ C.frame.toBase) y Ch' b hb
   exact ⟨Ch', s, b, τ, hr, hd, hiso, hb, hτ, hmono, hparam, hbH, hstd⟩
 
