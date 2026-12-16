@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Algebraic.AdjoinNormalization
 import Singularity.Flows.Proof.Algebraic.FirstVariable
 import Singularity.Flows.Proof.Algebraic.Homogenization
 import Singularity.Flows.Proof.Algebraic.MonomialSpan
@@ -23,6 +24,8 @@ algebra over a subalgebra preserved by a triangular group whose fixed elements a
 (`Proof/Algebraic/UnipotentFinite.lean`). The second embedding of a polynomial ring in a field
 that inverts the first variable, the reflection linking it to the first, and the degree
 bounds and integrality they give (`Proof/Algebraic/FirstVariable.lean`).
+Maximal independent subsets up to scalar multiples, finite spanning subsets over a Noetherian
+ring, and Noether normalization inside a subalgebra (`Proof/Algebraic/AdjoinNormalization.lean`).
 
 ## Source
 
