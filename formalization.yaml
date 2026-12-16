@@ -49548,6 +49548,46 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The valuation v of the field K over k is of the kind the later files study: K is essentially of finite type over k, v is trivial on k, and some element has a value other than 0 and 1.'
+    - name: Singularity.Hensel.toCompletion
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The map from Ω to its completion w.Completion for w.'
+    - name: Singularity.Hensel.toCompletion_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The image of x in the completion is the class of x seen in WithVal w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.valuation_toCompletion
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The valuation of the completion extends w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.denseRange_toCompletion
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The image of Ω is dense in its completion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.isNontrivial_withVal
+      kind: instance
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). If w is nontrivial, so is the valuation of WithVal w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.completionNormedField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). For a nontrivial w, the normed field structure of the completion whose norm is the valuation of the completion, as in Singularity.T3CompletionDegree.norm_eq.'
+    - name: Singularity.Hensel.norm_eq_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The norm of an element of the completion is its valuation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.norm_toCompletion
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The norm of the image of x ∈ Ω in the completion is w x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.isUltrametricDist_completion
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). The completion is an ultrametric normed field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.exists_isAlgClosed_extension
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). An algebraically closed extension. A field K with a valuation v in ℝ≥0 embeds into an algebraically closed field Ω with a valuation w in ℝ≥0 that extends v: the algebraic closure of K, with the extension of Singularity.Charts.exists_comap_eq_of_isAlgebraic. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T1ChainTameDescent.TameComponent
       kind: statement
       status: open
