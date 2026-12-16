@@ -864,6 +864,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. A subfield K of an ultrametric normed field E that is spherically complete for the restricted norm is the image of a K-linear retraction of E of norm at most one, by Zorn on contractive partial maps extended one vector at a time. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.IsUltraMinorant
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (multiplicative seminorms below an ultrametric seminorm). A ring seminorm mu on a commutative ring T is a unital ultrametric minorant of nu : T -> R if it is nonarchimedean, mu 1 = 1 and mu x <= nu x for every x.'
+    - name: Singularity.Seminorm.IsMinimalUltraMinorant
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (multiplicative seminorms below an ultrametric seminorm). A unital ultrametric minorant mu of nu is minimal if every unital ultrametric minorant of nu that is at most mu at every point agrees with mu.'
+    - name: Singularity.Seminorm.exists_isUltraMinorant_le_of_total
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (multiplicative seminorms below an ultrametric seminorm). A nonempty family of unital ultrametric minorants of nu, any two of them comparable at every point, has a unital ultrametric minorant of nu below all its members, the pointwise infimum. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.exists_isMinimalUltraMinorant_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (multiplicative seminorms below an ultrametric seminorm). Below every unital ultrametric minorant of nu there is a minimal one (Zorn). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.IsMinimalUltraMinorant.eq_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (multiplicative seminorms below an ultrametric seminorm). A unital ultrametric minorant of nu that is at most a minimal one agrees with it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.IsMinimalUltraMinorant.isPowMul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (multiplicative seminorms below an ultrametric seminorm). A minimal unital ultrametric minorant is power multiplicative, since it agrees with its smoothing. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.IsMinimalUltraMinorant.map_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (multiplicative seminorms below an ultrametric seminorm). A minimal unital ultrametric minorant mu is multiplicative, mu (x y) = mu x mu y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.exists_isUltraMinorant_map_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (multiplicative seminorms below an ultrametric seminorm). Below every unital ultrametric minorant of nu there is a multiplicative one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.exists_map_mul_le_of_isNonarchimedean
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (multiplicative seminorms below an ultrametric seminorm). A nonarchimedean ring seminorm nu with nu 1 = 1 dominates a multiplicative nonarchimedean ring seminorm with value 1 at 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.GaussField.isBoundedSeries_and_supNorm_pow_le
       kind: theorem
       status: proved
