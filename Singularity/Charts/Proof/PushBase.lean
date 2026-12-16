@@ -33,6 +33,11 @@ constant term `ℓ.act K.val 0 f` (`Charts.Tower.IsActionLift.exists_isSeriesSum
 tuple every term is at most the value (`Charts.IsGaussTuple.absVal_of_tendsto_sum`), so the value
 `0` forces `ℓ.act K.val 0 f = 0`, hence `f = 0`. The extension to `K` is the lift to the fraction
 field, and it fixes `k` by the clause `const` at the admissible point.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open NNReal
