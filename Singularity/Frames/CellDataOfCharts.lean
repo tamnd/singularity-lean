@@ -10,7 +10,7 @@ import Singularity.Frames.CubeCentreLabel
 /-!
 # Cell data from charts at the centres
 
-This file is part of item PC.9 of Statement P on issue #1432, for Step 4 of the proof of Theorem 7.12 (the cell decomposition) of Volume 10. Let `C` be a cube frame, `w` a valuative point of the link of its link frame, `Ξ₁` a stable ideal of `C` and `f : Y ⟶ X_S` the normalized blowup along `Ξ₁`. For a log radius `ρ` in the box write `ζ_ρ = γ(w, ρ)` for the Gauss point and `ζ̂_ρ` for its lift to the link of `Y`.
+This file is part of item PC.9 of Statement P on issue #1432, for Step 4 of the proof of Theorem 7.12 (the cell decomposition) of Volume 10. Let `C` be a cube frame, `w` a point of the link of its link frame, `Ξ₁` a stable ideal of `C` and `f : Y ⟶ X_S` the normalized blowup along `Ξ₁`. For a log radius `ρ` in the box write `ζ_ρ = γ(w, ρ)` for the Gauss point and `ζ̂_ρ` for its lift to the link of `Y`.
 
 The point `ζ_ρ` is centred on the local ring at the centre of `ζ̂_ρ`, carried to `K(X_S)` along `e : K(X_S) ≅ K(Y)` (`CubeFrame.isCentredOn_centre_lift`). A germ `g` at the centre is `a / b` with `|b|_ζ ≠ 0` by `BethPoint.exists_mul_stalkMap_eq_of_isNormalizedBlowup` (Link/ModelRatio.lean), since the kernel point of `ζ_ρ` is off the support of `Ξ₁`: `|π|_ζ = e⁻¹ ≠ 0`. This local ring dominates the local ring at the centre of `ζ_ρ` (`CubeFrame.stalkRing_centre_le_map`).
 
@@ -103,9 +103,9 @@ theorem stalkRing_centre_le_map (ρ : Patching.Var → ℝ) (hρ : ρ ∈ cubeBo
     (stalkRing_le_map_blowupFieldEquiv hΞ₁ hf
       (LinkPoint.lift (C.frame.isModel_of_isStable hΞ₁ hf) (C.gaussExtOf w ρ hρ)).centre)
 
-/-- **Cell data from charts at the centres** (Step 4 of the proof of Theorem 7.12). Let `w` be valuative, `Q` a set of log radii in the box and `Ξ₁` a stable log refinement of `Ξ` on the region with normalized blowup `f : Y ⟶ X_S`. Let `hchart` give, at each `r ∈ Q`, a kept chart on the carried local ring at the centre of `ζ̂_r` with weights `e`, coordinates `ι(g) ∏_v t_v^(e_l)`, coordinates in weight spaces if the ring is homogeneous, and a translation `α_l` for each coordinate `l` such that at each `r' ∈ Q` with the same centre some `α_l` moves `ζ_r'` at radius `m`. Let `hcomp` give `Σ_d J_d t^d = Ξ₁ (∏_v t_v)^n`. Then there is cell data for `w` over `Q` with refined ideal `Ξ₁`, whose chart at each cell `γ` has as ring the carried local ring at the centre of `ζ̂_{r_γ}` on `Y`, together with the translations `α_{γ,l}` of the chart at `γ`, one of which moves `ζ_{r_γ}` at radius `m`. The cells are a finite net of `Q` cut by the centre label of `exists_centreLabel`, with `D = m^(-1/6)`. -/
-theorem exists_cellData_of_centreCharts (hw : w.IsValuative) {Q : Set (Patching.Var → ℝ)}
-    (hQ : Q ⊆ cubeBox S) {Ξ : C.frame.X.IdealSheafData}
+/-- **Cell data from charts at the centres** (Step 4 of the proof of Theorem 7.12). Let `w` be a point of the link, `Q` a set of log radii in the box and `Ξ₁` a stable log refinement of `Ξ` on the region with normalized blowup `f : Y ⟶ X_S`. Let `hchart` give, at each `r ∈ Q`, a kept chart on the carried local ring at the centre of `ζ̂_r` with weights `e`, coordinates `ι(g) ∏_v t_v^(e_l)`, coordinates in weight spaces if the ring is homogeneous, and a translation `α_l` for each coordinate `l` such that at each `r' ∈ Q` with the same centre some `α_l` moves `ζ_r'` at radius `m`. Let `hcomp` give `Σ_d J_d t^d = Ξ₁ (∏_v t_v)^n`. Then there is cell data for `w` over `Q` with refined ideal `Ξ₁`, whose chart at each cell `γ` has as ring the carried local ring at the centre of `ζ̂_{r_γ}` on `Y`, together with the translations `α_{γ,l}` of the chart at `γ`, one of which moves `ζ_{r_γ}` at radius `m`. The cells are a finite net of `Q` cut by the centre label of `exists_centreLabel`, with `D = m^(-1/6)`. -/
+theorem exists_cellData_of_centreCharts {Q : Set (Patching.Var → ℝ)} (hQ : Q ⊆ cubeBox S)
+    {Ξ : C.frame.X.IdealSheafData}
     (hlog : IsLogRefinementOn C.cubeBoundary Ξ Ξ₁ C.Region) {m : ℝ} (hm0 : 0 < m) (hm1 : m < 1)
     (hchart : ∀ r (hr : r ∈ Q), ∃ (Ch : RingChart C.frame.X.functionField) (e : Fin Ch.d → S → ℤ),
       Ch.ring = (stalkRing (LinkPoint.lift (C.frame.isModel_of_isStable hΞ₁ hf)
@@ -133,7 +133,7 @@ theorem exists_cellData_of_centreCharts (hw : w.IsValuative) {Q : Set (Patching.
         ∀ γ, ∃ l, (C.gaussExtOf w (CD.r γ) (CD.r_bound γ)).toBethPoint.MovesAt (α γ l) CD.m := by
   classical
   obtain ⟨Jset, J, n, hJne, hJinv, hJsupp, hsup⟩ := hcomp
-  obtain ⟨κ, _, lab, hlab⟩ := C.exists_centreLabel hw hΞ₁ hf (LinkFrame.blowupChartCover hΞ₁ hf)
+  obtain ⟨κ, _, lab, hlab⟩ := C.exists_centreLabel hΞ₁ hf (LinkFrame.blowupChartCover hΞ₁ hf)
   -- Restrict radii to `S` and extend them by `0`.
   let res : (Patching.Var → ℝ) → S → ℝ := fun r v => r v
   let lab' : (S → ℝ) → κ := fun x => lab fun v => if h : v ∈ S then x ⟨v, h⟩ else 0
