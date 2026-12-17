@@ -130720,6 +130720,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), connected tensor spectra for every finitely generated subfield C (s) give connected tensor spectra for N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_pow_eq_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), in characteristic p, if every element of N₂ has a p ^ m-th power in the image of f, every element of N₂ ⊗ N'' has a p ^ m-th power in the image of f ⊗ id. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.eq_of_comp_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), along a purely inseparable map f, points of the tensor spectrum for N₂ are fixed by their composite with f ⊗ id. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isConnected_of_pow_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields a connected tensor spectrum passes up a purely inseparable isometric map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsConnectedSpectrum.of_pow_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields connected tensor spectra pass up a purely inseparable isometric map. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.Rescaled.scaled
       kind: definition
       status: proved
