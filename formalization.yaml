@@ -8065,6 +8065,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F36, Taylor substitution step T: two ring maps from K to power series over the big field that agree on the subfield M of the model agree on K.'
+    - name: Singularity.coeff_pow_expChar_pow_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F36 (step T for arcs in several variables). In exponential characteristic p, the coefficient of f^(p^e) at the exponent p^e u is the p^e-th power of the coefficient of f at u, for a multivariable power series f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.powRootField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F36 (step T for arcs in several variables). For a subfield D of a field P and a ring map phi from D, the subfield of the y in P such that y^(p^e) lies in D and phi(y^(p^e)) is a p^e-th power; it is closed under inverses since a p^e-th power is a unit only if its root is one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_powRootField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F36 (step T for arcs in several variables). Membership in powRootField with the powers written out. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
