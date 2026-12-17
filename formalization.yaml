@@ -134248,6 +134248,10 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U2c: the push on K(u), Singularity/Charts/Proof/PushQ.lean). For (u, s) Gauss of radii (r, 1, ..., 1) over K with 0 < r and 1 < rho r, the push of K at tau = s/u extends to a k-embedding of K(u) that fixes u, since the push sends K into the closure of K(tau) and u is Gauss over that closure. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.exists_pushParams
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7a: the parameters of a push, Singularity/Charts/Proof/PushParams.lean). If the transcendence degree of kappa over k exceeds both aleph0 and #k and K is finitely generated, a tower record on K has a radius r with 0 < r < 1 < rho r and no positive power of r a value of K, and a tuple (u, s′, c) Gauss of radii (r, 1, ..., 1) over K(a) with (u, s′) Gauss over K, from the push radius and a Gauss tuple of monomials. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsSeriesSum.absVal_sub_coeff_zero_le
       kind: theorem
       status: proved
