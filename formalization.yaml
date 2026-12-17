@@ -130600,6 +130600,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a compact set with connected image under a continuous map to a Hausdorff space and preconnected fibres over the image is connected. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_field_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a point of the tensor spectrum is a valuation on a field composed with a ring map, the fraction field of the quotient by its kernel. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.ValuedAmalgamation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the amalgamation of valued fields, a hypothesis: two valued fields over a field inducing the same valuation on it embed in a common valued field.'
+    - name: Singularity.Spectrum.IsConnectedSpectrum
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the tensor spectrum of a valued field with every valued field over the base that agrees with it on the base is connected.'
+    - name: Singularity.Spectrum.comp_map_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), points of the tensor spectrum pull back along an isometric map of the left factor. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_comp_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields every point is a pull back along an isometric map of the left factor. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.image_comp_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields the tensor spectrum is the image of the spectrum along an isometric map of the left factor. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isConnected_of_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields a connected tensor spectrum passes down an isometric map of the left factor. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsConnectedSpectrum.of_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields connected tensor spectra pass down an isometric map. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Spectrum.exists_eq_one_tmul
       kind: theorem
       status: proved
