@@ -12,15 +12,17 @@ import Mathlib.Topology.Order.Compact
 # The rescaled ultralimit of a sequence of valued fields
 
 This file is part of item F33 of the plan for the proof of Statement F (issue #1434), step ET2 (the
-distance bound of a wound frame). Let `w n` be a valuation on a field `H n` with values in `ℝ≥0`
-for each `n`, let `t n > 0` and let `U` be an ultrafilter on `ℕ`. Rescale the value of `x n` to
-`w n (x n) ^ (1 / t n)`. The sequences whose rescaled values are bounded along `U` form a ring, the
-growth subring, and those whose rescaled values tend to zero along `U` form a maximal ideal of it.
-The quotient `Lim w t U` is a field with a valuation `limVal`, the limit along `U` of the rescaled
-values. A sequence of subfields `K n` gives the limit subring of `Lim w t U`.
+distance bound of a wound frame). Let `ι` be an index type, let `w n` be a valuation on a field
+`H n` with values in `ℝ≥0` for each `n : ι`, let `t n > 0` and let `U` be an ultrafilter on `ι`.
+Rescale the value of `x n` to `w n (x n) ^ (1 / t n)`. The families whose rescaled values are
+bounded along `U` form a ring, the growth subring, and those whose rescaled values tend to zero
+along `U` form a maximal ideal of it. The quotient `Lim w t U` is a field with a valuation `limVal`,
+the limit along `U` of the rescaled values. A family of subfields `K n` gives the limit subring of
+`Lim w t U`.
 
 This is the pattern of `Large/Ultra.lean` (the case `H n = P`, `t n = 1`) for a varying field and
-a rescaling. The positivity of `t` is the instance `Fact (∀ n, 0 < t n)`.
+a rescaling. The positivity of `t` is the instance `Fact (∀ n, 0 < t n)`. Step ET2 uses the index
+type `ℕ`; the norm form for an arbitrary index type with `t n = 1` is in `Large/RescaledNorm.lean`.
 
 ## Main results
 
@@ -48,57 +50,57 @@ namespace Singularity.LargeField.Rescaled
 
 universe u
 
-variable {H : ℕ → Type u} [∀ n, Field (H n)] (w : ∀ n, Valuation (H n) ℝ≥0) (t : ℕ → ℝ)
+variable {ι : Type*} {H : ι → Type u} [∀ n, Field (H n)] (w : ∀ n, Valuation (H n) ℝ≥0) (t : ι → ℝ)
 
 /-- The value of `x n` rescaled by the exponent `1 / t n`. -/
-noncomputable def scaled (x : ∀ n, H n) (n : ℕ) : ℝ≥0 :=
+noncomputable def scaled (x : ∀ n, H n) (n : ι) : ℝ≥0 :=
   w n (x n) ^ (t n)⁻¹
 
 section Scaled
 
 variable {w t}
 
-theorem scaled_mul (x y : ∀ n, H n) (n : ℕ) :
+theorem scaled_mul (x y : ∀ n, H n) (n : ι) :
     scaled w t (x * y) n = scaled w t x n * scaled w t y n := by
   show w n (x n * y n) ^ (t n)⁻¹ = _
   rw [map_mul, NNReal.mul_rpow]
   rfl
 
-theorem scaled_one (n : ℕ) : scaled w t 1 n = 1 := by
+theorem scaled_one (n : ι) : scaled w t 1 n = 1 := by
   show w n 1 ^ (t n)⁻¹ = 1
   rw [map_one, NNReal.one_rpow]
 
-theorem scaled_neg (x : ∀ n, H n) (n : ℕ) : scaled w t (-x) n = scaled w t x n := by
+theorem scaled_neg (x : ∀ n, H n) (n : ι) : scaled w t (-x) n = scaled w t x n := by
   show w n (-x n) ^ (t n)⁻¹ = _
   rw [Valuation.map_neg]
   rfl
 
-theorem scaled_inv (x : ∀ n, H n) (n : ℕ) : scaled w t x⁻¹ n = (scaled w t x n)⁻¹ := by
+theorem scaled_inv (x : ∀ n, H n) (n : ι) : scaled w t x⁻¹ n = (scaled w t x n)⁻¹ := by
   show w n (x n)⁻¹ ^ (t n)⁻¹ = _
   rw [map_inv₀, NNReal.inv_rpow]
   rfl
 
-theorem scaled_eq_zero {x : ∀ n, H n} {n : ℕ} (ht : 0 < t n) (h : x n = 0) :
+theorem scaled_eq_zero {x : ∀ n, H n} {n : ι} (ht : 0 < t n) (h : x n = 0) :
     scaled w t x n = 0 := by
   show w n (x n) ^ (t n)⁻¹ = 0
   rw [h, map_zero, NNReal.zero_rpow (inv_ne_zero ht.ne')]
 
-theorem scaled_add_le {n : ℕ} (ht : 0 < t n) (x y : ∀ n, H n) :
+theorem scaled_add_le {n : ι} (ht : 0 < t n) (x y : ∀ n, H n) :
     scaled w t (x + y) n ≤ max (scaled w t x n) (scaled w t y n) := by
   have hm := NNReal.monotone_rpow_of_nonneg (inv_nonneg.2 ht.le)
   exact (hm ((w n).map_add (x n) (y n))).trans_eq (hm.map_max)
 
-theorem scaled_le_iff {x : ∀ n, H n} {n : ℕ} (ht : 0 < t n) {C : ℝ≥0} :
+theorem scaled_le_iff {x : ∀ n, H n} {n : ι} (ht : 0 < t n) {C : ℝ≥0} :
     scaled w t x n ≤ C ↔ w n (x n) ≤ C ^ t n :=
   NNReal.rpow_inv_le_iff ht
 
 end Scaled
 
-variable [hpos : Fact (∀ n, 0 < t n)] (U : Ultrafilter ℕ)
+variable [hpos : Fact (∀ n, 0 < t n)] (U : Ultrafilter ι)
 
 /-- The growth subring: the sequences whose rescaled values are bounded along `U`. -/
 def growth : Subring (∀ n, H n) where
-  carrier := {x | ∃ C : ℝ≥0, ∀ᶠ n in (U : Filter ℕ), scaled w t x n ≤ C}
+  carrier := {x | ∃ C : ℝ≥0, ∀ᶠ n in (U : Filter ι), scaled w t x n ≤ C}
   mul_mem' := by
     rintro x y ⟨C, hC⟩ ⟨D, hD⟩
     exact ⟨C * D, (hC.and hD).mono fun n h => (scaled_mul x y n).trans_le (mul_le_mul' h.1 h.2)⟩
@@ -113,17 +115,17 @@ def growth : Subring (∀ n, H n) where
     exact ⟨C, hC.mono fun n h => (scaled_neg x n).trans_le h⟩
 
 theorem mem_growth {x : ∀ n, H n} :
-    x ∈ growth w t U ↔ ∃ C : ℝ≥0, ∀ᶠ n in (U : Filter ℕ), scaled w t x n ≤ C :=
+    x ∈ growth w t U ↔ ∃ C : ℝ≥0, ∀ᶠ n in (U : Filter ι), scaled w t x n ≤ C :=
   Iff.rfl
 
 /-- A sequence with `w n (x n) ≤ C ^ t n` along `U` lies in the growth subring. -/
 theorem mem_growth_of_le {x : ∀ n, H n} {C : ℝ≥0}
-    (h : ∀ᶠ n in (U : Filter ℕ), w n (x n) ≤ C ^ t n) : x ∈ growth w t U :=
+    (h : ∀ᶠ n in (U : Filter ι), w n (x n) ≤ C ^ t n) : x ∈ growth w t U :=
   ⟨C, h.mono fun n hn => (scaled_le_iff (hpos.out n)).2 hn⟩
 
 /-- The limit along `U` of the rescaled values of a sequence. -/
 noncomputable def nu (x : ∀ n, H n) : ℝ≥0 :=
-  limUnder (U : Filter ℕ) fun n => scaled w t x n
+  limUnder (U : Filter ι) fun n => scaled w t x n
 
 theorem tendsto_nu {x : ∀ n, H n} (hx : x ∈ growth w t U) :
     Tendsto (fun n => scaled w t x n) U (𝓝 (nu w t U x)) := by
@@ -131,7 +133,7 @@ theorem tendsto_nu {x : ∀ n, H n} (hx : x ∈ growth w t U) :
   obtain ⟨r, -, hr⟩ := (isCompact_Icc (a := (0 : ℝ≥0)) (b := C)).ultrafilter_le_nhds
     (U.map fun n => scaled w t x n) (by
       rw [Ultrafilter.coe_map, le_principal_iff]
-      exact Filter.mem_map.2 (show ∀ᶠ n in (U : Filter ℕ), scaled w t x n ∈ Set.Icc 0 C from
+      exact Filter.mem_map.2 (show ∀ᶠ n in (U : Filter ι), scaled w t x n ∈ Set.Icc 0 C from
         hC.mono fun n h => ⟨zero_le, h⟩))
   exact tendsto_nhds_limUnder ⟨r, by rwa [Ultrafilter.coe_map] at hr⟩
 
@@ -166,13 +168,13 @@ theorem mem_infinitesimal {x : growth w t U} :
 instance : (infinitesimal w t U).IsMaximal := by
   rw [Ideal.isMaximal_iff]
   refine ⟨fun h => ?_, fun J x hle hx hxJ => ?_⟩
-  · have h : Tendsto (fun _ : ℕ => (1 : ℝ≥0)) U (𝓝 0) :=
+  · have h : Tendsto (fun _ : ι => (1 : ℝ≥0)) U (𝓝 0) :=
       (show Tendsto (fun n => scaled w t (1 : ∀ n, H n) n) U (𝓝 0) from h).congr scaled_one
     exact one_ne_zero (tendsto_const_nhds_iff.1 h)
   · set c := nu w t U x with hc
     have hx' := tendsto_nu w t U x.2
     have hc0 : c ≠ 0 := fun h0 => hx ((mem_infinitesimal w t U).2 (by rw [← h0]; exact hx'))
-    have hev : ∀ᶠ n in (U : Filter ℕ), c / 2 < scaled w t x n :=
+    have hev : ∀ᶠ n in (U : Filter ι), c / 2 < scaled w t x n :=
       hx'.eventually (lt_mem_nhds (NNReal.half_lt_self hc0))
     have hy : (x : ∀ n, H n)⁻¹ ∈ growth w t U :=
       ⟨(c / 2)⁻¹, hev.mono fun n hn => by
@@ -255,19 +257,19 @@ theorem tendsto_limVal (x : growth w t U) :
 `U`. -/
 theorem eventually_scaled_lt_of_limVal_lt {x : growth w t U} {r : ℝ≥0}
     (h : limVal w t U (Ideal.Quotient.mk _ x) < r) :
-    ∀ᶠ n in (U : Filter ℕ), scaled w t x n < r :=
+    ∀ᶠ n in (U : Filter ι), scaled w t x n < r :=
   (tendsto_limVal w t U x).eventually (gt_mem_nhds h)
 
 /-- An element whose class has valuation less than one has value less than one along `U`. -/
 theorem eventually_lt_one_of_limVal_lt_one {x : growth w t U}
     (h : limVal w t U (Ideal.Quotient.mk _ x) < 1) :
-    ∀ᶠ n in (U : Filter ℕ), w n ((x : ∀ n, H n) n) < 1 :=
+    ∀ᶠ n in (U : Filter ι), w n ((x : ∀ n, H n) n) < 1 :=
   (eventually_scaled_lt_of_limVal_lt w t U h).mono fun n hn => lt_of_not_ge fun h1 =>
     (not_le.2 hn) (NNReal.one_le_rpow h1 (inv_nonneg.2 (hpos.out n).le))
 
 /-- The sequences of the growth subring that lie in `K n` along `U`. -/
 def eventuallyIn (K : ∀ n, Subfield (H n)) : Subring (growth w t U) where
-  carrier := {x | ∀ᶠ n in (U : Filter ℕ), (x : ∀ n, H n) n ∈ K n}
+  carrier := {x | ∀ᶠ n in (U : Filter ι), (x : ∀ n, H n) n ∈ K n}
   mul_mem' hx hy := (hx.and hy).mono fun n h => (K n).mul_mem h.1 h.2
   one_mem' := Eventually.of_forall fun n => (K n).one_mem
   add_mem' hx hy := (hx.and hy).mono fun n h => (K n).add_mem h.1 h.2
@@ -280,7 +282,7 @@ def limitSubring (K : ∀ n, Subfield (H n)) : Subring (Lim w t U) :=
   (eventuallyIn w t U K).map (Ideal.Quotient.mk _)
 
 theorem mk_mem_limitSubring {K : ∀ n, Subfield (H n)} {x : growth w t U}
-    (hx : ∀ᶠ n in (U : Filter ℕ), (x : ∀ n, H n) n ∈ K n) :
+    (hx : ∀ᶠ n in (U : Filter ι), (x : ∀ n, H n) n ∈ K n) :
     Ideal.Quotient.mk _ x ∈ limitSubring w t U K :=
   Subring.mem_map.2 ⟨x, hx, rfl⟩
 
