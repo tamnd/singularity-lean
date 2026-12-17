@@ -64,9 +64,14 @@ private theorem eq_of_mem_adjoin {E : IntermediateField k Ω} {B : Subalgebra k 
       ((congrArg₂ (· + ·) (ihx (hE hx) (hB hx)) (ihy (hE hy) (hB hy))).trans
         (map_add ψ ⟨x, hB hx⟩ ⟨y, hB hy⟩).symm)
   | mul x y hx hy ihx ihy =>
-    exact fun _ _ => (map_mul φ ⟨x, hE hx⟩ ⟨y, hE hy⟩).trans
-      ((congrArg₂ (· * ·) (ihx (hE hx) (hB hx)) (ihy (hE hy) (hB hy))).trans
-        (map_mul ψ ⟨x, hB hx⟩ ⟨y, hB hy⟩).symm)
+    intro hxE hxB
+    have eE : φ ⟨x * y, hxE⟩ = φ ⟨x, hE hx⟩ * φ ⟨y, hE hy⟩ := by
+      rw [← map_mul φ]
+      exact congrArg _ (Subtype.ext (by simp))
+    have eB : ψ ⟨x * y, hxB⟩ = ψ ⟨x, hB hx⟩ * ψ ⟨y, hB hy⟩ := by
+      rw [← map_mul ψ]
+      exact congrArg _ (Subtype.ext (by simp))
+    rw [eE, eB, ihx (hE hx) (hB hx), ihy (hE hy) (hB hy)]
 
 namespace Descent
 
@@ -77,6 +82,44 @@ variable {p : ℕ} {K : IntermediateField k (HahnSeries ℝ κ)} {N : ℕ} {a : 
   {ℓA : Fin nA → Letter.HenselianPointAction K 1} {R : TowerData p K a FF ℓA}
 
 namespace PushView
+
+/-- Under the hypotheses of `flow_conj_mem_henselization`, `J` maps `Q(K)` into the henselization
+of `Q(K)(a)`. -/
+private theorem flow_conj_QK_mem {P : PushView R} (ha : IsGaussTuple K a fun _ => 1)
+    {π : ChartPt R.C₂ a} (hπ : IsCentredPt (ptTuple R.mono.2.1.toIsRegularLocalChart a) π)
+    (hK : ∀ f : chartSub K R.C₂, π (chartPtIncl K R.C₂ a f) = P.QK (f : K))
+    (ha₂ : ∀ i (x : (Monomialization.productChart R.C₂ a).ring), (x : Ω) = a i → π x = a i)
+    {t : Fin n} {J : Ω ≃ₐ[k] Ω}
+    (hJ : ∀ (y : (Monomialization.productChart R.C₁ a).ring) (f' : chartHenselSubring R.C₂ a),
+      (f' : Ω) = (FF t).flow true y →
+        extendToHensel π f' = J (restrictChartPt π (R.h₂ true).dom.ring_le y)) (f : K) :
+    J (P.QK f) ∈ henselizationField (adjoinTuple P.field a) := by
+  have hC := R.mono.2.1.toIsRegularLocalChart
+  -- The values of `π` lie in `Q(K)(a)`.
+  have hπF : ∀ x, π x ∈ adjoinTuple P.field a := by
+    refine chartPt_mem_of_mem π (fun x hx => ?_) fun i x hx => ?_
+    · have hxR : (x : Ω) ∈ R.C₂.ring := Monomialization.mem_localRing_of_mem hx
+      let c : chartSub K R.C₂ := ⟨⟨(x : Ω), hC.model.2.1 hx⟩, mem_chartSub.2 hxR⟩
+      rw [show π x = π (chartPtIncl K R.C₂ a c) from
+        congrArg π (Subtype.ext (coe_chartPtIncl K R.C₂ a c).symm), hK c]
+      exact le_adjoinTuple P.field a
+        (show P.QK (c : K) ∈ P.field from AlgHom.mem_fieldRange.2 ⟨_, rfl⟩)
+    · rw [ha₂ i x hx]
+      exact mem_adjoinTuple P.field a i
+  -- `J ∘ Q` on the ring of `C₁` in `K` is `Q̂` at flow images, and `K` is a fraction field.
+  have hJK : ∀ c : chartSub K R.C₁, J (P.QK c) ∈ henselizationField (adjoinTuple P.field a) :=
+    fun c => by
+      rw [← restrictChartPt_chartPtIncl_eq hK c, ← hJ (chartPtIncl K R.C₁ a c)
+        ⟨_, flow_mem_chartHenselSubring (FF t) true (R.g_mem t true) (chartPtIncl K R.C₁ a c).2⟩
+        rfl]
+      exact hπ.extendToHensel_mem_henselizationField hC ha (fun i => (ha.absVal_eq i).le) hπF _
+  obtain ⟨b, hb, s, hs, -, hf⟩ := R.mono.1.toIsRegularLocalChart.model.2.2.1 _ f.2
+  have e : f = (⟨b, R.mono.1.toIsRegularLocalChart.model.2.1 hb⟩ : K) /
+      ⟨s, R.mono.1.toIsRegularLocalChart.model.2.1 hs⟩ :=
+    Subtype.ext (by rw [IntermediateField.coe_div]; exact hf)
+  rw [e, map_div₀, map_div₀]
+  exact div_mem (hJK ⟨_, mem_chartSub.2 (Monomialization.mem_localRing_of_mem hb)⟩)
+    (hJK ⟨_, mem_chartSub.2 (Monomialization.mem_localRing_of_mem hs)⟩)
 
 /-- **The flow on `Q(K)(a)`.** Let `π` be a centred point of the product chart of `C₂` that is
 `Q` on the ring of `C₂` in `K` and fixes `a`, and `J` an automorphism with `Q̂ ∘ g = J ∘ π` for the
@@ -91,9 +134,8 @@ theorem flow_conj_mem_henselization {P : PushView R} (ha : IsGaussTuple K a fun 
         extendToHensel π f' = J (restrictChartPt π (R.h₂ true).dom.ring_le y)) :
     (∀ i, J (a i) = a i) ∧
       ∀ x ∈ adjoinTuple P.field a, J x ∈ henselizationField (adjoinTuple P.field a) := by
-  have hC := R.mono.2.1.toIsRegularLocalChart
-  have hC₁ := R.mono.1.toIsRegularLocalChart
-  have hπ' := (hπ.existsUnique_extend_chartHensel hC ha fun i => (ha.absVal_eq i).le).exists
+  have hπ' := (hπ.existsUnique_extend_chartHensel R.mono.2.1.toIsRegularLocalChart ha
+    fun i => (ha.absVal_eq i).le).exists
   -- `J` fixes `a`.
   have ha₁ : ∀ i, restrictChartPt π (R.h₂ true).dom.ring_le (aPt R.C₁ a i) = a i := fun i =>
     (restrictChartPt_apply π _ _).trans (ha₂ i _ ((Subtype.coe_mk _ _).trans (coe_aPt R.C₁ a i)))
@@ -101,47 +143,50 @@ theorem flow_conj_mem_henselization {P : PushView R} (ha : IsGaussTuple K a fun 
     (congrArg J (ha₁ i).symm).trans <|
       (hJ (aPt R.C₁ a i) (inclHens R.C₂ a (aPt R.C₂ a i)) ((FF t).map_param i).symm).symm.trans <|
         ((extendToHensel_spec hπ').2 _).trans (ha₂ i _ (coe_aPt R.C₂ a i))
-  -- The values of `π` lie in `Q(K)(a)`.
-  have hπF : ∀ x, π x ∈ adjoinTuple P.field a := by
-    refine chartPt_mem_of_mem π (fun x hx => ?_) fun i x hx => ?_
-    · let f : chartSub K R.C₂ :=
-        ⟨⟨(x : Ω), hC.model.2.1 hx⟩, mem_chartSub.2 (Monomialization.mem_localRing_of_mem hx)⟩
-      rw [show π x = π (chartPtIncl K R.C₂ a f) from
-        congrArg π (Subtype.ext (coe_chartPtIncl K R.C₂ a f).symm), hK f]
-      exact le_adjoinTuple P.field a
-        (show P.QK (f : K) ∈ P.field from AlgHom.mem_fieldRange.2 ⟨_, rfl⟩)
-    · rw [ha₂ i x hx]
-      exact mem_adjoinTuple P.field a i
-  -- `J ∘ Q` on the ring of `C₁` in `K` is `Q̂` at flow images, and `K` is a fraction field.
-  have hJK : ∀ c : chartSub K R.C₁, J (P.QK c) ∈ henselizationField (adjoinTuple P.field a) :=
-    fun c => by
-      rw [← restrictChartPt_chartPtIncl_eq hK c, ← hJ (chartPtIncl K R.C₁ a c)
-        ⟨_, flow_mem_chartHenselSubring (FF t) true (R.g_mem t true) (chartPtIncl K R.C₁ a c).2⟩
-        rfl]
-      exact hπ.extendToHensel_mem_henselizationField hC ha (fun i => (ha.absVal_eq i).le) hπF _
-  have hJQ : ∀ f : K, J (P.QK f) ∈ henselizationField (adjoinTuple P.field a) := fun f => by
-    obtain ⟨b, hb, s, hs, -, hf⟩ := hC₁.model.2.2.1 _ f.2
-    have e : f = (⟨b, hC₁.model.2.1 hb⟩ : K) / ⟨s, hC₁.model.2.1 hs⟩ :=
-      Subtype.ext (hf.trans (IntermediateField.coe_div _ _ _).symm)
-    rw [e, map_div₀, map_div₀]
-    exact div_mem (hJK ⟨_, mem_chartSub.2 (Monomialization.mem_localRing_of_mem hb)⟩)
-      (hJK ⟨_, mem_chartSub.2 (Monomialization.mem_localRing_of_mem hs)⟩)
   -- Close up over `Q(K)(a)` through the image of the henselization under `J⁻¹`.
   have hM : ∀ y, J y ∈ henselizationField (adjoinTuple P.field a) →
       y ∈ (henselizationField (adjoinTuple P.field a)).map (J.symm : Ω →ₐ[k] Ω) :=
-    fun y hy => (IntermediateField.mem_map _).2 ⟨_, hy, J.symm_apply_apply y⟩
+    fun y hy => (IntermediateField.mem_map _).2
+      ⟨_, hy, by rw [AlgEquiv.coe_toAlgHom, J.symm_apply_apply]⟩
   have hle : adjoinTuple P.field a ≤
       (henselizationField (adjoinTuple P.field a)).map (J.symm : Ω →ₐ[k] Ω) := by
     refine adjoinTuple_le_of (fun y hy => ?_) fun i => hM (a i) ?_
     · obtain ⟨f, rfl⟩ := AlgHom.mem_fieldRange.1 hy
-      exact hM _ (hJQ f)
+      exact hM _ (flow_conj_QK_mem ha hπ hK ha₂ hJ f)
     · rw [hJa i]
       exact le_henselizationField _ (mem_adjoinTuple _ a i)
   refine ⟨hJa, fun x hx => ?_⟩
   obtain ⟨z, hz, rfl⟩ := (IntermediateField.mem_map _).1 (hle hx)
-  show J (J.symm z) ∈ _
-  rw [J.apply_symm_apply]
+  rw [AlgEquiv.coe_toAlgHom, J.apply_symm_apply]
   exact hz
+
+/-- Under the hypotheses of `flow_conj_eq_of_algHom`, the extension `Q̂` of `π` is `Q'` on the
+model `D` of the product chart of `C₂`, when `D` lies in `K(u)(a)`. -/
+private theorem extendToHensel_eq_of_mem_model {P : PushView R} (ha : IsGaussTuple K a fun _ => 1)
+    {π : ChartPt R.C₂ a} (hπ : IsCentredPt (ptTuple R.mono.2.1.toIsRegularLocalChart a) π)
+    (hK : ∀ f : chartSub K R.C₂, π (chartPtIncl K R.C₂ a f) = P.QK (f : K))
+    (ha₂ : ∀ i (x : (Monomialization.productChart R.C₂ a).ring), (x : Ω) = a i → π x = a i)
+    (Qa : adjoinTuple (adjoinTuple K ![P.u]) a →ₐ[k] Ω)
+    (hQ : ∀ (f : adjoinTuple K ![P.u]) (g : adjoinTuple (adjoinTuple K ![P.u]) a),
+      (f : Ω) = g → Qa g = P.Q f)
+    (hQa : ∀ i (g : adjoinTuple (adjoinTuple K ![P.u]) a), (g : Ω) = a i → Qa g = a i)
+    (hDE : Algebra.adjoin k ((R.C₂.model : Set Ω) ∪ Set.range a) ≤
+      (adjoinTuple (adjoinTuple K ![P.u]) a).toSubalgebra)
+    (x : Ω) (hx : x ∈ Algebra.adjoin k ((R.C₂.model : Set Ω) ∪ Set.range a)) :
+    extendToHensel π (inclHens R.C₂ a ⟨x, Monomialization.mem_localRing_of_mem hx⟩) =
+      Qa ⟨x, hDE hx⟩ := by
+  have hC := R.mono.2.1.toIsRegularLocalChart
+  have hπ' := (hπ.existsUnique_extend_chartHensel hC ha fun i => (ha.absVal_eq i).le).exists
+  refine ((extendToHensel_spec hπ').2 _).trans (eq_of_mem_adjoin Qa π hDE
+    (fun _ hy => Monomialization.mem_localRing_of_mem hy) (fun y hy hyE hyR => ?_) x hx _ _).symm
+  rcases hy with hy | ⟨i, rfl⟩
+  · let c : chartSub K R.C₂ :=
+      ⟨⟨y, hC.model.2.1 hy⟩, mem_chartSub.2 (Monomialization.mem_localRing_of_mem hy)⟩
+    rw [show π ⟨y, hyR⟩ = π (chartPtIncl K R.C₂ a c) from
+      congrArg π (Subtype.ext (coe_chartPtIncl K R.C₂ a c).symm), hK c]
+    exact hQ (IntermediateField.inclusion (le_adjoinTuple K ![P.u]) ⟨y, hC.model.2.1 hy⟩) ⟨y, hyE⟩
+      (IntermediateField.coe_inclusion _ _)
+  · exact (hQa i ⟨_, hyE⟩ rfl).trans (ha₂ i ⟨_, hyR⟩ rfl).symm
 
 namespace IsPushCoreView
 
@@ -167,7 +212,6 @@ theorem flow_conj_eq_of_algHom (ha : IsGaussTuple K a fun _ => 1) {π : ChartPt 
     J (P.QK f) = Qa h := by
   have hC := R.mono.2.1.toIsRegularLocalChart
   have hC₁ := R.mono.1.toIsRegularLocalChart
-  have hπ' := (hπ.existsUnique_extend_chartHensel hC ha fun i => (ha.absVal_eq i).le).exists
   -- `h` lies in the henselization of `K(a)` and in `K(a)(u)`, so in `K(a)`.
   have hH : (FF t).g (f : Ω) ∈ (FF t).g '' henselization (adjoinTuple K a) :=
     Set.mem_image_of_mem _ <| by
@@ -178,24 +222,13 @@ theorem flow_conj_eq_of_algHom (ha : IsGaussTuple K a fun _ => 1) {π : ChartPt 
     (adjoinTuple_le_adjoin_model hC.model a (mem_of_mem_adjoinTuple_of_isGaussTuple
       (le_henselizationField _) hP.isGaussTuple_u_henselization_base hP.r_pos
       ((Configuration.adjoinTuple_adjoinTuple_comm K ![P.u] a).le h.2) hH))
-  -- The model `D` lies in `K(u)(a)` and in the ring of the product chart, and `Q' = π` on `D`.
+  -- The model `D` lies in `K(u)(a)`, and `Q̂ = Q'` on `D`.
   have hDE : Algebra.adjoin k ((R.C₂.model : Set Ω) ∪ Set.range a) ≤
       (adjoinTuple (adjoinTuple K ![P.u]) a).toSubalgebra :=
     Algebra.adjoin_le (Set.union_subset
       (fun x hx => le_adjoinTuple _ a (le_adjoinTuple K ![P.u] (hC.model.2.1 hx)))
       (Set.range_subset_iff.2 (mem_adjoinTuple _ a)))
-  have hDR : ∀ {x}, x ∈ Algebra.adjoin k ((R.C₂.model : Set Ω) ∪ Set.range a) →
-      x ∈ (Monomialization.productChart R.C₂ a).ring := fun hx =>
-    Monomialization.mem_localRing_of_mem hx
-  have hL3 := eq_of_mem_adjoin Qa π hDE (fun _ hx => hDR hx) fun x hx hxE hxR => by
-    rcases hx with hx | ⟨i, rfl⟩
-    · exact (hQ (IntermediateField.inclusion (le_adjoinTuple K ![P.u]) ⟨x, hC.model.2.1 hx⟩)
-        ⟨x, hxE⟩ rfl).trans (hK ⟨⟨x, hC.model.2.1 hx⟩,
-          mem_chartSub.2 (Monomialization.mem_localRing_of_mem hx)⟩).symm
-    · exact (hQa i ⟨_, hxE⟩ rfl).trans (ha₂ i ⟨_, hxR⟩ rfl).symm
-  have hπD : ∀ x (hx : x ∈ Algebra.adjoin k ((R.C₂.model : Set Ω) ∪ Set.range a)),
-      extendToHensel π (inclHens R.C₂ a ⟨x, hDR hx⟩) = Qa ⟨x, hDE hx⟩ := fun x hx =>
-    ((extendToHensel_spec hπ').2 _).trans (hL3 x hx _ _).symm
+  have hπD := extendToHensel_eq_of_mem_model ha hπ hK ha₂ Qa hQ hQa hDE
   -- `f = b / s` on `C₁`, and `Q̂` at the flow images is `J ∘ Q`.
   obtain ⟨b, hb, s, hs, hs0, hf⟩ := hC₁.model.2.2.1 _ f.2
   obtain ⟨cb, rfl⟩ : ∃ c : chartSub K R.C₁, ((c : K) : Ω) = b :=
@@ -210,18 +243,21 @@ theorem flow_conj_eq_of_algHom (ha : IsGaussTuple K a fun _ => 1) {π : ChartPt 
   -- `u' g(s) = g(b) v'` in `H(C₂, a)`; apply `Q̂`.
   have hid : u' * (FF t).g ((cs : K) : Ω) = (FF t).g ((cb : K) : Ω) * v' :=
     (div_eq_div_iff hv0 ((map_ne_zero _).2 hs0)).1 (by rw [← hh, ← hfh, hf, map_div₀])
-  have hmul : inclHens R.C₂ a ⟨u', hDR hu'⟩ * G cs = G cb * inclHens R.C₂ a ⟨v', hDR hv'⟩ :=
-    Subtype.ext hid
+  have hmul : inclHens R.C₂ a ⟨u', Monomialization.mem_localRing_of_mem hu'⟩ * G cs =
+      G cb * inclHens R.C₂ a ⟨v', Monomialization.mem_localRing_of_mem hv'⟩ := Subtype.ext (by
+    rw [MulMemClass.coe_mul, MulMemClass.coe_mul, coe_inclHens, coe_inclHens]
+    exact hid)
   have e := congrArg (extendToHensel π) hmul
   rw [map_mul, map_mul, hπD u' hu', hπD v' hv', hG, hG] at e
   -- Divide.
-  have e₁ : f = (cb : K) / cs := Subtype.ext (hf.trans (IntermediateField.coe_div _ _ _).symm)
+  have e₁ : f = (cb : K) / cs := Subtype.ext (by rw [IntermediateField.coe_div]; exact hf)
   have e₂ : h = ⟨u', hDE hu'⟩ / ⟨v', hDE hv'⟩ :=
-    Subtype.ext (hh.trans (IntermediateField.coe_div _ _ _).symm)
+    Subtype.ext (by rw [IntermediateField.coe_div]; exact hh)
   rw [e₁, e₂, map_div₀, map_div₀, map_div₀]
   refine (div_eq_div_iff ((map_ne_zero _).2 ((map_ne_zero _).2 fun h0 => hs0 ?_))
-    ((map_ne_zero _).2 fun h0 => hv0 (congrArg Subtype.val h0))).2 e.symm
-  exact congrArg Subtype.val h0
+    ((map_ne_zero _).2 fun h0 => hv0 ?_)).2 e.symm
+  · rw [h0, ZeroMemClass.coe_zero]
+  · simpa using congrArg Subtype.val h0
 
 /-- **The pushed families.** On a push over a configuration in a large model, let `π` be a centred
 point of the product chart of `C₂` that is `Q` on the ring of `C₂` in `K` and fixes `a`. Then there
