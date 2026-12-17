@@ -133496,6 +133496,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F23 of the plan for the proof of Statement F. Over a state frame, the Jacobian determinant of the base map of level data has constant absolute value on the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.det_coeff_baseMap_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Over a state frame, the matrix of the linear coefficients of the base map of level data has a nonzero determinant, since that determinant is the constant term of the Jacobian of the base map. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.Restricts.normLE_restrictLink
       kind: theorem
       status: proved
