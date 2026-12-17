@@ -824,6 +824,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton limit and uniqueness). Under these hypotheses, two common zeros a and b of F in the closed unit polydisc with M (M^j / c) times the sup norm of b - a below 1 are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.pderiv_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). Partial derivatives of multivariate power series commute with mapping the coefficients along a ring homomorphism. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_coeff_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). For a ring homomorphism phi between normed fields with norm of phi x equal to norm of x, mapping a series along phi keeps the norm of every coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.isRestrictedSeries_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). Mapping a restricted series along a norm preserving ring homomorphism of normed fields gives a restricted series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.eval_map_of_norm_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). For a norm preserving ring homomorphism phi from a complete ultrametric normed field, a restricted series f and a point a of the closed unit polydisc, the mapped series takes the value phi of f(a) at the point phi composed with a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.jacobianAt_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). Under the same hypotheses, for a family of restricted series the Jacobian matrix of the mapped family at phi composed with a is the entrywise image under phi of the Jacobian matrix at a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.exists_coeff_bound
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). A finite family of restricted series over a normed field has a common bound M >= 1 for the norms of all coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_det_sub_det_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). Over an ultrametric normed field, if the entries of two j by j matrices A and B have norm at most M >= 1 and differ entrywise by at most eps >= 0, then the determinants differ by at most eps M^j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_valuesAt_sub_le_of_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). Over a complete ultrametric normed field, if the coefficients of restricted series G_i and F_i differ by at most eps, then at every point of the closed unit polydisc the values of G_i and F_i differ by at most eps. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_jacobianAt_sub_le_of_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). Under the same hypotheses the entries of the Jacobian matrices of G and F differ by at most eps at every point of the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.NewtonBounds.of_norm_coeff_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). If F satisfies the Newton bounds with constants M and c, and G is a family of restricted series with coefficients of norm at most M that differ from those of F by at most eps >= 0, with eps M^j < c, then G satisfies the Newton bounds with the same constants. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.NormField.exists_norm_eval_eq_one
       kind: theorem
       status: proved
