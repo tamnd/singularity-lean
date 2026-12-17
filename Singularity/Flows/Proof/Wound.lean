@@ -87,6 +87,7 @@ import Singularity.Flows.Proof.Wound.SplittingRadii
 import Singularity.Flows.Proof.Wound.Stabilizer
 import Singularity.Flows.Proof.Wound.StabilizerDescent
 import Singularity.Flows.Proof.Wound.StartArcs
+import Singularity.Flows.Proof.Wound.StartArcsMv
 import Singularity.Flows.Proof.Wound.StartDataExists
 import Singularity.Flows.Proof.Wound.StartPin
 import Singularity.Flows.Proof.Wound.TaylorDeterminant
