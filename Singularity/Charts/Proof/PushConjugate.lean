@@ -76,9 +76,10 @@ theorem mem_of_mem_adjoinTuple_of_isGaussTuple {F M : IntermediateField k Ω} (h
     (gaussNorm_eq_zero_iff fun _ => hr).1 ((hu T).symm.trans (by rw [hTu, map_zero]))
   -- The coefficient at `d` with `B_d ≠ 0` gives `A_d = h B_d`.
   obtain ⟨d, hd⟩ := MvPolynomial.ne_zero_iff.1 fun h0 : B = 0 => hB (by rw [h0, map_zero])
-  have hcM := congrArg (MvPolynomial.coeff d) (hT0.symm.trans hT)
-  rw [MvPolynomial.coeff_zero, MvPolynomial.coeff_sub, MvPolynomial.coeff_C_mul,
-    MvPolynomial.coeff_map, MvPolynomial.coeff_map, eq_comm, sub_eq_zero] at hcM
+  have hcM := congrArg (fun q : MvPolynomial (Fin 1) M => q.coeff d) (hT0.symm.trans hT)
+  rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, MvPolynomial.coeff_sub,
+    MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map, MvPolynomial.coeff_map, eq_comm,
+    sub_eq_zero] at hcM
   have hAB : ((A.coeff d : F) : Ω) =
       MvPolynomial.aeval ![u] A / MvPolynomial.aeval ![u] B * (B.coeff d : Ω) :=
     congrArg Subtype.val hcM
