@@ -5,6 +5,8 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Flows.Proof.Spectrum.Basic
 import Singularity.Flows.Proof.Spectrum.Bijective
 import Singularity.Flows.Proof.Spectrum.Connected
+import Singularity.Flows.Proof.Spectrum.LeftMap
+import Singularity.Flows.Proof.Spectrum.PointField
 
 /-!
 # Tensor spectra of valued fields
@@ -12,8 +14,10 @@ import Singularity.Flows.Proof.Spectrum.Connected
 The tensor spectrum of two valued fields over a common subfield, for input (f) of step ET of item
 F33 of the plan for the proof of Statement F (issue #1434): the spectrum, its points as
 valuations and its compactness (`Spectrum/Basic.lean`), the case of a field equal to the base
-(`Spectrum/Bijective.lean`), and two connectedness criteria for compact sets, for directed
-intersections and through fibres (`Spectrum/Connected.lean`).
+(`Spectrum/Bijective.lean`), two connectedness criteria for compact sets, for directed
+intersections and through fibres (`Spectrum/Connected.lean`), the valued field of a point
+(`Spectrum/PointField.lean`), and the spectrum along an isometric map of the left factor, with
+connectedness passing down it under amalgamation of valued fields (`Spectrum/LeftMap.lean`).
 
 ## Source
 
