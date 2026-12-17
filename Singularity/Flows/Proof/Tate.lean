@@ -7,6 +7,7 @@ import Singularity.Flows.Proof.Tate.DivisionBound
 import Singularity.Flows.Proof.Tate.Translation
 import Singularity.Flows.Proof.Tate.TaylorNewton
 import Singularity.Flows.Proof.Tate.NewtonLimit
+import Singularity.Flows.Proof.Tate.NewtonApprox
 
 /-!
 # Restricted series in the proof of Statement F
@@ -24,6 +25,8 @@ Taylor estimates for restricted series on the closed unit polydisc, and one Newt
 (`Tate/TaylorNewton.lean`).
 Newton iteration under a lower bound on the Jacobian determinant converges to a common zero near the
 starting point, and nearby common zeros coincide (`Tate/NewtonLimit.lean`).
+Restricted series under an isometric change of field, and families whose coefficients are close to
+those of a family with Newton bounds share those bounds (`Tate/NewtonApprox.lean`).
 
 ## Source
 
