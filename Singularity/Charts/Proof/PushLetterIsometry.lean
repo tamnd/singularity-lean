@@ -66,7 +66,7 @@ private theorem isAdmissiblePoint_mΘ {ψ : ChartPt R.C₂ a}
     | mem y hy => exact hψ.2.1 _ hy
     | zero => rw [map_zero, Valuation.map_zero]; exact zero_lt_one
     | add y y' _ _ hy hy' =>
-      rw [map_add]
+      rw [RingHom.map_add]
       exact (Valuation.map_add _ _ _).trans_lt (max_lt hy hy')
     | smul b y _ hy =>
       rw [smul_eq_mul, map_mul, Valuation.map_mul]
