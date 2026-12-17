@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Flows.Proof.Tate.Algebra
 import Singularity.Flows.Proof.Tate.DivisionBound
 import Singularity.Flows.Proof.Tate.Translation
+import Singularity.Flows.Proof.Tate.TaylorNewton
 
 /-!
 # Restricted series in the proof of Statement F
@@ -17,6 +18,9 @@ families of restricted series and evaluation on the closed unit polydisc as `K`-
 Translation `f ↦ f(X + b)` by a point of the closed unit polydisc, a `K`-algebra endomorphism of
 `K⟨X⟩` that preserves the sup norm, with linear coefficients given by partial derivatives
 (`Tate/Translation.lean`).
+Taylor estimates for restricted series on the closed unit polydisc, and one Newton step
+`a - J(a)⁻¹ F(a)` with bounds on its size and on the values at the new point
+(`Tate/TaylorNewton.lean`).
 
 ## Source
 

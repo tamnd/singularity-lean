@@ -784,6 +784,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a complete ultrametric normed field, for a restricted series f and b in the closed unit polydisc, the coefficient of X_k in f(X + b) is the value at b of the partial derivative of f in X_k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.eval_translateAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Taylor bounds and a Newton step). Over a complete ultrametric normed field, for b and h in the closed unit polydisc and a restricted series f, the translate f(X + b) takes the value f(b + h) at h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_eval_add_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Taylor bounds and a Newton step). Over a complete ultrametric normed field, for a restricted series f with coefficients of norm at most M, a point a of the closed unit polydisc and h of norm at most 1, the value f(a + h) differs from f(a) plus the sum over k of the k-th partial derivative at a times h_k by at most M times the square of the norm of h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.newtonStep
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Taylor bounds and a Newton step). For a family F of j series in j variables and a point a, the Newton step a - J(a)^-1 F(a), where J(a) is the matrix of partial derivatives of F at a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_newtonStep_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Taylor bounds and a Newton step). Over an ultrametric normed field, for restricted series F_1, ..., F_j in j variables with coefficients of norm at most M >= 1 and a point a of the closed unit polydisc where the Jacobian determinant has norm at least c > 0, the Newton step moves a by at most M^j / c times the largest norm of the values F_i(a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_valuesAt_newtonStep_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Taylor bounds and a Newton step). Over a complete ultrametric normed field, under the hypotheses of the Newton step size bound, if the step moves a by at most 1 then the values of F at the new point have norm at most M times the square of the move. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.NormField.exists_norm_eval_eq_one
       kind: theorem
       status: proved
