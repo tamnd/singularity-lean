@@ -4,14 +4,16 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Spectrum.Basic
 import Singularity.Flows.Proof.Spectrum.Bijective
+import Singularity.Flows.Proof.Spectrum.Connected
 
 /-!
 # Tensor spectra of valued fields
 
 The tensor spectrum of two valued fields over a common subfield, for input (f) of step ET of item
 F33 of the plan for the proof of Statement F (issue #1434): the spectrum, its points as
-valuations and its compactness (`Spectrum/Basic.lean`), and the case of a field equal to the
-base (`Spectrum/Bijective.lean`).
+valuations and its compactness (`Spectrum/Basic.lean`), the case of a field equal to the base
+(`Spectrum/Bijective.lean`), and two connectedness criteria for compact sets, for directed
+intersections and through fibres (`Spectrum/Connected.lean`).
 
 ## Source
 
