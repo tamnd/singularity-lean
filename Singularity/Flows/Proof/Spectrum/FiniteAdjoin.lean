@@ -79,20 +79,25 @@ theorem adjoinTensor_injective (s : Finset N) : Function.Injective (adjoinTensor
 /-- For `s ⊆ s'` the map `C(s) ⊗[C] N' → C(s') ⊗[C] N'` from the inclusion of subfields. -/
 def adjoinLift {s s' : Finset N} (h : s ⊆ s') :
     adjoin C (s : Set N) ⊗[C] N' →ₐ[C] adjoin C (s' : Set N) ⊗[C] N' :=
-  Algebra.TensorProduct.map (inclusion (adjoin.mono _ (Finset.coe_subset.2 h)))
-    (AlgHom.id C N')
+  Algebra.TensorProduct.map (inclusion (adjoin.mono C (s : Set N) (s' : Set N)
+    (Finset.coe_subset.2 h))) (AlgHom.id C N')
 
 /-- The map from `C(s)` factors through `C(s')` for `s ⊆ s'`. -/
 theorem adjoinTensor_adjoinLift {s s' : Finset N} (h : s ⊆ s')
     (u : adjoin C (s : Set N) ⊗[C] N') :
     adjoinTensor C N' s' (adjoinLift h u) = adjoinTensor C N' s u := by
   induction u using TensorProduct.inductionOn with
-  | tmul a b => rfl
+  | tmul a b =>
+    simp only [adjoinTensor, adjoinLift]
+    rw [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul,
+      Algebra.TensorProduct.map_tmul, AlgHom.id_apply, IntermediateField.coe_val,
+      IntermediateField.coe_val, IntermediateField.coe_inclusion]
   | add u v hu hv => rw [map_add, map_add, map_add, hu, hv]
 
 /-- Every element of `N ⊗[C] N'` comes from `C(s) ⊗[C] N'` for some finite set `s`. -/
 theorem exists_adjoinTensor_eq (t : N ⊗[C] N') :
     ∃ (s : Finset N) (u : adjoin C (s : Set N) ⊗[C] N'), adjoinTensor C N' s u = t := by
+  classical
   induction t using TensorProduct.inductionOn with
   | tmul a b =>
     exact ⟨{a}, (⟨a, subset_adjoin C _ (by simp)⟩ : adjoin C _) ⊗ₜ b, rfl⟩
@@ -107,6 +112,7 @@ theorem exists_adjoinTensor_eq (t : N ⊗[C] N') :
 theorem exists_adjoinTensor_eq₂ (t₁ t₂ : N ⊗[C] N') :
     ∃ (s : Finset N) (u₁ u₂ : adjoin C (s : Set N) ⊗[C] N'),
       adjoinTensor C N' s u₁ = t₁ ∧ adjoinTensor C N' s u₂ = t₂ := by
+  classical
   obtain ⟨s₁, u₁, rfl⟩ := exists_adjoinTensor_eq (C := C) t₁
   obtain ⟨s₂, u₂, rfl⟩ := exists_adjoinTensor_eq (C := C) t₂
   exact ⟨s₁ ∪ s₂, adjoinLift Finset.subset_union_left u₁, adjoinLift Finset.subset_union_right u₂,
@@ -153,7 +159,7 @@ theorem isConnected_adjoinSpectrum (s : Finset N)
     ext z
     constructor
     · rintro ⟨⟨y, z'⟩, ⟨hy, -⟩, rfl⟩
-      exact ⟨y, hy, funext fun u => (hinj.extend_apply _ _ u).symm⟩
+      exact ⟨y, hy, funext fun u => by simp only [E, hinj.extend_apply]⟩
     · rintro ⟨y, hy, hyz⟩
       refine ⟨(y, z), ⟨hy, mem_univ _⟩, funext fun t => ?_⟩
       by_cases ht : ∃ u, adjoinTensor C N' s u = t
@@ -168,9 +174,14 @@ theorem isConnected_adjoinSpectrum (s : Finset N)
 theorem adjoinSpectrum_anti {s s' : Finset N} (h : s ⊆ s') :
     adjoinSpectrum C N' w w' s' ⊆ adjoinSpectrum C N' w w' s := by
   rintro z ⟨y, hy, hyz⟩
-  refine ⟨fun u => y (adjoinLift h u),
-    comp_mem_pairSpectrum (toValuation hy) (adjoinLift h).toRingHom fun a b => hy.2.2 _ b,
-    funext fun u => ?_⟩
+  have hmem : (fun u => toValuation hy ((adjoinLift h).toRingHom u)) ∈
+      pairSpectrum C (adjoin C (s : Set N)) N' (w.comap (algebraMap _ N)) w' :=
+    comp_mem_pairSpectrum _ _ fun a b => by
+      show toValuation hy (adjoinLift h (a ⊗ₜ b)) = _
+      rw [toValuation_apply, adjoinLift, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, hy.2.2]
+      rfl
+  refine ⟨_, hmem, funext fun u => ?_⟩
+  show ((y (adjoinLift h u) : ℝ≥0) : ℝ≥0∞) = z (adjoinTensor C N' s u)
   rw [← adjoinTensor_adjoinLift h u]
   exact congrFun hyz (adjoinLift h u)
 
@@ -201,20 +212,24 @@ theorem iInter_adjoinSpectrum :
     refine ⟨fun t => (z t).toNNReal, ⟨fun t₁ t₂ => ?_, fun t₁ t₂ => ?_, fun a b => ?_⟩,
       funext hz'⟩
     · obtain ⟨s, y, hy, u₁, u₂, rfl, rfl, hyz⟩ := exists_of_mem_iInter hz t₁ t₂
-      rw [← coe_inj, coe_mul, hz', hz', hz', ← map_mul, hyz, hyz, hyz, hy.1, coe_mul]
+      rw [← ENNReal.coe_inj, ENNReal.coe_mul, hz', hz', hz', ← map_mul, hyz, hyz, hyz, hy.1,
+        ENNReal.coe_mul]
     · obtain ⟨s, y, hy, u₁, u₂, rfl, rfl, hyz⟩ := exists_of_mem_iInter hz t₁ t₂
-      rw [← coe_le_coe, coe_max, hz', hz', hz', ← map_add, hyz, hyz, hyz, ← coe_max,
-        coe_le_coe]
+      rw [← ENNReal.coe_le_coe, ENNReal.coe_max, hz', hz', hz', ← map_add, hyz, hyz, hyz,
+        ← ENNReal.coe_max, ENNReal.coe_le_coe]
       exact hy.2.1 u₁ u₂
     · obtain ⟨y, hy, hyz⟩ := mem_iInter.1 hz {a}
       have ha : a ∈ adjoin C (({a} : Finset N) : Set N) := subset_adjoin C _ (by simp)
       have hval : z (a ⊗ₜ b) = y (⟨a, ha⟩ ⊗ₜ b) := (congrFun hyz (⟨a, ha⟩ ⊗ₜ b)).symm
-      rw [← coe_inj, hz', hval, hy.2.2]
+      rw [← ENNReal.coe_inj, hz', hval, hy.2.2]
       rfl
   · rintro ⟨x, hx, rfl⟩
-    refine mem_iInter.2 fun s => ⟨fun u => x (adjoinTensor C N' s u),
-      comp_mem_pairSpectrum (toValuation hx) (adjoinTensor C N' s).toRingHom
-        fun a b => hx.2.2 _ b, rfl⟩
+    refine mem_iInter.2 fun s => ⟨fun u => x (adjoinTensor C N' s u), ?_, rfl⟩
+    exact comp_mem_pairSpectrum (toValuation hx) (adjoinTensor C N' s).toRingHom fun a b => by
+      show toValuation hx (adjoinTensor C N' s (a ⊗ₜ b)) = _
+      rw [toValuation_apply, adjoinTensor, Algebra.TensorProduct.map_tmul, AlgHom.id_apply,
+        hx.2.2]
+      rfl
 
 end Sets
 
@@ -224,6 +239,7 @@ theorem isConnected_pairSpectrum_of_adjoin {w : Valuation N ℝ≥0} {w' : Valua
     (h : ∀ s : Finset N,
       IsConnected (pairSpectrum C (adjoin C (s : Set N)) N' (w.comap (algebraMap _ N)) w')) :
     IsConnected (pairSpectrum C N N' w w') := by
+  classical
   have hdir : Directed (· ⊇ ·) (adjoinSpectrum C N' w w') := fun s₁ s₂ =>
     ⟨s₁ ∪ s₂, adjoinSpectrum_anti Finset.subset_union_left,
       adjoinSpectrum_anti Finset.subset_union_right⟩
