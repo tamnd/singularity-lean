@@ -95,7 +95,7 @@ theorem exists_comp_map_eq (ham : ValuedAmalgamation.{u}) (f : N →ₐ[C] N₂)
   have hu₁ : ∀ z, u (f₁ z) = w₂ z := fun z => by rw [← h₁]; rfl
   have hu₂ : ∀ z, u (f₂ z) = v z := fun z => by rw [← h₂]; rfl
   have hfg : ∀ a, f₁ (f a) = f₂ (φ (a ⊗ₜ 1)) := fun a => RingHom.congr_fun hc a
-  letI : Algebra C M := (f₁.comp (algebraMap C N₂)).toAlgebra
+  let : Algebra C M := (f₁.comp (algebraMap C N₂)).toAlgebra
   let F₁ : N₂ →ₐ[C] M := { f₁ with commutes' := fun c => rfl }
   let β : N' →+* M := f₂.comp (φ.comp Algebra.TensorProduct.includeRight.toRingHom)
   have hβ : ∀ c, β (algebraMap C N' c) = algebraMap C M c := fun c => by
@@ -152,7 +152,7 @@ theorem IsConnectedSpectrum.of_isometry (ham : ValuedAmalgamation.{u}) (f : N �
   intro N' _ _ w' hw'
   have hC : w'.comap (algebraMap C N') = w₂.comap (algebraMap C N₂) := by
     rw [hw']
-    ext c
+    refine Valuation.ext fun c => ?_
     show w (algebraMap C N c) = w₂ (algebraMap C N₂ c)
     rw [← f.commutes c, hf]
   exact isConnected_of_isometry ham f hf (h N' w' hC)
