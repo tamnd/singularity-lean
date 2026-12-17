@@ -58,7 +58,7 @@ theorem exists_pow_eq_map [Nontrivial (N₂ ⊗[C] N')] (f : N →ₐ[C] N₂)
   induction z using TensorProduct.inductionOn with
   | tmul l b =>
     obtain ⟨m, k, hk⟩ := hp l
-    refine ⟨m, k ⊗ₜ b ^ p ^ m, ?_⟩
+    refine ⟨m, k ⊗ₜ (b ^ p ^ m), ?_⟩
     rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, hk, Algebra.TensorProduct.tmul_pow]
   | add z₁ z₂ h₁ h₂ =>
     obtain ⟨m₁, t₁, ht₁⟩ := h₁
