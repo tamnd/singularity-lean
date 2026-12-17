@@ -134388,6 +134388,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U8a0: the ground field lemmas of a view, Singularity/Charts/Proof/PushGround.lean). On a push, the later field Q(K0)(Q(T), u) is the image Q(K(u)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.lawConst_transportOf_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the later formal flows of a push, Singularity/Charts/Proof/ConfigurationLaterFlows.lean). Transport of a formal flow along a k-isomorphism keeps a law constant that lies in k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.exists_laterFlows_of_lawConst
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the later formal flows of a push, Singularity/Charts/Proof/ConfigurationLaterFlows.lean). On a push of a configuration whose law constants lie in k, each formal flow of K gives a formal flow of the later field with the same cap, the pushed coefficients, fixing u, and with a law constant in k. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Configuration.PushData.QK_eq_pushFun
       kind: theorem
       status: proved
