@@ -25,6 +25,11 @@ unit, and `f_ℓ` is associated to `b`.
 ## Main results
 
 * `Singularity.Algebra.exists_associated_isHomogeneousElem`: the homogeneous associate.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open LaurentPolynomial DirectSum

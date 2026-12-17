@@ -18,6 +18,11 @@ This file is part of item PC.9, step 3, of the route for Statement P on issue #1
 ## The proof for a change of coefficients
 
 Let `φ : R → S` be local, with residue fields `κ_R → κ_S`, and let `q` over `S` have a unit coefficient at `α₀`. Choose a `κ_R`-linear form `ℓ` on `κ_S` that does not vanish at the residue of `q_α₀`. Lift the values `ℓ(q̄_α)` to a polynomial `q'` over `R`. It has a unit coefficient at `α₀` and degree at most `D`, so its form for the old family has a unit coefficient at some `d`. Applying `ℓ` to the residue of the coefficient at `d` of the new form gives the residue of the coefficient at `d` of the old form of `q'`, which is not zero.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing
