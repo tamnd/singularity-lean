@@ -134512,3 +134512,11 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U7 core I7: the flow at a point that is Q on K, on sums in u, Singularity/Charts/Proof/PushHenselValues.lean). On a push, for a centred point pi of the product chart of C2 that is Q on the ring of C2 in K and fixes a, and a family t with flow g, the sum over d < M of the extension of pi to H(C2, a) at g y_d times u^d has the absolute value of the sum of pi(y_d) u^d, since both sums have coefficients in the henselization of Q(K)(a), over which u is Gauss, and the terms have equal absolute values by the isometry of the flow. The hypotheses on pi are forwarded to the later parts of item C-S4. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_sub_le_of_near_adjoinTuple₂
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U8b: nearness of two points of a push, Singularity/Charts/Proof/PushNearClose.lean). Let z be a tuple that is Gauss of radii rho over the image of F under an embedding sigma1 of F(z), in evaluated form, and sigma2 a second embedding, both fixing z, with |sigma2 f - sigma1 f| <= theta |sigma1 f| on F and theta < 1. Then the same bound holds on F(z), term by term on polynomials over F and then on their quotients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_near_of_close
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U8b: nearness of two points of a push, Singularity/Charts/Proof/PushNearClose.lean). On a push, let W and Y be close points of the product chart of C1, where Y agrees on the ring of C1 in K with an embedding Q′ of K(u) that has the absolute values of Q. Then there are theta′ < 1 and an embedding W′ of K equal to W on the ring of C1 in K with |W′ x - Q′ x| <= theta′ |Q′ x| on K, from the uniform nearness of a close point on the ring of C1 and the extension to the fraction field. Local monomialization of K and of Q(K(u)) and the Gauss property of a over K are hypotheses, forwarded to the later parts of item C-S4. Axioms: propext, Classical.choice, Quot.sound.'
