@@ -34,6 +34,8 @@ without constant terms keep constant absolute value.
   Taylor series of the determinant of the linear Taylor coefficients.
 * `Singularity.Model.LevelData.hasConstantNorm_jacobian_baseMap`: over a state frame the
   Jacobian of the base map has constant absolute value.
+* `Singularity.Model.LevelData.det_coeff_baseMap_ne_zero`: over a state frame the matrix of
+  linear coefficients of the base map has a nonzero determinant.
 
 ## Source
 
@@ -179,6 +181,15 @@ theorem hasConstantNorm_jacobian_baseMap [CharP K p] [CharP Y.P₀ p] [PerfectRi
   rw [hb, jacobian_subst hW0]
   exact (HasConstantNorm.subst hW0 hWi (Y.hasConstantNorm_jacobian_β hS)).mul
     hq.isQuotientPolydisc.2.1
+
+/-- **The linear part of the base map.** Over a state frame, the `j × j` matrix of the coefficients
+of `X_b` in the base map `Φ(t_m)`, `m < j`, has a nonzero determinant: this determinant is the
+constant term of the Jacobian of the base map, which is nonzero. -/
+theorem det_coeff_baseMap_ne_zero [CharP K p] [CharP Y.P₀ p] [PerfectRing Y.P₀ p]
+    {v : Valuation K ℝ≥0} {s : ℕ} (hS : StateFrame k p v t s) :
+    (Matrix.of fun a b : Fin j => coeff (Finsupp.single b 1) (Y.S.baseMap hj a)).det ≠ 0 := by
+  rw [← constantCoeff_jacobian]
+  exact (Y.hasConstantNorm_jacobian_baseMap hS).1
 
 end LevelData
 
