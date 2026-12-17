@@ -14004,7 +14004,7 @@ status:
     - name: Singularity.LinkFrame.ClosureFrame
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 11.4.8 (node SG0V10110X): a closure frame Z of A along a torus stable integral closed subscheme Y of X, not all of X and meeting V(pi), is a link frame on a normalization of Y, over k through X, with the torus of A acting through Y, with V(pi_Z) containing the inverse image of V(pi) if Y is not in V(pi), and with flows induced by flows of A that preserve the local rings of X along Y, with smaller radii. Question 11.4.9 stays the hypothesis LinkFrame.FrameSystem.Closure of Statement P.'
+      note: 'Milestone M2, issue #1432. Definition 11.4.8 (node SG0V10110X): a closure frame Z of A along a torus stable integral closed subscheme Y of X, not all of X and meeting V(pi), is a link frame on a normalization of Y, over k through X, with the torus of A acting through Y, with V(pi_Z) containing the inverse image of V(pi) if Y is not in V(pi), and with flows induced by flows of A, with smaller radii, that preserve the rings O_{X,y}[1/a] for y the image of a point of the normalization and a a generator of pi at y (the book asks it of O_{X,y}, which fails at the points of V(pi) for flows of positive level; that form is LinkFrame.ClosureFrame.FlowStalkMap). Question 11.4.9 stays the hypothesis LinkFrame.FrameSystem.Closure of Statement P.'
     - name: Singularity.LinkFrame.ClosureFrame.n_add_j_lt
       kind: theorem
       status: proved
@@ -109799,10 +109799,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: the image of the germ of a function regular on X is regular on the normalization of Y. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.LinkFrame.ClosureFrame.isGroupLawCoaction_flow
+    - name: Singularity.LinkFrame.ClosureFrame.isGroupLawCoaction_flow_of_flowStalkMap
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: the flows of a closure frame are coactions of the laws X + Y + c X Y carried from the frame below. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: under the book form of the flow clause (FlowStalkMap), the flows of a closure frame are coactions of the laws X + Y + c X Y carried from the frame below. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.ClosureFrame.algebraMap_stalkMap_eq_germMap
       kind: theorem
       status: proved
@@ -109811,18 +109811,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: every rational function of the normalization of Y is a quotient of images of germs of X at the image of a point, with nonzero denominator. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.LinkFrame.ClosureFrame.flow_mem_range_map
+    - name: Singularity.LinkFrame.ClosureFrame.flow_mem_range_map_of_flowStalkMap
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: the flows of a closure frame send every germ of the normalization of Y to a power series of germs, through the integral closure lemma of item PC.4s.1c. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.LinkFrame.ClosureFrame.isScaledIntegral_flow
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: under the book form of the flow clause (FlowStalkMap), the flows of a closure frame send every germ of the normalization of Y to a power series of germs, through flow_mem_range_map_of_forall. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.isScaledIntegral_flow_of_flowStalkMap
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: the flows of a closure frame are scaled integral of every level. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.LinkFrame.ClosureFrame.chainConditions
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: under the book form of the flow clause (FlowStalkMap), the flows of a closure frame are scaled integral of every level. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.chainConditions_of_flowStalkMap
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: a closure frame of a frame with the chain conditions has the chain conditions, if its radii are of the form exp(-N). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3c: under the book form of the flow clause (FlowStalkMap), a closure frame of a frame with the chain conditions has the chain conditions, if its radii are of the form exp(-N). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsCutByBoundaryAt
       kind: definition
       status: proved
@@ -109838,11 +109838,11 @@ status:
     - name: Singularity.LinkFrame.ClosureFrame.StratumClosure
       kind: structure
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (closures of strata): the joint model of a stratum closure in a pre-scaled frame: the flows of the closure come from the flows of the ambient frame in order, and every other flow restricts trivially; at the points of Y where phi is a unit, Y is cut by the boundary with r parameters; every flow of the closure has radius 1; phi is a principal stable ideal, a unit at the centre, whose pullback is the boundary of the closure. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (closures of strata): the joint model of a stratum closure in a pre-scaled frame: the flows of the closure come from the flows of the ambient frame in order, and every other flow restricts trivially; the closure frame has the book form of the flow clause (FlowStalkMap); at the points of Y where phi is a unit, Y is cut by the boundary with r parameters; every flow of the closure has radius 1; phi is a principal stable ideal, a unit at the centre, whose pullback is the boundary of the closure. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.ClosureFrame.coeff_flow_preScale
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (closures of strata): on a closure frame of a pre-scaled frame, the m-th coefficient of a flow of the closure on the image of a germ f is the image of a germ g whose image in the function field is T_i to the m times the m-th coefficient of the ambient flow on f. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P6 step 5 (closures of strata): on a closure frame of a pre-scaled frame with the book form of the flow clause (FlowStalkMap), the m-th coefficient of a flow of the closure on the image of a germ f is the image of a germ g whose image in the function field is T_i to the m times the m-th coefficient of the ambient flow on f. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.ClosureFrame.StratumClosure.one_le
       kind: theorem
       status: proved
@@ -134604,3 +134604,35 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U8b: nearness of two points of a push, Singularity/Charts/Proof/PushNearClose.lean). On a push, let W and Y be close points of the product chart of C1, where Y agrees on the ring of C1 in K with an embedding Q′ of K(u) that has the absolute values of Q. Then there are theta′ < 1 and an embedding W′ of K equal to W on the ring of C1 in K with |W′ x - Q′ x| <= theta′ |Q′ x| on K, from the uniform nearness of a close point on the ring of C1 and the extension to the fraction field. Local monomialization of K and of Q(K(u)) and the Gauss property of a over K are hypotheses, forwarded to the later parts of item C-S4. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.FlowStalkMap
+      kind: definition
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/ClosureFrame.lean). The book form of the flow clause: every coefficient of the flow of A that induces a flow of the closure frame, on a germ of X at the image y of a point z, is a germ at y, and its image in the function field of the normalization is the coefficient of the induced flow on the image of the germ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.flow_mem_range_map_of_forall
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/ChainConditionsClosure.lean). A ring map from the function field of the normalization of Y to its power series, with constant term the identity, that sends the image of every germ of X at the image y of z to a series of germs at z, sends every germ at z to a series of germs at z, through the integral closure lemma of item PC.4s.1c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.mem_scaledSubring_stalkMap_of_ringHom
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/ChainConditionsIntegral.lean). On a restriction along h, the image of a germ of A at h z lies in the scaled subring of a flow of B at z, when the flow of B is carried coefficient by coefficient from a flow of A of level N along a map defined on a ring between the local ring of A and its function field, and the boundary of B at z lies in the ideal generated by the boundary of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.germMap_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/ChainConditionsClosure.lean). If the boundary of the normalization of Y at z lies in the ideal generated by the boundary of X at the image of z, the image of a generator of the boundary of X in the function field of the normalization is nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.coeff_flow_liftAwayOfField
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/ChainConditionsClosure.lean). The coefficients of an induced flow on the image of an element s of O_{X,y}[1/a] under the extension of the germ map are the images of the coefficients of the flow of A on s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.isGroupLawCoaction_flow
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/ChainConditionsClosure.lean). If the boundary of the normalization of Y at its generic point lies in the ideal generated by the boundary of X, the flows of a closure frame are coactions of the laws X + Y + c X Y carried from the frame below. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.isScaledIntegral_flow
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/ChainConditionsClosure.lean). If the boundary of the normalization of Y lies in the ideal generated by the boundary of X at each point, a flow of a closure frame induced by a flow of level N is scaled integral of level N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.chainConditions
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (the flow clause of closure frames, Singularity/Frames/ChainConditionsClosure.lean). A closure frame of a frame with the chain conditions has the chain conditions, if its radii are of the form exp(-N) and the boundary of the normalization of Y lies in the ideal generated by the boundary of X at each point. Axioms: propext, Classical.choice, Quot.sound.'

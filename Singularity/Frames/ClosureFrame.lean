@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Frames.AwayOfField
 import Singularity.Frames.GradedPair
 import Singularity.Scheme.Dimension
 import Singularity.Scheme.Reduction
@@ -18,7 +19,7 @@ Definition 11.4.8 of Volume 10 of the handbook. Let `A = (X, π, c)` be a link f
 
 1. The torus of `Z` is the torus of `A`: the ranks agree, and a germ of `X` at the image of a point `z ∈ Ỹ` that is homogeneous of weight `ℓ` in `K(X)` has image in `K(Ỹ)` homogeneous of weight `ℓ`. The action need not be faithful. That every weight of `Z` is a weight of `X` is not asked: it follows (`LinkFrame.ClosureFrame.weight_ne_bot_of_frame`).
 2. The boundary condition: if the support of `I` is not contained in the support of `π`, the support of `π_Z` contains the inverse image of that of `π`. That `π_Z` is invariant and invertible and that `Ỹ` is regular off its support are fields of `Z` as a link frame.
-3. The flows of `Z` are indexed by `Fin r(Z)` and assigned flows `θ_{i'}` of `A` with `Λ_Z,i ≤ Λ_{i'}`. That `θ_{i'}` preserves `𝒪_{X,y}` and induces the flow of `Z` is stated at the points `z` of `Ỹ`, with `y` the image of `z` in `X`: every germ `g ∈ 𝒪_{X,y}` has `θ_{i',m}(g) = h` for a germ `h ∈ 𝒪_{X,y}`, and the coefficient of degree `m` of the flow of `Z` at the image of `g` in `𝒪_{Ỹ,z}` is the image of `h`. Since `ν` is finite and birational it is surjective, so every `y ∈ Y` is such an image. Invariance of `Y` follows: a germ `g` of `I` maps to `0` in `𝒪_{Ỹ,z}`, so `h` maps to `0`, and since `𝒪_{Y,y}` injects into `𝒪_{Ỹ,z}` the germ `h` lies in `I`. The definition does not state it again.
+3. The flows of `Z` are indexed by `Fin r(Z)` and assigned flows `θ_{i'}` of `A` with `Λ_Z,i ≤ Λ_{i'}`. That `θ_{i'}` induces the flow of `Z` is stated at the points `z` of `Ỹ`, with `y` the image of `z` in `X`, on the subring `S = 𝒪_{X,y}[1/a]` of `K(X)` for a generator `a` of `π` at `y` (`Singularity.awayOfField`): `θ_{i'}` maps `S` into `S⟦ε⟧`, and for every ring map `ρ : S → K(Ỹ)` that extends the map of local rings, the coefficient of degree `m` of the flow of `Z` at `ρ(s)` is the image under `ρ` of that of `θ_{i'}(s)`. The book asks that `θ_{i'}` preserve `𝒪_{X,y}`, which a flow of positive level does not do at the points of `V(π)`, where it has a pole along `π`; inverting `a` removes the pole. If `Y ⊄ V(π)`, the image of `a` in `K(Ỹ)` is not zero and `ρ` exists and is unique (`Singularity.liftAwayOfField`); if `Y ⊆ V(π)`, no `ρ` exists and the clause asks nothing. The form of the book is `LinkFrame.ClosureFrame.FlowStalkMap`. Since `ν` is finite and birational it is surjective, so every `y ∈ Y` is such an image.
 
 The book says that `n(Z)` and `j(Z)` are computed from `k(Y)`; here they are the invariants of the frame `Z`. So `Z ∈ B_cl(A)` if and only if `m(Z) ≤ m(A)`; the book leaves open whether some closure frame along `Y` satisfies this, and it is not proved here. Question 11.4.9 stays the hypothesis `LinkFrame.FrameSystem.Closure` of Statement P.
 
@@ -33,6 +34,7 @@ For `j(Z) ≤ j(A)`, the same sections show that the weights of `Z` are weights 
 ## Main definitions
 
 * `Singularity.LinkFrame.ClosureFrame`: a closure frame of `A` (Definition 11.4.8).
+* `Singularity.LinkFrame.ClosureFrame.FlowStalkMap`: the flow clause in the form of the book, unscaled.
 
 ## Main results
 
@@ -108,9 +110,7 @@ theorem topologicalKrullDim_eq :
 
 * the torus of `Z` is that of `A`: the ranks agree, and the image in `K(Ỹ)` of a germ of `X` at the image of a point of `Ỹ` that is homogeneous of weight `ℓ` in `K(X)` is homogeneous of weight `ℓ`;
 * if `Y ⊄ V(π)`, then `V(π_Z) ⊇ ν⁻¹ V(π)`;
-* each flow of `Z` is induced by a flow `θ_{i'}` of `A` with a radius at most `Λ_{i'}`: at each point `z` of `Ỹ` over `y ∈ X`, `θ_{i'}` maps `𝒪_{X,y}` into `𝒪_{X,y}⟦ε⟧`, and the flow of `Z` maps the image of a germ `g` to the image of `θ_{i'}(g)`.
-
-The last clause implies that `θ_{i'}` leaves `Y` invariant (see the module docstring). -/
+* each flow of `Z` is induced by a flow `θ_{i'}` of `A` with a radius at most `Λ_{i'}`: at each point `z` of `Ỹ` over `y ∈ X` and for a generator `a` of `π` at `y`, `θ_{i'}` maps `S = 𝒪_{X,y}[1/a]` into `S⟦ε⟧`, and the flow of `Z` maps `ρ(s)` to the image under `ρ` of `θ_{i'}(s)` for every extension `ρ : S → K(Ỹ)` of the map of local rings. -/
 structure ClosureFrame where
   /-- The ideal sheaf of `Y`. -/
   ideal : A.X.IdealSheafData
@@ -135,17 +135,34 @@ structure ClosureFrame where
   /-- The flow `θ_{i'}` of `A` that induces the flow `i` of `Z`. -/
   flowIndex : Fin frame.chainLength → Fin A.chainLength
   radius_le : ∀ i, frame.radius i ≤ A.radius (flowIndex i)
-  flow_stalkMap : ∀ i (z : frame.X) (g : A.X.presheaf.stalk ((ν ≫ ideal.subschemeι) z)) (m : ℕ),
-    ∃ h : A.X.presheaf.stalk ((ν ≫ ideal.subschemeι) z),
-      coeff m (A.flow (flowIndex i) (algebraMap _ _ g)) = algebraMap _ _ h ∧
-      coeff m (frame.flow i (algebraMap _ _ (((ν ≫ ideal.subschemeι).stalkMap z).hom g))) =
-        algebraMap _ _ (((ν ≫ ideal.subschemeι).stalkMap z).hom h)
+  /-- The flow `θ_{i'}` maps `S = 𝒪_{X,y}[1/a]` into `S⟦ε⟧`, for `y` the image of `z` and `a` a generator of `π`. -/
+  flow_mem : ∀ i (z : frame.X) (a : A.X.presheaf.stalk ((ν ≫ ideal.subschemeι) z)) (ha : a ≠ 0),
+    stalkIdeal A.boundary ((ν ≫ ideal.subschemeι) z) = Ideal.span {a} →
+      ∀ s ∈ awayOfField A.X.functionField a ha, ∀ m : ℕ,
+        coeff m (A.flow (flowIndex i) s) ∈ awayOfField A.X.functionField a ha
+  /-- The flow `i` of `Z` maps `ρ(s)` to the image under `ρ` of `θ_{i'}(s)`, for every extension `ρ` of the map of
+  local rings to `S`. -/
+  flow_map : ∀ i (z : frame.X) (a : A.X.presheaf.stalk ((ν ≫ ideal.subschemeι) z)) (ha : a ≠ 0)
+    (hπ : stalkIdeal A.boundary ((ν ≫ ideal.subschemeι) z) = Ideal.span {a})
+    (ρ : awayOfField A.X.functionField a ha →+* frame.X.functionField),
+    (∀ g, ρ (algebraMap _ _ g) = algebraMap _ _ (((ν ≫ ideal.subschemeι).stalkMap z).hom g)) →
+      ∀ (s : awayOfField A.X.functionField a ha) (m : ℕ),
+        coeff m (frame.flow i (ρ s)) = ρ ⟨_, flow_mem i z a ha hπ s s.2 m⟩
 
 namespace ClosureFrame
 
 attribute [instance] ClosureFrame.isIntegral
 
 variable {A} (C : A.ClosureFrame)
+
+/-- The flow clause in the form of the book: `θ_{i'}` maps `𝒪_{X,y}` into `𝒪_{X,y}⟦ε⟧`, and the flow `i` of `Z` maps
+the image of a germ `g` to the image of `θ_{i'}(g)`. -/
+def FlowStalkMap : Prop :=
+  ∀ i (z : C.frame.X) (g : A.X.presheaf.stalk ((C.ν ≫ C.ideal.subschemeι) z)) (m : ℕ),
+    ∃ h : A.X.presheaf.stalk ((C.ν ≫ C.ideal.subschemeι) z),
+      coeff m (A.flow (C.flowIndex i) (algebraMap _ _ g)) = algebraMap _ _ h ∧
+      coeff m (C.frame.flow i (algebraMap _ _ (((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom g))) =
+        algebraMap _ _ (((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom h)
 
 /-- Proposition 11.2.3(2) for a closure frame `Z` of `A`: `n(Z) + j(Z) < n(A) + j(A)`. Both sides are dimensions (`LinkFrame.topologicalKrullDim_eq`), the normalization does not raise the dimension, and the proper closed subset `Y` of the irreducible `X` has smaller dimension. -/
 theorem n_add_j_lt : C.frame.n + C.frame.j < A.n + A.j := by
