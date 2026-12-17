@@ -15,6 +15,7 @@ import Singularity.Flows.Proof.Polydisc.Inverse
 import Singularity.Flows.Proof.Polydisc.LineInverse
 import Singularity.Flows.Proof.Polydisc.NormEval
 import Singularity.Flows.Proof.Polydisc.NormSeries
+import Singularity.Flows.Proof.Polydisc.NormValuation
 import Singularity.Flows.Proof.Polydisc.PartialDeriv
 import Singularity.Flows.Proof.Polydisc.Reduction
 import Singularity.Flows.Proof.Polydisc.RescaleUnique
@@ -65,7 +66,9 @@ Over an ultrametric normed field, the sup norm `sup_t ‖a_t‖`, the weighted s
 with the norm of the field and constant radii, are in `Polydisc/NormSeries.lean`.
 Over an ultrametric normed field, valued sums for the norm valuation are sums, so the values and
 compositions of the level files are `tsum`s, and bounded series are evaluated on the open unit
-polydisc, in `Polydisc/NormEval.lean`.
+polydisc, in `Polydisc/NormEval.lean`. The norm forms of the other valuation-form hypotheses
+(values at points, closed sets, series of constant absolute value and unit polydisc
+automorphisms) are in `Polydisc/NormValuation.lean`.
 The coefficient bounds `‖a_u‖ ≤ C ρ^(n - |u|)` with their sums, products and powers, and the
 vanishing of a series with such a bound for every `n` when `ρ < 1`, are in `Polydisc/CoeffBound.lean`.
 Composition with a family of series with coefficients of norm at most `1` and constant terms of
