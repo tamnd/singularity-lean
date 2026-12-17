@@ -6,6 +6,7 @@ import Singularity.Flows.Proof.Tate.Algebra
 import Singularity.Flows.Proof.Tate.DivisionBound
 import Singularity.Flows.Proof.Tate.Translation
 import Singularity.Flows.Proof.Tate.TaylorNewton
+import Singularity.Flows.Proof.Tate.NewtonLimit
 
 /-!
 # Restricted series in the proof of Statement F
@@ -21,6 +22,8 @@ Translation `f ↦ f(X + b)` by a point of the closed unit polydisc, a `K`-algeb
 Taylor estimates for restricted series on the closed unit polydisc, and one Newton step
 `a - J(a)⁻¹ F(a)` with bounds on its size and on the values at the new point
 (`Tate/TaylorNewton.lean`).
+Newton iteration under a lower bound on the Jacobian determinant converges to a common zero near the
+starting point, and nearby common zeros coincide (`Tate/NewtonLimit.lean`).
 
 ## Source
 

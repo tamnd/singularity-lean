@@ -804,6 +804,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (Taylor bounds and a Newton step). Over a complete ultrametric normed field, under the hypotheses of the Newton step size bound, if the step moves a by at most 1 then the values of F at the new point have norm at most M times the square of the move. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_le_mul_norm_mulVec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton limit and uniqueness). Over an ultrametric normed field, if the entries of a j by j matrix A have norm at most M >= 1 and its determinant has norm at least c > 0, then every vector v has sup norm at most M^j / c times the sup norm of A v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.NewtonBounds
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton limit and uniqueness). The standing hypotheses for Newton iteration on a family F of j restricted series in j variables over a complete ultrametric normed field: coefficients of norm at most M >= 1, and a Jacobian determinant of norm at least c > 0 at every point of the closed unit polydisc.'
+    - name: Singularity.Tate.NewtonBounds.norm_valuesAt_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton limit and uniqueness). Under these hypotheses, for a and b in the closed unit polydisc the values of F at b and at a differ by at most M times the sup norm of b - a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.NewtonBounds.exists_zero_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton limit and uniqueness). Under these hypotheses, with L = M^j / c, let a0 lie in the closed unit polydisc with values of F of norm at most eta, L eta <= 1 and M L^2 eta <= 1/2. Then F has a common zero b in the closed unit polydisc with b - a0 of sup norm at most L eta, the limit of the Newton iterates from a0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.NewtonBounds.eq_of_valuesAt_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton limit and uniqueness). Under these hypotheses, two common zeros a and b of F in the closed unit polydisc with M (M^j / c) times the sup norm of b - a below 1 are equal. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.NormField.exists_norm_eval_eq_one
       kind: theorem
       status: proved
