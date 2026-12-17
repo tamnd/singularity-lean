@@ -87,8 +87,8 @@ theorem eval_map_of_norm_map {f : MvPowerSeries (Fin j) K} (hf : IsRestrictedSer
   have hs := summable_evalTerm one_radius_pos hf (mem_polydisc.2 ha)
   rw [eval, eval, ← (hs.hasSum.map φ hc).tsum_eq]
   refine tsum_congr fun u => ?_
-  simp only [Function.comp_apply, evalTerm, monomialValue, coeff_map, map_mul, map_finsuppProd,
-    map_pow]
+  simp only [Function.comp_apply, evalTerm, Polydisc.monomialValue, coeff_map, map_mul,
+    map_finsuppProd, map_pow]
 
 /-- The Jacobian matrix of the mapped family at `φ ∘ a` is the image of the Jacobian matrix. -/
 theorem jacobianAt_map [IsUltrametricDist L] {F : Fin j → MvPowerSeries (Fin j) K}
