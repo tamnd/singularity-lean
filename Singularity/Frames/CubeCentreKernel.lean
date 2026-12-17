@@ -2,8 +2,11 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Frames.ChainConditionsClosure
 import Singularity.Frames.CubeCentreGenerators
+import Singularity.Frames.CubeHomogeneousChart
 import Singularity.Frames.CubeKernelValue
+import Singularity.Frames.GaussFixed
 import Singularity.Frames.StableCentreKept
 import Singularity.Link.ModelRatio
 
@@ -20,6 +23,8 @@ A germ `g` at the centre of a point `v` of `Y^beth` whose restriction to `X` has
 * `Singularity.LinkFrame.ratSeminorm_of_blowupFieldEquiv_eq`: `|e⁻¹ g| = |g|_v` on the ring of quotients of the restriction of `v`.
 * `Singularity.LinkFrame.CubeFrame.sectionValue_lift_gaussExtOf_eq_ratSeminorm`: norms of sections at the lifts.
 * `Singularity.LinkFrame.CubeFrame.ratSeminorm_sum_eq_one`: the step for sums of homogeneous elements.
+* `Singularity.LinkFrame.CubeFrame.mem_ratSubring_of_ι_mem`: `g` is in the ring of quotients of the restriction of `u` if `ι g` is in that of `u`.
+* `Singularity.LinkFrame.CubeFrame.mem_ratSubring_of_monomial_mem_gaussExtOf`: the same for a monomial `ι(g) t^n` at `ζ_ρ`.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -198,6 +203,118 @@ theorem ratSeminorm_sum_eq_one {ρ ρ' : Patching.Var → ℝ} (hρ : ρ ∈ cub
   rw [C.ratSeminorm_gaussExtOf_monomial hρ', hn₀, heq] at h'
   exact le_antisymm hle' (h'.symm.trans_le (Finset.le_sup' (fun a =>
     w.toBethPoint.ratSeminorm (G a) * Real.exp (∑ v, (a v : ℝ) * ρ' v)) ha))
+
+/-- Converse of `ι_mem_ratSubring`: if `ι g` lies in the ring of quotients of a point `u` of `X_S^beth`, then `g` lies in that of the restriction of `u`. Write `ι(g) P = Q` with `P = ∑_d p_d t^d`, `Q = ∑_d q_d t^d` and `|P|_u > 0`; some `|p_d|_u > 0`, and `g p_d = q_d` as the monomials are independent over `ι K`. -/
+theorem mem_ratSubring_of_ι_mem (u : BethPoint C.frame.X) {g : A.X.functionField}
+    (h : C.ι g ∈ u.ratSubring) : g ∈ (u.comap C.proj).ratSubring := by
+  classical
+  have : IsAffineHom C.proj := by
+    rw [← toAffineSpace_over]
+    infer_instance
+  obtain ⟨a, b, hb, hab⟩ := (u.mem_ratSubring).1 h
+  obtain ⟨U, hU, hzU⟩ : ∃ U : A.X.Opens, IsAffineOpen U ∧ C.proj u.centre ∈ U :=
+    ⟨_, (A.stableOpen _).2, A.mem_stableOpen _⟩
+  obtain ⟨Fa, ta, hta, ha⟩ := exists_germ_mul_eq C.proj hU hzU a
+  obtain ⟨Fb, tb, htb, hb'⟩ := exists_germ_mul_eq C.proj hU hzU b
+  obtain ⟨sP, p, hP⟩ := C.exists_germ_eq_sum hU rfl (z := u.centre) hzU hzU (Fb * ta)
+  obtain ⟨sQ, q, hQ⟩ := C.exists_germ_eq_sum hU rfl (z := u.centre) hzU hzU (Fa * tb)
+  have hP0 : 0 < u.seminorm (C.frame.X.presheaf.germ (C.proj ⁻¹ᵁ U) u.centre hzU (Fb * ta)) := by
+    have e : C.frame.X.presheaf.germ (C.proj ⁻¹ᵁ U) u.centre hzU (Fb * ta) =
+        b * C.frame.X.presheaf.germ (C.proj ⁻¹ᵁ U) u.centre hzU tb *
+          C.frame.X.presheaf.germ (C.proj ⁻¹ᵁ U) u.centre hzU ta := by
+      rw [map_mul, ← hb']
+    rw [e, map_mul, map_mul, seminorm_eq_one_of_isUnit u.le_one htb,
+      seminorm_eq_one_of_isUnit u.le_one hta, mul_one, mul_one]
+    exact hb
+  have hPQ : C.ι g * algebraMap _ C.frame.X.functionField
+      (C.frame.X.presheaf.germ (C.proj ⁻¹ᵁ U) u.centre hzU (Fb * ta)) =
+        algebraMap _ C.frame.X.functionField
+          (C.frame.X.presheaf.germ (C.proj ⁻¹ᵁ U) u.centre hzU (Fa * tb)) := by
+    have e₁ := congrArg (algebraMap _ C.frame.X.functionField) ha
+    have e₂ := congrArg (algebraMap _ C.frame.X.functionField) hb'
+    simp only [map_mul] at e₁ e₂ ⊢
+    rw [← e₁, ← e₂, ← hab]
+    ring
+  have hPK : algebraMap _ C.frame.X.functionField
+      (C.frame.X.presheaf.germ (C.proj ⁻¹ᵁ U) u.centre hzU (Fb * ta)) = ∑ d ∈ sP,
+        C.ι (algebraMap _ A.X.functionField (A.X.presheaf.germ U (C.proj u.centre) hzU (p d))) *
+          ∏ v, C.coordFn v ^ d v := by
+    rw [hP]
+    exact algebraMap_sum_germMonomial C u.centre sP (fun d => d) _
+  have hQK : algebraMap _ C.frame.X.functionField
+      (C.frame.X.presheaf.germ (C.proj ⁻¹ᵁ U) u.centre hzU (Fa * tb)) = ∑ d ∈ sQ,
+        C.ι (algebraMap _ A.X.functionField (A.X.presheaf.germ U (C.proj u.centre) hzU (q d))) *
+          ∏ v, C.coordFn v ^ d v := by
+    rw [hQ]
+    exact algebraMap_sum_germMonomial C u.centre sQ (fun d => d) _
+  obtain ⟨d₀, hd₀, hpos⟩ : ∃ d ∈ sP, 0 < u.seminorm
+      (C.proj.stalkMap u.centre (A.X.presheaf.germ U (C.proj u.centre) hzU (p d))) := by
+    by_contra hcon
+    push Not at hcon
+    refine not_le.2 hP0 ?_
+    rw [hP]
+    refine seminorm_sum_le u.le_one _ _ le_rfl fun d hd => ?_
+    rw [map_mul]
+    exact (mul_le_mul_of_nonneg_right (hcon d hd) (apply_nonneg _ _)).trans_eq (zero_mul _)
+  have hext : ∀ (t : Finset (S → ℕ)) (r R : (S → ℕ) → A.X.functionField), t ⊆ sP ∪ sQ →
+      (∀ d, R d = if d ∈ t then r d else 0) → ∑ d ∈ t, C.ι (r d) * ∏ v, C.coordFn v ^ d v =
+        ∑ d ∈ sP ∪ sQ, C.ι (R d) * ∏ v, C.coordFn v ^ d v := by
+    intro t r R ht hR
+    rw [← Finset.sum_subset ht (f := fun d => C.ι (R d) * ∏ v, C.coordFn v ^ d v)
+      fun d _ hd => by simp only [hR, ite_eq_right hd, map_zero, zero_mul]]
+    exact Finset.sum_congr rfl fun d hd => by simp only [hR, ite_eq_left hd]
+  obtain ⟨P', hP'⟩ : ∃ P' : (S → ℕ) → A.X.functionField, ∀ d, P' d = if d ∈ sP then
+      algebraMap _ A.X.functionField (A.X.presheaf.germ U (C.proj u.centre) hzU (p d)) else 0 :=
+    ⟨_, fun _ => rfl⟩
+  obtain ⟨Q', hQ'⟩ : ∃ Q' : (S → ℕ) → A.X.functionField, ∀ d, Q' d = if d ∈ sQ then
+      algebraMap _ A.X.functionField (A.X.presheaf.germ U (C.proj u.centre) hzU (q d)) else 0 :=
+    ⟨_, fun _ => rfl⟩
+  have h0 : ∑ d ∈ sP ∪ sQ, C.ι (g * P' d - Q' d) * ∏ v, C.coordFn v ^ d v = 0 := by
+    have e : ∀ d, C.ι (g * P' d - Q' d) * ∏ v, C.coordFn v ^ d v =
+        C.ι g * (C.ι (P' d) * ∏ v, C.coordFn v ^ d v) - C.ι (Q' d) * ∏ v, C.coordFn v ^ d v :=
+      fun d => by rw [map_sub, map_mul]; ring
+    rw [Finset.sum_congr rfl fun d _ => e d, Finset.sum_sub_distrib, ← Finset.mul_sum,
+      ← hext sP _ P' Finset.subset_union_left hP', ← hext sQ _ Q' Finset.subset_union_right hQ',
+      ← hPK, ← hQK, hPQ, sub_self]
+  obtain ⟨ε, hε⟩ : ∃ ε : (S → ℕ) → S → ℤ, ∀ d v, ε d v = d v := ⟨fun d v => d v, fun _ _ => rfl⟩
+  have hinj : Function.Injective ε := fun d d' hd => funext fun v => by
+    have hv := congrFun hd v
+    rw [hε, hε] at hv
+    exact_mod_cast hv
+  obtain ⟨c, hc⟩ : ∃ c : (S → ℤ) → A.X.functionField, ∀ d, c (ε d) = g * P' d - Q' d :=
+    ⟨fun D => g * P' (fun v => (D v).toNat) - Q' (fun v => (D v).toNat), fun d => by simp [hε]⟩
+  have hW : ∑ D ∈ (sP ∪ sQ).image ε, C.ι (c D) * ∏ v, C.coordFn v ^ D v = 0 := by
+    rw [Finset.sum_image fun d _ d' _ hd => hinj hd]
+    refine (Finset.sum_congr rfl fun d _ => ?_).trans h0
+    rw [hc]
+    exact congrArg _ (Finset.prod_congr rfl fun v _ => by rw [hε, zpow_natCast])
+  have hc₀ : g * P' d₀ - Q' d₀ = 0 := (hc d₀).symm.trans (C.eq_zero_of_sum_ι_mul_eq_zero hW
+    (Finset.mem_image_of_mem ε (Finset.mem_union_left sQ hd₀)))
+  rw [sub_eq_zero, hP', ite_eq_left hd₀] at hc₀
+  refine (BethPoint.mem_ratSubring _).2
+    ⟨A.X.presheaf.germ U (C.proj u.centre) hzU (if d₀ ∈ sQ then q d₀ else 0),
+      A.X.presheaf.germ U (C.proj u.centre) hzU (p d₀), hpos, hc₀.trans ?_⟩
+  rw [hQ']
+  split_ifs <;> simp
+  · rfl
+  · exact (map_zero _).symm
+
+/-- If `ι(g) t^n` lies in the ring of quotients of `ζ = γ(w, ρ)`, then `g` lies in that of `w`. -/
+theorem mem_ratSubring_of_monomial_mem_gaussExtOf {ρ : Patching.Var → ℝ} (hρ : ρ ∈ cubeBox S)
+    {g : A.X.functionField} (n : S → ℤ)
+    (h : C.ι g * ∏ v, C.coordFn v ^ n v ∈ (C.gaussExtOf w ρ hρ).toBethPoint.ratSubring) :
+    g ∈ w.toBethPoint.ratSubring := by
+  have hcne : ∀ v, C.coordFn v ≠ 0 := fun v => C.coordGerm_ne_zero v
+  have h₁ : ∏ v, C.coordFn v ^ n v * C.coordFn v ^ (-n) v = 1 :=
+    Finset.prod_eq_one fun v _ => by
+      rw [Pi.neg_apply, zpow_neg, mul_inv_cancel₀ (zpow_ne_zero _ (hcne v))]
+  have h' := mul_mem h (C.monomial_mem_ratSubring_gaussExtOf hρ 1 (-n))
+  rw [OneMemClass.coe_one, map_one, one_mul, mul_assoc, ← Finset.prod_mul_distrib, h₁,
+    mul_one] at h'
+  have hw : w.toBethPoint = (C.gaussExtOf w ρ hρ).toBethPoint.comap C.proj :=
+    (C.gaussExt_liesOver w _ _).eq_comap
+  rw [hw]
+  exact C.mem_ratSubring_of_ι_mem _ h'
 
 end LinkFrame.CubeFrame
 

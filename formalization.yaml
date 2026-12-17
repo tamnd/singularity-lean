@@ -121047,6 +121047,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), for a sum of monomials iota(g_i) t^(n_i) with g_i in the ring of quotients of w, if each term of value 1 at a log radius rho has value 1 at a second log radius, then so does the sum, when it has value 1 at rho and value at most 1 at the second radius, with no valuative hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.mem_ratSubring_of_ι_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), if the image iota(g) of a rational function g of X lies in the ring of quotients of a point of the Berkovich space of the cube frame, then g lies in the ring of quotients of its restriction to X, with no valuative hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.mem_ratSubring_of_monomial_mem_gaussExtOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Theorem 7.12 of Volume 10, the cell decomposition), if a monomial iota(g) t^n lies in the ring of quotients of the Gauss extension of w at a log radius in the box, then g lies in the ring of quotients of w, with no valuative hypothesis. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.supExp
       kind: definition
       status: proved
