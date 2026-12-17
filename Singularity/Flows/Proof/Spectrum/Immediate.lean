@@ -83,8 +83,8 @@ theorem exists_pos_le_sub_of_notMem_range
   have hlim : ∀ ε : ℝ≥0, 0 < ε → ∃ M : ℕ, ∀ i, M ≤ i → w (a - algebraMap C N (c i)) < ε :=
     fun ε hε => by
       obtain ⟨M, hM⟩ := exists_nat_one_div_lt hε
-      refine ⟨M, fun i hi => (hc i).trans_le ((one_div_le_one_div_of_le (by positivity)
-        (add_le_add_right (Nat.cast_le.2 hi) 1)).trans hM.le)⟩
+      refine ⟨M, fun i hi => (hc i).trans_le ((one_div_le_one_div_of_le (α := ℝ≥0) (by positivity)
+        (add_le_add (Nat.cast_le.2 hi) le_rfl)).trans hM.le)⟩
   have hcauchy : ∀ ε : ℝ≥0, 0 < ε → ∃ M : ℕ, ∀ i j : ℕ, M ≤ i → M ≤ j →
       w.comap (algebraMap C N) (c i - c j) < ε := fun ε hε => by
     obtain ⟨M, hM⟩ := hlim ε hε
@@ -106,8 +106,11 @@ theorem exists_pos_le_sub_of_notMem_range
         algebraMap C N (c (max M₁ M₂) - b) := by
       rw [map_sub]
       ring
-    have hlt := (w.map_add _ _).trans_lt
-      (max_lt (hM₁ _ (le_max_left _ _)) (hM₂ _ (le_max_right _ _)))
+    have h₁ : w (a - algebraMap C N (c (max M₁ M₂))) < w (a - algebraMap C N b) :=
+      hM₁ _ (le_max_left _ _)
+    have h₂ : w (algebraMap C N (c (max M₁ M₂) - b)) < w (a - algebraMap C N b) :=
+      hM₂ _ (le_max_right _ _)
+    have hlt := (w.map_add _ _).trans_lt (max_lt h₁ h₂)
     rw [← hsplit] at hlt
     exact lt_irrefl _ hlt
   exact ha ⟨b, (sub_eq_zero.1 ((Valuation.zero_iff w).1 hzero)).symm⟩
@@ -121,11 +124,14 @@ theorem exists_separable_pow {p : ℕ} [Fact p.Prime] [CharP C p] {S : Type u} [
   have hN : CharP N p := charP_of_injective_algebraMap (algebraMap C N).injective p
   have : Algebra.IsAlgebraic C⟮a⟯ N := ⟨halg⟩
   have hL : CharP (separableClosure C⟮a⟯ N) p :=
-    (algebraMap (separableClosure C⟮a⟯ N) N).charP (algebraMap _ N).injective p
+    (algebraMap (separableClosure C⟮a⟯ N) N).charP
+      (algebraMap (separableClosure C⟮a⟯ N) N).injective p
   obtain ⟨n, y, hy⟩ := IsPurelyInseparable.pow_mem (separableClosure C⟮a⟯ N) p x
-  have hsep : IsSeparable C⟮a⟯ (x ^ p ^ n) := hy ▸ y.2
-  refine ⟨n, (minpoly C⟮a⟯ (x ^ p ^ n)).map (φ.toRingHom.comp (algebraMap C⟮a⟯ N)), hsep.map,
-    ?_, fun i => ?_⟩
+  have hsep : IsSeparable C⟮a⟯ (x ^ p ^ n) := by
+    rw [← hy]
+    exact mem_separableClosure_iff.1 y.2
+  refine ⟨n, (minpoly C⟮a⟯ (x ^ p ^ n)).map (φ.toRingHom.comp (algebraMap C⟮a⟯ N)),
+    Polynomial.Separable.map hsep, ?_, fun i => ?_⟩
   · have h0 : φ.toRingHom
         (eval₂ (algebraMap C⟮a⟯ N) (x ^ p ^ n) (minpoly C⟮a⟯ (x ^ p ^ n))) = 0 := by
       rw [← aeval_def, minpoly.aeval, map_zero]
@@ -135,7 +141,7 @@ theorem exists_separable_pow {p : ℕ} [Fact p.Prime] [CharP C p] {S : Type u} [
   · have hmap : C⟮a⟯.map φ = C⟮φ a⟯ := by
       rw [adjoin_map, Set.image_singleton]
     rw [coeff_map, ← hmap]
-    exact ⟨_, ((minpoly C⟮a⟯ (x ^ p ^ n)).coeff i).2, rfl⟩
+    exact (IntermediateField.mem_map _).2 ⟨_, ((minpoly C⟮a⟯ (x ^ p ^ n)).coeff i).2, rfl⟩
 
 /-- **The immediate case.** Under amalgamation of valued fields and
 `Singularity.Spectrum.SimpleExtensionConnected p`: if `C` is algebraically closed of
@@ -148,16 +154,16 @@ theorem IsConnectedSpectrum.of_immediate {p : ℕ} [Fact p.Prime] (ham : ValuedA
     (hnt : ∃ c : C, w (algebraMap C N c) ≠ 0 ∧ w (algebraMap C N c) ≠ 1) (a : N)
     (him : ∀ x : N, x ≠ 0 → ∃ c : C, w (x - algebraMap C N c) < w x)
     (halg : ∀ x : N, IsAlgebraic C⟮a⟯ x) : IsConnectedSpectrum C N w := by
+  classical
   by_cases ha : a ∈ Set.range (algebraMap C N)
   · intro N' _ _ w' hw'
     exact isConnected_pairSpectrum_of_bijective (bijective_algebraMap_of_mem_range ha halg)
       fun c => DFunLike.congr_fun hw' c
   obtain ⟨δ, hδ, hδa⟩ := exists_pos_le_sub_of_notMem_range hcpl ha
   obtain ⟨Ω, _, _, v, ι, hι⟩ := Hensel.exists_isAlgClosed_extension w
-  letI : Algebra C Ω := (ι.comp (algebraMap C N)).toAlgebra
+  let _ : Algebra C Ω := (ι.comp (algebraMap C N)).toAlgebra
   let φ : N →ₐ[C] Ω := { ι with commutes' := fun c => rfl }
   have hφ : ∀ x, v (φ x) = w x := hι
-  have hΩ : CharP Ω p := charP_of_injective_algebraMap (algebraMap C Ω).injective p
   refine IsConnectedSpectrum.of_adjoin fun s => ?_
   choose n P hPs hPx hPc using fun x : N => exists_separable_pow (p := p) φ a halg x
   let s' : Finset Ω := s.image fun x => φ (x ^ p ^ n x)
@@ -172,7 +178,8 @@ theorem IsConnectedSpectrum.of_immediate {p : ℕ} [Fact p.Prime] (ham : ValuedA
   have hδ' : ∀ c : C, δ ≤ v (φ a - algebraMap C Ω c) := fun c => by
     rw [← φ.commutes c, ← map_sub, hφ]
     exact hδa c
-  have hsep : ∀ y ∈ s', ∃ Q : Ω[X], Q.Separable ∧ Q.eval y = 0 ∧ ∀ i, Q.coeff i ∈ C⟮φ a⟯ := by
+  have hsep : ∀ y ∈ s', ∃ Q : Polynomial Ω,
+      Q.Separable ∧ Q.eval y = 0 ∧ ∀ i, Q.coeff i ∈ C⟮φ a⟯ := by
     intro y hy
     obtain ⟨x, -, rfl⟩ := Finset.mem_image.1 hy
     exact ⟨P x, hPs x, hPx x, hPc x⟩
@@ -194,26 +201,34 @@ theorem IsConnectedSpectrum.of_immediate {p : ℕ} [Fact p.Prime] (ham : ValuedA
   obtain ⟨S₂, _, _, v₂, ι₂, hι₂, H, -, hsH, hconn⟩ :=
     hsc C Ω v (φ a) s' hcpl' hnt' ⟨δ, hδ, hδ'⟩ hsep him'
   let ψ : N →ₐ[C] S₂ := ι₂.comp φ
-  have hψ : ∀ x, v₂ (ψ x) = w x := fun x => (hι₂ _).trans (hφ x)
+  have hψ : ∀ x, v₂ (ψ x) = w x := fun x => (hι₂ (φ x)).trans (hφ x)
   have hS₂ : CharP S₂ p := charP_of_injective_algebraMap (algebraMap C S₂).injective p
   have hH : CharP H p := (algebraMap H S₂).charP (algebraMap H S₂).injective p
-  let A : IntermediateField H S₂ := adjoin H (ψ '' (s : Set N))
+  obtain ⟨A, hA⟩ : ∃ A : IntermediateField H S₂, A = adjoin H (ψ '' (s : Set N)) := ⟨_, rfl⟩
   have hpi : IsPurelyInseparable H A := by
-    rw [isPurelyInseparable_adjoin_iff_pow_mem (F := H) (E := S₂) p]
+    rw [hA, isPurelyInseparable_adjoin_iff_pow_mem (F := H) (E := S₂) p]
     rintro _ ⟨x, hx, rfl⟩
-    refine ⟨n x, ⟨⟨ψ (x ^ p ^ n x), hsH _ (Finset.mem_image.2 ⟨x, hx, rfl⟩)⟩, ?_⟩⟩
+    refine ⟨n x, RingHom.mem_range.2
+      ⟨⟨ψ (x ^ p ^ n x), hsH _ (Finset.mem_image.2 ⟨x, hx, rfl⟩)⟩, ?_⟩⟩
     show ψ (x ^ p ^ n x) = ψ x ^ p ^ n x
     rw [map_pow]
   let H' : IntermediateField C S₂ := A.restrictScalars C
   have hle : H ≤ H' := fun y hy => A.algebraMap_mem ⟨y, hy⟩
   have hp : ∀ l : H', ∃ (m : ℕ) (k : H), inclusion hle k = l ^ p ^ m := fun l => by
     obtain ⟨m, k, hk⟩ := IsPurelyInseparable.pow_mem H p (⟨l.1, l.2⟩ : A)
-    exact ⟨m, k, Subtype.ext (by simpa using congrArg Subtype.val hk)⟩
+    refine ⟨m, k, Subtype.ext ?_⟩
+    have hv := congrArg Subtype.val hk
+    rw [SubmonoidClass.coe_pow] at hv
+    show k.1 = (l ^ p ^ m).1
+    rw [SubmonoidClass.coe_pow]
+    exact hv
   have hH' : IsConnectedSpectrum C H' (v₂.comap (algebraMap H' S₂)) :=
     IsConnectedSpectrum.of_pow_mem_range (p := p) ham (inclusion hle) (fun _ => rfl) hp hconn
   have hmap : (adjoin C (s : Set N)).map ψ ≤ H' := by
     rw [adjoin_map, adjoin_le_iff]
     rintro _ ⟨x, hx, rfl⟩
+    show ψ x ∈ A
+    rw [hA]
     exact subset_adjoin H _ ⟨x, hx, rfl⟩
   exact IsConnectedSpectrum.of_isometry ham
     ((inclusion hmap).comp (equivMap (adjoin C (s : Set N)) ψ).toAlgHom) (fun x => hψ x) hH'
