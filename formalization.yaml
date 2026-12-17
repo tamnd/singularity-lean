@@ -8029,6 +8029,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item F36 (step T for arcs in several variables). Membership in powRootField with the powers written out. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_eq_subst_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F36 (step T for arcs in several variables). A ring map psi from K to power series in m variables over the big field, with constant terms eta and coefficients at most sigma^(p^a) |eta| on the subfield M of the model (sigma at most 1, a the exponent of the model), is the Taylor series of the tangent field KK at eta(h) with series tau (no constant terms, coefficients at most sigma) substituted, for every h in K. The proof uses only the virtual coordinates of the model on M, the subfield of p^a-th roots and the injectivity of the p^a-th power. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.StartData.exists_arcs_inl_mvPowerSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F36 (step T for arcs in several variables). The same arcs in m variables are the Taylor series of the start field at eta(h) with tau substituted for the level variables and 0 for the last, the form of exists_arcs_inl in m variables. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
