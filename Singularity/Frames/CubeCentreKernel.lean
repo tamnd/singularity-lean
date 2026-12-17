@@ -250,7 +250,7 @@ theorem mem_ratSubring_of_ι_mem (u : BethPoint C.frame.X) {g : A.X.functionFiel
   obtain ⟨d₀, hd₀, hpos⟩ : ∃ d ∈ sP, 0 < u.seminorm
       (C.proj.stalkMap u.centre (A.X.presheaf.germ U (C.proj u.centre) hzU (p d))) := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     refine not_le.2 hP0 ?_
     rw [hP]
     refine seminorm_sum_le u.le_one _ _ le_rfl fun d hd => ?_
@@ -261,8 +261,8 @@ theorem mem_ratSubring_of_ι_mem (u : BethPoint C.frame.X) {g : A.X.functionFiel
         ∑ d ∈ sP ∪ sQ, C.ι (R d) * ∏ v, C.coordFn v ^ d v := by
     intro t r R ht hR
     rw [← Finset.sum_subset ht (f := fun d => C.ι (R d) * ∏ v, C.coordFn v ^ d v)
-      fun d _ hd => by simp only [hR, if_neg hd, map_zero, zero_mul]]
-    exact Finset.sum_congr rfl fun d hd => by simp only [hR, if_pos hd]
+      fun d _ hd => by simp only [hR, ite_eq_right hd, map_zero, zero_mul]]
+    exact Finset.sum_congr rfl fun d hd => by simp only [hR, ite_eq_left hd]
   obtain ⟨P', hP'⟩ : ∃ P' : (S → ℕ) → A.X.functionField, ∀ d, P' d = if d ∈ sP then
       algebraMap _ A.X.functionField (A.X.presheaf.germ U (C.proj u.centre) hzU (p d)) else 0 :=
     ⟨_, fun _ => rfl⟩
@@ -290,7 +290,7 @@ theorem mem_ratSubring_of_ι_mem (u : BethPoint C.frame.X) {g : A.X.functionFiel
     exact congrArg _ (Finset.prod_congr rfl fun v _ => by rw [hε, zpow_natCast])
   have hc₀ : g * P' d₀ - Q' d₀ = 0 := (hc d₀).symm.trans (C.eq_zero_of_sum_ι_mul_eq_zero hW
     (Finset.mem_image_of_mem ε (Finset.mem_union_left sQ hd₀)))
-  rw [sub_eq_zero, hP', if_pos hd₀] at hc₀
+  rw [sub_eq_zero, hP', ite_eq_left hd₀] at hc₀
   refine (BethPoint.mem_ratSubring _).2
     ⟨A.X.presheaf.germ U (C.proj u.centre) hzU (if d₀ ∈ sQ then q d₀ else 0),
       A.X.presheaf.germ U (C.proj u.centre) hzU (p d₀), hpos, hc₀.trans ?_⟩

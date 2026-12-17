@@ -96,7 +96,7 @@ theorem sectionValue_eq_one_of_closure (V : Y.affineOpens) {y₀ : Y} (hy₀ : y
         fun r => by simp
       refine ⟨⟨_, w.toBethPoint.algebraMap_mem_ratSubring (A.toStalk w.centre c)⟩, 0, ?_,
         by rw [hz0, mul_one, BethPoint.ratSeminorm_algebraMap]; exact BethPoint.le_one _ _,
-        fun h => by rwa [hz0] at h ⊢⟩
+        fun h => by rw [hz0] at h ⊢ <;> assumption⟩
       rw [hc0, ← C.ι_toFunctionField, ← A.algebraMap_comp_toStalk w.centre]
       simp
     · obtain ⟨l, a, ha, hae⟩ := hH h hh
@@ -129,7 +129,9 @@ theorem sectionValue_eq_one_of_closure (V : Y.affineOpens) {y₀ : Y} (hy₀ : y
     have h0 : ∀ (z : w.toBethPoint.ratSubring) (k : S → ℤ) (r : Patching.Var → ℝ),
         0 ≤ w.toBethPoint.ratSeminorm z * Real.exp (∑ v, (k v : ℝ) * r v) :=
       fun z k r => mul_nonneg (apply_nonneg _ _) (Real.exp_pos _).le
-    refine ⟨x * y, n + m, ?_, by rw [hv]; exact mul_le_one₀ hxle (h0 y m ρ) hyle, fun h => ?_⟩
+    refine ⟨x * y, n + m, ?_, by
+      rw [hv]
+      exact (mul_le_of_le_one_left (h0 y m ρ) hxle).trans hyle, fun h => ?_⟩
     · have hz : ∀ v, C.coordFn v ^ (n + m) v = C.coordFn v ^ n v * C.coordFn v ^ m v :=
         fun v => by rw [Pi.add_apply, zpow_add₀ (hcne v)]
       rw [map_mul, hx, hy, Subring.coe_mul, map_mul]
