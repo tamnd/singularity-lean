@@ -334,6 +334,7 @@ import Singularity.Charts.Proof.PushHenselValues
 import Singularity.Charts.Proof.PushNearClose
 import Singularity.Charts.Proof.PushCentred
 import Singularity.Charts.Proof.PushConjugate
+import Singularity.Charts.Proof.PushFamilies
 
 /-!
 # The proof of Statement C
@@ -651,4 +652,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PushNearClose`: nearness of two points of a push. Two embeddings of `F(z)` that fix `z` and are near on `F` are near on `F(z)` when `z` is Gauss over the image of the first (`absVal_sub_le_of_near_adjoinTuple₂`), and on a push a point of the product chart of `C₁` close to one that agrees with an embedding `Q′` of `K(u)` with the absolute values of `Q` on the ring of `C₁` comes from an embedding of `K` uniformly near `Q′` (`Descent.PushView.IsPushCoreView.exists_near_of_close`).
 * `Singularity.Charts.Proof.PushCentred`: the centred point of a push on `C₂`. On a push `Q` keeps the absolute value of the monomials of `C₂` (`Descent.PushView.IsPushCoreView.absVal_QK_of_isMonomial`), and when `a` is Gauss of radius `1` over `K` there is a point of the product chart of `C₂` and `a` that is centred, equals `Q` on the ring of `C₂` and fixes `a` (`Descent.PushView.IsPushCoreView.exists_centredPt`).
 * `Singularity.Charts.Proof.PushConjugate`: inputs for the pushed families. An element of `F(u)` that lies in a field `M ⊇ F` over which `u` is Gauss of positive radius lies in `F` (`mem_of_mem_adjoinTuple_of_isGaussTuple`), on a push `u` is Gauss of radius `r` over the henselization of `K(a)` (`Descent.PushView.IsPushCoreView.isGaussTuple_u_henselization_base`) and `(u, c)` is Gauss of radii `(r, 1)` over `Q(K)(a)` (`Descent.PushView.IsPushCoreView.isGaussTuple_uc`), `Q(K)(a)` has countable transcendence degree when `K` is finitely generated (`Descent.PushView.trdeg_adjoinTuple_field_le`), the restriction to the product chart of `C₁` of a point that is `Q` on the ring of `C₂` in `K` is `Q` on the ring of `C₁` in `K` (`Descent.PushView.restrictChartPt_chartPtIncl_eq`), and an automorphism `J` that matches the flow at such a point maps `Q(K)` into the henselization of `Q(K)(a)` (`Descent.PushView.flow_conj_QK_mem`).
+* `Singularity.Charts.Proof.PushFamilies`: the pushed families. For a centred point `π` that is `Q` on `K` and fixes `a`, the automorphism `J` with `Q̂ ∘ g_t = J ∘ π` fixes `a` and maps `Q(K)(a)` into its henselization (`Descent.PushView.flow_conj_mem_henselization`), it moves `Q` on `K` as the flow moves `K` (`Descent.PushView.IsPushCoreView.flow_conj_eq_of_algHom`), and an extension of `J` that fixes `(u, c)` gives the pushed families `g₁` of a push (`Descent.PushView.IsPushCoreView.exists_pushedFamilies`).
 -/

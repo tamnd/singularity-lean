@@ -134784,3 +134784,15 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U7b-1: inputs for the pushed families, Singularity/Charts/Proof/PushConjugate.lean). On a push, when a is Gauss of radius 1 over K, the pair (u, c) is Gauss of radii (r, 1) over Q(K)(a), from u Gauss over the henselization of Q(K)(a), (a, c) Gauss over Q(K)(u) and the tower rule for Gauss tuples. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.flow_conj_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7b-2: the pushed families, Singularity/Charts/Proof/PushFamilies.lean). Let pi be a centred point of the product chart of C2 that is Q on the ring of C2 in K and fixes a, and J an automorphism with Q̂ ∘ g = J ∘ pi for the flow g of a family t. Then J fixes a and maps Q(K)(a) into its henselization, since J ∘ Q on the ring of C1 in K is Q̂ at flow images, K is the fraction field of that ring, and the values of Q̂ lie in the henselization. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.flow_conj_eq_of_algHom
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7b-2: the pushed families, Singularity/Charts/Proof/PushFamilies.lean). Under the same hypotheses, for an extension Q′ of Q to K(u)(a) that fixes a, J (Q f) = Q′ h whenever the flow takes f in K to h. The element h lies in the henselization of K(a) and in K(a)(u), so in K(a), and writing h and f as fractions over the models of C2 and C1, applying Q̂ to the cross-multiplied identity gives the claim. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_pushedFamilies
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7b-2: the pushed families, Singularity/Charts/Proof/PushFamilies.lean). On a push over a configuration in a large model, with pi as above, there are pushed families g1 that are isometric, fix the ground field, (a, c) and u, satisfy the condition g1_Q of a push, and equal Q̂ ∘ g_t on the ring of C1 in K. Each g1 t extends J on Q(K)(a) and fixes the Gauss tuple (u, c). Axioms: propext, Classical.choice, Quot.sound.'
