@@ -327,6 +327,7 @@ import Singularity.Charts.Proof.PushFullInputs
 import Singularity.Charts.Proof.PushSolve
 import Singularity.Charts.Proof.TowerBasePoint
 import Singularity.Charts.Proof.PushLetterMove
+import Singularity.Charts.Proof.PushCloseLift
 
 /-!
 # The proof of Statement C
@@ -637,4 +638,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PushSolve`: the base of a push and a generic twist zero. On the ring of `C₁` the push `Q` is the lift `T₂` at `ν₂ τ`, with `τ = s′ / u` (`Descent.PushView.IsPushCoreView.QK_eq_T₂`), and each twist system has a zero `(s, τ)` with `s` Gauss of radius `1 / r` over the image of `K(a)` under the flow of its family (`Descent.PushView.IsPushCoreView.exists_twistPoly_eq_zero_gauss`).
 * `Singularity.Charts.Proof.TowerBasePoint`: the inclusion point of a tower. Points of a product chart are fixed by the chart ring and `a` (`Tower.chartPt_ext`), the extension to `H(C, a)` of the inclusion is the inclusion (`Tower.extendToHensel_val`) and commutes with isometries (`Tower.extendToHensel_comp`), and the base point `Tower.TowerData.basePt` lies in the sixth level, is moved by the families to their flows (`Tower.TowerData.mφ_basePt`), and carries the twist relation of any zero of a twist system (`Tower.TowerData.psi_basePt`).
 * `Singularity.Charts.Proof.PushLetterMove`: the letter move at an isometric point. On a push, with `τ = s′ / u` and `j` an isometry of `Ω`, the letter move `mΘ` with parameter `j τ` at `j` after the inclusion of the product chart of `C₂` is `j ∘ π₁` for every point `π₁` that is `Q` on the ring of `C₁` and fixes `a` (`Descent.PushView.IsPushCoreView.mΘ_comp_isometry`).
+* `Singularity.Charts.Proof.PushCloseLift`: a point close to the base point is isometric. An embedding of `K(a)` fixing `a` and near the inclusion on `K` is near it on `K(a)` (`absVal_sub_le_of_near_adjoinTuple`), a Gauss tuple stays Gauss over a near image (`absVal_eval₂_eq_gaussNorm_of_near`), and on a push a point of the product chart of `C₁` close to the base point is `j` after the inclusion of the product chart of `C₂` for an isometric automorphism `j` fixing `τ = s′ / u` (`Descent.PushView.IsPushCoreView.exists_isometry_of_close`), so the letter move with parameter `τ` there is `j ∘ π₁` (`Descent.PushView.IsPushCoreView.exists_mΘ_eq_of_close`).
 -/
