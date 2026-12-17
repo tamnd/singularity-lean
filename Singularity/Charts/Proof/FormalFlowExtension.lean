@@ -300,6 +300,12 @@ noncomputable def extendTuple : FormalFlow (adjoinTuple L a) where
     rw [F.map_lawConst, PowerSeries.map_C]
   hasLaw := F.hasLaw_extension hind
 
+/-- The extension keeps a law constant in `k`. -/
+theorem lawConst_extendTuple_eq {x : k} (hx : F.lawConst = algebraMap k L x) :
+    (F.extendTuple hind).lawConst = algebraMap k (adjoinTuple L a) x :=
+  (congrArg (inclAdjoinTuple L a) hx).trans
+    ((IntermediateField.inclusion (le_adjoinTuple L a)).commutes x)
+
 /-- The extension of `α` agrees with `α` on `L`, coefficient by coefficient. -/
 theorem seriesCoeff_extendTuple {f : HahnSeries ℝ κ} (hf : f ∈ L) (e : ℕ) :
     seriesCoeff (adjoinTuple L a) (F.extendTuple hind).toAlgHom e f =

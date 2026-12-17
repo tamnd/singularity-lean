@@ -824,6 +824,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton limit and uniqueness). Under these hypotheses, two common zeros a and b of F in the closed unit polydisc with M (M^j / c) times the sup norm of b - a below 1 are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.pderiv_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). Partial derivatives of multivariate power series commute with mapping the coefficients along a ring homomorphism. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_coeff_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). For a ring homomorphism phi between normed fields with norm of phi x equal to norm of x, mapping a series along phi keeps the norm of every coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.isRestrictedSeries_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). Mapping a restricted series along a norm preserving ring homomorphism of normed fields gives a restricted series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.eval_map_of_norm_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). For a norm preserving ring homomorphism phi from a complete ultrametric normed field, a restricted series f and a point a of the closed unit polydisc, the mapped series takes the value phi of f(a) at the point phi composed with a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.jacobianAt_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). Under the same hypotheses, for a family of restricted series the Jacobian matrix of the mapped family at phi composed with a is the entrywise image under phi of the Jacobian matrix at a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.exists_coeff_bound
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). A finite family of restricted series over a normed field has a common bound M >= 1 for the norms of all coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_det_sub_det_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). Over an ultrametric normed field, if the entries of two j by j matrices A and B have norm at most M >= 1 and differ entrywise by at most eps >= 0, then the determinants differ by at most eps M^j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_valuesAt_sub_le_of_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). Over a complete ultrametric normed field, if the coefficients of restricted series G_i and F_i differ by at most eps, then at every point of the closed unit polydisc the values of G_i and F_i differ by at most eps. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_jacobianAt_sub_le_of_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). Under the same hypotheses the entries of the Jacobian matrices of G and F differ by at most eps at every point of the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.NewtonBounds.of_norm_coeff_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). If F satisfies the Newton bounds with constants M and c, and G is a family of restricted series with coefficients of norm at most M that differ from those of F by at most eps >= 0, with eps M^j < c, then G satisfies the Newton bounds with the same constants. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.NormField.exists_norm_eval_eq_one
       kind: theorem
       status: proved
@@ -3257,6 +3297,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. Theorem P in the tangent setting of the Taylor data: the conclusion of the orthonormality step over the base holds for polynomials c_b with exponents below p^N in each variable.'
+    - name: Singularity.Model.LevelTower.TaylorData.exists_hasValueAt_taylorK
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F26 (points for maps of K given by virtual coordinates). A ring map chi : K -> E'' whose values are those of virtual coordinates over i after eta'' at a point of the open unit polydisc is, for one point a of the open unit polydisc, the value of i(taylor(eta''(h))) at a for every h in K, by the uniqueness of virtual coordinates for the model S'', the open surjectivity of the coordinate change c and the injectivity of the Frobenius map of E''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.exists_hasValueAt_Φ
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F26 (points for maps of K given by virtual coordinates). Under the same hypotheses, chi(h) is the value of i(Phi(h)) at one point of the open unit polydisc in n variables for every h in K, since taylor(eta''(h)) is Phi(h) in the first n variables. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.LevelTower.TaylorData.unitNorm_le_of_le_one
       kind: theorem
       status: proved
@@ -107631,6 +107679,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Lemma 20.1.8(c): the law constant of a translation has absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Chart.exists_lawConst_eq_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Lemma 20.1.8(c): the law constant of a translation lies in k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsCoordinateTranslation.hasLaw
       kind: theorem
       status: proved
@@ -107727,6 +107779,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. The extension of a formal flow of L to L(a) that fixes an algebraically independent tuple a, as a formal flow with the same cap and law.'
+    - name: Singularity.Charts.FormalFlow.lawConst_extendTuple_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. The extension to L(a) keeps a law constant that lies in k.'
     - name: Singularity.Charts.FormalFlow.extendsTo_extendTuple
       kind: theorem
       status: proved
@@ -107954,7 +108010,7 @@ status:
     - name: Singularity.Charts.Configuration.IsConfiguration
       kind: structure
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Definition 21.1.2: the hypotheses (H1) to (H4) and (H6) of Statement C on a configuration; (H5) is the structure of a formal flow with positive radius. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Definition 21.1.2: the hypotheses (H1) to (H4) and (H6) of Statement C on a configuration; (H5) is the structure of a formal flow with positive radius and a law constant in k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Configuration.IsConfiguration.fg_field
       kind: theorem
       status: proved
@@ -123148,6 +123204,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). An element that a formal flow fixes is fixed by its cast. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_lawConst_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The cast of a formal flow keeps a law constant that lies in k. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel.cast
       kind: theorem
       status: proved

@@ -91,7 +91,7 @@ def corank (X : Configuration k κ) : ℕ :=
 * (H2) `T` is algebraically independent over `K₀`, and `K = K₀(T)` is full.
 * (H3) `N ≥ 1` and `a` is a Gauss tuple of radius `1` over `K`.
 * (H4) each `g_t` is a generic flow over `(K, a)` with a group law, and for each `i ≤ j` some `g_t` is a torus flow for `T_i` over `K₀`.
-* (H5') each formal flow `α_l` has positive radius.
+* (H5') each formal flow `α_l` has positive radius and a law constant in `k`.
 * (H6) `γ > 1`, `A` is an affine model of `K`, and `Ψ` is a finite set of non-zero elements of `K`. -/
 structure IsConfiguration (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) (n : ℕ)
     (X : Configuration k κ) : Prop where
@@ -106,6 +106,7 @@ structure IsConfiguration (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → P
   groupLaw : ∀ t, HasGroupLaw X.field X.a (X.g t)
   torus : ∀ i, ∃ t, IsTorusFlow X.K₀ X.T i X.a (X.g t)
   radius_pos : ∀ l, 0 < (X.α l).radius
+  lawConst_mem : ∀ l, ∃ x : k, (X.α l).lawConst = algebraMap k _ x
   one_lt_γ : 1 < X.γ
   model : IsAffineModelIn X.field X.A
   Ψ_mem : ∀ ψ ∈ X.Ψ, ψ ∈ X.field ∧ ψ ≠ 0
@@ -286,6 +287,7 @@ theorem isConfiguration_toConfiguration
     obtain ⟨s, hs, hnn⟩ := hpos l
     exact lt_of_lt_of_le (lt_min (hD.cap_pos l) hs)
       (((D.toConfiguration hk hD).α l).min_cap_le_radius hnn)
+  lawConst_mem l := Chart.exists_lawConst_eq_algebraMap (L := D.field) (D.dir l)
   one_lt_γ := hD.one_lt_γ
   model := hD.model
   Ψ_mem := hD.Ψ_mem

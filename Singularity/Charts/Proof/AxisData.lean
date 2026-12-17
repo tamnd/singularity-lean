@@ -83,6 +83,12 @@ theorem cast_fix {x : Ω} (hx : F.toAlgHom (ofAmbient L x) = PowerSeries.C (ofAm
   subst h
   exact hx
 
+/-- The cast keeps a law constant in `k`. -/
+theorem exists_lawConst_cast (hF : ∃ x : k, F.lawConst = algebraMap k L x) :
+    ∃ x : k, (F.cast h).lawConst = algebraMap k L' x := by
+  subst h
+  exact hF
+
 variable {F}
 
 /-- A polynomial model of a formal flow is one of its cast. -/
