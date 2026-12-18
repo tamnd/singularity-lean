@@ -223,8 +223,8 @@ theorem exists_dense_transcendental {p : ℕ} [hp : Fact p.Prime] {C S : Type u}
       (∀ g ∈ G', g ∈ K ∧ ∃ f : Polynomial v.Completion, f ≠ 0 ∧
         (∀ i, IsLimit W (Subfield.closure (insert z (k : Set v.Completion))) (f.coeff i)) ∧
           f.eval g = 0) ∧
-      ∀ y ∈ K, y ∈ Subfield.closure
-        ((G' : Set v.Completion) ∪ {x | IsLimit W (Subfield.closure (insert z (k : Set _))) x}) := by
+      ∀ y ∈ K, y ∈ Subfield.closure ((G' : Set v.Completion) ∪
+        {x | IsLimit W (Subfield.closure (insert z (k : Set _))) x}) := by
     refine ⟨ι T, hzK, fun h => ?_, G, fun g hg => ?_, fun y hy => ?_⟩
     · obtain ⟨m, hm, hlt⟩ := (hlim _ _).1 h δ hδ0
       exact (hz m (hkalg m hm)).not_lt hlt
