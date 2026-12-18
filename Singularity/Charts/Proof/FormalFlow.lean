@@ -240,6 +240,13 @@ theorem Chart.absVal_lawConst_le_one (l : C.Idx) :
     absVal ((Chart.lawConst L l : L) : HahnSeries ℝ κ) ≤ 1 := by
   rcases l with i | m <;> simp [Chart.lawConst]
 
+/-- The law constant of a translation lies in `k`. -/
+theorem Chart.exists_lawConst_eq_algebraMap (l : C.Idx) :
+    ∃ x : k, Chart.lawConst L l = algebraMap k L x := by
+  rcases l with i | m
+  · exact ⟨1, (map_one (algebraMap k L)).symm⟩
+  · exact ⟨0, (map_zero (algebraMap k L)).symm⟩
+
 variable {l : C.Idx} {α : L →ₐ[k] PowerSeries L}
 
 /-- Lemma 20.1.8(c) as a law with a constant: over an F-finite field `k`, the coordinate translation along `ξ_l` has the law `s + t + c s t` with `c` the law constant of `ξ_l`. -/

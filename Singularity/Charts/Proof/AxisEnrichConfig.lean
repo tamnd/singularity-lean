@@ -135,6 +135,10 @@ theorem isConfiguration (hX : X.IsConfiguration G n) (hfull : IsFull (adjoinTupl
   radius_pos := fun l => by
     rw [radius_toConfiguration E hind hX l]
     exact hX.radius_pos l
+  lawConst_mem l := by
+    rw [α_toConfiguration_eq_cast E hind l]
+    refine FormalFlow.exists_lawConst_cast _ _ ?_
+    exact (hX.lawConst_mem l).imp fun _ hx => (X.α l).lawConst_extendTuple_eq hind hx
   one_lt_γ := hX.one_lt_γ
   model := by
     rw [field_toConfiguration]
