@@ -62,7 +62,7 @@ theorem map_coe_mvPolynomial {R S : Type*} [CommRing R] [CommRing S] (ψ : R →
   ext u
   rw [coeff_map, MvPolynomial.coeff_coe, MvPolynomial.coeff_coe, MvPolynomial.coeff_map]
 
-variable {E P : Type*} [NormedField E] [NormedField P] [IsUltrametricDist P] [Algebra E P]
+variable {E P : Type*} [NormedField E] [NormedField P] [Algebra E P]
 
 /-- The values of a family of polynomials over `E`, read over `P`, are given by `aeval`. -/
 theorem valuesAt_map_coe (g : Fin j → MvPolynomial (Fin j) E) (a : Fin j → P) (i : Fin j) :
@@ -113,6 +113,7 @@ theorem exists_pos_mul_le_quarter {L M : ℝ} (hL : 0 ≤ L) (hM : 0 ≤ M) :
 variable {E P : Type*} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] [NormedField P]
   [IsUltrametricDist P] [CompleteSpace P] [NormedAlgebra E P]
 
+omit [IsUltrametricDist E] in
 /-- **Newton's method in a finite extension.** Suppose some element of `E` has norm neither `0`
 nor `1`, and let `K` be an intermediate field of `P / E` of finite degree. If the family `f` over
 `E` satisfies the Newton bounds over `P`, the start `a` has coordinates in `K`, and `η` is as in
@@ -159,6 +160,7 @@ theorem exists_zero_mem_of_finiteDimensional (hE : ∃ e : E, e ≠ 0 ∧ ‖e�
     rw [Pi.sub_apply, ← hι, map_sub] at h
     exact h
 
+omit [IsUltrametricDist E] in
 /-- **Smooth common zeros.** Let `f` be a family of restricted series over `E` whose Jacobian
 determinant, read over `P`, has norm at least `c > 0` on the closed unit polydisc of `P`. Then the
 common zeros of `f` in that polydisc form a finite set, and their coordinates are separable over
@@ -181,7 +183,8 @@ theorem finite_and_isSeparable_of_le_det {f : Fin j → MvPowerSeries (Fin j) E}
     rw [div_mul_eq_mul_div, div_le_iff₀ hc] at h
     linarith
   -- polynomials approximating `f`
-  have hg0 : ∀ i, ∃ p : MvPolynomial (Fin j) E, ∀ u, ‖coeff u (f i - p)‖ < ε := fun i => by
+  have hg0 : ∀ i, ∃ p : MvPolynomial (Fin j) E,
+      ∀ u, ‖coeff u (f i - (p : MvPowerSeries (Fin j) E))‖ < ε := fun i => by
     obtain ⟨N, hN⟩ := exists_norm_coeff_sub_truncTotal_lt (hf i) hε0
     exact ⟨_, hN⟩
   choose g hg using hg0
@@ -200,7 +203,7 @@ theorem finite_and_isSeparable_of_le_det {f : Fin j → MvPowerSeries (Fin j) E}
     isRestrictedSeries_iff.2 fun δ hδ => (g i).support.finite_toSet.subset fun t ht => by
       rw [Finset.mem_coe, MvPolynomial.mem_support_iff]
       intro h0
-      rw [Set.mem_setOf_eq, MvPolynomial.coeff_coe, h0, norm_zero] at ht
+      rw [Set.mem_ofPred_eq, MvPolynomial.coeff_coe, h0, norm_zero] at ht
       exact absurd ht (not_le.2 hδ)
   have hNg : NewtonBounds (fun i => map (algebraMap E P) (g i : MvPowerSeries (Fin j) E)) M c := by
     refine hNf.of_norm_coeff_sub_le (fun i => isRestrictedSeries_map _ hφ (hgr i))
@@ -247,7 +250,8 @@ theorem finite_and_isSeparable_of_le_det {f : Fin j → MvPowerSeries (Fin j) E}
     linarith
   refine ⟨?_, fun a ha hz => ?_⟩
   · choose! q hq1 hq2 hq3 using hpart
-    refine Set.Finite.of_finite_image ((finite_setOf_smoothZero_aeval (L := P) g).subset ?_) ?_
+    refine Set.Finite.of_finite_image (f := q)
+      ((finite_setOf_smoothZero_aeval (L := P) g).subset ?_) ?_
     · rintro _ ⟨a, ⟨ha, hz⟩, rfl⟩
       exact hsmooth _ (hq1 a ha hz) (hq2 a ha hz)
     · rintro a ⟨ha, hz⟩ b ⟨hb, hzb⟩ hab
