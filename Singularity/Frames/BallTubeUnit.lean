@@ -92,8 +92,8 @@ theorem coeff_normalizedExpansion_ball
   · have hz : iterCoeff Tb.baseBall
         (fun i => (Finsupp.sumFinsuppEquivProdFinsupp d).2 (ballIdx Tb.hlen i)) (Tb.xA j) = 0 :=
       Tb.iterCoeff_baseBall_xA j ⟨j', hj', by simpa using hd⟩
-    simp only [coeff_normalizedExpansion, iterCoeff_chainAt, hnu, Tb.iterCoeff_ι, hz,
-      iterCoeff_zero, map_zero, mul_zero, ite_self]
+    simp only [coeff_normalizedExpansion, hnu, Tb.iterCoeff_ι, hz, iterCoeff_zero, map_zero,
+      mul_zero, ite_self]
 
 /-- **The ball witness.** If `T` is a unit at `z`, the germ `x_j` gives boundary monomials `n`, `u` (`n = x_j`, `u = 1` for a logarithmic ball, `n = 1`, `u = x_j` otherwise) whose normalized expansion has coefficients in `𝒪_{C,z}`, the unit `T` at the ball variable of `j`, and coefficient `0` at every index with a positive entry at another ball variable. -/
 theorem ball_witness (hC : C.ChainConditions)
