@@ -64,6 +64,7 @@ import Singularity.Flows.Proof.Wound.NormalForm
 import Singularity.Flows.Proof.Wound.OrbitTransfer
 import Singularity.Flows.Proof.Wound.PBasisOrthogonal
 import Singularity.Flows.Proof.Wound.PIndepAlgebraic
+import Singularity.Flows.Proof.Wound.PowRootField
 import Singularity.Flows.Proof.Wound.PthRootChart
 import Singularity.Flows.Proof.Wound.ReducedCoeff
 import Singularity.Flows.Proof.Wound.ResidueTaylor
@@ -86,6 +87,7 @@ import Singularity.Flows.Proof.Wound.SplittingRadii
 import Singularity.Flows.Proof.Wound.Stabilizer
 import Singularity.Flows.Proof.Wound.StabilizerDescent
 import Singularity.Flows.Proof.Wound.StartArcs
+import Singularity.Flows.Proof.Wound.StartArcsMv
 import Singularity.Flows.Proof.Wound.StartDataExists
 import Singularity.Flows.Proof.Wound.StartPin
 import Singularity.Flows.Proof.Wound.TaylorDeterminant

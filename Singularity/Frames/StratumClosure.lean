@@ -11,7 +11,7 @@ import Singularity.Statements.Embedded
 /-!
 # The closure of a stratum
 
-For Statement P (node SG0V10110G), item P6, step 5, on issue #1432. A closure frame `C` of a frame `A` asks that each flow of `Ỹ` be induced by an unscaled flow of `A` that sends germs at points of `Y` to series of germs there (`ClosureFrame.flow_stalkMap`). A flow of positive level `N` has a pole along `π ⊇ Y`, so it cannot be such a source. The source is instead the pre-scaled flow `θ_i(·)(T_N ε)` of the frame `A^T` on a pre-scaling chart `V` (`LinkFrame.preScale`), which is integral at level `0`. So `StratumClosure` is a predicate on a closure frame of `A^T`, and `ClosureFrame` is unchanged. Pre-scaling charts exist around every point of a frame that fixes the powers of its boundary (`FixesBoundaryPow.exists_preScaleChart`).
+For Statement P (node SG0V10110G), item P6, step 5, on issue #1432. The book form of the flow clause of a closure frame `C` of a frame `A` (`ClosureFrame.FlowStalkMap`) asks that each flow of `Ỹ` be induced by an unscaled flow of `A` that sends germs at points of `Y` to series of germs there. `StratumClosure` asks it as its field `flow_stalkMap`. A flow of positive level `N` has a pole along `π ⊇ Y`, so it cannot be such a source. The source is instead the pre-scaled flow `θ_i(·)(T_N ε)` of the frame `A^T` on a pre-scaling chart `V` (`LinkFrame.preScale`), which is integral at level `0`. So `StratumClosure` is a predicate on a closure frame of `A^T`, and `ClosureFrame` is unchanged. Pre-scaling charts exist around every point of a frame that fixes the powers of its boundary (`FixesBoundaryPow.exists_preScaleChart`).
 
 `StratumClosure C r φ` asks: (i) the chains of `Ỹ` and `A^T` correspond level by level; (ii) at the points of `Y` where `φ` is a unit, `Y` is cut out transversally by `r` components of `π` and no other component passes; (iii) every flow of `Ỹ` has radius `1`; (iv) `φ` is principal, stable for `A^T`, a unit at the generic point `ξ` of `Y`, and restricts to the boundary of `Ỹ`. From these, `r ≥ 1`, the pre-scaling factor `T_N` vanishes on `Y` at level `N ≥ 1`, the flows of `Ỹ` induced by flows of positive level are additive, and every flow of `Ỹ` is integral of level `0` with coefficients the residues of the scaled coefficients of `A` (the (v) lemma).
 
@@ -76,7 +76,7 @@ variable {P : A.PreScaleChart}
 
 /-- **The closure of a stratum, with pre-scaled flows** (step 5 of Statement P). `C` is a closure frame of the pre-scaled frame `A^T` on the chart `V` (`LinkFrame.preScale`), `Y ⊆ V` is its closed subscheme with generic point `ξ`, `r` is the number of cut components and `φ` is an ideal sheaf on `V`.
 
-* (i) The chains correspond level by level, in both directions. Every flow of `Ỹ` is induced by a flow of `A^T` (`flowIndex`, with `flow_stalkMap`), in the order of the chain. Every flow of `A^T` induces a flow of `Ỹ` or restricts trivially.
+* (i) The chains correspond level by level, in both directions. Every flow of `Ỹ` is induced by a flow of `A^T` (`flowIndex`), in the order of the chain, and `C` has the book form of the flow clause (`flow_stalkMap`). Every flow of `A^T` induces a flow of `Ỹ` or restricts trivially.
 * (ii) At every point of `Y` where `φ` is a unit, `Y` is cut out by `r` boundary components of `π`, transversally, and no other component of `π` passes there. So `φ` vanishes at the points of `Y` where the cut fails. Components of `π` through `Y` that do not cut `Y` are kept out of the chart `V` (`V` lies in the localization open of the deeper strata), not put into `φ`.
 * (iii) Every flow of `Ỹ` has radius `1`. It is the residue on `Ỹ` of the pre-scaled flow `θ_{i'}(·)(T_(N_{i'}) ε)`, read at level `0`.
 * (iv) `φ` is principal, a stable ideal of `A^T` in the sense of `IsStable` (torus invariant, supported in `V(π)`, stable under the flows), a unit at `ξ`, and `π_Ỹ` is its restriction `ρ(φ)`. A stable ideal of `A` gives one of `A^T` by `IsStable.preScale`.
@@ -88,6 +88,8 @@ structure StratumClosure (C : (A.preScale P).ClosureFrame) (r : ℕ)
   flowIndex_strictMono : StrictMono C.flowIndex
   /-- (i) Every flow of `A^T` induces a flow of `Ỹ` or restricts trivially. -/
   exists_flowIndex_or : ∀ j, (∃ i, C.flowIndex i = j) ∨ C.RestrictsTrivially j
+  /-- (i) The flows of `A^T` send germs at the points of `Y` to series of germs there. -/
+  flow_stalkMap : C.FlowStalkMap
   /-- (ii) The cut, at the points of `Y` where `φ` is a unit. -/
   cut : ∀ y ∈ (C.ideal.support : Set (A.preScale P).X), stalkIdeal φ y = ⊤ →
     IsCutByBoundaryAt (stalkIdeal C.ideal y) (stalkIdeal (A.preScale P).boundary y) r
@@ -104,15 +106,15 @@ structure StratumClosure (C : (A.preScale P).ClosureFrame) (r : ℕ)
     stalkIdeal φ ((C.ν ≫ C.ideal.subschemeι) z) = Ideal.span {a} →
       stalkIdeal C.frame.boundary z = Ideal.span {((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom a}
 
-/-- The coefficients of a flow of a closure frame of `A^T` are the residues of the scaled coefficients of `A`: `θ''_{i,m}(ρ f) = ρ(g)` for a germ `g` with image `T_i^m θ_{i',m}(f)` in `K(V)`. This is `flow_stalkMap` read through `coeff_preScale_flow`. -/
-theorem coeff_flow_preScale (C : (A.preScale P).ClosureFrame) (i : Fin C.frame.chainLength)
+/-- The coefficients of a flow of a closure frame of `A^T` are the residues of the scaled coefficients of `A`: `θ''_{i,m}(ρ f) = ρ(g)` for a germ `g` with image `T_i^m θ_{i',m}(f)` in `K(V)`. This is `FlowStalkMap` read through `coeff_preScale_flow`. -/
+theorem coeff_flow_preScale (C : (A.preScale P).ClosureFrame) (hC : C.FlowStalkMap) (i : Fin C.frame.chainLength)
     (z : C.frame.X) (f : (A.preScale P).X.presheaf.stalk ((C.ν ≫ C.ideal.subschemeι) z)) (m : ℕ) :
     ∃ g : (A.preScale P).X.presheaf.stalk ((C.ν ≫ C.ideal.subschemeι) z),
       algebraMap _ (A.preScale P).X.functionField g =
         P.V.fieldEquiv (P.V.toFunctionField (P.T (C.flowIndex i)) ^ m * PowerSeries.coeff m
           (A.flow (C.flowIndex i) (P.V.fieldEquiv.symm (algebraMap _ (A.preScale P).X.functionField f)))) ∧
       PowerSeries.coeff m (C.frame.flow i (C.germMap z f)) = C.germMap z g := by
-  obtain ⟨g, hg, hg'⟩ := C.flow_stalkMap i z f m
+  obtain ⟨g, hg, hg'⟩ := hC i z f m
   refine ⟨g, ?_, hg'⟩
   have key := coeff_preScale_flow P (C.flowIndex i)
     (P.V.fieldEquiv.symm (algebraMap _ (A.preScale P).X.functionField f)) m
@@ -162,7 +164,7 @@ theorem germMap_germT (h : C.StratumClosure r φ) (j : Fin A.chainLength) (hj : 
     rw [germMap_apply, h1, map_zero]
   exact key _ hT
 
-/-- **The law on `Ỹ`.** A flow of `Ỹ` induced by a flow of positive level is additive. The pre-scaled source flow is a coaction of `X + Y + c T X Y` (`isGroupLawCoaction_flow` of the chart), so the flow of `Ỹ` is a coaction of `X + Y + ρ(c) ρ(T) X Y` (`ClosureFrame.isGroupLawCoaction_flow`), and `ρ(T) = 0` (`germMap_germT`). -/
+/-- **The law on `Ỹ`.** A flow of `Ỹ` induced by a flow of positive level is additive. The pre-scaled source flow is a coaction of `X + Y + c T X Y` (`isGroupLawCoaction_flow` of the chart), so the flow of `Ỹ` is a coaction of `X + Y + ρ(c) ρ(T) X Y` (`ClosureFrame.isGroupLawCoaction_flow_of_flowStalkMap`), and `ρ(T) = 0` (`germMap_germT`). -/
 theorem isGroupLawCoaction_flow_zero (h : C.StratumClosure r φ) (hA : A.ChainConditions)
     (i : Fin C.frame.chainLength) (hi : 0 < P.level (C.flowIndex i)) :
     IsGroupLawCoaction (C.frame.flow i) 0 := by
@@ -175,7 +177,7 @@ theorem isGroupLawCoaction_flow_zero (h : C.StratumClosure r φ) (hA : A.ChainCo
     rw [map_mul, map_mul]
     exact congrArg₂ (· * ·) ((P.V.fieldEquiv_algebraMap y a).symm.trans (congrArg P.V.fieldEquiv ha))
       (P.algebraMap_germT j y)
-  have key := C.isGroupLawCoaction_flow i (P.isGroupLawCoaction_flow j hlaw) _ hr
+  have key := C.isGroupLawCoaction_flow_of_flowStalkMap h.flow_stalkMap i (P.isGroupLawCoaction_flow j hlaw) _ hr
   have h0 : C.germMap (genericPoint C.frame.X) ((P.V.U.ι.stalkMap y).hom a * P.germT j y) = 0 := by
     rw [show C.germMap _ ((P.V.U.ι.stalkMap y).hom a * P.germT j y) =
         C.germMap _ ((P.V.U.ι.stalkMap y).hom a) * C.germMap _ (P.germT j y) from map_mul _ _ _,
@@ -192,7 +194,8 @@ theorem levelCompat (h : C.StratumClosure r φ) (i : Fin C.frame.chainLength) :
               (A.flow (C.flowIndex i)
                 (P.V.fieldEquiv.symm (algebraMap _ (A.preScale P).X.functionField f)))) ∧
           PowerSeries.coeff m (C.frame.flow i (C.germMap z f)) = C.germMap z g :=
-  ⟨⟨by rw [h.radius_eq_one i]; simp, C.isScaledIntegral_flow i 0⟩, C.coeff_flow_preScale i⟩
+  ⟨⟨by rw [h.radius_eq_one i]; simp, C.isScaledIntegral_flow_of_flowStalkMap h.flow_stalkMap i 0⟩,
+    C.coeff_flow_preScale h.flow_stalkMap i⟩
 
 end StratumClosure
 

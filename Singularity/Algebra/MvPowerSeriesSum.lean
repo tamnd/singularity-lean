@@ -25,6 +25,11 @@ multivariate power series, but not this one.
 It is used for the composition law of a coordinate ball (item PC.9 of the plan for Statement P):
 applying the structure map of a ball twice gives a nested series, and the law is stated for the
 flat series in the doubled variables.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open MvPowerSeries Finsupp

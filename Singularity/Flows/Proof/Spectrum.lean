@@ -5,6 +5,8 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Flows.Proof.Spectrum.Basic
 import Singularity.Flows.Proof.Spectrum.Bijective
 import Singularity.Flows.Proof.Spectrum.Connected
+import Singularity.Flows.Proof.Spectrum.FiniteAdjoin
+import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
 import Singularity.Flows.Proof.Spectrum.PointField
 
@@ -16,8 +18,10 @@ F33 of the plan for the proof of Statement F (issue #1434): the spectrum, its po
 valuations and its compactness (`Spectrum/Basic.lean`), the case of a field equal to the base
 (`Spectrum/Bijective.lean`), two connectedness criteria for compact sets, for directed
 intersections and through fibres (`Spectrum/Connected.lean`), the valued field of a point
-(`Spectrum/PointField.lean`), and the spectrum along an isometric map of the left factor, with
-connectedness passing down it under amalgamation of valued fields (`Spectrum/LeftMap.lean`).
+(`Spectrum/PointField.lean`), the spectrum along an isometric map of the left factor, with
+connectedness passing down it under amalgamation of valued fields (`Spectrum/LeftMap.lean`),
+and connectedness from finitely generated subfields (`Spectrum/FiniteAdjoin.lean`) and up a
+purely inseparable map (`Spectrum/Inseparable.lean`).
 
 ## Source
 

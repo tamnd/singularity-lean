@@ -33,6 +33,7 @@ Integrality of level `N` passes to every level `N' ≥ N` (`LinkFrame.IsScaledIn
 ## Main results
 
 * `LinkFrame.isScaledIntegral_of_map`: integrality passes to a restriction.
+* `LinkFrame.mem_scaledSubring_stalkMap_of_ringHom`: the same at a point, for a flow carried along a map defined on a ring between the local ring and the function field.
 * `LinkFrame.CubeFrame.integral`: the flows of a cube frame of a frame with the chain conditions are integral.
 * `LinkFrame.IsLocalPBasis.isScaledIntegral`: so are the ball flows on a chart with a local `p`-basis.
 * `LinkFrame.ChainConditions.withRadius`: the chain conditions hold with the radii lowered to `e^(-N_i)`.
@@ -320,6 +321,34 @@ theorem isScaledIntegral_of_map (h : B.X ⟶ A.X) (ι : A.X.functionField →+* 
   intro z a ha f m
   obtain ⟨r, rfl⟩ := hstalk z f
   exact mem_scaledSubring.1 (mem_scaledSubring_stalkMap h ι (hι z) (hbd z) hflow hA ha r) m
+
+/-- **Integrality on a restriction, through a ring between.** The variant of `mem_scaledSubring_stalkMap` with `ι`
+defined only on a ring `S` with `𝒪_{X_A,h z} → S ↪ K_A`, for instance `𝒪_{X_A,h z}[1/b]`: each coefficient of
+`θ_A` on `S` lies in `S`, and `θ_B` is carried from `θ_A` along `ι` coefficient by coefficient. -/
+theorem mem_scaledSubring_stalkMap_of_ringHom (h : B.X ⟶ A.X) {z : B.X} {S : Type*} [CommRing S]
+    (σ : S →+* A.X.functionField) (hσ : Function.Injective σ) (j : A.X.presheaf.stalk (h z) →+* S)
+    (hj : ∀ r, σ (j r) = algebraMap _ A.X.functionField r) (ι : S →+* B.X.functionField)
+    (hι : ∀ r, ι (j r) = algebraMap _ B.X.functionField ((h.stalkMap z).hom r))
+    (hbd : stalkIdeal B.boundary z ≤ (stalkIdeal A.boundary (h z)).map (h.stalkMap z).hom)
+    {θA : A.X.functionField →+* PowerSeries A.X.functionField}
+    {θB : B.X.functionField →+* PowerSeries B.X.functionField}
+    (hflow : ∀ (s : S) (m : ℕ), ∃ t, σ t = PowerSeries.coeff m (θA (σ s)) ∧
+      PowerSeries.coeff m (θB (ι s)) = ι t) {N : ℕ} (hA : A.IsScaledIntegral θA N)
+    {a : B.X.presheaf.stalk z} (ha : stalkIdeal B.boundary z = Ideal.span {a})
+    (r : A.X.presheaf.stalk (h z)) : (h.stalkMap z).hom r ∈ B.scaledSubring θB z a N := by
+  obtain ⟨b, -, hb⟩ := A.boundary_invertible (h z)
+  have hmem := hbd (by rw [ha]; exact Ideal.mem_span_singleton_self a)
+  rw [hb, Ideal.map_span, Set.image_singleton, Ideal.mem_span_singleton'] at hmem
+  obtain ⟨c, hc⟩ := hmem
+  refine mem_scaledSubring.2 fun m => ?_
+  obtain ⟨s, hs⟩ := hA (h z) b hb r m
+  obtain ⟨t, ht, hflow'⟩ := hflow (j r) m
+  have key : j s = j b ^ (N * m) * t := hσ (by rw [map_mul, map_pow, hj, hj, ht, hj]; exact hs)
+  refine ⟨c ^ (N * m) * (h.stalkMap z).hom s, ?_⟩
+  rw [← hc, ← hι r, hflow']
+  simp only [map_mul, map_pow]
+  rw [← hι s, ← hι b, key, map_mul, map_pow]
+  ring
 
 end Restrict
 

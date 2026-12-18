@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Charts.Proof.ConfigurationPush
 import Singularity.Charts.Proof.HenselRootLift
 import Singularity.Charts.Proof.Push
+import Singularity.Charts.Proof.PushGaussLater
 import Singularity.Charts.Proof.SwapFrame
 import Singularity.Charts.Proof.TightPair
 
@@ -18,7 +19,9 @@ conditions of the push hold and the flows of `X` are isometric, `cork Q(K₀) < 
 
 * `Charts.delta_algHull_adjoinTuple_add_trdeg_le`: `δ(E(x)^alg / E^alg) + trdeg E ≤ trdeg E(x)`.
 * `Charts.corank_le_corank_adjoinTuple`: adjoining a finite tuple does not lower the corank.
-* `Charts.Configuration.PushData.field_eq_adjoinTuple`: `Q(K) = Q(K₀)(Q(T))`.
+* `Charts.Configuration.field_eq_adjoinTuple`: `Q(K) = Q(K₀)(Q(T))`.
+* `Charts.Configuration.pushK₀_eq_fieldRange`: `Q(K₀)` is the image of `K₀` under `Q`.
+* `Charts.Configuration.pushField_eq`: the later field `Q(K₀)(Q(T), u)` is `Q(K(u))`.
 * `Charts.Configuration.PushData.corank_laterK₀_lt`: `cork Q(K₀) < cork K₀`.
 
 ## The proofs
@@ -118,47 +121,75 @@ theorem corank_le_corank_adjoinTuple [IsAlgClosed κ] {E : IntermediateField k �
 
 namespace Configuration
 
+section View
+
+variable {X : Configuration k κ} {p : ℕ} {FF : Fin X.q → Bridge.IsometricFamily X.field X.a}
+  {nA : ℕ} {ℓA : Fin nA → Letter.HenselianPointAction X.field 1}
+  {R : Tower.TowerData p X.field X.a FF ℓA} (V : Descent.PushView R)
+
+/-- `Q` on `K` is the function `pushFun Q`. -/
+theorem QK_eq_pushFun (f : X.field) : V.QK f = pushFun V.Q f := by
+  rw [pushFun_of_mem V.Q (le_adjoinTuple _ _ f.2)]
+  rfl
+
+/-- **The image of `K` is `Q(K₀)(Q(T))`.** -/
+theorem field_eq_adjoinTuple :
+    V.field = adjoinTuple (X.pushK₀ V.Q) fun i => pushFun V.Q (X.T i) := by
+  refine le_antisymm (fieldRange_le_of_forall_mem (S := (X.K₀ : Set Ω) ∪ Set.range X.T) V.QK
+    fun f hf => ?_) (IntermediateField.adjoin_le_iff.2 (Set.union_subset ?_ ?_))
+  · show V.QK f ∈ _
+    rw [QK_eq_pushFun V f]
+    rcases hf with hf | ⟨i, hi⟩
+    · exact le_adjoinTuple (X.pushK₀ V.Q) _
+        (IntermediateField.subset_adjoin k (pushFun V.Q '' (X.K₀ : Set Ω)) ⟨_, hf, rfl⟩)
+    · exact (congrArg (fun y => pushFun V.Q y ∈
+        adjoinTuple (X.pushK₀ V.Q) fun i => pushFun V.Q (X.T i)) hi).mp (mem_adjoinTuple _ _ i)
+  · intro y hy
+    refine (IntermediateField.adjoin_le_iff.2 ?_ : X.pushK₀ V.Q ≤ V.field) hy
+    rintro _ ⟨y, hy, rfl⟩
+    exact SetLike.mem_coe.2
+      (AlgHom.mem_fieldRange.2 ⟨⟨y, le_adjoinTuple X.K₀ X.T hy⟩, QK_eq_pushFun V _⟩)
+  · rintro _ ⟨i, rfl⟩
+    exact SetLike.mem_coe.2
+      (AlgHom.mem_fieldRange.2 ⟨⟨X.T i, mem_adjoinTuple X.K₀ X.T i⟩, QK_eq_pushFun V _⟩)
+
+/-- `Q(K₀)` is the image of `K₀` under `Q`. -/
+theorem pushK₀_eq_fieldRange :
+    X.pushK₀ V.Q = (V.QK.comp (IntermediateField.inclusion
+      (le_adjoinTuple X.K₀ X.T : X.K₀ ≤ X.field))).fieldRange := by
+  refine le_antisymm (IntermediateField.adjoin_le_iff.2 ?_) fun y hy => ?_
+  · rintro _ ⟨y, hy, rfl⟩
+    exact SetLike.mem_coe.2 (AlgHom.mem_fieldRange.2
+      ⟨⟨y, hy⟩, QK_eq_pushFun V ⟨y, le_adjoinTuple X.K₀ X.T hy⟩⟩)
+  · obtain ⟨f, rfl⟩ := AlgHom.mem_fieldRange.1 hy
+    exact (congrArg (· ∈ X.pushK₀ V.Q) (QK_eq_pushFun V ⟨f, le_adjoinTuple X.K₀ X.T f.2⟩)).mpr
+      (IntermediateField.subset_adjoin k (pushFun V.Q '' (X.K₀ : Set Ω)) ⟨(f : Ω), f.2, rfl⟩)
+
+/-- **The later field.** On a push, the later field `Q(K₀)(Q(T), u)` is the image `Q(K(u))`. -/
+theorem pushField_eq (hV : V.IsPushCoreView) : X.pushField V.Q = V.Q.fieldRange := by
+  rw [hV.fieldRange_Q, pushField, pushT, adjoinTuple_snoc, ← field_eq_adjoinTuple V]
+  exact adjoinTuple_congr_range (by rw [Set.range_const, Set.range_unique]; rfl)
+
+end View
+
 namespace PushData
 
 variable {X : Configuration k κ} (P : X.PushData)
 
 /-- `Q` on `K` is the function `pushFun Q`. -/
-theorem QK_eq_pushFun (f : X.field) : P.V.QK f = pushFun P.V.Q f := by
-  rw [pushFun_of_mem P.V.Q (le_adjoinTuple _ _ f.2)]
-  rfl
+theorem QK_eq_pushFun (f : X.field) : P.V.QK f = pushFun P.V.Q f :=
+  Configuration.QK_eq_pushFun P.V f
 
 /-- **The image of `K` is `Q(K₀)(Q(T))`.** -/
 theorem field_eq_adjoinTuple :
-    P.V.field = adjoinTuple P.laterK₀ fun i => pushFun P.V.Q (X.T i) := by
-  refine le_antisymm (fieldRange_le_of_forall_mem (S := (X.K₀ : Set Ω) ∪ Set.range X.T) P.V.QK
-    fun f hf => ?_) (IntermediateField.adjoin_le_iff.2 (Set.union_subset ?_ ?_))
-  · show P.V.QK f ∈ _
-    rw [P.QK_eq_pushFun f]
-    rcases hf with hf | ⟨i, hi⟩
-    · exact le_adjoinTuple P.laterK₀ _
-        (IntermediateField.subset_adjoin k (pushFun P.V.Q '' (X.K₀ : Set Ω)) ⟨_, hf, rfl⟩)
-    · exact (congrArg (fun y => pushFun P.V.Q y ∈
-        adjoinTuple P.laterK₀ fun i => pushFun P.V.Q (X.T i)) hi).mp (mem_adjoinTuple _ _ i)
-  · intro y hy
-    refine (IntermediateField.adjoin_le_iff.2 ?_ : P.laterK₀ ≤ P.V.field) hy
-    rintro _ ⟨y, hy, rfl⟩
-    exact SetLike.mem_coe.2
-      (AlgHom.mem_fieldRange.2 ⟨⟨y, le_adjoinTuple X.K₀ X.T hy⟩, P.QK_eq_pushFun _⟩)
-  · rintro _ ⟨i, rfl⟩
-    exact SetLike.mem_coe.2
-      (AlgHom.mem_fieldRange.2 ⟨⟨X.T i, mem_adjoinTuple X.K₀ X.T i⟩, P.QK_eq_pushFun _⟩)
+    P.V.field = adjoinTuple P.laterK₀ fun i => pushFun P.V.Q (X.T i) :=
+  Configuration.field_eq_adjoinTuple P.V
 
 /-- `Q(K₀)` is the image of `K₀` under `Q`. -/
 theorem laterK₀_eq_fieldRange :
     P.laterK₀ = (P.V.QK.comp (IntermediateField.inclusion
-      (le_adjoinTuple X.K₀ X.T : X.K₀ ≤ X.field))).fieldRange := by
-  refine le_antisymm (IntermediateField.adjoin_le_iff.2 ?_) fun y hy => ?_
-  · rintro _ ⟨y, hy, rfl⟩
-    exact SetLike.mem_coe.2 (AlgHom.mem_fieldRange.2
-      ⟨⟨y, hy⟩, P.QK_eq_pushFun ⟨y, le_adjoinTuple X.K₀ X.T hy⟩⟩)
-  · obtain ⟨f, rfl⟩ := AlgHom.mem_fieldRange.1 hy
-    exact (congrArg (· ∈ P.laterK₀) (P.QK_eq_pushFun ⟨f, le_adjoinTuple X.K₀ X.T f.2⟩)).mpr
-      (IntermediateField.subset_adjoin k (pushFun P.V.Q '' (X.K₀ : Set Ω)) ⟨(f : Ω), f.2, rfl⟩)
+      (le_adjoinTuple X.K₀ X.T : X.K₀ ≤ X.field))).fieldRange :=
+  pushK₀_eq_fieldRange P.V
 
 /-- **The corank of the ground field drops.** If the core conditions of the push hold and the
 flows of `X` are isometric, then `cork Q(K₀) < cork K₀`. -/

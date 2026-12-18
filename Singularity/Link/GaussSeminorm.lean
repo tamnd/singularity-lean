@@ -21,6 +21,11 @@ For the test, let `x ∈ Ī` and `w` in the family. The seminorm `σ` built from
 * `Singularity.gaussNorm_mul_of_le_one`: the Gauss norm of a multiplicative seminorm bounded by `1`, with radius `0 < r < 1`, is multiplicative.
 * `Singularity.flowGaussSeminorm`: the seminorm `x ↦ sup_m v(Θ_m(x)) r^m`.
 * `Singularity.coeff_mem_integralClosurePow_of_forall`: a ring map to power series that sends `I` into series with coefficients in `Ī` sends `Ī` into series with coefficients in `Ī`, if membership in `Ī` is tested by seminorms bounded by `1`.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open PowerSeries
