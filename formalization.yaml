@@ -8757,6 +8757,90 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The linear coefficients of a substitution by series without constant terms are given by the chain rule: the matrix of linear parts multiplies.'
+    - name: Singularity.Polydisc.powVarSubst
+      kind: definition
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The substitution X_i to X_i^p that fixes the other variables.'
+    - name: Singularity.Polydisc.stretchExp
+      kind: definition
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The exponent J with its entry at i multiplied by p: the exponent of the image of X^J under X_i to X_i^p.'
+    - name: Singularity.Polydisc.powVarSubst_self
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The substitution sends X_i to X_i^p.'
+    - name: Singularity.Polydisc.powVarSubst_of_ne
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The substitution fixes X_m for m different from i.'
+    - name: Singularity.Polydisc.stretchExp_apply
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The stretched exponent has entry p J_i at i and agrees with J elsewhere.'
+    - name: Singularity.Polydisc.stretchExp_self
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The entry of the stretched exponent at i is p J_i.'
+    - name: Singularity.Polydisc.stretchExp_of_ne
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Away from i the stretched exponent agrees with J.'
+    - name: Singularity.Polydisc.stretchExp_zero
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Stretching the zero exponent gives zero.'
+    - name: Singularity.Polydisc.stretchExp_add
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Stretching is additive.'
+    - name: Singularity.Polydisc.stretchExp_single_self
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Stretching the single exponent e at i gives p e at i.'
+    - name: Singularity.Polydisc.stretchExp_single_of_ne
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Stretching does not change a single exponent away from i.'
+    - name: Singularity.Polydisc.stretchExp_injective
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For p nonzero, stretching is injective.'
+    - name: Singularity.Polydisc.exists_stretchExp_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For p nonzero, an exponent is stretched exactly when its entry at i is divisible by p.'
+    - name: Singularity.Polydisc.stretchExp_ne_single_self
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For p > 1, the exponent of X_i itself is not stretched.'
+    - name: Singularity.Polydisc.constantCoeff_powVarSubst
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For p nonzero, the substituted variables have no constant terms.'
+    - name: Singularity.Polydisc.hasSubst_powVarSubst
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For p nonzero and finitely many variables, X_i to X_i^p is a valid substitution of power series.'
+    - name: Singularity.Polydisc.powVarSubst_pow
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A power of one substituted variable is the monomial of the stretched exponent.'
+    - name: Singularity.Polydisc.prod_powVarSubst_pow
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The substitution sends the monomial X^J to the monomial of the stretched exponent.'
+    - name: Singularity.Polydisc.coeff_stretchExp_subst_powVarSubst
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The coefficient of f(X_i^p) at the stretched exponent of J is the coefficient of f at J.'
+    - name: Singularity.Polydisc.coeff_subst_powVarSubst_of_forall_ne
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The coefficients of f(X_i^p) vanish at the exponents that are not stretched.'
+    - name: Singularity.Polydisc.coeff_subst_powVarSubst_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The coefficients of f(X_i^p) vanish at the exponents whose entry at i is prime to p.'
     - name: Singularity.LineFlows.pthRootSeries
       kind: definition
       status: proved
