@@ -135384,3 +135384,7 @@ status:
       kind: theorem
       status: proved
       note: 'Statement P (node SG0V10110G), issue #1432 (step L7 of the codimension clause for closure frames, Singularity/Frames/AwayOfFieldTorus.lean). If a generates the boundary at y and n is a boundary monomial at y, then the inverse of n lies in the subring O_{X,y}[1/a] of the function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.coeff_mem_awayOfField
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (step L7 of the codimension clause for closure frames, Singularity/Frames/AwayOfFieldTorusCoeff.lean). If a generates the boundary at y, the torus expansion maps the subring O_{X,y}[1/a] of the function field into O_{X,y}[1/a][[X]]: every coefficient of the expansion of an element of O_{X,y}[1/a] lies in O_{X,y}[1/a]. Axioms: propext, Classical.choice, Quot.sound.'
