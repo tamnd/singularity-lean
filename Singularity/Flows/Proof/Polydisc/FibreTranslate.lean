@@ -68,7 +68,7 @@ theorem hasseDeriv_single_one_eq_pderiv [DecidableEq σ] (b : σ) (f : MvPowerSe
   rw [coeff_hasseDeriv, coeff_pderiv, Finset.prod_eq_single b]
   · simp [mul_comm]
   · intro s _ hs
-    simp [Finsupp.single_apply, Ne.symm hs]
+    simp [Ne.symm hs]
   · simp
 
 variable {P Q : Type*} [Field P] [CommRing Q] {j : ℕ}
@@ -85,7 +85,6 @@ theorem det_coeff_single_map (g : P →+* Q) (τ : Fin j → MvPowerSeries (Fin 
   rw [RingHom.map_det]
   congr 1
   ext a b
-  simp [coeff_map]
 
 /-- For a family `τ` without constant terms, the linear part of `F(τ)` has the product of the
 determinants of the linear parts of `F` and `τ` as its determinant. -/
@@ -227,7 +226,8 @@ theorem valuation_det_coeff_single_comp_pointShift (ha : InOpenUnitPolydisc w a)
     w (Matrix.det (Matrix.of fun l b =>
       coeff (Finsupp.single b 1) (comp w (pointShift a) (F l)))) =
         w (constantCoeff (jacobian F)) := by
-  rw [det_coeff_single_comp_pointShift (p := p) hsc ha hB, hJ.valuation_valueAt hsc ha]
+  rw [det_coeff_single_comp_pointShift (p := p) hsc ha hB, valueAt_jacobian hsc hB ha]
+  exact valuation_valueAt_jacobian hsc hB hJ ha
 
 end Translate
 
