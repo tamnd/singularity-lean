@@ -8,6 +8,7 @@ import Singularity.Flows.Proof.Polydisc.CoeffBound
 import Singularity.Flows.Proof.Polydisc.ContractionOrder
 import Singularity.Flows.Proof.Polydisc.DeckRigidity
 import Singularity.Flows.Proof.Polydisc.Eval
+import Singularity.Flows.Proof.Polydisc.FibreTranslate
 import Singularity.Flows.Proof.Polydisc.IntegralInjective
 import Singularity.Flows.Proof.Polydisc.IntegralInverse
 import Singularity.Flows.Proof.Polydisc.IntegralSeries
