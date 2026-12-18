@@ -134820,3 +134820,7 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U8a: the centred point of a push, Singularity/Charts/Proof/PushCentred.lean). On a push with a Gauss of radius 1 over K, there is a point of the product chart of C2 and a that is centred for the coordinates of C2 followed by a, equals Q on the ring of C2 and fixes a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsBoundaryMonomialAt.inv_mem_awayOfField
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (step L7 of the codimension clause for closure frames, Singularity/Frames/AwayOfFieldTorus.lean). If a generates the boundary at y and n is a boundary monomial at y, then the inverse of n lies in the subring O_{X,y}[1/a] of the function field. Axioms: propext, Classical.choice, Quot.sound.'
