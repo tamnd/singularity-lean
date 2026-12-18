@@ -69,7 +69,8 @@ theorem translationsKeepTaylorClosure [Fact p.Prime] [CharP k p] (hk : IsFFinite
       rw [hJ', taylorCoeffIdeal_top hτ.constantCoeff_eq]
       exact top_le_iff.1 (Algebra.le_integralClosurePow_one _)
     rw [htop]
-    exact hN.coeffsIn_top_lift hnorm hs hρ z hg ι (hι z) θ hθ hθ0 F
+    exact hN.coeffsIn_top_lift hnorm hs hρ z (mem_dom_iff.2 (C.inDom_translation v (ρ z))) hg ι
+      (hι z) θ hθ hθ0 F
   · exact C.coeffsIn_integralClosurePow_translation_of_not_isUnit hk hs hJ hρ ι hι v hN θ hθ hθ0 z
       L hb hτ g hg hGu hF
 

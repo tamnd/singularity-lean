@@ -209,7 +209,8 @@ theorem Restricts.exists_coeff_mem_coeffIdeal (hq : C.Restricts C₀ q)
     rw [← hg₂, hq.stalkIdeal_boundary, pullbackIdealAt]
     exact Ideal.mem_map_of_mem _ (map_ideal_le_stalkIdeal _ V₂ hzV₂ (Ideal.mem_map_of_mem _ hg₁))
   obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 hG
-  obtain ⟨y₁, hy₁, hy₁i⟩ := hM.exists_isIntegralOverIdeal_coeff hJ hg₂ hF hm
+  obtain ⟨y₁, hy₁, hy₁i⟩ := hM.exists_isIntegralOverIdeal_coeff hJ
+    (mem_dom_iff.2 (hdom z (mem_dom_iff.1 (hV₁ hzV₁)))) hg₂ hF hm
   have hS : algebraMap _ C₀.frame.X.functionField
       ((C₀.frame.X.presheaf.germ V₃.1 (q z) hz).hom (s ())) =
         algebraMap _ _ G₀ ^ (M * m) * coeff m (C₀.frame.flow i₀ (algebraMap _ _ F₀)) := by
@@ -273,7 +274,7 @@ theorem Restricts.coeffsIn_classPartOf (hA : A.ChainConditions) (hq : C.Restrict
         rw [hc, Nat.mul_zero, pow_zero, one_mul, coeff_zero_eq_constantCoeff_apply,
           C.frame.constantCoeff_flow]⟩
     have := C.frame.isIntegrallyClosed x
-    obtain ⟨y, hy, hyi⟩ := hM.exists_isIntegralOverIdeal_coeff C.frame.isStable_boundary hg
+    obtain ⟨y, hy, hyi⟩ := hM.exists_isIntegralOverIdeal_coeff C.frame.isStable_boundary hx hg
       (hg ▸ Ideal.mem_span_singleton_self g) hm
     have hmem := Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hyi
     rw [hg, Algebra.integralClosurePow_span_singleton (ne_zero_of_stalkIdeal_boundary_eq hg),
