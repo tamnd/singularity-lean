@@ -77,7 +77,7 @@ theorem exists_dense_transcendental {p : ℕ} [hp : Fact p.Prime] {C S : Type u}
   obtain ⟨c₀, hc₀⟩ := hnt
   obtain ⟨δ, hδ0, hδT⟩ := hδ
   have hvnt : v.IsNontrivial := ⟨⟨_, hc₀⟩⟩
-  have hWac : IsAlgClosed (WithVal v) := IsAlgClosed.of_ringEquiv _ (WithVal.equiv v).symm
+  have hWac : IsAlgClosed (WithVal v) := IsAlgClosed.of_ringEquiv S _ (WithVal.equiv v).symm
   have hSac : IsAlgClosed v.Completion :=
     T3CompletionAlgClosed.completionIsAlgClosed_holds (WithVal v) inferInstance
   let _ : Algebra C v.Completion := ((Hensel.toCompletion v).comp (algebraMap C S)).toAlgebra
@@ -95,7 +95,7 @@ theorem exists_dense_transcendental {p : ℕ} [hp : Fact p.Prime] {C S : Type u}
     T3BaseChangeHR.isLimit_iff_mem_closure.trans T3PDegreeAtMostM.mem_closure_iff_valuation
   -- The image `k` of `C`.
   let k := (algebraMap C v.Completion).fieldRange
-  have hkac : IsAlgClosed k := IsAlgClosed.of_ringEquiv k (RingEquiv.ofBijective _
+  have hkac : IsAlgClosed k := IsAlgClosed.of_ringEquiv C k (RingEquiv.ofBijective _
     (RingHom.rangeRestrictField_bijective (algebraMap C v.Completion)))
   have hkalg : ∀ x : v.Completion, IsAlgebraic k x → x ∈ k := fun x hx => by
     obtain ⟨y, rfl⟩ := mem_range_of_isAlgebraic hx
@@ -120,7 +120,7 @@ theorem exists_dense_transcendental {p : ℕ} [hp : Fact p.Prime] {C S : Type u}
       (fun h => hyk (RingHom.mem_fieldRange.2 h))
     obtain ⟨m, hm, hlt⟩ := (hlim _ y).1 hy d hd0
     obtain ⟨c, rfl⟩ := RingHom.mem_fieldRange.1 hm
-    exact (hd c).not_lt hlt
+    exact not_lt.2 (hd c) hlt
   have hE := Valuation.isEquiv_valuation_valuationSubring (Valued.v : Valuation v.Completion ℝ≥0)
   have hknt : ∃ a ∈ k, a ≠ 0 ∧ W.valuation a ≠ 1 := by
     refine ⟨algebraMap C v.Completion c₀, RingHom.mem_fieldRange.2 ⟨c₀, rfl⟩,
@@ -227,7 +227,7 @@ theorem exists_dense_transcendental {p : ℕ} [hp : Fact p.Prime] {C S : Type u}
         {x | IsLimit W (Subfield.closure (insert z (k : Set _))) x}) := by
     refine ⟨ι T, hzK, fun h => ?_, G, fun g hg => ?_, fun y hy => ?_⟩
     · obtain ⟨m, hm, hlt⟩ := (hlim _ _).1 h δ hδ0
-      exact (hz m (hkalg m hm)).not_lt hlt
+      exact not_lt.2 (hz m (hkalg m hm)) hlt
     · obtain ⟨Q, hQ0, hQc, hQg⟩ := hroot g hg
       exact ⟨hGK g hg, Q, hQ0, fun i => isLimit_of_mem W (hQc i), hQg⟩
     · have hyL : y ∈ (adjoin M (G : Set v.Completion)).toSubfield := hKL hy
@@ -251,7 +251,7 @@ theorem exists_dense_transcendental {p : ℕ} [hp : Fact p.Prime] {C S : Type u}
       · exact hm
       · exact hBk _ hb
     obtain ⟨m, hm, hlt⟩ := (hlim _ _).1 (hlimK _ hzK) δ hδ0
-    exact (hz m (hle hm)).not_lt hlt
+    exact not_lt.2 (hz m (hle hm)) hlt
   let H : IntermediateField C v.Completion :=
     K.toIntermediateField fun c => hkK (RingHom.mem_fieldRange.2 ⟨c, rfl⟩)
   refine ⟨v.Completion, inferInstance, inferInstance, Valued.v, ι, hι, H, hzK,
