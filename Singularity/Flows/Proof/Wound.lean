@@ -65,6 +65,7 @@ import Singularity.Flows.Proof.Wound.OrbitTransfer
 import Singularity.Flows.Proof.Wound.PBasisOrthogonal
 import Singularity.Flows.Proof.Wound.PIndepAlgebraic
 import Singularity.Flows.Proof.Wound.PowRootField
+import Singularity.Flows.Proof.Wound.PowVarSubst
 import Singularity.Flows.Proof.Wound.PthRootChart
 import Singularity.Flows.Proof.Wound.ReducedCoeff
 import Singularity.Flows.Proof.Wound.ResidueTaylor
