@@ -3313,6 +3313,50 @@ status:
       kind: theorem
       status: proved
       note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A full hull is closely covering given virtual coordinates over i after eta'' with every close map as a value, an automorphism trivial on the graded ring carrying i after eta'' to every close map, countably many base points for the base map of S'' and the overlay of the expansion Phi with the hull series at two points with the same base coordinates. One point per base point is chosen, and the base coordinates of a close map agreeing with eta'' on the base field are such a base point, by the expansion of the base members through the base map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.toBigIsometricExtension
+      kind: definition
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The level field P of level data, with the embedding i0 of the second large field P0, as a big isometric extension of P0; it is large because the hull setting T asks it to be.'
+    - name: Singularity.Model.LevelData.toLevelBase
+      kind: definition
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The first stage of the tower of level data: the field K'' of T with its orthonormal p-basis and the generic point xi with the quotient coordinates W0.'
+    - name: Singularity.Model.LevelData.toLevelBase_Kj
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The field of the base variables of this first stage is the field Kj of the level data.'
+    - name: Singularity.Model.LevelData.exists_basis_Kj
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The field Kj of level data has a finite orthonormal basis over K'' whose p^e-th powers are within less than 1 of K'', from the first stage, since W0 is a quotient polydisc.'
+    - name: Singularity.Model.LevelData.i₀_mem_K'
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The images of i0 lie in the field K'' of T, since the perfect field of T is the image of i0.'
+    - name: Singularity.Model.LevelData.toLevelTower
+      kind: definition
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The level tower of level data over the model S0 with quotient coordinates W0, in the level field as a big isometric extension of P0, with generic embedding eta.'
+    - name: Singularity.Model.LevelData.toTaylorData
+      kind: definition
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The Taylor data of this level tower: the Taylor map, the expansion Phi and the base series of T, the model S with quotient coordinates W and factorisation beta, and the Taylor maps tayj, tay'' and the coordinate change c of the level data.'
+    - name: Singularity.Model.LevelData.projectionSurjective_toTaylorData
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The base series of these Taylor data keep sup norms and reach the open unit polydisc, as those of T do.'
+    - name: Singularity.Model.LevelData.automorphismLift_toTaylorData
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The automorphism lifts of these Taylor data are those of T.'
+    - name: Singularity.Model.LevelData.henselApproximation_toLevelTower
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The Hensel approximation of this level tower is that of T, whose constants are the base field.'
+    - name: Singularity.Model.LevelData.toTangentSetting_toTaylorData
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The tangent setting of these Taylor data is the tangent setting of T, since the constants of T are the base field and its perfect field is the image of i0.'
     - name: Singularity.Model.LevelTower.TaylorData.unitNorm_le_of_le_one
       kind: theorem
       status: proved
