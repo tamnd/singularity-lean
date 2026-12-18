@@ -8,6 +8,7 @@ import Singularity.Flows.Proof.Tate.Translation
 import Singularity.Flows.Proof.Tate.TaylorNewton
 import Singularity.Flows.Proof.Tate.NewtonLimit
 import Singularity.Flows.Proof.Tate.NewtonApprox
+import Singularity.Flows.Proof.Tate.SmoothCommonZeros
 
 /-!
 # Restricted series in the proof of Statement F
@@ -27,6 +28,8 @@ Newton iteration under a lower bound on the Jacobian determinant converges to a 
 starting point, and nearby common zeros coincide (`Tate/NewtonLimit.lean`).
 Restricted series under an isometric change of field, and families whose coefficients are close to
 those of a family with Newton bounds share those bounds (`Tate/NewtonApprox.lean`).
+Under a lower bound on the Jacobian determinant, the common zeros in the closed unit polydisc are
+finitely many and have separable coordinates (`Tate/SmoothCommonZeros.lean`).
 
 ## Source
 
