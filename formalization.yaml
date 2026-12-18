@@ -100911,6 +100911,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.1.4(d), last claim, of the handbook. If L/K is purely inseparable of exponent at most 1 and s is a finite generating set of L/K that is minimal for inclusion, then [L : K] = p^|s|.'
+    - name: Singularity.exists_aeval_eq_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If z is integral over M and generates M'' as a field over M, every element of M'' is a polynomial in z with coefficients in M.'
+    - name: Singularity.ringHom_ext_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If z is integral over M and generates M'' over M, two ring maps out of M'' that agree on M and on z are equal.'
+    - name: Singularity.exists_ringHom_extend_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If z^p = f with z not in M and z generates M'' over M, a ring map phi out of M extends to M'' with z sent to G whenever G^p = phi(f).'
+    - name: Singularity.adjoin_simple_eq_top_of_sup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. In a tower k, M, M'', if the image of M and z generate M'' over k, then z generates M'' over M.'
+    - name: Singularity.AlgHom.ringHom_ext_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For a k-algebra map iota : M -> M'' and z^p = iota(f), with the field range of iota and z generating M'' over k, two ring maps out of M'' that agree on the image of iota and on z are equal.'
+    - name: Singularity.AlgHom.exists_extend_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For iota : M -> M'' and z^p = iota(f) with z outside the field range of iota, and that range and z generating M'' over k, a k-algebra map phi out of M extends along iota with z sent to G whenever G^p = phi(f).'
     - name: Singularity.valuation_artinSchreier_root
       kind: theorem
       status: proved
