@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Seminorm.Bounded
 import Singularity.Flows.Proof.Seminorm.Functional
+import Singularity.Flows.Proof.Seminorm.Tensor
 
 /-!
 # Ring seminorms in the proof of Statement F
@@ -13,7 +14,10 @@ unital ultrametric minorant of a function, there is a multiplicative one, obtain
 unital ultrametric minorant (`Seminorm/Bounded.lean`). On an ultrametric normed space over a
 complete normed field, for a vector `e` of norm `1`, finitely many vectors and `C > 1`, there is
 a linear functional with value `1` at `e` and bounded by `C` at those vectors
-(`Seminorm/Functional.lean`).
+(`Seminorm/Functional.lean`). On the tensor product of two normed fields over a commutative ring,
+the infimum over the ways of writing `x` as `∑ a_i ⊗ b_i` of the largest `‖a_i‖ * ‖b_i‖` is a
+nonarchimedean ring seminorm, with value `1` at `1` when the base field is complete and sits
+isometrically in both factors (`Seminorm/Tensor.lean`).
 
 ## Source
 
