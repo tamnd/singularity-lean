@@ -18,6 +18,11 @@ Let `R` be a Noetherian local ring with maximal ideal `𝔪` and let `s` be a re
 * `Singularity.IsRegularSystemOfParameters.notMem_sq`: a member of a regular system of parameters is not in `𝔪²`.
 * `Singularity.IsRegularSystemOfParameters.map_ringEquiv`: a ring isomorphism carries a regular system of parameters to one.
 * `Singularity.IsRegularSystemOfParameters.of_span_eq`: a finite set of at most `dim R` elements that generates `𝔪` is a regular system of parameters.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing

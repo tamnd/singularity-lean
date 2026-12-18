@@ -16,6 +16,11 @@ Mathlib has no product of ideal sheaves, so the product is any ideal sheaf `P` w
 
 * `Singularity.OneBlowup.isInvertibleInverseImage_mul_iff`: the inverse image of `𝔠 𝔡` is invertible if and only if those of `𝔠` and `𝔡` are.
 * `Singularity.IsBlowup.of_mul`: Lemma 12.2.5, the blowup along `𝔡` is the blowup along `𝔠 𝔡` when `𝔠` is invertible on it.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open AlgebraicGeometry CategoryTheory

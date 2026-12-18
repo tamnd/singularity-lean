@@ -19,6 +19,11 @@ First, `F[T;T⁻¹]` is the localization of `F[X]` at the powers of `X`, so it e
 ## Hypotheses
 
 Each hypothesis is needed. If `A` is not integrally closed, an element of `F` that is integral over `A` but not in `A` is a constant counterexample. If `F` is larger than the fraction field of `A`, an element of `F` outside the fraction field that is integral over `A` is again a constant counterexample. The map sends `X` to `T`, and `T⁻¹` is not integral over the image, since it is not in the image.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open Polynomial

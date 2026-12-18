@@ -26,6 +26,11 @@ ideal to a localization is spanned by the images of the homogeneous elements of 
 * `Singularity.eq_span_of_mem_minimalPrimes_map`: the same in a localization, as a span of images of
   homogeneous elements.
 * `Singularity.IsGradedBy.of_le`: coarsening of a family of weights.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 namespace Singularity

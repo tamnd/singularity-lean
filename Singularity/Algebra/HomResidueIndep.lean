@@ -31,6 +31,11 @@ No assumption on the characteristic is used.
 
 * `Singularity.MvPowerSeries.HomResidueIndep.zero`: the empty family is residue independent.
 * `Singularity.MvPowerSeries.HomResidueIndep.cons`: the fresh variable lemma.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by Bhargav Bhatt and János
+Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTICE.md`.
 -/
 
 open IsLocalRing
