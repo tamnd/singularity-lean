@@ -110,7 +110,7 @@ variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
 `J ^ m` at the centre of a point `w` of the link, `|θ_{i,k}(f)|_w Λ_i ^ k` is at most the norm of
 the integral closure of `J ^ m`, in every degree `k`. -/
 theorem IsStable.normLE_coeff_integralClosurePow {J : A.X.IdealSheafData} (hJ : A.IsStable J)
-    (m : ℕ) (i : Fin A.chainLength) (w : A.Link)
+    (m : ℕ) (i : Fin A.chainLength) (w : A.Link) (hw : w.centre ∈ A.Dom i)
     {f : A.X.presheaf.stalk w.centre}
     (hf : f ∈ stalkIdeal (integralClosurePowSheaf J m) w.centre) (k : ℕ) :
     w.NormLE (coeff k (A.flow i (algebraMap _ _ f)))
@@ -135,15 +135,15 @@ theorem IsStable.normLE_coeff_integralClosurePow {J : A.X.IdealSheafData} (hJ : 
     have hmem : a j ∈ stalkIdeal (J ^ (m * (N - j))) w.centre := by
       rw [stalkIdeal_pow]
       exact ha j
-    have := (hJ.pow (m * (N - j))).normLE_coeff i w hmem l
+    have := (hJ.pow (m * (N - j))).normLE_coeff i w hw hmem l
     rwa [BethPoint.idealNorm_pow, pow_mul] at this
   -- The values `t_l = |F_l|_w Λ ^ l` and their supremum `s`.
   have hmem : ∀ l, coeff l F ∈ w.ratSubring := fun l =>
-    ((BethPoint.normLE_div_pow_iff hΛ l).1 (A.flow_bounded i w f l)).1
+    ((BethPoint.normLE_div_pow_iff hΛ l).1 (A.flow_bounded i w hw f l)).1
   let t : ℕ → ℝ := fun l => w.ratSeminorm ⟨_, hmem l⟩ * Λ ^ l
   have ht0 : ∀ l, 0 ≤ t l := fun l => mul_nonneg (apply_nonneg _ _) (pow_nonneg hΛ.le l)
   have ht1 : ∀ l, t l ≤ 1 := fun l => by
-    obtain ⟨_, h⟩ := (BethPoint.normLE_div_pow_iff hΛ l).1 (A.flow_bounded i w f l)
+    obtain ⟨_, h⟩ := (BethPoint.normLE_div_pow_iff hΛ l).1 (A.flow_bounded i w hw f l)
     exact h
   have hbdd : BddAbove (Set.range t) := ⟨1, by rintro _ ⟨l, rfl⟩; exact ht1 l⟩
   set s := ⨆ l, t l
@@ -191,8 +191,8 @@ theorem IsStable.normLE_coeff_integralClosurePow {J : A.X.IdealSheafData} (hJ : 
 /-- **(DS.4c) PR 8b2.** The integral closure of the powers of a stable ideal are stable. -/
 theorem isStable_integralClosurePowSheaf {J : A.X.IdealSheafData} (hJ : A.IsStable J) (m : ℕ) :
     A.IsStable (integralClosurePowSheaf J m) := by
-  refine ⟨hJ.1.integralClosurePowSheaf m, ?_, fun i w f hf l _ =>
-    hJ.normLE_coeff_integralClosurePow m i w hf l⟩
+  refine ⟨hJ.1.integralClosurePowSheaf m, ?_, OnDomain.of_mem fun i w hw f hf l _ =>
+    hJ.normLE_coeff_integralClosurePow m i w hw hf l⟩
   rcases m.eq_zero_or_pos with rfl | hm
   · have htop : integralClosurePowSheaf J 0 = ⊤ := Scheme.IdealSheafData.ext (funext fun U => by
       simp [integralClosurePowSheaf_ideal, Algebra.integralClosurePow_zero])
