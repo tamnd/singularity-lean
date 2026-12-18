@@ -135396,3 +135396,27 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U8d-1: the letter move at an isometric centred point, Singularity/Charts/Proof/PushLetterIsometry.lean). At any centred point psi of the product chart of C2, a parameter s in the disc of radius rho and an isometric k-algebra map j of Omega, the letter move at j after psi with parameter j s is j after the move at psi with parameter s, on the product chart of C1; no push is needed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_of_mem_adjoinTuple_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7b-1: inputs for the pushed families, Singularity/Charts/Proof/PushConjugate.lean). If u is Gauss of positive radius over M and F lies in M, an element h of F(u) that lies in M lies in F: writing h = A(u)/B(u), the polynomial A - h B over M vanishes at u, so its Gauss norm is 0 and it is 0, and a coefficient B_d different from 0 gives h = A_d/B_d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.trdeg_adjoinTuple_field_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7b-1: inputs for the pushed families, Singularity/Charts/Proof/PushConjugate.lean). For a push view and K finitely generated, Q(K)(a) has countable transcendence degree, since Q(K) is isomorphic to K and adjoining finitely many elements keeps the bound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.restrictChartPt_chartPtIncl_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7b-1: inputs for the pushed families, Singularity/Charts/Proof/PushConjugate.lean). A point pi of the product chart of C2 that is Q on the ring of C2 in K restricts on the product chart of C1 to a point that is Q on the ring of C1 in K, since that ring lies in the ring of C2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.flow_conj_QK_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7b-1: inputs for the pushed families, Singularity/Charts/Proof/PushConjugate.lean). Let pi be a centred point of the product chart of C2 that is Q on the ring of C2 in K and fixes a, and J an automorphism of Omega with J after pi equal to the extension of pi after the flow of a family. Then J maps Q(K) into the henselization of Q(K)(a): on the ring of C1 in K, J after Q is a value of the extension of pi, which lies in that henselization, and K is the fraction field of that ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isGaussTuple_u_henselization_base
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7b-1: inputs for the pushed families, Singularity/Charts/Proof/PushConjugate.lean). On a push, u is Gauss of radius r over the henselization of K(a), from the Gauss tuple (u, s′) over K(a) and the fact that the elements of the henselization are limits of elements of K(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isGaussTuple_uc
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7b-1: inputs for the pushed families, Singularity/Charts/Proof/PushConjugate.lean). On a push, when a is Gauss of radius 1 over K, the pair (u, c) is Gauss of radii (r, 1) over Q(K)(a), from u Gauss over the henselization of Q(K)(a), (a, c) Gauss over Q(K)(u) and the tower rule for Gauss tuples. Axioms: propext, Classical.choice, Quot.sound.'
