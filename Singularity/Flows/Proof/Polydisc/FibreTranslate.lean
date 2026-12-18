@@ -84,7 +84,6 @@ theorem det_coeff_single_map (g : P →+* Q) (τ : Fin j → MvPowerSeries (Fin 
       g (Matrix.det (Matrix.of fun a b => coeff (Finsupp.single b 1) (τ a))) := by
   rw [RingHom.map_det]
   congr 1
-  ext a b
 
 /-- For a family `τ` without constant terms, the linear part of `F(τ)` has the product of the
 determinants of the linear parts of `F` and `τ` as its determinant. -/
