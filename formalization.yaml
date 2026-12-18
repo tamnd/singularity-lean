@@ -1020,6 +1020,90 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (linear functionals of almost norm one). Over a complete normed field, for e of norm 1 in an ultrametric normed space, finitely many vectors a i and C greater than 1, a linear map phi to the field has phi e = 1 and norm of phi (a i) at most C times the norm of a i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.le_of_forall_gt_of_continuousAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). If b <= f t for every t > a and the real function f is continuous at a, then b <= f a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.TensorBound
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). An element x of the tensor product of two normed fields over a commutative ring has the bound r if it is a finite sum of pure tensors a_i (x) b_i with norm of a_i times norm of b_i at most r for every i.'
+    - name: Singularity.Seminorm.TensorBound.tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). A pure tensor a (x) b has the bound norm of a times norm of b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.TensorBound.zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). The element 0 has the bound 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.TensorBound.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). A bound of x stays a bound of x when it is enlarged. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.TensorBound.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). Bounds r of x and s of y give the bound max r s of x + y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.TensorBound.neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). A bound of x is a bound of -x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.TensorBound.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). Bounds r >= 0 of x and s of y give the bound r s of x y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.exists_tensorBound
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). Every element of the tensor product has a nonnegative bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.tensorBoundInf
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). The infimum of the nonnegative bounds of an element of the tensor product.'
+    - name: Singularity.Seminorm.tensorBoundInf_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). The infimum of the bounds is nonnegative. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.tensorBoundInf_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). The infimum of the bounds of x is at most every nonnegative bound of x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.tensorBound_of_tensorBoundInf_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). Every number above the infimum of the bounds of x is a bound of x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.tensorBoundInf_add_le_max
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). The infimum of the bounds of x + y is at most the larger of the infima for x and for y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.tensorBoundInf_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). The infimum of the bounds of -x equals that of x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.tensorBoundInf_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). The infimum of the bounds of x y is at most the product of the infima for x and for y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.tensorSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). The ring seminorm on the tensor product of two normed fields over a commutative ring whose value at x is the infimum of the nonnegative bounds of x.'
+    - name: Singularity.Seminorm.tensorSeminorm_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). The tensor seminorm of x is the infimum of the nonnegative bounds of x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.isNonarchimedean_tensorSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). The tensor seminorm is nonarchimedean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.tensorSeminorm_tmul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). The tensor seminorm of a (x) b is at most norm of a times norm of b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Seminorm.tensorSeminorm_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (the tensor seminorm). If R is a complete normed field, A and B are ultrametric normed R-algebras and the algebra maps from R preserve norms, the tensor seminorm of 1 in the tensor product of A and B over R is 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.GaussField.isBoundedSeries_and_supNorm_pow_le
       kind: theorem
       status: proved
