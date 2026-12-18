@@ -8777,6 +8777,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The p-th root chart of exists_pthRootChart over the algebraically closed field P of a large valued field of characteristic p, where P is perfect of characteristic p.'
+    - name: Singularity.LineFlows.pthRootRemainder
+      kind: definition
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The remainder R = a^(-1) (f - h^p), where h is the p-th root series of f and a is the linear coefficient of f at X_i.'
+    - name: Singularity.LineFlows.eq_C_mul_pthRootRemainder_add
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If the linear coefficient a of f at X_i is nonzero, then f = a R + h^p.'
+    - name: Singularity.LineFlows.coeff_pthRootRemainder_of_forall_dvd
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The remainder vanishes at the exponents all of whose entries are divisible by p.'
+    - name: Singularity.LineFlows.coeff_pthRootRemainder_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. At an exponent with an entry prime to p, the coefficient of the remainder is a^(-1) times that of f.'
+    - name: Singularity.LineFlows.constantCoeff_pthRootRemainder
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The remainder has no constant term.'
+    - name: Singularity.LineFlows.coeff_single_pthRootRemainder
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If a is nonzero, the linear coefficient of the remainder at X_i is 1.'
+    - name: Singularity.LineFlows.two_le_degree_of_coeff_pthRootRemainder_sub_X
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If a is nonzero, every monomial of R - X_i that contains X_i has degree at least 2.'
+    - name: Singularity.LineFlows.valuation_coeff_pthRootRemainder_le_one
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If a is nonzero and |a| bounds the coefficients of the partial derivatives of f, then the coefficients of the remainder have norm at most 1.'
+    - name: Singularity.LineFlows.valuation_coeff_pthRootRemainder_sub_X_le_one
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Under the same hypotheses, the coefficients of R - X_i have norm at most 1.'
+    - name: Singularity.LineFlows.valuation_coeff_pthRootSeries_le
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If the coefficients of f have norm at most B, the coefficients of its p-th root series have norm at most max 1 B.'
     - name: Singularity.LineFlows.IsLineFlow
       kind: structure
       status: proved
