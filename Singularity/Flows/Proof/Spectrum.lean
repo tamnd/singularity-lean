@@ -6,6 +6,7 @@ import Singularity.Flows.Proof.Spectrum.Basic
 import Singularity.Flows.Proof.Spectrum.Bijective
 import Singularity.Flows.Proof.Spectrum.Connected
 import Singularity.Flows.Proof.Spectrum.FiniteAdjoin
+import Singularity.Flows.Proof.Spectrum.Immediate
 import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
 import Singularity.Flows.Proof.Spectrum.PointField
@@ -20,8 +21,9 @@ valuations and its compactness (`Spectrum/Basic.lean`), the case of a field equa
 intersections and through fibres (`Spectrum/Connected.lean`), the valued field of a point
 (`Spectrum/PointField.lean`), the spectrum along an isometric map of the left factor, with
 connectedness passing down it under amalgamation of valued fields (`Spectrum/LeftMap.lean`),
-and connectedness from finitely generated subfields (`Spectrum/FiniteAdjoin.lean`) and up a
-purely inseparable map (`Spectrum/Inseparable.lean`).
+connectedness from finitely generated subfields (`Spectrum/FiniteAdjoin.lean`) and up a purely
+inseparable map (`Spectrum/Inseparable.lean`), and connected spectra of an immediate extension
+algebraic over a simple one, from a hypothesis on intermediate fields (`Spectrum/Immediate.lean`).
 
 ## Source
 

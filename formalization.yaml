@@ -130944,6 +130944,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields connected tensor spectra pass up a purely inseparable isometric map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.SimpleExtensionConnected
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a hypothesis: over a complete algebraically closed C, an element T at positive distance from C and finitely many roots of separable polynomials over C (T) lie, after an isometric embedding, in an intermediate field with connected tensor spectra.'
+    - name: Singularity.Spectrum.exists_pos_le_sub_of_notMem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), an element outside a complete subfield C keeps a positive distance from C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_separable_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), in characteristic p, every element algebraic over C (a) has a p ^ n-th power that is a root of a separable polynomial with coefficients in C (a), after any embedding over C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsConnectedSpectrum.of_immediate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields and the intermediate field hypothesis, an immediate extension of a complete algebraically closed field, algebraic over C (a), has connected tensor spectra. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.Rescaled.scaled
       kind: definition
       status: proved
