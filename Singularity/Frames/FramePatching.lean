@@ -175,6 +175,24 @@ theorem hasGlobalR {D : ℕ} (hG : G.sys.Hypotheses D) : A.HasGlobalR p := by
 
 end FrameSystem
 
+namespace CubeFrame
+
+variable {S : Finset Patching.Var}
+
+/-- The cube frame reads an old flow at `z` only if `A` reads it at the projection of `z`. -/
+theorem inDom_old (C : A.CubeFrame S) (i : Fin A.chainLength) {z : C.frame.X}
+    (_h : InDom C.frame.flowDomain (Fin.cast C.chainLength_eq.symm (Fin.castAdd S.card i)) z) :
+    InDom A.flowDomain i (C.proj z) :=
+  trivial
+
+/-- The cube frame reads an old flow at `z` if `A` reads it at the projection of `z`. -/
+theorem inDom_old' (C : A.CubeFrame S) (i : Fin A.chainLength) {z : C.frame.X}
+    (_h : InDom A.flowDomain i (C.proj z)) :
+    InDom C.frame.flowDomain (Fin.cast C.chainLength_eq.symm (Fin.castAdd S.card i)) z :=
+  trivial
+
+end CubeFrame
+
 end LinkFrame
 
 end Singularity

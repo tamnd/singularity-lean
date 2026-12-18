@@ -148,6 +148,10 @@ structure ClosureFrame where
     (∀ g, ρ (algebraMap _ _ g) = algebraMap _ _ (((ν ≫ ideal.subschemeι).stalkMap z).hom g)) →
       ∀ (s : awayOfField A.X.functionField a ha) (m : ℕ),
         coeff m (frame.flow i (ρ s)) = ρ ⟨_, flow_mem i z a ha hπ s s.2 m⟩
+  /-- The flow `i` of `Z` is read at `z` only where the flow `θ_{i'}` of `A` that induces it is read at the image of `z`.
+  So the flows of `Z` stay integral on their domains (`ClosureFrame.chainConditions`). -/
+  flow_dom : ∀ i (z : frame.X), InDom frame.flowDomain i z →
+    InDom A.flowDomain (flowIndex i) ((ν ≫ ideal.subschemeι) z)
 
 namespace ClosureFrame
 

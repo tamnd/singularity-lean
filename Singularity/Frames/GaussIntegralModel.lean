@@ -112,13 +112,13 @@ theorem exists_isAffineModel_localRing (w : A.Link) (hw : w.IsValuative) :
 
 variable {κ : Type u} [Field κ] [Algebra k κ]
 
-/-- **Integral models of the transported flows.** Let `σ : K → Ω` be an isometric `k`-embedding for `|·|_w`. There is an affine model `B'` of `σ(K)` such that every flow `θ_i` that is integral after scaling by `π^N`, moved to `σ(K)`, has an integral model over `B'` (hypothesis (H5♭) of Statement C♭). -/
+/-- **Integral models of the transported flows.** Let `σ : K → Ω` be an isometric `k`-embedding for `|·|_w`. There is an affine model `B'` of `σ(K)` such that every flow `θ_i` read at the centre `x` of `w` that is integral at `x` after scaling by `π^N`, moved to `σ(K)`, has an integral model over `B'` (hypothesis (H5♭) of Statement C♭). -/
 theorem exists_hasIntegralModel_transportFlowAlgHom (hA : A.FlowsFixBase) (w : A.Link)
     (hw : w.IsValuative) (σ : A.X.functionField →ₐ[k] HahnSeries ℝ κ)
     (hσ : ∀ a, Charts.absVal (σ a) = w.functionFieldValuation hw a) :
     ∃ B' : Subalgebra k (HahnSeries ℝ κ), Charts.IsAffineModelIn σ.fieldRange B' ∧
-      ∀ i N, A.IsScaledIntegral (A.flow i) N →
-        Charts.HasIntegralModel σ.fieldRange B' (A.transportFlowAlgHom σ hA i) := by
+      ∀ i N, A.IsScaledIntegralAt (A.chainAt w.centre i) N w.centre →
+        Charts.HasIntegralModel σ.fieldRange B' (A.transportFlowAlgHom σ hA w.centre i) := by
   set K := A.X.functionField
   set x := w.centre
   obtain ⟨B, hB, hBv, hloc⟩ := A.exists_isAffineModel_localRing w hw
@@ -136,14 +136,14 @@ theorem exists_hasIntegralModel_transportFlowAlgHom (hA : A.FlowsFixBase) (w : A
       exact ⟨σ a, ⟨a, ha, rfl⟩, σ s, ⟨s, hs, rfl⟩, by rw [hσ]; exact hs1, by
         rw [he, map_div₀]⟩
   intro i N hN
-  refine ⟨fun f => A.constantCoeff_transportFlow σ i f, ?_⟩
+  refine ⟨fun f => A.constantCoeff_transportFlow σ x i f, ?_⟩
   obtain ⟨h, hh0, hπ⟩ := A.boundary_invertible x
   have hhK : algebraMap _ K h ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hh0
   refine ⟨σ (algebraMap _ K h) ^ N, (hR _).2 ⟨h ^ N, by rw [map_pow, map_pow]⟩,
     pow_ne_zero _ ((map_ne_zero σ).2 hhK), ?_⟩
   intro f hf e
   obtain ⟨o, rfl⟩ := (hR f).1 hf
-  obtain ⟨r, hr⟩ := hN x h hπ o e
+  obtain ⟨r, hr⟩ := hN h hπ o e
   refine (hR _).2 ⟨r, ?_⟩
   have hmem : σ (algebraMap _ K o) ∈ σ.fieldRange := AlgHom.mem_fieldRange.2 ⟨_, rfl⟩
   have hof : Charts.ofAmbient σ.fieldRange (σ (algebraMap _ K o)) =

@@ -194,7 +194,7 @@ theorem levelCompat (h : C.StratumClosure r φ) (i : Fin C.frame.chainLength) :
               (A.flow (C.flowIndex i)
                 (P.V.fieldEquiv.symm (algebraMap _ (A.preScale P).X.functionField f)))) ∧
           PowerSeries.coeff m (C.frame.flow i (C.germMap z f)) = C.germMap z g :=
-  ⟨⟨by rw [h.radius_eq_one i]; simp, C.isScaledIntegral_flow_of_flowStalkMap h.flow_stalkMap i 0⟩,
+  ⟨⟨by rw [h.radius_eq_one i]; simp, fun z _ => C.isScaledIntegral_flow_of_flowStalkMap h.flow_stalkMap i 0 z⟩,
     C.coeff_flow_preScale h.flow_stalkMap i⟩
 
 end StratumClosure

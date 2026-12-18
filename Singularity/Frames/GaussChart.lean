@@ -95,7 +95,7 @@ theorem hasLM_gaussBase [PerfectField k] {n : ℕ}
   exact (A.trdeg_invariantField : Algebra.trdeg k A.invariantSubfield = A.n) ▸ Nat.cast_le.2 hn
 
 open Classical in
-/-- **The C♭ chart at a torus Gauss point.** Let `k` be perfect of characteristic `p`, let `A` have the chain conditions, and let local monomialization hold in every dimension from `1` to `n ≥ n(A)`. For a valuative point `w` of the link there is a `k`-embedding `σ : K → Ω` isometric for `ŵ = w^T`, and for every finite set `Ψ` of non-zero elements of `K` the datum at `σ` with the set `σ(Ψ)` has a solution of C♭: a monomial chart of a Gauss extension `σ(K)(u)` with monomial denominators over the model, in which every `σ(ψ)` is adapted, with the flows stable and the moved chain flows integral after rescaling by the `u_b`. -/
+/-- **The C♭ chart at a torus Gauss point.** Let `k` be perfect of characteristic `p`, let `A` have the chain conditions, and let local monomialization hold in every dimension from `1` to `n ≥ n(A)`. For a valuative point `w` of the link there is a `k`-embedding `σ : K → Ω` isometric for `ŵ = w^T`, and for every finite set `Ψ` of non-zero elements of `K` the datum at `σ` and the centre of `ŵ` with the set `σ(Ψ)` has a solution of C♭: a monomial chart of a Gauss extension `σ(K)(u)` with monomial denominators over the model, in which every `σ(ψ)` is adapted, with the flows stable and the moved chain flows integral after rescaling by the `u_b`. -/
 theorem exists_isFlatSolution_torusLink {p n : ℕ} [Fact p.Prime] [CharP k p] [PerfectField k]
     [IsAlgClosed κ] (h₀ : Cardinal.aleph0 < Algebra.trdeg k κ)
     (h₁ : Cardinal.mk k < Algebra.trdeg k κ)
@@ -107,15 +107,15 @@ theorem exists_isFlatSolution_torusLink {p n : ℕ} [Fact p.Prime] [CharP k p] [
     ∃ σ : A.X.functionField →ₐ[k] HahnSeries ℝ κ,
       (∀ a, absVal (σ a) = (torusLink w).functionFieldValuation (isValuative_torusLink hw) a) ∧
         ∀ Ψ : Finset A.X.functionField, 0 ∉ Ψ →
-          ∃ S : (A.gaussDatum σ (A.flowsFixBase_of_perfectField p) G (Ψ.image σ)).Solution,
-            S.IsFlatSolution G := by
+          ∃ S : (A.gaussDatum σ (A.flowsFixBase_of_perfectField p) (torusLink w).centre G
+            (Ψ.image σ)).Solution, S.IsFlatSolution G := by
   obtain ⟨σ, hσ⟩ := A.exists_algHom_absVal_eq_functionFieldValuation p h₀.le (torusLink w)
     (isValuative_torusLink hw)
   refine ⟨σ, hσ, fun Ψ hΨ => ?_⟩
   have hc : ∀ i, 0 < absVal (A.gaussCoord σ i) := fun i =>
     pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 ((map_ne_zero σ).2 (A.torusCoord_ne_zero i)))
   refine A.exists_isFlatSolution_gaussDatum σ h₀ h₁ hGiso hG hG1 _ (torusLink w)
-    (isValuative_torusLink hw) hσ (fun l => (hA.integral l).imp fun _ h => h.2)
+    (isValuative_torusLink hw) hσ (fun l => (hA.integral l).imp fun _ h => h.chainAt _)
     (A.hasLM_gaussBase σ hLM hn) hc (A.isGaussTuple_gaussCoord σ hw hσ) fun ψ hψ => ?_
   obtain ⟨f, hf, rfl⟩ := Finset.mem_image.1 hψ
   exact ⟨⟨f, rfl⟩, (map_ne_zero σ).2 fun h => hΨ (h ▸ hf)⟩
