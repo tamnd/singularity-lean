@@ -656,6 +656,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (integral series and their inverses). A family tau of j series in j variables with coefficients of norm at most 1, constant terms 0 and a linear part of determinant of norm 1 has a two sided inverse G for composition, tau o G = X and G o tau = X, with G admissible with radius 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.constantCoeff_eq_zero_of_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (integral coefficients of p-th powers). Over a reduced commutative ring, a power series f has constant term 0 when some power f^n has constant term 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.coeff_smul_pow_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (integral coefficients of p-th powers). Over a field of characteristic p, the coefficient of f^p at the exponent p u is the p-th power of the coefficient of f at u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_coeff_le_of_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (integral coefficients of p-th powers). Over a field of characteristic p with an absolute value w, if the coefficient of f^p at p u has value at most c^p, then the coefficient of f at u has value at most c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.HasIntegralCoeffs.of_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (integral coefficients of p-th powers). Over a field of characteristic p with an absolute value w, a power series f has integral coefficients when f^p has integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_valuation_coeff_subst_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (integral coefficients of p-th powers). For a finite family a of power series with integral coefficients and constant terms 0, every coefficient of the substitution of a into a series f has value at most the value of some coefficient of f. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Polydisc.valuation_pointMonomial_sub_le_mul
       kind: theorem
       status: proved
