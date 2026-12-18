@@ -134772,6 +134772,10 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U7b-1: inputs for the pushed families, Singularity/Charts/Proof/PushConjugate.lean). A point pi of the product chart of C2 that is Q on the ring of C2 in K restricts on the product chart of C1 to a point that is Q on the ring of C1 in K, since that ring lies in the ring of C2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.flow_conj_QK_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U7b-1: inputs for the pushed families, Singularity/Charts/Proof/PushConjugate.lean). Let pi be a centred point of the product chart of C2 that is Q on the ring of C2 in K and fixes a, and J an automorphism of Omega with J after pi equal to the extension of pi after the flow of a family. Then J maps Q(K) into the henselization of Q(K)(a): on the ring of C1 in K, J after Q is a value of the extension of pi, which lies in that henselization, and K is the fraction field of that ring. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isGaussTuple_u_henselization_base
       kind: theorem
       status: proved

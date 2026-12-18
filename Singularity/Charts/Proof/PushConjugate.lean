@@ -28,6 +28,7 @@ and the restriction of a point that is `Q` on `K` is again `Q` on `K`.
   generated.
 * `Charts.Descent.PushView.restrictChartPt_chartPtIncl_eq`: the restriction to the product chart
   of `C₁` of a point that is `Q` on the ring of `C₂` in `K` is `Q` on the ring of `C₁` in `K`.
+* `Charts.Descent.PushView.flow_conj_QK_mem`: `J` maps `Q(K)` into the henselization of `Q(K)(a)`.
 
 ## The proofs
 
@@ -115,6 +116,43 @@ theorem restrictChartPt_chartPtIncl_eq {P : PushView R} {π : ChartPt R.C₂ a}
     (((coe_chartPtIncl K R.C₂ a _).trans (congrArg Subtype.val (Subtype.coe_mk (f : K) _))).trans
       (coe_chartPtIncl K R.C₁ a f).symm)).trans
     ((hK _).trans (congrArg P.QK (Subtype.coe_mk _ _)))
+
+/-- `J` maps `Q(K)` into the henselization of `Q(K)(a)` when `Q̂ ∘ g = J ∘ π` on the chart `C₁`. -/
+theorem flow_conj_QK_mem {P : PushView R} (ha : IsGaussTuple K a fun _ => 1)
+    {π : ChartPt R.C₂ a} (hπ : IsCentredPt (ptTuple R.mono.2.1.toIsRegularLocalChart a) π)
+    (hK : ∀ f : chartSub K R.C₂, π (chartPtIncl K R.C₂ a f) = P.QK (f : K))
+    (ha₂ : ∀ i (x : (Monomialization.productChart R.C₂ a).ring), (x : Ω) = a i → π x = a i)
+    {t : Fin n} {J : Ω ≃ₐ[k] Ω}
+    (hJ : ∀ (y : (Monomialization.productChart R.C₁ a).ring) (f' : chartHenselSubring R.C₂ a),
+      (f' : Ω) = (FF t).flow true y →
+        extendToHensel π f' = J (restrictChartPt π (R.h₂ true).dom.ring_le y)) (f : K) :
+    J (P.QK f) ∈ henselizationField (adjoinTuple P.field a) := by
+  have hC := R.mono.2.1.toIsRegularLocalChart
+  -- The values of `π` lie in `Q(K)(a)`.
+  have hπF : ∀ x, π x ∈ adjoinTuple P.field a := by
+    refine chartPt_mem_of_mem π (fun x hx => ?_) fun i x hx => ?_
+    · have hxR : (x : Ω) ∈ R.C₂.ring := Monomialization.mem_localRing_of_mem hx
+      let c : chartSub K R.C₂ := ⟨⟨(x : Ω), hC.model.2.1 hx⟩, mem_chartSub.2 hxR⟩
+      rw [show π x = π (chartPtIncl K R.C₂ a c) from
+        congrArg π (Subtype.ext (coe_chartPtIncl K R.C₂ a c).symm), hK c]
+      exact le_adjoinTuple P.field a
+        (show P.QK (c : K) ∈ P.field from AlgHom.mem_fieldRange.2 ⟨_, rfl⟩)
+    · rw [ha₂ i x hx]
+      exact mem_adjoinTuple P.field a i
+  -- `J ∘ Q` on the ring of `C₁` in `K` is `Q̂` at flow images, and `K` is a fraction field.
+  have hJK : ∀ c : chartSub K R.C₁, J (P.QK c) ∈ henselizationField (adjoinTuple P.field a) :=
+    fun c => by
+      rw [← restrictChartPt_chartPtIncl_eq hK c, ← hJ (chartPtIncl K R.C₁ a c)
+        ⟨_, flow_mem_chartHenselSubring (FF t) true (R.g_mem t true) (chartPtIncl K R.C₁ a c).2⟩
+        rfl]
+      exact hπ.extendToHensel_mem_henselizationField hC ha (fun i => (ha.absVal_eq i).le) hπF _
+  obtain ⟨b, hb, s, hs, -, hf⟩ := R.mono.1.toIsRegularLocalChart.model.2.2.1 _ f.2
+  have e : f = (⟨b, R.mono.1.toIsRegularLocalChart.model.2.1 hb⟩ : K) /
+      ⟨s, R.mono.1.toIsRegularLocalChart.model.2.1 hs⟩ :=
+    Subtype.ext (by rw [IntermediateField.coe_div]; exact hf)
+  rw [e, map_div₀, map_div₀]
+  exact div_mem (hJK ⟨_, mem_chartSub.2 (Monomialization.mem_localRing_of_mem hb)⟩)
+    (hJK ⟨_, mem_chartSub.2 (Monomialization.mem_localRing_of_mem hs)⟩)
 
 namespace IsPushCoreView
 
