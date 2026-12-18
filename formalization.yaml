@@ -135392,3 +135392,7 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U8c: the pushed letter flow, Singularity/Charts/Proof/PushLetterFlow.lean). On a push with a Gauss of radius 1 over K and trdeg K(a) at most aleph0, there is an isometric automorphism gTheta of Omega that fixes k, u, a and c, and on the ring of C1 in K sends Q to the lift T2 at c/u over Q on C2. The large model gives an isometry j fixing K(a), u and c with s′ to c + s′; the letter move with parameter c/u at the centred point is then close to j after it, so it comes from an embedding of K near j Q, which the large model extends to an isometry Phi fixing u, a and c, and gTheta is Phi after j. Local monomialization of K and of Q(K(u)) are hypotheses, forwarded to the later parts of item C-S4. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.mΘ_comp_isometry_of_centred
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U8d-1: the letter move at an isometric centred point, Singularity/Charts/Proof/PushLetterIsometry.lean). At any centred point psi of the product chart of C2, a parameter s in the disc of radius rho and an isometric k-algebra map j of Omega, the letter move at j after psi with parameter j s is j after the move at psi with parameter s, on the product chart of C1; no push is needed. Axioms: propext, Classical.choice, Quot.sound.'
