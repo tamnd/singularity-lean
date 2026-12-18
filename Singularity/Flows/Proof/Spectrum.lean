@@ -10,6 +10,7 @@ import Singularity.Flows.Proof.Spectrum.Immediate
 import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
 import Singularity.Flows.Proof.Spectrum.PointField
+import Singularity.Flows.Proof.Spectrum.TypeFour
 
 /-!
 # Tensor spectra of valued fields
@@ -22,8 +23,10 @@ intersections and through fibres (`Spectrum/Connected.lean`), the valued field o
 (`Spectrum/PointField.lean`), the spectrum along an isometric map of the left factor, with
 connectedness passing down it under amalgamation of valued fields (`Spectrum/LeftMap.lean`),
 connectedness from finitely generated subfields (`Spectrum/FiniteAdjoin.lean`) and up a purely
-inseparable map (`Spectrum/Inseparable.lean`), and connected spectra of an immediate extension
-algebraic over a simple one, from a hypothesis on intermediate fields (`Spectrum/Immediate.lean`).
+inseparable map (`Spectrum/Inseparable.lean`), connected spectra of an immediate extension
+algebraic over a simple one, from a hypothesis on intermediate fields (`Spectrum/Immediate.lean`),
+and an intermediate field with a dense transcendental element, from the theorem of Temkin on
+fields of type four (`Spectrum/TypeFour.lean`).
 
 ## Source
 

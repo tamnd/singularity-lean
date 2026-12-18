@@ -131004,6 +131004,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields and the intermediate field hypothesis, an immediate extension of a complete algebraically closed field, algebraic over C (a), has connected tensor spectra. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.mem_range_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), an element algebraic over an algebraically closed field lies in its image. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_dense_transcendental
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), from the theorem of Temkin on fields of type four, the completion of S has an intermediate field over C holding T and s in which C (a) is dense for an element a transcendental over C. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.Rescaled.scaled
       kind: definition
       status: proved
