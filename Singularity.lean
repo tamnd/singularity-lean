@@ -473,6 +473,7 @@ import Singularity.Algebra.DerivationIdealPow
 import Singularity.Algebra.DerivationCompletion
 import Singularity.Algebra.DerivationLocalPow
 import Singularity.Algebra.DerivationSeparable
+import Singularity.Algebra.SeparableOfDerivation
 import Singularity.Algebra.TwistedDerivation
 import Singularity.Algebra.DerivationGradings
 import Singularity.Algebra.DerivationPowChar
