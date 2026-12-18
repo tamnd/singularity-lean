@@ -864,6 +864,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (Newton approximation). If F satisfies the Newton bounds with constants M and c, and G is a family of restricted series with coefficients of norm at most M that differ from those of F by at most eps >= 0, with eps M^j < c, then G satisfies the Newton bounds with the same constants. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.map_coe_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (smooth common zeros). Mapping the coefficients of a multivariate polynomial along a ring homomorphism commutes with viewing it as a power series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.valuesAt_map_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (smooth common zeros). For a family g of polynomials over E and an E-algebra P, the values at a point a of P^j of the family g read over P are the evaluations aeval a of the polynomials g_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.jacobianAt_map_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (smooth common zeros). Under the same hypotheses the Jacobian matrix of the family g read over P at a is the matrix of the evaluations aeval a of the polynomial partial derivatives of the g_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.NewtonBounds.comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (smooth common zeros). For a norm preserving ring homomorphism phi of complete ultrametric normed fields, if the family F mapped along phi satisfies the Newton bounds with constants M and c, then F satisfies them too. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.exists_pos_mul_le_quarter
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (smooth common zeros). For real numbers L >= 0 and M >= 0 there is eps with 0 < eps <= 1, L eps <= 1/4 and M L^2 eps <= 1/4. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.exists_zero_mem_of_finiteDimensional
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (smooth common zeros). Let P be a complete ultrametric normed algebra over a complete ultrametric normed field E whose norm takes a value other than 0 and 1, and K an intermediate field of finite degree over E. If a family f over E satisfies the Newton bounds over P and a starting point a with coordinates in K meets the hypotheses of Newton iteration, then the common zero found near a has coordinates in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.finite_and_isSeparable_of_le_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (smooth common zeros). Let P be a complete ultrametric normed algebra over a complete ultrametric normed field E and f a family of j restricted series over E in j variables whose Jacobian determinant read over P has norm at least c > 0 on the closed unit polydisc of P. Then the common zeros of f in that polydisc form a finite set, and every coordinate of such a zero is separable over E. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.NormField.exists_norm_eval_eq_one
       kind: theorem
       status: proved
