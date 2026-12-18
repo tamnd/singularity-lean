@@ -169,7 +169,7 @@ theorem exists_flow_coeff_mem_taylorCoeffIdealLE (hE : E.ChainConditions)
     {H : E.X.IdealSheafData} (hH : E.IsStable H)
     (hHc : ∀ z (f : E.X.presheaf.stalk z), IsIntegralOverIdeal (stalkIdeal H z) f →
       f ∈ stalkIdeal H z)
-    (i : Fin E.chainLength) {z : E.X} {g : E.X.presheaf.stalk z}
+    (i : Fin E.chainLength) {z : E.X} (hz : z ∈ E.Dom i) {g : E.X.presheaf.stalk z}
     (hg : stalkIdeal E.boundary z = Ideal.span {g}) (n : ℕ) {f : E.X.presheaf.stalk z}
     (hf : f ∈ taylorCoeffIdealLE (ballAt (hint z)) (stalkIdeal H z) n) (m : ℕ) :
     ∃ y ∈ taylorCoeffIdealLE (ballAt (hint z)) (stalkIdeal H z) n,
@@ -189,7 +189,7 @@ theorem exists_flow_coeff_mem_taylorCoeffIdealLE (hE : E.ChainConditions)
     rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, hc, mul_zero, pow_zero, one_mul,
       PowerSeries.coeff_zero_eq_constantCoeff_apply, E.constantCoeff_flow]
   obtain ⟨Θ, hΘ⟩ := exists_map_eq_flow hι ΘK fun f m => by
-    obtain ⟨y, hy⟩ := hN.2 z g hg f m
+    obtain ⟨y, hy⟩ := hN.2 z (mem_dom_iff.1 hz) g hg f m
     exact ⟨y, by rw [hy, hc, hl]⟩
   have hΘc : ∀ f m, algebraMap _ E.X.functionField (PowerSeries.coeff m (Θ f)) =
       PowerSeries.coeff m (ΘK (algebraMap _ _ f)) := fun f m => by
@@ -199,9 +199,11 @@ theorem exists_flow_coeff_mem_taylorCoeffIdealLE (hE : E.ChainConditions)
   choose y hy using fun j => RingHom.mem_range.1 (hreg j z)
   have hU : ∀ j, b j = true → ∃ U, PowerSeries.constantCoeff U = 1 ∧
       Θ (y j) = PowerSeries.C (y j) * U := fun j hj => by
+    have hS := hE.coeffsIn_span_scaledFlow hg i
+    rw [chainAt_apply_of_inDom (mem_dom_iff.1 hz)] at hS
     have h := coeffsIn_span_of_forall_mem_radical ΘK hΘK0
       (fun f m => ⟨_, Submodule.mem_top, hΘc f m⟩) (ne_zero_of_stalkIdeal_boundary_eq hg)
-      (hE.coeffsIn_span_scaledFlow hg i) (G := {y j})
+      hS (G := {y j})
       (fun μ hμ => by
         rw [Set.mem_singleton_iff.1 hμ]
         exact (hlog j hj z (y j) (hy j)).mem_radical hg) (Ideal.mem_span_singleton_self _)
@@ -273,7 +275,7 @@ theorem isStable_ballCoeffSheaf [IsNoetherian E.X] (hE : E.ChainConditions)
   refine (E.isStable_iff_isIntegralOverIdeal _).2 ⟨fun z => isGradedBy_ideal_of_coeffsIn
     (fun i => (torusAxis i).comp τ) (fun i => hτ.axis i) (fun i z F hF => ?_) (E.stableOpen z)
     (E.mem_stableOpen z) (E.graded z), fun z hz => hH.2.1 (Scheme.IdealSheafData.support_antitone
-    ?_ hz), fun i z _ g hg f hf m _ a b' c _ habc => ?_⟩
+    ?_ hz), fun i z _ hz g hg f hf m _ a b' c _ habc => ?_⟩
   · rw [stalkIdeal_ballCoeffSheaf] at hF ⊢
     exact coeffsIn_axis_taylorCoeffIdealLE hint hτ hreg hhom hH.1 i z n hF
   · exact (ballCoeffSheaf_zero hint H fun j f => constantCoeff_pBasisBall hx _ _ _ f).symm.trans_le
@@ -281,7 +283,7 @@ theorem isStable_ballCoeffSheaf [IsNoetherian E.X] (hE : E.ChainConditions)
   · obtain ⟨N, hN⟩ := hE.integral i
     rw [stalkIdeal_ballCoeffSheaf] at hf ⊢
     obtain ⟨y₀, hy₀, e⟩ :=
-      exists_flow_coeff_mem_taylorCoeffIdealLE hint hE hreg hlog hH hHc i hg n hf m
+      exists_flow_coeff_mem_taylorCoeffIdealLE hint hE hreg hlog hH hHc i hz hg n hf m
     rw [level_eq_of_isIntegralFlow hN] at e
     have hle : N * m * b' + c ≤ a := by
       rw [hN.1, Real.log_exp] at habc

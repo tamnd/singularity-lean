@@ -383,13 +383,28 @@ theorem Restricts.isInvariant (hq : C'.Restricts C q) {J : C.frame.X.IdealSheafD
   exact AddSubgroup.mem_iSup_of_mem _ ⟨⟨φ r', Ideal.subset_span ⟨r', hr', rfl⟩, hs r'⟩,
     hq.map_mem_weight hκ _ _ hw⟩
 
+/-- Step 3 of the proof of Proposition 11.3.2(2), read on the flow domains: each flow of `A_T` is a flow of `A_S` with the same radius, read at `z` exactly where that flow is read at `q z`, or the identity on the image of `K_S`, and then `T` has a variable outside `S`. -/
+theorem Restricts.inDom (hq : C'.Restricts C q)
+    (hκ : ∀ z : C'.frame.X,
+      κ.comp (algebraMap (C.frame.X.presheaf.stalk (q z)) C.frame.X.functionField) =
+        (algebraMap (C'.frame.X.presheaf.stalk z) C'.frame.X.functionField).comp
+          (q.stalkMap z).hom)
+    (j : Fin C'.frame.chainLength) :
+    (∃ j', C.frame.radius j' = C'.frame.radius j ∧
+      (∀ x, C'.frame.flow j (κ x) = PowerSeries.map κ (C.frame.flow j' x)) ∧
+      ∀ z, InDom C'.frame.flowDomain j z ↔ InDom C.frame.flowDomain j' (q z)) ∨
+    (∃ v : T, (v : Patching.Var) ∉ S) ∧
+      ∀ x, C'.frame.flow j (κ x) = PowerSeries.C (κ x) :=
+  (hq.flow_cases hκ j).imp (fun ⟨j', hr, hj'⟩ => ⟨j', hr, hj', fun _ => Iff.rfl⟩) id
+
 /-- Proposition 11.3.2(2): if `J` is stable on `A_S`, then `J 𝒪_{X_T}` is stable on `A_T`. The ideal sheaf `J'` on `X_T` is any ideal sheaf with the stalks of `J 𝒪_{X_T}`. The bound is checked on the generators `f^* g` of `J'` at the centre of `u` and extended to `J'` by (C2) for `A_T`: `θ_m(r g) = ∑_{a + b = m} θ_a(r) θ_b(g)` with `|θ_a(r)|_u Λ^a ≤ 1`. On a generator, a flow of `A_T` is a flow of `A_S` with the same radius, and the bound is the bound of `J` at `p_{ST}(u)`, since `|J 𝒪_{X_T}|_u = |J|_{p_{ST}(u)}`; or it is the identity, and the bound is `|f^* g|_u ≤ |J 𝒪_{X_T}|_u`. -/
 theorem Restricts.isStable (hq : C'.Restricts C q)
     {J : C.frame.X.IdealSheafData} {J' : C'.frame.X.IdealSheafData}
     (hJ' : ∀ z, stalkIdeal J' z = pullbackIdealAt q J z) (hJ : C.frame.IsStable J) :
     C'.frame.IsStable J' := by
   obtain ⟨-, -, -, κ, hκ⟩ := id hq
-  refine ⟨hq.isInvariant hJ' hJ.1, hq.support_subset hJ' hJ.2.1, fun j u f hf m _ => ?_⟩
+  refine ⟨hq.isInvariant hJ' hJ.1, hq.support_subset hJ' hJ.2.1,
+    OnDomain.of_mem fun j u hu f hf m _ => ?_⟩
   have hc : ∀ m : ℕ, 0 ≤ u.idealNorm J' / C'.frame.radius j ^ m := fun m =>
     div_nonneg (u.idealNorm_nonneg _) (pow_nonneg (C'.frame.radius_pos j).le _)
   rw [hJ', pullbackIdealAt, Ideal.map] at hf
@@ -401,9 +416,10 @@ theorem Restricts.isStable (hq : C'.Restricts C q)
     have hg' : algebraMap _ C'.frame.X.functionField ((q.stalkMap u.centre).hom g) =
         κ (algebraMap _ _ g) := (DFunLike.congr_fun (hκ u.centre) g).symm
     rw [hg']
-    rcases hq.flow_cases hκ j with ⟨j', hr, hj'⟩ | ⟨-, hj⟩
+    rcases hq.inDom hκ j with ⟨j', hr, hj', hdom⟩ | ⟨-, hj⟩
     · rw [hj', PowerSeries.coeff_map, idealNorm_restrictLink hq u hJ', ← hr]
-      exact BethPoint.NormLE.comap (hκ u.centre) (hJ.normLE_coeff j' (restrictLink hq u) hg m)
+      exact BethPoint.NormLE.comap (hκ u.centre)
+        (hJ.normLE_coeff j' (restrictLink hq u) ((hdom _).1 hu) hg m)
     · rw [hj, PowerSeries.coeff_C]
       split_ifs with hm
       · rw [hm, pow_zero, div_one, ← hg']
@@ -413,10 +429,16 @@ theorem Restricts.isStable (hq : C'.Restricts C q)
   · intro a x _ hx m
     rw [smul_eq_mul, map_mul, map_mul, PowerSeries.coeff_mul]
     refine BethPoint.NormLE.sum (hc m) fun p hp => ?_
-    convert (C'.frame.isStable_top.normLE_coeff j u (f := a) (by rw [stalkIdeal_top]; trivial)
+    convert (C'.frame.isStable_top.normLE_coeff j u hu (f := a) (by rw [stalkIdeal_top]; trivial)
       p.1).mul (hx p.2) using 1
     rw [BethPoint.idealNorm_top, ← Finset.mem_antidiagonal.1 hp, pow_add]
     ring
+
+/-- The cube frame reads the translation along each variable of `S` at every point. -/
+theorem inDom_translation (C : A.CubeFrame S) (v : S) (z : C.frame.X) :
+    InDom C.frame.flowDomain
+      (Fin.cast C.chainLength_eq.symm (Fin.natAdd A.chainLength (C.order v))) z :=
+  trivial
 
 end CubeFrame
 
