@@ -70,12 +70,6 @@ theorem exists_sub_map_lt (f : N →ₐ[C] N₂)
     ∃ t : N ⊗[C] N', y₁ (z - Algebra.TensorProduct.map f (AlgHom.id C N') t) < ε ∧
       y₂ (z - Algebra.TensorProduct.map f (AlgHom.id C N') t) < ε := by
   induction z using TensorProduct.inductionOn with
-  | zero =>
-    refine ⟨0, ?_, ?_⟩
-    · rw [map_zero, sub_zero, map_zero_of_mem h₁]
-      exact hε
-    · rw [map_zero, sub_zero, map_zero_of_mem h₂]
-      exact hε
   | tmul l b =>
     have hk : ∃ k : N, w₂ (l - f k) * w' b < ε := by
       rcases eq_or_ne (w' b) 0 with hb0 | hb0
@@ -122,7 +116,7 @@ theorem eq_of_comp_map_eq_of_dense (f : N →ₐ[C] N₂)
         x₂ (Algebra.TensorProduct.map f (AlgHom.id C N') t)) → ∀ z, x₁ z ≤ x₂ z := by
     intro x₁ x₂ g₁ g₂ hx z
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     obtain ⟨t, ht₁, ht₂⟩ := exists_sub_map_lt f hd g₁ g₂ z (zero_le.trans_lt hlt)
     have he : x₁ (Algebra.TensorProduct.map f (AlgHom.id C N') t) = x₁ z := by
       have hv := (toValuation g₁).map_eq_of_sub_lt
