@@ -8889,6 +8889,38 @@ status:
       kind: theorem
       status: proved
       note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The coefficients of f(X_i^p) vanish at the exponents whose entry at i is prime to p.'
+    - name: Singularity.Polydisc.exists_stretchExp_add_single_mod
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Every exponent L is a stretched exponent plus L_i mod p at i.'
+    - name: Singularity.Polydisc.coeff_stretchExp_add_single_sum
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The coefficient of the sum of G_a(X_i^p) X_i^a over a < p at a stretched exponent K plus a0 at i is the coefficient of G_a0 at K.'
+    - name: Singularity.Polydisc.subst_powVarSubst_comp
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Substituting c and then X_i to X_i^p is substituting c(X_i^p).'
+    - name: Singularity.Polydisc.subst_subst_eq_self_of_subst_eq_X
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If c(d) = X, then substituting d and then c is the identity.'
+    - name: Singularity.Polydisc.constantCoeff_subst_powVarSubst
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. g(X_i^p) has no constant term when g has none.'
+    - name: Singularity.Polydisc.hasIntegralCoeffs_subst_powVarSubst
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. g(X_i^p) has integral coefficients when g does.'
+    - name: Singularity.Polydisc.exists_sum_subst_powVarSubst_mul_X_pow
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For integral c, d without constant terms with c(d) = X, every bounded series is the sum over a < p of A_a(c(X_i^p)) X_i^a with bounded A_a.'
+    - name: Singularity.Polydisc.exists_valuation_coeff_le_subst_powVarSubst
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For integral c, d without constant terms with d(c) = X, every coefficient of a series g is at most some coefficient of g(c(X_i^p)).'
     - name: Singularity.LineFlows.pthRootSeries
       kind: definition
       status: proved
