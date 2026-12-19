@@ -40,6 +40,7 @@ Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTI
 -/
 
 open MvPowerSeries NNReal
+open scoped Matrix
 
 namespace Singularity.Polydisc
 
