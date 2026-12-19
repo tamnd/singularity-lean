@@ -8805,6 +8805,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The linear coefficients of a substitution by series without constant terms are given by the chain rule: the matrix of linear parts multiplies.'
+    - name: Singularity.Polydisc.isDerivationAlong_coeff_single
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The coefficient at X_l of a ring map to power series is a derivation along its constant term.'
+    - name: Singularity.Polydisc.coeff_single_map_pow_char
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. In characteristic p the degree one coefficients of the image of a p-th power vanish.'
+    - name: Singularity.Polydisc.det_linearPart_update_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Replacing one member of a separating family by a p-th root z of an element with nonzero gradient coordinate keeps the linear part invertible, when the chart pulled back along c has z with nonzero coefficient at the only kernel direction of the linear part of c.'
     - name: Singularity.Polydisc.powVarSubst
       kind: definition
       status: proved
