@@ -86,12 +86,14 @@ theorem IsTorusExpansion.coeff_mem_awayOfField (hτ : A.IsTorusExpansion τ) {y 
   -- `τ(a⁻¹)` is the inverse `a⁻¹ V⁻¹` of `τ(a) = a V`
   have hinv : τ (algebraMap _ A.X.functionField a)⁻¹ =
       MvPowerSeries.C (algebraMap _ A.X.functionField a)⁻¹ *
-        MvPowerSeries.map (algebraMap _ A.X.functionField) ↑hV.unit⁻¹ := by
+        MvPowerSeries.map (algebraMap _ A.X.functionField)
+          (↑hV.unit⁻¹ : MvPowerSeries (Fin A.rank) (A.X.presheaf.stalk y)) := by
     have h1 : τ (algebraMap _ A.X.functionField a)⁻¹ * τ (algebraMap _ A.X.functionField a) = 1 := by
       rw [← map_mul, inv_mul_cancel₀ hK, map_one]
     have h2 : τ (algebraMap _ A.X.functionField a) *
         (MvPowerSeries.C (algebraMap _ A.X.functionField a)⁻¹ *
-          MvPowerSeries.map (algebraMap _ A.X.functionField) ↑hV.unit⁻¹) = 1 := by
+          MvPowerSeries.map (algebraMap _ A.X.functionField)
+            (↑hV.unit⁻¹ : MvPowerSeries (Fin A.rank) (A.X.presheaf.stalk y))) = 1 := by
       rw [hτa, mul_mul_mul_comm, ← map_mul, mul_inv_cancel₀ hK, ← map_mul, IsUnit.mul_val_inv, map_one,
         map_one, one_mul]
     exact left_inv_eq_right_inv h1 h2
