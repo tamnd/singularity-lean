@@ -8900,7 +8900,7 @@ status:
     - name: Singularity.Polydisc.eq_zero_of_mulVec_linearPart_subst_powVarSubst
       kind: theorem
       status: proved
-      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For c without constant terms and with invertible linear part, and p >= 2, a vector killed by the linear part of c after X_i -> X_i^p vanishes away from i.'
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For c with invertible linear part and p >= 2, a vector killed by the linear part of c after X_i -> X_i^p vanishes away from i.'
     - name: Singularity.Model.IsContractiveFibre.map_of_pow_eq
       kind: theorem
       status: proved

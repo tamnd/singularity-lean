@@ -18,7 +18,7 @@ when a fibre is carried from a field `M` to a field `M'` generated over the imag
 
 First, every element of `M'` has its `p`-th power in the image of `M`. Second, for `p ≥ 2` the
 substitution `X_i ↦ X_i^p` has no linear term in the variable `i` and the identity linear part in
-the other variables. So if `c` has no constant terms and an invertible linear part, a vector
+the other variables. So if `c` has an invertible linear part, a vector
 killed by the linear part of `c` after `X_i ↦ X_i^p` vanishes away from `i`. Third, a contractive
 fibre `Ψ` over `B` for `η ∘ ι` and an integral substitution `c` without constant terms give a
 contractive fibre `Ψ'` over the image of `B` for `η`, as soon as `Ψ'(ι h) = c^*(Ψ h)` for every
@@ -105,10 +105,10 @@ theorem coeff_single_powVarSubst (hp : 2 ≤ p) (j m : σ) :
 
 variable {P : Type*} [Field P] [Fintype σ]
 
-/-- Let `c` have no constant terms and an invertible linear part, and let `p ≥ 2`. A vector `u`
-killed by the linear part of `c` after `X_i ↦ X_i^p` has `u_l = 0` for every `l ≠ i`. -/
+/-- Let `c` have an invertible linear part, and let `p ≥ 2`. A vector `u` killed by the linear
+part of `c` after `X_i ↦ X_i^p` has `u_l = 0` for every `l ≠ i`. -/
 theorem eq_zero_of_mulVec_linearPart_subst_powVarSubst (hp : 2 ≤ p)
-    {c : σ → MvPowerSeries σ P} (hc0 : ∀ m, constantCoeff (c m) = 0)
+    {c : σ → MvPowerSeries σ P}
     (hdet : (Matrix.of fun a b => coeff (Finsupp.single b 1) (c a)).det ≠ 0) {u : σ → P}
     (hu : (Matrix.of fun a b =>
       coeff (Finsupp.single b 1) (subst (powVarSubst p i) (c a))) *ᵥ u = 0)
@@ -167,7 +167,7 @@ theorem IsContractiveFibre.map_of_pow_eq {ι : M →ₐ[k] M'} {B : Intermediate
     refine valuation_coeff_le_of_pow_le (p := p) ?_
     rw [← map_pow w, ← map_pow η, ← map_pow Ψ', hh, hΨ']
     exact LineFlows.coeff_subst_le w hc0 hc (hΨ.valuation_coeff_le h) _
-  · obtain ⟨b, hb, rfl⟩ := IntermediateField.mem_map.1 hx
+  · obtain ⟨b, hb, rfl⟩ := (IntermediateField.mem_map _).1 hx
     rw [hΨ', hΨ.eq_C b hb, subst_C, AlgHom.comp_apply]
 
 end Model
