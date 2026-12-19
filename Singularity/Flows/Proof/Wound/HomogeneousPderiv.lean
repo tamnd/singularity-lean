@@ -105,7 +105,7 @@ theorem valuation_coeff_pderiv_le_of_comp_eq_map {p : ℕ} [Fact p.Prime] [CharP
     rw [hcmp, coeff_map] at h
     exact h.symm
   have hinv : ∀ b, w (T⁻¹ b l) ≤ 1 := fun b => by
-    have h := valuation_inv_apply_le (fun m b => hτ.1 m _) hdet b l
+    have h : w (T⁻¹ b l) * w T.det ≤ 1 := valuation_inv_apply_le (fun m b => hτ.1 m _) hdet b l
     rw [hτ.2.2, mul_one] at h
     exact h
   have hT1 : v ᵥ* T ᵥ* T⁻¹ = v := by
