@@ -101135,6 +101135,90 @@ status:
       kind: theorem
       status: proved
       note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For iota : M -> M'' and z^p = iota(f) with z outside the field range of iota, and that range and z generating M'' over k, a k-algebra map phi out of M extends along iota with z sent to G whenever G^p = phi(f).'
+    - name: Singularity.IsDerivationAlong
+      kind: structure
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A map d from a field M to a field P is a derivation along a ring map phi on a subfield N if it is additive on N and d(xy) = phi(x) d(y) + phi(y) d(x) for x, y in N.'
+    - name: Singularity.IsDerivationAlong.mono
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A derivation along phi on N is one on every smaller subfield.'
+    - name: Singularity.IsDerivationAlong.map_zero
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A derivation along phi on a subfield kills 0.'
+    - name: Singularity.IsDerivationAlong.map_one
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A derivation along phi on a subfield kills 1.'
+    - name: Singularity.IsDerivationAlong.map_neg
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A derivation along phi on N commutes with negation on N.'
+    - name: Singularity.IsDerivationAlong.map_sub
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A derivation along phi on N commutes with subtraction on N.'
+    - name: Singularity.IsDerivationAlong.map_sum
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A derivation along phi on N commutes with finite sums of elements of N.'
+    - name: Singularity.IsDerivationAlong.map_pow
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The power rule d(x^(n+1)) = (n+1) phi(x)^n d(x) for x in N.'
+    - name: Singularity.IsDerivationAlong.map_inv
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For nonzero x in N, d(1/x) = -d(x) / phi(x)^2.'
+    - name: Singularity.IsDerivationAlong.kernel
+      kind: definition
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The elements of N killed by a derivation along phi on N, as a subfield.'
+    - name: Singularity.IsDerivationAlong.mem_kernel
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. An element lies in the kernel of d exactly when it lies in N and d kills it.'
+    - name: Singularity.IsDerivationAlong.eq_zero_of_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A derivation along phi on N that kills a subset of N kills the subfield it generates.'
+    - name: Singularity.IsDerivationAlong.map_eval
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For x in N and a polynomial q with coefficients in N killed by d, d(q(x)) = phi(q''(x)) d(x).'
+    - name: Singularity.IsDerivationAlong.sub_sum_mul
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If e and the delta_i are derivations along phi on N, so is x -> e(x) - sum_i c_i delta_i(x).'
+    - name: Singularity.IsDerivationAlong.eq_zero_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A derivation along phi on N vanishes at an element x of N that is separable over a field F whose image lies in the kernel of d.'
+    - name: Singularity.IsDerivationAlong.eq_zero_of_isSeparable_adjoin
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A derivation along phi on N that kills an intermediate field B and a family y inside N kills N when M is separable over B(y).'
+    - name: Singularity.derivMatrix
+      kind: definition
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The matrix (delta_l(y_b)) of m maps delta_l : M -> P at m elements y_b of M.'
+    - name: Singularity.gradientCoords
+      kind: definition
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The coordinates c of the vector (delta_l(f))_l in the basis of the vectors (delta_l(y_b))_l, through the inverse transpose of derivMatrix.'
+    - name: Singularity.sum_gradientCoords_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If derivMatrix y delta is invertible, then delta_l(f) = sum_b c_b delta_l(y_b) for every l, where c are the gradient coordinates of f.'
+    - name: Singularity.gradientCoords_self
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If derivMatrix y delta is invertible, the gradient coordinates of y_a are the a-th unit vector.'
+    - name: Singularity.IsDerivationAlong.eq_sum_gradientCoords_mul
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The chain rule: if the delta_l are derivations along phi on M that kill B, with invertible derivMatrix, and M is separable over B(y), then every derivation e along phi on a subfield containing B and y that kills B satisfies e(f) = sum_b c_b e(y_b).'
     - name: Singularity.valuation_artinSchreier_root
       kind: theorem
       status: proved
