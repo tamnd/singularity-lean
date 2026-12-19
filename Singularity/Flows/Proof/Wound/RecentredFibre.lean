@@ -92,8 +92,6 @@ theorem IsUniversalFibre.mapAlgHom {m : ℕ} {η : K →ₐ[k] P} {y : Fin m →
     refine ⟨τ, hτ, fun h => ?_⟩
     rw [hτΨ h]
     congr 1
-    ext u
-    simp [coeff_map]
 
 end BaseChange
 
@@ -116,8 +114,6 @@ theorem IsUniversalFibre.exists_subst (hΨ : IsUniversalFibre w B η y Ψ)
   have hτΨ' : ∀ h, Ψ' h = subst τ (Ψ h) := fun h => by
     rw [hτΨ h]
     congr 1
-    ext u
-    simp [coeff_map]
   refine ⟨τ, hτ, hτΨ', ?_⟩
   simp_rw [hτΨ']
   exact det_coeff_single_subst (fun l => (hτ l).1) fun a => Ψ (y a)
@@ -240,8 +236,8 @@ theorem IsContractiveFibre.exists_algEquiv {p : ℕ} [Fact p.Prime] [CharP P p]
   have key : ∀ x, x ≠ 0 → w (valueFibre hsc ha hΨ x - ι x) < w (ι x) := fun x hx => by
     have hpos : 0 < w (ι x) :=
       pos_iff_ne_zero.2 ((Valuation.ne_zero_iff w).2 ((map_ne_zero ι).2 hx))
-    have hv := (hasValueAt_valueAt hsc (hΨ.valuation_coeff_le x) ha).
-      valuation_sub_constantCoeff_le (hΨ.valuation_coeff_le x) hr.le har
+    have hv := HasValueAt.valuation_sub_constantCoeff_le (hΨ.valuation_coeff_le x) hr.le har
+      (hasValueAt_valueAt hsc (hΨ.valuation_coeff_le x) ha)
     rw [hΨ.constantCoeff_eq] at hv
     rw [valueFibre_apply]
     exact hv.trans_lt (mul_lt_of_lt_one_right hpos hr)
