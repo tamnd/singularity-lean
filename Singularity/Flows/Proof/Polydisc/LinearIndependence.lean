@@ -2,8 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Mathlib.RingTheory.AlgebraicIndependent.Defs
-import Singularity.Invariant.LogJacobianCompletion
+import Singularity.Flows.Proof.Model.LinearInverse
 
 /-!
 # Algebraic independence from an invertible linear part
@@ -25,7 +24,8 @@ constant series `ρ(b)`. A relation `q(t) = 0` over `E` gives `R(Φ(t)) = 0` for
 obtained by applying `ρ` to the coefficients of `q`. Write `Φ(t_a) = z_a + v_a` with `z_a ∈ P`
 and `v_a` without constant term. The polynomial `S(Y) = R(Y + z)` then satisfies `S(v) = 0`, and
 `v` has the same linear part as `Φ(t)`. A substitution without constant terms and with invertible
-linear part is injective (`Singularity.eq_zero_of_subst_eq_zero`), so `S = 0`. Shifting back,
+linear part has an inverse substitution (`Singularity.Model.exists_subst_inverse_of_mul_eq_one`),
+so it is injective and `S = 0`. Shifting back,
 `R(Y) = S(Y - z) = 0`, and `q = 0` since `ρ` is injective.
 
 ## Source
@@ -53,10 +53,20 @@ theorem algebraicIndependent_of_det_ne_zero {E : IntermediateField k L}
   let z : Fin n → P := fun a => constantCoeff (Φ (t a))
   let v : Fin n → MvPowerSeries (Fin n) P := fun a => Φ (t a) - C (z a)
   have hv0 : ∀ a, constantCoeff (v a) = 0 := fun a => by simp [v, z]
-  have hvdet : (seriesLinearPart v).det ≠ 0 := by
+  have hvdet : (Matrix.of fun a b : Fin n => coeff (Finsupp.single b 1) (v a)).det ≠ 0 := by
     refine ne_of_eq_of_ne (congrArg Matrix.det ?_) hdet
     ext a b
-    simp [seriesLinearPart, v, coeff_C]
+    simp [v, coeff_C]
+  -- The substitution of `v` has an inverse substitution `G`, so it is injective.
+  obtain ⟨G, hG0, -, hGv⟩ := Model.exists_subst_inverse_of_mul_eq_one v
+    (Matrix.of fun a b : Fin n => coeff (Finsupp.single b 1) (v a)) _ hv0 (fun _ _ => rfl)
+    (Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.2 hvdet))
+  have hinj : ∀ F : MvPowerSeries (Fin n) P, subst v F = 0 → F = 0 := fun F hF => calc
+    F = subst (fun a => subst G (v a)) F := by
+      rw [show (fun a => subst G (v a)) = X from funext hGv, subst_self, id_eq]
+    _ = subst G (subst v F) := (subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hv0)
+      (hasSubst_of_constantCoeff_zero hG0) F).symm
+    _ = 0 := by rw [hF, ← coe_substAlgHom (hasSubst_of_constantCoeff_zero hG0), map_zero]
   -- `Φ` on `E` is `ρ` followed by the constant series.
   have hcomp : Φ.comp (algebraMap E L) = (algebraMap P (MvPowerSeries (Fin n) P)).comp ρ :=
     RingHom.ext fun b => by
@@ -83,7 +93,7 @@ theorem algebraicIndependent_of_det_ne_zero {E : IntermediateField k L}
       subst v ((up (q.map ρ) : MvPolynomial (Fin n) P) : MvPowerSeries (Fin n) P) = 0 := by
     rw [subst_coe, ← AlgHom.comp_apply, hup, hR]
   have hzero : up (q.map ρ) = 0 :=
-    MvPolynomial.coe_eq_zero_iff.1 (eq_zero_of_subst_eq_zero hv0 hvdet hsubst)
+    MvPolynomial.coe_eq_zero_iff.1 (hinj _ hsubst)
   have hmap : q.map ρ = 0 := calc
     q.map ρ = (down.comp up) (q.map ρ) := by rw [hdown]; rfl
     _ = 0 := by rw [AlgHom.comp_apply, hzero, map_zero]
