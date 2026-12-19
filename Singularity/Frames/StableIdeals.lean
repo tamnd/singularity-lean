@@ -302,7 +302,7 @@ theorem chainAt_bounded (i : Fin A.chainLength) (w : A.Link) (g : A.X.presheaf.s
   by_cases h : InDom A.flowDomain i w.centre
   · rw [chainAt_apply_of_inDom h]
     exact A.flow_bounded i w h g m
-  · rw [chainAt_apply_of_not_inDom h, coeff_C, if_neg hm.ne']
+  · rw [chainAt_apply_of_not_inDom h, coeff_C, ite_eq_right hm.ne']
     exact BethPoint.normLE_zero (div_nonneg zero_le_one (pow_nonneg (A.radius_pos i).le _))
 
 /-- The bound of a stable ideal along `chainAt w.centre` at every point `w` of the link, `m ≥ 1`. -/
@@ -313,7 +313,7 @@ theorem IsStable.chainAt_bound {J : A.X.IdealSheafData} (hJ : A.IsStable J)
   by_cases h : InDom A.flowDomain i w.centre
   · rw [chainAt_apply_of_inDom h]
     exact hJ.bound h hf hm
-  · rw [chainAt_apply_of_not_inDom h, coeff_C, if_neg hm.ne']
+  · rw [chainAt_apply_of_not_inDom h, coeff_C, ite_eq_right hm.ne']
     exact BethPoint.normLE_zero (div_nonneg (w.idealNorm_nonneg _) (pow_nonneg (A.radius_pos i).le _))
 
 /-- Condition (C3) along `chainAt w.centre` at every point `w` of the link, in every degree `m ≥ 1`. -/
