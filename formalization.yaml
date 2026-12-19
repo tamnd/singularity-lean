@@ -8949,6 +8949,14 @@ status:
       kind: theorem
       status: proved
       note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If the coefficients of f have norm at most B, the coefficients of its p-th root series have norm at most max 1 B.'
+    - name: Singularity.Polydisc.det_linearCoeffMatrix_update_X
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Replacing X_i by a series R in the coordinates gives a family whose linear part has determinant the linear coefficient of R at X_i.'
+    - name: Singularity.LineFlows.exists_subst_eq_C_mul_X_add_pow
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The p-th power normal form: under the hypotheses of the p-th root chart, an integral coordinate change c with an integral inverse and a linear part of determinant 1 gives f(c) = a X_i + G^p with G bounded by max 1 B.'
     - name: Singularity.LineFlows.IsLineFlow
       kind: structure
       status: proved
