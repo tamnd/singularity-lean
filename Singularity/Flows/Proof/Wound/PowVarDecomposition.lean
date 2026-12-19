@@ -147,7 +147,7 @@ theorem exists_sum_subst_powVarSubst_mul_X_pow (hp : p ≠ 0) (i : σ)
   simp_rw [subst_powVarSubst_comp hp hc0, subst_subst_eq_self_of_subst_eq_X hc0 hd0 hcd]
   ext L
   obtain ⟨K, hK⟩ := exists_stretchExp_add_single_mod (p := p) (i := i) L
-  have key := coeff_stretchExp_add_single_sum hp B K
+  have key := coeff_stretchExp_add_single_sum (i := i) hp B K
     ⟨L i % p, Nat.mod_lt _ (Nat.pos_of_ne_zero hp)⟩
   rw [hBc, Fin.val_mk, hK] at key
   exact key.symm
