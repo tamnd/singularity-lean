@@ -15,6 +15,7 @@ import Singularity.Flows.Proof.Polydisc.IntegralPow
 import Singularity.Flows.Proof.Polydisc.IntegralSeries
 import Singularity.Flows.Proof.Polydisc.Inverse
 import Singularity.Flows.Proof.Polydisc.LineInverse
+import Singularity.Flows.Proof.Polydisc.LinearIndependence
 import Singularity.Flows.Proof.Polydisc.NormEval
 import Singularity.Flows.Proof.Polydisc.NormSeries
 import Singularity.Flows.Proof.Polydisc.NormValuation
@@ -90,6 +91,9 @@ determinant of norm `1` are in `Polydisc/IntegralSeries.lean`.
 In characteristic `p` a series has integral coefficients when its `p`-th power has, and
 substituting an integral family without constant terms bounds each coefficient by a coefficient
 of the original series, by `Polydisc/IntegralPow.lean`.
+Elements of a field whose images under a ring map into power series, constant on an intermediate
+field, have a linear part with nonzero determinant are algebraically independent over it, by
+`Polydisc/LinearIndependence.lean`.
 
 ## Source
 

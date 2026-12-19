@@ -676,6 +676,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (integral coefficients of p-th powers). For a finite family a of power series with integral coefficients and constant terms 0, every coefficient of the substitution of a into a series f has value at most the value of some coefficient of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.algebraicIndependent_of_det_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If a ring map from a field L into power series in n variables over a field sends an intermediate field E to constants, and the coefficients of X_b in the images of t_a form a matrix with nonzero determinant, then the t_a are algebraically independent over E.'
     - name: Singularity.Polydisc.valuation_pointMonomial_sub_le_mul
       kind: theorem
       status: proved
