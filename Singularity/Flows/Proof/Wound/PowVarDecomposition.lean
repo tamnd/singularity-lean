@@ -93,9 +93,12 @@ theorem coeff_stretchExp_add_single_sum [Finite σ] (hp : p ≠ 0)
 /-- Substituting `c` and then `X_i ↦ X_i^p` is substituting `c(X_i^p)`. -/
 theorem subst_powVarSubst_comp [Finite σ] (hp : p ≠ 0) {c : σ → MvPowerSeries σ R}
     (hc0 : ∀ m, constantCoeff (c m) = 0) (G : MvPowerSeries σ R) :
-    subst (fun l => subst (powVarSubst p i) (c l)) G = subst (powVarSubst p i) (subst c G) :=
-  (subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hc0) (hasSubst_powVarSubst hp) G).symm
+    subst (fun l => subst (powVarSubst (R := R) p i) (c l)) G =
+      subst (powVarSubst p i) (subst c G) :=
+  (subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hc0)
+    (hasSubst_powVarSubst (R := R) hp) G).symm
 
+omit [DecidableEq σ] in
 /-- If `c^* d = X`, then substituting `d` and then `c` is the identity. -/
 theorem subst_subst_eq_self_of_subst_eq_X [Finite σ] {c d : σ → MvPowerSeries σ R}
     (hc0 : ∀ m, constantCoeff (c m) = 0) (hd0 : ∀ m, constantCoeff (d m) = 0)
@@ -106,7 +109,7 @@ theorem subst_subst_eq_self_of_subst_eq_X [Finite σ] {c d : σ → MvPowerSerie
 
 /-- `g(X_i^p)` has no constant term when `g` has none. -/
 theorem constantCoeff_subst_powVarSubst [Finite σ] (hp : p ≠ 0) {g : MvPowerSeries σ R}
-    (hg : constantCoeff g = 0) : constantCoeff (subst (powVarSubst p i) g) = 0 := by
+    (hg : constantCoeff g = 0) : constantCoeff (subst (powVarSubst (R := R) p i) g) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, ← stretchExp_zero (p := p) (i := i),
     coeff_stretchExp_subst_powVarSubst hp, coeff_zero_eq_constantCoeff_apply, hg]
 
