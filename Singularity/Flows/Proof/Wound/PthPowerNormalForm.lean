@@ -61,7 +61,7 @@ theorem det_linearCoeffMatrix_update_X (i : σ) (R : MvPowerSeries σ A) :
       · have hba : Finsupp.single b 1 ≠ Finsupp.single a 1 := fun h =>
           hab ((Finsupp.single_left_inj one_ne_zero).1 h).symm
         simp [linearCoeffMatrix, Matrix.updateRow_ne ha, Function.update_of_ne ha, coeff_X, hba,
-          Matrix.one_apply, hab]
+          hab]
   rw [hM, Matrix.det_updateRow_sum, Matrix.det_one, smul_eq_mul, mul_one]
 
 end Singularity.Polydisc
