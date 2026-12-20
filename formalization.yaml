@@ -48840,7 +48840,7 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Definition 3.52.3 and the proof of Theorem 3.52.6, Step 3, of the handbook. If c is an analytic bound for zeta and v(D zeta_l) <= r v(c_l) for each l, then v(D g) <= r v(g) for each g in k(zeta)."
-    - name: Singularity.T3PerturbGenerators.isSeparable_of_forall_derivation_eq_zero
+    - name: Singularity.isSeparable_of_forall_derivation_eq_zero
       kind: theorem
       status: proved
       note: "A finite field extension with no nonzero derivation is separable. The module of Kaehler differentials is zero, so the extension is formally unramified."
