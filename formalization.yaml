@@ -131068,6 +131068,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the limit field of an algebraically closed intermediate field of an algebraically closed field is algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.pointField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the field of a point x of the tensor spectrum of C1 and N'' over C, the fraction field of the quotient of C1 tensor N'' by the kernel of x.'
+    - name: Singularity.Spectrum.nonZeroDivisors_le_primeCompl
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the nonzero divisors of the quotient by the kernel of a point lie outside the kernel of the induced valuation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.pointValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the valuation on the field of a point, extended from the quotient.'
+    - name: Singularity.Spectrum.pointMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the ring map from C1 tensor N'' to the field of a point.'
+    - name: Singularity.Spectrum.pointValuation_pointMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a point is the valuation of its field composed with the map to that field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.algebraMap_pointField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the field of a point lies over C1 through c to c tensor 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.pointValuation_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the valuation on the field of a point restricts to the valuation of C1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.towerMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the map from C1 tensor N'' to E tensor N'' over C of a tower C, C1, E.'
+    - name: Singularity.Spectrum.transferRight
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the map from N'' to E tensor over C1 of the field of a point, sending n to 1 tensor (1 tensor n).'
+    - name: Singularity.Spectrum.transferMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the ring map from E tensor N'' over C to E tensor over C1 of the field of a point, sending e tensor n to e tensor (1 tensor n).'
+    - name: Singularity.Spectrum.transferMap_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the transfer map on a pure tensor. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.transferMap_towerMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), on the image of C1 tensor N'', the transfer map is t to 1 tensor t. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.comp_transferMap_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a point of the spectrum of E and the field of a point over C1, pulled back along the transfer map, is a point of the spectrum of E and N'' over C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.comp_transferMap_towerMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the pull back of a point along the transfer map lies over the given point of the spectrum of C1 and N''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_comp_transferMap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), every point of the spectrum of E and N'' over a point x is a pull back along the transfer map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.inter_preimage_eq_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the fibre of the spectrum of E and N'' over a point x of the spectrum of C1 and N'' is the image of the spectrum of E and the field of x over C1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsConnectedSpectrum.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), connected tensor spectra compose along a tower of valued fields C, C1, E. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.Rescaled.scaled
       kind: definition
       status: proved
