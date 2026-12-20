@@ -50,7 +50,7 @@ monomial chart `C₁` with monomial denominators over `A` in which `S₁` is ada
 `ρA |νA| = 1`, with each `d / νA` and each element of `S₂` adapted in `C₂`, and with `θ₀ < θ`. -/
 def ExistsTowerOverChart : Prop := Bridge.StandingHypotheses₁.{u} fun k κ p =>
   ∀ K : IntermediateField k (HahnSeries ℝ κ), Monomialization.IsFunctionFieldIn K → HasLM K →
-    IsFull K → 0 < Monomialization.corank K → 2 ≤ ratRank K →
+    IsFull K → 0 < Monomialization.corank K → ¬ IsAddCyclic (orderGroup K) →
   ∀ (N : ℕ) (a : Fin N → HahnSeries ℝ κ), IsGaussTuple K a 1 →
   ∀ (n : ℕ) (FF : Fin n → Bridge.IsometricFamily K a), (∀ t, (FF t).IsGroupLaw) →
   ∀ (P : PushAxioms p K a FF) (nA : ℕ) (ℓA : Fin nA → HenselianPointAction K 1),
@@ -80,8 +80,8 @@ theorem fixes_of_heq {K : IntermediateField k (HahnSeries ℝ κ)} {e e₁ : ℕ
   cases hi
   exact H
 
-/-- The stable tower. For a function field `K` with LM, full, of positive corank and rational rank
-at least `2`, a Gauss tuple `a` of radius `1`, group-law families `FF` with additive action data at
+/-- The stable tower. For a function field `K` with LM, full, of positive corank, with a non-cyclic
+order group, a Gauss tuple `a` of radius `1`, group-law families `FF` with additive action data at
 `(t₀, j₀)`, an element `ω ∈ K` as in the equivariant flow letter, letters `ℓA` of the families, an
 affine model `A`, a finite `S₁ ⊆ K`, a cap `ρ₀ > 1`, a finite `Dn ⊆ K` with `|d| ρ₀ < 1` and a floor
 `θ₀ < 1`: there are a monomial chart `C₁` over `A` in which `S₁` is adapted and a radius
@@ -91,7 +91,7 @@ affine model `A`, a finite `S₁ ⊆ K`, a cap `ρ₀ > 1`, a finite `Dn ⊆ K` 
 and `FF t₀` fixes. -/
 def ExistsStableTower : Prop := Bridge.StandingHypotheses₁.{u} fun k κ p =>
   ∀ K : IntermediateField k (HahnSeries ℝ κ), Monomialization.IsFunctionFieldIn K → HasLM K →
-    IsFull K → 0 < Monomialization.corank K → 2 ≤ ratRank K →
+    IsFull K → 0 < Monomialization.corank K → ¬ IsAddCyclic (orderGroup K) →
   ∀ (N : ℕ) (a : Fin N → HahnSeries ℝ κ), IsGaussTuple K a 1 →
   ∀ (n : ℕ) (FF : Fin n → Bridge.IsometricFamily K a), (∀ t, (FF t).IsGroupLaw) →
   ∀ (t₀ : Fin n) (j₀ : Fin N) (_ : AdditiveActionData (FF t₀) j₀) (ω : K),

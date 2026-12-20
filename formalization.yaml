@@ -11829,10 +11829,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). If the orders of L form a cyclic group, then L has rational rank at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.not_isAddCyclic_of_two_le_ratRank
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). For a subfield L of rational rank at least 2 the orders of L do not form a cyclic group. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.dense_orderGroup_of_not_isAddCyclic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). If the orders of the non-zero elements of a subfield L do not form a cyclic group, they are dense in the reals. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.dense_orderGroup
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). For a subfield L of rational rank at least 2 the orders of the non-zero elements of L are dense in the reals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_mem_absVal_between_of_not_isAddCyclic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). If the orders of a subfield L do not form a cyclic group, then for radii x < y there is an element r of L with x < |r| < y. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.exists_mem_absVal_between
       kind: theorem
       status: proved
@@ -11840,11 +11852,11 @@ status:
     - name: Singularity.Charts.Tower.ExistsValueBetween
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). Dense values under the standing hypotheses: a function field K of rational rank at least 2 has, between any two radii x < y <= 1, the absolute value of an element of K. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). Dense values under the standing hypotheses: a function field K whose order group is not cyclic has, between any two radii x < y <= 1, the absolute value of an element of K. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.existsValueBetween
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). Dense values hold, from exists_mem_absVal_between. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (route R1, block B4.2, dense values). Dense values hold, from exists_mem_absVal_between_of_not_isAddCyclic. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.GaussTupleCalculus
       kind: definition
       status: proved
@@ -12114,13 +12126,13 @@ status:
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.5c, finiteness of the twist fiber, Singularity/Charts/Letter/TwistFiber.lean). For 1 < p and a coefficient family whose second block is the identity in the top p-degree D, the zero set of the twist system in the second block over a fixed first block is finite: it is the zero set of X_i^(p^D) + g_i with g_i of total degree less than p^D. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.ExistsTowerLevels
-      kind: definition
-      status: proved
-      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). Statement: the chart tower with extra letters over a monomial chart, with radii chosen before and after the chart. Axioms: propext, Classical.choice, Quot.sound.'
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). Statement: the chart tower with extra letters over a monomial chart, with radii chosen before and after the chart. Axioms: propext, Classical.choice, Quot.sound. This is a definition of a proposition.'
     - name: Singularity.Charts.Tower.ExistsChartTower
-      kind: definition
-      status: proved
-      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). Statement: the chart tower with extra letters over a monomial chart with its eventual clauses. Axioms: propext, Classical.choice, Quot.sound.'
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). Statement: the chart tower with extra letters over a monomial chart with its eventual clauses. Axioms: propext, Classical.choice, Quot.sound. This is a definition of a proposition.'
     - name: Singularity.Charts.Tower.ExistsTowerOverChart
       kind: statement
       status: open
