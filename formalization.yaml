@@ -135624,6 +135624,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6c): every element of the function field of the normalization times some nonzero element of the sum of the carried weights lies in that sum. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.germ_closedPoint_mem_closedWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6h): if the image of the generic point of the closed subscheme lies in the frame chart at a point, the germ there of a section of that chart of weight l lies in the weight l part of the function field of the closed subscheme. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.germ_mem_closedWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6h): for a point of the closed subscheme, the germ there of a section of the frame chart at its image, of weight l, read in the function field of the closed subscheme, lies in the weight l part. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.hcompat_normalizationWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6h): for a point of the normalization of the closed subscheme, the germ there of a section of the frame chart at its image, of weight l, read in the function field of the normalization, lies in the carried weight l subgroup. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.TransportBase.transportCoeffs
       kind: theorem
       status: proved
