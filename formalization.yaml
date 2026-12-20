@@ -136448,6 +136448,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3b: the class map at zero and on a fibre, node: Statement C). The permutation classMapPerm sends a point of the fibre to its image under the class map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_isFinFlat_generic_closure_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, conjugating an additive cover, Singularity/Charts/Letter/Flow/ConjugateCover.lean). A set of finite rank enlarged by a basis of a second tuple over the closure of the set and a generic tuple is a flat of finite rank over which the generic tuple stays generic, with the same closure as the set and both tuples. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_algEquiv_fixing_notMem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, conjugating an additive cover, Singularity/Charts/Letter/Flow/ConjugateCover.lean). If kappa has infinite rank over L, a point outside a flat is moved, by an automorphism fixing the flat, out of any larger set of finite rank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAdditiveCover.map_mulEquiv_of_partner
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, conjugating an additive cover, Singularity/Charts/Letter/Flow/ConjugateCover.lean). An additive cover conjugated by a group isomorphism that sends values of one word family to values of another at partner tuples is an additive cover of the second family, given equivariance of the second family and of the conjugated cover. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
