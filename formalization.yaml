@@ -135388,3 +135388,7 @@ status:
       kind: theorem
       status: proved
       note: 'Statement P (node SG0V10110G), issue #1432 (step L7 of the codimension clause for closure frames, Singularity/Frames/AwayOfFieldTorusCoeff.lean). If a generates the boundary at y, the torus expansion maps the subring O_{X,y}[1/a] of the function field into O_{X,y}[1/a][[X]]: every coefficient of the expansion of an element of O_{X,y}[1/a] lies in O_{X,y}[1/a]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_gΘ
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U8c: the pushed letter flow, Singularity/Charts/Proof/PushLetterFlow.lean). On a push with a Gauss of radius 1 over K and trdeg K(a) at most aleph0, there is an isometric automorphism gTheta of Omega that fixes k, u, a and c, and on the ring of C1 in K sends Q to the lift T2 at c/u over Q on C2. The large model gives an isometry j fixing K(a), u and c with s′ to c + s′; the letter move with parameter c/u at the centred point is then close to j after it, so it comes from an embedding of K near j Q, which the large model extends to an isometry Phi fixing u, a and c, and gTheta is Phi after j. Local monomialization of K and of Q(K(u)) are hypotheses, forwarded to the later parts of item C-S4. Axioms: propext, Classical.choice, Quot.sound.'

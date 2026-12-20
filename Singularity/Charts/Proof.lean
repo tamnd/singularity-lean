@@ -333,6 +333,7 @@ import Singularity.Charts.Proof.PushIsometry
 import Singularity.Charts.Proof.PushHenselValues
 import Singularity.Charts.Proof.PushNearClose
 import Singularity.Charts.Proof.PushCentred
+import Singularity.Charts.Proof.PushLetterFlow
 
 /-!
 # The proof of Statement C
@@ -649,4 +650,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PushHenselValues`: the flow at a point that is `Q` on `K`, on sums in `u`. The extension to `H(C, a)` of a centred point with values in a field `F` has values in the henselization of `F` (`Tower.IsCentredPt.extendToHensel_mem_henselizationField`), a point of a product chart that sends the model and `a` into `F` sends the whole ring into `F` (`Tower.chartPt_mem_of_mem`), a sum `Σ_d y_d u^d` at a Gauss element `u` of radius `r` has the absolute value `max_d |y_d| r^d` (`IsGaussTuple.absVal_sum_mul_pow_eq`), on a push `u` is Gauss of radius `r` over the henselization of `Q(K)(a)` (`Descent.PushView.IsPushCoreView.isGaussTuple_u_henselization`), and so the extension of `π` after the flow keeps the absolute values of sums in `u` (`Descent.PushView.IsPushCoreView.absVal_sum_extendToHensel_flow`).
 * `Singularity.Charts.Proof.PushNearClose`: nearness of two points of a push. Two embeddings of `F(z)` that fix `z` and are near on `F` are near on `F(z)` when `z` is Gauss over the image of the first (`absVal_sub_le_of_near_adjoinTuple₂`), and on a push a point of the product chart of `C₁` close to one that agrees with an embedding `Q′` of `K(u)` with the absolute values of `Q` on the ring of `C₁` comes from an embedding of `K` uniformly near `Q′` (`Descent.PushView.IsPushCoreView.exists_near_of_close`).
 * `Singularity.Charts.Proof.PushCentred`: the centred point of a push on `C₂`. On a push `Q` keeps the absolute value of the monomials of `C₂` (`Descent.PushView.IsPushCoreView.absVal_QK_of_isMonomial`), and when `a` is Gauss of radius `1` over `K` there is a point of the product chart of `C₂` and `a` that is centred, equals `Q` on the ring of `C₂` and fixes `a` (`Descent.PushView.IsPushCoreView.exists_centredPt`).
+* `Singularity.Charts.Proof.PushLetterFlow`: the pushed letter flow. On a push with `a` Gauss of radius `1` over `K`, there is an isometric automorphism `gΘ` of `Ω` that fixes `k`, `u`, `a` and `c`, and on the ring of `C₁` in `K` sends `Q` to the lift `T₂` at `c / u` over `Q` on `C₂`, from the shift `s′ ↦ c + s′` by the large model, the closeness of the letter moves at `τ` and `τ + c / u`, and the extension of the nearby embedding of `K` (`Descent.PushView.IsPushCoreView.exists_gΘ`).
 -/
