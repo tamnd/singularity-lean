@@ -136448,6 +136448,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3b: the class map at zero and on a fibre, node: Statement C). The permutation classMapPerm sends a point of the fibre to its image under the class map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsHenselValue.mul_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S2c-1: the admissible values, node: Statement C). A Hensel value at U is a Hensel value at U V when V does not vanish at the point: the substitution of Y V for Y carries one Hensel setup to the other. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.admissibleValueSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S2c-1: the admissible values, node: Statement C). The admissible values at a point and parameters of absolute value at most 1: the Hensel values for some polynomial over the unit ball of K in the first m variables at which the point is admissible. They form a subring, two denominators being replaced by their product. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mem_admissibleValueSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S2c-1: the admissible values, node: Statement C). Membership in the admissible values unfolded: an admissible denominator in the first m variables for which the element is a Hensel value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.admissibleSubring_le_admissibleValueSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S2c-1: the admissible values, node: Statement C). The admissible subring at an admissible denominator in the first m variables lies in the admissible values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_common_denominator
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S2c-1: the admissible values, node: Statement C). Finitely many admissible values lie in one admissible subring: the product of their denominators is an admissible denominator for all of them. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.apply_mem_admissibleValueSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S2c-1: the admissible values, node: Statement C). The point takes admissible values on the unit ball of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.param_mem_admissibleValueSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S2c-1: the admissible values, node: Statement C). The parameters are admissible values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_le_one_of_mem_admissibleValueSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S2c-1: the admissible values, node: Statement C). Admissible values have absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
