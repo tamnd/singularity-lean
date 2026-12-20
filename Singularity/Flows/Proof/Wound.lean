@@ -58,6 +58,7 @@ import Singularity.Flows.Proof.Wound.LeafFactor
 import Singularity.Flows.Proof.Wound.LeafFibre
 import Singularity.Flows.Proof.Wound.LeafFibreExists
 import Singularity.Flows.Proof.Wound.LeafRoute
+import Singularity.Flows.Proof.Wound.LeafRouteTower
 import Singularity.Flows.Proof.Wound.LeafFibreLinear
 import Singularity.Flows.Proof.Wound.LeafHomogeneous
 import Singularity.Flows.Proof.Wound.LeafTower
@@ -209,6 +210,8 @@ When an extension keeps linear independence over the `p`-th powers, a relation `
 Over a separating transcendence basis `t`, the fibre members `t_j, ..., t_{n-1}` stay algebraically independent over the base field at level `j`, `K` stays separable over the field they generate over it, and for an intermediate field `N` containing the base field and `z ∉ N` with `z ^ p ∈ N`, some derivation of `N` vanishes on the base field and not at `z ^ p`; these are in `Proof/Wound/RootDerivation.lean`.
 
 The extension of fibres to the field, `FibreExtendsToField`, is proved in `Proof/Wound/FibreTower.lean`: a universal fibre of a field `M` that contains the base field at level `j` and all `p ^ a`-th powers reaches `M ⊔ k⟮z⟯` from any intermediate field whenever `z ^ p` lies in it, by the extension along a `p`-th root, so it reaches `K` one root at a time, and there the family can be replaced by the fibre members `t_j, ..., t_(n-1)`.
+
+With the extension of fibres to the field supplied, the leaf route of `Proof/Wound/LeafAssembly.lean` and `Proof/Wound/LeafRoute.lean` gives the carried leaf fibre, fibre systems, universal fibres and the displacement bound without it as an input, in `Proof/Wound/LeafRouteTower.lean`.
 
 ## Source
 

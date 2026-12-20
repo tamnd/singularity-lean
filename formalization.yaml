@@ -116847,6 +116847,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf route). Leaf discs, integral displacement on the model, the extension of fibres to the field, LeafFibreMovesLastBase and LeafFibreUniversal give the displacement bound (D). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_carriedFibre_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, extension of fibres to the field (leaf route, Singularity/Flows/Proof/Wound/LeafRouteTower.lean): exists_carriedFibre with the extension of fibres to the field supplied by fibreExtendsToField: from leaf discs, integral displacement on the model and the statements on leaf fibres, every line flow has a separating basis of K over the base field at level j and a universal fibre for it that moves t_j by at least |lambda| at some coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsFibreSystem_of_leafFibre_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, extension of fibres to the field (leaf route, Singularity/Flows/Proof/Wound/LeafRouteTower.lean): existsFibreSystem_of_leafFibre with fibreExtendsToField supplied: leaf discs, the statements on leaf fibres and integral displacement on the model give ExistsFibreSystem. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsFibreSystem_of_inputs_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, extension of fibres to the field (leaf route, Singularity/Flows/Proof/Wound/LeafRouteTower.lean): existsFibreSystem_of_inputs with fibreExtendsToField supplied: arcs that force overconvergence, leaf discs and the statements on leaf fibres give ExistsFibreSystem. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsUniversalFibre_of_leafFibre_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, extension of fibres to the field (leaf route, Singularity/Flows/Proof/Wound/LeafRouteTower.lean): existsUniversalFibre_of_leafFibre with fibreExtendsToField supplied: leaf discs, the statements on leaf fibres and integral displacement on the model give ExistsUniversalFibre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.displacementBound_of_leafFibre_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, extension of fibres to the field (leaf route, Singularity/Flows/Proof/Wound/LeafRouteTower.lean): displacementBound_of_leafFibre with fibreExtendsToField supplied: leaf discs, the statements on leaf fibres and integral displacement on the model give DisplacementBound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_carriedFibre_of_leafDisc_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, extension of fibres to the field (leaf route, Singularity/Flows/Proof/Wound/LeafRouteTower.lean): exists_carriedFibre_of_leafDisc with fibreExtendsToField supplied: from leaf discs, integral displacement on the model, LeafFibreMovesLastBase and LeafFibreUniversal, every line flow has a separating basis of K over the base field at level j and a universal fibre for it that moves t_j by at least |lambda| at some coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsFibreSystem_of_leafDisc_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, extension of fibres to the field (leaf route, Singularity/Flows/Proof/Wound/LeafRouteTower.lean): existsFibreSystem_of_leafDisc with fibreExtendsToField supplied: leaf discs, integral displacement on the model, LeafFibreMovesLastBase and LeafFibreUniversal give ExistsFibreSystem. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsFibreSystem_of_arc_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, extension of fibres to the field (leaf route, Singularity/Flows/Proof/Wound/LeafRouteTower.lean): existsFibreSystem_of_arc with fibreExtendsToField supplied: arcs that force overconvergence, leaf discs, LeafFibreMovesLastBase and LeafFibreUniversal give ExistsFibreSystem. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsUniversalFibre_of_leafDisc_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, extension of fibres to the field (leaf route, Singularity/Flows/Proof/Wound/LeafRouteTower.lean): existsUniversalFibre_of_leafDisc with fibreExtendsToField supplied: leaf discs, integral displacement on the model, LeafFibreMovesLastBase and LeafFibreUniversal give ExistsUniversalFibre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.displacementBound_of_leafDisc_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, extension of fibres to the field (leaf route, Singularity/Flows/Proof/Wound/LeafRouteTower.lean): displacementBound_of_leafDisc with fibreExtendsToField supplied: leaf discs, integral displacement on the model, LeafFibreMovesLastBase and LeafFibreUniversal give DisplacementBound. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.coeff_powerSeries_subst_X_single
       kind: theorem
       status: proved
