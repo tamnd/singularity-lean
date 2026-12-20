@@ -136820,6 +136820,10 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4a, the push tie, Singularity/Charts/Proof/ConfigurationPushExists.lean). Moves 2 and 3 with the record: the push of exists_push_of_tower, whose tower record has the charts C1 and C2, the constant rhoA and the element nuA of the given record, and whose later formal flows have law constants in k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.isGaussTuple_Qb
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N6c: the tuple (a, c) over the image of K(u, b), Singularity/Charts/Proof/DescentGaussQb.lean). On a descent push with later Gauss variables b, the tuple (a, c) is Gauss of radius 1 over the image of the extension Qb of the push embedding to K(u, b). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
