@@ -78,7 +78,7 @@ noncomputable def pointValuation (hx : x ∈ pairSpectrum C C₁ N' w₁ w') :
 /-- The ring map from `C₁ ⊗[C] N'` to the field of a point. -/
 noncomputable def pointMap (hx : x ∈ pairSpectrum C C₁ N' w₁ w') :
     C₁ ⊗[C] N' →+* pointField hx :=
-  (algebraMap _ (pointField hx)).comp (Ideal.Quotient.mk _)
+  (algebraMap _ (pointField hx)).comp (Ideal.Quotient.mk (toValuation hx).supp)
 
 /-- The point is the valuation of its field composed with `pointMap`. -/
 theorem pointValuation_pointMap (hx : x ∈ pairSpectrum C C₁ N' w₁ w') (t : C₁ ⊗[C] N') :
