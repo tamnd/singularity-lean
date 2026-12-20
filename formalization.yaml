@@ -8949,6 +8949,22 @@ status:
       kind: theorem
       status: proved
       note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For integral c, d without constant terms with d(c) = X, every coefficient of a series g is at most some coefficient of g(c(X_i^p)).'
+    - name: Singularity.AlgHom.exists_pow_eq_of_sup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For iota : M -> M'' and z^p = iota(f), with the field range of iota and z generating M'' over k, the p-th power of every element of M'' lies in the field range of iota.'
+    - name: Singularity.Polydisc.coeff_single_powVarSubst
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For p >= 2 the substitution X_i -> X_i^p has no linear term in the variable i and the identity linear part in the other variables.'
+    - name: Singularity.Polydisc.eq_zero_of_mulVec_linearPart_subst_powVarSubst
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For c with invertible linear part and p >= 2, a vector killed by the linear part of c after X_i -> X_i^p vanishes away from i.'
+    - name: Singularity.Model.IsContractiveFibre.map_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A contractive fibre Psi over B for eta after iota, an integral substitution c without constant terms and Psi''(iota h) = c^*(Psi h) give a contractive fibre Psi'' over the image of B for eta, when M'' is generated over the image of iota by a p-th root z of iota(f).'
     - name: Singularity.LineFlows.pthRootSeries
       kind: definition
       status: proved
