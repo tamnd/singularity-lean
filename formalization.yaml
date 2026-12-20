@@ -116639,6 +116639,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf route). The inputs of the leaf route give the displacement bound (D). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_carriedFibre_of_leafDisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf route). From leaf discs, integral displacement on the model, the extension of fibres to the field, LeafFibreMovesLastBase and LeafFibreUniversal, every line flow has a separating basis with a universal fibre that moves t_j by at least the absolute value of lambda at some coefficient. The proved steps ExistsLeafFibre, LeafFibreFixesBase and CarriedFibreDisplacement are discharged. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsFibreSystem_of_leafDisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf route). Leaf discs, integral displacement on the model, the extension of fibres to the field, LeafFibreMovesLastBase and LeafFibreUniversal give ExistsFibreSystem. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsFibreSystem_of_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf route). Arcs that force overconvergence, leaf discs, the extension of fibres to the field, LeafFibreMovesLastBase and LeafFibreUniversal give ExistsFibreSystem. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsUniversalFibre_of_leafDisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf route). Leaf discs, integral displacement on the model, the extension of fibres to the field, LeafFibreMovesLastBase and LeafFibreUniversal give ExistsUniversalFibre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.displacementBound_of_leafDisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf route). Leaf discs, integral displacement on the model, the extension of fibres to the field, LeafFibreMovesLastBase and LeafFibreUniversal give the displacement bound (D). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HasTwistBL
       kind: definition
       status: proved
