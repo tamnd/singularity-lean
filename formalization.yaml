@@ -132124,6 +132124,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), connected tensor spectra compose along a tower of valued fields C, C1, E. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_sub_lt_one_of_eval₂_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a root u with |u| at most 1 of a nonzero polynomial over an immediate extension M of an algebraically closed field K, in a field S into which M maps keeping the values, lies at distance less than 1 from the image of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.mem_closureField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), each point of A lies in the field of the elements algebraic over K(A). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.mem_closureField_tail
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), if an intermediate field C1 of M over C holds a(0), an element algebraic over C(a(0), ..., a(m)) is algebraic over C1(a(1), ..., a(m)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isConnectedSpectrum_closureField_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields, for a property Base passing to limit fields of algebraically closed intermediate fields, the field of the elements algebraic over C(a(0), ..., a(m-1)) has connected tensor spectra over C when the fields algebraic over one generator have them. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsConnectedSpectrum.of_closureField_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses, an algebraically closed valued field M has connected tensor spectra over each C with Base C. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.Rescaled.scaled
       kind: definition
       status: proved
