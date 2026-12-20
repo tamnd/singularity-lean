@@ -137152,3 +137152,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13a (Singularity/Frames/ClosureUniformLift.lean): in the setting of the maximal extension over a stable open V of the normalized blow-up f of J, if sigma is good at a link point v of V lying over a link point u of X, and the inverse image of a stable ideal t along f is invertible, the composite ideal of sigma controls t at u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.uniformNbhd
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13b (Singularity/Frames/ClosureUniform.lean): the uniform neighbourhood of a level fibre for a stable log resolution of J(b + pi^M): the link points u of X with e^-M < |b + pi^M|_u and |K_d(c)|_u < |I|_u^d, where K_d(c) is the composite ideal of the maximal extension of an ideal c of the local frame A_V.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.isOpen_uniformNbhd
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13b (Singularity/Frames/ClosureUniform.lean): the uniform neighbourhood is open in the link, since norms of ideal sheaves are continuous on the link. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.idealNorm_lt_one_iff_of_liesOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13b (Singularity/Frames/ClosureUniform.lean): if the pull-back of K_d(c) along the resolution is (I O_Y)^d times the maximal extension of c, then for a link point v of A_V over a link point u of X, |c|_v < 1 exactly when |K_d(c)|_u < |I|_u^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.levelFibre_subset_uniformNbhd
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13b (Singularity/Frames/ClosureUniform.lean): if J and b + pi^M are stable, e^-M < |b|_m, K_d(c) is stable with the pull-back property, and |c| < 1 at every link point of A_V over m, then the level fibre of m lies in the uniform neighbourhood. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.exists_controlsAt_nhds_levelFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13b (Singularity/Frames/ClosureUniform.lean): if J and b + pi^M are stable, e^-M < |b|_m, sigma and c are stable ideals of A_V with |c| < 1 at every link point of A_V over m, and sigma is good at every link point of A_V where |c| < 1, then a stable ideal of X controls J on an open neighbourhood of the level fibre of m in the link. Axioms: propext, Classical.choice, Quot.sound.'

@@ -730,6 +730,7 @@ import Singularity.Frames.ClosureFrameTorusMap
 import Singularity.Frames.ClosureLogResolutionWall
 import Singularity.Frames.ClosureKernelLocal
 import Singularity.Frames.ClosureUniformLift
+import Singularity.Frames.ClosureUniform
 import Singularity.Frames.NormalizationWeight
 import Singularity.Frames.NormalizationWeightGerm
 import Singularity.Frames.NormalizationBoundary
