@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.Letter.Flow.ConjugateCover
 import Singularity.Charts.Letter.Flow.CoverChange
 import Singularity.Charts.Letter.Flow.Defs
 import Singularity.Charts.Letter.Flow.FiberAut
@@ -21,4 +22,6 @@ Block B3.4a of round R1 of Statement C (issue #1435).
   family over the defining field at each class.
 * `Singularity.Charts.Letter.Flow.CoverChange`: additive covers move along an automorphism of `κ`
   and up to an intermediate field of finite rank over the defining field.
+* `Singularity.Charts.Letter.Flow.ConjugateCover`: an additive cover conjugated by a group
+  isomorphism that matches values at partner tuples is again an additive cover.
 -/
