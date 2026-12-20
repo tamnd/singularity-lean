@@ -116691,6 +116691,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (integral displacement from the model field). Integral displacement on the model field gives input (I) of the leaf route to fibre systems, since a contractive fibre of the field restricts to the model field, which contains the last base member. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.leafSubst
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). The leaf substitution of a family u of series in one variable: X_m goes to u_m(Z_0) for m at most j and to Z_(m-j) for m above j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.ExistsLeafFibre
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). For a leaf disc (u, A) over the orbit of a line flow, the leaf substitution of the virtual coordinates of the model is a map of k-algebras on the model field. This is a definition of a proposition.'
+    - name: Singularity.Model.LeafFibreMovesLastBase
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). A map of the model field that is the leaf substitution of the virtual coordinates sends t_j to eta(t_j) + lambda A(Z_0). This is a definition of a proposition.'
+    - name: Singularity.Model.LeafFibreFixesBase
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). A map of the model field that is the leaf substitution of the virtual coordinates sends each base member t_m, m < j, to the constant eta(t_m). This is a definition of a proposition.'
+    - name: Singularity.Model.LeafFibreUniversal
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). Under integral displacement on the model, a map of the model field that is the leaf substitution of the virtual coordinates and fixes the base is a universal fibre over the base field at level j, for a separating basis that starts with t_j and has an invertible fibre matrix. This is a definition of a proposition.'
+    - name: Singularity.Model.CarriedFibreDisplacement
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). A fibre of K that is a map sending t_j to eta(t_j) + lambda A(Z_0), followed by an integral substitution without constant terms that does not shrink coefficients, moves t_j by at least |lambda| at some coefficient. This is a definition of a proposition.'
     - name: Singularity.Charts.HasTwistBL
       kind: definition
       status: proved
