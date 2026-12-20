@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Frames.CodimWitness
 import Singularity.Frames.CodimWitnessMapSubExpansion
+import Singularity.Frames.TorusExpansion
 
 /-!
 # Witnesses of the codimension along witness maps defined on a subring
@@ -13,6 +14,8 @@ This file is part of item P8, step L7c, of the route for Statement P on issue #1
 * Boundary monomials `n` with `n⁻¹ ∈ S` go to boundary monomials (`Singularity.LinkFrame.SubWitnessMap.isBoundaryMonomialAt`). A prime `p'` of `𝒪_{X',z'}` off the boundary pulls back to a prime `p` off the boundary, and `ι` maps an element `x` of `S` with `x s = b` for germs `s ∉ p` and `b` to `φ(b) / φ(s)`, with `φ(s) ∉ p'`.
 * Unit series with coefficients in `S` go to unit series (`Singularity.LinkFrame.SubWitnessMap.isUnitSeriesAt`): `ι` of a germ is the germ of its image under `φ`.
 * Residue independence persists (`Singularity.LinkFrame.SubWitnessMap.residueIndep`), by the bridge to residue independence over the local ring (`Singularity.LinkFrame.residueIndep_iff`) and its persistence under a local map and a renaming (`Singularity.MvPowerSeries.HomResidueIndep.map_rename`).
+* **PER on a subring** (`Singularity.LinkFrame.SubWitnessMap.witness`): a witness of the codimension of `A` at `z` whose boundary monomials have inverses in `S` goes to a witness at `z'` with the same `ρ`, by the three facts above and the normalized expansion of images of germs (`Singularity.LinkFrame.SubWitnessMap.normalizedExpansion_map`).
+* The codimension along the map (`Singularity.LinkFrame.SubWitnessMap.codimLEAtPoint`): if the codimension of `A` at `z` is at most `m`, the inverse of every boundary monomial at `z` lies in `S`, and the transcendence degree grows by at most `c`, then the codimension of `A'` at `z'` is at most `m + c`.
 
 ## Source
 
@@ -159,6 +162,59 @@ theorem residueIndep {ρ : ℕ}
   refine (residueIndep_iff (fun i => ?_) (fun i => ?_)).2 (h.map_rename M.φ M.eTC)
   · exact (M.rename_map_toSubringSeries (hFS i) (hF₀ i)).symm
   · exact (M.rename_map_toSubringSeries (hGS i) (hG₀ i)).symm
+
+/-- **PER on a subring.** A witness of the codimension of `A` at `z` whose boundary monomials have inverses in `S` gives a witness of the codimension of `A'` at `z'` with the same `ρ`: the generator `φ(a)` of the boundary, the boundary monomials `φ(n_i)`, `φ(n'_i)` and the germs `φ(u_i)`, `φ(u'_i)`. -/
+theorem witness {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField}
+    {τ' : A'.X.functionField →+* MvPowerSeries (Fin A'.rank) A'.X.functionField}
+    (hτ : A.IsTorusExpansion τ) (hτ' : A'.IsTorusExpansion τ')
+    {a : A.X.presheaf.stalk z} (ha : stalkIdeal A.boundary z = Ideal.span {a})
+    {ρ : ℕ} {n n' u u' : Fin ρ → A.X.presheaf.stalk z}
+    (hn : ∀ i, A.IsBoundaryMonomialAt z (n i) ∧ A.IsBoundaryMonomialAt z (n' i))
+    (hu : ∀ i, A.IsUnitSeriesAt z (A.normalizedExpansion τ a (n i) (u i)) ∧
+      A.IsUnitSeriesAt z (A.normalizedExpansion τ a (n' i) (u' i)))
+    (hind : A.ResidueIndep z (fun i => A.normalizedExpansion τ a (n i) (u i))
+      (fun i => A.normalizedExpansion τ a (n' i) (u' i)))
+    (hS : ∀ i, (algebraMap _ A.X.functionField (n i))⁻¹ ∈ M.S ∧
+      (algebraMap _ A.X.functionField (n' i))⁻¹ ∈ M.S) :
+    stalkIdeal A'.boundary z' = Ideal.span {M.φ a} ∧
+    (∀ i, A'.IsBoundaryMonomialAt z' (M.φ (n i)) ∧ A'.IsBoundaryMonomialAt z' (M.φ (n' i))) ∧
+    (∀ i, A'.IsUnitSeriesAt z' (A'.normalizedExpansion τ' (M.φ a) (M.φ (n i)) (M.φ (u i))) ∧
+      A'.IsUnitSeriesAt z' (A'.normalizedExpansion τ' (M.φ a) (M.φ (n' i)) (M.φ (u' i)))) ∧
+    A'.ResidueIndep z' (fun i => A'.normalizedExpansion τ' (M.φ a) (M.φ (n i)) (M.φ (u i)))
+      (fun i => A'.normalizedExpansion τ' (M.φ a) (M.φ (n' i)) (M.φ (u' i))) := by
+  refine ⟨by rw [M.boundary_map, ha, Ideal.map_span, Set.image_singleton],
+    fun i => ⟨M.isBoundaryMonomialAt (hn i).1 (hS i).1, M.isBoundaryMonomialAt (hn i).2 (hS i).2⟩,
+    fun i => ?_, ?_⟩
+  · rw [M.normalizedExpansion_map hτ hτ' _ _ _ (hS i).1, M.normalizedExpansion_map hτ hτ' _ _ _ (hS i).2]
+    exact ⟨M.isUnitSeriesAt (hu i).1 _, M.isUnitSeriesAt (hu i).2 _⟩
+  · have h1 : (fun i => A'.normalizedExpansion τ' (M.φ a) (M.φ (n i)) (M.φ (u i))) = fun i =>
+        MvPowerSeries.rename M.eTC (MvPowerSeries.map M.ι (toSubringSeries M.S
+          (A.normalizedExpansion τ a (n i) (u i)) (M.normalizedExpansion_mem hτ a (n i) (u i) (hS i).1))) :=
+      funext fun i => M.normalizedExpansion_map hτ hτ' a (n i) (u i) (hS i).1
+    have h2 : (fun i => A'.normalizedExpansion τ' (M.φ a) (M.φ (n' i)) (M.φ (u' i))) = fun i =>
+        MvPowerSeries.rename M.eTC (MvPowerSeries.map M.ι (toSubringSeries M.S
+          (A.normalizedExpansion τ a (n' i) (u' i))
+          (M.normalizedExpansion_mem hτ a (n' i) (u' i) (hS i).2))) :=
+      funext fun i => M.normalizedExpansion_map hτ hτ' a (n' i) (u' i) (hS i).2
+    rw [h1, h2]
+    exact M.residueIndep (fun i => (hu i).1) (fun i => (hu i).2)
+      (fun i => M.normalizedExpansion_mem hτ a (n i) (u i) (hS i).1)
+      (fun i => M.normalizedExpansion_mem hτ a (n' i) (u' i) (hS i).2) hind
+
+/-- **The codimension along a witness map defined on a subring.** If the codimension of `A` at `z` is at most `m`, the inverse of every boundary monomial at `z` lies in `S`, and the transcendence degree grows by at most `c`, then the codimension of `A'` at `z'` is at most `m + c`. Unlike `Singularity.LinkFrame.WitnessMap.codimLEAtPoint`, no chain conditions on `A'` are needed: every link frame has a torus expansion (`Singularity.LinkFrame.exists_isTorusExpansion`). -/
+theorem codimLEAtPoint {m c : ℕ} (h : A.CodimLEAtPoint z m)
+    (hS : ∀ n : A.X.presheaf.stalk z, A.IsBoundaryMonomialAt z n →
+      (algebraMap _ A.X.functionField n)⁻¹ ∈ M.S)
+    (htr : (@Algebra.trdeg k A'.X.functionField _ _ A'.algebraFunctionField).toNat ≤
+      (@Algebra.trdeg k A.X.functionField _ _ A.algebraFunctionField).toNat + c) :
+    A'.CodimLEAtPoint z' (m + c) := by
+  obtain ⟨τ, a, ρ, n, n', u, u', hτ, ha, htr0, hn, hu, hind⟩ := h
+  obtain ⟨τ', hτ'⟩ := A'.exists_isTorusExpansion
+  obtain ⟨hb, hn', hu', hind'⟩ :=
+    M.witness hτ hτ' ha hn hu hind fun i => ⟨hS _ (hn i).1, hS _ (hn i).2⟩
+  exact ⟨τ', M.φ a, ρ, fun i => M.φ (n i), fun i => M.φ (n' i), fun i => M.φ (u i),
+    fun i => M.φ (u' i), hτ', hb, (htr.trans (Nat.add_le_add_right htr0 c)).trans_eq
+      (Nat.add_assoc ρ m c), hn', hu', hind'⟩
 
 end SubWitnessMap
 
