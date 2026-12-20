@@ -136260,3 +136260,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (transport of the orbit of a line flow, Singularity/Flows/Proof/Wound/OrbitTransport.lean): in the setting of orbit_transport_point, for D integral with D_l(b) = τ_l(b + y) - τ_l(y) at y = g(U(s₀)), substituting g of U recentred at s₀ into D_l gives U_l recentred at s with T replaced by ε T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentre_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (recentred series as translates, Singularity/Flows/Proof/Wound/RecentreTranslate.lean): the recentred series H(0 + T) is H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentreTail_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (recentred series as translates, Singularity/Flows/Proof/Wound/RecentreTranslate.lean): for H without constant term, H(0 + T) - H(0) is H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentre_eq_translate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (recentred series as translates, Singularity/Flows/Proof/Wound/RecentreTranslate.lean): for H integral and |c| < 1 over a spherically complete field, H(c + T) is the translate of H at the value at c, so its coefficient at T^m is the value at c of the divided derivative of order m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.shiftTail
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (recentred series as translates, Singularity/Flows/Proof/Wound/RecentreTranslate.lean): the translates F_m(x + X) - F_m(x) of a family F of series in j variables at the point x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.shiftTail_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (recentred series as translates, Singularity/Flows/Proof/Wound/RecentreTranslate.lean): at the origin the translates of a family without constant terms are the family. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.constantCoeff_shiftTail
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (recentred series as translates, Singularity/Flows/Proof/Wound/RecentreTranslate.lean): at a point of the open unit polydisc the translates of a bounded series have no constant term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasIntegralCoeffs_shiftTail
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (recentred series as translates, Singularity/Flows/Proof/Wound/RecentreTranslate.lean): at a point of the open unit polydisc the translates of an integral series are integral. The axioms are propext, Classical.choice and Quot.sound.'
