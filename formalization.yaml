@@ -136680,6 +136680,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S2c-1: the admissible values, node: Statement C). Admissible values have absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.instInfiniteRatFunc
+      kind: instance
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). The rational functions over a field form an infinite type, since they contain the polynomials. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.aeval_ne_zero_of_absVal_eq_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). If every non-zero polynomial over k takes a value of absolute value 1 at omega, then no non-zero polynomial vanishes at omega. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ratFuncEval
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). The k-algebra map from the rational functions over k to K sending X to omega, for omega at which every non-zero polynomial over k takes a value of absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ratFuncEval_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). The value of ratFuncEval at a rational function is the quotient of the values of its numerator and denominator at omega. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ratFuncEval_X
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). The map ratFuncEval sends X to omega. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_ratFuncEval
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). A non-zero rational function takes a value of absolute value 1 under ratFuncEval. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_ratFuncEval_le_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). Every value of ratFuncEval has absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ratFuncResidue
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). The k-algebra map from the rational functions over k to kappa taking the residue of the value of ratFuncEval at a point over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ratFuncResidue_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). The value of ratFuncResidue is the residue of the point at the value of ratFuncEval. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ratFuncResidue_eq_of_sameGraded
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). Points with the same leading terms give the same residues of the values of ratFuncEval. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ratFuncResidue_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). In a move system attached to Gauss families, the residues of the values of ratFuncEval at a point lie in the defining field at the class of the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ratFuncToDefField
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). The integer constants at a class of an attached move system: the k-algebra map from the rational functions over k to the defining field at the class, by residues at a point of the class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coe_ratFuncToDefField_of_grade_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). Any point whose class has the graded data of a class y computes the integer constants at y as residues of the values of ratFuncEval. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.constantsCompatible_ratFuncToDefField
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). The integer constants ratFuncToDefField are compatible constants for the attached move system: they move with the isometric automorphisms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.residueAtClass
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). The residue of omega at a class of an attached move system, as an element of the defining field at the class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coe_residueAtClass_of_grade_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). Any point whose class has the graded data of a class y computes the residue of omega at y as the residue of its value at omega. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.aeval_residueAtClass_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). The residue of omega at a class is transcendental over k: no non-zero polynomial over k vanishes at it. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
