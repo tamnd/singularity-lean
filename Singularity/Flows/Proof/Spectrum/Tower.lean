@@ -99,15 +99,10 @@ theorem isConnectedSpectrum_closureField_range [IsAlgClosed M] (ham : ValuedAmal
     have h₂ := IsConnectedSpectrum.trans (by exact Valuation.ext fun _ => rfl) h₁ hE
     have ha₀ : a 0 ∈ limitField w (Dimension.closureField C {a 0}) :=
       le_limitField _ (mem_closureField (Set.mem_singleton _))
-    refine IsConnectedSpectrum.of_isometry ham ?_ (fun _ => ?_) h₂
-    · exact
-        { toFun := fun x => ⟨x, mem_closureField_tail _ a ha₀ x.2⟩
-          map_one' := Subtype.ext rfl
-          map_mul' := fun _ _ => Subtype.ext rfl
-          map_zero' := Subtype.ext rfl
-          map_add' := fun _ _ => Subtype.ext rfl
-          commutes' := fun _ => Subtype.ext rfl }
-    · rfl
+    have hle : Dimension.closureField C (Set.range a) ≤ IntermediateField.restrictScalars C
+        (Dimension.closureField (limitField w (Dimension.closureField C {a 0}))
+          (Set.range (Fin.tail a))) := fun x hx => mem_closureField_tail _ a ha₀ hx
+    exact IsConnectedSpectrum.of_isometry ham (IntermediateField.inclusion hle) (fun _ => rfl) h₂
 
 /-- **Connected spectra from one generator.** Under the hypotheses of
 `Singularity.Spectrum.isConnectedSpectrum_closureField_range`, `M` has connected tensor spectra
