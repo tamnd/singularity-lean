@@ -116697,16 +116697,16 @@ status:
       note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). The leaf substitution of a family u of series in one variable: X_m goes to u_m(Z_0) for m at most j and to Z_(m-j) for m above j. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.ExistsLeafFibre
       kind: statement
-      status: open
-      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). For a leaf disc (u, A) over the orbit of a line flow, the leaf substitution of the virtual coordinates of the model is a map of k-algebras on the model field. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). For a leaf disc (u, A) over the orbit of a line flow, the leaf substitution of the virtual coordinates of the model is a map of k-algebras on the model field. This is a definition of a proposition, proved by Singularity.Model.existsLeafFibre in Singularity/Flows/Proof/Wound/LeafFibreExists.lean.'
     - name: Singularity.Model.LeafFibreMovesLastBase
       kind: statement
       status: open
       note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). A map of the model field that is the leaf substitution of the virtual coordinates sends t_j to eta(t_j) + lambda A(Z_0). This is a definition of a proposition.'
     - name: Singularity.Model.LeafFibreFixesBase
       kind: statement
-      status: open
-      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). A map of the model field that is the leaf substitution of the virtual coordinates sends each base member t_m, m < j, to the constant eta(t_m). This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). A map of the model field that is the leaf substitution of the virtual coordinates sends each base member t_m, m < j, to the constant eta(t_m). This is a definition of a proposition, proved by Singularity.Model.leafFibreFixesBase in Singularity/Flows/Proof/Wound/LeafFibreExists.lean.'
     - name: Singularity.Model.LeafFibreUniversal
       kind: statement
       status: open
@@ -116751,6 +116751,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (carried leaf fibre). Proof of CarriedFibreDisplacement: a fibre of K that is a map of the model field sending t_j to eta(t_j) + lambda A(Z_0), followed by an integral substitution without constant terms that does not shrink coefficients, moves t_j by at least the absolute value of lambda at some coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.constantCoeff_leafSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). Every entry of the leaf substitution of a family u has constant term 0 when every u_m has. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.hasSubst_leafSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). The leaf substitution of a family u without constant terms is a substitution. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.leafSubst_castLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). On the variable X_m with m at most j, the leaf substitution is u_m(Z_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.leafFibre_base_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). For a leaf disc (u, A) over the orbit of a line flow, a map of the model field that is the leaf substitution of the virtual coordinates sends each base member t_m, m < j, to the constant eta(t_m). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsLeafFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). The step ExistsLeafFibre holds: the leaf substitution of a leaf disc into the virtual coordinates of the model is a map of k-algebras on the model field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.leafFibreFixesBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). The step LeafFibreFixesBase holds: such a map sends each base member t_m, m < j, to eta(t_m). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HasTwistBL
       kind: definition
       status: proved
