@@ -40,8 +40,8 @@ namespace Tower
 open Letter
 
 /-- **Item B4.5c.** The tower levels over a chart: under the standing hypotheses with the
-cardinality bound, for `K` a function field of positive corank with `HasLM`, full, of rational
-rank at least `2`, a Gauss tuple `a` of radius `1`, families `FF`, pushed-action data `P` and
+cardinality bound, for `K` a function field of positive corank with `HasLM`, full, whose order
+group is not cyclic, a Gauss tuple `a` of radius `1`, families `FF`, pushed-action data `P` and
 extra letters `ℓA` of the families, there are `ρ₀ > 1` and `ϑ < 1` such that over every monomial
 chart `C₁` and floor `θ₀` with `max θ₀ ϑ < logJacInf K C₁ ^ 4` there is `ρ₁ > 1` such that every
 `ρA ∈ (1, min ρ₀ ρ₁]` is the radius of a chart tower with extra letters over `C₁` with `ρ ≤ ρ₀`
@@ -50,7 +50,7 @@ and `θ₀ < θ < logJacInf K C₁ ^ 4`, together with an element `νA` of its s
 (`ChartTowerA.LiftEqA`). -/
 def ExistsTowerLevels : Prop := Bridge.StandingHypotheses₁.{u} fun k κ p =>
   ∀ K : IntermediateField k (HahnSeries ℝ κ), Monomialization.IsFunctionFieldIn K → HasLM K →
-    IsFull K → 0 < Monomialization.corank K → 2 ≤ ratRank K →
+    IsFull K → 0 < Monomialization.corank K → ¬ IsAddCyclic (orderGroup K) →
   ∀ (N : ℕ) (a : Fin N → HahnSeries ℝ κ), IsGaussTuple K a 1 →
   ∀ (n : ℕ) (FF : Fin n → Bridge.IsometricFamily K a) (P : PushAxioms p K a FF),
   ∀ (nA : ℕ) (ℓA : Fin nA → HenselianPointAction K 1),
@@ -71,7 +71,7 @@ eventual clauses of the chart tower (`ChartTowerA.EqEventually`) in place of the
 letters to the second chart. -/
 def ExistsChartTower : Prop := Bridge.StandingHypotheses₁.{u} fun k κ p =>
   ∀ K : IntermediateField k (HahnSeries ℝ κ), Monomialization.IsFunctionFieldIn K → HasLM K →
-    IsFull K → 0 < Monomialization.corank K → 2 ≤ ratRank K →
+    IsFull K → 0 < Monomialization.corank K → ¬ IsAddCyclic (orderGroup K) →
   ∀ (N : ℕ) (a : Fin N → HahnSeries ℝ κ), IsGaussTuple K a 1 →
   ∀ (n : ℕ) (FF : Fin n → Bridge.IsometricFamily K a) (P : PushAxioms p K a FF),
   ∀ (nA : ℕ) (ℓA : Fin nA → HenselianPointAction K 1),
