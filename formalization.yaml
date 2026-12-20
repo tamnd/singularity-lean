@@ -135668,3 +135668,15 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U7b-2: the pushed families, Singularity/Charts/Proof/PushFamilies.lean). On a push over a configuration in a large model, with pi as above, there are pushed families g1 that are isometric, fix the ground field, (a, c) and u, satisfy the condition g1_Q of a push, and equal Q̂ ∘ g_t on the ring of C1 in K. Each g1 t extends J on Q(K)(a) and fixes the Gauss tuple (u, c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.SubWitnessMap.isBoundaryMonomialAt
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (step L7c of the codimension clause for closure frames, Singularity/Frames/CodimWitnessSubPER.lean). Along a witness map whose map iota is defined on a subring S of the function field, a boundary monomial n at z whose inverse lies in S goes to the boundary monomial phi(n) at z''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.SubWitnessMap.isUnitSeriesAt
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (step L7c of the codimension clause for closure frames, Singularity/Frames/CodimWitnessSubPER.lean). Along a witness map whose map iota is defined on a subring S of the function field, a unit series at z with coefficients in S goes to a unit series at z'' after mapping by iota and renaming the variables along eT and eC. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.SubWitnessMap.residueIndep
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (step L7c of the codimension clause for closure frames, Singularity/Frames/CodimWitnessSubPER.lean). Along a witness map whose map iota is defined on a subring S of the function field, residue independence at z of unit series with coefficients in S persists at z'' after mapping by iota and renaming the variables along eT and eC. Axioms: propext, Classical.choice, Quot.sound.'

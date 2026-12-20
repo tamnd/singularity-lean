@@ -702,6 +702,7 @@ import Singularity.Frames.PushBallCentreRing
 import Singularity.Frames.PushBallCentreClearing
 import Singularity.Frames.PushBallCentre
 import Singularity.Frames.CodimWitnessPER
+import Singularity.Frames.CodimWitnessSubPER
 import Singularity.Frames.StableLogResolution
 import Singularity.Frames.StableLogLocus
 import Singularity.Frames.StableLogResolutionExists
