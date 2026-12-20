@@ -135880,3 +135880,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaves along the steps of a tower, Singularity/Flows/Proof/Wound/LeafEverywhereSteps.lean): if the equation of the Artin-Schreier step on the coordinate a has an Artin-Schreier leaf (e, y) at every point, then u(e) with y in place a, together with e, is a leaf of the step over u at every point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_leafEverywhere_family
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaf discs from the tower, Singularity/Flows/Proof/Wound/LeafDescent.lean): over an integral curve without constant terms, an admissible step has a leaf at every point, using finitely many sets of splitting radii for an Artin-Schreier step. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_leafEverywhere_take
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaf discs from the tower, Singularity/Flows/Proof/Wound/LeafDescent.lean): the composite of the first i steps of the tower of the quotient coordinates has a leaf at every point over the orbit of the origin. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsLeafDisc_of_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaf discs from the tower, Singularity/Flows/Proof/Wound/LeafDescent.lean): the universal Artin-Schreier solution gives a leaf disc of the quotient coordinates. The axioms are propext, Classical.choice and Quot.sound.'
