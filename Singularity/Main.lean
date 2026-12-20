@@ -718,6 +718,7 @@ import Singularity.Frames.TorusStalk
 import Singularity.Frames.MvFlowDivisibility
 import Singularity.Frames.BoundaryMonomialIntegral
 import Singularity.Frames.AwayOfFieldTorus
+import Singularity.Frames.AwayOfFieldTorusCoeff
 import Singularity.Frames.BallTube
 import Singularity.Frames.BallTubeReduction
 import Singularity.Frames.BallBoundary
