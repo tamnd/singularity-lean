@@ -136288,3 +136288,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (recentred series as translates, Singularity/Flows/Proof/Wound/RecentreTranslate.lean): at a point of the open unit polydisc the translates of an integral series are integral. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasIntegralCoeffs_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (chain rules for recentred series, Singularity/Flows/Proof/Wound/RecentreChain.lean): substituting integral series without constant terms into an integral series gives an integral series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueRingHom_comp_substBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (chain rules for recentred series, Singularity/Flows/Proof/Wound/RecentreChain.lean): over a spherically complete field, the values at z after substituting an integral family G without constant terms are the values at the point G(z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.translateFamily_eq_recentreTail
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (chain rules for recentred series, Singularity/Flows/Proof/Wound/RecentreChain.lean): for integral series in one variable and |c| < 1, the translates at the value at c are the recentred series H(c + T) - H(c). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.shiftTail_eq_translateFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (chain rules for recentred series, Singularity/Flows/Proof/Wound/RecentreChain.lean): in characteristic p over a perfect field, the translates F_m(x + X) - F_m(x) at a point of the open unit polydisc are the translates at the value at x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentreTail_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (chain rules for recentred series, Singularity/Flows/Proof/Wound/RecentreChain.lean): chain rule, one variable into many: for a family u of integral series in one variable without constant terms, integral Z and |c| < 1, recentring Z(u) at c gives the translate of Z at u(c) with the recentred u substituted. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentreTail_powerSeriesSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (chain rules for recentred series, Singularity/Flows/Proof/Wound/RecentreChain.lean): chain rule, one variable into one variable: for B integral without constant term, A integral and |c| < 1, recentring A(B) at c gives A recentred at B(c) with B recentred at c substituted. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.shiftTail_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (chain rules for recentred series, Singularity/Flows/Proof/Wound/RecentreChain.lean): chain rule for families: the translates of Z(S) at x are the translates of Z at S(x) with the translates of S at x substituted, for S integral without constant terms and Z bounded. The axioms are propext, Classical.choice and Quot.sound.'
