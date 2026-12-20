@@ -137392,3 +137392,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (steps of leaf discs, Singularity/Flows/Proof/Wound/LeafSteps.lean). With p at least 2 and pi nonzero, an Artin-Schreier leaf (e, y) of the coordinate u_a of an integral curve u without constant terms gives the leaf disc of the Artin-Schreier step on the coordinate a over u whose curve is u(e) with y in place a and whose series is e. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.shiftTail_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaves along the steps of a tower, Singularity/Flows/Proof/Wound/LeafEverywhereSteps.lean): the translates of the variables at any point are the variables. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.recentreTail_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaves along the steps of a tower, Singularity/Flows/Proof/Wound/LeafEverywhereSteps.lean): the recentred series of T at any point is T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.X_integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaves along the steps of a tower, Singularity/Flows/Proof/Wound/LeafEverywhereSteps.lean): T is integral without constant term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsLeafEverywhere.id
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaves along the steps of a tower, Singularity/Flows/Proof/Wound/LeafEverywhereSteps.lean): for U integral without constant terms, (U, T) is a leaf of the variables over U at every point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.shiftTail_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaves along the steps of a tower, Singularity/Flows/Proof/Wound/LeafEverywhereSteps.lean): in characteristic p the translates of an Artin-Schreier substitution at any point of the open unit polydisc are the substitution. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsLeafEverywhere.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaves along the steps of a tower, Singularity/Flows/Proof/Wound/LeafEverywhereSteps.lean): if (u, A) is a leaf of Z over U and (v, B) a leaf of S over u at every point, with S integral without constant terms and Z integral, then (v, A(B)) is a leaf of Z(S) over U at every point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsLeafEverywhere.of_inverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaves along the steps of a tower, Singularity/Flows/Proof/Wound/LeafEverywhereSteps.lean): for V integral without constant terms with an integral inverse D without constant terms, and u integral without constant terms, (D(u), T) is a leaf of V over u at every point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsLeafEverywhere.of_artinSchreierLeafAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaves along the steps of a tower, Singularity/Flows/Proof/Wound/LeafEverywhereSteps.lean): if the equation of the Artin-Schreier step on the coordinate a has an Artin-Schreier leaf (e, y) at every point, then u(e) with y in place a, together with e, is a leaf of the step over u at every point. The axioms are propext, Classical.choice and Quot.sound.'
