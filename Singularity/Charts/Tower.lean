@@ -46,6 +46,7 @@ import Singularity.Charts.Tower.ThetaStage
 import Singularity.Charts.Tower.ChartTowerUp
 import Singularity.Charts.Tower.InclusionAgree
 import Singularity.Charts.Tower.ChartTowerEq
+import Singularity.Charts.Tower.ChartTowerTop
 
 /-!
 # The tower over monomial charts
@@ -94,4 +95,5 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.ChartTowerUp`: lifts to the second chart read on a higher chart, and the chart tower at a smaller radius.
 * `Singularity.Charts.Tower.InclusionAgree`: the chart tower over the inclusion is the restriction of the level-2 evaluation of `H(C₂, a)`.
 * `Singularity.Charts.Tower.ChartTowerEq`: the points and the flows for the clauses of a chart tower on a higher chart.
+* `Singularity.Charts.Tower.ChartTowerTop`: the clauses of a chart tower and the matching of its moves with lifts, on a higher chart.
 -/
