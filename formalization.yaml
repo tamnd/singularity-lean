@@ -135852,6 +135852,18 @@ status:
       kind: theorem
       status: proved
       note: 'Statement P (node SG0V10110G), issue #1432 (step L7 of the codimension clause for closure frames, Singularity/Frames/AwayOfFieldTorusCoeff.lean). If a generates the boundary at y, the torus expansion maps the subring O_{X,y}[1/a] of the function field into O_{X,y}[1/a][[X]]: every coefficient of the expansion of an element of O_{X,y}[1/a] lies in O_{X,y}[1/a]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.liftAwayOfFieldS
+      kind: def
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (step L7 of the codimension clause for closure frames, Singularity/Frames/ClosureFrameTorusMap.lean). For a point z of the closure frame over y and a germ a at y not killed by the map of local rings, the extension of that map to the subring O_{X,y}[1/a] of the function field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.liftAwayOfFieldS_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (step L7 of the codimension clause for closure frames, Singularity/Frames/ClosureFrameTorusMap.lean). The extension to O_{X,y}[1/a] sends a germ to its image under the map of local rings. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.torus_map_liftAwayOfField
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (step L7 of the codimension clause for closure frames, Singularity/Frames/ClosureFrameTorusMap.lean). If a generates the boundary at y, the torus expansion of the closure frame at the image of s in O_{X,y}[1/a] is the torus expansion of s, which has coefficients in O_{X,y}[1/a], mapped by the extension of the map of local rings, with the variables renamed along the equality of ranks. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_gΘ
       kind: theorem
       status: proved
