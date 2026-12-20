@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Algebra.SeparableOfDerivation
 import Singularity.Valuation.T3PerturbRigid
 
 /-!
@@ -14,7 +15,7 @@ This file is part of the Lean work on Target T3 (milestone S11, issue #673), box
 * `Singularity.T3PerturbGenerators.valuation_derivation_le_of_dense`: a derivation bound moves from a dense subring to a separable element. Let `D` be a derivation of a valued field `F`, let `v (D e) ≤ r * v (e)` for each `e` of a subring `E`, and let `y` be a simple root of a polynomial with coefficients in `E`. If `E` is dense near `y`, then `v (D y) ≤ r * v (y)`.
 * `Singularity.T3PerturbGenerators.taylorDerivation`: the Hasse derivative `∂_l` of `E = k(ζ)`, the coefficient of `Z_l` in the Taylor map.
 * `Singularity.T3PerturbGenerators.valuation_derivation_le_of_isAnalyticBound`: if `v (D ζ_l) ≤ r * v (c_l)` for each `l`, then `v (D g) ≤ r * v (g)` for each `g ∈ E`.
-* `Singularity.T3PerturbGenerators.isSeparable_of_forall_derivation_eq_zero`: a finite field extension with no nonzero derivation is separable.
+* `Singularity.isSeparable_of_forall_derivation_eq_zero`, now in `Singularity.Algebra.SeparableOfDerivation`: a finite field extension with no nonzero derivation is separable.
 * `Singularity.T3PerturbGenerators.isAlgebraic_of_mem_henselization`: each `ζ_j` is algebraic over `k(ζ')`.
 * `Singularity.T3PerturbGenerators.isSeparable_adjoin_of_isAnalyticBound`: the field `L_0 = k(ζ')(ζ)` is separable over `k(ζ')`. This is Step 2 and Step 3 of the proof of the handbook.
 * `Singularity.T3PerturbGenerators.perturbationOfGenerators_holds`: Theorem 3.52.6.
@@ -199,30 +200,6 @@ theorem valuation_derivation_le_of_dense {R : Type*} [CommRing R] [Algebra R F]
   exact lt_irrefl _ hfinal
 
 end Dense
-
-section Kaehler
-
-/-- **No derivation gives separability.** Let `K/F` be a finite extension of fields such that each derivation of `K` over `F` with values in `K` is zero. Then `K/F` is separable. The module `Ω[K/F]` is zero, so `K/F` is formally unramified. -/
-theorem isSeparable_of_forall_derivation_eq_zero {F K : Type*} [Field F] [Field K] [Algebra F K]
-    [FiniteDimensional F K] (h : ∀ D : Derivation F K K, D = 0) : Algebra.IsSeparable F K := by
-  have hD : ∀ a : K, KaehlerDifferential.D F K a = 0 := fun a =>
-    (Module.forall_dual_apply_eq_zero_iff K _).1 fun φ => by
-      have := DFunLike.congr_fun (h (φ.compDer (KaehlerDifferential.D F K))) a
-      simpa using this
-  have : Subsingleton (KaehlerDifferential F K) := by
-    refine subsingleton_of_forall_eq 0 fun x => ?_
-    have hx : x ∈ Submodule.span K (Set.range (KaehlerDifferential.D F K)) := by
-      rw [KaehlerDifferential.span_range_derivation]
-      trivial
-    have hle : Submodule.span K (Set.range (KaehlerDifferential.D F K)) ≤ ⊥ := by
-      rw [Submodule.span_le]
-      rintro _ ⟨a, rfl⟩
-      simp [hD a]
-    simpa using hle hx
-  have : Algebra.FormallyUnramified F K := ⟨inferInstance⟩
-  exact Algebra.FormallyUnramified.isSeparable F K
-
-end Kaehler
 
 section Taylor
 
