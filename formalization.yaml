@@ -137380,3 +137380,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): for H distinguished of degree D with tail bound θ > 0 and a restricted f with coefficients of norm at most M, there are polynomials P_i with coefficients of norm at most M such that f minus the sum of P_i(H) X^i over i < D has coefficients of norm at most θ M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsLeafDisc.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (steps of leaf discs, Singularity/Flows/Proof/Wound/LeafSteps.lean). If (u, A) is a leaf disc of Z over U and (v, B) is a leaf disc of an integral family S without constant terms over u, then (v, A(B)) is a leaf disc of the composition Z(S) over U. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsArtinSchreierLeaf.pow_sub_C_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (steps of leaf discs, Singularity/Flows/Proof/Wound/LeafSteps.lean). An Artin-Schreier leaf (e, y) of H satisfies y^p - pi^(p-1) y = H(e). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsLeafDisc.of_artinSchreierLeaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (steps of leaf discs, Singularity/Flows/Proof/Wound/LeafSteps.lean). With p at least 2 and pi nonzero, an Artin-Schreier leaf (e, y) of the coordinate u_a of an integral curve u without constant terms gives the leaf disc of the Artin-Schreier step on the coordinate a over u whose curve is u(e) with y in place a and whose series is e. The axioms are propext, Classical.choice and Quot.sound.'
