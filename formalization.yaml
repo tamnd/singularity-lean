@@ -136980,3 +136980,23 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/NormalizationCharts.lean): the graded chart cover of the normalization of a closed subscheme of X, for an independent weight family with the fraction condition compatible with the composite of the normalization and the closed immersion.'
+    - name: Singularity.LinkPoint.restrictOpen
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13a (Singularity/Frames/ClosureUniformLift.lean): the restriction of a link point of X to an open W containing its centre, a link point of W for the pulled back boundary.'
+    - name: Singularity.LinkPoint.liesOver_restrictOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13a (Singularity/Frames/ClosureUniformLift.lean): the restriction of a link point to an open W containing its centre lies over it along the inclusion of W. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkPoint.comap_restrictOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13a (Singularity/Frames/ClosureUniformLift.lean): pushing the restriction of a link point to W back along the inclusion of W gives the link point again. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.exists_liesOver_localMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13a (Singularity/Frames/ClosureUniformLift.lean): for a stable log resolution of J(b + pi^M), every link point u of X with e^-M < |b + pi^M|_u lies under a link point of the local frame A_V along the local map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.controlsAt_of_isGoodAt_of_invertible
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13a (Singularity/Frames/ClosureUniformLift.lean): in the setting of the maximal extension over a stable open V of the normalized blow-up f of J, if sigma is good at a link point v of V lying over a link point u of X, and the inverse image of a stable ideal t along f is invertible, the composite ideal of sigma controls t at u. Axioms: propext, Classical.choice, Quot.sound.'
