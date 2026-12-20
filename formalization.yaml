@@ -136316,3 +136316,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (chain rules for recentred series, Singularity/Flows/Proof/Wound/RecentreChain.lean): chain rule for families: the translates of Z(S) at x are the translates of Z at S(x) with the translates of S at x substituted, for S integral without constant terms and Z bounded. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsLeafEverywhere
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (leaves at every point, Singularity/Flows/Proof/Wound/LeafEverywhere.lean): (u, A) is a leaf of Z over the curve U at every point: u and A are integral without constant terms, and for every |c| < 1 the recentred series of u and A at c form a leaf disc of the translates of Z at u(c) over U recentred at A(c). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsLeafEverywhere.leafDisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (leaves at every point, Singularity/Flows/Proof/Wound/LeafEverywhere.lean): a leaf at every point is a leaf disc of Z over U when Z and U have no constant terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsLeafDisc.factor_powerSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (leaves at every point, Singularity/Flows/Proof/Wound/LeafEverywhere.lean): the factor clause of a leaf disc for integral solutions by series in one variable, with an integral series theta in one variable. The axioms are propext, Classical.choice and Quot.sound.'
