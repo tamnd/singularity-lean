@@ -136496,3 +136496,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (composing leaf discs, Singularity/Flows/Proof/Wound/LeafCompose.lean). For a family V without constant terms with an integral inverse D without constant terms and an integral curve u without constant terms, (D(u), T) is a leaf disc of V over u, with theta = f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsWeightFamily.sumSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosure.lean): for a weight family W of a field L, the sum B of the W_l as a subring of L.'
+    - name: Singularity.IsWeightFamily.mem_sumSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosure.lean): membership in the subring B is membership in the sum of the W_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsWeightFamily.exists_basis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosure.lean): a basis l_1, ..., l_m of the lattice spanned by the weights l with W_l nonzero, with nonzero t_i in W_(l_i). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsWeightFamily.aeval_mem_iSup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosure.lean): the value at the t_i of a polynomial over W_0 lies in the sum of the W_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsWeightFamily.exists_mul_prod_pow_eq_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosure.lean): every z in the sum of the W_l times a power of t_1 ... t_m is the value at the t_i of a polynomial over W_0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsWeightFamily.isIntegrallyClosed_sumSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosure.lean): for an independent weight family, B is integrally closed: it is the localization of the polynomial ring over W_0 in m variables at the powers of the product of the variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsWeightFamily.isFractionRing_sumSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosure.lean): if every element of L times a nonzero element of B lies in B, then L is the field of fractions of B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsWeightFamily.mem_iSup_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosure.lean): for an independent weight family whose sum has L as its field of fractions, an element of L integral over B lies in B. Axioms: propext, Classical.choice, Quot.sound.'
