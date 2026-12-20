@@ -73,9 +73,9 @@ theorem exists_sub_lt_one_of_eval₂_eq_zero
     ⟨_, rfl⟩
   have hqk₀ : q.coeff k₀ = c k₀ := by
     rw [hq, finsetSum_coeff, Finset.sum_eq_single k₀]
-    · rw [coeff_C_mul_X_pow, if_pos rfl]
+    · rw [coeff_C_mul_X_pow, ite_eq_left rfl]
     · intro k _ hk
-      rw [coeff_C_mul_X_pow, if_neg (Ne.symm hk)]
+      rw [coeff_C_mul_X_pow, ite_eq_right (Ne.symm hk)]
     · intro h
       exact absurd hk₀ h
   have hsum : q.eval₂ g u = ∑ k ∈ Finset.range (P.natDegree + 1),

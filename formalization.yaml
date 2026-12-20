@@ -132136,6 +132136,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), if an intermediate field C1 of M over C holds a(0), an element algebraic over C(a(0), ..., a(m)) is algebraic over C1(a(1), ..., a(m)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsConnectedSpectrum.of_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), if an intermediate field C1 of M over C has connected tensor spectra over C and an intermediate field E of M over C1 has connected tensor spectra over C1, then each intermediate field of M over C inside E has connected tensor spectra over C. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Spectrum.isConnectedSpectrum_closureField_range
       kind: theorem
       status: proved

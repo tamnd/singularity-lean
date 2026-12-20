@@ -28,6 +28,8 @@ a field, and these subfields decide connectedness
 
 ## Main results
 
+* `Singularity.Spectrum.IsConnectedSpectrum.of_tower`: connected tensor spectra pass to the
+  intermediate fields inside a field with connected spectra over a field in between.
 * `Singularity.Spectrum.isConnectedSpectrum_closureField_range`: the elements algebraic over
   a finitely generated subfield form a field with connected tensor spectra.
 * `Singularity.Spectrum.IsConnectedSpectrum.of_closureField_singleton`: connected tensor spectra
@@ -68,6 +70,25 @@ theorem mem_closureField_tail {C : Type u} [Field C] [Algebra C M] (C₁ : Inter
   | zero => exact Set.mem_union_left _ ⟨⟨a 0, ha⟩, rfl⟩
   | succ j => exact Set.mem_union_right _ ⟨j, rfl⟩
 
+/-- **The tower step for connected spectra.** Let `C₁` be an intermediate field of `M / C` with
+connected tensor spectra over `C`, and let `E` be an intermediate field of `M / C₁` with connected
+tensor spectra over `C₁`. Then each intermediate field `S` of `M / C` inside `E` has connected
+tensor spectra over `C`. -/
+theorem IsConnectedSpectrum.of_tower (ham : ValuedAmalgamation.{u}) {C : Type u} [Field C]
+    [Algebra C M] {C₁ S : IntermediateField C M} {E : IntermediateField C₁ M}
+    (hle : ∀ x ∈ S, x ∈ E) (h₁ : IsConnectedSpectrum C C₁ (w.comap (algebraMap C₁ M)))
+    (h₂ : IsConnectedSpectrum C₁ E (w.comap (algebraMap E M))) :
+    IsConnectedSpectrum C S (w.comap (algebraMap S M)) := by
+  have hE : IsConnectedSpectrum C E (w.comap (algebraMap E M)) :=
+    IsConnectedSpectrum.trans (by
+      refine Valuation.ext fun c => ?_
+      simp only [Valuation.comap_apply]
+      rw [← IsScalarTower.algebraMap_apply]) h₁ h₂
+  let f : S →ₐ[C] E :=
+    { S.val.toRingHom.codRestrict E fun x => hle _ x.2 with
+      commutes' := fun c => Subtype.ext (S.val.commutes c) }
+  exact IsConnectedSpectrum.of_isometry ham f (fun _ => rfl) hE
+
 /-- **Finitely many generators.** Under amalgamation of valued fields, let `Base` pass from `C`
 to the limit field of each algebraically closed intermediate field of `M / C`, and for `C` with
 `Base C`, let the elements algebraic over each `C(a)` form a field with connected tensor spectra
@@ -96,21 +117,9 @@ theorem isConnectedSpectrum_closureField_range [IsAlgClosed M] (ham : ValuedAmal
     have h₁ : IsConnectedSpectrum C (limitField w (Dimension.closureField C {a 0})) _ :=
       isConnectedSpectrum_limitField ham (hone C hC (a 0))
     have hE := ih (limitField w (Dimension.closureField C {a 0})) (hbase C _ hK₀ hC) (Fin.tail a)
-    have h₂ := IsConnectedSpectrum.trans (by
-      refine Valuation.ext fun c => ?_
-      simp only [Valuation.comap_apply]
-      rw [← IsScalarTower.algebraMap_apply]) h₁ hE
     have ha₀ : a 0 ∈ limitField w (Dimension.closureField C {a 0}) :=
       le_limitField _ (mem_closureField (Set.mem_singleton _))
-    have hmem : ∀ x : Dimension.closureField C (Set.range a), (x : M) ∈
-        Dimension.closureField (limitField w (Dimension.closureField C {a 0}))
-          (Set.range (Fin.tail a)) := fun x => mem_closureField_tail _ a ha₀ x.2
-    let f : Dimension.closureField C (Set.range a) →ₐ[C] Dimension.closureField
-        (limitField w (Dimension.closureField C {a 0})) (Set.range (Fin.tail a)) :=
-      { (Dimension.closureField C (Set.range a)).val.toRingHom.codRestrict _ hmem with
-        commutes' := fun c =>
-          Subtype.ext ((Dimension.closureField C (Set.range a)).val.commutes c) }
-    exact IsConnectedSpectrum.of_isometry ham f (fun _ => rfl) h₂
+    exact IsConnectedSpectrum.of_tower ham (fun x hx => mem_closureField_tail _ a ha₀ hx) h₁ hE
 
 /-- **Connected spectra from one generator.** Under the hypotheses of
 `Singularity.Spectrum.isConnectedSpectrum_closureField_range`, `M` has connected tensor spectra
