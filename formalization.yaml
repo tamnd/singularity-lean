@@ -116573,8 +116573,8 @@ status:
       note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). A map of the model field that is the leaf substitution of the virtual coordinates sends each base member t_m, m < j, to the constant eta(t_m). This is a definition of a proposition, proved by Singularity.Model.leafFibreFixesBase in Singularity/Flows/Proof/Wound/LeafFibreExists.lean.'
     - name: Singularity.Model.LeafFibreUniversal
       kind: statement
-      status: open
-      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). Under integral displacement on the model, a map of the model field that is the leaf substitution of the virtual coordinates and fixes the base is a universal fibre over the base field at level j, for a separating basis that starts with t_j and has an invertible fibre matrix. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). Under integral displacement on the model, a map of the model field that is the leaf substitution of the virtual coordinates and fixes the base is a universal fibre over the base field at level j, for a separating basis that starts with t_j and has an invertible fibre matrix. This is a definition of a proposition, proved by Singularity.Model.leafFibreUniversal in Singularity/Flows/Proof/Wound/LeafFibreUniversal.lean.'
     - name: Singularity.Model.CarriedFibreDisplacement
       kind: statement
       status: open
@@ -116643,6 +116643,14 @@ status:
       kind: theorem
       status: proved
       note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The step LeafFibreMovesLastBase holds: the leaf fibre sends t_j to eta(t_j) + lambda A(Z_0).'
+    - name: Singularity.Model.LevelData.exists_subst_leafSubst
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Over a state frame, a contractive fibre of the model field over the base field at level j, over an isometric extension, that moves t_j by at most the speed of a line flow is the leaf fibre of a leaf disc followed by a substitution of integral series without constant terms.'
+    - name: Singularity.Model.leafFibreUniversal
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The step LeafFibreUniversal holds: under integral displacement on the model, the leaf fibre is contractive, has an invertible linear part on a leaf basis, and every contractive fibre factors through it.'
     - name: Singularity.Charts.HasTwistBL
       kind: definition
       status: proved
