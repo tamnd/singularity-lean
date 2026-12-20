@@ -136748,6 +136748,18 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5b, integer constants, Singularity/Charts/Letter/Equivariant/Constants.lean). The residue of omega at a class is transcendental over k: no non-zero polynomial over k vanishes at it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_near_map_y_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4a.0: the dense value leaf, Singularity/Charts/Tower/CorankDense.lean). A regular local chart has a point Q of its ring, a k-algebra map near the inclusion, that sends one non-monomial coordinate y_j to 0, fixes every other coordinate, and so moves each coordinate by at most |y_j| times its normalizer. It comes from the ball point with prescribed non-monomial coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_lt_one_forall_absVal_le_of_isAddCyclic
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4a.0: the dense value leaf, Singularity/Charts/Tower/CorankDense.lean). If the orders of L form a cyclic group and some f in L has 0 < |f| < 1, there is a gamma < 1 that bounds every value of L below 1: a non-zero element of value below 1 has order a positive multiple of the generator. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.not_isAddCyclic_orderGroup_of_corank_pos
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4a.0: the dense value leaf, Singularity/Charts/Tower/CorankDense.lean). A full field with local monomialization and positive corank has a non-cyclic order group, so its values are dense. Otherwise the values below 1 stay below some gamma < 1; a monomial chart with chart constant epsilon above the square root of gamma has a non-monomial coordinate y with |y| < epsilon^2, and the point that kills y gives epsilon <= |y|, a contradiction. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved

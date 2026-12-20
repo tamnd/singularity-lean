@@ -48,6 +48,7 @@ import Singularity.Charts.Tower.InclusionAgree
 import Singularity.Charts.Tower.ChartTowerEq
 import Singularity.Charts.Tower.ChartTowerTop
 import Singularity.Charts.Tower.ThetaError
+import Singularity.Charts.Tower.CorankDense
 
 /-!
 # The tower over monomial charts
@@ -98,4 +99,5 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.ChartTowerEq`: the points and the flows for the clauses of a chart tower on a higher chart.
 * `Singularity.Charts.Tower.ChartTowerTop`: the clauses of a chart tower and the matching of its moves with lifts, on a higher chart.
 * `Singularity.Charts.Tower.ThetaError`: tools for the closeness clauses of a chart tower: moves by a tuple with one entry replaced, closeness from bounds on generators and coordinates, and the bound of a free word on a product chart.
+* `Singularity.Charts.Tower.CorankDense`: a full field with local monomialization and positive corank has a non-cyclic order group, so its values are dense.
 -/
