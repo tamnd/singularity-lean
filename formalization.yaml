@@ -136732,3 +136732,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosureGraded.lean): for an independent weight family whose sum has L as its field of fractions, a subring S of L that contains a graded subring R, is integral over R and is integrally closed in L, is graded. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isGradedBy_map_of_decompose_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/NormalizationCharts.lean): a subgroup of the sections over U_x that contains the homogeneous components of its elements has graded image under an additive map sending the sections of weight l into W_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.integralChart
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/NormalizationCharts.lean): the chart at z along an affine morphism f : Y -> X, the preimage of U_{f z}.'
+    - name: Singularity.LinkFrame.IsWeightCompatible
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/NormalizationCharts.lean): the weights W of K(Y) are compatible with f : Y -> X: the image at z of the germ of a section over U_{f z} of weight l lies in W_l.'
+    - name: Singularity.LinkFrame.IsWeightCompatible.mem_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/NormalizationCharts.lean): for compatible weights, the image in K(Y) of the pullback of a section of weight l over U_{f z} lies in W_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isGradedBy_integralChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/NormalizationCharts.lean): along an integral morphism from an integral scheme with integrally closed local rings, for an independent compatible weight family with the fraction condition, the sections over the chart at z are graded. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isGradedBy_boundary_integralChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/NormalizationCharts.lean): under the same hypotheses, the sections of the pullback of the boundary over the chart at z are graded. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.integralChartCover
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/NormalizationCharts.lean): under the same hypotheses, the graded chart cover by the charts along f.'
+    - name: Singularity.LinkFrame.normalizationChartCover
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/NormalizationCharts.lean): the graded chart cover of the normalization of a closed subscheme of X, for an independent weight family with the fraction condition compatible with the composite of the normalization and the closed immersion.'
