@@ -136460,6 +136460,42 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.4a, conjugating an additive cover, Singularity/Charts/Letter/Flow/ConjugateCover.lean). An additive cover conjugated by a group isomorphism that sends values of one word family to values of another at partner tuples is an additive cover of the second family, given equivariance of the second family and of the conjugated cover. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.moveFiberEquiv_smul_of_res_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, conjugating by a legal move, Singularity/Charts/Letter/Flow/MoveConjugate.lean). A legal move commutes, on the fibre of grade, with every group element that fixes its parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.moveFiberEquiv_symm_smul_of_res_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, conjugating by a legal move, Singularity/Charts/Letter/Flow/MoveConjugate.lean). The inverse of a legal move commutes, on the fibre of grade, with every group element that fixes its parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.permCongr_mem_finiteRankSupportSubgroup
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, conjugating by a legal move, Singularity/Charts/Letter/Flow/MoveConjugate.lean). Conjugation by a bijection of fibres that commutes, together with its inverse, with the group elements fixing a tuple keeps the finite rank support group, with the support grown by the tuple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.moveConj
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, conjugating by a legal move, Singularity/Charts/Letter/Flow/MoveConjugate.lean). Conjugation by the move bijection, a group isomorphism from the finite rank support group at the moved class to the one at the class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coe_moveConj_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, conjugating by a legal move, Singularity/Charts/Letter/Flow/MoveConjugate.lean). The conjugated permutation is the move, then the given permutation, then the inverse move. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.moveConj_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, conjugating by a legal move, Singularity/Charts/Letter/Flow/MoveConjugate.lean). The move applied to the conjugated permutation at a point is the given permutation at the moved point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.moveConj_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, conjugating by a legal move, Singularity/Charts/Letter/Flow/MoveConjugate.lean). Conjugation by the move is equivariant for the automorphisms of kappa over the defining field of the class with the move parameters adjoined. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isGenericFamilyOver_blocks_iff_tuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, conjugating by a legal move, Singularity/Charts/Letter/Flow/MoveConjugate.lean). The blocks of a tuple of length M times N form a generic family over a set exactly when the tuple is generic over it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isAdditiveCover_moveConj
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, conjugating by a legal move, Singularity/Charts/Letter/Flow/MoveConjugate.lean). For an equivariant extension of a conjugation stable shape, an additive cover at the moved class conjugated by the move is an additive cover of the word family at the class, over the defining field with the move parameters adjoined. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved

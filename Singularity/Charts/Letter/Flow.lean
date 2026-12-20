@@ -6,6 +6,7 @@ import Singularity.Charts.Letter.Flow.ConjugateCover
 import Singularity.Charts.Letter.Flow.CoverChange
 import Singularity.Charts.Letter.Flow.Defs
 import Singularity.Charts.Letter.Flow.FiberAut
+import Singularity.Charts.Letter.Flow.MoveConjugate
 import Singularity.Charts.Letter.Flow.WordFamily
 
 /-!
@@ -24,4 +25,6 @@ Block B3.4a of round R1 of Statement C (issue #1435).
   and up to an intermediate field of finite rank over the defining field.
 * `Singularity.Charts.Letter.Flow.ConjugateCover`: an additive cover conjugated by a group
   isomorphism that matches values at partner tuples is again an additive cover.
+* `Singularity.Charts.Letter.Flow.MoveConjugate`: conjugation by a legal move between finite rank
+  support groups, its equivariance, and the conjugated additive cover.
 -/
