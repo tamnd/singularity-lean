@@ -130444,6 +130444,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L10 of the closure frames: if A fixes the powers of its boundary then so does A_V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.trdeg_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L10 of the closure frames: the function fields of A_V and of A have the same transcendence degree over k, since the two frames have the same effective dimension and torus rank. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.localWitnessMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L10 of the closure frames: the witness map from A at g z to A_V at a point z of V: the witness map to the frame A_2 on Y followed by the witness map to its restriction to V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.codimLEAtPoint_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L10 of the closure frames: if the codimension of A at the image of a point z of V is at most m, so is the codimension of A_V at z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.codimLE_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L10 of the closure frames: if the codimension of A is at most m, so is the codimension of A_V: a point of the link of A_V restricts to a point of the link of A centred at the image of its centre. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.hasIntegralCoeffs_map_iff_of_isometry
       kind: theorem
       status: proved
