@@ -136352,6 +136352,10 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S11, part A.1: the push read by the descent chart, Singularity/Charts/Proof/DescentPush.lean). A push of a configuration with a Gauss of radius 1 over K is a descent push, given a centred push point that also carries the backward families, the backward letter flow on C1, a torus flow along u and the inverse action of the tower. Fullness of Q(K)(u) and (a, c) Gauss of radius 1 over it come from the later field of the push. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.IsDescentChart.stableAt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A.2: the descent chart, Singularity/Charts/Proof/DescentChart.lean). A descent chart is stable at its chart C: under every isometry fixing the ground field that acts on K(a) as a family and fixes u and b, and under every torus move over K along (u, b). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved
