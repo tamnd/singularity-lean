@@ -116713,8 +116713,8 @@ status:
       note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). Under integral displacement on the model, a map of the model field that is the leaf substitution of the virtual coordinates and fixes the base is a universal fibre over the base field at level j, for a separating basis that starts with t_j and has an invertible fibre matrix. This is a definition of a proposition.'
     - name: Singularity.Model.CarriedFibreDisplacement
       kind: statement
-      status: open
-      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). A fibre of K that is a map sending t_j to eta(t_j) + lambda A(Z_0), followed by an integral substitution without constant terms that does not shrink coefficients, moves t_j by at least |lambda| at some coefficient. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). A fibre of K that is a map sending t_j to eta(t_j) + lambda A(Z_0), followed by an integral substitution without constant terms that does not shrink coefficients, moves t_j by at least |lambda| at some coefficient. This is a definition of a proposition. Proved as Singularity.Model.carriedFibreDisplacement in Proof/Wound/CarriedFibre.lean.'
     - name: Singularity.Model.nonempty_fibreSystem_of_coeff_ge
       kind: theorem
       status: proved
@@ -116739,6 +116739,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf route). The inputs of the leaf route give the displacement bound (D). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.coeff_powerSeries_subst_X_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (carried leaf fibre). The coefficient of Z_i to the power m in A(Z_i) is the coefficient of A at m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.hasIntegralCoeffs_powerSeries_subst_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (carried leaf fibre). A series in one variable with integral coefficients stays integral as a series in the variable Z_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.carriedFibreDisplacement
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (carried leaf fibre). Proof of CarriedFibreDisplacement: a fibre of K that is a map of the model field sending t_j to eta(t_j) + lambda A(Z_0), followed by an integral substitution without constant terms that does not shrink coefficients, moves t_j by at least the absolute value of lambda at some coefficient. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HasTwistBL
       kind: definition
       status: proved
