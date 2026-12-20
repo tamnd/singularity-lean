@@ -135207,7 +135207,7 @@ status:
     - name: Singularity.Charts.Configuration.PushData.later
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435 (item C-S4, part S4b). The later configuration of a push, with K0'' = Q(K0), T'' = (Q(T), u), a'' = (a, c), the later formal flows, the same constant and the pushed Psi, for flows and a model chosen after the push.'
+      note: 'Milestone M5, issue #1435 (item C-S4, part S4b). The later configuration of a push, with K0'' = Q(K0), T'' = (Q(T), u), a'' = (a, c), the later formal flows, the square root of the constant and the pushed Psi, for flows and a model chosen after the push.'
     - name: Singularity.Charts.Configuration.PushData.IsPush
       kind: structure
       status: proved
@@ -135344,6 +135344,42 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U6: the corank of the ground field drops, Singularity/Charts/Proof/PushGround.lean). On a push whose core conditions hold, of a configuration with isometric flows, cork Q(K0) < cork K0: cork Q(K0) is at most cork Q(K0)(Q(T)) = cork Q(K), which is below cork K = cork K0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPush.isPushCoreView
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part S6a: the later configuration, Singularity/Charts/Proof/ConfigurationLater.lean). A push over a tower record satisfies the core conditions of a push. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.laterField_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part S6a: the later configuration, Singularity/Charts/Proof/ConfigurationLater.lean). On a push whose core conditions hold, the later field Q(K0)(Q(T), u) is Q(K)(u). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.later_fg
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part S6a: the later configuration, Singularity/Charts/Proof/ConfigurationLater.lean). For a configuration, the pushed ground field Q(K0) is finitely generated, as the image of K0 under Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.later_trdeg_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part S6a: the later configuration, Singularity/Charts/Proof/ConfigurationLater.lean). For a configuration, the pushed ground field Q(K0) has transcendence degree at most n, as the image of K0 under Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.later_lm
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part S6a: the later configuration, Singularity/Charts/Proof/ConfigurationLater.lean). For a configuration, the pushed ground field Q(K0) has local monomialization at all embeddings, as the image of K0 under Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.later_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part S6a: the later configuration, Singularity/Charts/Proof/ConfigurationLater.lean). On a push of a configuration whose core conditions hold, (Q(T), u) is algebraically independent over Q(K0): Q(T) by transport along the k-isomorphism from K0 to Q(K0), and u since it is Gauss of positive radius, hence transcendental, over Q(K) = Q(K0)(Q(T)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.later_gauss
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part S6a: the later configuration, Singularity/Charts/Proof/ConfigurationLater.lean). On a push of a configuration whose core conditions hold, (a, c) is Gauss of radius 1 over the later field, which is Q(K)(u). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.later_Ψ_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part S6a: the later configuration, Singularity/Charts/Proof/ConfigurationLater.lean). On a push of a configuration whose core conditions hold, the pushed finite set Q(Psi) lies in the later field and misses 0, since Q is injective on K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.IsPush.isConfiguration_later
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part S6a: the later configuration, Singularity/Charts/Proof/ConfigurationLater.lean). On a push of a configuration, the later configuration is a configuration when its formal flows have positive radius and law constants in k, and its flows and model satisfy their conditions. The constant of the later configuration is the square root of the constant, which is still above 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.twistRest
       kind: definition
       status: proved

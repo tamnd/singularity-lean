@@ -10,7 +10,8 @@ import Singularity.Charts.Proof.PushView
 A push of a configuration `X` (`Charts.Configuration.PushData`) is a tower record over `(K, a)`
 whose families realize the flows of `X`, a view of it (`Charts.Descent.PushView`) and formal flows
 `α'` of the later field. The later configuration (`Charts.Configuration.PushData.later`) has
-`K₀' = Q(K₀)`, `T' = (Q(T), u)` and `a' = (a, c)`; its flows and model are chosen after the push.
+`K₀' = Q(K₀)`, `T' = (Q(T), u)`, `a' = (a, c)` and `γ' = √γ`; its flows and model are chosen
+after the push.
 The conditions (`Charts.Configuration.PushData.IsPush`) add to those of the view that `gΘ` has a
 group law over the later field and fixes `(a, c)`, that the pushed families come from a push point
 on `C₂` (`Charts.Configuration.HasPushPoint`), that the `α'_l` move along `Q`, and that the corank
@@ -152,7 +153,8 @@ def tuple : Fin (P.R.e + P.R.e + 1) → Ω := P.V.tuple
 def radii : Fin (P.R.e + P.R.e + 1) → ℝ≥0 := P.V.radii
 
 open scoped Classical in
-/-- The later configuration, for flows `g'` and a model `A'` chosen after the push. -/
+/-- The later configuration, for flows `g'` and a model `A'` chosen after the push. Its constant
+is `√γ`. -/
 def later (q' : ℕ) (g' : Fin q' → Ω ≃+* Ω) (A' : Subalgebra k Ω) : Configuration k κ where
   K₀ := P.laterK₀
   j := X.j + 1
@@ -163,7 +165,7 @@ def later (q' : ℕ) (g' : Fin q' → Ω ≃+* Ω) (A' : Subalgebra k Ω) : Conf
   g := g'
   m := X.m
   α := P.α'
-  γ := X.γ
+  γ := NNReal.sqrt X.γ
   A := A'
   Ψ := X.Ψ.image (pushFun P.V.Q)
 
@@ -172,6 +174,8 @@ def later (q' : ℕ) (g' : Fin q' → Ω ≃+* Ω) (A' : Subalgebra k Ω) : Conf
 @[simp] theorem later_field (q' g' A') : (P.later q' g' A').field = P.laterField := rfl
 
 @[simp] theorem later_a (q' g' A') : (P.later q' g' A').a = Fin.append X.a P.V.c := rfl
+
+@[simp] theorem later_γ (q' g' A') : (P.later q' g' A').γ = NNReal.sqrt X.γ := rfl
 
 /-- The conditions on a push of `X` for the class `G`: the view is a push, the families realize
 the flows of `X`, the formal flows move along `Q`, and the corank of `K₀` drops. -/
