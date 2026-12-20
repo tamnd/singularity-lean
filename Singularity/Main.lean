@@ -137,6 +137,7 @@ import Singularity.Frames.ClassChartStalk
 import Singularity.Frames.WallIntegral
 import Singularity.Frames.AwayOfField
 import Singularity.Frames.ClosureFrame
+import Singularity.Frames.ClosureFrameConstraints
 import Singularity.Frames.StableClosedSubset
 import Singularity.Frames.LocalBox
 import Singularity.Frames.OneBlowup
