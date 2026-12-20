@@ -132328,6 +132328,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (combinations of p-th powers). In characteristic p, if an intermediate field G0 of N over k contains every p-th power and f is not in G0, some derivation of N over k vanishes on G0 and sends f to 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.exists_pthRoot_addMonoidHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (dividing p-th power relations by p). In characteristic p a field B has an additive map mu with mu 1 = 1 and mu (beta^p b) = beta mu b, the inverse of Frobenius after a linear form over the p-th powers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.sum_mul_eq_zero_of_sum_mul_pow_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (dividing p-th power relations by p). If L over B keeps linear independence over the p-th powers and the sum of b_i x_i^p is zero, then the sum of mu(b_i) x_i is zero for every such map mu. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.mem_of_pow_eq_sum_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (dividing p-th power relations by p). For y algebraically independent over B with L separable over B(y), if z^p is a sum of terms b_i x_i^p with b_i in B and x_i in an intermediate field S containing B, then z lies in S. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.IsIntegralFlow.blowupFieldEquiv_coeff_rescale_flow_mem
       kind: theorem
       status: proved
