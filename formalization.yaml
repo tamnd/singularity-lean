@@ -9109,6 +9109,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The frame beta along the orbit of the origin under a line flow is constant except in coordinate i, where it moves by lambda T.'
+    - name: Singularity.LineFlows.IsLineFlow.subst_map_orbit
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For a line flow and a series g without constant term, the coordinates beta_m of the orbit of the origin at the parameter g, with coefficients mapped by a ring map, are the constant beta_m(0) plus the speed times g in the direction of the flow.'
+    - name: Singularity.Model.LevelData.eq_of_subst_β_eq
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Over a state frame, two families without constant terms on which every coordinate beta_m of a level, with coefficients mapped by a ring map, takes the same value are equal, since the linear part of beta is invertible.'
     - name: Singularity.LineFlows.IsLineFlow.sum_coeff_mul_coeff_none
       kind: theorem
       status: proved
