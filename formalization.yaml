@@ -136424,6 +136424,26 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S11, part A.2: the descent chart, Singularity/Charts/Proof/DescentChart.lean). A descent chart is stable at its chart C: under every isometry fixing the ground field that acts on K(a) as a family and fixes u and b, and under every torus move over K along (u, b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.absVal_Q_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S7: the later configuration keeps polynomial models, Singularity/Charts/Proof/PushLaterModels.lean). On a push, Q moves each element of K(u) in the ring of C3 by less than 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.absVal_Q_eq_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S7: the later configuration keeps polynomial models, Singularity/Charts/Proof/PushLaterModels.lean). On a push, Q keeps the elements of absolute value 1 of the ring of C3 at absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.of_cast
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S7: the later configuration keeps polynomial models, Singularity/Charts/Proof/PushLaterModels.lean). A polynomial model of the cast of a formal flow is a polynomial model of the flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.IsPush.isPolynomialModel_later
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S7: the later configuration keeps polynomial models, Singularity/Charts/Proof/PushLaterModels.lean). On a push, a polynomial model (t, theta, M) of a formal flow whose generators lie in the ring of C1 gives the polynomial model ((Q t, u), Q theta, M) of the later formal flow. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.IsPush.hasPolynomialModels_later
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S7: the later configuration keeps polynomial models, Singularity/Charts/Proof/PushLaterModels.lean). On a push, if every formal flow has a polynomial model with generators in the ring of C1, then the later configuration has polynomial models. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved
