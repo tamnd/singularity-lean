@@ -26,6 +26,7 @@ import Singularity.Flows.Proof.Wound.DichotomySplit
 import Singularity.Flows.Proof.Wound.EndSplit
 import Singularity.Flows.Proof.Wound.EtaleDefs
 import Singularity.Flows.Proof.Wound.FibreSplit
+import Singularity.Flows.Proof.Wound.FibreTower
 import Singularity.Flows.Proof.Wound.FibreTransport
 import Singularity.Flows.Proof.Wound.FiniteOrbits
 import Singularity.Flows.Proof.Wound.FlowKernel
@@ -206,6 +207,8 @@ A universal fibre for one separating family is universal for every other separat
 When an extension keeps linear independence over the `p`-th powers, a relation `∑ bᵢ xᵢ ^ p = 0` divided by `p` gives `∑ μ(bᵢ) xᵢ = 0` for an additive `p`-th root `μ` of a linear form over the `p`-th powers, and an element whose `p`-th power is `∑ bᵢ xᵢ ^ p` with each `xᵢ` in an intermediate field `S ⊇ B` lies in `S`; these are in `Proof/Wound/PthPowerCancel.lean`.
 
 Over a separating transcendence basis `t`, the fibre members `t_j, ..., t_{n-1}` stay algebraically independent over the base field at level `j`, `K` stays separable over the field they generate over it, and for an intermediate field `N` containing the base field and `z ∉ N` with `z ^ p ∈ N`, some derivation of `N` vanishes on the base field and not at `z ^ p`; these are in `Proof/Wound/RootDerivation.lean`.
+
+The extension of fibres to the field, `FibreExtendsToField`, is proved in `Proof/Wound/FibreTower.lean`: a universal fibre of a field `M` that contains the base field at level `j` and all `p ^ a`-th powers reaches `M ⊔ k⟮z⟯` from any intermediate field whenever `z ^ p` lies in it, by the extension along a `p`-th root, so it reaches `K` one root at a time, and there the family can be replaced by the fibre members `t_j, ..., t_(n-1)`.
 
 ## Source
 
