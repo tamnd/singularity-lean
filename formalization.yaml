@@ -135584,3 +135584,47 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (levels of a preserved tower, Singularity/Flows/Proof/Wound/LevelPrefix.lean): a pair preserving an admissible tower and a base map β(Ω) has automorphisms τ''_i of all levels that conjugate the levels, the steps s_i, the prefixes Z_i (Z_i ∘ τ''_i = τ''_0 ∘ g(Z_i)) and the factor β (β ∘ τ''_0 = g(β)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasValueAt_unit_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (values of recentred series, Singularity/Flows/Proof/Wound/RecentreValue.lean): a value of a series in one variable at z is a sum of the terms f_n z^n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_recentre_term_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (values of recentred series, Singularity/Flows/Proof/Wound/RecentreValue.lean): for H integral, the terms binom(l + m, m) H_(l+m) c^l of the coefficients of H(c + T) are bounded by |c|^l. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasValuedSum_coeff_recentre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (values of recentred series, Singularity/Flows/Proof/Wound/RecentreValue.lean): the coefficients of H(c + T) are the sums over l of binom(l + m, m) H_(l+m) c^l. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasIntegralCoeffs_recentre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (values of recentred series, Singularity/Flows/Proof/Wound/RecentreValue.lean): H(c + T) has integral coefficients for H integral and |c| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasValueAt_recentre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (values of recentred series, Singularity/Flows/Proof/Wound/RecentreValue.lean): for H integral and |c|, |z| < 1, H(c + T) has at z the value of H at c + z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_recentre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (values of recentred series, Singularity/Flows/Proof/Wound/RecentreValue.lean): the value of H(c + T) at z is the value of H at c + z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.constantCoeff_recentre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (values of recentred series, Singularity/Flows/Proof/Wound/RecentreValue.lean): the constant term of H(c + T) is the value of H at c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_recentreTail
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (values of recentred series, Singularity/Flows/Proof/Wound/RecentreValue.lean): the value of H(c + T) - H(c) at z is H(c + z) - H(c). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasIntegralCoeffs_recentreTail
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (values of recentred series, Singularity/Flows/Proof/Wound/RecentreValue.lean): H(c + T) - H(c) has integral coefficients for H integral and |c| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.constantCoeff_recentreTail
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (values of recentred series, Singularity/Flows/Proof/Wound/RecentreValue.lean): H(c + T) - H(c) has no constant term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_comp_eq_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (values of recentred series, Singularity/Flows/Proof/Wound/RecentreValue.lean): if f ∘ τ = g(f) for an isometric automorphism g and integral series τ_a with constant terms of absolute value below 1, then f(τ(g(x))) = g(f(x)) on the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
