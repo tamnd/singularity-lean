@@ -116455,6 +116455,34 @@ status:
       kind: theorem
       status: proved
       note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Over a large valued field, the embedding of a contractive fibre and its values at a point of the open unit polydisc differ by an automorphism that is trivial on the graded pieces.'
+    - name: Singularity.Model.isUnitBounded_jacobian
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The Jacobian of a family with uniformly bounded coefficients is bounded on the closed unit polydisc.'
+    - name: Singularity.Model.valuation_det_coeff_single_map
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. An isometric ring map of the coefficients keeps the absolute value of the determinant of the linear part of a family.'
+    - name: Singularity.Model.IsContractiveFibre.valuation_coeff_le_sup
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The members of a contractive fibre at a family have coefficients bounded by the largest absolute value of the embedded family.'
+    - name: Singularity.Model.IsUniversalFibre.hasConstantNorm_jacobian
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Over a large valued field of positive characteristic, the Jacobian of the linear part of a universal fibre has constant absolute value on the closed unit polydisc.'
+    - name: Singularity.Model.IsUniversalFibre.exists_recentre
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Over a large valued field of positive characteristic, the translate of a universal fibre by a point of the open unit polydisc is a universal fibre for a graded-trivial twist of the embedding, reached by a unit polydisc automorphism with that point as constant terms.'
+    - name: Singularity.Model.UniversalFibreIsHomogeneous
+      kind: definition
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The statement that universal fibres over large valued fields are homogeneous: constant norm of the Jacobian and recentring at every point of the open unit polydisc.'
+    - name: Singularity.Model.universalFibreIsHomogeneous
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Universal fibres over large valued fields are homogeneous.'
     - name: Singularity.Model.FibreSystem.of_coeff
       kind: theorem
       status: proved
