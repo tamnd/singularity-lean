@@ -12277,6 +12277,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). A free word in finitely many parameters, small at a Gauss tuple, is small at every centred point of the product chart of a deep enough monomial chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelChain
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). A chain of monomial charts D 0, D 1, ... of K over a chart C1: D 0 dominates C1 and each D (m + 1) dominates D m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelChain.Lev
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). Level m of a chain of charts: the restrictions to the product chart of C1 of the points of the product chart of D m centred at the coordinates of D m and a. The levels decrease with m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelChain.topLev
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The highest level at most M of a chain of charts that holds a given point, and 0 if there is none. A point on some level at most M lies on this level. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_levelStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The next chart of a chain. Over a monomial chart, for finitely many point actions with lift thresholds below 1, a finite set of non-zero elements, a property that holds far enough up and x < 1, there are an element nu of K with x < |nu| < 1 and a dominating monomial chart with the property, with nu in its ring and the elements as adapted monomials, on which every action lifts along nu. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_levelChain
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). If every monomial chart is dominated by a monomial chart related to it by R, then over a monomial chart C1 there is a chain of charts with R C1 (D 0) and R (D m) (D (m + 1)) for every m. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
