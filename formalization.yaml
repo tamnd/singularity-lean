@@ -135628,3 +135628,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (values of recentred series, Singularity/Flows/Proof/Wound/RecentreValue.lean): if f ∘ τ = g(f) for an isometric automorphism g and integral series τ_a with constant terms of absolute value below 1, then f(τ(g(x))) = g(f(x)) on the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.orbitPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (transport of the orbit of a line flow, Singularity/Flows/Proof/Wound/OrbitTransport.lean): the point U(s) of the orbit of the origin under the line flow L, the values at s of the orbit series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.hasIntegralCoeffs_orbit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (transport of the orbit of a line flow, Singularity/Flows/Proof/Wound/OrbitTransport.lean): the orbit of the origin under a line flow has integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.constantCoeff_orbit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (transport of the orbit of a line flow, Singularity/Flows/Proof/Wound/OrbitTransport.lean): the orbit of the origin under a line flow has no constant terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.inOpenUnitPolydisc_orbitPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (transport of the orbit of a line flow, Singularity/Flows/Proof/Wound/OrbitTransport.lean): for |s| < 1 the point U(s) lies in the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.valueAt_β_orbitPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (transport of the orbit of a line flow, Singularity/Flows/Proof/Wound/OrbitTransport.lean): along the orbit, β_m(U(s)) is β_m(0) + λ s for the last m and β_m(0) otherwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.orbit_transport_point
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (transport of the orbit of a line flow, Singularity/Flows/Proof/Wound/OrbitTransport.lean): for an isometric automorphism g and an integral family τ with β ∘ τ = g(β), if τ(g(U(s₀))) = U(s) then τ(g(U(s₀ + z))) = U(s + ε g(z)) for |z| < 1, with ε = g(λ) / λ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.orbit_transport
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (transport of the orbit of a line flow, Singularity/Flows/Proof/Wound/OrbitTransport.lean): in the setting of orbit_transport_point, for D integral with D_l(b) = τ_l(b + y) - τ_l(y) at y = g(U(s₀)), substituting g of U recentred at s₀ into D_l gives U_l recentred at s with T replaced by ε T. The axioms are propext, Classical.choice and Quot.sound.'
