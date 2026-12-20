@@ -317,6 +317,7 @@ import Singularity.Charts.Proof.PushRadius
 import Singularity.Charts.Proof.PushBase
 import Singularity.Charts.Proof.PushView
 import Singularity.Charts.Proof.ConfigurationPush
+import Singularity.Charts.Proof.ConfigurationPushExists
 import Singularity.Charts.Proof.PushQ
 import Singularity.Charts.Proof.PushCorank
 import Singularity.Charts.Proof.PushGauss
@@ -663,4 +664,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.ConfigurationLaterFlows`: the later formal flows of a push. Each formal flow of `K` moves to `Q(K)` along `Q` (`FormalFlow.transportOf`) and then to `Q(K)(u)` by fixing `u` (`FormalFlow.laterFlow`); a law constant in `k` stays in `k` (`FormalFlow.lawConst_transportOf_eq`, `Configuration.exists_laterFlows_of_lawConst`).
 * `Singularity.Charts.Proof.ConfigurationLater`: the later configuration of a push. A push satisfies the core conditions of its view (`Descent.PushView.IsPush.isPushCoreView`) and its later field is `Q(K)(u)` (`Configuration.PushData.laterField_eq`). `Q(K₀)` is finitely generated, of transcendence degree at most `n` and has local monomialization at all embeddings (`Configuration.PushData.later_fg`, `Configuration.PushData.later_trdeg_le`, `Configuration.PushData.later_lm`), `(Q(T), u)` is algebraically independent over `Q(K₀)` (`Configuration.PushData.later_algebraicIndependent`), `(a, c)` is Gauss of radius `1` over the later field (`Configuration.PushData.later_gauss`) and `Q(Ψ)` lies in the later field and misses `0` (`Configuration.PushData.later_Ψ_mem`). Given the conditions on its flows, formal flows and model, the later configuration is a configuration (`Configuration.PushData.IsPush.isConfiguration_later`).
 * `Singularity.Charts.Proof.PushGroupLaw`: the group law of the pushed letter flow. On a push an isometric automorphism `g` fixing `k`, `u` and `(a, c)` that is the lift `T₂` at `c / u` over `Q` on the ring of `C₁` has a group law over `Q(K(u))` and `(a, c)` with constant `0` (`Descent.PushView.IsPushCoreView.hasGroupLaw_gΘ`), hence over the later field `Q(K₀)(Q(T), u)` (`Configuration.hasGroupLaw_gΘ`).
+* `Singularity.Charts.Proof.ConfigurationPushExists`: the push of a configuration over a tower record. The core of the view comes from the push parameters, `exists_pushQ` and `corank_lt_of_pushQ` (`Configuration.IsConfiguration.exists_pushCore`), the families and the letter flow from the centred point on `C₂` (`Configuration.IsConfiguration.exists_pushFamilies`), and a push follows once the image `Q(K(u))` of every core view has the LM property (`Configuration.IsConfiguration.exists_push_of_tower`).
 -/

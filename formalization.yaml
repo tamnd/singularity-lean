@@ -136248,6 +136248,22 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U8d-2: the group law of the pushed letter flow, Singularity/Charts/Proof/PushGroupLaw.lean). On a push of a configuration, an automorphism g as in the group law over Q(K(u)) has a group law over the later field Q(K0)(Q(T), u) and (a, c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsConfiguration.exists_pushCore
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the push of a configuration over a tower record, Singularity/Charts/Proof/ConfigurationPushExists.lean). Over a tower record of a configuration there is a view whose core conditions hold: the radius and the Gauss tuple (u, s, c) come from exists_pushParams, the embedding Q of K(u) from exists_pushQ, and the drop of the corank of Q(K) from corank_lt_of_pushQ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsConfiguration.exists_pushFamilies
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the push of a configuration over a tower record, Singularity/Charts/Proof/ConfigurationPushExists.lean). Over the core of a push whose image Q(K(u)) has the LM property there are pushed families, from the centred point on C2, and a pushed letter flow with a group law over the later field, both allowed, and the later field is full. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsConfiguration.exists_laterFlows
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the push of a configuration over a tower record, Singularity/Charts/Proof/ConfigurationPushExists.lean). The later formal flows of a push: each has the cap of the original flow, moves Q(f) as the original moves f, fixes u, and has a law constant in k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsConfiguration.exists_push_of_tower
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the push of a configuration over a tower record, Singularity/Charts/Proof/ConfigurationPushExists.lean). Moves 2 and 3: a configuration has a push along every tower record with at least one parameter whose families realize its flows, if the image Q(K(u)) of every core view of the record has the LM property. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
