@@ -136263,7 +136263,23 @@ status:
     - name: Singularity.Charts.Configuration.IsConfiguration.exists_push_of_tower
       kind: theorem
       status: proved
-      note: 'Statement C, issue #1435 (item C-S4, the push of a configuration over a tower record, Singularity/Charts/Proof/ConfigurationPushExists.lean). Moves 2 and 3: a configuration has a push along every tower record with at least one parameter whose families realize its flows, if the image Q(K(u)) of every core view of the record has the LM property. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Statement C, issue #1435 (item C-S4, the push of a configuration over a tower record, Singularity/Charts/Proof/ConfigurationPushExists.lean). Moves 2 and 3: a configuration has a push along every tower record with at least one parameter whose families realize its flows, if the image Q(K(u)) of every core view of the record has the LM property, and the push keeps the chart C2 of the record. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.absVal_QK_of_isMonomial_zpow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part D4: the radius clause of a configuration from that of a push, Singularity/Charts/Proof/PushRadiusBound.lean). On a push, Q keeps the absolute value of every monomial of C2 in K, with exponents of any sign: the monomial times the product of the z_i to the negative parts of its exponents is a unit times the z_i to the positive parts, both factors are monomials of C2 in its ring, and Q keeps their absolute values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.IsPush.exists_isPushforward
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part D4: the radius clause of a configuration from that of a push, Singularity/Charts/Proof/PushRadiusBound.lean). On a push of a configuration, Q on K is a k-algebra map into the later field, and each later formal flow is a pushforward of the formal flow of K along it, from the cap and coefficient clauses of the push. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.lt_mul_mul_of_radius_lt_mul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part D4: the radius clause of a configuration from that of a push, Singularity/Charts/Proof/PushRadiusBound.lean). If g is at least 1, a second flow G has radius less than g times the radius r of F, c is at most the cap of G and c < g t wherever G is not norm-nonincreasing at t > 0, then c < g^2 s wherever F is not norm-nonincreasing at s. Below its cap G fails at min(g r, cap); at the cap the cap bound applies; and g^2 r is at most g^2 s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsConfiguration.exists_radius_witnesses
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part D4: the radius clause of a configuration from that of a push, Singularity/Charts/Proof/PushRadiusBound.lean). For a configuration there is a finite set of non-zero elements of K such that, on every push whose chart C2 is adapted to the set, the radius clause at the square root of gamma for a later formal flow, with the cap clause, gives the radius clause at gamma for the formal flow of K. The set collects the witness sets of the semicontinuity of the radius at g equal to the square root of gamma. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
