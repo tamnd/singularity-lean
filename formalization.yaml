@@ -132024,6 +132024,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields the intermediate field hypothesis of the immediate case follows from the transcendental case, as C (a) is dense in the field from the theorem of Temkin. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isAlgClosed_closureField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the elements of an algebraically closed field M algebraic over K (A) form an algebraically closed field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.limitField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the limits in M of points of an intermediate field L, as an intermediate field.'
+    - name: Singularity.Spectrum.mem_limitField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), an element lies in the limit field of L when it is a limit of points of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.le_limitField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), an intermediate field lies in its limit field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsConnectedSpectrum.of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields connected tensor spectra pass to a smaller intermediate field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isConnectedSpectrum_limitField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields connected tensor spectra pass from an intermediate field to its limit field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isSequentiallyComplete_limitField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the limit field of an intermediate field of a complete field is complete. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isAlgClosed_limitField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the limit field of an algebraically closed intermediate field of an algebraically closed field is algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.Rescaled.scaled
       kind: definition
       status: proved

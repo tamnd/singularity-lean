@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Spectrum.Basic
 import Singularity.Flows.Proof.Spectrum.Bijective
+import Singularity.Flows.Proof.Spectrum.Closure
 import Singularity.Flows.Proof.Spectrum.Connected
 import Singularity.Flows.Proof.Spectrum.Dense
 import Singularity.Flows.Proof.Spectrum.FiniteAdjoin
@@ -29,7 +30,9 @@ algebraic over a simple one, from a hypothesis on intermediate fields (`Spectrum
 an intermediate field with a dense transcendental element, from the theorem of Temkin on fields
 of type four (`Spectrum/TypeFour.lean`), and connectedness up an isometric map with dense image,
 which meets the hypothesis on intermediate fields from the transcendental case
-(`Spectrum/Dense.lean`).
+(`Spectrum/Dense.lean`). The relative algebraic closure and the field of limits of an
+intermediate field are algebraically closed, the limits form a complete field, and connected
+spectra pass to the limits (`Spectrum/Closure.lean`).
 
 ## Source
 
