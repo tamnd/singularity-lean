@@ -136752,6 +136752,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part S2c-2: inverses and Henselian values among the admissible values, node: Statement C). At a Gauss point, a Henselian function takes an admissible value at every admissible point all of whose values are admissible: a common denominator of the data of its Hensel system gives a system over the admissible subring, and its unique solution is admissible. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMapPerm_mem_finiteRankSupportSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3c: the class map in the finite-rank-support group and the letters of a value word, node: Statement C). For a residue field of infinite transcendence degree and a good shape, if the class map is the shape word at generic constants and words of class maps specialize, then the permutation classMapPerm of the fibre of grade through y0 lies in the finite-rank-support group: it commutes with the graded-trivial subgroup and with every stabilizer element fixing alpha and s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMapElement
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3c: the class map in the finite-rank-support group and the letters of a value word, node: Statement C). Under the same hypotheses, the class map at (alpha, s) as an element of the finite-rank-support group of the fibre of grade through y0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMapElement_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3c: the class map in the finite-rank-support group and the letters of a value word, node: Statement C). The element classMapElement sends a point of the fibre to its image under the class map at (alpha, s). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMapElement_inv_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3c: the class map in the finite-rank-support group and the letters of a value word, node: Statement C). The inverse of classMapElement sends a point of the fibre to its image under the class map at (alpha, -s). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMapElement_pow_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3c: the class map in the finite-rank-support group and the letters of a value word, node: Statement C). Under the same hypotheses, the m-th power of classMapElement, for a natural number m, sends a point of the fibre to its image under the class map at (alpha, m s). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMapElement_zpow_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3c: the class map in the finite-rank-support group and the letters of a value word, node: Statement C). Under the same hypotheses, the m-th power of classMapElement, for an integer m, sends a point of the fibre to its image under the class map at (alpha, m s). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.wordOnClasses_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3c: the class map in the finite-rank-support group and the letters of a value word, node: Statement C). The word of class maps of a concatenation of two lists of letters is the word of the first list after the word of the second. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.wordOnClasses_replicate
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3c: the class map in the finite-rank-support group and the letters of a value word, node: Statement C). The word of class maps of m copies of one letter is the m-th iterate of the class map of that letter. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.factorLetter
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3c: the class map in the finite-rank-support group and the letters of a value word, node: Statement C). The letter of the factor j of a value word with exponents epsilon, over the affine point: the constants are the block j, and the last constant is s j, or -s j when epsilon j is negative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.wordLetters
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3c: the class map in the finite-rank-support group and the letters of a value word, node: Statement C). The letters of a value word with exponents epsilon: |epsilon j| copies of the letter of the factor j, with the blocks in the order of List.finRange, so that the first block acts last. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.exists_eq_factorLetter_of_mem_wordLetters
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3c: the class map in the finite-rank-support group and the letters of a value word, node: Statement C). Every letter of the value word with exponents epsilon is the letter of one of its factors. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.instInfiniteRatFunc
       kind: instance
       status: proved
