@@ -135400,6 +135400,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: for the kernel point of a point maximal in its level fibre, with integral flows, the sum of the bad ideal of its closure and any power of the boundary is stable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.stalkFlowLift
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6t): a map from the function field to its power series whose values on the local ring at a point have coefficients in that local ring, as a ring map from the local ring to its power series. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.stalkFlow
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6t): the map such a map induces on a field quotient of the local ring at a point, when it also keeps the maximal ideal. Its constant coefficient is the identity when that of the given map is (constantCoeff_stalkFlow). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeffsIn_top_of_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6t): if a map onto a ring is extended by a map of fraction fields that intertwines two maps to power series, and the first map keeps the source ring, the second keeps the target ring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeffsIn_maximalIdeal_of_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6t): for a local map of local rings onto its target with such an extension, if the first map to power series keeps the maximal ideal of the source, the second keeps the maximal ideal of the target. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isInvariant_componentIdeal_of_coeffsIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6t): if maps with the axis relation for the weights keep the maximal ideal of the local ring at a point, the ideal of the closure of that point is invariant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.localFieldEquiv
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6t): the isomorphism from the function field of X to that of the open set V of the stable log resolution, which extends the maps of local rings along the map from V to X (localFieldEquiv_algebraMap). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.exists_localMap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6t): a point of X off the boundary and off the support of b is the image of a point of V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.surjective_stalkMap_localMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6t): at a point of V over the complement of the boundary, the map of local rings along the map from V to X is onto. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.isInvariant_componentIdeal_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6t): for a point of the link maximal in its level fibre, the ideal of the closure of a point of V over its kernel point is invariant for the local frame on V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.coeffsIn_top_flow_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6t): the flows of the local frame on V keep the local ring at a point of V over the kernel point of a point of the link. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.coeffsIn_maximalIdeal_flow_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6t): for a point of the link maximal in its level fibre, the flows of the local frame on V keep the maximal ideal of the local ring at a point of V over its kernel point. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.TransportBase.transportCoeffs
       kind: theorem
       status: proved
