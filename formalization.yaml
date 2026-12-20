@@ -101311,6 +101311,18 @@ status:
       kind: theorem
       status: proved
       note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The chain rule: if the delta_l are derivations along phi on M that kill B, with invertible derivMatrix, and M is separable over B(y), then every derivation e along phi on a subfield containing B and y that kills B satisfies e(f) = sum_b c_b e(y_b).'
+    - name: Singularity.isSeparable_apply_of_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A ring map compatible with a map of base fields keeps separability: the minimal polynomial of the image divides the image of the minimal polynomial.'
+    - name: Singularity.isSeparable_adjoin_update
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If M is separable over B(y), derivations along phi that kill B have invertible derivMatrix, the gradient coordinate of f at a is nonzero and M is algebraic over B(y with y_a replaced by f), then M is separable over B(y with y_a replaced by f).'
+    - name: Singularity.isSeparable_adjoin_update_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Under the same hypotheses with derivations along phi composed with a k-embedding iota of M into a field N, and z in N with z^p = iota f such that N is generated over k by iota M and z, N is separable over iota(B)(iota y with the entry at a replaced by z).'
     - name: Singularity.valuation_artinSchreier_root
       kind: theorem
       status: proved
