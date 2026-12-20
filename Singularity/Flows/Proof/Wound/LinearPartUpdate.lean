@@ -156,7 +156,8 @@ theorem eq_zero_of_mulVec_linearPart_update {u : Fin m → P}
     have ha' := hrow a
     rw [Function.update_self] at ha'
     refine Eq.trans ?_ ha'
-    exact (Fintype.sum_eq_single i fun l hl => mul_eq_zero_of_right _ (hui l hl)).symm
+    exact (Fintype.sum_eq_single (f := fun l => coeff (Finsupp.single l 1) (Ψ' z) * u l) i
+      fun l hl => mul_eq_zero_of_right _ (hui l hl)).symm
   funext l
   rcases eq_or_ne l i with rfl | hl
   · exact (mul_eq_zero.1 hia).resolve_left hzi
