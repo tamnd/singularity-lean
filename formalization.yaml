@@ -135716,3 +135716,11 @@ status:
       kind: theorem
       status: proved
       note: 'Statement P (node SG0V10110G), issue #1432 (step L7c of the codimension clause for closure frames, Singularity/Frames/CodimWitnessSubPER.lean). Along a witness map whose map iota is defined on a subring S of the function field, residue independence at z of unit series with coefficients in S persists at z'' after mapping by iota and renaming the variables along eT and eC. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.SubWitnessMap.witness
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (step L7c of the codimension clause for closure frames, Singularity/Frames/CodimWitnessSubPER.lean). PER on a subring: along a witness map whose map iota is defined on a subring S of the function field, a witness of the codimension at z whose boundary monomials have inverses in S goes to a witness at z'' with the same rho. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.SubWitnessMap.codimLEAtPoint
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (step L7c of the codimension clause for closure frames, Singularity/Frames/CodimWitnessSubPER.lean). Along a witness map whose map iota is defined on a subring S of the function field, if the codimension at z is at most m, the inverse of every boundary monomial at z lies in S, and the transcendence degree grows by at most c, then the codimension at z'' is at most m + c. Axioms: propext, Classical.choice, Quot.sound.'
