@@ -96,13 +96,21 @@ theorem isConnectedSpectrum_closureField_range [IsAlgClosed M] (ham : ValuedAmal
     have h₁ : IsConnectedSpectrum C (limitField w (Dimension.closureField C {a 0})) _ :=
       isConnectedSpectrum_limitField ham (hone C hC (a 0))
     have hE := ih (limitField w (Dimension.closureField C {a 0})) (hbase C _ hK₀ hC) (Fin.tail a)
-    have h₂ := IsConnectedSpectrum.trans (by exact Valuation.ext fun _ => rfl) h₁ hE
+    have h₂ := IsConnectedSpectrum.trans (by
+      refine Valuation.ext fun c => ?_
+      simp only [Valuation.comap_apply]
+      rw [← IsScalarTower.algebraMap_apply]) h₁ hE
     have ha₀ : a 0 ∈ limitField w (Dimension.closureField C {a 0}) :=
       le_limitField _ (mem_closureField (Set.mem_singleton _))
-    have hle : Dimension.closureField C (Set.range a) ≤ IntermediateField.restrictScalars C
-        (Dimension.closureField (limitField w (Dimension.closureField C {a 0}))
-          (Set.range (Fin.tail a))) := fun x hx => mem_closureField_tail _ a ha₀ hx
-    exact IsConnectedSpectrum.of_isometry ham (IntermediateField.inclusion hle) (fun _ => rfl) h₂
+    have hmem : ∀ x : Dimension.closureField C (Set.range a), (x : M) ∈
+        Dimension.closureField (limitField w (Dimension.closureField C {a 0}))
+          (Set.range (Fin.tail a)) := fun x => mem_closureField_tail _ a ha₀ x.2
+    let f : Dimension.closureField C (Set.range a) →ₐ[C] Dimension.closureField
+        (limitField w (Dimension.closureField C {a 0})) (Set.range (Fin.tail a)) :=
+      { (Dimension.closureField C (Set.range a)).val.toRingHom.codRestrict _ hmem with
+        commutes' := fun c =>
+          Subtype.ext ((Dimension.closureField C (Set.range a)).val.commutes c) }
+    exact IsConnectedSpectrum.of_isometry ham f (fun _ => rfl) h₂
 
 /-- **Connected spectra from one generator.** Under the hypotheses of
 `Singularity.Spectrum.isConnectedSpectrum_closureField_range`, `M` has connected tensor spectra
