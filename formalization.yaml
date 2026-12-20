@@ -136480,6 +136480,42 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part D4: the radius clause of a configuration from that of a push, Singularity/Charts/Proof/PushRadiusBound.lean). For a configuration there is a finite set of non-zero elements of K such that, on every push whose chart C2 is adapted to the set, the radius clause at the square root of gamma for a later formal flow, with the cap clause, gives the radius clause at gamma for the formal flow of K. The set collects the witness sets of the semicontinuity of the radius at g equal to the square root of gamma. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isNormNonincreasingAt_of_isFractionRing_of_constantCoeff
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part R1: positive radius for a map with constant coefficient the identity, Singularity/Charts/Translation.lean). Volume 10, Section 21.3. Lemma 20.1.9(b) for a map alpha with constant coefficient the identity: if L is the fraction field of D and |coeff_e alpha(f)| rho^e is at most |f| on D, then alpha is norm-nonincreasing at rho. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.rescaled_mem_ring_of_coord
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part R1: positive radius for a map with constant coefficient the identity, Singularity/Charts/Proof/TranslationPoint.lean). Volume 10, Section 21.3. If alpha has constant coefficient the identity and v^e coeff_e alpha(xi_m) lies in the ring R of a regular local chart for every coordinate xi_m, then v^e coeff_e alpha(f) lies in R for every f in R, by Hensel lifting. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.chartSeries
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part R1: positive radius for a map with constant coefficient the identity, Singularity/Charts/Proof/TranslationPoint.lean). Volume 10, Section 21.3. The power series alpha(f) of f in the ring R of a regular local chart, read in R[[X]], when the coefficients of alpha keep R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.coe_coeff_chartSeries
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part R1: positive radius for a map with constant coefficient the identity, Singularity/Charts/Proof/TranslationPoint.lean). Volume 10, Section 21.3. The coefficients of chartSeries at f are those of alpha(f). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.chartPoint
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part R1: positive radius for a map with constant coefficient the identity, Singularity/Charts/Proof/TranslationPoint.lean). Volume 10, Section 21.3. For |b| < 1, the point Q_b(f), the sum of coeff_e alpha(f) b^e, on the ring R of a regular local chart, when the coefficients of alpha keep R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.absVal_chartPoint_sub_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part R1: positive radius for a map with constant coefficient the identity, Singularity/Charts/Proof/TranslationPoint.lean). Volume 10, Section 21.3. When alpha has constant coefficient the identity, chartPoint moves each element of R by at most |b|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.absVal_seriesCoeff_mul_le_chartPoint
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part R1: positive radius for a map with constant coefficient the identity, Singularity/Charts/Proof/TranslationPoint.lean). Volume 10, Section 21.3. At a Gauss element b of radius s over L, |coeff_e alpha(f)| s^e is at most |Q_b(f)| for f in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.isNormNonincreasingAt_of_ring_of_constantCoeff
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part R1: positive radius for a map with constant coefficient the identity, Singularity/Charts/Proof/RadiusPositive.lean). Volume 10, Section 21.3. Lemma 20.1.9(b) on the ring of a regular local chart of L, for a map alpha with constant coefficient the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_isNormNonincreasingAt_of_coeff_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part R1: positive radius for a map with constant coefficient the identity, Singularity/Charts/Proof/RadiusPositive.lean). Volume 10, Section 21.3. Question 21.3.1 for a map alpha with constant coefficient the identity whose coefficients keep the ring of a regular local chart of a full field L with local monomialization: alpha is norm-nonincreasing at some s > 0 when Omega has Gauss elements of all radii. The radius is the one of the coordinate case times the product of the absolute values of the normalizers. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Configuration.hasPushPoint_iff
       kind: theorem
       status: proved
