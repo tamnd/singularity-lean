@@ -136476,6 +136476,18 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S7: the later configuration keeps polynomial models, Singularity/Charts/Proof/PushLaterModels.lean). On a push, if every formal flow has a polynomial model with generators in the ring of C1, then the later configuration has polynomial models. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.T₄_top_mem_henselizationField
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S8 with C-S1: a push is a Hensel push, Singularity/Charts/Proof/PushAlgPush.lean). On a push with tau = s''/u, the top lift T4 at nu4 tau sends the ring of C3 into the henselization of K(tau). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.field_le_henselizationField
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S8 with C-S1: a push is a Hensel push, Singularity/Charts/Proof/PushAlgPush.lean). On a push, the image Q(K) lies in the henselization of K(s''/u). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.IsPush.isAlgPushOf
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S8 with C-S1: a push is a Hensel push, Singularity/Charts/Proof/PushAlgPush.lean). The later configuration of a push of X is a Hensel push of X along the tuple s''/u, which is Gauss of radius 1/r over K. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved
