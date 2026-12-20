@@ -12229,6 +12229,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The clauses of a chart tower that name the second chart hold at every monomial chart that dominates it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.update
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). Replacing one entry of a Gauss tuple of radius 1 by a Gauss element of radius 1 over a larger field gives a Gauss tuple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.exists_moves_of_gauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). In a large model, an isometric family moves a point by every tuple that is Gauss of radius 1 over it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.PushAxioms.exists_moves_update
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The pushed families move the inclusion of K, and its action by a Gauss tuple, by the tuple a with one entry replaced by a Gauss element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.ChartTower.close_of_absVal_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). Two points of the product chart that differ by little on generators and coordinates and agree on a are close. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.trivTwist
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The trivial twist system in m parameters, whose polynomials are the pivots. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.eval_twistPoly_trivTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). Every tuple with zero pivots is a zero of the trivial twist system. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.twistQuotWord_comp_inl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). A word in the parameters read on the twist quotient does not see the pivots. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.absVal_freeWord_le_of_productChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). A free word in finitely many parameters, small at a Gauss tuple, is small at every centred point of the product chart of a deep enough monomial chart. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
