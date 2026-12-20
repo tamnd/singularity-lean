@@ -74,7 +74,8 @@ theorem isAlgClosed_closureField [IsAlgClosed M] (A : Set M) :
   have hmem : x ∈ Dimension.closureField K A := by
     rw [← SetLike.mem_coe, Dimension.coe_closureField, ← Set.union_empty A,
       ← Dimension.closure_closureField, Dimension.mem_closure_algebraicMatroid_iff]
-    exact halg.extendScalars (algebraMap _ _).injective
+    exact halg.extendScalars (algebraMap (Dimension.closureField K A)
+      (Algebra.adjoin (Dimension.closureField K A) (∅ : Set M))).injective
   refine ⟨⟨x, hmem⟩, (algebraMap (Dimension.closureField K A) M).injective ?_⟩
   rw [map_zero, ← eval₂_at_apply, ← eval_map]
   exact hx.eq_zero
