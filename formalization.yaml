@@ -132000,6 +132000,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), from the theorem of Temkin on fields of type four, the completion of S has an intermediate field over C holding T and s in which C (a) is dense for an element a transcendental over C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_sub_map_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), for a map of the left factor with dense image, each element of the tensor product is close, at two points of the tensor spectrum at once, to the image of the map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.eq_of_comp_map_eq_of_dense
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), for a map of the left factor with dense image, two points of the tensor spectrum that agree on its image are equal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isConnected_of_dense
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields a connected tensor spectrum passes up an isometric map with dense image. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsConnectedSpectrum.of_dense
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields connected tensor spectra pass up an isometric map with dense image. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.TranscendentalConnected
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a hypothesis: over an algebraically closed C, the field C (a) of an element a transcendental over C has connected tensor spectra.'
+    - name: Singularity.Spectrum.simpleExtensionConnected_of_transcendentalConnected
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields the intermediate field hypothesis of the immediate case follows from the transcendental case, as C (a) is dense in the field from the theorem of Temkin. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.Rescaled.scaled
       kind: definition
       status: proved

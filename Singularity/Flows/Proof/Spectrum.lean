@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Flows.Proof.Spectrum.Basic
 import Singularity.Flows.Proof.Spectrum.Bijective
 import Singularity.Flows.Proof.Spectrum.Connected
+import Singularity.Flows.Proof.Spectrum.Dense
 import Singularity.Flows.Proof.Spectrum.FiniteAdjoin
 import Singularity.Flows.Proof.Spectrum.Immediate
 import Singularity.Flows.Proof.Spectrum.Inseparable
@@ -25,8 +26,10 @@ connectedness passing down it under amalgamation of valued fields (`Spectrum/Lef
 connectedness from finitely generated subfields (`Spectrum/FiniteAdjoin.lean`) and up a purely
 inseparable map (`Spectrum/Inseparable.lean`), connected spectra of an immediate extension
 algebraic over a simple one, from a hypothesis on intermediate fields (`Spectrum/Immediate.lean`),
-and an intermediate field with a dense transcendental element, from the theorem of Temkin on
-fields of type four (`Spectrum/TypeFour.lean`).
+an intermediate field with a dense transcendental element, from the theorem of Temkin on fields
+of type four (`Spectrum/TypeFour.lean`), and connectedness up an isometric map with dense image,
+which meets the hypothesis on intermediate fields from the transcendental case
+(`Spectrum/Dense.lean`).
 
 ## Source
 
