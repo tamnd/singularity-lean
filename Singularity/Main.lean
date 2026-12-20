@@ -581,6 +581,7 @@ import Singularity.Frames.GradedAssociated
 import Singularity.Frames.InvariantIntegralClosure
 import Singularity.Frames.WeightClosure
 import Singularity.Frames.WeightClosureGraded
+import Singularity.Frames.NormalizationCharts
 import Singularity.Frames.StableIntegralClosurePow
 import Singularity.Frames.WallStableGauss
 import Singularity.Frames.WallTranslationStable
