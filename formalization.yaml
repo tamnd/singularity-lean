@@ -136024,3 +136024,11 @@ status:
       kind: theorem
       status: proved
       note: 'Statement P (node SG0V10110G), issue #1432 (step L7c of the codimension clause for closure frames, Singularity/Frames/CodimWitnessSubPER.lean). Along a witness map whose map iota is defined on a subring S of the function field, if the codimension at z is at most m, the inverse of every boundary monomial at z lies in S, and the transcendence degree grows by at most c, then the codimension at z'' is at most m + c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.hasGroupLaw_gΘ
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U8d-2: the group law of the pushed letter flow, Singularity/Charts/Proof/PushGroupLaw.lean). On a push with a Gauss of radius 1 over K, an isometric automorphism g of Omega fixing k, u and (a, c), and equal to the lift T2 at c/u over Q on the ring of C1, has a group law over Q(K(u)) and (a, c) with constant 0: the moves by a′ and a″ and by a′ + a″ are the two sides of close_add at a centred point, and nearness on Q(K) passes to Q(K)(u). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.hasGroupLaw_gΘ
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, part U8d-2: the group law of the pushed letter flow, Singularity/Charts/Proof/PushGroupLaw.lean). On a push of a configuration, an automorphism g as in the group law over Q(K(u)) has a group law over the later field Q(K0)(Q(T), u) and (a, c). Axioms: propext, Classical.choice, Quot.sound.'
