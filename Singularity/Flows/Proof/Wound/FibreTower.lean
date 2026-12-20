@@ -135,7 +135,7 @@ theorem FibreReaches.sup_adjoin_of_pow_mem (hP : IsLargeValuedField k w)
     rwa [sup_eq_left.2 (adjoin_simple_le_iff.2 hg)]
   | succ i ih =>
     have hz : (g ^ p ^ i) ^ p ∈ N := by rwa [← pow_mul, ← pow_succ]
-    have h := ih _ (hN.sup_adjoin hP ht hsep hj hM hz)
+    have h := ih (hN.sup_adjoin hP ht hsep hj hM hz)
       (le_sup_right (a := N) (mem_adjoin_simple_self k (g ^ p ^ i)))
     rwa [sup_assoc, sup_eq_right.2 (adjoin_simple_le_iff.2
       (pow_mem (mem_adjoin_simple_self k g) _))] at h
@@ -181,10 +181,11 @@ theorem IsUniversalFibre.exists_extend_of_pow_mem (hP : IsLargeValuedField k w)
       ((topEquiv : (⊤ : IntermediateField k K) ≃ₐ[k] K).symm : K →ₐ[k] _) = η :=
     AlgHom.ext fun _ => rfl
   rw [map_topEquiv_comap_val, hη] at hΨK
-  refine ⟨Ψ.comp ((topEquiv : (⊤ : IntermediateField k K) ≃ₐ[k] K).symm : K →ₐ[k] _), c,
-    hΨK.of_isSeparable (isSeparable_adjoin_fibre hsep hj), hc, fun h => ?_, hdom⟩
-  rw [AlgHom.comp_apply, ← hΨc h]
-  exact congrArg Ψ (Subtype.ext (by simp))
+  have hΨ' := hΨK.of_isSeparable (isSeparable_adjoin_fibre hsep hj)
+  have key : ∀ h : M, (Ψ.comp ((topEquiv : (⊤ : IntermediateField k K) ≃ₐ[k] K).symm :
+      K →ₐ[k] _)) h = subst c (Ψ₀ h) :=
+    fun h => (congrArg Ψ (Subtype.ext rfl)).trans (hΨc h)
+  exact ⟨_, c, hΨ', hc, key, hdom⟩
 
 end Tower
 
