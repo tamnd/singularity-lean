@@ -135340,6 +135340,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: a map from the function field to its power series with constant term the identity that keeps the local ring, the boundary and the ideal of the closure of a point at x keeps the stalk of the bad ideal of that closure at x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isInvariant_closureBadIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: if the ideal of the closure of a point is invariant, so is the bad ideal of that closure. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeffsIn_rescale_componentIdeal_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: if the flows keep the maximal ideal of the local ring at a point, the flows rescaled by a generator of the boundary keep the stalks of the ideal of the closure of that point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeffsIn_rescale_closureBadIdeal_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: under the same hypothesis, the rescaled flows keep the stalks of the sum of the bad ideal of the closure and a power of the boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isStable_closureBadIdeal_sup_boundary_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: with integral flows, an invariant ideal of the closure of a point and flows that keep the maximal ideal at that point, the sum of the bad ideal of the closure and any power of the boundary is stable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.idealNorm_closureBadIdeal_kernelPoint_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: the bad ideal of the closure of the kernel point of a point of the link has positive norm at that point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_exp_neg_lt_idealNorm_closureBadIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: for a point m of the link, some natural number M has exp(-M) below the norm at m of the bad ideal of the closure of the kernel point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsMaximalInFibre.isStable_closureBadIdeal_sup_boundary_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L9 of the closure frames: for the kernel point of a point maximal in its level fibre, with integral flows, the sum of the bad ideal of its closure and any power of the boundary is stable. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.TransportBase.transportCoeffs
       kind: theorem
       status: proved
