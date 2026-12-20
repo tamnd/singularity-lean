@@ -116683,6 +116683,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), (ID) input of the leaf route. Arcs that force overconvergence give integral displacement on the model, against the maximal radius of the line flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsContractiveFibre.restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (integral displacement from the model field). A contractive fibre of a field over B restricts to a contractive fibre of an intermediate field M over the pullback of B to M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.integralDisplacement_of_onModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (integral displacement from the model field). Integral displacement on the model field gives input (I) of the leaf route to fibre systems, since a contractive fibre of the field restricts to the model field, which contains the last base member. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HasTwistBL
       kind: definition
       status: proved
