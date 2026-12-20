@@ -136524,6 +136524,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3c: the class map in the finite-rank-support group and the letters of a value word, node: Statement C). Every letter of the value word with exponents epsilon is the letter of one of its factors. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.transport_apply_of_W₀_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3e: realization from the setup, node: Statement C). The transport of W0 to an admissible pair (Q, c) agrees with Q at every f where W0 agrees with P0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_snoc_sub_constParams_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3e: realization from the setup, node: Statement C). The parameters (Q alpha, t) are within distance less than 1 of the constant parameters of their residues. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.absVal_eval_eq_one_of_aeval_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3e: realization from the setup, node: Statement C). If the reduced denominator at the class of P0 does not vanish at the residues of P0 alpha, then the integral form U0 of the denominator has |U0(alpha)| = 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.wordAtAdjoinConstantsPointwise_of_setup
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3e: realization from the setup, node: Statement C). From the setup with a Henselian inverse and the letters at integer constants, the class map element is realized pointwise at adjoined constants. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved

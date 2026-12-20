@@ -8,6 +8,7 @@ import Singularity.Charts.Letter.Spec.AwayEval
 import Singularity.Charts.Letter.Spec.ClassAdditive
 import Singularity.Charts.Letter.Spec.ClassMap
 import Singularity.Charts.Letter.Spec.ClassPerm
+import Singularity.Charts.Letter.Spec.ClassRealize
 import Singularity.Charts.Letter.Spec.ClassZero
 import Singularity.Charts.Letter.Spec.Closure
 import Singularity.Charts.Letter.Spec.CoeffSeries
@@ -51,6 +52,8 @@ This file imports the files in `Singularity/Charts/Letter/Spec`, block B3.4b.
   class, admissibility at constant parameters, and the class map.
 * `Singularity.Charts.Letter.Spec.ClassPerm`: the class map in the finite-rank-support group, its
   powers, and the letters of a value word.
+* `Singularity.Charts.Letter.Spec.ClassRealize`: the class map element realized pointwise at
+  adjoined constants from the setup.
 * `Singularity.Charts.Letter.Spec.ClassZero`: the class map at zero, its inverse, the class map at
   independent block constants, and the class map as a permutation of a fibre of `grade`.
 * `Singularity.Charts.Letter.Spec.Closure`: extension by continuity of a ratio of evaluations.
