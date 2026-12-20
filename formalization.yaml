@@ -137424,3 +137424,51 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaves along the steps of a tower, Singularity/Flows/Proof/Wound/LeafEverywhereSteps.lean): if the equation of the Artin-Schreier step on the coordinate a has an Artin-Schreier leaf (e, y) at every point, then u(e) with y in place a, together with e, is a leaf of the step over u at every point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.inOpenUnitPolydisc_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (inverse data at a level of a tower, Singularity/Flows/Proof/Wound/LevelInverse.lean): the sum of two points of the open unit polydisc lies in the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.inOpenUnitPolydisc_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (inverse data at a level of a tower, Singularity/Flows/Proof/Wound/LevelInverse.lean): the difference of two points of the open unit polydisc lies in the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_comp_pointShift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (inverse data at a level of a tower, Singularity/Flows/Proof/Wound/LevelInverse.lean): the translate f(X + x) of a bounded series takes the value f(x + v) at a point v of the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_shiftTail
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (inverse data at a level of a tower, Singularity/Flows/Proof/Wound/LevelInverse.lean): the translates of an integral family at x take the values F(x + v) - F(x) at a point v of the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitPolydiscAutomorphism.point_eq_of_valueAt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (inverse data at a level of a tower, Singularity/Flows/Proof/Wound/LevelInverse.lean): an automorphism of the closed unit polydisc is injective on the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitPolydiscAutomorphism.exists_pointedInverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (inverse data at a level of a tower, Singularity/Flows/Proof/Wound/LevelInverse.lean): for an automorphism τ of the closed unit polydisc and a point y of the open unit polydisc there are a point x with τ(x) = y and an integral family E without constant terms with τ(x + E(t)) = y + t for every point t of the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitPolydiscAutomorphism.exists_inverseFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (inverse data at a level of a tower, Singularity/Flows/Proof/Wound/LevelInverse.lean): an automorphism τ of the closed unit polydisc has an inverse σ on the open unit polydisc, with τ(σ(y)) = y and σ(τ(v)) = v, which is itself an automorphism of the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.rescale_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (inverse data at a level of a tower, Singularity/Flows/Proof/Wound/LevelInverse.lean): rescaling fixes constants, c(ρT) = c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.HasIntegralCoeffs.rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (inverse data at a level of a tower, Singularity/Flows/Proof/Wound/LevelInverse.lean): the series f(ρT) is integral when f is integral and |ρ| ≤ 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasIntegralCoeffs_rescale_of_gaussNorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (inverse data at a level of a tower, Singularity/Flows/Proof/Wound/LevelInverse.lean): if f converges on the disc of radius |ρ| > 0 with Gauss norm at most 1 there, then f(ρT) is integral. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_powerSeriesRescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (inverse data at a level of a tower, Singularity/Flows/Proof/Wound/LevelInverse.lean): the value of f(ρT) at z is the value of f at ρz, for f integral, |ρ| ≤ 1 and |z| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.rescale_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (inverse data at a level of a tower, Singularity/Flows/Proof/Wound/LevelInverse.lean): rescaling commutes with the substitution of series without constant terms, f(G)(ρT) = f(G(ρT)). The axioms are propext, Classical.choice and Quot.sound.'
