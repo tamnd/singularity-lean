@@ -47,11 +47,13 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
   {L : IntermediateField k (HahnSeries ℝ κ)} {σ : Chart k κ} {l : σ.Idx}
   {α : L →ₐ[k] PowerSeries L}
 
-namespace IsCoordinateTranslation
+namespace IsRegularLocalChart
 
-/-- **Lemma 20.1.9(b) on the ring of a chart.** If `|coeff_e α(f)| ρ^e ≤ |f|` for all `f` in the ring `R` of a regular local chart of `L`, then `α` is norm-nonincreasing at `ρ`, since `L` is the fraction field of `R`. -/
-theorem isNormNonincreasingAt_of_ring (hσ : IsRegularLocalChart L σ)
-    (h : IsCoordinateTranslation L σ l α) {ρ : ℝ≥0}
+/-- **Lemma 20.1.9(b) on the ring of a chart**, for a map `α` with constant coefficient the
+identity: the bound `|coeff_e α(f)| ρ^e ≤ |f|` on the ring `R` of a regular local chart of `L` gives
+it on `L`. -/
+theorem isNormNonincreasingAt_of_ring_of_constantCoeff (hσ : IsRegularLocalChart L σ)
+    (hα0 : ∀ f, PowerSeries.constantCoeff (α f) = f) {ρ : ℝ≥0}
     (hR : ∀ (f : σ.ring) (e : ℕ),
       absVal (seriesCoeff L α e f) * ρ ^ e ≤ absVal (f : HahnSeries ℝ κ)) :
     IsNormNonincreasingAt L α ρ := by
@@ -66,12 +68,16 @@ theorem isNormNonincreasingAt_of_ring (hσ : IsRegularLocalChart L σ)
       Subtype.ext ?_⟩
     rw [IntermediateField.coe_div]
     exact hz
-  exact h.isNormNonincreasingAt_of_isFractionRing D fun g e => hR ⟨_, hD g⟩ e
+  exact isNormNonincreasingAt_of_isFractionRing_of_constantCoeff hα0 D fun g e => hR ⟨_, hD g⟩ e
 
-/-- **Question 21.3.1 for full fields with local monomialization** (Section 21.3, Steps 3 to 5). A coordinate translation `α` of a regular local chart of a full field `L` with local monomialization is norm-nonincreasing at some radius `s > 0`, when `Ω` has Gauss elements of all radii over its finitely generated subfields. -/
-theorem exists_isNormNonincreasingAt_of_hasGaussElements (hgauss : HasGaussElements k κ)
-    (hLM : HasLM L) (hfull : IsFull L)
-    (hσ : IsRegularLocalChart L σ) (h : IsCoordinateTranslation L σ l α) :
+/-- **Question 21.3.1 for a map whose coefficients keep the ring of a chart.** If `α` has constant
+coefficient the identity and its coefficients keep the ring of a regular local chart of a full field
+`L` with local monomialization, then `α` is norm-nonincreasing at some `s > 0`, when `Ω` has Gauss
+elements of all radii. -/
+theorem exists_isNormNonincreasingAt_of_coeff_mem_ring (hgauss : HasGaussElements k κ)
+    (hLM : HasLM L) (hfull : IsFull L) (hσ : IsRegularLocalChart L σ)
+    (hα0 : ∀ f, PowerSeries.constantCoeff (α f) = f)
+    (hR : ∀ f ∈ σ.ring, ∀ e : ℕ, seriesCoeff L α e f ∈ σ.ring) :
     ∃ s : ℝ≥0, 0 < s ∧ IsNormNonincreasingAt L α s := by
   obtain ⟨ε, hε0, hε1, hε⟩ := hσ.exists_logJac_bound hLM hfull
   set s : ℝ≥0 := ε ^ 2 / 2 with hs
@@ -82,26 +88,63 @@ theorem exists_isNormNonincreasingAt_of_hasGaussElements (hgauss : HasGaussEleme
     exact mul_le_of_le_one_right' hε1
   have hsε : s ≤ ε := hsε2.le.trans hε2
   have hs1 : s < 1 := hsε2.trans_le (hε2.trans hε1)
-  obtain ⟨b, hu⟩ := hgauss L hσ.model.fg s hs0
-  have hbs : absVal b = s := hu.absVal_eq 0
-  have hb : absVal b < 1 := hbs ▸ hs1
-  obtain ⟨Q', hQ'R, hQ'⟩ := exists_lift_of_near hσ hε0 hε1 hε hsε2 (point hσ h hb)
-    (absVal_point_sub_lt_one hσ h hb) fun m hm => absVal_point_coord_sub_le hσ h hb hbs.le m hm
+  -- the Gauss radius `c = s N` with `N = ∏ |n_m|`, so that `|b| ≤ s |n_m|` for every `m`
+  set N : ℝ≥0 := ∏ m, absVal (σ.normalizer m) with hN
+  have hN1 : ∀ t : Finset σ.Idx, ∏ m ∈ t, absVal (σ.normalizer m) ≤ 1 := fun t =>
+    Finset.prod_le_one fun m _ => hσ.absVal_normalizer_le_one m
+  have hNm : ∀ m, N ≤ absVal (σ.normalizer m) := fun m => by
+    rw [hN, ← Finset.mul_prod_erase _ _ (Finset.mem_univ m)]
+    exact mul_le_of_le_one_right' (hN1 _)
+  set c : ℝ≥0 := s * N
+  have hc0 : 0 < c := mul_pos hs0 (Finset.prod_pos fun m _ => hσ.absVal_normalizer_pos m)
+  obtain ⟨b, hu⟩ := hgauss L hσ.model.fg c hc0
+  have hbc : absVal b = c := hu.absVal_eq 0
+  have hb : absVal b < 1 := hbc ▸ (mul_le_of_le_one_right' (hN1 _)).trans_lt hs1
+  obtain ⟨Q', hQ'R, hQ'⟩ := exists_lift_of_near hσ hε0 hε1 hε hsε2 (hσ.chartPoint hb hR)
+    (fun f => (hσ.absVal_chartPoint_sub_le hb hα0 hR f).trans_lt hb) fun m hm =>
+      (hσ.absVal_chartPoint_sub_le hb hα0 hR ⟨_, hm⟩).trans
+        (hbc.le.trans (mul_le_mul_right (hNm m) s))
   have hRL : ∀ f ∈ σ.ring, f ∈ L := fun f hf => hσ.model.localRing_subset hf
-  refine ⟨s, hs0, isNormNonincreasingAt_of_ring hσ h fun f e => ?_⟩
+  refine ⟨c, hc0, hσ.isNormNonincreasingAt_of_ring_of_constantCoeff hα0 fun f e => ?_⟩
   -- `|Q_b f - f| ≤ |f|`
-  have hsub : absVal (point hσ h hb f - (f : HahnSeries ℝ κ)) ≤ absVal (f : HahnSeries ℝ κ) := by
+  have hsub : absVal (hσ.chartPoint hb hR f - (f : HahnSeries ℝ κ)) ≤
+      absVal (f : HahnSeries ℝ κ) := by
     have h2 := hQ' ⟨f, hRL f f.2⟩
     rw [hQ'R f f.2 (hRL f f.2)] at h2
     refine le_of_mul_le_mul_right ?_ hε0
-    calc absVal (point hσ h hb f - (f : HahnSeries ℝ κ)) * ε
+    calc absVal (hσ.chartPoint hb hR f - (f : HahnSeries ℝ κ)) * ε
         ≤ s * absVal (f : HahnSeries ℝ κ) := h2
       _ ≤ ε * absVal (f : HahnSeries ℝ κ) := mul_le_mul_of_nonneg_right hsε zero_le
       _ = absVal (f : HahnSeries ℝ κ) * ε := mul_comm _ _
-  have hle : absVal (point hσ h hb f) ≤ absVal (f : HahnSeries ℝ κ) := by
-    rw [← sub_add_cancel (point hσ h hb f) (f : HahnSeries ℝ κ)]
+  have hle : absVal (hσ.chartPoint hb hR f) ≤ absVal (f : HahnSeries ℝ κ) := by
+    rw [← sub_add_cancel (hσ.chartPoint hb hR f) (f : HahnSeries ℝ κ)]
     exact (Valuation.map_add _ _ _).trans (max_le hsub le_rfl)
-  exact (absVal_seriesCoeff_mul_le_point hσ h hb hu f e).trans hle
+  exact (hσ.absVal_seriesCoeff_mul_le_chartPoint hb hR hu f e).trans hle
+
+end IsRegularLocalChart
+
+namespace IsCoordinateTranslation
+
+/-- **Lemma 20.1.9(b) on the ring of a chart.** If `|coeff_e α(f)| ρ^e ≤ |f|` for all `f` in the
+ring `R` of a regular local chart of `L`, then `α` is norm-nonincreasing at `ρ`, since `L` is the
+fraction field of `R`. -/
+theorem isNormNonincreasingAt_of_ring (hσ : IsRegularLocalChart L σ)
+    (h : IsCoordinateTranslation L σ l α) {ρ : ℝ≥0}
+    (hR : ∀ (f : σ.ring) (e : ℕ),
+      absVal (seriesCoeff L α e f) * ρ ^ e ≤ absVal (f : HahnSeries ℝ κ)) :
+    IsNormNonincreasingAt L α ρ := by
+  exact hσ.isNormNonincreasingAt_of_ring_of_constantCoeff h.constantCoeff_eq hR
+
+/-- **Question 21.3.1 for full fields with local monomialization** (Section 21.3, Steps 3 to 5). A
+coordinate translation `α` of a regular local chart of a full field `L` with local monomialization
+is norm-nonincreasing at some radius `s > 0`, when `Ω` has Gauss elements of all radii over its
+finitely generated subfields. -/
+theorem exists_isNormNonincreasingAt_of_hasGaussElements (hgauss : HasGaussElements k κ)
+    (hLM : HasLM L) (hfull : IsFull L)
+    (hσ : IsRegularLocalChart L σ) (h : IsCoordinateTranslation L σ l α) :
+    ∃ s : ℝ≥0, 0 < s ∧ IsNormNonincreasingAt L α s := by
+  exact hσ.exists_isNormNonincreasingAt_of_coeff_mem_ring hgauss hLM hfull h.constantCoeff_eq
+    fun _ => seriesCoeff_mem_ring hσ h
 
 /-- **Question 21.3.1 for full fields with local monomialization**, when `trdeg_k κ` exceeds `ℵ₀` and `#k`: the case of `Charts.IsCoordinateTranslation.exists_isNormNonincreasingAt_of_hasGaussElements` with the Gauss elements of Theorem 5.2.6. -/
 theorem exists_isNormNonincreasingAt (h0 : ℵ₀ < Algebra.trdeg k κ)

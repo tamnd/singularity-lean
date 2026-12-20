@@ -137,9 +137,16 @@ section Coeffs
 variable (hC : IsRegularLocalChart L C) (h : IsCoordinateTranslation L C l α)
 include hC h
 
-/-- **Step 1: the coefficients of a coordinate translation preserve the ring of the chart.** If `α` is a coordinate translation along a coordinate of a regular local chart with ring `R`, then `coeff_e α(f) ∈ R` for every `f ∈ R` and `e`. The ring `R` is the local ring of `k[ξ, θ]` for a root `θ` of the minimal polynomial over `k(ξ)`, whose coefficients lie in `k[ξ]` and whose derivative at `θ` has absolute value `1`; Hensel lifting carries the property from the coordinates to `R`. -/
-theorem seriesCoeff_mem_ring {f : HahnSeries ℝ κ} (hf : f ∈ C.ring) (e : ℕ) :
-    seriesCoeff L α e f ∈ C.ring := by
+omit h in
+/-- **Step 1 for a series with constant coefficient the identity.** If `v^e coeff_e α(ξ_m) ∈ R` for
+every coordinate `ξ_m` of a regular local chart with ring `R`, then `v^e coeff_e α(f) ∈ R` for every
+`f ∈ R`, by Hensel lifting. -/
+theorem _root_.Singularity.Charts.IsRegularLocalChart.rescaled_mem_ring_of_coord
+    (hα0 : ∀ f, PowerSeries.constantCoeff (α f) = f) (v : L)
+    (hv : ∀ (m : C.Idx) (e : ℕ),
+      (v : HahnSeries ℝ κ) ^ e * seriesCoeff L α e (C.coord m) ∈ C.ring)
+    {f : HahnSeries ℝ κ} (hf : f ∈ C.ring) (e : ℕ) :
+    (v : HahnSeries ℝ κ) ^ e * seriesCoeff L α e f ∈ C.ring := by
   obtain ⟨θ, -, hcoeff, hder, hReq⟩ := Monomialization.IsRegularLocalChart.exists_minpoly_root hC
   set F := IntermediateField.adjoin k (Set.range C.coord)
   set A := Algebra.adjoin k (insert θ (Set.range C.coord)) with hA
@@ -151,18 +158,16 @@ theorem seriesCoeff_mem_ring {f : HahnSeries ℝ κ} (hf : f ∈ C.ring) (e : �
   have hsub : Algebra.adjoin k (Set.range C.coord) ≤ A :=
     Algebra.adjoin_mono (Set.subset_insert _ _)
   have hθA : θ ∈ A := Algebra.subset_adjoin (Set.mem_insert _ _)
-  have key := rescaled_mem_ring_of_adjoin_roots (α := α.toRingHom) (v := 1) (C := C₀)
-    (fun f => h.constantCoeff_eq f) (fun c => by
+  have key := rescaled_mem_ring_of_adjoin_roots (α := α.toRingHom) (v := v) (C := C₀)
+    (fun f => hα0 f) (fun c => by
       rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgHom.commutes, PowerSeries.algebraMap_apply])
     hAL (S := Set.range C.coord) (Θ := {θ}) (by rw [Set.union_singleton]) ?_ ?_
     (by rw [hR]; exact hf) e
-  · simp only [OneMemClass.coe_one, one_pow, one_mul] at key
-    rw [hR] at key
+  · rw [hR] at key
     exact key
   · rintro _ ⟨m, rfl⟩ e
-    simp only [OneMemClass.coe_one, one_pow, one_mul]
     rw [hR]
-    exact (h.seriesCoeff_coord_mem hC m).1 e
+    exact hv m e
   · intro x hx
     rw [Set.mem_singleton_iff.1 hx]
     set P := (minpoly F θ).map (algebraMap F (HahnSeries ℝ κ)) with hP
@@ -184,17 +189,45 @@ theorem seriesCoeff_mem_ring {f : HahnSeries ℝ κ} (hf : f ∈ C.ring) (e : �
     · rw [h0, map_zero] at h1
       exact zero_ne_one h1
 
+/-- **Step 1: the coefficients of a coordinate translation preserve the ring of the chart.** If `α`
+is a coordinate translation along a coordinate of a regular local chart with ring `R`, then
+`coeff_e α(f) ∈ R` for every `f ∈ R` and `e`. The ring `R` is the local ring of `k[ξ, θ]` for a root
+`θ` of the minimal polynomial over `k(ξ)`, whose coefficients lie in `k[ξ]` and whose derivative at
+`θ` has absolute value `1`; Hensel lifting carries the property from the coordinates to `R`. -/
+theorem seriesCoeff_mem_ring {f : HahnSeries ℝ κ} (hf : f ∈ C.ring) (e : ℕ) :
+    seriesCoeff L α e f ∈ C.ring := by
+  simpa using hC.rescaled_mem_ring_of_coord h.constantCoeff_eq 1
+    (fun m e => by simpa using (h.seriesCoeff_coord_mem hC m).1 e) hf e
+
+omit h in
+/-- The power series `α(f)` of `f ∈ R`, read in `R⟦X⟧`, when the coefficients of `α` keep the ring
+`R` of the chart. -/
+noncomputable def _root_.Singularity.Charts.IsRegularLocalChart.chartSeries
+    (hR : ∀ f ∈ C.ring, ∀ e : ℕ, seriesCoeff L α e f ∈ C.ring) :
+    C.ring →ₐ[k] PowerSeries C.ring :=
+  restrictCoeffsHom (α.comp (subalgebraIncl hC.model.localRing_subset)) fun f e => by
+    have := hR f f.2 e
+    rwa [seriesCoeff, ofAmbient_of_mem (hC.model.localRing_subset f.2)] at this
+
 /-- The power series `α(f)` of `f ∈ R`, read in `R⟦X⟧` (Step 1). -/
 noncomputable def ringSeries : C.ring →ₐ[k] PowerSeries C.ring :=
   restrictCoeffsHom (α.comp (subalgebraIncl hC.model.localRing_subset)) fun f e => by
     have := seriesCoeff_mem_ring hC h f.2 e
     rwa [seriesCoeff, ofAmbient_of_mem (hC.model.localRing_subset f.2)] at this
 
-theorem coe_coeff_ringSeries (f : C.ring) (e : ℕ) :
-    ((PowerSeries.coeff e (ringSeries hC h f) : C.ring) : HahnSeries ℝ κ) =
+omit h in
+/-- The coefficients of `chartSeries` at `f` are those of `α(f)`. -/
+theorem _root_.Singularity.Charts.IsRegularLocalChart.coe_coeff_chartSeries
+    (hR : ∀ f ∈ C.ring, ∀ e : ℕ, seriesCoeff L α e f ∈ C.ring) (f : C.ring) (e : ℕ) :
+    ((PowerSeries.coeff e (hC.chartSeries hR f) : C.ring) : HahnSeries ℝ κ) =
       seriesCoeff L α e f := by
   rw [seriesCoeff, ofAmbient_of_mem (hC.model.localRing_subset f.2)]
   exact coe_coeff_restrictCoeffs _ _ f e
+
+theorem coe_coeff_ringSeries (f : C.ring) (e : ℕ) :
+    ((PowerSeries.coeff e (ringSeries hC h f) : C.ring) : HahnSeries ℝ κ) =
+      seriesCoeff L α e f := by
+  exact hC.coe_coeff_chartSeries (fun _ => seriesCoeff_mem_ring hC h) f e
 
 theorem coe_constantCoeff_ringSeries (f : C.ring) :
     ((PowerSeries.constantCoeff (ringSeries hC h f) : C.ring) : HahnSeries ℝ κ) = f := by
@@ -213,6 +246,13 @@ section Point
 variable (hC : IsRegularLocalChart L C) (h : IsCoordinateTranslation L C l α)
   {b : HahnSeries ℝ κ} (hb : absVal b < 1)
 
+/-- The point `Q_b(f) = Σ_e coeff_e α(f) b^e` on the ring `R` of the chart, for `|b| < 1`, when the
+coefficients of `α` keep `R`. -/
+noncomputable def _root_.Singularity.Charts.IsRegularLocalChart.chartPoint
+    (hR : ∀ f ∈ C.ring, ∀ e : ℕ, seriesCoeff L α e f ∈ C.ring) :
+    C.ring →ₐ[k] HahnSeries ℝ κ :=
+  (seriesEvalHom (IsCoordinateTranslation.absVal_le_one_of_mem_ring hC) hb).comp (hC.chartSeries hR)
+
 /-- **Step 2: the point `Q_b` of a coordinate translation.** For `|b| < 1`, the `k`-algebra map `Q_b : R → Ω`, `Q_b(f) = Σ_e coeff_e α(f) b^e`, on the ring `R` of the chart. -/
 noncomputable def point : C.ring →ₐ[k] HahnSeries ℝ κ :=
   (seriesEvalHom (absVal_le_one_of_mem_ring hC) hb).comp (ringSeries hC h)
@@ -220,11 +260,21 @@ noncomputable def point : C.ring →ₐ[k] HahnSeries ℝ κ :=
 theorem point_apply (f : C.ring) : point hC h hb f = seriesEval b (ringSeries hC h f) :=
   rfl
 
+/-- `chartPoint` moves each element of `R` by at most `|b|`, when `α(f)` has constant coefficient
+`f`. -/
+theorem _root_.Singularity.Charts.IsRegularLocalChart.absVal_chartPoint_sub_le
+    (hα0 : ∀ f, PowerSeries.constantCoeff (α f) = f)
+    (hR : ∀ f ∈ C.ring, ∀ e : ℕ, seriesCoeff L α e f ∈ C.ring) (f : C.ring) :
+    absVal (hC.chartPoint hb hR f - (f : HahnSeries ℝ κ)) ≤ absVal b := by
+  have := absVal_seriesEval_sub_constantCoeff_le
+    (IsCoordinateTranslation.absVal_le_one_of_mem_ring hC) hb (hC.chartSeries hR f)
+  rwa [← PowerSeries.coeff_zero_eq_constantCoeff_apply, hC.coe_coeff_chartSeries, seriesCoeff,
+    ofAmbient_of_mem (hC.model.localRing_subset f.2), PowerSeries.coeff_zero_eq_constantCoeff_apply,
+    hα0] at this
+
 /-- `Q_b` moves each element of `R` by at most `|b|`. -/
 theorem absVal_point_sub_le (f : C.ring) : absVal (point hC h hb f - (f : HahnSeries ℝ κ)) ≤ absVal b := by
-  have := absVal_seriesEval_sub_constantCoeff_le (absVal_le_one_of_mem_ring hC) hb
-    (ringSeries hC h f)
-  rwa [coe_constantCoeff_ringSeries] at this
+  exact hC.absVal_chartPoint_sub_le hb h.constantCoeff_eq (fun _ => seriesCoeff_mem_ring hC h) f
 
 /-- `Q_b` moves each element of `R` by less than `1`. -/
 theorem absVal_point_sub_lt_one (f : C.ring) : absVal (point hC h hb f - (f : HahnSeries ℝ κ)) < 1 :=
@@ -273,10 +323,12 @@ theorem absVal_point_coord_sub_le {δ : ℝ≥0} (hbδ : absVal b ≤ δ) (m : C
   · rw [point_coord_of_ne hC h hb hml hm, sub_self, map_zero]
     exact zero_le
 
-/-- **The Gauss bound.** If `b` is a Gauss element of radius `s` over `L`, each term of `Q_b(f)` is bounded by `Q_b(f)`: `|coeff_e α(f)| s^e ≤ |Q_b(f)|` for `f ∈ R`. -/
-theorem absVal_seriesCoeff_mul_le_point {s : ℝ≥0}
+/-- **The Gauss bound for `chartPoint`.** If `b` is a Gauss element of radius `s` over `L`, then
+`|coeff_e α(f)| s^e ≤ |Q_b(f)|` for `f ∈ R`. -/
+theorem _root_.Singularity.Charts.IsRegularLocalChart.absVal_seriesCoeff_mul_le_chartPoint
+    (hR : ∀ f ∈ C.ring, ∀ e : ℕ, seriesCoeff L α e f ∈ C.ring) {s : ℝ≥0}
     (hu : IsGaussTuple L (fun _ : Fin 1 => b) fun _ => s) (f : C.ring) (e : ℕ) :
-    absVal (seriesCoeff L α e f) * s ^ e ≤ absVal (point hC h hb f) := by
+    absVal (seriesCoeff L α e f) * s ^ e ≤ absVal (hC.chartPoint hb hR f) := by
   have hbs : absVal b = s := hu.absVal_eq 0
   have hs : s < 1 := hbs ▸ hb
   have hRL : (C.ring : Set (HahnSeries ℝ κ)) ⊆ L := hC.model.localRing_subset
@@ -290,24 +342,32 @@ theorem absVal_seriesCoeff_mul_le_point {s : ℝ≥0}
   obtain ⟨n, hn⟩ := NNReal.exists_pow_lt_of_lt_one (pos_iff_ne_zero.2 h0) hs
   have heN : e < max n (e + 1) := lt_of_lt_of_le (Nat.lt_succ_self e) (le_max_right _ _)
   have hT := hu.le_absVal_sum a heN
-  have htrunc : truncEval b (ringSeries hC h f) (max n (e + 1)) =
+  have htrunc : truncEval b (hC.chartSeries hR f) (max n (e + 1)) =
       ∑ d ∈ Finset.range (max n (e + 1)), (a d : HahnSeries ℝ κ) * b ^ d := by
     rw [truncEval_eq_sum]
-    exact Finset.sum_congr rfl fun d _ => by rw [coe_coeff_ringSeries, hac]
-  have htail := absVal_truncEval_sub_seriesEval_le (absVal_le_one_of_mem_ring hC) hb
-    (ringSeries hC h f) (max n (e + 1))
-  rw [htrunc, ← point_apply hC h hb, hbs] at htail
+    exact Finset.sum_congr rfl fun d _ => by rw [hC.coe_coeff_chartSeries, hac]
+  have htail := absVal_truncEval_sub_seriesEval_le
+    (IsCoordinateTranslation.absVal_le_one_of_mem_ring hC) hb (hC.chartSeries hR f) (max n (e + 1))
+  have hpt : seriesEval b (hC.chartSeries hR f) = hC.chartPoint hb hR f := rfl
+  rw [htrunc, hpt, hbs] at htail
   have hlt : absVal (∑ d ∈ Finset.range (max n (e + 1)), (a d : HahnSeries ℝ κ) * b ^ d -
-      point hC h hb f) < absVal (a e : HahnSeries ℝ κ) * s ^ e :=
+      hC.chartPoint hb hR f) < absVal (a e : HahnSeries ℝ κ) * s ^ e :=
     htail.trans_lt ((pow_le_pow_of_le_one zero_le hs.le (le_max_left _ _)).trans_lt hn)
   refine hT.trans ?_
   have hmax := Valuation.map_add absVal
-    (∑ d ∈ Finset.range (max n (e + 1)), (a d : HahnSeries ℝ κ) * b ^ d - point hC h hb f)
-    (point hC h hb f)
+    (∑ d ∈ Finset.range (max n (e + 1)), (a d : HahnSeries ℝ κ) * b ^ d - hC.chartPoint hb hR f)
+    (hC.chartPoint hb hR f)
   rw [sub_add_cancel] at hmax
   rcases le_max_iff.1 hmax with h1 | h1
   · exact absurd (hT.trans h1) (not_le.2 hlt)
   · exact h1
+
+/-- **The Gauss bound.** If `b` is a Gauss element of radius `s` over `L`, each term of `Q_b(f)` is
+bounded by `Q_b(f)`: `|coeff_e α(f)| s^e ≤ |Q_b(f)|` for `f ∈ R`. -/
+theorem absVal_seriesCoeff_mul_le_point {s : ℝ≥0}
+    (hu : IsGaussTuple L (fun _ : Fin 1 => b) fun _ => s) (f : C.ring) (e : ℕ) :
+    absVal (seriesCoeff L α e f) * s ^ e ≤ absVal (point hC h hb f) := by
+  exact hC.absVal_seriesCoeff_mul_le_chartPoint hb (fun _ => seriesCoeff_mem_ring hC h) hu f e
 
 end Point
 

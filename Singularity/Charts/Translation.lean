@@ -280,17 +280,36 @@ theorem radius_eq_of_isTightAt (h : IsCoordinateTranslation L C l α) {ρ : ℝ�
       ENNReal.coe_le_coe.2 (ht.le_of_isNormNonincreasingAt ((h.isIsometricAt_iff _).1 hΛ)))
     (h.le_radius ht.1)
 
-/-- Lemma 20.1.9(b) of Volume 10: if `L` is the fraction field of `D`, for instance a subalgebra `D` of `L` with `Frac D = L`, and `|coeff_e α(f)| ρ^e ≤ |f|` for all `f ∈ D` and `e`, then `α` is norm-nonincreasing at `ρ`. -/
+/-- Lemma 20.1.9(b) for a map `α` with constant coefficient the identity: if `L` is the fraction
+field of `D` and `|coeff_e α(f)| ρ^e ≤ |f|` for `f ∈ D` and all `e`, then `α` is norm-nonincreasing
+at `ρ`. -/
+theorem _root_.Singularity.Charts.isNormNonincreasingAt_of_isFractionRing_of_constantCoeff
+    (hα0 : ∀ f, PowerSeries.constantCoeff (α f) = f)
+    (D : Type*) [CommRing D] [Algebra D L] [IsFractionRing D L] {ρ : ℝ≥0}
+    (hD : ∀ (g : D) (e : ℕ), absVal (seriesCoeff L α e (algebraMap D L g)) * ρ ^ e ≤
+      absVal ((algebraMap D L g : L) : HahnSeries ℝ κ)) :
+    IsNormNonincreasingAt L α ρ := by
+  let Φ : HasseSchmidtMap L := ⟨α.toRingHom, hα0⟩
+  have hΦ : Φ.IsIsometricAt (absVal.comap (algebraMap L (HahnSeries ℝ κ))) ρ ↔
+      IsNormNonincreasingAt L α ρ := by
+    simp only [HasseSchmidtMap.IsIsometricAt, IsNormNonincreasingAt, seriesCoeff, ofAmbient_coe,
+      Valuation.comap_apply, HasseSchmidtMap.coeff_apply]
+    rfl
+  exact hΦ.1 (Φ.isIsometricAt_of_isFractionRing D fun g e => by
+    have := hD g e
+    simp only [seriesCoeff, ofAmbient_coe] at this
+    simp only [Valuation.comap_apply, HasseSchmidtMap.coeff_apply]
+    exact this)
+
+/-- Lemma 20.1.9(b) of Volume 10: if `L` is the fraction field of `D`, for instance a subalgebra `D`
+of `L` with `Frac D = L`, and `|coeff_e α(f)| ρ^e ≤ |f|` for all `f ∈ D` and `e`, then `α` is
+norm-nonincreasing at `ρ`. -/
 theorem isNormNonincreasingAt_of_isFractionRing (h : IsCoordinateTranslation L C l α)
     (D : Type*) [CommRing D] [Algebra D L] [IsFractionRing D L] {ρ : ℝ≥0}
     (hD : ∀ (g : D) (e : ℕ), absVal (seriesCoeff L α e (algebraMap D L g)) * ρ ^ e ≤
       absVal ((algebraMap D L g : L) : HahnSeries ℝ κ)) :
     IsNormNonincreasingAt L α ρ :=
-  (h.isIsometricAt_iff ρ).1 (h.toHasseSchmidtMap.isIsometricAt_of_isFractionRing D fun g e => by
-    have := hD g e
-    simp only [seriesCoeff, ofAmbient_coe] at this
-    simp only [Valuation.comap_apply, HasseSchmidtMap.coeff_apply]
-    exact this)
+  isNormNonincreasingAt_of_isFractionRing_of_constantCoeff h.constantCoeff_eq D hD
 
 end IsCoordinateTranslation
 
