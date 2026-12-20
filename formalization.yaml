@@ -116571,6 +116571,30 @@ status:
       kind: statement
       status: open
       note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf fibres). A fibre of K that is a map sending t_j to eta(t_j) + lambda A(Z_0), followed by an integral substitution without constant terms that does not shrink coefficients, moves t_j by at least |lambda| at some coefficient. This is a definition of a proposition.'
+    - name: Singularity.Model.nonempty_fibreSystem_of_coeff_ge
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf route). Under (I), a separating basis of K over the base field at level j with a universal fibre that moves t_j by at least the absolute value of lambda at some coefficient gives a fibre system. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_carriedFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf route). From leaf discs, the statements on leaf fibres, integral displacement on the model and the extension of fibres to the field, every line flow has a separating basis with a universal fibre that moves t_j by at least the absolute value of lambda at some coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsFibreSystem_of_leafFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf route). Leaf discs, the statements on leaf fibres, integral displacement on the model and the extension of fibres to the field give ExistsFibreSystem. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsFibreSystem_of_inputs
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf route). Arcs that force overconvergence, leaf discs, the statements on leaf fibres and the extension of fibres to the field give ExistsFibreSystem. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsUniversalFibre_of_leafFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf route). The inputs of the leaf route give ExistsUniversalFibre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.displacementBound_of_leafFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (leaf route). The inputs of the leaf route give the displacement bound (D). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.HasTwistBL
       kind: definition
       status: proved
