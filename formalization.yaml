@@ -136064,3 +136064,39 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U8d-2: the group law of the pushed letter flow, Singularity/Charts/Proof/PushGroupLaw.lean). On a push of a configuration, an automorphism g as in the group law over Q(K(u)) has a group law over the later field Q(K0)(Q(T), u) and (a, c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (conjugation of levels, Singularity/Flows/Proof/Wound/LevelConj.lean): substituting the composite of an admissible tower is injective on bounded series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.eq_of_subst_map_towerSubst_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (conjugation of levels, Singularity/Flows/Proof/Wound/LevelConj.lean): the same for the composite with an isometric automorphism g applied to its coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.map_family_integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (conjugation of levels, Singularity/Flows/Proof/Wound/LevelConj.lean): an isometric ring map keeps a family integral without constant terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_lt_one_of_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (conjugation of levels, Singularity/Flows/Proof/Wound/LevelConj.lean): the element 0 has absolute value less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.comp_compFamily_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (conjugation of levels, Singularity/Flows/Proof/Wound/LevelConj.lean): composing with the family δ(g(Ω)) is substituting g(Ω) after composing with δ, for Ω integral without constant terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.comp_subst_of_conj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (conjugation of levels, Singularity/Flows/Proof/Wound/LevelConj.lean): if Ω ∘ τ = τ'' ∘ g(Ω) for automorphisms of the closed unit polydisc, then F(Ω) ∘ τ = (F ∘ τ'')(g(Ω)) for every bounded F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.comp_family_of_conj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (conjugation of levels, Singularity/Flows/Proof/Wound/LevelConj.lean): for consecutive levels of an admissible tower, the step s between them satisfies s ∘ τ''_1 = τ''_0 ∘ g(s). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.comp_factor_of_conj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (conjugation of levels, Singularity/Flows/Proof/Wound/LevelConj.lean): if the base map is β(Ω) for the composite Ω, is conjugated to g of itself by τ, and Ω ∘ τ = τ'' ∘ g(Ω), then β ∘ τ'' = g(β). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.PreservesTower.exists_comp_factor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (conjugation of levels, Singularity/Flows/Proof/Wound/LevelConj.lean): for a pair preserving an admissible tower and a base map β(Ω), the automorphism of the top level conjugates β to g(β). The axioms are propext, Classical.choice and Quot.sound.'
