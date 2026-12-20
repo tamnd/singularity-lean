@@ -136100,3 +136100,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (conjugation of levels, Singularity/Flows/Proof/Wound/LevelConj.lean): for a pair preserving an admissible tower and a base map β(Ω), the automorphism of the top level conjugates β to g(β). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsAdmissibleTower.of_suffix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (levels of a preserved tower, Singularity/Flows/Proof/Wound/LevelPrefix.lean): a suffix of an admissible tower is admissible. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsAdmissibleTower.take
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (levels of a preserved tower, Singularity/Flows/Proof/Wound/LevelPrefix.lean): a prefix of an admissible tower is admissible. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.towerSubst_take_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (levels of a preserved tower, Singularity/Flows/Proof/Wound/LevelPrefix.lean): the composite of the first i + 1 steps is the composite of the first i steps after the step s_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.PreservesTower.exists_levels
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (levels of a preserved tower, Singularity/Flows/Proof/Wound/LevelPrefix.lean): a pair preserving an admissible tower and a base map β(Ω) has automorphisms τ''_i of all levels that conjugate the levels, the steps s_i, the prefixes Z_i (Z_i ∘ τ''_i = τ''_0 ∘ g(Z_i)) and the factor β (β ∘ τ''_0 = g(β)). The axioms are propext, Classical.choice and Quot.sound.'
