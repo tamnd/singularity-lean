@@ -8905,6 +8905,18 @@ status:
       kind: theorem
       status: proved
       note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The coefficients of f(X_i^p) vanish at the exponents whose entry at i is prime to p.'
+    - name: Singularity.Polydisc.X_pow_eq_sum_smul_X_add_pow
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. For a < p and r nonzero, X_i^a is a combination of the powers (r X_i + V)^j with j < p, with coefficients r^(-a) times the binomial coefficient C(a, j) times (-1)^(a-j) V^(a-j).'
+    - name: Singularity.Polydisc.exists_sum_subst_mul_smul_X_add_pow
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A series written with bounded coefficients c^*(A_a) in the powers X_i^a with a < p is also written with bounded coefficients c^*(B_j) in the powers (r X_i + c^*(W))^j, for r nonzero, c a valid substitution and W bounded.'
+    - name: Singularity.Polydisc.exists_subst_eq_of_pow_eq_subst_map
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Let i be an isometric embedding into a field of characteristic p, and c, d substitutions with constant terms 0, d integral, d^* c^* the identity and c^*(F) = r^p X_i + G^p with r nonzero. If W^p = t0^*(i F) for an integral substitution t0 with constant terms 0, then an integral substitution t with constant terms 0 sends i of c_l(X_i^p) to t0 l and i(r X_i + G(X_i^p)) to W.'
     - name: Singularity.LineFlows.pthRootSeries
       kind: definition
       status: proved
