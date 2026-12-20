@@ -335,6 +335,7 @@ import Singularity.Charts.Proof.PushNearClose
 import Singularity.Charts.Proof.PushCentred
 import Singularity.Charts.Proof.PushLetterFlow
 import Singularity.Charts.Proof.PushLetterIsometry
+import Singularity.Charts.Proof.PushConjugate
 
 /-!
 # The proof of Statement C
@@ -653,4 +654,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PushCentred`: the centred point of a push on `C₂`. On a push `Q` keeps the absolute value of the monomials of `C₂` (`Descent.PushView.IsPushCoreView.absVal_QK_of_isMonomial`), and when `a` is Gauss of radius `1` over `K` there is a point of the product chart of `C₂` and `a` that is centred, equals `Q` on the ring of `C₂` and fixes `a` (`Descent.PushView.IsPushCoreView.exists_centredPt`).
 * `Singularity.Charts.Proof.PushLetterFlow`: the pushed letter flow. On a push with `a` Gauss of radius `1` over `K`, there is an isometric automorphism `gΘ` of `Ω` that fixes `k`, `u`, `a` and `c`, and on the ring of `C₁` in `K` sends `Q` to the lift `T₂` at `c / u` over `Q` on `C₂`, from the shift `s′ ↦ c + s′` by the large model, the closeness of the letter moves at `τ` and `τ + c / u`, and the extension of the nearby embedding of `K` (`Descent.PushView.IsPushCoreView.exists_gΘ`).
 * `Singularity.Charts.Proof.PushLetterIsometry`: the letter move at an isometric centred point. At any centred point of the product chart of `C₂` and a parameter in the disc of radius `ρ`, the letter move commutes with an isometry of `Ω` (`Tower.TowerData.mΘ_comp_isometry_of_centred`), with no push needed.
+* `Singularity.Charts.Proof.PushConjugate`: inputs for the pushed families. An element of `F(u)` that lies in a field `M ⊇ F` over which `u` is Gauss of positive radius lies in `F` (`mem_of_mem_adjoinTuple_of_isGaussTuple`), on a push `u` is Gauss of radius `r` over the henselization of `K(a)` (`Descent.PushView.IsPushCoreView.isGaussTuple_u_henselization_base`) and `(u, c)` is Gauss of radii `(r, 1)` over `Q(K)(a)` (`Descent.PushView.IsPushCoreView.isGaussTuple_uc`), `Q(K)(a)` has countable transcendence degree when `K` is finitely generated (`Descent.PushView.trdeg_adjoinTuple_field_le`), the restriction to the product chart of `C₁` of a point that is `Q` on the ring of `C₂` in `K` is `Q` on the ring of `C₁` in `K` (`Descent.PushView.restrictChartPt_chartPtIncl_eq`), and an automorphism `J` that matches the flow at such a point maps `Q(K)` into the henselization of `Q(K)(a)` (`Descent.PushView.flow_conj_QK_mem`).
 -/
