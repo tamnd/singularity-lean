@@ -726,6 +726,7 @@ import Singularity.Frames.AwayOfFieldTorusCoeff
 import Singularity.Frames.ClosureFrameTorusMap
 import Singularity.Frames.ClosureLogResolutionWall
 import Singularity.Frames.ClosureKernelLocal
+import Singularity.Frames.NormalizationWeight
 import Singularity.Frames.BallTube
 import Singularity.Frames.BallTubeReduction
 import Singularity.Frames.BallBoundary

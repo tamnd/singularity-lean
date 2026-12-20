@@ -135516,6 +135516,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6t): for a point of the link maximal in its level fibre, the flows of the local frame on V keep the maximal ideal of the local ring at a point of V over its kernel point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsNormalization.genericPoint_mem_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6c): a normalization of an integral scheme is an isomorphism over some open set whose preimage contains the generic point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsNormalization.apply_genericPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6c): a normalization of integral schemes maps the generic point to the generic point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsNormalization.isIso_stalkMap_genericPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6c): a normalization of integral schemes is an isomorphism on the stalks at the generic point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsNormalization.functionFieldEquiv
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6c): the isomorphism of function fields K(Z) to K(Y) along a normalization Y to Z of integral schemes. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsNormalization.functionFieldEquiv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6c): the isomorphism of function fields along a normalization extends the maps of local rings at every point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.normalizationWeight
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6c): the weight subgroups of the function field of an integral closed subscheme Z carried to the function field of a normalization of Z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.mem_normalizationWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6c): an element lies in a carried weight subgroup exactly when its image in K(Z) lies in the weight subgroup of K(Z). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isWeightFamily_normalizationWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6c): the carried weight subgroups form a weight family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iSupIndep_normalizationWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6c): if the closed subscheme is torus stable, the carried weight subgroups are independent. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_mul_mem_iSup_normalizationWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6c): every element of the function field of the normalization times some nonzero element of the sum of the carried weights lies in that sum. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.TransportBase.transportCoeffs
       kind: theorem
       status: proved
