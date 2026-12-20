@@ -136352,6 +136352,46 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S11, part A.1: the push read by the descent chart, Singularity/Charts/Proof/DescentPush.lean). A push of a configuration with a Gauss of radius 1 over K is a descent push, given a centred push point that also carries the backward families, the backward letter flow on C1, a torus flow along u and the inverse action of the tower. Fullness of Q(K)(u) and (a, c) Gauss of radius 1 over it come from the later field of the push. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3b: the class map at zero and on a fibre, node: Statement C). If a shape is good at y for the block constants alpha, its run at 0 fixes y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.sameGradedTransport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3b: the class map at zero and on a fibre, node: Statement C). Every transport of a transport base has the leading terms of its point, in the form of the Prop SameGradedTransport. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.pointNearTransport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3b: the class map at zero and on a fibre, node: Statement C). Near admissible pairs have near transports with the same bound, in the form of the Prop PointNearTransport. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.TransportBase.transportComp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3b: the class map at zero and on a fibre, node: Statement C). The transport commutes with isometric automorphisms, in the form of the Prop TransportComp. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.admissibleAtComp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3b: the class map at zero and on a fibre, node: Statement C). Isometric automorphisms keep admissibility for every polynomial U, in the form of the Prop AdmissibleAtComp. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMap_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3b: the class map at zero and on a fibre, node: Statement C). For a residue field of infinite transcendence degree and a good shape, if the class map is the shape word at generic constants and words of class maps specialize, then wherever the reduced denominator does not vanish at alpha the class map at 0 is the identity. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMap_neg_classMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3b: the class map at zero and on a fibre, node: Statement C). Under the same hypotheses, for every alpha and s the class map at -s undoes the class map at s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMap_eq_evalShape_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3b: the class map at zero and on a fibre, node: Statement C). Under the same hypotheses, if alpha is algebraically independent over the defining field of the grade of y, then for every s the class map at (alpha, s) sends y to the run of the shape word at the blocks of alpha and s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMapPerm
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3b: the class map at zero and on a fibre, node: Statement C). Under the same hypotheses, the class map at (alpha, s) as a permutation of the fibre of grade through y0, with inverse the class map at (alpha, -s). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.WordTransportBase.classMapPerm_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (Statement C, block B3.4b, Henselian specialization, part G3b: the class map at zero and on a fibre, node: Statement C). The permutation classMapPerm sends a point of the fibre to its image under the class map. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
