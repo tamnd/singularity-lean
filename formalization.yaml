@@ -135752,3 +135752,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (transport of a leaf between two points, Singularity/Flows/Proof/Wound/RadiusTransfer.lean): for a leaf (u, A) of Z over the orbit U of a line flow at every point and g, τ₀, τᵢ that conjugate Z and fix β up to g with τᵢ(g(u(c₀))) = u(c), there are integral series d without constant terms with u(c) + d(z) = τᵢ(g(u(c₀ + g⁻¹(z)))) for |z| < 1, and an integral series θ without constant term with d = u_c(θ), where u_c is u recentred at c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_lt_one_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (lifting a splitting radius along a tower step, Singularity/Flows/Proof/Wound/RadiusLift.lean): a root y of y^p - π^(p-1) y = x with p ≥ 2, |π| < 1 and |x| < 1 has |y| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.splittingRadii_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (lifting a splitting radius along a tower step, Singularity/Flows/Proof/Wound/RadiusLift.lean): for a leaf (u, A) of the first i steps of an admissible tower whose i-th step is Artin-Schreier in the coordinate a with parameter π, if an isometric automorphism g and automorphisms τ₀, τᵢ, τₛ of the closed unit polydisc conjugate the steps, fix β up to g and send g(u(c₀)) to u(c), every splitting radius of u_a at c is a splitting radius of u_a at c₀. The axioms are propext, Classical.choice and Quot.sound.'
