@@ -67,6 +67,9 @@ MAIN_MODULES |= MAIN_MODULES_KERNELPOW
 # Derivations along a ring map and their gradient coordinates over a separable extension (`Singularity.Algebra.DerivationAlong`, issue #1434, item R-W of the plan for Statement F), used by the invertible linear part after a p-th root update (`Singularity.Polydisc.det_linearPart_update_ne_zero`).
 MAIN_MODULES_DERIVALONG = {"Singularity.Algebra.DerivationAlong"}
 MAIN_MODULES |= MAIN_MODULES_DERIVALONG
+# Separability from derivations (`Singularity.Algebra.SeparableOfDerivation`), the separable update of a separating family by a p-th root (`Singularity.Algebra.SeparableUpdateRoot`) and the algebraic adjoin of an algebraically independent family (`Singularity.Algebra.DerivationAlongSeparable`), issue #1434, item R-W of the plan for Statement F, used by the extension of a universal fibre along a p-th root (`Singularity.Model.IsUniversalFibre.exists_extend_of_pow_eq`).
+MAIN_MODULES_RADICIAL = {"Singularity.Algebra.DerivationAlongSeparable", "Singularity.Algebra.SeparableOfDerivation", "Singularity.Algebra.SeparableUpdateRoot"}
+MAIN_MODULES |= MAIN_MODULES_RADICIAL
 # The key polynomials of MacLane and Vaquié (`Singularity.Valuation.KeyPolynomial`), used by the bridge from key polynomials over a subfield to the key chains of the charts (`Singularity.Charts.Proof.ChainLift`, items LC-ex-1 to LC-ex-5 of the plan for Statement C).
 MAIN_MODULES_KEYPOL = {"Singularity.Valuation.KeyPolynomial.Basic", "Singularity.Valuation.KeyPolynomial.Augmentation", "Singularity.Valuation.KeyPolynomial.MacLaneStep", "Singularity.Valuation.KeyPolynomial.MacLaneChain", "Singularity.Valuation.KeyPolynomial.MacLaneUnique", "Singularity.Valuation.KeyPolynomial.LimitAugmentation", "Singularity.Valuation.KeyPolynomial.LimitKeyPolynomial", "Singularity.Valuation.KeyPolynomial.MacLaneDiscrete", "Singularity.Valuation.KeyPolynomial.MacLaneVaquie", "Singularity.Valuation.KeyPolynomial.Divisibility"}
 MAIN_MODULES |= MAIN_MODULES_KEYPOL
