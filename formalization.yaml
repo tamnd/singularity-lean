@@ -135968,3 +135968,27 @@ status:
       kind: theorem
       status: proved
       note: 'Statement P (node SG0V10110G), issue #1432 (step L7c of the codimension clause for closure frames, Singularity/Frames/CodimWitnessSubPER.lean). Along a witness map whose map iota is defined on a subring S of the function field, if the codimension at z is at most m, the inverse of every boundary monomial at z lies in S, and the transcendence degree grows by at most c, then the codimension at z'' is at most m + c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.powerSeries_subst_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (composing leaf discs, Singularity/Flows/Proof/Wound/LeafCompose.lean). Over a field, substituting a nonzero series without constant term into a nonzero series in one variable gives a nonzero series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_unit_coeff_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (composing leaf discs, Singularity/Flows/Proof/Wound/LeafCompose.lean). If the integral series A and B without constant terms each have a coefficient of absolute value 1, then so has the composition A(B), by reduction to the residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.coeff_one_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (composing leaf discs, Singularity/Flows/Proof/Wound/LeafCompose.lean). For B without constant term, the linear coefficient of A(B) is the product of the linear coefficients of A and B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.powerSeries_X_leaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (composing leaf discs, Singularity/Flows/Proof/Wound/LeafCompose.lean). The series T has integral coefficients, no constant term, a coefficient of absolute value 1 and a nonzero linear coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsLeafDisc.id
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (composing leaf discs, Singularity/Flows/Proof/Wound/LeafCompose.lean). For integral series U without constant terms, (U, T) is a leaf disc of the identity family over U, with theta = f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsLeafDisc.of_inverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (composing leaf discs, Singularity/Flows/Proof/Wound/LeafCompose.lean). For a family V without constant terms with an integral inverse D without constant terms and an integral curve u without constant terms, (D(u), T) is a leaf disc of V over u, with theta = f. The axioms are propext, Classical.choice and Quot.sound.'
