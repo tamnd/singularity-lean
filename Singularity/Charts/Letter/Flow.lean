@@ -8,6 +8,7 @@ import Singularity.Charts.Letter.Flow.CoverChange
 import Singularity.Charts.Letter.Flow.Defs
 import Singularity.Charts.Letter.Flow.FiberAut
 import Singularity.Charts.Letter.Flow.MoveConjugate
+import Singularity.Charts.Letter.Flow.OneParameter
 import Singularity.Charts.Letter.Flow.WordFamily
 
 /-!
@@ -30,4 +31,6 @@ Block B3.4a of round R1 of Statement C (issue #1435).
   support groups, its equivariance, and the conjugated additive cover.
 * `Singularity.Charts.Letter.Flow.Construct`: the flow of the value words at the constants of the
   compatible constants, and the proof that it is a flow of words.
+* `Singularity.Charts.Letter.Flow.OneParameter`: legal moves conjugate the flow along characters,
+  and the proof of `ExistsOneParameterFlowOfWords`.
 -/

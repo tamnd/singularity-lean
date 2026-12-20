@@ -136532,6 +136532,26 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.4a, the flow of value words, Singularity/Charts/Letter/Flow/Construct.lean). Over a field of infinite rank, for a good shape with an equivariant extension, compatible constants and additive covers at each point, the flow of the value words at the constants is a flow of words. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.smul_valueWord_flowConstants
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the one parameter flow of words, Singularity/Charts/Letter/Flow/OneParameter.lean). Over an intermediate field containing the defining field of a class, an automorphism acts on the value word at the constants of that class only through the parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_characters_moveConj_valueWord
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the one parameter flow of words, Singularity/Charts/Letter/Flow/OneParameter.lean). Over the defining field of a class with the parameters of a legal move adjoined, there are e characters of one degree, with coefficients in that field and invertible top coefficient matrices, on whose common zero locus the move conjugates the value word at the moved class at the left block into the value word at the class at the right block. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_characters_flowOfWords
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the one parameter flow of words, Singularity/Charts/Letter/Flow/OneParameter.lean). For a legal move at a class, there are e characters of one degree, with coefficients over the defining field and the parameters and invertible top coefficient matrices, on whose common zero locus the move carries the flow at the right block into the flow at the left block, at each point of the fibre of the class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isCharacterConjugate_flowOfWords
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the one parameter flow of words, Singularity/Charts/Letter/Flow/OneParameter.lean). If the value words at the constants are additive covers at every class, legal moves conjugate the flow of words along characters, for a conjugation stable good shape with an equivariant extension. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.existsOneParameterFlowOfWords
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the one parameter flow of words, Singularity/Charts/Letter/Flow/OneParameter.lean). The statement ExistsOneParameterFlowOfWords, from a balanced, good and conjugation stable shape (existsBalancedCommutingShape), an additive cover at one class (existsAdditiveCover), the move of that cover to every class, and the character conjugation of the flow. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
