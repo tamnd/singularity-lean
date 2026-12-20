@@ -136132,3 +136132,59 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (polynomial division, Singularity/Flows/Proof/Tate/PolyDivision.lean): over an ultrametric normed field, for a monic g of degree D > 0 with coefficients of norm at most 1, every polynomial f is a sum of c_i(g) X^i over i < D, and the coefficients of every c_i obey any bound M >= 0 on the coefficients of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): a series H in one variable is distinguished of degree D with tail bound θ when it is restricted, its coefficients have norm at most 1, its constant term has norm less than 1, its coefficient of X^D is 1 and its later coefficients have norm at most θ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.single_zero_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): an exponent u in one variable is the single exponent of its value u 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.coeff_aeval_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): a polynomial in one variable evaluated at the series X 0 has the coefficients of the polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.truncPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): the polynomial made of the first N coefficients of a series in one variable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.coeff_truncPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): the coefficients of the truncation after N terms are the coefficients of the series below N and 0 from N on. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.coeff_aeval_truncPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): the truncation after N terms evaluated at X 0 has the coefficients of the series below N and 0 from N on. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_coeff_truncPoly_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): over a normed field, a bound M >= 0 on the norms of the coefficients of a series bounds those of each truncation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): the tail bound θ of a distinguished series of degree D is nonnegative. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.pos_degree
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): a distinguished series has positive degree D, since its constant term has norm less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.natDegree_truncPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): the truncation of a distinguished series of degree D after X^D has degree D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.monic_truncPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): the truncation of a distinguished series of degree D after X^D is monic. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.norm_coeff_aeval_truncPoly_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): a distinguished series H with tail bound θ differs from its truncation after X^D by a series with coefficients of norm at most θ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_coeff_aeval_sub_aeval_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): over an ultrametric normed field, if G and H have coefficients of norm at most 1 and G minus H has coefficients of norm at most θ, then P(G) minus P(H) has coefficients of norm at most θ M for each polynomial P whose coefficients have norm at most M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.exists_sum_aeval_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): for H distinguished of degree D with tail bound θ > 0 and a restricted f with coefficients of norm at most M, there are polynomials P_i with coefficients of norm at most M such that f minus the sum of P_i(H) X^i over i < D has coefficients of norm at most θ M. The axioms are propext, Classical.choice and Quot.sound.'
