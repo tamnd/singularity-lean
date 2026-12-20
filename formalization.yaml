@@ -136568,3 +136568,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosure.lean): for an independent weight family whose sum has L as its field of fractions, an element of L integral over B lies in B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.eval_one_coarseLaurent
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosureGraded.lean): the map coarseLaurent along a coarsening rho of a grading of A, followed by evaluation at t = 1, is the constant embedding of A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.coarseLaurent_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosureGraded.lean): the map coarseLaurent is injective. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.C_coeff_coarseLaurent_mul_T
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosureGraded.lean): the degree n part of the image of a under coarseLaurent is the image of the coarse component of a in degree n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.isIntegral_coarseProj
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosureGraded.lean): in a graded domain A, if x is integral over a ring R whose image is stable under the coarse components along rho, so is every coarse component of x (WallQuotient.IsGraded.isIntegral_component). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.isIntegral_decompose
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosureGraded.lean): for a grading of a domain A by Z^r, if x is integral over a ring R whose image is stable under the homogeneous components, so is every homogeneous component of x, through a coarsening injective on the support. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsWeightFamily.isGradedBy_range_subtype
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosureGraded.lean): the sum B of the W_l is graded by the W_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsWeightFamily.sumGradedRing
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosureGraded.lean): for an independent weight family, the grading of the sum B of the W_l by the intersections of B with the W_l.'
+    - name: Singularity.IsWeightFamily.decompose_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosureGraded.lean): the components in B of an element of a graded subring R of B lie in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsWeightFamily.isGradedBy_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L6b (Singularity/Frames/WeightClosureGraded.lean): for an independent weight family whose sum has L as its field of fractions, a subring S of L that contains a graded subring R, is integral over R and is integrally closed in L, is graded. Axioms: propext, Classical.choice, Quot.sound.'
