@@ -116407,6 +116407,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item R4 step E of the plan for Statement F (Handbook Section 19.3, subsection The descent on levels), unit substitutions of universal fibres. Item E5: over an algebraically closed field, a value at most a coefficient in absolute value is a coefficient after a unit substitution, with at least two variables or a bound at (e+1) v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsContractiveFibre.mapAlgHom
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A contractive fibre stays contractive after an isometric map of the coefficient fields is applied to its coefficients.'
+    - name: Singularity.Model.IsUniversalFibre.mapAlgHom
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A universal fibre stays universal after an isometric map of the coefficient fields is applied to its coefficients.'
+    - name: Singularity.Model.IsUniversalFibre.exists_subst
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A contractive fibre with the same embedding is a substitution of a universal fibre by integral series without constant terms, and the determinant of its linear part is the product of the two determinants.'
+    - name: Singularity.Model.IsUniversalFibre.valuation_det_le
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The volume inequality: the determinant of the linear part of a contractive fibre is at most that of a universal fibre with the same embedding.'
+    - name: Singularity.Model.IsUniversalFibre.exists_isUnitPolydiscAutomorphism
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. In the volume equality case the substitution from the universal fibre to a contractive fibre with the same embedding is a unit polydisc automorphism.'
+    - name: Singularity.Model.IsUniversalFibre.of_valuation_det_le
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The volume equality: a contractive fibre whose linear part has determinant at least that of a universal fibre with the same embedding is itself universal.'
+    - name: Singularity.Model.valueFibre
+      kind: definition
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The values at a point of the open unit polydisc of a contractive fibre, as a map of algebras from the field to the coefficient field.'
+    - name: Singularity.Model.valueFibre_apply
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The value map of a contractive fibre sends an element to the value of its series at the point.'
+    - name: Singularity.Model.translateFibre
+      kind: definition
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The translate of a contractive fibre by a point of the open unit polydisc, the series f(X + a) of each member.'
+    - name: Singularity.Model.translateFibre_apply
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The translate of a contractive fibre sends an element to the translate of its series.'
+    - name: Singularity.Model.IsContractiveFibre.translateFibre
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The translate of a contractive fibre is contractive for an embedding that sends each member to the value of its series at the point.'
+    - name: Singularity.Model.IsContractiveFibre.exists_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Over a large valued field, the embedding of a contractive fibre and its values at a point of the open unit polydisc differ by an automorphism that is trivial on the graded pieces.'
     - name: Singularity.Model.FibreSystem.of_coeff
       kind: theorem
       status: proved
