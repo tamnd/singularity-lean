@@ -135492,3 +135492,43 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U7b-2: the pushed families, Singularity/Charts/Proof/PushFamilies.lean). On a push over a configuration in a large model, with pi as above, there are pushed families g1 that are isometric, fix the ground field, (a, c) and u, satisfy the condition g1_Q of a push, and equal Q̂ ∘ g_t on the ring of C1 in K. Each g1 t extends J on Q(K)(a) and fixes the Gauss tuple (u, c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.HasIntegralCoeffs.isGaussRestricted
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (convergence on discs, Singularity/Flows/Proof/Wound/RadiusSubst.lean): a series with integral coefficients in finitely many variables converges on the polydisc of constant radius s, for 0 ≤ s < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.HasIntegralCoeffs.gaussNorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (convergence on discs, Singularity/Flows/Proof/Wound/RadiusSubst.lean): a series with integral coefficients and no constant term has norm at most s on the polydisc of constant radius s ≤ 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.isGaussRestricted_subst_of_integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (convergence on discs, Singularity/Flows/Proof/Wound/RadiusSubst.lean): if the g_i have zero constant terms, converge on a polydisc and have norms at most s < 1 there, then f(g) converges on that polydisc for every integral f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.gaussNorm_subst_le_of_integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (convergence on discs, Singularity/Flows/Proof/Wound/RadiusSubst.lean): under the same hypotheses, if the integral series f has no constant term then the norm of f(g) is at most s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.isGaussRestricted_powerSeriesSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (convergence on discs, Singularity/Flows/Proof/Wound/RadiusSubst.lean): if θ is integral without constant term and y converges on the disc of radius 0 < r < 1, then y(θ) converges on that disc and its norm there is at most that of y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.tendsto_coeff_powerSeriesSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (convergence on discs, Singularity/Flows/Proof/Wound/RadiusSubst.lean): the same in terms of coefficients: |y_m| r^m → 0 implies |y(θ)_m| r^m → 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.gaussNorm_lt_one_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (convergence on discs, Singularity/Flows/Proof/Wound/RadiusSubst.lean): if |π| < 1, G is integral without constant term, y^p - π^(p-1) y = G with p ≥ 2 and y converges on the disc of radius 0 < r < 1, then the norm of y there is less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentre_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (convergence on discs, Singularity/Flows/Proof/Wound/RadiusSubst.lean): an isometric ring map g of a spherically complete field commutes with recentring: g(H)(g(c) + T) = g(H(c + T)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.ArtinSchreierSplitsAt.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (convergence on discs, Singularity/Flows/Proof/Wound/RadiusSubst.lean): if y^p - π^(p-1) y = H(c + T) splits on the disc of radius r, so does the equation for g(H) at g(c) with g(π), for an isometric ring map g of a spherically complete field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.splittingRadii_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (convergence on discs, Singularity/Flows/Proof/Wound/RadiusSubst.lean): an isometric automorphism g of a spherically complete field keeps the splitting radii: those of g(H) at g(c) for g(π) are those of H at c for π. The axioms are propext, Classical.choice and Quot.sound.'
