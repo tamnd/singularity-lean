@@ -108246,7 +108246,7 @@ status:
     - name: Singularity.Charts.Chart.exists_lawConst_eq_algebraMap
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Lemma 20.1.8(c): the law constant of a translation lies in k. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Statement C, issue #1435 (item C-S4, part H1: the law constants of a configuration, Singularity/Charts/Proof/FormalFlow.lean). Volume 10, Lemma 20.1.8(c): the law constant of a translation lies in k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsCoordinateTranslation.hasLaw
       kind: theorem
       status: proved
@@ -108346,7 +108346,7 @@ status:
     - name: Singularity.Charts.FormalFlow.lawConst_extendTuple_eq
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. The extension to L(a) keeps a law constant that lies in k.'
+      note: 'Statement C, issue #1435 (item C-S4, part H1: the law constants of a configuration, Singularity/Charts/Proof/FormalFlowExtension.lean). The extension to L(a) keeps a law constant that lies in k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.FormalFlow.extendsTo_extendTuple
       kind: theorem
       status: proved
@@ -123927,7 +123927,7 @@ status:
     - name: Singularity.Charts.FormalFlow.exists_lawConst_cast
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC14). The cast of a formal flow keeps a law constant that lies in k. Axioms: at most propext, Classical.choice, Quot.sound.'
+      note: 'Statement C, issue #1435 (item C-S4, part H1: the law constants of a configuration, Singularity/Charts/Proof/AxisData.lean). The cast of a formal flow keeps a law constant that lies in k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel.cast
       kind: theorem
       status: proved
@@ -135224,6 +135224,18 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U8a0: the ground field lemmas of a view, Singularity/Charts/Proof/PushGround.lean). On a push, the later field Q(K0)(Q(T), u) is the image Q(K(u)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.lawConst_transportOf_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the later formal flows of a push, Singularity/Charts/Proof/ConfigurationLaterFlows.lean). Transport of a formal flow along a k-isomorphism keeps a law constant that lies in k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.laterFlow
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the later formal flows of a push, Singularity/Charts/Proof/ConfigurationLaterFlows.lean). The formal flow of φ(L)(u) built from a formal flow of L and a k-algebra map φ: transport to φ(L) along φ, then extension to φ(L)(u) fixing u.'
+    - name: Singularity.Charts.Configuration.exists_laterFlows_of_lawConst
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the later formal flows of a push, Singularity/Charts/Proof/ConfigurationLaterFlows.lean). On a push of a configuration whose law constants lie in k, each formal flow of K gives a formal flow of the later field with the same cap, the pushed coefficients, fixing u, and with a law constant in k. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Configuration.PushData.QK_eq_pushFun
       kind: theorem
       status: proved
