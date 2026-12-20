@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.Equivariant.Basic
 import Singularity.Charts.Letter.Equivariant.Compose
+import Singularity.Charts.Letter.Equivariant.Constants
 import Singularity.Charts.Letter.Equivariant.Family
 import Singularity.Charts.Letter.Equivariant.NearLipschitz
 import Singularity.Charts.Letter.Equivariant.Points
@@ -22,6 +23,9 @@ families over a subfield of `Ω` finitely generated over `k`.
   Gauss tuples of radius `1` as Gauss points.
 * `Singularity.Charts.Letter.Equivariant.Compose`: the moves of an isometric family with a group law
   compose in an attached move system.
+* `Singularity.Charts.Letter.Equivariant.Constants`: the rational functions over `k` as integer
+  constants of an attached move system, from an element of `K` whose non-zero polynomial values
+  over `k` are units.
 * `Singularity.Charts.Letter.Equivariant.Family`: the Gauss family of an isometric family, whose
   transformed embeddings are the moves of the family.
 * `Singularity.Charts.Letter.Equivariant.NearLipschitz`: every Henselian point action is
