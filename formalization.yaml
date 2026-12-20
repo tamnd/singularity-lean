@@ -137504,3 +137504,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (symmetric splitting radii, Singularity/Flows/Proof/Wound/RadiusSymm.lean): the splitting radii of a leaf at two points related by a conjugation of the tower are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.isOpenSurjective_towerSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (finitely many splitting radii, Singularity/Flows/Proof/Wound/RadiusFinite.lean): over an algebraically closed spherically complete field, the substitution of an admissible tower maps the open unit polydisc onto itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.finite_splittingRadii
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (finitely many splitting radii, Singularity/Flows/Proof/Wound/RadiusFinite.lean): along a leaf of an admissible tower, the splitting radii at the points of the open unit disc take only finitely many values. The axioms are propext, Classical.choice and Quot.sound.'
