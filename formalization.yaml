@@ -101347,6 +101347,14 @@ status:
       kind: theorem
       status: proved
       note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Under the same hypotheses with derivations along phi composed with a k-embedding iota of M into a field N, and z in N with z^p = iota f such that N is generated over k by iota M and z, N is separable over iota(B)(iota y with the entry at a replaced by z).'
+    - name: Singularity.isAlgebraic_adjoin_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. If E is algebraic over F(y) for an algebraically independent family y of m elements, then E is algebraic over F(x) for every algebraically independent family x of m elements.'
+    - name: Singularity.isSeparable_of_derivationAlong_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Issue #1434, item R-W of the plan for the proof of Statement F. An element x algebraic over F is separable over F if every derivation along the identity of E, on a subfield containing F and x, that kills F also kills x.'
     - name: Singularity.valuation_artinSchreier_root
       kind: theorem
       status: proved
