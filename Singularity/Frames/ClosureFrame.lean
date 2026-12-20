@@ -110,7 +110,7 @@ theorem topologicalKrullDim_eq :
 
 * the torus of `Z` is that of `A`: the ranks agree, and the image in `K(Ỹ)` of a germ of `X` at the image of a point of `Ỹ` that is homogeneous of weight `ℓ` in `K(X)` is homogeneous of weight `ℓ`;
 * if `Y ⊄ V(π)`, then `V(π_Z) ⊇ ν⁻¹ V(π)`;
-* each flow of `Z` is induced by a flow `θ_{i'}` of `A` with a radius at most `Λ_{i'}`: at each point `z` of `Ỹ` over `y ∈ X` and for a generator `a` of `π` at `y`, `θ_{i'}` maps `S = 𝒪_{X,y}[1/a]` into `S⟦ε⟧`, and the flow of `Z` maps `ρ(s)` to the image under `ρ` of `θ_{i'}(s)` for every extension `ρ : S → K(Ỹ)` of the map of local rings. -/
+* each flow of `Z` is induced by a flow `θ_{i'}` of `A` with a radius at most `Λ_{i'}`: at each point `z` of `Ỹ` in the domain of the flow of `Z`, over `y ∈ X` and for a generator `a` of `π` at `y`, `θ_{i'}` maps `S = 𝒪_{X,y}[1/a]` into `S⟦ε⟧`, and the flow of `Z` maps `ρ(s)` to the image under `ρ` of `θ_{i'}(s)` for every extension `ρ : S → K(Ỹ)` of the map of local rings. -/
 structure ClosureFrame where
   /-- The ideal sheaf of `Y`. -/
   ideal : A.X.IdealSheafData
@@ -135,19 +135,22 @@ structure ClosureFrame where
   /-- The flow `θ_{i'}` of `A` that induces the flow `i` of `Z`. -/
   flowIndex : Fin frame.chainLength → Fin A.chainLength
   radius_le : ∀ i, frame.radius i ≤ A.radius (flowIndex i)
-  /-- The flow `θ_{i'}` maps `S = 𝒪_{X,y}[1/a]` into `S⟦ε⟧`, for `y` the image of `z` and `a` a generator of `π`. -/
-  flow_mem : ∀ i (z : frame.X) (a : A.X.presheaf.stalk ((ν ≫ ideal.subschemeι) z)) (ha : a ≠ 0),
+  /-- The flow `θ_{i'}` maps `S = 𝒪_{X,y}[1/a]` into `S⟦ε⟧`, for `z` in the domain of the flow `i` of `Z`, `y` the
+  image of `z` and `a` a generator of `π`. -/
+  flow_mem : ∀ i (z : frame.X), InDom frame.flowDomain i z →
+    ∀ (a : A.X.presheaf.stalk ((ν ≫ ideal.subschemeι) z)) (ha : a ≠ 0),
     stalkIdeal A.boundary ((ν ≫ ideal.subschemeι) z) = Ideal.span {a} →
       ∀ s ∈ awayOfField A.X.functionField a ha, ∀ m : ℕ,
         coeff m (A.flow (flowIndex i) s) ∈ awayOfField A.X.functionField a ha
-  /-- The flow `i` of `Z` maps `ρ(s)` to the image under `ρ` of `θ_{i'}(s)`, for every extension `ρ` of the map of
-  local rings to `S`. -/
-  flow_map : ∀ i (z : frame.X) (a : A.X.presheaf.stalk ((ν ≫ ideal.subschemeι) z)) (ha : a ≠ 0)
+  /-- The flow `i` of `Z` maps `ρ(s)` to the image under `ρ` of `θ_{i'}(s)`, for `z` in its domain and every extension
+  `ρ` of the map of local rings to `S`. -/
+  flow_map : ∀ i (z : frame.X) (hz : InDom frame.flowDomain i z) (a : A.X.presheaf.stalk ((ν ≫ ideal.subschemeι) z))
+    (ha : a ≠ 0)
     (hπ : stalkIdeal A.boundary ((ν ≫ ideal.subschemeι) z) = Ideal.span {a})
     (ρ : awayOfField A.X.functionField a ha →+* frame.X.functionField),
     (∀ g, ρ (algebraMap _ _ g) = algebraMap _ _ (((ν ≫ ideal.subschemeι).stalkMap z).hom g)) →
       ∀ (s : awayOfField A.X.functionField a ha) (m : ℕ),
-        coeff m (frame.flow i (ρ s)) = ρ ⟨_, flow_mem i z a ha hπ s s.2 m⟩
+        coeff m (frame.flow i (ρ s)) = ρ ⟨_, flow_mem i z hz a ha hπ s s.2 m⟩
   /-- The flow `i` of `Z` is read at `z` only where the flow `θ_{i'}` of `A` that induces it is read at the image of `z`.
   So the flows of `Z` stay integral on their domains (`ClosureFrame.chainConditions`). -/
   flow_dom : ∀ i (z : frame.X), InDom frame.flowDomain i z →
