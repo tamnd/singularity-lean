@@ -12,6 +12,7 @@ import Singularity.Flows.Proof.Spectrum.Immediate
 import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
 import Singularity.Flows.Proof.Spectrum.PointField
+import Singularity.Flows.Proof.Spectrum.Transitivity
 import Singularity.Flows.Proof.Spectrum.TypeFour
 
 /-!
@@ -32,7 +33,8 @@ of type four (`Spectrum/TypeFour.lean`), and connectedness up an isometric map w
 which meets the hypothesis on intermediate fields from the transcendental case
 (`Spectrum/Dense.lean`). The relative algebraic closure and the field of limits of an
 intermediate field are algebraically closed, the limits form a complete field, and connected
-spectra pass to the limits (`Spectrum/Closure.lean`).
+spectra pass to the limits (`Spectrum/Closure.lean`). Connected spectra compose along a tower of
+valued fields, as the fibres of the map of spectra are spectra (`Spectrum/Transitivity.lean`).
 
 ## Source
 
