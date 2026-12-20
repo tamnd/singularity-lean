@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Letter.Flow.ConjugateCover
+import Singularity.Charts.Letter.Flow.Construct
 import Singularity.Charts.Letter.Flow.CoverChange
 import Singularity.Charts.Letter.Flow.Defs
 import Singularity.Charts.Letter.Flow.FiberAut
@@ -27,4 +28,6 @@ Block B3.4a of round R1 of Statement C (issue #1435).
   isomorphism that matches values at partner tuples is again an additive cover.
 * `Singularity.Charts.Letter.Flow.MoveConjugate`: conjugation by a legal move between finite rank
   support groups, its equivariance, and the conjugated additive cover.
+* `Singularity.Charts.Letter.Flow.Construct`: the flow of the value words at the constants of the
+  compatible constants, and the proof that it is a flow of words.
 -/

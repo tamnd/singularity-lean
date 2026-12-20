@@ -136496,6 +136496,42 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.4a, conjugating by a legal move, Singularity/Charts/Letter/Flow/MoveConjugate.lean). For an equivariant extension of a conjugation stable shape, an additive cover at the moved class conjugated by the move is an additive cover of the word family at the class, over the defining field with the move parameters adjoined. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.permCongr_mem_of_smul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the flow of value words, Singularity/Charts/Letter/Flow/Construct.lean). Conjugating a permutation of the fibre of one class by the bijection given by an element of the group carries the finite rank support group at that class into the finite rank support group at the image class. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.fiberSmulEquiv
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the flow of value words, Singularity/Charts/Letter/Flow/Construct.lean). The bijection from the fibre of a class onto the fibre of its image under a group element, given by that element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.smulConj
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the flow of value words, Singularity/Charts/Letter/Flow/Construct.lean). Conjugation by the fibre bijection of a group element, as a group isomorphism between the finite rank support groups at a class and at its image. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ExtendsEquivariantly.smul_valueWord_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the flow of value words, Singularity/Charts/Letter/Flow/Construct.lean). For an equivariant extension, the value word at the image class with the moved constants and moved parameters acts on the image point as the group element applied to the action of the original value word. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ExtendsEquivariantly.valueWord_apply_eq_of_grade_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the flow of value words, Singularity/Charts/Letter/Flow/Construct.lean). For an equivariant extension, the value words at two points of the same class with the same constants agree on each point of the common fibre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.flowOfWords
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the flow of value words, Singularity/Charts/Letter/Flow/Construct.lean). The flow of words: a point is sent to the value word at its own constants and the given parameters, applied to the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.flowOfWords_apply_fiber
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the flow of value words, Singularity/Charts/Letter/Flow/Construct.lean). The flow of words agrees on each point of a fibre with the value word at the base point of that fibre. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isAdditiveCover_flowConstants
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the flow of value words, Singularity/Charts/Letter/Flow/Construct.lean). An additive cover of the word family at one point moves to an additive cover at every point, along a group element carrying the first point to the second. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isFlowOfWords_flowOfWords
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.4a, the flow of value words, Singularity/Charts/Letter/Flow/Construct.lean). Over a field of infinite rank, for a good shape with an equivariant extension, compatible constants and additive covers at each point, the flow of the value words at the constants is a flow of words. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
