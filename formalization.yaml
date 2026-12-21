@@ -137220,6 +137220,26 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). The elements of F(t) are the quotients p(t) / q(t) of polynomials over F with q non-zero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_integralLift
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integral lift of a normalized character system, Singularity/Charts/Letter/Equivariant/IntegralLift.lean). A coefficient array over the residue field with entries in a subfield of the residues of the unit ball of K(a), the identity as its right block at index D and an invertible left block there, lifts to a coefficient family over K(a) of absolute value at most 1 that is normalized at index D; the residues of a point of the closed unit polydisc where every twist polynomial of the lift is small are a zero of the array. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.defField_sup_le_residueSubfield
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integral lift of a normalized character system, Singularity/Charts/Letter/Equivariant/IntegralLift.lean). At the class of the inclusion of K in a move system attached to Gauss families, the defining field and the residues of a tuple a of the closed unit polydisc generate a field inside the residues of the unit ball of K(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isLegal_residue_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integral lift of a normalized character system, Singularity/Charts/Letter/Equivariant/IntegralLift.lean). The residues of a Gauss tuple of radius 1 over K are legal at the class of the inclusion of K in an attached move system. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.ratFuncEval_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integral lift of a normalized character system, Singularity/Charts/Letter/Equivariant/IntegralLift.lean). The value at omega of a rational function over k lies in k(omega). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.coeff_zero_ratFuncEval
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, integral lift of a normalized character system, Singularity/Charts/Letter/Equivariant/IntegralLift.lean). At a point P over k, the coefficient of index 0 of the value at omega of a rational function is its integer constant at the class of P. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
