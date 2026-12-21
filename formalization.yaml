@@ -138160,6 +138160,26 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4a, the push tie, Singularity/Charts/Proof/ConfigurationPushExists.lean). Moves 2 and 3 with the record: the push of exists_push_of_tower, whose tower record has the charts C1 and C2, the constant rhoA and the element nuA of the given record, and whose later formal flows have law constants in k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.mΘ_comp_isometry_of_centred_bool
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DP, the descent push inputs, Singularity/Charts/Proof/PushLetterIsometry.lean). At a centred point of the product chart of C2 and a parameter in the disc of radius rho, the letter move in either direction commutes with an isometry of Omega. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.absVal_c_div_u_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DP, the descent push inputs, Singularity/Charts/Proof/PushLetterFlow.lean). On a push, |c_i / u| <= rho. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isCentredPt_of_isPushPt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DP, the descent push inputs, Singularity/Charts/Proof/DescentPushInputs.lean). On a push with a Gauss of radius 1 over K, every push point on the product chart of C2 is centred: it agrees with the centred point of exists_centredPt on the ring of C2 and on a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.symm_g₁_eq_extendToHensel
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DP, the descent push inputs, Singularity/Charts/Proof/DescentPushInputs.lean). At a centred push point Q2, for pushed families that are isometric and fix k and a, the inverse of g1 t after Q on the ring of C1 is Q2, extended to H(C2, a), after the backward flow of t. The family move and its inverse m_inv give it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.symm_gΘ_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DP, the descent push inputs, Singularity/Charts/Proof/DescentPushInputs.lean). On a push, an isometric pushed letter flow that fixes k, u and (a, c) and sends Q to the lift T2 true at c / u on the ring of C1 has inverse sending Q to the backward lift T2 false at c / u. The letter move, its inverse m_inv and the letter move commuting with an isometry give it. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Descent.LaterGauss.isGaussTuple_Qb
       kind: theorem
       status: proved
