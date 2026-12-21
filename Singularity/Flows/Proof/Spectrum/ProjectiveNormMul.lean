@@ -211,7 +211,8 @@ theorem le_projectiveNorm_mul [IsAlgClosed P] (z z' : E ⊗[P] N) :
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [res_sum _ fun j _ => hle i j]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [res_mul ((hN _).trans_le (hA1 i j k)) (mul_le_one₀ (hμ i) zero_le (hμ' j)),
+    rw [res_mul ((hN _).trans_le (hA1 i j k))
+        ((Valuation.map_mul _ _ _).trans_le (mul_le_one₀ (hμ i) zero_le (hμ' j))),
       res_mul (hμ i) (hμ' j), ← hrN (A i j k), Algebra.smul_def]
   -- The reductions of `z` and `z'` are nonzero, but their product is `0`.
   have hX := sum_tmul_ne_zero (linearIndependent_res hE hrE he) (fun i => res wN (μ i))
@@ -270,8 +271,8 @@ theorem exists_field_valuation [IsAlgClosed P] :
   refine ⟨FractionRing (E ⊗[P] N), inferInstance,
     (tensorValuation hE hN hP hw).extendToLocalization (S := nonZeroDivisors (E ⊗[P] N))
       (fun s hs h => nonZeroDivisors.ne_zero hs (eq_zero_of_projectiveNorm_eq_zero hE hN hP hw
-        (by rw [← tensorValuation_apply hE hN hP hw]; exact h))) _,
+        (by rw [← tensorValuation_apply hE hN hP hw]; exact (Valuation.mem_supp_iff _ _).1 h))) _,
     algebraMap _ _, fun z => ?_⟩
-  rw [Valuation.extendToLocalization_apply_map_apply, tensorValuation_apply]
+  exact Valuation.extendToLocalization_apply_map_apply _ _ _ z
 
 end Singularity.Spectrum
