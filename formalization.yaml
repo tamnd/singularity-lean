@@ -124892,6 +124892,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (tight C flat, item RT-4b-5). A monomial of a chart whose monomial coordinates are nonzero is nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_coordPoint_near
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S12-PD, step PD-1: points of a chart ring near a given point, Singularity/Charts/Proof/PoleCoordPoint.lean). Let C be a regular local chart with ring R and Q0 a point of R that moves every element of R by at most eta < 1. For a tuple xi1 in the closed unit ball within delta <= eta of the values of Q0 at the coordinates, R has a point Q1 that sends the coordinates to xi1, moves every element of R by at most eta, differs from Q0 by at most delta, and takes its values in a subfield of countable transcendence degree over k. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.map_div_mem_chartHensel_of_isMonomial
       kind: theorem
       status: proved
