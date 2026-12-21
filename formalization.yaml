@@ -106363,6 +106363,22 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.0, additive action data, Singularity/Charts/Letter/ActionData.lean). The first action of additive action data of a graded-trivial isometric family at an axis is a letter of the family along that axis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsHenselianAt
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 1: actions given on generators, Singularity/Charts/Letter/GeneratorAction.lean). An action on the points of K with one parameter is Henselian at x in K when some Henselian function G of the small constants of (unitBall K)[X] gives act P s x = G(P, s) at every point P over k and every s with |s| at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsHenselianAt.of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 1: actions given on generators, Singularity/Charts/Letter/GeneratorAction.lean). An action that is Henselian at each element of a finite set A is Henselian at each element of the k-algebra of A: constants are Henselian, and Henselian functions are closed under sums and products. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_eq_mul_of_isHenselianAt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 1: actions given on generators, Singularity/Charts/Letter/GeneratorAction.lean). If the action keeps the leading terms of the inclusion at a Gauss parameter of radius 1 and is Henselian at a non-zero x with |x| at most 1, then act P s x = P(x) g(P, s) for a Henselian g of residue 1. The overconvergent evaluation divides G minus x by x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_henselianPointAction_of_isHenselianAt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 1: actions given on generators, Singularity/Charts/Letter/GeneratorAction.lean). An action that is Henselian at each element of a unit-ball generating set and keeps the leading terms of the inclusion at one Gauss parameter of radius 1 is the action of a Henselian point action with one parameter: write f = a / b with a and b in the algebra of the generators and divide. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.twistPoly
       kind: definition
       status: proved
