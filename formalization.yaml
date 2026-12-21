@@ -138240,3 +138240,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the spectrum of the variable in a quotient of the Tate algebra, Singularity/Flows/Proof/Tate/FibreSpectrum.lean): for x in the closed unit polydisc and an admissible restricted family tau of radius 1, the value at x of the composition of f with tau is the value of f at the point tau(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_leafEverywhere_family
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaf discs from the tower, Singularity/Flows/Proof/Wound/LeafDescent.lean): over an integral curve without constant terms, an admissible step has a leaf at every point, using finitely many sets of splitting radii for an Artin-Schreier step. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_leafEverywhere_take
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaf discs from the tower, Singularity/Flows/Proof/Wound/LeafDescent.lean): the composite of the first i steps of the tower of the quotient coordinates has a leaf at every point over the orbit of the origin. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsLeafDisc_of_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaf discs from the tower, Singularity/Flows/Proof/Wound/LeafDescent.lean): the universal Artin-Schreier solution gives a leaf disc of the quotient coordinates. The axioms are propext, Classical.choice and Quot.sound.'
