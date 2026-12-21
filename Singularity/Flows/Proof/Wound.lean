@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Wound.AdditiveSystemApprox
+import Singularity.Flows.Proof.Wound.AmalgamationOrthonormal
 import Singularity.Flows.Proof.Wound.AnisotropicNorm
 import Singularity.Flows.Proof.Wound.AnnulusNewton
 import Singularity.Flows.Proof.Wound.ArcDisplacement
