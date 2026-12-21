@@ -133195,7 +133195,43 @@ status:
     - name: Singularity.Wound.AmalgamationKeepsOrthonormal
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET3: two isometric maps keeping an orthonormal p-basis are amalgamated isometrically in a complete field where the p-basis stays orthonormal.'
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET3: two isometric maps keeping an orthonormal p-basis are amalgamated isometrically in a complete field where the p-basis stays orthonormal, proved as Singularity.Wound.amalgamationKeepsOrthonormal in Singularity/Flows/Proof/Wound/AmalgamationOrthonormal.lean.'
+    - name: Singularity.Wound.isOrthonormalPBasis_add_pthPow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension), input ET3 (amalgamation keeps an orthonormal p-basis), adding p-th powers of elements of norm at most 1 to an orthonormal p-basis for the norm valuation gives an orthonormal p-basis. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.norm_coeff_taylorMap_le_of_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension), input ET3 (amalgamation keeps an orthonormal p-basis), the coefficients of the Taylor map along an orthonormal p-basis, followed by an isometric map to an ultrametric field, have norm at most the value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.boundedTaylor
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension), input ET3 (amalgamation keeps an orthonormal p-basis), the Taylor map along an orthonormal p-basis followed by an isometric map to an ultrametric field, as a map to the bounded series. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.coe_boundedTaylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension), input ET3 (amalgamation keeps an orthonormal p-basis), the underlying power series of the bounded Taylor map is the Taylor map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.supNorm_boundedTaylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension), input ET3 (amalgamation keeps an orthonormal p-basis), the bounded Taylor map is isometric for the sup norm. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.boundedTaylor_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension), input ET3 (amalgamation keeps an orthonormal p-basis), the bounded Taylor map sends the p-basis element y_s to iota(y_s) + X_s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.boundedTaylor_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension), input ET3 (amalgamation keeps an orthonormal p-basis), two bounded Taylor maps along the images of an orthonormal p-basis of K agree on K when the isometric maps agree on K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.exists_complete_algClosed_amalgamation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension), input ET3 (amalgamation keeps an orthonormal p-basis), two valued fields over a field inducing the same valuation on it embed isometrically in a complete algebraically closed ultrametric field, compatibly on the field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.amalgamationKeepsOrthonormal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension), input ET3 (amalgamation keeps an orthonormal p-basis), proof of the input Singularity.Wound.AmalgamationKeepsOrthonormal. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Wound.AdditiveSystemApprox
       kind: definition
       status: proved
