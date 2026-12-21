@@ -124900,6 +124900,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (tight C flat, item RT-4b-5). For an isometric automorphism stable at a chart C, the quotient of its value at a monomial of C by the monomial lies in H(C, a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_eq_z_mul_of_map_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S12-PD, step PD-2: the kernel of a coordinate point, Singularity/Charts/Proof/PoleCoordIdeal.lean). Let C be a regular local chart with ring R and Q a point of R with Q z_i = 0 that fixes every other coordinate. Then every h in R with Q h = 0 is z_i g for some g in R. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.scaled_mem_ring_of_isPoleDivisible
       kind: theorem
       status: proved
