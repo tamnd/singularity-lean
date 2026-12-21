@@ -372,6 +372,7 @@ import Singularity.Charts.Proof.StableRetarget
 import Singularity.Charts.Proof.LetterAxisLift
 import Singularity.Charts.Proof.SeparatingTrace
 import Singularity.Charts.Proof.PrimitiveHenselRoot
+import Singularity.Charts.Proof.TightAxisHensel
 
 /-!
 # The proof of Statement C
@@ -727,4 +728,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.LetterAxisLift`: lifts of axis letters are flow translates (step S13 of Statement C, part 2). For a formal flow with a polynomial model `(t, θ, P)` and `B = k[t, θ]`, at a point of `C'` near the inclusion that fixes `k`, a lift of an axis letter is the flow series on the local ring of `B` (`Letter.IsLetterOfFamily.lift_apply_eq_hsum`), and on a quotient `p / q` of elements of that local ring it is the quotient of the two flow series (`Letter.IsLetterOfFamily.lift_apply_eq_hsum_div`).
 * `Singularity.Charts.Proof.SeparatingTrace`: the separating trace (item C-DC1b). For a Hensel root `θ` of a monic `G` over `R` there is `H` over `R` close to `1` at `θ` and small at the other roots of `G` (`exists_separating_polynomial`); for `E = K(z)` with `z = P(θ) / Q(θ)` and `M = E(θ)`, the trace from `M` to `E` of `H(θ) W(θ)` is integral over `R`, close to `H(θ) W(θ)` and small under every other embedding of `E` over `K` (`absVal_trace_sub_lt`), by writing `σ(Tr x)` as a sum over the embeddings of `M` that extend `σ` (`exists_finset_ringHom_trace_eq_sum`, `ringHom_eval_eq`).
 * `Singularity.Charts.Proof.PrimitiveHenselRoot`: a primitive Hensel root (item C-DC1b). An element `u` of `E` integral over `R` with `|u| = 1` and `|σ u| < 1` under the other embeddings generates `E` over `K`, and `|m'(u)| = 1` for its minimal polynomial `m` over `R` (`adjoin_eq_and_absVal_derivative_eq_one`); so for `z = P(θ) / Q(θ)` with `|Q(θ)| = 1`, `K(z)` holds a Hensel root `u` over `R` with `|u - 1| < 1` and `z Q₁(u) = P₁(u)`, `|Q₁(u)| = 1` (`exists_primitive_henselRoot`).
+* `Singularity.Charts.Proof.TightAxisHensel`: the division step for the tail of a Hensel generator (item C-S12-2c-1). If `Φ` is an axis family of `β` at `v a_{i₀}` and `θ ∈ L` is a root of `P ∈ k[T][Y]` at `t ∈ L`, where the series of the `t_i` stop and the coefficients of `β` at `t` and `θ` lie in a subring `H` holding `v`, `a_{i₀}` and `k`, then `P` at `Φ(t)` takes the value `v^E w`, `w ∈ H`, at the partial sum `Σ_{e < E} coeff_e β(θ) (v a_{i₀})^e`.
 -/

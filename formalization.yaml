@@ -124548,6 +124548,18 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S12-2: tails of the axis series, Singularity/Charts/Proof/TightAxisTail.lean). If Phi is an axis family of alpha on R at v a_{i0}, with v nonzero and v, a_{i0} in a subring H, and f in R has coefficients in H that vanish above some n, then every tail (Phi(f) - sum_{e < E} coeff_e alpha(f) (v a_{i0})^e) / v^E lies in H. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.eval₂_eq_sum_add
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S12-2: tails of the axis series, Singularity/Charts/Proof/TightAxisTail.lean; made public for item C-S12-2c-1). For a subring H holding v and a polynomial p over H, the value of p at v is the partial sum sum_{e < E} v^e coeff_e p plus v^E times an element of H. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.sum_eq_eval₂_trunc
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S12-2: tails of the axis series, Singularity/Charts/Proof/TightAxisTail.lean; made public for item C-S12-2c-1). If x_e = v^e c_e for a power series c over a subring H, the partial sum sum_{e < E} x_e is the value at v of the truncation of c below E. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsAxisFamily.exists_eval_partialSum_eq_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S12-2c-1: the division step for the tail of a Hensel generator, Singularity/Charts/Proof/TightAxisHensel.lean). If Phi is an axis family of beta on R at v a_{i0}, H is a subring holding v, a_{i0} and k, and theta in L is a root of P in k[T_1, ..., T_D][Y] at t in L and R, where the coefficients of beta at the t_i lie in H and vanish above some n and those at theta lie in H, then P at Phi(t) takes the value v^E w, w in H, at the partial sum sum_{e < E} coeff_e beta(theta) (v a_{i0})^e. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel.cast
       kind: theorem
       status: proved
