@@ -133108,6 +133108,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the input ExistsLimitFrame: in a spherically complete field a sequence of lower triangular matrices with a fixed nonzero diagonal, Cauchy for the normalized distance with bounds decreasing to 1, has a limit with the same diagonal.'
+    - name: Singularity.Wound.exists_maximalImmediateExtension
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F33, step ET (frame over an étale extension, Singularity/Flows/Proof/Wound/MaximalImmediate.lean): the input ExistsMaximalImmediateExtension (ET3): every valued field (C, v) of characteristic p has an isometric immediate extension that is spherically complete, namely a spherically complete subfield of a Hahn field κ((t^ℝ)) immediate over an isometric image of C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.valuation_eq_one_of_mem_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F33, step ET (frame over an étale extension, Singularity/Flows/Proof/Wound/MaximalImmediate.lean): in characteristic p a valuation is 1 on the nonzero elements of the prime field, since they satisfy x^p = x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isAlgClosed_le_trdeg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F33, step ET (frame over an étale extension, Singularity/Flows/Proof/Wound/MaximalImmediate.lean): over every field k and every cardinal c there is an algebraically closed field containing k of transcendence degree at least c over k, an algebraic closure of the rational functions over k in c variables. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Wound.integralMatrix
       kind: definition
       status: proved
