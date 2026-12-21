@@ -132416,6 +132416,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), an immediate extension M of an algebraically closed field K, spherically complete with a valuation w taking every value, is algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.separableLocus
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the separable locus, the points x of the tensor spectrum of N over C with x (a ⊗ 1 - 1 ⊗ a) = 0 for every a separable over C.'
+    - name: Singularity.Spectrum.diagonal_mem_separableLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the diagonal point z ↦ w (m z), for the multiplication map m, lies in the separable locus. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_finset_of_isClopen_separableLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), if the separable locus is preconnected, a set clopen in the tensor spectrum containing a point of the locus contains every point vanishing at a ⊗ 1 - 1 ⊗ a for a finite set of separable elements a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.clopenContainsSeparableLocus_of_isPreconnected
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the input ClopenContainsSeparableLocus w C holds when the separable locus of N over its subfield C is preconnected. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.algClosureLimit
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the limits for v of the points of Nh algebraic over C, as an intermediate field.'
+    - name: Singularity.Spectrum.isAlgClosed_algClosureLimit
+      kind: instance
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the limits of the algebraic closure in an algebraically closed field are algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isSequentiallyComplete_algClosureLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the limits of the algebraic closure form a complete field when Nh is complete. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.charP_algClosureLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the limits of the algebraic closure have the characteristic of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.baseChangeMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the ring map a ⊗ b ↦ j a ⊗ j b from N ⊗ N over C to Nh ⊗ Nh over the limits of the algebraic closure of C.'
+    - name: Singularity.Spectrum.baseChangeMap_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the base change map takes a ⊗ b to j a ⊗ j b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.baseChangeMap_tmul_sub_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the base change map kills a ⊗ 1 - 1 ⊗ a for a algebraic over C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_ne_algClosureLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a value of C different from 0 and 1 gives one on the limits of the algebraic closure when j keeps the values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.comp_baseChangeMap_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), when j keeps the values, the pullback along the base change map of a point of the tensor spectrum over the limits of the algebraic closure lies in the separable locus. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.continuous_comp_baseChangeMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the pullback along the base change map is continuous for pointwise convergence. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.Rescaled.scaled
       kind: definition
       status: proved

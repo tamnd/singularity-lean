@@ -14,6 +14,7 @@ import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
 import Singularity.Flows.Proof.Spectrum.PointField
 import Singularity.Flows.Proof.Spectrum.RootApproximation
+import Singularity.Flows.Proof.Spectrum.SeparableDiagonal
 import Singularity.Flows.Proof.Spectrum.Tower
 import Singularity.Flows.Proof.Spectrum.Transitivity
 import Singularity.Flows.Proof.Spectrum.TypeFour
@@ -44,6 +45,9 @@ field has connected spectra once the fields algebraic over one generator have th
 tower of such fields and their limits (`Spectrum/Tower.lean`).
 An immediate spherically complete extension of an algebraically closed field, with a valuation
 that takes every value, is algebraically closed (`Spectrum/ImmediateClosed.lean`).
+The input on clopen sets follows from preconnectedness of the separable locus, and points of a
+spectrum over the limits of the algebraic closure pull back into that locus
+(`Spectrum/SeparableDiagonal.lean`).
 
 ## Source
 
