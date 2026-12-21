@@ -9,6 +9,7 @@ import Singularity.Flows.Proof.Spectrum.Connected
 import Singularity.Flows.Proof.Spectrum.Dense
 import Singularity.Flows.Proof.Spectrum.FiniteAdjoin
 import Singularity.Flows.Proof.Spectrum.Immediate
+import Singularity.Flows.Proof.Spectrum.ImmediateClosed
 import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
 import Singularity.Flows.Proof.Spectrum.PointField
@@ -41,6 +42,8 @@ A root of value at most one of a polynomial over an immediate extension of an al
 closed field lies near that field (`Spectrum/RootApproximation.lean`). An algebraically closed
 field has connected spectra once the fields algebraic over one generator have them, along a
 tower of such fields and their limits (`Spectrum/Tower.lean`).
+An immediate spherically complete extension of an algebraically closed field, with a valuation
+that takes every value, is algebraically closed (`Spectrum/ImmediateClosed.lean`).
 
 ## Source
 
