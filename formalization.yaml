@@ -139456,3 +139456,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L8b (Singularity/Frames/ClosureFrameGlobalR.lean): let A be a frame with the chain conditions whose codimension is at most d at every point of its link, and g a stable log resolution of J (b + pi^M) along I with b invariant and nonzero at some point. Under the induction hypothesis CodimSmallerR at (A, d), a closure frame of the frame A_V on V with the constraints of step L6 has global property (R). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.hasGlobalR_closureFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L8b (Singularity/Frames/ClosureFrameGlobalR.lean): let m be maximal in its level fibre and not valuative, b the bad ideal of the closure of its kernel point, w a point of the link of A_V over m and nu a normalization of the closure of the kernel point of w. Under the induction hypothesis CodimSmallerR at (A, d), the closure frame of step L6 built from these data has global property (R). Axioms: propext, Classical.choice, Quot.sound.'
