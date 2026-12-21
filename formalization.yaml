@@ -136592,6 +136592,34 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U7b-2: the pushed families, Singularity/Charts/Proof/PushFamilies.lean). On a push over a configuration in a large model, with pi as above, there are pushed families g1 that are isometric, fix the ground field, (a, c) and u, satisfy the condition g1_Q of a push, and equal Q̂ ∘ g_t on the ring of C1 in K. Each g1 t extends J on Q(K)(a) and fixes the Gauss tuple (u, c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isGaussTuple_a_adjoin
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the LM property of the image of a push, Singularity/Charts/Proof/PushLM.lean). On a push, when a is Gauss of radius 1 over K, a is Gauss of radius 1 over K(u), since u is Gauss of radius r over K(a) and the two Gauss tuples combine and swap. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.isGaussTuple_a_fieldRange_Q
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the LM property of the image of a push, Singularity/Charts/Proof/PushLM.lean). On a push, when a is Gauss of radius 1 over K, a is Gauss of radius 1 over Q(K(u)) = Q(K)(u), as the first part of the later tuple (a, c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_Qa
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the LM property of the image of a push, Singularity/Charts/Proof/PushLM.lean). On a push, when a is Gauss of radius 1 over K, Q extends to a k-embedding of K(u)(a) that fixes a, by the extension of embeddings along Gauss tuples of the same radii. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.isTorusFlow_push
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the LM property of the image of a push, Singularity/Charts/Proof/PushLM.lean). Let Qa extend Q to K(u)(a) and fix a, and let g satisfy g ∘ Q = Qa ∘ g_t on K, where the family t realizes the flow of t. If g_t is a torus flow for T_i over K0, then g is a torus flow for Q(T_i) over Q(K0). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.isGaussTuple_pushT
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the LM property of the image of a push, Singularity/Charts/Proof/PushLM.lean). On a core view of a configuration whose families realize its flows, with isometric families g1 satisfying the condition g1_Q of a push, Q(T) is a Gauss tuple over Q(K0) of radii the absolute values of Q(T_i), by Lemma 20.2.9(c) applied to the pushed torus flows. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.hasLM_fieldRange_Q_of_families
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the LM property of the image of a push, Singularity/Charts/Proof/PushLM.lean). Under the same hypotheses, Q(K(u)) has the LM property. Q(K0) has LM at all embeddings, the LM property ascends to Q(K0)(Q(T)) = Q(K) by Theorem 20.4.1, and then to Q(K)(u) = Q(K(u)), since u is Gauss of radius r > 0 over Q(K). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsConfiguration.hasLM_fieldRange_Q
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4, the LM property of the image of a push, Singularity/Charts/Proof/PushLM.lean). Over a tower record of a configuration in a large model whose families realize its flows, with isometric allowed automorphisms, the image Q(K(u)) of every core view has the LM property. The pushed families come from the LM property of K alone, through a centred point of the product chart of C2. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.SubWitnessMap.isBoundaryMonomialAt
       kind: theorem
       status: proved
