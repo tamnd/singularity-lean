@@ -12401,6 +12401,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). At a point of the top chart D 7, the move of a flow of its restriction is the henselization extension of the point at the flowed element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.flow_flow_not
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The flow of an isometric family in one direction undoes the flow in the other direction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.flow_mem_chartHenselSubring_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). A flow that sends the ring of C into the henselization for C2 sends the henselization subring for C into the one for C2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.extendToHensel_flowPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The henselization extension of a flow point at an element is the extension of the point at the flowed element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.PushAxioms.isInverseAction_ite
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The action chosen by a sign and the action chosen by the opposite sign are inverse to each other. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.mΘ_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). On level 2, the Θ move in the opposite direction undoes the Θ move, given a quotient of the first two elements in the ring of D 2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.mφ_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). On level 2, the flow move in the opposite direction undoes the flow move. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
