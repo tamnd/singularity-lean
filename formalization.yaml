@@ -13013,6 +13013,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ3b): if Ω is algebraically closed and θ in the henselization of F is the Hensel root of a monic G near θ₀ over a subalgebra of F in the closed unit ball, then F(θ) lies in F(Z) for some Z in the henselization with |Z + 1| < 1 whose minimal polynomial over F has coefficients of absolute value at most 1 and derivative of absolute value 1 at Z, `exists_simpleUnitRoot_of_isHenselRoot` in Singularity/Charts/Letter/Equivariant/SimpleUnitRoot.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.mem_toGaussFamily_baseField
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ3.5''): the base field of the Gauss family of an isometric family over (K, a) is K(a), read in the henselization of K(a), `IsometricFamily.mem_toGaussFamily_baseField` in Singularity/Charts/Letter/Equivariant/HenselGenerated.lean. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.toGaussFamily_isHenselianGenerated
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, the equivariant flow letter, PR EQ3.5''): if the residue field is algebraically closed, then every element of the closed unit ball of the henselization of K(a) is P₁(Z) / P₂(Z) with |P₂(Z)| = 1 for a simple root Z of G with |G''(Z)| = 1 and |Z + 1| < 1, where G, P₁, P₂ have coefficients in K(a) of absolute value at most 1, so the Gauss family of an isometric family over (K, a) is Henselian generated, `IsometricFamily.toGaussFamily_isHenselianGenerated` in Singularity/Charts/Letter/Equivariant/HenselGenerated.lean. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.IsAttachedSystem.grade_eq_of_sameGraded
       kind: theorem
       status: proved
