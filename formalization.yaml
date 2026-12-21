@@ -136644,6 +136644,18 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-Dt0: stability from agreement on L(a), Singularity/Charts/Proof/StableAgreement.lean). For a monomial chart C of L and |a_i| <= 1, an isometric g that agrees with a stable isometric psi on L(a) is stable at (C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.isGaussTuple_ub
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S15: the stable chart over the extended field, Singularity/Charts/Proof/DescentStable.lean). On a push, the later variables (u, b) form a Gauss tuple of radii (r, rb) over K(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.IsDescentChart.exists_extend_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S15: the stable chart over the extended field, Singularity/Charts/Proof/DescentStable.lean). On a descent chart C, a generic flow over (K, a) that acts on K(a) as a family extends to a generic flow over (K(u, b), a) that agrees with it on the henselization of K(a), fixes u and b, and is stable at C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.IsDescentChart.isStableAt_of_isTorusFlow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S15: the stable chart over the extended field, Singularity/Charts/Proof/DescentStable.lean). On a descent chart C, an isometry that fixes a and is a torus flow over K along an entry of (u, b) is stable at C. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved
