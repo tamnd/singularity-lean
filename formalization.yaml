@@ -121439,6 +121439,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step FG-3, clauses (3b) and (3c) read on an abstract field: for a tight-flat solution, an isometric k-embedding iota of K onto K(u) and a marked translation below its cap, clause (3c) gives that the rescaled translation read on K is visible at the chart of the solution read through iota. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsSolution.isPushVisible_pullbackα
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P4 (Theorem 14.2), clause (3c) read on an abstract field: for a solution of Statement C, an isometric k-embedding iota of K onto K(u) and a translation below its cap, the rescaled translation read on K is visible at the chart of the solution read through iota. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isNormNonincreasingAt_iff_of_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P4 (Theorem 14.2): through an isometric k-embedding iota onto a subfield L of Omega, a map whose coefficients are those of alpha read through iota is norm-nonincreasing at s exactly when alpha is. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsSolution.c_lt_of_not_isNormNonincreasingAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P4 (Theorem 14.2), clause (3a) read on an abstract field: for a solution of Statement C, if the translation alpha_l read on K through an isometric embedding is not norm-nonincreasing at s > 0, the radius of its new variable is less than gamma s. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
       kind: theorem
       status: proved
