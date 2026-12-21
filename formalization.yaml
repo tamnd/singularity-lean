@@ -137184,6 +137184,10 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U7 core I2: the base of a push and a generic twist zero, Singularity/Charts/Proof/PushSolve.lean). On a push, over the algebraically closed model in characteristic p, the twist system of each family t has a zero (s, tau) with |s_i| at most 1/r and |P^g(s)| equal to the Gauss norm of radius 1/r for every polynomial P over K(a), where g is the flow of t: s^(p^D) = M tau^(p^D) + delta with M over K(a) makes s Gauss over K(a), and the flow maps K(a) into its henselization, whose elements are limits from K(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_twistPoly_eq_zero_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N6d-1: the twist zero over a larger field, Singularity/Charts/Proof/PushSolve.lean). On a push, over the algebraically closed model in characteristic p, let F be a field containing K(a) over which tau = s'' / u is Gauss of radius 1/r. The twist system of each family has a zero (s, tau) with |s_i| <= 1/r and s Gauss of radius 1/r over F. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.chartPt_ext
       kind: theorem
       status: proved
@@ -137900,6 +137904,22 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S11, part A1: the torus lift at the descent chart, Singularity/Charts/Proof/DescentTorusLift.lean). On a descent push with later Gauss variables (u, b), with a large model and trdeg K <= aleph0, every torus pattern has a lift in each direction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.symm_eq_on_henselization
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N6d-1: the family isometry at the descent chart, Singularity/Charts/Proof/DescentFamilyIso.lean). An automorphism of Omega that agrees with an isometric family on the henselization of K(a) has inverse that agrees with the inverse of the family there. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.exists_extend_family
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N6d-1: the family isometry at the descent chart, Singularity/Charts/Proof/DescentFamilyIso.lean). On a push with later Gauss variables (u, b), over a large model and a field K of countable transcendence degree over which a is Gauss of radius 1, the automorphism of each family extends to an isometric automorphism of Omega that agrees with it on the henselization of K(a), fixes (u, b) and maps the henselization of K(u, b)(a) onto itself. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.exists_familyIso
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N6d-1: the family isometry at the descent chart, Singularity/Charts/Proof/DescentFamilyIso.lean). On a descent push with later Gauss variables (u, b), over the algebraically closed large model in characteristic p, the twist system of each family has a zero (s, tau) at tau = s'' / u with |s_i| <= 1/r, and there is an isometric k-automorphism of Omega that is the family on the henselization of K(a), fixes (u, b) and sends tau to s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.mφ_idPt_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N6d-1: the family isometry at the descent chart, Singularity/Charts/Proof/DescentFamilyIso.lean). For a k-automorphism j of Omega that agrees with a family on the henselization of K(a), the family move of the identity descent point in the direction b is j after the inclusion of the product chart of C_1, and j^-1 after it for the backward direction. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved

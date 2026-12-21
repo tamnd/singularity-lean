@@ -25,6 +25,8 @@ under the flow of `t`, in the form that extends that flow to an automorphism sen
   `K(a)`.
 * `Charts.Descent.PushView.IsPushCoreView.inv_r_lt_ρ`: `1 / r < ρ`.
 * `Charts.Descent.PushView.IsPushCoreView.QK_eq_T₂`: `Q = T₂ (ν₂ τ)` on the ring of `C₁`.
+* `Charts.Descent.PushView.IsPushCoreView.exists_twistPoly_eq_zero_isGaussTuple`: a twist zero
+  that is Gauss over every field over which `τ` is Gauss.
 * `Charts.Descent.PushView.IsPushCoreView.exists_twistPoly_eq_zero_gauss`: the generic twist zero.
 
 ## The proofs
@@ -33,7 +35,8 @@ under the flow of `t`, in the form that extends that flow to an automorphism sen
 the inclusion (`Tower.IsActionLift.transport_eq`), since `|ν τ_i| ≤ |ν| / r < ρ |ν| ≤ 1`. For the
 twist zero, `Letter.exists_twistPoly_eq_zero_absVal_le` gives `s`, and
 `Letter.exists_pow_eq_mulVec_add_of_twistPoly_eq_zero` writes `s^(p^D) = M τ^(p^D) + δ` with `M`
-over `K(a)`, so `s` is Gauss over `K(a)` (`Charts.isGaussTuple_of_pow_eq_mulVec_add`). The flow
+over `K(a)`, so `s` is Gauss over every field `F ⊇ K(a)` over which `τ` is Gauss
+(`Charts.isGaussTuple_of_pow_eq_mulVec_add`), in particular over `K(a)`. The flow
 maps `K(a)` into its henselization, whose elements are limits from `K(a)`, so `s` stays Gauss over
 the image (`Charts.IsGaussTuple.of_limit`).
 
@@ -107,20 +110,17 @@ theorem QK_eq_T₂ (f : chartSub K R.C₁) :
           (absVal_le_one_of_mem_chartSub R.mono.2.2.2.toIsRegularLocalChart) ⟨P.s', hK⟩ f f₃ rfl
           (hs _ R.ν_le.1) (hs _ R.ν_le.2.2)).symm
 
-/-- **The generic twist zero.** On a push, with `τ = s′ / u` and `g` the flow of the family `t`,
-the twist system of `t` has a zero `(s, τ)` with `|s_i| ≤ 1 / r` and `|P^g(s)| = ‖P‖_{1/r}` for
-every polynomial `P` over `K(a)`. -/
-theorem exists_twistPoly_eq_zero_gauss [Fact p.Prime] [CharP Ω p] [IsAlgClosed Ω] (t : Fin n) :
+/-- **The twist zero over a larger field.** On a push, with `τ = s′ / u`, let `F ⊇ K(a)` be a
+field over which `τ` is Gauss of radius `1 / r`. The twist system of the family `t` has a zero
+`(s, τ)` with `|s_i| ≤ 1 / r` and `s` Gauss of radius `1 / r` over `F`. -/
+theorem exists_twistPoly_eq_zero_isGaussTuple [Fact p.Prime] [CharP Ω p] [IsAlgClosed Ω]
+    {F : IntermediateField k Ω} (hKF : adjoinTuple K a ≤ F)
+    (hτF : IsGaussTuple F (fun j => P.s' j / P.u) fun _ => P.r⁻¹) (t : Fin n) :
     ∃ s : Fin R.e → Ω,
       (∀ i, MvPolynomial.eval (Sum.elim s fun j => P.s' j / P.u) (twistPoly p (R.c t) i) = 0) ∧
-      (∀ i, absVal (s i) ≤ P.r⁻¹) ∧
-      ∀ Pol : MvPolynomial (Fin R.e) (adjoinTuple K a),
-        absVal (MvPolynomial.eval₂ (((FF t).flow true : Ω →+* Ω).comp
-          (algebraMap (adjoinTuple K a) Ω)) s Pol) = gaussNorm Pol fun _ => P.r⁻¹ := by
+      (∀ i, absVal (s i) ≤ P.r⁻¹) ∧ IsGaussTuple F s fun _ => P.r⁻¹ := by
   classical
-  set F := adjoinTuple K a
   set τ : Fin R.e → Ω := fun j => P.s' j / P.u
-  have hτF : IsGaussTuple F τ fun _ => P.r⁻¹ := hP.isGaussTuple_div_u
   have hR : 1 < P.r⁻¹ := (one_lt_inv₀ hP.r_pos).2 hP.r_lt_one
   have hτ : ∀ j, absVal (τ j) ≤ P.r⁻¹ := fun j => (hτF.absVal_eq j).le
   have hc : ∀ i j d, absVal (R.c t i j d) ≤ 1 := fun i j d => (R.c_adj t i j d).2
@@ -130,7 +130,7 @@ theorem exists_twistPoly_eq_zero_gauss [Fact p.Prime] [CharP Ω p] [IsAlgClosed 
   set A : Matrix (Fin R.e) (Fin R.e) Ω := Matrix.of fun i j => R.c t i (Sum.inl j) (Fin.last R.D)
   have hdetA : absVal A.det = 1 := (R.c_top t).2
   let AF : Matrix (Fin R.e) (Fin R.e) F :=
-    Matrix.of fun i j => ⟨R.c t i (Sum.inl j) (Fin.last R.D), (R.c_adj t _ _ _).1⟩
+    Matrix.of fun i j => ⟨R.c t i (Sum.inl j) (Fin.last R.D), hKF (R.c_adj t _ _ _).1⟩
   have hAF : AF.map (algebraMap F Ω) = A := Matrix.ext fun _ _ => rfl
   have hu : IsUnit AF.det := isUnit_iff_ne_zero.2 fun h0 => by
     have h := (algebraMap F Ω).map_det AF
@@ -164,9 +164,21 @@ theorem exists_twistPoly_eq_zero_gauss [Fact p.Prime] [CharP Ω p] [IsAlgClosed 
         (show Nm.det * A.det = 1 by rw [← Matrix.det_mul, hN, Matrix.det_one])
       rwa [map_mul, hdetA, mul_one, map_one] at h2
     rw [h1, Matrix.det_neg, map_mul, map_pow, Valuation.map_neg, map_one, one_pow, one_mul, h3]
-  have hsF : IsGaussTuple F s fun _ => P.r⁻¹ :=
-    isGaussTuple_of_pow_eq_mulVec_add (p := p) hτF hM hdetM (D := R.D)
-      (fun i => by rw [hMN]; exact hδeq i) hδ
+  exact ⟨s, hz, hs, isGaussTuple_of_pow_eq_mulVec_add (p := p) hτF hM hdetM (D := R.D)
+    (fun i => by rw [hMN]; exact hδeq i) hδ⟩
+
+/-- **The generic twist zero.** On a push, with `τ = s′ / u` and `g` the flow of the family `t`,
+the twist system of `t` has a zero `(s, τ)` with `|s_i| ≤ 1 / r` and `|P^g(s)| = ‖P‖_{1/r}` for
+every polynomial `P` over `K(a)`. -/
+theorem exists_twistPoly_eq_zero_gauss [Fact p.Prime] [CharP Ω p] [IsAlgClosed Ω] (t : Fin n) :
+    ∃ s : Fin R.e → Ω,
+      (∀ i, MvPolynomial.eval (Sum.elim s fun j => P.s' j / P.u) (twistPoly p (R.c t) i) = 0) ∧
+      (∀ i, absVal (s i) ≤ P.r⁻¹) ∧
+      ∀ Pol : MvPolynomial (Fin R.e) (adjoinTuple K a),
+        absVal (MvPolynomial.eval₂ (((FF t).flow true : Ω →+* Ω).comp
+          (algebraMap (adjoinTuple K a) Ω)) s Pol) = gaussNorm Pol fun _ => P.r⁻¹ := by
+  set F := adjoinTuple K a
+  obtain ⟨s, hz, hs, hsF⟩ := hP.exists_twistPoly_eq_zero_isGaussTuple le_rfl hP.isGaussTuple_div_u t
   -- The flow maps `F` into its henselization, so `s` stays Gauss over the image.
   let ψ : F →ₐ[k] Ω := ((FF t).toAlgEquiv : Ω →ₐ[k] Ω).comp F.val
   have hlim : ∀ x ∈ ψ.fieldRange, ∀ ε : ℝ≥0, 0 < ε → ∃ y ∈ F, absVal (x - y) < ε := by
