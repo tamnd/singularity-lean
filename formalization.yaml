@@ -138672,6 +138672,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): for the same family, if the last β(a) at a point z of the open unit polydisc is η(t_j) + λ s with |s| < 1, then a(z) is the point of parameter s on the orbit of the origin under the line flow, carried to the extension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.FibreDescent
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (a radius bound for series that factor through a series in one variable, Singularity/Flows/Proof/Tate/ArcBound.lean): fibre descent in characteristic p over F: for every series H in one variable without constant term that is distinguished of degree D with tail bound strictly between 0 and 1, and every restricted series f that takes equal values at points of the closed unit disc where H does, some p^v-th power of f descends along H through a bounded series b, so that b(y) is f(μ)^(p^v) for some μ in the closed unit disc with H(μ) = y, for every y of norm less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_coeff_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (a radius bound for series that factor through a series in one variable, Singularity/Flows/Proof/Tate/ArcBound.lean): substituting cX for X multiplies the norm of the coefficient of X^t by the norm of c to the power |t|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.eval_rescale_const
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (a radius bound for series that factor through a series in one variable, Singularity/Flows/Proof/Tate/ArcBound.lean): the value of f(cX) at a point x is the value of f at c x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.isRestrictedSeries_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (a radius bound for series that factor through a series in one variable, Singularity/Flows/Proof/Tate/ArcBound.lean): for a bounded series f in finitely many variables and c of norm less than 1, the series f(cX) is restricted. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.exists_coeff_bound_of_fibreConst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (a radius bound for series that factor through a series in one variable, Singularity/Flows/Proof/Tate/ArcBound.lean): over a complete ultrametric field of characteristic p that is large over a subfield, let G be a bounded series in one variable without constant term with a coefficient of norm above |λ|, and A_l, O_l series with coefficients of norm at most 1, where A_l has no constant term, takes equal values where G does on the open unit disc, and equals O_l(G / λ) where |G| < |λ|. Under fibre descent there are r > 1 and ρ < 1 with |o_{l,e}| r^e ≤ ρ for every coefficient o_{l,e} of X^e, e > 0, of every O_l. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.exists_leafEverywhere_family
       kind: theorem
       status: proved
