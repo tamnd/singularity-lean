@@ -7,6 +7,7 @@ import Singularity.Flows.Proof.Spectrum.Bijective
 import Singularity.Flows.Proof.Spectrum.Closure
 import Singularity.Flows.Proof.Spectrum.Connected
 import Singularity.Flows.Proof.Spectrum.Dense
+import Singularity.Flows.Proof.Spectrum.FibreMatrix
 import Singularity.Flows.Proof.Spectrum.FiniteAdjoin
 import Singularity.Flows.Proof.Spectrum.Immediate
 import Singularity.Flows.Proof.Spectrum.ImmediateClosed
@@ -14,6 +15,7 @@ import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
 import Singularity.Flows.Proof.Spectrum.PointField
 import Singularity.Flows.Proof.Spectrum.RootApproximation
+import Singularity.Flows.Proof.Spectrum.RootCoefficients
 import Singularity.Flows.Proof.Spectrum.Tower
 import Singularity.Flows.Proof.Spectrum.Transitivity
 import Singularity.Flows.Proof.Spectrum.TypeFour
@@ -45,6 +47,8 @@ field has connected spectra once the fields algebraic over one generator have th
 tower of such fields and their limits (`Spectrum/Tower.lean`).
 An immediate spherically complete extension of an algebraically closed field, with a valuation
 that takes every value, is algebraically closed (`Spectrum/ImmediateClosed.lean`).
+Multiplication by a tensor over the generator of a finite extension (`Spectrum/FibreMatrix.lean`)
+and the values of the coefficients of a split polynomial (`Spectrum/RootCoefficients.lean`).
 For a simple extension, the spectrum is not empty under amalgamation, tensors have base
 denominators, and the distance to the base is a limit of distances (`Spectrum/TypeTwo.lean`).
 
