@@ -133180,6 +133180,18 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the frame over an étale extension: a wound frame mapped isometrically into a complete field is approximated within distance 1 by a lower triangular matrix over Kc(θ), θ a simple root of a monic integral polynomial over Kc with |g''(θ)| = 1 and θ₀ ∈ Kc(θ).'
+    - name: Singularity.Wound.map_additiveSystemEval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): a ring map commutes with the value of an additive system. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.additiveSystemApprox_of_additiveDistReduction
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET3 (h3 of the frame descent) from the distance reduction: a subfield L immediate over the closed field K1 between K''(s, θ) and its closure, with orthonormal p-basis s, has additive systems approximated over K1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Wound.additiveSystemApprox_of_additiveDistReduction_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): the case L = ⊤: the ambient field, immediate over K1 with orthonormal p-basis s, has additive systems approximated over K1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Wound.MatrixDistLe.symm
       kind: theorem
       status: proved
