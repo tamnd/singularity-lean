@@ -124424,6 +124424,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S13, part 1: letters along the axis, Singularity/Charts/Proof/LetterAxisSeries.lean). A lift T of an axis letter from C to a regular local chart C'' along nu, with z = z_nu nu, is at every admissible point the value of the axis polynomial sum_{e <= d} c_e (z_nu X)^e, when the series of alpha at f in R vanishes above degree d with coefficients c_e in C''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLetterOfFamily.lift_apply_eq_hsum
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S13, part 2: lifts of axis letters, Singularity/Charts/Proof/LetterAxisLift.lean). Let F have a polynomial model (t, theta, P) and B = k[t, theta]. At the point pi2, X to pi2(nu) s of a lift T of an axis letter, where pi2 is near the inclusion and fixes k, the value of T at f in the local ring of B is the flow series sum_e pi2(coeff_e alpha(f)) w^e with w = pi2(z_nu) pi2(nu) s and |w| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLetterOfFamily.lift_apply_eq_hsum_div
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S13, part 2: lifts of axis letters, Singularity/Charts/Proof/LetterAxisLift.lean). If f q = p with p, q in the local ring of B and T q nonzero at that point, then T f is the quotient of the flow series of p and q. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.cast
       kind: def
       status: proved

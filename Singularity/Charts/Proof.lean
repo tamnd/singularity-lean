@@ -363,6 +363,7 @@ import Singularity.Charts.Proof.PoleCoordPoint
 import Singularity.Charts.Proof.PoleCoordIdeal
 import Singularity.Charts.Proof.PoleHenselPoint
 import Singularity.Charts.Proof.StableRetarget
+import Singularity.Charts.Proof.LetterAxisLift
 
 /-!
 # The proof of Statement C
@@ -709,4 +710,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PoleCoordIdeal`: the kernel of a coordinate point. A point of the ring `R` of a regular local chart that kills `z_i` and fixes every other coordinate has kernel `z_i R` (`Charts.IsRegularLocalChart.exists_eq_z_mul_of_map_eq_zero`).
 * `Singularity.Charts.Proof.PoleHenselPoint`: points of `H(C, a)` with given values on `a`. A point of the chart ring `R` within distance `< 1` of the identity with values in `M`, and a Gauss tuple `t` of radius `1` over `M`, give a local contraction of `H(C, a)` that is the point on `R` and sends `a` to `t` (`Charts.IsRegularLocalChart.exists_point_chartHensel`).
 * `Singularity.Charts.Proof.StableRetarget`: moving and composing stable torus flows. The identity is stable (`IsStableAt.refl`), and conjugating by an isometry that permutes the tuple keeps stability (`IsStableAt.conj_range`). Over a Gauss tuple `a` of radius `1` every permutation of the entries comes from an isometry fixing the ground field (`exists_isIsometric_perm`), so a stable flow that multiplies `t` by `1 + a_m` becomes one that multiplies `t` by `1 + a_l` (`exists_isStableAt_retarget`). Stable flows, one for each entry of a tuple `T`, compose to one stable flow (`exists_isStableAt_of_forall_flow`), and a torus move maps `L₀(T)(a)` onto itself (`image_adjoinTuple_of_isTorusMove`).
+* `Singularity.Charts.Proof.LetterAxisLift`: lifts of axis letters are flow translates (step S13 of Statement C, part 2). For a formal flow with a polynomial model `(t, θ, P)` and `B = k[t, θ]`, at a point of `C'` near the inclusion that fixes `k`, a lift of an axis letter is the flow series on the local ring of `B` (`Letter.IsLetterOfFamily.lift_apply_eq_hsum`), and on a quotient `p / q` of elements of that local ring it is the quotient of the two flow series (`Letter.IsLetterOfFamily.lift_apply_eq_hsum_div`).
 -/
