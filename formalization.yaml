@@ -14365,6 +14365,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Item PC.9a of Statement P, Definition 11.4.3 (node SG0V10110S): the bounded degree form of Lemma 9.1.6(1): the Taylor coefficient ideal of degree at most n does not depend on the log chart, the lifts of the p-basis or the log Taylor map.'
+    - name: Singularity.OrderLEOn
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11, P7 (family principalization) for G(A), PR5 (the order bound, first part, Singularity/Frames/TaylorOrder.lean): the model f controls J at w in order at most nu for the boundary pi: the condition of Controls with |Tc(J R)| <= |Tc^{<=nu}(J R)| at a point over w, for a log Taylor map tau there. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.OrderLE
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11, P7 (family principalization) for G(A), PR5 (the order bound, first part, Singularity/Frames/TaylorOrder.lean): the normalized blowup along s controls J at w in order at most nu for the boundary pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.orderLEOn_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11, P7 (family principalization) for G(A), PR5 (the order bound, first part, Singularity/Frames/TaylorOrder.lean): control in order at most 0 is control, since Tc^{<=0}(J R) = J R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.OrderLEOn.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11, P7 (family principalization) for G(A), PR5 (the order bound, first part, Singularity/Frames/TaylorOrder.lean): control in order at most nu gives control in order at most mu for nu <= mu. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.orderLE_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11, P7 (family principalization) for G(A), PR5 (the order bound, first part, Singularity/Frames/TaylorOrder.lean): s controls J at w in order at most 0 exactly when s controls J at w (Definition 9.2.3). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.OrderLE.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11, P7 (family principalization) for G(A), PR5 (the order bound, first part, Singularity/Frames/TaylorOrder.lean): the order condition OrderLE is monotone in nu. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.OrderLE
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11, P7 (family principalization) for G(A), PR5 (the order bound, first part, Singularity/Frames/TaylorOrder.lean): s controls J at z in order at most nu on the cube frame A_S: OrderLE for (X_S, pi_S) at the rescaled point (the convention of Section 11.3). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.orderLE_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11, P7 (family principalization) for G(A), PR5 (the order bound, first part, Singularity/Frames/TaylorOrder.lean): on a cube frame, order at most 0 is control (CubeFrame.ControlsAt). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.OrderLE.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11, P7 (family principalization) for G(A), PR5 (the order bound, first part, Singularity/Frames/TaylorOrder.lean): on a cube frame, the order condition is monotone in nu. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.swapFun
       kind: definition
       status: proved

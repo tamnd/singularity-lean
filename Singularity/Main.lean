@@ -751,6 +751,7 @@ import Singularity.Frames.FlowRatio
 import Singularity.Frames.BallTubeVisible
 import Singularity.Frames.BallTubeChain
 import Singularity.Frames.CubeUnitBall
+import Singularity.Frames.TaylorOrder
 import Singularity.Frames.BallRatio
 import Singularity.Frames.RegionCoordMonomial
 import Singularity.Frames.RegionRound
