@@ -132268,6 +132268,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses, an algebraically closed valued field M has connected tensor spectra over each C with Base C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_valuation_algebraicClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), if (M, w) is spherically complete and w is not trivial, the valuation of the spectral norm on the algebraic closure of M extends w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isAlgClosed_of_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), an immediate extension M of an algebraically closed field K, spherically complete with a valuation w taking every value, is algebraically closed, given a map keeping the values into an algebraically closed valued field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isAlgClosed_of_isSphericallyComplete
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), an immediate extension M of an algebraically closed field K, spherically complete with a valuation w taking every value, is algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.Rescaled.scaled
       kind: definition
       status: proved
