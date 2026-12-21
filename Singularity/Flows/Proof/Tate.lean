@@ -12,6 +12,7 @@ import Singularity.Flows.Proof.Tate.SmoothCommonZeros
 import Singularity.Flows.Proof.Tate.PolyDivision
 import Singularity.Flows.Proof.Tate.DistinguishedStep
 import Singularity.Flows.Proof.Tate.DistinguishedDivision
+import Singularity.Flows.Proof.Tate.FibreBasis
 
 /-!
 # Restricted series in the proof of Statement F
@@ -41,6 +42,8 @@ series as `∑_{i < D} P_i(H) X^i` up to an error smaller by the tail bound
 Division by a distinguished series `H` of degree `D`: every restricted series is
 `∑_{i < D} c_i(H) X^i` with restricted `c_i` under the same coefficient bound
 (`Tate/DistinguishedDivision.lean`).
+The quotient of the Tate algebra in one variable by a distinguished series of degree `D` has the
+basis `1, X, ..., X^(D-1)` (`Tate/FibreBasis.lean`).
 
 ## Source
 
